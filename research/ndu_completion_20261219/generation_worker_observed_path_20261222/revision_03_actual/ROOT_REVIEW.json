@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.root.worker-v3-actual-failure.v1",
+  "source_ref": "665712e71710672aac8ff4e27512fb9878ea6a76",
+  "job_id": "1a2ac571375-d253-24c04",
+  "request_digest": "888518352c4862afc00cdde13bea87b591706176e89ee09f87e53cd6fce8f65e",
+  "H_terminal": {
+    "at_unix_ms": 1798187783835,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2ac571375-d253-24c04",
+    "launch_nonce": "013651917df378f8d0d63c124174f848",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 397,
+        "stored": 397
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "stdout_bytes": 397,
+    "stderr_bytes": 0,
+    "both_eof": true
+  },
+  "result": {
+    "bytes": 3964518,
+    "sha256": "33fd97d51f869cb8e17cee2821135d2ef074c6fb4aeb85aa621b1bac714b5e02"
+  },
+  "manifest": {
+    "bytes": 939,
+    "sha256": "042ced77f9567024b6084ff4de1658b976bc288da39b6500b90fdd4ba9d98158"
+  },
+  "phases": {
+    "admission": "completed",
+    "borrow": "not_run",
+    "compile": "not_run",
+    "copy": "completed",
+    "memory": "not_run",
+    "profile": "incomplete",
+    "runtime": "not_run"
+  },
+  "framework_completed_case_count": 0,
+  "actual_first_Cargo": {
+    "compiled_NDU_crate": true,
+    "returncode": 101,
+    "tests_run": 6,
+    "passed_names": [
+      "evaluator::tests::explicit_profile_invalid_weights_reject_in_every_candidate_branch",
+      "evaluator::tests::explicit_profile_root_objective_uses_an_absolute_resource_ceiling",
+      "evaluator::tests::explicit_profile_scalarization_allows_a_nondominated_tradeoff",
+      "evaluator::tests::explicit_profile_valid_weights_preserve_single_candidate_recommendations",
+      "owner::tests::explicit_profile_owner_rejects_invalid_weights_before_store_creation"
+    ],
+    "failed_names": [
+      "owner::tests::explicit_profile_owner_accepts_valid_single_axis_weights"
+    ],
+    "observed_failure": "Store(Io(NotFound)) at owner positive-test initialization",
+    "owner_returned": true,
+    "owner_eof_both": true,
+    "owner_process_group_absent": true,
+    "owner_waitpid_ECHILD": true
+  },
+  "source_before_after_equal": true,
+  "cleanup_errors": [],
+  "permission_observations": [
+    {
+      "complete": true,
+      "cwd_coverage_complete": false,
+      "unknown_count": 7,
+      "matches": [],
+      "historical_process_group_absent": false
+    },
+    {
+      "complete": true,
+      "cwd_coverage_complete": false,
+      "unknown_count": 7,
+      "matches": [],
+      "historical_process_group_absent": false
+    }
+  ],
+  "diagnosed_source_contract": {
+    "path": "codex-rs/hepta-ndu/src/projection_store.rs",
+    "blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+    "behavior": "open_with_persistence calls symlink_metadata on a pre-existing non-symlink directory; it does not create an absent root.",
+    "test_error": "Positive test used parent.path().join(\"valid\") without creating that child."
+  },
+  "next_change": "Test-only initialization repair matching the established fixture. Production directory semantics remain as implemented.",
+  "native_outputs_root_full_received": [
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json",
+    "commands/six_explicit_profile_tests.argv.json",
+    "commands/six_explicit_profile_tests.receipt.json",
+    "commands/six_explicit_profile_tests.stderr.bin",
+    "commands/six_explicit_profile_tests.stdin.bin",
+    "commands/six_explicit_profile_tests.stdout.bin"
+  ],
+  "native_output_not_root_full_received": [
+    "PATCHED_TREE_MANIFEST.json"
+  ],
+  "worker_build_borrow_runtime_memory": "not_run",
+  "new_neural_backend_calls": 0
+}

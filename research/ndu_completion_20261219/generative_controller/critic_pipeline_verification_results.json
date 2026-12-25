@@ -1,0 +1,30 @@
+{
+  "all_generated_responses_and_labels_synthetic": true,
+  "checks": [
+    "serialized fitting retains 36 candidates and excludes sealed labels",
+    "primary online gate is exported and bound to frozen critic identity",
+    "serialized prediction retains 12 fitted policies and 11 fixed baselines",
+    "scoring checks frozen weights and decisions and cannot mutate them",
+    "all fitted and fixed actions are unchanged by future payload and latency changes",
+    "uncertain generation rejected before label fitting",
+    "changed cohort input rejected"
+  ],
+  "fit_candidates": 36,
+  "passed": true,
+  "real_frozen_damaged_inputs_used": true,
+  "real_model_calls": 0,
+  "real_train_calibration_or_sealed_targets_read": false,
+  "schema": "hepta.ndu.critic-serialization-verification.v1",
+  "selected_families": 12,
+  "source_sha256": {
+    "critic.py": "4fbdc5fc9f18a894a79d317f79db3c4708bb4a2816f08f3fbc091aa6d7369e8c",
+    "critic_data.py": "a17d569ec00b688a0f2ce1fb4eab3ac27e4258232bb3b0084af95935557f187b",
+    "critic_inference.py": "2dd2d1ca1a815432d921b7d1ffb977b58fbfd909a2601893bc6a82a27d91759e",
+    "fit_critic.py": "e3ea9730d30fe37cbb068c0deede0aa0af9a5d20674d161f91c3d983c617de59",
+    "predict_critic.py": "7ae91eb88a36e011445dfe4d3ba7d2733789a92308c4a2c9b5056d4fa6fe89fc",
+    "score_critic.py": "2b410ff94d0ea9da91e9493a903c9ed79914bef8440be8c106982dc5d84d8e98",
+    "verify_critic_pipeline.py": "c36d4940b140b692a15b5ea427c6d5686a6e97649be3004c760955d25285a5cc"
+  },
+  "synthetic_generation_records": 192,
+  "test_policies": 23
+}

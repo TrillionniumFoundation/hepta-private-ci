@@ -1,0 +1,8 @@
+# 唯一待补运行依赖
+真实主输入、完整模型、原helpers、新入口和参考源码均已固定。当前没有可确认的完整本地d3e2编译器路径/物化回执，不用17a779 repaired代替。
+固定Hepta提交d3e2c90173cf733e42b299d0c4274df4b593a12f，tree8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49；可复用已有精确完整树，或Root在DEPENDENCY_PLAN的新owned目录按普通Git模板物化。
+模板未执行，也不是Git子进程exit0记录。单独物化建议300s/1GiB/CPU100，存储预留512MiB只是预算而非已测大小；失败不换commit、不裁切compiler闭包。现有Root物化工具可复用，本包不再造materializer。
+完整checkout应无未跟踪代码/旧pycache，保留全部tracked bytes/modes；原NativeBuild.check_dependency会独立核hepta/tools/bootstrap与完整cold来源闭包，并在执行后复核。
+Root以实际观察填RUNTIME_SELECTION.template.json的null，写RUNTIME_SELECTION.json：完整canonical Python/ld/git字节SHA、sys.version和compiler路径；将其SHA填唯一资格request。本源码不会联网补件或安装任何库。
+references两个上游原文件已ROG逐字保存，可用其固定hepta-runtime commit/path/blob作公开映射；无需再次发表797行算法。preview完整Core由entry+原f1–f14字节机械拼接，主入口会全字节核同。
+原NativeBuild信任域中的stdlib、linker、loader、内核和硬件不因此获得新证明。所有actual source/H/完整输出须Root正常收证；本包没有伪填未来通过。

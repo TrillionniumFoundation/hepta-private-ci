@@ -12,6 +12,7 @@ codex_rust_crate(
     ],
     crate_name = "codex_hepta_infer_worker_host",
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+    integration_test_use_workspace_launcher = True,
     test_data_extra = ["//codex-rs/cli:codex"],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",

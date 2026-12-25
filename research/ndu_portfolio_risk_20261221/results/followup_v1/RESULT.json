@@ -1,0 +1,335 @@
+{
+  "schema": "hepta.ndu.risk-followup.v1",
+  "completed": true,
+  "device": "cpu",
+  "torch": "2.14.0+cpu",
+  "initialization": "same retained 1103_joint initial weights as v2",
+  "training_inputs": 512,
+  "batch_seeds": [
+    4103,
+    5207,
+    6301
+  ],
+  "arms": [
+    "oracle_oce",
+    "calibrated_oce"
+  ],
+  "batch_size": 32,
+  "model_steps_per_fit": 60,
+  "independent_critic_pretraining_steps": 200,
+  "selected_draws": 4,
+  "evaluation": "same training subset only",
+  "full_graph_enumerated": true,
+  "speedup_claim": false,
+  "fits": [
+    {
+      "seed": 4103,
+      "arm": "oracle_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": null
+      },
+      "model_updates": 60,
+      "critic_only_updates": 0,
+      "after_digest": "b1d3fe91bad81b3319c4906f05da3772b79e0ccfacc1b61ba83423b403d91560",
+      "final": {
+        "stochastic_ce0": 0.7836696074718184,
+        "stochastic_ce5": 0.6222983733784706,
+        "greedy_ce0": 0.7862631021774054,
+        "greedy_ce5": 0.627760461742707,
+        "stochastic_quality": 0.819732646792602,
+        "critic_gap": null
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 2048,
+      "optimizer_parameter_count": 18,
+      "all_joint_adam_steps": 60,
+      "seconds": 0.7807052540592849
+    },
+    {
+      "seed": 4103,
+      "arm": "calibrated_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.30363618622986444
+      },
+      "model_updates": 60,
+      "critic_only_updates": 200,
+      "calibration": {
+        "updates": 200,
+        "regression_input_evaluations": 6400,
+        "full_law_target_input_evaluations": 512,
+        "initial_batch_mse": 0.2576463807169489,
+        "final_full_subset_mse": 0.09577025413848768,
+        "model_digest_unchanged": true,
+        "pretraining_optimizer_discarded": true,
+        "seconds": 0.09617543802596629
+      },
+      "after_calibration": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.5300457558679624
+      },
+      "after_digest": "2a0a94567d144a8d9b92a5e523007a587be5878c19f78b829936bb867dcd73b0",
+      "final": {
+        "stochastic_ce0": 0.7854299853613768,
+        "stochastic_ce5": 0.6226494399779646,
+        "greedy_ce0": 0.7873205440322966,
+        "greedy_ce5": 0.6275619285277783,
+        "stochastic_quality": 0.821555098782967,
+        "critic_gap": 0.26866007270531134
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 3072,
+      "optimizer_parameter_count": 22,
+      "all_joint_adam_steps": 60,
+      "seconds": 0.9414427808951586
+    },
+    {
+      "seed": 5207,
+      "arm": "oracle_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": null
+      },
+      "model_updates": 60,
+      "critic_only_updates": 0,
+      "after_digest": "2175750e8f0da03f77dc319f0fe5e388671530701a33e97f599c0504cee19ad3",
+      "final": {
+        "stochastic_ce0": 0.7823171197174454,
+        "stochastic_ce5": 0.6233983516824613,
+        "greedy_ce0": 0.783725187969633,
+        "greedy_ce5": 0.6276215321791445,
+        "stochastic_quality": 0.8185049322454917,
+        "critic_gap": null
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 2048,
+      "optimizer_parameter_count": 18,
+      "all_joint_adam_steps": 60,
+      "seconds": 0.7083504479378462
+    },
+    {
+      "seed": 5207,
+      "arm": "calibrated_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.30363618622986444
+      },
+      "model_updates": 60,
+      "critic_only_updates": 200,
+      "calibration": {
+        "updates": 200,
+        "regression_input_evaluations": 6400,
+        "full_law_target_input_evaluations": 512,
+        "initial_batch_mse": 0.2680448806099766,
+        "final_full_subset_mse": 0.09644142856344577,
+        "model_digest_unchanged": true,
+        "pretraining_optimizer_discarded": true,
+        "seconds": 0.09646804397925735
+      },
+      "after_calibration": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.6056393102871295
+      },
+      "after_digest": "a38d64b88641eaa8289e7c642cf25d6630598ec7dfdb519dede9dc0eb1587ea0",
+      "final": {
+        "stochastic_ce0": 0.7849922176884478,
+        "stochastic_ce5": 0.6225923013848245,
+        "greedy_ce0": 0.7868109313971066,
+        "greedy_ce5": 0.6278401319673753,
+        "stochastic_quality": 0.8211893344718956,
+        "critic_gap": 0.2688150790865753
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 3072,
+      "optimizer_parameter_count": 22,
+      "all_joint_adam_steps": 60,
+      "seconds": 0.9786510069388896
+    },
+    {
+      "seed": 6301,
+      "arm": "oracle_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": null
+      },
+      "model_updates": 60,
+      "critic_only_updates": 0,
+      "after_digest": "4343f5645fc26c98bdca2b6bdeb4aa1c6e9f7fda8788338edd52f12681f5fb0c",
+      "final": {
+        "stochastic_ce0": 0.781928751633863,
+        "stochastic_ce5": 0.6191574512661643,
+        "greedy_ce0": 0.7836132833971434,
+        "greedy_ce5": 0.6235368630592198,
+        "stochastic_quality": 0.8180222848283123,
+        "critic_gap": null
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 2048,
+      "optimizer_parameter_count": 18,
+      "all_joint_adam_steps": 60,
+      "seconds": 0.7884833470452577
+    },
+    {
+      "seed": 6301,
+      "arm": "calibrated_oce",
+      "before_digest": "acda669e4cbf125550e666000af876d3a62789b75ed602f29df8e58494c7b21b",
+      "initial": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.30363618622986444
+      },
+      "model_updates": 60,
+      "critic_only_updates": 200,
+      "calibration": {
+        "updates": 200,
+        "regression_input_evaluations": 6400,
+        "full_law_target_input_evaluations": 512,
+        "initial_batch_mse": 0.2606225552043526,
+        "final_full_subset_mse": 0.0964918766276986,
+        "model_digest_unchanged": true,
+        "pretraining_optimizer_discarded": true,
+        "seconds": 0.10373582411557436
+      },
+      "after_calibration": {
+        "stochastic_ce0": 0.7798527233486398,
+        "stochastic_ce5": 0.6122295669368385,
+        "greedy_ce0": 0.781982917209904,
+        "greedy_ce5": 0.6176406966113495,
+        "stochastic_quality": 0.8160163143479882,
+        "critic_gap": 0.5774476731579956
+      },
+      "after_digest": "c394ec7ac37991a78bce999eb767b81bde61a09f00cdb6f5dbc1c4fe63d6c40b",
+      "final": {
+        "stochastic_ce0": 0.7849396086371733,
+        "stochastic_ce5": 0.6233143279210954,
+        "greedy_ce0": 0.7861815956158641,
+        "greedy_ce5": 0.6275200965228389,
+        "stochastic_quality": 0.8210643635210879,
+        "critic_gap": 0.2706759680315324
+      },
+      "training_full_graph_input_evaluations": 1920,
+      "diagnostic_full_graph_input_evaluations": 3072,
+      "optimizer_parameter_count": 22,
+      "all_joint_adam_steps": 60,
+      "seconds": 1.0262846881523728
+    }
+  ],
+  "elapsed_seconds": 5.230316668050364,
+  "completed_model_updates": 360,
+  "completed_critic_only_updates": 600,
+  "parent_manifest": {
+    "files": {
+      "actor.npz": {
+        "bytes": 7148,
+        "sha256": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f"
+      },
+      "data.npz": {
+        "bytes": 101091,
+        "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+      },
+      "generator.npz": {
+        "bytes": 67932,
+        "sha256": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac"
+      },
+      "model.py": {
+        "bytes": 9383,
+        "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+      },
+      "risk.py": {
+        "bytes": 4699,
+        "sha256": "7a91b8b13c4b49be6b5e245eaf0721debb854c75c3aa2f92f4a29bc5341e7524"
+      },
+      "test_torch_objective.py": {
+        "bytes": 3446,
+        "sha256": "1b48cee3d2c88596206e40a5f40d52cc7a17d4a2cb8f9de1076656d6e0567dd1"
+      },
+      "torch_objective.py": {
+        "bytes": 2325,
+        "sha256": "8b9facae8f6240f2e8ecd1deb56c5db6a86041dc7893e89fad8a9d4453e46849"
+      },
+      "train_pilot.py": {
+        "bytes": 6637,
+        "sha256": "dc741109589ba5a14dc8d59844c3f513014a50fe0541cf3245e24a00549cee01"
+      }
+    },
+    "identical_model_blob_at_research_head": "48d0160fee7c567fb0593591873050caa9832ff7",
+    "input_delivery": "explicit self-contained source bundle; not private-inputs-v1 qualification",
+    "original_input_sha256": {
+      "actor": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f",
+      "generator": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac",
+      "train": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    },
+    "schema": 1,
+    "selection": "first 512 training rows in original order; no validation or test input",
+    "source_commit": "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+    "source_path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/model.py",
+    "training_protocol_sha256": "dd362df2f7aca5ce0811826a477b7283d28d06112e697012cad8d52a0487576d"
+  },
+  "followup_manifest": {
+    "schema": 1,
+    "parent_manifest_sha256": "fc7a762adba95cf30ae93881296603e20647a3088a40951bc7b287a1271871aa",
+    "parent_training_result_sha256": "fcb63965554d266cd2fce11e419b53ea98d53f8c75a2707141e9a323bbe3166d",
+    "files": {
+      "FOLLOWUP_PROTOCOL.md": {
+        "bytes": 3188,
+        "sha256": "5e5d5b3f66b79b95fb6b74abfd7989ed0fcc345da259e1b3874ea69489723d58"
+      },
+      "followup_pilot.py": {
+        "bytes": 8752,
+        "sha256": "ef91fd10cff6d7907145104779e9dae5aa63e912ce0a857df3d3d16ad497411f"
+      },
+      "verify_pilot.py": {
+        "bytes": 4627,
+        "sha256": "2f88e92cec78719e91d548ac20101e10feb153127dc4edc335396dee79e85402"
+      },
+      "test_oracle_objective.py": {
+        "bytes": 1423,
+        "sha256": "32d27bc3ab043f0cea1e1b31cb8c31e95008de7314af8edfbb5e275b55853d9f"
+      }
+    }
+  },
+  "qualification": {
+    "tests_run": 4,
+    "successful": true,
+    "failures": 0,
+    "errors": 0
+  },
+  "prior_reload_passed": true
+}

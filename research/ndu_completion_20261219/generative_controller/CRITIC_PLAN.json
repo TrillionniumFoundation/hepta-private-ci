@@ -1,0 +1,83 @@
+{
+  "actual_online_latency_requires_new_execution": true,
+  "all_candidates_and_rates_retained": true,
+  "baseline_fit": "Two linear ridge expected-value heads; same features and regularization candidates",
+  "cohort_plan_commit": "315a8e9ab1e64ac650f21b28b108a0419cfb35d8",
+  "decision": "NDU refines only if clipped log moment refine < stop; expected-value baseline refines only if clipped expected continuation value > stop; ties stop",
+  "decoder_weights_updated": false,
+  "expected_value_clips": {
+    "refine": [
+      "-64*eta",
+      "1"
+    ],
+    "stop": [
+      "0",
+      "1"
+    ]
+  },
+  "features": [
+    "intercept",
+    "input_length/63",
+    "clip(initial_length_minus_input_length,-63,63)/63",
+    "initial_known_violation_fraction",
+    "initial_missing_unresolved_fraction",
+    "initial_ascii_valid",
+    "initial_output_tokens/64"
+  ],
+  "fit": "Two log-link conditional moment heads: exp(logit)-target*logit plus lambda/2 times squared weight norm",
+  "foundation_model_training_claim": false,
+  "frozen_before_new_cohort_model_outputs": true,
+  "incomplete_trajectories": "Retain failure and unknown physical costs; exclude from complete quality tables",
+  "log_moment_clips": {
+    "refine": [
+      "-1",
+      "64*eta"
+    ],
+    "stop": [
+      "-1",
+      "0"
+    ]
+  },
+  "numerical_fit_gap_is_strict_real_bound": false,
+  "output_token_utility_rates": [
+    "0",
+    "1/256",
+    "1/64"
+  ],
+  "primary_online_comparison": {
+    "cohort": "same sealed_test inputs; targets absent",
+    "no_online_outcome_tuning": true,
+    "order": "rotate policy order by opaque packet index modulo 3",
+    "overhead": "one shared model load reported separately; retain every policy dispatch and measured latency",
+    "policies": [
+      "ndu/known_projected/eta_1_256",
+      "always_initial/known_projected",
+      "always_refine/known_projected"
+    ],
+    "regularization": "fixed from calibration before test scoring",
+    "seeds": "same frozen initial/refine per input across policies; retain any output differences"
+  },
+  "refinement_reservation": 64,
+  "regularization_candidates": [
+    "1/100",
+    "1/10",
+    "1"
+  ],
+  "regularization_selection": "Maximum calibration empirical net CE including initial token costs; differences <=1e-12 choose larger regularization",
+  "rho": "1",
+  "schema": "hepta.ndu.conditional-moment-critic-plan.v1",
+  "targets": {
+    "expected_value_refine": "legacy_byte_edit_quality_refine-eta*refine_output_tokens",
+    "expected_value_stop": "legacy_byte_edit_quality_initial",
+    "ndu_refine": "exp(eta*refine_output_tokens-legacy_byte_edit_quality_refine)",
+    "ndu_stop": "exp(-legacy_byte_edit_quality_initial)"
+  },
+  "terminal_variants": [
+    "cleaned",
+    "known_projected"
+  ],
+  "terminal_variants_are_separate_fits": true,
+  "test_access": "Read scoring targets only after critic weights, all test decisions and selected outputs are fixed",
+  "token_budget": 128,
+  "training_split": "train only"
+}

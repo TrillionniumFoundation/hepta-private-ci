@@ -23,6 +23,7 @@ use crate::canonical_evaluation_policy_digest;
 use crate::canonical_scalarization_digest;
 use crate::canonical_utility_profile_digest;
 use crate::evaluate_candidates_with_policy;
+use crate::scoring::validate_scalarization;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NduOwnerContextV1 {
@@ -327,6 +328,9 @@ fn production_policy_digest(policy: &NduProductionPolicyV1) -> Result<Digest32, 
     let utility = canonical_utility_profile_digest(&policy.utility_profile)?;
     let evaluation =
         canonical_evaluation_policy_digest(&policy.utility_profile, &policy.evaluation_policy)?;
+    if let Some(scalarization) = &policy.scalarization {
+        validate_scalarization(&policy.utility_profile, scalarization)?;
+    }
     let scalarization = policy
         .scalarization
         .as_ref()

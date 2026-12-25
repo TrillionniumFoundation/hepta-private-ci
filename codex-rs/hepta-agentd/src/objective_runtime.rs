@@ -52,6 +52,10 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_handoff.rs"]
+mod handoff;
+pub use handoff::AgentdAuthenticatedObjectiveHandoffV1;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -356,7 +360,17 @@ impl ObjectiveRuntimeHost {
 
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
-                match agentd.start_canonical_intelligence(&record).await? {
+                let handoff =
+                    AgentdAuthenticatedObjectiveHandoffV1::from_authenticated_publication(
+                        agentd.identity(),
+                        &record,
+                        &published,
+                        &source,
+                        &self.profile,
+                        &context,
+                        signed_body_digest,
+                    )?;
+                match agentd.start_canonical_intelligence(&handoff).await? {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process

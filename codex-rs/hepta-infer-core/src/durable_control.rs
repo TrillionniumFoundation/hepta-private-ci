@@ -15,10 +15,16 @@ use std::path::PathBuf;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "local_candidate_completion.rs"]
+pub mod local_candidate;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "native_candidate_completion.rs"]
+pub mod native_candidate;
 #[path = "neuron_feature_journal.rs"]
 mod neuron;
+#[path = "durable_control_staging.rs"]
+mod staging;
 pub use neuron::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
@@ -179,6 +185,8 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    local_candidate: local_candidate::LocalCandidateJournalV1,
+    native_candidate: native_candidate::NativeCandidateJournalV1,
     neuron: neuron::NeuronFeatureJournal,
     capacity: usize,
     journal_bytes: u64,
@@ -219,6 +227,8 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
+        let mut native_candidate = native_candidate::NativeCandidateJournalV1::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
@@ -251,15 +261,23 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
+                local_candidate.replay(json, &records)?;
+            } else if let Some(json) = line.strip_prefix(native_candidate::JOURNAL_PREFIX) {
+                native_candidate.replay(json, &native.records)?;
             } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
                 neuron.replay(json, &records)?;
             } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
+                let event = decode_event(line)?;
+                apply_event(&mut records, &event, /*replay*/ true)?;
+                local_candidate.observe_source(&event);
             }
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
+                || local_candidate.records.len() > capacity
+                || native_candidate.records.len() > capacity
                 || neuron.records.len() > capacity
-                || records.keys().any(|id| native.records.contains_key(id))
+                || staging::request_ids_overlap(&records, &native.records)
             {
                 return Err(Error::CapacityExceeded);
             }
@@ -267,6 +285,8 @@ impl DurableInferenceControl {
         let reserved = capture
             .pending_response_bytes()
             .checked_add(neuron.pending_receipt_bytes())
+            .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(journal_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if reserved > MAX_JOURNAL_BYTES {
@@ -286,6 +306,8 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            local_candidate,
+            native_candidate,
             neuron,
             capacity,
             journal_bytes,
@@ -466,25 +488,6 @@ impl DurableInferenceControl {
         &self.path
     }
 
-    fn commit(&mut self, event: Event) -> Result<ControlReceipt, Error> {
-        if self.poisoned {
-            return Err(Error::WriterUnavailable);
-        }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let encoded = format!("{}\n", encode_event(&event));
-        self.append(&encoded)?;
-        let request_id = event.request_id().to_string();
-        self.records = next;
-        let record = self
-            .records
-            .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
-    }
-
     fn append(&mut self, encoded: &str) -> Result<(), Error> {
         self.append_with_capture_budget(encoded, self.capture.pending_response_bytes())
     }
@@ -494,16 +497,22 @@ impl DurableInferenceControl {
         encoded: &str,
         pending_response_bytes: u64,
     ) -> Result<(), Error> {
-        let reserved = pending_response_bytes
-            .checked_add(self.neuron.pending_receipt_bytes())
-            .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(encoded, reserved)
+        self.append_with_reservations(
+            encoded,
+            pending_response_bytes,
+            self.local_candidate.pending_commit_bytes(),
+            self.neuron.pending_receipt_bytes(),
+            self.native_candidate.pending_commit_bytes(),
+        )
     }
 
-    fn append_with_reserved_bytes(
+    fn append_with_reservations(
         &mut self,
         encoded: &str,
         pending_response_bytes: u64,
+        pending_completion_bytes: u64,
+        pending_receipt_bytes: u64,
+        pending_native_completion_bytes: u64,
     ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -514,6 +523,9 @@ impl DurableInferenceControl {
             .ok_or(Error::ArithmeticOverflow)?;
         let required_bytes = next_bytes
             .checked_add(pending_response_bytes)
+            .and_then(|bytes| bytes.checked_add(pending_completion_bytes))
+            .and_then(|bytes| bytes.checked_add(pending_receipt_bytes))
+            .and_then(|bytes| bytes.checked_add(pending_native_completion_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
@@ -951,3 +963,7 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_history_tests.rs"]
 mod history_tests;
+
+#[cfg(test)]
+#[path = "journal_reservation_merge_tests.rs"]
+mod reservation_merge_tests;

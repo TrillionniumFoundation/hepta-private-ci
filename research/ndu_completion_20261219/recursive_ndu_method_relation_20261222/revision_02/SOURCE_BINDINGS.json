@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.recursive-ndu.method-source-bindings.v1",
+  "method_scope": "source review, explicit conditional proofs, no new scientific/runtime execution",
+  "source_count": 25,
+  "source_bytes": 1212149,
+  "read_scope_note": "The earlier review performed full byte reads and relevant semantic proof reviews. After exec replacement, these same 25 immutable blobs were fetched completely and hashed again. Current recovery reads are not described as a new execution or all-paper review.",
+  "sources": [
+    {"key":"spec","name":"NDU_FBSDE_SPEC.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"d7ecc62df03eb1cf9456787b5cc7d916c414b258","bytes":32126,"sha256":"199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17","lines":373,"ref":"cc50d7e0cabefe53f9da8f02d29b139f72107122","path":"docs/learning/NDU_FBSDE_SPEC.md","semantic_scope":"Complete specification previously read; joint noise, sufficient state, shared-prefix and physical-cost contract rereferenced.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"recursive","name":"recursive.rs","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d","bytes":5219,"sha256":"8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb","lines":143,"ref":"cc50d7e0cabefe53f9da8f02d29b139f72107122","path":"codex-rs/hepta-ndu/src/recursive.rs","semantic_scope":"Complete scalar reverse-fold and all admission gates read; legal three-instant example checked.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"utility","name":"RECURSIVE_UTILITY.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"7d706fac79df55512ce6af6af6012c05e6d99a3b","bytes":2544,"sha256":"597430b09d42df8f7b9d1fff3c1aecb146acebc75107f833adccf36673dcdc7b","lines":40,"ref":null,"path":null,"semantic_scope":"Complete companion interface description read; no claim of learned FBSDE.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"cli","name":"ndu-group-control.rs","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"5131aa8155846acaa848fadbb985afeddaf9216a","bytes":8744,"sha256":"8cc8cf199cba3004c52aa156138f4b3d9c85b025b0b6d29b078d145940a674e7","lines":196,"ref":"cc50d7e0cabefe53f9da8f02d29b139f72107122","path":"codex-rs/hepta-ndu/src/bin/ndu-group-control.rs","semantic_scope":"Complete finite CLI contract read; explicit nonintegration flags preserved.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"control","name":"generation_control.rs","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"a4d154242f5b9810ed4c3179b4b14d4c4bd9bb78","bytes":11221,"sha256":"927369102ccd3d50af1dbe3b31d6024630a64b53e0822629af36b97fa1a44b44","lines":300,"ref":"39c0ecdfb3911a9d9fbd79f74802e4cf6f6cb232","path":"codex-rs/hepta-ndu/src/generation_control.rs","semantic_scope":"Complete finite Expected/Entropic DP, config, bounds and positive-outcome legality previously read.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"completion","name":"generation_completion.rs","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"1046258e8c2beb9de15554bda516b65133033b02","bytes":8757,"sha256":"c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f","lines":229,"ref":"39c0ecdfb3911a9d9fbd79f74802e4cf6f6cb232","path":"codex-rs/hepta-ndu/src/generation_completion.rs","semantic_scope":"Complete finite completion policy and same budget/horizon recursion previously read.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"execution","name":"generation_execution.rs","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"0317e270189f838bb8fc942becbc9a78c4b65cca","bytes":11080,"sha256":"68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc","lines":330,"ref":"39c0ecdfb3911a9d9fbd79f74802e4cf6f6cb232","path":"codex-rs/hepta-ndu/src/generation_execution.rs","semantic_scope":"Complete execution state/fees/observation interface previously read; observation digest not output semantic validator.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"model","name":"model.py","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"6653e8041cc9214523510f2f23d6d7df3e412929","bytes":10136,"sha256":"0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16","lines":193,"ref":null,"path":null,"semantic_scope":"Complete frozen eta5 model read; draft/tree/features/actions/mass/reward/objective and fixed cost buffers.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"train","name":"train.py","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"2a953759ed032f5443c8afad7938b97fc77ef81e","bytes":15367,"sha256":"53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808","lines":255,"ref":null,"path":null,"semantic_scope":"Complete training source read; mean-root-M mode, static/greedy rejection, batch/Adam/full scores.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"same_mu","name":"same_mu_train.py","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"5dcf166b3322919339901c3e7d089a3f571d32df","bytes":22274,"sha256":"cf7f29905e4795d18d234959bf7e07c261392f65a29075a15d4016d5b955c83b","lines":338,"ref":null,"path":null,"semantic_scope":"Complete bytes; previously audited caller, this method rereads begin/draw/form/backward/Adam/dual ordering.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"single_generate","name":"single_path_generate.py","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"c7d10eda3c4725d02fd09d317b683d77a807c8b9","bytes":8745,"sha256":"85bd3509a9548508bdf35c47669841b37bb49ef80f035b41baa7a9f6c6f060af","lines":147,"ref":null,"path":null,"semantic_scope":"Complete v2 selected-path generator read; fixed identity, reached operations, root commitment and actor feature exports.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"single_support","name":"single_path_support.py","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"0183c495b13dfe7f70befbcfb17aeb629ebb6c78","bytes":6598,"sha256":"7cf7d0e2fc58926c07ec75b8b5eb9bde4da7f5fba399e20950ede6dbbdad61aa","lines":130,"ref":null,"path":null,"semantic_scope":"Complete v2 support/ledger read; Q52 support and external ticket limitations.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"encoder","name":"ENCODER_STATE_BOUNDS_ZH.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"31cbd85b86855a108542326fb03f79896542c130","bytes":20970,"sha256":"f8134c0d7fd53b96883a5ca079cdf603271cb88c0ccca7ece61b5d24e29d1a4f","lines":245,"ref":null,"path":null,"semantic_scope":"Complete previously delivered quotient-state/TV/2E proof; no repeated 12 checks.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"information","name":"DYNAMIC_INFORMATION_STATE_ZH.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"d7277f5c3f29d733da9b6dc81162e1f9e1ba47a0","bytes":17795,"sha256":"896916c0150e6919c54fad85a6565780b1477ad3cec9a9e8271d1c52252a71a6","lines":191,"ref":"40c982d3a63e7c0fac9ab334931efd145ffbc8ce","path":"research/ndu_completion_20261219/continuous_output_portfolio_20261222/dynamic_information_v1/DYNAMIC_INFORMATION_STATE_ZH.md","semantic_scope":"Complete pi/sigma fixed-joint-kernel proof; physical cost and xi normalization.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"linearization","name":"GENERAL_BSDE_LINEARIZATION_ZH.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"e8a3f327320d7169265fc07cd2981f62ad5e4b75","bytes":19114,"sha256":"32227e0d40037d64a6c7475acc388e09f49a0f879b670648f0ef8e5437fc6495","lines":347,"ref":null,"path":null,"semantic_scope":"Complete existing conditional fixed-phi linearization proof; F0 and inverse-domain restrictions retained.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"shared","name":"RECURSIVE_SHARED_POLICY_ZH.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"c716036a660283bef2a127301b23555f86e7905b","bytes":16214,"sha256":"3025c0cef1152a517d4ca9e66222b905d52310c798155908ffc78f83226c2da9","lines":149,"ref":"6b4a55ebeecf0f040a9ed581f4c45ac210dba96b","path":"research/ndu_completion_20261219/recursive_shared_policy_bridge_20261222/source_v1/THEORY_ZH.md","semantic_scope":"Complete prior shared-policy/nonrectangularity and discount/risk-state analysis.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"rcontrol","name":"RECURSIVE_CONTROL_ZH.md","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"9ecb0af224028a1b42f361b9b8bd10bf9c05b164","bytes":13339,"sha256":"0aec22b543d6fe94cf865e07bbd3452e4659228f2b1d40fd2bb35916fd7ddd9c","lines":165,"ref":null,"path":null,"semantic_scope":"Complete prior recursive control method; conditional applicability retained.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"traceability","name":"PAPER_TRACEABILITY.json","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"58fc422b753dce1992bb95b80a79adeea72d486e","bytes":32130,"sha256":"32dab38a961d288709247d7b07ea9b4726aac4d6c46cdb41c70fc512f71e7b29","lines":807,"ref":"cc50d7e0cabefe53f9da8f02d29b139f72107122","path":"docs/learning/PAPER_TRACEABILITY.json","semantic_scope":"Three NDU entries and their abstract/full-text metadata only; not full semantic audit of other papers.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"evidence","name":"PAPER_EVIDENCE_BINDINGS.json","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"ec3fce8a57b3a992d6717e8459b46d5629563020","bytes":2281,"sha256":"ee89c0ad6c992ffe80425d5203340e0e2bb932dedd2eb626a087eaf2dbc6a80f","lines":62,"ref":null,"path":null,"semantic_scope":"Complete immutable abstract-evidence binding read.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"paper_manifest","name":"MANIFEST.v2.json","repository":"TrillionniumFoundation/hepta-private-ci","blob_sha":"4a7712b4761e79ac39e67c065faa74c21037a470","bytes":7738,"sha256":"891fb7fc5403f74b918e36ec373fc4225de742d05f98bfb43a4e8dbeecfdd7e5","lines":1,"ref":"de36bedfbb2ae463e690f5737b22cb280527b142","path":"MANIFEST.v2.json","semantic_scope":"Complete manifest bytes; three NDU records are abstract snapshots, not complete article bodies.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"nf","name":"ECTA.tex","repository":"TrillionniumFoundation/hepta-papers","blob_sha":"93e6a870384a0bad9b57ea091810ed4142ea1675","bytes":189729,"sha256":"6072ca24cd854e6131bfbf2df45fc1c1907cd2ae0411f5b53fa932b6143d1234","lines":1221,"ref":"3ddf2f71bd0feb1100519ac10fa270805ed5ffb0","path":"papers/Neural_foundations__ECTA_/source/ECTA.tex","semantic_scope":"Semantic ranges 394-414,503-641,666-682,772-796,819-831,1137-1177; complete relevant proof/sketch sections, not every paper claim.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"upa","name":"main.tex","repository":"TrillionniumFoundation/hepta-papers","blob_sha":"d8ee80c6ddb25d64d4d7edeb3ed6f13d159665b8","bytes":54041,"sha256":"9cedfbd461d325b8252cb8cf6f12d2c6142d232c4067032b75131fbc045fd747","lines":571,"ref":"647bd8d8ae1b0e4c81b46b47c919ce00dc27e19a","path":"papers/Universal_Preference_Approximation/source/main.tex","semantic_scope":"Semantic ranges 38-79,104-458,467-505; complete relevant definition, regularity, compactness, consistency and UAT proofs.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"or","name":"main.tex","repository":"TrillionniumFoundation/NDU","blob_sha":"98301c23dd448e8d80d0db60d12581e4c8a5c52d","bytes":311254,"sha256":"ec85e996a19feed0768fdab2e963c065950f3aa57da12b168d8f2730e7f603d2","lines":2964,"ref":"b01d868a33c232981bac6a239258ae0561780a30","path":"main.tex","semantic_scope":"Semantic ranges 249-378,611-777,2698-2725,2822-2912; complete residual/Picard proofs, no all-paper theorem certification.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"catalog","name":"catalog/papers.yaml","repository":"TrillionniumFoundation/hepta-papers","blob_sha":"d9eb7233a1dd45cf9f87b4ed95b726542cf90fcb","bytes":109875,"sha256":"45c8796c3f42fd8e2838859dc1b7bfec4d7bd54b4f9e21fc92f78aa3cfd2e31a","lines":2605,"ref":"35055f210b71fcd9e60ddf8fce64c53fb36517a5","path":"catalog/papers.yaml","semantic_scope":"Discovery metadata for the requested paper families only.","recovery_full_blob_read_and_sha_checked":true},
+    {"key":"families","name":"catalog/current-research-families.json","repository":"TrillionniumFoundation/hepta-papers","blob_sha":"1417ece08b2b444e84d7083c2935dddac05a703b","bytes":274858,"sha256":"37bbeb5840e4020d0b74d54fdf6c90315965f4b63d69c9f9ab773c99bfb40660","lines":3340,"ref":"35055f210b71fcd9e60ddf8fce64c53fb36517a5","path":"catalog/current-research-families.json","semantic_scope":"Discovery/version/source routing for requested families only.","recovery_full_blob_read_and_sha_checked":true}
+  ],
+  "public_preprint_records": [
+    {"title":"Neural Foundations","doi":"10.2139/ssrn.5072524","url":"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5072524","public_fulltext_obtained":false},
+    {"title":"Universal Preference Approximation","doi":"10.2139/ssrn.5125219","url":"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5125219","public_fulltext_obtained":false},
+    {"title":"Existence and Uniqueness of Neural Differential Utility","doi":"10.2139/ssrn.5267854","url":"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5267854","public_fulltext_obtained":false}
+  ],
+  "discovery_scope": {
+    "authorized_repositories": [
+      "TrillionniumFoundation/hepta-papers",
+      "TrillionniumFoundation/hepta-paper",
+      "TrillionniumFoundation/hepta-private-ci"
+    ],
+    "additional_existing_source": "TrillionniumFoundation/NDU pinned main.tex",
+    "EU_source_not_located_in_bounded_search": true,
+    "global_nonexistence_claim": false
+  },
+  "root_reported_actuals": {
+    "single_path_qualification_v2": {
+      "ref": "2159b808fe139587695032f3ac840a26a058d0fb",
+      "H": "1a2ae2c9622-d253-282ac",
+      "request_digest": "a2acb24ba97f848fd237b7c1ec33d6880a4e6e656f65090c6b1f7c8aec608f44",
+      "result_bytes": 3810959,
+      "result_sha256": "909d8e88b32ec184876b7682b78c6b1f6fd42b9deac870195d49b9040d695ce6",
+      "cases_passed": 16,
+      "generate_calls": 18,
+      "returns": 10,
+      "designated_rejections": 8
+    },
+    "saved_law_v2": {
+      "ref": "c13dc0cb24714a02e3a8acdffb4e7de24b454bee",
+      "prefix": "research/ndu_completion_20261219/internal_soft_law_20261222/saved_execution_v2/actual_v1/",
+      "rows": 3234,
+      "cases": 8,
+      "tight_pixel_upper_approx": -1.994422818108393e-13,
+      "tight_raw_linear_mac_approx": -45.0086052946925,
+      "scope": "saved-word law; not complete physical cost"
+    },
+    "real_weight_30_path": {
+      "ref": "a6ad4baf1faf6abfd69644a462a44cc2eb580297",
+      "prefix": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/single_path_generation_v1/actual_weight_comparison_v1/actual_v1/",
+      "H": "1a2ae5054c3-d253-28690",
+      "exit_code": 1,
+      "result_bytes": 3681653,
+      "result_sha256": "93311ddceb07319449902fc476e703934828779422fca7233e8fada874b5be53",
+      "comparisons_bytes": 1167204,
+      "comparisons_sha256": "a004b9637faed6884f1ce3e598d23fc5878ecaaf7e9ad2576a4ed1c0798699b4",
+      "complete_paths": 30,
+      "strict_equal": 8,
+      "structure_token_leaf_equal": 30,
+      "q52_nodes_equal": 24,
+      "q52_path_prob_equal": 25,
+      "actor_feature_equal": 18,
+      "image_equal": 14,
+      "node_probability_equal": 9,
+      "soft_mass_equal": 16,
+      "word_comparisons": 7776,
+      "linear_mac": 4214208,
+      "execution_error": false,
+      "original_word_gate_preserved": true,
+      "full_originals_independently_reread_by_this_report": false,
+      "information_source": "Root complete-read report and fixed publication; no new H or source result rewriting"
+    },
+    "probe_context_boundary": {
+      "context_ids": [
+        1059,
+        205
+      ],
+      "worst_saved_pixel_id_reported": 446,
+      "probe_ULP_is_not_full_constraint_certificate": true
+    }
+  },
+  "peer_scope": {
+    "repository_audit_v3": "Pure-symbol checks of specified martingale and projected-map counterexamples; output-Z map clarified and U-(T-t)/2 confirmed. No claim of full-file independent audit.",
+    "runtime_hia": "Prior pure-symbol checks of entropic TV bound and hidden information recursion; no new model execution."
+  },
+  "preserved_pre_delivery_draft": {
+    "name": "RECURSIVE_NDU_RELATION_ZH.md",
+    "blob_sha": "a1217a9f297ababb1515e1c5f03db33abf875bf9",
+    "bytes": 17802,
+    "sha256": "06f74ac9623baa7d01a7c76d5a4e1a80a62055fd6df7b6143795c235a79abbcb",
+    "reason": "Pre-delivery example corrected to three legal instants inside the source admission bounds; old blob retained and not an execution source."
+  },
+  "new_operations": {
+    "H": 0,
+    "host_execution": 0,
+    "model": 0,
+    "AD": 0,
+    "training": 0,
+    "LP": 0,
+    "SMT": 0,
+    "qualification": 0,
+    "ref_mutation": 0,
+    "immutable_blob_creation": true
+  },
+  "unresolved": {
+    "EU_fulltext": null,
+    "actual_general_driver_parameters": null,
+    "actual_encoder_sufficiency": null,
+    "full_physical_cost_mapping": null,
+    "global_single_path_error_bounds": null
+  }
+}

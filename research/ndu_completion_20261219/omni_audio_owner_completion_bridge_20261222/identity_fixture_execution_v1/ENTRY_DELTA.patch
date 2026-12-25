@@ -1,0 +1,149 @@
+--- a/run_identity_fields.py
++++ b/run_identity_fields.py
+@@ -1,4 +1,4 @@
+-"""Original nine plus one remaining-budget file test; no Owner or model dispatch."""
++"""Four real-file identity bound cases; no Owner, model, or decoder dispatch."""
+ import time
+ START = time.monotonic()
+ START_NS = time.monotonic_ns()
+@@ -13,54 +13,28 @@
+ import tempfile
+ import unittest
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-audio-owner-lifecycle-fixture-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-audio-full-common-identity-fixture-282018167c22-v1")
+ SOURCE, OUTPUT = ROOT / "source_v1", ROOT / "result_v1"
+ PYTHON = {"bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+ SOURCES = {
+     "full_common.py": {
+-        "bytes": 7314,
+-        "sha256": "59a70fcd20fb23923f1e06c76361ffc70aefe26ffb13253c30220e0537a5e0a7"
+-    },
+-    "audio_mailbox.py": {
+-        "bytes": 5648,
+-        "sha256": "08eba37db9a04370ef6d197abf13c607134958d00d04967f0cdf2c6b1a66db4e"
+-    },
+-    "audio_memory.py": {
+-        "bytes": 6038,
+-        "sha256": "384fbbf6e9b8042af11dfa850a611a52a88935bb2c6510c26ca5d1571820fdf8"
+-    },
+-    "audio_endpoint.py": {
+-        "bytes": 6706,
+-        "sha256": "51190a6f186cd17ccd9bd8bae4da061abd8e8cf1b19672c4cb49dba919b2c148"
+-    },
+-    "audio_owner_control.py": {
+-        "bytes": 7046,
+-        "sha256": "54fe8199a9eaec73e2cb3c9489d412e4e9a2c0e32e5e6de571a704c4f49aa8f3"
+-    },
+-    "test_audio_owner_control.py": {
+-        "bytes": 8326,
+-        "sha256": "ab970c81f451d58e9164682d95b8f512c380d280d98c85e04f99feeb7e4b8a1e"
++        "bytes": 7424,
++        "sha256": "bd6bbb4448a17cc19734d04ee0e3f22525ee37c7db13b67326096e15a54966ee"
+     },
+-    "CANDIDATE_MANIFEST.json": {
+-        "bytes": 8968,
+-        "sha256": "abfb1c781fabb7322c9395d677e2aa5e4b3fdce476e60bf8d40f34184159a5ea"
++    "test_identity_read_bound.py": {
++        "bytes": 4074,
++        "sha256": "4505d9bdb1493bbc61f074ee0728210ff77f20d436dbde03939314e5ca7dd4f5"
+     },
+-    "REVISION_MANIFEST.json": {
+-        "bytes": 2152,
+-        "sha256": "defbc21c1f474270244f79e0997ec0473240991c6633cc252e83f368a1182646"
++    "IDENTITY_REVISION_MANIFEST.json": {
++        "bytes": 1010,
++        "sha256": "e402ab39cf43971ba1de959fb279467977e07175a283ed776600b5ae575f3565"
+     }
+ }
+ NAMES = [
+-    "test_closed_marker_after_complete_bytes",
+-    "test_partial_body_is_not_committed_or_overwritten",
+-    "test_same_run_cancellation_only",
+-    "test_ready_pid_must_be_the_actual_owner_argument",
+-    "test_wait_exit_zero_without_echild_is_not_terminal",
+-    "test_complete_wait_is_not_model_success",
+-    "test_real_file_symlink_is_rejected",
+-    "test_reaped_cumulative_peak_requires_original_wait",
+-    "test_manifest_weights_digest_uses_the_same_checkpoint_projection",
+-    "test_remaining_budget_is_reserved_before_payload_read"
++    "test_identity_unchanged_file_at_cap",
++    "test_identity_growth_after_stat_never_returns_over_cap",
++    "test_identity_empty_file_zero_cap",
++    "test_identity_oversize_rejects_before_payload_open"
+ ]
+ READ = {"calls":0,"returned_bytes":0,"file_attempts":0}
+ CLEANUP, OBSERVED, FIRST_TEST_ERROR = [], [], []
+@@ -141,7 +115,7 @@
+     def startTest(self, test):
+         need(time.monotonic() < START + 20, "case_work_deadline")
+         name = test._testMethodName
+-        need(name in NAMES and test.id() == "test_audio_owner_control.AudioOwnerControlCases." + name,
++        need(name in NAMES and test.id() == "test_identity_read_bound.IdentityReadBoundCases." + name,
+              "fixed_case_identity")
+         self.active = CASES[NAMES.index(name)]
+         need(self.active["status"] == "not_run", "one_attempt_per_case")
+@@ -219,7 +193,7 @@
+     OUTPUT.mkdir(mode=0o700)
+     deadline, final = START + 20, START + 27
+     text = BoundedText()
+-    result = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.v2","passed":False,"first_error":None,
++    result = {"schema":"ndu.audio-owner.full-common-identity-file-fixtures.v1","passed":False,"first_error":None,
+               "cases":CASES,"cleanup_errors":CLEANUP,"source_observations":OBSERVED,
+               "source_reads":READ,"source_before":{},"source_after":{},
+               "backend_or_model_or_decoder_calls":0,"rust_compilation":False}
+@@ -233,37 +207,35 @@
+         need(len(sys.argv) == 3 and sys.argv[1].isascii() and sys.argv[1].isdecimal() and
+              0 < int(sys.argv[1]) <= 65536 and len(sys.argv[2]) == 64 and
+              all(c in "0123456789abcdef" for c in sys.argv[2]), "fixed_runner_pin_arguments")
+-        need(Path(__file__).resolve(strict=True) == SOURCE / "run_owner_fields.py", "fixed_runner_path")
++        need(Path(__file__).resolve(strict=True) == SOURCE / "run_identity_fields.py", "fixed_runner_path")
+         sources = {Path("/usr/bin/python3.14"):PYTHON,
+-            SOURCE / "run_owner_fields.py":{"bytes":int(sys.argv[1]),"sha256":sys.argv[2]},
++            SOURCE / "run_identity_fields.py":{"bytes":int(sys.argv[1]),"sha256":sys.argv[2]},
+             **{SOURCE / name:pin for name,pin in SOURCES.items()}}
+         for path, pin in sources.items():
+             data, row = read_pin(path,pin,deadline,path.name in SOURCES)
+             result["source_before"][str(path)] = row
+             if path.name in SOURCES:
+                 raw[path.name] = data
+-        for name in ("full_common","audio_mailbox","audio_memory","audio_endpoint",
+-                     "audio_owner_control","test_audio_owner_control"):
++        for name in ("full_common","test_identity_read_bound"):
+             module = load(name,SOURCE / (name+".py"),raw[name+".py"])
+         result["modules_before_tests"] = module_origins()
+         temporary_parent.mkdir(mode=0o700)
+         tempfile.tempdir = str(temporary_parent)
+         result["fixture_directory"] = str(temporary_parent)
+-        result["candidate_manifest_pin"] = SOURCES["CANDIDATE_MANIFEST.json"]
+-        result["revision_manifest_pin"] = SOURCES["REVISION_MANIFEST.json"]
+-        suite = unittest.TestSuite(module.AudioOwnerControlCases(name) for name in NAMES)
+-        need(suite.countTestCases() == 10, "exact_ten_tests")
++        result["identity_revision_manifest_pin"] = SOURCES["IDENTITY_REVISION_MANIFEST.json"]
++        suite = unittest.TestSuite(module.IdentityReadBoundCases(name) for name in NAMES)
++        need(suite.countTestCases() == 4, "exact_four_tests")
+         actual = unittest.TextTestRunner(stream=text,verbosity=2,failfast=True,
+                                         resultclass=Recorded).run(suite)
+         for case in CASES:
+             if case["status"] == "started":
+                 case["status"] = "incomplete"
+         result["tests_run"] = actual.testsRun
+-        result["passed"] = actual.wasSuccessful() and actual.testsRun == 10 and all(
++        result["passed"] = actual.wasSuccessful() and actual.testsRun == 4 and all(
+             c["status"] == "passed" for c in CASES)
+         if not result["passed"]:
+             result["first_error"] = FIRST_TEST_ERROR[0] if FIRST_TEST_ERROR else {
+-                "type":"TestFailure","message":"frozen nine plus one cases incomplete or failed"}
++                "type":"TestFailure","message":"frozen four identity cases incomplete or failed"}
+         result["modules_after_tests"] = module_origins()
+         need(time.monotonic() < deadline, "work_completion_deadline")
+     except BaseException as error:
+@@ -312,7 +284,7 @@
+         need(time.monotonic() < final, "post_stdout_deadline")
+         return 0 if result["passed"] else 1
+     except BaseException as error:
+-        late = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.finalization-failed.v2",
++        late = {"schema":"ndu.audio-owner.full-common-identity-file-fixtures.finalization-failed.v1",
+                 "passed":False,"first_error":result.get("first_error") or
+                     {"type":type(error).__name__,"message":str(error)},
+                 "late_error":{"type":type(error).__name__,"message":str(error)},

@@ -1,0 +1,260 @@
+{
+  "adapter": {
+    "A": "Original random initialization retained",
+    "B_after_zero_initialization_check": "B[i,r]=(((i+2)*(r+3))%7-3)/64; deterministic nonzero fixture, no optimizer or learned checkpoint",
+    "dtype": "float32",
+    "rank": 4,
+    "seed": 2026125001,
+    "std": 0.02,
+    "trainable_coordinates": 112
+  },
+  "comparisons": {
+    "attention": "Actual eager attention tensors: future keys exactly zero, declared masked key exactly zero, same key strictly positive in all-ones control, row normalization; future extension preserves prefix hidden. No padded-batch qualification.",
+    "cache_values": "Actual DynamicCache identity, per-layer length, key/value shape, dtype, frozen prefix preservation; compare to fresh full-prefix actual Qwen3Model cache.",
+    "cached_path": "Original canonical_features and teacher_path_logq; production frozen_feature uses actual DynamicCache.",
+    "full_prefix_reference": "Actual Qwen3ForCausalLM.forward(use_cache=False, logits_to_keep=1, output_hidden_states=True), original RankFourHead.forward over full vocabulary; independent FSA-legal selection and complete log-softmax sum. No production feature or legal_logits in reference.",
+    "sampled_score": "Original rollout and committed_path_logq, then exact same cached-prefix replay and separate full-prefix reference."
+  },
+  "environment": {
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python_major_minor": [
+      3,
+      12
+    ],
+    "threads": 1,
+    "tokenizers": "0.21.4",
+    "torch": "2.14.1+cpu",
+    "torch_cuda": null,
+    "transformers": "4.51.3"
+  },
+  "execution": {
+    "address_space_limit_bytes": 4294967296,
+    "attempt_count": 1,
+    "cloud_request_touched": false,
+    "existing_isolated_environment_only": true,
+    "external_publication_required_before_execution": true,
+    "monkey_patches_or_model_method_replacement": false,
+    "public_weights_loaded": false,
+    "wall_timeout_seconds": 180
+  },
+  "extended_model": {
+    "class": "transformers.Qwen3ForCausalLM",
+    "config": {
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "attn_implementation": "eager",
+      "bos_token_id": 9,
+      "eos_token_id": 10,
+      "head_dim": 8,
+      "hidden_size": 16,
+      "initializer_range": 0.02,
+      "intermediate_size": 32,
+      "max_position_embeddings": 128,
+      "num_attention_heads": 2,
+      "num_hidden_layers": 2,
+      "num_key_value_heads": 1,
+      "pad_token_id": 11,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 10000.0,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 12
+    },
+    "dtypes": [
+      "float32",
+      "float16"
+    ],
+    "independent_reinitialization_at_same_seed_per_dtype": true,
+    "initialization": "random constructor, never from_pretrained",
+    "seed": 2026125000
+  },
+  "failure_policy": "One execution after source publication. Retain every assertion failure, partial results and journal. No tolerance adjustment, seed search, overwrite or silent rerun. A justified change requires a separately published new protocol/source/run identity.",
+  "fixture": {
+    "attention_input": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "attention_key_mask": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "binding": "Existing explicitly synthetic FixtureBinding from prior CPU qualifier; not real tokenizer admission",
+    "cache_trace_feeds": [
+      [
+        0,
+        2
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "cache_trace_lengths": [
+      2,
+      3,
+      4
+    ],
+    "eos_ids": [
+      9,
+      10
+    ],
+    "fixed_paths": [
+      [
+        0,
+        [
+          4,
+          5,
+          9
+        ]
+      ],
+      [
+        1,
+        [
+          0,
+          1,
+          2,
+          3,
+          10
+        ]
+      ],
+      [
+        0,
+        [
+          6,
+          7,
+          9
+        ]
+      ],
+      [
+        1,
+        [
+          0,
+          3,
+          2,
+          1,
+          10
+        ]
+      ]
+    ],
+    "mask": "a_c_",
+    "ordinary_tokens": {
+      "0": "a",
+      "1": "b",
+      "2": "c",
+      "3": "d",
+      "4": "ab",
+      "5": "cd",
+      "6": "ad",
+      "7": "cb",
+      "8": "zz"
+    },
+    "prompt_identity_encoding": "SHA256 of compact sorted-key JSON {synthetic_prompt_ids: prompt}; explicitly not a rendered real-tokenizer prompt",
+    "prompts": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        0
+      ]
+    ],
+    "sampled_context_order": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "sampled_seeds": [
+      2026125100,
+      2026125101,
+      2026125102,
+      2026125103
+    ],
+    "unadmitted_row": 11
+  },
+  "gates": [
+    "Original tensor_checks.verify returns passed with no edits.",
+    "Both actual Qwen3 dtypes satisfy cache/full-prefix/attention/score/gradient checks.",
+    "Nonzero A and B gradients, unadmitted row derivative zero, only A/B trainable.",
+    "All original parameter bytes/versions and model buffers unchanged; frozen parameters grads None; model remains eval; CUDA never initialized.",
+    "Both fixed segmentations and two EOS values are checked; token cache length is distinct from output byte length."
+  ],
+  "original_gate": {
+    "call": "unchanged tensor_checks.verify()",
+    "model": "Original function creates its fixed vocab=8, hidden=8, one-layer Qwen3ForCausalLM and calls unchanged rollout/committed_path_logq/backward.",
+    "module_sha256": "adf8106840a7f9d9a84cbad34637507352ad9e7332234ad3502e8b20c15d4e9a",
+    "original_auto_selected_attention_backend": "not directly observable from original return value; no backend override",
+    "original_cloud_gate_success_claim": false,
+    "preserve_all_original_gates_and_seeds": true
+  },
+  "purpose": "Qualify unchanged v4 producer functions against actual pinned Qwen3 cache/attention/full-prefix interfaces on small random CPU models.",
+  "schema": "hepta.ndu.real-qwen3-small-cpu-interface-plan.v1",
+  "scope_exclusions": [
+    "No public Qwen checkpoint, full-size model, model training or original cloud-job replay.",
+    "No original CUDA/T4 qualification or proof about unobserved original provider effects.",
+    "Synthetic token binding is not actual Qwen tokenizer/model composition.",
+    "No padded batches, cross-device/backend generalization, learned encoder, media semantics, convergence, or global NDU optimum claim."
+  ],
+  "source_basis_commit": "e45bf2d8372dd80fb203b633173da53d42a91e5a",
+  "status_at_freeze": "prepared; no model instantiated or qualification run",
+  "tolerances": {
+    "float16": {
+      "attention_row_sum_atol": 0.002,
+      "gradient": {
+        "atol": 0.001,
+        "rtol": 0.005
+      },
+      "gradient_relative_l2": 0.01,
+      "hidden": {
+        "atol": 0.004,
+        "rtol": 0.004
+      },
+      "logits": {
+        "atol": 0.0004,
+        "rtol": 0.004
+      },
+      "score": {
+        "atol": 0.004,
+        "rtol": 0.004
+      }
+    },
+    "float32": {
+      "attention_row_sum_atol": 2e-06,
+      "gradient": {
+        "atol": 2e-06,
+        "rtol": 2e-05
+      },
+      "gradient_relative_l2": 0.0001,
+      "hidden": {
+        "atol": 2e-06,
+        "rtol": 2e-05
+      },
+      "logits": {
+        "atol": 2e-06,
+        "rtol": 2e-05
+      },
+      "score": {
+        "atol": 2e-06,
+        "rtol": 2e-05
+      }
+    },
+    "minimum_gradient_norm": 1e-10,
+    "same_cached_replay_gradient_absolute": 1e-10,
+    "same_cached_replay_gradient_relative": 1e-08,
+    "same_cached_replay_score_absolute": 1e-12,
+    "tolerance_reason": "Float32 guards close numerical equivalence; float16 allows bounded operation-order roundoff over two real transformer layers while also bounding full-gradient relative L2 error. No dtype-equality or general accuracy claim."
+  }
+}

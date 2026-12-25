@@ -1,0 +1,90 @@
+--- a/source/hia_affine_f8_evidence.py
++++ b/source/hia_affine_f8_evidence.py
+@@ -8,7 +8,7 @@
+ from .hia_affine_f7_proof import OBLIGATIONS as F7_OBLIGATIONS
+ from .hia_affine_f8_binding import CALLEES
+ 
+-F7_SOURCE_FREEZE = "166205654f7308abdd664b85140d6a1d442d25586bc2367c891d216c48f70f06"
++F7_SOURCE_FREEZE = "de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15"
+ F7_SOURCES = {
+     "binding": "0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252",
+     "decode": "dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0",
+@@ -17,9 +17,9 @@
+     "machine": "93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651",
+     "dag": "55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3",
+     "identity": "d4d592d0851934b7ab53bc551ca8fbd98203570abfc734179dc174cc916d7be3",
+-    "pairing": "37df332e6d53f5668f03c7d450e7d3128f10f77d2fa1470375dd9b8e79a7a057",
+-    "proof": "97f8c01f417c4fe14aca5b688e7c37acb97855799e6192c176be4c39349ef800",
+-    "receipt": "23880f2031e50988db8b5119d7ca73429653757000fd8a5a0772aae721fe000b"
++    "observable": "96375c18cc5f06b694b2d755178c329a599f71fe1d6481297eef620cc8458922",
++    "proof": "3fd68d9936a6b509798df16881f3b768619003a9659be1b0f0b605f4011a7145",
++    "receipt": "d88b646e90a08d6abfe21e5e45e54e5b9f5767055bf6cb556f6db90a2ff5d614"
+ }
+ METADATA = frozenset(("F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"))
+ CASE_NAMES = [
+@@ -105,7 +105,7 @@
+     require(report["limits"]["model"]["combined_stack_bytes"] == 8192
+             and report["counts"]["maximum_parent_stack_bytes"] <= 4096,"retained f7 nested frame")
+     require(result["schema"] == "ndu.affine-f7-loop-caller-qualification.v1" and result["passed"] is True
+-            and result["source_revision"] == 4
++            and result["source_revision"] == 5
+             and result["first_error"] is None and result["cleanup_errors"] == []
+             and all(result[k] is True for k in ("source_before_after_equal","inherited_before_after_equal",
+                 "compiler_before_after_equal","input_before_after_equal","retained_callee_before_after_equal"))
+@@ -145,8 +145,8 @@
+             "solver":expected_solver,"metadata_pins":pins,"expected_source_freeze":F7_SOURCE_FREEZE,
+             "transitive_f6":report["retained_callee_contracts"],"new_callee_solver_checks":0,
+             "retained_proof_assumptions":list(report["assumptions"]),
+-            "terminal_pairing_profile":report["terminal_pairing"]["profile"],
+-            "terminal_pairing_equivalence_scope":report["terminal_pairing"]["equivalence_scope"],
++            "observable_reduction_profile":report["observable_reduction"]["profile"],
++            "observable_reduction_equivalence_scope":report["observable_reduction"]["equivalence_scope"],
+             "combined_child_stack_bytes":8192,"whole_affine_proved":False,
+             "H_scope":"Root separately binds actual H0/full streams and publication; this API never queries H",
+             "additional_caller_loader_premises":"immutable text and 12288-byte complete writable separation"}
+--- a/source/hia_affine_f8_proof.py
++++ b/source/hia_affine_f8_proof.py
+@@ -29,7 +29,7 @@
+     "hia_affine_call_binding.py":"395ea513fde1c36384eccf2c67b74f1c104695f1b24b9e57df6f09e1249a18dd",
+     "hia_affine_call_evidence.py":"897deef1d136afc962b675e73b2f7809e503062a747bcb00dd647a573879b175",
+ }
+-F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/source")
++F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01/source")
+ F7_HASHES = {"hia_affine_f7_"+name+".py":digest for name,digest in F7_SOURCES.items()}
+ NEW_NAMES = tuple("hia_affine_f8_"+name for name in
+                  ("binding","decode","reference","summary","machine","evidence","proof","receipt"))
+@@ -158,7 +158,7 @@
+                     "Execution begins at the fixed local f8 offset under the private argument/result ABI.",
+                     "Valid initialized disjoint argument/result/combined-stack storage; no concurrent writes or asynchronous faults.",
+                     "The same-image f6 calls obey the actually bound local pure-word return/abort, termination, register and 4096-byte child-frame contract.",
+-                    "The same-image f7 calls obey the actually bound complete pure-word return/abort, termination, register and 8192-byte combined child-frame contract, conditional on its retained f6 facts, total jam lemma, fixed-model split lemma and pure-simplifier premises of the paired sixth query.",
++                    "The same-image f7 calls obey the actually bound complete pure-word return/abort, termination, register and 8192-byte combined child-frame contract, conditional on its retained f6 facts, total jam lemma, same-invocation coverage and whole-Array Store8/priority-merge/pure-simplifier premises of the scalar sixth query.",
+                     "On callee abort no caller continuation or external result write occurs; normal return writes exactly its eight-byte result slot.",
+                     "Child-private bytes may change arbitrarily; their projection relies on the validated fixed caller frame and inaccessible combined-stack region.",
+                     "UD2 is nonreturning abort; original Python Core/x86 models and fixed Z3 are trusted."],
+--- a/source/run_f8.py
++++ b/source/run_f8.py
+@@ -14,12 +14,12 @@
+ LEAF = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02")
+ IO_SHA = "c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"
+ CALL = Path("/home/qian-qi/.cache/ndu-affine-call-capsule-source-282018167c22-v1")
+-F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04")
++F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01")
+ F7_RUN = F7_ROOT/"qualification_run_v1"
+ LEAF_RUN = LEAF/"qualification_run_v1"
+ ACTUAL = ROOT/"transport_v1/F7_ACTUAL_BINDING.json"
+ F7_ORDER = tuple("hia_affine_f7_"+name for name in
+-                 ("binding","decode","reference","summary","machine","dag","identity","pairing","proof","receipt"))
++                 ("binding","decode","reference","summary","machine","dag","identity","observable","proof","receipt"))
+ ORDER = tuple("hia_affine_f8_"+name for name in
+               ("binding","decode","reference","summary","machine","evidence","proof","receipt"))
+ STARTED = time.monotonic()
+@@ -104,7 +104,7 @@
+     parser.add_argument("--f7-actual-binding-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-f8-caller-qualification.v1","source_revision":4,"passed":False,
++    result = {"schema":"ndu.affine-f8-caller-qualification.v1","source_revision":5,"passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,

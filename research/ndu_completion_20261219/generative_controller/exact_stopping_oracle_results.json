@@ -1,0 +1,93 @@
+{
+  "arithmetic": "exact Fraction transition probabilities, exponential reward factors and cost factors",
+  "bellman_minimum_equalities": 256,
+  "claim": "finite-model verification only, no decoder transition or semantic quality calibration",
+  "examples": [
+    {
+      "optimal_exponential_moment": "33/64",
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "world": 0
+    },
+    {
+      "optimal_exponential_moment": "1/8",
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "world": 1
+    },
+    {
+      "optimal_exponential_moment": "7/8",
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "world": 2
+    },
+    {
+      "optimal_exponential_moment": "1/2",
+      "policy": [
+        0,
+        1,
+        0
+      ],
+      "world": 3
+    },
+    {
+      "optimal_exponential_moment": "25/128",
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "world": 4
+    },
+    {
+      "optimal_exponential_moment": "1/4",
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "world": 5
+    },
+    {
+      "optimal_exponential_moment": "1/8",
+      "policy": [
+        0,
+        0,
+        1
+      ],
+      "world": 6
+    },
+    {
+      "optimal_exponential_moment": "23/128",
+      "policy": [
+        2,
+        1,
+        0
+      ],
+      "world": 7
+    }
+  ],
+  "hidden_state_case": {
+    "admissible_moment": "5/8",
+    "illegal_peeking_moment": "1/4"
+  },
+  "passed": true,
+  "policies_per_world": 27,
+  "policy_comparisons": 6912,
+  "randomization_checks": 27,
+  "real_model_calls": 0,
+  "schema": "hepta.ndu.exact-stopping-oracle.v1",
+  "selected_policy_equalities": 256,
+  "source_sha256": "8657834d07bbaccf7e2c2bebfd1436e7ab6c68c2962b5b98bcaa53bab1b7b478",
+  "worlds": 256,
+  "worlds_where_initial_stop_selected": 120
+}

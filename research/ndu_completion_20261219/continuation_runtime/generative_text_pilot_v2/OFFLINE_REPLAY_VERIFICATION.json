@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.ndu.pilot-v2-offline-replay-verification.v1",
+  "passed": true,
+  "input_files_verified": 103,
+  "model_calls_performed": 0,
+  "gpu_calls_performed": 0,
+  "complete_decision_payload_equal": true,
+  "complete_score_payload_equal": true,
+  "target_bytes_equal": true,
+  "numeric_quality_bytes_equal": true,
+  "historical_source_binding_equal": true,
+  "policy_count": 11,
+  "packet_count": 16,
+  "metadata_comparison": "Original absolute input paths and their derived decision file identities vary after relocation; every policy, measured cost, score, source digest and provenance payload is compared.",
+  "original_outputs_identity": {
+    "bytes": 39930,
+    "sha256": "61768622fba177c8c005ede529b83bf2bc200dfc42d9e7615bc154df1cb8f4d4"
+  },
+  "original_scores_identity": {
+    "bytes": 202643,
+    "sha256": "ab47325b3fd9e4b2513901f1f076516908da51c8fbf97f1dc0cd3129e41ba842"
+  },
+  "replayed_scores_identity": {
+    "bytes": 202719,
+    "sha256": "0bbebc2e8e8e90571d2d6a18bdafd41bb5e8e2bb9de6fed6088ffabfc59da017"
+  },
+  "commands": [
+    {
+      "name": "freeze",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/source/generative_controller/freeze_decisions.py",
+        "--inputs",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/original_execution/v2/INPUTS.json",
+        "--outputs",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/original_execution/v2/OUTPUTS.json",
+        "--runtime",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/original_execution/v2/RUN_MANIFEST.json",
+        "--fixed",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/original_execution/v2/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "--out",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/decisions"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "prepare_scoring",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/source/generative_controller/prepare_legacy_scoring.py",
+        "--bank",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/provenance/historical_bank",
+        "--arms",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/provenance/numeric_arms",
+        "--decisions",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/decisions/DECISIONS.json",
+        "--marker",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/decisions/DECISIONS_FIXED_BEFORE_SCORING.json",
+        "--out",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/scoring_inputs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "score",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/ec2b5fce1984/ndu_retained_artifacts/pilot_v2_reproducible_source/source/generative_controller/score_decisions.py",
+        "--decisions",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/decisions/DECISIONS.json",
+        "--fixed",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/decisions/DECISIONS_FIXED_BEFORE_SCORING.json",
+        "--targets",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/scoring_inputs/TARGETS.json",
+        "--numeric-qualities",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/scoring_inputs/NUMERIC_QUALITIES.json",
+        "--out",
+        "/workspace/scratch/ec2b5fce1984/ndu_pilot_v2_package_replay_20261219/SCORES.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "input_manifest_identity": {
+    "bytes": 18560,
+    "sha256": "9706eb9a142a9c3b183d4b09e7acea686be1b8cc9995ab576add27640d0706af"
+  }
+}

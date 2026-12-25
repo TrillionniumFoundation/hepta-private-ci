@@ -1,0 +1,282 @@
+--- a/recovery_install_io.py
++++ b/recovery_install_io.py
+@@ -11,7 +11,7 @@
+ VENV = ROOT / "venv"
+ SITE = VENV / "lib/python3.14/site-packages"
+ ARCHIVES = ROOT / "archives_resume_v1/complete_v1"
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2")
+ 
+ 
+ def need(ok, name):
+@@ -148,12 +148,12 @@
+ 
+ class Stage:
+     def __init__(self,name,started):
++        need(name=="install","fixed_successor_install_only")
+-        need(name in ("venv","install"),"fixed_materialization_phase")
+         self.name=name; self.started=started; self.cpu_started=time.process_time_ns()
+         self.work_limit=30 if name=="venv" else 510
+         self.final_limit=50 if name=="venv" else 530
+         self.finalizing=False
++        self.output=ROOT/"install_v3"
+-        self.output=ROOT/(name+"_v1")
+         self.output.mkdir(exist_ok=False)
+         self.first_error=None; self.cleanup=[]; self.originals=[]; self.written=set(); self.expected_outputs={}
+         self.files=Files(self.check)
+--- a/materialize_runtime.py
++++ b/materialize_runtime.py
+@@ -1,4 +1,4 @@
++"""One explicit install successor, reusing the exact actual C2-created empty venv."""
+-"""Create an isolated venv, or install the fixed wheels offline into it."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -10,7 +10,8 @@
+ import time
+ 
+ BEGAN=time.monotonic()
++SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3")
++CREATION_SOURCE_PIN=dict(bytes=1710,sha256="4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f")
+-SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2")
+ PARENT=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1")
+ PLAN_PIN=dict(bytes=6748,sha256="212dd4c3f4184e69dce7998c49420d0664ce9c506eeba2feecf55db1d7d49981")
+ ARCHIVE_SOURCE_PIN=dict(bytes=1786,sha256="1039e39b596a27206403de500ae87b807b799ccafb1d93377ca4dd0495046e17")
+@@ -18,7 +19,7 @@
+ 
+ 
+ def bootstrap():
++    if len(sys.argv)!=4 or sys.argv[1]!="install" or not all(
+-    if len(sys.argv)!=4 or sys.argv[1] not in ("venv","install") or not all(
+             re.fullmatch("[0-9a-f]{64}",v) for v in sys.argv[2:]):
+         raise ValueError("phase_source_authorization_arguments")
+     path=SOURCE/"SOURCE_MANIFEST.json"
+@@ -44,18 +45,18 @@
+ from recovery_install_io import ARCHIVES, ROOT, SITE, VENV, Stage, inventory, need, pin
+ 
+ 
++def exact_H(h,expected_exit=0):
+-def exact_H(h):
+     need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+          "terminal_confirmed","stdout_eof","stderr_eof"},"eight_actual_H_fields")
+     need(type(h["job_id"]) is str and h["job_id"] and re.fullmatch("[0-9a-f]{64}",h["request_digest"])
++         and type(h["exit_code"]) is int and h["exit_code"]==expected_exit
+-         and type(h["exit_code"]) is int and h["exit_code"]==0
+          and all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")),
+          "prior_actual_H_success")
+ 
+ def admit(stage):
+     need(__debug__ and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode,
+          "isolated_no_site_no_bytecode")
++    expected=VENV/"bin/python"
+-    expected=Path("/usr/bin/python3.14") if stage.name=="venv" else VENV/"bin/python"
+     need(sys.executable==str(expected) and Path(__file__).resolve()==SOURCE/"materialize_runtime.py"
+          and ROOT.resolve(strict=True)==ROOT and SOURCE.resolve(strict=True)==SOURCE,"fixed_entry_epoch")
+     need(MANIFEST["schema"]=="hepta.e96.runtime-offline-materialization-source.v1"
+@@ -65,12 +66,13 @@
+     for name,value in MANIFEST["files"].items():
+         need(Path(name).name==name,"source_leaf")
+         stage.original(SOURCE/name,value)
++    authpath=ROOT/"INSTALL_V3_AUTHORIZATION.json"
+-    authpath=ROOT/(stage.name.upper()+"_AUTHORIZATION.json")
+     authpin=dict(bytes=authpath.lstat().st_size,sha256=sys.argv[3])
+     auth=json.loads(stage.original(authpath,authpin,65536))
++    need(auth["schema"]=="hepta.e96.offline-install-successor-authorization.v1"
+-    need(auth["schema"]=="hepta.e96.offline-materialization-authorization.v1"
+          and auth["stage"]==stage.name and auth["source_manifest_sha256"]==sys.argv[2]
++         and auth["owned_root"]==str(ROOT) and auth["authorization_is_actual"] is True
++         and auth["idempotency_key"]=="ndu-e96-physical-runtime-install-282018167c22-v3",
+-         and auth["owned_root"]==str(ROOT) and auth["authorization_is_actual"] is True,
+          "actual_fixed_stage_authorization")
+     exact_H(auth["archive_H"])
+     saved={}
+@@ -116,7 +118,7 @@
+     return auth,plan,packages,installer
+ 
+ def restrict_mutations(stage):
++    allowed=(VENV,stage.output,ROOT/"tmp_install_v3")
+-    allowed=(VENV,stage.output,ROOT/"tmp")
+     events=dict(write_events=0,blocked_events=[])
+     def local(path,dir_fd=None):
+         if isinstance(path,int):
+@@ -164,28 +166,6 @@
+     return module
+ 
+ 
+-def create_venv(stage,plan,records):
+-    need(not VENV.exists() and not VENV.is_symlink(),"new_venv_only")
+-    value=plan["source_pins"]["venv"]
+-    stage.original(Path(value["path"]),{k:value[k] for k in ("bytes","sha256")})
+-    import venv
+-    need(Path(venv.__file__).resolve()==Path(value["path"]),"fixed_stdlib_venv_source")
+-    class MinimalVenv(venv.EnvBuilder):
+-        def setup_scripts(self,context):
+-            pass
+-    builder=MinimalVenv(system_site_packages=False,clear=False,symlinks=False,
+-                        with_pip=False,upgrade=False,upgrade_deps=False,scm_ignore_files=frozenset())
+-    builder.create(VENV)
+-    stage.check()
+-    need(SITE.is_dir() and not any(SITE.iterdir()),"empty_new_site")
+-    files,metadata=records.installed_files(stage)
+-    interpreter={k:plan["interpreter"][k] for k in ("bytes","sha256")}
+-    need(files["bin/python"]==interpreter,"new_python_exact_old_bytes")
+-    stage.result["created_base"]=stage.save("VENV_FILES.json",files)
+-    stage.result["created_venv"]=metadata
+-    stage.result["activation_scripts"]=False
+-
+-
+ def admit_venv(stage,auth,records):
+     exact_H(auth["venv_H"])
+     need(set(auth["venv_files"])=={"RESULT.json","MANIFEST.json","VENV_FILES.json"},"three_closed_venv_inputs")
+@@ -197,7 +177,7 @@
+          and all(mf[k]==auth["venv_files"][k] for k in mf),"created_venv_manifest_join")
+     need(previous["passed"] is True and previous["stage"]=="venv"
+          and previous["first_error"] is None and not previous["cleanup_errors"]
++         and not previous["observed"]["cleanup_errors"] and previous["source_manifest"]==CREATION_SOURCE_PIN
+-         and not previous["observed"]["cleanup_errors"] and previous["source_manifest"]==pin(MANIFEST_RAW)
+          and previous["archive_H"]==auth["archive_H"] and previous["archive_files"]==auth["archive_files"],
+          "same_closed_creation_stage")
+     need(sys.prefix==sys.exec_prefix==str(VENV) and SITE.is_dir() and not any(SITE.iterdir()),
+@@ -207,9 +187,51 @@
+     stage.result.update(venv_H=auth["venv_H"],venv_files=auth["venv_files"])
+     return files
+ 
++def prior_failed_install(stage,auth):
++    exact_H(auth["failed_install_H"],1)
++    need(auth["failed_install_H"]["job_id"]=="1a2aa192a61-d253-20ab3"
++         and auth["failed_install_H"]["request_digest"]=="38d704f55e90a5df74c5297b916883641fdf1dfb1faf054c7c970fe462db42da",
++         "original_failed_install_transport")
++    expected={"RESULT.json":dict(bytes=24669,sha256="58f1c148c904803a8e8ff266f88c3ed39bb12187b65adc1133f3edecaed63de4"),
++              "MANIFEST.json":dict(bytes=218,sha256="6432d64f04e1717b9fe47d75f2377eb9f92c10efd612e14c4d18bd53420e8291")}
++    need(auth["failed_install_files"]==expected,"fixed_failed_install_metadata")
++    saved={name:json.loads(stage.original(ROOT/"install_v1"/name,value))
++           for name,value in expected.items()}
++    previous=saved["RESULT.json"]; mf=saved["MANIFEST.json"]
++    need(set(mf)=={"RESULT.json","requirements.txt"} and mf["RESULT.json"]==expected["RESULT.json"]
++         and previous["passed"] is False and previous["stage"]=="install"
++         and previous["source_manifest"]==CREATION_SOURCE_PIN and previous["pip_return_code"]==2
++         and previous["venv_H"]==auth["venv_H"] and previous["venv_files"]==auth["venv_files"]
++         and previous["archive_H"]==auth["archive_H"] and previous["archive_files"]==auth["archive_files"],
++         "preserved_same_failed_install_and_base")
++    stage.original(ROOT/"install_v1/requirements.txt",mf["requirements.txt"],65536)
++    stage.result.update(prior_failed_install_H=auth["failed_install_H"],prior_failed_install_files=expected,
++                        creation_source_manifest=CREATION_SOURCE_PIN)
++
++
++def configure_installer_platform(stage,installer):
++    wheel=str(ARCHIVES/installer["filename"])
++    package=importlib.import_module("pip._vendor.distro")
++    module=importlib.import_module("pip._vendor.distro.distro")
++    need(package.__file__==wheel+"/pip/_vendor/distro/__init__.py"
++         and module.__file__==wheel+"/pip/_vendor/distro/distro.py"
++         and package.LinuxDistribution is module.LinuxDistribution
++         and all(getattr(package,n) is getattr(module,n) for n in ("name","version","codename")),
++         "fixed_wheel_platform_metadata_module")
++    configured=module.LinuxDistribution(include_lsb=False,include_uname=False,include_oslevel=False)
++    need(all(getattr(configured,n) is False for n in ("include_lsb","include_uname","include_oslevel")),
++         "no_external_platform_metadata_sources")
++    module._distro=configured
++    stage.result["installer_platform_configuration"]=dict(module_file=module.__file__,
++        include_lsb=False,include_uname=False,include_oslevel=False,wheel_source_bytes_unchanged=True,
++        scope="This installer process only; original filesystem metadata remains available; no command or audit permission added.")
++    return module,configured
++
++
+ def install_wheels(stage,auth,packages,installer,records):
++    prior_failed_install(stage,auth)
+     base=admit_venv(stage,auth,records)
++    temporary=ROOT/"tmp_install_v3"
+-    temporary=ROOT/"tmp"
+     temporary.mkdir(exist_ok=False)
+     removed=sorted(k for k in os.environ if k.startswith("PIP_"))
+     for key in removed:
+@@ -235,6 +257,7 @@
+     try:
+         sys.argv=argv
+         sys.path.insert(0,str(ARCHIVES/installer["filename"]))
++        platform_module,platform_instance=configure_installer_platform(stage,installer)
+         try:
+             runpy.run_module("pip",run_name="__main__",alter_sys=True)
+             code=0
+@@ -249,6 +272,8 @@
+             stage.written.add("PIP_REPORT.json")
+     stage.check()
+     need(type(code) is int and code==0,"actual_pip_exit_zero")
++    need(platform_module._distro is platform_instance and all(getattr(platform_instance,n) is False
++         for n in ("include_lsb","include_uname","include_oslevel")),"fixed_platform_configuration_after_pip")
+     need(getattr(sys.modules.get("pip"),"__file__",None)==str(ARCHIVES/installer["filename"])+"/pip/__init__.py",
+          "loaded_installer_is_fixed_wheel")
+     need("numpy" not in sys.modules and "torch" not in sys.modules,"installation_not_numeric_qualification")
+@@ -279,11 +304,7 @@
+         auth,plan,packages,installer=admit(stage)
+         restrict_mutations(stage)
+         records=load_records(stage)
++        install_wheels(stage,auth,packages,installer,records)
+-        if stage.name=="venv":
+-            need(auth["venv_H"] is None and auth["venv_files"] is None,"creation_has_no_future_prerequisite")
+-            create_venv(stage,plan,records)
+-        else:
+-            install_wheels(stage,auth,packages,installer,records)
+         need(not any(v["event"] not in ("socket.connect","socket.bind","socket.getaddrinfo",
+                  "subprocess.Popen","os.system","os.exec","os.posix_spawn")
+                  for v in stage.result["mutation_guard"]["blocked_events"]),"no_suppressed_file_mutation_rejection")
+--- a/REQUESTS.proposed.json
++++ b/REQUESTS.proposed.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.offline-install-successor-requests.v1","source_only":true,"dispatch_authorized":false,"dispatcher":"Root only","requires":"Actual closed C2 creation H0/base, preserved C2 install H1, complete original archives; Root review/publication and new AUTH.","stages":[{"stage":"install","program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/materialize_runtime.py","install","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_INSTALL_V3_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/INSTALL_V3_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-install-282018167c22-v3","H_seconds":540,"program_work_seconds":510,"program_final_seconds":530,"memory_bytes":1073741824,"CPU_percent":100,"actual":null,"output":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/install_v3","temporary":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/tmp_install_v3"}],"aggregate_H_seconds":540,"aggregate_work_seconds":510,"aggregate_final_seconds":530,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","owned_root_bytes":4294967296,"owned_root_entries":65536,"per_phase_registered_verification":{"read_reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"scope":"Explicit source/archive/installed-payload verification reads; pip internal I/O not claimed as this counter.","bootstrap_read_calls_separate":2,"bootstrap_reserved_bytes":98306},"per_phase_metadata_output":{"bytes":67108864,"entries":16,"document_bytes":33554432},"network_connects_or_child_processes_allowed":0,"installer_optional_denied_probe_events_saved":true,"old_venv_or_gate_modified":false,"package_numeric_qualification_completed":false,"budget_scope":"One new install-only attempt; previous H1 cost and old outputs remain separate, not reassigned to this budget.","original_venv_creation_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"original_install_failure_H":{"job_id":"1a2aa192a61-d253-20ab3","request_digest":"38d704f55e90a5df74c5297b916883641fdf1dfb1faf054c7c970fe462db42da","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true},"original_failed_install_replayed":false}
+-{"schema":"hepta.e96.offline-materialization-requests.v1","source_only":true,"dispatch_authorized":false,"dispatcher":"Root only","requires":"Actual segmented complete H0+complete/durable/terminal/bothEOF, full original wheel SHA and ZIP bounds, Root review and matching AUTH SHA.","stages":[{"stage":"venv","program":"/usr/bin/python3.14","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py","venv","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_VENV_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/VENV_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-venv-282018167c22-v1","H_seconds":60,"program_work_seconds":30,"program_final_seconds":50,"memory_bytes":1073741824,"CPU_percent":100,"actual":null},{"stage":"install","program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py","install","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_INSTALL_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/INSTALL_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-install-282018167c22-v1","H_seconds":540,"program_work_seconds":510,"program_final_seconds":530,"memory_bytes":1073741824,"CPU_percent":100,"actual":null}],"aggregate_H_seconds":600,"aggregate_work_seconds":540,"aggregate_final_seconds":580,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","owned_root_bytes":4294967296,"owned_root_entries":65536,"per_phase_registered_verification":{"read_reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"scope":"Explicit source/archive/installed-payload verification reads; pip internal I/O not claimed as this counter.","bootstrap_read_calls_separate":2,"bootstrap_reserved_bytes":98306},"per_phase_metadata_output":{"bytes":67108864,"entries":16,"document_bytes":33554432},"network_connects_or_child_processes_allowed":0,"installer_optional_denied_probe_events_saved":true,"old_venv_or_gate_modified":false,"package_numeric_qualification_completed":false}
+--- a/AUTHORIZATION_TEMPLATE.json
++++ b/AUTHORIZATION_TEMPLATE.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.offline-install-successor-authorization.v1","stage":"install","source_manifest_sha256":null,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","idempotency_key":"ndu-e96-physical-runtime-install-282018167c22-v3","archive_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa1174cb-d253-209d2","request_digest":"46c87c501d9d9f6632de23737c37e5c494f84722ca7a50bbff3bd488f057e9c7","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"archive_files":{"MANIFEST.json":{"bytes":1772,"sha256":"014a85d8cb5d8b56f586b7ae4f9821eaab3a84e367a31151d30959cdd9f5328b"},"RESULT.json":{"bytes":15219,"sha256":"9b3c6a7a8eea9c7f9c93decc95bd0468648e5fc0a1ea515736269536f206f00b"}},"venv_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"venv_files":{"MANIFEST.json":{"bytes":216,"sha256":"fc8cd167895f6e9441d9012a2b81395440ac873b3aa12c620f92d03e3a8535f6"},"RESULT.json":{"bytes":19012,"sha256":"cbed49fe7f0aad1a111592593e8bfdcecc3fecdc95dd177916d065e2492c72b9"},"VENV_FILES.json":{"bytes":548,"sha256":"df9b69c36a9df0fccfcf2ab34ea401f13fbf1efcc61c97132753cff3d123ff2b"}},"failed_install_H":{"job_id":"1a2aa192a61-d253-20ab3","request_digest":"38d704f55e90a5df74c5297b916883641fdf1dfb1faf054c7c970fe462db42da","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true},"failed_install_files":{"RESULT.json":{"bytes":24669,"sha256":"58f1c148c904803a8e8ff266f88c3ed39bb12187b65adc1133f3edecaed63de4"},"MANIFEST.json":{"bytes":218,"sha256":"6432d64f04e1717b9fe47d75f2377eb9f92c10efd612e14c4d18bd53420e8291"}},"source_publication_receipt":null,"authorization_is_actual":false}
+-{"schema":"hepta.e96.offline-materialization-authorization.v1","stage":"venv","source_manifest_sha256":null,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","archive_H":{"job_id":null,"request_digest":null,"exit_code":null,"complete":null,"durable":null,"terminal_confirmed":null,"stdout_eof":null,"stderr_eof":null},"archive_files":{"RESULT.json":{"bytes":null,"sha256":null},"MANIFEST.json":{"bytes":null,"sha256":null}},"venv_H":null,"venv_files":null,"source_publication_receipt":null,"authorization_is_actual":false}
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.offline-install-successor-bindings.v1","parent_source":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/SOURCE_MANIFEST.json","bytes":1710,"sha256":"4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f"},"original_archive_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa1174cb-d253-209d2","request_digest":"46c87c501d9d9f6632de23737c37e5c494f84722ca7a50bbff3bd488f057e9c7","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"original_venv_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"original_venv_files":{"MANIFEST.json":{"bytes":216,"sha256":"fc8cd167895f6e9441d9012a2b81395440ac873b3aa12c620f92d03e3a8535f6"},"RESULT.json":{"bytes":19012,"sha256":"cbed49fe7f0aad1a111592593e8bfdcecc3fecdc95dd177916d065e2492c72b9"},"VENV_FILES.json":{"bytes":548,"sha256":"df9b69c36a9df0fccfcf2ab34ea401f13fbf1efcc61c97132753cff3d123ff2b"}},"original_failed_install_H":{"job_id":"1a2aa192a61-d253-20ab3","request_digest":"38d704f55e90a5df74c5297b916883641fdf1dfb1faf054c7c970fe462db42da","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true},"original_failed_install_files":{"RESULT.json":{"bytes":24669,"sha256":"58f1c148c904803a8e8ff266f88c3ed39bb12187b65adc1133f3edecaed63de4"},"MANIFEST.json":{"bytes":218,"sha256":"6432d64f04e1717b9fe47d75f2377eb9f92c10efd612e14c4d18bd53420e8291"}},"pip_source_inspection":{"root":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1","manifest":{"bytes":1089,"sha256":"2f7e6632824b789dc45d9b9b76d2fc2f157b3c8be17f6e004e454bd99e1fa7f9"},"members":[{"path":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1/distro.py","bytes":49430,"sha256":"5ea6de7da7008434f8cebfedae76c0d79798f2f74ae064e08609af506ac433fe"},{"path":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1/distro_init.py","bytes":981,"sha256":"d9f1e317e49f80fbe3c8d67588787fc23a96751fd8a393831f0642d232c13e17"},{"path":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1/glibc.py","bytes":3734,"sha256":"bd4916abfd6926ecdc60d70628b9509800685228ac2bc9e8618d7273c5aae30e"},{"path":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1/index_command.py","bytes":5720,"sha256":"929964bac520099cbbe63342a3e7ad6839921bc52fa9c4765b9d002c3766e9d9"},{"path":"/home/qian-qi/.cache/ndu-e96-pip-source-inspection-282018167c22-v1/session.py","bytes":18771,"sha256":"9ac3387acd7a2e698d118364ad8ca0f1f4dcee00076ca165b5ac1f28fdbb2ce2"}],"H":{"job_id":"1a2aa1cc88c-d253-20b2f","request_digest":"edda51cdd7f087728603d4daf1313d9b34b5fbbd3b8557931145f3db3ccb6a8f","exit_code":0},"scope":"Read-only wheel source extraction, no pip import or installation. This source pack does not treat it as runtime qualification."},"installer_archive":{"bytes":1468224,"sha256":"2b5bcfb34fdd1ec0c864cb9029e69831cf95a02570382ca56b62bef08c1cbf1d"},"unchanged_record_checker":{"bytes":7748,"sha256":"c5c85ddcd435efc505f11856f21010297df4be8e47e03987d9eeb5e9444815eb"},"D_required_new_binding":{"C_source_manifest":null,"install_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/install_v3","actual_install_H":null,"original_creation_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true}},"source_publication_receipt_checked_by":"Root normal-ref full-content/blob readback; no online Git operation in this installer"}
+-{"schema":"hepta.e96.offline-materialization-bindings.v1","segmented_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/segmented_acquisition_review_v2/SOURCE_MANIFEST.json","bytes":1786,"sha256":"1039e39b596a27206403de500ae87b807b799ccafb1d93377ca4dd0495046e17"},"segmented_source_publication":"d4405a1fda7d99d846b9d648f87a20c646da023d","archive_complete_actual":null,"artifact_plan":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1/ARTIFACT_PLAN.json","bytes":6748,"sha256":"212dd4c3f4184e69dce7998c49420d0664ce9c506eeba2feecf55db1d7d49981"},"old_runtime_sources":{"root":"/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1","RUNTIME":{"bytes":7555,"sha256":"af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343"},"RUNTIME_EXTRA":{"bytes":190225,"sha256":"e1a9c84ba624ec090e277ab9d1249df121efa291ea6cb862204afa1f3c614e93","declared_files":703},"new_epoch_gate_implemented_here":false},"qualification_plan":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1/QUALIFICATION_PLAN.json","bytes":2627,"sha256":"80aeac59dbfedcd57ab339c0ada304011b740afc35384c6b4fcf12c666b023ff"},"future_install_AUTH_venv_files":["RESULT.json","MANIFEST.json","VENV_FILES.json"],"source_publication_receipt_checked_by":"Root, not an online call in this installer"}
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,22 +1,20 @@
++# C3：原 C2 空 venv 上的独立离线安装修复
++## 实际依据与本次边界
++C2 创建 H 1a2aa170d84-d253-20a73 已实际 0；完整 VENV_FILES/RESULT/MF 保留。随后 install H 1a2aa192a61-d253-20ab3 实际 1，pip_return_code=2，记录 socket.bind 与 open 两项拒绝；它没有被改称成功。C3 在新 install_v3 输出、tmp_install_v3 临时目录和新 INSTALL_V3_AUTHORIZATION/key 下执行一次，不重新创建 venv，不删除旧 install_v1/tmp 或修改 C2 源。
++本次读取原失败 RESULT/MF/requirements 全文，并与 C2 创建的 H/三个文件、同 archive H 相接。实际完整 base SHA 与自然元数据仍必须恰等 C2 创建结果、SITE 仍须为空；任何已安装/变更/未知状态均拒绝，不以先前“未安装”描述替代此门。
++## 固定 pip 源中的具体原因与最小修改
++Root 只读提取原 pip25.1.1 wheel 的5源码，MF 1089 B / 2f7e6632…。本代理另从同一完整 SHA/version 的 ZIP 小范围读取并只解码 session/distro 两文件及 distro_init，原 CRC32/长度通过，与 Root 全文逐字相同；未导入 pip 或运行安装器。
++session.user_agent 会调用 vendored distro.name/version/codename；这三个导出函数读取 distro.py 的同一模块全局 _distro。LinuxDistribution 的 include_lsb/include_uname/include_oslevel 默认启用相应命令来源，三个属性实现都在命令启动前检查该开关；False 分别返回空 dict/空字符串。index_command 即使 --no-index 仍可构造 PipSession，因此仅 no-index 不能消除平台探测。
++C3 在原已全 SHA 验证的 pip wheel 加入 sys.path 后、原 runpy 调用前，导入这两个准确 ZIP 来源模块，核 __file__、类和三导出函数身份，设置 LinuxDistribution(include_lsb=False, include_uname=False, include_oslevel=False) 为该进程 _distro 实例。安装后再核实例与三开关不变。无 wheel 源修改、无伪造发行版文本、无替换 pip resolver/安装代码。
++os-release、distro-release 等原文件元数据来源保留。glibc 实现是 os.confstr/ctypes；未新增外部命令许可。user_agent 其余可选探测仍受原审计限制；被捕获的网络/子进程拒绝保留事件。任何文件修改拒绝即使被安装器抑制也会使阶段失败。
++## 安装与 RECORD 合同保持
++仍仅原12个完整 archives：原 NumPy/Torch/九依赖与只作为工具的 pip wheel。原 eleven-package CLI、无联网/子进程、无依赖解析/源码构建/缓存/bytecode、所有本地 URL 与原 SHA 均不变。
++Python 可见写域仍仅同新 venv、本次新输出及本次新临时目录；不放行 /dev/null、不扩大目录权限。PIP_CONFIG_FILE=/dev/null 仅沿原只读配置用途，不能写。旧源码、失败输出与旧临时目录不在本次许可写域。
++recovery_record_check.py 与 C2 7748 B 原件逐字相同，含 scripts 原 RECORD 验证；原完整 base、所有 installed 文件、唯一 distribution、所有 wheel RECORD 和 installed RECORD、原 shebang 转换关系、完整末次库存与输出 pin 门保持。
++## 新请求的明确预算与终态
++本次为独立 install-only H540s/work510s/final530s、1GiB/CPU100。不是原失败 H 的重试或剩余额度；历史实际成本另列。自有验证读取仍预预约 4GiB/131072 read/65536 open，bootstrap 另2读/98306B；本次增加的失败三文件首末核在此同一账内。
++完整 recovery root 仍4GiB/65536项，包含旧 partial/ranges/archives/失败目录。预先 2×ZIP声明展开量+当前root字节+128MiB≤4GiB，元数据64MiB/16项/单件32MiB不变。pip 内部 I/O 不假称逐次登记；同进程真实时间/RAM、完整安装字节与前后库存边界不变。
++普通 need/IO、原算术/文件错误、close 和末次 identity 都保留 first_error/cleanup。成功须最终 manifest 与已写预期 pins 相同、库存/截止/stdout 后截止通过并返回0；Root 另核真实 H0/完整持久/终态/双EOF。失败或 UNKNOWN 停链，不清理后重放。
++## 后继 D 和端点
++本包无 NumPy/Torch 数值导入、模型/AD/LP、安装实际或未来成功声明。D 须以独立源版本绑定 C3 源与 install_v3 的实际六原件、C2 创建事实；已冻 D v1 不覆盖改写。703来源映射、14关键文件、新自然stat、九有限数值例与真实H仍由后继完成。
++纯内点字值源/实际与模型运行库 epoch 分开，r/eta/epsilon、同512行、96坐标和原八步首过五门不改。Root 唯一 H/安装/模型/Git 调度者。
+-# 隔离离线物化 C：新 epoch，原运行库不改
+-## 前置事实和执行范围
+-旧完整venv缺失、旧word ENOENT/127和归档B timeout/1均保留。C只消费segmented_acquisition_review_v2的complete实际H0、完整持久双EOF、RESULT/MF及十二个原SHA archive；源MF固定1786 B/1039e39b…。本稿没有未来complete结果，AUTH实际字段均null/false。
+-C分两个直接H：venv用固定系统Python创建新目录；install用新venv的Python从固定pip25.1.1 wheel直接runpy原pip CLI安装原十一包，无子进程监督器。新工具身份明确，不声称残留pip25.3 dist-info证明旧安装命令。
+-EnvBuilder固定clear=false/copies/无system-site/无pip/无upgrade/无SCM忽略文件，仅不生成激活脚本。实际保存全部解释器/pyvenv.cfg/自然stat及lib64→lib；不修改旧venv/gate或伪造旧nlink。
+-## 原包和完整依据
+-install先核C1实际H/RESULT/MF/VENV_FILES、同源MF、同archive H、空site和完整base SHA/stat。sys.executable及prefix/exec_prefix必须是新venv，不能替换成系统路径后仍声称同一运行时。
+-十二archive安装前后全SHA；安装Torch2.14.0+cpu、NumPy2.3.5和原九依赖，pip不安装入site。CLI固定--isolated --no-index --no-deps --require-hashes --only-binary=:all: --no-cache-dir --no-compile --disable-pip-version-check --no-input --prefix，无源码build/resolver。
+-PIP_*继承项只保存键名并移除，不公开值；PIP_CONFIG_FILE=/dev/null，TMPDIR及tempfile缓存为新root/tmp。audit hook拒绝网络connect/bind/name lookup及子进程启动，并限定Python可见的文件修改在新venv/该阶段输出/tmp；这不是任意Native代码的系统sandbox。被安装器降级处理的可选探测拒绝会实际保存；被抑制的文件修改拒绝使阶段失败。
+-独立完整已安装文件SHA与installed RECORD逐项核对；RECORD自项外均须SHA256+真实长度。原wheel RECORD须覆盖所有非目录ZIP成员，所有源payload必须存在且匹配原记录；.data purelib/platlib/data固定映射，scripts仅允许原pip的#!python/#!pythonw首行改写，未知scheme拒绝。
+-每个安装文件归属唯一distribution RECORD；完整venv必须恰为原base与这些记录并集，base不变，正好十一dist-info且无pip。源METADATA名字/版本和pip报告的本地URL/原archive SHA/十一安装项也核。版本文字、dist-info或部分.so不能替代整套检查。
+-完整venv自然元数据在扫描前后、RECORD核后及最终保存前相同。所有校验读取的close错误独列、首错保留；普通need/IO错误同样进入first_error。Bootstrap源码未过时仅有真实H失败，不伪造业务RESULT。
+-## 固定预算与终态
+-venv H60/work30/final50；install H540/work510/final530，合计H600/work540/final580保持原C总额。每阶段1GiB RAM/CPU100%。4GiB/65536项针对完整recovery root，包含旧partial、九段和汇总；预先要求2×声明ZIP展开量+当前root字节+128MiB≤4GiB。
+-自有校验读取每阶段预预约4GiB/131072次read/65536次open，bootstrap另2次/98306 B。这不是pip内部全部I/O的逐次计数；pip由同一实际进程H/时间/RAM、固定archive展开量与前后完整库存界定。每阶段元数据64MiB/16项、单文档32MiB；原输入和源码首末相同，不编译bytecode/建依赖缓存。
+-RESULT之后的manifest读账另报stdout；最终库存/截止及stdout后截止通过才返回0。收尾失败保留FINALIZATION_FAILED并返回非零；旧RESULT不能独立当终态。Root必须读真实H0/complete/durable/terminal/bothEOF。失败/UNKNOWN停链，不重放、不删部分venv换成功。
+-## 后继独立资格和端点
+-C不运行NumPy/Torch，没有合格科学runtime。D沿原QUALIFICATION_PLAN核四NumPy/七Torch关键文件与原Python/libpython字节、逐个映射703个原extra来源SHA；记录新自然stat/nlink，不继承旧libc10恢复H/nlink3/10。
+-D实际导入路径/版本、threads1/1、RNE/grad/inference、八个预定字值往返和一个2×2合成linear另计。不是研究模型forward。新703/profile/source和真实H只能由D产生，当前未知，旧缺失库不能用dist-info冒充。
+-端点另以真实stdlib word66原件/57API/alpha0替换旧actual分支；旧word12资格保留其原source/schema，拆开manifest表。模型/96字/r/eta/epsilon/八步首过五门/robust定义不变；新epoch另做固定十状态与prelaunch才可由Root派物理端点。
+-## 当前状态
+-本包只create-only源码/计划与全文回读；所有C/D actual仍null，没有H/安装/模型/AD/LP或新资格。Root唯一dispatcher/publisher。source_publication_receipt由Root核正常ref，程序不做在线Git验证。

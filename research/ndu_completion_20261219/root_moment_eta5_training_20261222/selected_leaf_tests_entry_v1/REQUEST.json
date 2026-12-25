@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.selected-leaf.twelve-tests.request.v1",
+  "source_only": true,
+  "executed": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-selected-leaf-tests-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-selected-leaf-tests-282018167c22-v1/source_v1/run_tests.py",
+      "8759ba0567fb850a7c0972e8726f8212b195961f066c4ee5eaf20d3ceedd1bde"
+    ],
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-leaf-twelve-tests-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-selected-leaf-tests-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-selected-leaf-tests-282018167c22-v1/run_v1",
+  "source_freeze": {
+    "bytes": 1487,
+    "sha256": "8759ba0567fb850a7c0972e8726f8212b195961f066c4ee5eaf20d3ceedd1bde",
+    "blob": "0b1f17d71514b78d5e1f7c24cb415e34f828df7e"
+  },
+  "actual_H": null,
+  "work_seconds": 150,
+  "final_post_stdout_seconds": 170,
+  "expected_test_names": [
+    "test_01_support_boundaries_and_explicit_rng",
+    "test_02_selected_values_match_full_tree",
+    "test_03_no_full_tree_and_per_operator_mac",
+    "test_04_full_support_expectation_and_all_parameter_gradients",
+    "test_05_one_leaf_each_stratum_independent_scalar_formula",
+    "test_06_probability_gradient_and_stopped_proposal",
+    "test_07_reward_gradient",
+    "test_08_fixed_cost_probability_gradient",
+    "test_09_sample_count_weighted_context_batches",
+    "test_10_original_default_and_state_are_unchanged",
+    "test_11_invalid_contracts_reject_before_forward",
+    "test_12_budget_and_partial_failure_ledger"
+  ],
+  "expected_testsRun": 12,
+  "expected_failures": 0,
+  "expected_errors": 0,
+  "expected_skipped": 0,
+  "expected_expectedFailures": 0,
+  "expected_unexpectedSuccesses": 0,
+  "result_byte_cap": 4194304,
+  "manifest_fixed_construction_max_bytes": 512,
+  "output_files": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "stdout_stderr": "Complete original H streams, including unittest output on stderr; no subprocess or custom stream truncation.",
+  "prohibited": [
+    "checkpoint/training dataset reads",
+    "optimizer update",
+    "old common.runtime()",
+    "703-file or installed-tree requalification",
+    "automatic retry"
+  ],
+  "acceptance": [
+    "integer exit_code 0",
+    "complete/durable/terminal_confirmed true",
+    "both complete EOF streams and no timeout/cancel",
+    "RESULT passed and twelve named tests, all failure/error/skip categories empty; exact complete selected/reference/reverse ledger.",
+    "source and 14 critical identities checked before/after",
+    "complete two output files with actual SHA and original streams"
+  ],
+  "bounds_note": "150/170 checks are cooperative between operations. SIGALRM interrupts Python work; native calls that do not return to Python remain subject to the H180 hard limit. A post-RESULT failure is an overall H failure.",
+  "expected_registered_work": {
+    "selected_calls": 23,
+    "selected_completed": 10,
+    "importance_units": 3,
+    "reference_calls": 8,
+    "reverse_calls": 14,
+    "attempted_mac": 13907008,
+    "returned_mac": 13902912,
+    "moment_exp_returned": 2050,
+    "reference_returned_mac": 10342912,
+    "reference_moment_exp": 3200
+  },
+  "scope": "Frozen synthetic selected-leaf semantic tests only. No training, checkpoint input or scientific endpoint."
+}

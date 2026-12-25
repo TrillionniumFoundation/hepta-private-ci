@@ -1,0 +1,115 @@
+--- a/source_v1/PROTOCOL_ZH.md
++++ b/source_v1/PROTOCOL_ZH.md
+@@ -1,62 +1,61 @@
+-# Worker-host v5：完整回执字节修正与六根有界重跑
++# Worker 联合 v6：原 17 项与 audio 23 项
+ 
+-## 原失败与唯一执行语义修正
++## 1. 范围与已发生失败
+ 
+-保留 v1/v2/v3/v4 源码、失败原件和已成功的 2268 缓存；只建立独立 v5 副本。
+-v4 H 1a2ac7d69b3-d253-25131 完整退出 1，首错 returned_and_persisted_command_same。
+-原六项 NDU explicit_profile_ 已实际全部通过，但框架 passed_cases=0、profile=incomplete；
+-worker 编译、四 borrow、四 runtime、三 memory 未执行，不能把六项原生通过记为整轮成功。
+-原 RESULT 3969682 B / 2f0fe412…、938 B manifest、5536 B receipt 与两路流全部保留。
+-唯一原 command returncode=0、wait/ECHILD/process_group_absent/双 EOF 均真；历史 v1 的 false 不改。
+-v2 准入失败与 v3 原 positive owner fixture 的 5 pass/1 fail 继续单独读取，不追改。
++本包仅交付可审查源码、精确补丁、固定物化表和一次 H 请求模板。作者没有执行 H、Cargo、rustc、模型、AD、AST 或候选 Python，也没有写宿主或 Git ref。实际准入与执行由 Root 完成。
++v6 保留原 17 项的名称、判断、默认 Cargo features、完整 lockfile、真实 worker-host crate、四个借用反例及三项 memory 测试。
++另加已冻结的 audio 23 项，用同一次 worker-host 编译产生的真实 lib-test；不另建 target、Owner 或第二套调度。有限 driver/mailbox 测试不等于物理音频模型或 decoder 已完成，也不证明完整策略律或 HIA whole-affine。
++v1–v5 原根及结果均只读保留。v5 H 1a2ac9afafe-d253-255a5 真实 exit 1，framework 已完成 6 项；第二个 Cargo 在 absolute_deadline 结束，returncode -9、wait/ECHILD 成立，但 process_group_absent=false。
++v5 caller 因当时 deadline 未读回 receipt，其 receipt 字段保持 null；后继另读原 manifest 指向的完整真实 receipt/两流，不回填旧 RESULT。
++v5 最后完整磁盘样本为 8,407,155,551 B；旧根各值见 SOURCE_BINDINGS。第 40 次扫描期间到 deadline，最终第 41 次扫描完整。没有旧 scan duration 字段，不推算为已有观测。
+ 
+-原 WorkerDisk 的 license stat 为 tuple，原 write_json 将它编码为 JSON array；
+-成功返回的原 Python report 与 JSON 解析对象直接比较因此失败。v5 只改 worker_checks 一 hunk：
+-按原 sort_keys=True、separators=(",",":")、默认 ASCII 与末尾换行重建完整 UTF-8 字节，
+-显式 allow_nan=False，先核原 1 MiB 单回执帽，再与 receipt_raw 逐字相等；原 stdout 仍逐字相等。
+-所有字段均受约束，不能忽略计量字段，也不能用“JSON 语义相等”接受追加空白。
+-原非零退出分支、双流/close/ECHILD/进程组门和 owner/writer 均不改。
+-独立八个真实 owned-child 反例源码已冻结，尚无实际通过预填；不是 mock 或旧资格继承。
++## 2. 唯一新根、原依赖与七区间
+ 
+-## 六根磁盘与固定只读输入
++新根是 /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6。
++source_v1 为固定源码，transport_v1/BUILD_AUTH.json 为 Root 按模板填本 freeze SHA 后创建的独立实际授权。
++dependency_run_v1/cargo_home、checkout_v1、target_v1、validation_run_v1 均为该新根的 create-only 位置。不会覆盖或清理旧 v1–v5 target。
++仍从已实际完成的 2,268 件、343,508,292 B 缓存做独立只读稳定复制；384 MiB 复制帽、原 checksum/锁文件与链接规则不改。新增 GET=0。
++实际旧构建父树 10,453 件先整树核验，再应用原 wrapper/profile/memory 和 audio 七件：lib 三行附件、六个原不存在路径。最终精确树 10,460 件、110,331,776 B。
++七根是旧原始 assets、五个失败根 v1–v5、新 v6。每次完整扫描覆盖全部七根，按路径累计 regular size；没有删除历史根以换取余量。
++新有限磁盘合同为 aggregate 20 GiB、新 v6 12 GiB，构建前可用空间至少 12 GiB。旧 assets 2 GiB 帽、每保留/新根 30,000 目录和 100,000 文件项帽保持。
++历史基数加 12 GiB 为 21,292,057,439 B，比 20 GiB 少 182,779,041 B；这是使用已观测基数的算术余量，不能证明未来磁盘占用或编译能完成。
++磁盘门是完整但非原子采样，不能宣称连续硬配额。各保留根的字节、项数、目录数、metadata digest 在本次首末逐次一致，变化即拒绝。
+ 
+-新根 /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5；
+-source/checkout/cache/target/transport/output 均 create-only，不删除、复用写入或覆盖旧根。
+-meter 同计 original execution_assets_v1、retained_failed_v1/v2/v3/v4、new_v5。
+-旧 assets 2 GiB、新根 6 GiB、六根总 8 GiB、copy 前 520 MiB 预留、至少 8 GiB 自由空间不变。
+-四个保留根严格元数据前后相等；按路径大小采样，不是原子 OS quota，也不保证预算必够。
+-闭合缓存 2268 件 / 343508292 B、384 MiB copy 帽、原 remaining 修复和两次 cache 读不变。
+-零 GET/安装；完整 10453 父树和原 10454 件 / 110242454 B 候选树、Cargo.lock/default features 不变。
+-原 wrapper、全部 Rust 源、三 memory 测试、已修正 positive fixture 与 17 项计划逐字复用 v4。
+-新 v4 语义读取每遍 3979771 B；external identity 六件每遍 3990179 B；
+-两类首末总额 15939900 B 计入原 8 GiB 读取帽，不把旧读取当免费。
+-manifest 中 PATCHED_TREE_MANIFEST 的原 pin 保留，不为这一修订额外重读该 1781271 B 内容。
++## 3. 完成时钟与进程观察
+ 
+-## 进程与费用边界
++只更改已有 owned_command 的磁盘调用接线与计量；原消费 stdout/stderr、wait、kill、ECHILD、EOF、失败/收尾代码保持。完整 literal delta 六 hunks，47 加 / 8 删。
++共享 meter 记录最近一次完整样本的完成时刻及来源。下一次命令中的采样，从该完成时刻经过至少 10 秒才开始；不再用扫描开始前的时刻形成连续重扫。
++每次回调收到本条命令的真实 deadline。meter 逐目录/文件检查它，未完成样本计尝试与耗时、保留部分记录，不能更新 last_completed。
++每份命令 receipt 单列本命令 attempted/returned/accepted、新样本耗时、最后一次返回和最小完成间隔；如果没有新返回样本，本命令 peak 为 null。共享的最近完整样本时间、来源、值另列。
++准入、依赖复制后、编译后、audio 前、close 和最终输出仍有显式完整边界扫描；这些不是伪造的本命令新峰值。
++原只读进程观察算法保留，before_copy 与 before_compile 各做一次有界当前观察；精确关联五个旧 unit 和五个失败根，包括 v5。
++可见枚举中的 cgroup 必须可读、有效；发现相关 unit 或旧根 cwd 即拒绝。匹配 UID 的 cwd PermissionError 记录 unknown/coverage incomplete，不提权、不读 env/cmdline、不杀进程。
++两个非原子当前观察与稳定只读快照不是无写者证明；cwd 不在旧根也不能排除持有其 FD。历史 group_absent=false 永不由新观察或 H 终态改成 true。
+ 
+-既有算法仅加入第四个精确 unit 及 v4 根常量，仍只在 copy 前和 Cargo 前各一次观察。
+-每次 10 秒、4096 PID、8192 目录项、16384 B cgroup、8192 B cwd、64 unknown 上限均不变。
+-相关 unit 命中、可读 cwd 命中旧根或相关身份未决仍拒绝；
+-无关同 UID cwd PermissionError 保持 unknown 与 cwd_coverage_complete=false。
+-不提权、不读取 env/cmdline、不 kill；当前非原子观察不证明无持 FD 写者。
+-固定内容逐文件身份与首末快照继续作为复制合同。历史 proc6/finish5/copy3 不重跑、不升级范围。
+-所有未返回、未运行、部分费用、原首错和 cleanup 错均保存；原 finish 严格 JSON snapshot 修复逐字保留。
++## 4. 独立真实 cadence 六例的消费
+ 
+-## 同一八命令与十七项
++原 cadence 源 freeze 为 632 B / c7168ea2fb2fd0f5ae2516bfe67aed7b3c8ba95aa1db3ae804f14159f51ecd3c；候选 Owner 与 v6 字节相同。
++Root 提供实际 H 1a2acbc3fd8-d253-25a99、digest eb7135747cdd0695a901d039068fc6931f7925cf2d856f7b1e376cf7a9ebe51e，exit 0 与完整持久终态/双 EOF。
++RESULT 18,975 B / 3f2f5bd5762fe9134bae704284d331bd914ae27bc6b7e1f3d485addc1c9dc86b；OUTPUT_MANIFEST 6,281 B / 7a7b1577ca26ad7f0452cc06207a84df79aaff37b14c964a43e138f985598f1c。
++作者使用 Root 给出的准确实际 pins，不冒称作者已完整读取这些实际输出。v6 准入和收尾各读取全部 35 个 manifest 成员、每个真实 receipt、source/Python 等值与 6 案例/5 child starts/3 正常 returns。
++D01 原时钟与 D05 截止失败是指定反例，D06 在 Popen 前拒绝，其 group_absent=false 保持；D04 零新采样 peak=null。它们不能代替 v6 Cargo 或 40 测通过。
+ 
+-1. 原 codex-hepta-ndu --lib 六项 explicit_profile_ 必须本次全部实际通过。
+-2. Cargo --no-run 同时产真实 worker-host integration 与 lib-test，并分别核 manifest、src、kind、profile.test、owned executable 与两非 test rlib。
+-3–6. 四个真实 rustc 借用检查，原 0/E0502/E0515/E0594 及固定诊断位置。
+-7. 原 integration binary 的四个 observed_path_tests。
+-8. 原独立 worker lib-test binary 的三项 ordinary_ memory 测试。
+-不是零过滤运行，不用 integration 代替 lib-test，不把六内部迭代重算为六案例。
+-仅验证固定 Rust owner/借用/driver 报告内存，不宣称 physical MAC、decoder、神经后端或完整 policy law。
++## 5. 一次请求与精确测试集
+ 
+-## 原有限合同
++Root 只派一个 /usr/bin/python3.14 -I -S -B source_v1/run_stage.py FREEZE_SHA build ACTUAL_AUTH_SHA。
++H 为 1,800 秒、4 GiB、CPU 200%；源内工作 1,680 秒、含 stdout 后最终门 1,760 秒。时间均为上限，不等待耗尽。
++两个 Cargo 共用实际开始后 1,500 秒并受工作 deadline 限制；原 17 项不改语义。随后借用各 30 秒，worker runtime/memory 各 60 秒；audio list 10 秒、run 30 秒，仍受剩余工作时间。
++十条命令固定为 profile 1、worker compile 1、borrow 4、runtime 1、memory 1、audio list/run 2。任何失败都保存原 command 证据、已观察的分组与 not_run，不重试、不续第二 H。
++audio list 要求恰好 23 个完整测试名及 list 摘要；run 要求同 23 名和零 fail/ignored，选取同一 lib-test 的完整 executable pin。integration artifact 不能替代 lib-test。
++原两条 profile.test=false rlib 门和独立 profile.test=true lib-test 来源门保留；末端再次核各实际二进制全 SHA。
++结果分组 original17 与 audio23，各保留 expected 和 observed passed；不能只据 stdout 总 passed 宣称完整闭合。
++两条 audio 命令完整新增 10 件 Owner 文件：各 argv、stdin、receipt、stdout、stderr。上游 TEST_PLAN 的 6 件仅指两 receipt 加四流，v6 不遗漏另外四件。
++完整固定 40 名称与原手写 memory 内层边界在 FIXED_CASE_PLAN.json；不在本次执行 proc6、finish5、copy3 或 receipt8。
+ 
+-H 600 秒 / 4 GiB / CPU 200；工作 540、最终及 stdout 后 580；两条 Cargo 共享 450 秒。
+-四 borrow 各 10 秒、runtime 30、memory 30 均受同绝对剩余时间限制，无自动重试或等待满额。
+-45 payload + freeze 共 46 件；bootstrap 4 MiB / 64 调用；Python 读 8 GiB / 200000 次、写 1 GiB。
+-累计 metadata 8 MiB、输出 256 件 / 1 GiB；两 Cargo 各路 16 MiB、其余六命令各路 1 MiB。
+-Root 填新 freeze 与 AUTH 的实际 SHA 后唯一派发；新 H/Cargo/tests 仍为 null。
+-作者仅源码/JSON/literal 差分、不可变 blob 与全文回读，0 AST/import/Cargo/H/Native/模型/host/ref。
++## 6. 有界 IO 与完整性
++
++运行时固定 55 payload 加 SOURCE_FREEZE 共 56 件。bootstrap 还读原独立 Owner 7723 B，合计 57 次；原 4 MiB / 64 次门保持。
++当前源码/外部依赖首末身份包括 44 个固定外部文件与 freeze 本身，共 100 个身份。外部新项明确包含 v5 失败原件及 cadence 源和两元数据；其余 cadence 成员通过完整 manifest 再核。
++原通用读 8 GiB / 200,000 次、Python 写 1 GiB、metadata 累计 8 MiB、输出 1 GiB / 256 件门保持。增加真实证据读取和 audio 输出会实际计费；没有证明这些旧帽足以容纳未来编译日志。
++完整输出 inventory 的 JSON 总大小与 metadata 写入累计是两个不同门；新 snapshot/receipt 精确 JSON 字节比较修复均保留，不把 tuple/list 当作相同 Python 对象。
++所有新拒绝、未知、部分 IO、命令失败与 close 错误保持原首错；最终保存失败也必须非零。实际 H0、40 项、十份完整回执及原件首末全等仍待本 v6 运行。

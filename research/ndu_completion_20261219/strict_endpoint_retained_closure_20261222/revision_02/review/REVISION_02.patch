@@ -1,0 +1,69 @@
+--- source_v1/MANIFEST.json
++++ revision_02/MANIFEST.json
+@@ -1 +1 @@
+-{"AST_parsed_python_files":6,"excludes_itself":true,"files":{"BINDINGS.json":{"bytes":1465,"lines":1,"sha256":"37089c0168d7e4c2af96c6a0ebb07873bed1692956733b7cc9d55d4fc1547c48"},"GROUPS.json":{"bytes":400,"lines":1,"sha256":"f21a1d94fb02195ce4149460911c1b9c31c3d92d5876027e88c2c7c0f2a8b001"},"ORIGINAL_H_PUBLIC_TEMPLATE.json":{"bytes":518,"lines":1,"sha256":"955df4d02ed1ff326a2e4d63ea90c4254c9ce51f7378956d7cba52ec7d848561"},"PROTOCOL_ZH.md":{"bytes":4314,"lines":29,"sha256":"da86291b5706cea6d79164f55732fb2b6056f889ecb0a48f31158a5776fcfea5"},"REQUEST_NOT_RUN.json":{"bytes":529,"lines":1,"sha256":"2f03e03e4c2a3ff98d92480acec1ad6a45711188e1e00872835384b204bd51e5"},"SOURCE_FREEZE.json":{"bytes":1214,"lines":1,"sha256":"659022e7acdccdaee1ba279049c27791512d4a530812bf94352a7f3ac100fd63"},"check_once.py":{"bytes":12537,"lines":191,"sha256":"5a11263f671ced9ad6bc1215fa43491ec6063b3d16bc6477defcbdb9db297e11"},"retained_identity.py":{"bytes":9971,"lines":159,"sha256":"1c2ba7bdf69223bf40cdab53cadb7a9b378b7d87a4fa7568e23b0086fd793cf8"},"retained_io.py":{"bytes":9371,"lines":225,"sha256":"8e29b97f8da2370dc05b1cd46a50fbb2a3d896db2560153ccd1e1a50c15bf3e4"},"retained_owner.py":{"bytes":8185,"lines":125,"sha256":"5dfdf74f8a69f5a9bcd0508982bf079ce7af29fb53c69c2f9bcdf1cb93886572"},"retained_parent.py":{"bytes":9615,"lines":134,"sha256":"8c2b4bd0da0cfe5403b97e10f6b2acfbbfd4c0d98eb90d0301633b647d4e319c"},"retained_science.py":{"bytes":15823,"lines":245,"sha256":"3432260b2620cabded6c09fedecd082cfe15d0a8415acbfe9c456fa863c4494d"}},"schema":"hepta.strict-endpoint.retained-delivery.v1","scientific_executions":0,"verifier_executions":0}
++{"AST_parsed_python_files":6,"excludes_itself":true,"files":{"BINDINGS.json":{"bytes":1465,"lines":1,"sha256":"37089c0168d7e4c2af96c6a0ebb07873bed1692956733b7cc9d55d4fc1547c48"},"GROUPS.json":{"bytes":400,"lines":1,"sha256":"f21a1d94fb02195ce4149460911c1b9c31c3d92d5876027e88c2c7c0f2a8b001"},"ORIGINAL_H_PUBLIC_TEMPLATE.json":{"bytes":518,"lines":1,"sha256":"955df4d02ed1ff326a2e4d63ea90c4254c9ce51f7378956d7cba52ec7d848561"},"PROTOCOL_ZH.md":{"bytes":4342,"lines":29,"sha256":"46f72f1ff4ca84984dd030d3b95a2f4900c1812df216530eeea7ab618ca76b1d"},"REQUEST_NOT_RUN.json":{"bytes":533,"lines":1,"sha256":"c7f3dd9619cb295873a16fda714dc640f9d8bd51d4823ad1727d8c38e047e29a"},"SOURCE_FREEZE.json":{"bytes":1216,"lines":1,"sha256":"9163a7860c752a98e78510f3e62298cacaa8baf1755ac4425ba26836bcb30706"},"check_once.py":{"bytes":12539,"lines":191,"sha256":"2a18bd147906066d0dea877abf6662473e46ba9d2745750a6500e4ae67bc8ceb"},"retained_identity.py":{"bytes":9971,"lines":159,"sha256":"1c2ba7bdf69223bf40cdab53cadb7a9b378b7d87a4fa7568e23b0086fd793cf8"},"retained_io.py":{"bytes":9371,"lines":225,"sha256":"8e29b97f8da2370dc05b1cd46a50fbb2a3d896db2560153ccd1e1a50c15bf3e4"},"retained_owner.py":{"bytes":8196,"lines":125,"sha256":"b1adb7cafde53c8fbfd589a3e2d4e882a7e0739046705b1a430e7d4a09c8456c"},"retained_parent.py":{"bytes":9615,"lines":134,"sha256":"8c2b4bd0da0cfe5403b97e10f6b2acfbbfd4c0d98eb90d0301633b647d4e319c"},"retained_science.py":{"bytes":15823,"lines":245,"sha256":"3432260b2620cabded6c09fedecd082cfe15d0a8415acbfe9c456fa863c4494d"}},"schema":"hepta.strict-endpoint.retained-delivery.v1","scientific_executions":0,"verifier_executions":0}
+--- source_v1/PROTOCOL_ZH.md
++++ revision_02/PROTOCOL_ZH.md
+@@ -1,4 +1,4 @@
+-# 严格端点保留结果的独立收尾核验（SOURCE ONLY）
++# 严格端点保留结果的独立收尾核验（SOURCE ONLY，revision_02）
+ 
+ 原 H 1a2a69c1e46-d253-18aff 实际仍exit1。outer RESULT的passed=true是最终门之前的快照，不能改成原作业成功。作者已完整读取并核对原MF、outer/science/driver结果、父检查结果及相应源；完整678件两遍字节核验尚未执行。
+ 原MANIFEST有677成员+self=678，共1919665000 B。显式集合为666 science+6基本+6额外父产物；旧数字分支仍666+10=676。新增2件是PARENT_DIRECTION_ADMISSION_PLAN.json/PARENT_DIRECTION_ADMISSION_RESULT.json。原后续size/deadline门未执行，不以早先1213.576485754秒快照补写最终wall通过。
+@@ -6,7 +6,7 @@
+ ## 固定字节合同
+ 
+ 原根 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-runtime-282018167c22-v2/science_run_v1；source publication 45194c4f7a1bbd1c0cecd34248171d1e1da75936。BINDINGS固定MF/outer/science/freeze/publication/parent/interpreter真实pin。
+-新源 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/source_v1；新输出 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-result-282018167c22-v1，必须不存在/create-only。失败保留首错/部分证据，不改原件、不重放。
++新源 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/revision_02；新输出 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-result-282018167c22-v2，必须不存在/create-only。失败保留首错/部分证据，不改原件、不重放。
+ 678件完整文件逐字节SHA两遍，读前/opened/读后stat一致、完整目录集合一致；不是抽样。源码/原输出/模型输入均拒链接。
+ 另两遍核118原源2837454 B、48父源430299 B、10原输入1932942 B、14所选runtime499303194 B、703 stdlib/RNG26937531 B。主要读取4902212840 B，额外JSON/解释器/新源/最终报告另记。
+ runtime沿原硬链接例外和显式symlink链检查，不扩成所有Torch依赖证明。模型/NPZ只哈希，不解码/导入。原Popen PID/未回收leader/PGID/session/exit0/ECHILD只读绑定，不向历史PID操作。
+@@ -22,8 +22,8 @@
+ 
+ ## Root输入、预算与采纳
+ 
+-Root提供 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-control-282018167c22-v1/ORIGINAL_H_PUBLIC.json；模板实际值为null。只允许job/digest/真实失败终态/完整标志、0/811字节完整H流及SHA、原executable/args/cwd/资源/key。无private/凭据/session/endpoint读取。
+-投影须json.dumps(sort_keys=True,separators=(",",":"),allow_nan=False)加换行，真实SHA填请求。原请求绑定collector、输入/receipt/freeze及3000s/2GiB/CPU200；预期cwd=frozen_v1。若实际request不同须核事实并修订候选，不能改事实迎合模板。
++Root提供 /home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-control-282018167c22-v2/ORIGINAL_H_PUBLIC.json；模板实际值为null。只允许job/digest/真实失败终态/完整标志、0/811字节完整H流及SHA、原executable/args/cwd/资源/key。无private/凭据/session/endpoint读取。
++投影须json.dumps(sort_keys=True,separators=(",",":"),allow_nan=False)加换行，真实SHA填请求。原请求绑定collector、输入/receipt/freeze及3000s/2GiB/CPU200；Root已从实际原request确认cwd=/home/qian-qi/.cache，修订02只按该真实值核对，不改变原request。
+ 新H一次600s/512MiB/CPU100；合作540s，失败记录590s。读8GiB/6000次，写16MiB/16文件/64fsync，JSON≤8MiB，start free512MiB/keep256MiB。bootstrap≤4MiB预留计入全局，EOF探测计入读数。合作检查不冒充OS原子配额。
+ 成功10报告。RESULT为最终写入/读回前快照；MANIFEST后全输出SHA读回、deadline/free检查；stdout完整flush后再次检查。Root只有联合新实际H0/complete/durable/confirmed/双EOF、无FAILURE和完整库存才可采用，不补写原final wall。
+ SOURCE ONLY：仅新源字节写入/AST/读回，未执行新核验或科学/资格。实际派发与Git仍Root独占；三组实际新增行见GROUPS，各<500。
+--- source_v1/REQUEST_NOT_RUN.json
++++ revision_02/REQUEST_NOT_RUN.json
+@@ -1 +1 @@
+-{"args":["-I","-S","-B","/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/source_v1/check_once.py","659022e7acdccdaee1ba279049c27791512d4a530812bf94352a7f3ac100fd63","__ACTUAL_ROOT_PUBLIC_H_SHA256__"],"cpu_quota_percent":100,"cwd":"/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/source_v1","executable":"/usr/bin/python3.14","host":"rog","idempotency_key":"ndu-strict-endpoint-retained-close-282018167c22-v1","memory_max_bytes":536870912,"timeout_seconds":600}
++{"args":["-I","-S","-B","/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/revision_02/check_once.py","9163a7860c752a98e78510f3e62298cacaa8baf1755ac4425ba26836bcb30706","__ACTUAL_ROOT_PUBLIC_H_SHA256__"],"cpu_quota_percent":100,"cwd":"/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/revision_02","executable":"/usr/bin/python3.14","host":"rog","idempotency_key":"ndu-strict-endpoint-retained-close-282018167c22-v2","memory_max_bytes":536870912,"timeout_seconds":600}
+--- source_v1/SOURCE_FREEZE.json
++++ revision_02/SOURCE_FREEZE.json
+@@ -1 +1 @@
+-{"executed":false,"files":{"BINDINGS.json":{"bytes":1465,"sha256":"37089c0168d7e4c2af96c6a0ebb07873bed1692956733b7cc9d55d4fc1547c48"},"ORIGINAL_H_PUBLIC_TEMPLATE.json":{"bytes":518,"sha256":"955df4d02ed1ff326a2e4d63ea90c4254c9ce51f7378956d7cba52ec7d848561"},"PROTOCOL_ZH.md":{"bytes":4314,"sha256":"da86291b5706cea6d79164f55732fb2b6056f889ecb0a48f31158a5776fcfea5"},"check_once.py":{"bytes":12537,"sha256":"5a11263f671ced9ad6bc1215fa43491ec6063b3d16bc6477defcbdb9db297e11"},"retained_identity.py":{"bytes":9971,"sha256":"1c2ba7bdf69223bf40cdab53cadb7a9b378b7d87a4fa7568e23b0086fd793cf8"},"retained_io.py":{"bytes":9371,"sha256":"8e29b97f8da2370dc05b1cd46a50fbb2a3d896db2560153ccd1e1a50c15bf3e4"},"retained_owner.py":{"bytes":8185,"sha256":"5dfdf74f8a69f5a9bcd0508982bf079ce7af29fb53c69c2f9bcdf1cb93886572"},"retained_parent.py":{"bytes":9615,"sha256":"8c2b4bd0da0cfe5403b97e10f6b2acfbbfd4c0d98eb90d0301633b647d4e319c"},"retained_science.py":{"bytes":15823,"sha256":"3432260b2620cabded6c09fedecd082cfe15d0a8415acbfe9c456fa863c4494d"}},"schema":"hepta.strict-endpoint.retained-source.v1","source_only":true,"source_root":"/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/source_v1"}
++{"executed":false,"files":{"BINDINGS.json":{"bytes":1465,"sha256":"37089c0168d7e4c2af96c6a0ebb07873bed1692956733b7cc9d55d4fc1547c48"},"ORIGINAL_H_PUBLIC_TEMPLATE.json":{"bytes":518,"sha256":"955df4d02ed1ff326a2e4d63ea90c4254c9ce51f7378956d7cba52ec7d848561"},"PROTOCOL_ZH.md":{"bytes":4342,"sha256":"46f72f1ff4ca84984dd030d3b95a2f4900c1812df216530eeea7ab618ca76b1d"},"check_once.py":{"bytes":12539,"sha256":"2a18bd147906066d0dea877abf6662473e46ba9d2745750a6500e4ae67bc8ceb"},"retained_identity.py":{"bytes":9971,"sha256":"1c2ba7bdf69223bf40cdab53cadb7a9b378b7d87a4fa7568e23b0086fd793cf8"},"retained_io.py":{"bytes":9371,"sha256":"8e29b97f8da2370dc05b1cd46a50fbb2a3d896db2560153ccd1e1a50c15bf3e4"},"retained_owner.py":{"bytes":8196,"sha256":"b1adb7cafde53c8fbfd589a3e2d4e882a7e0739046705b1a430e7d4a09c8456c"},"retained_parent.py":{"bytes":9615,"sha256":"8c2b4bd0da0cfe5403b97e10f6b2acfbbfd4c0d98eb90d0301633b647d4e319c"},"retained_science.py":{"bytes":15823,"sha256":"3432260b2620cabded6c09fedecd082cfe15d0a8415acbfe9c456fa863c4494d"}},"schema":"hepta.strict-endpoint.retained-source.v1","source_only":true,"source_root":"/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/revision_02"}
+--- source_v1/check_once.py
++++ revision_02/check_once.py
+@@ -9,9 +9,9 @@
+ import time
+ import traceback
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/source_v1")
+-OUTPUT = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-result-282018167c22-v1")
+-CONTROL = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-control-282018167c22-v1/ORIGINAL_H_PUBLIC.json")
++SOURCE = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-source-282018167c22-v1/revision_02")
++OUTPUT = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-result-282018167c22-v2")
++CONTROL = Path("/home/qian-qi/.cache/ndu-hard-mac-strict-endpoint-retained-control-282018167c22-v2/ORIGINAL_H_PUBLIC.json")
+ SUPPORT = {"SOURCE_FREEZE.json", "MANIFEST.json", "REQUEST_NOT_RUN.json", "GROUPS.json"}
+ PAYLOAD = {"check_once.py", "retained_io.py", "retained_identity.py", "retained_owner.py",
+            "retained_science.py", "retained_parent.py", "BINDINGS.json", "PROTOCOL_ZH.md",
+--- source_v1/retained_owner.py
++++ revision_02/retained_owner.py
+@@ -42,7 +42,7 @@
+                          "memory_max_bytes", "cpu_quota_percent", "idempotency_key"},
+          "whitelisted_original_H_request")
+     need(request["executable"] == bindings["original_executable"]
+-         and request["cwd"] == str(FROZEN) and request["timeout_seconds"] == 3000
++         and request["cwd"] == "/home/qian-qi/.cache" and request["timeout_seconds"] == 3000
+          and request["memory_max_bytes"] == 2147483648 and request["cpu_quota_percent"] == 200
+          and type(request["idempotency_key"]) is str and 0 < len(request["idempotency_key"]) <= 128,
+          "original_owner_resource_request")

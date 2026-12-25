@@ -1,0 +1,57 @@
+{
+  "base_source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+  "command": [
+    "<DESKTOP_HOME>/.cargo/bin/just",
+    "--set",
+    "python",
+    "/usr/bin/python3 <DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+    "test",
+    "-p",
+    "codex-hepta-infer-core",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "-E",
+    "test(=durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result) | test(=neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend)",
+    "--success-output",
+    "final",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0"
+  ],
+  "cwd_relative_to_checkout": "codex-rs",
+  "failure_output": "unchanged default",
+  "helper_binary": {
+    "bytes": 565222704,
+    "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+  },
+  "helper_result_sha256": "ae84d968566aa2ce0888e0733ae60b001448eb5c87bf1bcdbef0da541e89c9d9",
+  "instrumented_source": true,
+  "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+  "overlay_patch": {
+    "bytes": 8228,
+    "sha256": "63461d4109ac2aeeb23fbc24d104383a3fd0dda749abdc18eae834c0f04e13fd"
+  },
+  "retries": 0,
+  "selection": [
+    "durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result",
+    "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend"
+  ],
+  "signal_handlers_installed_by_driver": false,
+  "source": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths_against_expected_manifest": [],
+    "git_status": "M codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs\n M codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+    "source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+    "source_files_checked": 493,
+    "source_tree": "ebb3f3afdb65f217a43c0dbf047c202583f60734"
+  },
+  "source_manifest": {
+    "bytes": 92260,
+    "sha256": "2f7f6995cb9e2b734553c89818bc9397e0d2e1fc12fcc447f70055c5569cbb75"
+  },
+  "success_output": "final",
+  "test_threads": 1,
+  "unchanged_repository_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+  "watchdog_and_assertions_unchanged": true
+}

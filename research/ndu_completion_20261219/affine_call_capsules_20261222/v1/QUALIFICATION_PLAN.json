@@ -1,0 +1,30 @@
+{
+  "schema": "ndu.affine-call-capsule.qualification-plan.v1",
+  "cases": [
+    {"name":"Q01_saved_leaf_custody","expected":"fixed complete 33-file, actual 18-case/15-query retained leaf evidence","new_solver_checks":0},
+    {"name":"Q02_f0_f4_first","expected":"SAT then four UNSAT on exact actual window [3737,3784)","new_solver_checks":5},
+    {"name":"Q03_f8_f6_first","expected":"SAT then four UNSAT on exact actual window [18888,18949)","new_solver_checks":5},
+    {"name":"Q04_f12_f11_first","expected":"SAT then four UNSAT on exact actual window [25305,25380)","new_solver_checks":5},
+    {"name":"Q05_saved_query_custody","expected":"complete new conditional receipt and retained query bytes","new_solver_checks":0},
+    {"name":"Q06_changed_saved_leaf","expected":"reject exact SHA mismatch","new_solver_checks":0},
+    {"name":"Q07_wrong_relative_target","expected":"reject wrong CALL target","new_solver_checks":0},
+    {"name":"Q08_truncated_E8","expected":"reject incomplete E8","new_solver_checks":0},
+    {"name":"Q09_unreviewed_memory","expected":"reject unreviewed RSP mode-0 memory encoding","new_solver_checks":0},
+    {"name":"Q10_aliased_live_slot","expected":"reject overlapping destination/source slot","new_solver_checks":0},
+    {"name":"Q11_argument_mutant","expected":"SAT: first abstract input wired to second source value","new_solver_checks":1},
+    {"name":"Q12_result_slot_mutant","expected":"SAT: caller reads result+16","new_solver_checks":1},
+    {"name":"Q13_abort_write_mutant","expected":"SAT: abstract abort branch improperly writes result/destination","new_solver_checks":1},
+    {"name":"Q14_return_address_mutant","expected":"SAT: CALL-pushed return address changed","new_solver_checks":1},
+    {"name":"Q15_missing_text_premise","expected":"reject missing immutable/disjoint text premise","new_solver_checks":0},
+    {"name":"Q16_no_whole_promotion","expected":"reject attempted whole-affine promotion","new_solver_checks":0},
+    {"name":"Q17_changed_query","expected":"reject changed query bytes","new_solver_checks":0},
+    {"name":"Q18_missing_query","expected":"reject incomplete obligation inventory","new_solver_checks":0}
+  ],
+  "planned_counts": {"cases":18,"new_solver_checks":19,"answers":{"sat":7,"unsat":12},"new_leaf_solver_calls":0,"Native_calls":0,"HIA_compiler_calls":0,"neural_model_calls":0},
+  "budgets": {"H_seconds":180,"memory_max_bytes":536870912,"cpu_quota_percent":100,"entry_seconds":160,"main_proof_seconds":60,"counterexample_group_seconds":20,"tracked_read_reserved_bytes":268435456,"compiler_snapshot_per_pass_bytes":83886080,"compiler_passes":2,"checker_source_identity_per_pass_bytes":5242880,"checker_source_identity_passes":2,"solver_identity_passes":3,"solver_binding_per_pass_bytes":4194304,"solver_library_per_pass_bytes":134217728,"bootstrap_bytes":19059,"combined_explicit_read_ceiling_bytes":695205888,"final_output_bytes":33554432,"final_output_files":64,"main_query_files":40,"main_query_bytes":18874368,"main_individual_query_bytes":1048576,"counterexample_individual_query_bytes":262144,"metadata_individual_bytes":2097152,"successful_exact_files":41},
+  "processing": {"caller_instruction_counts":[7,9,11],"source_call_operations_per_capsule":1,"machine_steps_per_capsule":11,"word_reads_per_capsule":32,"word_writes_per_capsule":16,"word_bits":64,"byte_bits":8,"child_private_stack_bytes":4096,"combined_stack_span_bytes":8192},
+  "success": "All 18 independently expected cases, 19 actual returned checks, complete exact inventory, unchanged bindings, actual H0 and both full EOF; Root verifies H evidence separately.",
+  "failure": "Keep first_error, cleanup_errors, query/result prefixes and actual counts. Unknown, timeout, resource cap, missing or changed bytes are incomplete/failed. No automatic retry.",
+  "scope": "Conditional three-call Python model validation. No caller reachability, whole-affine, hardware, public production admission or adoption claim.",
+  "publication": "Root supplies normal-ref publication/readback and is sole dispatcher; this source plan records no future commit or approval."
+}

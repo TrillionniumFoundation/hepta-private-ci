@@ -1,0 +1,63 @@
+{
+  "schema": "ndu.encoder0.affine.dependency-plan.v1",
+  "status": "SOURCE_ONLY_NOT_MATERIALIZED",
+  "repository": "https://github.com/TrillionniumFoundation/Hepta.git",
+  "commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+  "tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+  "proposed_new_root": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2",
+  "locally_verified_checkout": null,
+  "normal_git_command_templates": [
+    [
+      "init",
+      "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2"
+    ],
+    [
+      "-C",
+      "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2",
+      "fetch",
+      "--depth=1",
+      "https://github.com/TrillionniumFoundation/Hepta.git",
+      "d3e2c90173cf733e42b299d0c4274df4b593a12f"
+    ],
+    [
+      "-C",
+      "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    [
+      "-C",
+      "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    [
+      "-C",
+      "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/runtime_v1/hepta-d3e2",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ]
+  ],
+  "conditions": [
+    "Root alone executes with an actually identified normal Git binary",
+    "Create-only empty owned destination; no old tree/ref changes",
+    "Exact fixed commit/tree and complete clean source, no stale pycache",
+    "NativeBuild rechecks all tracked compiler/cold closure bytes and modes",
+    "No auto dependency resolver, credentials search, install or changed Git configuration"
+  ],
+  "actual_selection_fields": [
+    "Canonical Python executable full size/SHA",
+    "Exact sys.version",
+    "Canonical Git executable full size/SHA",
+    "Canonical GNU ld executable full size/SHA",
+    "Canonical exact compiler checkout"
+  ],
+  "known_dependencies_missing": [
+    "No actual complete local d3e2 checkout receipt has been supplied",
+    "Actual Python/GNU ld/Git selection pins unfilled"
+  ],
+  "execution_authority": "Root only after source review/publication; no action performed by this plan"
+}

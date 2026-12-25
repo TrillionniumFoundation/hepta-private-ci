@@ -1,0 +1,3331 @@
+{
+  "actual_batch": {
+    "all_recorded_call_cost": {
+      "call_count": 32,
+      "cuda_event_span_milliseconds": 15588.605926513672,
+      "generation_call_wall_seconds": 15.898103987999662,
+      "input_token_count": 2544,
+      "output_token_count": 227
+    },
+    "run_wall_seconds": 64.094910905,
+    "runtime_passed": true,
+    "uncertain_physical_call_count": 0
+  },
+  "development_only": true,
+  "input_artifacts": {
+    "fixed": {
+      "bytes": 260,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_pilot_v2/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+      "sha256": "21d77090b951eabdace2a7a1401859626c560119612dbaf0d22b53d30fd3fe6f"
+    },
+    "inputs": {
+      "bytes": 4088,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_pilot_v2/INPUTS.json",
+      "sha256": "bb9ac5b77b0e2cca3f358ea771b6ee921c23bf7d821b93c03cf419e13c8edfd3"
+    },
+    "outputs": {
+      "bytes": 39930,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_pilot_v2/OUTPUTS.json",
+      "sha256": "61768622fba177c8c005ede529b83bf2bc200dfc42d9e7615bc154df1cb8f4d4"
+    },
+    "runtime": {
+      "bytes": 19967,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_pilot_v2/RUN_MANIFEST.json",
+      "sha256": "7764cb7c4fc8f355439f8d4087ef1bd98ec367d6b5d84c18b9671f1b381c3bb9"
+    }
+  },
+  "policies": {
+    "constraint_gate/cleaned": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_n t_e_s_d",
+        "selected_text_sha256": "c0f4b0d8d8e7d757b8b87692116eb001b21a08538198212de199f9cd45856592",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_s_a_l_p_t",
+        "selected_text_sha256": "95a60d9864c9c0613d6f6faf10721221f38cc758de03fa4bb5237c33084f9708",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_i_h_w_r_p",
+        "selected_text_sha256": "3b0dcf5f5eddfe641a8c397a43e539e2c5967596b527071aca05546fb1b6c70b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_a_d_i_b_e_d",
+        "selected_text_sha256": "fde666369c1729fd0d8b55ee3c2902e5dec6ff7f178dbae43b05e4f34d331749",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_p",
+        "selected_text_sha256": "4d8647c1c1ac73769d80e99bebe2f86703c6a0a328f9195a6409928f3cca5b73",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "pui kg",
+        "selected_text_sha256": "2b131c82daee233d02d7671ed7699d4a9cb410afd757cf4cf60254418530f794",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_i_l_e",
+        "selected_text_sha256": "fae944d4b2a64dc12f2ae4f606445bbf20363d1dbcc310203c1ca9630357f904",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y_b_w",
+        "selected_text_sha256": "80c10d7ac47cdc5c24269ed711d024fbabc0317d21a069ebf6917124ce3a9bae",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_o_p",
+        "selected_text_sha256": "853da8c4bb90b5e6b231e75785d1e97eaceac2cc46b0300234c9a707b91ec2fa",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtpaep",
+        "selected_text_sha256": "322a03d5e84a7e81dd293647f66e384ec1963716807bc845ea64d508caea7f60",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_r_i_g_p_n_c_n_e_t",
+        "selected_text_sha256": "edb52bb7180582662f42b6c47867fa12de1e8886d257b8e094d8416aec299bb3",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wlnotekt\u02b0",
+        "selected_text_sha256": "ed470640b437fef3b089715365c8f3f260cebf8a2df5a094060d197b5cd9f8ea",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r_k_t_h_n",
+        "selected_text_sha256": "6e1fe63d9b699951260fa48692c5fbe80704d8d329178b6deaae6228bcdbfbb0",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oerd e",
+        "selected_text_sha256": "188d74650f3733bfa3283959e43fb8c526331805bc6e1271a2f09d0720beadfb",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "constraint_gate/known_projected": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_  n t_e s_d_",
+        "selected_text_sha256": "530832235afc1f7bac54a2011d5354c7da72cbc68d058740e678ea415f142bca",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "puu igg k_l_",
+        "selected_text_sha256": "b5f92e4ca573e635eaa5aac2d937a0f287eeab391047d5438749f31e6f373811",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtt ppa_e",
+        "selected_text_sha256": "ad729efd9f848839cccaa990304ad36304e4040c7adf4e413e688a53830f7db9",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wllo ento t_e k_t_h_n",
+        "selected_text_sha256": "9d99a8f34adb8e376c6057129d3851c4354645e5dbafd1156e6ae9ffc93bfaa1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oeed er_d_e",
+        "selected_text_sha256": "e04b23965135720522bdd5948532ddc2e513fc16683479ab5b5b9201a5e16bf2",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "constraint_or_unknown_gate/cleaned": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_n t_e_s_d",
+        "selected_text_sha256": "c0f4b0d8d8e7d757b8b87692116eb001b21a08538198212de199f9cd45856592",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_s_a_l_p_t",
+        "selected_text_sha256": "95a60d9864c9c0613d6f6faf10721221f38cc758de03fa4bb5237c33084f9708",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_i_h_w_r_p",
+        "selected_text_sha256": "3b0dcf5f5eddfe641a8c397a43e539e2c5967596b527071aca05546fb1b6c70b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_a_d_i_b_e_d",
+        "selected_text_sha256": "fde666369c1729fd0d8b55ee3c2902e5dec6ff7f178dbae43b05e4f34d331749",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_p",
+        "selected_text_sha256": "4d8647c1c1ac73769d80e99bebe2f86703c6a0a328f9195a6409928f3cca5b73",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "pui kg",
+        "selected_text_sha256": "2b131c82daee233d02d7671ed7699d4a9cb410afd757cf4cf60254418530f794",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_i_l_e",
+        "selected_text_sha256": "fae944d4b2a64dc12f2ae4f606445bbf20363d1dbcc310203c1ca9630357f904",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y_b_w",
+        "selected_text_sha256": "80c10d7ac47cdc5c24269ed711d024fbabc0317d21a069ebf6917124ce3a9bae",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_o_p",
+        "selected_text_sha256": "853da8c4bb90b5e6b231e75785d1e97eaceac2cc46b0300234c9a707b91ec2fa",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtpaep",
+        "selected_text_sha256": "322a03d5e84a7e81dd293647f66e384ec1963716807bc845ea64d508caea7f60",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_r_i_g_p_n_c_n_e_t",
+        "selected_text_sha256": "edb52bb7180582662f42b6c47867fa12de1e8886d257b8e094d8416aec299bb3",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wlnotekt\u02b0",
+        "selected_text_sha256": "ed470640b437fef3b089715365c8f3f260cebf8a2df5a094060d197b5cd9f8ea",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r_k_t_h_n",
+        "selected_text_sha256": "6e1fe63d9b699951260fa48692c5fbe80704d8d329178b6deaae6228bcdbfbb0",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oerd e",
+        "selected_text_sha256": "188d74650f3733bfa3283959e43fb8c526331805bc6e1271a2f09d0720beadfb",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "constraint_or_unknown_gate/known_projected": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_  n t_e s_d_",
+        "selected_text_sha256": "530832235afc1f7bac54a2011d5354c7da72cbc68d058740e678ea415f142bca",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "puu igg k_l_",
+        "selected_text_sha256": "b5f92e4ca573e635eaa5aac2d937a0f287eeab391047d5438749f31e6f373811",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtt ppa_e",
+        "selected_text_sha256": "ad729efd9f848839cccaa990304ad36304e4040c7adf4e413e688a53830f7db9",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wllo ento t_e k_t_h_n",
+        "selected_text_sha256": "9d99a8f34adb8e376c6057129d3851c4354645e5dbafd1156e6ae9ffc93bfaa1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oeed er_d_e",
+        "selected_text_sha256": "e04b23965135720522bdd5948532ddc2e513fc16683479ab5b5b9201a5e16bf2",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "constraint_or_unknown_token96/cleaned": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_n t_e_s_d",
+        "selected_text_sha256": "c0f4b0d8d8e7d757b8b87692116eb001b21a08538198212de199f9cd45856592",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_s_a_l_p_t",
+        "selected_text_sha256": "95a60d9864c9c0613d6f6faf10721221f38cc758de03fa4bb5237c33084f9708",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_i_h_w_r_p",
+        "selected_text_sha256": "3b0dcf5f5eddfe641a8c397a43e539e2c5967596b527071aca05546fb1b6c70b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_a_d_i_b_e_d",
+        "selected_text_sha256": "fde666369c1729fd0d8b55ee3c2902e5dec6ff7f178dbae43b05e4f34d331749",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_p",
+        "selected_text_sha256": "4d8647c1c1ac73769d80e99bebe2f86703c6a0a328f9195a6409928f3cca5b73",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "pui kg",
+        "selected_text_sha256": "2b131c82daee233d02d7671ed7699d4a9cb410afd757cf4cf60254418530f794",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_i_l_e",
+        "selected_text_sha256": "fae944d4b2a64dc12f2ae4f606445bbf20363d1dbcc310203c1ca9630357f904",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y_b_w",
+        "selected_text_sha256": "80c10d7ac47cdc5c24269ed711d024fbabc0317d21a069ebf6917124ce3a9bae",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_o_p",
+        "selected_text_sha256": "853da8c4bb90b5e6b231e75785d1e97eaceac2cc46b0300234c9a707b91ec2fa",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtpaep",
+        "selected_text_sha256": "322a03d5e84a7e81dd293647f66e384ec1963716807bc845ea64d508caea7f60",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_r_i_g_p_n_c_n_e_t",
+        "selected_text_sha256": "edb52bb7180582662f42b6c47867fa12de1e8886d257b8e094d8416aec299bb3",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wlnotekt\u02b0",
+        "selected_text_sha256": "ed470640b437fef3b089715365c8f3f260cebf8a2df5a094060d197b5cd9f8ea",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r_k_t_h_n",
+        "selected_text_sha256": "6e1fe63d9b699951260fa48692c5fbe80704d8d329178b6deaae6228bcdbfbb0",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oerd e",
+        "selected_text_sha256": "188d74650f3733bfa3283959e43fb8c526331805bc6e1271a2f09d0720beadfb",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "constraint_or_unknown_token96/known_projected": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_  n t_e s_d_",
+        "selected_text_sha256": "530832235afc1f7bac54a2011d5354c7da72cbc68d058740e678ea415f142bca",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "puu igg k_l_",
+        "selected_text_sha256": "b5f92e4ca573e635eaa5aac2d937a0f287eeab391047d5438749f31e6f373811",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtt ppa_e",
+        "selected_text_sha256": "ad729efd9f848839cccaa990304ad36304e4040c7adf4e413e688a53830f7db9",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wllo ento t_e k_t_h_n",
+        "selected_text_sha256": "9d99a8f34adb8e376c6057129d3851c4354645e5dbafd1156e6ae9ffc93bfaa1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oeed er_d_e",
+        "selected_text_sha256": "e04b23965135720522bdd5948532ddc2e513fc16683479ab5b5b9201a5e16bf2",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "initial/cleaned": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_t p_a_e_n t_e_s_d",
+        "selected_text_sha256": "c0f4b0d8d8e7d757b8b87692116eb001b21a08538198212de199f9cd45856592",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 5936.42431640625,
+          "generation_call_wall_seconds": 5.970312136999951,
+          "input_token_count": 72,
+          "output_token_count": 11
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_s_a_l_p_t",
+        "selected_text_sha256": "95a60d9864c9c0613d6f6faf10721221f38cc758de03fa4bb5237c33084f9708",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 318.7885437011719,
+          "generation_call_wall_seconds": 0.32702891799999634,
+          "input_token_count": 69,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "t_i_h_w_r_p",
+        "selected_text_sha256": "3b0dcf5f5eddfe641a8c397a43e539e2c5967596b527071aca05546fb1b6c70b",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 285.4834899902344,
+          "generation_call_wall_seconds": 0.2937636519999387,
+          "input_token_count": 72,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "o_e_a_d_i_b_e_d",
+        "selected_text_sha256": "fde666369c1729fd0d8b55ee3c2902e5dec6ff7f178dbae43b05e4f34d331749",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 453.52301025390625,
+          "generation_call_wall_seconds": 0.4653478800000812,
+          "input_token_count": 70,
+          "output_token_count": 9
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_t_a_p",
+        "selected_text_sha256": "4d8647c1c1ac73769d80e99bebe2f86703c6a0a328f9195a6409928f3cca5b73",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 311.552001953125,
+          "generation_call_wall_seconds": 0.31982617900007426,
+          "input_token_count": 67,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "pui kg",
+        "selected_text_sha256": "2b131c82daee233d02d7671ed7699d4a9cb410afd757cf4cf60254418530f794",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 219.93775939941406,
+          "generation_call_wall_seconds": 0.23339697599999454,
+          "input_token_count": 66,
+          "output_token_count": 4
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_i_l_e_",
+        "selected_text_sha256": "b040a63cafc3d1db8672c5e6b59804287beca4a5bb0db3c663b140f6bd3445c1",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 385.4725341796875,
+          "generation_call_wall_seconds": 0.3966177559999551,
+          "input_token_count": 69,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 290.6326599121094,
+          "generation_call_wall_seconds": 0.29924478800001,
+          "input_token_count": 67,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "c_r_y_b_w",
+        "selected_text_sha256": "80c10d7ac47cdc5c24269ed711d024fbabc0317d21a069ebf6917124ce3a9bae",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 249.9435577392578,
+          "generation_call_wall_seconds": 0.25803636199998436,
+          "input_token_count": 65,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_t_a_o_p",
+        "selected_text_sha256": "853da8c4bb90b5e6b231e75785d1e97eaceac2cc46b0300234c9a707b91ec2fa",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 279.3870849609375,
+          "generation_call_wall_seconds": 0.28782611799999813,
+          "input_token_count": 68,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 287.407470703125,
+          "generation_call_wall_seconds": 0.29572969499997726,
+          "input_token_count": 67,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "gtpaep",
+        "selected_text_sha256": "322a03d5e84a7e81dd293647f66e384ec1963716807bc845ea64d508caea7f60",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 301.9996337890625,
+          "generation_call_wall_seconds": 0.3104369530000213,
+          "input_token_count": 64,
+          "output_token_count": 5
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "s_i_r_i_g_p_n_c_n_e_t",
+        "selected_text_sha256": "edb52bb7180582662f42b6c47867fa12de1e8886d257b8e094d8416aec299bb3",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 480.8154602050781,
+          "generation_call_wall_seconds": 0.48888464100002693,
+          "input_token_count": 73,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "wlnotekt\u02b0",
+        "selected_text_sha256": "ed470640b437fef3b089715365c8f3f260cebf8a2df5a094060d197b5cd9f8ea",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 256.95574951171875,
+          "generation_call_wall_seconds": 0.26522197600002073,
+          "input_token_count": 71,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "e_t_r_k_t_h_n",
+        "selected_text_sha256": "6e1fe63d9b699951260fa48692c5fbe80704d8d329178b6deaae6228bcdbfbb0",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 324.1067199707031,
+          "generation_call_wall_seconds": 0.3325124140000071,
+          "input_token_count": 66,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "oerd e",
+        "selected_text_sha256": "188d74650f3733bfa3283959e43fb8c526331805bc6e1271a2f09d0720beadfb",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 170.9240264892578,
+          "generation_call_wall_seconds": 0.17898347099992407,
+          "input_token_count": 66,
+          "output_token_count": 4
+        }
+      }
+    ],
+    "initial/known_projected": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_t p_a_e_  n t_e s_d_",
+        "selected_text_sha256": "530832235afc1f7bac54a2011d5354c7da72cbc68d058740e678ea415f142bca",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 5936.42431640625,
+          "generation_call_wall_seconds": 5.970312136999951,
+          "input_token_count": 72,
+          "output_token_count": 11
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 318.7885437011719,
+          "generation_call_wall_seconds": 0.32702891799999634,
+          "input_token_count": 69,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 285.4834899902344,
+          "generation_call_wall_seconds": 0.2937636519999387,
+          "input_token_count": 72,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 453.52301025390625,
+          "generation_call_wall_seconds": 0.4653478800000812,
+          "input_token_count": 70,
+          "output_token_count": 9
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 311.552001953125,
+          "generation_call_wall_seconds": 0.31982617900007426,
+          "input_token_count": 67,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "puu igg k_l_",
+        "selected_text_sha256": "b5f92e4ca573e635eaa5aac2d937a0f287eeab391047d5438749f31e6f373811",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 219.93775939941406,
+          "generation_call_wall_seconds": 0.23339697599999454,
+          "input_token_count": 66,
+          "output_token_count": 4
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 385.4725341796875,
+          "generation_call_wall_seconds": 0.3966177559999551,
+          "input_token_count": 69,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 290.6326599121094,
+          "generation_call_wall_seconds": 0.29924478800001,
+          "input_token_count": 67,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 249.9435577392578,
+          "generation_call_wall_seconds": 0.25803636199998436,
+          "input_token_count": 65,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 279.3870849609375,
+          "generation_call_wall_seconds": 0.28782611799999813,
+          "input_token_count": 68,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 287.407470703125,
+          "generation_call_wall_seconds": 0.29572969499997726,
+          "input_token_count": 67,
+          "output_token_count": 7
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "gtt ppa_e",
+        "selected_text_sha256": "ad729efd9f848839cccaa990304ad36304e4040c7adf4e413e688a53830f7db9",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 301.9996337890625,
+          "generation_call_wall_seconds": 0.3104369530000213,
+          "input_token_count": 64,
+          "output_token_count": 5
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 480.8154602050781,
+          "generation_call_wall_seconds": 0.48888464100002693,
+          "input_token_count": 73,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "wllo ento t_e k_t_h_n",
+        "selected_text_sha256": "9d99a8f34adb8e376c6057129d3851c4354645e5dbafd1156e6ae9ffc93bfaa1",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 256.95574951171875,
+          "generation_call_wall_seconds": 0.26522197600002073,
+          "input_token_count": 71,
+          "output_token_count": 6
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 324.1067199707031,
+          "generation_call_wall_seconds": 0.3325124140000071,
+          "input_token_count": 66,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial"
+        ],
+        "selected_action": "initial",
+        "selected_text": "oeed er_d_e",
+        "selected_text_sha256": "e04b23965135720522bdd5948532ddc2e513fc16683479ab5b5b9201a5e16bf2",
+        "trace_cost": {
+          "call_count": 1,
+          "cuda_event_span_milliseconds": 170.9240264892578,
+          "generation_call_wall_seconds": 0.17898347099992407,
+          "input_token_count": 66,
+          "output_token_count": 4
+        }
+      }
+    ],
+    "input_copy": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_t p_a_e_ _n t_e s_d_",
+        "selected_text_sha256": "738b42028dd7ad1bbf84f4005f14808e810c02557efb29e1ddb85553e9002896",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_u_i_g k_l_",
+        "selected_text_sha256": "d352a4bf9f7c2f5ddc3e24bbba474c78c0d05a41182b8f0ad5c72cc7dce800e4",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "g_t p_a_e",
+        "selected_text_sha256": "97dcd479ff540ecdc9b2ce19cc6df622307bbe5a9745a84501c3e061f132a77b",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "w_l_ _n_o t_e k_t_h_n",
+        "selected_text_sha256": "323f83365afa8536319b633c43eab6fb7292441642d1c1d9f1d81136fd4a073b",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [],
+        "selected_action": "copy",
+        "selected_text": "o_e_ _r_d_e",
+        "selected_text_sha256": "6797ed3142b850c1f35dfc6914403e2c1d13b3c6418da46e1420c9fd0da20306",
+        "trace_cost": {
+          "call_count": 0,
+          "cuda_event_span_milliseconds": 0,
+          "generation_call_wall_seconds": 0,
+          "input_token_count": 0,
+          "output_token_count": 0
+        }
+      }
+    ],
+    "refine/cleaned": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_n t_e_s_d",
+        "selected_text_sha256": "c0f4b0d8d8e7d757b8b87692116eb001b21a08538198212de199f9cd45856592",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_s_a_l_p_t",
+        "selected_text_sha256": "95a60d9864c9c0613d6f6faf10721221f38cc758de03fa4bb5237c33084f9708",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_i_h_w_r_p",
+        "selected_text_sha256": "3b0dcf5f5eddfe641a8c397a43e539e2c5967596b527071aca05546fb1b6c70b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_a_d_i_b_e_d",
+        "selected_text_sha256": "fde666369c1729fd0d8b55ee3c2902e5dec6ff7f178dbae43b05e4f34d331749",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_p",
+        "selected_text_sha256": "4d8647c1c1ac73769d80e99bebe2f86703c6a0a328f9195a6409928f3cca5b73",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "pui kg",
+        "selected_text_sha256": "2b131c82daee233d02d7671ed7699d4a9cb410afd757cf4cf60254418530f794",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_i_l_e",
+        "selected_text_sha256": "fae944d4b2a64dc12f2ae4f606445bbf20363d1dbcc310203c1ca9630357f904",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y_b_w",
+        "selected_text_sha256": "80c10d7ac47cdc5c24269ed711d024fbabc0317d21a069ebf6917124ce3a9bae",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_t_a_o_p",
+        "selected_text_sha256": "853da8c4bb90b5e6b231e75785d1e97eaceac2cc46b0300234c9a707b91ec2fa",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_p_p_a_e",
+        "selected_text_sha256": "90591aba16e302cf694a7df28f63cad859052ae3e16677e25e5406cd63575581",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtpaep",
+        "selected_text_sha256": "322a03d5e84a7e81dd293647f66e384ec1963716807bc845ea64d508caea7f60",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_r_i_g_p_n_c_n_e_t",
+        "selected_text_sha256": "edb52bb7180582662f42b6c47867fa12de1e8886d257b8e094d8416aec299bb3",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wlnotekt\u02b0",
+        "selected_text_sha256": "ed470640b437fef3b089715365c8f3f260cebf8a2df5a094060d197b5cd9f8ea",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r_k_t_h_n",
+        "selected_text_sha256": "6e1fe63d9b699951260fa48692c5fbe80704d8d329178b6deaae6228bcdbfbb0",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oerd e",
+        "selected_text_sha256": "188d74650f3733bfa3283959e43fb8c526331805bc6e1271a2f09d0720beadfb",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ],
+    "refine/known_projected": [
+      {
+        "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+        "development_split": "historical_eval",
+        "packet_index": 0,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_t p_a_e_  n t_e s_d_",
+        "selected_text_sha256": "530832235afc1f7bac54a2011d5354c7da72cbc68d058740e678ea415f142bca",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 6410.372528076172,
+          "generation_call_wall_seconds": 6.452218460999916,
+          "input_token_count": 170,
+          "output_token_count": 22
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p s_a_l p_t",
+        "development_split": "historical_eval",
+        "packet_index": 1,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p s_a_l p_t",
+        "selected_text_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.2384338378906,
+          "generation_call_wall_seconds": 0.6487505379999448,
+          "input_token_count": 162,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+        "development_split": "historical_eval",
+        "packet_index": 2,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "t_k_ _i_h w_t_ _r_p_",
+        "selected_text_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 584.7381286621094,
+          "generation_call_wall_seconds": 0.6018812859999798,
+          "input_token_count": 166,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "o_e_ _a_d_i_h b_e_d",
+        "development_split": "historical_eval",
+        "packet_index": 3,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "o_e_ _a_d_i_h b_e_d",
+        "selected_text_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 957.3098754882812,
+          "generation_call_wall_seconds": 0.9779451920001065,
+          "input_token_count": 165,
+          "output_token_count": 18
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_",
+        "development_split": "historical_eval",
+        "packet_index": 4,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_",
+        "selected_text_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 632.242919921875,
+          "generation_call_wall_seconds": 0.6491915459999973,
+          "input_token_count": 155,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_u_i_g k_l_",
+        "development_split": "historical_eval",
+        "packet_index": 5,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "puu igg k_l_",
+        "selected_text_sha256": "b5f92e4ca573e635eaa5aac2d937a0f287eeab391047d5438749f31e6f373811",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 427.3539581298828,
+          "generation_call_wall_seconds": 0.45030791299996054,
+          "input_token_count": 151,
+          "output_token_count": 8
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p c_i_l_e_",
+        "development_split": "historical_eval",
+        "packet_index": 6,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p c_i_l_e_",
+        "selected_text_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 763.8789672851562,
+          "generation_call_wall_seconds": 0.7847451099999034,
+          "input_token_count": 159,
+          "output_token_count": 13
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_eval",
+        "packet_index": 7,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 579.3719482421875,
+          "generation_call_wall_seconds": 0.5961479609999287,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "c_r_y b_w_",
+        "development_split": "historical_train",
+        "packet_index": 8,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "c_r_y b_w_",
+        "selected_text_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 503.48365783691406,
+          "generation_call_wall_seconds": 0.5200360449999835,
+          "input_token_count": 151,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p t_a_o_",
+        "development_split": "historical_train",
+        "packet_index": 9,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p t_a_o_",
+        "selected_text_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 568.5860900878906,
+          "generation_call_wall_seconds": 0.5854998999999452,
+          "input_token_count": 158,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "p_c_ _p p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 10,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "p_c_ _p p_a_e",
+        "selected_text_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 577.7334594726562,
+          "generation_call_wall_seconds": 0.596976566999956,
+          "input_token_count": 157,
+          "output_token_count": 14
+        }
+      },
+      {
+        "damaged_text": "g_t p_a_e",
+        "development_split": "historical_train",
+        "packet_index": 11,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "gtt ppa_e",
+        "selected_text_sha256": "ad729efd9f848839cccaa990304ad36304e4040c7adf4e413e688a53830f7db9",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 510.911865234375,
+          "generation_call_wall_seconds": 0.5277151039999808,
+          "input_token_count": 149,
+          "output_token_count": 10
+        }
+      },
+      {
+        "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "development_split": "historical_train",
+        "packet_index": 12,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "s_i_ _r_i_g p_n c_n_e_t_",
+        "selected_text_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 959.8157043457031,
+          "generation_call_wall_seconds": 0.9764296949999789,
+          "input_token_count": 173,
+          "output_token_count": 24
+        }
+      },
+      {
+        "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 13,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "wllo ento t_e k_t_h_n",
+        "selected_text_sha256": "9d99a8f34adb8e376c6057129d3851c4354645e5dbafd1156e6ae9ffc93bfaa1",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 496.0215759277344,
+          "generation_call_wall_seconds": 0.5126452000000654,
+          "input_token_count": 163,
+          "output_token_count": 12
+        }
+      },
+      {
+        "damaged_text": "e_t_r k_t_h_n",
+        "development_split": "historical_train",
+        "packet_index": 14,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "e_t_r k_t_h_n",
+        "selected_text_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 654.7806091308594,
+          "generation_call_wall_seconds": 0.6714745420000554,
+          "input_token_count": 156,
+          "output_token_count": 16
+        }
+      },
+      {
+        "damaged_text": "o_e_ _r_d_e",
+        "development_split": "historical_train",
+        "packet_index": 15,
+        "prefix_actions": [
+          "initial",
+          "refine"
+        ],
+        "selected_action": "refine",
+        "selected_text": "oeed er_d_e",
+        "selected_text_sha256": "e04b23965135720522bdd5948532ddc2e513fc16683479ab5b5b9201a5e16bf2",
+        "trace_cost": {
+          "call_count": 2,
+          "cuda_event_span_milliseconds": 329.7662048339844,
+          "generation_call_wall_seconds": 0.3461389279999594,
+          "input_token_count": 152,
+          "output_token_count": 8
+        }
+      }
+    ]
+  },
+  "policy_overhead_not_measured": true,
+  "reference_targets_read": false,
+  "schema": "hepta.ndu.frozen-prefix-decisions.v1",
+  "selector_source_sha256": "a09468ee45c35c87e2174e109156ce311c032a842072ed911b5d0d60b19184be",
+  "spec_sha256": "0e75192f9a1a4137b9330380f41c6853bdf73b5717f84578a7bb3e5b61800209",
+  "trace_cost_is_actual_online_policy_execution": false
+}

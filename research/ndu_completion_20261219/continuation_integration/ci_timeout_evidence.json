@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "reviewed_head": "3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50",
+  "workflow_source_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+  "source_job": {
+    "run_id": 50474401264,
+    "job_id": 155755992241,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50474401264/job/155755992241"
+  },
+  "observed_bound": {
+    "wrapper_seconds": 3600,
+    "workflow_shard0_minutes": 120,
+    "receipt_exit": 124,
+    "receipt_elapsed_seconds": 3600.4943898549996,
+    "tests_started": "2026-12-19T12:32:41.4341874Z",
+    "command_started": "2026-12-19T11:47:29.511890+00:00",
+    "command_finished": "2026-12-19T12:47:30.006094+00:00",
+    "pre_test_seconds": 2711.922,
+    "test_window_seconds": 888.572,
+    "selected_tests": 20913,
+    "test_binaries": 412,
+    "pass_events_before_kill": 7246
+  },
+  "compilation_phases": [
+    {
+      "kind": "codex-cli helper dev",
+      "seconds": 635
+    },
+    {
+      "kind": "code-mode-host helper dev",
+      "seconds": 154
+    },
+    {
+      "kind": "rmcp helper dev",
+      "seconds": 191
+    },
+    {
+      "kind": "nextest test profile",
+      "seconds": 1701
+    }
+  ],
+  "coverage": {
+    "full_workspace": true,
+    "packages": 196,
+    "shard0_assigned": 196,
+    "other_shards_empty": true,
+    "reason_count": 207,
+    "first_reasons": [
+      "unowned input: docs/modules/CARGO_BINDINGS.json",
+      "unowned input: research/ndu_completion_20261219/PUBLISHED_WORK_AND_TASK_SCOPE_ZH.md",
+      "unowned input: research/ndu_completion_20261219/README.md",
+      "unowned input: research/ndu_completion_20261219/REPOSITORY_AUDIT_ZH.md"
+    ]
+  },
+  "current_queue": {
+    "run_id": 50556026694,
+    "run_created": "2026-12-19T23:51:45Z",
+    "sample_time_utc": "2026-12-19T23:55:18Z",
+    "repo_in_progress_runs": 24,
+    "repo_queued_runs": 241,
+    "jobs": [
+      {
+        "name": "Select blocking CI scope",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "runner_id": 0
+      },
+      {
+        "name": "Codespell",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 0
+      },
+      {
+        "name": "Blob size policy",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0
+      }
+    ],
+    "inference": "Consistent with repository-wide runner scheduling backlog across ARM and x86; exact billing/concurrency/provider-capacity reason is not exposed by these reads."
+  },
+  "minimal_proposal": {
+    "path": ".github/workflows/blocking-ci.yml",
+    "change": "Explicit --timeout-seconds 6600 for shard 0; retain 3600 for other shards. Existing job timeout remains 120/40 minutes. No runner count, selected tests, features, retries or assertion changes.",
+    "rationale": "The inner wrapper kills the combined helper builds, test build and execution after 60 minutes although the job already permits 120. The original cold path spent 45m11.922s before the first test."
+  },
+  "operational_proposal": "After integrating required fixes, freeze one exact branch head through its original CI gate. Recent pushes superseded previous own-branch blocking-ci runs under cancel-in-progress. Research can continue locally while that gate runs.",
+  "other_tasks_mutated": false,
+  "remote_mutations": false,
+  "limitation": "No current-head CI green claim. Remaining test duration after the forced stop was not measured.",
+  "applied_fix": {
+    "path": ".github/workflows/blocking-ci.yml",
+    "shard0_inner_timeout_seconds": 6600,
+    "other_shards_inner_timeout_seconds": 3600,
+    "outer_job_timeout_minutes": {
+      "shard0": 120,
+      "other_shards": 40
+    },
+    "source_head": "3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50",
+    "applicable_instructions": [
+      "AGENTS.md"
+    ],
+    "directory_inventory_verified_no_nested_agents": [
+      ".github",
+      ".github/workflows"
+    ],
+    "unchanged": [
+      "runner selection",
+      "job timeout",
+      "test selection",
+      "feature union",
+      "test assertions",
+      "retries",
+      "per-test timeouts"
+    ],
+    "original_ci_validation": "Pending on one final frozen head; longer remaining test execution has not yet been measured."
+  }
+}

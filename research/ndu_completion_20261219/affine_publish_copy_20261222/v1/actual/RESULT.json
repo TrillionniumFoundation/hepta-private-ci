@@ -1,0 +1,257 @@
+{
+  "attempted_not_passed": 0,
+  "bootstrap_read_reservation": 19059,
+  "cases": [
+    {
+      "attempted": true,
+      "name": "P01_caller_contract_nonvacuous",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 0,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P02_complete_prefix_capacity_and_registers",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 1,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P03_selected_extents_nonwrapping_disjoint",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 2,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P04_prefix_memory_base_case",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 3,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P05_source_byte_unchanged_by_prior_stores",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 4,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P06_all_address_inductive_store_step",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 5,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P07_complete_snapshot_copy_specification",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 6,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P08_per_byte_bounds_and_decreasing_rank",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 7,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P09_mutant_missing_direction_clear",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 8,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P10_mutant_count_255",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 9,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P11_mutant_source_offset_omitted",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 10,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "P12_mutant_overlapping_source",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 11,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "detail": {
+        "actual_sat": 5,
+        "actual_unknown": 0,
+        "actual_unsat": 7,
+        "complete": true,
+        "preserved": [
+          {
+            "query": "publish-00-caller_contract_nonvacuous.smt2",
+            "query_sha256": "1dcb00bbeb9b6e015a420c44282d24dd607a66a163639815c90fd25de4e22543",
+            "result_sha256": "566ac06f3a3f7438818576b0e51775fe387a04a66e7854c7ffd79590992b69ca"
+          },
+          {
+            "query": "publish-01-complete_prefix_capacity_and_registers.smt2",
+            "query_sha256": "61886cd87c4d40d8e6665bd9d08a69ec8d15dbbcf0f3833dcae463526413fe47",
+            "result_sha256": "de0c2d22059f6470247728c04d24ee417254e375d6f6698909695f6c0376f12c"
+          },
+          {
+            "query": "publish-02-selected_extents_nonwrapping_disjoint.smt2",
+            "query_sha256": "49f29209b4b8a03e98aa5971f553a0f1b33bbfdf32eb11fd69930aec0d3e9d9d",
+            "result_sha256": "b0bc2a85d02ba75eeb6819963bddec6477c699bad576dfd0cfc0b435183f90e1"
+          },
+          {
+            "query": "publish-03-prefix_memory_base_case.smt2",
+            "query_sha256": "eeef45e515521d2b28cb5faa8fa4e4c10bd0edf5b927d54aba397d8f9faddc4c",
+            "result_sha256": "d4d82b6d267b2989d0c07ede54bec01273f83f511aaf9138acaea5fec7250501"
+          },
+          {
+            "query": "publish-04-source_byte_unchanged_by_prior_stores.smt2",
+            "query_sha256": "f225d0c8393b3804961971c96f70385aac992b250a4e54a650599d961d8a7fbc",
+            "result_sha256": "8503a9beaaaa16a6106af6cab25a855eebdf7aa785ce55698a5f16963eab328d"
+          },
+          {
+            "query": "publish-05-all_address_inductive_store_step.smt2",
+            "query_sha256": "8ebc7f314adf805525cb40377719c9bb992e027f26cdb0e98db18a602de99bb3",
+            "result_sha256": "ba64af8c29c1b571d6376771bd407fe0547fe8b4d8595698e6e86c7b2d95519e"
+          },
+          {
+            "query": "publish-06-complete_snapshot_copy_specification.smt2",
+            "query_sha256": "4aa6cfb4aea5890aca35a47f4daf97abf58fd2708a5ad2b53f5e8142cc75756c",
+            "result_sha256": "7e41266e60e05bad2ad329b111fcb8f0738319a423e183b8f0dc8bed67b585b4"
+          },
+          {
+            "query": "publish-07-per_byte_bounds_and_decreasing_rank.smt2",
+            "query_sha256": "e0ef4cc74ea101d1e786fb3adf9a180b69ebe24841e95b8827462c5529c3ee07",
+            "result_sha256": "657eaceba17f0d00be7074fa4ef732a7e1f73a26da698e967aa62adbc09d9d22"
+          },
+          {
+            "query": "publish-08-mutant_missing_direction_clear.smt2",
+            "query_sha256": "b686b101e948f5eada57d313b1c9c66b0f25b3c70c2a925dfde26a62b0cb7a48",
+            "result_sha256": "e3e8039d5873e4c29979aa6e86bcc782fbc9c8f2061ce1f02bb2334f865aeb3c"
+          },
+          {
+            "query": "publish-09-mutant_count_255.smt2",
+            "query_sha256": "35ac1926df73bff816c6ea8653913054a3850d3a4a4dc435beb67cbd4ca90dc5",
+            "result_sha256": "040311cddb4df12202a2dadb592fe231e064ca91b09ef22bd19e165d4e449d01"
+          },
+          {
+            "query": "publish-10-mutant_source_offset_omitted.smt2",
+            "query_sha256": "e6b38ca90d288fc6ffd060802345aa8f23651e6ec0c5a47258ae9fd0ed9ba6f7",
+            "result_sha256": "56d0408b82234271165f7098400a6ed298133b4ce9fa2cd656172a68e670f63b"
+          },
+          {
+            "query": "publish-11-mutant_overlapping_source.smt2",
+            "query_sha256": "0d3e54210257a2b4264568ee64f7b10a889002f2eb8b5a51f4bea7ec7719e232",
+            "result_sha256": "624b4a8ea8f12fdc3fe34e8a99dd82fae76ec19596e3486e1f68169bbe7787cd"
+          }
+        ],
+        "query_files": 24,
+        "query_pairs": 12,
+        "schema": "hepta.hia.publish-copy.saved-query-check.v1",
+        "scope": "Conditional fixed-window model and induction only.",
+        "script_and_result_bytes": 31831,
+        "serialized_receipt_authorizes_execution": false
+      },
+      "name": "P13_saved_query_custody",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication window extent",
+      "attempted": true,
+      "name": "P14_short_window",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 200
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication exact instruction bytes",
+      "attempted": true,
+      "name": "P15_changed_branch_displacement",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 201
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication exact instruction bytes",
+      "attempted": true,
+      "name": "P16_direction_opcode_changed",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 201
+    }
+  ],
+  "cleanup_errors": [],
+  "compiler_before_after_equal": true,
+  "elapsed_before_metadata_seconds": 4.274076978908852,
+  "first_error": null,
+  "fixed_template_cases": {
+    "extra_solver_checks": 0,
+    "fixture_bytes": [
+      200,
+      201,
+      201
+    ],
+    "same_original_image": true,
+    "synthetic_negative_cases": 3
+  },
+  "inherited_before_after_equal": true,
+  "input_before_after_equal": true,
+  "neural_model_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "new_leaf_solver_calls": 0,
+  "new_solver_checks": {
+    "answers": {
+      "sat": 5,
+      "unknown": 0,
+      "unsat": 7
+    },
+    "planned_max": 12,
+    "returned": 12,
+    "started": 12
+  },
+  "not_run_cases": 0,
+  "passed": true,
+  "production_adopted": false,
+  "requires_actual_H0_and_full_EOF": true,
+  "schema": "ndu.affine-publish-copy-qualification.v1",
+  "source_before_after_equal": true,
+  "tracked_io_before_metadata": {
+    "os_close_attempts": 2246,
+    "os_open_attempts": 2246,
+    "os_read_calls": 5066,
+    "read_calls": 2246,
+    "read_reserved": 72920809,
+    "read_returned": 72918563
+  },
+  "whole_affine_proved": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.ndu.fixed-cohort-cluster-reporting-plan.v1",
+  "purpose": "Read-only deterministic summaries of frozen score artifacts; no new target access or method selection",
+  "packets": 32,
+  "participants": ["P17", "P21", "P24", "P29"],
+  "packets_per_participant": 8,
+  "cluster_weight": "1/4",
+  "policy_counts_by_score_schema": {"hepta.ndu.sealed-critic-prefix-scores.v1": 23, "hepta.ndu.actual-online-policy-scores.v1": 3, "hepta.ndu.raw-constrained-prefix-scores.v1": 15},
+  "per_policy": ["All original participant quality/cost/CE aggregates", "Equal-participant mean quality and exact-caption rate", "Mean participant total cost and mean per-caption cost", "Arithmetic mean of four participant CEs", "Original pooled 32-caption empirical CE retained separately"],
+  "paired": "Fixed primary minus every other declared policy, per participant and in equal-participant means; preserve all policies and rates",
+  "primary_by_score_schema": {
+    "hepta.ndu.sealed-critic-prefix-scores.v1": "ndu/known_projected/eta_1_256",
+    "hepta.ndu.actual-online-policy-scores.v1": "ndu/known_projected/eta_1_256",
+    "hepta.ndu.raw-constrained-prefix-scores.v1": "ndu/uncertainty10/eta_1_256"
+  },
+  "ce_distinction": "Mean participant CE is a descriptive statistic, not pooled global NDU CE. Equal cluster sizes equate pooled moment weighting with quarter-weighted cluster moments, not quarter-weighted CEs.",
+  "cost_distinction": "Actual execution and counterfactual replay preserve their original provenance",
+  "inference": {
+    "independent_population_units_claimed": false,
+    "thirty_two_rows_treated_as_independent_sample": false,
+    "population_confidence_bounds": false,
+    "bootstrap": false,
+    "significance_testing": false,
+    "generalization_claim": "Description of this deterministically hash-selected fixed cohort only"
+  },
+  "read_scoring_targets": false,
+  "change_frozen_policy_or_scoring_protocol": false
+}

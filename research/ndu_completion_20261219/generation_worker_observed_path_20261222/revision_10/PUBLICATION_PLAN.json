@@ -1,0 +1,81 @@
+{
+  "schema": "ndu.worker.v10.publication-guidance.v1",
+  "maximum_actual_changed_lines_per_group": 499,
+  "semantic_code_revision": {
+    "new_or_changed_added": 388,
+    "removed": 72,
+    "total": 460
+  },
+  "new_directory_publication_must_also_respect_full_added_lines": true,
+  "suggested_full_file_groups": [
+    [
+      "source_v1/cache_repair_epoch.py",
+      "source_v1/compile_resources.py"
+    ],
+    [
+      "source_v1/warm_state.py",
+      "source_v1/run_stage.py",
+      "source_v1/worker_proc_observation.py"
+    ],
+    [
+      "source_v1/byte_inputs.py",
+      "source_v1/worker_disk.py"
+    ],
+    [
+      "source_v1/worker_build.py",
+      "source_v1/observed_path_tests.rs"
+    ],
+    [
+      "source_v1/BUILD_AUTH.template.json",
+      "source_v1/HOST_RUNTIME_EPOCH.json"
+    ],
+    [
+      "source_v1/SOURCE_BINDINGS.json"
+    ],
+    [
+      "source_v1/PROTOCOL_ZH.md",
+      "source_v1/SOURCE_FREEZE.json",
+      "MATERIALIZATION_MAP.json",
+      "NORMAL_REF_REUSE.json"
+    ],
+    [
+      "CORE_INDEX.json"
+    ],
+    [
+      "V9_TO_V10_CORE.patch"
+    ],
+    [
+      "V9_TO_V10_METADATA.patch.part01"
+    ],
+    [
+      "V9_TO_V10_METADATA.patch.part02"
+    ],
+    [
+      "V9_TO_V10_METADATA.patch.part03",
+      "METADATA_PATCH_PARTS.json",
+      "BUDGET_AND_SCOPE.json",
+      "README_ZH.md"
+    ],
+    [
+      "REQUESTS.json",
+      "STATIC_BYTE_CHECKS.json"
+    ],
+    [
+      "PUBLICATION_PLAN.json",
+      "SOURCE_MANIFEST.json",
+      "DELIVERY_INDEX.json"
+    ]
+  ],
+  "existing580line_worker_inputs": {
+    "parent_blob": "671d972095d2cf8cc150387a3b3c005b554ec746",
+    "new_blob": "ef6fbe4bd8d3dc1199a80e8991c8552df63027d6",
+    "exact_diff": {
+      "added": 1,
+      "removed": 1
+    },
+    "if_new_path_materialized_in_Git": "Root may publish fixed first450 lines, then fixed remaining130; only the final full frozen blob is admissible. Intermediate commits are not execution ready."
+  },
+  "no_execution_until_complete_normal_ref_and_whole_SHA_match": true,
+  "author_commits": 0,
+  "author_ref_updates": 0
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.ndu.sealed-online-followup-execution.v1",
+  "source_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "argv": [
+    "python3",
+    "/workspace/scratch/cbdf55926d5a/hepta-private-ci/research/ndu_completion_20261219/generative_controller/score_online.py",
+    "--artifacts",
+    "/workspace/scratch/cbdf55926d5a/hepta-private-ci/research/ndu_completion_20261219/continuation_runtime/generative_online_v1",
+    "--bundle",
+    "/workspace/scratch/cbdf55926d5a/hepta-private-ci/research/ndu_completion_20261219/generative_controller/online_v1/frozen_bundle_v2",
+    "--selection-manifest",
+    "/workspace/scratch/cbdf55926d5a/hepta-private-ci/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/SELECTION_MANIFEST.json",
+    "--targets",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/scoring_only/TARGETS_sealed_test.json",
+    "--out",
+    "/workspace/scratch/cbdf55926d5a/hepta-private-ci/research/ndu_completion_20261219/online_scoring_followup_20261219/scores"
+  ],
+  "cwd": "/workspace/scratch/cbdf55926d5a/hepta-private-ci",
+  "python": "3.12.16",
+  "time_zone": "America/New_York",
+  "started_at": "2026-12-19T23:00:03.065369-05:00",
+  "source_before": {
+    "score_online.py": {
+      "bytes": 6894,
+      "sha256": "265053ba562ab260a1b352d31006921936e8f9b3726d79d7453d97dc4a50550a"
+    },
+    "online_admission.py": {
+      "bytes": 14201,
+      "sha256": "1992728ddbe824efa2bba4bb68c871d3cf47ebf368a13f8c2dee1936439c16ec"
+    },
+    "score_decisions.py": {
+      "bytes": 7444,
+      "sha256": "2c95806e7254c14a7828b1efa8cd2592210c0f618091f53b5a7ff1163dfade29"
+    },
+    "freeze_decisions.py": {
+      "bytes": 12220,
+      "sha256": "a09468ee45c35c87e2174e109156ce311c032a842072ed911b5d0d60b19184be"
+    },
+    "critic_inference.py": {
+      "bytes": 3732,
+      "sha256": "2dd2d1ca1a815432d921b7d1ffb977b58fbfd909a2601893bc6a82a27d91759e"
+    },
+    "online_v1/online_contract.py": {
+      "bytes": 4440,
+      "sha256": "26c31b606746792a1b8fe8e0f513767fb39c9fd291a1357fc576293eda50f3b0"
+    },
+    "online_v1/run_cloud.py": {
+      "bytes": 18270,
+      "sha256": "c26f37b00a423a82d83bca821d01e151f02e547e923b9473cff9f82cf8137a19"
+    }
+  },
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "original_inputs_modified": false,
+  "sealed_target_read_before_scorer": false,
+  "finished_at": "2026-12-19T23:00:03.779937-05:00",
+  "wall_seconds": 0.714249104999908,
+  "exit_code": 0,
+  "source_after": {
+    "score_online.py": {
+      "bytes": 6894,
+      "sha256": "265053ba562ab260a1b352d31006921936e8f9b3726d79d7453d97dc4a50550a"
+    },
+    "online_admission.py": {
+      "bytes": 14201,
+      "sha256": "1992728ddbe824efa2bba4bb68c871d3cf47ebf368a13f8c2dee1936439c16ec"
+    },
+    "score_decisions.py": {
+      "bytes": 7444,
+      "sha256": "2c95806e7254c14a7828b1efa8cd2592210c0f618091f53b5a7ff1163dfade29"
+    },
+    "freeze_decisions.py": {
+      "bytes": 12220,
+      "sha256": "a09468ee45c35c87e2174e109156ce311c032a842072ed911b5d0d60b19184be"
+    },
+    "critic_inference.py": {
+      "bytes": 3732,
+      "sha256": "2dd2d1ca1a815432d921b7d1ffb977b58fbfd909a2601893bc6a82a27d91759e"
+    },
+    "online_v1/online_contract.py": {
+      "bytes": 4440,
+      "sha256": "26c31b606746792a1b8fe8e0f513767fb39c9fd291a1357fc576293eda50f3b0"
+    },
+    "online_v1/run_cloud.py": {
+      "bytes": 18270,
+      "sha256": "c26f37b00a423a82d83bca821d01e151f02e547e923b9473cff9f82cf8137a19"
+    }
+  },
+  "source_unchanged": true,
+  "admission_artifact_exists": true,
+  "score_artifact_exists": true,
+  "failure_artifact_exists": false,
+  "passed": true
+}

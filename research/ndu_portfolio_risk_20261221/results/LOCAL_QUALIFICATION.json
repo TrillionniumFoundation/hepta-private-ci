@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.ndu.local-qualification.v1",
+  "successful": true,
+  "tests_run": 25,
+  "modules": [
+    "test_risk",
+    "test_control_bounds",
+    "test_materialize_reproduction",
+    "test_verify_numpy"
+  ],
+  "excludes_torch_modules": true,
+  "independent_forward_report": "NUMPY_FORWARD_VERIFY.json",
+  "execution_note": "An executor reconnect interrupted the first forward-only report run before it wrote output. After confirming no process or output remained, the read-only verification was rerun and exited 0; no training job was replayed."
+}

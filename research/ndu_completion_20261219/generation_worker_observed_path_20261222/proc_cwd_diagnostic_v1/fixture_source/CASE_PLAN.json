@@ -1,0 +1,43 @@
+{
+  "schema": "ndu.worker.proc-cwd.real-files.plan.v1",
+  "cases": [
+    {
+      "id": "P01",
+      "input": "owned chmod-000 parent denies os.readlink",
+      "expected": "PermissionError; no privilege escalation"
+    },
+    {
+      "id": "P02",
+      "input": "same denied path through cwd_diagnostic",
+      "expected": "None; one attempt, zero returns/bytes; unknown with null returned_bytes; incomplete cwd coverage"
+    },
+    {
+      "id": "P03",
+      "input": "readable owned link points into retained v1 root",
+      "expected": "exact production final match predicate rejects"
+    },
+    {
+      "id": "P04",
+      "input": "two ordinary cgroup files each name one exact bound unit",
+      "expected": "both production cgroup_scope calls reject before any cwd attempt"
+    },
+    {
+      "id": "P05",
+      "input": "owned chmod-000 parent hides cgroup file",
+      "expected": "PermissionError propagates; no optional cwd-unknown conversion"
+    },
+    {
+      "id": "P06",
+      "input": "readlink on ordinary regular file",
+      "expected": "non-PermissionError OSError propagates; no cwd-unknown conversion"
+    }
+  ],
+  "expected_cases": 6,
+  "execute_only_after_root_review": true,
+  "actual": null,
+  "live_proc_scan": false,
+  "mock_os": false,
+  "compiler": false,
+  "model": false,
+  "owned_files_retained": true
+}

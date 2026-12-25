@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.dynamic-information.fixed-hand-checks.v1",
+  "scope": "finite rational identities and counterexamples only",
+  "cases": [
+    {
+      "name": "H01_complete_public_history_vs_erased_encoder",
+      "passed": true,
+      "policies": [
+        "15/32",
+        "3/8",
+        "9/16",
+        "15/32"
+      ],
+      "best": "3/8",
+      "best_erased": "15/32",
+      "gap": "3/32"
+    },
+    {
+      "name": "H02_same_physical_belief_and_mean_prefix_different_tilt",
+      "passed": true,
+      "same_pi": [
+        "1/2",
+        "1/2"
+      ],
+      "same_d": "5/8",
+      "conditional_moments": [
+        "3/8",
+        "9/16"
+      ],
+      "rho0": [
+        "4/5",
+        "1/5"
+      ]
+    },
+    {
+      "name": "H03_joint_filter_q_can_exceed_one",
+      "passed": true,
+      "physical_mass": "1/1",
+      "risk_mass": "17/10",
+      "sigma_after": [
+        [
+          "3/2",
+          "1/32"
+        ],
+        [
+          "1/2",
+          "3/32"
+        ]
+      ],
+      "physical_after": [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ]
+      ]
+    },
+    {
+      "name": "H04_normalized_physical_cost_Bellman",
+      "passed": true,
+      "xi": "2/5",
+      "xi_after": [
+        "8/49",
+        "8/19"
+      ],
+      "W": "29/16",
+      "w": "29/10",
+      "d": "5/8"
+    },
+    {
+      "name": "H05_physical_cost_not_risk_weighted",
+      "passed": true,
+      "physical_cost": "3/1",
+      "wrong_tilted_cost": "3/2",
+      "priced_cost": "3/4",
+      "wrong_priced_cost": "3/8"
+    },
+    {
+      "name": "H06_observed_prefix_reduces_to_original_xi_over_q",
+      "passed": true,
+      "xi": "1/6",
+      "next_xi": "1/12"
+    },
+    {
+      "name": "H07_shared_atom_and_reset_do_not_erase_prefix",
+      "passed": true,
+      "same_atom_product": "5/2",
+      "wrong_independent_product": "9/4",
+      "wrong_reset_to_one": "3/2"
+    },
+    {
+      "name": "H08_zero_probability_branch_has_no_fabricated_posterior",
+      "passed": true,
+      "physical_probability": "0/1",
+      "risk_probability": "0/1",
+      "division_rejected": true
+    },
+    {
+      "name": "H09_same_first_tilt_not_sufficient_for_two_exponentials",
+      "passed": true,
+      "E_Y": "131/160",
+      "E_Y2": "859/640",
+      "difference_low_D2": "-13/2560",
+      "difference_high_D2": "167/10240"
+    },
+    {
+      "name": "H10_general_phi_history_vs_compressed",
+      "passed": true,
+      "history_optimal": "3987/5120",
+      "constant_A": "25/32",
+      "constant_B": "3223/4096",
+      "best_erased_gap": "13/5120"
+    }
+  ],
+  "work": {
+    "rational_operations": 257,
+    "integer_checks": 2414,
+    "gcd_steps": 1120,
+    "max_integer_bits": 26
+  },
+  "cap": {
+    "rational_operations": 20000,
+    "integer_checks": 100000,
+    "integer_bits": 4096
+  },
+  "new_model": 0,
+  "new_ad": 0,
+  "new_exp": 0,
+  "new_log": 0,
+  "new_h": 0,
+  "execution_kind": "actual session JS after fixing source; no host/H",
+  "source": {
+    "bytes": 7687,
+    "sha256": "1f9ab99b96d0215f19df28ff09a6fcee143a6b8cea9c899599557192aa758a51",
+    "lines": 124
+  },
+  "entry": "runDynamicInformationChecks",
+  "not_a_runtime_qualification": true
+}

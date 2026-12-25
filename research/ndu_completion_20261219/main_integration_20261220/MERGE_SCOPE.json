@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.ndu.main-integration-scope.v1",
+  "created_utc": "2026-12-20T08:10:51.578012+00:00",
+  "status": "source integration in progress; merged-source tests not yet executed",
+  "research_parent": "284a3f3a1845e7b03062aab2bdc3801dcfb31c7e",
+  "main_parent": "e833fb60650dc4c79dd7c9b68e11ccc27fa62494",
+  "merge_base": "47601b765ac1f6831bb0403a64cb42200729850b",
+  "merge_base_evidence": "GitHub compare main e833fb6 against research e45bf2d8 returned this exact merge_base; subsequent research commits add only research files. Native git merge-tree --write-tree --merge-base used fixed snapshots.",
+  "main_commits_since_base": 13,
+  "main_changed_paths": [
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-core/src/lib.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/NEURON_FEATURE_GRANT_V2.md"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_issuer_test_support.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-neuron/src/lib.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-neuron/src/metrics.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/test_hepta_cell_population.py"
+    }
+  ],
+  "main_changed_path_count": 38,
+  "three_way_text_conflicts": [
+    "codex-rs/hepta-infer-core/src/durable_control.rs"
+  ],
+  "semantic_resolution_files": [
+    "codex-rs/hepta-infer-core/src/durable_control.rs",
+    "codex-rs/hepta-infer-core/src/local_candidate_completion.rs",
+    "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+    "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+    "codex-rs/hepta-infer-core/src/native_control.rs"
+  ],
+  "reservation_transition_rules": {
+    "ordinary_or_native_append": "C_current + L_current + N_current",
+    "capture_commit": "C_next + L_current + N_current",
+    "local_candidate_commit": "C_current + L_next + N_current",
+    "neuron_feature_commit": "C_current + L_current + N_next",
+    "cold_replay": "journal_bytes + C + L + N <= MAX_JOURNAL_BYTES",
+    "new_native_admission": "journal_bytes + C + L + N <= MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES"
+  },
+  "tests_planned": [
+    "mixed pending journals, terminal release, idempotency and cold replay",
+    "bounded capacity accounting and native headroom",
+    "existing core, worker-host and neuron scoped suite",
+    "build hepta-cell-population and execute its four existing Python subprocess tests"
+  ],
+  "prior_native_gate": {
+    "result": "285 passed, 1 skipped",
+    "included_main_parent": false,
+    "reference": "../continuation_audit_20261220/NATIVE_FINAL_SOURCE_GATE_ZH.md"
+  },
+  "original_cloud_training_replayed": false,
+  "fixture_correction": {
+    "path": "scripts/test_hepta_cell_population.py",
+    "before": "Seven valid Cell heads emitted in noncanonical order; static read of production Population.validate showed first install would reject. Original CLI execution was not performed here.",
+    "after": "Sort the same seven names to meet the existing strictly ascending contract. Production validation and test assertions unchanged.",
+    "local_check": "AST parse and actual population() emitted unique sorted names."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "automatic_execution_retries": 0,
+  "native_observer_success_is_not_training_success": true,
+  "observations": [
+    {
+      "observation": "v4_observer_old_status",
+      "query_succeeded": true,
+      "result": {
+        "at_unix_ms": 1797745945187,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 2,
+        "job_id": "1a29201670b-774e-b676",
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "retained_private_tool_return_json": {
+        "bytes": 1005,
+        "sha256": "126bd8a76e5b31a09f57a0b5572169e836ad1cec9dbf80feb156e781a00e1f96"
+      }
+    },
+    {
+      "observation": "v4_provider_observer_status",
+      "query_succeeded": true,
+      "result": {
+        "at_unix_ms": 1797770657449,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2937b0b7f-774e-c4cf",
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "retained_private_tool_return_json": {
+        "bytes": 1012,
+        "sha256": "0a3634347a500914572e1251f2e7b6f5a0e8d2d0e6abdde0649b16a4000a549e"
+      }
+    },
+    {
+      "error_class": "ssh_original_deadline_expired",
+      "interpreted_business_terminal": null,
+      "observation": "v4_router_observer_status_lookup_failed",
+      "queried_job_id": "1a292899d7e-774e-bd35",
+      "query_succeeded": false,
+      "retained_private_tool_return_json": {
+        "bytes": 278,
+        "sha256": "69abef2cbf039654cb31622e3fffb48deb045aea6b5e5094a92097ea81cbba70"
+      }
+    },
+    {
+      "error_class": "original_job_directory_missing",
+      "interpreted_business_terminal": null,
+      "observation": "v4_inventory_original_status",
+      "queried_job_id": "1a29202e9c3-774e-b690",
+      "query_succeeded": false,
+      "retained_private_tool_return_json": {
+        "bytes": 566,
+        "sha256": "19e3a0cd2c3e1c2d6debf30a0c766f2a27b3d3e676bbde640e07c9e9b7744ccf"
+      }
+    },
+    {
+      "observation": "v4_collector_fence_one_status",
+      "query_succeeded": true,
+      "result": {
+        "authority_scope": "current_fence_only",
+        "automatic_retry": false,
+        "business_effects_reverted": false,
+        "current_process_quiescence_verified": false,
+        "fence_sha256": "8eeb20b01e6f32acc2a1c086feb4430aa906cd8d2709bc88f60e3344195053f7",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "historical_output_available": false,
+        "job_id": "1a291f9fe2d-774e-b616",
+        "original_request_must_not_be_replayed": true,
+        "output_complete": false,
+        "state": "retired_unobserved",
+        "status_authoritative": true
+      },
+      "retained_private_tool_return_json": {
+        "bytes": 1670,
+        "sha256": "e6a4372b73d1cce26b5fd0f50c96e4e92db74ec3c79721aa4a1dac64be7f2cef"
+      }
+    },
+    {
+      "observation": "v4_collector_fence_two_status",
+      "query_succeeded": true,
+      "result": {
+        "authority_scope": "current_fence_only",
+        "automatic_retry": false,
+        "business_effects_reverted": false,
+        "current_process_quiescence_verified": false,
+        "fence_sha256": "844465ac1be091dd4bb392aab999b19f04e2c222fcad2d77a226bc48fb92c90e",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "historical_output_available": false,
+        "job_id": "1a291fd571c-774e-b64a",
+        "original_request_must_not_be_replayed": true,
+        "output_complete": false,
+        "state": "retired_unobserved",
+        "status_authoritative": true
+      },
+      "retained_private_tool_return_json": {
+        "bytes": 1670,
+        "sha256": "e89bf7d9d0a209ad411d6b3f7a1aca5e086325dfe987bd9f9dd6467d86248884"
+      }
+    }
+  ],
+  "observed_on": "2026-12-20 America/New_York",
+  "old_provider_stdout": {
+    "v4_observer_old_read.stderr.log": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v4_observer_old_read.stdout.log": {
+      "bytes": 60,
+      "complete": true,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "v4_provider_observer_read.stderr.log": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v4_provider_observer_read.stdout.log": {
+      "bytes": 5524,
+      "complete": true,
+      "sha256": "940e05bdeda996da47086e88392bb0fb174fa56cb2ad34f2645a2162ccf2b4cd"
+    }
+  },
+  "schema": "hepta.ndu.cloud-status.public-native-observations.v1",
+  "scope": "Existing related native operator jobs only"
+}

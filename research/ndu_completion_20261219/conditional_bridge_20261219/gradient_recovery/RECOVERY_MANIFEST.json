@@ -1,0 +1,42 @@
+{
+  "cause": "Shared workspace filesystem full; apply_patch partially wrote a previously complete new checker.",
+  "truncated_source_bytes": 8192,
+  "truncated_source_sha256": "84a1cbaa4a5a8fe26f4b1723b617cc592c8af3276abc1822a8c650e50627af01",
+  "previous_result_sha256": "d75973da45cc78baa811db09d9f564d42a8b255760c9367cebe67006053a1c7b",
+  "previous_executed_source_sha256": "620349c5f7e87923a58fc1a285ffdf41813ef2b37c1ec1ff0f3384eca5553289",
+  "new_repository_location": "/tmp/hepta-private-ci-cbdf-worktree",
+  "cloud_training_performed_by_this_recovery": false,
+  "reconstructed_original_source": {
+    "file": "before_recovery_source.py",
+    "bytes": 10627,
+    "sha256": "620349c5f7e87923a58fc1a285ffdf41813ef2b37c1ec1ff0f3384eca5553289",
+    "matches_original_executed_source": true
+  },
+  "after_recovery": {
+    "check_grouped_ndu_gradient.py": {
+      "bytes": 12138,
+      "sha256": "1799f6cef33bf8509703043c720aff50246688bc22414dcec2f30ca631a174b7"
+    },
+    "grouped_ndu_gradient_checks.json": {
+      "bytes": 7201,
+      "sha256": "6cf4677bf5ed7b185e797f578ff9f022eaa3639f1d9105258b5925480cd0b715"
+    }
+  },
+  "numerical_comparison": {
+    "original_leaf_values_compared": 111,
+    "original_values_identical": true,
+    "excluded_observational_fields": [
+      "source_sha256",
+      "elapsed_seconds"
+    ],
+    "new_fields": "LOO unbiased moment estimator exact rational and finite-sum expectations, bias and MSE"
+  },
+  "root_independent_rerun": {
+    "file": "root_rerun_checks.json",
+    "bytes": 7201,
+    "sha256": "c568893880462660098a7117de5a88d70f8abfa01acf3889ee048825e803e1cc",
+    "elapsed_seconds": 0.24969520900049247,
+    "reason": "Root independently reran the unchanged checker before publication; its default output replaced only the elapsed observation in the current JSON. This exact rerun raw file is retained here.",
+    "restoration": "Reconstructed prior result bytes by restoring the previously observed elapsed_seconds=0.15274677200068254; full SHA256 exactly matches the already communicated result identity. All numerical fields of both runs are retained."
+  }
+}

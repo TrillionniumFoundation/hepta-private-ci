@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.robust-vertex.numeric-predeclared-requests.v1",
+  "source_only": true,
+  "Root_sole_dispatch": true,
+  "stages": [
+    {
+      "stage": "qualification",
+      "idempotency_key": "ndu-e96-robust-numeric-qualification-282018167c22-v1",
+      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-numeric-qualification-282018167c22-v1",
+      "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v1/run_numeric_vertex.py",
+        "qualification",
+        "ABSOLUTE_ROOT_WRITTEN_AUTH",
+        "ACTUAL_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "H_seconds": 300,
+      "work_seconds": 240,
+      "final_seconds": 280,
+      "RAM_MiB": 1024,
+      "CPU_percent": 100,
+      "output_MiB": 192,
+      "output_files": 64,
+      "finite_outcomes": 25,
+      "API_attempts": 45,
+      "proposal_APIs": 21,
+      "independent_check_APIs": 23,
+      "bounded_value_APIs": 1,
+      "expected_rejections": 9,
+      "actual_matrix_reads": 0,
+      "explicit_numeric_thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "successful_numeric_proposals": 20,
+      "successful_independent_checks": 16
+    },
+    {
+      "stage": "actual",
+      "idempotency_key": "ndu-e96-robust-numeric-actual-282018167c22-v1",
+      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-numeric-result-282018167c22-v1",
+      "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v1/run_numeric_vertex.py",
+        "actual",
+        "ABSOLUTE_ROOT_WRITTEN_AUTH",
+        "ACTUAL_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "H_seconds": 900,
+      "work_seconds": 840,
+      "final_seconds": 880,
+      "RAM_MiB": 4096,
+      "CPU_percent": 100,
+      "output_MiB": 192,
+      "output_files": 64,
+      "required_prior": "This exact published thin source and numeric core: 25 finite outcomes/45 APIs, actual H0 plus complete/durable/confirmed both EOF, saved full RESULT.",
+      "proposal_API_upper": 6,
+      "independent_check_API_upper": 3,
+      "failure_rule": "Any global deadline, source/input/runtime/IO failure, exact cap/error, or cleanup failure stops later APIs/seeds with incomplete state. Root does not replay unknown/failed keys.",
+      "explicit_numeric_thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "numeric_modes_fixed": [
+        "uniform_root",
+        "strict_interior"
+      ],
+      "independent_dyadic_repair_grid_bits": 20,
+      "local_numerical_failure": "Only NumericalUnresolved from a saved numeric API may continue to the next predeclared API. It is never retried, is supplied as None to the checker, and remains unresolved. It is not an original-problem infeasibility conclusion.",
+      "passed_scope": "All three independent bounded classifications completed; does not imply any positive direction. Count positives separately."
+    }
+  ],
+  "actual_dispatches_created_here": 0
+}

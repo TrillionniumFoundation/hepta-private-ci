@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.ndu.f7-r4.actual-root-review.v1",
+  "H": {
+    "job_id": "1a2a9acbdcc-d253-1fd19",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 285,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "request_digest": "bb9ce15d35591be6a47544e9ff22c0e59ac5f6f0d8a9ac5ce253e611ce01b50d",
+    "idempotency_key": "ndu-affine-f7-loop-caller-qualification-282018167c22-v4"
+  },
+  "result": {
+    "passed": false,
+    "source_revision": 4,
+    "first_error": {
+      "message": "E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: f7 pairing complete canonical guard bijection",
+      "notes": [],
+      "type": "SafeCoreRejected"
+    },
+    "attempted_cases": 2,
+    "passed_cases": 1,
+    "incomplete_cases": 1,
+    "not_run_cases": 14,
+    "elapsed_before_stdout_seconds": 7.804959878092632
+  },
+  "all_original_files": 13,
+  "all_original_bytes": 1259672,
+  "full_original_read_and_SHA": true,
+  "all_manifest_entries_equal": true,
+  "query_result_and_proof_equal": [
+    {
+      "name": "f6_complete_core_total_jam_word_spec",
+      "result": "unsat",
+      "bytes": 3550,
+      "sha256": "8b84c77a5e227053646a780ac3e3945cba4233caf66f7b8a063eeeda4de57bc0",
+      "exact_separate_result_equal": true
+    },
+    {
+      "name": "caller_contract_nonvacuous",
+      "result": "sat",
+      "bytes": 1839,
+      "sha256": "a344696185678cc136b2f34217edf81245ebf5ab5028bddd19157f3d402e5494",
+      "exact_separate_result_equal": true
+    },
+    {
+      "name": "machine_memory_access_bounds",
+      "result": "unsat",
+      "bytes": 1845,
+      "sha256": "256e688fe0c9489fe78136b1f59912fcc45f5adabb7b13eb273352c8f1ac2a30",
+      "exact_separate_result_equal": true
+    },
+    {
+      "name": "sysv_stack_alignment_and_preservation",
+      "result": "unsat",
+      "bytes": 226970,
+      "sha256": "d3feabd5821041ea7b8efdea23ecf3356dda9994286f909de12090095bc1dda8",
+      "exact_separate_result_equal": true
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "result": "unsat",
+      "bytes": 399346,
+      "sha256": "fdf4039d8f258a899708f19625e44407a780aa083cef3939ce89bfcd4ebe70f5",
+      "exact_separate_result_equal": true
+    }
+  ],
+  "real_solver_calls": {
+    "started": 5,
+    "returned": 5,
+    "sat": 1,
+    "unsat": 4,
+    "unknown": 0
+  },
+  "sixth_query_started": false,
+  "terminal_memory_check": {
+    "reference_rows": 385,
+    "machine_rows": 385,
+    "all_return": true,
+    "all_Store8_structurally_equal": true,
+    "all_rows_normalized": true,
+    "guard_bijection_complete": false,
+    "helper_phase": "bijection"
+  },
+  "source_input_compiler_inherited_and_retained_callee_before_after_equal": true,
+  "cleanup_errors": [],
+  "ZIP": {
+    "files": 13,
+    "bytes": 1261942,
+    "sha256": "25ffb69d114ef17e32af49267722d090c2f8f9e2d2d5cec04926533eb17fb122",
+    "all_stored_payload_SHA_equal": true,
+    "independent_ZIP_parser_used": false
+  },
+  "scope": {
+    "full_F7_qualification_passed": false,
+    "semantic_counterexample_found": false,
+    "whole_affine_proved": false,
+    "hardware_ISA_proved": false,
+    "production_adopted": false,
+    "new_F7_actual_H_after_R4": false
+  },
+  "successor": {
+    "source_only": true,
+    "name": "coverage-conditioned scalar reduction",
+    "premises": "Current-run same-H/AST coverage UNSAT; all terminal returns share Store8(M,value); original priority scalar merges retained. No mutual exclusion or cross-side guard bijection is required."
+  }
+}

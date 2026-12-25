@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.e96.ideal-bridge.qualification-request-template.v1",
+  "status": "source_only_not_dispatched",
+  "stage": "qualify",
+  "program": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "pycache_prefix=/home/qian-qi/.cache/ndu-e96-ideal-pixel-bridge-result-282018167c22-v1/qualification_v1/pycache",
+    "/home/qian-qi/.cache/ndu-e96-ideal-pixel-bridge-source-282018167c22-v1/qualification_v1/run_bridge_qualification.py",
+    "qualify",
+    "ROOT_AUTH_PATH",
+    "ROOT_AUTH_SHA256"
+  ],
+  "cwd": "/home/qian-qi/.cache/ndu-e96-ideal-pixel-bridge-source-282018167c22-v1/qualification_v1",
+  "timeout_seconds": 120,
+  "memory_bytes": 268435456,
+  "cpu_percent": 100,
+  "idempotency_key": "ndu-e96-ideal-pixel-bridge-qualify-282018167c22-v1",
+  "cooperative_work_seconds": 100,
+  "final_seconds": 110,
+  "source_materialization": "Root must first materialize exact immutable blobs and verify the complete source manifest.",
+  "authorization": "Root alone writes real AUTH and dispatches this single work unit; this template is not authorization.",
+  "expected_files": [
+    "AUTHORIZATION_COPY.json",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "RUNTIME_BEFORE.json",
+    "RUNTIME_AFTER.json",
+    "ORACLES.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "late_failure_file": "TERMINAL_ERROR.json",
+  "future_actual_saved_data_request": null
+}

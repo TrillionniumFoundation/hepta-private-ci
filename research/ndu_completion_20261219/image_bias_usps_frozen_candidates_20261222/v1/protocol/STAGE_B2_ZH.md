@@ -1,0 +1,11 @@
+# B2：完整薄评价driver
+模型、BiasEdit、端点生成与指标实现逐字复用已完成producer；改变的是输入域、保存候选加载和完整2007循环。
+首次解码前写CANDIDATE_ADMISSION；保存转换后的x/target/labels/ids完整NPZ与原始压缩身份、转换元数据、完整ID顺序。
+每一行先实际baseline端点、再candidate端点，全部264生成器/120actor调用各自重算。目标/标签在各端点返回后才进入评价函数。
+q+由实际返回概率重新编表，完整320历史律与新图像输出均保存；不套旧V3下界，不把连续梯度当整数q+的导数。
+attempt级计时包住任何前置异常；每端点实际角色与Linear绑定恢复。最早失败、partial数组、IO错误锁存及首末身份均保留。
+每个TRACE逐数组记录shape/dtype/rawSHA，与相邻NPZ独立对应；另存三条CE_INTERVALS流，供后继root-mixture只读消费。
+所有负行与不可决CE区间都保留。流程passed和三候选是否accepted分开，拒绝候选不触发第二次拟合或评价。
+成功science目录预计395件，outer及完整科学共401件；192gzip流/12042 JSONL行，12042完整端点attempt。
+RESULT中的io_before_final_result/elapsed_before_result是写最终结果前窗口；entry和outer另记录含最终写入/manifest的真实窗口，不能相加冒称新增实验。
+此阶段没有任何候选import、数据解码、forward或数组计算。

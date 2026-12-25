@@ -1,0 +1,101 @@
+--- a/worker_disk.py
++++ b/worker_disk.py
+@@ -1,4 +1,4 @@
+-"""Account old Cargo assets, the retained failed v1, and a distinct owned v2."""
++"""Account original Cargo assets, retained failed v1/v2, and a distinct owned v3."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -12,7 +12,10 @@
+ AGGREGATE_LIMIT = 8 * GIB
+ NEW_ROOT_LIMIT = 6 * GIB
+ MINIMUM_FREE = 8 * GIB
+-RETAINED_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1")
++RETAINED_ROOTS = {
++    "retained_failed_v1": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1"),
++    "retained_failed_v2": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
++}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -24,13 +27,15 @@
+     minimum_free = MINIMUM_FREE
+ 
+     def __init__(self, old_link, old_target, deadline):
+-        require(RUN_ROOT != RETAINED_ROOT and not RUN_ROOT.is_relative_to(RETAINED_ROOT) and
+-                not RETAINED_ROOT.is_relative_to(RUN_ROOT), "distinct_preserved_and_new_roots")
++        roots = [*RETAINED_ROOTS.values(), RUN_ROOT]
++        require(all(a != b and not a.is_relative_to(b) and not b.is_relative_to(a)
++                    for i, a in enumerate(roots) for b in roots[i + 1:]),
++                "distinct_preserved_and_new_roots")
+         self.base = CargoDisk(old_link, old_target, deadline)
+         self.assets = self.base.report()["root"]
+         self.deadline = deadline
+         self.license_identities = {}
+-        self.retained_metadata = None
++        self.retained_metadata = {}
+         self.last = None
+         self.peak = 0
+ 
+@@ -121,23 +126,23 @@
+                             require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                     add_identity(relative, st)
+                     row["bytes"] += st.st_size
+-                    if label == "new_v2":
++                    if label == "new_v3":
+                         require(row["bytes"] <= NEW_ROOT_LIMIT, "new_owned_root_6GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_three_roots_8GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_four_roots_8GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+                 require(stamp(root_before) == stamp(root.lstat()), "closed_root_metadata")
+             row["metadata_sha256"] = digest.hexdigest()
+-            if label == "retained_failed_v1":
++            if label in RETAINED_ROOTS:
+                 identity = {"bytes": row["bytes"], "entries": row["entries"],
+                             "directories": row["directories"],
+                             "metadata_sha256": row["metadata_sha256"]}
+-                if self.retained_metadata is None:
+-                    self.retained_metadata = identity
+-                require(identity == self.retained_metadata, "retained_failed_root_unchanged")
++                if label not in self.retained_metadata:
++                    self.retained_metadata[label] = identity
++                require(identity == self.retained_metadata[label], "retained_failed_root_unchanged")
+             row["complete"] = True
+             return row["bytes"]
+         except BaseException as exc:
+@@ -151,9 +156,11 @@
+         try:
+             old = self.base.sample(root, deadline, strict)
+             self.last["old_assets_bytes"] = old
+-            retained = self.scan(RETAINED_ROOT, "retained_failed_v1", deadline, True, old)
+-            new = self.scan(RUN_ROOT, "new_v2", deadline, strict, old + retained)
+-            self.last.update(aggregate_bytes=old + retained + new, complete=True)
++            total = old
++            for label, retained in RETAINED_ROOTS.items():
++                total += self.scan(retained, label, deadline, True, total)
++            new = self.scan(RUN_ROOT, "new_v3", deadline, strict, total)
++            self.last.update(aggregate_bytes=total + new, complete=True)
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -163,12 +170,12 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v2", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v3", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                 "new_root_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+-                "old": self.base.report(), "retained_root": str(RETAINED_ROOT),
++                "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "new_root": str(RUN_ROOT), "retained_metadata": self.retained_metadata,
+                 "peak_sum_bytes": self.peak, "last": self.last,
+-                "new_license_identity": self.license_identities.get("new_v2"),
+-                "retained_license_identity": self.license_identities.get("retained_failed_v1")}
++                "new_license_identity": self.license_identities.get("new_v3"),
++                "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}

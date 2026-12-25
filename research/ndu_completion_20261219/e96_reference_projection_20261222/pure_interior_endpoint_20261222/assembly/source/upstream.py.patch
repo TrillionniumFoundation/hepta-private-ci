@@ -1,0 +1,50 @@
+--- a/upstream.py
++++ b/upstream.py
+@@ -20,14 +20,34 @@
+     need(mapping["schema"] == "hepta.root-law-bias.mechanical.v1"
+          and mapping["parent_commit"] == PARENT and mapping["parent_freeze_sha256"] == PARENT_SHA,
+          "mechanical_reference_contract")
++    epoch=json.loads((root/"execution/EPOCH_BINDINGS.json").read_bytes())
++    need(epoch["schema"]=="hepta.e96.explicit-physical-epoch-binding.v1"
++         and epoch["actual"] is True
++         and epoch["epoch_source_manifest"]==dict(bytes=987,
++             sha256="4463d4d1b3f53ac05c7b71fb767b550d0c371b78cd1a0a5417ca96d9ae82bf1b"),
++         "new_runtime_epoch_identity_not_original_mechanical_bytes")
++    changed={"execution/RUNTIME.json":epoch["files"]["RUNTIME_EPOCH.json"],
++        "execution/runtime_extra.py":dict(bytes=2989,
++            sha256="6d8e3f0a258973410982161796dd95cc266934e473061ef33d77ebde9f2d604c")}
++    need(len(mapping["files"])==24 and set(changed)<=set(mapping["files"]),
++         "all_24_historical_relations_two_explicit_epoch_replacements")
++    observed,historical,new_epoch={},{},{}
+-    observed = {}
+     for name, row in mapping["files"].items():
+         original = Path(row["path"])
+         need(original.is_relative_to(parent.parent), "mechanical_parent_scope")
+         pin = {k: row[k] for k in ("bytes", "sha256")}
+         need(frozen["files"][str(original.relative_to(parent.parent))] == pin
++             and identity(original) == pin,"historical_reference:" + name)
++        historical[name]=dict(original=row,identity=pin)
++        actual=identity(root/name)
++        if name in changed:
++            need(actual==changed[name],"explicit_new_epoch_reference:" + name)
++            new_epoch[name]=dict(original_identity=pin,actual=actual,
++                original_bytes_reused=False)
++        else:
++            need(actual==pin,"unchanged_reference:" + name)
++            observed[name]=dict(original=row,actual=pin)
++    need(len(observed)==22 and set(new_epoch)==set(changed),"exact_22_plus_2_runtime_boundary")
+-             and identity(original) == pin and identity(root / name) == pin, "unchanged_reference:" + name)
+-        observed[name] = dict(original=row, actual=pin)
+     need(identity(root / "SOURCE_BINDINGS.json") == frozen["files"]["SOURCE_BINDINGS.json"]
+          and bindings["schema"] == "hepta.image-bias-proposal.sources.v1"
+          and bindings["scope"]["actor_role"] == "original_STEP600_no_scalar_c"
+@@ -47,6 +67,8 @@
+     else:
+         need(phase == "qualification", "fixed_upstream_phase")
+     need(identity(parent) == pid, "unchanged_parent_freeze")
++    return dict(parent_source_freeze=pid,mechanical_sources=observed,
++                historical_mechanical_sources=historical,new_epoch_sources=new_epoch,
++                historical_relations=24,unchanged_mechanical_sources=22,new_epoch_sources_count=2,
+-    return dict(parent_source_freeze=pid, mechanical_sources=observed,
+                 actual_training_inputs=actual_inputs, phase=phase,
+                 training_inputs_consumed=phase == "science")

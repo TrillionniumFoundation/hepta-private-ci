@@ -1,0 +1,15 @@
+--- a/worker_proc_observation.py
++++ b/worker_proc_observation.py
+@@ -10,8 +10,10 @@
+ from worker_cache_reuse import OLD_ROOT
+ 
+ UNITS = ("hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+-         "hepta-runtime-job-1a2ac34f445-d253-24746.service")
+-ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"))
++         "hepta-runtime-job-1a2ac34f445-d253-24746.service",
++         "hepta-runtime-job-1a2ac571375-d253-24c04.service")
++ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192

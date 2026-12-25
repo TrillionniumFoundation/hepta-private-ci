@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.omni.actual-h-provider-terminal.public.v1",
+  "wrapper": {
+    "host": "rog",
+    "job_id": "1a2a43469ad-d253-14f20",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 2494,
+    "stderr_bytes": 0,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "provider": {
+    "job_id": "17a00658-82b6-4da5-8026-fe33a81af239",
+    "state": "failed",
+    "submit_attempts": 1,
+    "cloud_observation": "fresh",
+    "execution_started": true,
+    "exit_code": 1,
+    "cloud_execution_stopped": true,
+    "cloud_process_group_alive": false
+  },
+  "interpretation": "The wrapper exit 0 is not a model/scientific success; provider exit 1 is retained.",
+  "unknown_metadata_helper": {
+    "job_id": "1a2a4431c8d-d253-1508a",
+    "state": "launch_unknown",
+    "authoritative_terminal_observed": false,
+    "restarted": false
+  },
+  "known_metadata_only_failures": [
+    {
+      "job_id": "1a2a44131c9-d253-1505e",
+      "exit_code": 1,
+      "reason": "inspection helper included read-sensitive atime in its final identity; original archive bytes unchanged; corrected inspection_v2 separately succeeded"
+    },
+    {
+      "job_id": "1a2a44d5739-d253-15185",
+      "exit_code": 1,
+      "reason": "optional saved metadata report assumed metadata key existed; SOURCE_SCOPE_V2 separately preserved unavailable fields as null, no admission rule changed"
+    }
+  ]
+}

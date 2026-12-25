@@ -1,0 +1,64 @@
+{
+  "benchmark_executed_before_freeze": false,
+  "created_at_utc": "2026-12-21T05:44:29.728443+00:00",
+  "inputs": {
+    "cohort/inputs.npz": "5815b8e163dfa3f27d6bce56391cd3c5b0f19a7197798da96226bf0ec0cc193d",
+    "cohort/manifest.json": "0873c5b83c61cae619cd294296d899ad95730f8cf256eecbe18de8b27bbd0fe0",
+    "package/bundle/run/training/seed_1103/joint.npz": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+    "package/bundle/run/training/seed_2207/joint.npz": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+    "package/bundle/run/training/seed_3301/joint.npz": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e",
+    "package/selection.json": "b96a5d8df91a8e5bd17e4161851c00011a9e8473817365d942e5c755c45b8467",
+    "package/training/1103_confidence.npz": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918",
+    "package/training/2207_confidence.npz": "1da294f20f6d93200968ed0e7f050736c820ec59bdf0a11d138be704c7f1f3a2",
+    "package/training/3301_confidence.npz": "80997e6b7ca57fdc90460ecde1476581270d3cb715b6474c28fd33b4c2684144",
+    "package/training/manifest.json": "291d6b647f3415b9d379ef6d60d596633e9f78f699943d42f03ef9c0647409ab",
+    "reference/1103_confidence.npz": "565d20f7aeedc23a20a6c9feedfd0a3a412d8c9a0f95231d14d805aa86b4bfb8",
+    "reference/1103_original.npz": "dc33f7a30a94b11bdc47e3d1f9db4a13351c0f82de3324a46ada6838c7171ffe",
+    "reference/1103_static.npz": "abf22d491501b861675f49925133e7742c7a11de1701e39dd2c55e0874e83952",
+    "reference/2207_confidence.npz": "68c83c10b19939c43268a2f258e21a1d5ff305bbf1c05d5deb6b7a9a2b040f10",
+    "reference/2207_original.npz": "00967692b6ade833f132de4ceae58bb16c1f48721e720a200d0b7072884e62af",
+    "reference/2207_static.npz": "b6aafcfe775cbe86306b2fdaa220b6573db87586c317c3a8ccb5701988486497",
+    "reference/3301_confidence.npz": "ce32457b1a746b52bbf6849f745126542c7f8c4c9b101452bacfe10d3d57095b",
+    "reference/3301_original.npz": "50d8b87d03789f27bf5cc9a20d436ea245b27f5d5998286bfef4975bb8387b60",
+    "reference/3301_static.npz": "5552dc46050a5bcf07175221d52657862c48c26f6c16c954845f8b9ec0441308",
+    "reference/manifest.json": "03d474bec7b8f3d986722ece8beedcd4f9fee7dae487ffd977c9fa718da9137d",
+    "reference/selection.json": "b96a5d8df91a8e5bd17e4161851c00011a9e8473817365d942e5c755c45b8467"
+  },
+  "labels_or_evaluator_reads_planned": false,
+  "numpy_version": "2.3.5",
+  "old_external_protocol_modified": false,
+  "parameter_updates_planned": 0,
+  "parameters": {
+    "policies": [
+      "confidence",
+      "static",
+      "original",
+      "hia_confidence"
+    ],
+    "rounds": 4,
+    "rows": 3823,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "warmup": 32
+  },
+  "python_version": "3.12.16",
+  "schema": "hepta.ndu.runtime-cost.freeze.v1",
+  "sources": {
+    "../hia_portfolio_kernel_20261220/originals/native_image.elf.bin": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+    "../hia_signed_scores_20261220/signed_scores.py": "420b44cc29c286d7b1d3347314e0b0d074224b50d1cb42a8df5fdebf929c8e39",
+    "frozen_generator.py": "1c013d4acff9b264255ca790c2ee1a6ca0b7c24d2b731778502409c23c5f7e2b",
+    "hia_preconditioned_profile.py": "89b0a69ec1b2932fde11c0dab62748f89c5a9f8a762e0269f1fdbe4ba48eda36",
+    "linear_actor.py": "24182d21bd64614252b035e427d6d99b370f7dc5c3785f57b35f59be8dc3c621",
+    "run_single_path.py": "1a5d18479a653a9739084af01f9e5ae5a916a4f512acc4b366f574658c982ecd",
+    "run_train.py": "9536168d97b3d3fa98985f2f9ea61f07b1fa799ccbb6374e9debc662e608bdb6",
+    "runtime_cost_20261221/PROTOCOL_ZH.md": "f5208ca99aa80c4b956a8069657eab52031b1cc0ea7bc8530e03e55aeb2778ae",
+    "runtime_cost_20261221/analyze.py": "7e9c8d65a80f4c7fda3f3380b4293d7ae0f662b029fd9dd4c328ca6a46cef6d6",
+    "runtime_cost_20261221/benchmark.py": "099a5de1d50a3751c137165405adf1f48d5453e041ce56a65c35b95706edca7c",
+    "runtime_cost_20261221/benchmark_common.py": "5f33b413e495f558c2e734a49c8ea47b25cacd195d307f16d98f1287fdfdec19",
+    "runtime_cost_20261221/benchmark_worker.py": "358f77936be03cbc32249550a8918beefea21a8042be29d58e6ca3c7a8b4a552",
+    "single_path.py": "d2d7e14787140291b5f56d04a714a30542421bc5f329d123281d8c36785aa670"
+  }
+}

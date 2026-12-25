@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.native-state-reduced-profile.authorization-fields.v1",
+  "ordinary_schema": "hepta.native-state-reduced-profile.authorization.v1",
+  "common": [
+    "schema",
+    "parent_authorized",
+    "phase",
+    "source_manifest_sha256",
+    "published_source_commits",
+    "published_profile_commits",
+    "metadata_receipts",
+    "core_readback"
+  ],
+  "prepare_owned_additional": [],
+  "build_state_id_additional": [
+    "owned_prepare"
+  ],
+  "readback_state_id_additional": [
+    "owned_prepare",
+    "compile_receipt",
+    "seal_h"
+  ],
+  "metadata_and_core_exact_file": "PREREQUISITES.json",
+  "owned_prepare": {
+    "phase": "prepare_owned",
+    "idempotency_key": "ndu-native-state-reduced-prepare-owned-282018167c22-v2",
+    "actual_success_required": true
+  },
+  "seal_h": {
+    "phase": "seal_state_id",
+    "idempotency_key": "ndu-native-state-reduced-seal-state-id-282018167c22-v2",
+    "actual_success_required": true,
+    "result_must_equal_compile_receipt": true
+  },
+  "seal_schema": "hepta.native-build-readback.seal-authorization.v1",
+  "seal_fields": [
+    "schema",
+    "parent_authorized",
+    "stage",
+    "source_manifest_sha256",
+    "published_source_commits",
+    "actual_outer_h",
+    "actual_executable_and_args",
+    "build_result"
+  ],
+  "seal_actual_outer_h": {
+    "phase": "build_state_id",
+    "idempotency_key": "ndu-native-state-reduced-build-state-id-282018167c22-v2",
+    "result_must_equal_build_result": true
+  },
+  "all_success_requires": [
+    "actual H exit0",
+    "complete",
+    "durable",
+    "terminal confirmed",
+    "stdout EOF",
+    "stderr EOF",
+    "full RESULT passed"
+  ],
+  "no_AUTH_written": true
+}

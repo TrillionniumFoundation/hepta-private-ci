@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.e96.nominal-PSD-ray.finite-plan.v1",
+  "scope": "Synthetic in-memory arithmetic/parser/old word subroutines only; not source/H admission, full real matrix acceptance or endpoint.",
+  "cases": 24,
+  "expected_returned": 14,
+  "expected_rejected": 10,
+  "expected_new_work_instances": 28,
+  "count_and_bit_caps": {
+    "scalar": 20000,
+    "integer_operations": 20000,
+    "integer_checks": 250000,
+    "fraction_checks": 100000,
+    "returned_fraction_bits": 32768,
+    "explicit_integer_bits": 32768
+  },
+  "limit_oracles": [
+    [
+      "R01_no_quadratic",
+      "1",
+      "1",
+      []
+    ],
+    [
+      "R02_zero_row",
+      "1",
+      "1",
+      []
+    ],
+    [
+      "R03_zero_slack",
+      "0",
+      "0",
+      [
+        0
+      ]
+    ],
+    [
+      "R04_half",
+      "1/2",
+      "1/2",
+      [
+        0
+      ]
+    ],
+    [
+      "R05_three_quarters",
+      "3/4",
+      "3/4",
+      [
+        0
+      ]
+    ],
+    [
+      "R06_one_third",
+      "1/3",
+      "349525/1048576",
+      [
+        0
+      ]
+    ],
+    [
+      "R07_below_grid",
+      "1/2097152",
+      "0",
+      [
+        0
+      ]
+    ],
+    [
+      "R08_two_ties",
+      "1/2",
+      "1/2",
+      [
+        0,
+        511
+      ]
+    ]
+  ],
+  "specified_rejections": [
+    [
+      "R09_negative_q",
+      "admitted_exact_ray_signs"
+    ],
+    [
+      "R10_positive_l",
+      "admitted_exact_ray_signs"
+    ],
+    [
+      "R11_short",
+      "complete_512_exact_ray_pairs"
+    ],
+    [
+      "R12_integer_l",
+      "admitted_exact_ray_signs"
+    ],
+    [
+      "B02_pixel_4097",
+      "original_pixel_coefficients_dyadic_4096_profile"
+    ],
+    [
+      "B03_pixel_nondyadic",
+      "original_pixel_coefficients_dyadic_4096_profile"
+    ],
+    [
+      "B04_return_32769",
+      "returned_fraction_32768_bit_cap"
+    ],
+    [
+      "T02_last_ID",
+      "same_fixed_pixel_T_vertex_domain"
+    ],
+    [
+      "T03_coefficient_2221",
+      "bounded_nonnegative_T_hex"
+    ],
+    [
+      "T04_extra_vertex",
+      "no_extra_T_vertex"
+    ]
+  ],
+  "other_positive_oracles": [
+    [
+      "B01_pixel_4096",
+      "(1<<4095)*e0 exact dot e0 = 1<<4095"
+    ],
+    [
+      "T01_complete",
+      "512 unique indices, synthetic IDs0..511, 49152 zero diagonal integers"
+    ]
+  ],
+  "word_oracles": [
+    [
+      "W01_even_tie",
+      "baseline1, direction2^-49, radius2^-4; RN=1"
+    ],
+    [
+      "W02_odd_tie",
+      "baseline1+2^-52, direction2^-49; RN=1+2*2^-52"
+    ],
+    [
+      "W03_single_inward",
+      "baseline0x1.0000000000001p+49, direction1; RN first next word then one inward returns baseline"
+    ],
+    [
+      "W04_subnormal_to_zero",
+      "baseline-0, direction2^-1074; positive target2^-1078 returns+0"
+    ]
+  ],
+  "word_coverage": "Each form and independent nearest check; 95 zero-direction -0 words preserved. The full ray/2048/512 integration is not called by these word fixtures.",
+  "negative_result_bit_scope": "B04 checks two accepted16385-bit factors via operation mul: attempted1/returned0, maximum rejected check32769.",
+  "deadline_scope": "External work checkpoint before and after every case. Only exact predeclared ValueError/Incomplete labels caught; outer deadlines do not count as expected rejection.",
+  "source_only": true,
+  "actual_result": null,
+  "actual_H": null
+}

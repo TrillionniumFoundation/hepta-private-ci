@@ -1,0 +1,35 @@
+import datetime, hashlib, json, os, sys, types
+from pathlib import Path
+PAYLOAD_SHA = "32382f97477b34ccb078779018247e3aa3db966cd17065f9510e8a6e2b77f076"
+DISPATCH = Path("<operator-home>/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py")
+DISPATCH_SHA = "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+RELEASE = "<operator-home>/.hepta-colab-releases/private-inputs-process-control-v1/account_launcher.py"
+try:
+    payload = sys.stdin.buffer.read(131073)
+    assert 0 < len(payload) <= 131072
+    assert hashlib.sha256(payload).hexdigest() == PAYLOAD_SHA
+    raw = DISPATCH.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == DISPATCH_SHA
+    module = types.ModuleType("ndu_v4_verified_dispatcher_bootstrap")
+    module.__file__ = str(DISPATCH)
+    sys.modules[module.__name__] = module
+    exec(compile(raw, str(DISPATCH), "exec"), module.__dict__)
+    plan = module.make_plan(["<account-alias>", "manage", "inventory"])
+    assert plan.reason == "current_manage_control" and plan.command[5] == RELEASE
+    print(json.dumps({"schema":"hepta.ndu.original-v4-provider-readonly-bootstrap.v1",
+        "observed_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "payload_bytes":len(payload),"payload_sha256":PAYLOAD_SHA,
+        "dispatcher_sha256":DISPATCH_SHA,"verified_release":plan.release,
+        "release_verification_completed":True,"provider_calls":0,
+        "inventory_command_executed":False}),flush=True)
+    argv = [plan.command[0],"-I","-B","-X","pycache_prefix=/dev/null","-c",payload.decode(),PAYLOAD_SHA]
+    os.execve(plan.command[0],argv,plan.environment())
+except Exception as error:
+    code = "READONLY_BOOTSTRAP_FAILED"
+    if "module" in globals() and isinstance(error, module.DispatchError):
+        code = str(error)
+    if not isinstance(code,str) or len(code)>128:
+        code="READONLY_BOOTSTRAP_FAILED"
+    print(json.dumps({"schema":"hepta.ndu.original-v4-provider-readonly-bootstrap.v1",
+        "passed":False,"error_class":type(error).__name__,"error_code":code,"provider_calls":0}),flush=True)
+    raise SystemExit(2)

@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.root-moment-pair.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_git_prefix": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_entry_v1/",
+  "all_files_except_this_index": [
+    {
+      "name": "run_root_moment_pair.py",
+      "bytes": 7554,
+      "sha256": "b51fcc3d8218ba89e5bffdd008b1f681efbebcbe4ed27131a7487435e0d3e362",
+      "blob_sha": "687aa1e0db525e765d6d3b02c9ef846244d58a2e",
+      "lines": 92,
+      "full_readback_equal": true
+    },
+    {
+      "name": "PAIR_PROFILE.json",
+      "bytes": 3431,
+      "sha256": "c743e1784e909f54123a79ae6a38d203754fbaf8c43d0fa40b48b2fd73cbb2dc",
+      "blob_sha": "ed6751ba3865329f3ebe6813fc0e0a33e24a771e",
+      "lines": 132,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 9949,
+      "sha256": "df22c42182339cccd78775a240abdd4ee0f47d581912910a7f78016740b83042",
+      "blob_sha": "50e8736f3c2e87678d690cd83be14c88c76a6c1f",
+      "lines": 256,
+      "full_readback_equal": true
+    },
+    {
+      "name": "WORK_PLAN.json",
+      "bytes": 4167,
+      "sha256": "74bfc61a055e33e66145d78826faffefb29b4008ec4b52fd179fc30851b97bf4",
+      "blob_sha": "f0b1a9e0dd946a2759771ba6860ceb2e4da9c5b1",
+      "lines": 108,
+      "full_readback_equal": true
+    },
+    {
+      "name": "AUTH_TRAINING.proposed.json",
+      "bytes": 1353,
+      "sha256": "d96fa02f3662975b6ceb95fc245886b66103974266b7fa02d574d4f724af9d7e",
+      "blob_sha": "dd1affb572df78972a32f5121eedf6b5a90f4243",
+      "lines": 54,
+      "full_readback_equal": true
+    },
+    {
+      "name": "REQUESTS.proposed.json",
+      "bytes": 2763,
+      "sha256": "1978d0903438822d1a9b82547848da8b767d5d834c34eadf341d516cce378704",
+      "blob_sha": "1705f4be89040d7bc76b2558dd44544eff0d5ede",
+      "lines": 71,
+      "full_readback_equal": true
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "bytes": 7390,
+      "sha256": "f81a8cf079a566482bfde526f474d44d4e5eca48fd00caecc9b14a4a982bd5c2",
+      "blob_sha": "b5ae0b810359f83cac9337b4ff3311b931ebadaf",
+      "lines": 56,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 4424,
+      "sha256": "2d5200d9c1aabe51ea2380f3096a4219c51ff9397ceadeccf23aed49313b34f4",
+      "blob_sha": "7dd799c32439d5619f66eb88256af6836233a4c9",
+      "lines": 135,
+      "full_readback_equal": true
+    }
+  ],
+  "source_manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "bytes": 4424,
+    "sha256": "2d5200d9c1aabe51ea2380f3096a4219c51ff9397ceadeccf23aed49313b34f4",
+    "blob_sha": "7dd799c32439d5619f66eb88256af6836233a4c9",
+    "lines": 135,
+    "full_readback_equal": true
+  },
+  "runtime_materialization_files": {
+    "run_root_moment_pair.py": {
+      "bytes": 7554,
+      "sha256": "b51fcc3d8218ba89e5bffdd008b1f681efbebcbe4ed27131a7487435e0d3e362",
+      "blob_sha": "687aa1e0db525e765d6d3b02c9ef846244d58a2e"
+    },
+    "PAIR_PROFILE.json": {
+      "bytes": 3431,
+      "sha256": "c743e1784e909f54123a79ae6a38d203754fbaf8c43d0fa40b48b2fd73cbb2dc",
+      "blob_sha": "ed6751ba3865329f3ebe6813fc0e0a33e24a771e"
+    },
+    "model.py": {
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929"
+    },
+    "train.py": {
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e"
+    },
+    "common.py": {
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/common.py"
+    }
+  },
+  "new_code": "run_root_moment_pair.py, 92 lines; directly calls existing fit twice",
+  "core_not_duplicated": "Reuse candidate_v1 model.py/train.py blobs and original common.py; no copied algorithm core.",
+  "fixed_initialization": {
+    "seed": 1103,
+    "train_rows": 1078,
+    "known_training_cohort_rows": 512,
+    "profiles": [
+      "mean_utility",
+      "root_moment_eta5"
+    ],
+    "updates_each": 600,
+    "batch_size": 64
+  },
+  "status": {
+    "source_frozen": true,
+    "all_blob_readback_equal": true,
+    "host_materialized": false,
+    "AST_or_import": false,
+    "tests_run": false,
+    "training_run": false,
+    "execution_ready": false,
+    "branch_written": false
+  },
+  "blocking_actual_bindings": [
+    "Current complete CPU runtime and H resource limits",
+    "Current exact original initialization/data/cohort paths",
+    "Actual new eight-regression H and receipt",
+    "Root authorization"
+  ],
+  "publication_groups": [
+    {
+      "name": "source_and_bindings",
+      "files": [
+        "run_root_moment_pair.py",
+        "PAIR_PROFILE.json",
+        "SOURCE_BINDINGS.json"
+      ],
+      "added_lines": 480,
+      "deleted_lines": 0
+    },
+    {
+      "name": "fixed_work_and_requests",
+      "files": [
+        "WORK_PLAN.json",
+        "AUTH_TRAINING.proposed.json",
+        "REQUESTS.proposed.json",
+        "PROTOCOL_ZH.md"
+      ],
+      "added_lines": 289,
+      "deleted_lines": 0
+    },
+    {
+      "name": "manifest_and_index",
+      "files": [
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "deleted_lines": 0
+    }
+  ]
+}

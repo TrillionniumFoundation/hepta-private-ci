@@ -24,6 +24,19 @@ non-Rust roots (UI, tools and external systems) are reported separately as
 expected missing Cargo packages. Use `--strict` in a qualification job once
 every support package has an explicit ownership decision.
 
+Supporting packages have explicit ownership without changing runtime activation:
+
+| Package | Owner module | Current scope |
+|---|---|---|
+| `codex-hepta-compiled-use` | `runtime.codex` | Proposal-only execution-boundary helper: fixed UI-action frames, validation, bounded queue and sandbox port; no Codex replacement, OS dispatch or product caller is established by this binding. |
+| `codex-hepta-intuition-fuzz` | `intuition.policy` | Separate Cargo fuzz workspace exercising the parent package's candidate, calibration, scoring and assignment contracts; retained in the inventory as test support, not a production runtime package. |
+
+These bindings follow the [compiled-use source contract](../../codex-rs/hepta-compiled-use/README.md)
+and the [intuition fuzz target](../../codex-rs/hepta-intuition/fuzz/fuzz_targets/production_contract.rs).
+Package discovery continues to cover `codex-hepta-*` manifests under `codex-rs`,
+including nested fuzz workspaces; test support is not silently excluded to make
+the ownership check pass.
+
 ## Guides
 
 - [`platform.types`](platform.types/TECHNICAL.md) — `existing_bound`, bootstrap `PLATFORM-0-TYPE-BOUNDARY`.

@@ -1,0 +1,21 @@
+const auditSavedCrraResult = function(r){
+ const need=(b,m)=>{if(!b)throw Error(m);},abs=x=>x<0n?-x:x;
+ function gcd(a,b){a=abs(a);b=abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
+ function f(n,d=1n){n=BigInt(n);d=BigInt(d);need(d!==0n,"zero denominator");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return[n/g,d/g];}
+ const q=x=>f(x.numerator,x.denominator),add=(a,b)=>f(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>f(a[0]*b[0],a[1]*b[1]),sub=(a,b)=>add(a,[-b[0],b[1]]),cmp=(a,b)=>a[0]*b[1]===b[0]*a[1]?0:a[0]*b[1]<b[0]*a[1]?-1:1,eq=(a,b)=>cmp(a,b)===0,zero=f(0),one=f(1),sum=xs=>xs.reduce(add,zero);
+ let lpCount=0,vertexCount=0,dualCount=0,dualColumnCount=0,infeasible=0,manualRows=0;
+ function lp(v){
+  lpCount++;const cs=v.columns.map(z=>[z[0],q(z[1]),q(z[2])]),budget=q(v.budget);need(cs.length>=1&&cs.length<=8&&cs.every(z=>cmp(z[1],zero)>0&&cmp(z[2],zero)>=0),"column domain");
+  function primal(p){const xs=p.x.map(q);need(xs.length===cs.length&&xs.every(x=>cmp(x,zero)>=0)&&eq(sum(xs),one),"primal mass");const m=sum(xs.map((x,i)=>mul(x,cs[i][1]))),cost=sum(xs.map((x,i)=>mul(x,cs[i][2])));need(eq(m,q(p.moment))&&eq(cost,q(p.cost))&&cmp(cost,budget)<=0,"primal value/cost");need(JSON.stringify(xs.map((x,i)=>cmp(x,zero)>0?i:null).filter(i=>i!==null))===JSON.stringify(p.support),"support");return m;}
+  for(const p of v.primal_vertices){primal(p);vertexCount++;}
+  for(const d of v.dual_candidates){const lambda=q(d.lambda);need(cmp(lambda,zero)>=0,"dual lambda");const vals=cs.map(z=>add(z[1],mul(lambda,z[2]))),floor=vals.reduce((a,b)=>cmp(a,b)<=0?a:b);need(eq(floor,q(d.floor))&&eq(sub(floor,mul(lambda,budget)),q(d.value)),"dual floor");need(JSON.stringify(vals.map((x,i)=>eq(x,floor)?i:null).filter(i=>i!==null))===JSON.stringify(d.minimizers),"all minimizers");dualCount++;dualColumnCount+=cs.length;}
+  if(v.status==="infeasible"){need(v.optimal===null&&v.dual_optimal===null&&cs.every(z=>cmp(z[2],budget)>0),"infeasible finite columns");const slope=cs.map(z=>sub(z[2],budget)).reduce((a,b)=>cmp(a,b)<=0?a:b);need(eq(q(v.dual_ray.direction),one)&&eq(q(v.dual_ray.lower_slope),slope)&&cmp(slope,zero)>0,"infeasible ray");infeasible++;return;}
+  need(v.status==="optimal","LP status");const m=primal(v.optimal),d=v.dual_optimal,lambda=q(d.lambda),floor=cs.map(z=>add(z[1],mul(lambda,z[2]))).reduce((a,b)=>cmp(a,b)<=0?a:b);need(cmp(lambda,zero)>=0&&eq(m,sub(floor,mul(lambda,budget)))&&eq(m,q(d.value)),"global weak dual equals primal");
+ }
+ function walk(v){if(!v||typeof v!=="object")return;if(Array.isArray(v)){for(const x of v)walk(x);return;}for(const[k,x]of Object.entries(v)){if(k==="LP")lp(x);else walk(x);}}
+ for(const row of r.cases)walk(row.output);
+ const manual=[[[5,8],[1,2]],[[9,16],[1,1]],[[3,8],[1,1]],[[5,16],[3,2]],[[5,6],[1,6]],[[1,3],[3,2]],[[17,24],[5,6]],[[5,24],[13,6]]];
+ for(const index of[13,14]){const out=r.cases[index].output,tree=out.original_exact_reference,factor=f(1,index===13?1:2),seen=new Set(),frequency=Array(8).fill(0);need(tree.pure_policies.length===32&&tree.complete_columns.length===8,"tree count");for(const row of tree.pure_policies){const bits=row.choices;need(bits.length===5&&bits.every(x=>x===0||x===1)&&!seen.has(bits.join("")),"five-bit complete policy");seen.add(bits.join(""));const a=bits[0],k=4*a+2*bits[1+2*a]+bits[2+2*a];frequency[k]++;need(eq(q(row.moment),mul(f(...manual[k][0]),factor))&&eq(q(row.cost),f(...manual[k][1])),"manual tree row");const col=tree.complete_columns[row.column];need(eq(q(col[1]),q(row.moment))&&eq(q(col[2]),q(row.cost)),"tree column join");manualRows++;}need(frequency.every(n=>n===4),"off-path multiplicities");need(eq(q(out.CRRA_constrained_root),f(index===13?8:16,3))&&eq(q(out.CRRA_unconstrained_root),f(index===13?24:48,5)),"CRRA tree values");}
+ need(lpCount===14&&infeasible===1&&manualRows===64,"exact audit counts");
+ return {independent_arithmetic:"Root JavaScript BigInt rational recomputation over saved full output; no producer verify() invoked",LPs:lpCount,infeasible_LPs:infeasible,all_saved_primal_vertices_checked:vertexCount,all_saved_dual_candidates_checked:dualCount,all_saved_dual_column_values_checked:dualColumnCount,hand_tree_rows_checked:manualRows,complete_policy_tables:64,all_passed:true};
+};

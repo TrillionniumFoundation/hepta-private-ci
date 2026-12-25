@@ -1,0 +1,45 @@
+--- candidate_v3/source/policy_column_information_fixtures.py
++++ candidate_v3_fixture_revision_01/source/policy_column_information_fixtures.py
+@@ -2,6 +2,7 @@
+ import copy
+ import hashlib
+ from policy_column_math import canonical_digest
++from policy_column_trace import verify_path
+ 
+ OWNER_SOURCE = "300f5996a4beec4f937ac99805075dd41d081cf2186b594f548270ff27003fea"
+ NEW_CASES = (
+@@ -199,8 +200,32 @@
+              lambda policy, law: law.pop("information_contract"))
+     rejected(NEW_CASES[4], "unsupported_missing_frozen_action_catalog",
+              lambda policy, law: law["information_contract"].pop("action_catalog"))
++    def inconsistent_registered_index(policy, law):
++        catalog = law["information_contract"]["action_catalog"]
++        identity = h("fixture.model.with.two.registered.actions")
++        policy["scope"]["model_sha"] = law["scope"]["model_sha"] = identity
++        catalog["model_sha"] = identity
++        catalog["states"][0]["refinements"].append({
++            "action_id": "a0.alternative", "descriptor_sha": h("descriptor:a0.alternative"),
++            "parameters_sha": h("parameters:a0.alternative"), "modeled_units": 1})
++        common = policy["scope"]
++        catalog["projection_sha"] = canonical_digest({
++            "model_sha": identity, "owner_source_sha": catalog["owner_source_sha"],
++            "budget_units": common["model_budget_units"], "horizon": common["horizon"],
++            "eta_bits": common["eta_bits"], "states": catalog["states"]})
++        policy["nodes"][0]["action_index"] = 1
++        nodes = {node["id"]: node for node in policy["nodes"]}
++        for leaf in policy["nodes"]:
++            if leaf["kind"] != "emit":
++                continue
++            for row in leaf["owner_trace"]:
++                if row["node_id"] == "r":
++                    row["decision"]["action"]["index"] = 1
++            # This must succeed before entering the specified-rejection catcher.
++            # Thus the unchanged path validator cannot explain the new rejection.
++            trace = leaf["owner_trace"]
++            verify_path(trace, [row["node_id"] for row in trace], nodes, leaf["completion"], common)
++    rejected(NEW_CASES[5], "frozen_action_index_binding", inconsistent_registered_index)
+-    rejected(NEW_CASES[5], "frozen_action_index_binding",
+-             lambda policy, law: policy["nodes"][0].update(action_index=1))
+     def forge_event(policy, law):
+         leaf = policy["nodes"][1]
+         value = h("unrevealed.private.atom")

@@ -1,0 +1,48 @@
+{
+  "observed_at_utc": "2026-12-20 04:34:27 UTC",
+  "original_arguments": {
+    "artifact": {
+      "id": "a-3e2347d577bf4a5a90fa4e509fbae647",
+      "sha256": "338f4dfdc7774414fe17b57f746ac72b5722d1c886fff4fe46c4146cf6f1120f",
+      "uri": "hia://artifacts/c9a55af43dbc448c814cd8119930425a"
+    },
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "max_bytes": 8192
+  },
+  "original_operation": {
+    "host": "x230",
+    "job_id": "1a290d088d1-774e-a45d",
+    "report_artifact": null,
+    "request_sha256": "65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a"
+  },
+  "part": 1,
+  "purpose": "measurements",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a290d088d1-774e-a45d\",\"report_artifact\":null,\"request_sha256\":\"65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a\"},\"request_id\":\"hia_65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290d088d1-774e-a45d",
+        "report_artifact": null,
+        "request_sha256": "65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a"
+      },
+      "request_id": "hia_65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}

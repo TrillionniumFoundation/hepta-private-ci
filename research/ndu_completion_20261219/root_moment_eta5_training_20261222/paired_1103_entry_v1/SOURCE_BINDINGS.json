@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.root-moment-pair.sources.v1",
+  "status": "source_only; no fixture or training executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+  "materialization_directory": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1",
+  "runtime_sources": {
+    "run_root_moment_pair.py": {
+      "bytes": 7554,
+      "sha256": "b51fcc3d8218ba89e5bffdd008b1f681efbebcbe4ed27131a7487435e0d3e362",
+      "blob_sha": "687aa1e0db525e765d6d3b02c9ef846244d58a2e"
+    },
+    "PAIR_PROFILE.json": {
+      "bytes": 3431,
+      "sha256": "c743e1784e909f54123a79ae6a38d203754fbaf8c43d0fa40b48b2fd73cbb2dc",
+      "blob_sha": "ed6751ba3865329f3ebe6813fc0e0a33e24a771e"
+    },
+    "model.py": {
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929"
+    },
+    "train.py": {
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e"
+    },
+    "common.py": {
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/common.py"
+    }
+  },
+  "parent_candidate_manifest": {
+    "bytes": 4341,
+    "sha256": "f633f6fabe5f8f67e6d477a0023b608d878f87a72105277c18eee276cf454cd6",
+    "blob_sha": "92371e106cfcd22c29ae8dee2fd49ac772ea265f"
+  },
+  "parent_candidate_index": {
+    "bytes": 4861,
+    "sha256": "a40d08c8590aaef5dba27b3037d64675fbb6aefcccb4031faac9ebbcc3945498",
+    "blob_sha": "291e79dcc2475fab17c18a216e82d9843c92a8a4"
+  },
+  "original_source_evidence": [
+    {
+      "role": "original_freeze",
+      "bytes": 3228,
+      "sha256": "6495e0d549b6cb5e325916b7ca598b8bd87442610b4f469a2df0037fef74355b",
+      "blob_sha": "1c4b864362deacfa71b7560e1c08ea23b683ca66"
+    },
+    {
+      "role": "original_data_builder",
+      "bytes": 6356,
+      "sha256": "9c949c117fd3a860b5baef521c9dd9e520acc10b5c2366d4628dcfec7b5d53db",
+      "blob_sha": "3f24fda8fe94498545667a80a836f216fb7eee70"
+    },
+    {
+      "role": "cohort_bindings",
+      "bytes": 4839,
+      "sha256": "c15cd7684fd324a2e7ad1db71af4a97a0e73f377071280789cb6b21eecd0fd5c",
+      "blob_sha": "325eaa09726d0893ce1d29731c737ec497253a7d"
+    },
+    {
+      "role": "cohort_order",
+      "bytes": 4525,
+      "sha256": "cebf7aa9d8d0d2fbf695b067fcd2b65aca1447eb5ea2ae9045e4b5bf06dde898",
+      "blob_sha": "5fd9fb526dd89b66c8088a670b0bf1720f7d90d5"
+    }
+  ],
+  "original_source_paths": {
+    "original_freeze": "research/ndu_completion_20261219/joint_low_cost_training_20261221/SOURCE_FREEZE.json",
+    "original_data_builder": "research/ndu_completion_20261219/joint_control_digits_20261220/data.py",
+    "cohort_bindings": "research/ndu_completion_20261219/image_refiner_bias_proposal_20261222/v1/SOURCE_BINDINGS.json",
+    "cohort_order": "research/ndu_completion_20261219/image_refiner_bias_proposal_20261222/v1/results/science/INPUT_ORDER.json"
+  },
+  "immutable_inputs": {
+    "train.npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+      "prior_recovery_path": "/home/qian-qi/.cache/ndu-digits-raw-recovered-282018167c22-v1/train.npz",
+      "current_path_independently_observed": false
+    },
+    "generator_1103.npz": {
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+      "current_path": null,
+      "current_availability": "not asserted"
+    },
+    "actor_1103.npz": {
+      "bytes": 13456,
+      "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918",
+      "current_path": null,
+      "current_availability": "not asserted"
+    },
+    "training_cohort_512.npz": {
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47",
+      "historical_path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "current_path_independently_observed": false
+    }
+  },
+  "seed_lineage": {
+    "chosen_initialization_seed": 1103,
+    "reason": "Original initialization generator/actor bytes are explicitly pinned in the fully read original SOURCE_FREEZE. Fixed before any new paired result.",
+    "seed7103_initialization_join": "not established in this handoff; existing STEP600 is a trained checkpoint and is not used as an initialization",
+    "mean_utility_old_result_reused": false
+  },
+  "import_scope": {
+    "stdlib": [
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "stat",
+      "sys",
+      "time",
+      "traceback",
+      "pathlib",
+      "types",
+      "datetime",
+      "math",
+      "resource",
+      "importlib"
+    ],
+    "local_python": [
+      "run_root_moment_pair.py",
+      "model.py",
+      "train.py",
+      "common.py"
+    ],
+    "third_party_direct": [
+      "numpy==2.3.5",
+      "torch==2.14.0+cpu"
+    ],
+    "sklearn": "Only the historical data builder imports sklearn. No data builder is imported or executed here.",
+    "excluded_entrypoints": [
+      "common.runtime (old absolute venv)",
+      "common.verify (old source freeze)",
+      "train.qualification_gate (old qualification)",
+      "train.main (old 12-fit CLI)"
+    ],
+    "full_runtime_closure": "Root must bind a current complete runtime profile/preflight before dispatch. Thin entry checks actual versions, CPU, prefix, three primary files and local module paths; it is not a replacement runtime owner."
+  },
+  "missing_actual_fields": [
+    "current runtime prefix/executable and complete dependency manifest",
+    "current generator_1103 and actor_1103 accessible paths",
+    "actual eight-test H/receipt/result",
+    "Root authorization and external H resource caps"
+  ],
+  "new_candidates_written_to_host": false,
+  "new_H_started": false,
+  "model_or_candidate_imported": false,
+  "AST_parsed": false,
+  "original_runtime_evidence": {
+    "wheel_lock": {
+      "path": "research/ndu_completion_20261219/joint_cpu_environment_20261221/WHEELS.json",
+      "blob_sha": "2ab02739a1c2e8ee9abdc8557c4a9e54b6402167",
+      "bytes": 4263,
+      "sha256": "f06d6cd14dd0344c6e04a3eb0c4ba43e69b9f82b7b2f3e1c29ce36deadacef48"
+    },
+    "original_plan": {
+      "path": "research/ndu_completion_20261219/joint_cpu_environment_20261221/PLAN_ZH.md",
+      "blob_sha": "467a716310a2b4808a9181ec640e7f68a896de86",
+      "bytes": 3862,
+      "sha256": "088ca24cfe871549c2511b522a883fbcb6b2d3ba2825438d5453cd1d65b8aee5"
+    },
+    "wheels": [
+      {
+        "name": "torch",
+        "version": "2.14.0+cpu",
+        "filename": "torch-2.14.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl",
+        "bytes": 196260719,
+        "sha256": "f152f41dc5dc462afe0de780e451ebb47ea8b4451f8f919f9537aa8e2cbe1d7e"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5",
+        "filename": "numpy-2.3.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 16597350,
+        "sha256": "fffe29a1ef00883599d1dc2c51aa2e5d80afe49523c261a74933df395c15c520"
+      },
+      {
+        "name": "pip",
+        "version": "25.3",
+        "filename": "pip-25.3-py3-none-any.whl",
+        "bytes": 1778622,
+        "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd"
+      },
+      {
+        "name": "filelock",
+        "version": "3.20.0",
+        "filename": "filelock-3.20.0-py3-none-any.whl",
+        "bytes": 16054,
+        "sha256": "339b4732ffda5cd79b13f4e2711a31b0365ce445d95d243bb996273d072546a2"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.15.0",
+        "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+        "bytes": 44614,
+        "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+      },
+      {
+        "name": "setuptools",
+        "version": "80.9.0",
+        "filename": "setuptools-80.9.0-py3-none-any.whl",
+        "bytes": 1201486,
+        "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0",
+        "filename": "sympy-1.14.0-py3-none-any.whl",
+        "bytes": 6299353,
+        "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+      },
+      {
+        "name": "networkx",
+        "version": "3.6.1",
+        "filename": "networkx-3.6.1-py3-none-any.whl",
+        "bytes": 2068504,
+        "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762"
+      },
+      {
+        "name": "jinja2",
+        "version": "3.1.6",
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "bytes": 134899,
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+      },
+      {
+        "name": "fsspec",
+        "version": "2025.10.0",
+        "filename": "fsspec-2025.10.0-py3-none-any.whl",
+        "bytes": 200966,
+        "sha256": "7c7712353ae7d875407f97715f0e1ffcc21e33d5b24556cb1e090ae9409ec61d"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0",
+        "filename": "mpmath-1.3.0-py3-none-any.whl",
+        "bytes": 536198,
+        "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.3",
+        "filename": "markupsafe-3.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 23005,
+        "sha256": "457a69a9577064c05a97c41f4e65148652db078a3a509039e64d3467b9e7ef97"
+      }
+    ],
+    "status": "Historical version/artifact pins only; no installed availability, fresh runtime qualification, download or installation is asserted or authorized by this handoff."
+  }
+}

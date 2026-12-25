@@ -1,0 +1,96 @@
+"""Frozen-source/runtime admission precedes either finite qualification or real training."""
+import json
+from pathlib import Path
+import sys
+from bootstrap import frozen, need, identity, load
+from contract import plans, select, ENTRY
+from recovered_runtime import runtime_check
+from upstream import upstream
+import runtime_extra
+
+SCIENCE = ("bias_edit", "bias_fit", "bridge_io", "directed_path", "endpoint_law",
+    "endpoint_metrics", "endpoint_row", "exact_law", "forward_ledger", "pinned_inputs",
+    "row_evidence", "row_metrics", "row_ops", "weight_inputs", "weight_witness",
+    "proposal_core", "reference_graph", "fit_reference", "root_acceptance",
+    "root_work", "endpoint_pass", "prototype", "check_geometry", "check_graph", "qualify",
+    "backtrack_math", "backtrack_state", "backtrack_inputs", "backtrack_work",
+    "backtrack_runtime", "backtrack_prototype", "exact_cost", "direction_certificate",
+    "candidate_gate", "bounded_npz", "hard_mac_actual", "margin_certificate",
+    "strict_slots", "strict_contract", "strict_admission_io",
+    "staged_metrics", "staged_root", "staged_decision", "staged_work",
+    "baseline_state", "baseline_blocks", "baseline_io", "baseline_reuse",
+    "e96_pair_slot", "e96_sparse_budget", "e96_qual_owner_io", "e96_endpoint_inputs",
+    "e96_search", "e96_work", "e96_backtrack_prototype", "e96_bias_edit",
+    "e96_backtrack_runtime", "e96_staged_decision")
+REFERENCES = ("model", "positive_midpoint", "interval_math")
+
+
+def check_modules(root, phase, complete):
+    observed = {}
+    for names, directory in ((SCIENCE, root / "source"), (REFERENCES, root / "source/references")):
+        for name in names:
+            if name not in sys.modules:
+                continue
+            need(Path(sys.modules[name].__file__).resolve(strict=True) == directory / (name + ".py"),
+                 "fixed_module_location:" + name)
+            observed[name] = str(directory / (name + ".py"))
+    for name in ("e96_saved_roles", "e96_saved_reference", "e96_saved_rows", "e96_saved_control",
+                 "e96_saved_registry", "e96_backtrack_saved", "e96_saved_outputs", "e96_prerequisites"):
+        if name in sys.modules:
+            expected = root / "execution" / (name + ".py")
+            need(Path(sys.modules[name].__file__).resolve(strict=True) == expected,
+                 "fixed_parent_module_location:" + name)
+            observed[name] = str(expected)
+    if complete:
+        need(ENTRY[phase] in observed and all(n in observed for n in
+             ("forward_ledger", "pinned_inputs", "model", "proposal_core", "reference_graph")),
+             "actual_phase_entry_and_model_modules")
+    return observed
+
+
+def snapshot(root, freeze_sha, publication, receipt, receipt_sha, cache, phase, science_loaded=False):
+    f, source = frozen(root, freeze_sha, publication, receipt, receipt_sha)
+    need(f["plan"] == plans(root), "complete_literal_work_plans")
+    select(f, phase)
+    need(cache.is_dir() and not cache.is_symlink() and not any(cache.iterdir())
+         and sys.pycache_prefix == str(cache), "unused_fresh_bytecode_cache")
+    runtime = runtime_check(json.loads((root / "execution/RUNTIME.json").read_bytes()))
+    extra = runtime_extra.check(json.loads((root / "execution/RUNTIME_EXTRA.json").read_bytes()), root, science_loaded)
+    bindings = json.loads((root / "SOURCE_BINDINGS.json").read_bytes())
+    prior = upstream(root, bindings, phase)
+    if "strict_contract" not in sys.modules:
+        strict=load("strict_contract",root/"source/strict_contract.py")
+    else:
+        strict=sys.modules["strict_contract"]
+        need(Path(strict.__file__).resolve(strict=True)==root/"source/strict_contract.py",
+             "fixed_strict_contract_module")
+    index=json.loads((root/"fixed_directions/INDEX.json").read_bytes())
+    strict.index_check(index)
+    need(f["plan"]["science"]["legacy_direction_admission"]==strict.ADMISSION_PLAN,
+         "exact_separate_direction_read_and_fraction_caps")
+    directions={}
+    for name,pin in index["files"].items():
+        observed=identity(root/name)
+        need(observed==pin,"saved_strict_direction_source_unchanged")
+        directions[name]=observed
+    receipt=json.loads((root/"fixed_directions/PUBLICATION.json").read_bytes())
+    parent=json.loads((root/"fixed_directions/PARENT_RESULT.json").read_bytes())
+    strict.publication_check(receipt,parent,index)
+    policy=json.loads((root/"PREREQUISITE_POLICY.json").read_bytes())
+    request=json.loads((root/"ACTUAL_PREREQUISITES.json").read_bytes())
+    if "e96_prerequisites" not in sys.modules:
+        prerequisite=load("e96_prerequisites",root/"execution/e96_prerequisites.py")
+    else:
+        prerequisite=sys.modules["e96_prerequisites"]
+        need(Path(prerequisite.__file__).resolve(strict=True)==root/"execution/e96_prerequisites.py",
+             "fixed_prerequisite_module")
+    def read_json(path,pin):
+        before=identity(path)
+        need(before=={k:pin[k] for k in ("bytes","sha256")} and before["bytes"]<=1<<20,
+             "fixed_bounded_prerequisite_document")
+        with path.open("rb") as stream:raw=stream.read(before["bytes"]+1)
+        need(len(raw)==before["bytes"] and identity(path)==before,"same_complete_prerequisite_bytes")
+        return json.loads(raw),before
+    qualified=prerequisite.check(root,request,source["files"],read_json,policy)
+    return dict(source=source, runtime=runtime, extra=extra, previous=prior,
+                directions=directions, qualified_components=qualified, phase=phase), bindings, f

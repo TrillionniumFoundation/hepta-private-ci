@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.root.worker-v3-dispatch-admission.v1",
+  "source_ref": "665712e71710672aac8ff4e27512fb9878ea6a76",
+  "source_full_normal_files": 46,
+  "native_verification": {
+    "files": 46,
+    "full_utf8_equality": 44,
+    "entire_file_sha256": 2,
+    "payload_bytes": 1607666,
+    "all_match_frozen_source": true
+  },
+  "source_freeze": {
+    "bytes": 9533,
+    "sha256": "db98d772304c66691b8b678cdf3216a407ee72df6570bc815e0898902c0b09e7",
+    "blob": "167fd588231c0a83140b645c6e965b1717f53bb7"
+  },
+  "authority": {
+    "bytes": 1746,
+    "sha256": "fa378a3fd25ad122cbaf453b66e8216dec9a2814c37a7f9a913d10b151b908a1"
+  },
+  "prior_failed_v2": {
+    "commit": "220ce93aa86e15a41003f80bbda7a5b9791731cb",
+    "job_id": "1a2ac34f445-d253-24746",
+    "exit_code": 1,
+    "result_sha256": "5c84ff5f4c263c86adeefa94fade375a83a1edf0143d6577ef50162a59268d48",
+    "actual_cases": 0
+  },
+  "permission_fixture": {
+    "commit": "da95cd4b3465012c6ac402070fc373011b5995fe",
+    "job_id": "1a2ac487fa6-d253-24a31",
+    "request_digest": "e83f7b733219465a74809e2d5ec92c0b6d218804060fe3f4361bd8d2f4cf3e5f",
+    "exit_code": 0,
+    "result_sha256": "1bf2ec0607e7c40ba83d80bd3f1da060e21fb174af550e8a1270b092ee2a45fb",
+    "actual_cases": 6,
+    "scope": "Separate real-file regression; not a replacement for new worker build or live proc observations."
+  },
+  "new_actual_tests": null,
+  "no_automatic_retry": true,
+  "source_review": {
+    "schema": "hepta.root.worker-v3-source-review.v1",
+    "seven_python_patches": {
+      "files": [
+        {
+          "name": "worker_inputs",
+          "hunks": 4,
+          "adds": 47,
+          "dels": 2,
+          "parent_sha256": "ea76965400c96f63131dab801127c69cc0b701d81c15a9e46797db84cb798077",
+          "candidate_sha256": "0b1caa188ff5f5be50d97f5384e28841c91183597e879805d9ed91d0d94c5313"
+        },
+        {
+          "name": "worker_checks",
+          "hunks": 7,
+          "adds": 49,
+          "dels": 6,
+          "parent_sha256": "19360a3823bf01cf074b76a7f36ddbf6f7b7a5db723826361d8f81e03eaf3025",
+          "candidate_sha256": "5e785ff44901bb75868f0eaa5768be0232b6ebcc5e918031634a8da6d9dcc0f7"
+        },
+        {
+          "name": "worker_build",
+          "hunks": 8,
+          "adds": 21,
+          "dels": 8,
+          "parent_sha256": "4dd6b2622490d97412f9994e67b342e122efea3f89dfd660ff95a1f3cbc117bc",
+          "candidate_sha256": "da5dede759fcac7ae4de820772b474a483a94668dda550ff95cc9a414118b0f7"
+        },
+        {
+          "name": "worker_disk",
+          "hunks": 6,
+          "adds": 25,
+          "dels": 18,
+          "parent_sha256": "e4f7e702a907309e919d7047a067afda9478f5a47aa99016ec3d36e360d3ebea",
+          "candidate_sha256": "0094053a861b6aeaae6267ca205c0faa3cbc9b2053db9cf5955825605becd84d"
+        },
+        {
+          "name": "byte_inputs",
+          "hunks": 1,
+          "adds": 1,
+          "dels": 1,
+          "parent_sha256": "4187b4a41cdc7a3aa3bb4e3adb813921cfe981b968fb23fdb6a474b174fd8e75",
+          "candidate_sha256": "ad58410687df6aaa77777f5eee80ba9c16520236e64cfa7eca07ac496923a01b"
+        },
+        {
+          "name": "run_stage",
+          "hunks": 2,
+          "adds": 2,
+          "dels": 2,
+          "parent_sha256": "691af346338ae6be6aef9a1b03257dfdee45a73ab8e62e640a0cafa251190b9f",
+          "candidate_sha256": "d60764cc5374e148bd3c01e23a6b61e5ea28a442978d61ccfccbd2b911f0e63e"
+        },
+        {
+          "name": "worker_proc_observation",
+          "hunks": 4,
+          "adds": 64,
+          "dels": 30,
+          "parent_sha256": "3e54edf58e6f8dc527fc4a2faac5e9a007a1495e458a76897bfcf1fd87ab8a93",
+          "candidate_sha256": "f23807e821200dea6cdcd6ae7c8e1d1155d23e96947e49dfae334cac3a4e4ad3"
+        }
+      ],
+      "adds": 209,
+      "dels": 67,
+      "exact": true
+    },
+    "memory_overlays": [
+      {
+        "name": "memory_model_worker.rs",
+        "adds": 14,
+        "dels": 1,
+        "exact": true
+      },
+      {
+        "name": "memory_model_worker_tests.rs",
+        "adds": 105,
+        "dels": 0,
+        "exact": true
+      }
+    ],
+    "finish_function_unchanged": true,
+    "freeze_files": 45,
+    "external_pins": 20,
+    "materialization_files": 46,
+    "materialization_bytes": 1607666,
+    "source_only": true,
+    "actual_cases": null,
+    "prior_permission_fixture_publication": "da95cd4b3465012c6ac402070fc373011b5995fe",
+    "prior_failure_publication": "220ce93aa86e15a41003f80bbda7a5b9791731cb",
+    "scope": "Review of fixed source and binding. Actual seventeen-case build still required."
+  }
+}

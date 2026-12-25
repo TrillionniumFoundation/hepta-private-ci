@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.e96.post-install-verification-authorization.v1",
+  "stage": "verify_install",
+  "source_manifest_sha256": "1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03",
+  "owned_root": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1",
+  "idempotency_key": "ndu-e96-physical-runtime-verify-install-282018167c22-v4",
+  "prior_install_H": {
+    "job_id": "1a2aa2609eb-d253-20c3e",
+    "request_digest": "6e212f5628984ec32596f2269c3b1113468d22d5edd3e402949498c5e7fca070",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "prior_install_files": {
+    "INSTALLED_FILES.json": {
+      "bytes": 2713630,
+      "sha256": "9ea33b627e8857f942e1bed52e276591cc59240b08b144855577b7bafe817d46"
+    },
+    "PIP_REPORT.json": {
+      "bytes": 160959,
+      "sha256": "8b5d79cfdb97a8746299789bf53abf7be9c5165b7a6cbcbf6302c2cd9fa1adba"
+    },
+    "RESULT.json": {
+      "bytes": 3447853,
+      "sha256": "b61587ef2a3f435a0426882fc674ab27c4f8af7f47e8556a008a7c17d69a4cf7"
+    },
+    "requirements.txt": {
+      "bytes": 2561,
+      "sha256": "7de0bd2cfe79e556a2a32e52397b41c4bb560781753801a33fc8e75e77d37385"
+    },
+    "MANIFEST.json": {
+      "bytes": 448,
+      "sha256": "9018c4c9a10367521bfd4fe2e757ba799929c504005d791a3fd78a21ebb17e24"
+    }
+  },
+  "source_publication_receipt": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "research/ndu-completion-control-20261219-ec2b",
+    "commit": "e344ae4681ef77e3d038becf417b0edc2499a14a",
+    "review_commit": "b90786bcef4b72353e80fe2e473bc543a1c3b3da",
+    "all13_full_normal_ref_equal": true,
+    "prior_C3_actual_commit": "2a889fa1fd3cedfb40b2f8e0035b0fcbc4213893",
+    "scope": "One new read-only post-install verification; original C3 H1 preserved; no pip/install/VENV writes/numeric qualification"
+  },
+  "authorization_is_actual": true
+}

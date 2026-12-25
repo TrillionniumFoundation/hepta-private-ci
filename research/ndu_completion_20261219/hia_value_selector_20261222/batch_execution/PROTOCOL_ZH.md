@@ -1,0 +1,13 @@
+# 同一 HIA 选择器的两批完整资格
+
+原始720例 WORKLOAD.json 保持 SHA 03802f7b2f96b317266c96fb1e776128ed7a45de404c2e046c44a731ae5f67f1，Core 保持7b7e230d…，原source freeze f7fb9d71…，均已在e8a19f976d007ce65cb97e972e9f34f0300e6f93发布并逐字读回。
+
+第一次保留完整WORKLOAD的inline请求在参数合同处被拒绝，未返回进程身份；其100949字符超过实时artifact profile的65536上限。继续读完整实时workload schema（SHA5d195433…）还确认单上下文最多512例。该拒绝完整保留，不能记录为一次原生运行或机器验证失败。
+
+本后继执行计划按原顺序切成[0,360)和[360,720)两个不可变workload；每份不超过65536字符且360≤512。合并后的解析案例与原始720条逐项完全相等，所有独立expected均保留。不会改profile、扩限、删用例、删期望或使用未知路径根。
+
+两批各使用一个新上下文、同一Core和目标/成本/profile合同，每批max_candidates1、max_model_tokens0、max_memory_bytes268435456、max_native_wall_ms7500、max_total_wall_ms90000。两批顺序运行；native及total预算相加仍为原15000/180000。一次candidate在各自上下文分别准入/发射/验证/测量，所有工具和重复构建费用都记录；两个相同源码候选不称为两个算法或优化收益。已经实际保留的source/objective/cost-policy数据artifact按原身份复用，不重发为不同数据。
+
+每批均须完成360例baseline+candidate原生结果及各自参考结果，独立Core→实际ELF精化和编码复核。只有两批全部已读完整结果才汇总720；部分通过只报告已完成部分。保留实际对象和ELF的身份，若两次发射不同如实报告，不假定字节必然相同。
+
+原同一source/objective/cost-policy accepted请求先按原key/原参数完成结果校验，不借新身份回避未知工作。原completion gate的未知cost-ledger身份保持不动。全流程不采用生产slot、不调用神经模型、不产生训练更新。

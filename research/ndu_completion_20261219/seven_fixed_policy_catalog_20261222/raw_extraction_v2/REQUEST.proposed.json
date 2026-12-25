@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.seven-policy.raw-extraction.request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2/extract_catalog.py",
+      "--plan",
+      "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2/ACTUAL_PLAN.json",
+      "--plan-sha256",
+      "<ROOT_EXACT_ACTUAL_PLAN_SHA256>"
+    ],
+    "timeout_seconds": 30,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-seven-policy-fixed-payload-extract-282018167c22-v2"
+  },
+  "work_seconds": 20,
+  "final_seconds": 27,
+  "source": {
+    "bytes": 23118,
+    "sha256": "b05780d22fafb55cf0d30f964c92325de162c1762001f275a9fb2ffd2b5358c5"
+  },
+  "output_root": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-result-282018167c22-v2/result_v1",
+  "prerequisites": [
+    "Root reviews/publishes the exact source and performs ordinary create-only materialization of the source directory and output parent named in MATERIALIZATION_MAP.json; result_v1 must be absent.",
+    "Root authenticates the actual producer-v4 H, full RESULT and MANIFEST, joins all fourteen archive pins, creates ACTUAL_PLAN.json with ready=true and hashes its complete bytes.",
+    "Replace only the plan-SHA placeholder; this source-only template is not an executed request.",
+    "After H, Root consumes true terminal/EOF status and all four outputs; the raw bytes do not assert a physical dispatcher or an LP solution."
+  ],
+  "actual_H": null,
+  "actual_result": null
+}

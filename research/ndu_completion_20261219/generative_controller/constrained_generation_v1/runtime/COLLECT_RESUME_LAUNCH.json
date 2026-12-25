@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,sqlite3,subprocess,sys\\nfrom pathlib import Path\\nrid='ndu-constrained96-cbdf-20261219-v1'\\ncon=sqlite3.connect('file:/home/qian-qi/.local/state/hepta-compute/router.sqlite3?mode=ro',uri=True,timeout=10)\\ncon.execute('PRAGMA query_only=ON');r=json.loads(con.execute('SELECT data FROM jobs WHERE request_id=?',(rid,)).fetchone()[0]);con.close()\\nassert r['request_id']==rid and r['intent']['source_sha256']=='4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db'\\nassert r['state'] in ('REMOTE_TERMINAL','COLLECTED')\\nresult=subprocess.run(['/home/qian-qi/.local/bin/hepta-compute','collect','--request-id',rid],capture_output=True,timeout=210)\\nroot=Path('/home/qian-qi/HeptaRuntimeTasks')/rid\\n(root/'collect.resume1.stdout').write_bytes(result.stdout);(root/'collect.resume1.stderr').write_bytes(result.stderr)\\nsys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)\\nraise SystemExit(result.returncode)\\n\"\n    ],\n    \"created_unix_ms\": 1797740232768,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a291ab0040-774e-b0f5\",\n    \"idempotency_key\": \"ndu-constrained96-cbdf-20261219-v1-collect-resume-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291ab0040-774e-b0f5\",\n    \"request_digest\": \"400f517711236465e82d32939dec0551dcd241e2755726e01513546d017f6580\",\n    \"request_fingerprint\": 4615997714908537957,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291ab0040-774e-b0f5\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a291ab0040-774e-b0f5\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

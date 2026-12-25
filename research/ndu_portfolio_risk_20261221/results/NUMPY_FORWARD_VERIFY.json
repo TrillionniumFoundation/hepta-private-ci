@@ -1,0 +1,2313 @@
+{
+  "schema": "hepta.ndu.numpy-forward-verification.v1",
+  "passed": true,
+  "backend": "NumPy float64, forward-only; no Torch import or training reproduction",
+  "evaluation": "same frozen training inputs; no holdout or generalization claim",
+  "shared_helpers": [
+    "generation_graph.reconstructed_mass",
+    "generation_graph.nested_value",
+    "risk.certainty_equivalent"
+  ],
+  "unverified": [
+    "optimizer states, updates, RNG and gradients",
+    "intermediate calibration checkpoints",
+    "variance diagnostics"
+  ],
+  "initial_critic": "constant output implied by zero final weight and bias -1; initial hidden parameters not verified",
+  "tolerance": 5e-12,
+  "numpy_version": "2.3.5",
+  "inputs": 512,
+  "fit_count": 24,
+  "max_metric_absolute_error": 2.220446049250313e-16,
+  "flat_nested_max_absolute_error": 7.771561172376096e-16,
+  "mass_sum_max_absolute_error": 7.771561172376096e-16,
+  "source_identity": {
+    "source": "reproduction_clean/v2/pilot_source",
+    "source_commit": "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+    "model_sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+    "file_sha256": {
+      "reproduction_clean/v2/pilot_source/INPUT_MANIFEST.json": "fc7a762adba95cf30ae93881296603e20647a3088a40951bc7b287a1271871aa",
+      "reproduction_clean/v2/pilot_source/data.npz": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47",
+      "reproduction_clean/v2/pilot_source/generator.npz": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac",
+      "reproduction_clean/v2/pilot_source/actor.npz": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f",
+      "reproduction_clean/v2/pilot_source/model.py": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+    }
+  },
+  "evaluator_file_sha256": {
+    "verify_numpy.py": "d337d82dea4813cc15ce21493e3cec390365be0418aa6d320372849cc372bf31",
+    "generation_graph.py": "3c73dc57ba65a386489eefe9e152ee30b9d7c48762328c39d47eee139040e8df",
+    "risk.py": "7a91b8b13c4b49be6b5e245eaf0721debb854c75c3aa2f92f4a29bc5341e7524"
+  },
+  "initial_evaluation": {
+    "metrics": {
+      "stochastic_ce0": 0.7798527233486398,
+      "stochastic_ce5": 0.6122295669368386,
+      "greedy_ce0": 0.781982917209904,
+      "greedy_ce5": 0.6176406966113495,
+      "stochastic_quality": 0.8160163143479882,
+      "critic_gap": 0.30363618622986444
+    },
+    "flat_nested_max_absolute_error": {
+      "stochastic_ce0": 6.661338147750939e-16,
+      "stochastic_ce5": 3.3306690738754696e-16,
+      "greedy_ce0": 6.661338147750939e-16,
+      "greedy_ce5": 2.220446049250313e-16
+    },
+    "mass_sum_max_absolute_error": 4.440892098500626e-16
+  },
+  "cohorts": [
+    {
+      "label": "v2",
+      "training": "reproduction_clean/v2/training",
+      "passed": true,
+      "fit_count": 9,
+      "max_metric_absolute_error": 2.220446049250313e-16,
+      "file_sha256": {
+        "reproduction_clean/v2/training/RESULT.json": "fcb63965554d266cd2fce11e419b53ea98d53f8c75a2707141e9a323bbe3166d",
+        "reproduction_clean/v2/training/4103_affine_generator.npz": "da6e3fda5ca46482344ce9f8a9ec2742ce8ef21ecadc826a1e83b8be0816541b",
+        "reproduction_clean/v2/training/4103_affine_actor.npz": "1f679ed7f8e58d810eee035fdb735b5ceb49ea23f0d13ccf5a3052b08f7c05cb",
+        "reproduction_clean/v2/training/4103_entropic_generator.npz": "07ba494fb32ddd239e14f45e6cd9fb1ab52751874fb7a130e19046d65d6f2aa6",
+        "reproduction_clean/v2/training/4103_entropic_actor.npz": "91026634934cb6ae4a4edc381f9f35031ef5674639caae5fdc1135e92ac21657",
+        "reproduction_clean/v2/training/4103_oce_generator.npz": "6a54eb91a5384d02006ce83cd23e4a04231554456a74b34c932588ef49f9246b",
+        "reproduction_clean/v2/training/4103_oce_actor.npz": "c25b5d772435dae7c9c91a24e3885703c552c6566616838112c27833809e99d2",
+        "reproduction_clean/v2/training/4103_oce_critic.npz": "7b6039909fa67e6506709966f301b9b1d146a61fe3b966b776dce5c764af3ff0",
+        "reproduction_clean/v2/training/5207_affine_generator.npz": "92f59d8e823c99c0024041cd744e245638ff88bba145a7c594e17c0fbca2555d",
+        "reproduction_clean/v2/training/5207_affine_actor.npz": "2e6e9086c4ef4b6eb132b6fdd25558e68f388dd6c1ffdec305cedb5a62568bfb",
+        "reproduction_clean/v2/training/5207_entropic_generator.npz": "248a80e85497fc398e16064e2b4ddb3510e04803e17c3278e3e04de4b4316ff3",
+        "reproduction_clean/v2/training/5207_entropic_actor.npz": "f2c8da0f11ed2f77ab23d56925ba49b559e26ffb04d5f89aeef87c44845807de",
+        "reproduction_clean/v2/training/5207_oce_generator.npz": "6d427bf784f9d96f1520020d2dab6ab09e3a4381ed8470cf46f7c5c4ee9d63f9",
+        "reproduction_clean/v2/training/5207_oce_actor.npz": "c5b8b2af851f0b5f8e2632c4e636535f53264533cbf18a08d2f15b540bd9724c",
+        "reproduction_clean/v2/training/5207_oce_critic.npz": "fe36b1a3bec84307ebde5f8b620432f6f6614552fe1440fdb2c1bf26188582e2",
+        "reproduction_clean/v2/training/6301_affine_generator.npz": "cc1453397a53ba0f64f54745659c364e441e7a99825b979553b8ca00a5bd1db3",
+        "reproduction_clean/v2/training/6301_affine_actor.npz": "7932e53f27d684f9d2adcb161af1b0d973f03f22cafb262434aa29d377d219f5",
+        "reproduction_clean/v2/training/6301_entropic_generator.npz": "086b8d66dd61033d5052bcadc736234a3b52c23f000a024097bd891d3d6e0bd0",
+        "reproduction_clean/v2/training/6301_entropic_actor.npz": "1509179786b0344e3df25bb3be12f49976f869003fc1b3cc3833936da74e8531",
+        "reproduction_clean/v2/training/6301_oce_generator.npz": "58e9eb37e20d7f1f89ef89df5cf0efbf5fefc8d308c2e0e56d7d894734a941e2",
+        "reproduction_clean/v2/training/6301_oce_actor.npz": "411819b7dda4103d59957ca0408237f3212927a30a9d87b46d76bf8a0171b13e",
+        "reproduction_clean/v2/training/6301_oce_critic.npz": "7334b3e40bd7cba86dcbb81e37f1f69bab4b5c3ad0158ea451309f319395c912"
+      },
+      "records": [
+        {
+          "seed": 4103,
+          "arm": "affine",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7885368021641525,
+              "numpy": 0.7885368021641525,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6265540045927619,
+              "numpy": 0.6265540045927619,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7904657730778881,
+              "numpy": 0.7904657730778881,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6312635406184965,
+              "numpy": 0.6312635406184965,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8246830874885613,
+              "numpy": 0.8246830874885613,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7885368021641525,
+            "stochastic_ce5": 0.6265540045927619,
+            "greedy_ce0": 0.7904657730778881,
+            "greedy_ce5": 0.6312635406184965,
+            "stochastic_quality": 0.8246830874885613,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 6.661338147750939e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 4103,
+          "arm": "entropic",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7864508701897192,
+              "numpy": 0.786450870189719,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6342043282281651,
+              "numpy": 0.6342043282281651,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7875710402444311,
+              "numpy": 0.7875710402444313,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6380387753920387,
+              "numpy": 0.6380387753920387,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8225020793301925,
+              "numpy": 0.8225020793301925,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.786450870189719,
+            "stochastic_ce5": 0.6342043282281651,
+            "greedy_ce0": 0.7875710402444313,
+            "greedy_ce5": 0.6380387753920387,
+            "stochastic_quality": 0.8225020793301925,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 4103,
+          "arm": "oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7860749821237224,
+              "numpy": 0.7860749821237225,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6228353443304104,
+              "numpy": 0.6228353443304104,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7874758415084218,
+              "numpy": 0.7874758415084219,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6277986328515353,
+              "numpy": 0.6277986328515353,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8221561840412395,
+              "numpy": 0.8221561840412395,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.2699704162081056,
+              "numpy": 0.2699704162081056,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7860749821237225,
+            "stochastic_ce5": 0.6228353443304104,
+            "greedy_ce0": 0.7874758415084219,
+            "greedy_ce5": 0.6277986328515353,
+            "stochastic_quality": 0.8221561840412395,
+            "critic_gap": 0.2699704162081056
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 3.3306690738754696e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "affine",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7888383196838704,
+              "numpy": 0.7888383196838704,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6277418186822252,
+              "numpy": 0.6277418186822252,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7907403117181216,
+              "numpy": 0.7907403117181216,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6325030116608422,
+              "numpy": 0.6325030116608423,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8249800535239924,
+              "numpy": 0.8249800535239924,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7888383196838704,
+            "stochastic_ce5": 0.6277418186822252,
+            "greedy_ce0": 0.7907403117181216,
+            "greedy_ce5": 0.6325030116608423,
+            "stochastic_quality": 0.8249800535239924,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "entropic",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7870275364864995,
+              "numpy": 0.7870275364864994,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.635832244380592,
+              "numpy": 0.6358322443805919,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7884966080870454,
+              "numpy": 0.7884966080870455,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6399931165743982,
+              "numpy": 0.6399931165743982,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8230720478446306,
+              "numpy": 0.8230720478446306,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7870275364864994,
+            "stochastic_ce5": 0.6358322443805919,
+            "greedy_ce0": 0.7884966080870455,
+            "greedy_ce5": 0.6399931165743982,
+            "stochastic_quality": 0.8230720478446306,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.498001805406602e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7862789641503743,
+              "numpy": 0.7862789641503745,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6243468343415788,
+              "numpy": 0.6243468343415788,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7878291214160116,
+              "numpy": 0.7878291214160116,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6290596077010888,
+              "numpy": 0.6290596077010888,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8224517674715379,
+              "numpy": 0.8224517674715379,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.2721616403812346,
+              "numpy": 0.27216164038123464,
+              "absolute_error": 5.551115123125783e-17,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7862789641503745,
+            "stochastic_ce5": 0.6243468343415788,
+            "greedy_ce0": 0.7878291214160116,
+            "greedy_ce5": 0.6290596077010888,
+            "stochastic_quality": 0.8224517674715379,
+            "critic_gap": 0.27216164038123464
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "affine",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7884808722934717,
+              "numpy": 0.7884808722934717,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6271383089049246,
+              "numpy": 0.6271383089049245,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7897442994316626,
+              "numpy": 0.7897442994316626,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.631367107321708,
+              "numpy": 0.631367107321708,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8246211888840056,
+              "numpy": 0.8246211888840056,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7884808722934717,
+            "stochastic_ce5": 0.6271383089049245,
+            "greedy_ce0": 0.7897442994316626,
+            "greedy_ce5": 0.631367107321708,
+            "stochastic_quality": 0.8246211888840056,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "entropic",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7859719617118851,
+              "numpy": 0.785971961711885,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6349134827833092,
+              "numpy": 0.6349134827833092,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7873433027576475,
+              "numpy": 0.7873433027576474,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6389519994577959,
+              "numpy": 0.638951999457796,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8220545121171413,
+              "numpy": 0.8220545121171412,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.785971961711885,
+            "stochastic_ce5": 0.6349134827833092,
+            "greedy_ce0": 0.7873433027576474,
+            "greedy_ce5": 0.638951999457796,
+            "stochastic_quality": 0.8220545121171412,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 5.551115123125783e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7854940114142833,
+              "numpy": 0.7854940114142833,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.624296947730841,
+              "numpy": 0.624296947730841,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7872064608828951,
+              "numpy": 0.787206460882895,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6284226940377413,
+              "numpy": 0.6284226940377411,
+              "absolute_error": 2.220446049250313e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.821634908002213,
+              "numpy": 0.821634908002213,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.2726456410417277,
+              "numpy": 0.2726456410417277,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7854940114142833,
+            "stochastic_ce5": 0.624296947730841,
+            "greedy_ce0": 0.787206460882895,
+            "greedy_ce5": 0.6284226940377411,
+            "stochastic_quality": 0.821634908002213,
+            "critic_gap": 0.2726456410417277
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        }
+      ]
+    },
+    {
+      "label": "followup_v1",
+      "training": "reproduction_clean/followup_v1/training",
+      "passed": true,
+      "fit_count": 6,
+      "max_metric_absolute_error": 2.220446049250313e-16,
+      "file_sha256": {
+        "reproduction_clean/followup_v1/training/RESULT.json": "ec30797942b042fd1a02493e1804383df03969a1bce288f3d08be319fe37673c",
+        "reproduction_clean/followup_v1/training/4103_oracle_oce_generator.npz": "a3b9774abf4e2f58592f74cba2b057eacb631e4eb369617d635649773664643c",
+        "reproduction_clean/followup_v1/training/4103_oracle_oce_actor.npz": "b85c8411f9033121f2b502fc79e4679129ecfaae2c1ce2c35c5c72f5b50fdc0b",
+        "reproduction_clean/followup_v1/training/4103_calibrated_oce_generator.npz": "9589d7368f1e0903925c3e4570a9b15cd7091b12d17da67a6a2e69d54d0feb6c",
+        "reproduction_clean/followup_v1/training/4103_calibrated_oce_actor.npz": "4e9106d4559ebee2388674c503ae99a3b37279c214c1edbed01a50a2f24ed41e",
+        "reproduction_clean/followup_v1/training/4103_calibrated_oce_critic.npz": "6cb47ae3a7255f0842bf895895a61f3bb37c6073cbbc50002da6fecfe145837d",
+        "reproduction_clean/followup_v1/training/5207_oracle_oce_generator.npz": "5f012c7f763f78228f4ef88e16b960b745b6654d495eb50cf2ae3c9033439a15",
+        "reproduction_clean/followup_v1/training/5207_oracle_oce_actor.npz": "a7f5bfc11869dd1adb1f4b8cbd77e2dc553367b14e45514e356e2a8af3b7f491",
+        "reproduction_clean/followup_v1/training/5207_calibrated_oce_generator.npz": "cf2b5267f5156d2ff4f7a35ab0af599c9c9cebcd1274e8f248d0a36aa2a7c4ad",
+        "reproduction_clean/followup_v1/training/5207_calibrated_oce_actor.npz": "f6e52953f6f687bd1df6de78bef61facbe75fe4b5fd6ddc60117b94ae1296629",
+        "reproduction_clean/followup_v1/training/5207_calibrated_oce_critic.npz": "9e453089b1fe58aa065574269018aa4309a64648bf3447cb6a770da53c0aa99d",
+        "reproduction_clean/followup_v1/training/6301_oracle_oce_generator.npz": "1498da4e29f17e088fb70bb629cc130e93ba2b4434d66266acf988888090eeec",
+        "reproduction_clean/followup_v1/training/6301_oracle_oce_actor.npz": "366439bfb2988ffad739a8d0afa49926599dfacd35c6a8d9ef3283c5219afeb3",
+        "reproduction_clean/followup_v1/training/6301_calibrated_oce_generator.npz": "bfc9ddf543f0b4ddf96a8793c812515f9e906e7b9c9d78e9a54e0f0bd9a9b07a",
+        "reproduction_clean/followup_v1/training/6301_calibrated_oce_actor.npz": "b1d03ed1e841be8978faa3ddee1639209e6d202b281ed4b4b1ec61b057c3e8a3",
+        "reproduction_clean/followup_v1/training/6301_calibrated_oce_critic.npz": "d2cd24d79d85293928516e86e0b5ae25f9c4308f71ed7311cb8a5aa02365118e"
+      },
+      "records": [
+        {
+          "seed": 4103,
+          "arm": "oracle_oce",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7836696074718184,
+              "numpy": 0.7836696074718184,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6222983733784706,
+              "numpy": 0.6222983733784706,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7862631021774054,
+              "numpy": 0.7862631021774054,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.627760461742707,
+              "numpy": 0.627760461742707,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.819732646792602,
+              "numpy": 0.8197326467926022,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7836696074718184,
+            "stochastic_ce5": 0.6222983733784706,
+            "greedy_ce0": 0.7862631021774054,
+            "greedy_ce5": 0.627760461742707,
+            "stochastic_quality": 0.8197326467926022,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 4103,
+          "arm": "calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7854299853613768,
+              "numpy": 0.7854299853613768,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6226494399779646,
+              "numpy": 0.6226494399779646,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7873205440322966,
+              "numpy": 0.7873205440322967,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6275619285277783,
+              "numpy": 0.6275619285277783,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.821555098782967,
+              "numpy": 0.8215550987829668,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.26866007270531134,
+              "numpy": 0.26866007270531134,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7854299853613768,
+            "stochastic_ce5": 0.6226494399779646,
+            "greedy_ce0": 0.7873205440322967,
+            "greedy_ce5": 0.6275619285277783,
+            "stochastic_quality": 0.8215550987829668,
+            "critic_gap": 0.26866007270531134
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 4.440892098500626e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "oracle_oce",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7823171197174454,
+              "numpy": 0.7823171197174453,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6233983516824613,
+              "numpy": 0.6233983516824613,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.783725187969633,
+              "numpy": 0.783725187969633,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6276215321791445,
+              "numpy": 0.6276215321791445,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8185049322454917,
+              "numpy": 0.8185049322454916,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7823171197174453,
+            "stochastic_ce5": 0.6233983516824613,
+            "greedy_ce0": 0.783725187969633,
+            "greedy_ce5": 0.6276215321791445,
+            "stochastic_quality": 0.8185049322454916,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 4.440892098500626e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7849922176884478,
+              "numpy": 0.7849922176884476,
+              "absolute_error": 2.220446049250313e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6225923013848245,
+              "numpy": 0.6225923013848245,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7868109313971066,
+              "numpy": 0.7868109313971066,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6278401319673753,
+              "numpy": 0.6278401319673753,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8211893344718956,
+              "numpy": 0.8211893344718956,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.2688150790865753,
+              "numpy": 0.2688150790865753,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7849922176884476,
+            "stochastic_ce5": 0.6225923013848245,
+            "greedy_ce0": 0.7868109313971066,
+            "greedy_ce5": 0.6278401319673753,
+            "stochastic_quality": 0.8211893344718956,
+            "critic_gap": 0.2688150790865753
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 5.551115123125783e-16,
+            "stochastic_ce5": 2.7755575615628914e-16,
+            "greedy_ce0": 4.440892098500626e-16,
+            "greedy_ce5": 3.3306690738754696e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "oracle_oce",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.781928751633863,
+              "numpy": 0.781928751633863,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6191574512661643,
+              "numpy": 0.6191574512661643,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7836132833971434,
+              "numpy": 0.7836132833971434,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6235368630592198,
+              "numpy": 0.6235368630592197,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8180222848283123,
+              "numpy": 0.8180222848283123,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.781928751633863,
+            "stochastic_ce5": 0.6191574512661643,
+            "greedy_ce0": 0.7836132833971434,
+            "greedy_ce5": 0.6235368630592197,
+            "stochastic_quality": 0.8180222848283123,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 7.771561172376096e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 4.440892098500626e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7849396086371733,
+              "numpy": 0.7849396086371733,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6233143279210954,
+              "numpy": 0.6233143279210954,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7861815956158641,
+              "numpy": 0.7861815956158641,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6275200965228389,
+              "numpy": 0.6275200965228389,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8210643635210879,
+              "numpy": 0.8210643635210878,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.2706759680315324,
+              "numpy": 0.2706759680315324,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7849396086371733,
+            "stochastic_ce5": 0.6233143279210954,
+            "greedy_ce0": 0.7861815956158641,
+            "greedy_ce5": 0.6275200965228389,
+            "stochastic_quality": 0.8210643635210878,
+            "critic_gap": 0.2706759680315324
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 6.661338147750939e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        }
+      ]
+    },
+    {
+      "label": "calibration_v1",
+      "training": "reproduction_clean/calibration_v1/training",
+      "passed": true,
+      "fit_count": 3,
+      "max_metric_absolute_error": 1.1102230246251565e-16,
+      "file_sha256": {
+        "reproduction_clean/calibration_v1/training/RESULT.json": "99b4ac92ad50979c8be2500d58a774681db0bdfaf51386337f09e581b8d6ac03",
+        "reproduction_clean/calibration_v1/training/4103_risk_calibrated_oce_generator.npz": "9ff3d117a0ce80d09387f7567410c94e1dc89cbf910bce7ebc4c5fe80b05fbb7",
+        "reproduction_clean/calibration_v1/training/4103_risk_calibrated_oce_actor.npz": "68fad3a8f37b46abd90c9c87bd3d9ba4fb8b36f1f2d999f8aea1457aeaf30b80",
+        "reproduction_clean/calibration_v1/training/4103_risk_calibrated_oce_critic.npz": "f23f73a4dc4d3b5e3155981959aaa341197038a9323672592b38a88335d88e5f",
+        "reproduction_clean/calibration_v1/training/5207_risk_calibrated_oce_generator.npz": "aa3026bbfd65ef35da90d788b7ee3949de146a17336ca29110e763ff12e01008",
+        "reproduction_clean/calibration_v1/training/5207_risk_calibrated_oce_actor.npz": "68978a7f6de324e0a79a0fbfa02270398c42fcdd9c81eaa695fd4c6d67b08207",
+        "reproduction_clean/calibration_v1/training/5207_risk_calibrated_oce_critic.npz": "32b8ae97d28c81e60428b699869dc70921d23785ddf0d34e6f3cc03be271013c",
+        "reproduction_clean/calibration_v1/training/6301_risk_calibrated_oce_generator.npz": "a6217e68a321b96baac072f6f03bf3d0292f9f6f5e09af514f8ba30f18f81dea",
+        "reproduction_clean/calibration_v1/training/6301_risk_calibrated_oce_actor.npz": "74d75b7171338512816f26d7f7bd8c2c655bb73cf00d1e04eda1b8f4f37a5e87",
+        "reproduction_clean/calibration_v1/training/6301_risk_calibrated_oce_critic.npz": "57cf09414a3cf1e8f984f10c5e8229f6eeda11fb8537f518aa67addca5f8530f"
+      },
+      "records": [
+        {
+          "seed": 4103,
+          "arm": "risk_calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7850566342979072,
+              "numpy": 0.7850566342979072,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6213343592408551,
+              "numpy": 0.6213343592408551,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7880803414321846,
+              "numpy": 0.7880803414321846,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6273926787664325,
+              "numpy": 0.6273926787664325,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8210924490296402,
+              "numpy": 0.8210924490296403,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.19537286272625645,
+              "numpy": 0.19537286272625645,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7850566342979072,
+            "stochastic_ce5": 0.6213343592408551,
+            "greedy_ce0": 0.7880803414321846,
+            "greedy_ce5": 0.6273926787664325,
+            "stochastic_quality": 0.8210924490296403,
+            "critic_gap": 0.19537286272625645
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "risk_calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7848247575259931,
+              "numpy": 0.7848247575259931,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6231561974300583,
+              "numpy": 0.6231561974300583,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7856568370885004,
+              "numpy": 0.7856568370885004,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6267149454383936,
+              "numpy": 0.6267149454383936,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8209778134062138,
+              "numpy": 0.8209778134062139,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.20980084717894254,
+              "numpy": 0.20980084717894254,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7848247575259931,
+            "stochastic_ce5": 0.6231561974300583,
+            "greedy_ce0": 0.7856568370885004,
+            "greedy_ce5": 0.6267149454383936,
+            "stochastic_quality": 0.8209778134062139,
+            "critic_gap": 0.20980084717894254
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "risk_calibrated_oce",
+          "passed": true,
+          "critic_status": "verified",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.30363618622986444,
+              "numpy": 0.30363618622986444,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7846412007460644,
+              "numpy": 0.7846412007460644,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6257027087038773,
+              "numpy": 0.6257027087038772,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7857088483769108,
+              "numpy": 0.7857088483769108,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6298202442422056,
+              "numpy": 0.6298202442422056,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8207756703316762,
+              "numpy": 0.8207756703316762,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "critic_gap": {
+              "recorded": 0.21086400718778664,
+              "numpy": 0.2108640071877867,
+              "absolute_error": 5.551115123125783e-17,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7846412007460644,
+            "stochastic_ce5": 0.6257027087038772,
+            "greedy_ce0": 0.7857088483769108,
+            "greedy_ce5": 0.6298202442422056,
+            "stochastic_quality": 0.8207756703316762,
+            "critic_gap": 0.2108640071877867
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 4.440892098500626e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        }
+      ]
+    },
+    {
+      "label": "stratified_v1",
+      "training": "reproduction_clean/stratified_v1/training",
+      "passed": true,
+      "fit_count": 6,
+      "max_metric_absolute_error": 2.220446049250313e-16,
+      "file_sha256": {
+        "reproduction_clean/stratified_v1/training/RESULT.json": "059e34c741bef69aaff7a007b869067db499ed105b55e7c8bc0903c20bee4af0",
+        "reproduction_clean/stratified_v1/training/4103_oracle_iid5_zero_generator.npz": "ccc83da53c40a0e64ca6384ec848f62aafb57c5bba2bd95843d2746294615758",
+        "reproduction_clean/stratified_v1/training/4103_oracle_iid5_zero_actor.npz": "04ed44f8bbc159e312a86327fcc6f498fae17f42e904519d4740699164d773a4",
+        "reproduction_clean/stratified_v1/training/4103_oracle_family5_zero_generator.npz": "7f7e7b736459ca0216597b0ea9098bf59e30269de0bce28e067809ec17249857",
+        "reproduction_clean/stratified_v1/training/4103_oracle_family5_zero_actor.npz": "d66e5a1267188857e8e4fcfe7702da60e4167c8b61388363a5be0cd77899eac3",
+        "reproduction_clean/stratified_v1/training/5207_oracle_iid5_zero_generator.npz": "e65d857d4fbdc163c511a7d73830475f569bbae71df33c22852af38b498ac8d0",
+        "reproduction_clean/stratified_v1/training/5207_oracle_iid5_zero_actor.npz": "ce23ba25b4e7b54fc6d6fd1e642f8e03ef42c71a910025c7ae21229fb80def70",
+        "reproduction_clean/stratified_v1/training/5207_oracle_family5_zero_generator.npz": "6502afa09cb5defddd44cc6a56463e15b464cd67c167baafc73b5edbff30d60f",
+        "reproduction_clean/stratified_v1/training/5207_oracle_family5_zero_actor.npz": "548d34d27568dad9776c373b1d1c2ac75816824df7766e16f2b5b885f6635d1c",
+        "reproduction_clean/stratified_v1/training/6301_oracle_iid5_zero_generator.npz": "2f5d092300968693646f66ff47f8a6a55eb7ca92420bf0e2b85983942c6cfd25",
+        "reproduction_clean/stratified_v1/training/6301_oracle_iid5_zero_actor.npz": "acbfc54ef1d7650fd5a44c5508ce84a884f1426536936b550bd3b012e54cc59f",
+        "reproduction_clean/stratified_v1/training/6301_oracle_family5_zero_generator.npz": "c9ccc181aa2620cadf7d0c8a53063daf8590eeb5111ffc22acb7bdc9458856cc",
+        "reproduction_clean/stratified_v1/training/6301_oracle_family5_zero_actor.npz": "04e2480ab50c02ff05904951ae12a95549504d063b90ad0cce5d0854ac81893c"
+      },
+      "records": [
+        {
+          "seed": 4103,
+          "arm": "oracle_iid5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7833752783494442,
+              "numpy": 0.7833752783494442,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6230321502967873,
+              "numpy": 0.6230321502967873,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7859397343556245,
+              "numpy": 0.7859397343556246,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.628903213748976,
+              "numpy": 0.628903213748976,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8194666314646951,
+              "numpy": 0.819466631464695,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7833752783494442,
+            "stochastic_ce5": 0.6230321502967873,
+            "greedy_ce0": 0.7859397343556246,
+            "greedy_ce5": 0.628903213748976,
+            "stochastic_quality": 0.819466631464695,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 3.0531133177191805e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 4103,
+          "arm": "oracle_family5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7796168195318414,
+              "numpy": 0.7796168195318415,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.619932418152678,
+              "numpy": 0.619932418152678,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7809012768723249,
+              "numpy": 0.7809012768723249,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6247062253956334,
+              "numpy": 0.6247062253956333,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8157865328492621,
+              "numpy": 0.815786532849262,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7796168195318415,
+            "stochastic_ce5": 0.619932418152678,
+            "greedy_ce0": 0.7809012768723249,
+            "greedy_ce5": 0.6247062253956333,
+            "stochastic_quality": 0.815786532849262,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 3.3306690738754696e-16
+          },
+          "mass_sum_max_absolute_error": 7.771561172376096e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "oracle_iid5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7805230652382622,
+              "numpy": 0.7805230652382623,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6190773991347429,
+              "numpy": 0.6190773991347429,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7820602189256811,
+              "numpy": 0.7820602189256811,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6234674811287393,
+              "numpy": 0.6234674811287391,
+              "absolute_error": 2.220446049250313e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8166470887432086,
+              "numpy": 0.8166470887432086,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7805230652382623,
+            "stochastic_ce5": 0.6190773991347429,
+            "greedy_ce0": 0.7820602189256811,
+            "greedy_ce5": 0.6234674811287391,
+            "stochastic_quality": 0.8166470887432086,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 5207,
+          "arm": "oracle_family5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.77855797953026,
+              "numpy": 0.77855797953026,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.616752416551892,
+              "numpy": 0.6167524165518921,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7804447180873355,
+              "numpy": 0.7804447180873354,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.621285130048134,
+              "numpy": 0.6212851300481339,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8146683727656406,
+              "numpy": 0.8146683727656406,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.77855797953026,
+            "stochastic_ce5": 0.6167524165518921,
+            "greedy_ce0": 0.7804447180873354,
+            "greedy_ce5": 0.6212851300481339,
+            "stochastic_quality": 0.8146683727656406,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 2.7755575615628914e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 7.771561172376096e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "oracle_iid5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7842349461391775,
+              "numpy": 0.7842349461391775,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6261079444016737,
+              "numpy": 0.6261079444016737,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7858767665590595,
+              "numpy": 0.7858767665590596,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.631003741488319,
+              "numpy": 0.631003741488319,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8202966109599135,
+              "numpy": 0.8202966109599135,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7842349461391775,
+            "stochastic_ce5": 0.6261079444016737,
+            "greedy_ce0": 0.7858767665590596,
+            "greedy_ce5": 0.631003741488319,
+            "stochastic_quality": 0.8202966109599135,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 6.661338147750939e-16,
+            "stochastic_ce5": 2.220446049250313e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 6.661338147750939e-16
+        },
+        {
+          "seed": 6301,
+          "arm": "oracle_family5_zero",
+          "passed": true,
+          "critic_status": "not_recorded",
+          "initial_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7798527233486398,
+              "numpy": 0.7798527233486398,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6122295669368385,
+              "numpy": 0.6122295669368386,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.781982917209904,
+              "numpy": 0.781982917209904,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6176406966113495,
+              "numpy": 0.6176406966113495,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8160163143479882,
+              "numpy": 0.8160163143479882,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "final_comparison": {
+            "stochastic_ce0": {
+              "recorded": 0.7807332179680877,
+              "numpy": 0.7807332179680876,
+              "absolute_error": 1.1102230246251565e-16,
+              "passed": true
+            },
+            "stochastic_ce5": {
+              "recorded": 0.6188458904486329,
+              "numpy": 0.6188458904486329,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce0": {
+              "recorded": 0.7821219208965093,
+              "numpy": 0.7821219208965093,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "greedy_ce5": {
+              "recorded": 0.6226844133118311,
+              "numpy": 0.6226844133118311,
+              "absolute_error": 0.0,
+              "passed": true
+            },
+            "stochastic_quality": {
+              "recorded": 0.8168239216917216,
+              "numpy": 0.8168239216917216,
+              "absolute_error": 0.0,
+              "passed": true
+            }
+          },
+          "metrics": {
+            "stochastic_ce0": 0.7807332179680876,
+            "stochastic_ce5": 0.6188458904486329,
+            "greedy_ce0": 0.7821219208965093,
+            "greedy_ce5": 0.6226844133118311,
+            "stochastic_quality": 0.8168239216917216,
+            "critic_gap": null
+          },
+          "flat_nested_max_absolute_error": {
+            "stochastic_ce0": 7.771561172376096e-16,
+            "stochastic_ce5": 3.3306690738754696e-16,
+            "greedy_ce0": 5.551115123125783e-16,
+            "greedy_ce5": 2.220446049250313e-16
+          },
+          "mass_sum_max_absolute_error": 5.551115123125783e-16
+        }
+      ]
+    }
+  ]
+}

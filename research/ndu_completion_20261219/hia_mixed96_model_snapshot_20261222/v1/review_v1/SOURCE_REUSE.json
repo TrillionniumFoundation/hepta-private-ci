@@ -1,0 +1,297 @@
+{
+  "schema": "ndu.hia.mixed96-source-reuse.v1",
+  "r3_root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+  "prior_manifest": {
+    "bytes": 6459,
+    "sha256": "f9189c25b7750cc167b95d11ba00a7a525e195b13c0dd9ff5c0fc9f0a5686853"
+  },
+  "new_modules": [
+    "mixed_snapshot.py",
+    "mixed_word_ledger.py",
+    "mixed_model_owner.py"
+  ],
+  "r3_modules_referenced_unchanged": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03/source_v1/checkpoint_snapshot.py",
+      "bytes": 11284,
+      "sha256": "ae23825893852d5dac8e8e27507918d3c2508f23381bbdac1aeac6d750a34799"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03/source_v1/model_snapshot_owner.py",
+      "bytes": 10884,
+      "sha256": "a83d1bc67c70df1ad8d75fccda9d2ca7f2e09803133a786282b6958fca672701"
+    }
+  ],
+  "local_r3_copies": [
+    {
+      "name": "isolated_lease_backend.py",
+      "parent_pin": {
+        "bytes": 9581,
+        "sha256": "d613b0356764e1faa282bb6bb25bbdb7ea28afb3ba0527c40c6b36b8756464ba"
+      },
+      "new_pin": {
+        "bytes": 9581,
+        "sha256": "c99137a859b0ca88c6050bdadee0d12e421955cbd11d5ae2d368fe2a831f5ab3"
+      },
+      "same_bytes": false,
+      "literal_replacements": [
+        {
+          "old": "== 1700000",
+          "new": "== 2300000"
+        },
+        {
+          "old": "len(self.events) < 128",
+          "new": "len(self.events) < 192"
+        }
+      ]
+    },
+    {
+      "name": "fresh_admission.py",
+      "parent_pin": {
+        "bytes": 8274,
+        "sha256": "ad49bc6b739ecfb8317416bcb202ac6442d9900d26136792b178906fc17b0c55"
+      },
+      "new_pin": {
+        "bytes": 8283,
+        "sha256": "f5a1582ed9066e2f2971ee748429d4df6d6efe3fc7b92c4fd447b8d3220ae9a8"
+      },
+      "same_bytes": false,
+      "literal_replacements": [
+        {
+          "old": "ndu-real-model-snapshot-admission-282018167c22-v3/",
+          "new": "ndu-mixed96-model-snapshot-admission-282018167c22-v1/"
+        },
+        {
+          "old": "ndu_real_model_copy_v3",
+          "new": "ndu_mixed96_model_copy_v1"
+        },
+        {
+          "old": "\"128\"",
+          "new": "\"192\""
+        },
+        {
+          "old": "1700000",
+          "new": "2300000"
+        },
+        {
+          "old": "ndu.hia.real-model-fresh-admission.v2",
+          "new": "ndu.hia.mixed96-model-fresh-admission.v1"
+        }
+      ]
+    },
+    {
+      "name": "fresh_evidence.py",
+      "parent_pin": {
+        "bytes": 7564,
+        "sha256": "9804fae56d0de9c3ee1f537d13fed12a7bcdfccc9af9ee1174889daf3ae7dbe5"
+      },
+      "new_pin": {
+        "bytes": 7564,
+        "sha256": "9804fae56d0de9c3ee1f537d13fed12a7bcdfccc9af9ee1174889daf3ae7dbe5"
+      },
+      "same_bytes": true,
+      "literal_replacements": []
+    },
+    {
+      "name": "snapshot_inputs.py",
+      "parent_pin": {
+        "bytes": 8119,
+        "sha256": "2195ac6d9d18d8c6d25c175bb20a296724ccb94878fe01a4f3d067520ff6ac2e"
+      },
+      "new_pin": {
+        "bytes": 8241,
+        "sha256": "c31ab60bc270db7fb6c34269e649f4825a39d4d6cf810e7d5cf38c2e701124e4"
+      },
+      "same_bytes": false,
+      "literal_replacements": [
+        {
+          "old": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+          "new": "/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1"
+        },
+        {
+          "old": "OUTPUT = ROOT",
+          "new": "R3 = Path(\"/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03\")\nOUTPUT = ROOT"
+        },
+        {
+          "old": "ndu.hia.real-model-copy-sources.v2",
+          "new": "ndu.hia.mixed96-model-copy-sources.v1"
+        },
+        {
+          "old": "ndu.hia.model-copy-source-publication.v1",
+          "new": "ndu.hia.mixed96-model-copy-source-publication.v1"
+        },
+        {
+          "old": "sys.path[:0] = [str(ROOT / \"source_v1\"), str(OWNER / \"source_v1\"),",
+          "new": "sys.path[:0] = [str(ROOT / \"source_v1\"), str(R3 / \"source_v1\"), str(OWNER / \"source_v1\"),"
+        }
+      ]
+    },
+    {
+      "name": "snapshot_worker.py",
+      "parent_pin": {
+        "bytes": 11882,
+        "sha256": "11395ac763bf2e5175fbd40ed42e7e095a668968876607846ce6e3ce660f32c8"
+      },
+      "new_pin": {
+        "bytes": 12062,
+        "sha256": "ec33cf8996995ab70f28da4e2b0d2f51f5a993a512e4c039552b5deb93fa06b8"
+      },
+      "same_bytes": false,
+      "literal_replacements": [
+        {
+          "old": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+          "new": "/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1"
+        },
+        {
+          "old": "time.monotonic() + 1700",
+          "new": "time.monotonic() + 2300"
+        },
+        {
+          "old": "ndu-real-model-snapshot-stage-282018167c22-v3",
+          "new": "ndu-mixed96-model-snapshot-stage-282018167c22-v1"
+        },
+        {
+          "old": "ndu-real-model-snapshot-commit-282018167c22-v3",
+          "new": "ndu-mixed96-model-snapshot-commit-282018167c22-v1"
+        },
+        {
+          "old": "ndu-real-model-snapshot-restore-282018167c22-v3",
+          "new": "ndu-mixed96-model-snapshot-restore-282018167c22-v1"
+        },
+        {
+          "old": "ndu.hia.real-model-copy-transaction.v2",
+          "new": "ndu.hia.mixed96-model-copy-transaction.v1"
+        },
+        {
+          "old": "from checkpoint_snapshot import load_pair, check_model, wire",
+          "new": "from mixed_snapshot import load_pair, check_model, wire"
+        },
+        {
+          "old": "from model_snapshot_owner import ModelSnapshotOwner",
+          "new": "from mixed_model_owner import MixedModelSnapshotOwner"
+        },
+        {
+          "old": "owner = ModelSnapshotOwner(",
+          "new": "owner = MixedModelSnapshotOwner("
+        },
+        {
+          "old": ">= 1335",
+          "new": ">= 1975"
+        },
+        {
+          "old": "full_128_call_reservation_before_stage",
+          "new": "full_192_call_reservation_before_stage"
+        },
+        {
+          "old": "len(backend.events) == 64",
+          "new": "len(backend.events) == 96"
+        },
+        {
+          "old": "128",
+          "new": "192"
+        },
+        {
+          "old": "130",
+          "new": "194"
+        },
+        {
+          "old": "exact_64_forward_and_64_inverse",
+          "new": "exact_96_forward_and_96_inverse"
+        },
+        {
+          "old": "[\"forward\"] * 64 + [\"inverse\"] * 64",
+          "new": "[\"forward\"] * 96 + [\"inverse\"] * 96"
+        },
+        {
+          "old": "list(range(64)) * 2",
+          "new": "list(range(96)) * 2"
+        },
+        {
+          "old": "result[\"transaction_complete\"] = True",
+          "new": "result[\"transaction_complete\"] = True\n        result[\"word_slots_per_direction\"] = 96\n        result[\"changed_words_by_selection\"] = pair[\"changed_words_by_selection\"]\n        result[\"other_roles_unchanged\"] = 19"
+        }
+      ]
+    },
+    {
+      "name": "run_model_copy.py",
+      "parent_pin": {
+        "bytes": 8441,
+        "sha256": "4df1f0cc077c41b68295c5d3c846253f8582efe6ae2d0ec725f056c67abc663b"
+      },
+      "new_pin": {
+        "bytes": 8533,
+        "sha256": "3393a997e6739d230512ced88e7ecd26ab23054b54a7c5fd1913cb845b4864c8"
+      },
+      "same_bytes": false,
+      "literal_replacements": [
+        {
+          "old": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+          "new": "/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1"
+        },
+        {
+          "old": "1750",
+          "new": "2350"
+        },
+        {
+          "old": "1700",
+          "new": "2300"
+        },
+        {
+          "old": "1800",
+          "new": "2400"
+        },
+        {
+          "old": "1720",
+          "new": "2320"
+        },
+        {
+          "old": "1710",
+          "new": "2310"
+        },
+        {
+          "old": "1330",
+          "new": "1970"
+        },
+        {
+          "old": "128",
+          "new": "192"
+        },
+        {
+          "old": "130",
+          "new": "194"
+        },
+        {
+          "old": "ndu.hia.real-model-copy-owned-run.v2",
+          "new": "ndu.hia.mixed96-model-copy-owned-run.v1"
+        },
+        {
+          "old": "and child[\"total_native_calls\"] == 194 and child[\"lease_released\"] is True",
+          "new": "and child[\"total_native_calls\"] == 194 and child[\"lease_released\"] is True\n             and child[\"word_slots_per_direction\"] == 96 and child[\"other_roles_unchanged\"] == 19"
+        }
+      ]
+    }
+  ],
+  "inherited_owner_methods": [
+    "ModelSnapshotOwner.initialize_model/_model/_binding/_staged/commit_model_copy",
+    "F64BiasOwner.ready_snapshot/_publish/_poison/close",
+    "SnapshotOwner._begin/_finish/_replay/read/inspect",
+    "WordLedger.check_time/guard/before_call/observation/after_call/transition/unknown/calls",
+    "owner_lock.serialized/open_lock"
+  ],
+  "exact_unified_patch_reconstructed": [
+    "isolated_lease_backend.py",
+    "fresh_admission.py",
+    "snapshot_inputs.py",
+    "snapshot_worker.py",
+    "run_model_copy.py"
+  ],
+  "text_only_checks": {
+    "new_modules_have_no_future_imports": true,
+    "new_AST_calls": 0,
+    "new_imports": 0,
+    "model_npz_decodes": 0,
+    "HIA_Native_SMT_calls": 0,
+    "Git_writes": 0
+  },
+  "scope": "Source strings and fixed metadata only. No new process/H job was started; filesystem read/create replies are not scientific or qualification exits."
+}

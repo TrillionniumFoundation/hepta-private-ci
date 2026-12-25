@@ -7,6 +7,12 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 
+#[path = "modality_portfolio_cost.rs"]
+mod cost;
+pub(crate) use cost::RecoveryCheckpointV1;
+pub(crate) use cost::RecoveryPinV1;
+pub(crate) use cost::RegisteredCostStateV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum ModalityV1 {
     Text,
@@ -106,6 +112,9 @@ pub(crate) enum PortfolioError {
     InvalidOutputs,
     InvalidProtocol,
     SessionSequence,
+    InvalidCheckpoint,
+    RecoveryPinMismatch,
+    RecoveryRequiresFreshSession,
 }
 
 impl fmt::Display for PortfolioError {
@@ -121,6 +130,7 @@ pub(crate) struct SessionV1 {
     config: ConfigV1,
     state: SnapshotV1,
     output_digests: Option<[Digest32; 4]>,
+    pending_uncertain: bool,
 }
 
 impl SessionV1 {
@@ -152,6 +162,7 @@ impl SessionV1 {
             },
             config,
             output_digests: None,
+            pending_uncertain: false,
         })
     }
 
@@ -239,6 +250,7 @@ impl SessionV1 {
             }
         }
         let selected = selected.ok_or(PortfolioError::InvalidTable)?;
+        self.pending_uncertain = false;
         self.state.remaining_macs -= selected.cost_macs;
         self.state.version += 1;
         self.state.phase = match selected.action {
@@ -278,6 +290,7 @@ impl SessionV1 {
         }
         self.state.latent_digests = hashes;
         self.state.phase = PhaseV1::Ready;
+        self.pending_uncertain = false;
         Ok(())
     }
 
@@ -300,6 +313,7 @@ impl SessionV1 {
         }
         self.output_digests = Some(outputs);
         self.state.phase = PhaseV1::Sealed;
+        self.pending_uncertain = false;
         Ok(())
     }
 }

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.policy-column.fixture-revision.bindings.v1",
+  "parent": {
+    "root": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3",
+    "manifest": {
+      "bytes": 4118,
+      "sha256": "368d92362eb90e1b6461c860fa6b7165ef095dcf6ed10cbee454b54cf39c010e"
+    }
+  },
+  "replaced": {
+    "path": "source/policy_column_information_fixtures.py",
+    "old": {
+      "bytes": 13041,
+      "sha256": "11cbf75c26233db76b1d1310de635cca4098ebcfb7c61f8bfa4b3ce8cef7b9b7"
+    },
+    "new": {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3_fixture_revision_01/source/policy_column_information_fixtures.py",
+      "bytes": 14561,
+      "sha256": "04087db66e2ee80bb2c5323fe5108884579596ac17563cd3f1541435b8c817f3"
+    }
+  },
+  "unchanged_production": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_math.py",
+      "bytes": 6957,
+      "sha256": "39e2e784222747627c6ef0b2e8808b32b15d28e79325f00cca2f407c13d108c6"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_law.py",
+      "bytes": 6685,
+      "sha256": "a2cdfef9887a55ca0474ba1f8a9f9e626fad5ec994a175b5fee13db970ed3662"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_trace.py",
+      "bytes": 4561,
+      "sha256": "f02d351cc5c86b0a314fd56d27dbc29e9c79eba511cc213080b9e1048dcc3fb3"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_information.py",
+      "bytes": 8490,
+      "sha256": "89d759f3053e8b718cc8ef0b8907b692e65b7939455b031d3391a32a88819029"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_export.py",
+      "bytes": 12362,
+      "sha256": "bcbb4844cb3966d6fc95c4fcdf91efdd6e8cec974bb75f39c507ccf8306a8532"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v3/source/policy_column_fixtures.py",
+      "bytes": 13681,
+      "sha256": "bd8959250588d08372341222fe85f86c56cf046eb078ae77b8a8c533372ce978"
+    }
+  ],
+  "patch": {
+    "hunks": 2,
+    "added": 27,
+    "deleted": 2,
+    "exact_reconstruction": true
+  },
+  "original32_and_new8_cases_retained": true,
+  "total_cases": 40,
+  "positive": 5,
+  "specified_reject": 35,
+  "reason": "Old NEW_CASES[5] changed node.index alone; old trace rejection could mask the new catalog guard. New registered alternate slot and all corresponding trace indices are self-consistent, and three old verify_path prechecks run outside the specified-rejection catcher.",
+  "numeric_caps_and_physical_budgets_changed": false,
+  "entry_must_use_this_overlay": true,
+  "source_only": true,
+  "actual_executions": 0,
+  "prior_versions_preserved": true
+}

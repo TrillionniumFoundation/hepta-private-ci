@@ -1,0 +1,11 @@
+# Selected-path C组：根代理静态审阅
+
+全文阅读qualification_gradients.py155行及qualification_baselines.py84行，共239行，候选清单SHA256为47851666f0dfde9d2be2e6c3d91126e7d913cce890bfab52dd15529cfee97524。两源仅AST核验，无候选import、模型／数据读取、梯度、差分、资格或训练执行。未发现确定错误。源码依赖complete_diagnostics.py的9679字节版本b4d51f5c…；实际执行仍须全部科学源与外层真实退出合同完成。
+
+三套初值相同但参数存储不相同的图分别实现旧softmax完整树、新canonical完整律和forced selected历史。完整320质量、greedy token质量、actor概率乘积、终端值、H及下界先比较，再逐全部18张量对照随机J、局部固定支持下的L和H。外层质量detach；路径F保持live；baseline仅在score系数中停止梯度。LOO期望使用同输入条件均值，而非将当前样本纳入baseline。H的π事件score和g下W直接导数加token score分别核对。
+
+direct、token score及actor score分项允许数学上未连接的参数显式记零，缺项名称单列；总梯度不允许缺少参数。分项之和再与旧树比较。state／confidence进入actor的链没有被截断。scalar两例通过静态解析核算：theta=1/3时正确梯度−2/3、自含均值−1/2、错误整体倍乘−1；theta=1/2、c=1/8时zero/value/joint-optimal baseline的方差分别1/16、1、0，最优常数为−1/8。这些不是本次已执行的数值结果。
+
+finite differences按每张量固定方向、两步长及两侧端点，每seed共72次完整树前向和72个目标导数比较；所有端点检查原confidence排序与greedy支持，finally恢复原参数，并核对含固定buffer的完整身份。该有限点检查不证明整个参数区间排序不变。原支持及梯度求值须先于扰动；runner不得在原地copy_后再对旧保留图反向。
+
+排序门要求全部p0／pt次序不变，强于仅top2的必要条件；canonical完整诊断还报告pit的排序最小间距，协议按实际门保留，未扩大容差。容差、方向seed、两步长和零optimizer更新预算均在执行前固定。首失败及恢复状态、完整trace／RNG、实际Popen.wait和终态还需runner与外层封存，C源码不能单独授予训练资格。

@@ -1,0 +1,127 @@
+{
+  "schema": "ndu.worker-cache-rules-isolation.core-index.v3",
+  "status": "source_only_no_AUTH_no_H",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "name": "isolate_cache.py",
+      "bytes": 30034,
+      "sha256": "9ad31851e10eda3f61b9f096e1fec36c8b36adf91868e8f76ab073b150998311",
+      "blob": "f1e6a09024c6ce0ef1e6e503869e935b939a020a",
+      "lines": 554
+    },
+    {
+      "name": "PLAN.json",
+      "bytes": 5957,
+      "sha256": "c72f2957f2b6b36843834f3f1f54e387fa875f28c5a99caa35ede5d5b86cbfb7",
+      "blob": "847524a4fe390d1f0e500aa90271d4c836dc576a",
+      "lines": 149
+    },
+    {
+      "name": "RULES_PACK_SUCCESSOR.patch",
+      "bytes": 12478,
+      "sha256": "8be8efbfab6c044f2e27f3d26763774757b4efda2453512adf698ab2be0c50ae",
+      "blob": "bf11910d83241e177dc335f3e2ef2a6ddd2f1a90",
+      "lines": 174
+    }
+  ],
+  "parent": {
+    "name": "isolate_cache.py",
+    "path": "cache_repair_r2.py",
+    "blob_sha": "a277a941a766cb851db3efc025aaf03d9120388c",
+    "bytes": 26214,
+    "sha256": "cda62d8c45fc6d835643795794f11cbd90182003aed9efd660c8ac0e900267b1",
+    "normal_ref": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b",
+    "normal_path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/cache_isolation_v2/isolate_cache.py"
+  },
+  "mechanical": {
+    "hunks": 7,
+    "added": 86,
+    "deleted": 31,
+    "old_lines": 499,
+    "new_lines": 554,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "unchanged_sections": [
+      {
+        "function": "old_check",
+        "equal": true
+      },
+      {
+        "function": "mutate",
+        "equal": true
+      },
+      {
+        "function": "regular",
+        "equal": true
+      },
+      {
+        "function": "same_name",
+        "equal": true
+      },
+      {
+        "function": "new_check",
+        "equal": true
+      },
+      {
+        "function": "prepare_groups",
+        "equal": true
+      },
+      {
+        "function": "isolate",
+        "equal": true
+      },
+      {
+        "function": "source_after",
+        "equal": true
+      },
+      {
+        "function": "partial_observation",
+        "equal": true
+      },
+      {
+        "function": "output_json",
+        "equal": true
+      },
+      {
+        "function": "main",
+        "equal": true
+      }
+    ]
+  },
+  "actual_inputs": {
+    "v10_result": {
+      "blob": "3bcb6ac05a50a4d63659302e82a0d8fafc29e901",
+      "bytes": 252508,
+      "sha256": "9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91",
+      "ref": "0d1e29c9360b1033496d270f18572f93ab0ef9d7",
+      "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/actual_v1/RESULT.json"
+    },
+    "all60": {
+      "bytes": 31505,
+      "sha256": "f728d0536cd12b011dc466f04b184a30ff0e2fb63f7c0b842636cf655ba77e4a",
+      "blob": "6ef8a77abf05516097079321270204a9bdca2689",
+      "ref": "4cc060db831df4997b40011fc9c896f05f95623c",
+      "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/cache_all_pairs_observation_v1/actual_v1/OBSERVATION.json"
+    },
+    "primary_SHA": {
+      "bytes": 670,
+      "sha256": "8aa82e66a8397251fd73706cbd7322d176d52f103994bba9c875a2c53e1d9942",
+      "blob": "eca3f04fd0c330c46e1dfc597efc4eb0966d24d7",
+      "ref": "4cc060db831df4997b40011fc9c896f05f95623c",
+      "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/cache_all_pairs_observation_v1/actual_v1/RULES_PACK_FULL_SHA_INFO.json"
+    },
+    "prior_crossterm_result": {
+      "bytes": 38830,
+      "sha256": "c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2",
+      "blob": "4e686b038140c618cc58b5483e204e1dd3165a93",
+      "ref": "7f3002bc4ed32df707782f8e9a9bea9319727ce0",
+      "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/cache_isolation_v2/actual_v1/RESULT.json"
+    }
+  },
+  "original_namespace_algorithm_unchanged": true,
+  "only_rules_pack_six_names": true,
+  "unknown_remaining_11_aliases_addressed": false,
+  "actual_new_repair": null,
+  "publication_constraint": "Seed the known 499-line parent at the new path in one <=499-line publication, then apply the 7-hunk +86/-31 patch; do not add the new 554-line file in a single commit."
+}

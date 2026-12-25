@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.selected-leaf.fixed-fit-work-plan.v1",
+  "status": "source only; no new fit run",
+  "comparison": {
+    "seed": 1103,
+    "steps": 600,
+    "batch_size": 64,
+    "contexts": 1078,
+    "arm": "joint",
+    "objective": "root_moment_eta5",
+    "same_batch_sha256": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+    "same_optimizer": true,
+    "same_initial_parameters": 18,
+    "leaf_seed": 1401103,
+    "samples_per_context": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "proposal_denominator": 1048576,
+    "adaptive_proposal": false
+  },
+  "forward": {
+    "scope": "Dense linear forward MAC and explicit root-moment exp only. Reverse, optimizer, nonlinear primitives, reductions, validation, IO and wall/CPU are separate.",
+    "per_sampled_context": {
+      "shared_encoder_and_heads": 5792,
+      "STOP": 288,
+      "T": 3776,
+      "TI": 8704,
+      "I": 5504,
+      "IT": 8704,
+      "total": 32768
+    },
+    "training_context_evaluations": 38400,
+    "selected_linear_events_per_update": 25,
+    "selected_linear_events": 15000,
+    "selected_mac": 1258291200,
+    "selected_exp_elements": 192000,
+    "score_passes": 2,
+    "score_batches_per_pass": 17,
+    "score_contexts": 2156,
+    "full_tree_mac_per_context": 646432,
+    "score_mac": 1393707392,
+    "score_exp_elements": 689920,
+    "total_new_fit_mac": 2651998592,
+    "total_new_fit_exp_elements": 881920,
+    "original_full_root_fit_mac": 26216696192,
+    "original_paired_two_fit_mac": 52433392384,
+    "historical_control_cost_removed": false,
+    "observed_speedup": null
+  },
+  "calls": {
+    "sampler": 600,
+    "torch_randint_calls": 3000,
+    "random_words": 192000,
+    "selected_evaluator": 600,
+    "backward": 600,
+    "Adam_step": 600,
+    "shape_checks": 602,
+    "complete_full_tree_objective": 34,
+    "full_tree_update_calls": 0,
+    "new_log_loss_calls": 0
+  },
+  "ledgers": {
+    "selected": "Every attempted/returned linear and exp count and failure stays in selected_work.jsonl; all sampled words and per-context estimates are saved.",
+    "fit": "Caller retains fit_work even on failure. Backward/Adam attempt precedes call and return follows it; interrupted calls are not silently complete.",
+    "scoring": "Observer records every original score_training call, contexts, planned MAC/exp and return. It does not invent partial inner full-tree costs.",
+    "shape": "602 metadata checks, each started/returned separately; metadata checks are not model MAC.",
+    "completed_updates": "Only validated and completed Adam updates count; partial/failure journals remain.",
+    "sampler": "600 attempted/returned sampler APIs on success, each with five randint calls. If an API fails internally, partial draw count is unknown; the five-call per-API upper bound remains, not a reported zero."
+  },
+  "runtime": {
+    "work_seconds": 7200,
+    "final_seconds": 7260,
+    "H_seconds": 7320,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "threads": 2,
+    "interop_threads": 1,
+    "critical_files_per_pass": 14,
+    "critical_passes": 2,
+    "critical_read_returned_bytes": 998606496,
+    "critical_reserved_bytes": 998606552,
+    "critical_opens": 28,
+    "critical_read_calls": 1002,
+    "critical_reader_cap_bytes": 2147483648,
+    "critical_reader_open_cap": 1024,
+    "critical_reader_read_call_cap": 8192,
+    "primary_original_files_per_pass": 3,
+    "primary_original_returned_bytes_both_passes": 15267218,
+    "scope": "Critical Reader is unchanged; ordinary three primary rereads remain. No 703-file/full-installed-metadata or whole stdlib attestation claim."
+  },
+  "source_inputs": {
+    "named_file_checks_normal": 46,
+    "named_read_attempt_cap": 64,
+    "named_byte_reservation_cap": 33554432,
+    "fixed_fifteen_roles_bytes": 511623,
+    "authorization_cap": 65536,
+    "named_returned_upper_bytes": 17818464,
+    "named_reserved_upper_bytes": 17818510,
+    "combined_explicit_returned_upper_bytes": 1016424960,
+    "fixture_result_read_twice": true,
+    "old_pair_result_read_twice": true,
+    "byte_checks_scope": "46 checks include admission AUTH/profile, nineteen named source/data/evidence roles twice and the three primary runtime files twice.",
+    "reused_NPZ_IO": "Original common.arrays reads four fixed input archives (train, cohort, generator, actor). Its internal ZIP reads/decode/copies are not in this new checked-file counter.",
+    "reused_output_IO": "Original common.npz/dump/manifest write and re-read fixed outputs; not hidden inside forward MAC or the named-input IO counter.",
+    "actual_output_sizes": null
+  },
+  "output": {
+    "selected_journal_records": 600,
+    "selected_journal_line_cap": 32768,
+    "selected_journal_byte_cap": 19660800,
+    "outer_result_byte_cap": 4194304,
+    "success_files": 17,
+    "selected_extra_files": [
+      "sampling_initial.npz",
+      "sampling_final.npz",
+      "selected_work.jsonl"
+    ],
+    "success_top_level": [
+      "1103_batches.npz",
+      "SELECTED_TRAINING_RESULT.json"
+    ],
+    "existing_fit_manifests": true,
+    "aggregate_output_hard_quota_claimed": false,
+    "note": "This reuses the original fit's NPZ/journal/manifest implementation; there is no new general output owner. Only the new selected journal and outer RESULT have the explicit byte caps above."
+  },
+  "failure": {
+    "first_error_preserved": true,
+    "partial_fit_work_caller_owned": true,
+    "shape_failure_before_first_forward": true,
+    "failed_output_not_reused": true,
+    "automatic_retry": false,
+    "source_after_failure_nonzero": true,
+    "work_deadline": "Checked between original operations; an in-progress native call remains subject to the external H limit.",
+    "final_deadline": "Both pre-result and post-stdout 7260s checks; late nonzero H overrides a saved earlier success flag.",
+    "pre_authorization_failure": "Nonzero before fresh output creation; no manufactured successful RESULT."
+  },
+  "scientific_limits": {
+    "continuous_F64": true,
+    "probability_gradient": true,
+    "reward_gradient": true,
+    "proposal_gradient": false,
+    "physical_cost_through_probability": true,
+    "full_tree_reference_default_changed": false,
+    "physical_qplus_gradient": false,
+    "robust_or_external_acceptance": "not evaluated",
+    "candidate_selection": "fixed final step600",
+    "actual_H": null
+  }
+}

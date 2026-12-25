@@ -1,0 +1,13 @@
+# Shared-image credit training execution
+
+One new three-seed run consumes the completed shared-image qualification. No baseline, old qualification, or original nonshared-credit fit is rerun. The scientific freeze binds 19 source files and 24 inputs: the three original training NPZ files, five retained IID files for each seed, and the retained nonshared-credit RESULT/MANIFEST for each seed. Qualification-only fixtures and checkpoint/draw input files remain immutable external evidence, not training imports.
+
+The execution freeze binds this collector, the original 7343-byte ownership.py (a242cbb4618a7db9f4fbad0cfe928137ec27b2637024e3e87c1710e8bd7bb372), original RUNTIME.json (af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343), this protocol, and the actual scientific publication/freeze. Only root publishes. The fixed interpreter is the existing isolated Python3.14.4, Torch2.14.0+cpu, NumPy2.3.5 CPU runtime.
+
+Use ordinary exclusive byte copies in fixed_shared_training_v1/{source,execution,evidence}; outputs go to runs/shared_training_v1, outside all fixed and prior-result directories. The external actual shared-qualification terminal is copied into evidence/QUALIFICATION_TOOL_TERMINAL.json. No control sidecar is created in the exact scientific closure. No shared runtime is installed, repaired, or changed.
+
+The collector verifies all source/input/evidence identities and interpreter/package byte identities before scientific imports, then explicitly fixes sys.path with -I -B and runpy. It retains the qualified owner's 300-second scientific wait, independent five-second leader reap and five-second ECHILD confirmation. H's upstream window is 360 seconds, 2 GiB, CPU100%, nice10, OMP/MKL/OpenBLAS=1. These windows do not bound all filesystem I/O absolutely. Unknown observations are reconciled only under the same stable key.
+
+Real H terminal and complete dual streams, actual Popen.wait, ownership events, ECHILD, full manifests and before/after identities are retained. Success requires 3 closed fits, 1800 updates, 230400 selected paths, 22 Adam clocks per step, the actual N/M shared-work inventory and fixed cost-prefix checkpoints. Quality improvements, parameter changes and speed are not pass criteria. Source/runtime/logging errors fail closed without preventing owned cleanup; no automatic scientific retry or tolerance change.
+
+The full raw output remains on ROG with byte-verified recovery as space permits. Public results omit private paths, process IDs and nonces. Original Library quota failure is respected; no renewed upload or deletion is introduced. Historical nonshared comparisons are reported as saved-reference differences, not simultaneous controlled performance measurements.

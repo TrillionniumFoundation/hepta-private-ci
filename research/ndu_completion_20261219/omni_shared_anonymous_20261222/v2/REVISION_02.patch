@@ -1,0 +1,209 @@
+--- v1/candidate_v1/shared_anonymous.py
++++ v2/candidate_v1/shared_anonymous.py
+@@ -11,6 +11,7 @@
+ 
+ SENTINEL = "/dev/zero (deleted)"
+ PAGE, MAX_RAW, MAX_REGION, MAX_TOTAL, MAX_COUNT = 4096, 8 << 20, 16 << 20, 64 << 20, 64
++READ_CHUNK, MAX_READS = 65536, 4096
+ LINE = re.compile(r"([0-9a-f]{1,16})-([0-9a-f]{1,16}) ([r-][w-][x-][sp]) "
+                   r"([0-9a-f]{1,16}) ([0-9a-f]{1,8}):([0-9a-f]{1,8}) "
+                   r"([0-9]{1,20})(?: +(.*))?")
+@@ -72,11 +73,30 @@
+ def read_maps(deadline):
+     check_time(deadline)
+     fd = os.open("/proc/self/maps", os.O_RDONLY | os.O_CLOEXEC)
++    primary = None
+     try:
+-        raw = os.read(fd, MAX_RAW + 1)
+-        need(len(raw) <= MAX_RAW and os.read(fd, 1) == b"", "shared_anon_complete_maps_bound")
++        data = bytearray()
++        for _ in range(MAX_READS):
++            check_time(deadline)
++            block = os.read(fd, min(READ_CHUNK, MAX_RAW - len(data) + 1))
++            check_time(deadline)
++            need(len(data) + len(block) <= MAX_RAW, "shared_anon_complete_maps_bound")
++            if not block:
++                break
++            data.extend(block)
++        else:
++            need(False, "shared_anon_maps_read_count")
++        raw = bytes(data)
++    except BaseException as error:
++        primary = error
++        raise
+     finally:
+-        os.close(fd)
++        try:
++            os.close(fd)
++        except BaseException as close_error:
++            if primary is None:
++                raise
++            primary.add_note("shared_anon_maps_close_failed: " + repr(close_error))
+     check_time(deadline)
+     need(raw.endswith(b"\n"), "shared_anon_complete_maps_line")
+     rows = [parse(line) for line in raw.decode("utf-8").splitlines()]
+--- v1/qualification_v1/check_shared_anonymous.py
++++ v2/qualification_v1/check_shared_anonymous.py
+@@ -1,4 +1,4 @@
+-"""SOURCE ONLY: 24 pure cases, 3 saved-diagnostic cases, one real small mmap case."""
++"""SOURCE ONLY: original 28 cases plus 8 bounded read/EOF/close cases."""
+ import argparse
+ import ast
+ import hashlib
+@@ -11,7 +11,8 @@
+ import time
+ import traceback
+ 
+-PLAN = {"cases": 28, "checks": 38, "pure_cases": 24, "integration_cases": 3,
++PLAN = {"cases": 36, "checks": 62, "pure_cases": 24, "integration_cases": 3,
++        "io_cases": 8, "io_checks": 24, "mock_read_calls": 4364,
+         "real_mmap_cases": 1, "owned_mmap_calls": 2, "owned_mmap_bytes": 2101248,
+         "model_calls": 0, "network_calls": 0, "capability_changes": 0}
+ 
+@@ -155,6 +156,82 @@
+                        len(owner.diagnostic_errors) == int(fail_log)}})
+     return results
+ 
++def io_cases(module):
++    """Run the production reader against explicit same-fd byte streams, then restore globals."""
++    original_os, original_clock = module.os, module.check_time
++    line = b"1000-2000 rw-s 00000000 00:01 9 /dev/zero (deleted)\n"
++    fixtures = [
++        ("short_reads_to_eof", None, 5),
++        ("exact_raw_cap_eof", None, 129),
++        ("raw_cap_exceeded", ("ValueError", "shared_anon_complete_maps_bound"), 129),
++        ("empty_eof", ("ValueError", "shared_anon_complete_maps_line"), 1),
++        ("read_count_exceeded", ("ValueError", "shared_anon_maps_read_count"), 4096),
++        ("read_and_close_fail", ("OSError", "read_sentinel"), 1),
++        ("close_fails_after_eof", ("OSError", "close_sentinel"), 2),
++        ("deadline_after_read", ("ValueError", "shared_anon_deadline"), 1),
++    ]
++    records = []
++    for name, expected, expected_reads in fixtures:
++        if name == "exact_raw_cap_eof":
++            head = b"1000-2000 rw-s 00000000 00:01 9 /"
++            payload = head + b"x" * (module.MAX_RAW - len(head) - 1) + b"\n"
++        elif name == "raw_cap_exceeded":
++            payload = b"x" * (module.MAX_RAW + 1)
++        elif name == "read_count_exceeded":
++            payload = b"x" * (module.MAX_READS + 1)
++        else:
++            payload = b"" if name == "empty_eof" else line
++        class FakeOS:
++            O_RDONLY, O_CLOEXEC = original_os.O_RDONLY, original_os.O_CLOEXEC
++            def __init__(self):
++                self.opens, self.reads, self.closes = [], [], []
++                self.offset, self.clock_calls = 0, 0
++            def open(self, path, flags):
++                self.opens.append((path, flags))
++                return 88
++            def read(self, fd, count):
++                self.reads.append((fd, count))
++                if name == "read_and_close_fail":
++                    raise OSError("read_sentinel")
++                spans = (5, 2, 11, len(payload))
++                span = spans[min(len(self.reads) - 1, 3)] if name == "short_reads_to_eof" else count
++                if name == "read_count_exceeded":
++                    span = 1
++                end = min(len(payload), self.offset + min(span, count))
++                chunk, self.offset = payload[self.offset:end], end
++                return chunk
++            def close(self, fd):
++                self.closes.append(fd)
++                if name in ("read_and_close_fail", "close_fails_after_eof"):
++                    raise OSError("close_sentinel")
++            def clock(self, deadline):
++                self.clock_calls += 1
++                if name == "deadline_after_read" and self.clock_calls == 3:
++                    raise ValueError("shared_anon_deadline")
++        fake, caught, notes, returned = FakeOS(), None, [], None
++        try:
++            module.os, module.check_time = fake, fake.clock
++            returned = module.read_maps(1.0)
++        except Exception as error:
++            caught, notes = (type(error).__name__, str(error)), getattr(error, "__notes__", [])
++        finally:
++            module.os, module.check_time = original_os, original_clock
++        expected_notes = (["shared_anon_maps_close_failed: OSError('close_sentinel')"]
++                          if name == "read_and_close_fail" else [])
++        checks = {
++            "exact_outcome_and_bytes": caught == expected and
++                (expected is not None or (returned[0] == payload and len(returned[1]) == 1)),
++            "one_fd_exact_read_plan": fake.opens == [("/proc/self/maps", original_os.O_RDONLY | original_os.O_CLOEXEC)]
++                and len(fake.reads) == expected_reads and
++                all(fd == 88 and 0 < size <= 65536 for fd, size in fake.reads),
++            "close_first_error_and_restore": fake.closes == [88] and notes == expected_notes
++                and module.os is original_os and module.check_time is original_clock,
++        }
++        records.append({"case": name, "checks": checks, "observed_error": caught,
++                        "notes": notes, "read_calls": len(fake.reads),
++                        "returned_stream_bytes": fake.offset})
++    return records
++
+ def live_case(module, out, deadline):
+     sample, reference, data, primary = None, None, {}, None
+     try:
+@@ -217,8 +294,9 @@
+         spec.loader.exec_module(module)
+         result["cases"].extend(pure_cases(module))
+         result["cases"].extend(integration_cases(module, freeze["sources"]["loaded_closure"]))
++        result["cases"].extend(io_cases(module))
+         result["cases"].append(live_case(module, args.out, started + 45))
+-        need(len(result["cases"]) == 28 and sum(len(r["checks"]) for r in result["cases"]) == 38,
++        need(len(result["cases"]) == 36 and sum(len(r["checks"]) for r in result["cases"]) == 62,
+              "fixed_case_check_count")
+         need(all(all(r["checks"].values()) for r in result["cases"]), "all_checks")
+         need(not any(n.split(".")[0] in {"torch", "numpy", "transformers"} for n in sys.modules),
+--- v1/qualification_v1/PROTOCOL_ZH.md
++++ v2/qualification_v1/PROTOCOL_ZH.md
+@@ -1,29 +1,28 @@
+-# shared-anonymous 有限本地资格预声明
++# shared-anonymous V2：有限短读修订与资格
+ 
+-本组 SOURCE ONLY。只验证固定分类器、父整合方法的日志异常路径和同进程小映射机制；不运行 Torch/NumPy/模型/云/网络，不复现旧科学任务。
++父资格原 H1a2a5709faa-d253-16e2c 已实际1、58B stdout/0stderr、双EOF且完整持久确认。前27例30检查true，第28真实Reference在read_maps的shared_anon_complete_maps_bound失败。
++父SOURCE/RESULT/MANIFEST原字节保留。原错误表达式把一次合法短读后的非EOF当失败；没有保存该次read长度，不回填旧读长或旧maps归类结果。
+ 
+-## 固定工作量
++## 唯一生产修订
+ 
+-共28 cases、38 named checks：24纯字段例每例1检查（2接受、22精确规则拒绝）；3整合方法例每例2检查；1真实小映射例8检查。成功时恰2次owned mmap，申请2 MiB+4 KiB=2,101,248 B。不得动态增加case或在失败后换key重跑。
++shared_anonymous.read_maps在同一个fd上循环到os.read真正返回b""。每次request≤65536B、累计数据仍≤8MiB；最多4096次read（含EOF），每次前后检查同一个原deadline。
++真实超限或4096次后仍未观察到EOF均失败，不返回截断数据。只有完整EOF后才执行原换行、UTF8、行数≤65536、数字/排序解析门。
++finally对已成功打开fd恰一次close；close失败单独拒绝。读取已有首错时把close错误作为note附加，不覆盖首错。
++shape/validate/Reference/observe_many及原Linux/device/inode/map_files/权限/区域分类门全部原AST；loaded_closure.py逐字等V1。
++有界循环不是原子快照；多次读取期间maps仍可变化，原后继字段稳定性门继续存在。4096-read是另一个明确失败上界，不保证所有低于8MiB的任意短读流都会被接受。
+ 
+-24纯例含精确名称、x/private/readonly、offset、不同dev、零/越界inode、地址/长度/单段上界、前后dev/inode/执行位变化、两次link、链接类型、参照范围/dev/link、非ASCII数字。它们使用合成metadata，不能被记成旧provider五行已取得map_files证据。
++## 资格固定计划
+ 
+-3整合例通过AST仅抽取本候选 _observe_shared_anonymous 原方法，使用固定fake Reference/read及受控日志失败：全成功；校验失败且末尾日志失败（首错不被覆盖）；仅末尾日志失败（必须失败）。不import完整loaded_closure或其它生产依赖。
++原24pure+3整合+1真实pair全部保留，另8个IO边界例，每例3 named checks；新总36cases/62checks。
++IO八例：合法短读到EOF、恰8MiB+EOF、8MiB+1真实超限、空EOF、4096读上界、读与close同时失败、EOF后close单独失败、read返回后deadline超限。
++这些IO例仅替换候选模块的os/clock引用，不修改实际stdlib os；调用真正的production read_maps，finally恢复两引用，并逐例核同一fd/精确read次数/close/原异常与恢复。
++八例预定mock-read调用5/129/129/1/4096/1/2/1，共4364；0真实文件描述符由mock创建。恰上限fixture是真正8MiB有效单行，不能把缩小上限的桩写成原8MiB门资格。
++真实pair仍恰2次owned mmap，2MiB+4KiB=2101248B，保存三raw/metadata并关闭；不新增云/模型/网络，不把标准库初始化称零native。
+ 
+-真实例只创建一个2 MiB共享匿名样本与一个4 KiB固定参照，读自身/proc/self/maps及对应map_files readlink/lstat，存三份完整raw和实际metadata，finally关闭自有映射。若host不支持、权限拒绝、范围变化或超时，实际资格失败；不请求提权、不启用新provider、不改schema去适配。
++## 执行与保存
+ 
+-## 入口与身份
+-
+-root须先发布源码，封 QUALIFICATION_FREEZE.json：
+-schema=hepta.shared-anonymous.qualification-freeze.v1；
+-python={version:[实际三段版本],executable:实际resolved绝对路径}；
+-sources={shared_anonymous,loaded_closure,check_shared_anonymous: 三个绝对路径}；
+-files={三源、解释器及本次实际标准库/ctypes/mmap运行依赖绝对路径:{bytes,sha256}}。
+-
+-入口使用原样 -I -S -B -X pycache_prefix=新空owned目录，check_shared_anonymous.py --freeze 已封文件 --out 新不存在目录。源/解释器/运行依赖在首次候选import前及最终再逐字核，freeze也再核；没有对应实际身份时不可派发。
+-
+-拟H 60s / 256MiB / CPU100 / 单进程，内部45s；正常H保存真实起止、退出和双EOF。这里只是预声明预算，不是已执行成绩；root可在派发前固定actual request，但不得静默沿用云任务预算。
+-
+-输出单件≤8MiB、总≤32MiB，真实字节计入。保存全部28结果、首错/最终身份错误、3原始maps、LIVE_METADATA、MANIFEST；任何写入/读取/关闭错误保留partial并返回非0。实际H终态与本程序passed必须同时成立。
+-
+-受测Reference会导入ctypes/mmap，标准库初始化内部行为不被写成零native。完整checkpoint载入、科学输入解码、权重操作、RNG采样、模型ABI调用均为0。本资格通过也不等于provider kernel和五条历史mapping已经通过。
++仍CPython3.14.4、-I -S -B -X新空cache，149runtime+3source在首次候选import前和末尾逐字核；freeze本身首末核。
++H60s/256MiB/CPU100，内部45s；输出每件≤8MiB、总≤32MiB不变。read buffer与解析内存有界，但不把8MiB数据cap等同进程RSS。
++新独立root/key/output；先由根审阅发布完整freeze与source，再唯一派发。当前仅SOURCE ONLY/AST/字节绑定，36/62不是已执行结果。
++保持完整失败、partial、实际H/双EOF；incomplete不得改称通过或自动重跑V1/V2。通过本地pair也不等于Colab的旧5行或完整checkpoint来源通过。
++完整生产profile等待本V2审阅/发布；仍54roles/46capsule，原30inputs/资源/qiqian既定账户不变，不启动audio。

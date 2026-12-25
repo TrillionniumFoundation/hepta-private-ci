@@ -242,6 +242,11 @@ fn score(
         SngrGraphNodeShadowV1::Chance { outcomes } => {
             let mut result = 0.0;
             for edge in outcomes {
+                // Full-graph validation has already checked this edge. A zero
+                // mass successor is outside the evaluated probability support.
+                if edge.probability == 0.0 {
+                    continue;
+                }
                 let next = score(
                     graph,
                     &edge.successor,

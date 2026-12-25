@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.selected-leaf.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_candidate_directory": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/selected_leaf_v1",
+  "parent_model": {
+    "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+    "bytes": 10136,
+    "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+    "logical_original_path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/candidate_v1/model.py",
+    "full_text_read": true
+  },
+  "byte_aliases": {
+    "model.py": "parent_model unchanged",
+    "reference_model.py": "parent_model unchanged; independent import namespace"
+  },
+  "reference_only": [
+    {
+      "name": "common.py",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "lines": 145,
+      "role": "Original 600x64/1078 plan and thread/dtype definitions; not imported by new fixture and no old runtime() call"
+    },
+    {
+      "name": "test_root_moment_eta5.py",
+      "blob_sha": "01a7a620d818ae7bbca9736344cf1b8f1099e592",
+      "bytes": 13099,
+      "sha256": "3d172dae9b5972ac357f4fea052b61b1f187a17cbfe61e97e6bbfb8a7ae76b06",
+      "lines": 262,
+      "role": "Full source read for the synthetic-array formula; no inherited qualification claim"
+    },
+    {
+      "name": "train.py",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "role": "Read-only original full-fit control; no new fit/main/optimizer adapter"
+    },
+    {
+      "name": "COST_AWARE_ROOT_MOMENT_SAMPLING_ZH.md",
+      "blob_sha": "2c5d729d2aa29b87043ce856804a1600a5f3724b",
+      "bytes": 21978,
+      "sha256": "75fd8bcb0db99e6225ae8b0719a3688e557a25341b934925c34f25e6edc97caa",
+      "role": "Full unchanged theory provided as THEORY_ZH.md"
+    }
+  ],
+  "production_interface": {
+    "module": "selected_leaf",
+    "function": "selected_moment",
+    "sampler": "make_words with an explicit independent CPU generator",
+    "proposal_initializer": "balanced_counts",
+    "caller_work": "new_work retained even on exception",
+    "data_schema": "B1..64; float64 x[B,128],target[B,64]; int64 labels[B]; five CPU integer count/word tables",
+    "all_support_count_floor": "ceil(2^20/(8*N_route))",
+    "q_requires_grad": false,
+    "original_model_source_modified": false,
+    "full_tree_called": false
+  },
+  "qualification_interface": {
+    "module": "test_selected_leaf",
+    "method_count": 12,
+    "case_plan": "CASE_PLAN.json",
+    "independent_reference": "reference_model.py complete immutable model alias",
+    "synthetic_only": true,
+    "root_dispatch_only": true
+  },
+  "changes": {
+    "production": "new selected-leaf dependency evaluator; no replacement of original model/train/common",
+    "test_reference_aliases": "exact original model bytes",
+    "original_theory": "exact prior frozen full text",
+    "new_model_forward_executed": false,
+    "new_reverse_executed": false,
+    "new_fixture_executed": false,
+    "H_dispatched": false,
+    "host_written": false,
+    "ref_written": false
+  },
+  "runtime_admission": {
+    "actual_epoch": null,
+    "actual_H": null,
+    "existing_eight_tests_cover_new_code": false,
+    "no_new_generic_owner": true
+  },
+  "scope": "All counters are logical forward MAC; backward and nonlinear operations are separate. Source identities do not assert old checkpoint lineage or physical gate acceptance."
+}

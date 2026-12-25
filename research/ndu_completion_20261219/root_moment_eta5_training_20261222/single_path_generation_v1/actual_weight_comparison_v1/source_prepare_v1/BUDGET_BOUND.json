@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.single-path.fixed40-materialization-budget.v1",
+  "source_only": true,
+  "parent": {
+    "name": "materialize_sources.py",
+    "blob_sha": "8487874043dd33bb8140e91b3dc4374537289a44",
+    "bytes": 14670,
+    "sha256": "d286640371747ee265a9b5d17d3085f0615603a97e121d400f6b926bb547be32",
+    "lines": 275,
+    "accepted_actual_ref": "a3ad013b9185ac9d867b1de5245083d57cd95376",
+    "actual_acceptance_source": "Root reports accepted fixed36; no H replay by author"
+  },
+  "new_source": {
+    "name": "materialize_sources.py",
+    "bytes": 14862,
+    "sha256": "bb39cc3dbd5be503a7b6abc5cfe86e115b3ce6f67bb8df916c413c93c1b26373",
+    "lines": 275,
+    "blob_sha": "7326719045d502561a03ad0c0d1099d2b0d630bd"
+  },
+  "original_map": {
+    "name": "MATERIALIZATION_MAP.json",
+    "blob_sha": "f451d3b2453d21a6b55f46a94fee5ef5ac1827d3",
+    "bytes": 15985,
+    "sha256": "5a210e88248375145652031985f4178f2f24d9c641f5917f9be92bc530e5e306",
+    "lines": 1
+  },
+  "unchanged": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_bytes": 134217728,
+    "cpu_percent": 100,
+    "read_calls": 256,
+    "read_reserved_bytes": 33554432,
+    "max_read_file_bytes": 8388608,
+    "write_calls": 128,
+    "write_reserved_bytes": 2097152,
+    "normal_write_cap": 1572864,
+    "emergency_reserve": 524288,
+    "max_target_file_bytes": 65536,
+    "max_normal_report_bytes": 1048576,
+    "max_manifest_bytes": 256,
+    "max_failure_bytes": 524288,
+    "directory_fsync_opens": 8
+  },
+  "explicit_changes": {
+    "target_count": {
+      "old": 36,
+      "new": 40
+    },
+    "target_bytes": {
+      "old": 360588,
+      "new": 421739,
+      "delta": 61151
+    },
+    "read_opens": {
+      "old": 80,
+      "new": 88
+    },
+    "write_attempts": {
+      "old": 39,
+      "new": 43
+    },
+    "inventory_entries": {
+      "old": 36,
+      "new": 40
+    },
+    "identity": "New PREP/OUTPUT, target fixed by unmodified40 map; schemas/pins/names reflect this stage. No other I/O algorithm or scientific source changes."
+  },
+  "normal_read_plan": {
+    "prepare_and_PYTHON_twice": 6,
+    "target_immediate_and_final": 80,
+    "reports": 2,
+    "total": 88,
+    "before_reports": 86,
+    "ordinary_two_call_reads": 176,
+    "short_read_hard_cap": 256,
+    "reservation_formula": "2*(14862+469756+7477160+421739)+1048576+256+88",
+    "reserved_bytes_upper": 17815954,
+    "returned_bytes_upper": 17815866,
+    "remaining_below_cap": 15738478
+  },
+  "normal_write_plan": {
+    "target_files": 40,
+    "target_bytes": 421739,
+    "RESULT_bytes_cap": 1048576,
+    "MANIFEST_bytes_cap": 256,
+    "write_creates": 42,
+    "bytes_upper": 1470571,
+    "normal_cap_slack": 102293,
+    "file_fsyncs_at_most": 42,
+    "directory_fsyncs": 4,
+    "total_category_opens": 134,
+    "category_equation": "88 read + 42 write + 4 directory = 134; read-open cap is not the all-open count"
+  },
+  "late_failure_plan": {
+    "extra_write_attempts": 1,
+    "all_write_attempts_cap": 43,
+    "extra_read_opens": 0,
+    "extra_failure_bytes_cap": 524288,
+    "total_bytes_upper": 1994859,
+    "slack_below_2MiB": 102293,
+    "directory_fsyncs_normal_plus_failure": 6,
+    "directory_fsync_hard_cap": 8,
+    "file_fsyncs_at_most": 43,
+    "total_category_open_caps": 139,
+    "verification": "write-only, explicitly unverified; no89th read. Root must independently receive actual failure bytes.",
+    "preserves": [
+      "first_error",
+      "final_errors",
+      "late_error",
+      "partial targets",
+      "existing RESULT/MANIFEST",
+      "nonzero exit"
+    ],
+    "limitation": "Best effort within FINAL55/write128/open43/dir8. Oversized failure JSON, deadline or syscall error can still prevent a complete failure file; no extension or rollback."
+  },
+  "prepare_files": [
+    {
+      "name": "materialize_sources.py",
+      "bytes": 14862,
+      "sha256": "bb39cc3dbd5be503a7b6abc5cfe86e115b3ce6f67bb8df916c413c93c1b26373",
+      "lines": 275,
+      "blob_sha": "7326719045d502561a03ad0c0d1099d2b0d630bd",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1/materialize_sources.py"
+    },
+    {
+      "name": "SOURCE_BUNDLE.json",
+      "bytes": 469756,
+      "sha256": "25e86fbc78805f18611910959b38e38d22d6b4695953311b22be0386656a232b",
+      "lines": 294,
+      "blob_sha": "99612573914d65c5d01948d4942c0827f6f9788c",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1/SOURCE_BUNDLE.json"
+    }
+  ],
+  "targets": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/actual_comparison_source_v1",
+    "files": 40,
+    "bytes": 421739,
+    "max_member_bytes": 64682
+  },
+  "reports": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_result_v1",
+    "normal": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late": "FINALIZATION_FAILED.json"
+  },
+  "no_candidate_parse_import_exec": true,
+  "actual_H": null
+}

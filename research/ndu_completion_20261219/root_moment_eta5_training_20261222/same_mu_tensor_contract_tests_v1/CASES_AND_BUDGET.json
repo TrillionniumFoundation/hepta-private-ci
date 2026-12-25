@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.same-mu.fixed-cases-budget.v1",
+  "source_only": true,
+  "executed": false,
+  "actual_H": null,
+  "names": [
+    "test_01_explicit_ids_and_uniform_population_weight",
+    "test_02_nonuniform_context_importance_is_not_self_normalized",
+    "test_03_repeated_contexts_scatter_and_absent_vertices",
+    "test_04_old_dual_snapshot_cannot_be_replaced_by_current_update",
+    "test_05_incorrect_state_order_is_a_preserved_rejection",
+    "test_06_same_batch_noisy_argmax_has_wrong_gradient",
+    "test_07_projected_dual_cap_does_not_prove_hard_feasibility",
+    "test_08_baseline_is_stopped_and_copied",
+    "test_09_invalid_inputs_and_partial_arithmetic_are_retained",
+    "test_10_probability_reward_and_physical_cost_gradients_keep_their_signs",
+    "test_11_same_mu_difference_is_not_difference_of_worst_values",
+    "test_12_full_dimensions_keep_outside_subset_objective",
+    "test_13_selected_original_moment_and_all_eighteen_gradients_are_unchanged",
+    "test_14_complete_nonuniform_leaf_weighting_matches_four_full_metrics",
+    "test_15_wrong_token_quality_does_not_determine_pixel_error",
+    "test_16_full_snapshot_reuses_tree_and_refuses_insufficient_budgets"
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "scope": "permuted true ID mapping; N3/C2 coefficients",
+      "expected": "root=1/2+7/48; loss=1/2+29687/98304; gradient=29687/6144"
+    },
+    {
+      "id": "C02",
+      "scope": "history counts (1/2,1/4,1/4)",
+      "expected": "proposal-weighted expectation equals C01; naive sample mean differs"
+    },
+    {
+      "id": "C03",
+      "scope": "repeated/absent contexts",
+      "expected": "point differences=(0,1/8); vertices=(511/8192,513/8192)"
+    },
+    {
+      "id": "C04",
+      "scope": "old lambda snapshot",
+      "expected": "old gradient=7/3 after next-dual; original input mutation has no effect"
+    },
+    {
+      "id": "C05",
+      "scope": "three order refusals",
+      "expected": "advance early, reuse failed ticket, second begin before close; first error retained"
+    },
+    {
+      "id": "C06",
+      "scope": "same-batch noisy maximum counterexample",
+      "expected": "value bias=1/4096; selected gradient0 vs true1/512"
+    },
+    {
+      "id": "C07",
+      "scope": "projection and finite-cap counterexample",
+      "expected": "projection(.75,.75,-.25,0)=(.5,.5,0,0); cap still permits violating optimum; signed loss=-1/2"
+    },
+    {
+      "id": "C08",
+      "scope": "frozen baseline",
+      "expected": "copy stable; requires_grad baseline rejected"
+    },
+    {
+      "id": "C09",
+      "scope": "twelve invalid Tensor/proposal/ID cases plus two scalar refusals",
+      "expected": "full partial ledgers; scalar unit attempted7/returned0"
+    },
+    {
+      "id": "C10",
+      "scope": "probability+reward+physical-cost paths",
+      "expected": "independent two-leaf analytic derivative; twoTorch/twoMath explicit exp"
+    },
+    {
+      "id": "C11",
+      "scope": "different extrema",
+      "expected": "sup(new)-sup(base)=-1/4096; sup(new-base)=+1/4096"
+    },
+    {
+      "id": "C12",
+      "scope": "1078/512 synthetic shape only",
+      "expected": "outside-subset context keeps full uniform-root; no actual data binding implied"
+    },
+    {
+      "id": "C13",
+      "scope": "old/new selected moment and 18 gradients",
+      "expected": "bitwise at fixed fixture; full-tree entrypoints forbidden; extra stats2284"
+    },
+    {
+      "id": "C14",
+      "scope": "all320 nonuniform-proposal leaf expectation",
+      "expected": "four metrics and all18 gradients match full graph at fixed tolerances; stats85129/full35128"
+    },
+    {
+      "id": "C15",
+      "scope": "wrong token",
+      "expected": "quality0/pixel1; image gradients0 and -1/32; extra pixel scalar447"
+    },
+    {
+      "id": "C16",
+      "scope": "full tree reuse and three old budget/dynamic refusals",
+      "expected": "old root/Q/cost/utility/routes bitwise; full stats69936; rejected forward0"
+    }
+  ],
+  "expected_registered_work": {
+    "tests": 16,
+    "contract_calls": 23,
+    "contract_complete": 20,
+    "contract_failed": 3,
+    "step_work": 24,
+    "step_complete": 12,
+    "step_failed": 12,
+    "projection_units": 2,
+    "scalar_units": 1,
+    "pixel_units": 1,
+    "selected_metric_calls": 4,
+    "selected_metric_complete": 2,
+    "selected_metric_rejected": 2,
+    "old_selected_calls": 1,
+    "old_selected_complete": 1,
+    "full_metric_calls": 3,
+    "full_metric_complete": 2,
+    "full_metric_rejected": 1,
+    "original_full_reference_calls": 1,
+    "original_full_reference_contexts": 2,
+    "reverse_calls": 12,
+    "rejections": 21,
+    "total_work_objects": 60,
+    "selected_metric_attempted_mac": 2214880,
+    "selected_metric_returned_mac": 2214880,
+    "old_selected_attempted_mac": 32768,
+    "old_selected_returned_mac": 32768,
+    "full_metric_attempted_mac": 1939296,
+    "full_metric_returned_mac": 1939296,
+    "original_full_reference_mac": 1292864,
+    "model_forward_mac": 5479808,
+    "model_moment_exp": 1930,
+    "synthetic_torch_exp": 2,
+    "synthetic_math_exp": 2,
+    "new_selected_metric_scalar": 87413,
+    "new_full_metric_scalar": 105064,
+    "projection_unit_scalar": 31,
+    "pixel_unit_scalar": 447,
+    "scalar_unit_attempted": 7,
+    "scalar_unit_returned": 0,
+    "optimizer_updates": 0
+  },
+  "state_operation_caps": {
+    "scalar_attempted": 6422535,
+    "scalar_returned": 6422535,
+    "validated_elements": 3276800,
+    "index_elements": 819200,
+    "cloned_bytes": 13107200,
+    "sort_elements": 102400
+  },
+  "finite_scope": {
+    "real_data_reads": 0,
+    "checkpoint_reads": 0,
+    "external_reads": 0,
+    "optimizer_updates": 0,
+    "baseline_production_certified": false,
+    "new_training": false,
+    "model_fixture_instances": 6,
+    "parameter_count": 18,
+    "parameter_elements": 14471,
+    "reverse_calls": 12,
+    "model_forward_MAC": 5479808,
+    "model_explicit_moment_exp": 1930,
+    "extra_synthetic_torch_exp": 2,
+    "extra_synthetic_math_exp": 2,
+    "complete_selected_contexts": 1,
+    "full_metric_returned_contexts": 3,
+    "original_full_reference_contexts": 2
+  },
+  "budget": {
+    "H_seconds": 180,
+    "work_seconds": 150,
+    "final_seconds": 170,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "materialized_files": 12,
+    "materialized_bytes": 124747,
+    "source_completed_reads": 24,
+    "source_returned_bytes": 249494,
+    "source_max_returned_one_extra": 249518,
+    "source_requested_bytes": 313667,
+    "critical_before_after_files": 28,
+    "critical_returned_bytes": 998606496,
+    "critical_reserved_bytes": 998606552,
+    "critical_read_calls": 1002,
+    "critical_existing_caps": {
+      "opens": 1024,
+      "read_calls": 8192,
+      "reserved_bytes": 2147483648
+    },
+    "result_MAX_BYTES": 4194304,
+    "manifest_MAX_BYTES": 512,
+    "output_files": 2,
+    "source_each_MAX_BYTES": 65536
+  },
+  "registered_count_scope": "Named scalar add/sub/mul/div/reduction slots, explicit moment exp, linear MAC, entered reverse, validation values, index values, explicit clones and sort length. Not a count of every ATen instruction, hidden softmax/libm operation, byte allocation or backward MAC. Fixed oracle/fixture arithmetic and source/runtime I/O remain inside actual time/memory observation.",
+  "projection_scope": "Ideal Euclidean nonnegative-l1 projection, with explicitly recorded finite roundoff inward correction and saved sum check; no nonconvex convergence claim",
+  "future_production_arithmetic": {
+    "n1_new_selected_metric_scalar": 87705600,
+    "initial_full_forward_mac": 696853696,
+    "initial_full_metric_registered_scalar": 37528464,
+    "initial_extra_pixel_scalar": 34422696,
+    "initial_final_full_metric_registered_scalar": 75056928,
+    "maximum_step_scalar_nonuniform": 37631,
+    "maximum_step_scalar_uniform": 36553,
+    "maximum_production_begin_to_update_cloned_bytes": 106928,
+    "full_baseline_C_bytes": 16384
+  },
+  "actual_expected_case_result": null
+}

@@ -1,0 +1,163 @@
+--- fixed32/materialize_sources.py
++++ fixed36/materialize_sources.py
+@@ -1,4 +1,4 @@
+-"""Materialize only the frozen32 UTF8 sources; no candidate import or execution."""
++"""Materialize only the frozen36 UTF8 sources; no candidate parse/import/execution."""
+ import argparse
+ import hashlib
+ import json
+@@ -9,15 +9,15 @@
+ import time
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1")
+-PREP = ROOT / "source_prepare_v1"
++ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
++PREP = ROOT / "source_prepare_v2"
+ SELF, BUNDLE = PREP / "materialize_sources.py", PREP / "SOURCE_BUNDLE.json"
+-TARGET, OUTPUT = ROOT / "execution_source_v1", ROOT / "source_prepare_result_v1"
++TARGET, OUTPUT = ROOT / "qualification_source_v2", ROOT / "source_prepare_result_v2"
+ PYTHON = Path("/usr/bin/python3.14")
+ PYTHON_PIN = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
+-BUNDLE_PIN = dict(bytes=355278, sha256="bdcaef3be5647b5440eaec9d8e241715c9379da5d9600415fd2da50a97c6cc54")
+-MAP_PIN = dict(bytes=10512, sha256="7551b77520c4f15c4457cd1921e2e0ee7b39de50bc45d5ff953295f1296a8a9e")
+-NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_internal_law.py","EXECUTION_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
++BUNDLE_PIN = dict(bytes=401773, sha256="3bb3d5c1e7342daeb8c3fcb11c2368ee60a8935826e15672aa28dd93b68bb28b")
++MAP_PIN = dict(bytes=13948, sha256="2076af71acf07efefbb406ab7e349244685b138df8a8b16584a03472be768fd0")
++NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_single_path_checks.py","EXECUTION_PLAN.json","single_path_support.py","single_path_generate.py","single_path_cases.py","SINGLE_PATH_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
+ IO = dict(opens=0, read_calls=0, reserved_bytes=0, returned_bytes=0, write_attempts=0, write_calls=0,
+           write_reserved=0, write_returned=0, directory_syncs=0, reads=[], writes=[], cleanup_errors=[])
+ START = time.monotonic()
+@@ -112,12 +112,15 @@
+         raise primary
+ 
+ 
+-def write(path, raw, report=False):
++def write(path, raw, report=False, emergency=False):
+     need(path.parent == (OUTPUT if report else TARGET)
+          and path.name in (("RESULT.json", "MANIFEST.json", "FINALIZATION_FAILED.json") if report else NAMES),
+          "only_exact_fixed_destinations")
+-    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= ((1 << 20) if report else 65536)
+-         and IO["write_attempts"] < 35 and IO["write_reserved"] + len(raw) <= 2 << 20,
++    need(not emergency or (report and path.name == "FINALIZATION_FAILED.json"), "emergency_report_only")
++    file_cap = (512 << 10) if emergency else ((1 << 20) if report else 65536)
++    total_cap = (2 << 20) if emergency else ((2 << 20) - (512 << 10))
++    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= file_cap
++         and IO["write_attempts"] < 39 and IO["write_reserved"] + len(raw) <= total_cap,
+          "write_reservation_cap")
+     directory(path.parent)
+     IO["write_attempts"] += 1; IO["write_reserved"] += len(raw)
+@@ -139,6 +142,9 @@
+     primary = close(fd, primary)
+     if primary is not None:
+         raise primary
++    if emergency:
++        row["readback"] = "not_attempted_emergency_write_only"
++        return dict(expected=row["expected"], verified=False, metadata=None)
+     back, observed = read(path, row["expected"])
+     need(back == raw, "complete_created_bytes_readback")
+     row["verified"] = True
+@@ -158,11 +164,11 @@
+          and all(c in "0123456789abcdef" for c in args.source_sha256), "fixed_source_pin_argument")
+     directory(ROOT); directory(PREP)
+     OUTPUT.mkdir(mode=0o700, exist_ok=False)
+-    record = dict(schema="hepta.internal-soft-law.materialization-result.v1", passed=False,
++    record = dict(schema="hepta.single-path.materialization-result.v2", passed=False,
+         target=str(TARGET), bundle=BUNDLE_PIN, original_map=MAP_PIN, first_error=None,
+         final_errors=[], input_before={}, input_after={}, target_created=False,
+         attempts=[], files_before={}, files_after={}, inventory=[], source_executed=False,
+-        model_calls=0, candidate_imports=0, target_directory_after=None)
++        model_calls=0, candidate_imports=0, candidate_parses=0, target_directory_after=None)
+     inputs = [(SELF, dict(bytes=args.source_bytes, sha256=args.source_sha256)),
+               (BUNDLE, BUNDLE_PIN), (PYTHON, PYTHON_PIN)]
+     payloads = []
+@@ -173,25 +179,27 @@
+             raw_inputs[path.name] = raw
+             record["input_before"][str(path)] = observed
+         bundle = json.loads(raw_inputs[BUNDLE.name])
+-        need(bundle["schema"] == "hepta.internal-soft-law.fixed-source-bundle.v1"
+-             and bundle["target"] == str(TARGET) and bundle["total_files"] == 32
+-             and bundle["total_bytes"] == 322741, "fixed_bundle")
++        need(bundle["schema"] == "hepta.single-path.fixed-source-bundle.v2"
++             and bundle["target"] == str(TARGET) and bundle["total_files"] == 36
++             and bundle["total_bytes"] == 360588, "fixed_bundle")
+         need(pin(bundle["map"]["text"].encode("utf-8")) == MAP_PIN, "original_map_complete_bytes")
+         mapping = json.loads(bundle["map"]["text"])
+-        need(mapping["source_root"] == str(TARGET) and mapping["mode"] == "create_only"
+-             and mapping["total_files"] == 32 and mapping["total_bytes"] == 322741
+-             and len(mapping["files"]) == len(bundle["files"]) == 32, "fixed_original_map")
++        need(mapping["schema"] == "hepta.single-path.qualification-materialization.v2"
++             and mapping["source_root"] == str(TARGET)
++             and mapping["count"] == 36 and mapping["total_bytes"] == 360588
++             and len(mapping["files"]) == len(bundle["files"]) == 36, "fixed_original_map")
+         for item, row in zip(bundle["files"], mapping["files"]):
+             name = item["relative"]
+             need(name in NAMES and "/" not in name and "\\" not in name and name not in (".", "..")
+-                 and {k: item[k] for k in ("relative", "bytes", "sha256", "blob_sha")}
+-                     == {k: row[k] for k in ("relative", "bytes", "sha256", "blob_sha")}
++                 and name == row["name"] and row["mode"] == "create_only"
++                 and {k: item[k] for k in ("bytes", "sha256", "blob_sha")}
++                     == {k: row[k] for k in ("bytes", "sha256", "blob_sha")}
+                  and row["destination"] == str(TARGET / name), "exact_original_member_projection")
+             raw = item["text"].encode("utf-8")
+             need(pin(raw) == {k: item[k] for k in ("bytes", "sha256")}, "UTF8_payload_pin")
+             payloads.append((name, raw))
+-        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 322741,
+-             "all32_ordered_original_texts")
++        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 360588,
++             "all36_ordered_original_texts")
+         need(time.monotonic() < WORK, "before_materialization_deadline")
+         TARGET.mkdir(mode=0o700, exist_ok=False)
+         record["target_created"] = True
+@@ -212,12 +220,12 @@
+         def inventory():
+             with os.scandir(TARGET) as entries:
+                 for entry in entries:
+-                    need(len(record["inventory"]) < 32, "bounded_target_inventory")
++                    need(len(record["inventory"]) < 36, "bounded_target_inventory")
+                     record["inventory"].append(entry.name)
+                     s = entry.stat(follow_symlinks=False)
+                     need(entry.name in NAMES and stat.S_ISREG(s.st_mode) and s.st_nlink == 1,
+                          "inventory_only_frozen_ordinary_members")
+-            need(sorted(record["inventory"]) == sorted(NAMES), "complete32_inventory")
++            need(sorted(record["inventory"]) == sorted(NAMES), "complete36_inventory")
+         final(inventory)
+         for name, raw in payloads:
+             if name in record["files_before"]:
+@@ -226,7 +234,7 @@
+     for path, expected in inputs:
+         final(lambda p=path, e=expected: record["input_after"].__setitem__(str(p), read(p, e)[1]))
+     record["passed"] = (record["first_error"] is None and not record["final_errors"]
+-        and len(record["files_before"]) == 32 and record["files_before"] == record["files_after"]
++        and len(record["files_before"]) == 36 and record["files_before"] == record["files_after"]
+         and record["input_before"] == record["input_after"] and not IO["cleanup_errors"])
+     record["IO_before_RESULT"] = json.loads(json.dumps(IO))
+     record["wall_before_RESULT"] = time.monotonic() - START
+@@ -236,6 +244,7 @@
+         raw = (json.dumps(record, sort_keys=True, allow_nan=False) + "\n").encode()
+         write(OUTPUT / "RESULT.json", raw, True)
+         manifest = (json.dumps({"RESULT.json": pin(raw)}, sort_keys=True) + "\n").encode()
++        need(len(manifest) <= 256, "fixed_manifest_size")
+         write(OUTPUT / "MANIFEST.json", manifest, True)
+         sync_directory(OUTPUT); sync_directory(ROOT)
+         need(time.monotonic() < FINAL, "post_output_deadline")
+@@ -247,12 +256,17 @@
+         return 0 if record["passed"] else 1
+     except BaseException:
+         failure = dict(first_error=record["first_error"], final_errors=record["final_errors"],
+-            late_error=traceback.format_exc(), files=record["files_after"], IO=IO)
++            late_error=traceback.format_exc(), files=record["files_after"],
++            IO_before_FAILURE=json.loads(json.dumps(IO)),
++            failure_file_verified=False, failure_file_readback="not_attempted_emergency_write_only")
+         try:
+             write(OUTPUT / "FINALIZATION_FAILED.json",
+-                  (json.dumps(failure, sort_keys=True, allow_nan=False) + "\n").encode(), True)
++                  (json.dumps(failure, sort_keys=True, allow_nan=False) + "\n").encode(), True, True)
++            sync_directory(OUTPUT); sync_directory(ROOT)
+         except BaseException:
+             failure["failure_output_error"] = traceback.format_exc()
++        failure["terminal_io"] = {k: v for k, v in IO.items() if type(v) is int}
++        failure["terminal_cleanup_errors"] = IO["cleanup_errors"]
+         print(json.dumps(failure, allow_nan=False), flush=True)
+         return 1
+ 

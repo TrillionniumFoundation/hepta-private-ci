@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.same-mu.saved-endpoint-inputs.v1",
+  "actual_ref": "f0a3647cc71bbb0f02b30bc18d5f904a6727109d",
+  "actual_prefix": "research/ndu_completion_20261219/same_mu_fixed_training_20261222/actual_v1/",
+  "producer_H": {
+    "job_id": "1a2ace61f47-d253-25ef5",
+    "request_digest": "9a99e002ae295bfd9dfa98b4329a2cec440dd5a5f9d35e20c719682a4e158a67",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "training_profile": "same_mu_fixed_1103_uniformP1078_C512_n1_600x64_v1",
+  "batch_sha256": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+  "prior_qualification_receipt": {
+    "actual_H": {
+      "complete": true,
+      "durable": true,
+      "exit_code": 0,
+      "job_id": "1a2acc713c8-d253-25bb8",
+      "request_digest": "f2c347459e15a6275ff9ddeff021f4b8324ef83888dfe7a54b47ff2b91cc68f4",
+      "stderr_eof": true,
+      "stdout_eof": true,
+      "terminal_confirmed": true
+    },
+    "actual_publication": "b40f83eaab52f0d82b07a433b33fc9e1cd3110f4",
+    "freeze_sha256": "92590cd6a593fe52c9efc199c51943d871118a57bc35f79636bf6c9b85d5f610",
+    "manifest": {
+      "bytes": 113,
+      "sha256": "32ea81901a33007c55a67189b2edabf15fd4141f53883a47a992f6e30195c67a"
+    },
+    "manifest_path": "/home/qian-qi/.cache/ndu-same-mu-training-contract-tests-282018167c22-v1/run_v1/MANIFEST.json",
+    "result": {
+      "bytes": 677180,
+      "sha256": "5b435f47f864aa0befe8073dda48e574ce5abe76e38761bf0eead45ad69ab42c"
+    },
+    "result_path": "/home/qian-qi/.cache/ndu-same-mu-training-contract-tests-282018167c22-v1/run_v1/RESULT.json",
+    "scope": "Actual sixteen-test facts supplied by Root; original RESULT and MANIFEST are exact-byte reread before/after training. This is not a claim that the new caller has already run.",
+    "source_manifest_sha256": "e9dae5f786e7e0349ad4d2d0709db5f15aff82f3a1cb6ed15985e9d02898ec8b",
+    "source_publication": "da402c8fc161488f25c7e2408e55c22c22d1d44f",
+    "tests_passed": 16
+  },
+  "files": {
+    "outer": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/SAME_MU_TRAINING_RESULT.json",
+      "pin": {
+        "bytes": 618135,
+        "sha256": "76f296ecccf6e271472a6eaa80ed7837a82948a8317678b26fbaf200126c1f52"
+      }
+    },
+    "fit": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/RESULT.json",
+      "pin": {
+        "bytes": 256211,
+        "sha256": "1018d312d793f18ef8ef3d8148f2d4ebe178d02c5342820dd52d3378653d9d4c"
+      }
+    },
+    "manifest": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/MANIFEST.json",
+      "pin": {
+        "bytes": 2348,
+        "sha256": "e4817112600d900a0b1b2a1493fd3b58fcef591be2682c5481ecf7a46ff14d9b"
+      }
+    },
+    "initial": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/initial_training.npz",
+      "pin": {
+        "bytes": 118782,
+        "sha256": "b208b0789bd14e68ad9464aaf9be5dea6f77d1ad4fefa3987e8a2d2a07dd9529"
+      }
+    },
+    "final": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/final_training.npz",
+      "pin": {
+        "bytes": 118737,
+        "sha256": "33686d236cb3ad37858c94182171586056f940c539f687360a9d3a5056992b59"
+      }
+    },
+    "baseline": {
+      "path": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/context_baseline.npz",
+      "pin": {
+        "bytes": 19886,
+        "sha256": "8a5fb79cd63e5ad53d82c5cfc2b96e33d99271c2760ca34045aee67a61a360c6"
+      }
+    },
+    "train": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz",
+      "pin": {
+        "bytes": 211074,
+        "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+      }
+    },
+    "cohort": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "pin": {
+        "bytes": 101091,
+        "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+      }
+    }
+  },
+  "inner_manifest": {
+    "1103_batches.npz": {
+      "bytes": 78728,
+      "sha256": "777ca9cd88d72241f3d1eb4f85745f129e59b4cec83993ed812670bdb1b59459"
+    },
+    "RESULT.json": {
+      "bytes": 256211,
+      "sha256": "1018d312d793f18ef8ef3d8148f2d4ebe178d02c5342820dd52d3378653d9d4c"
+    },
+    "START.json": {
+      "bytes": 134320,
+      "sha256": "edf38b6525f43d092b5b573598d81e9f3ed14dad31f6dfc5826dce0afdbc3f08"
+    },
+    "actor.npz": {
+      "bytes": 7158,
+      "sha256": "81fe5ec615a916f2dbfc4927d2f44b610303e3f941c669b13e6ea4833355a1e5"
+    },
+    "attempts.jsonl": {
+      "bytes": 56784,
+      "sha256": "9f68d668d7d6853beec5b9f2fabc2f77d261f2213efba98f0c4dd5138082789d"
+    },
+    "context_baseline.npz": {
+      "bytes": 19886,
+      "sha256": "8a5fb79cd63e5ad53d82c5cfc2b96e33d99271c2760ca34045aee67a61a360c6"
+    },
+    "dual_states.f64le": {
+      "bytes": 9846784,
+      "sha256": "3a148b3691a0e8a7e07ed6f0fed610db727d2abbac1bf04fc254b1312e2b38ed"
+    },
+    "dual_terminal.npz": {
+      "bytes": 4074,
+      "sha256": "79d04e076958f9a33b678e57b235ce2fe23e9fea9214b12e0bfe62e2a2a2f8b1"
+    },
+    "final_training.npz": {
+      "bytes": 118737,
+      "sha256": "33686d236cb3ad37858c94182171586056f940c539f687360a9d3a5056992b59"
+    },
+    "generator.npz": {
+      "bytes": 112473,
+      "sha256": "f98687c41336d406fe977a70f629481cc984e226ae0a3b6196a7cb539a701ca4"
+    },
+    "initial_actor.npz": {
+      "bytes": 7148,
+      "sha256": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f"
+    },
+    "initial_generator.npz": {
+      "bytes": 67932,
+      "sha256": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac"
+    },
+    "initial_training.npz": {
+      "bytes": 118782,
+      "sha256": "b208b0789bd14e68ad9464aaf9be5dea6f77d1ad4fefa3987e8a2d2a07dd9529"
+    },
+    "optimizer.npz": {
+      "bytes": 235228,
+      "sha256": "2f7c6f7a6b8ac6f7f8399e694359d039f4cccc177a360a68a474d730a1bfe79d"
+    },
+    "same_mu_work.jsonl": {
+      "bytes": 12028159,
+      "sha256": "72be9bebedbcfee16b210b5c12162cb38742f76dc053d629fd80899dc6be1c00"
+    },
+    "sampling_final.npz": {
+      "bytes": 3411,
+      "sha256": "b8310692f67d147641a305039b9dcec6ddbbe91f6a1f380ee16c4b57890492f9"
+    },
+    "sampling_initial.npz": {
+      "bytes": 5655,
+      "sha256": "cd14c94cd934c3ca6b8618787ea5fd587c228710021aef2f6fa2829b9e3d2404"
+    },
+    "updates.jsonl": {
+      "bytes": 1263264,
+      "sha256": "a4a882c1b89150f8cfa53229c6c0385f93c8d9ab6f7647e8bbc59f38dd565e86"
+    }
+  },
+  "scope": {
+    "producer_records": "whole original outer/fit/manifest bytes reread before and after; no model or training rerun",
+    "arrays": "five exact NPZ inventories, seventeen selected raw NPY members; original x/target/label not decoded",
+    "full_original_twenty_files_reread": false,
+    "primary": "uniform P1078",
+    "constraints": "original C512 actual ID order",
+    "physical_qplus": false,
+    "external_data": false,
+    "new_model_AD_exp_log": false
+  }
+}

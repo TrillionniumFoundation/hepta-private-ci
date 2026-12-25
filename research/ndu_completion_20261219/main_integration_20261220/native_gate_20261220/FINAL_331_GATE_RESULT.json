@@ -1,0 +1,197 @@
+{
+  "automatic_test_retry_performed": false,
+  "helper_binary_after": {
+    "bytes": 565222704,
+    "sha256": "e674ba178a4ac5fdf23d4d9e4d361aee18f72763559c0144edf7cc6676d5c471"
+  },
+  "observer_after": {
+    "bytes": 4130,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "old_7fc_exit_254_root_cause": "undetermined; this run cannot establish its cause",
+  "postflight": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths": [],
+    "git_status": "",
+    "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+    "source_files_checked": 482,
+    "source_manifest_sha256": "365ace2d23591aa9adee0e793c2c1b8a94fa2b295ff4bb9ef0308e68ac541e46",
+    "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+  },
+  "preflight": {
+    "command": [
+      "<NATIVE_HOME>/.cargo/bin/just",
+      "--set",
+      "python",
+      "/usr/bin/python3 <NATIVE_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "test",
+      "-p",
+      "codex-hepta-infer-core",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-ndu",
+      "-p",
+      "codex-hepta-agentd",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd_relative_to_checkout": "codex-rs",
+    "helper_binary": {
+      "bytes": 565222704,
+      "sha256": "e674ba178a4ac5fdf23d4d9e4d361aee18f72763559c0144edf7cc6676d5c471"
+    },
+    "helper_result_sha256": "9fc6c26f6c981660d5aaab9b73d8784b7e976a0bdeccb3dacd79c954462440fc",
+    "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+    "packages": [
+      "codex-hepta-infer-core",
+      "codex-hepta-infer-worker-host",
+      "codex-hepta-neuron",
+      "codex-hepta-ndu",
+      "codex-hepta-agentd"
+    ],
+    "retries": 0,
+    "schema": "hepta.ndu.final-five-package-native-preflight.v1",
+    "signal_handlers_installed_by_driver": false,
+    "source": {
+      "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "changed_paths": [],
+      "git_status": "",
+      "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+      "source_files_checked": 482,
+      "source_manifest_sha256": "365ace2d23591aa9adee0e793c2c1b8a94fa2b295ff4bb9ef0308e68ac541e46",
+      "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+    },
+    "source_and_test_configuration_mutated": false,
+    "test_threads": 1,
+    "unchanged_repository_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+  },
+  "prior_fix_and_format_are_not_tests": true,
+  "raw_child_return_observation": {
+    "available": true,
+    "bytes": 1729,
+    "call_returns": [
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3112487232737608,
+        "observer_pid": 148120,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3114210640922658,
+        "observer_pid": 148120,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "events": [
+      {
+        "automatic_retries": 0,
+        "event": "observer_begin",
+        "monotonic_ns": 3112486786040905,
+        "observer_pid": 148120,
+        "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+        "original_script_argv": [
+          "../scripts/run-nextest.py",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-ndu",
+          "-p",
+          "codex-hepta-agentd",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "original_script_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "schema": "hepta.ndu.raw-child-return-observation.v1",
+        "signal_handlers_installed": false
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1"
+        ],
+        "call_number": 1,
+        "event": "call_begin",
+        "keyword_names": [
+          "stdout"
+        ],
+        "monotonic_ns": 3112486808930390,
+        "observer_pid": 148120,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3112487232737608,
+        "observer_pid": 148120,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "argv": [
+          "cargo",
+          "nextest",
+          "run",
+          "--no-fail-fast",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-ndu",
+          "-p",
+          "codex-hepta-agentd",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--cargo-metadata",
+          "/tmp/hepta-nextest-hje2axsh/metadata.json"
+        ],
+        "call_number": 2,
+        "event": "call_begin",
+        "keyword_names": [],
+        "monotonic_ns": 3112487262700290,
+        "observer_pid": 148120,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3114210640922658,
+        "observer_pid": 148120,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "sha256": "d4fb571fd6950bce89973f4c8555b669d160000ee96fecc60566826a0dd80c1f"
+  },
+  "schema": "hepta.ndu.final-five-package-native-gate.v1",
+  "source_and_helper_identity_unchanged": true,
+  "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+  "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab",
+  "step": {
+    "raw_just_returncode": 100,
+    "stage": "final-five-package-just-test",
+    "wall_seconds": 1724.5762583171017
+  }
+}

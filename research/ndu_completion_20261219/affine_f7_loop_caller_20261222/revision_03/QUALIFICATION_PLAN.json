@@ -1,0 +1,52 @@
+{
+  "schema": "ndu.affine-f7-finite-qualification-plan.v2",
+  "case_count": 16,
+  "cases": [
+    "N01_actual_whole_function_binding",
+    "N02_full_f7_conditional_proof",
+    "N03_saved_query_custody",
+    "N04_changed_full_image",
+    "N05_middle_instruction_backedge",
+    "N06_wrong_E8_target",
+    "N07_missing_leaf_member",
+    "N08_changed_leaf_query",
+    "N09_missing_new_query",
+    "N10_missing_text_premise",
+    "N11_no_whole_promotion",
+    "N12_missing_jam_lemma_count",
+    "N13_high_bound_seven",
+    "N14_low_bound_fiftyfour",
+    "N15_f6_without_sticky",
+    "N16_wrong_E8_return_word"
+  ],
+  "actual_passes": 0,
+  "execution_performed": false,
+  "new_queries": {"planned":11,"main":7,"main_expected":{"sat":1,"unsat":6},"negative":4,"negative_expected":{"sat":4},"expected_total":{"sat":5,"unsat":6,"unknown":0},"old_solver_replays":0},
+  "obligations": [
+    "f6_complete_core_total_jam_word_spec",
+    "caller_contract_nonvacuous",
+    "machine_memory_access_bounds",
+    "sysv_stack_alignment_and_preservation",
+    "all_inputs_reach_a_terminal_model_outcome",
+    "core_to_final_image_return_abort_and_caller_bytes",
+    "both_loop_invariants_no_cutoff_and_no_abort"
+  ],
+  "fixed_mutants": [
+    {"name":"N13_high_bound_seven","field":"high_backedges","value":7,"words":["0000000000000000","0000000000000000","ffffffffffffffff"],"expected":"sat"},
+    {"name":"N14_low_bound_fiftyfour","field":"low_backedges","value":54,"words":["0000000000000000","0000000000000038","0000000000000001"],"expected":"sat"},
+    {"name":"N15_f6_without_sticky","wrong_formula":"LShR without sticky","words":["0000000000000001","0000000000000001"],"expected":"sat"},
+    {"name":"N16_wrong_E8_return_word","wrong_model":"E8 return word XOR1","words":["0000000000000000","0000000000000001","0100000000000000"],"expected":"sat"}
+  ],
+  "per_model_caps": {"core_blocks":8192,"core_operations":65536,"machine_states":4096,"machine_steps":524288,"shared_summary_applications":64,"decoded_instructions":512},
+  "bounded_calls": {"f7_Core_models":1,"f7_machine_models":4,"f6_original_Core_models":2,"old_window_decodes":3,"old_window_instruction_count":9,"declared_decoded_count_scope":"main model only","new_function_decode_attempts":6,"binding_attempts":4,"successful_binding_window_reads":3,"aggregate_upper_counts":{"machine_steps":2097152,"machine_states":16384,"core_operations":81920,"core_blocks":10240,"full_decoder_returned_instructions":3072,"window_decoder_returned_instructions":33}},
+  "time": {"H_seconds":180,"main_proof_seconds":60,"all_four_mutants_seconds":40,"IO_and_post_stdout_deadline_seconds":160},
+  "resources": {"memory_bytes":536870912,"CPU_percent":100,"final_output_bytes":33554432,"final_output_files":64,"planned_complete_files":25},
+  "io": {"existing_book_read_cap_bytes":268435456,"existing_query_file_bytes":1048576,"query_directories":2,"per_directory_files":40,"per_directory_reserved_bytes":18874368,"planned_query_result_files":22,"planned_complete_output_upper_bytes":29360128,"metadata_files":3,"each_metadata_bytes":2097152,"bootstrap_read_reservation":19059,"source_identity_extra_reads_upper":10485760,"solver_identity_extra_reads_upper":415236096,"explicit_combined_read_API_upper_bytes":694176371,"compiler_passes":2,"compiler_payload_bytes":71953524,"complete_source_payload_files":18},
+  "stop": "Any first exception, unknown, wrong answer, cap/deadline or identity mismatch is incomplete; keep partial and Root actual H/EOF. Never retry.",
+  "scope": {"full_f7_python_models_conditional":true,"f6_Core_formula":true,"hardware":false,"public_lowering":false,"whole_affine":false,"Native_calls":0,"compiler_builds":0,"models":0},
+  "revision": 3,
+  "v1_failure_retained": true,
+  "serialization": {"profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","exact_original_assertion_roundtrip":true,"new_free_variables":0,"source_or_image_changes":0,"hidden_solver_calls":0,"retained_failures_modified":false,"helper":"source/hia_affine_f7_dag.py","helper_sha256":"55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3","limits":{"assertions":64,"nodes":65536,"edges":262144,"arity":8192,"free_constants":256,"depth":4096,"sort_bytes":96,"atom_bytes":256,"query_bytes":1048576,"identity_bytes":33554432,"parser_calls":1,"extra_solver_checks":0},"aggregate_max_for_11_queries":{"nodes":720896,"edges":2883584,"walk_pops":4326080,"parser_calls":11,"identity_hash_input_bytes":369098752,"extra_solver_checks":0},"declaration_kind_mapping":"fixed installed Z3 4.15.4 enum; internal name is diagnostic only","operator_kind_source":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site/z3/z3consts.py","bytes":8062,"sha256":"59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573"}},
+  "v2_failure_retained": {"root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1","actual_H":{"job_id":"1a2a973f058-d253-1f6b0","request_digest":"89303c68c61f3470bb87fecb493fd96036238cd5564ed9dd46fb4e62ef13c56d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":283,"stderr_bytes":0,"source":"Root actual collector; not queried or replayed by this revision"},"first_error":"f7 DAG unsupported operator:if","phase":"f6_core_formula","nodes":22,"edges":35,"actual_parser_calls":0,"actual_solver_checks":0,"cases_passed":1,"cases_incomplete":1,"cases_not_run":14,"metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/RESULT.json","bytes":2084,"sha256":"04f5190b86e69dcdad2df0c8a4a6251383ae6c601891ae2e9df34a6d8c97457c"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/F7_PROOF.json","bytes":11549,"sha256":"38d83efd2d5d8a4b802e84a472fa16d420027f102a2086ba7feeac98189c04db"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":369,"sha256":"5b978b082b2701ee5abf812577281e465491c5047e234f9a57c24fdf4e0038cb"}],"source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/SOURCE_FREEZE.json","bytes":2576,"sha256":"d47dd2c9781acee18ee30bba6625fe2c18297cda515105f49a35a3cab5c19d61"},"immutable":true}
+}
+

@@ -1,0 +1,93 @@
+--- qualification_source_v1/run_single_path_checks.py
++++ qualification_source_v2/run_single_path_checks.py
+@@ -1,4 +1,4 @@
+-"""Only the new sixteen synthetic single-path checks; inherited bounded outer and Epoch."""
++"""Only the new sixteen nonzero single-path checks; inherited bounded outer and Epoch."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -11,7 +11,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
+-SOURCE = ROOT / "qualification_source_v1"
++SOURCE = ROOT / "qualification_source_v2"
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+@@ -127,14 +127,14 @@
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+     STAGE = args.stage
+-    OUTPUT = ROOT / ("qualification_v1" if STAGE == "qualification" else "capture_v1")
++    OUTPUT = ROOT / ("qualification_v2" if STAGE == "qualification" else "capture_v1")
+     OUTPUT_CAP = (8 if STAGE == "qualification" else 96) << 20
+     need(Path(__file__).resolve() == SOURCE / "run_single_path_checks.py", "fixed_source_root")
+-    need(args.authorization == ROOT / ("AUTH_" + STAGE + "_v1.json")
++    need(args.authorization == ROOT / ("AUTH_" + STAGE + "_v2.json")
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin))
+-    need(auth["schema"] == "hepta.single-path.authorization.v1"
++    need(auth["schema"] == "hepta.single-path.authorization.v2"
+          and auth["stage"] == STAGE and auth["source_root"] == str(SOURCE)
+          and auth["output"] == str(OUTPUT) and auth["source_review_complete"] is True
+          and auth["automatic_retry"] is False and auth["work_seconds"] == 240
+@@ -143,7 +143,7 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.single-path.qualification-owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.single-path.qualification-owner-result.v2", source_revision=2,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+@@ -157,7 +157,7 @@
+         freeze_raw = checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"])
+         manifest_raw = checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"])
+         freeze, manifest = json.loads(freeze_raw), json.loads(manifest_raw)
+-        need(freeze["schema"] == "hepta.single-path.qualification-freeze.v1"
++        need(freeze["schema"] == "hepta.single-path.qualification-freeze.v2"
+              and freeze["source_root"] == str(SOURCE), "fixed_execution_freeze")
+         sources = freeze["files"]
+         need(len(sources) == 34 and all("/" not in n and "\\" not in n for n in sources),
+@@ -168,13 +168,13 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         core_sources(source_raw, sources)
+         plan, inputs = json.loads(source_raw["EXECUTION_PLAN.json"]), json.loads(source_raw["INPUT_PLAN.json"])
+-        need(plan["schema"] == "hepta.single-path.qualification-plan.v1"
++        need(plan["schema"] == "hepta.single-path.qualification-plan.v2"
+              and plan["source_root"] == str(SOURCE) and plan["outputs"][STAGE] == str(OUTPUT)
+              and auth["profile"] == plan["profiles"][STAGE]
+              and inputs["current_runtime_history"] == plan["current_system"], "fixed_new_stage_plan")
+         record["profile"] = plan
+         fixed = json.loads(source_raw["SINGLE_PATH_PLAN.json"])
+-        need(fixed["schema"] == "hepta.single-path.fixed-qualification-plan.v1"
++        need(fixed["schema"] == "hepta.single-path.fixed-qualification-plan.v2"
+              and fixed["registered_names"] == plan["qualification_names"]
+              and sources["SINGLE_PATH_PLAN.json"] == plan["fixed_case_plan"]
+              and fixed["expected"] == plan["expected_case_work"], "fixed_single_path_oracles")
+@@ -253,7 +253,7 @@
+             record["qualification_cases"] = checks.run_checks(start + 240)
+             case_result = record["qualification_cases"]
+             expected = plan["expected_case_work"]
+-            need(case_result["schema"] == "hepta.single-path.qualification.v1"
++            need(case_result["schema"] == "hepta.single-path.qualification.v2"
+                  and case_result["passed"] is True and case_result["first_error"] is None
+                  and [r["name"] for r in case_result["cases"]] == plan["qualification_names"]
+                  and all(r["status"] == "passed" and r["error"] is None for r in case_result["cases"])
+@@ -267,6 +267,14 @@
+                      == case_result["expected_total_linear_MAC"] == expected["total_linear_MAC"]
+                  and case_result["independent_reference_nodes"] == 17
+                  and case_result["independent_reference_width"] == 107
++                 and case_result["feature_export_records"] == expected["feature_export_records"]
++                 and len(case_result["reference_comparisons"]) == expected["full_reference_images"]
++                 and case_result["reference_observation"]["exports_attempted"]
++                     == case_result["reference_observation"]["exports_returned"]
++                     == expected["reference_observation_exports"]
++                 and case_result["reference_observation"]["values_attempted"]
++                     == case_result["reference_observation"]["values_returned"]
++                     == expected["reference_observation_values"]
+                  and case_result["actual_reverse_calls"] == case_result["training_updates"] == 0
+                  and case_result["final"]["parameters_have_no_grad"] is True,
+                  "complete_new_sixteen_actual_work_only")

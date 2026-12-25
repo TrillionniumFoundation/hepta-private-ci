@@ -1,0 +1,121 @@
+{
+  "schema": "ndu.worker-cache-rules-isolation.budget.v3",
+  "scope": "Fixed one-shot rules_rust pack isolation; no Cargo, compiler, model, AD or network",
+  "caps": {
+    "h_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "rss_bytes": 268435456,
+    "cpu_percent": 100,
+    "chunk_bytes": 1048576,
+    "read_bytes": 536870912,
+    "write_requested_bytes": 167772160,
+    "read_calls": 640,
+    "write_calls": 512,
+    "opens": 512,
+    "metadata_calls": 4096,
+    "namespace_mutations": 64,
+    "fsync_calls": 128,
+    "journal_bytes": 1048576,
+    "result_bytes": 1048576,
+    "manifest_bytes": 65536,
+    "new_payload_bytes": 125238648,
+    "peak_extra_payload_bytes_by_name": 292223512,
+    "work_read_bytes": 503316480,
+    "work_write_requested_bytes": 134217728,
+    "work_read_calls": 576,
+    "work_write_calls": 448,
+    "work_opens": 448,
+    "work_metadata_calls": 3584,
+    "work_namespace_mutations": 48,
+    "work_fsync_calls": 112
+  },
+  "changed_caps": {
+    "read_bytes": {
+      "r2": 402653184,
+      "r3": 536870912
+    },
+    "write_requested_bytes": {
+      "r2": 134217728,
+      "r3": 167772160
+    },
+    "read_calls": {
+      "r2": 512,
+      "r3": 640
+    },
+    "new_payload_bytes": {
+      "r2": 90725451,
+      "r3": 125238648
+    },
+    "peak_extra_payload_bytes_by_name": {
+      "r2": 211692719,
+      "r3": 292223512
+    },
+    "work_read_bytes": {
+      "r2": 369098752,
+      "r3": 503316480
+    },
+    "work_write_requested_bytes": {
+      "r2": 100663296,
+      "r3": 134217728
+    },
+    "work_read_calls": {
+      "r2": 448,
+      "r3": 576
+    }
+  },
+  "normal_full_transfer_calculation": {
+    "payload_read_passes": 11,
+    "payload_read_bytes": 459208376,
+    "payload_read_eof_reservations": 11,
+    "payload_read_calls": 451,
+    "fixed_inputs": 10,
+    "fixed_input_bytes_upper": 8013784,
+    "fixed_input_read_calls_one_pass": 27,
+    "work_read_requested_upper_full_reads": 467222181,
+    "total_read_requested_upper_full_reads": 477398666,
+    "work_read_calls_upper_full_reads": 478,
+    "total_read_calls_upper_full_reads": 511,
+    "work_write_requested_upper_full_writes": 126287224,
+    "total_write_requested_upper_full_writes": 127401336,
+    "new_payload_bytes": 125238648,
+    "peak_extra_payload_bytes_by_name": 292223512,
+    "free_space_gate": 133627256
+  },
+  "normal_read_passes": {
+    "payload": {
+      "initial_old": 1,
+      "copy_old": 3,
+      "staged_new_full_hash": 3,
+      "final_new_full_hash": 3,
+      "final_old_full_hash": 1
+    },
+    "fixed_inputs": {
+      "AUTH_max": 16384,
+      "SOURCE_FREEZE_max": 65536,
+      "isolate_cache_max": 65536,
+      "PLAN_max": 65536,
+      "Python": 7477160,
+      "v10_RESULT": 252508,
+      "v10_OUTPUT_MANIFEST": 119,
+      "r2_RESULT": 38830,
+      "OBSERVATION": 31505,
+      "RULES_PACK_FULL_SHA_INFO": 670
+    },
+    "input_passes": 2,
+    "outputs_full_read_max": {
+      "JOURNAL": 1048576,
+      "RESULT": 1048576,
+      "MANIFEST": 65536
+    }
+  },
+  "accounting_notes": [
+    "Each full payload pass reserves B data bytes and one EOF byte; each full fixed-input and output read also reserves its EOF byte.",
+    "The 477398666-byte/511-read calculation assumes each successful regular-file pread returns the requested bytes. Short reads and partial writes retain their actual reservations and may reach the unchanged fail-before-over-cap mechanism earlier; completion is not promised.",
+    "Three new physical copies are 125238648 bytes. Seven payload names at peak represent 292223512 logical bytes by name; backups still share the original inode. The temporary free-space gate remains 3*B+8MiB=133627256 bytes.",
+    "Metadata, namespace operations, fsync, write calls and opens retain the original hard caps. Added four fixed evidence inputs are also read again by source_after and charged.",
+    "The original 90-second work and 110-second final checkpoints, 120-second H limit, 256MiB and CPU100 remain. Blocking calls still depend on the enclosing original H deadline.",
+    "No automatic rollback or replay; body caps reserve a tail for journal/readback/closing. Admission failures before output ownership remain terminal-stream failures under the existing main."
+  ],
+  "execution_status": "source_only"
+}

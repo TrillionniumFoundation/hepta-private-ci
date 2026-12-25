@@ -1,0 +1,29 @@
+{
+  "schema": "frozen-generator-quantization-diagnostic-v1",
+  "scope": "Post hoc mechanism diagnosis on previously studied finite trees; no new neural training or population inference",
+  "prior_head": "257d63a3f10daa3ef09c10dce17676e8034695f0",
+  "cohorts": {
+    "s32": ["joint_gated", "joint_ungated", "static_gated", "factorized_gated"],
+    "pure": ["supervised_gated", "supervised_ungated"]
+  },
+  "batch": "eval_final",
+  "contexts_per_arm": 8,
+  "policy_menu": [
+    {"scheme": "reserve-one", "shares": 16},
+    {"scheme": "direct", "shares": 16},
+    {"scheme": "reserve-one", "shares": 64},
+    {"scheme": "direct", "shares": 64},
+    {"scheme": "reserve-one", "shares": 256},
+    {"scheme": "direct", "shares": 256},
+    {"scheme": "represented-continuous", "shares": null}
+  ],
+  "fixed": ["all encoder/generator/actor parameters", "all recorded payloads and feedback", "public-history legal menus", "conditional innovation probabilities", "all unquantized rational rewards", "equal eight-context evaluation mixture"],
+  "metrics": ["expected_joint_quality", "expected_logical_fee", "expected_net_reward", "expected_refinement_depth", "structural_failure_probability", "strict_rational_CE_enclosure_eta_one", "paired_CE_difference_from_original_M16", "paired_CE_difference_from_represented_continuous", "distinct_executed_probability_vectors", "maximum_node_TV_from_represented_continuous", "exact_full_trajectory_TV_from_represented_continuous", "conditional_coupling_TV_upper_bound"],
+  "required_invariants": ["original reserve-one M16 leaf counts reproduced exactly", "all reweighted laws sum to one", "identical public histories receive identical distributions within a fixed model", "payoffs and all archive bytes unchanged", "no semantic success inferred from these reconstruction rewards"],
+  "selection": "Report every fixed arm and menu entry; do not pick a deployment setting or retune a model from these outcomes",
+  "arithmetic": "Fractions plus the already reviewed 320-bit outward exponential/logarithm enclosure; exact unquantized recorded rewards",
+  "archive_sha256": {
+    "ndu_persistent_s32_17c28d0_noncheckpoint_originals.tar.gz": "0b0e4f1e8fc980c2e13f4e3c512cda7a4b48a62d5d05e19fa377aadee55ef994",
+    "ndu_pure_supervised_6c429d1_noncheckpoint_originals.tar.gz": "30993b5503b178c45819703abccf6cf925ddc695f72c7ea832928aa79c598a36"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "ndu.worker.v11.Root-actual-failure.v1",
+  "source_publication": "89bab5b51138f6c9e6309de051c9960741b77326",
+  "authority_publication": "2fd6b7812a1e64ac328a5372ea18196a1f1c09ae",
+  "H": "1a2ae1653c2-d253-28017",
+  "request_digest": "40b7f526992cc50ee97e04ff08a9189c89a53457c54b3903b58129ecb240fb99",
+  "exit_code": 1,
+  "complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "stdout_bytes": 402,
+  "stderr_bytes": 0,
+  "both_EOF": true,
+  "RESULT": {
+    "bytes": 1232451,
+    "sha256": "08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50"
+  },
+  "OUTPUT_MANIFEST": {
+    "bytes": 120,
+    "sha256": "8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"
+  },
+  "Root_full_original_RESULT_read": true,
+  "passed_cases": 0,
+  "commands": 0,
+  "phases": {
+    "admission": "incomplete",
+    "audio": "not_run",
+    "borrow": "not_run",
+    "compile": "not_run",
+    "memory": "not_run",
+    "profile": "not_run",
+    "runtime": "not_run",
+    "warm": "not_run"
+  },
+  "first_error": {
+    "message": "fixed_new_host_runtime_epoch_plan",
+    "type": "RuntimeError"
+  },
+  "all121_sources_firstlast_equal": true,
+  "cleanup_errors": [],
+  "python_cleanup": [],
+  "host_runtime_epoch": {
+    "IO": [
+      {
+        "read_bytes": 5056,
+        "read_calls": 2,
+        "write_bytes": 0,
+        "write_calls": 0
+      }
+    ],
+    "admitted": false,
+    "difference_rows_attempted": 0,
+    "difference_rows_returned": 0,
+    "first_error": {
+      "message": "fixed_new_host_runtime_epoch_plan",
+      "phase": "admission",
+      "type": "RuntimeError"
+    },
+    "historical_v7_gate_passed": false,
+    "input_pins": {},
+    "old_environment_reproduced": false,
+    "schema": "ndu.worker.host-runtime-epoch-observation.v8",
+    "snapshots": {},
+    "system_libraries_written": false
+  },
+  "r2_admitted": true,
+  "r2_closed": true,
+  "r3_admitted": true,
+  "r3_closed": true,
+  "cache_isolation_replayed": false,
+  "source_diagnosis": {
+    "exact_mismatched_field": "HOST_RUNTIME_EPOCH.json.new_root",
+    "actual_plan_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10",
+    "required_RUN_ROOT": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11",
+    "check_not_weakened": true,
+    "macro_not_reached_by_this_program": true,
+    "current_epoch_six_files_not_reached": true,
+    "current_profile_snapshot_not_reached": true
+  },
+  "worker40_success": false,
+  "repeat_this_request": false
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.recursive-shared-policy-bridge.sources.v1",
+  "status": "source_only_no_new_scientific_execution",
+  "path_base": "/workspace/scratch/282018167c22",
+  "sources": {
+    "S1": {
+      "path": "hepta-private-ci/research/ndu_completion_20261219/conditional_bridge_20261219/GENERAL_RECURSIVE_NDU_ZH.md",
+      "bytes": 30049,
+      "sha256": "b2039e4b2520a4385bd5b0657de1c6daf3f6c713993b7f5964ff8926a25b5ace",
+      "lines": 687
+    },
+    "S2": {
+      "path": "hepta-private-ci/research/ndu_completion_20261219/conditional_bridge_20261219/discrete_recursive_20261220/THEORY_ZH.md",
+      "bytes": 28108,
+      "sha256": "e91947f356a1ff79af534017b43e8fe0a18f01fe5f1616f5a0d7bbaad05ba3f1",
+      "lines": 536
+    },
+    "S3": {
+      "path": "hepta-private-ci/research/ndu_completion_20261219/continuation_theory/RECURSIVE_PORTFOLIO_REVIEW_20261220_ZH.md",
+      "bytes": 21156,
+      "sha256": "519ae506665dca2ed512500df866206dbd9e0dcd29ff459a6c41adb47f67f865",
+      "lines": 268
+    },
+    "S4": {
+      "path": "hepta-private-ci/research/ndu_completion_20261219/recursive_reach_adjoint_20261221/THEORY_ZH.md",
+      "bytes": 11403,
+      "sha256": "ea0289a5c521cc70bfd44eeff7478cded274613c9bcdd25104edcbe1af9d70dd",
+      "lines": 102
+    },
+    "S5": {
+      "path": "hepta-private-ci/research/ndu_completion_20261219/end_to_end_portfolio_contract_20261221/SPECIFICATION_ZH.md",
+      "bytes": 20507,
+      "sha256": "be07957e6969f30a98a0bfd126862e5e1e4049f836ec586c1943815177ab24a2",
+      "lines": 181
+    },
+    "S6": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/source_v1/THEORY_ZH.md",
+      "bytes": 8976,
+      "sha256": "044fe55ef3c6e7b8c127aa25e925caa814fd7210085055564dd4988e1cbfb0bd",
+      "lines": 93
+    },
+    "S7": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/gradient_contract_v1/THEORY_ZH.md",
+      "bytes": 11709,
+      "sha256": "a9367f87bf9357c9a424623d91f52f3a9d8197c1901e95e9b5329f966ee4e48a",
+      "lines": 131
+    },
+    "S8": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/global_ce_contract_v1/THEORY_ZH.md",
+      "bytes": 14071,
+      "sha256": "e7660d4a45569bbd572cf6874e509625d5d53d5174cb2263148c4cd2942dc6fe",
+      "lines": 153
+    },
+    "S9_report": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/global_ce_qualification_v1/public_results_v1/REPORT_ZH.md",
+      "bytes": 2839,
+      "sha256": "38daf661ba06f85ae39afb8e8916f2a487a05aa9252ae6cad1a1cf31fa96cd45",
+      "lines": 23
+    },
+    "S9_result": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/global_ce_qualification_v1/public_results_v1/RESULT.json",
+      "bytes": 4064,
+      "sha256": "96f36206feaa8a32a806066309311fcd128d26a75a452fdbffeb24ca8a58711a",
+      "lines": 1
+    },
+    "S9_exit": {
+      "path": "ndu_continuation_20261222_ec2b/h3_completion_oracle/global_ce_qualification_v1/public_results_v1/ACTUAL_EXIT_RECEIPT.json",
+      "bytes": 596,
+      "sha256": "a8ad34c6623b8dcde541c57881981ad7648387e93afeafaebf931b98e3d21a03",
+      "lines": 18
+    }
+  },
+  "source_read_scope": {
+    "S1": "Current full source read, tool 4fe049 / exit 0.",
+    "S2": "Current full finite-driver source read across stored output segments, tool 1dfe55 / exit 0.",
+    "S3": "Current source read for R1-R18 and interface scope, tool 1dfe55 / exit 0.",
+    "S4": "Current full reach/adjoint source read, tool 4ed382 / exit 0.",
+    "S5": "Current full specification read, including recovered middle sections from the original stored output, tool 4ed382 / exit 0.",
+    "S6_S7": "Previously authored/reviewed H3 contracts; current exact bytes checked against the pinned hashes.",
+    "S8": "Previously authored and root-reviewed CE contract; current exact bytes unchanged.",
+    "S9": "Read saved REPORT and exit projection, and RESULT summary fields; no recomputation of the 75 cases or 4470 policy rows."
+  },
+  "readback": {
+    "source_identity_tool": {
+      "chunk_id": "28f1be",
+      "exit_code": 0,
+      "source_before_after_equal": true
+    },
+    "ce_public_summary_tool": {
+      "chunk_id": "76fa2f",
+      "exit_code": 0
+    },
+    "ce_results_publication": "c484ddfa2aad3b4bf428aa17573b8f58817b6943",
+    "publication_scope": "Commit supplied by root; this candidate does not claim a new Git readback."
+  },
+  "independent_narrow_hand_review": {
+    "reviewer": "runtime_hia",
+    "scope": "B1 discount/quadratic-driver transform signs and stopping-time semigroup caveat only",
+    "result": "No sign error found; rho_t = gamma0*d(t); fixed rho generally differs when delta is nonzero.",
+    "full_manuscript_review": false,
+    "tool_or_scientific_execution": false
+  },
+  "proposed_finite_cases": [
+    "F1_affine_shared_gap",
+    "F2_ce_shared_gap",
+    "F3_recursive_shared_gap",
+    "F4_representation_conflict",
+    "F5_projection_sensitivity",
+    "F6_shared_state_and_probability_gradient",
+    "F7_implicit_time_partition",
+    "F8_fee_placement"
+  ],
+  "execution": {
+    "new_scientific_runs": 0,
+    "model_calls": 0,
+    "optimizer_updates": 0,
+    "random_draws": 0,
+    "old_successful_qualifications_rerun": false
+  },
+  "current_component_state": "No changes to midpoint, CE, H3 or any prior frozen source/result.",
+  "publisher": "root"
+}

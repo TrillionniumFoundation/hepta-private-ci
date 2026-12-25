@@ -1,0 +1,129 @@
+{
+  "command": "hepta-compute evaluate --accelerator T4 --timeout 600 --json",
+  "credential_values_in_projection": false,
+  "existing_login_credential_maintenance_permitted": true,
+  "idempotency_key": "ndu-cloud-status-20261221T0500-resource-evaluate-v1",
+  "original_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_stdout": {
+    "bytes": 1648,
+    "sha256": "d522da0a70542ac5552e08eadf7cc2431954d3ff5d2e9913ae8043779bb39422"
+  },
+  "original_v4_request_retried": false,
+  "provider_resource_allocation_or_submission_requested": false,
+  "raw_tool_return_json": {
+    "bytes": 6053,
+    "sha256": "875f02c52906c6041d76c8ce274dee89393346c9edabde64a7624da0b17cf88c"
+  },
+  "result": {
+    "automatic_account_rotation": false,
+    "candidate_count": 6,
+    "candidates": [
+      {
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "candidate_number": 1,
+        "completed_at": "2026-12-21T05:00:36.365575+00:00",
+        "observed_at": "2026-12-21T05:00:34.806866+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "candidate_number": 2,
+        "completed_at": "2026-12-21T05:00:36.365672+00:00",
+        "observed_at": "2026-12-21T05:00:34.807089+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "candidate_number": 3,
+        "completed_at": "2026-12-21T05:00:36.330456+00:00",
+        "observed_at": "2026-12-21T05:00:34.807241+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "candidate_number": 4,
+        "completed_at": "2026-12-21T05:00:36.959677+00:00",
+        "observed_at": "2026-12-21T05:00:34.807897+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "candidate_number": 5,
+        "completed_at": "2026-12-21T05:01:05.672940+00:00",
+        "observed_at": "2026-12-21T05:00:34.808119+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "candidate_number": 6,
+        "completed_at": "2026-12-21T05:01:05.673080+00:00",
+        "observed_at": "2026-12-21T05:00:34.808397+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      }
+    ],
+    "elapsed_seconds": 30.867,
+    "observed_at": "2026-12-21T05:01:05.673768+00:00",
+    "quota_is_allocation_guarantee": false,
+    "ready_count": 0,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "schema": "hepta.ndu.cloud-status.public-fresh-evaluation.v1",
+  "strict_read_only_claim": false,
+  "terminal": {
+    "at_unix_ms": 1797829265723,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a296f90e77-d253-2579",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  }
+}

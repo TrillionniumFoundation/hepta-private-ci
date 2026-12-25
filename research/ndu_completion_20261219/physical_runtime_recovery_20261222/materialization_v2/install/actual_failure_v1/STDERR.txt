@@ -1,0 +1,64 @@
+ERROR: Exception:
+Traceback (most recent call last):
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/cli/base_command.py", line 105, in _run_wrapper
+    status = _inner_run()
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/cli/base_command.py", line 96, in _inner_run
+    return self.run(options, args)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/cli/req_command.py", line 68, in wrapper
+    return func(self, options, args)
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/commands/install.py", line 333, in run
+    session = self.get_default_session(options)
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/cli/index_command.py", line 78, in get_default_session
+    self._session = self.enter_context(self._build_session(options))
+                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/cli/index_command.py", line 101, in _build_session
+    session = PipSession(
+        cache=os.path.join(cache_dir, "http-v2") if cache_dir else None,
+    ...<3 lines>...
+        ssl_context=ssl_context,
+    )
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/network/session.py", line 345, in __init__
+    self.headers["User-Agent"] = user_agent()
+                                 ~~~~~~~~~~^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_internal/network/session.py", line 142, in user_agent
+    linux_distribution = distro.name(), distro.version(), distro.codename()
+                                        ~~~~~~~~~~~~~~^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_vendor/distro/distro.py", line 371, in version
+    return _distro.version(pretty, best)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_vendor/distro/distro.py", line 892, in version
+    self.lsb_release_attr("release"),
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_vendor/distro/distro.py", line 1070, in lsb_release_attr
+    return self._lsb_release_info.get(attribute, "")
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/functools.py", line 1126, in __get__
+    val = self.func(instance)
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_vendor/distro/distro.py", line 1165, in _lsb_release_info
+    stdout = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1005, in __init__
+    errread, errwrite) = self._get_handles(stdin, stdout, stderr)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1774, in _get_handles
+    errwrite = self._get_devnull()
+  File "/usr/lib/python3.14/subprocess.py", line 1149, in _get_devnull
+    self._devnull = os.open(os.devnull, os.O_RDWR)
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py", line 142, in audit
+    local(path); events["write_events"]+=1
+    ~~~~~^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py", line 132, in local
+    need(any(resolved==p or resolved.is_relative_to(p) for p in allowed),"write_only_new_stage_paths")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/recovery_install_io.py", line 19, in need
+    raise ValueError(name)
+ValueError: write_only_new_stage_paths

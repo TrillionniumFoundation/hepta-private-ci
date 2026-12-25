@@ -1,0 +1,131 @@
+--- /home/qian-qi/.cache/ndu-e96-pure-interior-source-282018167c22-v1/endpoint_admission_review_v1/e96_endpoint_inputs.py
++++ /home/qian-qi/.cache/ndu-e96-pure-interior-source-282018167c22-v1/endpoint_admission_review_v2/e96_endpoint_inputs.py
+@@ -1,4 +1,4 @@
+-"""Consume the separately completed alpha-zero word stage; original physical gates stay separate."""
++"""Consume the new explicit-stdlib alpha-zero word stage; physical model gates remain separate."""
+ from pathlib import Path
+ import json
+ import time
+@@ -6,8 +6,11 @@
+ from margin_certificate import identical
+ 
+ SEEDS=(7103,8207,9301)
+-WORD_ROOT=Path("/home/qian-qi/.cache/ndu-e96-pure-interior-word-result-282018167c22-v1")
+-WORD_SOURCE=dict(bytes=2975,sha256="dbe6a4ab781577f75b29025c16922b2b589d4c8f7884fb5fa03a852e599a30bf")
++WORD_ROOT=Path("/home/qian-qi/.cache/ndu-e96-pure-interior-stdlib-word-result-282018167c22-v1")
++WORD_SOURCE_COMMIT="5ce481e112538616f902918f9b67fbc2bdc95f70"
++WORD_SOURCE=dict(bytes=2207,sha256="a369067f7f610db0bb1b61c3d5d9f1e93fb459beb5554cbc61b6ade2a92984ee")
++WORD_BUSINESS_SOURCE=dict(bytes=2975,sha256="dbe6a4ab781577f75b29025c16922b2b589d4c8f7884fb5fa03a852e599a30bf")
++STDLIB_PROFILE=dict(bytes=27507,sha256="990268d3a715d13303127cdc29367a21e3afb6831ece3e76ae5635d16defd50e")
+ PURE_SOURCE=dict(bytes=709,sha256="4183c5edd29a0b06b685669e8dff5efd36e4fc6194851a7feaecc68f837f88d8")
+ WORD_INPUT=dict(bytes=8917,sha256="c567899f20cbeb0e3d24ca5e5bd12877f3d1467d74ad12beed4e7a9767544c77")
+ E96_MANIFEST=dict(bytes=3332,sha256="604c3212c97a86a1def0eca7e4783c3fb66ce7be8cca31fd559d944a99a442ab")
+@@ -93,8 +96,7 @@
+              "complete_predeclared_word_source_and_capacity")
+         terminal(plan["actual_word_H"])
+         need(identical(plan["word_source_manifest"],WORD_SOURCE)
+-             and type(plan["word_source_commit"]) is str and len(plan["word_source_commit"])==40
+-             and all(c in "0123456789abcdef" for c in plan["word_source_commit"]),
++             and plan["word_source_commit"]==WORD_SOURCE_COMMIT,
+              "fixed_published_word_program")
+         paths=[v["path"] for v in plan["data"].values()]
+         need(len(set(paths))==73 and all(Path(p).is_absolute() for p in paths),"seventy_three_unique_absolute_sources")
+@@ -111,12 +113,12 @@
+                 observed=book.read(Path(spec["path"]),spec,8<<20)
+             observation["before"][key]=observed
+         manifest,actual=value("word/MANIFEST.json"),value("word/RESULT.json")
+-        need(manifest["schema"]=="hepta.e96.pure-interior.word-files.v1"
++        need(manifest["schema"]=="hepta.e96.pure-interior.stdlib-word-files.v1"
+              and set(manifest["files"])==names-{"MANIFEST.json"}
+              and all(identical(manifest["files"][n],pin("word/"+n)) for n in manifest["files"]),
+              "all_sixty_six_original_output_pins")
+         auth=value("word/AUTHORIZATION_COPY.json")
+-        need(actual["schema"]=="hepta.e96.pure-interior.word-direct-result.v1" and actual["stage"]=="actual"
++        need(actual["schema"]=="hepta.e96.pure-interior.stdlib-word-direct-result.v1" and actual["stage"]=="actual"
+              and actual["passed"] is True and actual["failure"] is None
+              and actual["source_before_after_equal"] is actual["runtime_before_after_equal"] is True
+              and actual["progress"]["cleanup_failures"]==[] and actual["output"]["errors"]==[]
+@@ -126,8 +128,8 @@
+              and identical(value("word/SOURCE_BEFORE.json"),value("word/SOURCE_AFTER.json"))
+              and identical(value("word/RUNTIME_BEFORE.json"),value("word/RUNTIME_AFTER.json")),
+              "actual_complete_word_stage_not_physical_success")
+-        need(auth["schema"]=="hepta.e96.pure-interior.word-authorization.v1" and auth["stage"]=="actual"
+-             and auth["idempotency_key"]=="ndu-e96-pure-interior-word-actual-282018167c22-v1"
++        need(auth["schema"]=="hepta.e96.pure-interior.stdlib-word-authorization.v1" and auth["stage"]=="actual"
++             and auth["idempotency_key"]=="ndu-e96-pure-interior-stdlib-word-actual-282018167c22-v1"
+              and auth["run_root"]==str(WORD_ROOT) and identical(auth["source_manifest"],WORD_SOURCE)
+              and auth["actual_word_stage_authorized"] is True and auth["model_or_AD_authorized"] is False,
+              "same_saved_actual_word_authorization")
+@@ -137,6 +139,9 @@
+              and publication["normal_ref_full_content_and_blob_equal"] is True
+              and publication["verified_ref_update_succeeded"] is True
+              and identical(actual["pure_interior_manifest"],PURE_SOURCE)
++             and identical(actual["original_pure_word_entry_manifest"],WORD_BUSINESS_SOURCE)
++             and identical(actual["stdlib_runtime_profile"],STDLIB_PROFILE)
++             and identical(auth["runtime_profile"],STDLIB_PROFILE)
+              and actual["proposal_policy"]=="predeclared_pure_interior_alpha_zero"
+              and actual["alpha"]==[0,1],"same_actual_published_alpha_zero_word_program")
+         expected={key:{k:v[k] for k in ("bytes","sha256")} for key,v in word_input["pins"].items()}
+@@ -266,12 +271,13 @@
+         except BaseException as error:fail(error)
+         observation.update(IO=book.report(),wall_ns=time.perf_counter_ns()-wall,cpu_ns=time.process_time_ns()-cpu)
+     if primary is not None:raise primary
+-    sources=dict(schema="hepta.e96.pure-interior.endpoint-sources.v1",input_plan=plan_pin,
++    sources=dict(schema="hepta.e96.pure-interior.stdlib-endpoint-sources.v1",input_plan=plan_pin,
+         files=observation["before"],word_actual_H=plan["actual_word_H"],word_source_manifest=WORD_SOURCE,
+         radius="1/16",box_norm="infinity",epsilon=[1,512],eta=5,old64_and_new32_same_STEP600=True,
+         all_24_word_results_consumed=True,new_word_form_or_verification_calls=0,
+         proposal_policy="predeclared_pure_interior_alpha_zero",alpha=[0,1],
+-        three_new_pure_interior_witnesses_consumed=True,
++        three_new_pure_interior_witnesses_consumed=True,word_stdlib_runtime_profile=STDLIB_PROFILE,
++        word_stage_venv_numpy_identity_claimed=False,physical_model_runtime_admitted_here=False,
+         physical_admission_relies_on_complete_fixed_upstream_H=True,no_USPS_result_selection=True)
+     try:
+         packet=candidate_packet(tables,sources,models)
+--- /home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution/e96_prerequisites.py
++++ /home/qian-qi/.cache/ndu-e96-pure-interior-source-282018167c22-v1/endpoint_admission_review_v2/e96_prerequisites.py
+@@ -1,4 +1,4 @@
+-"""Fixed prior qualification, actual robust words, and same-source finite state joins."""
++"""Preserve old word qualification; bind the actual new stdlib alpha-zero word stage separately."""
+ from pathlib import Path
+ 
+ def need(ok,name):
+@@ -95,17 +95,23 @@
+     need(public==word["H"],"fixed_actual_robust_word_terminal")
+     stage,pin=read(Path(word["result"]["path"]),word["result"])
+     manifest,manifest_pin=read(Path(word["manifest"]["path"]),word["manifest"])
+-    need(stage["schema"]=="hepta.robust-vertex.word-direct-result.v1" and stage["stage"]=="actual"
++    need(stage["schema"]=="hepta.e96.pure-interior.stdlib-word-direct-result.v1" and stage["stage"]=="actual"
+          and stage["passed"] is True and stage["failure"] is None
+-         and all(stage[k]==v for k,v in policy["word_program_manifests"].items())
++         and all(stage[k]==v for k,v in policy["actual_word_program_manifests"].items())
+          and stage["source_before_after_equal"] is stage["runtime_before_after_equal"] is True
+          and stage["progress"]["cleanup_failures"]==stage["output"]["errors"]==[]
+-         and stage["qualification"]==dict(result=observed,H=word_H)
+-         and manifest["schema"]=="hepta.robust-vertex.word-files.v1"
+-         and len(manifest["files"])==62 and manifest["files"]["RESULT.json"]==pin
++         and stage["qualification"]==dict(result=observed,H=word_H,
++             source_manifest=found["word12"]["source_manifest"],
++             scope="Actual 12-case/19-API evidence for unchanged word kernels only; not this new caller.",
++             new_caller_qualification_claimed=False)
++         and manifest["schema"]=="hepta.e96.pure-interior.stdlib-word-files.v1"
++         and len(manifest["files"])==65 and manifest["files"]["RESULT.json"]==pin
++         and stage["proposal_policy"]==stage["study"]["proposal_policy"]=="predeclared_pure_interior_alpha_zero"
++         and stage["alpha"]==stage["study"]["alpha"]==[0,1]
+          and stage["study"]["passed"] is stage["study"]["all_three_witnesses_admitted"] is True
++         and stage["study"]["completed_independent_interior_checks"]==3
+          and stage["study"]["completed_forms"]==stage["study"]["completed_independent_word_checks"]==24
+-         and len(stage["progress"]["api_calls"])==54
++         and len(stage["progress"]["api_calls"])==57
+          and all(v["attempted"] is v["returned"] is v["saved"] is True
+                  for v in stage["progress"]["api_calls"])
+          and all(type(stage[k]) is int and stage[k]==0 for k in
+@@ -113,7 +119,7 @@
+          "actual_word_stage_complete_not_physical_endpoint")
+     found["actual_words"]=dict(actual_H=public,result=pin,manifest=manifest_pin,
+         qualified_slots=stage["study"]["qualified_slots"],all_slots_qualified=stage["study"]["all_slots_qualified"],
+-        full_63_file_and_24_slot_admission="Each child and parent independently in e96_endpoint_inputs.")
++        full_66_file_3_alpha_zero_checks_and_24_slot_admission="Each child and parent independently in e96_endpoint_inputs.")
+     need(set(policy["baseline_reused_targets"]).isdisjoint(policy["not_covered_by_baseline115"]),
+          "honest_qualified_source_scope")
+     return dict(stages=found,baseline_reused_targets=policy["baseline_reused_targets"],

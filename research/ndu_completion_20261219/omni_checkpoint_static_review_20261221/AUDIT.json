@@ -1,0 +1,28 @@
+{
+  "ast_only_files": 40,
+  "byte_acquisition_exit_code": 0,
+  "byte_acquisition_job_id": "1a2993fbe8f-d253-439e",
+  "byte_acquisition_output_complete": true,
+  "byte_acquisition_output_durable": true,
+  "byte_acquisition_state": "succeeded",
+  "byte_acquisition_terminal_confirmed": true,
+  "candidate_imports": 0,
+  "dependency_members_checked": 32,
+  "findings": [
+    "default from_pretrained unpack can reload full checkpoint",
+    "audio constructor starts unpinned secondary snapshot",
+    "trusted loader installs fixed SenseVoice requirements using PATH pip or uv",
+    "audio feature and mask dtype hardcoded BF16",
+    "audio preloader strict=True does not prove complete source coverage",
+    "registry imports may record optional errors and continue"
+  ],
+  "hf_files": 8,
+  "identity_checks_passed": true,
+  "model_compatibility_pass": false,
+  "model_executions": 0,
+  "model_weight_downloads": 0,
+  "package_installations": 0,
+  "review_completed": true,
+  "schema": "hepta.omni.checkpoint-static-review.v1",
+  "scope": "Static source and package-byte acquisition only; current Colab environment and main audio key counts are root observations; no install/import/model qualification."
+}

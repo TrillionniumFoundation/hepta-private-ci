@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.ndu.native-gate-log-recovery.v1",
+  "representation": "Complete original logs retained privately; public log files are derived UTF-8 text with private home, SSH target, private transport address and emails redacted. Original and derived identities are separate.",
+  "logs": [
+    {
+      "stream": "REQUIRED_BUILDS.stderr",
+      "original_bytes": 119885,
+      "original_sha256": "edfe5931fd70432eea4b37f63866838100585815a72a8d70026b29dd4d967ed4",
+      "derived_filename": "NATIVE_REQUIRED_BUILDS.stderr.redacted.log",
+      "derived_bytes": 120243,
+      "derived_sha256": "b37d1d585658c9e54252faf2019bf66fb78252be995d04a412488011a9b88c6f"
+    },
+    {
+      "stream": "MERGED_GATES_7FC.stderr",
+      "original_bytes": 87704,
+      "original_sha256": "2c08b67f549755379b2c2d57b2c03528d392afc5cc429a86f56c675675981e19",
+      "derived_filename": "NATIVE_MERGED_GATES_7FC.stderr.redacted.log",
+      "derived_bytes": 87915,
+      "derived_sha256": "196ad5f81ff1533239e4e12540dbebc8bd4c5f359423e9375a8beade7ebdebfe"
+    },
+    {
+      "stream": "REQUIRED_BUILDS.stdout",
+      "original_bytes": 1446,
+      "original_sha256": "260597614bc9e10255bfd0f52fd0ebd6637fe129d61d0dceebe2d211a873b000",
+      "derived_filename": "NATIVE_REQUIRED_BUILDS.stdout.redacted.log",
+      "derived_bytes": 1448,
+      "derived_sha256": "af9c9f24424f7d976aa69a78e4d97ecb835b1f74028edea9a2598cc062b6704e"
+    },
+    {
+      "stream": "MERGED_GATES_7FC.stdout",
+      "original_bytes": 3100,
+      "original_sha256": "7624482f4b33b7df832d2991e67892af700565c229e27b5d86666e67d80e317b",
+      "derived_filename": "NATIVE_MERGED_GATES_7FC.stdout.redacted.log",
+      "derived_bytes": 3103,
+      "derived_sha256": "0fc07cd72ba234774d07cd20cb50decc33dbdaa1a95c64511f0d881b37ffc5fe"
+    }
+  ],
+  "gate_error_contexts": [
+    {
+      "line": 1118,
+      "context": "   Compiling codex-thread-store v0.0.0 (<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree/codex-rs/thread-store)\nwarning: file-system error deleting outdated file `<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/incremental/codex_thread_store-1yqm8ck3dxk1z/s-hp923qookx-0xfprco-working/ebof2hmch5h85rvastnr278dz.o`: No such file or directory (os error 2)\n\nwarning: file-system error deleting outdated file `<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/incremental/codex_thread_store-1yqm8ck3dxk1z/s-hp923qookx-0xfprco-working/metadata.rmeta`: No such file or directory (os error 2)\n\nerror: recipe `test` failed on line 89 with exit code 254\nerror: Broken pipe (os error 32)\nwarning: build failed, waiting for other jobs to finish...\nwarning: `codex-analytics` (lib) generated 2 warnings\nwarning: `codex-app-server-protocol` (lib) generated 11 warnings\nwarning: `codex-thread-store` (lib) generated 2 warnings"
+    },
+    {
+      "line": 1119,
+      "context": "warning: file-system error deleting outdated file `<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/incremental/codex_thread_store-1yqm8ck3dxk1z/s-hp923qookx-0xfprco-working/ebof2hmch5h85rvastnr278dz.o`: No such file or directory (os error 2)\n\nwarning: file-system error deleting outdated file `<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/incremental/codex_thread_store-1yqm8ck3dxk1z/s-hp923qookx-0xfprco-working/metadata.rmeta`: No such file or directory (os error 2)\n\nerror: recipe `test` failed on line 89 with exit code 254\nerror: Broken pipe (os error 32)\nwarning: build failed, waiting for other jobs to finish...\nwarning: `codex-analytics` (lib) generated 2 warnings\nwarning: `codex-app-server-protocol` (lib) generated 11 warnings\nwarning: `codex-thread-store` (lib) generated 2 warnings\nwarning: `codex-hepta-memory` (lib) generated 2 warnings"
+    }
+  ],
+  "observed_nextest_phase_markers": [],
+  "gate_ansi_escape_byte_count": 0,
+  "archive_diagnostic_helper_error": "A read-only packaging helper wrote and verified both gzip files, then its error-search regex failed. Native test/build was not repeated. Complete gzip chunks were independently reassembled and decoded locally; this report uses literal error-prefix scans."
+}

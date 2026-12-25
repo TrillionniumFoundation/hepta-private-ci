@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.robust-root.same-mu-training-design.sources.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "theory_and_next_candidate_design_only",
+  "new_training_executed": false,
+  "model_AD_H_host_ref_actions": 0,
+  "actual_evidence": {
+    "ref": "fbb43d4cf7652bc8682e949d70b1022b5704fea7",
+    "path": "research/ndu_completion_20261219/usps_external_fixed_pairs_20261222/moment_decomposition_actual_v1/ROOT_EXACT_VERTEX_REPLAY.json",
+    "blob": "7c8d5f901ecfabcd715fcf43d96a83cd19cc3bfd",
+    "bytes": 6573,
+    "sha256": "5ff14942fd64d5aecbb3c4a14efe405aadf8cb896ee8faefc12ecf525a32c840",
+    "lines": 147
+  },
+  "evidence_review_scope": "Complete published ROOT_EXACT_VERTEX_REPLAY read; three stored minimum lower endpoints checked positive using BigInt. Root's full 1536-row replay retained; not rerun here.",
+  "sources": [
+    {
+      "name": "model.py",
+      "blob": "6653e8041cc9214523510f2f23d6d7df3e412929",
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "lines": 193,
+      "scope": "Exact 320-leaf p/reward, FEE and path costs; complete source read."
+    },
+    {
+      "name": "train.py",
+      "blob": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "lines": 255,
+      "scope": "Original score_training returns per-context moment/quality/MAC but no standalone pixel field; source read."
+    },
+    {
+      "name": "selected_leaf_v1.py",
+      "blob": "eb63b9900ea5cb03bd6f0fe54a62936b62f29936",
+      "bytes": 12257,
+      "sha256": "f5ae582854ba388e21178a9452c4854bd7a7c8c1239eb28a86187b00f45359af",
+      "lines": 236,
+      "scope": "Frozen five-route selected dependency closures; left unchanged."
+    },
+    {
+      "name": "fixed_selected_fit_delivery",
+      "blob": "42fb477a4493a436587e89325029230a43e18180",
+      "bytes": 10608,
+      "sha256": "9fdc268b2b771e91b37321c4d2d6e76be1ddcd968f1076233a89ad9f1d683ad6",
+      "scope": "Independent fixed 1103/600x64 candidate remains frozen; this design does not replace it."
+    }
+  ],
+  "primary_literature": [
+    {
+      "id": "B",
+      "title": "Convex Optimization Theory: author summary",
+      "author": "Dimitri P. Bertsekas",
+      "sections": [
+        "Proposition 5.4.9",
+        "Section 5.5"
+      ],
+      "url": "https://web.mit.edu/dimitrib/OldFiles/www/convexdualitycondenced.pdf",
+      "used_for": "Active-set maximum and explicit convexity assumptions, not global neural-network convergence."
+    },
+    {
+      "id": "N",
+      "title": "Robust Stochastic Approximation Approach to Stochastic Programming",
+      "authors": [
+        "A. Nemirovski",
+        "A. Juditsky",
+        "G. Lan",
+        "A. Shapiro"
+      ],
+      "year": 2009,
+      "doi": "10.1137/070704277",
+      "section": "3",
+      "url": "https://www2.isye.gatech.edu/~nemirovs/JudLanNemShap.pdf",
+      "used_for": "Convex-concave stochastic saddle oracle assumptions; not applied as a theorem for Adam."
+    },
+    {
+      "id": "Z",
+      "title": "Stochastic Optimization with Importance Sampling for Regularized Loss Minimization",
+      "authors": [
+        "Peilin Zhao",
+        "Tong Zhang"
+      ],
+      "year": 2015,
+      "section": "3, equation (3)",
+      "url": "https://proceedings.mlr.press/v37/zhaoa15.pdf",
+      "used_for": "Conditional inverse-probability gradient identity; no free gradient-norm oracle."
+    }
+  ],
+  "symbolic_peer": {
+    "agent": "repository_audit_v3",
+    "scope": "Pure-symbolic support formula, noncommuting extrema counterexample, predictable proposals and noisy-argmax boundary; no new files or execution."
+  },
+  "javascript_checks": {
+    "program_pin": {
+      "bytes": 4958,
+      "sha256": "180fdc53f0e94f093335fe0510308c3371c14fa86ecc152c770a75a0649923f3",
+      "lines": 51
+    },
+    "cases": 13,
+    "executed_in_session_javascript": true,
+    "candidate_or_H_execution": false,
+    "source_recorded_before_evaluation": true
+  },
+  "proposed_algorithm": {
+    "primary_objective": "Uniform root moment on original 1078 training contexts",
+    "constraint_cohort": "Original fixed 512 training contexts, pending exact ID subset binding for the new candidate",
+    "epsilon": "1/512",
+    "eta": 5,
+    "dual_nonnegative_l1_cap": "1",
+    "dual_step": "1/512",
+    "dual_initial": "zero",
+    "updates": 600,
+    "batch": 64,
+    "route_samples": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "uses_external_contexts_for_training": false,
+    "actual_result": null,
+    "hard_feasibility_claim": false,
+    "global_optimality_claim": false
+  },
+  "not_claimed": [
+    "new model/AD execution",
+    "actual future primal-dual training",
+    "actual q+ gradient",
+    "population guarantee",
+    "new blank holdout",
+    "all future delta/B zero",
+    "finite multiplier cap implies feasibility"
+  ]
+}

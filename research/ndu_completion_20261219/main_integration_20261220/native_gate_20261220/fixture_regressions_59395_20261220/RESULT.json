@@ -1,0 +1,183 @@
+{
+  "automatic_test_retry_performed": false,
+  "fix_and_format_are_not_tests": true,
+  "helper_binary_after": {
+    "bytes": 565222704,
+    "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+  },
+  "instrumentation_overlay": false,
+  "observer_after": {
+    "bytes": 4130,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "old_331_results_are_separate": true,
+  "old_7fc_exit_254_root_cause": "undetermined; this gate cannot establish its cause",
+  "postflight": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths": [],
+    "git_status": "",
+    "source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+    "source_files_checked": 493,
+    "source_manifest_sha256": "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+    "source_tree": "ebb3f3afdb65f217a43c0dbf047c202583f60734"
+  },
+  "preflight": {
+    "command": [
+      "<DESKTOP_HOME>/.cargo/bin/just",
+      "--set",
+      "python",
+      "/usr/bin/python3 <DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "test",
+      "-p",
+      "codex-hepta-infer-core",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=durable_control::reservation_merge_tests::four_pending_journals_replay_and_release_only_their_own_reservations) | test(=durable_control::reservation_merge_tests::mixed_reservations_bound_admission_but_allow_all_four_terminal_writes) | test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd_relative_to_checkout": "codex-rs",
+    "helper_binary": {
+      "bytes": 565222704,
+      "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+    },
+    "helper_result_sha256": "ae84d968566aa2ce0888e0733ae60b001448eb5c87bf1bcdbef0da541e89c9d9",
+    "instrumentation_overlay": false,
+    "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+    "retries": 0,
+    "schema": "hepta.ndu.native-v2-qualification-preflight.v1",
+    "selection": "repaired_regressions",
+    "signal_handlers_installed_by_driver": false,
+    "source": {
+      "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "changed_paths": [],
+      "git_status": "",
+      "source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+      "source_files_checked": 493,
+      "source_manifest_sha256": "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+      "source_tree": "ebb3f3afdb65f217a43c0dbf047c202583f60734"
+    },
+    "source_and_test_configuration_mutated": false,
+    "test_threads": 1,
+    "unchanged_repository_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+  },
+  "raw_child_return_observation": {
+    "available": true,
+    "bytes": 2231,
+    "call_returns": [
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3121762969533407,
+        "observer_pid": 619504,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3122505421303559,
+        "observer_pid": 619504,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "events": [
+      {
+        "automatic_retries": 0,
+        "event": "observer_begin",
+        "monotonic_ns": 3121762577332711,
+        "observer_pid": 619504,
+        "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+        "original_script_argv": [
+          "../scripts/run-nextest.py",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=durable_control::reservation_merge_tests::four_pending_journals_replay_and_release_only_their_own_reservations) | test(=durable_control::reservation_merge_tests::mixed_reservations_bound_admission_but_allow_all_four_terminal_writes) | test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "original_script_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "schema": "hepta.ndu.raw-child-return-observation.v1",
+        "signal_handlers_installed": false
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1"
+        ],
+        "call_number": 1,
+        "event": "call_begin",
+        "keyword_names": [
+          "stdout"
+        ],
+        "monotonic_ns": 3121762601704450,
+        "observer_pid": 619504,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3121762969533407,
+        "observer_pid": 619504,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "argv": [
+          "cargo",
+          "nextest",
+          "run",
+          "--no-fail-fast",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=durable_control::reservation_merge_tests::four_pending_journals_replay_and_release_only_their_own_reservations) | test(=durable_control::reservation_merge_tests::mixed_reservations_bound_admission_but_allow_all_four_terminal_writes) | test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--cargo-metadata",
+          "/tmp/hepta-nextest-pv38brl5/metadata.json"
+        ],
+        "call_number": 2,
+        "event": "call_begin",
+        "keyword_names": [],
+        "monotonic_ns": 3121762991238570,
+        "observer_pid": 619504,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3122505421303559,
+        "observer_pid": 619504,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "sha256": "8b52946a2f52995f546265d0e6b61c86f7245e5e397046265c832f43bec4ea83"
+  },
+  "schema": "hepta.ndu.native-v2-qualification-gate.v1",
+  "selection": "repaired_regressions",
+  "source_and_helper_identity_unchanged": true,
+  "source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+  "source_tree": "ebb3f3afdb65f217a43c0dbf047c202583f60734",
+  "step": {
+    "raw_just_returncode": 0,
+    "selection": "repaired_regressions",
+    "wall_seconds": 744.5007971082814
+  }
+}

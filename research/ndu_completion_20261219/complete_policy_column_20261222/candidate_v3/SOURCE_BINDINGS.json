@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.complete-policy-column.v3-bindings.v1",
+  "source_only": true,
+  "parent": {
+    "root": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2",
+    "manifest": {
+      "bytes": 3900,
+      "sha256": "58e4941f8503aafc6a2bde07dea5fcf93d85d8b1169815ddf1a2b78b02d0e5fd"
+    },
+    "preserved": true,
+    "executed": false
+  },
+  "fixed_repository_baselines": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+    "research": "3d05c133417907cb23a60fc664524e5ab827b0d5"
+  },
+  "changes": [
+    {
+      "file": "policy_column_export.py",
+      "from": {
+        "bytes": 11367,
+        "sha256": "1c75144744208877bfb3dfc8b16f84d685bc04630d948efe52a2e45872ee6817"
+      },
+      "to": {
+        "bytes": 12362,
+        "sha256": "bcbb4844cb3966d6fc95c4fcdf91efdd6e8cec974bb75f39c507ccf8306a8532"
+      },
+      "hunks": 6,
+      "added": 19,
+      "deleted": 4,
+      "exact_reconstruction": true
+    },
+    {
+      "file": "policy_column_fixtures.py",
+      "from": {
+        "bytes": 13458,
+        "sha256": "046c86e8aaa20c9bc883d260d14c0dd43e97e7e78ece6796f436fe6e5a3dc922"
+      },
+      "to": {
+        "bytes": 13681,
+        "sha256": "bd8959250588d08372341222fe85f86c56cf046eb078ae77b8a8c533372ce978"
+      },
+      "hunks": 5,
+      "added": 6,
+      "deleted": 3,
+      "exact_reconstruction": true
+    }
+  ],
+  "unchanged_python": [
+    {
+      "path": "source/policy_column_math.py",
+      "bytes": 6957,
+      "sha256": "39e2e784222747627c6ef0b2e8808b32b15d28e79325f00cca2f407c13d108c6"
+    },
+    {
+      "path": "source/policy_column_law.py",
+      "bytes": 6685,
+      "sha256": "a2cdfef9887a55ca0474ba1f8a9f9e626fad5ec994a175b5fee13db970ed3662"
+    },
+    {
+      "path": "source/policy_column_trace.py",
+      "bytes": 4561,
+      "sha256": "f02d351cc5c86b0a314fd56d27dbc29e9c79eba511cc213080b9e1048dcc3fb3"
+    }
+  ],
+  "new_kernels": [
+    {
+      "path": "source/policy_column_information.py",
+      "bytes": 8490,
+      "sha256": "89d759f3053e8b718cc8ef0b8907b692e65b7939455b031d3391a32a88819029",
+      "lines": 133
+    },
+    {
+      "path": "source/policy_column_information_fixtures.py",
+      "bytes": 13041,
+      "sha256": "11cbf75c26233db76b1d1310de635cca4098ebcfb7c61f8bfa4b3ce8cef7b9b7",
+      "lines": 222
+    }
+  ],
+  "rust_capability_dependency": {
+    "unchanged": true,
+    "compiled": false,
+    "original_patch_map": {
+      "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/PATCH_MAP.json",
+      "bytes": 6441,
+      "sha256": "9ed1cd26408f4b8fe3823e456213ffcef33df8bdd9782d3b963befba235f86b0"
+    },
+    "materialized": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/materialized_v1/main/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+        "bytes": 12689,
+        "sha256": "de22cbc6375074e9ef155fc4a42a3919fbf0ed1e3bcad5b4aa56137e9a4a6fee"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/materialized_v1/main/codex-rs/hepta-bellman-operator/src/lib.rs",
+        "bytes": 13152,
+        "sha256": "7493be8ef7f2e99265cf0f685b00863a504615f9dd397b8a75cbbb433aea9616"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/materialized_v1/research/codex-rs/hepta-ndu/src/generation_execution.rs",
+        "bytes": 10466,
+        "sha256": "974b9c9471774ca9e8b9d71fb85b09e0af8eed14b0015c03824d3ab5c5232a54"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/materialized_v1/research/codex-rs/hepta-ndu/src/generation_completion.rs",
+        "bytes": 8520,
+        "sha256": "d9f147a484eca1f85253ef5d8edeebf757a52c9f48baa7e3bf2ace00defdeaac"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/materialized_v1/research/codex-rs/hepta-ndu/src/lib.rs",
+        "bytes": 10574,
+        "sha256": "d37d5da0b177a74c53d9cd0f1b03b3d81def06592d222b1830e43f5ccdec6b89"
+      }
+    ]
+  },
+  "information_contract": {
+    "independently_pinned_law_bytes": true,
+    "key": [
+      "input_sha",
+      "initial_observation_digest",
+      "ordered_past_action_id_and_revealed_event_digest"
+    ],
+    "excluded": [
+      "context_id",
+      "node_id",
+      "state_id",
+      "state_index",
+      "atom_id",
+      "world_id",
+      "session_id",
+      "implicit_seed",
+      "weights",
+      "future_reward",
+      "future_output"
+    ],
+    "all_positive_paths_checked": true,
+    "emit_checked": true,
+    "action_index_binding": "Frozen model/source/state-index action catalog; stable action_id has one kind/descriptor/parameters/modeled cost.",
+    "unsupported_if_missing": [
+      "information_contract",
+      "action_catalog",
+      "observation_projection"
+    ],
+    "proof_scope": "Adaptedness relative to the independent frozen disclosure projection and action catalog; no producer authentication or semantic disclosure certification."
+  },
+  "resource_delta": {
+    "fraction_operations_added_by_information_kernel": 0,
+    "max_states": 256,
+    "max_actions": 2304,
+    "max_atom_projections": 16384,
+    "max_initial_contexts": 512,
+    "max_path_decision_visits": 135168,
+    "max_information_sets": 8192,
+    "original_input_bytes_per_document": 8388608,
+    "original_fraction_attempt_cap": 250000,
+    "original_fraction_return_bit_cap": 4096,
+    "original_integer_input_bit_cap": 2048,
+    "original_numeric_and_physical_caps_unchanged": true
+  },
+  "fixture_scope": {
+    "legacy_cases": 32,
+    "legacy_positive": 3,
+    "legacy_reject": 29,
+    "new_cases": 8,
+    "new_positive": 2,
+    "new_reject": 6,
+    "total": 40,
+    "positive": 5,
+    "reject": 35,
+    "execution_count": 0
+  },
+  "pre_freeze_revision": {
+    "old": {
+      "bytes": 10402,
+      "sha256": "bcbd093da6aceefbb5831c68dc4fea41cd6ee47b112b0a59b107fce65ba60ccc"
+    },
+    "new": {
+      "bytes": 13041,
+      "sha256": "11cbf75c26233db76b1d1310de635cca4098ebcfb7c61f8bfa4b3ce8cef7b9b7"
+    },
+    "reason": "Peer requested a positive perfect-recall control before any manifest freeze; no prior source was executed."
+  },
+  "readiness": {
+    "real_producer_connected": false,
+    "source_complete": true,
+    "runtime_fixture_entry": "Separate successor must bind this final v3 manifest; v2 draft entry cannot qualify v3.",
+    "rust_build": false,
+    "actual_science": false
+  },
+  "authority": "deny_all"
+}

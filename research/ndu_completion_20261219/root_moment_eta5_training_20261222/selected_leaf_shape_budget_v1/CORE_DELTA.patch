@@ -1,0 +1,53 @@
+--- a/selected_leaf.py
++++ b/selected_leaf.py
+@@ -3,7 +3,7 @@
+ """
+ import torch
+ 
+-from model import (ACTOR, BASE, BUDGET, FEE, IMAGE, ROUTES, TEXT, WIDTHS,
++from model import (ACTOR, BASE, BUDGET, FEE, GENERATOR_SHAPES, IMAGE, ROUTES, TEXT, WIDTHS,
+                    JointLowCost, key)
+ 
+ DENOMINATOR = 1 << 20
+@@ -86,10 +86,29 @@
+ 
+ 
+ def _model(model, arm):
+-    need(isinstance(model, JointLowCost), "fixed_model_class")
++    need(type(model) is JointLowCost, "fixed_model_class")
++    need(type(model.theta) is torch.nn.ParameterDict
++         and set(model._modules) == {"theta"}
++         and set(model._parameters) == {"alpha", "beta"}
++         and set(model._buffers) == {"mean", "scale", "costs"}, "fixed_model_registration")
++    keys = {key(name) for name in GENERATOR_SHAPES}
++    need(set(model.theta) == keys and set(model.theta._parameters) == keys
++         and not model.theta._modules and not model.theta._buffers, "fixed_theta_keys")
++    parameters = [(model.theta[key(name)], shape) for name, shape in GENERATOR_SHAPES.items()]
++    parameters += [(model.alpha, (96, 3)), (model.beta, (3,))]
++    need(all(type(p) is torch.nn.Parameter and p.layout == torch.strided
++             and tuple(p.shape) == shape for p, shape in parameters), "fixed_parameter_shapes_types")
++    linear = model.linear
++    need(getattr(linear, "__self__", None) is model
++         and getattr(linear, "__func__", None) is JointLowCost.linear
++         and all(getattr(model, name) is getattr(JointLowCost, name)
++                 for name in ("context", "features", "reward")), "fixed_selected_operations")
++    need(all(type(getattr(model, name)) is torch.Tensor
++             and getattr(model, name).layout == torch.strided
++             for name in ("mean", "scale", "costs")), "fixed_plain_buffers")
+     need(arm in ("actor_only", "generator_only", "joint"), "dynamic_training_arm")
+     need(all(p.device.type == "cpu" and p.dtype == torch.float64
+-             for p in model.parameters())
++             for p, _shape in parameters)
+          and _cpu(model.mean, torch.float64, (96,))
+          and _cpu(model.scale, torch.float64, (96,))
+          and _cpu(model.costs, torch.float64, (320,))
+@@ -109,6 +128,9 @@
+ 
+ def _op(work, name, value, out_width, operation):
+     mac = value.numel() * out_width
++    need(type(mac) is int and mac >= 0 and type(work["planned_mac"]) is int
++         and mac <= work["planned_mac"] - work["linear_attempted_mac"],
++         "linear_operation_exceeds_plan")
+     event = dict(name=name, shape=list(value.shape), out_width=out_width,
+                  mac=mac, returned=False)
+     work["linear_events"].append(event)

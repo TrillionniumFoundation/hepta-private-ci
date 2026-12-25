@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.ndu.pure-interior.launch-failure-root-review.v1",
+  "receipt": {
+    "schema": "hepta.ndu.pure-word.launch-failure.v1",
+    "job_id": "1a2a9be45ea-d253-1ff46",
+    "request_digest": "89402078e9d18a24aea657c50903f5ac2b7556476c9d62664b46567f5ee107a4",
+    "exit_code": 127,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "launch_error": "[Errno 2] No such file or directory: '/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python'",
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "output_complete_field_present": false,
+    "output_durable_field_present": false,
+    "successful_child_execution": false,
+    "scientific_calls_started": 0,
+    "no_replay_original_key": true
+  },
+  "source_manifest": {
+    "bytes": 2975,
+    "sha256": "dbe6a4ab781577f75b29025c16922b2b589d4c8f7884fb5fa03a852e599a30bf"
+  },
+  "source_published_ref": "3937d11fbd69027cc55c3e87ada27317e800bbd0",
+  "review_published_ref": "ba9021d553229bfb53f1bff2cd963ccdb48b09e2",
+  "actual_authorization": {
+    "bytes": 3286,
+    "sha256": "e572ac13be4ae5f0b6b8ccfe6c30195a54aa44ccfd6b4b47bd83625ea4ef6e6c"
+  },
+  "current_system_python": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 0,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 493,
+      "uid": 0,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 493,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "size": 7477160,
+    "version": "66306:17174579:7477160:1787222518000000000:1791090998714626345"
+  },
+  "retained_runtime": {
+    "bytes": 7555,
+    "sha256": "af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343",
+    "required_sys_executable": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python"
+  },
+  "disposition": {
+    "original_request_never_replayed": true,
+    "original_19_source_files_unchanged": true,
+    "interpreter_path_not_silently_substituted": true,
+    "old_runtime_gate_not_relaxed": true,
+    "scientific_calls": 0,
+    "new_word_results": 0,
+    "new_endpoint_results": 0,
+    "next_work": "Explicit separate stdlib runtime owner for exact rational word computation; original mathematical modules retained; new source and runtime must be reviewed and published before any execution."
+  }
+}

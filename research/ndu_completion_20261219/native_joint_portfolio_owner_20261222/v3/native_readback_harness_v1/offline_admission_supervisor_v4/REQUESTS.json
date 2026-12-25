@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.native-offline-admission.requests.v4",
+  "phase": "SOURCE_ONLY_NOT_EXECUTED",
+  "requests": [
+    {
+      "stage": "prepare_owned",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v4/source/supervisor.py",
+          "prepare_owned"
+        ],
+        "idempotency_key": "ndu-native-offline-admission-prepare-owned-282018167c22-v4",
+        "timeout_seconds": 90,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "nice": 10
+      },
+      "authorized": false
+    },
+    {
+      "stage": "core_metadata",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v4/source/supervisor.py",
+          "core_metadata"
+        ],
+        "idempotency_key": "ndu-native-offline-admission-core-metadata-282018167c22-v4",
+        "timeout_seconds": 90,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "nice": 10
+      },
+      "authorized": false
+    },
+    {
+      "stage": "state_id_metadata",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v4/source/supervisor.py",
+          "state_id_metadata"
+        ],
+        "idempotency_key": "ndu-native-offline-admission-state-id-metadata-282018167c22-v4",
+        "timeout_seconds": 90,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "nice": 10
+      },
+      "authorized": false
+    }
+  ]
+}

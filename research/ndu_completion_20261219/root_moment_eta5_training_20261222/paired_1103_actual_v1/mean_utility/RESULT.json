@@ -1,0 +1,354 @@
+{
+  "arm": "joint",
+  "buffers_unchanged": true,
+  "changed_parameters": [
+    "alpha",
+    "beta",
+    "theta.encoder__0__bias",
+    "theta.encoder__0__weight",
+    "theta.encoder__2__bias",
+    "theta.encoder__2__weight",
+    "theta.image_head__bias",
+    "theta.image_head__weight",
+    "theta.image_refiner__0__bias",
+    "theta.image_refiner__0__weight",
+    "theta.image_refiner__2__bias",
+    "theta.image_refiner__2__weight",
+    "theta.text_head__bias",
+    "theta.text_head__weight",
+    "theta.text_refiner__0__bias",
+    "theta.text_refiner__0__weight",
+    "theta.text_refiner__2__bias",
+    "theta.text_refiner__2__weight"
+  ],
+  "completed_updates": 600,
+  "cpu_seconds": 19.607857968,
+  "final_training": {
+    "macs": 7194.728537464628,
+    "quality": 0.8467374992866504,
+    "route_probability": [
+      0.6818052163288812,
+      0.3172011607500883,
+      0.0009629996783126471,
+      9.825542208054002e-06,
+      2.0797700508760713e-05
+    ],
+    "utility": 0.8107638565993273
+  },
+  "fixed_parameters_unchanged": true,
+  "initial_arrays_decoded": {
+    "actor": {
+      "bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "initial_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "initial_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "mean": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "population_std": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "scale": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "standard_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "standard_initial_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "standard_initial_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "standard_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      }
+    },
+    "generator": {
+      "actor.0.bias": {
+        "bytes": 64,
+        "dtype": "<f4",
+        "shape": [
+          16
+        ]
+      },
+      "actor.0.weight": {
+        "bytes": 5952,
+        "dtype": "<f4",
+        "shape": [
+          16,
+          93
+        ]
+      },
+      "actor.2.bias": {
+        "bytes": 12,
+        "dtype": "<f4",
+        "shape": [
+          3
+        ]
+      },
+      "actor.2.weight": {
+        "bytes": 192,
+        "dtype": "<f4",
+        "shape": [
+          3,
+          16
+        ]
+      },
+      "encoder.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "encoder.0.weight": {
+        "bytes": 16384,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          128
+        ]
+      },
+      "encoder.2.bias": {
+        "bytes": 64,
+        "dtype": "<f4",
+        "shape": [
+          16
+        ]
+      },
+      "encoder.2.weight": {
+        "bytes": 2048,
+        "dtype": "<f4",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "image_head.bias": {
+        "bytes": 256,
+        "dtype": "<f4",
+        "shape": [
+          64
+        ]
+      },
+      "image_head.weight": {
+        "bytes": 4096,
+        "dtype": "<f4",
+        "shape": [
+          64,
+          16
+        ]
+      },
+      "image_refiner.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "image_refiner.0.weight": {
+        "bytes": 11520,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          90
+        ]
+      },
+      "image_refiner.2.bias": {
+        "bytes": 256,
+        "dtype": "<f4",
+        "shape": [
+          64
+        ]
+      },
+      "image_refiner.2.weight": {
+        "bytes": 8192,
+        "dtype": "<f4",
+        "shape": [
+          64,
+          32
+        ]
+      },
+      "text_head.bias": {
+        "bytes": 40,
+        "dtype": "<f4",
+        "shape": [
+          10
+        ]
+      },
+      "text_head.weight": {
+        "bytes": 640,
+        "dtype": "<f4",
+        "shape": [
+          10,
+          16
+        ]
+      },
+      "text_refiner.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "text_refiner.0.weight": {
+        "bytes": 11520,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          90
+        ]
+      },
+      "text_refiner.2.bias": {
+        "bytes": 40,
+        "dtype": "<f4",
+        "shape": [
+          10
+        ]
+      },
+      "text_refiner.2.weight": {
+        "bytes": 1280,
+        "dtype": "<f4",
+        "shape": [
+          10,
+          32
+        ]
+      }
+    }
+  },
+  "initial_training": {
+    "macs": 7238.706693099558,
+    "quality": 0.8180171960075455,
+    "route_probability": [
+      0.6711954173105267,
+      0.3264009720427297,
+      0.002399848611697617,
+      2.7139338996939514e-06,
+      1.0481011464157893e-06
+    ],
+    "utility": 0.7818236625420477
+  },
+  "measured_scope": "initial scoring, updates, saves and final scoring; setup excluded",
+  "optimizer_state_reinitialized": true,
+  "parameter_after": {
+    "alpha": "aaa4603c910a708b434b0be26746205e287790f5bc0a8b279d850ee564403fdf",
+    "beta": "ba6fd4d0969eefe9c3a07c8ffae6474848d4f7b0fa076cd84fb1c73bce075421",
+    "theta.encoder__0__bias": "f36955fdbfc06b14506fec7f0512430d836ba52365ea138127bc9f8eb4484d12",
+    "theta.encoder__0__weight": "08ca05a10d54eafe1e41f621cfac776a2ff2f681d9705f23982e50ea3aefbf0b",
+    "theta.encoder__2__bias": "1eea8bc74f489c52de3ecc73eed7841074ce278742c007adda71cf40d4acce3d",
+    "theta.encoder__2__weight": "35975a2830c8e495979472e6756d28de18b919d46a72b1acad010988fd601946",
+    "theta.image_head__bias": "6cab0a2d87e2b9a28b05b22545f41e23a1875441463473261041088a6b75675b",
+    "theta.image_head__weight": "b92fa114771a0a76d2471b1ffeff319f1df7f74c851f44e847c20338835cc833",
+    "theta.image_refiner__0__bias": "87f0aa7e4d46de1c0ff1501962dfd1ef6ed76a4f077c3431bc255cc5b7b3bb59",
+    "theta.image_refiner__0__weight": "2c790da26c4e921d2046e473c5dbee076434e84c8de7681acecb770af0ba6045",
+    "theta.image_refiner__2__bias": "24be9725d26bc9050e83d87eb2633c5ee4d1165244e38fd009f79d31415cdb4f",
+    "theta.image_refiner__2__weight": "29457071289a763075ba670902f39e6d611358400378aa0610f795b6fea1d44a",
+    "theta.text_head__bias": "6d1b5a14ef28487b7cbb1848f10d1c3423e5005298f434186e1e077e35561103",
+    "theta.text_head__weight": "4aee73960d1abe6ea44458424cb1fae1a2039f805d7ef5daf459e225ff289503",
+    "theta.text_refiner__0__bias": "a814dc06fe0a935beae6566eb1ebebba3a254c504dc8504eb804e5ee4e58b5ec",
+    "theta.text_refiner__0__weight": "62b84af580333b2cc77ffd6389d5282974ce017ae42da16685eee8e7e6e106a1",
+    "theta.text_refiner__2__bias": "730ca61fe17d7c715eedaa271475c1b640de7e1b8ebb7dfe5999036310ce6b6c",
+    "theta.text_refiner__2__weight": "87ce6d2cdf2e24002b15a4fcda6931fb16de2f49490d884d2a0480bb4c1ef7b7"
+  },
+  "parameter_before": {
+    "alpha": "b9f38876934b616f1d5d54306295740c448265cd3ec797daa30785e4e067bf42",
+    "beta": "1c3d90315741299c8e2f2991e92e65f784dd68485b972ec8dc90694c98b0262c",
+    "theta.encoder__0__bias": "db07b233715f6677dc24c1387d9c6de09da6ab5244824d9f80edb6754d617671",
+    "theta.encoder__0__weight": "b27fbf3c07b05c8b9cddbb3e2effd6d195a65de9478f3e62862a5a888e816cf3",
+    "theta.encoder__2__bias": "b0f620e007866f031f77bd2eed09403a0928d13e90c6b677c77563f1311e6c33",
+    "theta.encoder__2__weight": "f318c6214ee9516c7565052884c4739b2504f1b96b509d95c3b1180235dd7fdb",
+    "theta.image_head__bias": "2d63b43255aeaea0a531831e5793d8f3363da5b632620d851dd1298def27ac7b",
+    "theta.image_head__weight": "76864e3be2035b1a7a376c46c97e09d20d01d2d5243e75f723ceed9817a69045",
+    "theta.image_refiner__0__bias": "d4c320d8aa10656b4cf79c7b9849608a23c88047a4b98ca24c74c4a207c7b9b2",
+    "theta.image_refiner__0__weight": "cee0476046b1192f9507c722ee9f0ea02c251dfa2a3d194f2a870f0b38213c86",
+    "theta.image_refiner__2__bias": "909357e6070080136cfbe351e33ccda7d4c98a30e7fcb30af75735eef72a5473",
+    "theta.image_refiner__2__weight": "2d62ba73f358780464b0f89efc40637feb84672fd4de2f62ee6fd4b1f619d425",
+    "theta.text_head__bias": "ad300f24f8408814d414232ae51657ddd1ceffdf3a9df0a1ca29fb756dae6af9",
+    "theta.text_head__weight": "23789880451d1535f82a3a5cc71ddad1cacbb673684d9986944363267a56601a",
+    "theta.text_refiner__0__bias": "4e5ed6663835ef99dc9098c919b85d0035c4177726e5bd0e14beddafd4eb9cc3",
+    "theta.text_refiner__0__weight": "67c6b0b50e72b9be8c34caf37041bc9eb5e8f33f84eaef4e5f8fde33664ea257",
+    "theta.text_refiner__2__bias": "8e13f88808bfbbdabc163e5812efb9818f0c6f2ed35f4305265b5c7aa17b7b61",
+    "theta.text_refiner__2__weight": "29360036088cc0dabd54f053d46188d844ce64775612d1b8548b58aa15bd62f5"
+  },
+  "peak_rss_scope": "cumulative process peak, not a per-fit isolated memory measurement",
+  "process_peak_rss_kib": 414660,
+  "seed": 1103,
+  "trainable_parameters": {
+    "alpha": 288,
+    "beta": 3,
+    "theta.encoder__0__bias": 32,
+    "theta.encoder__0__weight": 4096,
+    "theta.encoder__2__bias": 16,
+    "theta.encoder__2__weight": 512,
+    "theta.image_head__bias": 64,
+    "theta.image_head__weight": 1024,
+    "theta.image_refiner__0__bias": 32,
+    "theta.image_refiner__0__weight": 2880,
+    "theta.image_refiner__2__bias": 64,
+    "theta.image_refiner__2__weight": 2048,
+    "theta.text_head__bias": 10,
+    "theta.text_head__weight": 160,
+    "theta.text_refiner__0__bias": 32,
+    "theta.text_refiner__0__weight": 2880,
+    "theta.text_refiner__2__bias": 10,
+    "theta.text_refiner__2__weight": 320
+  },
+  "wall_seconds": 11.04439688497223
+}

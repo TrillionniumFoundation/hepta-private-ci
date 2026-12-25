@@ -1,0 +1,45 @@
+{
+  "admitted_input_mask_count": 96,
+  "gpu_tensor_calls": 0,
+  "model_default_merge_guard": {
+    "actual_upstream_method": "GenerationMixin._prepare_generation_config",
+    "decoder_start_token_id": "None in both configs; decoder-only model has no decoder-start input",
+    "isolated_configuration_equals_requested": true,
+    "model_instantiated": false,
+    "positive_control_inherited_fields": [
+      "suppress_tokens",
+      "stop_strings",
+      "min_p",
+      "renormalize_logits"
+    ],
+    "use_model_defaults": false
+  },
+  "model_generate_calls": 0,
+  "model_weight_loads": 0,
+  "negative_rejections": 5,
+  "original_failed_cloud_execution_changed": false,
+  "processor_passed": true,
+  "processor_positions_checked": 75,
+  "processor_wall_seconds": 7.203332018001674,
+  "results": {
+    "PROCESSOR_PREFLIGHT.json": {
+      "bytes": 76692,
+      "sha256": "760e21ac3c33463a652821d965c68f4390ee87f5f4d50001bb15c7a6770c294b"
+    },
+    "TOKENIZER_ADMISSION.json": {
+      "bytes": 1856,
+      "sha256": "01e7dcf3063780e104e26462a60aa463c01f75bc2fecd1793d8b89ff859a9fdf"
+    },
+    "VALIDATION.json": {
+      "bytes": 4348,
+      "sha256": "757c353d533f1284011c8d846a59610da30b4fe9c487677d7c7f3e1ca614e065"
+    }
+  },
+  "schema": "hepta.ndu.corrected-v3-current-cpu-status.v2",
+  "source_bytes_unchanged": true,
+  "synthetic_longest_path_count": 3,
+  "tokenizer_passed": true,
+  "tokenizer_single_checks": 85170,
+  "tokenizer_wall_seconds": 5.673177233999013,
+  "wall_seconds": 22.744444107000163
+}

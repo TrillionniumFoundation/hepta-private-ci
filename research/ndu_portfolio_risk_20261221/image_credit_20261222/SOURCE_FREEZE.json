@@ -1,0 +1,141 @@
+{
+  "inputs": {
+    "INITIAL_STATE.npz": {
+      "bytes": 134603,
+      "sha256": "954cb2881c452cb47b66383dfffc94831728224799ed4c9b077b2cbfae1b71dd"
+    },
+    "actor.npz": {
+      "bytes": 7148,
+      "sha256": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f"
+    },
+    "data.npz": {
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+    },
+    "generator.npz": {
+      "bytes": 67932,
+      "sha256": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac"
+    },
+    "step600.npz": {
+      "bytes": 397812,
+      "sha256": "00ececddad954edaf92daab0a70bebfeca25edc1943591e154e7de0bd16d14eb"
+    }
+  },
+  "plan": {
+    "common_kernel_records": 24,
+    "critic_parameter_coordinates": 4161,
+    "forced_selected_histories": 11520,
+    "fraction_checks": 147,
+    "fraction_records": 52,
+    "full_gradient_calls": 48,
+    "full_tree_calls": 12,
+    "gradient_tensor_comparisons": 528,
+    "input_indices": [
+      357,
+      8
+    ],
+    "mean_critic_macs": 47604096,
+    "mean_generator_actor_macs": 177865344,
+    "model_cases": 12,
+    "model_parameter_coordinates": 14471,
+    "moment_gradient_calls": 24,
+    "numeric_grid_cases": 20,
+    "numeric_rejections": 8,
+    "optimizer_updates": 0,
+    "profiles": [
+      "ideal_p",
+      "midpoint_q_integrand"
+    ],
+    "risks": [
+      0,
+      1,
+      5
+    ],
+    "sampling_replay_cases": 4,
+    "sampling_replay_paths": 64,
+    "snapshots": [
+      "initial",
+      "step600"
+    ],
+    "training_pair_rejections": 4
+  },
+  "schema": "hepta.ndu.image-credit.freeze.v1",
+  "sources": {
+    "API_STAGE_A_ZH.md": {
+      "bytes": 3263,
+      "sha256": "129e281aec1738ac251c331ec282e2277cb8ba233f1720d4df45ef6f05968962"
+    },
+    "PROTOCOL_DRAFT_ZH.md": {
+      "bytes": 3523,
+      "sha256": "b4ab6f425c519743167c9d429db8fbdaa0138444d9fc39a679638865372e9b59"
+    },
+    "QUALIFICATION_PROTOCOL_ZH.md": {
+      "bytes": 8791,
+      "sha256": "c8104355f3538962a9fd75b2dc93c4a3a4b97fa9d48feab9257be59624e972b7"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 14856,
+      "sha256": "d003a811284ee8363edfc95126621cbaf95531dc11dedd5327edd91726a5b509"
+    },
+    "conditional_credit.py": {
+      "bytes": 8813,
+      "sha256": "0eff6340cf9c780ac3eabf9ff927b7c7936bf3801e7f659e03a6e47a68b1428d"
+    },
+    "coupled_uniforms.py": {
+      "bytes": 3324,
+      "sha256": "51d88c34f77d50a84eab20aa42588536e6a389051aae412d7f8be006de034e9e"
+    },
+    "credit_fraction.py": {
+      "bytes": 6463,
+      "sha256": "4d7cb33a21ef9b20c01991938dae749bcb9ddf7eea29193421da3286f293a7cb"
+    },
+    "credit_reference.py": {
+      "bytes": 10692,
+      "sha256": "181e55719ba1948a167ede47911eb3ff1f82dcbc5d90713d215350bff2a4330b"
+    },
+    "credit_sampling_checks.py": {
+      "bytes": 8757,
+      "sha256": "e2002675e6c711f6e87ca15dac1c55951ca654fd4010c79056f4eb2ec73d2229"
+    },
+    "model.py": {
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+    },
+    "path_math.py": {
+      "bytes": 6631,
+      "sha256": "20cb52cf059b6555c44900f3da5c8dd84cc2ca702c7d224bcfa4f5b2d57f91ce"
+    },
+    "proposal_masses.py": {
+      "bytes": 2895,
+      "sha256": "5d1eb7e9fb6b01f6dfae8cd941270e07337cd42fc59e9cce83d8848f9ba2cd96"
+    },
+    "qualify_credit_means.py": {
+      "bytes": 9356,
+      "sha256": "0a4a5e02a5c5e12bbff5e6ef9bbfd6a2c2b4ec9bac81b1e3d2655744d01f3d5c"
+    },
+    "run_credit_qualification.py": {
+      "bytes": 7193,
+      "sha256": "9862cab4b3a03bec2550c689d4c55765e36c8d09c25e27fb704ee821047329d3"
+    },
+    "selected_coupled.py": {
+      "bytes": 1997,
+      "sha256": "21a95c4742a534fe19a1742f37616f8bf403ad0d1fbdaf02cf64b769edf843df"
+    },
+    "selected_paths.py": {
+      "bytes": 10437,
+      "sha256": "757fd3cf56ad94411d5cc36742693ff9dcc8de4a9c70345c6fa266fbccbf742b"
+    },
+    "selected_risk.py": {
+      "bytes": 3502,
+      "sha256": "82151f2c97265e8757b3405b0634ff26547413512d0ef7671f116eee7b788dde"
+    },
+    "selected_state.py": {
+      "bytes": 5783,
+      "sha256": "3e1a31f0a028224eceece6832631c7c5a835a5fbd18d0487934209dea3bdb7b7"
+    },
+    "torch_objective.py": {
+      "bytes": 2325,
+      "sha256": "8b9facae8f6240f2e8ecd1deb56c5db6a86041dc7893e89fad8a9d4453e46849"
+    }
+  }
+}

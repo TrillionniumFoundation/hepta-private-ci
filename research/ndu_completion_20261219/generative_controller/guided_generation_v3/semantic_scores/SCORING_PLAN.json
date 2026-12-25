@@ -1,0 +1,89 @@
+{
+  "actor_inputs": {
+    "bytes": 22932,
+    "sha256": "78274940422d33d10cb49994ae6e003d11dd4e267425cace369ecef78870410e"
+  },
+  "admission": "Require externally retained output-seal/manifest digests supplied at scoring; verify every original artifact, pinned bundle, plans/models, raw output/input/token/attempt/guide bindings before opening labels",
+  "arms": [
+    "initial",
+    "conditional_nll",
+    "ndu"
+  ],
+  "claims": {
+    "exact_Qwen_Doob_law": false,
+    "negative_results_retained": true,
+    "new_Qwen_NDU_training": false,
+    "new_blinded_test": false,
+    "reused_development_cohort": true,
+    "single_seed_is_repeated_training": false
+  },
+  "cost_accounting": {
+    "actor_wall_and_archive_refresh_reported_without_double_counting": true,
+    "cuda_event_span_overlaps_generation_wall": true,
+    "full_input_tokens_counted_per_call": true,
+    "generation_contains_processor": true,
+    "output_tokens_include_eos": true,
+    "preparation_contains_lookahead": true,
+    "shared_setup_and_guide_download_reported_once": true,
+    "unknown_process_cpu_or_interrupted_gpu_cost_not_imputed_zero": true
+  },
+  "created_at": "2026-12-19T23:53:33.367272-05:00",
+  "empirical_ce": {
+    "actual_runtime_cost_not_in_token_fee": true,
+    "all_values_verified_with_decimal_digits": 80,
+    "cost_bases": [
+      "output_tokens",
+      "input_plus_output_tokens"
+    ],
+    "formula": "R=quality-fee*declared_token_basis; CE=-log(mean(exp(-rho*R)))/rho",
+    "quality_metrics": [
+      "missing_accuracy",
+      "byte_edit_quality"
+    ],
+    "rhos": [
+      1,
+      2
+    ],
+    "token_fees": [
+      "0",
+      "1/256",
+      "1/64"
+    ]
+  },
+  "expected_calls": 288,
+  "freeze_scope": "pre-read; actor generation already dispatched at 2026-12-20T04:51:55Z; first-output timing not claimed",
+  "incomplete_run_policy": "Retain failure, partial counts and observed costs; stop before semantic labels if fewer than 288 fully retained outputs. No zero imputation, hidden retries or complete-case superiority analysis.",
+  "main_contrast": "NDU minus conditional_nll within this run on sealed_test: mean missing accuracy and empirical CE(rho=2, fee=0); report both and all signs, no significance claim",
+  "metrics": [
+    "raw constraint validity",
+    "per-context missing accuracy",
+    "exact-caption equality",
+    "normalized byte-edit quality",
+    "known-position accuracy"
+  ],
+  "new_v3_outputs_read": false,
+  "old_targets_and_v2_scores_previously_read": true,
+  "order": "packet_index 0..95 then initial/conditional_nll/ndu",
+  "pairing": {
+    "groups": "all records, each split, each of 12 participants",
+    "v2": "same-input/declared-seed/prompt checks, cross-run descriptive differences only",
+    "within_v3": "all three arm pairs, exact context/seed/prompt order; raw-text and token-IDs identity, per-example differences, group win/tie/loss and CE differences"
+  },
+  "post_score_tuning_or_training": false,
+  "reference": "Qwen v2 mask-only raw OUTPUTS sha67b7d35a1b7ea1b5719b89a1bb0d8f07c68ed3774be43b140fc5e475cfad302b; cross-run descriptive comparison only",
+  "run_plan": {
+    "bytes": 9041,
+    "sha256": "3ff772f0a43ab59a6f94373ec879615751ee2fbeb96be15ffb6888d695473547"
+  },
+  "schema": "hepta.ndu.guided288-semantic-scoring-plan.v1",
+  "source_bundle": {
+    "bytes": 1442,
+    "sha256": "55663a78ea5e03b9958704da75a83a92d2e4ce1f4ec73a16dd58fd2dee55ed9f"
+  },
+  "source_commit": "449c5791a3d40e72d1f8233de2fe24b052ce990d",
+  "splits": [
+    "train",
+    "calibration",
+    "sealed_test"
+  ]
+}

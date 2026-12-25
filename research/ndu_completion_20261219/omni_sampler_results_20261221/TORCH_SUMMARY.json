@@ -1,0 +1,738 @@
+[
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "entropy",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 1,
+      "expectation": "complete",
+      "expected_forwards": 2,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 1,
+      "empty_block_escapes": [],
+      "expected_negative_case": false,
+      "max_confidence_abs_error": 6.938893903907228e-18,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 2,
+      "sampled_position_rows": 3,
+      "spy_forwards": 2
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 2,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "maskgit_plus",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 2,
+      "expectation": "complete",
+      "expected_forwards": 2,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 2,
+      "empty_block_escapes": [],
+      "expected_negative_case": false,
+      "max_confidence_abs_error": 0.0,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 2,
+      "sampled_position_rows": 3,
+      "spy_forwards": 2
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 2,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "origin",
+      "batch": 1,
+      "block_size": 1,
+      "case_id": 3,
+      "expectation": "global_fill",
+      "expected_forwards": 1,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 3,
+      "empty_block_escapes": [],
+      "expected_negative_case": false,
+      "max_confidence_abs_error": 0.0,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": true,
+      "sample_token_calls": 1,
+      "sampled_position_rows": 2,
+      "spy_forwards": 1
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 1,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "entropy",
+      "batch": 1,
+      "block_size": 1,
+      "case_id": 4,
+      "expectation": "complete",
+      "expected_forwards": 2,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 4,
+      "empty_block_escapes": [],
+      "expected_negative_case": false,
+      "max_confidence_abs_error": 6.938893903907228e-18,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 2,
+      "sampled_position_rows": 3,
+      "spy_forwards": 2
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 2,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "entropy",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 5,
+      "expectation": "mask_remains",
+      "expected_forwards": 2,
+      "logits": [
+        -6.0,
+        -3.0,
+        4.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 5,
+      "empty_block_escapes": [],
+      "expected_negative_case": true,
+      "max_confidence_abs_error": 0.0,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 2,
+      "sampled_position_rows": 4,
+      "spy_forwards": 2
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 2,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          [
+            0,
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "entropy",
+      "batch": 2,
+      "block_size": 2,
+      "case_id": 6,
+      "expectation": "broadcast_error",
+      "expected_forwards": 1,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 6,
+      "empty_block_escapes": [],
+      "expected_negative_case": true,
+      "max_confidence_abs_error": 6.938893903907228e-18,
+      "original_broadcast_error": true,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 1,
+      "sampled_position_rows": 4,
+      "spy_forwards": 1
+    },
+    "error": {
+      "frames": [
+        {
+          "filename": "qualification/torch_cases.py",
+          "line": "output, history = namespace[\"_sample\"](spy, prompt, None, config,",
+          "lineno": 67,
+          "name": "execute_case"
+        },
+        {
+          "filename": "upstream/generation_utils.py",
+          "line": "confidence = confidence + torch.where(block_mask_1, 0, -torch.inf).to(confidence.device)",
+          "lineno": 593,
+          "name": "_sample"
+        }
+      ],
+      "message": "The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 0",
+      "traceback": "Traceback (most recent call last):\n  File \"qualification/torch_cases.py\", line 67, in execute_case\n    output, history = namespace[\"_sample\"](spy, prompt, None, config,\n                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        spy.tokens_hook, spy.logits_hook, device=spy.device, cfg=0.0,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        block_size=case[\"block_size\"], add_boa_token=case[\"add_boa\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        step_ratio=case[\"step_ratio\"], repeat_penalty=1.0, max_position_penalty=1.0)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"upstream/generation_utils.py\", line 593, in _sample\n    confidence = confidence + torch.where(block_mask_1, 0, -torch.inf).to(confidence.device)\n                 ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 0\n",
+      "type": "RuntimeError"
+    },
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 1,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": null,
+    "output": null
+  },
+  {
+    "case": {
+      "add_boa": true,
+      "algorithm": "entropy",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 7,
+      "expectation": "empty_block_escape",
+      "expected_forwards": 4,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 5,
+      "step_ratio": null,
+      "steps": 5
+    },
+    "check": {
+      "case_id": 7,
+      "empty_block_escapes": [
+        {
+          "block": 0,
+          "changed": [
+            [
+              0,
+              3
+            ]
+          ],
+          "iteration": 1
+        },
+        {
+          "block": 1,
+          "changed": [
+            [
+              0,
+              5
+            ]
+          ],
+          "iteration": 1
+        }
+      ],
+      "expected_negative_case": true,
+      "max_confidence_abs_error": 6.938893903907228e-18,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 4,
+      "sampled_position_rows": 10,
+      "spy_forwards": 4
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 4,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          6
+        ],
+        "values": [
+          [
+            0,
+            1,
+            151684,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          6
+        ],
+        "values": [
+          [
+            0,
+            1,
+            151684,
+            1,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          6
+        ],
+        "values": [
+          [
+            0,
+            1,
+            151684,
+            1,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          6
+        ],
+        "values": [
+          [
+            0,
+            1,
+            151684,
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        6
+      ],
+      "values": [
+        [
+          0,
+          1,
+          151684,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "sample_tokens",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 8,
+      "expectation": "injected_fallback",
+      "expected_forwards": 0,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": null,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 8,
+      "empty_block_escapes": [],
+      "expected_negative_case": true,
+      "max_confidence_abs_error": 0.0,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 1,
+      "sampled_position_rows": 2,
+      "spy_forwards": 0
+    },
+    "error": null,
+    "fault_injection": true,
+    "helper_counts": {
+      "sample_tokens": 1,
+      "top_k_logits": 1,
+      "top_p_logits": 1
+    },
+    "history": null,
+    "output": {
+      "confidence": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.7310585786300049
+        ]
+      },
+      "tokens": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "add_boa": false,
+      "algorithm": "entropy",
+      "batch": 1,
+      "block_size": 2,
+      "case_id": 9,
+      "expectation": "zero_steps",
+      "expected_forwards": 0,
+      "logits": [
+        -2.0,
+        3.0,
+        -7.0
+      ],
+      "new_tokens": 2,
+      "step_ratio": 0,
+      "steps": 2
+    },
+    "check": {
+      "case_id": 9,
+      "empty_block_escapes": [],
+      "expected_negative_case": true,
+      "max_confidence_abs_error": 0.0,
+      "original_broadcast_error": false,
+      "passed": true,
+      "rng_changed": false,
+      "sample_token_calls": 0,
+      "sampled_position_rows": 0,
+      "spy_forwards": 0
+    },
+    "error": null,
+    "fault_injection": false,
+    "helper_counts": {
+      "sample_tokens": 0,
+      "top_k_logits": 0,
+      "top_p_logits": 0
+    },
+    "history": [],
+    "output": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        3
+      ],
+      "values": [
+        [
+          0,
+          2,
+          2
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.baseline-forward-reuse.independent-revision-review.v1",
+  "source_only": true,
+  "conclusion": "F1_F2_trace_closed_in_reviewed_source_no_new_definite_blocker",
+  "candidate_root": "/home/qian-qi/.cache/ndu-baseline-forward-reuse-source-282018167c22-v1/core_revision_02",
+  "candidate_manifest": {
+    "bytes": 2020,
+    "sha256": "32209ae79b08a9eb35320582554beee5d77e5d1c0f89ed64ebaab0ba14f1d48b"
+  },
+  "prior_review": "/home/qian-qi/.cache/ndu-baseline-forward-reuse-independent-review-282018167c22-v1/core_v1/REVIEW_ZH.md",
+  "inherited_dependency": {
+    "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/source/bounded_npz.py",
+    "bytes": 6799,
+    "sha256": "aa910b647e92ea4e118f1b19801d173e9add20d6fac8e99fd4c57a0c2f3910d0"
+  },
+  "exact_patch_reconstruction": [
+    {
+      "name": "source/baseline_io.py",
+      "hunks": 3,
+      "whole_text_equal": true,
+      "old_sha256": "4cd4e5ffa84d07022e16d04fb01d8fe46775de118df273d9bdafd59ae73e5ff1",
+      "new_sha256": "ce3d5b6a7ce49726600bd8da0f0a50eafc764e1b656d29e219bb8d785ebb59f3"
+    },
+    {
+      "name": "source/baseline_blocks.py",
+      "hunks": 2,
+      "whole_text_equal": true,
+      "old_sha256": "cdac466425bdf82791ddfada0919e150a3b130e39818e9933fcba89445414dff",
+      "new_sha256": "b850e17a06010ee5ec25e3fc64d5439ef6a5576baabe421945a9a1c03bd3f1e8"
+    },
+    {
+      "name": "source/baseline_reuse.py",
+      "hunks": 6,
+      "whole_text_equal": true,
+      "old_sha256": "0384dcef3cb7a764b604ce83481e2580ea7c9cb0a71c4f5b44fa32af6987be8f",
+      "new_sha256": "24df7d7e87c35068d8551873347deaab086e189b67eb313fb9dba0a283d8b5a4"
+    }
+  ],
+  "unchanged_python": [
+    {
+      "name": "source/baseline_state.py",
+      "whole_text_equal": true,
+      "sha256": "e5ee50016772bced08a8d2dd1a7ce6219f8022598b04cd2126a59cc71831f02d"
+    },
+    {
+      "name": "source/endpoint_pass.py",
+      "whole_text_equal": true,
+      "sha256": "cb3557871c7cb147a2b7830f70a3d26cf7fc51f92f6015f2099dcc39256e3196"
+    },
+    {
+      "name": "source/backtrack_runtime.py",
+      "whole_text_equal": true,
+      "sha256": "954bed80e460f8d31ca351f31d37e52189acc3ee05ecf8569c8902ea21e1a593"
+    },
+    {
+      "name": "source/backtrack_prototype.py",
+      "whole_text_equal": true,
+      "sha256": "dfaa1578bc05ccdefa1632d1474a5694cd113e4d1847ac4b234e338353be013e"
+    },
+    {
+      "name": "source/staged_work.py",
+      "whole_text_equal": true,
+      "sha256": "91adc5f92c2d2063121b5011fbd237b9e7c83f73496a4bd7db3079731729f84b"
+    }
+  ],
+  "first_last_complete_reads": [
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "size": 2020,
+      "sha256": "32209ae79b08a9eb35320582554beee5d77e5d1c0f89ed64ebaab0ba14f1d48b",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/baseline_state.py",
+      "size": 4819,
+      "sha256": "e5ee50016772bced08a8d2dd1a7ce6219f8022598b04cd2126a59cc71831f02d",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/baseline_blocks.py",
+      "size": 3911,
+      "sha256": "b850e17a06010ee5ec25e3fc64d5439ef6a5576baabe421945a9a1c03bd3f1e8",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/baseline_io.py",
+      "size": 14473,
+      "sha256": "ce3d5b6a7ce49726600bd8da0f0a50eafc764e1b656d29e219bb8d785ebb59f3",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/baseline_reuse.py",
+      "size": 13943,
+      "sha256": "24df7d7e87c35068d8551873347deaab086e189b67eb313fb9dba0a283d8b5a4",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/endpoint_pass.py",
+      "size": 5015,
+      "sha256": "cb3557871c7cb147a2b7830f70a3d26cf7fc51f92f6015f2099dcc39256e3196",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/backtrack_runtime.py",
+      "size": 8367,
+      "sha256": "954bed80e460f8d31ca351f31d37e52189acc3ee05ecf8569c8902ea21e1a593",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/backtrack_prototype.py",
+      "size": 10379,
+      "sha256": "dfaa1578bc05ccdefa1632d1474a5694cd113e4d1847ac4b234e338353be013e",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "source/staged_work.py",
+      "size": 8302,
+      "sha256": "91adc5f92c2d2063121b5011fbd237b9e7c83f73496a4bd7db3079731729f84b",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "DELTA_ZH.md",
+      "size": 6937,
+      "sha256": "648f9e8dab132ea34002daf7949f17e4cf8632dd9aa47e3fbfe5e9c40c1d25d5",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "PARENT_DIFF.patch",
+      "size": 18165,
+      "sha256": "fdfd82df43519359fbb4a426ce662ce403755596801c389163dd3fc902d28fcf",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "size": 1983,
+      "sha256": "37874e4c9ae820a73b5afadf5d39cb055859881ba376bf1fdb4f8f4f04f47e4c",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "REVISION_02_ZH.md",
+      "size": 3972,
+      "sha256": "94524369ef316c0f3594c8d131ce20fbbdcfc5e68865483f1d924db00192711c",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "REVISION_02.patch",
+      "size": 23359,
+      "sha256": "9316fc250ebba2656f841ae49d434eab3d7531b88fada80555117564368bd837",
+      "whole_text_equal": true,
+      "identity_equal": true
+    },
+    {
+      "name": "PUBLISH_GROUPS.json",
+      "size": 778,
+      "sha256": "6e784cda36318ad0d03a1f782f444c8e512096adb9ce60ed2cfb11818bc27b18",
+      "whole_text_equal": true,
+      "identity_equal": true
+    }
+  ],
+  "actual_execution": {
+    "candidate_import": 0,
+    "AST": 0,
+    "qualification": 0,
+    "model": 0,
+    "gradient": 0,
+    "LP": 0,
+    "HIA": 0,
+    "Native": 0,
+    "Git_mutations": 0
+  },
+  "excluded_scope": [
+    "undelivered parent saved/history/work-registry integration",
+    "actual runtime boundary tests",
+    "wall-clock acceleration"
+  ]
+}

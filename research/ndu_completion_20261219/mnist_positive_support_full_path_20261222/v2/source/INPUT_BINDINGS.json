@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.mnist.positive-full-path.input-bindings.v2",
+  "scope": "Only existing saved export probabilities/images and fixed targets; no checkpoint loading, model, RNG, optimizer, old compiler, or acceptance update.",
+  "original_publication": "1bd6cd40ac4b806d381322673e2866a484a55ec1",
+  "export_root": "/home/qian-qi/.cache/hepta-ndu-mnist-evaluation-282018167c22-v2/export_v2_run1",
+  "export_manifest": {
+    "bytes": 112145,
+    "sha256": "d64b0eb53fee8a99e455803504e665ee13c4bc4883e4a82cb5a0f286980800ff"
+  },
+  "data_root": "/home/qian-qi/.cache/hepta-ndu-mnist-test-validation-282018167c22-v1/prepared_v2",
+  "data_manifest": {
+    "bytes": 349,
+    "sha256": "0ba44cf9ede9aeeda3f05b962ee6cc73a32c6b2e6a4e7d241e22c307aa390dbe"
+  },
+  "original_score_request": {
+    "path": "/home/qian-qi/.cache/hepta-ndu-mnist-evaluation-282018167c22-v2/score_v2_run1/REQUEST.json",
+    "bytes": 3081,
+    "sha256": "d6d428006c4c901120e057fa9193bbd07d772606b947f2a1e7f26165b1e73ef7"
+  },
+  "qualification": {
+    "freeze": {
+      "path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-qualification-282018167c22-v1/qualification_source_v1/SOURCE_FREEZE.json",
+      "bytes": 3085,
+      "sha256": "58abc2a5c09a82dd9efac3304c3ae825fa985f18493d3678aec0ee9c4ed05749"
+    },
+    "result": {
+      "path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-qualification-282018167c22-v1/run_v1/RESULT.json",
+      "bytes": 6089,
+      "sha256": "cda64c8b505faf257ac24d14208a92c6a6f85d93c6d023430d8b1676b698470b"
+    },
+    "actual": {
+      "path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-qualification-282018167c22-v1/delivery_v1/ACTUAL_EXIT_RECEIPT.json",
+      "bytes": 505,
+      "sha256": "4c3d7beac9cd1f56af07ae4bb568cfb00e5b246579b29cafbed49535fb16d2fb"
+    }
+  },
+  "runtime": {
+    "executable": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+    "python_version": "3.14.4",
+    "numpy_version": "2.3.5",
+    "python_binary": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "identities": {
+      "python": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "numpy_entry": {
+        "bytes": 25919,
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+      },
+      "fractions": {
+        "bytes": 41453,
+        "sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6"
+      }
+    },
+    "scope": "Executable, NumPy entry, Fraction entry and versions before/after; not an all-distribution/stdlib/native closure assertion."
+  },
+  "interpretation": {
+    "Pstar": "Independently normalize each original binary64 vector by its exact positive rational total.",
+    "qplus": "Qualified reserve-one compiler on each whole original vector, Q=2^52, fresh independent cells conditional on every visited node.",
+    "old_q": "Original per-arm whole-batch mask is copied separately; 7103 edited still has 96 original missing entries.",
+    "original_acceptance": "Original c_accept=0 remains historical; this posthoc evaluator performs no adoption or acceptance update.",
+    "cache": "Separate per-input Pstar exact-normalization cache keyed by full F64 bytes; qplus compiler cache keyed by (Q,full bytes). No shared RNG cells."
+  },
+  "output_budget": {
+    "scalar_counts": 27900000,
+    "count_dtype": "int64",
+    "count_payload_bytes": 223200000,
+    "count_scope": "Eight bytes per count, [0,Q] on complete rows; -1 is only the explicit incomplete-row sentinel.",
+    "all_batch_arrays_payload_bytes": 252930000,
+    "global_per_input_array_payload_bytes": 6130000,
+    "array_bytes_exclude": "ZIP/NPY headers/compression, 60,000 variable-length audit rows, JSON tables and provenance.",
+    "batch_files": 1878,
+    "largest_batch_raw_array_payload_bytes": 269792,
+    "tail_batch_raw_array_payload_bytes": 134896,
+    "retention": "Full ROG originals plus manifest; later byte-only 939 natural batch pairs, no >100MiB single Git archive, no science rerun for packaging.",
+    "Pstar_before_qplus_array_payload_bytes": 3240000,
+    "natural_batch_pairs": 939
+  },
+  "failure_contract": "Persist every batch Pstar before qplus; latch first qplus failure, no later qplus attempts, continue fixed remaining Pstar under same absolute deadline. Root input/decode/normalization/IO/deadline failures stop."
+}

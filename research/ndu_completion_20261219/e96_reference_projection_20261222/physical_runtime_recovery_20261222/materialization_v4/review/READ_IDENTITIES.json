@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.independent-source-read-identities.v1",
+  "review": "C4 verification-only source",
+  "source_root": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4",
+  "scope": {
+    "source_files": 13,
+    "source_bytes": 86426,
+    "parent_files": 4,
+    "parent_bytes": 37913,
+    "total_files": 17,
+    "total_bytes": 124339,
+    "all_first_last_equal": true,
+    "atomic_snapshot": false,
+    "prior_C3_actual_files_newly_read": false,
+    "archives_or_installed_payload_read": false
+  },
+  "exact_patch": [
+    {
+      "parent": "recovery_install_io.py",
+      "candidate": "recovery_install_io.py",
+      "patches": [
+        "recovery_install_io.py.patch"
+      ],
+      "hunks": 4,
+      "added": 10,
+      "deleted": 8,
+      "exact": true
+    },
+    {
+      "parent": "recovery_record_check.py",
+      "candidate": "recovery_record_check.py",
+      "patches": [
+        "recovery_record_check.py.patch"
+      ],
+      "hunks": 1,
+      "added": 2,
+      "deleted": 1,
+      "exact": true
+    },
+    {
+      "parent": "materialize_runtime.py",
+      "candidate": "verify_installed_runtime.py",
+      "patches": [
+        "verify_installed_runtime.py.part01.patch",
+        "verify_installed_runtime.py.part02.patch"
+      ],
+      "hunks": 2,
+      "added": 190,
+      "deleted": 239,
+      "exact": true
+    }
+  ],
+  "mechanical_checks": {
+    "files": 13,
+    "bytes": 86426,
+    "parent_files": 4,
+    "parent_bytes": 37913,
+    "contentOK": true,
+    "manifestOK": true,
+    "parentSame": true,
+    "join": {
+      "prior_H": true,
+      "prior_files": true
+    },
+    "invariant": {
+      "script_raw_RECORD": true,
+      "vendorPayloadSame": true,
+      "IOprimitivesSame": true
+    },
+    "total_diff": {
+      "hunks": 7,
+      "added": 202,
+      "deleted": 248
+    }
+  },
+  "files": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/SOURCE_MANIFEST.json",
+      "bytes": 1532,
+      "sha256": "1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03",
+      "first_version": "66306:45284849:1532:1798151487530546894:1798151487531651784",
+      "last_version": "66306:45284849:1532:1798151487530546894:1798151487531651784",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/recovery_install_io.py",
+      "bytes": 10716,
+      "sha256": "5ab57994537d3296cd72e6f265ac60d8a6724146ce757f469811a34c33650474",
+      "first_version": "66306:45284607:10716:1798151456686260873:1798151456688481959",
+      "last_version": "66306:45284607:10716:1798151456686260873:1798151456688481959",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/recovery_record_check.py",
+      "bytes": 7867,
+      "sha256": "a907d473724ec341e406e07c9dbe2305a12e89dcab5a52dc9aef8852fb1f1721",
+      "first_version": "66306:45284628:7867:1798151458487385127:1798151458498492108",
+      "last_version": "66306:45284628:7867:1798151458487385127:1798151458498492108",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/verify_installed_runtime.py",
+      "bytes": 16783,
+      "sha256": "77396f5554fcfceabb7e7e65c226e130f3a8a38cee084e92800b0d1cfe96714b",
+      "first_version": "66306:45284633:16783:1798151459845499647:1798151460238501844",
+      "last_version": "66306:45284633:16783:1798151459845499647:1798151460238501844",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/SOURCE_BINDINGS.json",
+      "bytes": 3165,
+      "sha256": "da9b6a9a8bd02b79ffd6c346b1897a15e437e8a5aac54717be3eaae75a60cc76",
+      "first_version": "66306:45284682:3165:1798151471775565854:1798151471781565887",
+      "last_version": "66306:45284682:3165:1798151471775565854:1798151471781565887",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/PROTOCOL_ZH.md",
+      "bytes": 4814,
+      "sha256": "488c304876de90676ed0bdcde7d481295c9501f01544701f0fa91be8ef53f30c",
+      "first_version": "66306:45284708:4814:1798151473064446600:1798151473075573009",
+      "last_version": "66306:45284708:4814:1798151473064446600:1798151473075573009",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/REQUESTS.proposed.json",
+      "bytes": 3117,
+      "sha256": "572a8322429d2035ffb24981328fed9df3ffda9c46e890879f6177af1e27c2da",
+      "first_version": "66306:45284680:3117:1798151468756549194:1798151468767549255",
+      "last_version": "66306:45284680:3117:1798151468756549194:1798151468767549255",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/AUTHORIZATION_TEMPLATE.json",
+      "bytes": 1170,
+      "sha256": "f53cf72d139ecc37bc3c03fc3eaef2b41bd9a3d39694a4f7fae64813840c39d9",
+      "first_version": "66306:45284678:1170:1798151470153686743:1798151470163556966",
+      "last_version": "66306:45284678:1170:1798151470153686743:1798151470163556966",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/STATIC_REVIEW.json",
+      "bytes": 984,
+      "sha256": "85332a1ecfa17cad5a5ddfa20429c3d5ebbdaecde5bb08503be3e8a26ceb831d",
+      "first_version": "66306:45284717:984:1798151474522580958:1798151474526580980",
+      "last_version": "66306:45284717:984:1798151474522580958:1798151474526580980",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/recovery_install_io.py.patch",
+      "bytes": 3305,
+      "sha256": "194bdbad0189d2c0d45b8068f17e89ec791eb41efead8217be2c3757a8e648b5",
+      "first_version": "66306:45284652:3305:1798151461632447959:1798151461640509672",
+      "last_version": "66306:45284652:3305:1798151461632447959:1798151461640509672",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/recovery_record_check.py.patch",
+      "bytes": 827,
+      "sha256": "72927ba0fb4a92a2a411c555603d639b222e6d0c2bd9fdb89d5b4fb6249842af",
+      "first_version": "66306:45284654:827:1798151463530382568:1798151463539520254",
+      "last_version": "66306:45284654:827:1798151463530382568:1798151463539520254",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/verify_installed_runtime.py.part01.patch",
+      "bytes": 2648,
+      "sha256": "512b20e25c59bea973d714264eaa733a0f91bb2e42731450b73ce2954dbf5f6e",
+      "first_version": "66306:45284664:2648:1798151465161838322:1798151465169529317",
+      "last_version": "66306:45284664:2648:1798151465161838322:1798151465169529317",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/verify_installed_runtime.py.part02.patch",
+      "bytes": 29498,
+      "sha256": "17ce7298d6a09661b6fad1fface2f297c7aeb5f53c205875748dda5ad2960076",
+      "first_version": "66306:45284669:29498:1798151466748538078:1798151466753538105",
+      "last_version": "66306:45284669:29498:1798151466748538078:1798151466753538105",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/SOURCE_MANIFEST.json",
+      "bytes": 1213,
+      "sha256": "52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208",
+      "first_version": "66306:39254325:1213:1798150514452296714:1798150514453169998",
+      "last_version": "66306:39254325:1213:1798150514452296714:1798150514453169998",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/materialize_runtime.py",
+      "bytes": 18387,
+      "sha256": "0a2f66ac0648c537315c6a7584a0aac8324c66a8f6c5d11e390d8ccbfde52d89",
+      "first_version": "66306:39254318:18387:1798150496239078146:1798150496239257579",
+      "last_version": "66306:39254318:18387:1798150496239078146:1798150496239257579",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/recovery_install_io.py",
+      "bytes": 10565,
+      "sha256": "67e25ce3f23ce6cebde97a4519c2c7dbd7867dcf853b26a2c234a5b6b49f2dda",
+      "first_version": "66306:39254316:10565:1798150493026256546:1798150493027256546",
+      "last_version": "66306:39254316:10565:1798150493026256546:1798150493027256546",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/recovery_record_check.py",
+      "bytes": 7748,
+      "sha256": "c5c85ddcd435efc505f11856f21010297df4be8e47e03987d9eeb5e9444815eb",
+      "first_version": "66306:39254317:7748:1798150494577685189:1798150494578257043",
+      "last_version": "66306:39254317:7748:1798150494577685189:1798150494578257043",
+      "full_text_equal": true,
+      "full_sha_equal": true,
+      "last_complete": true
+    }
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "AST": 0,
+    "ZIP": 0,
+    "installation": 0,
+    "numeric": 0,
+    "models": 0,
+    "AD": 0,
+    "LP": 0,
+    "H": 0,
+    "provider": 0,
+    "Git_writes": 0
+  }
+}

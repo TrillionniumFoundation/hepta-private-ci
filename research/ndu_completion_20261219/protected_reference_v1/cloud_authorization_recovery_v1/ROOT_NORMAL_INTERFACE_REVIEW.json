@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.cloud-auth-recovery.root-normal-interface-review.v1",
+  "client_date": "2026-12-22",
+  "client_timezone": "America/New_York",
+  "scope": "Normal installed Kaggle qiqian capability/account/readiness/quota observations",
+  "source_manifest_sha256": "31f9070986233acd74c4ae7936c36cda9a86a8939f93085029b7a86f1c01116b",
+  "root_primary_source_files_full_bytes": 5,
+  "root_primary_implementation_review": [
+    "Installed shell/account routing and no identity override",
+    "OAuth-only installed loader; official refresh may write original credential file under its own lock",
+    "HTTP timeout45, bounded16MiB RPC response, no redirect or automatic mutation replay",
+    "Official account introspection and configured account equality",
+    "Create-only readiness reports authentication/protocol only; no inventory/quota/allocation guarantee",
+    "Quota RPC raw output captured privately and only typed reviewed fields published"
+  ],
+  "normal_observations_admitted": true,
+  "order": [
+    "capabilities",
+    "account",
+    "readiness",
+    "quota"
+  ],
+  "requires_previous_actual_terminal": true,
+  "OAuth_only_fixed_account": "qiqian",
+  "root_direct_credential_payload_reads": 0,
+  "no_new_science_job_authorized_by_this_review": true,
+  "Colab_bind_replay": false,
+  "unknown_jobs_unchanged": true,
+  "full_stdout_private": true,
+  "source_report_is_historical_source_only": true
+}

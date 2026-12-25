@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.selected-leaf.training-request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/source_v1/run_selected_training.py",
+      "--inputs",
+      "<ROOT_EXISTING_PINNED_INPUT_DIRECTORY>",
+      "--cohort",
+      "<ROOT_EXISTING_PINNED_COHORT_PATH>",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/AUTH_TRAINING.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 7320,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-leaf-1103-600x64-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1",
+  "work_seconds": 7200,
+  "final_seconds": 7260,
+  "prerequisites": [
+    "Root publishes/reviews the exact new fit, training shape guard, thin entry, profile and complete dependency map.",
+    "The already actual twelve-result file is available at its pinned path; no new fixture is dispatched by this request.",
+    "Root supplies the same original three NPZ paths and 512-row cohort as the two completed controls; all bytes are checked.",
+    "Root writes and reads back one fresh AUTH with exact entry, source publication and the actual twelve H evidence.",
+    "Every request placeholder is replaced by a concrete string; no field is a future success."
+  ],
+  "actual_training_H": null,
+  "actual_fit_result": null,
+  "expected_on_success": {
+    "new_fits": 1,
+    "optimizer_updates": 600,
+    "backward_calls": 600,
+    "selected_calls": 600,
+    "selected_linear_mac": 1258291200,
+    "full_score_linear_mac": 1393707392,
+    "total_linear_forward_mac": 2651998592,
+    "moment_exp": 881920,
+    "shape_checks": 602,
+    "full_score_calls": 34,
+    "full_score_contexts": 2156
+  },
+  "gate_scope": "Actual H integer zero, complete/durable/terminal and both EOF remain necessary. A saved numerical_completed field alone is not success.",
+  "output_result": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/SELECTED_TRAINING_RESULT.json",
+  "output_fit": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/selected_leaf_root_moment_eta5/1103_joint",
+  "output_metrics": "Original complete initial/final training scores; sampled step values are estimates only.",
+  "no_implicit_actions": [
+    "new data",
+    "pretraining",
+    "installation",
+    "network",
+    "old control rerun",
+    "checkpoint/seed selection",
+    "physical q+ evaluation"
+  ],
+  "request_types": "H request template uses host/executable/cwd/args/timeout_seconds/memory_max_bytes/cpu_quota_percent/idempotency_key; every args entry is a string."
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.cuda.protected-reference.resource-delta.v1",
+  "status": "source_only_bounds_not_actual_run",
+  "unchanged": {
+    "official_deadline": "args.started_monotonic + 1200",
+    "closure_deadline": "args.started_monotonic + 3470",
+    "http_request_cap": 256,
+    "official_wire_cap": 5368709120,
+    "tail_cap": 8388608,
+    "distribution_count_cap": 128,
+    "record_and_new_reference_cap": 33554432,
+    "outer_worker_ram_cpu_time": "existing normal job contract unchanged",
+    "worker_journal": "original LOG_LIMIT and permanent failure latch unchanged"
+  },
+  "new_reference": {
+    "one_time": true,
+    "additional_wire_bytes": 0,
+    "whole_tail_bytes": 2243632,
+    "whole_tail_hash_input_bytes": 2243632,
+    "zip_central_entries": 99,
+    "zip_local_headers": 99,
+    "selected_compressed_bytes": 203707,
+    "decompress_return_limit_bytes": 704289,
+    "required_return_bytes": 704288,
+    "member_crc_and_sha_input_bytes": 704288,
+    "retained_member_reservation_bytes": 704288,
+    "reference_directory_count": 1,
+    "reference_file_count": 1,
+    "creation_modes_octal": {
+      "directory": "0700",
+      "file": "0444"
+    },
+    "directory_mode_policy": "creation arguments; actual UID0/no022 original predicate still mandatory; no chmod",
+    "maximum_creation_open_calls": 16,
+    "maximum_creation_close_calls": 16,
+    "maximum_creation_write_calls": 1024,
+    "maximum_one_write_request": 65536,
+    "maximum_creation_requested_write_bytes": 67108864,
+    "successful_actual_write_bytes": 704288,
+    "creation_fsync_calls": 3,
+    "creation_full_readback_count": 1
+  },
+  "per_strict_read": {
+    "maximum_calls": 1024,
+    "maximum_one_request": 65536,
+    "maximum_requested_bytes": 67108864,
+    "maximum_observed_returned_bytes_before_reject": 704289,
+    "successful_bytes": 704288,
+    "complete_eof_required": true,
+    "maximum_open_and_close_count_each": 16
+  },
+  "per_provider_observation": {
+    "old_file_reads": 2,
+    "new_file_reads": 3,
+    "installed_read": "original identity() on original fixed installed path; original known/stat and final close retained",
+    "new_reference_read": "original strict read_fixed on protected path, compared against created inode and all ancestor identities",
+    "provider_read": "unchanged strict provider path + byte equality + ELF + mapped backing identity",
+    "successful_incremental_file_bytes": 704288,
+    "installed_failed_partial_byte_count": "not exposed by unchanged legacy identity(); explicitly null, never zero or success"
+  },
+  "memory": {
+    "same_tail_no_new_whole_wheel_copy": true,
+    "additional_largest_member_byte_buffers": 3,
+    "member_byte_buffer_bound": 2112867,
+    "other_storage": "99 bounded names/header tuples and short metadata; Python/zlib allocator overhead remains covered by the existing outer RAM cap, not this content-size calculation"
+  },
+  "accounting": {
+    "attempts_before_syscalls": true,
+    "returned_io_before_postchecks": true,
+    "ledger_location": "existing worker journal and LoadedClosure.close protected_reference_attempts; no second ledger owner",
+    "retained_reference_is_reservation_not_actual_write_count": true,
+    "all_later_record_and_jieba_reservations_include_reference": true,
+    "immutable_provider_row_excludes_counters": true,
+    "original_h_failure_and_unknown": "preserved; no new result claimed"
+  }
+}

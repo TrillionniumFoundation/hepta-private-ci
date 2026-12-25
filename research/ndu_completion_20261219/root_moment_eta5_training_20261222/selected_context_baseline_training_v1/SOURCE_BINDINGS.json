@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.selected-context-baseline.training-source-bindings.v1",
+  "status": "source only; Root is sole H/ref/host writer",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parents": {
+    "guarded_actual_fit": {
+      "delivery_index": "42fb477a4493a436587e89325029230a43e18180",
+      "actual_source_commit": "47ff38b0fe7daddc6b4405bbd2f8d5eec5b3d088",
+      "fit": {
+        "name": "selected_train_checked.py",
+        "bytes": 18896,
+        "sha256": "b22354401b80d68666c0f3b915277e08350fc36a54d9acd52389d9290f9d1844",
+        "lines": 304,
+        "blob_sha": "c1153d17427741326a894efe837ead66b7bb805e",
+        "full_readback_equal": true
+      },
+      "entry": {
+        "name": "run_selected_training.py",
+        "bytes": 13326,
+        "sha256": "0345adaabf91ca81089da37426495064e2f89364b15d25df0c596aef017bc817",
+        "lines": 154,
+        "blob_sha": "a42908a37b36ca06aa3625b42484e4cb6bf6d534",
+        "full_readback_equal": true
+      },
+      "actual_review_ref": "f9986ea26a1bb0c8aac0d3e54e5060f2c91aa2b9",
+      "actual_review_path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/selected_leaf_training_actual_v1/ROOT_REVIEW.json"
+    },
+    "frozen_cv_tests": {
+      "delivery_index": "6a7f96e1000f6a785e75fecb4b2052d2ffba41fe",
+      "source_manifest": {
+        "blob": "c9a9b6e30425ac7e30345e6a3edc12c653bd98b6",
+        "bytes": 5438,
+        "sha256": "d119d22409a62f1a8e54fb4f650d65c1738d639c13b900da6f997ab5ba0f64f5"
+      },
+      "source_freeze": {
+        "blob": "ab564c0bf6bd22754f59a71f96ba35f1fbc41cfd",
+        "bytes": 1181,
+        "sha256": "566f2377a94d6944b5a2944fa6fa3839ccb7097c79ec5b176b88153a33bda274"
+      },
+      "scope": "Wrapper and public shape-fixed core are exact frozen bytes. Actual qualification RESULT/H is supplied independently in Root's later AUTH."
+    },
+    "historical_full_pair": {
+      "ref": "0985267eb2e30469343b10b3ca97548b237331fb",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/PAIR_RESULT.json.b64",
+      "decoded": {
+        "bytes": 31005,
+        "sha256": "b08287a6076dfcf6c6fab64258739c594b74ae4a09073b93295851dd4204a3ee"
+      },
+      "immutable_utf8_blob": "c19c1389f7a6e326dcb23cad3abd945cddef7bbc"
+    }
+  },
+  "changes": {
+    "fit": {
+      "old": "selected_train_checked.py",
+      "new": "cv_train.py",
+      "patch": "FIT_DELTA.patch",
+      "hunks": 11,
+      "added": 65,
+      "removed": 26,
+      "bidirectional_reconstruction": true
+    },
+    "entry": {
+      "old": "run_selected_training.py",
+      "new": "run_cv_training.py",
+      "patch": "ENTRY_DELTA.patch",
+      "hunks": 6,
+      "added": 68,
+      "removed": 27,
+      "bidirectional_reconstruction": true
+    },
+    "new_baseline_helper": "cv_baseline.py is a narrow per-fit table/byte-observation helper; no forward/AD/exp/optimizer.",
+    "reused": {
+      "model.py": {
+        "bytes": 10136,
+        "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+        "blob": "6653e8041cc9214523510f2f23d6d7df3e412929"
+      },
+      "train.py": {
+        "bytes": 15367,
+        "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+        "blob": "2a953759ed032f5443c8afad7938b97fc77ef81e"
+      },
+      "common.py": {
+        "bytes": 7157,
+        "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+        "blob": "1a8104b54f489ba08e613c5337a436985082496d"
+      },
+      "training_shape.py": {
+        "bytes": 1820,
+        "sha256": "2aa3e865e5841bb7cc1e0369e2b40d72dadad9b26e40ca922c4de634cdb6d1be",
+        "blob": "58a0f116308069b26c11d826882735d4ca30ebd2"
+      },
+      "bootstrap.py": {
+        "bytes": 3560,
+        "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b",
+        "blob": "a2ae85711a815b0424674cd4eb661dd214a79173"
+      },
+      "recovered_runtime.py": {
+        "bytes": 11678,
+        "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6",
+        "blob": "14bc62ea36985ae392dfb1c02967837b8a44ed7e"
+      },
+      "RUNTIME.json": {
+        "bytes": 9668,
+        "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec",
+        "blob": "29c6cf90651409073ef03cbee6acc003e690acd6"
+      },
+      "EPOCH_BINDINGS.json": {
+        "bytes": 1323,
+        "sha256": "6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89",
+        "blob": "aef81ce6881c7c5a46d09491e6d35e235d7f0910"
+      },
+      "REFERENCE_PAIR.json": {
+        "bytes": 31005,
+        "sha256": "b08287a6076dfcf6c6fab64258739c594b74ae4a09073b93295851dd4204a3ee",
+        "blob": "c19c1389f7a6e326dcb23cad3abd945cddef7bbc"
+      },
+      "selected_leaf.py": {
+        "bytes": 13763,
+        "sha256": "f75077cf6f95e2f28224ce542490bc672aa540ae445005752186e1e8b282f504",
+        "blob": "4ed979424ec6a3c0533f82f38ee62460d3179ca4"
+      },
+      "selected_context_baseline.py": {
+        "bytes": 5254,
+        "sha256": "4a1d87d77a2ace0ddd5d064f79e0686a5c171fe7447f1a34e0c65bd599b5ca9a",
+        "blob": "b778681f2a473067db7d1d59bf22da03552f3ef1"
+      },
+      "REFERENCE_SELECTED.json": {
+        "bytes": 3620,
+        "sha256": "cfa14c7e4c11733c37f1b4216d3f02d60143a55c38a5523183f0757adcc1b243",
+        "blob": "d231399c72b79711f1c2eda4236bab97e27e1216"
+      }
+    },
+    "fixed_data": {
+      "input/train.npz": {
+        "bytes": 211074,
+        "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+      },
+      "input/generator_1103.npz": {
+        "bytes": 63135,
+        "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+      },
+      "input/actor_1103.npz": {
+        "bytes": 13456,
+        "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"
+      },
+      "cohort": {
+        "bytes": 101091,
+        "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+      }
+    }
+  },
+  "runtime": {
+    "profile_pin": {
+      "bytes": 9668,
+      "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec"
+    },
+    "epoch_pin": {
+      "bytes": 1323,
+      "sha256": "6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89"
+    },
+    "critical_files": 14,
+    "critical_passes": 2,
+    "reader": "Original recovered_runtime.Reader/bound_row unchanged",
+    "new_703_file_qualification": false
+  },
+  "loading": {
+    "local_python": [
+      "bootstrap",
+      "recovered_runtime",
+      "model",
+      "train",
+      "common",
+      "selected_leaf",
+      "selected_context_baseline",
+      "training_shape",
+      "cv_baseline",
+      "cv_train"
+    ],
+    "native_root": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/source_v1",
+    "module_file_paths_checked": true,
+    "public_api_current_files_per_arm": [
+      "model.py",
+      "selected_leaf.py",
+      "selected_context_baseline.py"
+    ],
+    "source_reads": "Named byte pins only; no hidden all-tree qualification or mutable external source fetch."
+  },
+  "authorization": {
+    "qualification_actual": null,
+    "training_actual": null,
+    "qualification_Result_pin_source": "Root's fresh AUTH, then full actual file read twice",
+    "H_scope": "Root attestation, exact eight-field successful projection; this program does not contact H",
+    "no_automatic_retry": true
+  },
+  "actual_work_performed_here": {
+    "python_imports": 0,
+    "AST": 0,
+    "model": 0,
+    "AD": 0,
+    "training": 0,
+    "H": 0,
+    "host_writes": 0,
+    "ref_writes": 0,
+    "immutable_blob_only": true,
+    "arithmetic": "Pure JS bytes/hash/diff and fixed budget sums only; no new numerical experiment."
+  }
+}

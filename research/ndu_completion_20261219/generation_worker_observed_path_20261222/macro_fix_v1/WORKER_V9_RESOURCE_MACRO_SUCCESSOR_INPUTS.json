@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.worker.v9-resource-macro-successor-inputs.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "execution_ready": false,
+  "author_H": false,
+  "author_host_writes": false,
+  "author_ref_writes": false,
+  "actual_parent": {
+    "H_id": "1a2ad708b9a-d253-26c75",
+    "integer_exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal": true,
+    "stdout_EOF": 211,
+    "stderr_EOF": 0,
+    "H_attestation_source": "Root complete observation; RESULT full bytes independently fetched and hashed",
+    "result": {
+      "blob": "1427e031f6ad600c01e087262c8539e0b57d746d",
+      "bytes": 2428670,
+      "sha256": "5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82"
+    },
+    "source_ref": "693c36af535b4dbaa6a2e7705b5eebf04da4392b",
+    "source_index": {
+      "blob": "f90f0d240b913df71d8b812ab66f3e721d78e942",
+      "bytes": 23246,
+      "sha256": "33f776301a65e50f1438a08f765aded94dffb7c8d2177df3e6f1c834a21be575"
+    },
+    "source_before_entries": 120,
+    "source_after_entries": 120,
+    "source_before_equals_after": true,
+    "framework_passed": 6,
+    "required_total": 40,
+    "cargo_exit": 101,
+    "phases": {
+      "admission": "completed",
+      "audio": "not_run",
+      "borrow": "not_run",
+      "compile": "incomplete",
+      "memory": "not_run",
+      "profile": "completed",
+      "runtime": "not_run",
+      "warm": "completed"
+    },
+    "cleanup_errors": [
+      {
+        "message": "exact_two_owned_names_same_regular_inode",
+        "phase": "old_cache",
+        "type": "RuntimeError"
+      },
+      {
+        "message": "single_new_cache_file",
+        "phase": "new_cache",
+        "type": "RuntimeError"
+      },
+      {
+        "message": "only_fixed_old_pack_alias",
+        "phase": "warm_original_source_evidence",
+        "type": "RuntimeError"
+      },
+      {
+        "message": "retained_failed_root_unchanged",
+        "phase": "disk",
+        "type": "RuntimeError"
+      }
+    ]
+  },
+  "checkout": {
+    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+    "original_commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+    "original_selector_unchanged": [
+      ".cargo",
+      "codex-rs"
+    ],
+    "original_v9_expected_before_resource": {
+      "files": 10460,
+      "bytes": 110331776
+    },
+    "verified_resource_delta": {
+      "files": 1,
+      "bytes": 60117,
+      "directories": 2
+    },
+    "composed_expected_after_resource": {
+      "files": 10461,
+      "bytes": 110391893
+    },
+    "resource_actual": {
+      "IO": [
+        {
+          "read_bytes": 121003,
+          "read_calls": 6,
+          "write_bytes": 60117,
+          "write_calls": 1
+        },
+        {
+          "read_bytes": 60117,
+          "read_calls": 2,
+          "write_bytes": 0,
+          "write_calls": 0
+        }
+      ],
+      "after_completed": true,
+      "after_tree_files": 10461,
+      "before_tree_files": 10460,
+      "bytes_written": 60117,
+      "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+      "directories_created": [
+        "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/docs",
+        "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/docs/modules"
+      ],
+      "files_added": 1,
+      "first_error": null,
+      "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+      "path": "docs/modules/MODULES.json",
+      "pin": {
+        "bytes": 60117,
+        "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "readback_completed": true,
+      "schema": "ndu.worker.same-commit-compile-resource.v1",
+      "started": true,
+      "write_completed": true
+    },
+    "resource_mode": "100644",
+    "resource_existing_read_only_verification_required": true,
+    "do_not_call_original_create_only_resource_add_again": true,
+    "source_for_existing_gate": {
+      "blob": "f1da497dff7f44013bb40a578d7316ebdec0d585",
+      "bytes": 4544,
+      "sha256": "96a4298b30bd303c51de3f51375a5d739fe7605b53936cd0a0ca9f9dec48f00e"
+    },
+    "proof_boundary": "10461/110391893 is the source-composed expected tree after the actually recorded same-commit resource addition. RESULT does not contain a complete 10461-member source_tree_after table; current filesystem state and all final cache/protected-root checks are not inferred from this projection."
+  },
+  "macro": {
+    "relative": "codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs",
+    "before": {
+      "blob": "981b65254a997dba369b26641b0f36d68831aedc",
+      "bytes": 6776,
+      "sha256": "e2ea5a4f9d9de3b6414240b12478db81bc8f73ff75cbff2d4efdbaa1e29a8fa2",
+      "mode": "100644"
+    },
+    "after": {
+      "blob": "10b599e67c64c214c29041564e020f4e038c1759",
+      "bytes": 6810,
+      "sha256": "e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87",
+      "mode": "100644"
+    },
+    "patch": {
+      "name": "OBSERVED_PATH_MACRO_FIX_V1.patch",
+      "blob_sha": "0ff2d9db50c6b7bc7896a64b9c20c03908fdce7f",
+      "bytes": 483,
+      "sha256": "2b04d36a3b9fbaf14f65e6b8860d639aeaa86380377962da184ffe2296a9f4e6",
+      "lines": 10,
+      "readback": "full_equal"
+    },
+    "full_candidate_index": {
+      "name": "OBSERVED_PATH_MACRO_FIX_BLOB_INDEX.json",
+      "blob_sha": "58081fdae593f225b92dba0ccd91c7936b72bff7",
+      "bytes": 2365,
+      "sha256": "c10f88bd2932e4507cc2c9b8b9460c73aa6af385422f8ffba30f615f4baa9a71",
+      "lines": 68,
+      "readback": "full_equal"
+    },
+    "operation": "Single literal insertion of use pretty_assertions::assert_eq; after use super::*;",
+    "hunks": 1,
+    "added_lines": 1,
+    "deleted_lines": 0,
+    "added_bytes": 34,
+    "assertions_before": 35,
+    "assertions_after": 35,
+    "child_case_names": [
+      "observed_path_borrows_successful_events_and_keeps_all_gaps",
+      "observed_path_does_not_log_pre_begin_rejections",
+      "observed_path_retains_validator_failure_and_modeled_charge",
+      "observed_path_keeps_unknown_terminal_and_does_not_retry"
+    ],
+    "expected_successor_tree_after_approved_patch": {
+      "files": 10461,
+      "bytes": 110391927
+    },
+    "predecessor_source_and_failed_checkout_not_silently_relabelled": true,
+    "patch_not_applied_to_host": true,
+    "parent_generation_execution": {
+      "blob": "15ad5a0b1a0c3f04b03bbf190f4cd1196b015834",
+      "bytes": 17124,
+      "sha256": "eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485",
+      "unchanged": true
+    }
+  },
+  "successor_requirements": [
+    "Preserve the complete failed v9 RESULT, command receipts/streams and FINALIZATION_FAILED; do not relabel v9 as having the macro fix.",
+    "Admit the existing same-commit docs/modules/MODULES.json by full exact pin and mode; retain its prior successful create/readback provenance without a second create.",
+    "Reconstruct and verify the entire current 10461-member expected checkout before any approved macro replacement, then verify all entries against the 34-byte successor delta.",
+    "Do not modify the retained v6 source_v1 observed_path_tests.rs or old source freezes: a successor source package and exact checkout-only overlay require Root review.",
+    "Keep all unchanged Rust assertions, original 17 and audio 23 names, Cargo.lock/default features, process Owner and resource caps.",
+    "Cache/link and retained-root failures need the separate Root-approved read-only diagnosis and evidence-based disposition before any successor can be execution_ready.",
+    "Store all partially completed or failed setup/compile costs and after-check failures; no retry, hidden rebuild or success assumption."
+  ],
+  "unchanged_or_unresolved": {
+    "macro_fix_qualifies_whole_worker": false,
+    "current_cache_link_topology_verified": false,
+    "current_retained_root_stability_verified": false,
+    "old_group_absent_upgraded": false,
+    "successor_H": null,
+    "successor_build": null,
+    "successor_tests": null,
+    "diagnostic_owner": "/root/ndu_theory_v2 under Root",
+    "source_wrapper_or_budget_rewrite_authorized_here": false
+  }
+}

@@ -1,0 +1,98 @@
+--- a/source_v1/owned_command.py
++++ b/source_v1/owned_command.py
+@@ -1,4 +1,4 @@
+-"""One owned child, bounded retained streams, no automatic replay."""
++"""Original owned lifecycle; deadline-aware, completion-spaced full disk samples."""
+ from hashlib import sha256
+ from pathlib import Path
+ import errno
+@@ -10,7 +10,9 @@
+ 
+ from byte_inputs import check_time, require, write_json, write_new
+ 
++DISK_INTERVAL_NS = 10_000_000_000
+ 
++
+ def group_absent(pid):
+     try:
+         os.killpg(pid, 0)
+@@ -54,8 +56,15 @@
+     child = None
+     started = time.monotonic_ns()
+     selector = selectors.DefaultSelector()
+-    last_disk_sample = 0.0
++    last_disk_sample = getattr(disk_measure, "last_completed_ns", None)
++    carried_source = getattr(disk_measure, "last_completed_source", None)
+     disk_peak_sampled = 0
++    disk_sampling = {"interval_ns": DISK_INTERVAL_NS, "clock": "monotonic_ns",
++        "interval_origin": "completion_of_same_meter_full_sample",
++        "carried_completed_ns": last_disk_sample, "carried_source": carried_source,
++        "attempted": 0, "returned": 0, "accepted": 0, "wall_ns": 0,
++        "minimum_start_gap_ns": None, "last": None,
++        "skipped_calls_are_not_disk_measurements": True}
+     waited = echild = absent = False
+ 
+     def consume(key, chunk, deliver):
+@@ -85,6 +94,11 @@
+                 item.fileobj.close()
+ 
+     try:
++        require((last_disk_sample is None and carried_source is None) or
++                (type(last_disk_sample) is int and 0 <= last_disk_sample <= time.monotonic_ns() and
++                 type(carried_source) is dict and carried_source.get("complete") is True and
++                 carried_source.get("completed_ns") == last_disk_sample and
++                 carried_source.get("root") == str(disk_root)), "completed_disk_clock_identity")
+         for key in counts:
+             if key != "stdout" or sink is None:
+                 logs[key] = (logroot / (name + "." + key + ".bin")).open("xb")
+@@ -97,11 +111,34 @@
+         while selector.get_map() or child.poll() is None:
+             check_time(deadline)
+             now = time.monotonic()
+-            if disk_root is not None and now - last_disk_sample >= 1:
+-                size = owned_bytes(disk_root) if disk_measure is None else disk_measure(disk_root)
+-                disk_peak_sampled = max(disk_peak_sampled, size)
+-                require(size <= disk_limit, "owned_disk_sample_limit")
+-                last_disk_sample = now
++            sample_start = time.monotonic_ns()
++            if disk_root is not None and (last_disk_sample is None or
++                    sample_start - last_disk_sample >= DISK_INTERVAL_NS):
++                gap = None if last_disk_sample is None else sample_start - last_disk_sample
++                if gap is not None:
++                    prior_gap = disk_sampling["minimum_start_gap_ns"]
++                    disk_sampling["minimum_start_gap_ns"] = gap if prior_gap is None else min(gap, prior_gap)
++                sample = {"started_ns": sample_start, "finished_ns": None,
++                    "deadline": deadline, "bytes": None, "first_error": None}
++                disk_sampling["attempted"] += 1
++                disk_sampling["last"] = sample
++                try:
++                    size = owned_bytes(disk_root) if disk_measure is None else disk_measure.sample(
++                        disk_root, deadline=deadline, strict=False)
++                    disk_sampling["returned"] += 1
++                    sample["bytes"] = size
++                    disk_peak_sampled = max(disk_peak_sampled, size)
++                    require(size <= disk_limit, "owned_disk_sample_limit")
++                    disk_sampling["accepted"] += 1
++                except BaseException as exc:
++                    sample["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++                    raise
++                finally:
++                    last_disk_sample = time.monotonic_ns()
++                    sample["finished_ns"] = last_disk_sample
++                    disk_sampling["wall_ns"] += last_disk_sample - sample_start
++            now = time.monotonic()
++            check_time(deadline)
+             drain_once(min(0.1, max(0.0, deadline - now)), True)
+         child.wait(timeout=max(0.001, deadline - time.monotonic()))
+         waited = True
+@@ -164,7 +201,9 @@
+             "retained_log_bytes": kept, "stdout_is_materialized_blob_stream": sink is not None,
+             "first_error": first, "cleanup_error": cleanup,
+             "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+-            "owned_disk_peak_sampled_bytes": disk_peak_sampled,
++            "owned_disk_peak_sampled_bytes": disk_peak_sampled if disk_sampling["returned"] else None,
++            "disk_sampling": disk_sampling,
++            "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+             "disk_measurement": None if disk_measure is None else disk_measure.report(),
+             "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+             "passed": child is not None and child.returncode == 0 and all(eof.values())

@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.mnist.positive-saved-comparison.freeze.v1",
+  "files": {
+    "INPUT_BINDINGS.json": {
+      "bytes": 4712,
+      "sha256": "2372849d6cb299dd2964490026469ee6683c6cbfb7c1dd6a1639238c36352900"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 9676,
+      "sha256": "3e217feb2204faf6ec0e68d257e3f0a35999deb1335bee4a5fba485771466245"
+    },
+    "compare_saved.py": {
+      "bytes": 18168,
+      "sha256": "f6a864627e7e6f2e2dd02422acf23049f4e487faecace4b806cef5132111f276"
+    },
+    "kernel_math.py": {
+      "bytes": 6907,
+      "sha256": "5238a829cc4812a9115681daa57e4d7f7edcad66dc490310e52575d8f5e47e58"
+    },
+    "references/positive_midpoint.py": {
+      "bytes": 4051,
+      "sha256": "5d63ea86794c2b275af42c926128bd20e25a400a7440605fa4aa17e62fa74ed8"
+    },
+    "saved_io.py": {
+      "bytes": 7178,
+      "sha256": "653dd75e3ffe596940a6cbffbb88c6dd9a3a732c7c9eb36b5906bd390d79b218"
+    }
+  },
+  "plan": {
+    "arms": [
+      "baseline",
+      "edited"
+    ],
+    "checks_per_return": 12,
+    "cooperative_seconds": 110,
+    "expected_kernel_checks": 230400,
+    "expected_work": {
+      "compile_attempts": 19200,
+      "compile_refusals": 0,
+      "compile_returns": 19200,
+      "compiler_integer_boundary_count": 57600,
+      "compiler_integer_divisions": 57600,
+      "compiler_ratio_conversions": 57600,
+      "failed_kernel_checks": 0,
+      "kernel_checks": 230400,
+      "kernel_rows_written": 19200,
+      "npz_decodes": 3,
+      "original_bad_rows_written": 20
+    },
+    "grid_size": 4503599627370496,
+    "kernel_rows": 19200,
+    "leaf_score_calls": 0,
+    "model_forward_calls": 0,
+    "npz_decodes": 3,
+    "old_compiler_calls": 0,
+    "optimizer_updates": 0,
+    "original_bad_counts": [
+      7,
+      10,
+      3
+    ],
+    "original_bad_nodes": 20,
+    "rng_calls": 0,
+    "schema": "hepta.mnist.positive-saved-comparison.plan.v1",
+    "selector_calls": 0,
+    "shape_per_arm": [
+      32,
+      10,
+      10,
+      3
+    ],
+    "starts": [
+      4320,
+      7680,
+      9280
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+import argparse
+import base64
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tarfile
+import unittest
+import zipfile
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--prior-root", type=Path, required=True)
+parser.add_argument("--output-root", type=Path, required=True)
+arguments = parser.parse_args()
+prior = arguments.prior_root
+output = arguments.output_root
+parent_bytes = (prior / "pilot_source" / "INPUT_MANIFEST.json").read_bytes()
+if hashlib.sha256(parent_bytes).hexdigest() != "fc7a762adba95cf30ae93881296603e20647a3088a40951bc7b287a1271871aa":
+    raise ValueError("Parent manifest identity changed")
+if hashlib.sha256((prior / "training" / "RESULT.json").read_bytes()).hexdigest() != "fcb63965554d266cd2fce11e419b53ea98d53f8c75a2707141e9a323bbe3166d":
+    raise ValueError("Parent result identity changed")
+parent = json.loads(parent_bytes)
+captured = {}
+for name, record in parent["files"].items():
+    if Path(name).name != name:
+        raise ValueError("Invalid parent member")
+    payload = (prior / "pilot_source" / name).read_bytes()
+    if len(payload) != record["bytes"] or hashlib.sha256(payload).hexdigest() != record["sha256"]:
+        raise ValueError("Parent input or source changed")
+    captured[name] = payload
+payload = base64.b64decode("UEsDBBQAAAAIAAAAlV1QTwDb8gUAAHQMAAAUAAAARk9MTE9XVVBfUFJPVE9DT0wubWRtVk1z2zYQvftX7EwPPVSUZDl2ZppT4no6/YjjcXzqpYHIpYgEBBgAlKz8+r4FQFFOOpNJQpG72H3v7Vv8RLdeR11Xe/ZhDFVQ/WC03VGj1c66gFcLavUzN7Tl1nkmHQPxM9dj1M5eXDx1OlDrjHGHahwID72Leq+iRBwpdky1Q06WH/YbGrRxcUHWRfIcvQsD1/iezRHPOx0ie3yoAg3KR3ItMqiYo5b0F/NAyhiy2rJka6Wa0dadsjtufqXABumQ4MPtHXXIgrLY4zOrDN3eXUs2S1sXO2pHYyqjDijPog4TSFkcTD3ji8ENo1HSIdUJH9qpQapRWzdGWi83rzeEl9Je9EpbgSyM28BxeXFR0SOPgQGTqqPJIKBYbQfE9srqlgMwQFTUqOvAetfFIDj7EK8vN3NK7w74fati3aE3bsKry/XV6nqzfr26uVpfLuhmnV5ebWjHlr2KztM4NIAfcfNPfz9ecvVqQagnPV2lp53qe3WNc93ogf5gVM0920iNV3KuACK1QxSpzc8s4cdqzptqWtK9o4bBoRskfIXDkUNFhdLx30q+KtQA0QWx8kAlRDcMaHJBSNQdB/agHCdBAfhY+bpbAslPzqva8L+u5k/Cb0Q0wEhd/xwmdqIrukSDVI/eSxcgttFyYuZ+gRojYlFL610PnTZs6HRm6dcNUff6G4PdwtykqUo0lYMCTnA7gLykp054FhFnuUAjUsnOq0ZLEfx1VNBW7IocUMn8EsqOnYNSppLnapb0B9KkcUTBcwRKfNuo/owOsgKvDFQ6Kx31vbglG7Ede+GNczmHzhmWzEOX0mJ01dnYUwY+jypeQB7uqLYIAYQYhox8oqhWRm8lcVNoKsoWGE/60RYpGH8JM5k1zOd+s6R32ViUPf4g4sVcdO7Lu29sT5OT2QDq8ASZGxkXPNYsgnDbiCk6oX4t/uI5BGEpKr/jCJCfZNImrtWpMhS0WZ9G6/3HO6iVB1hNkKlMBKSRuiqmEViYQ5F5VB/vf6eDjnlmf0Gm9XpJv7kEZW4sdTN3iz9pNJdwjtr5hjBNYDZXU6XypIDMU25+NaN+blfwKRylQ618Ht5BbLbYySRuDFiUIiBco2sNj3qDs3iqy3m9S4752WmwldrdeTcCgNRVCxi7nEK832eSxf2+jqD3Zv1yZoofpeILvhk8Ec/dXpkx1ZI6zk4NhdVfhnR4MVmR0A/OWOjIs4XVIQ95V8FbsBNExitwzs0RAlivRAQNtwlAZ4V9WV5F8iiwwJOB7Fm2ig59yCOQyTLl9ZLeQob94N0+W2YCZqJE4huHjBKogzPSoOwtz32p/z0Gk+kWTugWCeFkg4XwxusW89q2ADEISg9GWYu+ootwE/igfsbYH9L+W1wB8JOUVtnipx1ws17P4jyXU/kgGxjqE9dVmEKpuHajjXkL/7BVlqh5bhJbLggtJ7/JgwUyE6uCMsHY6UyrKPmNWOTZfBVRzPOZtVJyIbae1C0V8jNEIJxY6BA25vwXsAFwT9rYK6+VFfuMGr/LKn73kFKmOrPlZe+Aeg+YlATyIyfDOBOf8l4dw+L/vOt8b5yNSe9EDWGVpjXj6APipdxq0PUX+Of9wz80mDHQnx8/3ENnUeVdmbV/uoGJiaQZy4tJ5FO84zP2NT7N5KG5osOcoMqjrW2+WTn75uVM4yLixzN5pluYmu5gu2SHk02UXLzXaL3mtOhB0djLHqhwaA2+RLfApoquwj+EY7nBTbA2SvflZpjgLTY/3xUnvhbICb3oZpqS6a60CmgUZi6nR6AudxqPW4aa/HG/+V74q0LPTKKEyA10RHKfzDWJUKAA9F7XZfEXwNIqebWeMEZn+IYnr0g7MttfKSQddGZEadfN8j/zm7JJ7Qs1adnvIpnT7SGtoTkqCXO0LzmMnSj/yeGORLLzdavrnECuXiGrS8nu69QYhNqyzavTRUI+XNIHm9Zuq7QZPYQmd7Lpon8aJ0HH59lIxYlZ9AOiHwAEeyS3jMuQnCLiMDEUQFsPC/ZjHUfhPZ8BKfwHUEsDBBQAAAAIAAAAlV0A2ow4bwoAADAiAAARAAAAZm9sbG93dXBfcGlsb3QucHm1WVlv5LgRfvevYPQk7WoUH5MJYEAPwWA3QLAJgmQ2L50GQUvsbo4lURElH2P4v6eqSFFUS932LJIGbLglsu7jq7KqW9317KvRzYWyf/eqlhfjl2ao22cmDGta/153xeHiYtfpmtW6lBVzL/6iVdP/oh8/a9Pb13SU67uvsujVgxwPftZNqXqlG1F97uCPImXF9IgPvapU/5wyIyu4KEuuC8krbYw0KetlVys8VolHx6UTquGtqnQ/cpAPohpEL1PWik7UEi7xUu3lKNiD7NTueX6nl43Rnbm4uCjlju1Uo3rJ/XUT7zs9tCa5vWDw6WQ/dA3b+PdspztGR5hq7B+Gnk0nxuebiJ6ZaLt1zIqDLO5BT9PLNkZFU6Zb8IP6JruUCTKeY6x2rAGZ77SuYjJvpoyVlS4m7hjJKJSR7OdKi141+7+jd37qOt3F0d90Y+8w75sooXtII7sTxf2j6Mo4GVmK5jn2imT7TpRMGQZkgEJ3UqD5jSQTVRUnydIqMwXPS/5XZQw8slxHJZC6kk3vdPCmy8ieMyXeFPV/IuVk34mC2OHvoS0hLEFQ53hRqbsOnsSUSZAHLh/glMAEkGXKvmoINVE5zqYXHeQEyylRs1qDSrpRhdMTwvubbFyww6Hj+LeM7NlH1R9sjmaN5mjFOFAP+Oxlb4DGZusfolVIArRIJ5q9jC9TVskmRok30VO0TVJ2cx3QwU8tMKY7iVGVMo7CB2kcz87SeWsNT3NDPG8t5x+B/nZ8aaU8d6ISd7JaO5DM2Dp1M9G2sinjlYIUz7X4Q5Ks2MqasxB97J7ZQ3eihyTHA02bgd1KXWcQAGKoet41+xg9DVJdX8InySCS5B5rjrPtSAoiAuI6j+EYGfko3j17epL9qRR1bAMqC+oYUKm6/Ep+uEnRnVIUh/xnURkolrvByNJ+mcqBDELAul+2Kbi/VAW8gjCQ0CQkBbHTMmVXgf9bbciQk3WwBHPqLLEjM1lySl74cUFpZM97zSHhZf6lG+R0GuUDsk7LKQY3nuk2YR9G94RPM/OfQXQyTrJaiiaeSJ6vxZWCFFqxaTKXSfo42mF5IDrg7x5sPTvrUjt77LAIYRfOSrCLicEqPQVFbmtAexBG5pHlzHVTPUcpeSK37qjhrWW8+XC1hfL1I4v+3URLTrtqMIepJp4oD+x3+VElAcevNwGsqNQIFgWTSM2tdFw8/wVtWrqi+dnVQvAPOAFLS4lcS7XbyQ6quxJY9voD1HvZYLzpLnpPHdtRmQEDQaBYbyzCJYiRRWAkYb8nt9gabnLKwk7uOwk9STdcNe3Qcwc9MMryTx/xyG6oqMxxy2Ll3CzHveDYQRSITlnFAw9fQm2zWhFpM9xhhuABr+tEhbzgvMiHxlmW8gjCCvRC9AT9i/soh8OmgBLnTxmJ1dDkxw0HrOa60djPjHiQkDlYC/TQg5rEYqeeUnbU4IKcMqJuK5DA+cx7l5CPxqpmI0k+IU6TIyyBQorsvvFC1y36AN5Ypuz3bBe9WMav3NPLmvYbZM0PP/gn30eIpPFE6JvPI6tWmA9TAL6XvisrI4OXWXtqIIlup/zyxSSzddTiFTyUzpNwJApPyhDNJq/JCCd6zIwQNMETTpHujoDwiDdeotFT2LKsm6Nb774MY9v63kv16njI9qiJqBIzeqfQ/5gItpPQ7U1kKW8zqIm1CVOZCM0rq72Md2QLiTwVvMkedATJ27NLss6H6DkF6BLYN4W0lFNXV77QcJCcQ7t0foSPc+LrBe/XxgytDemgh1vl59iEPLDZRVO1fpkM+MpfUM/XaAsmJiGm4CjaYXLGGKtYbciSVObNUMf45Gg0SeYDjfMMveV2usEzCAdkH1B7+XSZXb6eK/M0JTLEJqyodHFvWKnJpoV+QJhcVQBynvpnB5VN9J1JCoR9CpHd3H0wEcYgGC4A+7f0/FTu2LKzkjrvynpkmFkl4mOurpFnEfTpcxK8lb0aqjQWyA1x28y4bOcenBI8dOI7RlTkc9rUiFmixAIY3sunfoFipuwFaFWL/Cocyklu6IhWHE765PTbnXJy5qsBOHU5gX0QohDCY2jQRISLALtR7HMBmQrDW74eKK0q7ivJA/BL+BYSLL+eI6kQBkz9clKHuOdTgqUk2FcMeWJIMgIuuBwbZjfYySmd2h4I24ln47qf/2Y94AqLLT3Y9UE/3h8AxZcmvkqCl6ANL6UdswC0AmoU1V6Dmw5Q/CYUXcoHAOAemtuvcQSFw6mM0tG8RtsRJ6w95mKQBMvq+1J1GH5gNuOAg3wCzlzfhyMF5C4MPUDRQlwbE9FBtr3ImnLIOmXuP+x0VenHoc0eriJcDkGHAVXKcU6x7HOS0lXo3MrPORQRQmN8AaTUN4JbObYxia4E4AOl9+rq8sa6aDzIHqXaH2CcE4Y9XCOHESMRdLN4LZh3PSOL1BCxm3zzEejClHh9+ceUfbq5vALQJroaXkS6EwXEmy4k0I78DoD2XBDUIxkc9W6uj5EcRRBvIdh2qodIsqGKHREM7zAED3GdDTkCq36hVnbi0eQfJ9oTGnXmGa8ziy6ZGzkIcALCbg/cj30eJragOCRxUQlV+5FSgb02Ww82zu0uCMdPpSZyHYBqTAVFRoOWMZg8Qce4gSYNLzjtz95zZ9z12xleoCkcFxsUo5so8Ge0nbf09wz0y0E+XJLYUf5TOMmHskCshKJg6BzLMCV7LZoBgD8ytZzXNyogbbikjc/XnBNEqOyAOHFESRMtj7m2mC8XvQBGSj3cVQARaSMHOub5IgWYhNChdrogDeHE34iio+O+0kzDNLDN4QcSTeICxA1H+YlZOF1QxY8rFfm4aY6DldU45SRu6hkDMr8c39AEPz1eCv4GuDjSceMtCLYmHPiuxeI8FZZCTNSXQhOXJetN5N+fJkerUH4s8llLLog5+ALQh7xr4UpO6xkbpf0BCnxmIT8A8nHp9fGEP+0npLWxdETVHoRzZHYHNLdE6gZJLXX8Dr9ZDcZpZqHF2pLJb+6SpUHObgEtr7f3feHH7rvJyyf+FbK4Mo6CXoQ/jwUG1ylHNQqA1RWtO5dZ+xu2jOHn+zaOM/dRf0/HZRDYG5fHtGKk0o1wNVwuetyOEmKLgX7uNtLwl908r/hq5q93LTrDzxvLdJc+J1RZJwnVTtV2EeB2Y/Z6sh7QtkC/Z0XuR9F1Tag62iWrqzFuo7vyr78j2qPIwCVlH4Mt0ionR3ZiCNEXcjyj5nRnlfK7/nd3uhbOGgTVQSS0ev7dy2Lf34IFsRlg/N7jZgdlzFfX0sut8Rr7cIMcfuxghfUiekE5XvkLCPEarTXlcS62neCN/mt3nW902lWRPQYOYOvKlvaS/cBCoB1+SiX2jab56SyROboDgtfwE9+cC6zrE1LbvcVvX6OuwqBN5La4FGMrm9wAWS13Vw6EIpiPtn4Bp/q1KABMGAYnngIXYtCcqGkBgP/HT//89Zcv55cKVpjTEzq+HeNrmhzdQFqJ1mCyvrnRnlzjafA5mMPF2WoKY09A4Bmgd2u4ZI3oGiD0pNeB12kGycX/waC08rCHLv4LUEsDBBQAAAAIAAAAlV0FCNdOPAYAABMSAAAPAAAAdmVyaWZ5X3BpbG90LnB5tVhLb9w2EL7vr2B1iRQoqtd5FDWgXowUaJEWRZv2YiwEWhp5mWhFlaRsb4z9753hQ68VnKJA92JJ5Ly/+Ti0OHRSGbbnet+I241wr5+0bDe1kgfWcUMLzC/8hq+bsKvtD92Rcc3aLnwyUpW4wYoeZAVNEPxZitZ8kA/XUhu3bLcW8vYTlEbcQ9h4LdtKGCFb3lwrfCj9bsVFW3SikSbshHve9NxAik4qfgADqqjEHaCBzaaCmnGl+FHHFEJytWH4exBmj95mjeSV/Z4y3jTyARWXnxvIf+SNhoRC0rJXJTgp+ikwvWrZU4uGrvzqDb3sWC0VoycmWr+Q1aIBffJuGGi1VDquuOEpq+BelOD9mWu1Gcko3MKmNqYAIcmMjAc/nHju/qA2c+wgd4KY4HdvmKgHZ+Ko4bfQRCmLRBUlDDC4YAQzgLuTQW8IImXWKImTv5kwcNBxEmK5ByXqY+zCTF1VRHvnw1l+ZrkFjN+epO5tELIyzh8NhmIuzF4Br3S8TXx+dN8YVEOAtFXT8SDPvmXR7+//+PPDx4yWoyQj2cLAo4kTJ/8JDSOQUMHNREMjWiwyRUxPNlNTnX2HkYO2Spu51kx3jTAkhTnZWRPw2CGAoSo+w1GjoadYA1SIK3VImTbQOUv00Vp6s714nbK3lxffpezd64vtWILZj2RQhSsjr2s0SXWE1iiJYKVnWULklaMZ2ql4ewfxFhVvsWKkhpem503w7SZW8uEmIl+iXcrsCxoZnklPtHM68QOp9Bl0sSK2GmjjidKEfZOzt28umA3RnC3NsjPpJi4Qin8R0t4rJVUc/SK0pvyjnqrHJJdYgordXzJXjaGSlIBjlAR3WqQD7OAYe1poTBLC1cXYSK3XQ0mec+NX2TotCL1Sqgp9GBjKWx1CqoVZFPz/LfVpWgPXGTcROUFxYq6/p+Q9xfhlLLF9sSV2vuG7BcpM+jSrFH37T5VCQZ8iYg7MTCA+z8OOBajDLLO03ZcIKcH1v+OzOCq7PvK9S2UQiKU7aEFx3JYOnxBlaD1nZ4qHvUH72Q4r6lanVlDZ9ISKv2Z87qI7dVDH8iAKegKbEaRsI7p+OvDHArcrURZAycWVi+xiE0CxWqyxNJ2CWjyiTP3iaVL0U/E0Vv30Ytg+hFLQwUflGTmvjp6ctlMxT+EgbaN+XnJM7bnNlC1qNvdmrNRoZ+wWhPzoFRFJbPF+VqOwRv1Uru+dfr+ateM50K/3UH7uCBXM8me5J3qtotExqcSdaEmtdR6jq0S5Cp6XL1fgQ7+yVwo7faFhJrmQWDmp50rCmT2PD5No92d6zzugnCy8d9OMXyYbSK1TWvXDCLHtQvV6+n5qUUJUmLYhjdbQJH9uQly03hIzMxxYZN8C5gB8i0W7aX19J6L7Z61ojVkwuPaox7VpV30VC5UEbZOjoFOy6svJWTEYZaLCgggzjba04yyGi4cMjF2MULeUMO+IdNJxu7MM2N5mee5Ohrnzg5mzSRrnl0r2tw3EyYrE883t9sy7e5S1g1WhDR4FhQXw8xPtGoZ9/098SYbhkwYpJEmTf1QoPbNv05fxroO2mgmPILMESykOFwYHhZS5gdwJPdtfXsXzjcWEtpU9741QtZq6Ldr5a4NwKFoXWUfhL9YPxu+5wMle4Ch6XGGloTQSEdj2MFuoRF0DkgWiFrn4VruKsFcrHibLMNcZwQ4Co9Yf2BZebS//BUPUIZ6D0Aduyr1NfUDclbsVnRaBrRyZ+Clefk4nLo0K/AEc4GKRSodmPpuZsLnysctohiKS9BjI/d903gWuCJ5Jc5u/2b1wQfNjMu2HAv7GqTmeb3JFSNdpOtktHQj8VCCBX759lz9RF2SuDf3tPnNL9uLrbjW3R0M3mSTbw6OnSdeclgvQb9tepyTML/a26tKGFg88j/bQ0SxX9Zm9m79SQFSQ3W8jupZrjcmlprWTqM7d5GqLgEe+H8gLmnQFuNUwpI/hTUKz1+pc94d4VHQTncU+zP12gxuhvM2RFUbAYBfIpkfmssjJz6EUDpflkZLPT51RueyMOIgvuNFR4gPXBSYPeRXTYf/HgIyGqgrPSMjRhTh0DRwwFfbVJW1QGDi5cLNgqPGirl+7Ga9VOw25yUOONv8AUEsDBBQAAAAIAAAAlV1EJ9nLWAIAAI8FAAAYAAAAdGVzdF9vcmFjbGVfb2JqZWN0aXZlLnB5lVRNb9wgEL37V6A94ZZFmyZtpUg+9dBbc8ktWiGCx7s0GFwY56O/voO/Emc3h3KwADOPN+/NYNsuRGQWIWIILhV23Oi9RYSERRNDu6xkG8wDm450Gs2xmAMwxLwajg9zFe5/g0H7CHOACb62aIPXTvVoncUXwRI4OgW1CgaUCylBKorCOJ0Su4naOLiZcW6JQeILl7z8oROU1wWjUUPD8r4KQ5SC524EPkRdW/Co2kwYkqJ5DJ01yx9OJJoJJo8mRFZH/ZSY9YxfCPZFsKs3//PodNQtkGysGvOVCD6FyO92kiK2O0lBO/l9L1iNLx1U46HGBY3frgSL8Ke3kdhkEtVt7KFc4bdZgOr1GplCg61+5tuL8u5X8CDY9X4VEeFJx3oV0zjb5QCZ7KENtuYfhE5uUOwZj3imIiZ4wb6uecKzNrhooHsMOSGZP3w7IcgWtOeleGWW4VBbn7PvjmP6d7v9O+TRwAX8L8SQlLMPwBegNZlsnDkGa0hX7DsH2cCltmUXQ90b5FH7A/DLMrPoQGM1mP3O4DwmrBOLV3e8c9h68rc8gaK77/X9LHOWVNYkgTmSJzvBnE3IV7DlfuDLT6GeLB7H7pNjj/HhZsE2be/Q+tBa7TaDxH306lG7HqoJ+0ySeSy9Kpgiemeakp+Ny2NdHrPlc3JUMGJsJjGJ+BM8RE1zXp7mNrfkBxX1hud/1dKqnj5XKzc+LZeuQmbHEyl6kJQjVZEyJAbwGUmM1S8YZeOqS9he5MZe5iU9ZLZhSnkiqkjXim0UvUJEVW1GH14fVtolq/8BUEsDBBQAAAAIAAAAlV0Fe4QnswEAABkDAAAWAAAARk9MTE9XVVBfTUFOSUZFU1QuanNvbn2SzWpbMRCF93kKc9chaDQajdRtoSuDQ2np0ow0o+aW6x/smxQT8u6VE9LW4HYh0GjEOZ905vlmsRiO9cE2MnxYwO253MvBtvN6I9ux2XFeHx/EU+ztoVUWjl60SKba0IllTAl8jtGheRcDC7qUJLhMUCoXn1jAMyQGkeFv/fkg43bcfl8f7Pg4XdqUiDkSUVAfY1XfqgFYgFwITXJSwpYqk3h2DAEsC3osxRBi1DebNk527HLPvejlp9Vyufr29X59/3n1ZfVxtbzb6O9u75fT/HodIaXb98M/TGSkVLDFWDiXTK30TZDSlHPKpq7VioG0388GBRMHk5hDyuxRKQ2vki9vykPbTdPu5+N+vR+n3Xy3P10jSUz+Com1DE3B1dZiNz+/n8AF5mxZxUgkomXw1ZwkYm2oqBBFQ+YA0C5JnuwwttN/OUL0fIXDt5Qsd5vKPdxuDkohSfUOHBi4ZgUIe/Zag2lFpJ6pmnXORMH5S475PGm7g9TJ1rvyw+o8Ptk/gCB4vAKEXj2XilJcwOaqCZyTgFpSxT4i5FxSY4QgLZm2Usg8UyFKhJrfP+bmvF5+AVBLAQIUAxQAAAAIAAAAlV1QTwDb8gUAAHQMAAAUAAAAAAAAAAAAAACAAQAAAABGT0xMT1dVUF9QUk9UT0NPTC5tZFBLAQIUAxQAAAAIAAAAlV0A2ow4bwoAADAiAAARAAAAAAAAAAAAAACAASQGAABmb2xsb3d1cF9waWxvdC5weVBLAQIUAxQAAAAIAAAAlV0FCNdOPAYAABMSAAAPAAAAAAAAAAAAAACAAcIQAAB2ZXJpZnlfcGlsb3QucHlQSwECFAMUAAAACAAAAJVdRCfZy1gCAACPBQAAGAAAAAAAAAAAAAAAgAErFwAAdGVzdF9vcmFjbGVfb2JqZWN0aXZlLnB5UEsBAhQDFAAAAAgAAACVXQV7hCezAQAAGQMAABYAAAAAAAAAAAAAAIABuRkAAEZPTExPV1VQX01BTklGRVNULmpzb25QSwUGAAAAAAUABQBIAQAAoBsAAAAA", validate=True)
+if hashlib.sha256(payload).hexdigest() != "f95dcdb33398bffae8cd06d6fc186ef4757982d01e07cc877caa24626b54cbd9":
+    raise ValueError("Follow-up bundle changed")
+with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+    for name in archive.namelist():
+        if Path(name).name != name or name in captured:
+            raise ValueError("Invalid or overlapping follow-up member")
+        captured[name] = archive.read(name)
+manifest = json.loads(captured["FOLLOWUP_MANIFEST.json"])
+for name, record in manifest["files"].items():
+    if len(captured[name]) != record["bytes"] or hashlib.sha256(captured[name]).hexdigest() != record["sha256"]:
+        raise ValueError("Follow-up source changed")
+output.mkdir(exist_ok=False)
+source = output / "pilot_source"
+source.mkdir()
+for name, payload in captured.items():
+    (source / name).write_bytes(payload)
+(output / "PARENT_MANIFEST.json").write_bytes(parent_bytes)
+sys.path.insert(0, str(source.resolve()))
+import followup_pilot
+from verify_pilot import arrays, verify
+
+suite = unittest.defaultTestLoader.discover(str(source), pattern="test_*objective.py")
+qualification = unittest.TextTestRunner(verbosity=2).run(suite)
+qualification_record = dict(tests_run=qualification.testsRun, successful=qualification.wasSuccessful(),
+                            failures=len(qualification.failures), errors=len(qualification.errors))
+(output / "QUALIFICATION.json").write_text(json.dumps(qualification_record, indent=2) + "\n")
+if not qualification.wasSuccessful():
+    raise RuntimeError("Qualification failed before follow-up training")
+reload_record = verify(source, prior / "training")
+(output / "RELOAD_V2.json").write_text(json.dumps(reload_record, indent=2) + "\n")
+result = followup_pilot.run(arrays(source / "data.npz"), arrays(source / "generator.npz"),
+                           arrays(source / "actor.npz"), output / "training")
+result.update(parent_manifest=parent, followup_manifest=manifest, qualification=qualification_record,
+              prior_reload_passed=reload_record["passed"])
+(output / "RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
+with tarfile.open(output / "followup_artifacts.tar.gz", "w:gz") as archive:
+    archive.add(output / "training", arcname="training")
+    for name in ("RESULT.json", "QUALIFICATION.json", "RELOAD_V2.json", "PARENT_MANIFEST.json"):
+        archive.add(output / name, arcname=name)
+    archive.add(source / "FOLLOWUP_MANIFEST.json", arcname="FOLLOWUP_MANIFEST.json")
+print(json.dumps(dict(completed=result["completed"], fits=len(result["fits"]),
+                     model_updates=result["completed_model_updates"],
+                     critic_only_updates=result["completed_critic_only_updates"])), flush=True)

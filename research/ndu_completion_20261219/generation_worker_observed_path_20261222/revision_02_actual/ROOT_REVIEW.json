@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.root.worker-v2.actual-failure.v1",
+  "actual_H": {
+    "id": "1a2ac34f445-d253-24746",
+    "request_digest": "aaac638ca4187cc272f7b61e1f41f60b610225a04da198db6e7b56ea1ca83e3e",
+    "terminal": {
+      "at_unix_ms": 1798185493243,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2ac34f445-d253-24746",
+      "launch_nonce": "cac3c60cc59b0607e2486b47f54882ba",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 419,
+          "stored": 419
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "result": {
+    "bytes": 2387061,
+    "sha256": "5c84ff5f4c263c86adeefa94fade375a83a1edf0143d6577ef50162a59268d48",
+    "full_raw_received": true,
+    "raw_parts": [
+      {
+        "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02_actual/RESULT.json.part001.b64",
+        "offset": 0,
+        "bytes": 524288,
+        "sha256": "8e9e1c73842c41396f829f75ec54ef15ded3b81b4b76c4911715c86737541df1"
+      },
+      {
+        "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02_actual/RESULT.json.part002.b64",
+        "offset": 524288,
+        "bytes": 524288,
+        "sha256": "762e5e64c7cd939e3371d43aa34bfca39abee3a3fa9153ad46954b86e71581e0"
+      },
+      {
+        "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02_actual/RESULT.json.part003.b64",
+        "offset": 1048576,
+        "bytes": 524288,
+        "sha256": "bea53ada72f41356569fb507e1cf714d1d50b6fd6cb91a8a044fb1ac7185b164"
+      },
+      {
+        "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02_actual/RESULT.json.part004.b64",
+        "offset": 1572864,
+        "bytes": 524288,
+        "sha256": "e5387e5774d89bad2d6619c750d3f71484fe58645695d359a5dd7f4ae5ce2881"
+      },
+      {
+        "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02_actual/RESULT.json.part005.b64",
+        "offset": 2097152,
+        "bytes": 289909,
+        "sha256": "c531935c64c3d3edb876cee9241d9d3d569bf39cf356c039f92f5e7045dca863"
+      }
+    ]
+  },
+  "manifest": {
+    "bytes": 120,
+    "sha256": "452494fa684efb28994aed96886d0586f40b150a9d9e754360f837eb2c0fee00",
+    "full_raw_received": true
+  },
+  "actual_passed": false,
+  "actual_cases": 0,
+  "phases": {
+    "admission": "incomplete",
+    "borrow": "not_run",
+    "compile": "not_run",
+    "copy": "not_run",
+    "profile": "not_run",
+    "runtime": "not_run"
+  },
+  "first_error": {
+    "message": "[Errno 13] Permission denied: '/proc/2433/cwd'",
+    "type": "PermissionError"
+  },
+  "current_observations": [
+    {
+      "IO_delta": {
+        "read_bytes": 2273,
+        "read_calls": 645,
+        "write_bytes": 0,
+        "write_calls": 0
+      },
+      "cgroups_read": 322,
+      "complete": false,
+      "cwd_read": 0,
+      "cwd_scope_uid": 1000,
+      "directory_entries": 776,
+      "elapsed_ns": 7580774,
+      "exact_unit": "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+      "first_error": {
+        "message": "[Errno 13] Permission denied: '/proc/2433/cwd'",
+        "type": "PermissionError"
+      },
+      "historical_process_group_absent": false,
+      "identity_sha256": null,
+      "label": "before_copy",
+      "matches": [],
+      "other_uid_cwd_not_read": 321,
+      "pids_enumerated": 713,
+      "readlink_attempts": 1,
+      "readlink_bytes": 0,
+      "readlink_returns": 0,
+      "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+      "sampled_not_atomic": true,
+      "started_ns": 1712204954163536,
+      "vanished": 0
+    }
+  ],
+  "source_before_after_exact": true,
+  "cleanup_errors": [],
+  "python_cleanup": [],
+  "scope": "Failure during read-only admission; no copy, Cargo, borrow, profile, or worker runtime cases ran. Original implementation already gated cwd reads on directory UID 1000. Actual cause of permission denial is not inferred from this trace. No privilege escalation or process cancellation was performed.",
+  "historical_process_group_absent": false,
+  "automatic_retry": false
+}

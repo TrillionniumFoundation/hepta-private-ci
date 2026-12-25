@@ -1,0 +1,78 @@
+--- baseline_core_r2/backtrack_runtime.py
++++ mixed96_core_v2/e96_backtrack_runtime.py
+@@ -1,9 +1,9 @@
+ """One isolated candidate reuses the original complete operators and their finally restoration."""
+ import time
+ import torch
++from backtrack_math import need
++from e96_staged_decision import assess
++from e96_bias_edit import E96BiasEdit
+-from backtrack_math import need, slot
+-from staged_decision import assess
+-from bias_edit import BiasEdit
+ from endpoint_pass import evaluate_seed, failure
+ from pinned_inputs import model_identity
+ from prototype import retain_partial
+@@ -69,12 +69,10 @@
+         checkpoint()
+         need(proposed["qualified"] is True and model_identity(model) == original,
+              "qualified_candidate_starts_from_original_baseline")
++        need(proposed["schema"] == "hepta.e96.strict-plus-sparse.slot.v1"
++             and len(proposed["actual_steps"]) == 96, "explicit_E96_verified_slot")
++        edit = E96BiasEdit(model, original, proposed)
+-        actual_slot = slot(proposed)
+-        values = tuple(float.fromhex(v) for v in actual_slot["proposed_bias_hex"])
+-        edit = BiasEdit(model, original, values)
+         edits[seed] = edit
+-        need([float(v).hex() for v in edit.before] == actual_slot["original_bias_hex"],
+-             "saved_direction_binds_actual_baseline_bias")
+         output.json("PROPOSAL.json", proposed)
+         for role in ("baseline", "candidate"):
+             for route in ROUTES:
+@@ -101,7 +99,7 @@
+              and all(r["complete"] and r["spec"]["seed"] == seed
+                      and r["spec"]["identifier"] == int(ids[0]) for r in witnesses),
+              "ten_complete_trial_witnesses")
++        output.arrays("CANDIDATE_BIAS.npz", edit.candidate_arrays())
+-        output.arrays("CANDIDATE_BIAS.npz", dict(image_refiner_2_bias=edit.candidate_array()))
+         output.close_stream("WITNESSES_TRACE.jsonl.gz")
+         need(output.records["WITNESSES_TRACE.jsonl.gz"] == 10 and not output.errors,
+              "trial_witness_evidence_closed")
+@@ -112,7 +110,8 @@
+              "ten_actual_trial_endpoint_matches")
+         output.json("WITNESSES_COMPLETE.json", witnesses)
+         report["summary"] = summary
++        report["decision_reference_observation"] = {}
++        report["decision"] = assess(summary, proposed, report["decision_reference_observation"])
+-        report["decision"] = assess(summary, proposed)
+         output.json("DECISION.json", report["decision"])
+         work.finish(summary)
+         checkpoint()
+@@ -132,13 +131,24 @@
+                 report["observer_restored"] = (("linear" in vars(model) and vars(model)["linear"] is prior)
+                                                if owned else "linear" not in vars(model))
+                 need(report["observer_restored"], "trial_observer_binding_restored")
++            except BaseException as error:
++                report["cleanup_errors"].append(failure(error))
++                if primary is None:
++                    primary, report["failure"] = error, failure(error)
++            try:
+                 roles = edit.report()
++                output.json("MODEL_ROLES.json", roles)
+                 if primary is None:
+                     expected_copies = 1045 if report["baseline_reuse_kind"] == "hit" else 2069
+                     need(roles["assignments"] == expected_copies
++                         and len(roles["assignment_events"]) == expected_copies
++                         and roles["role_calls_attempted"] == expected_copies
++                         and roles["parameter_copy_attempts"] == roles["parameter_copy_returns"] == 2 * expected_copies
++                         and roles["poisoned"] is False and roles["phase"] == "baseline"
++                         and all(len(e["copies"]) == 2 and e["validated"] is True
++                                 and all(c["returned"] is c["validated"] is True for c in e["copies"])
++                                 for e in roles["assignment_events"]),
++                         "exact_complete_trial_two_parameter_copies")
+-                         and len(roles["assignment_events"]) == expected_copies,
+-                         "exact_complete_trial_role_copies")
+-                output.json("MODEL_ROLES.json", roles)
+             except BaseException as error:
+                 report["cleanup_errors"].append(failure(error))
+                 if primary is None:

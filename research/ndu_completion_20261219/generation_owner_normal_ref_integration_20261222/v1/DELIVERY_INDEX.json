@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.generation.owner.normal-ref-integration.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_ref": "e167b8595493fa045abe03a34f76531b1cc6248b",
+  "last_observed_ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+  "all_payloads_full_readback_equal": true,
+  "files": [
+    {"path":"codex-rs/hepta-ndu/src/generation_execution.rs","bytes":11080,"sha256":"68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc","blob":"0317e270189f838bb8fc942becbc9a78c4b65cca","lines":330},
+    {"path":"codex-rs/hepta-ndu/src/generation_completion.rs","bytes":8757,"sha256":"c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f","blob":"1046258e8c2beb9de15554bda516b65133033b02","lines":229},
+    {"path":"codex-rs/hepta-ndu/src/lib.rs","bytes":10740,"sha256":"d08e436c97d4a8b344b3c90ad3951710493a593d6699c9c25013b118937947db","blob":"a011dc42c7b278d89dc134d28ad18be0a60b943b","lines":241},
+    {"path":"codex-rs/hepta-ndu/src/generation_execution_evidence.rs","bytes":8613,"sha256":"d4bdf870588d36c0dafbefa5bf42446ebd6148c77d32c25e101c66c85a31776a","blob":"930fede60066127dd6326726323a81dcadde0a5b","lines":244},
+    {"path":"codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs","bytes":10133,"sha256":"ec009f87da6441645ce34729cf1e988907c7ab4e8c3998204fc577e2ee793dab","blob":"b27b497e1488d6848923e18444ad884ff591d742","lines":235},
+    {"path":"OWNER_EVENT_HOOKS.patch","bytes":5013,"sha256":"31cba519da6655cfb32eb3a085ccebd31541467ce9703c6cbe3dbcb2ceda6e86","blob":"90e5cea776a06dfa245f6a4d942f17b45b78f63d","lines":148},
+    {"path":"ADD_OWNER_EVIDENCE.patch","bytes":8951,"sha256":"543546bc29c70b99b3d214eb42df850cde230a1198bb5027da2fba463a9c7533","blob":"fca18b5b62d8f9458efa44aa762e109781f10dd3","lines":247},
+    {"path":"ADD_OWNER_TESTS.patch","bytes":10468,"sha256":"488c308e74b7af7bc03df85ff7032d58cd8c57ed81bb0b37533608eaf997405a","blob":"8163f8b848b8fe69e0e23b231ba98265daf7d991","lines":238},
+    {"path":"INTEGRATION.json","bytes":11098,"sha256":"5fb21fcaf492c9f374f3fbc68b86f778320dd06fb9a13d09f397996ca9ea2396","blob":"15a1f33203cc1733a8cd8e26848af7907f1de2b3","lines":255},
+    {"path":"README_ZH.md","bytes":3951,"sha256":"a5c5ec2cc7062aa28c1f3b3c3bb09fe2bc9ad38e5c832a6ffb2a0a6e45be54ea","blob":"954be8e12b76be62cc6860bc629a222d6eec7fd0","lines":36},
+    {"path":"SOURCE_MANIFEST.json","bytes":2530,"sha256":"54266ced4e27e320caeab79003b939d225031318b1f21144558ae923d8393743","blob":"dfac58cad804a09400a0639eff44cb5464f0a731","lines":18}
+  ],
+  "production_groups": [
+    {"group":0,"targets":["codex-rs/hepta-ndu/src/generation_execution_evidence.rs","codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs"],"actual_added":479,"actual_deleted":0},
+    {"group":1,"targets":["codex-rs/hepta-ndu/src/generation_execution.rs","codex-rs/hepta-ndu/src/generation_completion.rs","codex-rs/hepta-ndu/src/lib.rs"],"actual_added":56,"actual_deleted":1}
+  ],
+  "archive_groups": [
+    {"group":2,"targets":["ADD_OWNER_EVIDENCE.patch","ADD_OWNER_TESTS.patch"],"added":485,"deleted":0},
+    {"group":3,"targets":["INTEGRATION.json","README_ZH.md","SOURCE_MANIFEST.json","DELIVERY_INDEX.json"],"maximum_added":360,"deleted":0}
+  ],
+  "archive_prefix": "research/ndu_completion_20261219/generation_owner_normal_ref_integration_20261222/v1/",
+  "reuse_existing_hook_patch": "research/ndu_completion_20261219/generation_owner_observed_path_20261222/v1/OWNER_EVENT_HOOKS.patch",
+  "normal_ref_build_performed": false,
+  "execution": "No H/host/import/AST/Cargo/model/tree/commit/ref write; immutable blob creation and readback only."
+}

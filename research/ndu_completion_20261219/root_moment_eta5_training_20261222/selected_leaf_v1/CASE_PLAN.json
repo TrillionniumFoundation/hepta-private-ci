@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.selected-leaf.synthetic-case-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "tests": [
+    {
+      "number": 1,
+      "name": "test_01_support_boundaries_and_explicit_rng",
+      "oracle": "Integer CDF right endpoints enumerate every leaf; q>=1/(8N). Two explicit local CPU generators return identical words and do not change global RNG."
+    },
+    {
+      "number": 2,
+      "name": "test_02_selected_values_match_full_tree",
+      "oracle": "Five selected route p, quality and physical cost equal corresponding complete-tree leaf values at the fixed tolerances."
+    },
+    {
+      "number": 3,
+      "name": "test_03_no_full_tree_and_per_operator_mac",
+      "oracle": "25 exact event names/dimensions; B=2, n=(1,2,3,4,5): 210560 returned MAC and 30 root-moment exp elements; no tree/objective call."
+    },
+    {
+      "number": 4,
+      "name": "test_04_full_support_expectation_and_all_parameter_gradients",
+      "oracle": "For actor_only/generator_only/joint, sum of all q*importance per stratum equals full M and every active parameter gradient; no missing-gradient normalization."
+    },
+    {
+      "number": 5,
+      "name": "test_05_one_leaf_each_stratum_independent_scalar_formula",
+      "oracle": "One selected leaf in each stratum matches an independent full-tree scalar math.fsum/exp oracle without dividing by five; 65536 MAC for B=2."
+    },
+    {
+      "number": 6,
+      "name": "test_06_probability_gradient_and_stopped_proposal",
+      "oracle": "dp/dz=p(1-p), derivative p(1-p)*(exp(-1)-exp(-4)); proposal gradient is None."
+    },
+    {
+      "number": 7,
+      "name": "test_07_reward_gradient",
+      "oracle": "Reward derivative is -1.25*exp(-2), strictly negative."
+    },
+    {
+      "number": 8,
+      "name": "test_08_fixed_cost_probability_gradient",
+      "oracle": "Fixed costs6080/14496 affect probability gradient by dp*(exp[-5(.5-FEE*6080)]-exp[-5(.5-FEE*14496)]); dE[c]=dp*(6080-14496)."
+    },
+    {
+      "number": 9,
+      "name": "test_09_sample_count_weighted_context_batches",
+      "oracle": "At one parameter point, B=4 selected gradient/value equals (B=1 +3*B=3)/4."
+    },
+    {
+      "number": 10,
+      "name": "test_10_original_default_and_state_are_unchanged",
+      "oracle": "Unmodified original default values and gradients are torch.equal; all model state and global RNG are unchanged."
+    },
+    {
+      "number": 11,
+      "name": "test_11_invalid_contracts_reject_before_forward",
+      "oracle": "Eleven specified invalid plans/modes reject before any linear MAC and save ValueError as first_error."
+    },
+    {
+      "number": 12,
+      "name": "test_12_budget_and_partial_failure_ledger",
+      "oracle": "Budget65535 rejects plan65536 before forward; injected fifteenth linear call retains14 returns,4096 attempted-only MAC and4 prior exp elements."
+    }
+  ],
+  "expected_selected_calls": {
+    "total": 23,
+    "complete": 10,
+    "expected_rejected": 13
+  },
+  "expected_other_calls": {
+    "importance_units": 3,
+    "reference": 8,
+    "reverse": 14
+  },
+  "expected_logical_costs": {
+    "selected_attempted_mac": 13907008,
+    "selected_returned_mac": 13902912,
+    "reference_returned_mac": 10342912,
+    "moment_exp_selected_and_units": 2050,
+    "moment_exp_reference": 3200,
+    "explicit_random_words": 60
+  },
+  "fixtures": {
+    "input_max_batch": 4,
+    "checkpoint_reads": 0,
+    "training_data_reads": 0,
+    "optimizer_updates": 0,
+    "all_inputs": "fixed synthetic arrays from the separately read source formula",
+    "finite_model_graphs": true
+  },
+  "comparison": {
+    "default_values_and_gradients": "torch.equal",
+    "selected_vector_rtol": 2e-10,
+    "selected_vector_atol": 2e-11,
+    "scalar_rtol": 2e-11,
+    "scalar_atol": 2e-12
+  },
+  "execution": {
+    "program": "test_selected_leaf.py",
+    "adjacent_modules": [
+      "model.py",
+      "reference_model.py",
+      "selected_leaf.py"
+    ],
+    "python_numpy_torch_epoch": "Root must explicitly bind the current approved CPU float64 runtime",
+    "threads": 2,
+    "interop_threads": 1,
+    "deterministic_algorithms": true,
+    "outer_time_memory_H_limits": null,
+    "H": null,
+    "actual_results": null
+  },
+  "scope": "Numerical synthetic regression, not training, physical qplus, current full-fit equivalence in distribution, or a new sample-efficiency result."
+}

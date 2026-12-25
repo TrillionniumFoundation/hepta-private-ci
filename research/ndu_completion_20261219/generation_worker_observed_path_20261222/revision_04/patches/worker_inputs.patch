@@ -1,0 +1,71 @@
+--- a/worker_inputs.py
++++ b/worker_inputs.py
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3")
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4")
+ TREE = RUN_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+ DEPS = RUN_ROOT / "dependency_run_v1"
+@@ -93,6 +93,50 @@
+             "actual_H": V2_H, "actual_cases": 0, "historical_process_group_absent": False}
+ 
+ 
++RETAINED_V3 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3")
++V3_RESULT = {"bytes": 3964518, "sha256": "33fd97d51f869cb8e17cee2821135d2ef074c6fb4aeb85aa621b1bac714b5e02"}
++V3_MANIFEST = {"bytes": 939, "sha256": "042ced77f9567024b6084ff4de1658b976bc288da39b6500b90fdd4ba9d98158"}
++V3_H = {"job_id": "1a2ac571375-d253-24c04",
++    "request_digest": "888518352c4862afc00cdde13bea87b591706176e89ee09f87e53cd6fce8f65e",
++    "exit_code": 1, "complete": True, "durable": True, "terminal_confirmed": True,
++    "stdout_eof": True, "stderr_eof": True, "timed_out": False, "cancelled": False}
++
++
++def retained_v3_failure(authority, deadline):
++    require(authority["retained_v3_H"] == V3_H and
++            authority["retained_v3_result"] == V3_RESULT and
++            authority["retained_v3_manifest"] == V3_MANIFEST, "exact_closed_v3_failure_authority")
++    output = RETAINED_V3 / "validation_run_v1"
++    manifest = pinned_json(output / "OUTPUT_MANIFEST.json", V3_MANIFEST, deadline)
++    require(len(manifest["files"]) == 7 and manifest["files"]["RESULT.json"] == V3_RESULT,
++            "complete_original_v3_manifest")
++    failure = pinned_json(output / "RESULT.json", V3_RESULT, deadline)
++    require(failure["schema"] == "ndu.worker.observed-path-real-seventeen.v3" and
++            failure["passed"] is False and failure["passed_cases"] == 0 and
++            failure["source_freeze_sha256"] == "db98d772304c66691b8b678cdf3216a407ee72df6570bc815e0898902c0b09e7" and
++            failure["source_before"] == failure["source_after"] and
++            failure["phases"] == dict(admission="completed", copy="completed", profile="incomplete",
++                compile="not_run", borrow="not_run", runtime="not_run", memory="not_run") and
++            failure["first_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"} and
++            failure["cleanup_errors"] == [] and failure["python_cleanup"] == [] and
++            len(failure["commands"]) == 1, "original_v3_profile_failure_preserved")
++    command = failure["commands"][0]
++    name = "commands/six_explicit_profile_tests.receipt.json"
++    receipt_pin = manifest["files"][name]
++    receipt = pinned_json(output / name, receipt_pin, deadline)
++    require(command["name"] == "six_explicit_profile_tests" and command["expected_exit"] == 0 and
++            command["receipt_pin"] == receipt_pin and command["receipt"] == receipt and
++            type(receipt["returncode"]) is int and receipt["returncode"] == 101 and
++            all(receipt[k] is True for k in
++                ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
++            receipt["eof"] == {"stdout": True, "stderr": True} and receipt["cleanup_error"] is None,
++            "v3_single_closed_nonzero_profile_command")
++    return {"root": str(RETAINED_V3), "result": V3_RESULT, "manifest": V3_MANIFEST,
++            "receipt": receipt_pin, "actual_H": V3_H, "framework_completed_cases": 0,
++            "profile_command_exit": 101, "v3_command_process_group_absent": True,
++            "v1_historical_process_group_absent": False}
++
++
+ def dependent_cache(authority, deadline):
+     from worker_cache_reuse import prepare
+     return prepare(authority, deadline)
+@@ -217,7 +261,7 @@
+     write_new(dest, raw)
+     os.chmod(dest, 0o644)
+     observed[rel] = {"mode": "100644", "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+-    require(len(observed) == 10454 and sum(r["bytes"] for r in observed.values()) == 110242354,
++    require(len(observed) == 10454 and sum(r["bytes"] for r in observed.values()) == 110242454,
+             "exact_successor_tree_count_bytes")
+     tree_identities(TREE, observed, deadline)
+     for directory in TREE.parents:

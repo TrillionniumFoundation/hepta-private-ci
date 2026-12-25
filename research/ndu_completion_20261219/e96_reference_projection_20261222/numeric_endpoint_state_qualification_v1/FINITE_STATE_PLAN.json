@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.e96.robust-endpoint.finite-state-plan.v1",
+  "source_only": true,
+  "executed": false,
+  "new_owner": false,
+  "cases": [
+    {
+      "id": "all_word_rejected",
+      "physical_trials": 0,
+      "started_seeds": [],
+      "status": "all_word_slots_rejected"
+    },
+    {
+      "id": "all_word_unresolved",
+      "physical_trials": 0,
+      "started_seeds": [],
+      "status": "not_accepted_with_word_reference_unresolved"
+    },
+    {
+      "id": "only_one_seed_starts",
+      "physical_trials": 1,
+      "origin_rows": 512,
+      "hit_rows": 0,
+      "other_origins_absent": true
+    },
+    {
+      "id": "delayed_first_qualified_slot",
+      "first_origin_k": 3,
+      "no_earlier_physical_or_origin": true
+    },
+    {
+      "id": "same_seed_origin_then_hit",
+      "physical_trials": 2,
+      "origin_rows": 512,
+      "hit_rows": 512
+    },
+    {
+      "id": "first_five_gate_accept",
+      "remaining_same_seed_state": "not_run_after_first_accept",
+      "word_statuses_retained": true
+    },
+    {
+      "id": "reserved_then_failure",
+      "complete": false,
+      "can_resume": false
+    },
+    {
+      "id": "unresolved_and_actual_rejected",
+      "status": "not_accepted_with_word_reference_unresolved",
+      "not_infeasibility": true
+    },
+    {
+      "id": "forged_origin_for_unstarted_seed",
+      "expected": "reject"
+    },
+    {
+      "id": "forged_three_origin_fee",
+      "expected": "reject"
+    }
+  ],
+  "note": "Finite source scenarios for the existing qualification/parent context; no new execution request is included."
+}

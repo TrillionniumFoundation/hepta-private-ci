@@ -1,0 +1,481 @@
+--- a/word_saved_calls.py
++++ b/word_saved_calls.py
+@@ -1,4 +1,4 @@
++"""Original saved-word Calls plus three pure-interior independent reference checks."""
+-"""Bounded word API persistence using the already executed direct-entry byte owner."""
+ import json
+ from vertex_saved_calls import Calls
+ from vertex_lp_work import need
+@@ -6,7 +6,7 @@
+ 
+ class WordCalls(Calls):
+     def __init__(self,book,output,checkpoint,state):
++        super().__init__(book,output,checkpoint,state,57)
+-        super().__init__(book,output,checkpoint,state,54)
+         state["word_API_observations"] = {}
+ 
+     def save(self,name,value):
+@@ -15,11 +15,11 @@
+         return super().save(name,value)
+ 
+     def invoke(self,label,role,callback):
++        need(role in ("matrix_prepare","interior_reference_check","word_form","word_check","word_boundary"),"fixed_word_API_role")
+-        need(role in ("matrix_prepare","word_form","word_check","word_boundary"),"fixed_word_API_role")
+         def called(observation):
+             self.reserve(dict(phase="word_role_bound",role=role,
+                 registered_scalar_upper=0 if role=="matrix_prepare" else 1000000,
++                canonical_input_records_upper=196704 if role in ("matrix_prepare","interior_reference_check") else 96,
+-                canonical_input_records_upper=196704 if role=="matrix_prepare" else 96,
+                 exact_word_operations_separately_observed=True,
+                 normal_path_bound_not_an_extra_charge=True))
+             try:
+@@ -40,7 +40,7 @@
+     def report(self):
+         result = super().report()
+         calls = self.state["api_calls"]
++        roles = ("matrix_prepare","interior_reference_check","word_form","word_check","word_boundary")
+-        roles = ("matrix_prepare","word_form","word_check","word_boundary")
+         result["attempted_by_role"] = {r:sum(c["attempted"] and c["role"]==r for c in calls) for r in roles}
+         result["returned_by_role"] = {r:sum(c["returned"] and c["role"]==r for c in calls) for r in roles}
+         values = list(self.state["word_API_observations"].values())
+@@ -56,5 +56,6 @@
+         result["scope"] = ("Each normal full-matrix form/check scans 2048 rows: 983040 registered scalar operations, "
+             "plus the exact uniform objective and word operations. Matrix preparations parse all "
+             "196704 coefficients each; parsing is separate from registered scalar operations. "
++            "Each pure-interior check adds one 2049-row objective/constraint scan and a zero-dual bound. "
+             "Every complete or failed observation is retained, not a CPU/GCD/serialization count.")
+         return result
+--- a/word_lineage.py
++++ b/word_lineage.py
+@@ -3,7 +3,8 @@
+ from vertex_lp_work import Work, ZERO, RETURN_BITS, need, record
+ from vertex_lp_check import same
+ from vertex_matrix_io import Lines
++from vertex_saved_calls import failure,compact
++from pure_interior_witness import PINS
+-from vertex_saved_calls import failure
+ 
+ NUMERIC_MANIFEST = dict(bytes=2187,sha256="1c72f32b1b472b24bc5fd245b4ce17cbac7aaf7869300a225be5cbf9972e6970")
+ NUMERIC_RESULT = dict(bytes=542977,sha256="eaadd0bd3d37e390469e64ae51129dbe88edb7984bcb1b911aa74a4f0b2f9c6f")
+@@ -27,7 +28,7 @@
+     admitted_H(public)
+     work,stream,primary = Work(checkpoint,"saved_numeric_products_join"),None,None
+     metadata = plan["numeric_metadata"]
++    observation.update(complete=False,book_pins={},header_pins={},interior_pins={},groups=[])
+-    observation.update(complete=False,book_pins={},header_pins={},groups=[])
+     try:
+         need(set(metadata)=={"manifest","result","products"},"exact_prior_numeric_metadata")
+         documents = {}
+@@ -73,6 +74,24 @@
+                  and same(matches[0]["output_identity"],pin),"same_durable_independent_API_identity")
+             observation["header_pins"][str(seed)] = pin
+             checks[seed] = value
++        interiors = {}
++        for seed in plan["matrix_plan"]["seeds"]:
++            role = str(seed)+"/interior_proposal"
++            value = reader.json(role)
++            pin = {k:reader.pins[role][k] for k in ("bytes","sha256")}
++            name = "S"+str(seed)+"_interior_proposal.json"
++            matches = [c for c in actual["progress"]["api_calls"] if c["label"]==name[:-5]]
++            need(same(pin,PINS[seed]) and same(pin,manifest["files"][name])
++                 and len(matches)==1 and matches[0]["role"]=="proposal"
++                 and all(matches[0][k] is True for k in ("attempted","returned","saved"))
++                 and matches[0]["output_file"]==name and same(matches[0]["output_identity"],pin)
++                 and study["seed_outcomes"][str(seed)]["strict_interior"]["file"]==name
++                 and value["seed"]==seed and value["mode"]=="strict_interior"
++                 and value["complete"] is True and value["observation"]["complete"] is True
++                 and same(compact(value["observation"]),matches[0]["observation"]),
++                 "whole_original_interior_bytes_join_actual_durable_API")
++            observation["interior_pins"][str(seed)] = pin
++            interiors[seed] = value
+         pin = metadata["products"]
+         need(same({k:pin[k] for k in ("bytes","sha256")},manifest["files"]["CHECK_PRODUCTS.jsonl.gz"]),
+              "whole_original_products_gzip_identity")
+@@ -116,7 +135,7 @@
+         checkpoint()
+         observation.update(complete=True,products=6432,registered_scope="Saved interval consistency only; "
+             "original row products are recomputed on every future actual stored step.",actual_H=public)
++        return interiors
+-        return checks
+     except BaseException as error:
+         primary = error
+         observation["failure"] = failure(error)
+--- a/word_matrix_study.py
++++ b/word_matrix_study.py
+@@ -1,4 +1,4 @@
++"""Three original interior proposals, newly checked at alpha zero, then the fixed word grid."""
+-"""Three admitted witnesses to fixed eight stored-word steps; no LP/AD/model work."""
+ import time
+ from vertex_lp_fields import ORDER
+ from vertex_lp_work import need
+@@ -8,6 +8,7 @@
+ from robust_word_slot import prepare_matrix,form,verify
+ from word_saved_calls import WordCalls
+ from word_lineage import consume
++from pure_interior_witness import verify as verify_interior, PINS
+ 
+ 
+ def execute(plan,reader,book,output,checkpoint,final_checkpoint,public,state):
+@@ -39,6 +40,28 @@
+                 state["cleanup_failures"].append(failure(cleanup))
+                 if first is not None: first.add_note(str(cleanup))
+                 else: raise
++    def checked_interior(raw,seed,proposal):
++        stream = reader.lines_from_bytes(raw,"S"+str(seed)+"_interior_reference")
++        primary = None
++        try:
++            answer = calls.invoke("S"+str(seed)+"_pure_interior_check","interior_reference_check",
++                lambda obs:verify_interior(records(stream),identifiers,list(ORDER),
++                                           proposal,PINS[seed],checkpoint,obs))
++            last = state["api_calls"][-1]
++            state["seed_outcomes"][str(seed)]["interior_check"] = dict(
++                file=last["output_file"],identity=last["output_identity"],
++                status=answer["status"],positive_direction_verified=answer["positive_direction_verified"])
++            return answer
++        except BaseException as error:
++            primary = error
++            raise
++        finally:
++            try:
++                stream.close()
++            except BaseException as cleanup:
++                state["cleanup_failures"].append(failure(cleanup))
++                if primary is not None: primary.add_note(str(cleanup))
++                else: raise
+     def formed(matrix,original,witness,k,observation):
+         value = form(matrix,original,witness,k,checkpoint,observation)
+         return dict(schema="hepta.robust-vertex.saved-word-form.v1",slot=value,observation=observation)
+@@ -49,15 +72,16 @@
+             source_form=source,independent_full_2048_rows=True,observation=observation,
+             new_model_calls=0,new_AD_calls=0,new_LP_calls=0,actual_endpoints_evaluated=False)
+     try:
++        need(plan["schema"]=="hepta.e96.pure-interior.word-inputs.v1"
+-        need(plan["schema"]=="hepta.robust-vertex.word-inputs.v1"
+              and plan["fixed_seeds"]==[7103,8207,9301] and plan["fixed_k"]==list(range(8))
+              and plan["fixed_radius"]==[1,16] and plan["fixed_epsilon"]==[1,512]
+              and plan["fixed_eta"]==5,"unchanged_word_stage_domain")
+         output.append("EVENTS.jsonl.gz",dict(event="fixed_word_stage_started",
+             seeds=plan["fixed_seeds"],k=plan["fixed_k"],matrix_preparations_upper=6,
++            word_forms_upper=24,word_checks_upper=24,independent_interior_checks_upper=3,
++            alpha=[0,1],new_model_calls=0,new_AD_calls=0,new_LP_calls=0))
+-            word_forms_upper=24,word_checks_upper=24,new_model_calls=0,new_AD_calls=0,new_LP_calls=0))
+         identifiers = origin(reader,plan["matrix_plan"])
++        proposals = consume(plan,reader,book,public,checkpoint,state["numeric_lineage"])
+-        witnesses = consume(plan,reader,book,public,checkpoint,state["numeric_lineage"])
+         state["input_admission_complete"] = True
+         for seed in plan["fixed_seeds"]:
+             key,orig_role = str(seed),str(seed)+"/original_words"
+@@ -66,11 +90,18 @@
+                  plan["original_checkpoint_pins"][key]),"same_actual_original_checkpoint_words")
+             state["seed_outcomes"][key]["status"] = "started"
+             raw = reader.read(key+"/vertices")
++            witness = checked_interior(raw,seed,proposals[seed])
++            if witness["positive_direction_verified"] is not True:
++                state["seed_outcomes"][key].update(status="interior_not_certified",complete=True,
++                    slots=[dict(k=k,status="not_run",qualified=False,
++                                reason="pure_interior_reference_witness_not_certified") for k in plan["fixed_k"]])
++                del raw
++                continue
+             matrix = prepare(raw,seed,"producer_matrix")
+             forms = []
+             for k in plan["fixed_k"]:
+                 label = "S"+key+"_k"+str(k)+"_form"
++                calls.invoke(label,"word_form",lambda obs,k=k:formed(matrix,original,witness,k,obs))
+-                calls.invoke(label,"word_form",lambda obs,k=k:formed(matrix,original,witnesses[seed],k,obs))
+                 last = state["api_calls"][-1]
+                 forms.append(dict(file=last["output_file"],identity=last["output_identity"]))
+             del matrix
+@@ -81,7 +112,7 @@
+                      and saved["observation"]["status"]=="formed","durable_full_saved_form_before_verification")
+                 checked = calls.invoke("S"+key+"_k"+str(k)+"_check","word_check",
+                     lambda obs,k=k,saved=saved,source=source:verified(
++                        independent,original,witness,k,saved,source,obs))
+-                        independent,original,witnesses[seed],k,saved,source,obs))
+                 state["seed_outcomes"][key]["slots"].append(dict(k=k,
+                     status=checked["reference_status"],qualified=checked["qualified"],
+                     form=source,check=dict(file=state["api_calls"][-1]["output_file"],
+@@ -90,17 +121,22 @@
+             state["seed_outcomes"][key].update(status="complete",complete=True)
+             del independent,raw
+         need(set(reader.before)==set(plan["pins"]) and not state["cleanup_failures"],
++             "all_nineteen_fixed_word_inputs_consumed")
+-             "all_sixteen_fixed_word_inputs_consumed")
+         checkpoint()
+         values = list(state["seed_outcomes"].values())
++        admitted = sum(v["interior_check"]["positive_direction_verified"] is True for v in values)
++        return dict(schema="hepta.e96.pure-interior.word-study.v1",passed=True,
++            all_three_witnesses_admitted=admitted==3,positive_seed_count=admitted,
++            completed_independent_interior_checks=3,alpha=[0,1],
++            proposal_policy="predeclared_pure_interior_alpha_zero",
++            seed_outcomes=state["seed_outcomes"],
++            completed_forms=8*admitted,completed_independent_word_checks=8*admitted,
+-        return dict(schema="hepta.robust-vertex.word-study.v1",passed=True,
+-            all_three_witnesses_admitted=True,seed_outcomes=state["seed_outcomes"],
+-            completed_forms=24,completed_independent_word_checks=24,
+             qualified_slots=sum(s["qualified"] for v in values for s in v["slots"]),
+             all_slots_qualified=all(s["qualified"] for v in values for s in v["slots"]),
+             physical_model_eligibility_requires_same_saved_verified_slot=True,
+             finite_grid_success_guaranteed=False,new_model_calls=0,new_AD_calls=0,new_LP_calls=0,
+             actual_endpoints_evaluated=False,actual_robust_endpoint_evaluated=False,
++            closed_root_upper_from_zero_dual=True,reference_optimality_claimed=False,
+             uniform_objective_unchanged=True,epsilon=[1,512],eta=5,radius=[1,16],k=list(range(8)),
+             reference_rows_are_not_integer_qplus_derivatives=True,unexposed_data_used=False)
+     except BaseException as error:
+--- a/vertex_matrix_io.py
++++ b/vertex_matrix_io.py
+@@ -1,4 +1,4 @@
++"""Pure-interior saved inputs: original byte/stream caps; nineteen first/final reads."""
+-"""Saved matrix byte profile: two pinned passes, bounded replay, no NPZ/model work."""
+ import gzip
+ import hashlib
+ import io
+@@ -9,7 +9,7 @@
+ import time
+ from vertex_lp_work import need
+ 
++READ_BYTES, READ_CALLS, FILE_BYTES = 128 << 20, 38, 32 << 20
+-READ_BYTES, READ_CALLS, FILE_BYTES = 128 << 20, 32, 32 << 20
+ LINE_BYTES, STREAM_BYTES, STREAM_COUNT = 1 << 20, 128 << 20, 12
+ 
+ 
+--- a/run_word_vertex.py
++++ b/run_pure_interior_words.py
+@@ -178,7 +178,7 @@
+         item.update(complete=True, **pin)
+         return pin
+ 
++"""One new alpha-zero saved-word stage; original owner, exact kernels, and prior finite evidence."""
+-"""Two separately authorized bounded stages using the already executed direct-entry helpers."""
+ import json
+ from pathlib import Path
+ import sys
+@@ -188,7 +188,11 @@
+ CORE = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/core_review_v1")
+ LEGACY = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2")
+ NUMERIC = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_core_review_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-e96-pure-interior-source-282018167c22-v1/word_execution_review_v2")
++WORD_PARENT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_word_execution_review_v1")
++WORD_PARENT_PIN = dict(bytes=2153,sha256="5419f67b480c29fb5b00d3be074952813bdbdadf71d07d99a69c31b27feb7809")
++PURE = Path("/home/qian-qi/.cache/ndu-e96-pure-interior-source-282018167c22-v1/core_review_v1")
++PURE_PIN = dict(bytes=709,sha256="4183c5edd29a0b06b685669e8dff5efd36e4fc6194851a7feaecc68f837f88d8")
+-ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_word_execution_review_v1")
+ NUMERIC_ENTRY = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v2")
+ NUMERIC_ENTRY_PIN = dict(bytes=1492,sha256="65cc3d7f1a7ccf1280f6ac8a9426f86aaec8126927fe62db6afce824eff75805")
+ WORD = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_word_bridge_review_v1")
+@@ -199,6 +203,26 @@
+ NUMERIC_PIN = dict(bytes=1559,sha256="fa261aea38b666e023ff77d077b45459abefeb0a9b1bb491b7c1d393f5bfb273")
+ CORE_PIN = dict(bytes=3053,sha256="d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7")
+ CONTROL_NAMES = {
++ ROOT:(
++    ".hepta-lock-0d82f8b5c421182d1d1a55a6",
++    ".hepta-lock-23c61653dfbef2907ae4a86e",
++    ".hepta-lock-26fce7cc02f73f6a0b16ffc4",
++    ".hepta-lock-2b85fa969faa6fab62b49717",
++    ".hepta-lock-3dcc7ac2187cb509d98797be",
++    ".hepta-lock-49bc623deb4e770f05941ce6",
++    ".hepta-lock-50ce394fa1eb076a8b4d0cf1",
++    ".hepta-lock-6a921e6ed8b9a6f5ae97e25e",
++    ".hepta-lock-7587dfb745b9f5e9de33774c",
++    ".hepta-lock-772c6c05dc5bce3d5d9f97d8",
++    ".hepta-lock-7f7918c52abb3c2dbc439153",
++    ".hepta-lock-a8eddcace8b4b0a8f0cc1e23",
++    ".hepta-lock-b4cd0c3ab7e364afabcb3280",
++    ".hepta-lock-be0e1fdd99c1a0add5265f83",
++    ".hepta-lock-cba86545050ed13393f42514",
++    ".hepta-lock-f964f2265d95aaee5897412e",
++ ),
++ PURE:(".hepta-lock-49bc623deb4e770f05941ce6",
++       ".hepta-lock-994731806d1aeb7943def67c"),
+  PARENT:(
+     ".hepta-lock-11450007c5ee76cac9ebe665",
+     ".hepta-lock-23c61653dfbef2907ae4a86e",
+@@ -225,11 +249,9 @@
+     ".hepta-lock-b03b8959c533490e757fb0e1",
+  ),
+ }
++RUNS = {"actual":dict(root="/home/qian-qi/.cache/ndu-e96-pure-interior-word-result-282018167c22-v1",
++    key="ndu-e96-pure-interior-word-actual-282018167c22-v1",work_seconds=840,final_seconds=880)}
++OLD_QUALIFICATION = Path("/home/qian-qi/.cache/ndu-e96-robust-word-qualification-282018167c22-v1")
+-RUNS = {
+- "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-word-qualification-282018167c22-v1",
+-    key="ndu-e96-robust-word-qualification-282018167c22-v1",work_seconds=240,final_seconds=280),
+- "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-word-result-282018167c22-v1",
+-    key="ndu-e96-robust-word-actual-282018167c22-v1",work_seconds=840,final_seconds=880)}
+ 
+ 
+ def qualification(book, value, source_pin):
+@@ -244,8 +266,12 @@
+          and type(public["exit_code"]) is int and public["exit_code"]==0
+          and all(public[k] is True for k in ("complete","durable","terminal_confirmed",
+                                            "stdout_eof","stderr_eof")), "real_qualification_terminal")
++    path = OLD_QUALIFICATION/"RESULT.json"
+-    path = Path(RUNS["qualification"]["root"])/"RESULT.json"
+     result, observed = book.json(path,value["result"],8 << 20)
++    need(public["job_id"]=="1a2a91566a0-d253-1e9d0"
++         and public["request_digest"]=="adf0b3227b491690bbaed34009bd255ec2424787d2c2a0b4ceb9e34cde703044"
++         and observed==dict(bytes=681762,sha256="4fc61b70452b5625ac6b554f6cbd5ec6acd309026c56c86472b434e3af6c10cf"),
++         "fixed_original_word_qualification_H_and_result")
+     study = result["study"]
+     need(result["stage"]=="qualification" and result["passed"] is True
+          and result["failure"] is None and result["source_manifest"]==source_pin
+@@ -260,7 +286,9 @@
+          and study["complete_full_row_checks"]==3 and study["expected_API_rejections"]==4
+          and result["progress"]["cleanup_failures"]==[]
+          and result["output"]["errors"]==[], "same_source_complete_finite_qualification")
++    return dict(result=observed,H=public,source_manifest=source_pin,
++        scope="Actual 12-case/19-API evidence for unchanged word kernels only; not this new caller.",
++        new_caller_qualification_claimed=False)
+-    return dict(result=observed,H=public)
+ 
+ 
+ def main():
+@@ -281,7 +309,7 @@
+     bootstrap(boot)
+     from e96_qual_owner_io import Book, inventory, need
+     import e96_qual_owner_gate as gate
++    need(__debug__ and Path(__file__).resolve(strict=True)==ROOT/"run_pure_interior_words.py",
+-    need(__debug__ and Path(__file__).resolve(strict=True)==ROOT/"run_word_vertex.py",
+          "fixed_unoptimized_vertex_entry")
+     book = Book(checkpoint)
+     auth, auth_pin = book.json(Path(sys.argv[2]))
+@@ -289,13 +317,16 @@
+          and set(auth)=={"schema","stage","idempotency_key","run_root","source_manifest",
+                         "publications","qualification","actual_word_stage_authorized",
+                         "model_or_AD_authorized","numeric_actual_H"}
++         and auth["schema"]=="hepta.e96.pure-interior.word-authorization.v1"
+-         and auth["schema"]=="hepta.robust-vertex.word-authorization.v1"
+          and auth["stage"]==stage and auth["idempotency_key"]==profile["key"]
+          and auth["run_root"]==str(run) and auth["model_or_AD_authorized"] is False
+          and auth["actual_word_stage_authorized"] is (stage=="actual")
++         and set(auth["publications"])=={"entry","pure_core","parent_word_entry","word_math","numeric_entry","parent_entry","core","numeric_core","legacy_execution"}, "single_stage_actual_authorization")
+-         and set(auth["publications"])=={"entry","word_math","numeric_entry","parent_entry","core","numeric_core","legacy_execution"}, "single_stage_actual_authorization")
+     own, own_pin = book.json(ROOT/"SOURCE_MANIFEST.json",auth["source_manifest"])
+     gate.publication(auth["publications"]["entry"],own_pin["sha256"])
++    gate.publication(auth["publications"]["pure_core"],PURE_PIN["sha256"])
++    gate.publication(auth["publications"]["parent_word_entry"],WORD_PARENT_PIN["sha256"],
++                     "4d0a4c437b42a4fa57e1033ef2bf6af760dc5524")
+     gate.publication(auth["publications"]["word_math"],WORD_PIN["sha256"])
+     gate.publication(auth["publications"]["numeric_entry"],NUMERIC_ENTRY_PIN["sha256"],
+                      "d2ab16dc0eefea1f24e13a613a92c2062cc48374")
+@@ -307,12 +338,7 @@
+                      "9b77e0534e7db3a645d3d0a65355c437c6cca397")
+     gate.publication(auth["publications"]["legacy_execution"],LEGACY_PIN["sha256"],
+                      "f57d575b01251a78d10ddf43edc67bb751b33ead")
++    prior = qualification(book,auth["qualification"],WORD_PARENT_PIN)
+-    if stage=="actual":
+-        prior = qualification(book,auth["qualification"],own_pin)
+-    else:
+-        need(auth["qualification"] is None and auth["numeric_actual_H"] is None,
+-             "qualification_cannot_consume_actual_witness")
+-        prior = None
+     parent, unused = book.json(PARENT/"SOURCE_MANIFEST.json",PARENT_PIN)
+     bindings, unused = book.json(ROOT/"DEPENDENCIES.json",own["files"]["DEPENDENCIES.json"])
+     need(run.parent.resolve(strict=True)==run.parent and not run.exists() and not run.is_symlink(),
+@@ -321,7 +347,8 @@
+     metadata = Metadata()
+     state, study, output, reader, primary = {}, None, None, None, None
+     before = after = runtime_before = runtime_after = modules_before = modules_after = None
++    roots = [(ROOT,own_pin),(PURE,PURE_PIN),(WORD_PARENT,WORD_PARENT_PIN),
++             (WORD,WORD_PIN),(NUMERIC_ENTRY,NUMERIC_ENTRY_PIN),
+-    roots = [(ROOT,own_pin),(WORD,WORD_PIN),(NUMERIC_ENTRY,NUMERIC_ENTRY_PIN),
+              (PARENT,PARENT_PIN),(CORE,CORE_PIN),(NUMERIC,NUMERIC_PIN),(LEGACY,LEGACY_PIN)]
+     numeric_environment = None
+     try:
+@@ -332,7 +359,7 @@
+         extra, unused = book.json(Path(bindings["extra"]["path"]),bindings["extra"])
+         runtime_before = gate.runtime(book,retained,extra)
+         metadata.write(run/"RUNTIME_BEFORE.json",runtime_before)
++        import_roots = [ROOT,PURE,WORD,PARENT,NUMERIC,LEGACY,CORE,Path(bindings["scalar_root"]),
+-        import_roots = [ROOT,WORD,PARENT,NUMERIC,LEGACY,CORE,Path(bindings["scalar_root"]),
+                         Path(bindings["word_root"]),Path(bindings["output_root"]),
+                         Path(bindings["arithmetic_root"]),QUAL]
+         expected_paths = [str(p) for p in import_roots+[gate.STDLIB,gate.STDLIB/"lib-dynload",gate.SITE]]
+@@ -348,21 +375,15 @@
+         numeric_environment["after"]={k:os.environ.get(k) for k in thread_keys}
+         from vertex_lp_output import LPOutput
+         output = LPOutput(run)
++        from vertex_matrix_io import ReadSet
++        from word_matrix_study import execute
+-        if stage=="qualification":
+-            from qualify_word_vertex import execute
+-        else:
+-            from vertex_matrix_io import ReadSet
+-            from word_matrix_study import execute
+         module_roots = [str(p) for p in import_roots]
+         modules_before = gate.modules(module_roots,expected_paths)
++        plan, unused = book.json(ROOT/"INPUT_PLAN.json",own["files"]["INPUT_PLAN.json"])
++        need(len(plan["pins"])==19 and sum(p["bytes"] for p in plan["pins"].values())==62398964,
++             "fixed_nineteen_input_read_budget")
++        reader = ReadSet(plan["pins"],checkpoint)
++        study = execute(plan,reader,book,output,checkpoint,final_checkpoint,auth["numeric_actual_H"],state)
+-        if stage=="qualification":
+-            study = execute(book,output,checkpoint,state)
+-        else:
+-            plan, unused = book.json(ROOT/"INPUT_PLAN.json",own["files"]["INPUT_PLAN.json"])
+-            need(len(plan["pins"])==16 and sum(p["bytes"] for p in plan["pins"].values())==61505439,
+-                 "fixed_sixteen_input_read_budget")
+-            reader = ReadSet(plan["pins"],checkpoint)
+-            study = execute(plan,reader,book,output,checkpoint,final_checkpoint,auth["numeric_actual_H"],state)
+     except BaseException as error:
+         primary = error
+         state["failure"] = dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc())
+@@ -406,10 +427,12 @@
+         if primary is None: primary = error
+     passed = primary is None and study is not None and study["passed"] is True
+     failure = None if primary is None else dict(type=type(primary).__name__,message=str(primary))
++    result = dict(schema="hepta.e96.pure-interior.word-direct-result.v1",stage=stage,passed=passed,
+-    result = dict(schema="hepta.robust-vertex.word-direct-result.v1",stage=stage,passed=passed,
+         failure=failure,study=study,progress=state,source_manifest=own_pin,core_manifest=CORE_PIN,
+         numeric_core_manifest=NUMERIC_PIN,legacy_manifest=LEGACY_PIN,parent_entry_manifest=PARENT_PIN,
+         word_manifest=WORD_PIN,numeric_entry_manifest=NUMERIC_ENTRY_PIN,
++        pure_interior_manifest=PURE_PIN,original_word_entry_manifest=WORD_PARENT_PIN,
++        proposal_policy="predeclared_pure_interior_alpha_zero",alpha=[0,1],
+         numeric_environment=numeric_environment,
+         qualification=prior,inputs=None if reader is None else reader.report(),
+         output=None if output is None else output.report(),bootstrap=boot,
+@@ -420,36 +443,31 @@
+         runtime_before_after_equal=runtime_before is not None and runtime_before==runtime_after,
+         wall_before_RESULT_seconds=time.monotonic()-start,cpu_before_RESULT_ns=time.process_time_ns()-cpu,
+         new_model_calls=0,new_AD_calls=0,new_LP_calls=0,
++        formed_parameter_candidates=sum(c["returned"] and c["role"]=="word_form" for c in state.get("api_calls",[])),
++        synthetic_word_forms=0,
+-        formed_parameter_candidates=(sum(c["returned"] and c["role"]=="word_form" for c in state.get("api_calls",[]))
+-                                     if stage=="actual" else 0),
+-        synthetic_word_forms=(sum(c["returned"] and c["role"]=="word_form" for c in state.get("api_calls",[]))
+-                              if stage=="qualification" else 0),
+         actual_qplus_or_global_improvement_proved=False,actual_H_terminal_required=True)
+     metadata.write(run/"RESULT.json",result)
+     if deadline_failure:
++        print(json.dumps(dict(schema="hepta.e96.pure-interior.word-terminal.v1",passed=False,
+-        print(json.dumps(dict(schema="hepta.robust-vertex.word-terminal.v1",passed=False,
+             complete=False,failure=failure,result=metadata.pins[str(run/"RESULT.json")],
+             final_inventory=None,deadline_failure=True),sort_keys=True,separators=(",",":")),flush=True)
+         return 1
++    found = inventory(run,final_checkpoint,192 << 20,68)
+-    found = inventory(run,final_checkpoint,192 << 20,64)
+     files = {name:book.read(run/name,limit=64 << 20) for name in sorted(found["files"])}
++    metadata.write(run/"MANIFEST.json",dict(schema="hepta.e96.pure-interior.word-files.v1",files=files))
+-    metadata.write(run/"MANIFEST.json",dict(schema="hepta.robust-vertex.word-files.v1",files=files))
+     book.read(run/"MANIFEST.json",metadata.pins[str(run/"MANIFEST.json")],1 << 20)
++    final = inventory(run,final_checkpoint,192 << 20,68)
+-    final = inventory(run,final_checkpoint,192 << 20,64)
+     if passed:
+         expected = {"AUTHORIZATION_COPY.json","SOURCE_BEFORE.json","SOURCE_AFTER.json",
+                     "RUNTIME_BEFORE.json","RUNTIME_AFTER.json","RESULT.json","MANIFEST.json",
+                     "EVENTS.jsonl.gz","RESERVATIONS.jsonl.gz"}
+         for call in state["api_calls"]:
+             expected.update(call[k] for k in ("output_file","failure_file") if k in call)
++        need(len(expected)==12+18*study["positive_seed_count"],
++             "all_completed_pure_interior_and_eligible_word_outputs")
+-        if stage=="qualification":
+-            expected.add("QUALIFICATION.json")
+-            need(len(expected)==29,"all_fixed_word_qualification_outputs")
+-        else:
+-            need(len(expected)==63,"all_fixed_word_actual_outputs")
+         need(set(final["files"])==expected,"complete_output_inventory_including_final_metadata")
+     final_checkpoint()
++    print(json.dumps(dict(schema="hepta.e96.pure-interior.word-terminal.v1",stage=stage,passed=passed,
+-    print(json.dumps(dict(schema="hepta.robust-vertex.word-terminal.v1",stage=stage,passed=passed,
+         result=metadata.pins[str(run/"RESULT.json")],manifest=metadata.pins[str(run/"MANIFEST.json")],
+         final_inventory=final,explicit_read_bytes=book.bytes+(0 if reader is None else reader.bytes),
+         metadata_reserved=metadata.reserved,elapsed_before_stdout_seconds=time.monotonic()-start,

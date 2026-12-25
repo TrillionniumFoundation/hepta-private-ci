@@ -1,0 +1,134 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+--- a/materialize.py
++++ b/materialize.py
+@@ -28,6 +28,13 @@
+               "first_error": None, "source_freeze_sha256": freeze_sha,
+               "bootstrap_IO": binding["_bootstrap_IO"],
+               "compilers_started": 0, "tests_started": 0, "dependency_downloads": 0}
++    admission = {"scope": "received_object_store_before_selected_blob_fetch",
++        "passed": False, "attempted": False, "network_bytes_prevented_or_measured": False,
++        "fetch_stderr_pin": None, "explicit_ignore_warning": None,
++        "inventory_attempted": False, "inventory_pin": None, "inventory_complete": False,
++        "records_examined": 0, "objects_checked": 0, "fixed_commit_present": False,
++        "object_types": {"commit": 0, "tree": 0, "blob": 0, "tag": 0}}
++    result["filter_admission"] = admission
+     before = parent = patched = cache = compiler = sink = None
+     commands = []
+     selection = json.loads(raw_file(SOURCE / "SOURCE_SELECTION.json", deadline))
+@@ -64,6 +71,51 @@
+         git("init", ["init", "--bare", "--object-format=sha1", "--template=" + str(empty), str(repo)])
+         git("fixed_tree_fetch", ["fetch", "--no-tags", "--no-recurse-submodules", "--depth=1",
+                                 "--filter=blob:none", url, commit], network=True, in_repo=True)
++        admission["attempted"] = True
++        fetch_receipt = commands[-1]["receipt"]
++        fetch_stderr = raw_file(logs / "fixed_tree_fetch.stderr.bin", deadline, 8 * 1024 ** 2)
++        admission["fetch_stderr_pin"] = {"bytes": len(fetch_stderr),
++            "sha256": sha256(fetch_stderr).hexdigest()}
++        require(fetch_receipt["eof"]["stderr"] is True and
++                fetch_receipt["observed_bytes"]["stderr"] == len(fetch_stderr) ==
++                fetch_receipt["retained_log_bytes"]["stderr"] and
++                fetch_receipt["observed_sha256"]["stderr"] ==
++                admission["fetch_stderr_pin"]["sha256"], "complete_fetch_stderr_identity")
++        admission["explicit_ignore_warning"] = (
++            b"filtering not recognized by server, ignoring" in fetch_stderr.lower())
++        require(not admission["explicit_ignore_warning"], "server_ignored_blob_filter")
++        admission["inventory_attempted"] = True
++        inventory = git("received_tree_only_inventory", ["cat-file", "--batch-all-objects",
++            "--batch-check=%(objectname) %(objecttype) %(objectsize)"], in_repo=True)
++        inventory_receipt = commands[-1]["receipt"]
++        admission["inventory_pin"] = {"bytes": len(inventory),
++            "sha256": sha256(inventory).hexdigest()}
++        require(inventory_receipt["eof"]["stdout"] is True and
++                inventory_receipt["observed_bytes"]["stdout"] == len(inventory) ==
++                inventory_receipt["retained_log_bytes"]["stdout"] and
++                inventory_receipt["observed_sha256"]["stdout"] ==
++                admission["inventory_pin"]["sha256"], "complete_received_inventory_identity")
++        require(0 < len(inventory) <= 16 * 1024 ** 2 and inventory.endswith(b"\n"),
++                "complete_received_inventory_lines")
++        previous_oid = b""
++        for line in inventory[:-1].split(b"\n"):
++            check_time(deadline)
++            admission["records_examined"] += 1
++            matched = re.fullmatch(rb"([0-9a-f]{40}) (commit|tree|blob|tag) (0|[1-9][0-9]{0,19})", line)
++            require(matched is not None, "received_object_record")
++            oid, kind, size = matched.groups()
++            require(oid > previous_oid, "received_object_unique_hash_order")
++            previous_oid = oid
++            admission["objects_checked"] += 1
++            admission["object_types"][kind.decode("ascii")] += 1
++            require(kind in (b"commit", b"tree"), "received_object_outside_blob_none_scope")
++            if oid.decode("ascii") == commit:
++                require(kind == b"commit", "received_fixed_commit_type")
++                admission["fixed_commit_present"] = True
++        admission["inventory_complete"] = True
++        require(admission["fixed_commit_present"], "received_fixed_commit_present")
++        check_time(deadline)
++        admission["passed"] = True
+         raw_commit = git("fixed_commit", ["cat-file", "commit", commit], in_repo=True, cap=1048576)
+         require(sha1(b"commit " + str(len(raw_commit)).encode() + b"\0" + raw_commit).hexdigest() == commit,
+                 "fixed_commit_bytes")
+--- a/build.py
++++ b/build.py
+@@ -90,7 +90,7 @@
+             "args": ["-I", "-S", "-B", str(SOURCE / "run_stage.py"), freeze_sha, "materialize", "-"],
+             "cwd": str(ROOT), "timeout_seconds": 600, "memory_max_bytes": 2147483648,
+             "cpu_quota_percent": 200,
+-            "idempotency_key": "ndu-generation-owner-source-materialize-282018167c22-v1"}
++            "idempotency_key": "ndu-generation-owner-source-materialize-282018167c22-v2"}
+         require(h["request"] == wanted, "same_actual_materialization_request")
+         mat = pinned_json(MAT / "RESULT.json", auth["materialization_result"], deadline)
+         require(mat["passed"] is True and mat["first_error"] is None and
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v1/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -21,8 +21,17 @@
+ 先正常 ls-remote 留当前远端观察，再 fetch 固定 commit 的 blob:none 树。
+ 固定 topology 与带尺寸全部 rows 的两个 SHA、完整文件数和字节数必须一致。
+ 随后只对选择中的 10,322 个唯一 blob 作一批明确的 --stdin 请求；
+-GIT_NO_LAZY_FETCH=1，不启动隐式逐文件拉取，也不回退成整个研究仓库下载。
+-若正常服务不支持 filter/明确 blob 请求，当前阶段失败，Root 获得原错误。
++GIT_NO_LAZY_FETCH=1，不启动隐式逐文件拉取；脚本不发出取消过滤的备用请求。
++首次 fetch 成功后、任何选定 blob 获取之前，完整读取并核对保留 stderr 的实际长度/SHA/双 EOF，
++若含 Git 的明确忽略 filter 警告则拒绝。再由同一 owner 作一次本地
++`cat-file --batch-all-objects --batch-check=%(objectname) %(objecttype) %(objectsize)` 枚举，
++该 argv 的 format 实际是一个完整参数，不经 shell；不传任何输出过滤选项。
++完整 inventory 与该命令 stdout 的长度/SHA/EOF 相等，每条为严格升序且唯一的 SHA1/type/size；
++全部已接收对象必须只有 commit/tree，且包含固定 commit。blob/tag/缺 commit/坏记录/不完整流均拒绝。
++此门检验接收到的新对象库，不能证明服务端事前接受 capability，也不能追回已发生的网络量。
++不支持 filter 的服务器可能先发送未过滤对象；警告或类型门失败时保留原请求、对象库和费用，
++不继续选定 blob 获取，不重试。明确 blob 请求本身失败也保留原错误，不换账号或 URL。
++原三次允许联网 Git 调用保持；新增一次本地枚举，没有协议 trace、凭据或个人配置读取。
+ Git 对象库每秒采样及最终上限 1 GiB；这是采样磁盘界，不伪称网络协议的实时字节硬帽。
+ 
+ 原已审 BlobSink 整个类逐字复用；校验每个 Git blob header/type/size/hash。
+@@ -93,6 +102,10 @@
+ 自有写 ≤1 GiB。BlobSink 流与副本、Git/Cargo 内部 IO 和 stdout/logs单列，不伪装为该 Python 读账。
+ compiler profile 原件集合 ≤2 GiB；选中 source blob ≤2 MiB；整个源树 ≤128 MiB/12,000 files。
+ 元数据单件 ≤32 MiB。Git source流约110 MB走 sink而不复制一份 stdout。
++新增枚举 stdout 沿原单命令 16 MiB、stderr 8 MiB；每条最少48 B，故最多349,525条，逐条检查原deadline。
++既有 fetch stderr 的一次完整复读最多8 MiB、9次 block/EOF读，计入原8 GiB/200,000账；不提高该帽。
++新增本地枚举的实际流和磁盘采样沿原 owner 记录。filter_admission 保存已检查前缀和未完成状态，
++不以未运行/失败的检查伪填通过，不把接收后观察标成事前网络界。
+ Cargo stdout/stderr各16 MiB；测试各4 MiB；两个version各64 KiB。
+ 原 owned_command 保留首错、cleanup错、实际返回/保留字节、双EOF、leader ECHILD、
+ 新建进程组消失及退出码。超流界时仅保留有界前缀，同时诚实记录实际返回总量；

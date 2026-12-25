@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.finite-joint-reference.plan.v1",
+  "phase": "SOURCE_FREEZE_ONLY_AWAIT_ROOT_PUBLICATION_AND_EXPLICIT_RUN_AUTHORIZATION",
+  "source_commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+  "interval_reference": {
+    "commit": "cbea3ae77d96a7b8338ce6124cfb4fde50958189",
+    "path": "research/ndu_completion_20261219/usps_root_aggregation_20261222/v1/references/interval_math.py",
+    "git_blob": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+    "bits": 160,
+    "exp_domain": [
+      -32,
+      32
+    ],
+    "log_requires_positive_lower": true,
+    "eta_specific_ce_helper_not_used": true
+  },
+  "limits": {
+    "host_cpu_quota_percent": 100,
+    "host_memory_max_bytes": 268435456,
+    "host_timeout_seconds": 180,
+    "program_wall_seconds": 120,
+    "input_bytes": 1048576,
+    "output_bytes": 8388608,
+    "nodes_per_graph": 128,
+    "joint_atoms_per_graph": 2048,
+    "total_source_count_per_graph": 16384,
+    "backup_atom_visits": 16384,
+    "interval_ticks": 2000000
+  },
+  "argmax_rule": "A single legal action is certified; otherwise only lo(action)>max other hi certifies unique argmax. All overlaps, including exact point ties, remain unresolved.",
+  "cases": [
+    {
+      "name": "v3_adaptive_original",
+      "kind": "original",
+      "policy": "Adaptive",
+      "host_work_limit": 36,
+      "expected": "solve; root V=1/4; Text strictly excluded; overlapping optimal actions unresolved",
+      "expected_nodes": 26,
+      "expected_atoms": 51
+    },
+    {
+      "name": "v3_clean_original",
+      "kind": "original",
+      "policy": "Clean",
+      "host_work_limit": 3,
+      "expected": "solve; root V=1/4; singleton Emit certified",
+      "expected_nodes": 1,
+      "expected_atoms": 1
+    },
+    {
+      "name": "v3_committed_text_original",
+      "kind": "original",
+      "policy": "Committed",
+      "plan": [
+        "Text"
+      ],
+      "host_work_limit": 9,
+      "expected": "solve; singleton root Refine(Text); finite CE interval",
+      "expected_nodes": 3,
+      "expected_atoms": 4
+    },
+    {
+      "name": "v3_fee_variant",
+      "kind": "fee_variant",
+      "policy": "Adaptive",
+      "host_work_limit": 36,
+      "expected": "solve; all Refine rewards reduced by 1/16; strict root Emit",
+      "expected_nodes": 26,
+      "expected_atoms": 51
+    },
+    {
+      "name": "deterministic_gain",
+      "kind": "gain",
+      "policy": "Adaptive",
+      "host_work_limit": 33,
+      "expected": "solve; strict root Refine(Text) value1; zero continuation originally prefers Emit1/4",
+      "expected_nodes": 21,
+      "expected_atoms": 41
+    },
+    {
+      "name": "tiny_positive_gap",
+      "kind": "tiny",
+      "policy": "Adaptive",
+      "host_work_limit": 36,
+      "expected": "solve; strict mathematical Text advantage below F64 1e-12 threshold; no native selector optimality claim",
+      "expected_nodes": 26,
+      "expected_atoms": 51
+    },
+    {
+      "name": "missing_legal_action",
+      "kind": "invalid",
+      "mutation": "remove root Video action",
+      "expected_error": "LEGAL_MENU_MISMATCH"
+    },
+    {
+      "name": "unbound_successor",
+      "kind": "invalid",
+      "mutation": "replace root Text successor by an unknown state id",
+      "expected_error": "UNBOUND_SUCCESSOR"
+    },
+    {
+      "name": "non_descending_cycle",
+      "kind": "invalid",
+      "mutation": "replace root Text successor by root",
+      "expected_error": "NON_DESCENDING_RANK"
+    },
+    {
+      "name": "wrong_successor_budget",
+      "kind": "invalid",
+      "mutation": "increase first child remaining by1 and update its id and incoming edges",
+      "expected_error": "REGISTERED_STATE_BUDGET"
+    },
+    {
+      "name": "insufficient_structural_completion",
+      "kind": "invalid",
+      "mutation": "host_work_limit=35 on original adaptive",
+      "expected_error": "INSUFFICIENT_STRUCTURAL_COMPLETION"
+    },
+    {
+      "name": "interval_domain_unresolved",
+      "kind": "operator_domain",
+      "mutation": "eta=64 on original adaptive",
+      "expected_error": "exp_fixed_argument_domain"
+    }
+  ],
+  "bridge_negative_cases": [
+    "missing_entry",
+    "wrong_eta_word",
+    "nonzero_terminal_with_rehashed_packet",
+    "wrong_target_digest"
+  ],
+  "fixed_order": true,
+  "new_native_Rust_tests": 0,
+  "new_models": 0,
+  "new_backend_calls": 0,
+  "source_groups": [
+    {
+      "id": "01_interval_reference",
+      "purpose": "unchanged pinned interval arithmetic and boundary review"
+    },
+    {
+      "id": "02_graph_and_solver",
+      "purpose": "complete MP1 graph validation and finite interval Bellman solve"
+    },
+    {
+      "id": "03_bridge_and_fixtures",
+      "purpose": "F64 FrozenTarget packet and declared finite fixtures"
+    },
+    {
+      "id": "04_protocol_and_runner",
+      "purpose": "gated unique algebra experiment and complete reporting"
+    }
+  ],
+  "remaining_native_integration": [
+    "actual Native graph/model materialization and exact law readback",
+    "FrozenJointEntropicTargetV1 construction/readback from packet",
+    "native F64 operator numerical error certificate or interval policy admission",
+    "precharge certified-selector integration",
+    "actual backend receipts and deadline/failure model"
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "actual_child_exit": 0,
+  "actual_outer_exit": 0,
+  "atoms": {
+    "budget_counter": 1,
+    "correlated_counter": 18,
+    "cost_counter": 12,
+    "joint": 216,
+    "prefix_counter": 18,
+    "single_shared": 1512,
+    "target_counter": 72
+  },
+  "cases": {
+    "budget_counter": 1,
+    "correlated_counter": 9,
+    "cost_counter": 6,
+    "joint": 27,
+    "prefix_counter": 9,
+    "single_shared": 81,
+    "target_counter": 12
+  },
+  "checks": 4018,
+  "derived_public_projection": true,
+  "evidence": {
+    "actual_child_wait": {
+      "bytes": 394,
+      "sha256": "ed434c533afc2e283e6c2b8f85c589abc86af0de50fee5b98aa91125e9a3ce82"
+    },
+    "actual_outer_tool_terminal": {
+      "bytes": 126,
+      "sha256": "eeb6602165be51106a44735621ff762d61d6f96dd8e177bab9fdf55f3280f667"
+    },
+    "raw_execution_manifest": {
+      "bytes": 1034,
+      "sha256": "95e0918eb95649093a7aef7cace8c5bd4bf0f6a75a5e706358636f4f40a2d1ef"
+    },
+    "raw_outer_manifest": {
+      "bytes": 1317,
+      "sha256": "c83379b3329c3ef78268921c36a79c5ac7eb12f36360ff37669a468f3295098e"
+    },
+    "raw_science_manifest": {
+      "bytes": 447,
+      "sha256": "a49901bc8c6d68f4b66067241df8d060207a6d279dd2b60653f7076ce5cc8a22"
+    }
+  },
+  "examples_from_saved_cases": {
+    "best_of_two": {
+      "case_id": "target_counter:0",
+      "family": "target_counter",
+      "joint_gradient": "4/3",
+      "joint_value": "5/9",
+      "mean_gradient": "1",
+      "mean_value": "1/3",
+      "mode": "best",
+      "n": 2,
+      "theta": "1/3"
+    },
+    "budget": {
+      "branches": [
+        3,
+        3
+      ],
+      "budget": 5,
+      "case_id": "budget_counter:0",
+      "each_request": [
+        5,
+        5
+      ],
+      "family": "budget_counter",
+      "joint_deployment": 8,
+      "prefix": 2,
+      "training_forward": 8
+    },
+    "complement": {
+      "case_id": "target_counter:1",
+      "family": "target_counter",
+      "joint_gradient": "2/3",
+      "joint_value": "1/9",
+      "mean_gradient": "1",
+      "mean_value": "1/3",
+      "mode": "complement",
+      "n": 2,
+      "theta": "1/3"
+    },
+    "correlation": {
+      "case_id": "correlated_counter:3",
+      "family": "correlated_counter",
+      "gradient": "1",
+      "n": 2,
+      "naive_gradient": "0",
+      "theta": "1/2",
+      "variance": "1"
+    },
+    "cost": {
+      "case_id": "cost_counter:2",
+      "family": "cost_counter",
+      "fee": "1/4",
+      "gradient": "3/4",
+      "n": 2,
+      "theta": "1/2",
+      "value": "1/8",
+      "wrong_gradient": "7/8",
+      "wrong_value": "5/16"
+    },
+    "full_gradient": {
+      "between": "211703/12288",
+      "case_id": "single_shared:0",
+      "centered": "1436663/168960",
+      "closed_gradient": [
+        "67/32",
+        "27/64"
+      ],
+      "family": "single_shared",
+      "fee": "0",
+      "loo_penalty": "201/256",
+      "means": {
+        "joint_law": [
+          "67/32",
+          "27/64"
+        ],
+        "loo": [
+          "67/32",
+          "27/64"
+        ],
+        "naive": [
+          "43/64",
+          "27/64"
+        ],
+        "split": [
+          "67/32",
+          "27/64"
+        ]
+      },
+      "missing_prefix": [
+        "91/64",
+        "0"
+      ],
+      "n": 2,
+      "phi": "1/4",
+      "theta": "1/4",
+      "value": "191/256",
+      "variance_loo": "4927437/225280",
+      "variance_split": "311353/12288",
+      "within": "49825/3072"
+    },
+    "prefix": {
+      "case_id": "prefix_counter:3",
+      "family": "prefix_counter",
+      "gradient": "1",
+      "n": 2,
+      "naive_gradient": "0",
+      "theta": "1/2",
+      "variance": "1"
+    }
+  },
+  "execution_freeze": {
+    "bytes": 535,
+    "sha256": "ac3f7966d933e536112053dbe4e01e0ea5e4ece7361c86f125b59a51c45cdb9e"
+  },
+  "limits": [
+    "finite rational models only",
+    "no neural/model/data/optimizer run",
+    "no claim of recursive nonlinear NDU or multimodal quality qualification",
+    "runtime pins explicit probed files, not every OS/shared-library dependency"
+  ],
+  "outer_elapsed_seconds": 1.6942526299972087,
+  "owned_child_wait_complete": true,
+  "plan": {
+    "atoms": 1849,
+    "budget_counter_atoms": 1,
+    "budget_counter_cases": 1,
+    "cases": 145,
+    "checks": 4018,
+    "correlated_counter_atoms": 18,
+    "correlated_counter_cases": 9,
+    "cost_counter_atoms": 12,
+    "cost_counter_cases": 6,
+    "dataset_reads": 0,
+    "joint_atoms": 216,
+    "joint_cases": 27,
+    "model_calls": 0,
+    "optimizer_updates": 0,
+    "prefix_counter_atoms": 18,
+    "prefix_counter_cases": 9,
+    "single_shared_atoms": 1512,
+    "single_shared_cases": 81,
+    "target_counter_atoms": 72,
+    "target_counter_cases": 12
+  },
+  "publication": "080a7c458fdc55b0f2622253690234411f15ba47",
+  "python": {
+    "binary": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "probed_stdlib_file_count": 60,
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "qualification_invocations": 1,
+  "saved_outputs_only": true,
+  "schema": "hepta.shared-stochastic-prefix.public-results.v1",
+  "science_elapsed_seconds": 1.137136286997702,
+  "scientific_freeze": {
+    "bytes": 12208,
+    "sha256": "0dffc2f2deb80872a777e96c5d121a54795af69137560edf2bdc3ce35b00703a"
+  },
+  "source_identities_unchanged": true,
+  "streams": {
+    "outer_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "outer_stdout": {
+      "bytes": 87,
+      "sha256": "9966bc257794e761f9c511f81e141883221565e5b84a4b3c3b835ee01f0b9f90"
+    },
+    "science_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "science_stdout": {
+      "bytes": 62,
+      "sha256": "dcb531358961e600893b32c1d3c0605e33de9793be34f4b57d5d8855d845d120"
+    }
+  },
+  "timed_out": false,
+  "wait_events": [
+    {
+      "elapsed": 0.2197011569951428,
+      "event": "child_created"
+    },
+    {
+      "elapsed": 1.5167179310010397,
+      "event": "actual_wait_returned",
+      "returncode": 0,
+      "timeout_seconds": 60
+    }
+  ]
+}

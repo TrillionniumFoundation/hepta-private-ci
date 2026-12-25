@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.new-saved-NPZ-CE.actual-H-root-readback.v1",
+  "actual": {
+    "job_id": "1a2a82eb6d0-d253-1c94a",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 499,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "42efd93b2745c44940f05762bef5374eaea80471666fa84324868a4bb4831b98",
+  "idempotency_key": "ndu-staged-accepted-npz-ce-diagnostic-282018167c22-v1",
+  "source_publication": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+  "source_manifest": {
+    "bytes": 3546,
+    "sha256": "e546bf5c8cdcbc005ec6b002eed90220341dc50fa85ad63bf15fc461b2b0944b"
+  },
+  "stdout_original": "{\"NPY_bytes_returned\":84973440,\"cpu_ns\":22073940886,\"first_failure\":null,\"original_history_gate_released\":false,\"original_trace_restored\":false,\"output\":\"/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-diagnostic-result-282018167c22-v1/result_v1\",\"output_bytes_returned\":10750391,\"raw_bytes_returned\":305704570,\"saved_value_equivalence_verified\":true,\"status\":\"verified_equal\",\"timing_scope\":\"Script ledger start through stdout construction; Root H has whole-request timing.\",\"wall_ns\":22526315647}\n",
+  "stderr_original": "",
+  "root_all_18_originals_full_read_and_SHA_equal": true,
+  "original_bytes": 10750391,
+  "old_TRACE_restored": false,
+  "original_history_gate_released": false,
+  "new_model_calls": 0,
+  "new_reverse_API_calls": 0,
+  "new_LP_solves": 0,
+  "costs": {
+    "exp_log": {
+      "CE_interval_calls": 6150,
+      "exp_interval_calls": 43008,
+      "log_interval_calls": 6150
+    },
+    "interval": {
+      "active": null,
+      "actual_original_COUNTS": {
+        "CE_interval_calls": 6150,
+        "exp_interval_calls": 43008,
+        "exp_nonconstant_terms": 2064384,
+        "exp_squarings": 430080,
+        "integer_divide_calls": 3688079,
+        "integer_scale_calls": 67609,
+        "interval_add_calls": 3737268,
+        "interval_divide_calls": 12300,
+        "interval_multiply_calls": 4068992,
+        "interval_negate_calls": 19989,
+        "log2_constructions": 1,
+        "log_endpoint_calls": 12300,
+        "log_interval_calls": 6150,
+        "log_series_terms": 1574528,
+        "ratio_calls": 55309
+      },
+      "attempted_legacy_Fraction_constructor_upper_bound": 983040,
+      "call_cap": 225000000,
+      "cleanup_failures": [],
+      "completed_legacy_Fraction_constructors": 983040,
+      "conversions": {
+        "caller_attempted": 983040,
+        "caller_returned": 983040,
+        "legacy_actual_moment_attempted": 3072,
+        "legacy_actual_moment_completed": 3072
+      },
+      "event_count": 1539,
+      "exact_partial_legacy_constructor_count_claimed": false,
+      "first_rejection": null,
+      "proof": {
+        "new_qplus_CE_interval_calls": 3072,
+        "new_reward_exp_keys": 43008
+      },
+      "released_unused": 204780552,
+      "reserved": 220566699,
+      "scope": "Original tick counters count primitive attempts and named series events. All are NEW work; they are neither forward MAC nor every CPython integer operation.",
+      "started": {
+        "pair": 1536,
+        "root": 3
+      },
+      "used_last_checked": 15786147
+    },
+    "robust": {
+      "attempt_cap": 20000000,
+      "attempted": 12345,
+      "bit_cap": 16384,
+      "first_error": null,
+      "maximum_bits": 285,
+      "refused": 0,
+      "returned": 12345,
+      "scope": "Every Fraction returned by this module; the two fixed legacy cost-proof constructors per call are separately bounded and counted."
+    },
+    "payload": {
+      "actual": {
+        "cost_proof_attempts": 1536,
+        "cost_proof_completed": 1536,
+        "full_law_MAC_integer_products": 0,
+        "rows_completed": 1536,
+        "saved_CE_payloads_checked": 3072,
+        "saved_law_integer_products": 1443840,
+        "volumes_completed": 48
+      },
+      "caps": {
+        "cost_proof_attempts": 1536,
+        "cost_proof_completed": 1536,
+        "full_law_MAC_integer_products": 983040,
+        "rows_completed": 1536,
+        "saved_CE_payloads_checked": 3072,
+        "saved_law_integer_products": 1443840,
+        "volumes_completed": 48
+      },
+      "exact_partial_legacy_constructor_count_claimed": false,
+      "legacy_cost_Fraction_bit_bound": 170,
+      "legacy_cost_Fraction_constructor_upper_bound_attempted": 3072,
+      "legacy_cost_Fraction_constructors_complete": 3072,
+      "legacy_import_Fraction_constants": 1,
+      "new_model_calls": 0,
+      "old_execution_costs_recomputed": false,
+      "scope": "New NPZ/law/payload checks only; original interval work is separately recorded."
+    }
+  },
+  "whole_H_CPU_or_wall_inferred": false
+}

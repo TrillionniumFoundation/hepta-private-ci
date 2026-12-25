@@ -1,0 +1,8 @@
+{"case":"F1_affine","event":"started","input":"Public L/R equiprobable; shared p=1/2; oracle pL=1,pR=0; H=3,B=1; action/STOP fee=1/2 each; terminal payload 2 or 0."}
+{"case":"F2_ce","event":"started","input":"Same F1 tree; gamma=log(2); exact exponential moments via integral powers of 2."}
+{"case":"F3_recursive","event":"started","input":"Same F1 tree; root y=m+3*y*y/16 on [-4/3,4/3]; child actor levels remain affine."}
+{"case":"F4_representation","event":"started","input":"Target odds (3,1/3); same features (1,1) impossible; visible features (1,-1), log(3) coefficient unit."}
+{"case":"F5_projection","event":"started","input":"F3 shared p=1/2; child e=(1,1); integrated sensitivities=(2/3,2/3); physical reach=(1/2,1/2)."}
+{"case":"F6_gradient","event":"started","input":"theta=0; encoder x=theta; v+=(1+x),v-=x; p=1/4+theta/16; h=3/16; driver=y/4+z*z/16."}
+{"case":"F7_partition","event":"started","input":"Implicit y=v+h*y/4; v=1; one h=1 versus two h=1/2 steps."}
+{"case":"F8_fees","event":"started","input":"Implicit y=v+h*y/4-c; h=v=1,c=1/4 versus subtracting c after fee-free evaluation."}

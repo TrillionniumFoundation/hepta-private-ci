@@ -1,0 +1,246 @@
+{
+  "schema": "hepta.e96.ideal-bridge.finite-plan.v1",
+  "scope": "Synthetic arithmetic only; no saved data or physical models",
+  "cases": [
+    {
+      "name": "A01_sigmoid_zero",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "exact 1/2"
+    },
+    {
+      "name": "A02_negative_tail",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "[0,2^-160]"
+    },
+    {
+      "name": "A03_positive_tail",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "[1-2^-160,1]"
+    },
+    {
+      "name": "A04_full_tail_span",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "[0,1]"
+    },
+    {
+      "name": "A05_sigmoid_half",
+      "reservation": 230,
+      "outcome": "return",
+      "oracle": "3/5 < lower <= sigmoid(1/2) <= upper < 2/3"
+    },
+    {
+      "name": "A06_tanh_zero",
+      "reservation": 5,
+      "outcome": "return",
+      "oracle": "exact 0"
+    },
+    {
+      "name": "A07_tanh_one_sixteenth",
+      "reservation": 230,
+      "outcome": "return",
+      "oracle": "1/32 < lower <= tanh(1/16) <= upper < 1/16"
+    },
+    {
+      "name": "A08_loss_target_zero",
+      "reservation": 8,
+      "outcome": "return",
+      "oracle": "exact +1/4"
+    },
+    {
+      "name": "A09_loss_target_one",
+      "reservation": 8,
+      "outcome": "return",
+      "oracle": "exact -1/4"
+    },
+    {
+      "name": "A10_full_ideal_gradient",
+      "reservation": 400000,
+      "outcome": "return",
+      "oracle": "value=1/4; output64 gradient=1/256; hidden32 gradient=0"
+    },
+    {
+      "name": "A11_full_ideal_value",
+      "reservation": 350000,
+      "outcome": "return",
+      "oracle": "value=1/4; gradient=None"
+    },
+    {
+      "name": "A12_baseline_then_zero_pair",
+      "reservation": 620000,
+      "outcome": "return",
+      "oracle": "hidden=0, image=1/2; paired increment/directional/Taylor=0"
+    },
+    {
+      "name": "A13_wide_baseline_zero_pair",
+      "reservation": 280000,
+      "outcome": "return",
+      "oracle": "zero increment and directional despite nontrivial enclosing baseline"
+    },
+    {
+      "name": "A14_positive_output_pair",
+      "reservation": 280000,
+      "outcome": "return",
+      "oracle": "directional=1/64; 1/128 < loss increment < 1/32; 0 < each image delta < 1/64"
+    },
+    {
+      "name": "A15_machine_pair_identity",
+      "reservation": 140000,
+      "outcome": "return",
+      "oracle": "exact machine-minus-ideal increment=27/256; futureB=None"
+    },
+    {
+      "name": "A16_signed_gradient_error",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "delta=1/8, signed error=+/-1/16 for +/-1/2 step"
+    },
+    {
+      "name": "A17_pointwise_residual",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "point residual=[1/16,1/16]; futureB=None"
+    },
+    {
+      "name": "A18_sufficient_pixel_bound",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "upper=-1/16; sufficient pixel flag true; nine gates None"
+    },
+    {
+      "name": "A19_insufficient_pixel_bound",
+      "reservation": 1,
+      "outcome": "return",
+      "oracle": "upper=1/64; sufficient pixel flag false; nine gates None"
+    },
+    {
+      "name": "A20_input_bit_boundaries",
+      "reservation": 5,
+      "outcome": "return",
+      "oracle": "4096-bit sigmoid / 4095-bit tanh accepted in proved tails"
+    },
+    {
+      "name": "R01_wrong_interval_type",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "original_grid_interval_type"
+      }
+    },
+    {
+      "name": "R02_sigmoid_4097_bits",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "bridge_interval_bit_profile"
+      }
+    },
+    {
+      "name": "R03_tanh_4096_bits",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "bridge_interval_bit_profile"
+      }
+    },
+    {
+      "name": "R04_uncertain_target",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "unit_image_and_exact_target"
+      }
+    },
+    {
+      "name": "R05_wrong_visible_onehot",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "exact_visible_one_hot_order"
+      }
+    },
+    {
+      "name": "R06_excess_mass",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "complete_nonnegative_110_image_masses"
+      }
+    },
+    {
+      "name": "R07_outside_actual_radius",
+      "reservation": 1000,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "original_actual_word_radius"
+      }
+    },
+    {
+      "name": "R08_denominator_unresolved",
+      "reservation": 280000,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "sigmoid_addition_denominator_unresolved"
+      }
+    },
+    {
+      "name": "R09_non_dyadic_reference",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "bounded_exact_dyadic"
+      }
+    },
+    {
+      "name": "R10_Fraction_16385_bits",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "fraction_bit_cap:{'bits': 16385, 'cap': 16384}"
+      }
+    },
+    {
+      "name": "R11_reduced_Work_cap",
+      "reservation": 1,
+      "outcome": "reject",
+      "error": {
+        "type": "ValueError",
+        "message": "arithmetic_operation_cap:fraction_operations"
+      }
+    },
+    {
+      "name": "R12_planned_callback",
+      "reservation": 230,
+      "outcome": "reject",
+      "error": {
+        "type": "PlannedCallback",
+        "message": "planned_after_nonzero_activation"
+      }
+    }
+  ],
+  "expected": {
+    "cases": 32,
+    "returns": 20,
+    "rejections": 12,
+    "Work_instances": 32,
+    "interval_exp_calls": 644,
+    "interval_log_calls": 0,
+    "CE_calls": 0
+  },
+  "reserved_interval_ticks": 2351733,
+  "pointwise_B_not_future_B": true,
+  "actual_model_claim": false
+}

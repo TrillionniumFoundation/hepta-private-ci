@@ -1,0 +1,153 @@
+{
+  "schema": "ndu.f8.r3.root-source-review.v1",
+  "client_date": "2026-12-22",
+  "source_publication": "7b8ffa0d728b4a85a65d8453bf53f6a03cc0da27",
+  "source_manifest": {
+    "bytes": 3120,
+    "sha256": "308684e333ba36f1e7c9773c376b5c9071684296798247f47fd7c003da954a44"
+  },
+  "source_freeze": {
+    "bytes": 2969,
+    "sha256": "78f604b6a6d780fe6b71eca653d386f538546ddea22210e2d8d2ab29db3557d7"
+  },
+  "exact_source_join": {
+    "files": 23,
+    "bytes": 167853,
+    "freeze_payload": 19,
+    "freeze_bytes": 159522,
+    "python": [
+      {
+        "name": "source/hia_affine_f8_binding.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f8_decode.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f8_evidence.py",
+        "unchanged": false
+      },
+      {
+        "name": "source/hia_affine_f8_machine.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f8_proof.py",
+        "unchanged": false
+      },
+      {
+        "name": "source/hia_affine_f8_receipt.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f8_reference.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f8_summary.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/qualification_cases.py",
+        "unchanged": true
+      },
+      {
+        "name": "source/run_f8.py",
+        "unchanged": false
+      }
+    ],
+    "patch": [
+      {
+        "name": "source/hia_affine_f8_evidence.py",
+        "hunks": 2,
+        "added": 5,
+        "removed": 3,
+        "full_text_equal": true
+      },
+      {
+        "name": "source/hia_affine_f8_proof.py",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_text_equal": true
+      },
+      {
+        "name": "source/run_f8.py",
+        "hunks": 3,
+        "added": 4,
+        "removed": 4,
+        "full_text_equal": true
+      },
+      {
+        "name": "CALL_COMPOSITION_ZH.md",
+        "hunks": 1,
+        "added": 4,
+        "removed": 4,
+        "full_text_equal": true
+      },
+      {
+        "name": "PROOF_SCOPE_ZH.md",
+        "hunks": 2,
+        "added": 4,
+        "removed": 4,
+        "full_text_equal": true
+      },
+      {
+        "name": "PROTOCOL_ZH.md",
+        "hunks": 2,
+        "added": 6,
+        "removed": 5,
+        "full_text_equal": true
+      },
+      {
+        "name": "SOURCE_BINDINGS.json",
+        "hunks": 3,
+        "added": 11,
+        "removed": 10,
+        "full_text_equal": true
+      },
+      {
+        "name": "QUALIFICATION_PLAN.json",
+        "hunks": 1,
+        "added": 3,
+        "removed": 1,
+        "full_text_equal": true
+      },
+      {
+        "name": "F7_ACTUAL_BINDING.template.json",
+        "hunks": 1,
+        "added": 5,
+        "removed": 26,
+        "full_text_equal": true
+      }
+    ],
+    "inherited_files": 17,
+    "inherited_F7_source_files": 8,
+    "all_F7_source_pins_equal_actual_root_read": true,
+    "actual_H_dispatched": false,
+    "blocked_by_actual_F7_R3_incomplete": true
+  },
+  "independent_manifest": {
+    "bytes": 521,
+    "sha256": "2ad6c1104e130c0a87e45037823a3d115d27ff9ad27bab5a77628096674c7fa3"
+  },
+  "review": [
+    "Three changed Python files explicitly bind F7 R3 freeze, eight modules including DAG, result revision and retained complete evidence",
+    "Seven other Python files exactly equal reviewed original V1; all nine patch targets exactly reconstructed",
+    "17 inherited files and all eight F7 pins match already fully read fixed sources",
+    "Null transport and request placeholder remain unfilled; no actual execution authorized by this source review"
+  ],
+  "actual_execution": null,
+  "current_blocker": {
+    "F7_R3_actual_H": "1a2a98a0be8-d253-1f8c4",
+    "exit_code": 1,
+    "complete_output": true,
+    "reason": "return/abort/observable-memory solver query returned unknown(timeout)",
+    "failure_publication": "96721582360ef6fdbb5e00c4c7cb70e6aaebc9c5",
+    "admissible_as_complete_callee": false
+  },
+  "source_review_only": true,
+  "whole_affine": false,
+  "production_adopted": false
+}

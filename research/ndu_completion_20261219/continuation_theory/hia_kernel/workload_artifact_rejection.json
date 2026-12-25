@@ -1,0 +1,24 @@
+{
+  "schema": "hia-artifact-rejection-v1",
+  "request_key": "ndu-terminal-gate-u16-20261219-ec2b-v1-workload",
+  "source_file": "workload.json",
+  "source_sha256": "5988e4588331228464150c7e2b0d1c3807b546345f7af5cdeac61181dddd0250",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32602,
+        "message": "HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    },
+    "isError": true
+  }
+}

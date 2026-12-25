@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.cuda.protected-reference.byte-source-observation.v1",
+  "scope": "read-only existing whole-file SHA plus central-directory/local-header bytes; no member decompression or candidate execution",
+  "wheel": {
+    "path": "/home/qian-qi/.cache/ndu-provider-cuda-byte-duplicate-source-282018167c22-v1/fixed_official_wheel_v1/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "bytes": 2243632,
+    "sha256": "7f82250d7782aa23b6cfe765ecc7db554bd3c2870c43f3d1821f1d18aebf0548",
+    "version": "66306:45665690:2243632:1798080492873430230:1798080492873430230"
+  },
+  "tail_read": {
+    "offset": 2227248,
+    "bytes": 16384,
+    "chunk_sha256": "caa8a407b0e2f55938668f706b193cb328a79db8228635edc475e92ede86b877",
+    "eof": true
+  },
+  "local_header_read": {
+    "offset": 1660864,
+    "bytes": 128,
+    "chunk_sha256": "0cfe3bf9f619e5b68659cdb1590a0988933417767d15c82a32b3c41538d0e30a"
+  },
+  "central_directory": {
+    "offset": 2243610,
+    "disk": 0,
+    "cd_disk": 0,
+    "count": 99,
+    "cd_size": 8601,
+    "cd_offset": 2235009,
+    "comment": 0
+  },
+  "selected": {
+    "name": "nvidia/cu13/lib/libcudart.so.13",
+    "version_made": 788,
+    "version_needed": 20,
+    "flags": 0,
+    "method": 8,
+    "crc32": 3544718295,
+    "compressed": 203707,
+    "bytes": 704288,
+    "extra": 0,
+    "comment": 0,
+    "disk": 0,
+    "external": 2175008768,
+    "local_offset": 1660864
+  },
+  "all_central_members": {
+    "count": 99,
+    "flags": [
+      0
+    ],
+    "methods": [
+      8
+    ],
+    "versions": [
+      20
+    ],
+    "external_unix_modes": [
+      33188,
+      33204
+    ],
+    "directories": 0,
+    "extra_lengths": [
+      0
+    ]
+  },
+  "proposed_zero_extra_local_spans": {
+    "begin": 0,
+    "end": 2235009,
+    "cd": 2235009,
+    "gaps": [],
+    "scope": "from_exact_central_directory_and_proposed_zero_extra_local_layout; actual_all_local_headers_not_read"
+  },
+  "not_claimed": {
+    "all_local_headers_read": false,
+    "member_decompressed": false,
+    "production_protected_directory_admitted": false,
+    "provider_ancestors_admitted": false,
+    "provider_executed": false,
+    "unknown_reconciled": false
+  }
+}

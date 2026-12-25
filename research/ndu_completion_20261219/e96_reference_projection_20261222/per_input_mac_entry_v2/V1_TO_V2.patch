@@ -1,0 +1,50 @@
+--- a/run_mac_vertices.py
++++ b/run_mac_vertices.py
+@@ -127,7 +127,7 @@
+         return pin
+ 
+ CORE = Path("/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/core_review_v1")
+-ROOT = Path("/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/execution_review_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/execution_review_v2")
+ RUN = Path("/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-result-282018167c22-v1")
+ CORE_PIN = dict(bytes=1690, sha256="297506049c45c56c3445be1403c6d175ba1e2410ba503967a362429176756da5")
+ KEY = "ndu-e96-per-input-mac-vertices-282018167c22-v1"
+@@ -233,7 +233,13 @@
+             except BaseException as error:
+                 state.setdefault("cleanup_failures", []).append(dict(type=type(error).__name__, message=str(error)))
+                 if primary is None: primary = error
+-    final_checkpoint()
++    deadline_failure = False
++    try:
++        final_checkpoint()
++    except BaseException as error:
++        deadline_failure = True
++        state.setdefault("cleanup_failures", []).append(dict(type=type(error).__name__, message=str(error)))
++        if primary is None: primary = error
+     passed = primary is None and science is not None and science["passed"] is True
+     failure = None if primary is None else dict(type=type(primary).__name__, message=str(primary))
+     progress = {k:v for k,v in state.items() if k not in ("base_arithmetic","row_arithmetic")}
+@@ -251,6 +257,12 @@
+         new_model_calls=0, new_AD_calls=0, new_LP_solves=0, formed_parameter_candidates=0,
+         feasibility_solved=False, actual_H_terminal_required=True, upstream_cost_not_erased=True)
+     metadata.write(RUN/"RESULT.json", result)
++    if deadline_failure:
++        print(json.dumps(dict(schema="hepta.e96.saved-MAC-vertices.terminal.v1", passed=False,
++            complete=False, failure=failure, result=metadata.pins[str(RUN/"RESULT.json")],
++            final_inventory=None, deadline_failure=True, actual_H_final_evidence_required=True),
++            sort_keys=True, separators=(",",":")), flush=True)
++        return 1
+     found = inventory(RUN, final_checkpoint, 192 << 20, 32)
+     files = {name:book.read(RUN/name, limit=64 << 20) for name in sorted(found["files"])}
+     metadata.write(RUN/"MANIFEST.json", dict(schema="hepta.e96.saved-MAC-vertices.files.v1", files=files))
+--- a/REQUEST_TEMPLATE.json
++++ b/REQUEST_TEMPLATE.json
+@@ -9,7 +9,7 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/execution_review_v1/run_mac_vertices.py",
++    "/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/execution_review_v2/run_mac_vertices.py",
+     "ROOT_AUTHORIZATION_ABSOLUTE_PATH",
+     "ROOT_ACTUAL_AUTHORIZATION_SHA256"
+   ],

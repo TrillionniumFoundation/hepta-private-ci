@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.native.recovery-main-snapshot.v1",
+  "previous_audited_main": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "previous_tree": "7dbed7e359f00a64af682449c248624fe734c2d7",
+  "latest_reviewed_main": "7e6060e2290d126527565933ba74a50836990ed0",
+  "latest_tree": "42d3db53e861a474e8b88e3d5eefa117b302c5e2",
+  "comparison": "git diff between the two fixed trees",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "added_lines": 4,
+      "removed_lines": 0,
+      "old_blob": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+      "new_blob": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+      "change": "Run the unchanged fixture body inside LocalSet::run_until"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "added_lines": 4,
+      "removed_lines": 0,
+      "old_blob": "75046549cfaf19475dcca8740bdde83433fca52b",
+      "new_blob": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+      "change": "Run the unchanged fixture body inside LocalSet::run_until"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "added_lines": 4,
+      "removed_lines": 0,
+      "old_blob": "0422f822665e95a08b9eee1e2e170cedfda8edec",
+      "new_blob": "431f2510b8c060687bac71d2e930800f8d5f0229",
+      "change": "Run the unchanged fixture body inside LocalSet::run_until"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "added_lines": 3,
+      "removed_lines": 1,
+      "old_blob": "f4e4ebdf30e5df9b0a806e483aceac5b86475e78",
+      "new_blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+      "change": "spawn_local within the existing shared fixture host"
+    }
+  ],
+  "shared_host_include_callers": [
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs"
+  ],
+  "all_three_callers_have_localset_entry": true,
+  "added_or_deleted_paths": 0,
+  "production_source_changes": false,
+  "cargo_or_dependency_changes": false,
+  "ndu_encoder_cell_hia_changes": false,
+  "original_ndu_main_structure_conclusions_changed": false,
+  "full_tree_semantic_audit_repeated": false,
+  "scope_note": "The prior full-tree size/count and CI observations remain attached to dd25ea. This four-file review does not relabel them as a new full-tree acceptance or inherit required-check results.",
+  "git_mutations_or_merge_by_this_review": false,
+  "rust_tests_executed_by_this_review": false
+}

@@ -1,0 +1,61 @@
+--- a/modeling_dream.py
++++ b/modeling_dream.py
+@@ -1070,6 +1070,33 @@
+             past_key_values=outputs.past_key_values,
+         )
+ 
++    def encode_generation_initial_v1(self, input_ids, audios=None, audio_indices=None):
++        """Expose the original joint input embedding without running the sampler.
++
++        Inputs retain the original aligned-audio contract. The caller owns
++        task identity, completion, resources, and execution state separately.
++        Autograd mode is inherited; this tensor alone is not a sufficient state.
++        """
++        if audios is not None:
++            audio_embeds, audio_lengths = self.model.audio_model(audios)
++            assert audio_embeds.shape[0] == len(audios)
++            audio_embeds = self.model.audio_projection(audio_embeds)
++        else:
++            audio_embeds = None
++
++        inputs_embeds = self.model.embed_tokens(input_ids)
++        
++        if audio_embeds is not None:
++            inputs_embeds = inputs_embeds.clone()
++            for audio_embeds_, audio_lengths_, audio_indices_ in zip(audio_embeds, audio_lengths, audio_indices,):
++                # print(f"{audio_embeds_.size()=} {audio_lengths_=} {audio_indices_.size()=}")
++                audio_embeds_ = audio_embeds_[:audio_lengths_, ...]
++                audio_embeds_ = audio_embeds_.to(inputs_embeds.device)
++                indices_b, indices_s = audio_indices_.to(inputs_embeds.device).unbind(dim=0)
++                inputs_embeds[indices_b.view(-1), indices_s.view(-1)] = audio_embeds_.view(-1, audio_embeds_.shape[-1])
++
++        return inputs_embeds
++
+     @torch.no_grad()
+     def generate(
+         self,
+@@ -1091,23 +1118,7 @@
+         if "inputs_embeds" in kwargs:
+             raise NotImplementedError("`inputs_embeds` is not supported")
+ 
+-        if audios is not None:
+-            audio_embeds, audio_lengths = self.model.audio_model(audios)
+-            assert audio_embeds.shape[0] == len(audios)
+-            audio_embeds = self.model.audio_projection(audio_embeds)
+-        else:
+-            audio_embeds = None
+-
+-        inputs_embeds = self.model.embed_tokens(input_ids)
+-        
+-        if audio_embeds is not None:
+-            inputs_embeds = inputs_embeds.clone()
+-            for audio_embeds_, audio_lengths_, audio_indices_ in zip(audio_embeds, audio_lengths, audio_indices,):
+-                # print(f"{audio_embeds_.size()=} {audio_lengths_=} {audio_indices_.size()=}")
+-                audio_embeds_ = audio_embeds_[:audio_lengths_, ...]
+-                audio_embeds_ = audio_embeds_.to(inputs_embeds.device)
+-                indices_b, indices_s = audio_indices_.to(inputs_embeds.device).unbind(dim=0)
+-                inputs_embeds[indices_b.view(-1), indices_s.view(-1)] = audio_embeds_.view(-1, audio_embeds_.shape[-1])
++        inputs_embeds = self.encode_generation_initial_v1(input_ids, audios, audio_indices)
+ 
+         return self.diffusion_generate(
+             None,

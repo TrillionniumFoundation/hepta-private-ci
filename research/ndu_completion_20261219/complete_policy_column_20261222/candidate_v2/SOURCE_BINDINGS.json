@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.policy-column.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "input_sources": [
+    {
+      "role": "main",
+      "ref": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "git_blob": "95c1739f70cd8a1baeb2be15a8c8cd9574be668c",
+      "bytes": 11877,
+      "sha256": "0fdad4530183906fb251080e5b1435f301988f108c67946204c04995f8d25d75",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "main",
+      "ref": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "git_blob": "3b2712484c257e5ae2d61fb57fa523c6669e0cd3",
+      "bytes": 10425,
+      "sha256": "880360613c7cd3400f8cdb7747b0d55f0ffad828d03157dafb7a6e62967a34b0",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "main",
+      "ref": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "git_blob": "bafde6cf2ecb064d8b77835411fb64ed54f7c1af",
+      "bytes": 13096,
+      "sha256": "06bdf371c75e0bce3b441a8f19b5d971821a2a708a63dca93f0dd7134540b0e9",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "git_blob": "85a057b1a06f9f99438b13c6886cce242e3fb90f",
+      "bytes": 8464,
+      "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "git_blob": "de6033ea8bd5657f6c096d510e48839d5ffdfb74",
+      "bytes": 9604,
+      "sha256": "300f5996a4beec4f937ac99805075dd41d081cf2186b594f548270ff27003fea",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/src/generation_control.rs",
+      "git_blob": "a4d154242f5b9810ed4c3179b4b14d4c4bd9bb78",
+      "bytes": 11221,
+      "sha256": "927369102ccd3d50af1dbe3b31d6024630a64b53e0822629af36b97fa1a44b44",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "bytes": 12646,
+      "sha256": "cd1425743a005ebb1d6667d80239a30f66a9db59606bb27dba2aec7691396243",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "79242407640a04beaff241d27a1c08f796cf5259",
+      "bytes": 10506,
+      "sha256": "fcb4a4cd3c6fbcb004e3836d29cdb979b8559f2c02d33c3d5a453b3c21a39dd2",
+      "scope": "full immutable source bytes; no candidate execution"
+    },
+    {
+      "role": "research",
+      "ref": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "scope": "full immutable source bytes; no candidate execution"
+    }
+  ],
+  "reuse": {
+    "owner_types": "GenerationExecutionConfigV1/SnapshotV1/DecisionV1/CompletionEvidenceV1; same field/transition semantics, no new owner",
+    "joint_law": "Main JointWorldModelPredictionV1 paired count/source fields; new wire remains caller-frozen and unauthenticated",
+    "moment_solver": "Previously reviewed exact_budget.py solve/verify; this delivery only returns input tuples and never invokes it"
+  },
+  "required_new_producer": {
+    "exists_in_current_owner": false,
+    "actual_receipts_filled": false,
+    "missing": [
+      "complete fixed-policy law and context mapping",
+      "all caller-recorded complete paths",
+      "physical forward-MAC observer receipts",
+      "admitted leaf moment evidence",
+      "decoder bundle validation source"
+    ]
+  },
+  "readiness": {
+    "python_semantic_fixture_source_complete": true,
+    "fixtures_run": false,
+    "rust_compiled": false,
+    "cross_branch_merged": false,
+    "real_policy_producer_connected": false
+  },
+  "prior_drafts": {
+    "candidate_v1": "source-only initial draft; not frozen/published/executed",
+    "candidate_v2": "final candidate; one pre-freeze map-hash line added to its newly authored apply tool"
+  },
+  "authority": "deny_all"
+}

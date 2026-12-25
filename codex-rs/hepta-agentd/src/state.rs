@@ -30,6 +30,10 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[cfg(test)]
+#[path = "state_test_support.rs"]
+mod test_support;
+
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
@@ -653,9 +657,13 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        objective: &crate::AgentdAuthenticatedObjectiveHandoffV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        let deadline = crate::intelligence_product::AgentdInvocationDeadlineV1::for_run_start(
+            objective.record(),
+        )
+        .map_err(crate::intelligence_product::invocation_error)?;
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
@@ -676,9 +684,16 @@ impl AgentdState {
 
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
+        let record = objective.record();
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
-        invocation.validate(&self.identity, record)?;
+        let invocation = runner
+            .build_invocation(Arc::clone(provider), objective, deadline)
+            .await?;
+        self.require_current_run_start(record)?;
+        invocation.validate_handoff(&self.identity, objective)?;
+        let deadline = deadline
+            .limit_budget(invocation.request.budget.total_micros)
+            .map_err(crate::intelligence_product::invocation_error)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -691,7 +706,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_for_run_start(record, request, inputs, deadline)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
@@ -700,6 +715,9 @@ impl AgentdState {
             })?;
 
         let policy_now = self.require_current_run_start(record)?;
+        deadline
+            .require_current()
+            .map_err(crate::intelligence_product::invocation_error)?;
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -722,6 +740,9 @@ impl AgentdState {
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                deadline
+                    .require_current()
+                    .map_err(crate::intelligence_product::invocation_error)?;
                 let admitted = runs
                     .start_run(
                         now_ms,

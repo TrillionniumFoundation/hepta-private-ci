@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\nos.umask(0o077)\ndata=json.load(sys.stdin)\nsource=data[\"source\"].encode()\nassert len(source)==51559 and hashlib.sha256(source).hexdigest()==data[\"sha256\"]\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-online-control-ec2b-20261219-v1\")\nroot.mkdir(parents=True,exist_ok=False)\npath=root/\"cloud_task.py\";path.write_bytes(source)\n(root/\"SOURCE_ADMISSION.json\").write_text(json.dumps({k:v for k,v in data.items() if k!=\"source\"},indent=2)+\"\\n\")\nargs=[\"/home/qian-qi/.local/bin/hepta-compute\",\"plan\",\"--request-id\",\"ndu-online-control-ec2b-20261219-v1\",\"--source\",str(path),\"--provider\",\"colab\",\"--account\",\"sunfo\",\"--accelerator\",\"T4\",\"--timeout\",\"600\",\"--json\"]\nfor name in [\"INPUTS.json\",\"PLAN.json\",\"dependencies.log\",\"MODEL_MANIFEST.json\",\"OUTPUTS.json\",\"RUN_MANIFEST.json\",\"PREDICTIONS_FIXED_BEFORE_SCORING.json\",\"ONLINE_GATE.json\",\"CRITICS_FIXED_BEFORE_TEST_SCORING.json\",\"DECISIONS.json\",\"POLICY_RUNS.json\",\"ORIGINAL_ARTIFACT_MANIFEST.json\",\"ORIGINAL_ARTIFACTS.tar.gz\"]:\n args.extend([\"--artifact\",\"ndu_online_control/\"+name])\nresult=subprocess.run(args,capture_output=True,timeout=210)\n(root/\"plan.stdout\").write_bytes(result.stdout);(root/\"plan.stderr\").write_bytes(result.stderr)\n(root/\"PLAN_EXIT.json\").write_text(json.dumps({\"exit_code\":result.returncode,\"allocation_executed\":False})+\"\\n\")\nsys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)\nraise SystemExit(result.returncode)\n"
+    ],
+    "created_unix_ms": 1797732225917,
+    "cwd": null,
+    "env_keys": [
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29130d37d-774e-a8f2",
+    "idempotency_key": "ndu-online-control-ec2b-20261219-v1-plan",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29130d37d-774e-a8f2",
+    "request_digest": "1da16d01cb2d2381ce2f0d63d4ed0c44a56234697268ce1b851530ae116bf5e2",
+    "request_fingerprint": 2135107552821453800,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29130d37d-774e-a8f2"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29130d37d-774e-a8f2"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

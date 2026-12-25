@@ -1,0 +1,154 @@
+{
+  "no_replacement_computation": true,
+  "requests": [
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-ee2083aba617411fb7018df07c120007",
+          "sha256": "693ac04601dbf14be941749450785769f1775a575a60b662e9be48b6c787b451",
+          "uri": "hia://artifacts/0fcbf26d0f0b491cac6a7819651b4281"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "error": {
+        "code": "HIA_OBSERVATION_UNAVAILABLE",
+        "details_artifact": null,
+        "message": "Complete terminal output could not be authenticated. stage=page_transport cause=unavailable elapsed_us=10244997 initial_us=837736 read_us=9407261 final_us=0 page_reads=4 validated_pages=3 windows=1 prefix_stdout=16384 prefix_stderr=0 [stage=page_transport cause=unavailable window=1 page=1 stdout_offset=16384 stderr_offset=0 limit=16384 elapsed_us=6024055]. Observe this exact original request; a disconnected observation does not establish termination.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "cost_ledger_part0_page0_recovered.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290c97a6a-774e-a3a0",
+        "report_artifact": null,
+        "request_sha256": "43d12a43d6ac580f503b9d43b795a28fade0a084688d294f964e6b2768ac31b9"
+      },
+      "part": 0,
+      "purpose": "full_cost_ledger",
+      "status": "completed-page0",
+      "tool": "hia_read"
+    },
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-3e2347d577bf4a5a90fa4e509fbae647",
+          "sha256": "338f4dfdc7774414fe17b57f746ac72b5722d1c886fff4fe46c4146cf6f1120f",
+          "uri": "hia://artifacts/c9a55af43dbc448c814cd8119930425a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 8192
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "measurements_part1_page0_observation6.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290d088d1-774e-a45d",
+        "report_artifact": null,
+        "request_sha256": "65b85ac16d596479befd3d80ad5f04e8e21f9b46c7641fb69ecaab5d301b372a"
+      },
+      "part": 1,
+      "purpose": "measurements",
+      "status": "unknown",
+      "tool": "hia_read"
+    },
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-1e6bcd4dada143f982310936507a8e7d",
+          "sha256": "1c2a307546a8978b75fa55330ba833569a2b5aaff4905de0bd3e06804a9b463d",
+          "uri": "hia://artifacts/29bf7fd2a09f4f42ad82a8eed4bfdf88"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 8192
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "cost_ledger_part1_page0_observation6.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290d08bfd-774e-a45e",
+        "report_artifact": null,
+        "request_sha256": "01ee50649d238787afd46b561aca1a91196fd872b7eadaa4d792d363fcf0dea8"
+      },
+      "part": 1,
+      "purpose": "full_cost_ledger",
+      "status": "unknown",
+      "tool": "hia_read"
+    },
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-7d0eb87a7f214638af16be22138c2577",
+          "sha256": "b4931f9b04ced107896bf372461aa2abf8b982adbc5cc9c65ebfe7b79f57a2ab",
+          "uri": "hia://artifacts/5c12451617a4410a9964e28a7eef0c85"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "cursor": "page-b447129589f4b6fbb645779eecf8bf95015d78484c2fc98f76a7f243a710792f",
+        "max_bytes": 8192
+      },
+      "delegated_to": "repo_integration",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "measurements_part0_page4_observation4.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290cefe72-774e-a443",
+        "report_artifact": null,
+        "request_sha256": "2b5a9bda5999b62a2653529217e0e368d570b872ad28043896e7a2dfffecbfd4"
+      },
+      "part": 0,
+      "purpose": "measurements_page4",
+      "status": "unknown",
+      "tool": "hia_read"
+    },
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-ee2083aba617411fb7018df07c120007",
+          "sha256": "693ac04601dbf14be941749450785769f1775a575a60b662e9be48b6c787b451",
+          "uri": "hia://artifacts/0fcbf26d0f0b491cac6a7819651b4281"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "cursor": "page-ef390ec4482e094b22f370a30157638f1ef7cfe645da9f5dac3426e1b780edc3",
+        "max_bytes": 16384
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "cost_ledger_part0_page2_observation2.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2910921eb-774e-a71e",
+        "report_artifact": null,
+        "request_sha256": "00cc09ff982d77d0028880b5a9d9365ddc5d5e2f4ce5108e40cfca262c5493d2"
+      },
+      "part": 0,
+      "purpose": "full_cost_ledger_page2",
+      "status": "unknown",
+      "tool": "hia_read"
+    }
+  ],
+  "schema": "hepta.ndu.hia-exact-read-observation-requests.v1"
+}

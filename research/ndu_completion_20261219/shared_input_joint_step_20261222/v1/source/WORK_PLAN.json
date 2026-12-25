@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.shared-external-input-joint-step.work-plan.v2",
+  "status": "SOURCE_ONLY_NO_NUMERICAL_EXECUTION",
+  "external_inputs": [
+    {
+      "id": "negative",
+      "feature": "-1",
+      "weight": "1/3",
+      "budget": 3
+    },
+    {
+      "id": "half",
+      "feature": "1/2",
+      "weight": "1/3",
+      "budget": 3
+    },
+    {
+      "id": "default",
+      "feature": "1",
+      "weight": "1/3",
+      "budget": 3
+    }
+  ],
+  "encoder": "tanh(encoder_phi * public_feature)",
+  "map": "diag(feature,1,1,1,1,1,1)",
+  "default_feature": "1",
+  "initial_shared_theta": [
+    0.35,
+    0.1,
+    -0.15,
+    0.4,
+    0.2,
+    0.5,
+    -0.1
+  ],
+  "mask": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "radius": "1/64",
+  "maximum_iterations": 3,
+  "first_null_or_nonpositive_margin": "retain shared theta and actual policy, stop without retry",
+  "primary_acceptance": "actual_coordinates_changed and LB - weighted_delta0 - weighted_delta1 > 0",
+  "theoretical_target": "mean of original real-extension finite NDU optimal values under public external input",
+  "per_input_negative_gains": "always retained; mean gain does not imply every input improved",
+  "transformation_rounding": "require exact ratio equality before every original Float call; no silent input reinterpretation",
+  "reduction_arithmetic": "exact Fraction; bounded hex output; no global decimal limit change",
+  "maximum_calls": {
+    "original_float_solves": 18,
+    "original_reverse": 9,
+    "point_graphs": 18,
+    "domain_graphs": 9,
+    "point_fixed_folds": 27,
+    "point_optimal_folds": 18,
+    "domain_folds": 9,
+    "shared_proposals": 3,
+    "batch_aggregations": 3,
+    "batch_transfers": 3,
+    "gradient_pullbacks": 9,
+    "input_mapping_calls": 27,
+    "retained_policy_validations": 6,
+    "cached_actual_aggregations": 2,
+    "retained_value_inputs": 6,
+    "default_face_comparisons": 1
+  },
+  "maximum_complete_history_work": {
+    "float_nodes": 450,
+    "float_event_operators": 216,
+    "float_stops": 1710,
+    "graph_nodes": 675,
+    "graph_action_edges": 324,
+    "graph_stops": 2565,
+    "reverse_visits": 135
+  },
+  "actual_work": "recorded, never filled from maxima; early stop retains unattempted distinctions",
+  "no_extra_numerical_regression": "old 17/193 is referenced, never re-run or counted as new checks",
+  "budget_1_2_default_faces": "additional future compatibility dimension, not the main batch and not executed here",
+  "managed_profile_draft": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "flags": [
+      "-I",
+      "-S",
+      "-B",
+      "-X fresh cache"
+    ],
+    "science_absolute_seconds": 120,
+    "cleanup_grace_seconds": [
+      5,
+      5
+    ],
+    "H_timeout_seconds": 180,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "no_model_or_data_claim": {
+    "model_calls": 0,
+    "FD_calls": 0,
+    "RNG_calls": 0,
+    "training_data_downloads": 0,
+    "new_cloud_allocations": 0
+  },
+  "stage_scope": "five core source modules plus proof/protocol/plan, exact saved fixture, and six mechanical original references; managed gate/entry/freeze required before numerical use",
+  "maximum_scientific_artifact_writes": 45,
+  "default_input_regression": {
+    "field_names": [
+      "gradient",
+      "policy",
+      "reverse_leaves",
+      "reverse_visits",
+      "trace"
+    ],
+    "fixture_bytes": 26159,
+    "fixture_sha256": "d73921b4eb568bfad71a5293abf116058353b40dc9b972fd5ef82ef2ed4a700b",
+    "current_call": "iteration0, default input, already required old solve/reverse",
+    "comparison": "recursive JSON exact types and structure; every Float via hex",
+    "extra_solver_calls": 0,
+    "extra_reverse_calls": 0
+  }
+}

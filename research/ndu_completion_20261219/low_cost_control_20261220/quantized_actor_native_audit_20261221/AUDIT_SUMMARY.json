@@ -1,0 +1,62 @@
+{
+  "actual_audit_exit_code": 0,
+  "audit_assertions": 2920269,
+  "audit_source_unchanged": true,
+  "f64_shadow_scope": "Saved logits/probabilities argmax only; exact-real dot independently recomputed with Fraction",
+  "first_attempt": true,
+  "fixtures": {
+    "action": 414,
+    "input": 978,
+    "menu": 55
+  },
+  "integer_calls": {
+    "calls": 4104,
+    "normal": 3564,
+    "refused": 540
+  },
+  "model_or_original_oracle_imports": false,
+  "original_process_exit_evidence": "Saved collector Popen.wait and completed wrapper receipts; raw session tool reply was not separately retained",
+  "passed": true,
+  "path_totals": {
+    "actual_paths": 792,
+    "admission_refusals": 288,
+    "ambiguous_f64_decisions": 0,
+    "diagnostic_dyadic_products": 379584,
+    "diagnostic_f64_dot_macs": 379584,
+    "diagnostic_integer_oracle_macs": 379584,
+    "diagnostic_rng_replay_draws": 1318,
+    "direct_f64_action_differences": 0,
+    "exact_real_action_differences": 0,
+    "generator_linear_calls": 4242,
+    "legacy_action_differences": 0,
+    "native_policy_calls": 1318,
+    "outside_f64_decisions": 0,
+    "policy_f64_macs": 0,
+    "policy_linear_macs": 6704256,
+    "requests": 1080,
+    "strict_action_decisions": 1318
+  },
+  "provenance": {
+    "execution_members": 11,
+    "inner_members": 1043,
+    "manifests": 113,
+    "raw_members": 1051,
+    "stages": 55
+  },
+  "quality_or_latency_evidence": false,
+  "real_path_f64_fallbacks": 0,
+  "rng_scope": "Independent PCG64 plus CDF from saved starting state; SeedSequence initialization not recomputed",
+  "routes": {
+    "I": 0,
+    "IT": 0,
+    "STOP": 266,
+    "T": 515,
+    "TI": 11
+  },
+  "schema": "hepta.real-native-independent-audit.summary.v1",
+  "science_executed_by_auditor": false,
+  "unvisited_paths": [
+    "I",
+    "IT"
+  ]
+}

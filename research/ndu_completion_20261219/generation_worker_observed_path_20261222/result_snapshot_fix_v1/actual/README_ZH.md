@@ -1,0 +1,7 @@
+# 严格 JSON snapshot：五个实际文件回归全部通过
+
+H 1a2abfa67f8-d253-23fd8 返回0；完整持久终态和stdout163 B/stderr0 B双EOF已核收。Root全文读取原RESULT4118 B，SHA256为982105c4b22e6c11fd77674adda77de6714ac02bc652f4e94378d65ff52fd836。
+
+原嵌套tuple故障已复现；修订后真实stat tuple与多层嵌套值完整保存；原磁盘首错及未运行阶段保留；只追加空格的字节变化即使JSON值相同也拒绝；非有限JSON在RESULT写前拒绝且保留首错。全部使用原完整finish/读写/inventory，所有输入源码首末相同。
+
+这些是明确标注合成结果值的真实文件IO回归，未执行Rust、Cargo或模型。worker-host原磁盘失败仍独立保留。

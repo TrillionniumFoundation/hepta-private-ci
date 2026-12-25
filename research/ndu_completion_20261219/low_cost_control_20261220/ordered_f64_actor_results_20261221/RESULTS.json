@@ -1,0 +1,207 @@
+{
+  "actual_outer_exit_code": 0,
+  "artifact_identities": {
+    "build/inner/CORE_PROGRAM.json": {
+      "bytes": 31026,
+      "sha256": "d1b66a354d6766c73f7c1d9d7e382cd5132fff9e1f6f4f707baf308143db7941"
+    },
+    "build/inner/fenv_capture.so": {
+      "bytes": 15688,
+      "sha256": "a3d3dcb17c1080433c4aa90477d2b35af8757626e8867dad91b43ac3de307b23"
+    },
+    "build/inner/ordered_actor.so": {
+      "bytes": 26024,
+      "sha256": "49c0568534231850190db97f28b656cc7a1037ed03cbd10cfecf7980b1721ba6"
+    },
+    "build/inner/source.hia": {
+      "bytes": 12708,
+      "sha256": "40bea2ca05371e2378e9271f1b972afbd894fa5bd784d02863baeada5ede95b4"
+    },
+    "worker/inner/closures.jsonl": {
+      "bytes": 1028131,
+      "sha256": "f9a6c3395511799b5586208e802b7fd622c1331633cc7557cbef8fa00ce56649"
+    },
+    "worker/inner/comparisons.jsonl": {
+      "bytes": 335570,
+      "sha256": "0b40c9b073fab169c083e515c538648a1161a3f942643ab1cf37ca52cadded37"
+    },
+    "worker/inner/records.jsonl.gz": {
+      "bytes": 2092773,
+      "sha256": "5414bc0f17a6ad30d72a6bd75e1c79d5f36554b9805aa11b1097082c59693f1d"
+    }
+  },
+  "automatic_retry": false,
+  "compiler_implementation_sha256": "1bce6bd84adb214e8b26a4a0ca0cb842f9c174eaff04faf0b016634162bd4275",
+  "execution_freeze_sha256": "bb37f0896374c09682085e09b8a0f800bd411463e0473de0d3d8de5b59e724bc",
+  "full_u64_status_counts": {
+    "0": 370,
+    "1": 40,
+    "17179869184": 8,
+    "2": 12,
+    "3": 48,
+    "4": 30,
+    "4294967296": 12,
+    "8589934592": 12
+  },
+  "groups": {
+    "micro/abi": 32,
+    "micro/layout": 16,
+    "micro/length": 36,
+    "micro/mask": 8,
+    "micro/nonfinite": 32,
+    "micro/normal": 72,
+    "micro/overflow": 24,
+    "micro/priority": 12,
+    "retained/retained_remaining": 6,
+    "retained/retained_route": 54,
+    "retained/retained_vector": 240
+  },
+  "hia_builds": 1,
+  "hia_entry_observations": {
+    "assemble": 1,
+    "compile": 1,
+    "emit": 2,
+    "verify": 3
+  },
+  "identity_before_after_equal": true,
+  "legacy_comparisons": {
+    "action_diff_vs_original_softmax": 0,
+    "action_diff_vs_saved_logit_argmax": 0,
+    "different_logit_bits": 54,
+    "legacy_action_comparisons": 60,
+    "legacy_f64_logits_available": 60,
+    "retained_cases": 300,
+    "saved_softmax_vs_logit_argmax": 0
+  },
+  "legacy_equivalence_required": false,
+  "limitations": [
+    "Ordered separate binary64 multiplication/addition with bias last is a new specified evaluation order.",
+    "54/60 stored legacy-logit comparisons differ in bit patterns; zero observed action differences are not universal policy equivalence.",
+    "Hosted Python code generation plus GNU ld is not self-hosting or a whole-backend refinement proof.",
+    "No new generator/fallback/path/training/data execution; no full-model, global-NDU or performance conclusion."
+  ],
+  "micro_status": {
+    "downward_sticky": {
+      "0": 22,
+      "1": 10,
+      "17179869184": 2,
+      "2": 3,
+      "3": 9,
+      "4": 6,
+      "4294967296": 3,
+      "8589934592": 3
+    },
+    "nearest_clear": {
+      "0": 22,
+      "1": 10,
+      "17179869184": 2,
+      "2": 3,
+      "3": 9,
+      "4": 6,
+      "4294967296": 3,
+      "8589934592": 3
+    },
+    "towardzero_all": {
+      "0": 22,
+      "1": 10,
+      "17179869184": 2,
+      "2": 3,
+      "3": 9,
+      "4": 6,
+      "4294967296": 3,
+      "8589934592": 3
+    },
+    "upward_sticky": {
+      "0": 22,
+      "1": 10,
+      "17179869184": 2,
+      "2": 3,
+      "3": 9,
+      "4": 6,
+      "4294967296": 3,
+      "8589934592": 3
+    }
+  },
+  "no_new_model_generator_fallback_or_training": true,
+  "passed": true,
+  "predeclared_rejections": 162,
+  "projection_scope": "Saved result/count/byte extraction; no arithmetic or native rerun.",
+  "qualification_wall_ns": {
+    "build_inner": 396968709,
+    "collector": 3504332587,
+    "worker_inner": 2726064396
+  },
+  "raw_manifest_identity": {
+    "bytes": 6890,
+    "sha256": "965e483d3ee5611730a07ba9ff846cf8ece1203186f3b18fc9526b382427ed25"
+  },
+  "raw_manifest_member_bytes": 3832289,
+  "raw_manifest_members": 47,
+  "record_events": {
+    "before_call": 532,
+    "returned": 532
+  },
+  "record_rows": 1064,
+  "retained_status": {
+    "0": 282,
+    "3": 12,
+    "4": 6
+  },
+  "schema": "hepta.ordered-f64-actor.public-results.v1",
+  "science_freeze_sha256": "5d757ce52aec356c8e452954c65bbdd960da54930c0fea9fb47b11a9b0ea4df7",
+  "scientific_executions": 1,
+  "source_publication": "329c52d1ebef1f76b6e2a009d9407a3d2e99c7c3",
+  "stages": {
+    "build": {
+      "actual_popen_wait_return": 0,
+      "descendant_cleanup": {
+        "complete": true,
+        "final_waitid": "ECHILD",
+        "live_polls": 0,
+        "observed": []
+      },
+      "journal_close_confirmed": true,
+      "journal_errors": [],
+      "journal_event_count": 9,
+      "passed": true,
+      "process_outputs_closed": true,
+      "result_identity": {
+        "bytes": 33438,
+        "sha256": "2cae51fdeb5fcb365d1658235911678f9618732d75eb9780c031e50ff0439b05"
+      },
+      "timed_out": false,
+      "wait_confirmed": true
+    },
+    "worker": {
+      "actual_popen_wait_return": 0,
+      "descendant_cleanup": {
+        "complete": true,
+        "final_waitid": "ECHILD",
+        "live_polls": 0,
+        "observed": []
+      },
+      "journal_close_confirmed": true,
+      "journal_errors": [],
+      "journal_event_count": 9,
+      "passed": true,
+      "process_outputs_closed": true,
+      "result_identity": {
+        "bytes": 33545,
+        "sha256": "0344e64bdd5a1148b693e5d91a323e8b2509d1aef0af6ba86c9be91d0e284c6c"
+      },
+      "timed_out": false,
+      "wait_confirmed": true
+    }
+  },
+  "state": {
+    "actor_calls_observed": 532,
+    "capture_intents": 532,
+    "capture_returns": 532,
+    "mmap_closed": 1576,
+    "mmap_created": 1576,
+    "pending": null,
+    "validated_cases": 532
+  },
+  "success_status_zero": 370,
+  "wall_scope": "Qualification including reference, logging and checks; not latency benchmarking."
+}

@@ -1,0 +1,149 @@
+--- a/qualify_vertex_lp.py
++++ b/qualify_vertex_lp.py
+@@ -106,10 +106,23 @@
+         def bit_failure(observation):
+             work = Work(checkpoint,"bounded_value_fixture")
+             try:
+-                return work.checked(F(1 << 32768))
++                left = work.checked(F(1 << 16384))
++                right = work.checked(F(1 << 16384))
++                return work.mul(left,right)
+             finally:
+                 observation.update(complete=False,arithmetic=work.report())
+         negative("returned_bit_cap",bit_failure,Incomplete,"returned_fraction_32768_bit_cap")
++        last = state["api_calls"][-1]
++        restored, identity = book.json(output.root/last["failure_file"],last["failure_identity"],8 << 20)
++        observed = restored["observation"]
++        arithmetic = observed["arithmetic"]
++        expected_work = dict(registered_scalar_attempted=1,registered_scalar_returned=0,
++                             maximum_fraction_bits=32769,checked_values=3)
++        need(restored["incomplete"] is True and observed["complete"] is False
++             and all(type(arithmetic[k]) is int and arithmetic[k]==v for k,v in expected_work.items()),
++             "saved_multiplication_overflow_attempt_preserved_without_return")
++        state["outcomes"][-1].update(saved_failure_identity=identity,operation_report=expected_work,
++                                    two_generated_checked_operand_bits=16385)
+         need(len(state["outcomes"]) == 25
+              and len(state["api_calls"]) == 43 and not state["cleanup_failures"],
+              "all_fixed_finite_outcomes")
+--- a/INPUT_PLAN.json
++++ b/INPUT_PLAN.json
+@@ -31,7 +31,7 @@
+       "sha256": "bbda3b673cfe010dde7f9812acf677ace5b3bf019c90a74a8e8ef4e33a10cd5e"
+     },
+     "prior_H_public": {
+-      "path": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v1/PRIOR_MAC_H_PUBLIC.json",
++      "path": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2/PRIOR_MAC_H_PUBLIC.json",
+       "bytes": 1857,
+       "sha256": "d4532869b08baa7cbcbab6d768646340d24e61accaced7ee309b1fb95efd348a"
+     },
+--- a/run_vertex_lp.py
++++ b/run_vertex_lp.py
+@@ -137,13 +137,13 @@
+ import traceback
+ 
+ CORE = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/core_review_v1")
+-ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2")
+ CORE_PIN = dict(bytes=3053,sha256="d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7")
+ RUNS = {
+- "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v1",
+-    key="ndu-e96-robust-vertex-lp-qualification-282018167c22-v1",work_seconds=240,final_seconds=280),
+- "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v1",
+-    key="ndu-e96-robust-vertex-lp-actual-282018167c22-v1",work_seconds=840,final_seconds=880)}
++ "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
++    key="ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",work_seconds=240,final_seconds=280),
++ "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v2",
++    key="ndu-e96-robust-vertex-lp-actual-282018167c22-v2",work_seconds=840,final_seconds=880)}
+ 
+ 
+ def qualification(book, value, source_pin):
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -5,14 +5,14 @@
+   "stages": [
+     {
+       "stage": "qualification",
+-      "idempotency_key": "ndu-e96-robust-vertex-lp-qualification-282018167c22-v1",
+-      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v1",
++      "idempotency_key": "ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
++      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
+       "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+       "argv": [
+         "-I",
+         "-S",
+         "-B",
+-        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v1/run_vertex_lp.py",
++        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2/run_vertex_lp.py",
+         "qualification",
+         "ABSOLUTE_ROOT_WRITTEN_AUTH",
+         "ACTUAL_AUTH_SHA256"
+@@ -35,14 +35,14 @@
+     },
+     {
+       "stage": "actual",
+-      "idempotency_key": "ndu-e96-robust-vertex-lp-actual-282018167c22-v1",
+-      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v1",
++      "idempotency_key": "ndu-e96-robust-vertex-lp-actual-282018167c22-v2",
++      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v2",
+       "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+       "argv": [
+         "-I",
+         "-S",
+         "-B",
+-        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v1/run_vertex_lp.py",
++        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2/run_vertex_lp.py",
+         "actual",
+         "ABSOLUTE_ROOT_WRITTEN_AUTH",
+         "ACTUAL_AUTH_SHA256"
+--- a/ENTRY_ZH.md
++++ b/ENTRY_ZH.md
+@@ -10,7 +10,8 @@
+ ## 2. 两阶段和严格分类
+ 先运行 qualification，Root 实际读取 H0/完整持久终态与双 EOF 后，才能单独签发 actual；本包没有自动调度器或子进程。
+ qualification 为九种小有理几何各两个问题的 18 对提案/核验，另七个确定拒绝，共 25 预定结果。
+-七拒绝分别为负对偶、篡改目标值、bool epsilon、bool 行号、缺最后一行、专用 callback 故障、返回位长 32769。
++七拒绝分别为负对偶、篡改目标值、bool epsilon、bool 行号、缺最后一行、专用 callback 故障、两个已 checked 的16385-bit生成因子经注册乘法产生32769-bit结果。
++该负例从已保存失败JSON独立读回，核 attempted=1、returned=0、maximum_fraction_bits=32769、checked_values=3及complete=false；未提高任何上限。
+ 全局截止不充当可接受的负例；每个预期拒绝后仍调用真实 checkpoint，保存该调用的首错和全部已登记费用。
+ 实际三 seed 的主问题为 max g·z，H z≤0、Rz≥0、||z||∞≤1；主问题的弱 root 门只是闭集松弛。
+ P=0 且精确 primal=dual 时给零均匀 root 上界，不把零方向当成功。
+--- a/SOURCE_DELTA_ZH.md
++++ b/SOURCE_DELTA_ZH.md
+@@ -12,3 +12,9 @@
+ 没有添加控制进程、依赖安装、网络、F64形成、模型、AD、NPZ或旧测试调用。原margin_simplex.solve不调用。
+ qualification完全不打开实际矩阵；actual只有独立Root AUTH和此前真实同源资格H0/RESULT通过才准入。
+ 7故障的费用保存，global timeout不得当期望拒绝；原任何失败/未知key不触碰。
++
++## revision_02：仅封住注册乘法溢出负例
++保留未执行 v1；原负例直接 checked 大整数，没有覆盖 operation 的 attempted/returned 契约。
++新例用两个合法返回范围内的已 checked 生成值，经 work.mul 触发原32768返回上限，再读回失败原件核 attempted=1、returned=0、max=32769、checked_values=3、未完。
++生成因子不是外部输入记录，不放宽16384-bit原始矩阵解析门。25结果/43API/所有时间和资源帽保持。
++新source目录、两阶段独占root和key均为v2；没有执行或重放v1。
+--- a/STATIC_REVIEW.json
++++ b/STATIC_REVIEW.json
+@@ -11,9 +11,9 @@
+   ],
+   "manual_full_source_review": true,
+   "AST": {
+-    "attempted": true,
++    "attempted": false,
+     "executed": false,
+-    "reason": "No execution environment is selected for this turn; no AST or candidate import ran."
++    "reason": "No new AST attempt. Prior v1 local tool had no execution environment; no candidate import or numerical work."
+   },
+   "core_unchanged": {
+     "manifest_sha256": "d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7",
+@@ -47,5 +47,12 @@
+     "new_LP_or_fixture_or_AD_or_model_execution": false,
+     "all_caps_are_finite_failure_bounds": true,
+     "no_claim_of_guaranteed_actual_LP_completion": true
+-  }
++  },
++  "revision": "execution_review_v2",
++  "parent": {
++    "manifest_bytes": 2634,
++    "manifest_sha256": "340f334096d73f53706f5a05c609cdf600a22629b87d224f86ff363b2f4f3326",
++    "executed": false
++  },
++  "only_algorithm_change": "Finite overflow case now uses two checked 16385-bit generated operands and registered mul; independently reads saved attempted/returned/max/complete counters."
+ }

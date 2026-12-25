@@ -1,0 +1,51 @@
+{
+  "execution_blocker_found": false,
+  "not_verified_here": [
+    "Actual pinned Torch and Tiny Qwen gate execution",
+    "Successful admitted-tokenizer runtime and all 256/384 calls within provider time limits",
+    "Any quality improvement, optimizer convergence, multimodal training or global optimality"
+  ],
+  "objective_checks": {
+    "SN_and_global_7_other_path_LOO_coefficients_agree": true,
+    "maximum_identity_error": 1.3877787807814457e-17,
+    "reward_multiset_cases": 45
+  },
+  "read_review": {
+    "all_continuations_restore_identical_warm_parameters_and_new_Adam": true,
+    "base_transformer_bytes_and_versions_checked": true,
+    "binding_frequency_matches_plan": true,
+    "complete_path_score_including_EOS": true,
+    "full_legal_softmax_normalizers_differentiable": true,
+    "only_output_A_B_trainable": true,
+    "phase2_inputs_target_free_and_four_arm_bindings_required": true,
+    "preclip_unbiased_estimator_distinguished_from_Adam_update": true,
+    "same_parameter_versions_for_all_eight_paths": true,
+    "sample_and_score_same_retained_logits": true,
+    "token_journal_and_incomplete_cost_observations_preserved": true
+  },
+  "review_bundle_manifest_sha256": "8c6741b17df9db85750e26f76befbecf249f9ab8e3e01e223243a6488198c8e9",
+  "review_scope": "Static source, embedded module identity and pure numeric score-coefficient checks; no public neural checkpoint, natural target scoring, Torch execution or cloud calls.",
+  "schema": "hepta.ndu.v4.independent-math-and-source-review.v1",
+  "sources": {
+    "eval": {
+      "bytes": 108331,
+      "embedded_module_syntax_valid": true,
+      "eval_template_remains_unbound": true,
+      "input_count": 96,
+      "module_source_identity_agrees": true,
+      "nontrain_targets_included": false,
+      "sha256": "606fde842362e3984675e9dfc552b40348acfd8e6d49ae2a6ad5a92cab82f003",
+      "source": "eval_task.template.py"
+    },
+    "train": {
+      "bytes": 100415,
+      "embedded_module_syntax_valid": true,
+      "eval_template_remains_unbound": true,
+      "input_count": 32,
+      "module_source_identity_agrees": true,
+      "nontrain_targets_included": false,
+      "sha256": "e5aaefe5feccaf40b48d37f61f81ae8e3fb18b820c086ccb5026fe33cf9df0d1",
+      "source": "train_task.py"
+    }
+  }
+}

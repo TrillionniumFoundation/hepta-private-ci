@@ -1,0 +1,56 @@
+{
+  "actor_source_sha256": "43d18b965d7cb180de8d669e22bbb6e9c1c47bdc558b8fa2a0c16ca48a939503",
+  "all_192_seed_values_unique": true,
+  "all_five_frozen_file_identities_verified": true,
+  "all_original_bytes_preserved": true,
+  "archive_fixture_members": [
+    "INPUTS.json",
+    "PLAN.json",
+    "dependencies.log",
+    "MODEL_MANIFEST.json",
+    "OUTPUTS.json",
+    "RUN_MANIFEST.json",
+    "PREDICTIONS_FIXED_BEFORE_SCORING.json",
+    "ORIGINAL_ARTIFACT_MANIFEST.json"
+  ],
+  "archive_manifest_member_hashes_verified": 7,
+  "bundle_sha256": "b494cf7ab366a8c2c129628bc16f77f177c2fcc5f0e33ede9ee2d734d27e7cab",
+  "cloud_or_model_calls_by_review": 0,
+  "execution_preblocking_findings": [],
+  "mean_rate_planning_seconds_for_192_calls": 143.5854308449983,
+  "model_cache_excluded": true,
+  "pilot_observed_seconds": {
+    "calls": 15.898103987999662,
+    "max_call": 5.970312136999951,
+    "total": 64.094910905
+  },
+  "planning_is_not_a_completion_guarantee": true,
+  "rejection_cases": [
+    {
+      "case": "unexpected_target_field",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_packet_identity",
+      "rejected": true
+    },
+    {
+      "case": "incorrect_split",
+      "rejected": true
+    },
+    {
+      "case": "changed_input_identity",
+      "rejected": true
+    },
+    {
+      "case": "length_above_contract",
+      "rejected": true
+    }
+  ],
+  "schema": "hepta.ndu.cohort-actor-adaptation-review.v1",
+  "scoring_target_files_opened": 0,
+  "source_manifest_sha256": "548423e65932825afabea412daff524774678cef9cd1bf7beb2ad60bdb82e757",
+  "unchanged_actor_input_packets_verified": 96,
+  "unique_predeclared_packet_action_split_seed_tuples": 192,
+  "valid_admission_passed": true
+}

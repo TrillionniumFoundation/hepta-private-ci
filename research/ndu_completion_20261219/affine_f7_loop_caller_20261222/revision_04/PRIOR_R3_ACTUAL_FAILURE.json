@@ -1,0 +1,27 @@
+{
+  "scope": "Original three metadata fully read; H facts below are Root-reported.",
+  "job_id": "1a2a98a0be8-d253-1f8c4",
+  "request_digest": "22c378d5ee7abf1f553e569d60f9b7b743d3bceb2e6f1c674fc35047479ac5ff",
+  "exit_code": 1,
+  "output_complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "both_EOF": true,
+  "stdout_bytes": 285,
+  "stderr_bytes": 0,
+  "files": [
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/RESULT.json","bytes":2106,"sha256":"14d26385296e92e98b522c5652c2d1d19ca0748f55fb107110b08af8f923ef5c"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/F7_PROOF.json","bytes":34767,"sha256":"492225fc4561deeb911864e2e86f8dc5894e06c8b63f60783df18af23cafcfcf"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2731,"sha256":"fb00dfc418a837172d690943a583c97a5f321aa630cec474f49cb41a6a6fb521"}
+  ],
+  "queries": [
+    {"name":"f6_complete_core_total_jam_word_spec","result":"unsat","bytes":3550,"sha256":"8b84c77a5e227053646a780ac3e3945cba4233caf66f7b8a063eeeda4de57bc0","nodes":129,"edges":239,"depth":14,"solver_seconds":0.0022722671274095774},
+    {"name":"caller_contract_nonvacuous","result":"sat","bytes":1839,"sha256":"a344696185678cc136b2f34217edf81245ebf5ab5028bddd19157f3d402e5494","nodes":54,"edges":76,"depth":4,"solver_seconds":0.012528329156339169},
+    {"name":"machine_memory_access_bounds","result":"unsat","bytes":1845,"sha256":"256e688fe0c9489fe78136b1f59912fcc45f5adabb7b13eb273352c8f1ac2a30","nodes":55,"edges":77,"depth":4,"solver_seconds":0.00006930995732545853},
+    {"name":"sysv_stack_alignment_and_preservation","result":"unsat","bytes":226970,"sha256":"d3feabd5821041ea7b8efdea23ecf3356dda9994286f909de12090095bc1dda8","nodes":4696,"edges":19838,"depth":15,"solver_seconds":0.0011859610676765442},
+    {"name":"all_inputs_reach_a_terminal_model_outcome","result":"unsat","bytes":399346,"sha256":"fdf4039d8f258a899708f19625e44407a780aa083cef3939ce89bfcd4ebe70f5","nodes":5886,"edges":33517,"depth":15,"solver_seconds":0.2483831481076777},
+    {"name":"core_to_final_image_return_abort_and_caller_bytes","result":"unknown","bytes":703677,"sha256":"822b4dd48e2a1de461e83254309700c56cfdf70d4ffa24ce7330e6db84baa69d","nodes":15403,"edges":53064,"depth":406,"solver_seconds":53.99403945892118}
+  ],
+  "outcomes_each": 385
+}
+

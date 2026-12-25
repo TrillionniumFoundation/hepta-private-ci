@@ -1,0 +1,130 @@
+{
+  "helper_freeze": {
+    "bytes": 4748,
+    "sha256": "02a1b7ced37f204aef2627ef05e61d2c143fd94c25aed92ec019c81b64f5d766"
+  },
+  "inputs": {
+    "actor_1103.npz": {
+      "bytes": 13456,
+      "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"
+    },
+    "actor_2207.npz": {
+      "bytes": 13459,
+      "sha256": "1da294f20f6d93200968ed0e7f050736c820ec59bdf0a11d138be704c7f1f3a2"
+    },
+    "actor_3301.npz": {
+      "bytes": 13453,
+      "sha256": "80997e6b7ca57fdc90460ecde1476581270d3cb715b6474c28fd33b4c2684144"
+    },
+    "generator_1103.npz": {
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    },
+    "generator_2207.npz": {
+      "bytes": 63092,
+      "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070"
+    },
+    "generator_3301.npz": {
+      "bytes": 63069,
+      "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+    },
+    "train.npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    }
+  },
+  "plan": {
+    "anchor_forwards": 9,
+    "budget": 18000,
+    "categorical_draws": 0,
+    "difference_atol": 5e-09,
+    "difference_comparisons": 216,
+    "difference_rtol": 2e-05,
+    "difference_steps": [
+      1e-05,
+      3e-06
+    ],
+    "direction_seed_offset": 1300000,
+    "dtype": "float64",
+    "feature_atol": 2e-11,
+    "fee": 5e-06,
+    "forward_macs": 72386880,
+    "forward_macs_per_input": {
+      "complete": 202912,
+      "dense": 646432,
+      "shared": 153632
+    },
+    "gradient_atol": 2e-09,
+    "gradient_rtol": 2e-08,
+    "gradient_tensor_comparisons": 324,
+    "ids": [
+      1059,
+      205
+    ],
+    "instances": [
+      "dense",
+      "complete",
+      "shared"
+    ],
+    "interop_threads": 1,
+    "intraop_threads": 2,
+    "mass_atol": 2e-13,
+    "objective_atol": 2e-10,
+    "objectives": [
+      "utility",
+      "h",
+      "lower"
+    ],
+    "optimizer_updates": 0,
+    "parameters": 18,
+    "perturbed_forwards": 216,
+    "probability_atol": 2e-10,
+    "qualification_wait_seconds": 900,
+    "reward_atol": 2e-12,
+    "rows": [
+      0,
+      1
+    ],
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "span": 1.04208
+  },
+  "reference_model": {
+    "bytes": 9383,
+    "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+  },
+  "schema": "hepta.factorized-exact-qualification.freeze.v1",
+  "sources": {
+    "QUALIFICATION_PROTOCOL.md": {
+      "bytes": 3762,
+      "sha256": "f2ed4833f21ee1f4f7d01f8c1b7e06e7a696cb9139fca5cb08e950802986e471"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3421,
+      "sha256": "a1a6be66d465977da4355c9105398bd867827e0af4eed43febaab398000daf41"
+    },
+    "qualify_shared.py": {
+      "bytes": 7290,
+      "sha256": "bed2fcf1203636a88a298c502082bf040088e10dc74422643f3ccdd345253192"
+    },
+    "shared_gradients.py": {
+      "bytes": 7044,
+      "sha256": "3c080418f7c3e76f29146f0db44ce0ac8584c4dda42e534281f7bf688afc8dc3"
+    },
+    "shared_identity.py": {
+      "bytes": 5568,
+      "sha256": "0591e68e34ffa8ef0d67fe7ad41e86646be416b8d7329c3fe4ed30022341c6ce"
+    },
+    "shared_objective.py": {
+      "bytes": 6448,
+      "sha256": "35d215c9ac2e8cd6e281423f05dc21f4cbcd16c59e7c2189616b136de508c148"
+    },
+    "shared_qualification.py": {
+      "bytes": 8576,
+      "sha256": "57827ebfa632bdbdad1a5179679bfcfe334b69682999dd8d4348d9098e99d522"
+    }
+  }
+}

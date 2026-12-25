@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.ndu.original-and-redacted-stream-identities.v1",
+  "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+  "job_id": "1a292fd11c0-774e-c1a9",
+  "redaction_rules": [
+    {
+      "kind": "verified_native_user_home_prefix",
+      "replacement": "<NATIVE_HOME>",
+      "exact_source_mapping": "Retained only in private evidence as FINAL_331_LOG_REDACTION_MAPPING.json."
+    }
+  ],
+  "logs": [
+    {
+      "stream": "stdout",
+      "original_bytes": 6623,
+      "original_sha256": "6263f63bb8562e320f854d4b15758f4f142116febab8c643c95933bf21729e21",
+      "public_uncompressed_bytes": 6623,
+      "public_uncompressed_sha256": "6e8320249b191440a83f5853196b36ffb79e410db9e264df0f2799da078dea5c",
+      "public_filename": "NATIVE_331_GATE.stdout.redacted.log.gz",
+      "public_gzip_bytes": 1513,
+      "public_gzip_sha256": "8db916ea256f93d47f13c47a2b061f175b41e84c8cfd878cf778ff78d103ecd9"
+    },
+    {
+      "stream": "stderr",
+      "original_bytes": 248306,
+      "original_sha256": "13aafdc4933bd4b84ca53a5324f575a3eb6c1e126875069b5ca24edb4699ba8a",
+      "public_uncompressed_bytes": 248306,
+      "public_uncompressed_sha256": "e4351acb4fbfc0721f1348224039e8190f680b920039ef9ed1f6b421348c7774",
+      "public_filename": "NATIVE_331_GATE.stderr.redacted.log.gz",
+      "public_gzip_bytes": 44987,
+      "public_gzip_sha256": "20fc0aa8972fe8a6d24d925bf456681e541464b9a5abb2d7e1e60e6c81f9ad5f"
+    }
+  ],
+  "original_stream_recovery": "Both gzip chunks and all six small files were verified against original native byte sizes and SHA-256 values. The stderr gzip is the exact 44984-byte remote snapshot.",
+  "original_runtime_rerun": false,
+  "original_recovery_representation_sha256": "a2e057151466d1ef9c4c8539c160fc1420021dc4bb0253766068e2b2e8e585ea"
+}

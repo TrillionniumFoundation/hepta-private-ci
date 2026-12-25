@@ -1,0 +1,179 @@
+{
+  "schema": "ndu.f7.revision4.root-source-review.v1",
+  "source_only": true,
+  "source_root": "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04",
+  "manifest": {
+    "bytes": 4238,
+    "sha256": "4003621e3c63ed923ea83e3238b5a6440b3e6898307f0f55598f8dd685ff3ab8"
+  },
+  "freeze": {
+    "bytes": 3928,
+    "sha256": "166205654f7308abdd664b85140d6a1d442d25586bc2367c891d216c48f70f06"
+  },
+  "complete_source_review": {
+    "files": 31,
+    "bytes": 251471,
+    "manifest_files": 30,
+    "freeze_files": 27,
+    "freeze_bytes": 237904,
+    "all_full_sha_and_manifest": true,
+    "unchanged_reused_R3_files": 11,
+    "patch_reconstructions": {
+      "core": [
+        {
+          "name": "source/hia_affine_f7_proof.py",
+          "hunks": 6,
+          "additions": 24,
+          "deletions": 6,
+          "full_reconstruction_equal": true
+        },
+        {
+          "name": "source/hia_affine_f7_receipt.py",
+          "hunks": 2,
+          "additions": 110,
+          "deletions": 0,
+          "full_reconstruction_equal": true
+        },
+        {
+          "name": "source/run_f7.py",
+          "hunks": 2,
+          "additions": 2,
+          "deletions": 2,
+          "full_reconstruction_equal": true
+        }
+      ],
+      "helpers": [
+        {
+          "name": "source/hia_affine_f7_identity.py",
+          "hunks": 1,
+          "additions": 123,
+          "deletions": 0,
+          "full_reconstruction_equal": true
+        },
+        {
+          "name": "source/hia_affine_f7_pairing.py",
+          "hunks": 1,
+          "additions": 264,
+          "deletions": 0,
+          "full_reconstruction_equal": true
+        }
+      ]
+    },
+    "no_candidate_executions": true
+  },
+  "fixed_bindings": {
+    "exact_fields": 17,
+    "fields": [
+      "compiler_commit",
+      "compiler_tree",
+      "compiler_generation_sha256",
+      "compiler_root",
+      "runtime_source_commit",
+      "inherited_source_files",
+      "inherited_freeze",
+      "actual_inputs",
+      "actual_input_bytes",
+      "compiler_source_inventory",
+      "marshalling_sources",
+      "retained_leaf_files",
+      "retained_leaf_custody",
+      "runtime_selection",
+      "runtime_selection_value",
+      "python_executable",
+      "limits"
+    ],
+    "all_equal_R3": true,
+    "old_three_additional_assumptions_preserved": true,
+    "new_explicit_model_premises": [
+      "fixed source split induction and semantics-preserving Z3 default simplify for the sixth-query equivalent representation; no added SMT hypothesis"
+    ],
+    "no_new_SMT_assumptions": true
+  },
+  "core_identity_and_original_goal": {
+    "identity_inventory_and_fingerprint_exact_R3_derivation": true,
+    "changes": "DAG_LIMITS to IDENTITY_LIMITS; root traversal count uses roots limit",
+    "original_assumptions_exact": 15,
+    "original_violation_exact": true,
+    "source_only": true,
+    "helper_executed": false
+  },
+  "source_publication": {
+    "commit": "ed893b40f846cb665ff66bac7a94b729df3a76b6",
+    "new_files": 20,
+    "reused_R3_files": 11,
+    "logical_source_files": 31,
+    "normal_ref_all_new_readback_equal": true,
+    "reused_source_bytes_equal_R3": true
+  },
+  "independent_review": {
+    "batch_a": "independent_batch_a/REVIEW_ZH.md",
+    "batch_b": "independent_batch_b/REVIEW_ZH.md",
+    "entry": "independent_final_entry/REVIEW_ZH.md",
+    "all9_report_files_full_SHA_and_manifest_verified": true,
+    "all_reported_current_source_pins_equal_root": true,
+    "conclusion": "No definite blocker in the explicit static scope; no execution result is implied."
+  },
+  "semantic_gate": "The original fifteen assumptions and original violation have the exact saved R3 DAG identities. Only under those assumptions, complete guarded terminal pairing plus fixed fork-partition proof and whole Array Store8 checks establish equivalence. Default pure simplification remains an explicit trusted component.",
+  "preserved": {
+    "input_domain": "all original u64 and initial-memory assignments under original ABI/address premises",
+    "other_main_obligations": 6,
+    "negative_queries": 4,
+    "main_seconds": 60,
+    "negative_seconds": 40,
+    "outer_seconds": 180,
+    "memory_bytes": 536870912,
+    "query_bytes_each": 1048576,
+    "expected_main_and_negative_checks": 11,
+    "expected_sat": 5,
+    "expected_unsat": 6
+  },
+  "runtime_entry": "Relative to R3, only ORDER adds identity/pairing and source_revision changes to 4. Exact two-hunk reconstruction and direct text substitution agree.",
+  "original_R3": {
+    "job_id": "1a2a98a0be8-d253-1f8c4",
+    "exit_code": 1,
+    "six_actual_checks": {
+      "sat": 1,
+      "unsat": 4,
+      "unknown": 1
+    },
+    "first_error": {
+      "message": "E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: total validation deadline exhausted",
+      "notes": [],
+      "type": "SafeCoreRejected"
+    },
+    "unchanged": true
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/source/run_f7.py",
+      "--freeze-sha256",
+      "166205654f7308abdd664b85140d6a1d442d25586bc2367c891d216c48f70f06",
+      "--selection",
+      "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/RUNTIME_SELECTION.root.v1.json",
+      "--selection-sha256",
+      "4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04",
+    "env": {
+      "GIT_TERMINAL_PROMPT": "0"
+    },
+    "idempotency_key": "ndu-affine-f7-loop-caller-qualification-282018167c22-v4",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "actual_R4_H": null,
+  "actual_R4_passes": 0,
+  "new_source_import_AST_simplify_parser_SMT_calls": 0,
+  "unclosed": [
+    "Actual R4 qualification and complete H closure",
+    "F8 full caller after genuine complete F7 result",
+    "Other caller/buffer/full-affine obligations",
+    "Hardware ISA, loader premises, public lowering and production acceptance"
+  ]
+}

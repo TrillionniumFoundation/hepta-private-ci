@@ -1,0 +1,24 @@
+--- a/rescore_arrays.py
++++ b/rescore_arrays.py
+@@ -46,9 +46,10 @@
+                 need(0 < length <= 10000 and start + length <= len(data), "bounded_NPY_header")
+                 header = ast.literal_eval(data[start:start+length].decode("latin1").strip())
+                 need(type(header) is dict and set(header) == {"descr", "fortran_order", "shape"}
++                     and type(header["fortran_order"]) is bool and type(header["descr"]) is str
+-                     and header["fortran_order"] is False and type(header["descr"]) is str
+                      and type(header["shape"]) is tuple and len(header["shape"]) <= 3,
++                     "plain_numeric_NPY_header")
++                need(header["descr"] in ("<f4", "<f8", "<i8"), "explicit_little_endian_dtype")
+-                     "plain_C_order_NPY_header")
+                 dtype = np.dtype(header["descr"])
+                 need(dtype in DTYPES and not dtype.hasobject and dtype.fields is None, "plain_numeric_dtype")
+                 count = 1
+@@ -58,7 +59,7 @@
+                     need(count <= 262144, "bounded_array_elements")
+                 payload = data[start+length:]
+                 need(len(payload) == count * dtype.itemsize, "exact_NPY_shape_payload")
++                value = np.frombuffer(payload, dtype=dtype).reshape(header["shape"], order="F" if header["fortran_order"] else "C").copy(order="C")
+-                value = np.frombuffer(payload, dtype=dtype).reshape(header["shape"]).copy(order="C")
+                 need(np.isfinite(value).all(), "finite_saved_array")
+                 result[info.filename[:-4]] = value
+                 member.update(parsed=True, shape=list(value.shape), dtype=value.dtype.str, pin=pin(value))

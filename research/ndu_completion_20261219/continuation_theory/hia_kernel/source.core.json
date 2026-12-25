@@ -1,0 +1,780 @@
+{
+  "exports": [
+    "ndu_terminal_gate"
+  ],
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 65535
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "mask",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 16
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "s16",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 32
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "s32",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 48
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "s48",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "two",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "four",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "eight",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "five",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qualities",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "q0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qualities",
+                "s16"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "qshift1",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qshift1",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "q1",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qualities",
+                "s32"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "qshift2",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qshift2",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "q2",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qualities",
+                "s48"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "qshift3",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "qshift3",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "q3",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "floors",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "f0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "floors",
+                "s16"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "fshift1",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "fshift1",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "f1",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "floors",
+                "s32"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "fshift2",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "fshift2",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "f2",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "floors",
+                "s48"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "fshift3",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "fshift3",
+                "mask"
+              ],
+              "attrs": {},
+              "op": "bit.and",
+              "out": [
+                {
+                  "name": "f3",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q0",
+                "f0"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "bad0",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "bad0",
+                "one",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "flag0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q1",
+                "f1"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "bad1",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "bad1",
+                "two",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "flag1",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q2",
+                "f2"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "bad2",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "bad2",
+                "four",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "flag2",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q3",
+                "f3"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "bad3",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "bad3",
+                "eight",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "flag3",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "cost",
+                "budget"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "over_budget",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "over_budget",
+                "s16",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "cost_flag",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "flag0",
+                "flag1"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "flags01",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "flag2",
+                "flag3"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "flags23",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "flags01",
+                "flags23"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "quality_flags",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "quality_flags",
+                "cost_flag"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "failures",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "min01_condition",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "min01_condition",
+                "q0",
+                "q1"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "min01",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q2",
+                "q3"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "min23_condition",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "min23_condition",
+                "q2",
+                "q3"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "min23",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "min01",
+                "min23"
+              ],
+              "attrs": {},
+              "op": "compare.lt",
+              "out": [
+                {
+                  "name": "minimum_condition",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "minimum_condition",
+                "min01",
+                "min23"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "minimum",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "attrs": {},
+              "op": "int.add.checked",
+              "out": [
+                {
+                  "name": "sum01",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q2",
+                "q3"
+              ],
+              "attrs": {},
+              "op": "int.add.checked",
+              "out": [
+                {
+                  "name": "sum23",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "sum01",
+                "sum23"
+              ],
+              "attrs": {},
+              "op": "int.add.checked",
+              "out": [
+                {
+                  "name": "total",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "minimum",
+                "two"
+              ],
+              "attrs": {},
+              "op": "int.shl.checked",
+              "out": [
+                {
+                  "name": "four_minimum",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "total",
+                "four_minimum"
+              ],
+              "attrs": {},
+              "op": "int.add.checked",
+              "out": [
+                {
+                  "name": "utility_numerator",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "utility_numerator",
+                "five"
+              ],
+              "attrs": {},
+              "op": "int.shl.checked",
+              "out": [
+                {
+                  "name": "score_bits",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "score_bits",
+                "failures"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "result",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "qualities",
+              "type": "u64"
+            },
+            {
+              "name": "floors",
+              "type": "u64"
+            },
+            {
+              "name": "cost",
+              "type": "u64"
+            },
+            {
+              "name": "budget",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "result"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "ndu_terminal_gate",
+      "params": [
+        {
+          "name": "qualities",
+          "type": "u64"
+        },
+        {
+          "name": "floors",
+          "type": "u64"
+        },
+        {
+          "name": "cost",
+          "type": "u64"
+        },
+        {
+          "name": "budget",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "ndu_terminal_gate_u16",
+  "schema": "hepta.hia.program.v1"
+}

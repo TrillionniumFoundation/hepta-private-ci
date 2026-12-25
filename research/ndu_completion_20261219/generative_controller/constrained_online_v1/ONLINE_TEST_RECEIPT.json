@@ -1,0 +1,53 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_online_flow",
+    "test_online_admission",
+    "test_online_artifacts"
+  ],
+  "elapsed_seconds": 3.824977446000048,
+  "exit_code": 0,
+  "fixture_dispatch_count_is_not_physical_model_usage": true,
+  "gpu_calls": 0,
+  "label_files_read": false,
+  "model_calls": 0,
+  "network_calls": 0,
+  "schema": "hepta.ndu.constrained-online-pure-checks.v1",
+  "source_files": [
+    {
+      "bytes": 7394,
+      "path": "online_contract.py",
+      "sha256": "e84cbf44fb2a171e05d3152bb71020ac2080847774895b430c2cb576d0625424"
+    },
+    {
+      "bytes": 4024,
+      "path": "online_flow.py",
+      "sha256": "b62274e60a6de760ad034e98b0eee83aa0f0fb737021c5f3622694841812be77"
+    },
+    {
+      "bytes": 9422,
+      "path": "online_artifact_store.py",
+      "sha256": "30c99f7badf66fd3b7a5961f818a31068d8b765be7838ddfd3379b25c3802732"
+    },
+    {
+      "bytes": 5978,
+      "path": "test_online_flow.py",
+      "sha256": "55ce928387b791b9ed446d29c166c413543027bef04c426bcfb4f5110334a564"
+    },
+    {
+      "bytes": 4289,
+      "path": "test_online_admission.py",
+      "sha256": "7b4b1391cd5f007b6e9cbd5fc315910eae51e3e6e1c2b53aa37dd852a284e690"
+    },
+    {
+      "bytes": 2276,
+      "path": "test_online_artifacts.py",
+      "sha256": "d298d101fb0e53ec3681fd07bf34455f648ebba1ecabfbd61f5b34e2c2416c8e"
+    }
+  ],
+  "stderr": "test_failed_decision_persistence_never_dispatches_refinement (test_online_flow.OnlineFlowTests.test_failed_decision_persistence_never_dispatches_refinement) ... ok\ntest_full_rotation_fresh_initials_and_exact_actual_dispatch_counts (test_online_flow.OnlineFlowTests.test_full_rotation_fresh_initials_and_exact_actual_dispatch_counts) ... ok\ntest_ticket_must_bind_exact_fresh_choice_before_refine (test_online_flow.OnlineFlowTests.test_ticket_must_bind_exact_fresh_choice_before_refine) ... ok\ntest_extra_fields_wrong_family_wrong_source_and_bad_weights_fail (test_online_admission.OnlineAdmissionTests.test_extra_fields_wrong_family_wrong_source_and_bad_weights_fail) ... ok\ntest_fixed_primary_and_masked_inputs_are_admitted (test_online_admission.OnlineAdmissionTests.test_fixed_primary_and_masked_inputs_are_admitted) ... ok\ntest_gate_marker_and_input_binding_fail_closed (test_online_admission.OnlineAdmissionTests.test_gate_marker_and_input_binding_fail_closed) ... ok\ntest_sparse_slot_record_roundtrip_retains_all_identity_fields (test_online_artifacts.OnlineArtifactTests.test_sparse_slot_record_roundtrip_retains_all_identity_fields) ... ok\ntest_wrong_slot_action_split_or_ordinal_fails_before_writing (test_online_artifacts.OnlineArtifactTests.test_wrong_slot_action_split_or_ordinal_fails_before_writing) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.632s\n\nOK\n",
+  "stdout": ""
+}

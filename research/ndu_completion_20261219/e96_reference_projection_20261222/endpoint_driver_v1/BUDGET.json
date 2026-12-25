@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.e96.mixed96.saved-stage-budget.v1",
+  "source_only": true,
+  "outer_H": {
+    "seconds": 180,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "program": {
+    "work_seconds": 150,
+    "final_seconds": 170
+  },
+  "owner_IO": {
+    "bytes": 536870912,
+    "calls": 4000,
+    "scope": "Existing source/runtime/final-output Book; imports outside this counter"
+  },
+  "data_JSON_IO": {
+    "bytes": 67108864,
+    "calls": 256,
+    "expected_completed_input_reads": 102,
+    "candidate_full_reads": 24
+  },
+  "checkpoint_NPZ": {
+    "same_original_ReadSet": true,
+    "calls_complete": 6,
+    "bytes_complete": 2946100,
+    "max_member_bytes": 16777216,
+    "max_archive_declared_bytes": 16777216,
+    "total_declared_cap_bytes": 67108864,
+    "complete_NPZ_decodes": 3,
+    "returned_read_cap_bytes": 67108864
+  },
+  "old_admission": {
+    "instances": 30,
+    "checked_return_cap": 600000,
+    "per_return_bits": 16384
+  },
+  "mixed_word_APIs": {
+    "form": 24,
+    "verify": 24,
+    "per_call_seconds": 10,
+    "per_call_Fraction_cap": 50000,
+    "per_call_operations_cap": 200000,
+    "all_registered_Fraction_cap": 2400000,
+    "all_registered_operation_cap": 9600000,
+    "raw_row_bits": 4096,
+    "returned_bits": 32768
+  },
+  "output": {
+    "bytes": 33554432,
+    "files": 64,
+    "successful_files": 56,
+    "per_JSON_bytes": 4194304,
+    "terminal_stdout_bytes": 65536
+  },
+  "final_scan_and_post_stdout_deadline": true,
+  "all_fee_scopes_separate": true,
+  "parameter_copies": 0,
+  "model_AD_LP_exp_calls": 0,
+  "sparse_solver_calls": 0
+}

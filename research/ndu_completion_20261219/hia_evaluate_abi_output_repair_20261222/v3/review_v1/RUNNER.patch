@@ -1,0 +1,171 @@
+--- a/hepta/hia_agent_runner.py
++++ b/hepta/hia_agent_runner.py
+@@ -23,6 +23,7 @@
+ import time
+ 
+ from .hia_agent_store import AgentRejected, reject, stable_read, wire
++from .hia_agent_process_output import partial_stream, retain_process_output
+ from .hia_agent_buffers import (PROFILE as BUFFER_PROFILE, buffer_bytes,
+                                buffer_observation, validate_cases)
+ from .hia_native_byte_abi import LOANS
+@@ -97,9 +98,34 @@
+ def run_native_batch(artifact_bytes, signatures, cases, *, warmup=0, repetitions=1,
+                      timeout_ms=30000, memory_bytes=256 * 1024 * 1024, _mode="native",
+                      foreign_buffer_exports=(), capture_buffers=False, _execution_inputs=None,
+-                     _temporary_root=None):
++                     _temporary_root=None, _output_retainer=None, _output_scope=None):
++    options = dict(locals())
++    retained = []
++    if _output_retainer is not None:
++        def capture(stdout, stderr, observation):
++            record = _output_retainer(stdout, stderr, observation)
++            retained.append(record)
++            return record
++        options["_output_retainer"] = capture
++    try:
++        return _run_native_batch(**options)
++    except BaseException as error:
++        if retained:
++            error.process_output_receipt = retained[-1]["receipt"]
++            if getattr(error, "details_artifact", None) is None:
++                error.details_artifact = retained[-1]["receipt"]
++        raise
++
++
++def _run_native_batch(artifact_bytes, signatures, cases, *, warmup=0, repetitions=1,
++                      timeout_ms=30000, memory_bytes=256 * 1024 * 1024, _mode="native",
++                      foreign_buffer_exports=(), capture_buffers=False, _execution_inputs=None,
++                      _temporary_root=None, _output_retainer=None, _output_scope=None):
+     if sys.platform != "linux" or not 64 * 1024 * 1024 <= memory_bytes <= 4 * 1024 * 1024 * 1024:
+         reject("E_HIA_EXECUTION_PROFILE", "native execution requires Linux and 64 MiB..4 GiB address-space budget")
++    if _output_retainer is not None and _mode not in {"native", "reference"}:
++        reject("E_HIA_EXECUTION_PROFILE",
++               "ordinary stream retention cannot authorize another execution mode")
+     if timeout_ms <= 0:
+         return {"status": "budget_exceeded", "termination_confirmed": True,
+                 "started": False, "wall_ns": "0", "returncode": None, "report": None}
+@@ -161,41 +187,69 @@
+             cwd=Path(__file__).resolve().parent.parent, stdin=subprocess.PIPE,
+             stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+         timed_out = False
++
++        def retain(stdout, stderr, primary=None, *, drained=False, group_absent=None):
++            return retain_process_output(_output_retainer, stdout, stderr, {
++                "scope": _output_scope, "mode": _mode, "pid": proc.pid,
++                "artifact_sha256": artifact_hash, "returncode": proc.returncode,
++                "timed_out": timed_out, "pipes_drained": drained,
++                "group_absence_observed": group_absent}, primary)
++
+         try:
+             remaining = (deadline - time.monotonic_ns()) / 1_000_000_000
+             if remaining <= 0:
+                 raise subprocess.TimeoutExpired(proc.args, 0)
+             stdout, stderr = proc.communicate(payload, timeout=remaining)
+             timed_out = time.monotonic_ns() >= deadline
+-        except subprocess.TimeoutExpired:
++        except subprocess.TimeoutExpired as first:
+             timed_out = True
+             try:
+-                os.killpg(proc.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            stdout, stderr = proc.communicate(timeout=5)
+-        except BaseException:
++                try:
++                    os.killpg(proc.pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++                stdout, stderr = proc.communicate(timeout=5)
++            except BaseException as drain_error:
++                first.add_note("bounded cleanup failed: " + str(drain_error)[:1024])
++                retain(partial_stream(drain_error, first, "output"),
++                       partial_stream(drain_error, first, "stderr"), first)
++                raise first from drain_error
++        except BaseException as first:
+             try:
+-                os.killpg(proc.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            proc.communicate(timeout=5)
++                try:
++                    os.killpg(proc.pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++                stdout, stderr = proc.communicate(timeout=5)
++            except BaseException as drain_error:
++                first.add_note("bounded cleanup failed: " + str(drain_error)[:1024])
++                retain(partial_stream(drain_error, first, "output"),
++                       partial_stream(drain_error, first, "stderr"), first)
++            else:
++                retain(stdout, stderr, first, drained=True)
+             raise
+         # A direct Core image has no fork/exec operation. Still require the
+         # owned process group to be absent before claiming terminal completion.
+         try:
+-            os.killpg(proc.pid, 0)
+-        except ProcessLookupError:
+-            group_absent = True
+-        else:
+             try:
+-                os.killpg(proc.pid, signal.SIGKILL)
++                os.killpg(proc.pid, 0)
+             except ProcessLookupError:
+-                pass
+-            group_absent = False
+-        if not group_absent:
+-            reject("E_HIA_TERMINATION_UNKNOWN", "native process-group termination is not confirmed",
+-                   "execution", retry_action="observe_original")
++                group_absent = True
++            else:
++                try:
++                    os.killpg(proc.pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++                group_absent = False
++        except BaseException as first:
++            retain(stdout, stderr, first, drained=True, group_absent=False)
++            raise
++        first = (AgentRejected("E_HIA_TERMINATION_UNKNOWN",
++            "native process-group termination is not confirmed",
++            "execution", retry_action="observe_original") if not group_absent else None)
++        output_record = retain(stdout, stderr, first, drained=True, group_absent=group_absent)
++        if first is not None:
++            raise first
+         # Read parent-created backing files only after terminal ownership is
+         # confirmed. A trap must not hide writes that happened before it.
+         snapshots, captured = [], []
+@@ -260,12 +314,18 @@
+             status, report = "invalid_report", None
+         else:
+             status = "returned" if admitted else "unproved"
+-    if _execution_inputs is not None and time.monotonic_ns() >= deadline:
++    execution_status = status
++    if output_record is not None and not output_record["complete"]:
++        status = "invalid_report"
++    if (_execution_inputs is not None or _output_retainer is not None) and time.monotonic_ns() >= deadline:
+         status = "budget_exceeded"
+     result = {"status": status, "termination_confirmed": True, "started": True,
+             "wall_ns": str(time.monotonic_ns() - started), "returncode": proc.returncode,
+             "stdout_sha256": sha256(stdout).hexdigest(), "stderr_sha256": sha256(stderr).hexdigest(),
+             "report": report}
++    if output_record is not None:
++        result.update(process_output=output_record,
++                      execution_status_before_output_admission=execution_status)
+     if any(snapshot["buffers"] for snapshot in snapshots):
+         result["buffer_snapshots"] = snapshots
+     if capture_buffers:
+@@ -278,11 +338,12 @@
+ 
+ 
+ def run_reference_batch(program, cases, *, timeout_ms, memory_bytes, foreign_buffer_exports=(),
+-                        _temporary_root=None):
++                        _temporary_root=None, _output_retainer=None, _output_scope=None):
+     """Run the existing VM under the same disposable process/deadline owner."""
+     return run_native_batch(program.canonical_bytes, {}, cases, timeout_ms=timeout_ms,
+                             memory_bytes=memory_bytes, _mode="reference", foreign_buffer_exports=foreign_buffer_exports,
+-                            _temporary_root=_temporary_root)
++                            _temporary_root=_temporary_root, _output_retainer=_output_retainer,
++                            _output_scope=_output_scope)
+ 
+ 
+ @contextmanager

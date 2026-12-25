@@ -1,0 +1,293 @@
+{
+  "scope": "Exact artificial allocation problems, not measured multimodal quality or resource savings.",
+  "source_sha256": "11443d788eadddfb1f2bf54f4460e077094e557653d422ec11a12ee0f49642f7",
+  "gaussian_scalar_mixture": {
+    "covariance": [
+      [
+        "5/4",
+        "-1/4",
+        "1/4",
+        "-1/4"
+      ],
+      [
+        "-1/4",
+        "9/4",
+        "-1/4",
+        "1/4"
+      ],
+      [
+        "1/4",
+        "-1/4",
+        "13/4",
+        "-1/4"
+      ],
+      [
+        "-1/4",
+        "1/4",
+        "-1/4",
+        "17/4"
+      ]
+    ],
+    "positive_definiteness_reason": "diag(1,2,3,4) plus a positive semidefinite rank-one matrix",
+    "net_mean": [
+      "1/5",
+      "3/5",
+      "1",
+      "9/5"
+    ],
+    "rho": "1",
+    "weights": [
+      "1/10",
+      "1/5",
+      "3/10",
+      "2/5"
+    ],
+    "equality_multiplier": "3/20",
+    "CE": "131/200",
+    "unit_simplex_grid_denominator": 20,
+    "grid_points": 1771,
+    "unique_grid_optimum_matches_continuous_KKT": true,
+    "vertex_CEs": [
+      "-17/40",
+      "-21/40",
+      "-5/8",
+      "-13/40"
+    ],
+    "scalar_gaussian_surrogate_not_media_bytes": true
+  },
+  "independent_mean_sampling": {
+    "fixed_statistic_weights": [
+      "2/5",
+      "3/10",
+      "1/5",
+      "1/10"
+    ],
+    "per_sample_variance": [
+      "1",
+      "9",
+      "4",
+      "16"
+    ],
+    "variance_coefficients": [
+      "4/25",
+      "81/100",
+      "4/25",
+      "4/25"
+    ],
+    "per_sample_cost": [
+      1,
+      4,
+      1,
+      9
+    ],
+    "budget": 38,
+    "continuous_counts": [
+      "4",
+      "9/2",
+      "4",
+      "4/3"
+    ],
+    "continuous_cost": "38",
+    "minimum_continuous_variance": "19/50",
+    "budget_shares": [
+      "2/19",
+      "9/19",
+      "2/19",
+      "6/19"
+    ],
+    "continuous_equal_spend_variance": "10/19",
+    "floor_counts": [
+      4,
+      4,
+      4,
+      1
+    ],
+    "floor_cost": 33,
+    "floor_variance": "177/400",
+    "ceiling_counts": [
+      4,
+      5,
+      4,
+      2
+    ],
+    "ceiling_cost": 46,
+    "DP_variance": "197/500",
+    "DP_counts": [
+      4,
+      5,
+      5,
+      1
+    ],
+    "DP_cost": 38,
+    "all_optimal_integer_counts": [
+      [
+        4,
+        5,
+        5,
+        1
+      ],
+      [
+        5,
+        5,
+        4,
+        1
+      ]
+    ],
+    "feasible_integer_allocations_enumerated": 1014,
+    "integer_gap_over_relaxation": "7/500",
+    "floor_rounding_bound": "38/25",
+    "unit_cost_greedy_checked": {
+      "counts": [
+        4,
+        8,
+        4,
+        4
+      ],
+      "variance": "177/800",
+      "budget": 20
+    },
+    "unequal_cost_ratio_greedy_counterexample": {
+      "coefficients": [
+        "6",
+        "8"
+      ],
+      "costs": [
+        2,
+        3
+      ],
+      "budget": 8,
+      "greedy_counts": [
+        2,
+        1
+      ],
+      "greedy_variance": "11",
+      "greedy_cost": 7,
+      "optimal_counts": [
+        1,
+        2
+      ],
+      "optimal_variance": "10",
+      "optimal_cost": 8
+    },
+    "perfect_within_channel_correlation_variance_for_any_counts": "129/100",
+    "priced_continuous_budget_not_fully_used": {
+      "rho": "2",
+      "utility_price": "1/100",
+      "cap": 76,
+      "optimal_spend": "38"
+    }
+  },
+  "linear_time_allocation": {
+    "linear_coefficients": [
+      "3/10",
+      "4/5",
+      "1/10",
+      "3/5"
+    ],
+    "simplex_grid_points": 495,
+    "unique_optimum": [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "optimal_value": "4/5",
+    "equal_share_value": "9/20",
+    "two_maximum_channels_tied_grid_optima": 9,
+    "negative_coefficients_select_idle": true,
+    "sequential_two_channel_completion": {
+      "horizon": 2,
+      "budget": 2,
+      "enumerated_paths": 7,
+      "optimal_value": "1",
+      "optimal_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "every_active_step_selects_one_channel": true,
+      "both_channels_completed_over_time": true
+    },
+    "noise_scaling_example": {
+      "independent_channel_variances": [
+        "1",
+        "9"
+      ],
+      "equal_shares": [
+        "1/2",
+        "1/2"
+      ],
+      "time_allocation_instantaneous_variance": "5",
+      "amplitude_mixture_instantaneous_variance": "5/2",
+      "variance_of_equal_weight_means_with_two_samples_each": "5/4"
+    }
+  },
+  "non_gaussian_same_moments_counterexample": {
+    "distribution_A": [
+      [
+        -1.0,
+        0.5
+      ],
+      [
+        1.0,
+        0.5
+      ]
+    ],
+    "distribution_B": [
+      [
+        -2.0,
+        0.125
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        2.0,
+        0.125
+      ]
+    ],
+    "same_mean": 0,
+    "same_variance": 1,
+    "rho": 1,
+    "CE_A": -0.4337808304830271,
+    "CE_B": -0.5250532825701297,
+    "mean_variance_proxy_both": -0.5,
+    "bounded_reward_Taylor_checks": [
+      {
+        "width": 2.0,
+        "rho": 0.1,
+        "exact_CE": -0.04991688821646436,
+        "mean_variance_CE": -0.05,
+        "third_derivative_remainder_bound": 0.013333333333333336
+      },
+      {
+        "width": 2.0,
+        "rho": 1.0,
+        "exact_CE": -0.4337808304830271,
+        "mean_variance_CE": -0.5,
+        "third_derivative_remainder_bound": 1.3333333333333333
+      },
+      {
+        "width": 4.0,
+        "rho": 0.1,
+        "exact_CE": -0.05004147248555009,
+        "mean_variance_CE": -0.05,
+        "third_derivative_remainder_bound": 0.10666666666666669
+      },
+      {
+        "width": 4.0,
+        "rho": 1.0,
+        "exact_CE": -0.5250532825701297,
+        "mean_variance_CE": -0.5,
+        "third_derivative_remainder_bound": 10.666666666666666
+      }
+    ]
+  },
+  "elapsed_seconds": 0.40899210200223024
+}

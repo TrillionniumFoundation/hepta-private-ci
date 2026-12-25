@@ -1,0 +1,112 @@
+--- baseline/backtrack_prototype.py
++++ mixed96/e96_backtrack_prototype.py
+@@ -2,13 +2,12 @@
+ from pathlib import Path
+ import time
+ import torch
++from e96_endpoint_inputs import load_tables, PLAN as ADMISSION_PLAN
++from backtrack_math import SEEDS, need
++from e96_backtrack_runtime import run_trial
+-from backtrack_inputs import load_tables
+-from backtrack_math import SEEDS, need, slot
+-from strict_contract import PROFILE, ADMISSION_PLAN
+-from backtrack_runtime import run_trial
+ from baseline_reuse import BaselineReuse
++from e96_search import Search
++from e96_work import Work
+-from backtrack_state import Search
+-from staged_work import Work
+ from endpoint_pass import failure
+ from interval_math import COUNTS
+ from pinned_inputs import model_identity, public_rows
+@@ -23,7 +22,7 @@
+     source_arrays, before_arrays, cleanup = {}, {}, {}
+     before, after, after_arrays, search, first, complete = None, None, None, None, None, False
+     direction_sources, interval_before = None, dict(COUNTS)
++    direction_admission, baseline_cache, model_bindings = {}, None, None
+-    direction_admission, baseline_cache = {}, None
+     try:
+         with phase(windows, "fixed_training_inputs_and_saved_direction_admission"):
+             checkpoint()
+@@ -33,15 +32,17 @@
+             source_arrays.update(public=public, ids=ids, targets=targets, labels=labels)
+             before_arrays = {name: identity(value) for name, value in source_arrays.items()}
+             output.json("DIRECTION_ADMISSION_PLAN.json", ADMISSION_PLAN)
++            tables, direction_sources, model_bindings = load_tables(
++                Path(__file__).resolve().parent.parent, checkpoint, direction_admission)
+-            tables, direction_sources = load_tables(Path(__file__).resolve().parent.parent,
+-                                                    checkpoint, direction_admission)
+             output.json("DIRECTION_ADMISSION_RESULT.json", direction_admission)
+             output.json("INPUT_ORDER.json", dict(ids=ids.tolist(), indices=list(range(512)),
+                 training_data=bindings["data"], unexposed_holdout=False,
+                 teachers_role="offline scoring only; never supplied to live features"))
++            output.json("CANDIDATE_PLAN.json", dict(schema="hepta.e96.fixed-mixed-candidates.v1",
+-            output.json("CANDIDATE_PLAN.json", dict(schema="hepta.root-law-bias.fixed-candidates.v1",
+                 candidates={str(s): tables[s] for s in SEEDS}, source_bindings=direction_sources,
++                model_bindings=model_bindings,reference_method="saved_strict64_plus_sparse32",
++                parameter_dimension=96,rho="1/16",old_radius="1/16",
++                mean_path_MAC_hard_constraint=True,
+-                LP_profile=PROFILE, mean_path_MAC_hard_constraint=True,
+                 k=list(range(8)), schedule="k-major_then_seed_ascending",
+                 new_model_evaluations_here=0, new_gradient_calls=0))
+             for seed in SEEDS:
+@@ -49,10 +50,14 @@
+                 model, original, metadata = admitted_model(bindings, seed, reads)
+                 models[seed], originals[seed] = model, original
+                 linear_bindings[seed] = ("linear" in vars(model), vars(model).get("linear"))
++                named = dict(model.named_parameters())
++                expected = model_bindings[str(seed)]
++                need(metadata["step"] == 600 and original == expected["identity"]
++                     and [float(v).hex() for v in named["theta.image_refiner__2__bias"].detach()]
++                         == expected["old_bias_hex"] == tables[seed][0]["old_original_bias_hex"]
++                     and [float(v).hex() for v in named["theta.image_refiner__0__bias"].detach()]
++                         == expected["new_bias_hex"] == tables[seed][0]["new_original_bias_hex"],
++                     "both_saved_blocks_and_all_21_roles_bind_original_STEP600")
+-                parameter = dict(model.named_parameters())["theta.image_refiner__2__bias"]
+-                need(metadata["step"] == 600
+-                     and [float(v).hex() for v in parameter.detach()] == slot(tables[seed][0])["original_bias_hex"],
+-                     "every_saved_direction_binds_same_actual_STEP600_baseline")
+             need(len(reads) == 11 and all(r["opened"] and r["returned"] for r in reads)
+                  and len({r["path"] for r in reads}) == 10, "eleven_reads_ten_original_inputs")
+             baseline_cache = BaselineReuse(Path(__file__).resolve().parent.parent, output,
+@@ -61,7 +66,7 @@
+             search = Search(tables)
+             output.append("SEARCH_EVENTS.jsonl.gz", dict(event="search_admitted",
+                 schema="hepta.root-law-bias.search-event.v1", maximum_trials=24,
++                maximum_new_reverse_calls=0, upstream_reverse_API_calls=9216,
+-                maximum_new_reverse_calls=0, upstream_reverse_API_calls=4608,
+                 seed_order=list(SEEDS), k_order=list(range(8)), schedule="k-major_then_seed_ascending"))
+         with phase(windows, "finite_actual_integer_qplus_candidate_trials"):
+             while True:
+@@ -74,7 +79,8 @@
+                 output.json(prefix + "RESERVATION.json", reservation)
+                 output.append("SEARCH_EVENTS.jsonl.gz", dict(event="trial_reserved_before_physical_work",
+                     reservation=reservation, qualified=proposed["qualified"],
++                    candidate_bias_sha256=dict(old64=proposed["old_candidate_bias_sha256"],
++                                               new32=proposed["new_candidate_bias_sha256"])))
+-                    candidate_bias_sha256=slot(proposed)["candidate_bias_sha256"]))
+                 checkpoint()
+                 search.launched()
+                 trial, error = run_trial(proposed, models[proposed["seed"]], originals[proposed["seed"]],
+@@ -152,16 +158,18 @@
+         output.close()
+     passed = complete and first is None and not output.errors
+     selection = search.report() if search is not None else dict(complete=False, failed=first, seeds={})
++    return dict(schema="hepta.e96.baseline-reuse-backtrack-result.v1", passed=passed, failure=first,
+-    return dict(schema="hepta.root-law-bias.baseline-reuse-backtrack-result.v1", passed=passed, failure=first,
+         search=selection, endpoint_summaries=selection["seeds"], trials=trials,
+         actual_work=work.report(), phase_windows=windows, source_npz_reads=reads,
++        direction_sources=direction_sources, direction_admission=direction_admission,
++        model_bindings=model_bindings,model_cleanup=cleanup,
+-        direction_sources=direction_sources, direction_admission=direction_admission, model_cleanup=cleanup,
+         input_before=before, input_after=after, array_before=before_arrays, array_after=after_arrays,
+         all_witnesses_compared=sum(row["witnesses_compared"] for row in trials),
+         interval_work={k: v - interval_before.get(k, 0) for k, v in COUNTS.items()},
+         io_before_final_result=output.report(), elapsed_before_result_ns=time.perf_counter_ns() - wall,
+         cpu_before_result_ns=time.process_time_ns() - cpu, reverse_macs=None,
++        new_reverse_API_calls=0, upstream_reverse_API_calls=9216,
++        upstream_reverse_stages=dict(original_64_reference=4608,E96_reference=4608),optimizer_steps=0,
+-        new_reverse_API_calls=0, upstream_reverse_API_calls=4608, optimizer_steps=0,
+         explicit_sampler_draws=0, integer_program_gradient_claimed=False,
+         finite_eight_step_success_guaranteed=False, scientific_pass_is_not_proposal_acceptance=True,
+         real_holdout_qualified=False, production_adopted=False,

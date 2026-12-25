@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.visibility-conditional12.bindings.v1",
+  "retained_javascript": [
+    {
+      "name": "seven_lp_identity.js",
+      "bytes": 2231,
+      "sha256": "a51c61c0dfce637bcabbcd27ddd69d2e3a5514012082a571b55e75481ec4bc53",
+      "blob": "a28baa9411c53f7a4a5640387483711a0e9ee051",
+      "role": "unchanged catalog admission only; six-dimensional solver not called"
+    },
+    {
+      "name": "seven_lp_exact.js",
+      "bytes": 10567,
+      "sha256": "a2a151bce9e47dc78a9797638b78cbdade1a12d99a6135a2d3d30787da25ff33",
+      "blob": "09a79c2033d40c403391ddf8bd540a119d8cf4fd",
+      "role": "unchanged catalog admission only; six-dimensional solver not called"
+    },
+    {
+      "name": "seven_lp_catalog.js",
+      "bytes": 8642,
+      "sha256": "fc89a147d90acce433d7fecb37332a27ee4b5a7370a0bfa8b5a9df229d7a84a8",
+      "blob": "b1b2a2877da82d3ccc88a55632439e06fdcb395f",
+      "role": "unchanged catalog admission only; six-dimensional solver not called"
+    },
+    {
+      "name": "conditional12_work.js",
+      "bytes": 3551,
+      "sha256": "99ebf9e81fa0e6df845377a88487feb8cc0bfff52ba6edc6eb855ab5c0a06f8d",
+      "blob": "cd7e65a18b53409cc3cf377960a12fd1c027b0a7",
+      "role": "unchanged twelve-dimensional candidate/exact core"
+    },
+    {
+      "name": "conditional12_exact.js",
+      "bytes": 11154,
+      "sha256": "c530c605c3093015e4cdd011b0abb92e7541289c27933a7e5271437bda95ba37",
+      "blob": "91e20dc35e989f835aca89b5ef1e521af087ecc1",
+      "role": "unchanged twelve-dimensional candidate/exact core"
+    },
+    {
+      "name": "conditional12_candidate.js",
+      "bytes": 7746,
+      "sha256": "80b08bd84c21eb683490c0134c6fe5074fecad0c6dbe98001ff2fbf4f3e3ed89",
+      "blob": "5541e4cf4bf15c18b06bca6973c8838ea40507b6",
+      "role": "unchanged twelve-dimensional candidate/exact core"
+    }
+  ],
+  "javascript_load_order": [
+    "seven_lp_identity.js",
+    "seven_lp_exact.js",
+    "seven_lp_catalog.js",
+    "conditional12_work.js",
+    "conditional12_exact.js",
+    "conditional12_candidate.js",
+    "visibility12_builder.js",
+    "visibility12_packet.js"
+  ],
+  "builder_qualification_load_order": [
+    "conditional12_work.js",
+    "conditional12_exact.js",
+    "visibility12_builder.js",
+    "visibility12_builder_qualification.js"
+  ],
+  "entries": {
+    "new_builder_qualification": "runVisibility12BuilderQualification()",
+    "actual_after_Root_feature_binding": "solveVisibility12BoundPacket(packetText, expectedText, featureText, RootActualBinding)"
+  },
+  "data": {
+    "expected": {
+      "normal_ref": "d03309dfd067cd07c7ed76390900b947308f17aa",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/EXPECTED_PLAN.json",
+      "blob": "099d4616a8ea5f4f460f2bbec2e3bc1d2fe29884",
+      "bytes": 23781,
+      "sha256": "1aa39e6a671f8de5c4b243038d2e1cb0a759459ddbc0909dab31c16425f8eb1c"
+    },
+    "packet": {
+      "normal_ref": "d03309dfd067cd07c7ed76390900b947308f17aa",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/WORD_PACKET.json",
+      "bytes": 1123530,
+      "sha256": "a3dba7b0ed8bd997f1501904e830c0f9f8d628208486cbc26d4a3de97fd471d2"
+    }
+  },
+  "original_IO_source": {
+    "blob": "c25f9a7d2858dcdf40d30572fc766526a8520c5b",
+    "bytes": 23118,
+    "sha256": "b05780d22fafb55cf0d30f964c92325de162c1762001f275a9fb2ffd2b5358c5",
+    "copied_definitions": "need/checkpoint/pin/valid_pin/stamp/read/unique_object/parse/encoded/put; only output-name allowlist differs; all functions physically included in new entry"
+  },
+  "retained_core28": {
+    "reported_by": "Root",
+    "source_commit": "6219f157cefee31456143aa278e79d0f1cd8a641",
+    "execution": "one functions.exec V8 invocation; neither Node nor H",
+    "cases": 28,
+    "result_bytes": 76437,
+    "result_sha256": "d2e17aa0a4f36831351cec5f8ae049493c4d118aa8b0916b81bebb5eb84df6d5",
+    "reexecuted_by_author": false
+  },
+  "new_qualification": null,
+  "actual_feature": null,
+  "actual_conditional_result": null,
+  "scope": "fixed binary64 table and root input-bit policy; original physical/HIA/worker scopes unchanged"
+}

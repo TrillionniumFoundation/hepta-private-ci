@@ -1,0 +1,27 @@
+{
+  "command": "python -B -m unittest -v test_tokenizer_admission",
+  "core_sha256": "2300311d6a64447232172bbd58b1706008db8e850f554d98eaabf738a3751e05",
+  "fixed_qwen_tokenizer_admission_passed": false,
+  "negative_boundary_cases_retained_in_tests": true,
+  "result": {
+    "chunk_id": "9d77ec",
+    "exit_code": 0,
+    "original_token_count": 339,
+    "output": "test_byte_alphabet_is_a_bijection_for_all_bytes (test_tokenizer_admission.TokenizerAdmissionTests.test_byte_alphabet_is_a_bijection_for_all_bytes) ... ok\ntest_completion_rechecks_object_configuration_and_raw_quotes (test_tokenizer_admission.TokenizerAdmissionTests.test_completion_rechecks_object_configuration_and_raw_quotes) ... ok\ntest_decoder_chains_normalizers_and_missing_byte_coverage_fail (test_tokenizer_admission.TokenizerAdmissionTests.test_decoder_chains_normalizers_and_missing_byte_coverage_fail) ... ok\ntest_eos_and_duplicate_vocabulary_identity_are_checked (test_tokenizer_admission.TokenizerAdmissionTests.test_eos_and_duplicate_vocabulary_identity_are_checked) ... ok\ntest_live_observation_contract_catches_single_and_contextual_mismatch (test_tokenizer_admission.TokenizerAdmissionTests.test_live_observation_contract_catches_single_and_contextual_mismatch) ... ok\ntest_non_ascii_empty_long_unmapped_and_added_tokens_never_enter_table (test_tokenizer_admission.TokenizerAdmissionTests.test_non_ascii_empty_long_unmapped_and_added_tokens_never_enter_table) ... ok\ntest_utf8_fragment_composition_counterexample_is_excluded (test_tokenizer_admission.TokenizerAdmissionTests.test_utf8_fragment_composition_counterexample_is_excluded) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 2.799s\n\nOK\n",
+    "wall_time_seconds": 3.259725399
+  },
+  "schema": "hepta.ndu.ascii-tokenizer-admission-tests.v1",
+  "scope": "Synthetic ByteLevel definitions and decoder objects only; no actual Qwen/tokenizers package, model, GPU, remote computation, or scoring-only target access",
+  "source_files": [
+    {
+      "bytes": 10089,
+      "path": "tokenizer_admission.py",
+      "sha256": "0d8a02f1363a8b6f492bdb2a82330b4921108de35d7776d02c13cd5b4fd79133"
+    },
+    {
+      "bytes": 6600,
+      "path": "test_tokenizer_admission.py",
+      "sha256": "5e373cdb5b2b061e7c978dab044b083680e7541db78044c1557ad749bdcf8641"
+    }
+  ]
+}

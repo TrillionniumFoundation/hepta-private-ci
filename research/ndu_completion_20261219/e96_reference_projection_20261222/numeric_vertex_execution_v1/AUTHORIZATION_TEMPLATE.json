@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.robust-vertex.numeric-authorization.v1",
+  "stage": "ROOT_SELECT_ONE_DECLARED_STAGE",
+  "idempotency_key": "ROOT_COPY_EXACT_STAGE_KEY",
+  "run_root": "ROOT_COPY_EXACT_STAGE_ROOT",
+  "source_manifest": {
+    "bytes": null,
+    "sha256": "ROOT_FILL_ACTUAL_PUBLISHED_MANIFEST"
+  },
+  "publications": {
+    "entry": {
+      "observed_commit": "ROOT_FILL_ACTUAL_COMMIT",
+      "source_manifest_sha256": "ROOT_FILL_ACTUAL_PUBLISHED_MANIFEST",
+      "normal_ref_full_content_and_blob_equal": false,
+      "verified_ref_update_succeeded": false
+    },
+    "core": {
+      "observed_commit": "57b450c3dfd377ddb297fe86beb2c412e091e13f",
+      "source_manifest_sha256": "d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7",
+      "normal_ref_full_content_and_blob_equal": false,
+      "verified_ref_update_succeeded": false
+    },
+    "numeric_core": {
+      "observed_commit": "9b77e0534e7db3a645d3d0a65355c437c6cca397",
+      "source_manifest_sha256": "fa261aea38b666e023ff77d077b45459abefeb0a9b1bb491b7c1d393f5bfb273",
+      "normal_ref_full_content_and_blob_equal": false,
+      "verified_ref_update_succeeded": false
+    },
+    "legacy_execution": {
+      "observed_commit": "f57d575b01251a78d10ddf43edc67bb751b33ead",
+      "source_manifest_sha256": "0844421bc1a6212f1ffb39a2f6904652512aa4c771dec91251d6670ea7305539",
+      "normal_ref_full_content_and_blob_equal": false,
+      "verified_ref_update_succeeded": false
+    }
+  },
+  "qualification": null,
+  "actual_matrix_LP_authorized": false,
+  "model_or_AD_authorized": false
+}

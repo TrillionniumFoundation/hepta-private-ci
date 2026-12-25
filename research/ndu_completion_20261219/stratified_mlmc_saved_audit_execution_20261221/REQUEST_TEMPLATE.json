@@ -1,0 +1,69 @@
+{
+  "argv_template": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "350s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "pycache_prefix=/tmp/hepta-stratified-saved-audit-actual-282018167c22-v1/outer_pycache",
+    "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/stratified_mlmc_saved_audit_execution_20261221/run_once.py",
+    "--source",
+    "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/stratified_mlmc_saved_audit_20261221",
+    "--output",
+    "/tmp/hepta-stratified-saved-audit-actual-282018167c22-v1",
+    "--freeze-sha256",
+    "34749b150b3866d9a421a7b402fd601c73398ae299d03df91188421b49a35f12",
+    "--execution-freeze-sha256",
+    "{EXECUTION_FREEZE_SHA256}",
+    "--publication",
+    "ceccf3ef5158a19b1f812ae49171f4d4308fd007",
+    "--publication-receipt",
+    "/tmp/hepta-ndu-root-282018167c22/stratified_saved_audit_publication_20261221.json",
+    "--publication-receipt-sha256",
+    "031f390bf67f339f646193624e3333df9a747e1e4bcb37689e43ae2062808f69"
+  ],
+  "authorized_execution": false,
+  "automatic_retry": false,
+  "deadlines": {
+    "adopted_drain_seconds": 5,
+    "cleanup_observation_seconds": 5,
+    "external_KILL_after_seconds": 5,
+    "external_TERM_seconds": 350,
+    "external_configured_total_seconds": 355,
+    "internal_audit_main_seconds": 240,
+    "owned_child_wait_seconds": 300,
+    "popen_wait_seconds": 5,
+    "prelaunch_seconds": 20
+  },
+  "external_evidence": "/tmp/hepta-stratified-saved-audit-actual-tool-282018167c22-v1",
+  "max_output_tokens": 1200,
+  "output": "/tmp/hepta-stratified-saved-audit-actual-282018167c22-v1",
+  "replace_only": {
+    "EXECUTION_FREEZE_SHA256": "Use actual fixed executor SOURCE_FREEZE.json SHA after root review; do not execute this placeholder"
+  },
+  "required_after_launch": [
+    "Retain actual raw tool initial/poll/terminal including any unknown or timeout",
+    "Retain complete outer and child stdout/stderr; no automatic retry",
+    "Combine real external OS exit 0 with child real Popen.wait 0, final ECHILD and all manifests; internal passed alone is insufficient",
+    "Mirror small completed evidence to workspace/Library without deleting raw inputs"
+  ],
+  "required_before_launch": [
+    "Explicit root authorization after source review",
+    "Verify and save actual executor freeze SHA and all five source bytes",
+    "Create only the distinct external evidence root; owned output and both cache prefixes must remain absent",
+    "Verify fixed /usr/bin/timeout identity before shell dispatch",
+    "Save final actual argv/command and source/receipt identities"
+  ],
+  "schema": "hepta.stratified-saved-audit.request-template.v1",
+  "shell_command_template": "exec /usr/bin/timeout --signal=TERM --kill-after=5s 350s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -X pycache_prefix=/tmp/hepta-stratified-saved-audit-actual-282018167c22-v1/outer_pycache /workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/stratified_mlmc_saved_audit_execution_20261221/run_once.py --source /workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/stratified_mlmc_saved_audit_20261221 --output /tmp/hepta-stratified-saved-audit-actual-282018167c22-v1 --freeze-sha256 34749b150b3866d9a421a7b402fd601c73398ae299d03df91188421b49a35f12 --execution-freeze-sha256 '{EXECUTION_FREEZE_SHA256}' --publication ceccf3ef5158a19b1f812ae49171f4d4308fd007 --publication-receipt /tmp/hepta-ndu-root-282018167c22/stratified_saved_audit_publication_20261221.json --publication-receipt-sha256 031f390bf67f339f646193624e3333df9a747e1e4bcb37689e43ae2062808f69 > /tmp/hepta-stratified-saved-audit-actual-tool-282018167c22-v1/outer.stdout.log 2> /tmp/hepta-stratified-saved-audit-actual-tool-282018167c22-v1/outer.stderr.log",
+  "state": "SOURCE_ONLY_AWAIT_ROOT_REVIEW_AND_AUTHORIZATION",
+  "stderr_file": "/tmp/hepta-stratified-saved-audit-actual-tool-282018167c22-v1/outer.stderr.log",
+  "stdout_file": "/tmp/hepta-stratified-saved-audit-actual-tool-282018167c22-v1/outer.stdout.log",
+  "tool": "exec_command",
+  "workdir": "/workspace/scratch/282018167c22",
+  "yield_time_ms": 1000
+}

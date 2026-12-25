@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.visibility32.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "publication_prefix": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/q32_source_v1",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "bytes": 4314,
+    "sha256": "081422ef1a786056bec0f99f16e045cbe7f75b9de052152d4c60aea52eb9fd43",
+    "blob": "098e69c612a04228da281daa48a6a0ea836a8534",
+    "lines": 122
+  },
+  "payload": [
+    {
+      "name": "conditional12_weights.js",
+      "bytes": 4941,
+      "sha256": "2bf8ce221770c59a0b4014ee0ee6fd9ec5a1ea228e3d4c643d88d050d4e243af",
+      "blob": "469a84528bf37e21868089bb7e1a44a50de4fa60",
+      "lines": 81
+    },
+    {
+      "name": "visibility32_selection.js",
+      "bytes": 6881,
+      "sha256": "08a8e6523d7d5a811830c24bf81fdd3a4e7a0ef5405af6b575b12702c24ccaee",
+      "blob": "e668ff415941dc52aec482604c5ea716af7e2281",
+      "lines": 99
+    },
+    {
+      "name": "root_visibility32.js",
+      "bytes": 7016,
+      "sha256": "c8fad3593a827cd27090568c67f7eebbe6ac4aa2691c759041dd1189f7771b3f",
+      "blob": "ded40ca8df2c583edbeaba59ef3dad41d4d8a0a0",
+      "lines": 91
+    },
+    {
+      "name": "visibility32_qualification.js",
+      "bytes": 9516,
+      "sha256": "ec1ef5d4e1ec9740f02901ffe3a0e0dde9c9aac3703dd1dd91fa503bd0928319",
+      "blob": "47b3b004b52c5554ddcb172907e8ada919ecfc2b",
+      "lines": 145
+    },
+    {
+      "name": "run_visibility32.js",
+      "bytes": 1315,
+      "sha256": "41b7c6476270382627b2c22790046d81459844621a21b2217d639572546f0095",
+      "blob": "5a06f45ffc424207e3245ed4ed1bc4d1079a0bbf",
+      "lines": 20
+    },
+    {
+      "name": "PROOF_AND_SCOPE_ZH.md",
+      "bytes": 7204,
+      "sha256": "732c09718722ec9b138804bdc2efe171877a23b9b77661c57e70d6e1b7a427cf",
+      "blob": "4ed1c513329985586a074bd7a237360ba87b6cde",
+      "lines": 54
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 7948,
+      "sha256": "a694646df1ec9de78aae7ef40f1c095f94b936a5e04c1faf3cd209432a682ce5",
+      "blob": "eeaf1288ef8f4b2674e343ceb6e7f9e154a3276a",
+      "lines": 217
+    },
+    {
+      "name": "CASE_PLAN.json",
+      "bytes": 3197,
+      "sha256": "eb6538b6c4aa49db6ddeb90ca69f46b7bb9de0dd38b66a4db7e4f79ceac2d872",
+      "blob": "083fc78cb79ffbc4210f42937d0d6b79d8014ebf",
+      "lines": 92
+    },
+    {
+      "name": "REQUEST.json",
+      "bytes": 3565,
+      "sha256": "1172b90af3ded48541b8326828de54c40ab5d7c48548ac85ef2c5ce5854285c7",
+      "blob": "983776f860d2f5e882001e446870c21da08ded9a",
+      "lines": 100
+    }
+  ],
+  "reuse": "Seven unchanged source blobs, their complete load order and six actual inputs are in SOURCE_BINDINGS.json. Do not republish a new candidate or re-run the old qualifications.",
+  "entry": "runVisibility32FixedPacket(packetText, expectedText, featureText, bindingText, optimumText, bundleText)",
+  "new_semantic_cases": 12,
+  "new_source_lines": 436,
+  "execution": null,
+  "source_claims": {
+    "original12_checker_unchanged": true,
+    "existing_source_count": 7,
+    "new_JS_count": 5,
+    "actual_original_optimum_is_separate": true,
+    "given_weights_feasibility_has_no_basis_or_dual": true,
+    "original_mean_rounded_passes": 3,
+    "required_rows": 9258,
+    "convex_identity_coordinates": 14,
+    "Q32_rounding": "only state1 full downward; state0 pure mean with no ticket"
+  },
+  "caps": {
+    "per_stage_original_integer_bits": 65536,
+    "shared_actual_ms": 20000,
+    "qualification_ms": 20000,
+    "total_source_input_bytes": 79111,
+    "data_input_bytes": 1255657,
+    "combined_result_bytes": 2097152
+  },
+  "publication_groups": [
+    {
+      "name": "A_core",
+      "files": [
+        "conditional12_weights.js",
+        "visibility32_selection.js",
+        "root_visibility32.js"
+      ],
+      "actual_new_lines": 271
+    },
+    {
+      "name": "B_new_cases_and_proof",
+      "files": [
+        "visibility32_qualification.js",
+        "run_visibility32.js",
+        "PROOF_AND_SCOPE_ZH.md"
+      ],
+      "actual_new_lines": 219
+    },
+    {
+      "name": "C_fixed_bindings_and_request",
+      "files": [
+        "SOURCE_BINDINGS.json",
+        "CASE_PLAN.json",
+        "REQUEST.json"
+      ],
+      "actual_new_lines": 409
+    }
+  ],
+  "final_metadata_group": {
+    "files": [
+      "MANIFEST.json",
+      "DELIVERY_INDEX.json"
+    ],
+    "maximum_added_lines": 499
+  },
+  "preserved": [
+    "old12D optimum and actual FEATURE",
+    "constant Q32 result",
+    "worker v9 failure and thin caller null parent",
+    "historical validation/test exposure; no new evaluation runtime",
+    "all original immutable sources"
+  ],
+  "no_new_actions": [
+    "H",
+    "host write",
+    "Git tree/commit/ref",
+    "model",
+    "AD",
+    "LP search",
+    "RNG",
+    "numerical qualification execution"
+  ]
+}

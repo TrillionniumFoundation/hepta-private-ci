@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.recursive-ndu.finite-dag.contract-obligations.v1",
+  "status": "specification_only_not_implemented_or_executed",
+  "criterion": [
+    "scalar_root_objective_definition",
+    "recursive_representation_proof",
+    "time_consistency_scope",
+    "policy_class_identity",
+    "terminal_CE_equivalence_or_uniform_policy_representation_error_chi"
+  ],
+  "graph": [
+    "full_reachable_states",
+    "complete_legal_actions_per_state",
+    "strictly_decreasing_integer_rank",
+    "terminal_values",
+    "joint_reward_next_state_law_per_action",
+    "support_and_zero_mass_rules",
+    "state_sufficiency_evidence",
+    "path_budget_and_paid_stop_completion",
+    "constant_no_successor_actions_use_terminal_zero_or_zero_successor_error_contribution"
+  ],
+  "policy": [
+    "nodewise_pasteability_or_restricted_realization_proof",
+    "randomization_menu_or_mixture_dominance_proof",
+    "shared_parameter_realization_witness",
+    "cross_node_constraint_feasibility"
+  ],
+  "aggregator": [
+    "definition_identity",
+    "sound_interval_extension",
+    "invariant_valid_domain",
+    "coordinatewise_monotonicity_proof",
+    "uniform_nonnegative_influence_or_sup_lipschitz_bound",
+    "law_error_modulus_with_support_and_payoff_domain"
+  ],
+  "errors": [
+    "complete_approximate_Bellman_residual_epsilon",
+    "uniform_operator_error_tau",
+    "terminal_error_e",
+    "actual_same_object_selector_gap_zeta",
+    "arithmetic_enclosure",
+    "state_quotient_error",
+    "reward_and_model_error",
+    "joint_law_error_and_common_confidence_event"
+  ],
+  "error_representation": {
+    "coefficients": "exact nonnegative rational or proved outward enclosure",
+    "unknown": "unavailable, never zero by default",
+    "domain": "covers true/approximate values and comparison segments",
+    "no_discount_or_contraction_assumed": true,
+    "total_variation": "sup_A |P(A)-Q(A)| = one half L1 on a common discrete atom set"
+  },
+  "finite_bounds": {
+    "envelope_terminal": "B_t=e_t",
+    "envelope_internal": "B_s=b_s+max_a sum_j ell_saj B_j",
+    "value_error": "B(epsilon+tau,e)",
+    "policy_error": "B_pi(epsilon+tau_pi+zeta,e)",
+    "regret": "B(epsilon+tau,e)+B(epsilon+tau+zeta,e)",
+    "depth_bound": "max_{0<=h<=D} [L^h e+b sum_{k=0}^{h-1}L^k]",
+    "exact_terminal_depth_bound": "b G_D(L)",
+    "uniform_regret_exact_terminal": "(2epsilon+2tau+zeta) G_D(L)",
+    "terminal_objective_regret_if_uniform_chi": "2chi plus recursive-objective regret"
+  },
+  "runtime_evidence": [
+    "source_and_input_identities",
+    "backend_generation_receipts",
+    "actual_joint_counts_and_resource_use",
+    "actual_policy_actions",
+    "work_and_stop_completion",
+    "actual_numeric_error_contract"
+  ],
+  "native_v3_status": {
+    "commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+    "actual_aggregator": "fixed-eta entropic with frozen f64 continuation table",
+    "general_recursive_aggregator_verified": false,
+    "encoder_state_sufficiency_verified": false,
+    "shared_parameter_realization_verified": false,
+    "actual_backend_verified": false,
+    "native_numeric_error_verified": false
+  },
+  "hia_role": {
+    "proposed": "typed carrier for graph/law/resource/value/bound_and_proof obligations",
+    "current_generic_implementation_claimed": false
+  },
+  "limits": [
+    "Digest is content identity, not evidence of truth of model assumptions or generation.",
+    "For a nonpasteable shared-parameter class, nodewise argmax may only be an upper envelope.",
+    "Sampled Jacobians do not establish full-domain monotonicity or Lipschitz bounds.",
+    "Ex-ante expected budgets need cross-branch feasible allocation; path budget alone is insufficient."
+  ]
+}

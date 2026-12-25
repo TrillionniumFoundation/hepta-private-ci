@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu.runtime-receipt-redacted-derived.v1",
+  "representation": "Derived parsed and reserialized receipt; not byte-identical to private original.",
+  "original_identity": {
+    "bytes": 3680,
+    "sha256": "425f06329aee82c11c5fa0039130c38b22f39d007017967809da8c940809cb16",
+    "representation": "Agent request arguments serialized before dispatch"
+  },
+  "transformations": [
+    "Private desktop home prefix replaced",
+    "Configured SSH destination replaced",
+    "Email addresses redacted",
+    "Redundant raw stream bytes_hex omitted"
+  ],
+  "original_stream_chunk_identities": {},
+  "original_offsets_and_sizes_are_not_derived_text_sizes": true,
+  "data": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import hashlib,json,os,pathlib,shutil,subprocess,sys,time\nroot=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/worktree\")\nexpected=[{\"path\":\"codex-rs/hepta-infer-core/src/durable_control.rs\",\"bytes\":31896,\"sha256\":\"19beaa70db2f5e861435ef05e631d364d554997988b88f2b532a8d9012c9ced2\"},{\"path\":\"codex-rs/hepta-infer-core/src/local_candidate_completion.rs\",\"bytes\":13584,\"sha256\":\"d3686ca126801a973085befdc7abafe699426e3c46745aa164aa65ef8787d236\"},{\"path\":\"codex-rs/hepta-infer-worker-host/src/model_worker.rs\",\"bytes\":38291,\"sha256\":\"bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6\"},{\"path\":\"codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs\",\"bytes\":9816,\"sha256\":\"6fe0f309a0fe71ff2f1f0385bd212a4de6d19dd038ea106a57b839f9d9815193\"},{\"path\":\"codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs\",\"bytes\":9970,\"sha256\":\"e96f1899d4bd2539a18acd56492de3c35ddade6f5c65eac91efc71257ff7d952\"},{\"path\":\"codex-rs/hepta-infer-worker-host/tests/generation_execution.rs\",\"bytes\":17042,\"sha256\":\"d202430a0db47d62adb9a1a29fca490285150a0e07ac5ec0c500a19804fc0619\"},{\"path\":\"codex-rs/hepta-infer-worker-host/tests/generation_execution/local_candidate_tests.rs\",\"bytes\":14219,\"sha256\":\"a55dae83750e0ca32c999a9f0a7749eeb7d39fa1ab8422409cbaa95e2b7e4d1c\"}]\ndef command(argv):\n p=subprocess.run(argv,cwd=root,capture_output=True,text=True,timeout=30)\n return {\"argv\":argv,\"exit_code\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}\nrows=[]\nfor item in expected:\n p=root/item[\"path\"]\n if p.is_file():\n  raw=p.read_bytes()\n  row={\"path\":item[\"path\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n  row[\"matches_published_final\"]=row[\"bytes\"]==item[\"bytes\"] and row[\"sha256\"]==item[\"sha256\"]\n else:\n  row={\"path\":item[\"path\"],\"missing\":True,\"matches_published_final\":False}\n rows.append(row)\nlock=root/\"codex-rs/Cargo.lock\"\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nresult={\"schema\":\"hepta.ndu.final-native-readonly-preflight.v1\",\"cwd\":str(root),\"cwd_exists\":root.is_dir(),\"source_files\":rows,\"all_seven_sources_match\":all(r[\"matches_published_final\"] for r in rows),\"cargo_lock_sha256\":hashlib.sha256(lock.read_bytes()).hexdigest() if lock.is_file() else None,\"git_head\":command([\"/usr/bin/git\",\"rev-parse\",\"HEAD\"]),\"git_status\":command([\"/usr/bin/git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"]),\"rustc\":command([\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"nextest\":command([\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":command([\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"]),\"target_dir\":str(target),\"target_exists\":target.is_dir(),\"codex_prerequisite_exists\":(target/\"debug/codex\").is_file(),\"target_free_bytes\":shutil.disk_usage(target if target.exists() else root).free,\"cpu_count\":os.cpu_count(),\"new_test_or_build_commands\":False,\"source_mutations\":False}\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/worktree",
+    "env": {
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "PATH": "<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+    },
+    "idempotency_key": "hepta-42f4deba94c4-final-native-readonly-preflight-20261220-v1",
+    "timeout_seconds": 90
+  }
+}

@@ -1,0 +1,138 @@
+--- original/source/e96_backtrack_prototype.py
++++ candidate/source/robust_backtrack_prototype.py
+@@ -5,9 +5,11 @@
+ from e96_endpoint_inputs import load_tables, PLAN as ADMISSION_PLAN
+ from backtrack_math import SEEDS, need
+ from e96_backtrack_runtime import run_trial
+-from baseline_reuse import BaselineReuse
+-from e96_search import Search
+-from e96_work import Work
++from closed_origin import ClosedOrigin
++from closed_history import History
++from robust_decision import combine
++from robust_search import Search
++from robust_work import Work
+ from endpoint_pass import failure
+ from interval_math import COUNTS
+ from pinned_inputs import model_identity, public_rows
+@@ -15,14 +17,26 @@
+ from weight_inputs import admitted_model, inputs_snapshot
+ 
+ 
+-def execute(bindings, output, checkpoint):
++def history_report(history, loaded):
++    if history is None:
++        return dict(complete=False, source_admitted=False, IO=None)
++    if loaded:
++        return history.report()
++    reads = getattr(history, "reads", None)
++    return dict(complete=False, source_admitted=False,
++                IO=None if reads is None else reads.report(),
++                scope="Partial constructor retained by caller before any IO; no admitted old result.")
++
++
++def execute(bindings, output, checkpoint, environment):
+     wall, cpu = time.perf_counter_ns(), time.process_time_ns()
+-    work, reads, windows, trials = Work(), [], [], []
++    work, reads, windows, trials = Work(checkpoint), [], [], []
+     models, originals, edits, linear_bindings = {}, {}, {}, {}
+     source_arrays, before_arrays, cleanup = {}, {}, {}
+     before, after, after_arrays, search, first, complete = None, None, None, None, None, False
+     direction_sources, interval_before = None, dict(COUNTS)
+     direction_admission, baseline_cache, model_bindings = {}, None, None
++    history, history_loaded = None, False
+     try:
+         with phase(windows, "fixed_training_inputs_and_saved_direction_admission"):
+             checkpoint()
+@@ -61,12 +75,18 @@
+                      "both_saved_blocks_and_all_21_roles_bind_original_STEP600")
+             need(len(reads) == 11 and all(r["opened"] and r["returned"] for r in reads)
+                  and len({r["path"] for r in reads}) == 10, "eleven_reads_ten_original_inputs")
+-            baseline_cache = BaselineReuse(Path(__file__).resolve().parent.parent, output,
+-                before, before_arrays, models, originals, ids, checkpoint)
+-            baseline_cache.admit()
+-            search = Search(tables)
++            frozen = Path(__file__).resolve().parent.parent
++            history = History.__new__(History)
++            History.__init__(history, frozen, checkpoint, environment)
++            history_loaded = True
++            retained = history.admit(tables, before, before_arrays, ids.tolist())
++            baseline_cache = ClosedOrigin(frozen, output, before, before_arrays,
++                models, originals, ids, checkpoint, history)
++            baseline_cache.admit(public, targets, labels)
++            search = Search(tables, retained)
+             output.append("SEARCH_EVENTS.jsonl.gz", dict(event="search_admitted",
+-                schema="hepta.root-law-bias.search-event.v1", maximum_trials=24,
++                schema="hepta.e96.robust-first-feasible.search-event.v1", maximum_trials=14,
++                retained_trials=10, original_slot_count=24,
+                 maximum_new_reverse_calls=0, upstream_reverse_API_calls=9216,
+                 seed_order=list(SEEDS), k_order=list(range(8)), schedule="k-major_then_seed_ascending"))
+         with phase(windows, "finite_actual_integer_qplus_candidate_trials"):
+@@ -91,10 +111,13 @@
+                     search.fail(trial["failure"])
+                     raise error
+                 need(trial["complete"], "trial_complete_before_selection")
++                certificate = trial["summary"]["robust_fixed_epsilon"]
++                robust_decision = combine(trial["decision"], certificate)
++                output.json(prefix + "ROBUST_DECISION.json", robust_decision)
+                 baseline_cache.close_trial(trial)
+-                search.complete(trial["decision"], trial["restored"], trial["evidence_closed"])
++                search.complete(trial["decision"], trial["restored"], trial["evidence_closed"], certificate)
+                 output.append("SEARCH_EVENTS.jsonl.gz", dict(event="trial_closed_and_selected_or_rejected",
+-                    seed=proposed["seed"], k=proposed["k"], decision=trial["decision"],
++                    seed=proposed["seed"], k=proposed["k"], decision=robust_decision,
+                     selected=dict(search.selected)))
+                 checkpoint()
+             selection = search.report()
+@@ -146,6 +169,11 @@
+         except BaseException as error:
+             if first is None:
+                 first = failure(error)
++        try:
++            output.json("HISTORY_RESULT.json", history_report(history, history_loaded))
++        except BaseException as error:
++            if first is None:
++                first = failure(error)
+         if first is not None and search is not None and search.failed is None:
+             search.fail(first)
+         try:
+@@ -159,7 +187,7 @@
+         output.close()
+     passed = complete and first is None and not output.errors
+     selection = search.report() if search is not None else dict(complete=False, failed=first, seeds={})
+-    return dict(schema="hepta.e96.robust-vertex-backtrack-result.v1", passed=passed, failure=first,
++    return dict(schema="hepta.e96.robust-first-feasible.actual-result.v1", passed=passed, failure=first,
+         search=selection, endpoint_summaries=selection["seeds"], trials=trials,
+         actual_work=work.report(), phase_windows=windows, source_npz_reads=reads,
+         direction_sources=direction_sources, direction_admission=direction_admission,
+@@ -175,4 +203,7 @@
+         finite_eight_step_success_guaranteed=False, scientific_pass_is_not_proposal_acceptance=True,
+         real_holdout_qualified=False, production_adopted=False,
+         cheap_then_CE_enabled=True, physical_baseline_cache_enabled=True,
+-        baseline_reuse=None if baseline_cache is None else baseline_cache.report())
++        baseline_reuse=None if baseline_cache is None else baseline_cache.report(),
++        history=history_report(history, history_loaded), original_five_gates_unchanged=True,
++        fixed_robust_epsilon=[1, 512], maximum_new_trials=14,
++        old_result_files_modified=False, no_baseline_recomputation_fallback=True)
+--- original/source/endpoint_pass.py
++++ candidate/source/endpoint_pass.py
+@@ -5,7 +5,7 @@
+ from forward_ledger import need
+ from endpoint_row import attempt as endpoint_attempt
+ from staged_metrics import endpoint, paired
+-from staged_root import StagedAcceptance
++from robust_staged_root import StagedAcceptance
+ from weight_witness import compare
+ 
+ ROLES = ("baseline", "candidate")
+--- original/execution/run_once.py
++++ candidate/execution/run_once.py
+@@ -118,7 +118,7 @@
+         def science():
+             nonlocal result
+             result = (module.execute(output, checkpoint) if a.phase == "qualification"
+-                      else module.execute(bindings, output, checkpoint))
++                      else module.execute(bindings, output, checkpoint, before))
+             result.update(plan=plan, work_plan_validated=result["passed"] is True)
+             return result
+ 

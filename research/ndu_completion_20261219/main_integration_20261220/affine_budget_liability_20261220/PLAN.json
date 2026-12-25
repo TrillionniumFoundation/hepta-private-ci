@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.affine-budget-liability-fraction-check.v1",
+  "kind": "one finite synthetic arithmetic check; not a model, native or cloud experiment",
+  "source_review_commit": "02c7e2fe83a216ab91c56d611085fcaac5a30b32",
+  "arithmetic": "fractions.Fraction; exact rational values, no numerical tolerance",
+  "evaluation": {
+    "discount_per_time_unit": "1/2",
+    "deadline": 3,
+    "maximum_decisions": 2,
+    "current_gross_terminal_utility": "33/80",
+    "accepted_gross_terminal_utility": "33/16",
+    "completion_fee": "1/16",
+    "completion_duration": 0,
+    "begin_fee": "1/8",
+    "accept_probability": "1/2",
+    "reject_probability": "1/2",
+    "accept_duration": 1,
+    "reject_duration": 2,
+    "accept_end_fee": "1/4",
+    "reject_end_fee": "1/8"
+  },
+  "resources": {
+    "units": [
+      "synthetic fee unit",
+      "synthetic token count"
+    ],
+    "budget": [
+      "5/8",
+      "7"
+    ],
+    "completion_reserve": [
+      "1/16",
+      "1"
+    ],
+    "refine_liability_cap": [
+      "3/8",
+      "4"
+    ],
+    "begin_confirmed_charge": [
+      "1/8",
+      "0"
+    ],
+    "accept_end_charge": [
+      "1/4",
+      "4"
+    ],
+    "reject_end_charge": [
+      "1/8",
+      "1"
+    ]
+  },
+  "checks": [
+    "direct timestamped payment streams equal the affine Bellman expression",
+    "the actual STOP versus REFINE choice is reversed by each of three declared accounting/selection errors",
+    "the exact acceptance-probability threshold equals 67/131",
+    "both true finite outcomes satisfy the vector liability invariant through completion",
+    "unknown billing retains liability and refuses a new physical retry; wrongly releasing it admits two-dimensional overcommitment"
+  ],
+  "execution": {
+    "runs_authorized": 1,
+    "output_must_not_already_exist": true,
+    "source_and_plan_identity_in_result": true,
+    "wall_and_cpu_seconds_recorded": true,
+    "randomness": "none",
+    "real_data_or_checkpoint_reads": false,
+    "production_ledger_calls": false,
+    "model_or_cloud_calls": false,
+    "rust_edits_or_tests": false
+  }
+}

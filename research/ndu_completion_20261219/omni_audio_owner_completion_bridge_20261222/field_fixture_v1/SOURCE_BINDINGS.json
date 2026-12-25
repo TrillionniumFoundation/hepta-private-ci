@@ -1,0 +1,84 @@
+{
+  "schema": "ndu.audio-owner.field-fixture.bindings.v1",
+  "source_only": true,
+  "actual": null,
+  "root": "/home/qian-qi/.cache/ndu-audio-owner-field-fixture-282018167c22-v1",
+  "candidate": {
+    "index": {
+      "blob": "f0fa82ca9baf0bfb81513f6986ad3739edcafdf3",
+      "bytes": 6216,
+      "sha256": "67c9b18287f24fa07103e3cb03b805a48ebeecb5d0795cb000648c60eccc9831"
+    },
+    "manifest": {
+      "blob": "8246cc22d5eabfc57e765931efd3d417d9d3e6c7",
+      "bytes": 3937,
+      "sha256": "cdf44204628324bd23418390d0f7bcb5cd952ae70ab66453f95e374db3d4541e"
+    }
+  },
+  "reused_files": [
+    {
+      "path": "source_v1/audio_input.py",
+      "blob": "94aee4caa4719d8fd77a25b7addc44d91a2b0bc8",
+      "bytes": 6061,
+      "sha256": "a76c150135dfaca504035e3ecd2cc1715baf4e8b31a2c149511a0eb1fa9b5728",
+      "whole_readback_equal": true
+    },
+    {
+      "path": "source_v1/audio_owner_binding.py",
+      "blob": "877b8711278e17d4dfdb3ad470982b10ea0f2d04",
+      "bytes": 3364,
+      "sha256": "1cafe3d69dce886ed2d0b01f516525426de89c5ae1cae0f205e29946b12aea7e",
+      "whole_readback_equal": true
+    },
+    {
+      "path": "source_v1/test_audio_owner_binding.py",
+      "blob": "2bee7ca6ad08e4e223721cfcb2fc77803393bf56",
+      "bytes": 3230,
+      "sha256": "330f490ff32f7f6ed775d3bbbec2562edfb4391b2b37391af65013cde1690124",
+      "whole_readback_equal": true
+    }
+  ],
+  "entry": {
+    "name": "source_v1/run_fields.py",
+    "bytes": 12374,
+    "sha256": "623b531a517e7dc2d5354a7eb051806acb4fb43a0c15e42bcbc9f1b243ca8ee1",
+    "blob_sha": "4a1ba6eb0a2e8919af1e65c1cbe8383d3282fc59",
+    "lines": 267,
+    "full_readback_equal": true
+  },
+  "io_design_reference": {
+    "blob": "6938ea7adf27a9bb1986ee989f3013e711f31d5a",
+    "bytes": 12183,
+    "sha256": "b5537241b11aa84b4d349c9ed4b330c69f44ac4c58f22fbb973e9cc76d5f24e3",
+    "reuse": "bounded read/put/source-before-after/failure principles; new thin entry, not a byte-identical function claim"
+  },
+  "expected": {
+    "cases": 5,
+    "case_source_unchanged": true,
+    "read_pin_calls_normal": 34,
+    "read_pin_returned_bytes_normal": 15004378,
+    "output_files": 3,
+    "output_bytes_cap": 139264,
+    "output_readback_bytes_cap": 278534
+  },
+  "source_read_caps": {
+    "calls": 64,
+    "bytes": 20971520,
+    "chunk_bytes": 1048576
+  },
+  "clocks_seconds": {
+    "work": 20,
+    "final": 27,
+    "outer": 30
+  },
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "not_covered": [
+    "full stdlib/native byte qualification",
+    "neural backend/decoder execution",
+    "Rust build/eight Rust fixtures",
+    "semantic accuracy",
+    "physical MAC or NDU improvement"
+  ],
+  "publication_state": "immutable blobs only; Root is sole host writer, dispatcher and ref writer"
+}

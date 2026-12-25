@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.hia.encoder0.affine.archive-plan.v1",
+  "source_only": true,
+  "execution_authority": "root_only",
+  "output_root": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-archive-282018167c22-v2",
+  "input_policy": "fixed source root and complete closed file set from pinned manifest plus pinned RESULT and manifest itself",
+  "total_originals": 245,
+  "total_original_bytes": 11586455,
+  "success_outputs": [
+    "HIA_Encoder0_Affine_v2_Actual.zip",
+    "ORIGINAL_RESULT.json",
+    "ORIGINAL_OUTPUT_MANIFEST.json",
+    "README_ZH.md",
+    "FILE_INDEX.json",
+    "ARCHIVE_RECEIPT.json",
+    "PACK_RESULT.json"
+  ],
+  "failure_output": "FAILURE.json; partial outputs retained, no cleanup/retry/overwrite",
+  "byte_checks": [
+    "Pinned metadata full SHA and exact 243+2 inventory",
+    "Full source read and SHA at ZIP insertion",
+    "Full unique ZIP member inventory, CRC, SHA and direct byte comparison with a second full original read",
+    "Third complete original read, SHA and unchanged file/directory stat inventories",
+    "Whole archive SHA and complete final output readback"
+  ],
+  "zip": {
+    "compression": "DEFLATE",
+    "level": 6,
+    "zip64": false,
+    "member_order": "lexicographic relative paths",
+    "timestamp": "1980-01-01T00:00:00; packaging metadata only",
+    "member_mode": "regular0600 in archive only; original files never chmod"
+  },
+  "limits": {
+    "outer_seconds": 60,
+    "work_deadline_seconds": 45,
+    "failure_cleanup_deadline_seconds": 55,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "read_returned_bytes": 134217728,
+    "write_returned_bytes": 20971520,
+    "normal_write_cap_bytes": 19922944,
+    "zip_extent_bytes": 16777216,
+    "decoded_member_returned_bytes": 16777216,
+    "metadata_file_bytes": 1048576,
+    "start_free_bytes": 134217728,
+    "keep_free_bytes": 67108864,
+    "original_directory_count": 256,
+    "original_file_count": 245
+  },
+  "io_scope": "actual successful os.read/os.write return lengths counted immediately; reservations precede calls; requested bytes and calls separate; archive member returned decompressed bytes separately; failed syscalls with no returned data are not guessed",
+  "primary_and_cleanup": "Preserve first exception; record each close failure and attach notes; retain partial outputs; failure evidence write failure also retained in stderr; H hard termination can leave incomplete failure metadata",
+  "source_inspection_scope": "Only pinned original metadata and supplied precedent receipt read in this authoring task; all245 original files will be checked by the future job, not claimed already checked",
+  "limitations": [
+    "No atomic adversarial snapshot across all files; each read checks descriptor/path identity, all paths and whole contents are checked again",
+    "Normal success requires actual H exit0 and both EOFs, not only saved PACK_RESULT",
+    "No new native/compiler/model/AD/LP/exp-log/numerical qualification",
+    "No inherited lowering refinement or production adoption"
+  ],
+  "publication_recommendation": {
+    "complete_originals_via_zip": true,
+    "public_files": [
+      "HIA_Encoder0_Affine_v2_Actual.zip",
+      "README_ZH.md",
+      "FILE_INDEX.json",
+      "ARCHIVE_RECEIPT.json",
+      "PACK_RESULT.json"
+    ],
+    "local_unmodified_core_duplicates": [
+      "ORIGINAL_RESULT.json",
+      "ORIGINAL_OUTPUT_MANIFEST.json"
+    ],
+    "note": "Both large pretty-JSON originals are already exact ZIP members. Avoid duplicating them as whole new >499-line Git files; Root decides actual publication and checks real numstat."
+  }
+}

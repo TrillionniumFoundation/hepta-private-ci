@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/fit_critic.py",
+    "--inputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/INPUTS.json",
+    "--outputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/OUTPUTS.json",
+    "--runtime",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/RUN_MANIFEST.json",
+    "--fixed",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+    "--selection-manifest",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/SELECTION_MANIFEST.json",
+    "--train-targets",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/scoring_only/TARGETS_train.json",
+    "--calibration-targets",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/scoring_only/TARGETS_calibration.json",
+    "--out",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1"
+  ],
+  "cwd": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller",
+  "sealed_target_argument_present": false,
+  "started_utc": "2026-12-20T01:58:56.747684+00:00"
+}

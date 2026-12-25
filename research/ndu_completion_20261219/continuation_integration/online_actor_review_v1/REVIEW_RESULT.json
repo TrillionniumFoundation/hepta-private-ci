@@ -1,0 +1,48 @@
+{
+  "actor_sha256": "c26f37b00a423a82d83bca821d01e151f02e547e923b9473cff9f82cf8137a19",
+  "actual_model_calls": 0,
+  "bundle_modules_equal_reviewed_sources": true,
+  "bundle_sha256": "02ab09e45fd80a384a30e456102179c78d181aa90378668fa5e3618a224d4902",
+  "byte_identical_loader": {
+    "bytes": 5383,
+    "sha256": "8a9da816964d6b3b9bb0a794c536c7aabd6683244ec7ce5308b5de0b18fce00b"
+  },
+  "configuration_sections_equal": {
+    "libraries": true,
+    "model": true,
+    "transport": true
+  },
+  "failure_injection": [
+    {
+      "output_write_fails": false,
+      "retained_calls": 1,
+      "simulated_dispatches": 1,
+      "synchronized_completed": 1
+    },
+    {
+      "output_write_fails": true,
+      "retained_calls": 0,
+      "simulated_dispatches": 1,
+      "synchronized_completed": 1
+    }
+  ],
+  "gate_admission_passed": true,
+  "generation_keys_equal": [
+    "do_sample",
+    "enable_thinking",
+    "initial_seed_base",
+    "refinement_seed_base",
+    "max_new_tokens",
+    "temperature",
+    "top_k",
+    "top_p"
+  ],
+  "passed": true,
+  "prompt_comparisons": 288,
+  "reference_labels_read": false,
+  "remote_jobs_submitted": 0,
+  "root_local_verification_bound": true,
+  "schema": "hepta.ndu.independent-online-actor-review.v1",
+  "scope": "Source and synthetic failure-path verification; no online outcome or crash-durability claim.",
+  "sealed_actor_input_packets": 32
+}

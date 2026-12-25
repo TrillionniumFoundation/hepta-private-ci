@@ -1,0 +1,315 @@
+{
+  "schema": "hepta.e96.science-owner-v2-independent-delta-review.v1",
+  "source_root": "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v2",
+  "manifest": {
+    "bytes": 2033,
+    "sha256": "227a329d7da54226cad19b57bf92ee7b7cc6f02c122454010449219258f9f485"
+  },
+  "previous_review_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-e96-driver-independent-review-282018167c22-v1/science_owner_v1/MANIFEST.json",
+    "bytes": 455,
+    "sha256": "04e3ee46c0ae4accf2d320741039f7b413cc4438c907ab6a5e6accf15443d774"
+  },
+  "source_identities": [
+    {
+      "name": "e96_science_gate.py",
+      "bytes": 13537,
+      "sha256": "3fa2cc5f0bafcc12dcab04fa5c77bd65722772c1822d76bb6c9faa7dd2f6770d",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "e96_science_bootstrap.py",
+      "bytes": 2416,
+      "sha256": "85afbe7dd1f8938f7ef51e795a5b38c74e935aae1e31105b48851576923d84a0",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "e96_science_child.py",
+      "bytes": 9941,
+      "sha256": "eca54bf4fc257fc69d80b9bb060409d91acd6a1b1a0029e8aa82f409c8ceb1bd",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "e96_science_process.py",
+      "bytes": 7026,
+      "sha256": "da145f5d189c0d3bd74ad398c62ad5031799ddf4b88d32ea2ad1fe02ae710f23",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "e96_science_saved.py",
+      "bytes": 15072,
+      "sha256": "603c41047eb8d6b5171832d99f4c5092a9930cafb7c5f5f00c1ddb6c10ecd039",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "e96_science_owner.py",
+      "bytes": 13739,
+      "sha256": "010171f72b423ec0d234fb580d98896f01fc6db6dae44bdb15789f75059336f3",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "SOURCE_CLOSURE.json",
+      "bytes": 10345,
+      "sha256": "6f0b1a9e8993acc9e3cc8aa7e97dac20d2bcb355c274f87cd8468a5d04d9f252",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "OWNER_ZH.md",
+      "bytes": 6770,
+      "sha256": "a7d7e67b77dea16102ec1f7363e38c4027d5ad86fb143171154ce7b3df3d99e0",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "REQUESTS.json",
+      "bytes": 1182,
+      "sha256": "d9cfe374e4bb4e7c4c4c25991a70cbfd508fdc167baebbc14b98dc0a168748c2",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "AUTHORIZATION_TEMPLATE.json",
+      "bytes": 3391,
+      "sha256": "a8ac5d7b62cca871efdbeb19fa6976486761c7e53256e1eb9951ccec4b62041b",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "BUDGET_PROPOSAL.json",
+      "bytes": 3746,
+      "sha256": "52076cabce61ff7a808d4adc1f5e33dac245f29fe870a59232ae3d8a209e788a",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "bytes": 1635,
+      "sha256": "b5e75529c6394190cf1201d9ab6ebde96092f42b06d18468067aa2feb77024bc",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "REVISION_ZH.md",
+      "bytes": 2399,
+      "sha256": "5bb68432b255811b791006537f1cbd7abf61de65deee8b42855e0d9fe3168576",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "V1_TO_V2.patch",
+      "bytes": 6564,
+      "sha256": "8fe187d03b4e244ef33ac9eb7304cc6d7f4b8bbee4afd68334952436ee7ec649",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "REVISION_BINDINGS.json",
+      "bytes": 1753,
+      "sha256": "e594f2121b0d7bf64e8f976696ea431b0ab8d802fc2a2d3b0a3bb3c430f43ca9",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "GROUPS.json",
+      "bytes": 589,
+      "sha256": "9428d91c3785cf2db364a6c1cddc53370e864219075938c83d4500ef710d90fa",
+      "eof": true,
+      "before_after_equal": true
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 2033,
+      "sha256": "227a329d7da54226cad19b57bf92ee7b7cc6f02c122454010449219258f9f485",
+      "eof": true,
+      "before_after_equal": true
+    }
+  ],
+  "independent_UTF8_SHA": true,
+  "patch": [
+    {
+      "name": "e96_science_gate.py",
+      "hunks": 3,
+      "added_lines": 40,
+      "removed_lines": 3,
+      "byte_reconstruction_equal": true
+    },
+    {
+      "name": "e96_science_bootstrap.py",
+      "hunks": 1,
+      "added_lines": 1,
+      "removed_lines": 1,
+      "byte_reconstruction_equal": true
+    },
+    {
+      "name": "e96_science_child.py",
+      "hunks": 1,
+      "added_lines": 2,
+      "removed_lines": 2,
+      "byte_reconstruction_equal": true
+    },
+    {
+      "name": "e96_science_owner.py",
+      "hunks": 1,
+      "added_lines": 2,
+      "removed_lines": 2,
+      "byte_reconstruction_equal": true
+    }
+  ],
+  "mechanical_deltas": {
+    "e96_science_process.py": {
+      "exact": true
+    },
+    "e96_science_saved.py": {
+      "exact": true
+    },
+    "AUTHORIZATION_TEMPLATE.json": {
+      "exact": true
+    },
+    "e96_science_bootstrap.py": {
+      "only_source_root_and_bootstrap_pin": true
+    },
+    "e96_science_child.py": {
+      "only_source_root_and_bootstrap_pin": true
+    },
+    "e96_science_owner.py": {
+      "only_source_root_and_bootstrap_pin": true
+    }
+  },
+  "metadata_deltas": {
+    "SOURCE_CLOSURE.json": [
+      {
+        "path": "runtime_virtual_alias_sources",
+        "after": [
+          {
+            "path": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/lib/python3.14/site-packages/torch/_classes.py",
+            "bytes": 1786,
+            "sha256": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"
+          },
+          {
+            "path": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/lib/python3.14/site-packages/torch/_ops.py",
+            "bytes": 67363,
+            "sha256": "55e4d9a86949d4960649283a43d2a09e20340f7d5fd8e83621646be5806cd72a"
+          }
+        ]
+      },
+      {
+        "path": "runtime_virtual_alias_scope",
+        "after": "Only torch.classes and torch.ops: exact type/name/sentinel and sys.modules/torch/owner object identity; all ordinary module paths remain strict."
+      }
+    ],
+    "BUDGET_PROPOSAL.json": [
+      {
+        "path": "runtime.files_per_pass",
+        "before": 717,
+        "after": 719
+      },
+      {
+        "path": "runtime.declared_bytes_per_pass",
+        "before": 526240725,
+        "after": 526309874
+      },
+      {
+        "path": "runtime.two_pass_declared_bytes",
+        "before": 1052481450,
+        "after": 1052619748
+      },
+      {
+        "path": "runtime.added_alias_owner_sources",
+        "after": {
+          "files_per_pass": 2,
+          "bytes_per_pass": 69149,
+          "passes": 2,
+          "import_or_scientific_operations_added": 0
+        }
+      }
+    ],
+    "REQUESTS.json": [
+      {
+        "path": "request.args",
+        "before": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v1/e96_science_owner.py",
+          "--authorization-sha256",
+          "ROOT_ACTUAL_AUTH_SHA256"
+        ],
+        "after": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v2/e96_science_owner.py",
+          "--authorization-sha256",
+          "ROOT_ACTUAL_AUTH_SHA256"
+        ]
+      }
+    ],
+    "AUTHORIZATION_TEMPLATE.json": [],
+    "STATIC_REVIEW.json": [
+      {
+        "path": "pending",
+        "before": [
+          "Root source review/publication",
+          "independent source review",
+          "explicit restored runtime H",
+          "Root stage authorization"
+        ],
+        "after": [
+          "Root full review and normal-ref source publication/readback",
+          "independent F1 delta review",
+          "Root binding of actual restored runtime terminal",
+          "Root explicit single scientific stage authorization"
+        ]
+      },
+      {
+        "path": "revision",
+        "after": "create_only_science_owner_review_v2"
+      },
+      {
+        "path": "confirmed_source_blocker_closed",
+        "after": "F1: only two exact Torch virtual aliases use typed identity instead of resolving their file sentinels"
+      },
+      {
+        "path": "original_v1_preserved_and_unexecuted",
+        "after": true
+      },
+      {
+        "path": "extra_runtime_sources",
+        "after": [
+          {
+            "path": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/lib/python3.14/site-packages/torch/_classes.py",
+            "bytes": 1786,
+            "sha256": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"
+          },
+          {
+            "path": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/lib/python3.14/site-packages/torch/_ops.py",
+            "bytes": 67363,
+            "sha256": "55e4d9a86949d4960649283a43d2a09e20340f7d5fd8e83621646be5806cd72a"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": {
+    "F1": "closed_in_reviewed_source_only",
+    "new_definite_blockers": [],
+    "ordinary_module_origin_gate_preserved": true,
+    "actual_execution_pass_claimed": false
+  },
+  "review_execution": {
+    "import": 0,
+    "AST": 0,
+    "qualification": 0,
+    "model_AD": 0,
+    "rank_LP": 0,
+    "HIA_Native": 0,
+    "Git": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "ndu.worker.ordinary-total-memory-overlay.v1",
+  "parent_ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+  "source_index": {
+    "blob": "aaee673914d75dd48eb2b26ab1df7ba2d75cc349",
+    "bytes": 2597,
+    "sha256": "b31dc5a82c16a5fd431c9992d50364aa1ecc3703ad9c0adca441760972460e4d"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "name": "memory_model_worker.rs",
+      "parent": {
+        "bytes": 38291,
+        "sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6"
+      },
+      "candidate": {
+        "bytes": 38855,
+        "sha256": "cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760"
+      },
+      "patch": "--- a/codex-rs/hepta-infer-worker-host/src/model_worker.rs\n+++ b/codex-rs/hepta-infer-worker-host/src/model_worker.rs\n@@ -321,6 +321,14 @@\n         request: WorkerRequest,\n     ) -> Result<InferenceExecutionObservation, Error> {\n         self.validate_run_request(now_ms, model_id, &request)?;\n+        let other_residents_bytes = self\n+            .models\n+            .iter()\n+            .filter(|(id, _)| id.as_str() != model_id)\n+            .try_fold(0_u64, |total, (_, model)| {\n+                total.checked_add(model.handle.observed_memory_bytes)\n+            })\n+            .ok_or(Error::ArithmeticOverflow)?;\n         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;\n         if request.cancelled {\n             return Ok(InferenceExecutionObservation {\n@@ -370,7 +378,12 @@\n             .handle\n             .observed_memory_bytes\n             .max(observed.observed_memory_bytes);\n-        if observed_memory_bytes > self.grant.maximum_memory_bytes {\n+        // Keep the returned observation scoped to the selected model, while\n+        // checking its peak together with every other loaded resident.\n+        if other_residents_bytes\n+            .checked_add(observed_memory_bytes)\n+            .is_none_or(|total| total > self.grant.maximum_memory_bytes)\n+        {\n             self.poisoned = true;\n             return Err(Error::ModelCapacity);\n         }\n"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "name": "memory_model_worker_tests.rs",
+      "parent": {
+        "bytes": 29466,
+        "sha256": "9228b3bb56ba4c1d3bee142ce115db26bf1266b4ea8dcf914cbce0b1db2f7201"
+      },
+      "candidate": {
+        "bytes": 33500,
+        "sha256": "77772ef16ac3946aff726cea5e2e6e943a5891d6b1adcbeb01bb98ede514ddbd"
+      },
+      "patch": "--- a/codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs\n+++ b/codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs\n@@ -852,3 +852,108 @@\n         assert_eq!(worker.driver.unload_calls, 0);\n     }\n }\n+\n+#[test]\n+fn ordinary_run_total_memory_boundary_includes_other_loaded_models() {\n+    for reported in [512, 3072, 3073, u64::MAX] {\n+        let driver = Driver {\n+            run_observation: Some(DriverRunObservation {\n+                terminal_observed: true,\n+                succeeded: true,\n+                output_digest: Some(\"9\".repeat(64)),\n+                consumed_tokens: 16,\n+                observed_memory_bytes: reported,\n+            }),\n+            ..Driver::default()\n+        };\n+        let mut worker =\n+            InferenceWorker::new(100, \"worker.total-memory\".into(), 3, grant(), driver)\n+                .expect(\"worker\");\n+        worker.load_model(100, manifest()).expect(\"selected model\");\n+        let mut second = manifest();\n+        second.model_id = \"model.2\".to_string();\n+        second.model_digest = \"9\".repeat(64);\n+        worker.load_model(100, second).expect(\"other resident\");\n+\n+        let result = worker.run(100, \"model.1\", request());\n+        if reported <= 3072 {\n+            let observed = result.expect(\"two model total fits the 4096-byte grant\");\n+            assert_eq!(observed.status, ExecutionStatus::Succeeded);\n+            assert_eq!(observed.observed_memory_bytes, reported.max(1024));\n+            assert!(!worker.poisoned);\n+        } else {\n+            assert_eq!(result, Err(Error::ModelCapacity));\n+            assert!(worker.poisoned);\n+            assert_eq!(\n+                worker.run(100, \"model.1\", request()),\n+                Err(Error::IndeterminateLifecycle)\n+            );\n+            assert_eq!(\n+                worker.unload_model(100, \"model.2\"),\n+                Err(Error::IndeterminateLifecycle)\n+            );\n+        }\n+        assert!(worker.active_requests.is_empty());\n+        assert_eq!(worker.models[\"model.1\"].active_requests, 0);\n+        assert_eq!(worker.models[\"model.2\"].active_requests, 0);\n+        assert_eq!(worker.driver.run_calls, 1);\n+        assert_eq!(worker.driver.unload_calls, 0);\n+    }\n+}\n+\n+#[test]\n+fn ordinary_failed_run_total_memory_overrun_fences_the_worker() {\n+    let driver = Driver {\n+        run_observation: Some(DriverRunObservation {\n+            terminal_observed: true,\n+            succeeded: false,\n+            output_digest: None,\n+            consumed_tokens: 16,\n+            observed_memory_bytes: 3073,\n+        }),\n+        ..Driver::default()\n+    };\n+    let mut worker =\n+        InferenceWorker::new(100, \"worker.failed-memory\".into(), 3, grant(), driver)\n+            .expect(\"worker\");\n+    worker.load_model(100, manifest()).expect(\"selected model\");\n+    let mut second = manifest();\n+    second.model_id = \"model.2\".to_string();\n+    second.model_digest = \"9\".repeat(64);\n+    worker.load_model(100, second).expect(\"other resident\");\n+\n+    assert_eq!(\n+        worker.run(100, \"model.1\", request()),\n+        Err(Error::ModelCapacity)\n+    );\n+    assert!(worker.poisoned);\n+    assert_eq!(\n+        worker.run(100, \"model.1\", request()),\n+        Err(Error::IndeterminateLifecycle)\n+    );\n+    assert!(worker.active_requests.is_empty());\n+    assert_eq!(worker.models[\"model.1\"].active_requests, 0);\n+    assert_eq!(worker.driver.run_calls, 1);\n+}\n+\n+#[test]\n+fn ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency() {\n+    let mut worker =\n+        InferenceWorker::new(100, \"worker.cancelled-memory\".into(), 3, grant(), Driver::default())\n+            .expect(\"worker\");\n+    worker.load_model(100, manifest()).expect(\"selected model\");\n+    let mut second = manifest();\n+    second.model_id = \"model.2\".to_string();\n+    second.model_digest = \"9\".repeat(64);\n+    worker.load_model(100, second).expect(\"other resident\");\n+    let mut cancelled = request();\n+    cancelled.cancelled = true;\n+\n+    let observed = worker.run(100, \"model.1\", cancelled).expect(\"cancelled\");\n+    assert_eq!(observed.status, ExecutionStatus::Cancelled);\n+    assert_eq!(observed.observed_memory_bytes, 1024);\n+    assert_eq!(observed.consumed_tokens, 0);\n+    assert!(!worker.poisoned);\n+    assert!(worker.active_requests.is_empty());\n+    assert_eq!(worker.driver.run_calls, 0);\n+}\n"
+    }
+  ]
+}

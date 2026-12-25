@@ -1,0 +1,36 @@
+--- revision_02/shared_policy_examples.py
++++ revision_03/shared_policy_examples.py
+@@ -209,13 +209,28 @@
+ def rare_general(q):
+     p,one,half=vec(q,"1/1024","1","1/2")
+     physical=(q.add(one,-p),p);old=vec(q,"0","0");new=vec(q,"0","-1")
+-    expectation=q.dot(physical,new);utility=min(new)
+-    original_law=vec(q,"0","1");changed_law=(p,q.add(one,-p))
++    expectation=q.dot(physical,new)
++    coupled_old=min(x for x,weight in zip(old,physical,strict=True) if weight>0)
++    coupled_new=min(x for x,weight in zip(new,physical,strict=True) if weight>0)
++    original_law=vec(q,"1","0");changed_law=physical
++    fixed_payoff=new
++    original_support=[i for i,weight in enumerate(original_law) if weight>0]
++    changed_support=[i for i,weight in enumerate(changed_law) if weight>0]
++    original_utility=min(fixed_payoff[i] for i in original_support)
++    changed_utility=min(fixed_payoff[i] for i in changed_support)
++    utility_change=q.add(changed_utility,-original_utility)
+     TV=q.mul(half,q.total(abs(q.add(a,-b)) for a,b in zip(original_law,changed_law,strict=True)))
+-    need(expectation==-p and utility==q.number("-1") and TV==p and abs(utility)>TV,
+-         "rare_bad_event_probability_is_not_general_utility_error")
++    need(expectation==-p and coupled_old==original_utility==0
++         and coupled_new==changed_utility==utility_change==q.number("-1")
++         and original_support==[0] and changed_support==[0,1]
++         and TV==p and abs(utility_change)>TV,"rare_bad_event_probability_is_not_general_utility_error")
+     return dict(physical_probabilities=strings(physical),old_payoffs=strings(old),new_payoffs=strings(new),
+-                expectation_change=str(expectation),worst_case_utility_change=str(utility),TV=str(TV),
++                coupled_old_utility=str(coupled_old),coupled_new_utility=str(coupled_new),
++                fixed_payoff=strings(fixed_payoff),original_law=strings(original_law),
++                changed_law=strings(changed_law),original_positive_support=original_support,
++                changed_positive_support=changed_support,original_law_utility=str(original_utility),
++                changed_law_utility=str(changed_utility),expectation_change=str(expectation),
++                worst_case_utility_change=str(utility_change),TV=str(TV),
+                 unproved_probability_times_span_bound_valid=False)
+ 
+ def two_lifts(q):

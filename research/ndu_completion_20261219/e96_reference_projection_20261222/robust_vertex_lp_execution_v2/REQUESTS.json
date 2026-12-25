@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.robust-vertex-LP.predeclared-requests.v1",
+  "source_only": true,
+  "Root_sole_dispatch": true,
+  "stages": [
+    {
+      "stage": "qualification",
+      "idempotency_key": "ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
+      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
+      "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2/run_vertex_lp.py",
+        "qualification",
+        "ABSOLUTE_ROOT_WRITTEN_AUTH",
+        "ACTUAL_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "H_seconds": 300,
+      "work_seconds": 240,
+      "final_seconds": 280,
+      "RAM_MiB": 1024,
+      "CPU_percent": 100,
+      "output_MiB": 192,
+      "output_files": 64,
+      "finite_outcomes": 25,
+      "API_attempts": 43,
+      "proposal_APIs": 19,
+      "independent_check_APIs": 23,
+      "bounded_value_APIs": 1,
+      "expected_rejections": 7,
+      "actual_matrix_reads": 0
+    },
+    {
+      "stage": "actual",
+      "idempotency_key": "ndu-e96-robust-vertex-lp-actual-282018167c22-v2",
+      "run_root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v2",
+      "program": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2/run_vertex_lp.py",
+        "actual",
+        "ABSOLUTE_ROOT_WRITTEN_AUTH",
+        "ACTUAL_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "H_seconds": 900,
+      "work_seconds": 840,
+      "final_seconds": 880,
+      "RAM_MiB": 4096,
+      "CPU_percent": 100,
+      "output_MiB": 192,
+      "output_files": 64,
+      "required_prior": "Same published source finite qualification actual H0, complete/durable/terminal-confirmed, stdout/stderr EOF and full RESULT.",
+      "proposal_API_upper": 6,
+      "independent_check_API_upper": 6,
+      "conditional_auxiliary": "Only if primary exact optimal value is positive but at least one exact root row is zero. Fixed kappa problem, no changed objective advertised.",
+      "zero_primary": "Exact no-positive-uniform-reference classification; no auxiliary needed.",
+      "failure_rule": "Any exception/cap/unknown: preserve partial evidence and costs, stop later APIs/seeds. No retry, tolerance, relaxation, new rho or endpoint."
+    }
+  ],
+  "actual_dispatches_created_here": 0
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "ndu.affine-buffer-prior-actual-failure.v3",
+  "root": "/home/qian-qi/.cache/ndu-affine-buffer-word-checker-source-282018167c22-v1/revision_03/qualification_run_v1",
+  "H_reported_by_Root": {
+    "job_id": "1a2aa1c3045-d253-20b1b",
+    "request_digest": "89c41f80ca12c6d940a56d5a2a6b9e9d1a77593af3be2f1b3712516ca4cb3ad2",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_EOF": true,
+    "stderr_EOF": true,
+    "scope": "Root-reported terminal; author only reads saved byte artifacts"
+  },
+  "fixed_files": {
+    "RESULT.json": {
+      "bytes": 2891,
+      "sha256": "b71602d3496123bf7ae8aefb0315ba937bd17deca10c96b78895c096e871f03c"
+    },
+    "OUTPUT_MANIFEST.json": {
+      "bytes": 3948,
+      "sha256": "d20b95ceff778d240530a256ec907ba414ef9d99766f8e94f4227cf8f4671e1c"
+    },
+    "BUFFER_PROOF.json": {
+      "bytes": 153162,
+      "sha256": "0f4517fac22dbaaeeffbfa2d8520f6c80cea7f9db793778120a064bcd115d3bc"
+    },
+    "queries/f3-01-machine_memory_access_bounds.smt2": {
+      "bytes": 15303,
+      "sha256": "dda83267b01b407be72a73e92015ed8200ea1a65ab91fa63e0bb575f114adad8"
+    },
+    "queries/f3-01-machine_memory_access_bounds.smt2.result.json": {
+      "bytes": 611,
+      "sha256": "cc97879c398007dd28dd3c729721c6c3224ac024a04a4275a4ee0e952837b374"
+    }
+  },
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: total validation deadline exhausted",
+    "notes": [],
+    "phase": "f3:machine_memory_access_bounds",
+    "type": "SafeCoreRejected"
+  },
+  "actual_queries": {
+    "answers": {
+      "sat": 2,
+      "unknown": 1,
+      "unsat": 6
+    },
+    "planned_max": 18,
+    "returned": 9,
+    "started": 9
+  },
+  "completed_f1_goals": [
+    {
+      "name": "caller_contract_nonvacuous",
+      "result": "sat",
+      "expected": "sat",
+      "query_sha256": "7ff72c374f12f8d85ca55d2f285a00840de6607bf0e90afce59823a81c78e408"
+    },
+    {
+      "name": "machine_memory_access_bounds",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "c05b89345e087c387d20d6238c70871fe5188474e1d3b43d2a1710defcba057e"
+    },
+    {
+      "name": "sysv_stack_alignment_and_preservation",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "2d754aba683b49440a9f81a9473c84f7b2b67fec4eb3b61bf25381df689ca985"
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "7d2204d5c27fdc715aa7b773201f63f6a2c53fd87cc26ab8936e323ea94bebdd"
+    },
+    {
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "cad64ae455fe19ae2226ba2772356b25206939c8f7c7b0eb9aa2d5d054c344db"
+    },
+    {
+      "name": "both_models_eight_backedge_cutoffs_and_index_invariants",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "3a5425164d7f6cb91e274d0cdf3ad3004c017ac5cc0f77c4aac3b4ad6d86cdcb"
+    },
+    {
+      "name": "original_core_independent_eight_byte_prefix_specification",
+      "result": "unsat",
+      "expected": "unsat",
+      "query_sha256": "d61912f7072c3ee83b8b186ed60281ea8aa53d819dd8910d0236ba90d340220d"
+    }
+  ],
+  "f3_model_counts": {
+    "abi_checks": 1,
+    "byte_loads": 0,
+    "byte_stores": 8,
+    "complete": true,
+    "cutoff_paths": 0,
+    "decoded_instructions": 144,
+    "header_observations": 9,
+    "imul_steps": 0,
+    "invariant_checks": 9,
+    "maximum_backedges": 8,
+    "maximum_stack_bytes": 1000,
+    "memory_access_checks": 8,
+    "result_stores": 1,
+    "states": 26,
+    "steps": 791,
+    "terminal_outcomes": 9
+  },
+  "source_immutability": "R3 sources and all actual artifacts retained unchanged",
+  "proof_premise_for_R4": false,
+  "scientific_or_H_replay": false
+}

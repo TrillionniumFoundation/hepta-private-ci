@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.ndu.h3-public-oracle.implementation-bindings.v1",
+  "status": "source_only_not_executed",
+  "author_scope": "independent implementation; root and theory agent perform static cross-review",
+  "scientific_payloads": [
+    "public_model.py", "public_oracle.py", "enumerate_policies.py",
+    "finite_fixtures.py", "frozen_expectations.py", "qualify_cases.py", "qualify.py",
+    "QUALIFICATION_PROTOCOL_ZH.md", "SOURCE_BINDINGS.json"
+  ],
+  "theory_inputs": [
+    {
+      "relative_path": "source_v1/THEORY_ZH.md",
+      "bytes": 8976,
+      "sha256": "044fe55ef3c6e7b8c127aa25e925caa814fd7210085055564dd4988e1cbfb0bd"
+    },
+    {
+      "relative_path": "source_v1/INTERFACE_ZH.md",
+      "bytes": 4203,
+      "sha256": "d3c0064715a380f12dcfb80eb50b9d1d616f51693d7931aa01c88f9ed6137242"
+    },
+    {
+      "relative_path": "source_v1/SOURCE_BINDINGS.json",
+      "bytes": 1530,
+      "sha256": "5df795089ca70a18872bc055810710a1ce47aae29b2a89330e8ebe35962ce3b7"
+    }
+  ],
+  "arithmetic": "stdlib Fraction; all semantic equality and order exact",
+  "discount": "beta is a unit-time discount, not the earlier CE risk parameter",
+  "information_contract": "input is an already correctly aggregated public-belief kernel",
+  "aggregation": "affine expectation only; no general nonlinear A optimizer",
+  "predeclared": {
+    "profiles": 28, "nodes": 215, "actions": 172, "outcome_atoms": 187,
+    "raw_assignments": 2235, "feasible_assignments": 2224,
+    "infeasible_roots": 8, "negative_optimal_roots": 2,
+    "semantic_checks": 612, "scientific_records": 2506
+  },
+  "reference_scope": "all raw public-history deterministic assignments including off-path choices",
+  "new_three_kernel_preferences": ["1/4", "1/2", "3/4"],
+  "new_three_kernel_limits": {
+    "horizon": 3, "hard_budget": "3", "beta": "9/10", "maximum_refinements": 1,
+    "preference_drift": "0", "formation_control": "0", "formation_fee": "0"
+  },
+  "old_h2_six_fit_relation": "historical motivation only; no reuse of its numbers as H3 outcomes",
+  "candidate_imports_at_preparation": 0,
+  "profile_constructions_at_preparation": 0,
+  "solver_or_enumeration_calls_at_preparation": 0,
+  "model_calls": 0, "random_draws": 0, "training_updates": 0,
+  "runtime_identity_status": "fresh standard-library-only metadata required before final SOURCE_FREEZE",
+  "publication_and_actual_exit_status": "pending root review, publication and explicit single-run authorization"
+}

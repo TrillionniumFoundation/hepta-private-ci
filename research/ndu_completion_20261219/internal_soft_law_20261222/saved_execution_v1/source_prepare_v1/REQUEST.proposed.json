@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.internal-soft-law.saved-source-preparation-request.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v1/materialize_sources.py",
+      "--source-bytes",
+      "14752",
+      "--source-sha256",
+      "b76964abaaf8c8d3fbdfbf310982f2efaf50f97a47af04ddda5c29b218ac9dab"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-internal-soft-law-saved-source-prepare-282018167c22-v1"
+  },
+  "prepare_only_inputs": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v1/materialize_sources.py",
+      "blob_sha": "7ad5039ade5a5ace24098d6927be880b775309f3",
+      "bytes": 14752,
+      "sha256": "b76964abaaf8c8d3fbdfbf310982f2efaf50f97a47af04ddda5c29b218ac9dab"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v1/SOURCE_BUNDLE.json",
+      "blob_sha": "199142949588e99a4eb30fc87f7242a0909703a4",
+      "bytes": 456369,
+      "sha256": "c4e905574f833439d5399574337732d4ac321caffe3476dee2c32cf9ec6cdad8"
+    }
+  ],
+  "prerequisite_parent_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+  "target_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_execution_source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_result_v1",
+  "expected_target": {
+    "files": 32,
+    "bytes": 415019,
+    "map_blob": "34590dce9890f825c5350673605c2712bd107019",
+    "map_bytes": 11124,
+    "map_sha256": "edbb0317447a698198a0ede4b81bf2562eb0060230fbd7e0988e2cb092bd06e2"
+  },
+  "expected_reports": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "late_report": "FINALIZATION_FAILED.json",
+  "original_successful_parent": {
+    "source_blob": "d47400df0a6cfb9407bf97558e26f600a4b9aaa3",
+    "source_bytes": 13622,
+    "source_sha256": "387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467",
+    "actual_commit": "d334e716d85957cbaf4927d708cd606496bf0842"
+  },
+  "necessary_authorized_delta": "Only fixed CONDITIONAL_Q32_RESULT.json source cap80492; all other source65536, reports1MiB/global2MiB and35 attempts unchanged. Explicit fixed-map field names and unambiguous metadata admission.",
+  "prerequisites": [
+    "Root reviews/publishes these immutable artifacts and create-only prepares exactly two input files under fixed PREP.",
+    "TARGET and OUTPUT must not already exist. Refusal preserves existing paths; do not remove/overwrite or switch keys automatically.",
+    "No candidate source parsing/import/execution. Only fixed JSON metadata, UTF8 bytes, SHA, native file identity/write/readback.",
+    "Root receives actual materialization RESULT/MANIFEST and target identities before any separately authorized consumer H."
+  ],
+  "actual_H": null
+}

@@ -1,0 +1,56 @@
+--- a/recovery_install_io.py
++++ b/recovery_install_io.py
+@@ -11,7 +11,7 @@
+ VENV = ROOT / "venv"
+ SITE = VENV / "lib/python3.14/site-packages"
+ ARCHIVES = ROOT / "archives_resume_v1/complete_v1"
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3")
+ 
+ 
+ def need(ok, name):
+@@ -148,20 +148,20 @@
+ 
+ class Stage:
+     def __init__(self,name,started):
++        need(name=="verify_install","fixed_successor_verification_only")
+-        need(name=="install","fixed_successor_install_only")
+         self.name=name; self.started=started; self.cpu_started=time.process_time_ns()
++        self.work_limit=510
++        self.final_limit=530
+-        self.work_limit=30 if name=="venv" else 510
+-        self.final_limit=50 if name=="venv" else 530
+         self.finalizing=False
++        self.output=ROOT/"verification_v4"
+-        self.output=ROOT/"install_v3"
+         self.output.mkdir(exist_ok=False)
+         self.first_error=None; self.cleanup=[]; self.originals=[]; self.written=set(); self.expected_outputs={}
+         self.files=Files(self.check)
++        self.result=dict(schema="hepta.e96.post-install-verification-result.v1",stage=name,passed=False,
+-        self.result=dict(schema="hepta.e96.offline-materialization-result.v1",stage=name,passed=False,
+                          models=0,AD=0,LP=0,synthetic_numeric_cases=0)
+     def check(self):
+         if time.monotonic()-self.started>= (self.final_limit if self.finalizing else self.work_limit):
++            raise TimeoutError("verification_final_deadline" if self.finalizing else "verification_work_deadline")
+-            raise TimeoutError("materialization_final_deadline" if self.finalizing else "materialization_work_deadline")
+     def fail(self,exc):
+         record=problem(exc)
+         if self.first_error is None:
+@@ -207,7 +207,7 @@
+                            first_error=self.first_error,cleanup_errors=self.cleanup,observed=self.files.obs,
+                            wall_before_result_seconds=time.monotonic()-self.started,
+                            CPU_before_result_ns=time.process_time_ns()-self.cpu_started,
++                           registered_IO_scope="Own verification through RESULT; final reads on stdout; no installer or scientific package is imported.")
+-                           registered_IO_scope="Own verification through RESULT; final reads on stdout; pip internal I/O is separate.")
+         try:
+             self.save("RESULT.json",self.result)
+             manifest={name:self.files.hashed(self.output/name) for name in sorted(self.written)}
+@@ -217,6 +217,8 @@
+                 need(manifest==expected,"final_saved_document_pins_equal")
+             final=inventory(ROOT,self.check)
+             output=inventory(self.output,self.check)
++            need(set(output["files"])==self.written and output["entries"]==len(self.written)
++                 and not output["links"],"closed_verification_output_set")
+             need(output["entries"]<=16 and output["bytes"]<=64<<20,"metadata_final_inventory")
+             self.check()
+             print(json.dumps(dict(passed=self.result["passed"],stage=self.name,

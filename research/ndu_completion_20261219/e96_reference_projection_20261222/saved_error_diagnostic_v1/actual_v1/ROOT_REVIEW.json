@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.e96.saved-error.actual-root-review.v1",
+  "client_date": "2026-12-22",
+  "H": {
+    "job_id": "1a2a98b7265-d253-1f8e4",
+    "request_digest": "bab5adc66273d01adaaa92d9cc822085f0d140793c8ed66e25ac263042576d22",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "source_publication": "ecc9b7e9dbf0f664b460b972ebf518d8141e149a",
+  "qualification_publication": "d8d7bd6d3ca8b2945637deb795c85811516d431d",
+  "source_manifest": {
+    "bytes": 2026,
+    "sha256": "c4aea33deb7c201cbd8b56025b25da0dd6bdcb005da1d9fb4cb21f8ad6857a8a"
+  },
+  "original_science_H": {
+    "job_id": "1a2a94d607c-d253-1f273",
+    "request_digest": "4b20f2dc23848bbbff787707324a788ac9e4d617c8f604a5dc12d8f5a4319986",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "root_read": {
+    "selected_metadata_files": 17,
+    "selected_metadata_bytes": 1539275,
+    "all_selected_SHA_verified": true,
+    "full_manifest_stdout_inventory_equal": true,
+    "all_10_decisions_equal_originals": true,
+    "progress_records": 170,
+    "root_independently_read_10_ROWS_streams": false
+  },
+  "actual_diagnostic": {
+    "complete": true,
+    "original_trials": 10,
+    "physical_rows": 5120,
+    "original_CE_evaluated_trials": 3,
+    "original_CE_rows": 1536,
+    "original_CE_not_evaluated_trials": 7,
+    "original_not_run_after_first_accept_slots": 14,
+    "gzip_streams": 208,
+    "returned_decompressed_bytes": 3893606254,
+    "returned_sentinel_bytes": 0,
+    "original_unread_members": 227,
+    "original_selection_unchanged": true,
+    "original_five_gates_unchanged": true
+  },
+  "findings": {
+    "all_three_accepted_endpoints": {
+      "strict_positive_root_for_fixed_epsilon": true,
+      "quality_constraint": true,
+      "pixel_constraint": false,
+      "MAC_constraint": false,
+      "all_four_conditions": false
+    },
+    "MAC_paired_quantization_alone_cannot_explain_robust_violation": true,
+    "reference_curvature_or_AD_error_not_separated": true,
+    "g_dot_rounding_error_not_available": true,
+    "zero_slack_not_claimed_exact": {
+      "reference_hard_upper_margins_approximately": [
+        -6.4498078912860785e-15,
+        -2.988025308600402e-15,
+        -3.126995191847836e-15
+      ]
+    }
+  },
+  "readable_values_are_approximations": true,
+  "arithmetic": {
+    "attempted": {
+      "fraction_operations": 1157271,
+      "input_integer_checks": 14402045,
+      "integer_operations": 6830927
+    },
+    "caps": {
+      "fraction_operations": 8000000,
+      "input_integer_checks": 64000000,
+      "integer_operations": 32000000
+    },
+    "first_failure": null,
+    "maximum_checked_fraction_bits": 326,
+    "maximum_checked_integer_bits": 356,
+    "returned": {
+      "fraction_operations": 1157271,
+      "input_integer_checks": 14402045,
+      "integer_operations": 6830927
+    },
+    "returned_value_bit_cap": 16384,
+    "scope": "Registered Fraction-returning and integer arithmetic operations plus explicit integer checks. Python comparisons, parsing, gcd internals, hashing and codec work are process costs, not these counters."
+  },
+  "process_work": {
+    "wall_ns": 45680784286,
+    "cpu_ns": 43938767116,
+    "timing_scope": "Script ledger start after stdlib imports; whole-request timing belongs to actual Root H.",
+    "peak_RSS_KiB": 118468,
+    "new_model_calls": 0,
+    "new_AD_calls": 0,
+    "new_LP_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_NPZ_decodes": 0,
+    "new_actual_data_float_conversions": 0
+  },
+  "source_before_after_equal": true,
+  "runtime_files_before_after_equal": true,
+  "cleanup_failures": [],
+  "first_failure": null,
+  "full_32_MB_rows_archive_claimed": false,
+  "archive": {
+    "name": "E96_Saved_Error_Diagnostic_Selected_Metadata_v1.zip",
+    "bytes": 1541311,
+    "sha256": "f31d2b9a41cee64f1b2fa380fa67add2e9c2ec376b3c46af194c365c6852161f"
+  }
+}

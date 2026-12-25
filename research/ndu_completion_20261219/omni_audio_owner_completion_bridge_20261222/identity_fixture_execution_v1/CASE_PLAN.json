@@ -1,0 +1,35 @@
+{
+  "schema": "ndu.audio-owner.identity-file-fixture.cases.v1",
+  "source_only": true,
+  "candidate_execution_count": 0,
+  "tests": [
+    "test_identity_read_bound.IdentityReadBoundCases.test_identity_unchanged_file_at_cap",
+    "test_identity_read_bound.IdentityReadBoundCases.test_identity_growth_after_stat_never_returns_over_cap",
+    "test_identity_read_bound.IdentityReadBoundCases.test_identity_empty_file_zero_cap",
+    "test_identity_read_bound.IdentityReadBoundCases.test_identity_oversize_rejects_before_payload_open"
+  ],
+  "contract": {
+    "normal_bytes": 64,
+    "cap": 64,
+    "growth_bytes": 1,
+    "growing_returned_bytes_upper": 64,
+    "expected_growth_error": "file_changed_during_identity",
+    "oversize_bytes": 65,
+    "expected_oversize_error": "bounded_file_identity",
+    "zero_cap_returned_bytes": 0
+  },
+  "instrumentation": "Scoped Path.open wrapper delegates every stat, open, read and appended byte to the real owned file. It records requested/returned lengths and appends exactly one real byte after the function's initial stat; no fabricated read data or model/Owner stand-in.",
+  "existing_qualification": "The completed Python10 source and result remain unchanged. These four are new source-only cases, not part of that actual result.",
+  "prospective_runtime": "Reuse the previously bounded stdlib unittest runner and its private fixture directory; no new process Owner. Root binds actual run identity separately.",
+  "first_error_and_close": "Original identity with-context closing and final metadata check unchanged; fixture always restores Path.open even when identity rejects.",
+  "actual_H": null,
+  "actual_results": null,
+  "entry": {
+    "path": "/home/qian-qi/.cache/ndu-audio-full-common-identity-fixture-282018167c22-v1/source_v1/run_identity_fields.py",
+    "bytes": 13871,
+    "sha256": "2dce8017df669dae8c0eeed1a474c342cfffda6f450bd7ab5076e4936086c377"
+  },
+  "expected_tests_run": 4,
+  "expected_passed_cases": 4,
+  "failure_policy": "failfast, retain first test/ordinary error; remaining cases stay not_run; started without completion becomes incomplete; finalization failure is nonzero and preserves already written originals"
+}

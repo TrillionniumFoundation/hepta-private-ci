@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.ndu.keyring-health-public-projection.v1",
+  "observed_at_utc": "2026-12-21T05:12:41.912Z",
+  "job_id": "1a2970426aa-d253-25ee",
+  "native_status": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 2392,
+    "stderr_bytes": 0
+  },
+  "source_sha256": "223b57796572e560532a53b2e58997827b8a964888bc010c9c63aac96d55bafd",
+  "uid": 1000,
+  "euid": 1000,
+  "login_user_active": true,
+  "user_linger_enabled": true,
+  "inherited_environment": {
+    "dbus_address_matches_launcher": true,
+    "dbus_address_present": true,
+    "display_present": true,
+    "ssh_connection_present": false,
+    "wayland_display_present": true,
+    "xdg_runtime_matches_launcher": true,
+    "xdg_runtime_present": true
+  },
+  "runtime_directory": {
+    "directory": true,
+    "exists": true,
+    "gid": 1000,
+    "mode": "0o700",
+    "socket": false,
+    "symlink": false,
+    "uid": 1000
+  },
+  "session_bus_socket": {
+    "directory": false,
+    "exists": true,
+    "gid": 1000,
+    "mode": "0o666",
+    "socket": true,
+    "symlink": false,
+    "uid": 1000
+  },
+  "services": {
+    "dbus": {
+      "loaded": true,
+      "active": true,
+      "running": true
+    },
+    "gnome_keyring_daemon": {
+      "loaded": true,
+      "active": true,
+      "running": true
+    },
+    "gnome_keyring_socket": {
+      "loaded": true,
+      "active": true,
+      "running": true
+    }
+  },
+  "secret_service": {
+    "has_owner": true,
+    "daemon_uid": 1000,
+    "daemon_comm": "gnome-keyring-d"
+  },
+  "selected_backend": "keyring.backends.SecretService.Keyring",
+  "primary_backend": "keyring.backends.SecretService.Keyring",
+  "package_versions": {
+    "SecretStorage": "3.5.0",
+    "keyring": "25.7.0"
+  },
+  "collection_probe": {
+    "locked": true,
+    "metadata_read_succeeded": true,
+    "preferred_collection_configured": false
+  },
+  "inspected_code_sha256": {
+    "SecretService.py": "aadf654296bc87aac69e3cd3384f063080c7d9ed89e34448855df27354d74ac7",
+    "secretstorage_collection.py": "e60f9aa879cf6c7a1a5f8d49f37f6869115a51df0caf805feca49ab5f0b2928a",
+    "secretstorage_init.py": "fd8df8728da2f46fb49637c351913609d2cc61ad4757c8d045ce97b6b7fe7444"
+  },
+  "scope": {
+    "credential_reads": 0,
+    "unlock_calls": 0,
+    "provider_requests": 0,
+    "configuration_changes": 0,
+    "existing_v4_touched": false
+  },
+  "conclusion": "Default collection is actually locked in the official launcher session; the observed session bus and Secret Service are present and running.",
+  "remaining_boundary": "No cause established for why it became locked. User unlock of the existing default collection is required before credential use; this does not establish subsequent quota/readiness or explain independent Kaggle HTTP_ERROR."
+}

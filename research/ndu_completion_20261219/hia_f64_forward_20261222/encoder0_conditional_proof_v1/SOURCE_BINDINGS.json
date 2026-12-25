@@ -1,0 +1,185 @@
+{
+  "schema": "ndu.encoder0.affine.conditional-source-proof.bindings.v1",
+  "kind": "Conditional mathematical/source proof only; no verifier or execution request.",
+  "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+  "compiler_tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/source/encoder0_entry.hepta",
+      "bytes": 5571,
+      "sha256": "b21d92447ffea7ee92546c9b3c379ac021bf31373b239573a197710535d8bc13",
+      "scope": "Complete fixed f0; identical to original v1."
+    },
+    {
+      "id": "S2",
+      "path": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/references/finite_binary64.hepta",
+      "bytes": 28700,
+      "sha256": "9c79fd920948720c56b1f4713c17c9eb6a23ab17338ffd6394a3795ef717313b",
+      "scope": "Original helper text; H8/H13 numerical contracts remain assumptions."
+    },
+    {
+      "id": "S3",
+      "path": "/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/hepta/hia_program_native.py",
+      "bytes": 52188,
+      "sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a",
+      "scope": "WIDTHS and buffer/borrow/copy parameter semantics; not proof of selfhost machine refinement."
+    },
+    {
+      "id": "S4",
+      "path": "/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/tools/hia_selfhost_child.py",
+      "bytes": 6791,
+      "sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "scope": "Three separately allocated live buffers and fixed six-argument byte ABI."
+    },
+    {
+      "id": "S5",
+      "path": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/INPUT_BINDINGS.json",
+      "bytes": 11627,
+      "sha256": "a0bc626592bbc85e1c1f5d291069a1fd87744a7842c4a52140a4ae83dbc4cc9d",
+      "scope": "Exact encoder.0 role names, shapes, offsets and external input provenance; no NPZ decoded in this proof."
+    }
+  ],
+  "entry_blocks": [
+    {
+      "block": "b0",
+      "source_line": 3
+    },
+    {
+      "block": "b1",
+      "source_line": 8
+    },
+    {
+      "block": "b2",
+      "source_line": 13
+    },
+    {
+      "block": "bInit",
+      "source_line": 18
+    },
+    {
+      "block": "bRow",
+      "source_line": 29
+    },
+    {
+      "block": "bDotInit",
+      "source_line": 33
+    },
+    {
+      "block": "bDot",
+      "source_line": 36
+    },
+    {
+      "block": "bInputs",
+      "source_line": 40
+    },
+    {
+      "block": "bMul",
+      "source_line": 58
+    },
+    {
+      "block": "bAdd",
+      "source_line": 69
+    },
+    {
+      "block": "bNext",
+      "source_line": 80
+    },
+    {
+      "block": "bBias",
+      "source_line": 84
+    },
+    {
+      "block": "bBiasAdd",
+      "source_line": 92
+    },
+    {
+      "block": "bSave",
+      "source_line": 100
+    },
+    {
+      "block": "bPublish",
+      "source_line": 109
+    },
+    {
+      "block": "bErrorLength",
+      "source_line": 121
+    },
+    {
+      "block": "bErrorCapacity",
+      "source_line": 124
+    },
+    {
+      "block": "bErrorInput",
+      "source_line": 127
+    },
+    {
+      "block": "bErrorMath",
+      "source_line": 130
+    }
+  ],
+  "helper_contracts": [
+    {
+      "function": "f1",
+      "source_line": 93,
+      "contract": "bounded LE64 load/frame/termination"
+    },
+    {
+      "function": "f3",
+      "source_line": 139,
+      "contract": "bounded LE64 store/frame/termination"
+    },
+    {
+      "function": "f4",
+      "source_line": 163,
+      "contract": "binary64 exponent != 2047"
+    },
+    {
+      "function": "f8",
+      "source_line": 328,
+      "contract": "finite-input RN-even add/frame/termination; assumption not proved here"
+    },
+    {
+      "function": "f13",
+      "source_line": 597,
+      "contract": "finite-input RN-even multiply/frame/termination; assumption not proved here"
+    }
+  ],
+  "target_source_anchors": {
+    "WIDTHS": 45,
+    "borrow_and_loan": 432,
+    "buffer_load_store": 447,
+    "range_guard": 505,
+    "bulk": 512,
+    "runner_signature": 48,
+    "source_allocation": 76,
+    "output_allocation": 93,
+    "workspace_allocation": 94,
+    "actual_call": 98
+  },
+  "external_preconditions": [
+    "Compiler/parser/SSA/resource/ABI semantics preservation",
+    "Valid stable pairwise-disjoint buffers",
+    "f8/f13 complete finite binary64 RN-even contracts",
+    "Successful bounded byte primitives and total helper returns"
+  ],
+  "unchanged_numeric_program": true,
+  "scope_exclusions": [
+    "Machine lowering_refinement",
+    "Whole binary64 correctness",
+    "New runtime qualification",
+    "Torch/BLAS bit equivalence",
+    "Nonlinear encoder/model forward",
+    "Global NDU or four-modality completion"
+  ],
+  "execution": {
+    "H": 0,
+    "Core_parse": 0,
+    "Python_AST": 0,
+    "Native": 0,
+    "SMT": 0,
+    "model": 0,
+    "qualification": 0,
+    "Git": 0
+  }
+}

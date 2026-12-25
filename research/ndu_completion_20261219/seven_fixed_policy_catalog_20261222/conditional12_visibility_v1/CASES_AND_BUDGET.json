@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.visibility-conditional12.new-case-budget.v1",
+  "status": "SOURCE_ONLY",
+  "byte_cases": {
+    "entry": "run_feature_qualification()",
+    "count": 8,
+    "normal": 3,
+    "rejections": 5,
+    "names": [
+      "F01_C_words_and_projection",
+      "F02_F_layout_and_negative_zero",
+      "F03_wrong_dtype_rejected",
+      "F04_nonbool_order_rejected",
+      "F05_nonbinary_mask_rejected",
+      "F06_nonfinite_input_rejected",
+      "F07_duplicate_ID_rejected",
+      "F08_only_x_and_id_payloads_decoded"
+    ],
+    "real_NPZ_reads": 0
+  },
+  "builder_cases": {
+    "entry": "runVisibility12BuilderQualification()",
+    "count": 4,
+    "normal": 3,
+    "rejections": 1,
+    "expectations": [
+      [
+        "B01_observed_bit_improves_constant_tie",
+        "objective=1/2, ratio=1/2, original constant=1"
+      ],
+      [
+        "B02_relabel_bit_not_ID",
+        "objective=1/2, ratio=1/2 after relabel"
+      ],
+      [
+        "B03_empty_block_collapses_to_constant",
+        "objective=1, ratio=1, zero second block"
+      ],
+      [
+        "B04_nonbinary_feature_rejected",
+        "visibility_binary_partition"
+      ]
+    ],
+    "real_saved_tables_read": 0
+  },
+  "actual_byte_work": {
+    "NPY_payload_bytes": 826800,
+    "selected_NPY_including_header_cap": 831000,
+    "canonical_bytes": 826800,
+    "member_read_calls": 32,
+    "member_reserved_bytes": 1048576,
+    "all_x_words": 203520,
+    "visibility_words": 101760,
+    "ID_words": 1590,
+    "feature_words": 1590,
+    "prefix_compare_bytes": 262144,
+    "hash_bytes_cap": 8388608,
+    "header_bytes": 4096,
+    "AST_nodes": 512
+  },
+  "outer_IO": {
+    "open_and_read_calls": 64,
+    "reserved_bytes": 41943040,
+    "hash_bytes": 67108864,
+    "output_reservation_bytes": 2097152,
+    "output_names_max": 5,
+    "work_seconds": 20,
+    "final_seconds": 27,
+    "H_seconds": 30,
+    "memory_mib": 256,
+    "cpu_percent": 100
+  },
+  "extra_JS_admission": {
+    "word_decodes": 37730,
+    "coefficient_checks": 77862,
+    "integer_container_reservation_upper": 115750,
+    "integer_container_cap": 131072,
+    "constant_collapse_equations": 18951,
+    "new_text_cap": 131072,
+    "feature_fields_cap": 20000,
+    "legacy_public_calls_cap": 2000000,
+    "new_integer_work": "unchanged CONDITIONAL12_LIMITS per builder; candidate/exact distinct unchanged instances",
+    "retained_catalog_work": "complete original makeSevenLPWork counts, no solve",
+    "scope": "semantic counters, not measured processor instruction counts"
+  },
+  "actual_solver": {
+    "one_candidate": true,
+    "one_exact_basis": true,
+    "pivots": 256,
+    "exact_bits": 65536,
+    "coefficient_bits": 2120,
+    "certificate_bits": 25469,
+    "determinants": 25,
+    "hard_rows": 2048,
+    "bound_rows": 14,
+    "raw_MAC_rows": 512,
+    "ratio_rows": 512,
+    "shared_work_ms": 20000,
+    "output_cap": 2097152,
+    "automatic_retry": false
+  },
+  "current_operations": {
+    "new_qualification": 0,
+    "feature_extraction": 0,
+    "actual_solver": 0,
+    "model": 0,
+    "AD": 0,
+    "H": 0,
+    "host_write": 0,
+    "Git_ref": 0
+  }
+}

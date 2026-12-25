@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.root.internal-law18-actual-review.v1",
+  "source_commit": "ef79c5a4d26ee0c199281a10bc18ef08e318e74b",
+  "H": "1a2adf5ad8b-d253-27c93",
+  "request_digest": "98239530ecadc1669ee8d29a2b6d677038f803674f796a1572c3f6128ccad607",
+  "exit_code": 0,
+  "complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "stdout_bytes": 411,
+  "stderr_bytes": 0,
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "passed": true,
+  "cases": 18,
+  "normal_returns": 8,
+  "designated_rejections": 10,
+  "checks": [
+    {
+      "name": "deterministic_stop",
+      "expected_rejection": null
+    },
+    {
+      "name": "half_root",
+      "expected_rejection": null
+    },
+    {
+      "name": "deterministic_TI",
+      "expected_rejection": null
+    },
+    {
+      "name": "deterministic_IT",
+      "expected_rejection": null
+    },
+    {
+      "name": "deterministic_I",
+      "expected_rejection": null
+    },
+    {
+      "name": "positive_subnormal_keeps_one_cell",
+      "expected_rejection": null
+    },
+    {
+      "name": "incorrect_terminal_quality_rejected",
+      "expected_rejection": "incorrect_token_has_zero_quality"
+    },
+    {
+      "name": "used_text_action_rejected",
+      "expected_rejection": "used_action_zero"
+    },
+    {
+      "name": "nonfinite_node_rejected",
+      "expected_rejection": "finite_payload:p0"
+    },
+    {
+      "name": "missing_member_rejected",
+      "expected_rejection": "complete_snapshot_fields"
+    },
+    {
+      "name": "overlong_member_rejected",
+      "expected_rejection": "exact_f64le_payload:p0"
+    },
+    {
+      "name": "second_row_rejected_before_node_work",
+      "expected_rejection": "row_limit"
+    },
+    {
+      "name": "complete_same_catalog_is_not_physical",
+      "expected_rejection": null
+    },
+    {
+      "name": "constraint_ID_outside_P_rejected",
+      "expected_rejection": "C_is_true_P_subset"
+    },
+    {
+      "name": "complete_14_member_C_snapshot",
+      "expected_rejection": null
+    },
+    {
+      "name": "fortran_snapshot_rejected",
+      "expected_rejection": "exact_C_snapshot_layout"
+    },
+    {
+      "name": "short_snapshot_member_rejected",
+      "expected_rejection": "exact_snapshot_payload_length"
+    },
+    {
+      "name": "wrong_snapshot_dtype_rejected",
+      "expected_rejection": "exact_C_snapshot_layout"
+    }
+  ],
+  "full_original_result": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/qualification_v1/RESULT.json",
+    "sha256": "bd2509d0e6257e17c7f5829a0143f7207d7acec3051d4327daac932e95b2452a",
+    "size": 3609635,
+    "version": "66306:59409758:3609635:1798214896360068000:1798214896360068000"
+  },
+  "complete_result_read_parts": 7,
+  "source_before_after_equal": 30,
+  "no_actual_model_inputs": true,
+  "model_calls": 0,
+  "training": 0,
+  "reverse": 0,
+  "scientific_rng": 0,
+  "exp_calls": 0,
+  "log_calls": 0,
+  "complete_before_after_runtime_epoch": true,
+  "ordinary_reads": 66,
+  "ordinary_bytes": 650914,
+  "output_full_readback_calls": 2,
+  "output_full_readback_bytes": 3609749,
+  "actual_wall_seconds": 6.942389496136457,
+  "not_a_benchmark": true,
+  "source32_materialization_actual": "d334e716d85957cbaf4927d708cd606496bf0842",
+  "capture_executed": false
+}

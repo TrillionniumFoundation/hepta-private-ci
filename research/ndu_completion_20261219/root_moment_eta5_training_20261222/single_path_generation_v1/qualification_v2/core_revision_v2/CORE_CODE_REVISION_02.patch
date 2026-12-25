@@ -1,0 +1,259 @@
+--- v1/single_path_support.py
++++ v2/single_path_support.py
+@@ -9,7 +9,7 @@
+ Q32, Q52 = 1 << 32, 1 << 52
+ CAPS = dict(linear_mac=14496, linear_bias_add=266, tanh=112, sigmoid=128,
+             softmax=26, add=74, sub=194, div=192, sort=20, gather=2,
+-            copy=1024, predicates=20000, float_export=26, scalar_flags=4,
++            copy=1024, predicates=20000, float_export=218, scalar_flags=4,
+             q52_calls=4, q52_ratio_reserved=26, q52_div_reserved=26)
+ 
+ 
+@@ -19,9 +19,9 @@
+ 
+ 
+ def new_work():
+-    return dict(schema="hepta.single-path.work.v1", started=False, completed=False,
++    return dict(schema="hepta.single-path.work.v2", started=False, completed=False,
+         attempted={k: 0 for k in CAPS}, returned={k: 0 for k in CAPS},
+-        events=[], rejected_operation=None, first_error=None, root=None, nodes=[],
++        events=[], rejected_operation=None, first_error=None, root=None, nodes=[], actor_features=[],
+         internal_tickets_consumed=0, route=None, leaf_index=None, selected_policy=None,
+         training_updates=0, reverse_calls=0, full_tree_calls=0,
+         external_ticket_generation_cost=None, total_physical_cost=None,
+--- v1/single_path_generate.py
++++ v2/single_path_generate.py
+@@ -62,6 +62,9 @@
+                             lambda: torch.stack((ordered[..., -1], margin), -1))
+             feature = op(tag + "/features", "copy", 96,
+                 lambda: torch.cat((ctx, flags.expand(*tok.shape, 3), chosen, confidence), -1))
++            feature_hex = op(tag + "/feature_export", "float_export", 96,
++                lambda: tuple(float(v).hex() for v in feature.reshape(-1).tolist()))
++            work["actor_features"].append(dict(name=tag, feature_hex=feature_hex))
+             centered = op(tag + "/center", "sub", 96, lambda: feature - model.mean)
+             scaled = op(tag + "/scale", "div", 96, lambda: centered / model.scale)
+             scores = op(tag + "/matmul", "linear_mac", 288, lambda: scaled @ model.alpha)
+--- v1/single_path_cases.py
++++ v2/single_path_cases.py
+@@ -1,4 +1,4 @@
+-"""Sixteen fixed synthetic checks; future outer/epoch owns execution and persistence."""
++"""Sixteen fixed nonzero synthetic checks; one paid full-tree reference, no real weights."""
+ import time
+ import numpy as np
+ import torch
+@@ -14,22 +14,57 @@
+     "P11_bool_uint52", "P12_wrong_public_shape", "P13_changed_parameter_shape",
+     "P14_nonfinite_public", "P15_zero_mac_cap", "P16_partial_mac_cap")
+ TAPES = {
+-    "STOP": (0, 0, 0, 0), "T": (0, Q52 // 2, Q52 - 1, 0),
++    "STOP": (0, 0, 0, 0), "T": (Q52 - 1, Q52 // 2, 0, 0),
+     "TI": (0, Q52 // 2, Q52 - 1, Q52 - 1),
+-    "I": (0, Q52 - 1, 0, 0), "IT": (0, Q52 - 1, Q52 - 1, Q52 - 1)}
+-LEAVES = dict(STOP=0, T=19, TI=119, I=210, IT=229)
++    "I": (Q52 - 1, Q52 - 1, 0, 0), "IT": (0, Q52 - 1, Q52 - 1, Q52 - 1)}
++LEAVES = dict(STOP=0, T=100, TI=119, I=219, IT=229)
++TOKENS = dict(STOP=0, T=0, TI=9, I=9, IT=9)
+ FULL_METHODS = ("draft", "tree", "objective", "action_probabilities", "terminal_mass", "flat_rewards")
+ 
+ 
++def public_input():
++    return torch.tensor([[((j % 8) + 1) / 16 for j in range(64)] +
++                         [j % 2 for j in range(64)]], dtype=torch.float64)
++
++
+ def models():
+     result = {}
+-    for name, bias in zip(ORDER, (-1.0, 0.0, 1.0)):
+-        generator = {n: np.zeros(s, dtype="<f8") for n, s in GENERATOR_SHAPES.items()}
+-        generator["image_head.bias"].fill(bias)
+-        actor = dict(standard_weight=np.zeros((96, 3), dtype="<f8"),
+-                     standard_bias=np.zeros(3, dtype="<f8"),
+-                     mean=np.zeros(96, dtype="<f8"), scale=np.ones(96, dtype="<f8"))
+-        result[name] = JointLowCost(generator, actor)
++    for name, offset in zip(ORDER, (-0.5, 0.0, 0.5)):
++        g = {n: np.zeros(s, dtype="<f8") for n, s in GENERATOR_SHAPES.items()}
++        for j in range(32):
++            g["encoder.0.weight"][j, (3 * j + 5) % 128] = 1 / 32
++            g["encoder.0.bias"][j] = (j - 16) / 512
++        for j in range(16):
++            g["encoder.2.weight"][j, (2 * j + 1) % 32] = 1 / 16
++            g["encoder.2.bias"][j] = (j - 8) / 256
++        for j in range(10):
++            g["text_head.weight"][j, j % 16] = 1 / 16
++            g["text_head.bias"][j] = (j - 4) / 64
++        for j in range(64):
++            g["image_head.weight"][j, j % 16] = 1 / 16
++            g["image_head.bias"][j] = offset + (j - 31) / 256
++        for layer, shift in (("text_refiner", 1), ("image_refiner", 2)):
++            for j in range(32):
++                coordinate = ((2 * j + 1) % 16 if j < 8 else
++                              16 + j - 8 if j < 18 else 26 + (3 * j + 1) % 64)
++                g[layer + ".0.weight"][j, coordinate] = 1 / 16
++                g[layer + ".0.bias"][j] = (j + shift) / 256
++        for j in range(10):
++            coordinate = 18 + j if j % 2 == 0 else 8 + j
++            g["text_refiner.2.weight"][j, coordinate] = 1 / 32
++            g["text_refiner.2.bias"][j] = (j - 4) / 128
++        for j in range(64):
++            g["image_refiner.2.weight"][j, j % 32] = 1 / 16
++            g["image_refiner.2.bias"][j] = (1 + j % 11) / 256
++        alpha = np.zeros((96, 3), dtype="<f8")
++        for row, column, value in ((90, 0, 1/32), (93, 0, 1/16),
++                                  (91, 1, -1/32), (94, 1, 1/32),
++                                  (92, 2, 1/64), (95, 2, -1/16)):
++            alpha[row, column] = value
++        actor = dict(standard_weight=alpha, standard_bias=np.array([-1/128, 0, 1/128], dtype="<f8"),
++            mean=np.array([(1 + j % 5) / 128 for j in range(96)], dtype="<f8"),
++            scale=np.array([2.0 ** (j % 3 - 1) for j in range(96)], dtype="<f8"))
++        result[name] = JointLowCost(g, actor)
+         result[name].set_arm("joint")
+     return result
+ 
+@@ -78,27 +113,69 @@
+     return actions[1][0, i, int(words[2])]
+ 
+ 
++def observed_values(state, label, value):
++    book = state["reference_observation"]
++    n = value.numel()
++    need(time.monotonic() < state["deadline"] and 0 < n <= 96
++         and book["exports_attempted"] < 36 and book["values_attempted"] + n <= 1611,
++         "reference_observation_pre_cap")
++    book["exports_attempted"] += 1
++    book["values_attempted"] += n
++    values = tuple(float(v) for v in value.reshape(-1).tolist())
++    book["exports_returned"] += 1
++    book["values_returned"] += len(values)
++    book["events"].append(dict(label=label, values=n))
++    need(time.monotonic() < state["deadline"], "qualification_deadline")
++    return values
++
++
+ def full_reference(state):
+     for model in state["models"].values():
+         for name in FULL_METHODS:
+             delattr(model, name)
+     model = state["models"]["mean600"]
++    need(state["reference_calls"] == 0, "one_paid_reference_only")
+     state["reference_attempted_mac"] = 646432
+     state["reference_calls"] += 1
+     with torch.no_grad():
+         tree = model.tree(state["public"])
+         actions = model.action_probabilities(tree)
+     state["reference_returned_mac"] = 646432
++    need(not torch.equal(tree["p0"][0], tree["p0"][0, 0].expand(10))
++         and not torch.equal(tree["pt"][0, 9], tree["p0"][0])
++         and not torch.equal(tree["pit"][0, 0], tree["pt"][0, 0]),
++         "nonuniform_draft_and_nonzero_refiners")
+     for route, (result, work) in state["routes"].items():
+         i, j = result["initial_token"], result["refined_token"]
+         expected_image = (tree["image_ti"][0, i, j] if route == "TI" else
+                           tree["image_i"][0, i] if route in ("I", "IT") else tree["image0"][0, i])
+-        need(torch.equal(result["image"].view(torch.int64), expected_image.contiguous().view(torch.int64)),
+-             "fixed_fixture_selected_image_words_equal_full_tree")
++        image_actual = tuple(v.hex() for v in observed_values(state, route + "/image_actual", result["image"]))
++        image_reference = tuple(v.hex() for v in observed_values(state, route + "/image_reference", expected_image))
++        comparison = dict(route=route, initial_token=i, refined_token=j,
++            image_actual_hex=image_actual, image_reference_hex=image_reference, actors=[], nodes=[])
++        state["reference_comparisons"].append(comparison)
++        need(image_actual == image_reference, "fixed_nonzero_selected_image_words_equal_full_tree")
++        if route in ("I", "TI", "IT"):
++            need(not torch.equal(expected_image, tree["image0"][0, i]), "image_correction_is_observable")
++        tags = ["a0"] + (["at"] if route in ("T", "TI") else ["ai"] if route in ("I", "IT") else [])
++        need([row["name"] for row in work["actor_features"]] == tags, "complete_actual_actor_features")
++        for row in work["actor_features"]:
++            tag = row["name"]
++            expected = (tree["x0"][0, i] if tag == "a0" else
++                        tree["xt"][0, i, j] if tag == "at" else tree["xi"][0, i])
++            feature_hex = tuple(v.hex() for v in observed_values(state, route + "/" + tag, expected))
++            comparison["actors"].append(dict(name=tag, actual_hex=row["feature_hex"], reference_hex=feature_hex))
++            need(row["feature_hex"] == feature_hex, "actual_actor_96_words_equal_original_features")
++            used = (0, 0) if tag == "a0" else (1, 0) if tag == "at" else (0, 1)
++            spent = 5792 if tag == "a0" else 9280 if tag == "at" else 11008
++            need(feature_hex[90:93] == tuple(float(v).hex() for v in (*used, (18000-spent)/18000)),
++                 "independent_used_and_spent_coordinates")
+         for node in work["nodes"]:
+-            values = tuple(float(v) for v in node_from_full(node["name"], tree, actions).tolist())
+-            need(tuple(v.hex() for v in values) == node["probability_hex"],
+-                 "fixed_fixture_node_words_equal_full_tree")
++            values = observed_values(state, route + "/" + node["name"], node_from_full(node["name"], tree, actions))
++            reference_hex = tuple(v.hex() for v in values)
++            comparison["nodes"].append(dict(name=node["name"], actual_hex=node["probability_hex"],
++                                            reference_hex=reference_hex))
++            need(reference_hex == node["probability_hex"], "fixed_nonzero_node_words_equal_full_tree")
+             ref = reference_node(values)
+             state["independent_reference_nodes"] += 1
+             state["independent_reference_width"] += len(values)
+@@ -113,9 +190,11 @@
+ 
+ def run_checks(deadline):
+     need(type(deadline) in (float, int) and time.monotonic() < deadline, "qualification_deadline")
+-    state = dict(deadline=deadline, models=models(), public=torch.zeros((1, 128), dtype=torch.float64),
++    state = dict(deadline=deadline, models=models(), public=public_input(),
+         path_calls=[], routes={}, reference_calls=0, reference_attempted_mac=0, reference_returned_mac=0,
+-        independent_reference_nodes=0, independent_reference_width=0)
++        independent_reference_nodes=0, independent_reference_width=0, reference_comparisons=[],
++        reference_observation=dict(exports_attempted=0, exports_returned=0,
++                                   values_attempted=0, values_returned=0, events=[]))
+     for model in state["models"].values():
+         for name in FULL_METHODS:
+             setattr(model, name, forbidden)
+@@ -129,8 +208,9 @@
+                 route = tuple(TAPES)[index]
+                 output, work = invoke(state, route)
+                 need(output["route"] == route and output["leaf_index"] == LEAVES[route]
+-                     and output["token"] == (9 if route in ("T", "TI", "IT") else 0)
+-                     and torch.equal(output["image"], torch.full((64,), 0.5, dtype=torch.float64))
++                     and output["token"] == TOKENS[route]
++                     and bool((output["image"] > 0).all()) and bool((output["image"] < 1).all())
++                     and not bool((output["image"] == output["image"][0]).all())
+                      and work["returned"]["linear_mac"] == ROUTE_MAC[route],
+                      "five_route_hand_oracle")
+                 state["routes"][route] = (output, work)
+@@ -143,9 +223,10 @@
+                 for policy_index in range(3):
+                     output, _ = invoke(state, counts=(1, 1, Q32 - 2), ticket=policy_index)
+                     image = output["image"]
+-                    good = (bool(((image > 0) & (image < 0.5)).all()) if policy_index == 0 else
+-                            bool((image == 0.5).all()) if policy_index == 1 else
+-                            bool(((image > 0.5) & (image < 1)).all()))
++                    mean_image = state["routes"]["STOP"][0]["image"]
++                    good = (bool(((image > 0) & (image < mean_image)).all()) if policy_index == 0 else
++                            torch.equal(image.view(torch.int64), mean_image.view(torch.int64)) if policy_index == 1 else
++                            bool(((image > mean_image) & (image < 1)).all()))
+                     need(output["policy"] == ORDER[policy_index] and good, "selected_whole_model")
+             elif index == 6:
+                 a, wa = invoke(state, tape=(0, 0, 0, 0))
+@@ -196,21 +277,28 @@
+     finally_checks = dict(parameters_have_no_grad=all(p.grad is None for m in state["models"].values()
+                                                      for p in m.parameters()))
+     totals = {k: sum(r["work"]["returned"][k] for r in state["path_calls"])
+-              for k in ("linear_mac", "q52_calls", "q52_ratio_reserved")}
++              for k in ("linear_mac", "q52_calls", "q52_ratio_reserved", "float_export")}
+     passed = (first_error is None and all(r["status"] == "passed" for r in rows)
+         and len(state["path_calls"]) == 18 and sum(r["returned"] for r in state["path_calls"]) == 10
+-        and totals == dict(linear_mac=92416, q52_calls=29, q52_ratio_reserved=185)
++        and totals == dict(linear_mac=92416, q52_calls=29, q52_ratio_reserved=185, float_export=1625)
++        and sum(len(r["work"]["actor_features"]) for r in state["path_calls"]) == 15
+         and state["reference_calls"] == 1
+         and state["reference_attempted_mac"] == state["reference_returned_mac"] == 646432
+         and state["independent_reference_nodes"] == 17 and state["independent_reference_width"] == 107
++        and len(state["reference_comparisons"]) == 5
++        and state["reference_observation"]["exports_attempted"] == state["reference_observation"]["exports_returned"] == 36
++        and state["reference_observation"]["values_attempted"] == state["reference_observation"]["values_returned"] == 1611
+         and finally_checks["parameters_have_no_grad"])
+     if first_error is None and not passed:
+         first_error = dict(type="ValueError", message="fixed_qualification_totals_or_final_gate")
+-    return dict(schema="hepta.single-path.qualification.v1", passed=passed, cases=rows,
++    return dict(schema="hepta.single-path.qualification.v2", passed=passed, cases=rows,
+         first_error=first_error, path_calls=state["path_calls"], path_totals=totals,
+         reference_calls=state["reference_calls"], reference_attempted_mac=state["reference_attempted_mac"],
+         reference_returned_mac=state["reference_returned_mac"],
+         independent_reference_nodes=state["independent_reference_nodes"],
+         independent_reference_width=state["independent_reference_width"], final=finally_checks,
++        reference_comparisons=state["reference_comparisons"],
++        reference_observation=state["reference_observation"],
++        feature_export_records=sum(len(r["work"]["actor_features"]) for r in state["path_calls"]),
+         expected_total_linear_MAC=738848, actual_reverse_calls=0, training_updates=0,
+-        scope="fixed_synthetic_tensor_paths_not_actual_weights_or_rng_or_physical_budget")
++        scope="fixed_nonzero_synthetic_tensor_paths_not_actual_weights_or_rng_or_physical_budget")

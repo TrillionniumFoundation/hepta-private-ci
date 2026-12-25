@@ -1,0 +1,706 @@
+--- a/source_v1/BUILD_AUTH.template.json
++++ b/source_v1/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "ndu.worker.build.authorization.v9",
+-  "schema": "ndu.worker.build.authorization.v8",
+   "source_freeze_sha256": null,
+   "retained_v2_H": {
+     "job_id": "1a2ac34f445-d253-24746",
+@@ -129,7 +129,7 @@
+     "bytes": 16192,
+     "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
+   },
++  "instruction": "Root fills only this v9 source_freeze_sha256 in a separate create-only v9 transport and binds its whole SHA to the request. Preserve the complete v8 failed run (6/40, compiler exit 101) and all earlier failures. The original current host-runtime epoch remains strictly checked before and after; no installed library change or old-environment claim. After unchanged full warm admission, authorize only the declared same-commit docs/modules/MODULES.json create-only addition and its two absent parent directories. All 10460 pre-existing checkout members and all old source/evidence remain fixed. All 40 current cases must run anew, with unchanged Owner, default features, lockfile and finite caps. No global writer-absence claim.",
+-  "instruction": "Root fills only this v8 source_freeze_sha256 in a separate create-only v8 transport and binds its whole SHA to the request. The explicit new host-runtime epoch is the complete later diagnostic profile, not reproduction of the failed v7 environment. Historical actual_parent and its original profile remain unchanged. All retained failures remain failures; all 40 cases must run anew. The same v6 warm domains and original dependency authority remain fixed; no current/global writer-absence claim.",
+   "retained_v7_H": {
+     "job_id": "1a2ad0c387d-d253-262d4",
+     "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
+@@ -188,5 +188,25 @@
+     "old_environment_reproduction": false,
+     "current_whole_profile_equality_required_before_after": true,
+     "system_library_modifications_authorized": false
++  },
++  "retained_v8_H": {
++    "job_id": "1a2ad3eda56-d253-266e8",
++    "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v8_result": {
++    "bytes": 4581793,
++    "sha256": "819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"
++  },
++  "retained_v8_manifest": {
++    "bytes": 1506,
++    "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"
+   }
+ }
+--- a/source_v1/HOST_RUNTIME_EPOCH.json
++++ b/source_v1/HOST_RUNTIME_EPOCH.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.worker.host-runtime-epoch.v8",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
+   "diagnostic_root": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1",
+   "publication": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+   "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/compiler_profile_diagnostic_v1/actual_v1/",
+@@ -99,5 +99,20 @@
+     "original_profile_bytes_cap_per_snapshot": 2147483648,
+     "new_solver_or_compiler_calls_in_epoch_module": 0
+   },
++  "actual_v8_H": {
++    "job_id": "1a2ad3eda56-d253-266e8",
++    "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "actual_v8_compile_passed": false,
++  "actual_v8_framework_completed_cases": 6,
++  "actual_v9_H": null,
++  "epoch_reused_from_v8_without_content_or_reader_change": true
+-  "actual_v8_H": null
+ }
+--- a/source_v1/SOURCE_BINDINGS.json
++++ b/source_v1/SOURCE_BINDINGS.json
+@@ -1,20 +1,20 @@
+ {
++  "schema": "ndu.worker.warm-forty-resource-source-bindings.v9",
+-  "schema": "ndu.worker.warm-forty-source-bindings.v8",
+   "source_only": true,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
++  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
++  "parent_source_publication": "4d1a6282c13ed43d8ce4bbd85da7e7a93ede3d5f",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1",
+-  "parent_source_publication": "df86e9ee608634392329e352cd5012ed4b268faf",
+   "parent_freeze": {
++    "bytes": 24559,
++    "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3"
+-    "bytes": 20403,
+-    "sha256": "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f"
+   },
+   "inherited_historical_bindings": {
++    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1/SOURCE_BINDINGS.json",
++    "bytes": 15879,
++    "sha256": "ad49fb867af93f6cb8688e35d63d4c6c9fe756bd5a99f4a9d07c8e6d7aef0ea4",
++    "blob": "0948e733248cb1dbc8bc32012e25d92c73df16c7",
++    "scope": "Complete previously frozen v8 historical lineage, not v8 success. This v9 replaces only the explicitly described resource/root/evidence fields and retains all original cases, Owner and finite caps."
+-    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1/SOURCE_BINDINGS.json",
+-    "bytes": 10438,
+-    "sha256": "51f5c17942a379c671cf3980b523ccbd5e8f9ce47828b57badc70ac7905e1cc7",
+-    "blob": "229d832485f78360708af518bf059a210ba3e3c0",
+-    "scope": "All inherited v6 warm state, original Owner/tests/dependency and historical failures remain fixed. New v8 authority, host-runtime epoch and v7 evidence additions are explicit below."
+   },
+   "warm_parent": {
+     "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+@@ -54,22 +54,22 @@
+     "checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
++    "new_output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1",
++    "new_tmp": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1/tmp",
++    "new_authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/transport_v1/BUILD_AUTH.json"
+-    "new_output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1",
+-    "new_tmp": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1/tmp",
+-    "new_authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/transport_v1/BUILD_AUTH.json"
+   },
+   "writable_generated_subtrees": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1"
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1"
+   ],
+   "preserved_readonly_domains": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/transport_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/validation_run_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/CACHE_MANIFEST.json",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"
+   ],
+   "extra_protected_inventory": {
+     "files_max": 512,
+@@ -95,8 +95,6 @@
+     "new_source_tree_copies": 0,
+     "new_cache_copies": 0,
+     "new_GETs": 0,
+-    "checkout_files": 10460,
+-    "checkout_bytes": 110331776,
+     "original_cache_files": 2268,
+     "original_cache_bytes": 343508292,
+     "original_input_read_passes": 2,
+@@ -106,7 +104,14 @@
+     "Cargo_lock_unchanged": true,
+     "Cargo_may_rebuild": true,
+     "warm_object_provenance_is_not_independently_proved": true,
++    "original_10453_tree_scope": "Historical complete saved parent identity plus current close-time full hash; no cold-copy before-pass is claimed. Executed v6 10460 tree has independent before/after full identities.",
++    "checkout_before_files": 10460,
++    "checkout_before_bytes": 110331776,
++    "checkout_after_files": 10461,
++    "checkout_after_bytes": 110391893,
++    "full_original_warm_admission_before_addition": true,
++    "new_same_commit_resource_files": 1,
++    "new_same_commit_resource_bytes": 60117
+-    "original_10453_tree_scope": "Historical complete saved parent identity plus current close-time full hash; no cold-copy before-pass is claimed. Executed v6 10460 tree has independent before/after full identities."
+   },
+   "process_observations": {
+     "number": 2,
+@@ -128,7 +133,8 @@
+       "hepta-runtime-job-1a2ac7d69b3-d253-25131.service",
+       "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
+       "hepta-runtime-job-1a2acd38444-d253-25d05.service",
++      "hepta-runtime-job-1a2ad0c387d-d253-262d4.service",
++      "hepta-runtime-job-1a2ad3eda56-d253-266e8.service"
+-      "hepta-runtime-job-1a2ad0c387d-d253-262d4.service"
+     ],
+     "roots": [
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+@@ -137,7 +143,8 @@
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"
+     ],
+     "scope": "Visible exact-unit cgroups and readable same-UID old-root cwd matches reject. Unreadable same-UID cwd is unknown/incomplete. Two non-atomic current observations; no global no-writer or historical group-absence proof.",
+     "reads_env": false,
+@@ -155,7 +162,7 @@
+     "aggregate_disk_bytes": 21474836480,
+     "minimum_free_bytes": 12884901888,
+     "old_assets_bytes_cap": 2147483648,
++    "all_roots": 10,
+-    "all_roots": 9,
+     "whole_root_scan_attempts": 600,
+     "scan_completion_interval_ns": 10000000000,
+     "per_root_directories": 30000,
+@@ -169,8 +176,8 @@
+     "output_files": 256,
+     "bootstrap_read_bytes": 4194304,
+     "bootstrap_read_calls": 64,
++    "active_v6_plus_v9_bytes": 12884901888,
++    "retained_v1_to_v5_v7_v8_metadata_unchanged_within_new_invocation": true
+-    "active_v6_plus_v8_bytes": 12884901888,
+-    "retained_v1_to_v5_and_v7_metadata_unchanged_within_new_invocation": true
+   },
+   "unchanged_runtime": {
+     "owned_command": {
+@@ -220,11 +227,11 @@
+       "blob": "ba75ae2f4cd284a57185793db2a10efc36572814"
+     }
+   },
++  "current_identity_count": 120,
++  "current_runtime_payloads": 61,
++  "current_materialized_files": 62,
++  "external_identity_count": 58,
++  "bootstrap_reads": 63,
+-  "current_identity_count": 115,
+-  "current_runtime_payloads": 58,
+-  "current_materialized_files": 59,
+-  "external_identity_count": 56,
+-  "bootstrap_reads": 60,
+   "historical_disk_arithmetic": {
+     "v6_last_complete_sample": 13,
+     "aggregate_bytes": 12737513394,
+@@ -236,7 +243,7 @@
+     "v1_later_net_entries": -144,
+     "v1_later_net_bytes": -238420420,
+     "exact_changed_paths": null,
++    "scope": "Inherited v6 sample only, excluding subsequently created v7/v8/v9. It is not current or future capacity. Current ten-root admission uses unchanged 20/12 GiB caps."
+-    "scope": "Inherited v6 sample only. It excludes the subsequently created v7 and new v8 roots. The current nine-root meter alone admits capacity under unchanged 20/12 GiB caps."
+   },
+   "current_unit_service_observation": {
+     "source": "Root message only; no new service query by author",
+@@ -245,7 +252,7 @@
+     "cgroup_path_inferred": false,
+     "global_writer_absence_inferred": false,
+     "not_a_new_H_gate_proof": true,
++    "scope": "Historical six-unit message only; no new author query. Both future finite /proc observations include all eight exact failed units through v8. Unknown cwd coverage remains explicit; no absence is prefilled."
+-    "scope": "Historical six-unit message only; no new author query. v7 additionally enters both future current /proc observations; no unit absence is prefilled."
+   },
+   "actual_H": null,
+   "actual_Cargo": null,
+@@ -300,9 +307,9 @@
+   },
+   "host_runtime_epoch": {
+     "plan": {
++      "bytes": 4629,
++      "sha256": "f993d9d16207af1691a102c34c7837401a10971364a12c1876f4be9f24950bb4",
++      "blob": "c4a7a9e99bb24318187cf66c62685e3afdf3ac7b"
+-      "bytes": 4139,
+-      "sha256": "ed30cee39c923a42bdb500f4c596394e92e7b84ca03a0d70b443fb5cfaf2f73c",
+-      "blob": "4492a975969cd1fa880e54b36037c09382860ef7"
+     },
+     "authorization": {
+       "schema": "ndu.worker.explicit-new-host-runtime-epoch.v8",
+@@ -384,6 +391,111 @@
+     "v7_result_and_manifest_read_passes": 4,
+     "v7_result_manifest_bytes_four_passes": 4745484,
+     "v7_freeze_outer_identity_passes": 2,
++    "all_charged_to_original_limits": true,
++    "original_epoch_schema_kept_for_unchanged_consumer": true
++  },
++  "preserved_existing_checkout_members": {
++    "complete_files": 10460,
++    "complete_bytes": 110331776,
++    "before_exact_original_tree": true,
++    "after_all_original_members_plus_one_resource": true,
++    "resource_only_path": "docs/modules/MODULES.json",
++    "same_original_code_and_Cargo_lock": true
++  },
++  "create_only_checkout_additions": {
++    "directories": [
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/docs",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/docs/modules"
++    ],
++    "file": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/docs/modules/MODULES.json",
++    "initial_whole_docs_directory_must_be_absent": true,
++    "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
++    "pin": {
++      "bytes": 60117,
++      "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
++      "blob": "e4a5965a06b0af917130bd929158e714684a91bc"
++    },
++    "selection_pin": {
++      "bytes": 769,
++      "sha256": "7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4",
++      "blob": "902b593c80b8ef1af2df7946adce9b16caa6ef63"
++    },
++    "normal_ref_source": "docs/modules/MODULES.json",
++    "no_resource_content_generation": true,
++    "partial_failure_left_in_place": true,
++    "no_automatic_retry_or_cleanup": true
++  },
++  "retained_v8": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
++    "publication": "9c3625197c5f4e8416c0ebce23d71728c22d161a",
++    "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_08/actual_v1/",
++    "H": {
++      "job_id": "1a2ad3eda56-d253-266e8",
++      "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "result": {
++      "bytes": 4581793,
++      "sha256": "819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"
++    },
++    "manifest": {
++      "bytes": 1506,
++      "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"
++    },
++    "source_freeze": {
++      "bytes": 24559,
++      "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3"
++    },
++    "framework_passed_cases": 6,
++    "remaining_34_not_run": true,
++    "first_error": {
++      "type": "RuntimeError",
++      "message": "actual_expected_exit"
++    },
++    "compile_returncode": 101,
++    "compiler_error": "codex-hepta-fleet: missing same-commit docs/modules/MODULES.json",
++    "owned_wait_ECHILD_and_group_absent": true,
++    "other_historical_group_absent_false_unchanged": true,
++    "complete_originals": 12,
++    "complete_original_bytes": 6268201,
++    "current_epoch_before_after_equal": true,
++    "current_epoch_first_error": null,
++    "source_before_after_equal": true,
++    "source_identity_count": 115,
++    "cleanup_errors": [],
++    "python_cleanup": []
++  },
++  "historical_v8_last_complete_disk": {
++    "aggregate_bytes": 14521320311,
++    "active_build_bytes": 7113074541,
++    "not_current_or_future_capacity": true
++  },
++  "resource_reader_costs": {
++    "retained_v8_result_manifest_passes": 4,
++    "retained_v8_result_manifest_bytes": 18333196,
++    "other_v8_manifest_members_passes": 2,
++    "other_v8_manifest_member_bytes": 3369804,
++    "source_and_resource_bytes_counted_in_original_IO": true,
++    "added_runtime_file_cap_bytes": 60117,
++    "new_global_budget": false
++  },
++  "include_audit": {
++    "files_read": 267,
++    "bytes_read": 5987729,
++    "literal_occurrences": 164,
++    "distinct_literal_targets": 134,
++    "outside_original_selection": [
++      "docs/modules/MODULES.json"
++    ],
++    "literal_TUI_frame_expansions": 360,
++    "whole_proc_macro_or_generated_dependency_proof": false,
++    "scope": "Original same-commit caller/selected dependency source inventory and bounded complete include-source reads; exact ledgers are support files. Actual default-feature Cargo and all40 remain required."
+-    "all_charged_to_original_limits": true
+   }
+ }
+--- a/source_v1/PROTOCOL_ZH.md
++++ b/source_v1/PROTOCOL_ZH.md
+@@ -1,7 +1,7 @@
++# Worker warm v9：原提交编译资源补齐、同一 v6 生成域和严格当前 epoch
+-# Worker warm v8：显式新主机 runtime epoch、同一 v6 生成域
+ 
+ ## 1. 实际范围
++本包只交源码、完整身份、精确差分与一次请求模板。作者零 H、Cargo、AST/import、模型、host/ref 写入。Root 唯一装配与实际执行。v8 实际只完成六 profile，worker-host Cargo 因缺少原提交资源返回101；完整失败保持，第8节列明。本轮40项全部重新实际执行，薄 caller 不在本轮40项内。
+-本包只交源码、完整身份、精确差分与一次请求模板。作者零 H、Cargo、AST/import、模型、host/ref 写入。Root 唯一装配与实际执行。
+ 原 v6 H 1a2acd38444-d253-25d05 真实 exit 1；原六 profile 测试通过，第二条 worker-host compile 被 retained_failed_root_unchanged 结束，returncode=-9、wait/ECHILD=true、group_absent=false。不把已有六 PASS 计入新运行。
+ 原完整 RESULT 为 4019941 B / 6072960c53356779ad19a3db1379f817b5a4015b69d5d567022899f0c7a47e24；OUTPUT_MANIFEST 为 1629 B / b695dc2ecf0510827ab653a67c5aa4b538bd21175dfd7e9b743066da32f1ea63。
+ 原 meter 的净少 144 entries、238420420 B 不是逐项删除清单；无逐路径身份就不能归因。v6 全部原源/失败保留。
+@@ -10,20 +10,20 @@
+ 
+ | 域 | 固定路径 | 本轮行为 |
+ | --- | --- | --- |
++| 新 source/transport | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9 | Root create-only 物化；执行只读 |
++| 当前 checkout | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1 | 原完整 10460/110331776 B 前置核；只追加第8节原提交资源，末端整表10461/110391893 B核，零整树复制 |
+-| 新 source/transport | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8 | Root create-only 物化；执行只读 |
+-| 当前 checkout | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1 | 原完整 10460/110331776 B 表首末核，零复制 |
+ | 原生成 cache | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home | Cargo 使用；原 2268/343508292 B 输入首末核 |
+ | 原生成 target | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1 | Cargo 增量构建；保留 canonical 路径 |
++| 新 evidence/tmp/logs | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1 | create-only 输出；不写旧 evidence |
+-| 新 evidence/tmp/logs | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1 | create-only 输出；不写旧 evidence |
+ 
+ 主入口不调用 copy_parent 或 dependent_cache；不另起 target/Owner，不下载。原复制函数保留为未调用历史源，不冒充本轮 copy_complete。
+ Cargo 的正常指纹/cache 语义仍是工具链前提；没有独立证明所有既存 object 的源码因果。真实命令、实际 artifact、执行结果及最后全 SHA 都必须保存，不将 warm 等同于已编译通过。
++旧 v6 的 source、transport、validation 输出、dependency manifest 完整受保护库存首末相等；checkout 的10460原成员保持，只新增第8节固定一件并按完整后继表核。无法读取的目录必须原异常拒绝，不能静默跳过。
+-旧 v6 的 source、transport、validation 输出、dependency manifest 完整受保护库存首末相等；checkout 另按完整原表核。无法读取的目录必须原异常拒绝，不能静默跳过。
+ warm 首批 onerror 缺口由 FIX01 的三处最小后继修复；旧首批原件仍保留，最终 freeze 只消费修复后的三 SHA。
+ 
+ ## 3. 同一次准入和关闭
++新 AUTH 只允许 Root 填本 freeze SHA；另绑定原 v6 H/RESULT/MF/freeze、v7/v8 失败与实际诊断所确定的严格当前 runtime epoch；只新增原提交资源和两个缺省父目录的 create-only 写域。模板含 v2–v5 与 cadence 的原实际身份，不包含任何本轮通过断言。
++原 dependency authority 从固定旧路径及固定 SHA 原样验证；不接受新 transport 替换这些原依赖。历史 actual_parent/COMPILER_PROFILE、原 1278 cache、v2–v5 原失败、35 cadence 成员的首末门保持；当前 installed profile 按第7节明确的新 epoch 严格首末核对。历史 10453 基线树沿用末端整树身份检查；本轮实际编译的 v6 树在 warm 阶段完整核10460原件，资源加入后按10461整表关闭核，不把旧冷复制中的基线树前置扫描说成本次仍已执行。
+-新 AUTH 只允许 Root 填本 freeze SHA；另绑定原 v6 H/RESULT/MF/freeze、v7 失败与实际诊断所确定的新 runtime epoch。模板含 v2–v5 与 cadence 的原实际身份，不包含任何本轮通过断言。
+-原 dependency authority 从固定旧路径及固定 SHA 原样验证；不接受新 transport 替换这些原依赖。历史 actual_parent/COMPILER_PROFILE、原 1278 cache、v2–v5 原失败、35 cadence 成员的首末门保持；当前 installed profile 按第7节明确的新 epoch 严格首末核对。历史 10453 基线树沿用末端整树身份检查；本轮实际编译的 v6 10460 树另做完整首末核，不把旧冷复制中的基线树前置扫描说成本次仍已执行。
+ warm_state 从实际 v6 RESULT 取得完整 100 原 source pins，两遍全文核；从原 manifest 取得全部 12 成员，追加 manifest 本身、原 cache manifest、FINALIZATION_FAILED 及旧 AUTH。
+ FINALIZATION_FAILED 与旧 AUTH 先检查真实保存语义，再以本轮首次完整读取的真实 SHA 固定；没有声称作者预先持有它们的历史整件 SHA。所有 pin、当前 metadata 与费用写入 RESULT。
+ 受保护遍历最多 512 文件、1024 目录、每遍 64 MiB、单件 32 MiB；未知文件直接拒绝，目录读取错误直接传播。旧 evidence 未读/改变、目录不完整、输入不匹配均不能进入成功。
+@@ -31,11 +31,11 @@
+ 新结果中 warm 的 before_complete/after_complete 和 protected_after_equal 必须真实成立；任意关闭错误沿原 first-error/cleanup 路径转为失败。无旧结果回填。
+ 
+ ## 4. 当前进程、磁盘与时间
++原两次有限 /proc 算法包含 v1–v8 八个精确 unit/root，阶段是 before_warm、before_compile。可见 cgroup 未读或无效、精确 unit 命中、可读同 UID 旧 root cwd 命中均拒绝。
+-原两次有限 /proc 算法同时包含 v6 和 v7 精确 unit/root，阶段是 before_warm、before_compile。可见 cgroup 未读或无效、精确 unit 命中、可读同 UID 旧 root cwd 命中均拒绝。
+ 同 UID cwd PermissionError 只记录 unknown/coverage incomplete；不提权、不读 env/cmdline、不 kill。Root 的六 unit 两 scope not-found 观测没有 ControlGroup，不能猜路径或断言全机无 writer。
++每次完整 meter 覆盖旧 assets、v1–v5、保留 v7/v8、活动 v6、新 v9，共十根。v1–v5 和 v7/v8 本轮首个完整样本后的 metadata 不变门保留；变化仍拒绝，并保存 count delta 与前后 digest，exact_changed_paths=null。
++总 20 GiB；活动 v6+v9 整根合计 12 GiB；构建前 free>=12 GiB。原 assets 2 GiB、每根 30000 目录/100000 entries、600 次扫描尝试保持。
++从 v6 第13次完整样本推得 old assets+v1–v5 为 8411142062 B；加 12 GiB 后距 20 GiB 尚有 178792530 B。这只是同一保存样本的算术，尚未包含其后产生的 v7/v8/v9，不是当前容量或完成保证；当前十根样本才用于本次容量门。v8末次完整aggregate=14521320311 B、active=7113074541 B也仅是历史样本。
+-每次完整 meter 覆盖旧 assets、v1–v5、保留 v7、活动 v6、新 v8，共九根。v1–v5 和 v7 本轮首个完整样本后的 metadata 不变门保留；变化仍拒绝，并保存 count delta 与前后 digest，exact_changed_paths=null。
+-总 20 GiB；活动 v6+v8 整根合计 12 GiB；构建前 free>=12 GiB。原 assets 2 GiB、每根 30000 目录/100000 entries、600 次扫描尝试保持。
+-从 v6 第13次完整样本推得 old assets+v1–v5 为 8411142062 B；加 12 GiB 后距 20 GiB 尚有 178792530 B。这只是同一保存样本的算术，尚未包含其后产生的 v7/v8，不是当前容量或完成保证；当前九根样本才用于本次容量门。
+ 仍是最近完整样本的完成时刻+10 s，共享 cadence；每命令新采样/最近来源分列，零新返回时本命令 peak=null。回调使用该命令真实 deadline。它不是原子磁盘配额。
+ H1800 s/4 GiB/CPU200，work1680 s、final1760 s、两 Cargo 共享1500 s；时间均上限。借用各30 s、runtime/memory各60 s、audio list10 s/run30 s，全部受剩余 work deadline。
+ 
+@@ -47,10 +47,10 @@
+ 这些是 worker/借用/内存/文件协议资格；即使本次40项通过，也不等于音频模型实际执行、physical MAC、decoder/full law 或 HIA whole backend 已完成。
+ 
+ ## 6. 完整源和费用
++固定运行 payload61+freeze1，共62件；bootstrap 加原独立7723 B Owner 共63次，仍4 MiB/64读帽。
++外部固定身份58项，当前 source+freeze+external 共120；warm 另外完整核原v6的100项。这两个计数不混用。
+-固定运行 payload58+freeze1，共59件；bootstrap 加原独立7723 B Owner 共60次，仍4 MiB/64读帽。
+-外部固定身份56项，当前 source+freeze+external 共115；warm 另外完整核原v6的100项。这两个计数不混用。
+ 原 Python read8 GiB/200000 calls、write1 GiB、累计 metadata8 MiB、输出1 GiB/256件保持。新增只读费用进入同一 IO，不增加总帽，不保证最终编译日志一定装得下。
++map只物化62个新 source 文件，不复制原 checkout/cache/target；实际 AUTH 与运行输出另由 Root 创建。旧 source/RESULT/manifest/未知 group 状态不改变。
+-map只物化59个新小源，不复制原 checkout/cache/target；实际 AUTH 与运行输出另由 Root 创建。旧 source/RESULT/manifest/未知 group 状态不改变。
+ 
+ ## 7. 显式新 epoch 与完整 current 快照
+ 
+@@ -62,7 +62,18 @@
+ 旧 actual_parent 原样返回 historical_compiler，必须等于诊断 ORIGINAL_PROFILE。新 expected 只来自上述实际 current；不把旧 profile gate 删掉字段后冒称通过。
+ 原 build_profile 和97路径/5manifest/7fixed的 TOOL_PLAN 字节不改。每次 before/after 都调用同一原 reader 并比较全 schema/路径、aliases、metadata、bytes、SHA 等全部字段。
+ 完整返回的 before/after profile 先存 RESULT.host_runtime_epoch.snapshots，再 require 严格相等；主异常和收尾异常分别保留。内部未返回时仅保存真实未返回/错误/IO，不补造部分 profile。
++外层 source_identities 对诊断六原件、原 v7 RESULT/MF/freeze及v8 RESULT/MF都做首末整 SHA。本轮成功必须两个 current returned=true/equal_expected=true；任何改变仍失败。
+-外层 source_identities 对诊断六原件和原 v7 RESULT/MF/freeze 都做首末整 SHA。本轮成功必须两个 current returned=true/equal_expected=true；任何改变仍失败。
+ 附加 evidence 读取照原总账计：诊断6件三遍653160 B；v7 RESULT/MF四遍4745484 B，加 v7 freeze两遍40806 B和计划/源码。两 current snapshot 尝试上限仍2次、原每次2 GiB帽，未增加 compiler 调用。
+ 两完整 current 对象写入原 RESULT 受原8 MiB累计metadata帽；最终真实写盘/readback/完整inventory必须通过。不保证任何未来日志或系统输入变化仍可准入。
+ 新epoch仅覆盖声明的安装输入；不是全OS/动态loaded closure证明，不是恢复旧环境，不是更改系统库。所有40项仍必须在本轮新命令/实际产物下完整通过后才可报告成功。
++
++## 8. v8 真实失败与原提交资源的唯一追加
++
++v8 H 1a2ad3eda56-d253-266e8 / 98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db 真实exit1，完整终态和两流EOF；6/40，原worker编译未通过，其余34未运行。其compile return101、child_exit_nonzero、wait/ECHILD/group_absent=true；不是超时，其他历史group_absent=false保持。
++完整RESULT 4581793 B / 819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd；MF 1506 B / a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3。12原件共6268201 B，唯一编译诊断是module_catalog.rs第15行的include_str原资源缺失。v8的115源码首末、当前完整profile首末已核相同，并不使失败变为成功。
++retained_v8_failure在本轮准入和关闭各读完整11个manifest成员及MF，严格核原6项完成/其余未运行、源首末、receipt101和完整epoch；外层另读RESULT/MF两遍。新增历史证据读费为RESULT/MF四遍18333196 B的精确值由SOURCE_BINDINGS逐项给出，其他10成员两遍3369804 B，全部进入原8 GiB/200000读帽；不加总预算。
++原实际SOURCE_SELECTION只选择commit 3681dd297fe6b30b1bd27ca13b20e4d78c5ab655 的.cargo/codex-rs，10451文件110200544 B，未含根docs。该原件769 B / 7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4与actual_parent.source_before逐字段相接。
++compile_resources唯一资源为同commit的docs/modules/MODULES.json，60117 B / be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5，Git blob e4a5965a06b0af917130bd929158e714684a91bc。保留原module_catalog.rs 14778 B / 1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd及全部Rust逻辑/default features/Cargo.lock。
++顺序严格为原warm完整准入 → 核selection/原10460表/caller原pin → 核资源完整SHA及Git blob → 要求整个checkout/docs缺省 → create-only两个目录及该文件 → 原write_new/fsync/chmod0644/完整读回 → 10461完整后继表 → 原10命令/40项 → 末端整表及资源独立SHA。没有覆盖旧文件，也不接受已存在docs作自动重试。失败后真实已创建目录/字节/费用保留，原first_error与cleanup区分，不删除原件或重新派发。
++新增helper的完整STATE随inputs保存，包含started/write/readback/after完成标志、目录创建、字节与两段IO。原全树扫描还会拒绝未声明额外文件；整目录读取错误沿已修onerror传播。当前模型/编译器实际仍未执行，不能将静态追加称为已通过40项。
++来源审计已完整读取同commit267份源码5987729 B，164个literal include发生点/134目标；根外唯一资源为本件，TUI concat模板另按360个原frame核原树存在。该有限源读闭包不宣称整个proc-macro/OUT_DIR/任意生成代码完备；实际默认Cargo构建仍是必须门，任何下一真实错误仍保存。
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,11 +1,11 @@
+ {
++  "schema": "ndu.worker.warm-forty-resource-one-request.v9",
+-  "schema": "ndu.worker.warm-forty-one-request.v8",
+   "source_only": true,
+   "executed": false,
+   "request_template": {
+     "host": "rog",
+     "executable": "/usr/bin/python3.14",
++    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
+-    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
+     "timeout_seconds": 1800,
+     "memory_max_bytes": 4294967296,
+     "cpu_quota_percent": 200,
+@@ -13,35 +13,35 @@
+       "-I",
+       "-S",
+       "-B",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1/run_stage.py",
++      "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1/run_stage.py",
+-      "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3",
+       "build",
++      "ROOT_ACTUAL_V9_BUILD_AUTH_SHA256"
+-      "ROOT_ACTUAL_V8_BUILD_AUTH_SHA256"
+     ],
++    "idempotency_key": "ndu-worker-warm-same-commit-resource-original17-audio23-282018167c22-v9"
+-    "idempotency_key": "ndu-worker-warm-new-host-epoch-original17-audio23-282018167c22-v8"
+   },
++  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/transport_v1/BUILD_AUTH.json",
+-  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/transport_v1/BUILD_AUTH.json",
+   "authority_template": {
++    "bytes": 7329,
++    "sha256": "0ae0efe390fd44a87d75464800bc0e4d0044f4d9b049239c58a2ce489403c46d",
++    "blob": "69112d093815cf40aee8e29597525ecabf0bb96d"
+-    "bytes": 6485,
+-    "sha256": "1c0f1f810650d1797e0e71c3cf443b58a81f10b581a7a3a5900dc0ddb99b3d7f",
+-    "blob": "30310fcd5ea3da88886947507610d3eaeba468ac"
+   },
+   "authority_fill_fields": [
+     "source_freeze_sha256"
+   ],
+   "source_freeze": {
++    "bytes": 26561,
++    "sha256": "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
++    "blob": "215b762d22652db680646bed6c6cda97ef6111a8"
+-    "bytes": 24559,
+-    "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3",
+-    "blob": "110a62ca6ec261ecf9431dc99bf77571a6f1436a"
+   },
+   "materialization_map": {
++    "bytes": 31679,
++    "sha256": "a271e59af13a06517c06bfbb2e3ecfa8cd9501441314b1b297757bf0392f3921",
++    "blob": "061c8018eab5ae7c4130024f050861e448d4fb41"
+-    "bytes": 24751,
+-    "sha256": "8eb14c431e69bb654c6915c4fcf8c0b0359bb46ad7ee44b0d1e95b97215b15c7",
+-    "blob": "82d0ae57d0662b660ac29804d4ad874903f8ded7"
+   },
++  "materialization_files": 62,
++  "materialization_bytes": 1894932,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
+-  "materialization_files": 59,
+-  "materialization_bytes": 1812421,
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
+   "canonical_checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+   "canonical_cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+   "canonical_target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+@@ -74,19 +74,20 @@
+   "no_guessed_cgroup_path": true,
+   "source_protected_inventory_errors_rethrow": true,
+   "stage_order": [
++    "complete current source/authority plus all retained failures including complete v8 original manifest; original diagnostic epoch admission and save strict current before",
++    "current exact-unit/cwd observation including all eight bound failed roots/units through v8",
++    "complete ten-root initial meter and unchanged 20/12 GiB/free-space checks",
++    "unchanged full v6 warm result/manifest/source/readonly evidence and exact 10460 checkout plus2268 cache admission",
++    "bind original SOURCE_SELECTION, require root docs absent, create-only same-commit MODULES.json, complete resource readback and10461 expected tree",
++    "current observation including same canonical warm root before any owned command",
+-    "complete source/authority/historical failures/cadence, actual diagnostic six files and exact new whole-profile admission; save current before",
+-    "current bound-unit/cwd observation including v6 and v7",
+-    "full nine-root initial sample and unchanged finite capacity checks",
+-    "full v6 saved result/manifest/source/readonly evidence plus exact current tree/cache admission",
+-    "current observation including same warm root before any owned command",
+     "six real NDU profile cases",
++    "one real shared worker-host integration+lib compile with default features and original locked offline arguments",
+-    "one real shared worker-host integration+lib compile",
+     "four real rustc borrow cases",
+     "four worker runtime cases",
+     "three worker memory cases",
++    "same actual lib-test audio23 exact list/run",
++    "all original close checks plus full10461 tree/resource, strict saved current after profile, complete original v8 failure and all retained source/evidence identities",
++    "create-only v9 RESULT and complete v9 output inventory"
+-    "same actual lib-test audio23 list/run",
+-    "all original close checks plus strict saved current after profile and protected v6/v7/diagnostic first-last identities",
+-    "create-only new RESULT and complete new output inventory"
+   ],
+   "expected_owned_commands": 10,
+   "expected_cases": 40,
+@@ -121,7 +122,7 @@
+   "all_commands_use_current_remaining_deadline": true,
+   "aggregate_disk_bytes": 21474836480,
+   "minimum_free_bytes": 12884901888,
++  "disk_roots": 10,
+-  "disk_roots": 9,
+   "retained_failed_v1_through_v5_included": true,
+   "completion_clock_interval_ns": 10000000000,
+   "complete_scans_not_atomic_quota": true,
+@@ -132,35 +133,36 @@
+   "metadata_cap_bytes": 8388608,
+   "output_cap_bytes": 1073741824,
+   "output_file_cap": 256,
++  "bootstrap_files": 63,
++  "bootstrap_returned_bytes": 1902655,
+-  "bootstrap_files": 60,
+-  "bootstrap_returned_bytes": 1820144,
+   "bootstrap_cap_bytes": 4194304,
+   "bootstrap_cap_calls": 64,
+   "no_retry_or_automatic_second_H": true,
+   "actual": null,
+   "root_only_actions": [
++    "verify complete normal-ref sources including 49 reused files/resource",
++    "create-only materialize62 source files and v9 authority; leave original generated/evidence trees in place",
++    "fill only v9 source_freeze_sha256 in authority and bind exact actual transport bytes",
++    "one v9 H; declared runtime create-only docs resource addition follows original full warm admission",
++    "complete streams/results/terminal collection; preserve all previous failed runs"
+-    "full normal-ref fixed source verification",
+-    "create-only materialize59 source files only; no v6/v7 tree/cache/evidence modification",
+-    "fill v8 freeze SHA into new authority and bind exact authority bytes",
+-    "one actual H under explicit new epoch; preserve all retained roots",
+-    "complete streams/results/terminal receipt collection"
+   ],
+   "evidence_required": [
+     "integer exit0 plus complete/durable/terminal_confirmed and dual EOF",
+     "40 actual current named cases and ten complete original command receipts",
++    "no historical six counted as current; v8 retained compile failure remains exit101/6of40",
+-    "no historic six counted as current",
+     "warm before_complete/after_complete/protected_after_equal true",
++    "compile_resource write_completed/readback_completed/after_completed true with exact original commit resource",
++    "whole10460 existing checkout members unchanged plus exactly one same-commit resource; complete10461 final tree",
++    "complete source/compiler/cache/failure/cadence before-after pins and original44 diagnostic difference reconstruction",
++    "all ten roots measured under original20/12GiB and finite scan caps",
++    "same actual lib-test artifact for memory/audio, final whole executable pins",
++    "full current epoch before/after saved and equal expected76838ac4 profile; historical original c4e9afcc remains separate",
++    "all12 original v8 failure files unchanged; no future H or success filled",
++    "complete new output manifest and no FINALIZATION_FAILED"
+-    "complete source/tree/compiler/cache/failure/cadence before-after pins",
+-    "all nine roots recorded under same budgets",
+-    "same actual lib-test artifact for memory/audio, final full executable hashes",
+-    "complete final output manifest and no FINALIZATION_FAILED",
+-    "host_runtime_epoch.admitted true, full before and after profile returned and strictly equal the fixed current epoch; original historical profile remains separate",
+-    "v7 original failed RESULT/MF and all six diagnostic originals unchanged; original44 difference reconstruction complete"
+   ],
+   "no_reexecution_of_proc6_finish5_copy3_receipt8_cadence6": true,
+   "physical_model_or_decoder_success_claim": false,
+   "historical_process_group_absent_false_preserved": true,
+-  "active_v6_plus_new_v8_limit_bytes": 12884901888,
+   "retained_failed_v7_included": true,
+   "retained_v7_failure": {
+     "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+@@ -243,5 +245,89 @@
+     "old_environment_reproduction": false,
+     "current_whole_profile_equality_required_before_after": true,
+     "system_library_modifications_authorized": false
++  },
++  "active_v6_plus_new_v9_limit_bytes": 12884901888,
++  "retained_failed_v8_included": true,
++  "retained_v8_failure": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
++    "publication": "9c3625197c5f4e8416c0ebce23d71728c22d161a",
++    "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_08/actual_v1/",
++    "H": {
++      "job_id": "1a2ad3eda56-d253-266e8",
++      "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "result": {
++      "bytes": 4581793,
++      "sha256": "819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"
++    },
++    "manifest": {
++      "bytes": 1506,
++      "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"
++    },
++    "source_freeze": {
++      "bytes": 24559,
++      "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3"
++    },
++    "framework_passed_cases": 6,
++    "remaining_34_not_run": true,
++    "first_error": {
++      "type": "RuntimeError",
++      "message": "actual_expected_exit"
++    },
++    "compile_returncode": 101,
++    "compiler_error": "codex-hepta-fleet: missing same-commit docs/modules/MODULES.json",
++    "owned_wait_ECHILD_and_group_absent": true,
++    "other_historical_group_absent_false_unchanged": true,
++    "complete_originals": 12,
++    "complete_original_bytes": 6268201,
++    "current_epoch_before_after_equal": true,
++    "current_epoch_first_error": null,
++    "source_before_after_equal": true,
++    "source_identity_count": 115,
++    "cleanup_errors": [],
++    "python_cleanup": []
++  },
++  "same_commit_resource": {
++    "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
++    "path": "docs/modules/MODULES.json",
++    "pin": {
++      "bytes": 60117,
++      "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
++      "blob": "e4a5965a06b0af917130bd929158e714684a91bc"
++    },
++    "original_selection_pin": {
++      "bytes": 769,
++      "sha256": "7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4",
++      "blob": "902b593c80b8ef1af2df7946adce9b16caa6ef63"
++    },
++    "create_only_dirs": 2,
++    "create_only_files": 1,
++    "new_resource_bytes": 60117,
++    "original_tree_before": {
++      "files": 10460,
++      "bytes": 110331776
++    },
++    "final_tree": {
++      "files": 10461,
++      "bytes": 110391893
++    },
++    "no_automatic_retry_or_existing_docs_admission": true
++  },
++  "extra_retained_failure_IO": {
++    "result_manifest_passes": 4,
++    "result_manifest_bytes": 18333196,
++    "other_original_member_passes": 2,
++    "other_original_member_bytes": 3369804,
++    "all_within_unchanged_global_limits": true
++  },
++  "thin_caller_four_tests_included": false,
++  "future_successful_parent_for_thin_caller": null
+-  }
+ }

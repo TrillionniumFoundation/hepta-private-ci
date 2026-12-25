@@ -1,0 +1,322 @@
+--- a/provider_cuda_copy.py
++++ b/provider_cuda_copy.py
+@@ -52,23 +52,34 @@
+     return directory(st)
+ 
+ 
+-def read_fixed(filename, deadline, observation):
+-    need(filename in (PROVIDER, REFERENCE) and str(Path(filename)) == filename, "exact_path")
++def read_fixed(filename, deadline, observation, *, reference_path=None):
++    if reference_path is not None:
++        need(type(reference_path) is str and
++             reference_path == protected_path(str(Path(reference_path).parent.parent)),
++             "exact_protected_reference_path")
++    need(filename in (PROVIDER, REFERENCE, reference_path) and type(filename) is str and
++         str(Path(filename)) == filename, "exact_path")
+     clock(deadline)
+     parts = Path(filename).parts
+     need(parts[0] == "/" and 2 <= len(parts) <= 16, "path_depth")
+     descriptors, chain, fd, first_error = [], [], None, None
+-    observation.update(path=filename, stage="open_components", chain=chain)
++    observation.update(path=filename, stage="open_components", chain=chain,
++                       read_calls=0, requested_bytes=0, returned_bytes=0, eof=False,
++                       open_attempts=0, open_returns=0, close_attempts=0, close_returns=0)
+     try:
++        observation["open_attempts"] += 1
+         parent = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+         descriptors.append(parent)
++        observation["open_returns"] += 1
+         chain.append({"path": "/", "stat": observed_directory(os.fstat(parent), "/", "open", observation)})
+         prefix = Path("/")
+         for part in parts[1:-1]:
+             clock(deadline)
++            observation["open_attempts"] += 1
+             parent = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                              dir_fd=parent)
+             descriptors.append(parent)
++            observation["open_returns"] += 1
+             prefix /= part
+             chain.append({"path": str(prefix), "stat": observed_directory(os.fstat(parent), prefix, "open", observation)})
+         before = node(os.stat(parts[-1], dir_fd=parent, follow_symlinks=False))
+@@ -76,18 +87,26 @@
+         need(stat.S_ISREG(before["mode"]) and before["uid"] == 0 and
+              before["links"] == 1 and not before["mode"] & 0o022, "ordinary_single_link_root_owned_file")
+         need(before["bytes"] == IDENTITY["bytes"], "fixed_extent")
++        observation["open_attempts"] += 1
+         fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
+                      dir_fd=parent)
++        observation["open_returns"] += 1
+         need(node(os.fstat(fd)) == before, "file_changed_before_open")
+         chunks, total, reads, eof = [], 0, 0, False
+         observation["stage"] = "full_byte_read"
+         for _ in range(MAX_READS):
+             clock(deadline)
+-            block = os.read(fd, min(READ_CAP, IDENTITY["bytes"] + 1 - total))
++            requested = min(READ_CAP, IDENTITY["bytes"] + 1 - total)
++            observation["read_calls"] += 1
++            observation["requested_bytes"] += requested
++            block = os.read(fd, requested)
+             reads += 1
++            observation["returned_bytes"] += len(block)
++            observation["eof"] = not block
+             clock(deadline)
+             if not block:
+                 eof = True
++                observation["eof"] = True
+                 break
+             total += len(block)
+             need(total <= IDENTITY["bytes"], "read_extent_bound")
+@@ -113,8 +132,10 @@
+     finally:
+         errors = []
+         for descriptor in ([fd] if fd is not None else []) + list(reversed(descriptors)):
++            observation["close_attempts"] += 1
+             try:
+                 os.close(descriptor)
++                observation["close_returns"] += 1
+             except BaseException as error:
+                 errors.append({"type": type(error).__name__, "message": str(error)})
+         observation["descriptors_closed"] = not errors
+@@ -168,7 +189,7 @@
+     need(executable, "observed_executable_native_mapping")
+ 
+ 
+-def verify_copy(official, distribution, known, regions, deadline, observation):
++def verify_copy(official, distribution, known, regions, deadline, observation, registered):
+     clock(deadline)
+     observation.update(stage="official_reference_gate", scope="one_provider_file_exact_official_member_duplicate")
+     need(type(official) is dict and type(distribution) is dict and type(known) is dict,
+@@ -182,11 +203,35 @@
+     need(distribution.get("version") == VERSION and distribution.get("base") == BASE and
+          distribution.get("official") == receipt and known.get("owner") == NAME and
+          known.get("identity") == IDENTITY, "already_registered_official_reference")
++    # The installed distribution remains separately bound to its original known inode.
++    # Its original LoadedClosure identity()/close() are not replaced by the new inode.
++    installed_stat = node(os.lstat(REFERENCE))
++    observation["installed_reference"] = {"path": REFERENCE, "stat": installed_stat,
++                                         "registered_read": registered}
++    need(stat.S_ISREG(installed_stat["mode"]) and installed_stat["uid"] == 0 and
++         installed_stat["links"] == 1 and not installed_stat["mode"] & 0o022 and
++         installed_stat["bytes"] == IDENTITY["bytes"], "ordinary_single_link_root_owned_file")
++    need(type(registered) is dict and registered.get("complete") is True and
++         registered.get("path") == REFERENCE and registered.get("identity") == IDENTITY and
++         registered.get("stat") == known.get("stat") == [installed_stat[k] for k in
++         ("dev", "inode", "mode", "bytes", "mtime_ns", "ctime_ns")],
++         "reference_stat_matches_registered_closure")
++    protected = official.get("protected_reference")
++    need(type(protected) is dict and protected.get("schema") == "hepta.cuda.protected-reference.v1" and
++         protected.get("wheel") == WHEEL and protected.get("member") == MEMBER and
++         protected.get("origin") == "same_full_sha_verified_official_wheel_tail" and
++         protected.get("installed") is False, "protected_reference_provenance")
++    need(protected.get("output_root") == registered.get("reference_output_root"),
++         "reference_owned_official_output_root")
++    reference_path = protected_path(protected["output_root"])
++    need(protected["reference"]["path"] == reference_path and
++         protected["reference"]["identity"] == IDENTITY, "protected_reference_fixed_path_identity")
+     observation["reference"] = {}
+-    reference, ref = read_fixed(REFERENCE, deadline, observation["reference"])
+-    ref_stat = ref["stat"]
+-    need(known.get("stat") == [ref_stat[k] for k in
+-         ("dev", "inode", "mode", "bytes", "mtime_ns", "ctime_ns")], "reference_stat_matches_registered_closure")
++    reference, ref = read_fixed(reference_path, deadline, observation["reference"],
++                                reference_path=reference_path)
++    need(ref == protected["reference"], "protected_reference_inode_parents_unchanged")
++    need((ref["stat"]["dev"], ref["stat"]["inode"]) !=
++         (installed_stat["dev"], installed_stat["inode"]), "reference_distinct_from_installed_inode")
+     observation["provider"] = {}
+     provider, actual = read_fixed(PROVIDER, deadline, observation["provider"])
+     need(provider == reference, "complete_byte_for_byte_equality")
+@@ -196,6 +241,193 @@
+     clock(deadline)
+     observation["stage"] = "verified"
+     return {**actual, "official_reference": ref, "official_wheel": dict(WHEEL),
++            "installed_reference": {"path": REFERENCE, "identity": dict(IDENTITY), "stat": installed_stat},
+             "member": MEMBER, "mapped_regions": regions, "elf": header,
+             "scope": "fixed_official_bytes_at_provider_path_not_distribution_ownership",
+             "memory_contents_verified": False, "ABI_pass_claimed": False}
++
++
++REFERENCE_DIRECTORY = "nvidia-cuda-runtime.reference-v1"
++REFERENCE_LEAF = "libcudart.so.13"
++REFERENCE_IO_CAP = 1024
++
++
++def extract_fixed_member(raw, receipt, rows, deadline, work):
++    """Consume only the already-complete retained tail of this one fixed wheel."""
++    clock(deadline)
++    need(type(raw) in (bytes, bytearray) and len(raw) == WHEEL["bytes"], "reference_complete_tail")
++    need(all(receipt.get(k) == v for k, v in WHEEL.items()) and
++         receipt.get("full_sha_verified") is True, "reference_fixed_wheel_receipt")
++    need(type(rows) is dict and len(rows) == 99 and rows.get(MEMBER) == IDENTITY and
++         rows.get(WHEEL["record_name"], False) is None, "reference_fixed_record")
++    work["wheel_hash_input_bytes"] = len(raw)
++    need(hashlib.sha256(raw).hexdigest() == WHEEL["sha256"], "reference_same_complete_wheel_sha")
++    end = len(raw) - 22
++    eocd = struct.unpack_from("<4s4H2LH", raw, end)
++    need(eocd == (b"PK\x05\x06", 0, 0, 99, 99, 8601, 2235009, 0), "reference_classic_zip_eocd")
++    position, names, spans, selected = eocd[6], set(), [], None
++    for _ in range(99):
++        clock(deadline)
++        need(position + 46 <= end, "reference_central_extent")
++        item = struct.unpack_from("<4s6H3L5H2L", raw, position)
++        signature, made, version, flags, method = item[:5]
++        crc, compressed, size = item[7:10]
++        nlen, xlen, clen, disk, attrs, external, local = item[10:]
++        need(signature == b"PK\x01\x02" and made == 788 and version == 20 and
++             flags == 0 and method == 8 and disk == xlen == clen == 0 and
++             stat.S_ISREG(external >> 16), "reference_regular_classic_member")
++        following = position + 46 + nlen
++        need(0 < nlen <= 256 and following <= end and 0 < compressed < WHEEL["bytes"] and
++             0 <= size < (1 << 31) and local + 30 <= eocd[6], "reference_member_bounds")
++        name_bytes = bytes(memoryview(raw)[position + 46:following])
++        name = name_bytes.decode("utf-8", "strict")
++        need(name not in names and name in rows and not name.startswith("/") and
++             "\\" not in name and all(p not in ("", ".", "..") for p in name.split("/")),
++             "reference_unique_record_path")
++        names.add(name)
++        header = struct.unpack_from("<4s5H3L2H", raw, local)
++        need(header[:4] == (b"PK\x03\x04", 20, 0, 8) and
++             header[6:9] == (crc, compressed, size) and header[9:] == (nlen, 0),
++             "reference_matching_local_header")
++        begin = local + 30 + nlen
++        need(begin + compressed <= eocd[6] and
++             bytes(memoryview(raw)[local + 30:begin]) == name_bytes, "reference_local_member_extent")
++        spans.append((local, begin + compressed))
++        if name == MEMBER:
++            need(selected is None and (local, compressed, size, crc) ==
++                 (1660864, 203707, 704288, 3544718295), "reference_unique_fixed_member")
++            selected = (begin, compressed, crc)
++        position = following
++        work["zip_members_checked"] += 1
++    spans.sort()
++    need(position == end and names == set(rows) and selected is not None and spans[0][0] == 0 and
++         all(a[1] == b[0] for a, b in zip(spans, spans[1:])) and spans[-1][1] == eocd[6],
++         "reference_complete_nonoverlapping_archive")
++    begin, compressed, crc = selected
++    import zlib
++    decoder = zlib.decompressobj(-15)
++    work["decompress_input_bytes"] = compressed
++    work["decompress_return_limit"] = IDENTITY["bytes"] + 1
++    member = decoder.decompress(memoryview(raw)[begin:begin + compressed], IDENTITY["bytes"] + 1)
++    work["decompress_returned_bytes"] = len(member)
++    need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail and
++         len(member) == IDENTITY["bytes"], "reference_one_complete_bounded_deflate")
++    work["member_hash_input_bytes"] = len(member)
++    need(zlib.crc32(member) & 0xffffffff == crc and
++         hashlib.sha256(member).hexdigest() == IDENTITY["sha256"], "reference_member_crc_sha")
++    clock(deadline)
++    return member
++
++
++def protected_path(output):
++    root = Path(output)
++    need(type(output) is str and str(root) == output and root.is_absolute() and
++         root.parts[0] == "/" and all(p not in (".", "..") for p in root.parts) and 2 <= len(root.parts) <= 14,
++         "reference_output_path")
++    return str(root / REFERENCE_DIRECTORY / REFERENCE_LEAF)
++
++
++def prepare_reference(raw, receipt, rows, output, deadline, observation):
++    """Create one owned reference; never install, chmod, link, fetch, or retry."""
++    filename = protected_path(output)
++    work = {"wheel_hash_input_bytes": 0, "zip_members_checked": 0, "decompress_input_bytes": 0,
++            "decompress_return_limit": 0, "decompress_returned_bytes": 0, "member_hash_input_bytes": 0,
++            "open_attempts": 0, "open_returns": 0, "mkdir_attempts": 0, "mkdir_returns": 0,
++            "write_calls": 0, "write_requested_bytes": 0, "write_returned_bytes": 0,
++            "fsync_attempts": 0, "fsync_returns": 0, "close_attempts": 0, "close_returns": 0}
++    observation.update(schema="hepta.cuda.protected-reference-attempt.v1", path=filename,
++        stage="same_wheel_member", work=work, completed=False, primary_error=None, cleanup_errors=[])
++    descriptors, chain, fd, first_error = [], [], None, None
++    observation["chain"] = chain
++    def opened(name, flags, mode=None, parent=None):
++        clock(deadline)
++        work["open_attempts"] += 1
++        handle = os.open(name, flags, **({"mode": mode} if mode is not None else {}),
++                         **({"dir_fd": parent} if parent is not None else {}))
++        descriptors.append(handle)
++        work["open_returns"] += 1
++        return handle
++    try:
++        member = extract_fixed_member(raw, receipt, rows, deadline, work)
++        observation["stage"] = "admit_existing_output_ancestors"
++        flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
++        parent = opened("/", flags)
++        prefix = Path("/")
++        chain.append({"path": "/", "stat": observed_directory(os.fstat(parent), "/", "create_open", observation)})
++        for part in Path(output).parts[1:]:
++            parent = opened(part, flags, parent=parent)
++            prefix /= part
++            chain.append({"path": str(prefix), "stat": observed_directory(
++                os.fstat(parent), prefix, "create_open", observation)})
++        observation["stage"] = "create_unique_reference_directory"
++        output_fd = parent
++        work["mkdir_attempts"] += 1
++        os.mkdir(REFERENCE_DIRECTORY, mode=0o700, dir_fd=parent)
++        work["mkdir_returns"] += 1
++        parent = opened(REFERENCE_DIRECTORY, flags, parent=parent)
++        prefix /= REFERENCE_DIRECTORY
++        chain.append({"path": str(prefix), "stat": observed_directory(
++            os.fstat(parent), prefix, "create_open", observation)})
++        observation["stage"] = "create_unique_reference_member"
++        fd = opened(REFERENCE_LEAF, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW |
++                    os.O_CLOEXEC, mode=0o444, parent=parent)
++        initial = node(os.fstat(fd))
++        need(stat.S_ISREG(initial["mode"]) and initial["uid"] == 0 and initial["links"] == 1 and
++             not initial["mode"] & 0o022 and initial["bytes"] == 0, "reference_created_file_admission")
++        for _ in range(REFERENCE_IO_CAP):
++            clock(deadline)
++            offset = work["write_returned_bytes"]
++            if offset == len(member):
++                break
++            block = memoryview(member)[offset:offset + READ_CAP]
++            work["write_calls"] += 1
++            work["write_requested_bytes"] += len(block)
++            written = os.write(fd, block)
++            work["write_returned_bytes"] += written
++            need(0 < written <= len(block), "reference_write_progress")
++        need(work["write_returned_bytes"] == IDENTITY["bytes"], "reference_complete_write")
++        for descriptor in (fd, parent, output_fd):
++            clock(deadline)
++            work["fsync_attempts"] += 1
++            os.fsync(descriptor)
++            work["fsync_returns"] += 1
++        created = node(os.fstat(fd))
++        need(created["bytes"] == IDENTITY["bytes"] and
++             all(created[k] == initial[k] for k in ("dev", "inode", "mode", "uid", "gid", "links")),
++             "reference_created_inode_stable")
++        need(node(os.lstat(filename)) == created, "reference_created_path_matches_fd")
++        for row in chain:
++            clock(deadline)
++            need(observed_directory(os.lstat(row["path"]), row["path"], "create_recheck", observation) ==
++                 row["stat"], "reference_creation_directory_changed")
++        observation["created_stat"] = created
++    except BaseException as error:
++        first_error = error
++        observation["primary_error"] = {"type": type(error).__name__, "message": str(error)[:2048]}
++        raise
++    finally:
++        for descriptor in reversed(descriptors):
++            work["close_attempts"] += 1
++            try:
++                os.close(descriptor)
++                work["close_returns"] += 1
++            except BaseException as error:
++                observation["cleanup_errors"].append({"type": type(error).__name__, "message": str(error)[:2048]})
++        if observation["cleanup_errors"]:
++            if first_error is not None:
++                first_error.add_note("protected_reference_close: " + repr(observation["cleanup_errors"]))
++            else:
++                raise RuntimeError("protected_reference_descriptor_close_failed: " + repr(observation["cleanup_errors"]))
++    observation["stage"] = "original_strict_full_readback"
++    observation["readback"] = {}
++    try:
++        returned, proof = read_fixed(filename, deadline, observation["readback"], reference_path=filename)
++        need(returned == member and proof["stat"] == observation["created_stat"], "reference_creation_full_readback")
++        clock(deadline)
++        observation.update(stage="verified", completed=True)
++        return {"schema": "hepta.cuda.protected-reference.v1", "output_root": output,
++                "reference": proof, "wheel": dict(WHEEL), "member": MEMBER,
++                "origin": "same_full_sha_verified_official_wheel_tail", "installed": False}
++    except BaseException as error:
++        observation["primary_error"] = {"type": type(error).__name__, "message": str(error)[:2048]}
++        raise

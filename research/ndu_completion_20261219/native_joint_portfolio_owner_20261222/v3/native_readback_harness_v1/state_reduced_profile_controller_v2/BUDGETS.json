@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.native-state-reduced-profile.budgets.v1",
+  "work_root": "/home/qian-qi/.cache/ndu-native-state-reduced-profile-282018167c22-v2/execution_v1",
+  "source_only": true,
+  "source_root": "/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2",
+  "stages": {
+    "prepare_owned": {
+      "program_seconds": 80,
+      "outer_seconds": 90,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "Cargo_commands": 0,
+      "profile_snapshots": 2
+    },
+    "build_state_id": {
+      "program_seconds": 890,
+      "outer_seconds": 900,
+      "Cargo_seconds": 885,
+      "jobs": 2,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "profile_snapshots": 2
+    },
+    "seal_state_id": {
+      "program_seconds": 25,
+      "outer_seconds": 30,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "Cargo_commands": 0,
+      "Native_commands": 0
+    },
+    "readback_state_id": {
+      "program_seconds": 90,
+      "outer_seconds": 120,
+      "case_seconds": 10,
+      "cases": 6,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100
+    }
+  },
+  "storage": {
+    "sampled_stop_bytes": 6442450944,
+    "final_admission_bytes": 8589934592,
+    "files": 88000,
+    "directories": 50000,
+    "scope": "new ROOT only",
+    "historical_roots_additional": true,
+    "hard_quota": false,
+    "history_plus_new_within_8GiB_proved": false
+  },
+  "streams": {
+    "per_case_stdin_bytes": 131072,
+    "per_case_stdout_bytes": 131072,
+    "per_case_stderr_bytes": 131072,
+    "command_log_bytes": 67108864
+  },
+  "capture": {
+    "max_config_candidates": 64,
+    "single_config_bytes": 65536,
+    "total_config_bytes": 1048576,
+    "environment_keys": 256,
+    "environment_bytes": 65536,
+    "private_snapshot_bytes": 2097152
+  },
+  "termination": {
+    "term_grace_seconds": 2,
+    "kill_drain_seconds": 5,
+    "replays": 0
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "artifact_read_errors": [
+    {
+      "error": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_infer_pair_read_1"
+    },
+    {
+      "error": [
+        "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_infer_pair_progress_70816"
+    },
+    {
+      "error": [
+        "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_infer_pair_progress_70816_attempt_2"
+    },
+    {
+      "error": [
+        "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_infer_pair_complete_small"
+    }
+  ],
+  "complete_private_bundle": {
+    "bytes": 434303,
+    "filename": "V2_054CC_INFER_PAIR_COMPLETE_RECOVERY_ORIGINALS.json",
+    "sha256": "42c5d36c7965fbe75c3fb36b5a85e3bd5dc62b4e139f038cbe6955d4bc99051a"
+  },
+  "full_stderr_recovered": true,
+  "representation": "Derived redacted selected receipt fields; full original tool-return objects remain private.",
+  "request": {
+    "args": [
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/uninstrumented_gate_driver_896517bf.py",
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+      "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+      "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+      "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+      "infer_pair"
+    ],
+    "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree/codex-rs",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "GCM_INTERACTIVE": "Never",
+      "GIT_TERMINAL_PROMPT": "0",
+      "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "desktop",
+    "idempotency_key": "hepta-42f4deba94c4-v2-infer-pair-054cc78a-20261220-v1",
+    "timeout_seconds": 3600
+  },
+  "schema": "hepta.ndu.native-v2-infer-public-receipts.v1",
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/uninstrumented_gate_driver_896517bf.py",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+        "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+        "054cc78a4c32295b627f464f465b5c44ebefd54d",
+        "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+        "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+        "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+        "infer_pair"
+      ],
+      "created_unix_ms": 1797767609815,
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree/codex-rs",
+      "env_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_PROFILE_DEV_DEBUG",
+        "CARGO_TARGET_DIR",
+        "GCM_INTERACTIVE",
+        "GIT_TERMINAL_PROMPT",
+        "PATH",
+        "RUSTUP_TOOLCHAIN"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2934cbdd7-774e-c3a0",
+      "idempotency_key": "hepta-42f4deba94c4-v2-infer-pair-054cc78a-20261220-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2934cbdd7-774e-c3a0",
+      "request_digest": "5bc691a43b763aeb188c66fc769ab7f67492f35a03138cd6a27e348998239980",
+      "request_fingerprint": 6613133237398420203,
+      "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2934cbdd7-774e-c3a0"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2934cbdd7-774e-c3a0"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "stderr_recovery": [
+    {
+      "chunk_sha256": "b5760a47b4838f532429f42d8a7064ef7217dc26e9d55fecee6fcf1e62653625",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2934cbdd7-774e-c3a0/stderr.log",
+      "size": 116675,
+      "version": "2050:17575062:116675:1797768309337513927:1797768309337513927"
+    },
+    {
+      "chunk_sha256": "e71894042c87ee638b0c6df2e299f210ec8ed96d645dff77bcfb8879ba87a42c",
+      "eof": true,
+      "next_offset": 116675,
+      "offset": 65536,
+      "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2934cbdd7-774e-c3a0/stderr.log",
+      "size": 116675,
+      "version": "2050:17575062:116675:1797768309337513927:1797768309337513927"
+    }
+  ],
+  "terminal": {
+    "at_unix_ms": 1797768312422,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 100,
+    "job_id": "1a2934cbdd7-774e-c3a0",
+    "launch_nonce": "<LAUNCH_NONCE>",
+    "log_bytes": {
+      "stderr": {
+        "seen": 116675,
+        "stored": 116675
+      },
+      "stdout": {
+        "seen": 6188,
+        "stored": 6188
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

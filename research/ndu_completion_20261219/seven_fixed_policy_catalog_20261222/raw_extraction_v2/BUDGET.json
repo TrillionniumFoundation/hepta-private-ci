@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.seven-policy.raw-extraction.budget.v1",
+  "scope": "Source-only fixed extraction; no actual counters.",
+  "time": {
+    "work_seconds": 20,
+    "final_seconds": 27,
+    "H_seconds": 30
+  },
+  "memory_max_bytes": 268435456,
+  "explicit_file_IO": {
+    "opens_cap": 64,
+    "read_calls_cap": 64,
+    "reserved_bytes_cap": 41943040,
+    "normal_distinct_inputs": 20,
+    "normal_input_reads": 40,
+    "normal_output_readbacks": 4,
+    "normal_total_reads": 44,
+    "normal_reserved_upper_bound": 39387180,
+    "upper_bound_derivation": "2*(3*65536 + 8388608 + 6291456 + 131072 + 14*262144) + (2097152-65536) + 44",
+    "scope": "Explicit read() only, including source/interpreter first+last and output readbacks; stdlib import IO is outside this counter.",
+    "normal_reserved_bound_using_fixed_python_bytes": 37564284,
+    "producer_RESULT_single_file_cap": 6291456
+  },
+  "zip": {
+    "archives": 14,
+    "members": 112,
+    "raw_member_payload_bytes": 1335600,
+    "header_cap": 1024,
+    "NPY_prefix_cap": 12,
+    "member_file_bytes_upper_bound": 1451632,
+    "member_read_calls_normal": 224,
+    "member_reserved_upper_bound": 1451856,
+    "member_read_calls_cap": 448,
+    "member_reserved_bytes_cap": 2097152,
+    "whole_CRC_and_EOF": true
+  },
+  "word_work": {
+    "ID_words": 11130,
+    "float_words": 155820,
+    "interface_ID_words": 11130,
+    "metric_join_words": 22260,
+    "total_word_inspections": 200340,
+    "C_prefix_comparison_bytes": 430080,
+    "selected_segments": 42,
+    "selected_bytes": 534240
+  },
+  "hash_bytes_cap": 67108864,
+  "output": {
+    "normal_files": 4,
+    "attempts_cap": 5,
+    "per_file_bytes_cap": 1048576,
+    "total_reserved_bytes_cap": 2097152,
+    "late_failure_reserved_bytes": 65536
+  },
+  "runtime_identity": {
+    "interpreter_path": "/usr/bin/python3.14",
+    "interpreter_bytes": 7477160,
+    "interpreter_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "isolated": true,
+    "no_site": true,
+    "dont_write_bytecode": true,
+    "complete_stdlib_file_identity_claimed": false,
+    "current_Root_file_info": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "66306:17174579:7477160:1787222518000000000:1791090998714626345",
+      "scope": "Root reported its actual h_file_info result. Extractor independently hashes this same path before and after."
+    }
+  },
+  "adapter": {
+    "source_only": true,
+    "selected_segments": 42,
+    "raw_bytes": 534240,
+    "index_bytes_cap": 1048576,
+    "own_hash_bytes_cap": 2117056,
+    "downstream_packet_work": "Original packSevenDecodedTables records another 534240 payload hash bytes and at most 2097152 packet hash bytes; downstream LP has its separate frozen account."
+  },
+  "scientific_calls": {
+    "numpy": 0,
+    "Torch": 0,
+    "model": 0,
+    "AD": 0,
+    "exp": 0,
+    "log": 0,
+    "CE": 0,
+    "LP": 0
+  },
+  "actual": null,
+  "source_revision": 2,
+  "producer_revision": 4
+}

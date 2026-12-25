@@ -1,0 +1,12 @@
+--- a/codex-rs/hepta-infer-worker-host/src/lib.rs
++++ b/codex-rs/hepta-infer-worker-host/src/lib.rs
+@@ -13,6 +13,9 @@
+ /// Model-manifest/grant state machine for native driver implementations.
+ pub mod model_worker;
+ 
++/// Opt-in validation of the fixed real audio-to-text report.
++pub mod audio_text_completion;
++
+ pub mod final_use_authorizer;
+ pub mod native_app_server;
+ pub mod neuron_microbatch;

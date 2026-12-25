@@ -1,0 +1,91 @@
+{
+  "schema": "ndu.worker.copy-remaining-source-manifest.v1",
+  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-copy-budget-fix-282018167c22-v1/candidate_v1",
+  "source_only": true,
+  "materialized": false,
+  "actual_fixture": null,
+  "actual_gets": 0,
+  "actual_Cargo": 0,
+  "actual_H": 0,
+  "Git_ref_writes": 0,
+  "parent_source_unchanged": true,
+  "payloads": [
+    {
+      "name": "worker_dependencies.py",
+      "bytes": 15096,
+      "sha256": "69acb30518528d2f2423e0a6a899bc7f5a33e720331e24f08510ab17cfd80a9b",
+      "blob_sha": "4ea14f6c34bc749e32fbc0e93ce8b690a913b880",
+      "lines": 288,
+      "full_readback_equal": true
+    },
+    {
+      "name": "COPY_REMAINING.patch",
+      "bytes": 940,
+      "sha256": "eb9047f97b8dfb9b7c8f7580010a977f3c802b8560f0b47b4cb0fd1ba95311f7",
+      "blob_sha": "2037ea8ac0c15b5b20b66a210e6d46b281742778",
+      "lines": 18,
+      "full_readback_equal": true
+    },
+    {
+      "name": "regression_copy_remaining.py",
+      "bytes": 9632,
+      "sha256": "7962bdaf0ca190dc92526a2321488c253458a66298c53bd03541c301e460d8c0",
+      "blob_sha": "93f2742ae9219a3f00bcf8a4829d3ddba4e2c0d5",
+      "lines": 191,
+      "full_readback_equal": true
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "bytes": 3623,
+      "sha256": "6483356b4567f5c283d986239b53a98a035fddd45bfb922e31ea8114eaf470b2",
+      "blob_sha": "0ccec3f5d0fa43251dcfe6ddb50c4a529891d8f1",
+      "lines": 34,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 1112,
+      "sha256": "a1dbb8c81e261d892cda93297ebe8236d41887846e3c365740a663e6f447fd46",
+      "blob_sha": "2d559129bfb9b3ce876deea4d249205b9f427658",
+      "lines": 1,
+      "full_readback_equal": true
+    },
+    {
+      "name": "FIXTURE_REQUEST.json",
+      "bytes": 644,
+      "sha256": "74f6f277afdcae4f3a7bac15a7bfe146658bdc07794ac31f098f072113b0f689",
+      "blob_sha": "112a82e2f0baddc1b7ca8e701cc5d95fb9363ee2",
+      "lines": 1,
+      "full_readback_equal": true
+    }
+  ],
+  "payload_count": 6,
+  "payload_bytes": 31047,
+  "publication_groups": [
+    {
+      "name": "A_minimal_production_delta",
+      "files": [
+        "worker_dependencies.py",
+        "COPY_REMAINING.patch",
+        "SOURCE_BINDINGS.json"
+      ],
+      "added_text_lines": 307
+    },
+    {
+      "name": "B_three_fixed_regressions",
+      "files": [
+        "regression_copy_remaining.py",
+        "CONTRACT_ZH.md",
+        "FIXTURE_REQUEST.json"
+      ],
+      "added_text_lines": 226
+    }
+  ],
+  "patch": {
+    "hunks": 1,
+    "added": 3,
+    "removed": 3,
+    "zero_fuzz_reconstruction_equal": true,
+    "candidate_not_executed": true
+  }
+}

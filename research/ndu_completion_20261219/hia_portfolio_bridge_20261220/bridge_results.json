@@ -1,0 +1,632 @@
+{
+  "schema": "hepta.ndu.hia-finite-portfolio-bridge.v1",
+  "scope": "Fixed known synthetic joint kernel; exact Python value computation and Q16 host encoding, actual retained HIA native choice; no neural inference, natural media, deployment, or speedup claim.",
+  "observed_at_utc": "2026-12-20T06:22:17.508434+00:00",
+  "source": {
+    "bytes": 8548,
+    "sha256": "e8771bf26c910ecc1e7b78fa4e0ac67a818c244793de626dc0c320ab87ce9f39"
+  },
+  "plan": {
+    "bytes": 2531,
+    "sha256": "4cb8a0b04c0c5dbc40fa782846334466735682edeb63b1219b43b721f4087857"
+  },
+  "reference_source": {
+    "bytes": 12521,
+    "sha256": "2e432321e601a66a74fb6bcda6e79376c72ad8f82e9dc18f1e3f46e1607205c5"
+  },
+  "prior_reference_result": {
+    "bytes": 5203,
+    "sha256": "5bf91c878f52249f31eead05341a87803998cc131e21ac5df5c53abbf757e9a3"
+  },
+  "native_image": {
+    "bytes": 13712,
+    "sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206"
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "quantizer": {
+    "raw_value": "floor(65536 * (2 - action_exponential_moment))",
+    "scale": 65536,
+    "upper_moment": "2",
+    "maximum_exact_error": "0",
+    "minimum_positive_exact_gap": "745/16384"
+  },
+  "reachable_states": 17,
+  "native_calls": 17,
+  "complete_root_plans": 28,
+  "root_exact_exponential_value": "5065/8192",
+  "root_enumerated_minimum": "5065/8192",
+  "root_native_policy_exponential_value": "5065/8192",
+  "root_native_policy_ce": 0.4808039305965053,
+  "root_native_expected_generation_actions": "13/5",
+  "all_state_choices_match": true,
+  "all_state_quantization_margins_hold": true,
+  "passed": true,
+  "whole_bridge_wall_seconds": 0.007626008002262097,
+  "whole_bridge_cpu_seconds": 0.007582042000000011,
+  "rows": [
+    {
+      "state": [
+        3,
+        -1,
+        -1
+      ],
+      "allowed_mask": 6,
+      "packed_words": [
+        0,
+        376118876045313,
+        388917878587393,
+        0
+      ],
+      "choices": {
+        "generate_text": {
+          "index": 1,
+          "moment": "10875/16384",
+          "raw_q16": 87572,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        },
+        "generate_audio": {
+          "index": 2,
+          "moment": "5065/8192",
+          "raw_q16": 90552,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "generate_audio",
+      "exact_action": "generate_audio",
+      "exact_moment": "5065/8192",
+      "enumerated_minimum": "5065/8192",
+      "minimum_positive_gap": "745/16384",
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        2,
+        1,
+        -1
+      ],
+      "allowed_mask": 4,
+      "packed_words": [
+        0,
+        0,
+        420013441810433,
+        0
+      ],
+      "choices": {
+        "generate_audio": {
+          "index": 2,
+          "moment": "65/128",
+          "raw_q16": 97792,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "generate_audio",
+      "exact_action": "generate_audio",
+      "exact_moment": "65/128",
+      "enumerated_minimum": "65/128",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        2,
+        0,
+        -1
+      ],
+      "allowed_mask": 6,
+      "packed_words": [
+        0,
+        336175680192513,
+        393900040650753,
+        0
+      ],
+      "choices": {
+        "refine_text": {
+          "index": 1,
+          "moment": "825/1024",
+          "raw_q16": 78272,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        },
+        "generate_audio": {
+          "index": 2,
+          "moment": "615/1024",
+          "raw_q16": 91712,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "generate_audio",
+      "exact_action": "generate_audio",
+      "exact_moment": "615/1024",
+      "enumerated_minimum": "615/1024",
+      "minimum_positive_gap": "105/512",
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        2,
+        -1,
+        1
+      ],
+      "allowed_mask": 2,
+      "packed_words": [
+        0,
+        448875622039553,
+        0,
+        0
+      ],
+      "choices": {
+        "generate_text": {
+          "index": 1,
+          "moment": "415/1024",
+          "raw_q16": 104512,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 1,
+      "native_action": "generate_text",
+      "exact_action": "generate_text",
+      "exact_moment": "415/1024",
+      "enumerated_minimum": "415/1024",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        2,
+        -1,
+        0
+      ],
+      "allowed_mask": 6,
+      "packed_words": [
+        0,
+        365037860421633,
+        365037860421633,
+        0
+      ],
+      "choices": {
+        "generate_text": {
+          "index": 1,
+          "moment": "45/64",
+          "raw_q16": 84992,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        },
+        "refine_audio": {
+          "index": 2,
+          "moment": "45/64",
+          "raw_q16": 84992,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 1,
+      "native_action": "generate_text",
+      "exact_action": "generate_text",
+      "exact_moment": "45/64",
+      "enumerated_minimum": "45/64",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mask": 1,
+      "packed_words": [
+        527765581332480,
+        0,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/8",
+          "raw_q16": 122880,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1/8",
+      "enumerated_minimum": "1/8",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        1,
+        0
+      ],
+      "allowed_mask": 5,
+      "packed_words": [
+        422212465065984,
+        0,
+        400222232510465,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/2",
+          "raw_q16": 98304,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        },
+        "refine_audio": {
+          "index": 2,
+          "moment": "37/64",
+          "raw_q16": 93184,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1/2",
+      "enumerated_minimum": "1/2",
+      "minimum_positive_gap": "5/64",
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        1,
+        -1
+      ],
+      "allowed_mask": 4,
+      "packed_words": [
+        0,
+        0,
+        420013441810433,
+        0
+      ],
+      "choices": {
+        "generate_audio": {
+          "index": 2,
+          "moment": "65/128",
+          "raw_q16": 97792,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "generate_audio",
+      "exact_action": "generate_audio",
+      "exact_moment": "65/128",
+      "enumerated_minimum": "65/128",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        0,
+        1
+      ],
+      "allowed_mask": 3,
+      "packed_words": [
+        422212465065984,
+        452998790643713,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/2",
+          "raw_q16": 98304,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        },
+        "refine_text": {
+          "index": 1,
+          "moment": "25/64",
+          "raw_q16": 105472,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 1,
+      "native_action": "refine_text",
+      "exact_action": "refine_text",
+      "exact_moment": "25/64",
+      "enumerated_minimum": "25/64",
+      "minimum_positive_gap": "7/64",
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        0,
+        0
+      ],
+      "allowed_mask": 7,
+      "packed_words": [
+        281474976710656,
+        299067162755073,
+        351843720888321,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1",
+          "raw_q16": 65536,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        },
+        "refine_text": {
+          "index": 1,
+          "moment": "15/16",
+          "raw_q16": 69632,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        },
+        "refine_audio": {
+          "index": 2,
+          "moment": "3/4",
+          "raw_q16": 81920,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "refine_audio",
+      "exact_action": "refine_audio",
+      "exact_moment": "3/4",
+      "enumerated_minimum": "3/4",
+      "minimum_positive_gap": "3/16",
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        0,
+        -1
+      ],
+      "allowed_mask": 4,
+      "packed_words": [
+        0,
+        0,
+        343047627866113,
+        0
+      ],
+      "choices": {
+        "generate_audio": {
+          "index": 2,
+          "moment": "25/32",
+          "raw_q16": 79872,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 2,
+      "native_action": "generate_audio",
+      "exact_action": "generate_audio",
+      "exact_moment": "25/32",
+      "enumerated_minimum": "25/32",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        -1,
+        1
+      ],
+      "allowed_mask": 2,
+      "packed_words": [
+        0,
+        420013441810433,
+        0,
+        0
+      ],
+      "choices": {
+        "generate_text": {
+          "index": 1,
+          "moment": "65/128",
+          "raw_q16": 97792,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 1,
+      "native_action": "generate_text",
+      "exact_action": "generate_text",
+      "exact_moment": "65/128",
+      "enumerated_minimum": "65/128",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        1,
+        -1,
+        0
+      ],
+      "allowed_mask": 2,
+      "packed_words": [
+        0,
+        343047627866113,
+        0,
+        0
+      ],
+      "choices": {
+        "generate_text": {
+          "index": 1,
+          "moment": "25/32",
+          "raw_q16": 79872,
+          "known_budget_cost": 1,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 1,
+      "native_action": "generate_text",
+      "exact_action": "generate_text",
+      "exact_moment": "25/32",
+      "enumerated_minimum": "25/32",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        0,
+        1,
+        1
+      ],
+      "allowed_mask": 1,
+      "packed_words": [
+        527765581332480,
+        0,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/8",
+          "raw_q16": 122880,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1/8",
+      "enumerated_minimum": "1/8",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        0,
+        1,
+        0
+      ],
+      "allowed_mask": 1,
+      "packed_words": [
+        422212465065984,
+        0,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/2",
+          "raw_q16": 98304,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1/2",
+      "enumerated_minimum": "1/2",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        0,
+        0,
+        1
+      ],
+      "allowed_mask": 1,
+      "packed_words": [
+        422212465065984,
+        0,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1/2",
+          "raw_q16": 98304,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1/2",
+      "enumerated_minimum": "1/2",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    },
+    {
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "allowed_mask": 1,
+      "packed_words": [
+        281474976710656,
+        0,
+        0,
+        0
+      ],
+      "choices": {
+        "stop": {
+          "index": 0,
+          "moment": "1",
+          "raw_q16": 65536,
+          "known_budget_cost": 0,
+          "quantization_error": "0"
+        }
+      },
+      "native_index": 0,
+      "native_action": "stop",
+      "exact_action": "stop",
+      "exact_moment": "1",
+      "enumerated_minimum": "1",
+      "minimum_positive_gap": null,
+      "conservative_two_quantum_margin": true,
+      "passed": true
+    }
+  ]
+}

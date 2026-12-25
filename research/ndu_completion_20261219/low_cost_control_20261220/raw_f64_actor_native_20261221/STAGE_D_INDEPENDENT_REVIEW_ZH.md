@@ -1,0 +1,31 @@
+# Raw-F64 actor：D组独立静态审阅
+
+结论：对固定D候选三源以及直接使用的C2/B源码完成全文只读审阅，未发现确定错误。这里只确认源码合同及接线，不代表任何编译、原生调用、有限fixture或整体资格已通过。没有import候选、读取profile/参数数组、枚举case、调用Fraction参考、构造Core或运行FFI。
+
+## 固定身份与范围
+
+STAGE_D_MANIFEST SHA为`b01e9ffbf38d06c3fdb3c5172649f44513554f49b106e58a44242641d6f2d937`。owned_vectors.py为145行/SHA265a9cead599f0b5edb099804496f1cf40f1df7949a0ff17afaeb30092d674d3；worker_vector.py为133行/SHAf08651bd4eb82f47c4133883bc2fc7fcdce7921d957261053d13613b533f601d；WORKER_PROTOCOL.md为29行/SHA54564e7c516b3d8bc719d5d52838cd89c5f8fefad1571cb5026cc684171e6b47。完整源和3份直接依赖快照、AST和首末字节身份均保存在本目录。
+
+## 三层完成合同
+
+NativeVector先要求固定run/stages/build_<target>/inner与run/completions精确位置，核caller回执SHA、实际exit0/未timeout、完整命令与target/source freeze、日志身份。再核owned-stage完整manifest/result，要求child_exit0、output_complete、清理complete/最终ECHILD/observed空、源前后身份一致。最后核inner build闭合文件集、命令、target、两次build、固定compiler commit/tree/clean、C2 linker、Core/object/shared及双API回执和原完整profile。CDLL位于所有门之后；末尾重新核完整build/stage/caller和日志字节。
+
+本审阅确认D消费端的字段及命令顺序和当前C2 build生产端相符；E的caller/owner生产实现尚待后续定版审阅。不能只用inner RESULT0替代真实父进程wait，也不能由本次静态审阅声称最终owned清理已执行。
+
+## 自有缓冲、返回码和优先级
+
+每个调用只使用一或两个真实存活2048B ctypes对象。768B输入写入后才保存before；声明长度包括769B仍在完整拥有范围内。分离、非对齐、双向邻接、同址及双向一字节重叠布局与B参考一致。FFI完整u64返回保留，成功只允许指定24B或768B输出区域改变；ABI/Core拒绝要求所有输入、输出、padding及其它分配全字节不变。对象与library在同步调用期间有强引用。
+
+B参考先按source再output检查ABI最大长度/null，再检查同一分配的重叠，然后检查Core source/output精确长度；D比较完整返回u64，不会把高32位ABI错误误当Core状态。actor输出名义24B，ABI loan上界仍为768B，二者区分正确。96域/非有限/used/one-hot/r优先级由已固定B参考和A生成源决定，D没有改写它们。
+
+## 计数、gzip与失败原件
+
+每个attempted行在FFI前写入压缩流，返回后先写完整observed再逐字节核验；错误不会伪造verified。正常结束同时核attempted/returned/verified、2倍trace行数、group及完整状态数量。24目标的32236调用、64472行以及6372个成功actor×288=1835136 Linear MAC在声明算术上相符；这些数字不是本审阅实跑观察。诊断及拒绝仍有ABI/转换/FFI开销，协议没有把它们说成完整零成本。
+
+TextIOWrapper、GzipFile与raw文件按嵌套上下文关闭；普通Python失败会保留已写行并进入身份末检，已返回错误字节也先保存。进程信号/强制终止可能只留下缺footer的压缩前缀，协议明确它不是完整trace。逐行flush没有被称为fsync或断电持久化。identity_after与build_unchanged分别尝试记录失败；真实整体成功仍须由E/F及外部实际终态决定。
+
+## C2环境与计时口径
+
+worker使用C2锁定的ROG CPython3.12.3、little-endian LP64、固定解释器字节和操作系统元数据；build另绑新linker字节及版本，不继承旧主机机器码兼容结论。FFI计时包括ctypes调用/返回转Python整数，不包含随后读取2048B分配、参考、gzip；整体worker包含这些工作及身份核对。协议承认窗口包含关系，不将其相加或当作推理性能比较。
+
+审阅未修改被审源码，首末SHA相同。运行时成功、E层完成性、新参数模型行为和性能都不在本次静态结论范围内。

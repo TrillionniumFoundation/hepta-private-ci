@@ -1,0 +1,177 @@
+{
+  "automatic_test_retry_performed": false,
+  "fix_and_format_are_not_tests": true,
+  "helper_binary_after": {
+    "bytes": 565222704,
+    "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+  },
+  "instrumentation_overlay": false,
+  "observer_after": {
+    "bytes": 4130,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "old_331_results_are_separate": true,
+  "old_7fc_exit_254_root_cause": "undetermined; this gate cannot establish its cause",
+  "postflight": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths": [],
+    "git_status": "",
+    "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "source_files_checked": 493,
+    "source_manifest_sha256": "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+    "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+  },
+  "preflight": {
+    "command": [
+      "<DESKTOP_HOME>/.cargo/bin/just",
+      "--set",
+      "python",
+      "/usr/bin/python3 <DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd_relative_to_checkout": "codex-rs",
+    "helper_binary": {
+      "bytes": 565222704,
+      "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+    },
+    "helper_result_sha256": "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+    "instrumentation_overlay": false,
+    "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+    "retries": 0,
+    "schema": "hepta.ndu.native-v2-qualification-preflight.v1",
+    "selection": "signed_regression",
+    "signal_handlers_installed_by_driver": false,
+    "source": {
+      "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "changed_paths": [],
+      "git_status": "",
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "source_files_checked": 493,
+      "source_manifest_sha256": "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+      "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+    },
+    "source_and_test_configuration_mutated": false,
+    "test_threads": 1,
+    "unchanged_repository_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+  },
+  "raw_child_return_observation": {
+    "available": true,
+    "bytes": 1687,
+    "call_returns": [
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3118674834382785,
+        "observer_pid": 443592,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3119101773994191,
+        "observer_pid": 443592,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "events": [
+      {
+        "automatic_retries": 0,
+        "event": "observer_begin",
+        "monotonic_ns": 3118673623815332,
+        "observer_pid": 443592,
+        "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+        "original_script_argv": [
+          "../scripts/run-nextest.py",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "original_script_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "schema": "hepta.ndu.raw-child-return-observation.v1",
+        "signal_handlers_installed": false
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1"
+        ],
+        "call_number": 1,
+        "event": "call_begin",
+        "keyword_names": [
+          "stdout"
+        ],
+        "monotonic_ns": 3118673693416335,
+        "observer_pid": 443592,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3118674834382785,
+        "observer_pid": 443592,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "argv": [
+          "cargo",
+          "nextest",
+          "run",
+          "--no-fail-fast",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--cargo-metadata",
+          "/tmp/hepta-nextest-roi_3406/metadata.json"
+        ],
+        "call_number": 2,
+        "event": "call_begin",
+        "keyword_names": [],
+        "monotonic_ns": 3118674860908152,
+        "observer_pid": 443592,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3119101773994191,
+        "observer_pid": 443592,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "sha256": "a303bf797a2418e0b91b5c3c388b1b92808d3015f7ff427386dac6baf48c2c11"
+  },
+  "schema": "hepta.ndu.native-v2-qualification-gate.v1",
+  "selection": "signed_regression",
+  "source_and_helper_identity_unchanged": true,
+  "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+  "step": {
+    "raw_just_returncode": 100,
+    "selection": "signed_regression",
+    "wall_seconds": 428.6482204408385
+  }
+}

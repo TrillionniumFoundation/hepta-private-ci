@@ -1,0 +1,28 @@
+{
+  "all_generated_responses_and_labels_synthetic": true,
+  "checks": [
+    "serialized fitting retains 36 candidates and excludes sealed labels",
+    "serialized prediction retains 12 fitted policies and 11 fixed baselines",
+    "scoring checks frozen weights and decisions and cannot mutate them",
+    "all fitted and fixed actions are unchanged by future payload and latency changes",
+    "uncertain generation rejected before label fitting",
+    "changed cohort input rejected"
+  ],
+  "fit_candidates": 36,
+  "passed": true,
+  "real_frozen_damaged_inputs_used": true,
+  "real_model_calls": 0,
+  "real_train_calibration_or_sealed_targets_read": false,
+  "schema": "hepta.ndu.critic-serialization-verification.v1",
+  "selected_families": 12,
+  "source_sha256": {
+    "critic.py": "daa2e8c98ab72e52d2c18c1d20824ac0eb90437f079db60f433a95c1d5f6bd1f",
+    "critic_data.py": "c3f85adc232221c4f6d570cb11b8bbb0c64636ee9cf21ea50ec4f14ed8d5ccc3",
+    "fit_critic.py": "a9b07af2ea84cf9ad226e34b3d24e693ed0c12077af71be195a3db92684181e5",
+    "predict_critic.py": "f67e2f600963cd9fd345b41bf6252850098c3c486bd129a1bd189d941ac9be0d",
+    "score_critic.py": "2b410ff94d0ea9da91e9493a903c9ed79914bef8440be8c106982dc5d84d8e98",
+    "verify_critic_pipeline.py": "161997e8a0c08d10995c180d9b9c5171803a3d6dbca950a4d3ec53f838249b83"
+  },
+  "synthetic_generation_records": 192,
+  "test_policies": 23
+}

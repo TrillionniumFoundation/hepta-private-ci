@@ -1,0 +1,210 @@
+--- a/run_saved_error.py
++++ b/run_grid_qualification.py
+@@ -1,4 +1,4 @@
++"""Twenty grid-kernel cases, through the original bounded stdlib read/write envelope."""
+-"""One stdlib-only saved-evidence run, using the existing bounded read/write implementation."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -10,20 +10,15 @@
+ import sys
+ import time
+ 
++ROOT=Path("/home/qian-qi/.cache/ndu-reference-actual-grid-qualification-source-282018167c22-v1")
+-ROOT=Path("/home/qian-qi/.cache/ndu-e96-saved-error-diagnostic-source-282018167c22-v1/execution_review_v1")
+ BASE=Path("/home/qian-qi/.cache")
++STAGES={"qualification":{"root":BASE/"ndu-reference-actual-grid-qualification-result-282018167c22-v1",
++                         "work":80,"final":110,"output_bytes":16<<20}}
++AUTH_ROOT=BASE/"ndu-reference-actual-grid-authorizations-282018167c22-v1"
++READ_BYTES,READ_FILES=128<<20,512
+-STAGES={
+-    "qualification":{"root":BASE/"ndu-e96-saved-error-diagnostic-qualification-282018167c22-v1",
+-                     "work":80,"final":110,"output_bytes":16<<20},
+-    "actual":{"root":BASE/"ndu-e96-saved-error-diagnostic-result-282018167c22-v1",
+-              "work":780,"final":850,"output_bytes":512<<20}}
+-AUTH_ROOT=BASE/"ndu-e96-saved-error-diagnostic-authorizations-282018167c22-v1"
+-READ_BYTES,READ_FILES=8<<30,4096
+ STAT=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
++MODULES=("exact_cost","bounded_npz","baseline_io","npz_cheap_io","saved_error_budget",
++         "grid_repair","grid_qualification_cases","grid_qualification_oracle","qualify_grid_repair")
+-MODULES=("exact_cost","bounded_npz","baseline_io","npz_cheap_io","e96_saved_control",
+-         "saved_error_budget","saved_error_math","saved_error_mac","saved_error_words",
+-         "saved_error_rows","saved_error_admission","saved_error_streams","saved_error_study",
+-         "qualify_saved_error")
+ WALL,CPU=time.perf_counter_ns(),time.process_time_ns()
+ PHASE={"deadline_ns":80000000000}
+ OWNED=BASE
+@@ -103,7 +98,7 @@
+     raw,mpin=startup_read(ROOT/"SOURCE_MANIFEST.json",limit=1<<16)
+     need(mpin["sha256"]==manifest_sha,"same_entry_manifest_argument")
+     manifest=parse(raw)
++    need(manifest["schema"]=="hepta.reference-actual.grid-qualification-source.v1"
+-    need(manifest["schema"]=="hepta.e96.saved-error.execution-source.v1"
+          and manifest["source_root"]==str(ROOT) and 1<=len(manifest["files"])<=24,
+          "finite_business_source_manifest")
+     found={str(ROOT/"SOURCE_MANIFEST.json"):mpin};values={}
+@@ -119,16 +114,9 @@
+     for name,pin in manifest["files"].items():
+         add(name_path(ROOT,name),{k:pin[k] for k in ("bytes","sha256")})
+     bundle=parse(values[str(ROOT/"BINDINGS.json")])
++    need(bundle["schema"]=="hepta.reference-actual.grid-qualification-bindings.v1"
+-    need(bundle["schema"]=="hepta.e96.saved-error.module-bindings.v1"
+          and list(bundle["modules"])==list(MODULES),"fixed_complete_module_order")
++    need(bundle["components"]==[],"only_explicit_fixed_dependency_files")
+-    for item in bundle["components"]:
+-        path=Path(item["root"])/"SOURCE_MANIFEST.json"
+-        add(path,item["manifest"])
+-        component=parse(values[str(path)])
+-        need(component["source_root"]==item["root"] and component["schema"]==item["schema"],
+-             "same_declared_component")
+-        for name,pin in component["files"].items():
+-            add(name_path(Path(item["root"]),name),{k:pin[k] for k in ("bytes","sha256")})
+     for path,pin in bundle["dependencies"].items():add(Path(path),pin)
+     for name,item in bundle["modules"].items():
+         path=Path(item["path"])
+@@ -140,7 +128,7 @@
+     need(apin["sha256"]==auth_sha,"Root_actual_authorization_bytes")
+     found[str(auth_path)]=apin
+     auth=parse(raw)
++    need(auth["schema"]=="hepta.reference-actual.grid-qualification-authorization.v1" and auth["stage"]==stage
+-    need(auth["schema"]=="hepta.e96.saved-error.authorization.v1" and auth["stage"]==stage
+          and auth["source_manifest"]==mpin and auth["source_reviewed"] is True,
+          "fixed_stage_and_source_authorization")
+     pub=auth["publication"]
+@@ -148,8 +136,7 @@
+          and pub["ref_update_succeeded"] is True and type(pub["observed_commit"]) is str
+          and len(pub["observed_commit"])==40 and all(c in "0123456789abcdef" for c in pub["observed_commit"]),
+          "actual_connector_publication_no_invented_process_exit")
++    need(auth["original_H"] is auth["qualification"] is None,"qualification_reads_no_science_results")
+-    if stage=="qualification":
+-        need(auth["original_H"] is auth["qualification"] is None,"qualification_reads_no_science_results")
+     return values,found,bundle,auth,mpin
+ 
+ 
+@@ -226,28 +213,6 @@
+     return dict(files=pins,module_files=modules,mapped_files=sorted(mapped))
+ 
+ 
+-def qualification_admission(auth,reads,mpin):
+-    record=auth["qualification"]
+-    need(type(record) is dict and set(record)=={"H","RESULT"},"actual_qualification_required")
+-    h=record["H"]
+-    need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+-         "terminal_confirmed","stdout_eof","stderr_eof"} and type(h["exit_code"]) is int
+-         and h["exit_code"]==0 and all(h[k] is True for k in
+-         ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof"))
+-         and type(h["job_id"]) is str and type(h["request_digest"]) is str and len(h["request_digest"])==64,
+-         "real_completed_qualification_H")
+-    path=STAGES["qualification"]["root"]/"result_v1"/"RESULT.json"
+-    raw,pin=reads.read(path,record["RESULT"],16<<20);saved=parse(raw)
+-    need(saved["complete"] is True and saved["stage"]=="qualification" and saved["first_failure"] is None
+-         and saved["cleanup_failures"]==[] and saved["source_manifest"]==mpin
+-         and saved["source_before"]==saved["source_after"]
+-         and saved["runtime_first_last_files_equal"] is True
+-         and saved["diagnosis"]["complete"] is True and saved["diagnosis"]["cases"]==15
+-         and saved["diagnosis"]["returned"]==11 and saved["diagnosis"]["specified_rejections"]==4,
+-         "same_actual_qualification_result")
+-    return {"H":h,"RESULT":pin}
+-
+-
+ def main():
+     global OWNED
+     need(len(sys.argv)==7 and sys.argv[1]=="--stage" and sys.argv[2] in STAGES
+@@ -259,7 +224,7 @@
+     PHASE["deadline_ns"]=profile["work"]*1000000000
+     need(__debug__ and sys.flags.optimize==0 and sys.flags.isolated==sys.flags.no_site==1
+          and sys.flags.dont_write_bytecode==1 and sys.byteorder=="little"
++         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_grid_qualification.py"
+-         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_saved_error.py"
+          and Path(sys.executable).resolve()==Path("/usr/bin/python3.14")
+          and sys.pycache_prefix==str(cache),"fixed_saved_error_interpreter_and_flags")
+     need(OWNED.parent.resolve(strict=True)==OWNED.parent and not OWNED.exists() and not OWNED.is_symlink()
+@@ -279,27 +244,19 @@
+         NPY_member_read_returned=0,NPY_uncompressed_bytes_read=0)
+     reads=modules["baseline_io"].Reads(check,caps)
+     io=modules["npz_cheap_io"]
++    io.OUTPUT_CAP=profile["output_bytes"];io.FILE_CAP=2<<20;io.LINE_CAP=1<<16
++    io.EXPECTED_STREAMS=set()
+-    io.OUTPUT_CAP=profile["output_bytes"];io.FILE_CAP=32<<20;io.LINE_CAP=1<<16
+-    io.EXPECTED_STREAMS={"PROGRESS.jsonl"}|{
+-        "S"+str(seed)+"_k"+str(k)+"_ROWS.jsonl" for seed in (7103,8207,9301) for k in range(8)}
+     outputs=io.Outputs(output,reads,check)
++    first=diagnosis=runtime_after=source_after=None
+-    first=diagnosis=runtime_after=source_after=qualification=None
+     cleanup=[];progress={}
+     outputs.state={"stage":stage}
+     def compact_progress():
++        return {key:progress.get(key) for key in ("complete","completed_cases","attempted_apis","returned_apis","active")}|{
++            "cases":[{"case":v["case"],"passed":v["passed"]} for v in progress.get("cases",[])]}
+-        if stage=="qualification":
+-            return {key:progress.get(key) for key in ("completed","attempted","returned")}|{
+-                "cases":[{"case":v["case"],"passed":v["passed"]} for v in progress.get("cases",[])]}
+-        return {key:progress.get(key) for key in ("complete","analysis_admitted","trials","active")}
+     outputs.state_getters["progress"]=compact_progress
+     try:
+         outputs.save("RUNTIME_BEFORE.json",runtime_before)
++        diagnosis=modules["qualify_grid_repair"].execute(check,outputs.save,progress)
+-        if stage=="qualification":
+-            diagnosis=modules["qualify_saved_error"].execute(check,outputs.save,progress)
+-        else:
+-            qualification=qualification_admission(auth,reads,mpin)
+-            diagnosis=modules["saved_error_study"].execute(parse(values[str(ROOT/"INPUTS.json")]),
+-                auth,reads,outputs,parse,check,progress)
+     except BaseException as error:first=error
+     PHASE["deadline_ns"]=profile["final"]*1000000000
+     def finish(label,action):
+@@ -320,14 +277,13 @@
+     finish("complete_output_streams",lambda:need(not outputs.active and not outputs.cleanup_failures
+         and not outputs.invalid_write_returns,"complete_new_output_streams"))
+     success=first is None and diagnosis is not None and diagnosis["complete"] is True
++    status="finite_qualification_complete" if success else "unresolved_incomplete"
++    result=dict(schema="hepta.reference-actual.grid-qualification-result.v1",stage=stage,status=status,complete=success,
+-    status=("unresolved_incomplete" if not success else
+-            "finite_qualification_complete" if stage=="qualification" else diagnosis["status"])
+-    result=dict(schema="hepta.e96.saved-error.result.v1",stage=stage,status=status,complete=success,
+         diagnosis=diagnosis,partial_progress=progress,first_failure=None if first is None else failure(first),
+         cleanup_failures=cleanup,source_manifest=mpin,source_before=source_before,source_after=source_after,
+         source_scope="All declared business bytes and loaded Python origins; no claim of directory-object inventory.",
+         runtime_first_last_files_equal=runtime_after is not None and runtime_after["files"]==runtime_before["files"],
++        original_qualification=None,startup_IO=STARTUP,special_IO=SPECIAL,
+-        original_qualification=qualification,startup_IO=STARTUP,special_IO=SPECIAL,
+         read_IO_before_final_artifacts=reads.report(),output_IO_before_final_artifacts=outputs.report(),
+         wall_before_final_artifacts_ns=time.perf_counter_ns()-WALL,cpu_before_final_artifacts_ns=time.process_time_ns()-CPU,
+         timing_scope="Script ledger start after stdlib imports; whole-request timing belongs to actual Root H.",
+@@ -338,22 +294,13 @@
+     finish("save_result",lambda:outputs.save("RESULT.json",result))
+     listed={name:{key:pin[key] for key in ("bytes","sha256")} for name,pin in outputs.files.items()}
+     finish("save_manifest",lambda:outputs.save("MANIFEST.json",
++        dict(schema="hepta.reference-actual.grid-qualification-outputs.v1",files=listed)))
+-        dict(schema="hepta.e96.saved-error.outputs.v1",files=listed)))
+     inventory=finish("final_complete_output_readback",outputs.inventory)
+     expected={"RUNTIME_BEFORE.json","RUNTIME_AFTER.json","RESULT.json","MANIFEST.json"}
++    expected|={"Q_"+name+".json" for name in modules["qualify_grid_repair"].CASES}
+-    if stage=="qualification":
+-        expected|={"Q_"+name+".json" for name in modules["qualify_saved_error"].CASES}
+-    elif diagnosis is not None:
+-        expected.add("ORIGINAL_ADMISSION.json")
+-        if diagnosis["analysis_admitted"]:
+-            expected.add("ORIGINAL_SELECTION.json")
+-            if diagnosis["trials"]:expected.add("PROGRESS.jsonl")
+-            for row in diagnosis["trials"]:
+-                stem="S"+str(row["seed"])+"_k"+str(row["k"])
+-                expected|={stem+"_ROWS.jsonl",stem+"_DIAGNOSTIC.json"}
+     if first is None:
+         finish("final_inventory",lambda:need(inventory is not None and set(inventory)==expected
++            and all(set(pin)=={"bytes","sha256"} for pin in inventory.values()) and len(inventory)<=32
+-            and all(set(pin)=={"bytes","sha256"} for pin in inventory.values()) and len(inventory)<=64
+             and sum(pin["bytes"] for pin in inventory.values())<=profile["output_bytes"],
+             "complete_new_output_set_including_final_RESULT_and_MANIFEST"))
+     finish("final_reads_closed",reads.require_closed)
+@@ -363,8 +310,8 @@
+         original_science_status_modified=False,new_model_AD_LP_exp_log_NPZ_calls=0,
+         original_input_bytes_returned=STARTUP["bytes_read"]+reads.actual["input_bytes_read"]+SPECIAL["maps_bytes_returned"],
+         output_bytes_returned=outputs.bytes_returned,files=None if inventory is None else len(inventory),
++        arithmetic=progress.get("arithmetic"),qualification_attempted=progress.get("attempted_apis"),
++        qualification_returned=progress.get("returned_apis"),read_actual=reads.actual,
+-        arithmetic=progress.get("arithmetic"),qualification_attempted=progress.get("attempted"),
+-        qualification_returned=progress.get("returned"),read_actual=reads.actual,
+         read_byte_reservations=reads.byte_reservations,read_first_rejection=reads.first_rejection,
+         output_IO=outputs.report(),cleanup_failures=cleanup,partial_trial_cursor=progress.get("active"),
+         result=outputs.files.get("RESULT.json"),manifest=outputs.files.get("MANIFEST.json"),

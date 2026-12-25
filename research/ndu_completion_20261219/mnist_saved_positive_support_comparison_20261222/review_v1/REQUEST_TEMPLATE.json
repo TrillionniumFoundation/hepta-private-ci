@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.mnist.positive-saved-comparison.request.v1",
+  "publication": null,
+  "source_freeze_sha256": "cf2cef820dc4b256a1471ec607c095f40e8964f63d078e3f2788e3c6a51d2465",
+  "publication_receipt": {
+    "path": "/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/transport_v1/ROOT_PUBLICATION.json",
+    "bytes": null,
+    "sha256": null
+  },
+  "output": "/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/run_v1",
+  "cache": "/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/cache_v1",
+  "plan": {
+    "arms": [
+      "baseline",
+      "edited"
+    ],
+    "checks_per_return": 12,
+    "cooperative_seconds": 110,
+    "expected_kernel_checks": 230400,
+    "expected_work": {
+      "compile_attempts": 19200,
+      "compile_refusals": 0,
+      "compile_returns": 19200,
+      "compiler_integer_boundary_count": 57600,
+      "compiler_integer_divisions": 57600,
+      "compiler_ratio_conversions": 57600,
+      "failed_kernel_checks": 0,
+      "kernel_checks": 230400,
+      "kernel_rows_written": 19200,
+      "npz_decodes": 3,
+      "original_bad_rows_written": 20
+    },
+    "grid_size": 4503599627370496,
+    "kernel_rows": 19200,
+    "leaf_score_calls": 0,
+    "model_forward_calls": 0,
+    "npz_decodes": 3,
+    "old_compiler_calls": 0,
+    "optimizer_updates": 0,
+    "original_bad_counts": [
+      7,
+      10,
+      3
+    ],
+    "original_bad_nodes": 20,
+    "rng_calls": 0,
+    "schema": "hepta.mnist.positive-saved-comparison.plan.v1",
+    "selector_calls": 0,
+    "shape_per_arm": [
+      32,
+      10,
+      10,
+      3
+    ],
+    "starts": [
+      4320,
+      7680,
+      9280
+    ]
+  }
+}

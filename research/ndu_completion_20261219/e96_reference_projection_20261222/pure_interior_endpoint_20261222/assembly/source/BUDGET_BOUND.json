@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.e96.pure-interior.assembly-budget-bound.v1",
+  "source_only": true,
+  "external_source_files": 99,
+  "external_source_bytes": 754855,
+  "local_source_files": 5,
+  "local_source_bytes": 29748,
+  "exact_fixed_frozen_payload_bytes": 784603,
+  "dynamic_documents": {
+    "runtime_profile_upper": 65536,
+    "epoch_binding_upper": 65536,
+    "actual_prerequisites_upper": 65536,
+    "review_manifest_upper": 65536
+  },
+  "assembled_payload_upper_bytes": 1046747,
+  "read_rows": [
+    {
+      "name": "helper_first_read",
+      "calls": 1,
+      "reserved_bytes": 18769
+    },
+    {
+      "name": "review_manifest_unpinned",
+      "calls": 1,
+      "reserved_bytes": 1048577
+    },
+    {
+      "name": "review_payload_cap",
+      "calls": 32,
+      "reserved_bytes": 524320
+    },
+    {
+      "name": "99_external_sources",
+      "calls": 99,
+      "reserved_bytes": 754954
+    },
+    {
+      "name": "epoch_binding_unpinned",
+      "calls": 1,
+      "reserved_bytes": 1048577
+    },
+    {
+      "name": "D3_source_manifest_MF_profile_before",
+      "calls": 3,
+      "reserved_bytes": 132062
+    },
+    {
+      "name": "prerequisite_packet_unpinned",
+      "calls": 1,
+      "reserved_bytes": 1048577
+    },
+    {
+      "name": "eight_qualification_and_word_metadata_before_after",
+      "calls": 16,
+      "reserved_bytes": 5035378
+    },
+    {
+      "name": "24_historical_plus8_strict_origins",
+      "calls": 32,
+      "reserved_bytes": 211550
+    },
+    {
+      "name": "108_immediate_written_readbacks",
+      "calls": 108,
+      "reserved_bytes": 1046855
+    },
+    {
+      "name": "SOURCE_PLAN_readback",
+      "calls": 1,
+      "reserved_bytes": 131073
+    },
+    {
+      "name": "108_final_written_readbacks",
+      "calls": 108,
+      "reserved_bytes": 1046855
+    },
+    {
+      "name": "D3_source_manifest_MF_profile_after",
+      "calls": 3,
+      "reserved_bytes": 132062
+    },
+    {
+      "name": "ASSEMBLY_RESULT_readback",
+      "calls": 1,
+      "reserved_bytes": 524289
+    }
+  ],
+  "maximum_read_calls": 407,
+  "maximum_read_reserved_bytes": 12703898,
+  "maximum_total_assembly_write_bytes": 1702107,
+  "maximum_post_metadata_frozen_bytes": 2160859,
+  "limits": {
+    "read_attempts": 768,
+    "read_reserved_bytes": 33554432,
+    "assembly_total_write_bytes": 8388608,
+    "frozen_payload_bytes": 7340032,
+    "review_payload_files": 32,
+    "review_payload_bytes": 524288,
+    "SOURCE_PLAN_bytes": 131072,
+    "ASSEMBLY_RESULT_bytes": 524288,
+    "RUNTIME_EXTRA_bytes": 1048576,
+    "SOURCE_FREEZE_bytes": 65536,
+    "post_metadata_frozen_bytes": 8388608,
+    "metadata_output_bytes": 4194304
+  },
+  "pre_metadata_members": 108,
+  "metadata_final_members": 110,
+  "external_saved_documents": 73,
+  "external_saved_document_bytes": 16004773,
+  "saved_word_data_copied": 0,
+  "assembly_word_metadata_scope": "Full RESULT and MANIFEST only; original66-file and API57 admission occurs in child and parent.",
+  "full_D3_admission_scope": "Assembly reads D3 source MF/output MF/critical profile; metadata runtime gate consumes all five actual D3 artifacts and validates qualification then current identities.",
+  "per_child_or_parent_admission_normal_reads": 150,
+  "per_child_or_parent_admission_normal_bytes": 32062078,
+  "per_child_or_parent_admission_cap": {
+    "calls": 256,
+    "reserved_bytes": 44040192
+  },
+  "scientific_caps_unchanged": {
+    "child_cooperative_seconds": 2400,
+    "owner_wait_seconds": 2640,
+    "final_return_seconds": 2990,
+    "outer_supervisor_seconds": 3000,
+    "cpu_percent": 200,
+    "memory_limit_bytes": 2147483648,
+    "output_limit_bytes": 4294967296,
+    "start_free_bytes": 6442450944,
+    "keep_free_bytes": 268435456
+  },
+  "qualification": {
+    "program_seconds": 100,
+    "output_files": 1,
+    "output_bytes": 1048576,
+    "immutable_same_source_freeze_required": true,
+    "publication_receipt_extension": "state_qualification:{result:{path,bytes,sha256},H:{job_id,request_digest,exit_code,complete,durable,terminal_confirmed,stdout_eof,stderr_eof}}",
+    "no_future_H_or_RESULT_prefilled": true,
+    "scope_correction": "reserved_then_failure is Search-only; other selected Search/Work/state fixtures are not physical IO, baseline cache or model qualification."
+  },
+  "fixed_source_bounds_are_not_actual_executed_work": true,
+  "actual_assembly": null,
+  "actual_metadata": null,
+  "actual_state_qualification": null,
+  "actual_prelaunch": null,
+  "actual_science": null
+}

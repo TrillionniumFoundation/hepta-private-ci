@@ -1,0 +1,47 @@
+{
+  "all_original_expected_values_preserved": true,
+  "case_count": 512,
+  "contexts": 2,
+  "mutually_exclusive_original_row_indices": true,
+  "native_execution_already_started": false,
+  "no_case_removed_or_added": true,
+  "original_bytes_reconstructed_exactly": true,
+  "original_rejection_record": "workload_artifact_rejection.json",
+  "original_workload": {
+    "bytes": 147762,
+    "path": "workload.json",
+    "sha256": "5988e4588331228464150c7e2b0d1c3807b546345f7af5cdeac61181dddd0250"
+  },
+  "partitions": [
+    {
+      "bytes": 41309,
+      "case_indices_half_open": [
+        0,
+        256
+      ],
+      "cases": 256,
+      "part": 0,
+      "path": "workload.part0.json",
+      "sha256": "4402fcc8cb45250e387bfd2e0994d25d2d06989481ae327316a7a90da341e266"
+    },
+    {
+      "bytes": 43034,
+      "case_indices_half_open": [
+        256,
+        512
+      ],
+      "cases": 256,
+      "part": 1,
+      "path": "workload.part1.json",
+      "sha256": "18427ccdaf7279e33ab7cdca0009af0cb8ee5b4aa953010e9dd72234807b42c8"
+    }
+  ],
+  "reason": "Original full inline artifact rejected by declared 65536 character limit; no single context created. Explicit two-context execution approved before native execution.",
+  "reconstruction": "Concatenate cases in part order, preserve identical schema/warmup/repetitions, json.dumps(indent=2,sort_keys=True)+newline",
+  "same_source_objective_and_cost_policy": true,
+  "schema": "ndu-hia-explicit-workload-partition-v1",
+  "separate_compile_and_evaluate_costs_to_be_reported": true,
+  "single_context_success_claimed": false,
+  "source_sha256": "e1204353cc5afd132b595ffa7f33632dce9315dc0ba4207f2e2c2b2281201ea2",
+  "unique_argument_tuples": 509
+}

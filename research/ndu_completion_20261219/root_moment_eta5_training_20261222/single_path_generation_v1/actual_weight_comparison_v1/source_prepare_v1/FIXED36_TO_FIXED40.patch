@@ -1,0 +1,112 @@
+--- fixed36/materialize_sources.py
++++ fixed40/materialize_sources.py
+@@ -1,4 +1,4 @@
+-"""Materialize only the frozen36 UTF8 sources; no candidate parse/import/execution."""
++"""Materialize only the frozen40 UTF8 sources; no candidate parse/import/execution."""
+ import argparse
+ import hashlib
+ import json
+@@ -10,14 +10,14 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
+-PREP = ROOT / "source_prepare_v2"
++PREP = ROOT / "source_prepare_actual_comparison_v1"
+ SELF, BUNDLE = PREP / "materialize_sources.py", PREP / "SOURCE_BUNDLE.json"
+-TARGET, OUTPUT = ROOT / "qualification_source_v2", ROOT / "source_prepare_result_v2"
++TARGET, OUTPUT = ROOT / "actual_comparison_source_v1", ROOT / "source_prepare_actual_comparison_result_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ PYTHON_PIN = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
+-BUNDLE_PIN = dict(bytes=401773, sha256="3bb3d5c1e7342daeb8c3fcb11c2368ee60a8935826e15672aa28dd93b68bb28b")
+-MAP_PIN = dict(bytes=13948, sha256="2076af71acf07efefbb406ab7e349244685b138df8a8b16584a03472be768fd0")
+-NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_single_path_checks.py","EXECUTION_PLAN.json","single_path_support.py","single_path_generate.py","single_path_cases.py","SINGLE_PATH_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
++BUNDLE_PIN = dict(bytes=469756, sha256="25e86fbc78805f18611910959b38e38d22d6b4695953311b22be0386656a232b")
++MAP_PIN = dict(bytes=15985, sha256="5a210e88248375145652031985f4178f2f24d9c641f5917f9be92bc530e5e306")
++NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_actual_paths.py","EXECUTION_PLAN.json","single_path_support.py","single_path_generate.py","single_path_cases.py","SINGLE_PATH_PLAN.json","path_comparison_reference.py","path_comparison_study.py","path_comparison_admission.py","FIXED_COMPARISON_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
+ IO = dict(opens=0, read_calls=0, reserved_bytes=0, returned_bytes=0, write_attempts=0, write_calls=0,
+           write_reserved=0, write_returned=0, directory_syncs=0, reads=[], writes=[], cleanup_errors=[])
+ START = time.monotonic()
+@@ -60,7 +60,7 @@
+         need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+              and type(expected["bytes"]) is int and 0 <= expected["bytes"] <= 8 << 20
+              and before.st_size == expected["bytes"], "ordinary_single_link_exact_size")
+-        need(IO["opens"] < 80 and IO["reserved_bytes"] + expected["bytes"] + 1 <= 32 << 20,
++        need(IO["opens"] < 88 and IO["reserved_bytes"] + expected["bytes"] + 1 <= 32 << 20,
+              "whole_read_before_open_cap")
+         IO["opens"] += 1; IO["reserved_bytes"] += expected["bytes"] + 1
+         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+@@ -120,7 +120,7 @@
+     file_cap = (512 << 10) if emergency else ((1 << 20) if report else 65536)
+     total_cap = (2 << 20) if emergency else ((2 << 20) - (512 << 10))
+     need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= file_cap
+-         and IO["write_attempts"] < 39 and IO["write_reserved"] + len(raw) <= total_cap,
++         and IO["write_attempts"] < 43 and IO["write_reserved"] + len(raw) <= total_cap,
+          "write_reservation_cap")
+     directory(path.parent)
+     IO["write_attempts"] += 1; IO["write_reserved"] += len(raw)
+@@ -164,7 +164,7 @@
+          and all(c in "0123456789abcdef" for c in args.source_sha256), "fixed_source_pin_argument")
+     directory(ROOT); directory(PREP)
+     OUTPUT.mkdir(mode=0o700, exist_ok=False)
+-    record = dict(schema="hepta.single-path.materialization-result.v2", passed=False,
++    record = dict(schema="hepta.single-path.actual-comparison-materialization-result.v1", passed=False,
+         target=str(TARGET), bundle=BUNDLE_PIN, original_map=MAP_PIN, first_error=None,
+         final_errors=[], input_before={}, input_after={}, target_created=False,
+         attempts=[], files_before={}, files_after={}, inventory=[], source_executed=False,
+@@ -179,15 +179,15 @@
+             raw_inputs[path.name] = raw
+             record["input_before"][str(path)] = observed
+         bundle = json.loads(raw_inputs[BUNDLE.name])
+-        need(bundle["schema"] == "hepta.single-path.fixed-source-bundle.v2"
+-             and bundle["target"] == str(TARGET) and bundle["total_files"] == 36
+-             and bundle["total_bytes"] == 360588, "fixed_bundle")
++        need(bundle["schema"] == "hepta.single-path.actual-comparison-fixed-source-bundle.v1"
++             and bundle["target"] == str(TARGET) and bundle["total_files"] == 40
++             and bundle["total_bytes"] == 421739, "fixed_bundle")
+         need(pin(bundle["map"]["text"].encode("utf-8")) == MAP_PIN, "original_map_complete_bytes")
+         mapping = json.loads(bundle["map"]["text"])
+-        need(mapping["schema"] == "hepta.single-path.qualification-materialization.v2"
++        need(mapping["schema"] == "hepta.single-path.actual-comparison-materialization.v1"
+              and mapping["source_root"] == str(TARGET)
+-             and mapping["count"] == 36 and mapping["total_bytes"] == 360588
+-             and len(mapping["files"]) == len(bundle["files"]) == 36, "fixed_original_map")
++             and mapping["count"] == 40 and mapping["total_bytes"] == 421739
++             and len(mapping["files"]) == len(bundle["files"]) == 40, "fixed_original_map")
+         for item, row in zip(bundle["files"], mapping["files"]):
+             name = item["relative"]
+             need(name in NAMES and "/" not in name and "\\" not in name and name not in (".", "..")
+@@ -198,8 +198,8 @@
+             raw = item["text"].encode("utf-8")
+             need(pin(raw) == {k: item[k] for k in ("bytes", "sha256")}, "UTF8_payload_pin")
+             payloads.append((name, raw))
+-        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 360588,
+-             "all36_ordered_original_texts")
++        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 421739,
++             "all40_ordered_original_texts")
+         need(time.monotonic() < WORK, "before_materialization_deadline")
+         TARGET.mkdir(mode=0o700, exist_ok=False)
+         record["target_created"] = True
+@@ -220,12 +220,12 @@
+         def inventory():
+             with os.scandir(TARGET) as entries:
+                 for entry in entries:
+-                    need(len(record["inventory"]) < 36, "bounded_target_inventory")
++                    need(len(record["inventory"]) < 40, "bounded_target_inventory")
+                     record["inventory"].append(entry.name)
+                     s = entry.stat(follow_symlinks=False)
+                     need(entry.name in NAMES and stat.S_ISREG(s.st_mode) and s.st_nlink == 1,
+                          "inventory_only_frozen_ordinary_members")
+-            need(sorted(record["inventory"]) == sorted(NAMES), "complete36_inventory")
++            need(sorted(record["inventory"]) == sorted(NAMES), "complete40_inventory")
+         final(inventory)
+         for name, raw in payloads:
+             if name in record["files_before"]:
+@@ -234,7 +234,7 @@
+     for path, expected in inputs:
+         final(lambda p=path, e=expected: record["input_after"].__setitem__(str(p), read(p, e)[1]))
+     record["passed"] = (record["first_error"] is None and not record["final_errors"]
+-        and len(record["files_before"]) == 36 and record["files_before"] == record["files_after"]
++        and len(record["files_before"]) == 40 and record["files_before"] == record["files_after"]
+         and record["input_before"] == record["input_after"] and not IO["cleanup_errors"])
+     record["IO_before_RESULT"] = json.loads(json.dumps(IO))
+     record["wall_before_RESULT"] = time.monotonic() - START

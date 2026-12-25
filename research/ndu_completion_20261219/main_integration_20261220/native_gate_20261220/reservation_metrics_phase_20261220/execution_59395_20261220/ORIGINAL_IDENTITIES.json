@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.ndu.capacity-execution-original-identities.v1",
+  "scope": "Original byte identities; public helper and execution files are explicitly redacted representations.",
+  "original_helper_files": [
+    {
+      "filename": "PUBLISHED_HELPER_RESULT.json",
+      "bytes": 1968,
+      "sha256": "ae84d968566aa2ce0888e0733ae60b001448eb5c87bf1bcdbef0da541e89c9d9"
+    },
+    {
+      "filename": "PUBLISHED_HELPER_PREFLIGHT.json",
+      "bytes": 651,
+      "sha256": "61d3cecc8c69b6d3866f8fd4039f3acd4f881c54b1c7b78d491adf8acf72279b"
+    },
+    {
+      "filename": "exit.json",
+      "bytes": 508,
+      "sha256": "2ea047c95c370b1806e081ff9a8c33af95e1aba232be60c9ac7da716aee0acaf"
+    },
+    {
+      "filename": "exit.witness.json",
+      "bytes": 207,
+      "sha256": "ff23548417dcec4bd3ddb9cd8e6807ccd803867aab0d6f4ba01a5c7361072a64"
+    },
+    {
+      "filename": "stdout.log",
+      "bytes": 2541,
+      "sha256": "0606b428ed99bd439f2d3c795ac904684759954653301cdf7e97a164921e15f9"
+    },
+    {
+      "filename": "stderr.log",
+      "bytes": 43171,
+      "sha256": "ac1f895a24ea64e99a3e3e12f054d3e745fae0c6bcaa16905b68f12b8b792ac8"
+    }
+  ],
+  "original_execution_spec": {
+    "bytes": 5463,
+    "sha256": "156b7d5c04a41c541a37c0c4e3ebcc0bebd46a1a4336631c99f9d9c69466c8ca"
+  },
+  "actual_after_and_published_manifest_same_bytes": {
+    "bytes": 92145,
+    "sha256": "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+    "provenance": "Actual native preparation AFTER snapshot decoded from fixed-version binary_read blocks, then uploaded without reserialization as PUBLISHED_SOURCE_MANIFEST.json."
+  },
+  "driver_original_bytes": {
+    "bytes": 12171,
+    "sha256": "306465a6cf8eb6c1b38ca0ea3db019f8a8d5d68da408d672a44efb61242f1dcd"
+  },
+  "redactions": [
+    "private native home -> <NATIVE_HOME>",
+    "original launch nonce -> <LAUNCH_NONCE>",
+    "process host alias -> <NATIVE_HOST>",
+    "idempotency key -> <ORIGINAL_OPERATION_KEY>"
+  ],
+  "helper_binary_hash_is_host_observed_not_locally_recomputed": true,
+  "witness_exit_sha_refers_to_private_original_exit": true
+}

@@ -1,0 +1,51 @@
+{
+  "actual_tokenizer_admission": {
+    "all_token_concatenation_groups": 333,
+    "one_byte_ordered_pair_checks": 8836,
+    "single_token_checks": 85170,
+    "terminal_eos_checks": 2
+  },
+  "artifact_files_verified": 10,
+  "by_guide": {
+    "conditional_nll": {
+      "generation_wall_seconds": 41.28002029700008,
+      "model_calls": 96,
+      "output_tokens": 930
+    },
+    "initial": {
+      "generation_wall_seconds": 47.680674209999665,
+      "model_calls": 96,
+      "output_tokens": 960
+    },
+    "ndu": {
+      "generation_wall_seconds": 40.28069569699997,
+      "model_calls": 96,
+      "output_tokens": 914
+    }
+  },
+  "device": {
+    "capability": [
+      7,
+      5
+    ],
+    "name": "Tesla T4",
+    "torch_cuda": "13.0",
+    "total_memory_bytes": 15637086208
+  },
+  "generation_wall_seconds": 129.2413902039997,
+  "guidance_reference_log_h_checks": 5608,
+  "guidance_reference_method": "independent probability-space forward-scaled backward with restored suffix scales",
+  "independent_token_byte_reconstruction": true,
+  "input_tokens": 20079,
+  "maximum_absolute_log_h_error": 4.263256414560601e-14,
+  "model_calls": 288,
+  "output_tokens": 2804,
+  "passed": true,
+  "preparation_wall_seconds": 151.13459505700064,
+  "quality_score_calculated": false,
+  "raw_mask_valid_completions": 288,
+  "reused_previously_scored_cohort": true,
+  "schema": "hepta.ndu.guided288-original-verification.v3",
+  "semantic_targets_read": false,
+  "tokenizer_decode_reexecuted_locally": false
+}

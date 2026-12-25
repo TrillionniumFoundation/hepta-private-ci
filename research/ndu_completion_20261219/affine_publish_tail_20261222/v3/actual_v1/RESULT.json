@@ -1,0 +1,221 @@
+{
+  "attempted_not_passed": 0,
+  "bootstrap_read_reservation": 19059,
+  "cases": [
+    {
+      "attempted": true,
+      "name": "T01_tail_contract_nonvacuous",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 0,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T02_tail_fixed_call_table_and_accesses",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 1,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T03_tail_original_f3_contract_and_normal_domain",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 2,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T04_tail_no_callee_private_readback",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 3,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T05_tail_complete_external_byte_projection",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 4,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T06_tail_return_slot_and_epilogue",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 5,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T07_mutant_completion_offset_8",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 6,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T08_mutant_completion_value_0",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 7,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T09_mutant_return_value_255",
+      "negative_control": true,
+      "passed": true,
+      "query_index": 8,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "detail": {
+        "actual_sat": 4,
+        "actual_unknown": 0,
+        "actual_unsat": 5,
+        "complete": true,
+        "old_checks_reexecuted": 0,
+        "preserved": [
+          {
+            "query": "tail-00-tail_contract_nonvacuous.smt2",
+            "query_sha256": "ed79d2376ed150a1aa720d39bdd6d7fd6f012f331a6edd59ba575ab4e859ad0c",
+            "result_sha256": "2600664dff72a967cd24c671189c15836a753437624a795d058487b9a22055ee"
+          },
+          {
+            "query": "tail-01-tail_fixed_call_table_and_accesses.smt2",
+            "query_sha256": "386f6098ff13a1e8193ee01c72d051a519c1033561bb96e2ff42006f999c82e6",
+            "result_sha256": "b445ae9bdcd21284e149ec469272aed81f3077b224cf4a24c841a63e00317c06"
+          },
+          {
+            "query": "tail-02-tail_original_f3_contract_and_normal_domain.smt2",
+            "query_sha256": "ec481f682a4b72ac4756cb446a9b4aafbc3b809b8f3893742d7e8114b83ae99e",
+            "result_sha256": "0838c3b7c977e6fa039061ad7a929ceb2a73823e985b304c67b7386d614eb9b5"
+          },
+          {
+            "query": "tail-03-tail_no_callee_private_readback.smt2",
+            "query_sha256": "2eb1c7159ba51d8c28c695330983f33f693ddab1db970f890d1534a084bd51a8",
+            "result_sha256": "d8ea57c6e0ff8e7861032215ac2709dbe1667ee0b1214e271053fc7984efa20e"
+          },
+          {
+            "query": "tail-04-tail_complete_external_byte_projection.smt2",
+            "query_sha256": "5174a5c5eb8ebea80226291526448062987ed0de57a19e1d73196a8d89edb604",
+            "result_sha256": "c55fd612f5cfac33a53afcf78573454742bd6452aed4dabb650160a89defe938"
+          },
+          {
+            "query": "tail-05-tail_return_slot_and_epilogue.smt2",
+            "query_sha256": "07a1aeea934daf96ad5009b9ed622a4e4c25dcd22b0be22bd17cef0d87bd7275",
+            "result_sha256": "06ae737568992f2a0b27804a9ed2329845770fc49e57e5d2e07de3eae9baa9b9"
+          },
+          {
+            "query": "tail-06-mutant_completion_offset_8.smt2",
+            "query_sha256": "8d67ada0d9fd8e9852f5cfe58b919a128b09e9aebdd44a296c2adce530094ae2",
+            "result_sha256": "ff0d8e9464f805596bfcb71d74dbceb7492b13069a29a4b273add2fefc15fb8c"
+          },
+          {
+            "query": "tail-07-mutant_completion_value_0.smt2",
+            "query_sha256": "7f3faee95c304b636cbb80e2fd3aeb2cc276ffec2fda1527ab72d894a564f80d",
+            "result_sha256": "3536dc0b22720100a076ac96062cf2f01a322d4f498bab4a3c1243099e0b8cc5"
+          },
+          {
+            "query": "tail-08-mutant_return_value_255.smt2",
+            "query_sha256": "15e8d20d782f89deb44fae566e686563d1696b9620116f74a3b2555a27041e2f",
+            "result_sha256": "0478f5df0cceff6b7d9cf210a8afc8c53cd8bc7120e514b60e60166ca4c055db"
+          }
+        ],
+        "query_files": 18,
+        "query_pairs": 9,
+        "retained_evidence_plan_sha256": "c8ced50893c36192bd140fda2f25a8980320e8dd87c212edcc603bd6288ef0bb",
+        "schema": "hepta.hia.publish-tail.saved-query-check.v1",
+        "scope": "Conditional same-image tail and retained f3 summary only.",
+        "script_and_result_bytes": 377138,
+        "serialized_receipt_authorizes_execution": false
+      },
+      "name": "T10_saved_query_and_retained_custody",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication tail exact extent",
+      "attempted": true,
+      "name": "T11_short_window",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 162
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication tail exact instruction",
+      "attempted": true,
+      "name": "T12_changed_call_target",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 163
+    },
+    {
+      "actual_image_modified": false,
+      "actual_rejection": "E_HIA_SAFE_CORE: publication tail exact instruction",
+      "attempted": true,
+      "name": "T13_changed_completion_word",
+      "new_solver_checks": 0,
+      "passed": true,
+      "status": "passed",
+      "synthetic_template_bytes": 163
+    }
+  ],
+  "cleanup_errors": [],
+  "compiler_before_after_equal": true,
+  "elapsed_before_metadata_seconds": 21.158692880067974,
+  "first_error": null,
+  "fixed_template_cases": {
+    "extra_solver_checks": 0,
+    "fixture_bytes": [
+      162,
+      163,
+      163
+    ],
+    "same_original_image": true,
+    "synthetic_negative_cases": 3
+  },
+  "inherited_before_after_equal": true,
+  "input_before_after_equal": true,
+  "neural_model_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "new_leaf_solver_calls": 0,
+  "new_solver_checks": {
+    "answers": {
+      "sat": 4,
+      "unknown": 0,
+      "unsat": 5
+    },
+    "planned_max": 9,
+    "returned": 9,
+    "started": 9
+  },
+  "not_run_cases": 0,
+  "old_buffer_solver_checks_reexecuted": 0,
+  "passed": true,
+  "production_adopted": false,
+  "requires_actual_H0_and_full_EOF": true,
+  "schema": "ndu.affine-publish-tail-qualification.v1",
+  "source_before_after_equal": true,
+  "tracked_io_before_metadata": {
+    "os_close_attempts": 2326,
+    "os_open_attempts": 2326,
+    "os_read_calls": 5237,
+    "read_calls": 2326,
+    "read_reserved": 74645832,
+    "read_returned": 74643506
+  },
+  "whole_affine_proved": false
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "ndu.root.conditional-call-execution-review.v1",
+  "user_date": "2026-12-22",
+  "full_source_files": 20,
+  "full_source_bytes": 107930,
+  "source_manifest": {
+    "bytes": 3581,
+    "sha256": "c7f15e1299a8a150ae48dc97e7ac75373bdaacc76ea78ce49a6197cc94b75a88"
+  },
+  "runtime_freeze": {
+    "bytes": 2670,
+    "sha256": "d7bafd19b2e5d5386971b0936543b686f7e8172223f062ee6b277c581c0c8702"
+  },
+  "all_source_full_bytes_SHA_and_manifest_equal": true,
+  "all_33_original_leaf_evidence_pins_equal_to_root_actual_archive": true,
+  "all_7_inherited_R2_source_pins_equal_to_root_read": true,
+  "scope": "Three fixed actual CALL windows; exact typed source marshalling, preserved byte frames/return continuation and arbitrary callee summary/volatile register effects.",
+  "explicit_premises": [
+    "Retained local Core/x86 model theorem for named callees.",
+    "Immutable complete text disjoint from every writable caller/child stack.",
+    "Caller has reached exact capsule with live SSA values in fixed slots.",
+    "Valid initialized stack, trusted Python models and pinned Z3; no concurrent writes, signals or asynchronous hardware faults."
+  ],
+  "planned": {
+    "cases": 18,
+    "main_queries": 15,
+    "countermodel_queries": 4,
+    "SAT": 7,
+    "UNSAT": 12,
+    "successful_files": 41
+  },
+  "no_new_leaf_SMT": true,
+  "no_Native_compilation_or_model": true,
+  "budgets": {
+    "H_seconds": 180,
+    "entry_seconds": 160,
+    "main_proof_seconds": 60,
+    "countermodel_seconds": 20,
+    "memory_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "final_files": 64,
+    "final_bytes": 33554432
+  },
+  "failure_preserves_partial_queries_and_primary_error": true,
+  "actual_H0_all_terminal_flags_and_both_EOF_required": true,
+  "whole_affine_or_hardware_proved": false,
+  "production_authorized": false,
+  "Root_dispatch_after_publication": true
+}

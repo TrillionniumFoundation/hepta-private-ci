@@ -1,0 +1,1120 @@
+--- a/BUILD_AUTH.template.json
++++ b/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "ndu.worker.build.authorization.v12",
++  "schema": "ndu.worker.build.authorization.v13",
+   "source_freeze_sha256": null,
+   "retained_v2_H": {
+     "job_id": "1a2ac34f445-d253-24746",
+@@ -129,7 +129,7 @@
+     "bytes": 16192,
+     "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
+   },
+-  "instruction": "Root fills only source_freeze_sha256, writes exact current authority and dispatches once. All historical failures and actual r2/r3 evidence remain fixed. This is not v12 success.",
++  "instruction": "Root fills only source_freeze_sha256, writes this exact current authority and dispatches once. Historical v12 H1/6 PASS/compile101 and earlier failures stay fixed; v13 reruns all40/10. No cache isolation or macro replay; only the separately pinned fixture may replace its actual v12 parent.",
+   "retained_v7_H": {
+     "job_id": "1a2ad0c387d-d253-262d4",
+     "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
+@@ -347,10 +347,10 @@
+     "source_publication": "6fb484173dd9c149f4b3ee0ac120551622605b51"
+   },
+   "current_paths": {
+-    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
+-    "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json"
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
++    "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
++    "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json"
+   },
+   "retained_v11_H": {
+     "job_id": "1a2ae1653c2-d253-28017",
+@@ -371,5 +371,29 @@
+   "retained_v11_manifest": {
+     "bytes": 120,
+     "sha256": "8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"
++  },
++  "retained_v12_H": {
++    "job_id": "1a2ae4441ed-d253-28524",
++    "request_digest": "bdeefa030c2bbec313e51a586a07bfb414e27fccbd1d63321c62ddef4f217ed8",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v12_result": {
++    "bytes": 4646628,
++    "sha256": "becf7456bdf0662195f190bc7e46a23a954cf795fb53f0562a5d95b153dd17a2"
++  },
++  "retained_v12_manifest": {
++    "bytes": 1736,
++    "sha256": "18e6148e7df9ff9eadc6689255b57da9143ee5ae7c69af1febef447d36e43208"
++  },
++  "retained_v12_tree": {
++    "bytes": 1782434,
++    "sha256": "a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"
+   }
+ }
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,26 +1,31 @@
+ {
+-  "schema": "ndu.worker.explicit-current-root-source-bindings.v12",
++  "schema": "ndu.worker.actual-v12-audio-fixture-source-bindings.v13",
+   "source_only": true,
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
+   "parent_source": {
+-    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1",
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
++    "publication": "3bdbc594ebd2c74e04375e7bc0f8a0e804c33a2e",
+     "index": {
+-      "blob": "6ac638af075bd257058439597e68113a5c69d2e3",
+-      "bytes": 15767,
+-      "sha256": "8e328fbd48d77f1f66ea8afef4e19258e7cf430e158537ab18adc68189bb85a0"
++      "blob": "aa2fa79cc14f5b009b13e0a92661ee57f3c91f4f",
++      "bytes": 12277,
++      "sha256": "1492acfd662a47552248950803576ad93c84eeaa058bb97a2053219d4ac7765b"
+     },
+     "freeze": {
+-      "bytes": 25098,
+-      "sha256": "d054e9da9cbf9b27dd03059230f2f845232d3324f2e14dfd0b5a991a4cf10083",
+-      "blob": "2763600b3559967cf1dbd3248d02135adcc23ca4"
++      "name": "source_v1/SOURCE_FREEZE.json",
++      "bytes": 26293,
++      "sha256": "5bc5c5fb7afa0d7bf7fe854b9a5a03d73e651626978d84b424e944cf3ecbebb7",
++      "blob": "cf8bae82b8a42b4fbe4f3c9e02a07a936359dfe4",
++      "lines": 157
+     },
+     "bindings": {
+-      "bytes": 17572,
+-      "sha256": "138907afca5ab99c0b3a7df0d1e8082157ba6ecd5a81562e3a2afcf22b4a55cb",
+-      "blob": "deca0f2de83bd1e4e4aa474314782d92852733ea"
++      "name": "source_v1/SOURCE_BINDINGS.json",
++      "bytes": 21336,
++      "sha256": "c06df1186632c136c2d09f19e9d94cba15121ccb6a3ae8928a2238d06b00b40d",
++      "blob": "06991c6e460540d2cec1c72eacf4af7b06bffd1e",
++      "lines": 603
+     },
+-    "scope": "v11 failed at the first compiler epoch plan gate before warm/macro/Cargo. All original40/10 command code and numeric limits remain; a current-root equality must be satisfied, not omitted."
++    "scope": "v12 warm completed and installed the 6810-byte macro; six profile tests passed; worker compile returned101 at the audio fixture json macro; remaining34 not_run. v13 reruns all40/10 after only the fixed fixture split."
+   },
+   "actual_v9": {
+     "publication": "ca93ce99057045e30ed382b72aaba3d7ebdb9a19",
+@@ -164,48 +169,72 @@
+     "checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+-    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json"
++    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json"
+   },
+   "checkout": {
+     "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+     "base_v6_files": 10460,
+     "base_v6_bytes": 110331776,
+     "existing_before_files": 10461,
+-    "existing_before_bytes": 110391893,
++    "existing_before_bytes": 110391927,
+     "after_files": 10461,
+-    "after_bytes": 110391927,
++    "after_bytes": 110392201,
+     "resource": "docs/modules/MODULES.json",
+-    "resource_mode": "read existing exact v9 addition",
++    "resource_mode": "read existing exact v9 addition; no write",
+     "new_resource_writes": 0,
+     "macro_target": "codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs",
+-    "old_macro": {
+-      "bytes": 6776,
+-      "sha256": "e2ea5a4f9d9de3b6414240b12478db81bc8f73ff75cbff2d4efdbaa1e29a8fa2",
+-      "lines": 179,
+-      "blob": "981b65254a997dba369b26641b0f36d68831aedc"
+-    },
+-    "new_macro": {
+-      "bytes": 6810,
+-      "sha256": "e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87",
+-      "lines": 180,
+-      "blob": "10b599e67c64c214c29041564e020f4e038c1759"
+-    },
+     "macro_production_commit": "81e3828dcd4a014c18c9643e9c709fd139defed9",
+     "full_before_after_all_members_required": true,
+     "new_tree_copies": 0,
+     "automatic_retry": false,
+     "automatic_rollback": false,
+-    "global_namespace_CAS": false
++    "global_namespace_CAS": false,
++    "installed_macro": {
++      "bytes": 6810,
++      "sha256": "e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87",
++      "lines": 180,
++      "blob": "10b599e67c64c214c29041564e020f4e038c1759"
++    },
++    "macro_write_calls": 0,
++    "fixture_target": "codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs",
++    "fixture_old": {
++      "blob": "0718bb6e32b05fe987b38be0891354271ff7f261",
++      "bytes": 18372,
++      "sha256": "fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644"
++    },
++    "fixture_new": {
++      "blob": "14e63d690b1dbc5c9071b5381ff65b74705948c6",
++      "bytes": 18646,
++      "sha256": "33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d"
++    },
++    "fixture_patch": {
++      "blob": "3446fb70ae5d082ec9e6b29e354ec6b9b11743d3",
++      "bytes": 2592,
++      "sha256": "1984ca8eccceee394bc109bf2860522bed612ba7d67dd305c96e4124322d3f67"
++    },
++    "fixture_source": "audio_text_completion_tests.split.rs",
++    "fixture_added_bytes": 274,
++    "prior_actual_manifest": {
++      "bytes": 1782434,
++      "sha256": "a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"
++    },
++    "derived_after_manifest": {
++      "bytes": 1782434,
++      "sha256": "9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"
++    },
++    "host_whole_tree_check_before_fixture_required": true,
++    "historical_AUDIO_OVERLAY_unchanged": true
+   },
+   "bootstrap": {
+-    "payloads": 62,
+-    "files_with_freeze": 63,
+-    "reads_including_original_Owner": 64,
+-    "read_limit": 64,
++    "payloads": 63,
++    "files_with_freeze": 64,
++    "reads_including_original_Owner": 65,
++    "read_limit": 65,
+     "bytes_limit": 4194304,
+-    "external_fixed_inputs": 60,
+-    "all_source_identity_count": 123
++    "external_fixed_inputs": 63,
++    "all_source_identity_count": 127,
++    "explicit_cardinality_checks_before_import": true
+   },
+   "epoch": {
+     "plan_consumer_schema": "ndu.worker.host-runtime-epoch.v8",
+@@ -252,7 +281,7 @@
+     "strict_current_before_after": true,
+     "retained_metadata": "first complete current-run sample; later samples must match; prior failed snapshots stay immutable",
+     "plan_is_new_payload": true,
+-    "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
++    "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
+     "changed_keys": [
+       "new_root"
+     ],
+@@ -260,8 +289,8 @@
+     "current_source_output_freeze_authority_join_required": true,
+     "plan_identity": {
+       "bytes": 5056,
+-      "sha256": "dc2d160620127226fc35e51c82412307465b49c8a2a4402f4ae98fdbbf74b7e5",
+-      "blob": "a6b60bc6877e3cb34e908d63b19a650a662d581b"
++      "sha256": "4dfd1e66b9e07a882fc68795e2b10a8b3546355ed79aad5ce7fe896f11dcd051",
++      "blob": "dfcdfb741cc8521a747ad7c077ce8b03b204ba07"
+     }
+   },
+   "original_cases": {
+@@ -321,11 +350,6 @@
+       "sha256": "f60e77cc5cddd3a6666fffd31647f230ace96ce499821ad51bf14fa1be09b7ca",
+       "blob": "893c0ea54dd341285a61423050a69243c5a50291"
+     },
+-    "compile_resources.py": {
+-      "bytes": 10364,
+-      "sha256": "7a1ff912c8c4660f37462644df6b47f2e4e01f302ce3af6a3be27a25f77e7517",
+-      "blob": "7d794e6392827ffdf788ecb1517f98e1c556a068"
+-    },
+     "warm_state.py": {
+       "bytes": 12605,
+       "sha256": "d4b09e0b7b3dbbc26068dee2a63bf6b6863ab838df9a4ae30f46e5c798d81afc",
+@@ -351,15 +375,15 @@
+     "complete_scan_attempts": 600
+   },
+   "disk_domains": {
+-    "total_roots": 14,
++    "total_roots": 15,
+     "original_assets": 1,
+     "active": [
+       "warm_v6",
+-      "new_v12"
++      "new_v13"
+     ],
+-    "retained": 11,
++    "retained": 12,
+     "retained_added_this_revision": [
+-      "failed_v11"
++      "failed_v12"
+     ],
+     "r2_r3_share_one_retained_repair_root": true,
+     "all_old_roots_retained": true,
+@@ -383,17 +407,17 @@
+       "before_warm",
+       "before_compile"
+     ],
+-    "units": 13,
+-    "roots": 12,
++    "units": 14,
++    "roots": 13,
+     "each_local_seconds": 10,
+     "PID_limit": 4096,
+     "entry_limit": 8192,
+     "unknown_cwd_remains_unknown": true,
+     "global_no_writer_proof": false,
+     "added_units": [
+-      "hepta-runtime-job-1a2ae1653c2-d253-28017.service"
++      "hepta-runtime-job-1a2ae4441ed-d253-28524.service"
+     ],
+-    "added_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11"
++    "added_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12"
+   },
+   "excluded": {
+     "encoder8": true,
+@@ -525,21 +549,22 @@
+     }
+   },
+   "evidence_cost_added": {
+-    "files_per_pass": 2,
+-    "passes": 2,
+-    "returned_bytes": 2465142,
+-    "extra_EOF_reservations": 4,
+-    "outer_source_identity_additional_passes": 2,
+-    "outer_source_identity_additional_bytes": 2465142,
+-    "total_new_fullfile_returned_bytes": 4930284,
+-    "total_new_fullfile_EOF_reservations": 8,
++    "scope": "new v12 RESULT/MF/tree only; additional source/helper traffic counted separately",
++    "outer_source_identity_passes": 2,
++    "outer_source_identity_files_per_pass": 3,
++    "outer_source_identity_bytes": 12861596,
++    "compact_failure_passes": 2,
++    "compact_failure_files_per_pass": 2,
++    "compact_failure_bytes": 9296728,
++    "compose_tree_passes": 1,
++    "compose_tree_bytes": 1782434,
++    "total_new_fullfile_returned_bytes": 23940758,
++    "new_complete_file_EOF_reservations": 11,
++    "new_read_block_calls": 41,
+     "charged_to_original_caps": true,
+-    "compact_summaries_only": true,
++    "compact_summaries_limit_bytes_each": 8192,
+     "full_RESULT_not_embedded_twice": true
+   },
+-  "actual_v12_H": null,
+-  "actual_v12_Cargo": null,
+-  "actual_v12_tests": null,
+   "actual_v11": {
+     "publication": "c1fc160ab0e8ae2b49674f26cf2574190edb02bc",
+     "source_publication": "89bab5b51138f6c9e6309de051c9960741b77326",
+@@ -591,13 +616,145 @@
+     "global_filesystem_or_writer_absence_proved": false
+   },
+   "root_binding_checks": {
+-    "run_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
+-    "source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
+-    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json",
++    "run_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
++    "source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
++    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json",
+     "freeze_three_paths_required": true,
+     "authority_current_paths_required": true,
+     "epoch_new_root_required": true,
+     "semantic_reuse_not_inferred_from_byte_equality": true
+-  }
++  },
++  "modified_runtime": {
++    "compile_resources.py": {
++      "bytes": 15077,
++      "sha256": "2fe2a88bc86e7695ad17a3baf0b863df53afd7d7e8c474f46d7b9be7e5ff525d",
++      "blob": "2e0a0fba9b1b0e5c918b2089c2fc9d71fde823f1"
++    },
++    "worker_inputs.py": {
++      "bytes": 48960,
++      "sha256": "ff02817accea3d9eae19a51c8b75d595058cfb244312f9a4c6c45bac41366832",
++      "blob": "7b56ed4df90e4a9df9018f53da9351b5a1051756"
++    },
++    "worker_build.py": {
++      "bytes": 21240,
++      "sha256": "c27f563a0d3be3218503f357c71ead17a24ea265493ac00f0b9838946ad69aa8",
++      "blob": "cffcb73790061afb9db2a1af25e93a721b26e95e"
++    },
++    "byte_inputs.py": {
++      "bytes": 9535,
++      "sha256": "8b8316aee49dc46cab0a49c7242d716380f8415aecac2a1622b48ca3ef6dcbeb",
++      "blob": "6ecf015dbc409231fbd4cf9aaa379d0614e896dd"
++    },
++    "worker_disk.py": {
++      "bytes": 13181,
++      "sha256": "09636c3fa690d25bc202201a356721669cf28d635cd092d040d234507b697f7b",
++      "blob": "c2b8cedde16dc9a4a3e3f654829fb91ae7289ea1"
++    },
++    "worker_proc_observation.py": {
++      "bytes": 9130,
++      "sha256": "356a349c8b093cedc4784dbb4f8abb9c1ba3fa93b670a4a98f2c16755e1f9ce8",
++      "blob": "539792641cdc9492369221f2a144614d7e7fc39e"
++    },
++    "run_stage.py": {
++      "bytes": 4362,
++      "sha256": "59d4d54fbfec225bde4ac333de8fc767148501f4502eb37948a29913b230086f",
++      "blob": "f64e6c459adc5cf0c29c12c3270e6c78bc663cda"
++    },
++    "HOST_RUNTIME_EPOCH.json": {
++      "bytes": 5056,
++      "sha256": "4dfd1e66b9e07a882fc68795e2b10a8b3546355ed79aad5ce7fe896f11dcd051",
++      "blob": "dfcdfb741cc8521a747ad7c077ce8b03b204ba07"
++    }
++  },
++  "fixture_cost": {
++    "compose_returned_bytes": 1917057,
++    "apply_returned_bytes": 112267310,
++    "after_returned_bytes": 85573,
++    "helper_total_returned_bytes": 114269940,
++    "evidence_cost_overlap_bytes": 1782434,
++    "backup_write_bytes": 18372,
++    "temporary_write_bytes": 18646,
++    "tree_manifest_write_bytes": 1782434,
++    "helper_total_write_bytes": 1819452,
++    "metadata_write_bytes": 1782434,
++    "backup_and_temporary_are_charged_to_total_write_and_disk": true,
++    "one_symlink_readlink_bytes": 7,
++    "not_entire_run_or_completion_guarantee": true
++  },
++  "actual_v12": {
++    "publication": "057585a687714f6458f57ede9808cd7e4c5a400a",
++    "prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_12/actual_v1/",
++    "H": {
++      "job_id": "1a2ae4441ed-d253-28524",
++      "request_digest": "bdeefa030c2bbec313e51a586a07bfb414e27fccbd1d63321c62ddef4f217ed8",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "files": {
++      "RESULT.json": {
++        "bytes": 4646628,
++        "sha256": "becf7456bdf0662195f190bc7e46a23a954cf795fb53f0562a5d95b153dd17a2"
++      },
++      "OUTPUT_MANIFEST.json": {
++        "bytes": 1736,
++        "sha256": "18e6148e7df9ff9eadc6689255b57da9143ee5ae7c69af1febef447d36e43208"
++      },
++      "PATCHED_TREE_MANIFEST.json": {
++        "bytes": 1782434,
++        "sha256": "a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"
++      }
++    },
++    "passed": false,
++    "framework_passed": 6,
++    "not_run": 34,
++    "commands": 2,
++    "compile_returncode": 101,
++    "first_error": {
++      "message": "actual_expected_exit",
++      "type": "RuntimeError"
++    },
++    "phases": {
++      "admission": "completed",
++      "audio": "not_run",
++      "borrow": "not_run",
++      "compile": "incomplete",
++      "memory": "not_run",
++      "profile": "completed",
++      "runtime": "not_run",
++      "warm": "completed"
++    },
++    "source_first_last_count": 123,
++    "source_first_last_equal": true,
++    "macro_native_applied": true,
++    "epoch_admitted": true,
++    "warm_completed": true,
++    "cleanup_errors": [],
++    "python_cleanup": [],
++    "actual_command_group_absent": [
++      true,
++      true
++    ],
++    "historical_group_absent_false_preserved": true,
++    "new_GETs": 0,
++    "new_source_tree_copies": 0,
++    "new_cache_copies": 0,
++    "whole_result_tree_author_read": true,
++    "compile_diagnostic_from_Root_full_reception": {
++      "ref": "057585a687714f6458f57ede9808cd7e4c5a400a",
++      "path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_12/actual_v1/ROOT_REVIEW.json",
++      "bytes": 4212,
++      "sha256": "18b4549cd1da1cd56a17c88a1481b2cb94f6dcb266d223ba84548a308dc6250d",
++      "blob": "efb818b56e9e27c6c54132d12d835e8dac03d35b"
++    }
++  },
++  "actual_v13_H": null,
++  "actual_v13_Cargo": null,
++  "actual_v13_tests": null
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,115 +1,76 @@
+-# Worker v12：当前根精确绑定、保留v11失败与原40项
+-
+-## 1. 状态和唯一变化
+-
+-本包是 source-only 后继。作者没有启动 H、Cargo、AST/import、模型或宿主写入，也没有改 Git ref。Root 唯一物化、授权、派发和收尾。v12 的 H、编译结果和案例结果均为空。
+-
+-原40项为 profile6、borrow4、runtime4、memory3、audio23，总10个原 Owner 命令。本轮全部重新运行，不能把任何历史 PASS 计入。encoder completion 的8项及薄 caller4项明确不在本树；不得拉取最新研究 HEAD 扩大范围。
+-
+-原 v9 H 1a2ad708b9a-d253-26c75 是 exit1：六 profile PASS，worker compile返回101，其余34未运行，四项 cache/disk关闭失败。全部13原件4319214 B在准入与关闭各完整读一次，pin及当时metadata保留。后来的成功隔离不能改写 v9。
++# Worker v13：实际 v12 树上的音频 fixture 后继
+ 
+-## 2. 实际隔离证据与本次元数据
++本包仅源代码；actual H、编译及测试均为 null。原 v12 H1、6 项真实 PASS 与其余 34 项未运行保持。v13 要求同一新运行的 40 项、10 条原命令全部成功，不拼接旧六项。
+ 
+-隔离 r2 的真实 H 1a2adadcc24-d253-27436 / ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f 已 exit0、complete/durable/terminal_confirmed、双EOF。完整原结果发布在7f3002bc4ed32df707782f8e9a9bea9319727ce0。
++## 实际父与唯一树变更
+ 
+-RESULT38830 B / c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2，MANIFEST273 B / 381f951c88582e60a1369ae788174161ee7c92771ede996c22b414c4c9456f64，JOURNAL34616 B / 94e8e6e307acf754bd4a8171ac85621f446574198788050a72b4f77b4fb86a2d。
++固定父 source 是 v12 final 3bdbc594ebd2c74e04375e7bc0f8a0e804c33a2e；实际原件位于 057585a687714f6458f57ede9808cd7e4c5a400a 的 revision_12/actual_v1。完整 RESULT 4,646,628 B 和 PATCHED_TREE_MANIFEST 1,782,434 B 已按 ORIGINAL_PARTS 全字节重建并校验整件 SHA；未将 JS 解析后可能舍入的大整数重新序列化为原件。
+ 
+-新 helper 消费原 RESULT/MF/JOURNAL/AUTH/freeze/两源码，共7件、每遍104806 B；两遍完整身份与metadata相同。核30项真实步骤及62个按序、已fsync记录，Root原AUTH范围、原来源首末和全部六名 after pin。它不重新执行隔离。
++compose 保留原 commit 3681dd297fe6b30b1bd27ca13b20e4d78c5ab655 的 SOURCE_SELECTION/MODULES 和原 v6 树检查。向原完整 mapping 加入已存在 MODULES，并代入 v12 已安装的 6,810 B observed_path_tests.rs 后，必须逐项等于实际 v12 tree：10,461 文件、110,391,927 B。MODULES 与宏都只读、完整内容/metadata 首末相同，不再应用 +34 B 宏。
+ 
+-A/B/C三个已知任务cache的两名分别属于新inode33818481/58636582/40782825，每组nlink2且三组相异；各payload30241817 B、SHA e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab。旧inode57965134的17→11链接变化是原修复事实，未知11个名字未被访问或修改。旧payload未写。
++同字节 warm_state.admit 在 compose 返回后立即执行 tree_identities(inputs.TREE, EXPECTED, deadline)，再检查 ancestor config、原输入和 protected snapshot，完成后才返回。worker_build 只能在该返回之后调用 apply_fixture，因此保存清单和总数不能代替本次全树检查。
+ 
+-本轮入口保存六名当前metadata及xattr再比较实际修复后的精确记录；第一次失败也保留已观察的全部六名。内容仍由原1278 owned、原2268输入、warm2268输入及固定10对完整SHA/nlink门核验，不能用metadata代替内容。
++唯一树写入是 codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs。新增独立 audio_text_completion_tests.split.rs，直接复用已审 14e63d690b1dbc5c9071b5381ff65b74705948c6；历史 AUDIO_OVERLAY.json 和旧 fixture payload 原字保留。原 4 hunk patch 逐字嵌入 raw bytes 常量，先核 2,592 B/SHA，再以原 exact_patch 重建并核候选全文。原 create-only 备份/临时文件、fsync/rename、完整树回读与失败残留保留。没有新 Owner、自动回滚、全机 writer 排除，rename 前观察不声明原子 CAS。
+ 
+-WorkerDisk在本次第一次完整扫描建立当前 retained metadata 基线，之后所有样本必须相等。旧 v9/v6 失败的 digest、净变动和不能定位的路径仍是历史字段；不得把当前基线写回旧RESULT，也不声称隔离本身已经建立本轮基线。
++新树仍 10,461 文件，唯一 +274 B，总计 110,392,201 B；全树通过才保存 PATCHED_TREE_MANIFEST。由实际父静态派生的预期 manifest pin 是 {"bytes":1782434,"sha256":"9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"}；这不是实际执行输出。
+ 
+-## 3. 固定路径与树
++## 失败证据与费用
+ 
+-新source/transport/output仅在 /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12。checkout、Cargo home、target仍为v6的原canonical路径；零整树复制、零新cache复制、零GET。
++retained_v12_failure 首末各完整读取 RESULT/MF 并核 pin、13 成员集合、123 source 首末相同、两条实际命令、已完成 warm/epoch。每次只保存 ≤8,192 B 的精简事实与文件 metadata，不把完整 RESULT 重复嵌入新结果。v12 两命令的真实 wait/ECHILD/group_absent=true 只描述其自身；历史 v1/v5/v6 false 与 /proc cwd 覆盖不完整保持。
+ 
+-原commit仍是3681dd297fe6b30b1bd27ca13b20e4d78c5ab655，原.cargo/codex-rs选择、全部既有overlay及Cargo.lock保持。warm_state读取旧完整10460/110331776 B表，结合v9真实已安装的docs/modules/MODULES.json，组成实际当前10461/110391893 B表，然后完整核整树。
++增加 v12 retained root 和精确 unit；总 15 根，active 仍 v6 生成域＋新 v13。原 20 GiB aggregate、12 GiB active、12 GiB 最低空闲、4 GiB RAM/CPU200、H1800/work1680/final1760/共享 Cargo1500、8 GiB read/200000 calls、1 GiB write、8 MiB metadata、600 完整样本帽全部保留。
+ 
+-MODULES原60117 B / be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5，原Git blob e4a5965a06b0af917130bd929158e714684a91bc。此文件和父目录已经存在，本轮仅读，不再create，不把它当新资源安装。
++native 从 63 到 64（63 payload＋freeze），仅新增独立 fixture；外部从 60 到 63，仅增 v12 RESULT/MF/tree。source 首末身份 64＋63＝127。bootstrap 1 freeze＋63 payload＋1 原 Owner＝65 次；4 MiB byte cap 不变。入口同时核两集合基数、调用上限和实际 65 次。
+ 
+-唯一新native源码变化是codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs。在唯一的GenerationOwnerTraceGapV1 as Gap导入之后插入use pretty_assertions::assert_eq;，严格+34 B：
+-- 旧6776 B / e2ea5a4f9d9de3b6414240b12478db81bc8f73ff75cbff2d4efdbaa1e29a8fa2；
+-- 新6810 B / e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87；
+-- 固定新blob10b599e67c64c214c29041564e020f4e038c1759，已发表生产提交81e3828dcd4a014c18c9643e9c709fd139defed9。
++新增历史原件的正常读取：source 首末三原件、失败首末 RESULT/MF、compose 一次 tree，共 23,940,758 返回字节，都计入原累计门。新 compile_resources 三阶段正常读取共 114,269,940 B，其中包括完整 10461 树读取；这个全量数包含一次上述 tree 原件，不能再重复相加。全树的唯一 7 B symlink 由 readlink 单列，不冒充 regular read。
+ 
+-写入顺序：全部修复准入及原cache首遍 → 全10461当前树核 → 原宏文件和新源码完整字节/唯一literal核 → 新output保存原6776 B备份并读回 → 同一目标父目录exclusive临时文件 → 原mode/uid/gid/nlink1、原目标stamp核 → 单次replace → 父目录fsync → 新完整pin/metadata → 全10461/110391927 B整树核 → 新PATCHED_TREE_MANIFEST保存读回。
++该 helper 正常写入 1,819,452 B＝18,372 B 原 fixture 备份＋18,646 B 临时 fixture＋1,782,434 B 新树 JSON。新树 JSON 进入累计 8 MiB metadata；备份和临时 regular bytes 进入原总写帽与磁盘计量，临时文件经 rename 成为同路径 fixture。原树末次复读、其他源码/结果/命令流及失败部分均另按原机制实际计量，不能把这些局部数当总任务费用或完成保证。
+ 
+-rename可能改变ctime，因此新文件按真实rename后stamp固定，最后必须逐项相等；不把临时文件的旧ctime硬套到新名字。前置stat不是原子CAS；仍保留外部未知writer范围。失败保留备份、临时/目标状态、已完成写入与第一异常，不自动回滚或第二次派发。若replace已发生而随后门失败，也不能重复本run。
++## 不变范围
+ 
+-原 PROFILE_OVERLAY/WRAPPER_BINDINGS的旧6776 pin保留为历史冷复制关系；本轮不调用copy_parent。当前完整10461表由compile_resources显式更新为6810，不能把新字节说成旧字节相同。原 generation_execution 根及所有测试名称不变。
++worker_inputs.actual_parent 全函数与 worker_build 的 env/Cargo/40 项执行块逐字同父。无安装、GET、缓存隔离重放、cold tree/cache copy、feature 删除、模型执行。HOST_RUNTIME_EPOCH.new_root、SOURCE、RUN_ROOT 和入口均显式指 v13；六份旧 epoch 证据与 97-path 当前完整 profile 比较不改。
+ 
+-## 4. Cargo、缓存关闭与进程范围
++八父文件合计 30 hunks +255/−70，已分别正反零模糊重建。原 fixture 44 字段/顺序/12 测试的等价证明沿用已发表 audio_fixture_split_v1。encoder8、thin4 与 Native per-step provider 不属于原 40 项。本包尚未派发。
+ 
+-主调用图没有worker_cache_reuse.prepare或copy_parent；原prepare函数本身使用xb字节复制而非os.link，但未调用不能作为Cargo内部行为的证明。
++## 固定执行顺序和请求
+ 
+-实际Cargo仍使用原--locked --offline、原default features、同一CARGO_HOME/target和工具链。offline不证明不会新增本地hardlink，也不证明所有已有object的完整来源。因此修复before nlink2不推出after nlink2；所有原full SHA/当前metadata/固定pair/nlink2关闭门必须真实再过。
++当前根为 /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13；source_v1、transport_v1/BUILD_AUTH.json、validation_run_v1 都位于此根。原 v6 checkout_v1、dependency_run_v1/cargo_home、target_v1 保留原 canonical 路径。Root 仅填 AUTH 模板的 source_freeze_sha256，并把实际 AUTH 全字节摘要交给请求。新 AUTH 和 SOURCE_FREEZE 不构成已执行许可回执。
+ 
+-关闭阶段先再次保存六名观察，再走原三套cache全内容门。如果Cargo新增未知别名，nlink或metadata门仍失败、不扩大白名单；保留真实已完成compile/test和原receipt，最终passed=false。本包不预判是否会再出现这种变化，也不猜35个宏错误以外的编译结果。
++1. Root 完整物化/读回当前 64 文件和新 AUTH；入口 65 次 bootstrap 先于 import。
++2. 全 127 source 身份；SOURCE/RUN_ROOT/OUTPUT 与 freeze/current AUTH 相同；完整 v12 与更早失败/repair 证据准入。
++3. 原 actual_parent、六份 epoch 原件、97 项当前 profile 和原 owned cache；有限 /proc 观察及第一次完整当前 15 根扫描。
++4. 暖 v6 原源码/受保护证据与2268 cache；compose实际 v12 tree，宿主全部10461字节通过后才替换唯一 fixture。
++5. 新 fixture 全字节、全树、manifest 保存和读回之后，原六个 profile 测试先运行；再一次 worker Cargo no-run。
++6. 原4 borrow、4 runtime、3 memory和23 audio；integration、lib-test和rlib分别核身份，memory与audio使用同一次真实lib-test。
++7. 所有已开始的原件、runtime、cache、protected、完整后态tree、AUTH和artifact复核；历史原件事实/metadata首末相同。
++8. 原 JSON snapshot/raw byte 回读、完整输出inventory/MF、最后严格全根扫描。任何首错或cleanup错误都使最终失败。
+ 
+-原两次有限/proc观察纳入新增v9和修复H，共10个固定unit/root；PID4096、entry8192、每次10 s以及字节帽不变。cwd权限拒绝仍为unknown/coverage incomplete；不读env/cmdline、不kill，不将这些观察称为全机无writer证明。
++原10命令的 argv、默认features、Cargo.lock、--locked --offline 和原Owner生命周期不变。30秒borrow、60秒runtime/memory、10秒audio list、30秒audio run仍受共享剩余期限；原 audio 23 名称严格匹配，不能把别的prefix测试计入。
+ 
+-## 5. 顺序、关闭和运行库
++## 原机制的具体范围
+ 
+-BUILD_AUTH仅由Root填本source_freeze_sha256；v9失败与实际repair的所有字段均已固定，不预填任何v12成功。只有完整准入返回后才进入宏写入及编译。
++r2/r3消费真实完整结果、日志和两组六名metadata；原1278 owned与原/暖2268全SHA、固定10pairs及nlink门继续核。offline、旧repair成功或当前metadata不能推出Cargo未来不会新增别名；after门仍必须真实通过。Root 在本 H 期间不向已固定 retained/repair 目录追加归档。
+ 
+-原 historical_compiler 和实际诊断六原件仍由未改compiler_epoch消费，原97行profile reader、44叶差重建、HOST_RUNTIME_EPOCH的v8消费schema保持；仅new_root和历史v9状态更新。本次before/after返回的完整对象先保存，再比较全部metadata/bytes/SHA/alias。任何变化继续拒绝。
++新增精确v12 unit后，原有限/proc观察为14unit、13root，PID4096/entry8192/每次10秒保持。cwd权限拒绝继续为unknown，不读env/cmdline、不把观察包装为全机无writer证明。原历史group_absent=false不由本轮not_found或terminal改写。
+ 
+-原Owner的生命周期、进程组/wait/ECHILD、双EOF、expected-nonzero规则、receipt字节等同与JSON finish完全不改。原十命令/40案例块逐字相同，memory/audio消费同一次真实lib-test，integration和rlib各自验身份。
++当前 epoch before/after 全对象先保存再比较，97路径及6证据均固定；原 historical profile 与当前 profile 分开。若系统库/metadata再次改变则真实失败，不能删比较项继续。
+ 
+-无论主段是否失败，已开始的来源、实际v9/repair证据、原树/新树、runtime、cache、warm受保护证据、AUTH、已执行artifact与disk关闭均按原close_check记录；首错和cleanup错误分列。新输出继续完整写入/读回/最终manifest核，不能用只看stdout替代。
++输出包含原fixture备份、完整新树manifest、真实command argv/stdin/receipt/stdout/stderr、epoch快照、实际RESULT/MF及可能失败记录。固定最多256文件、总输出1GiB；累计JSON8MiB、总写1GiB，已发生partial/exception费用保留。首错与cleanup分别记，任何后置错误都不能被已通过的局部案例覆盖。
+ 
+-## 6. 有限费用与输出
++完整旧预算和依赖证据保留在 SOURCE_BINDINGS.json、原 ORIGINAL_VALIDATION_PLAN.json、ORIGINAL_WRAPPER_PROTOCOL_ZH.md、SOURCE_FREEZE.json。下面的固定数字是本轮条件，均由原运行门执行：
+ 
+-| 量 | 上限 |
++| 项目 | 上限 |
+ | --- | ---: |
+-| H / work / final秒 | 1800 / 1680 / 1760 |
+-| 两Cargo共享秒 | 1500 |
+-| 内存 / CPU | 4 GiB / 200% |
+-| Python读取 / 调用 | 8 GiB / 200000 |
+-| Python写入 | 1 GiB |
+-| 累计JSON metadata / 总输出 / 文件 | 8 MiB / 1 GiB / 256 |
+-| bootstrap返回字节 / 读取 | 4 MiB / 64 |
+-| 全根总量 / 活动v6+v12 / 事前free | 20 GiB / 12 GiB / 12 GiB |
+-| 完整扫描尝试 / 每根目录 / entries | 600 / 30000 / 100000 |
+-
+-磁盘现在完整覆盖原assets、v1–v5、v7–v11、一个修复证据根、活动v6及新v12，共14根。仅增加真实纳入计量的域，数值帽不增；扫描仍非原子配额。Root在本H期间不要向已固定repair或retained证据根写入新归档。
+-
+-运行payload62+freeze1=63，bootstrap另读原7723 B Owner，总64；外部固定新增v11两原件为60项，source+freeze+external共123。只物化新63文件和新AUTH，不复制旧树或缓存。小文件原1 MiB、bootstrap4 MiB限制保持。
+-
+-原 helper 的v9完整原件两遍8638428 B，r2七件两遍209612 B，原合计8848040 B；v11曾新增v10/观察四件与r3七件，两轮791064 B，原总计9639104 B；读EOF调用同原reader计入，失败部分不抹除。六名当前metadata/xattr观察不另做30 MB payload重复读取，原cache gate仍完整读。
+-
+-新宏写入为6776 B备份+6810 B临时文件；同目录replace不产生第三份内容副本。新整树扫描110391927 B、完整树manifest及其读回/最终inventory都计原IO。MODULES本轮写入0。源码/readback/完整日志/动态profile均继续原总帽，不因局部预计小而免账。
+-
+-按v9真实2,428,670 B结果结构，把三套未完成after记录替换成其完整before形状，只是静态大小估计，得到4,494,071 B；新树manifest按原compact格式预计1,782,434 B，合计6,276,505 B。该数只是父v10的历史结构估计，不含本轮新增证据；这不是v12结果，也不是覆盖未来命令receipt/错误字符串的完整上界。剩余字段仍由原8 MiB累计预留门决定；超帽必须失败，不能丢记录伪成成功。
+-
+-## 7. 可报告结论
+-
+-成功必须同时具备真实exit0完整终态、40精确当前PASS、10闭合receipt、完整10461树及严格runtime/source/cache/repair/retained首末、原总帽内完整新输出。任一未闭合都只能保留部分事实。
+-
+-本包不会改变NDU训练、LP、物理endpoint、共享网络/decoder执行的结论。原40即使通过，也只是这里固定的worker/Rust/文件协议资格。
+-
+-## 沿用 v11 已核 v10 / r3 完整实际来源
+-
+-v10 原 H 1a2add19e00-d253-27838 / a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914 为 exit1、0commands/0cases；原121来源首末相同。第六rules pack准入失败，warm与宏未开始；原RESULT252508 B/9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91与MF119 B/0e7099a2f5d7d0770ea37572d694fc2fa4d094cb9c8fdcb6c20363b15d6f9921全部固定。
+-
+-完整60名字观察H 1a2add65f7e-d253-278b6及唯一primary完整SHA记录按原字节首末读取。27对metadata原来已合格；只三对rules pack的六个名字共享nlink17。这是原观察，不能拿它代替本轮三套cache全内容/链接检查。
+-
+-r3 H 1a2adec04af-d253-27b47 / fae9a065696ca5871a1e61e19608dff1588a26e7cd2b302ac538533f5e281eee 已整数0、完整/持久/terminal与427/0双EOF。结果37547 B/5af196c77fd9ac57a819fd5d3a6499c84bd8ed9bc610a5b3060ea1c27c01cf83，日志35300 B/a712eb90c6be2d781308ae3941aacab64e5e311d038903978da932272a21c03e，MF273 B/570ef593a8a079a01c27f942b6f7a91ea9243e215a63f33176f0b506e9cea39e。
+-
+-AUTH内source_publication是6fb484173dd9c149f4b3ee0ac120551622605b51；AUTH本身发布于b0067dfdea3b2b49fb2368a8ab37467aaa8215a3；实际结果发布于fc08f47f50ba53a861d96fb34e7895c53059ad01，三个身份不混用。
+-
+-rules payload41746216 B/e984cecea946c99e347e59f5d105bdf6d9ba1de23e67e97560fdc427ca676558。新三inode34019637/58636583/40783680每2链接；旧57965159由17降11、payload不变，未知11别名未动。
+-
+-新rules_repair消费完整7原件、30步/62日志和10 producer输入首末，先保存六名当前metadata/xattr再比较；r2与r3独立两轮。它不复制或修复任何cache，也不证明外部writer不存在。v11曾新增的两精确历史unit是v10和r3，/proc原unknown-cwd语义及所有帽不变。
++| H / work / final | 1800 / 1680 / 1760 秒 |
++| 两次 Cargo 共享 | 1500 秒 |
++| RAM / CPU | 4 GiB / 200% |
++| Python读取 / calls | 8 GiB / 200000 |
++| Python总写 | 1 GiB |
++| 累计 JSON / 总输出 / 文件 | 8 MiB / 1 GiB / 256 |
++| bootstrap / reads | 4 MiB / 65 |
++| 全根 / active v6+v13 / 最低free | 20 GiB / 12 GiB / 12 GiB |
++| 完整scan / 每根目录 / entries | 600 / 30000 / 100000 |
+ 
+-原native测试文件6776 B尚待唯一+34字节修复。v12所有40项仍须本次通过；原缓存修复H0不计为worker资格。完整成功前，thin4/encoder8/真实音频模型仍不在本合同。
++15根为原assets1、retained12（v1–v5、v7–v12、一个共享repair根）、active v6与v13。第一次完整当前样本建立retained基线，其后必须一致；扫描仍非原子配额。64物化件是13本轮新/变更与51旧payload复用；最大payload仍845871B。任何历史大小估计不是未来完整输出上界，8MiB门超出必须失败。
+ 
+-## v12仅修正当前root接线，原失败完整保留
+-v11实际H 1a2ae1653c2-d253-28017退出1，0commands/0cases；原RESULT1232451B/SHA08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50及MF120B/8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c固定、完整读取并分别首末核验。只在新RESULT保存每轮至多8192B的紧凑事实与两文件完整pin/metadata，不嵌入原RESULT正文。
+-确定原错误为HOST_RUNTIME_EPOCH.json.new_root仍指v10，而v11的RUN_ROOT指v11。compiler_epoch第一门因此拒绝；六份epoch证据/当前97项profile snapshot/warm/macro均未由本程序开始。该事实不证明任何外部进程没有改变文件。
+-新HOST_RUNTIME_EPOCH是明确的新payload，仅new_root改为v12；旧诊断六件、44差异、97项完整内容/metadata、原historical actual_parent及消费者compiler_epoch全部保持。入口额外核SOURCE、RUN_ROOT、OUTPUT与freeze root/source_root/output_root相同，并核authority.current_paths的四字段；任何旧v10/v11当前root均拒绝。请求cwd/argv、map目标和该epoch root另以固定源逐字段静审，不以原字复用代替语义检查。
+-增加v11到retained磁盘域及精确unit/cwd观察域。完整磁盘13→14根（assets1、retained11、活动v6+v12），不增加20/12GiB或任何原资源帽；原历史group_absent=false及cwd unknown保持。r2/r3不重做，已知两组六名与全cache原门不改变。
+-v11两原件两轮显式读取新增2465142B；全局source_identities两轮亦新增2465142B，合计新增4930284B和8个完整文件EOF预约，仍计入原8GiB/200000读门。物化仍62payload+freeze=63文件，bootstrap64读/4MiB；外源58→60，总身份121→123。原Owner/40项/10命令、default features、Cargo.lock、warm v6树/cache/target均不改，thin4/encoder8仍不加入。
++实际成功还需新整数exit0、complete/durable/terminal/双EOF、40精确本次PASS、10闭合命令，以及所有原门与完整新输出。即便满足，也只是固定worker/Rust/文件协议资格，不是音频模型或全模态训练执行。
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,17 +1,17 @@
+ {
+-  "schema": "ndu.worker.source-freeze.v12",
+-  "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
++  "schema": "ndu.worker.source-freeze.v13",
++  "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
+   "source_only": true,
+   "files": {
+     "AUDIO_LIB.patch": {"bytes":402,"sha256":"1ce57dfea8586268217abdb178edaaa0cf310bea57c8abe48176dc955c5b09bb"},
+     "AUDIO_OVERLAY.json": {"bytes":6101,"sha256":"979b3bb6f151508408c7e3f31622576aaa5c852df229cd604c4b841ccec87df1"},
+-    "BUILD_AUTH.template.json": {"bytes":12250,"sha256":"26671b417bf95409a249888f114f8fbf61711a149aae9b585f885d39b5476a0a"},
++    "BUILD_AUTH.template.json": {"bytes":13111,"sha256":"0c3a34744c810909c3c204f00635f16ad2cd100a5aab7ac8254b46919d7311b5"},
+     "CACHE_LINK_PAIRS.json": {"bytes":6302,"sha256":"d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a"},
+     "CACHE_PLAN.json": {"bytes":29820,"sha256":"655dab916b21be1da88831b1305fccfe9772990a63b662ffac5e0bbf08f4fc1a"},
+     "CONFIG_CLOSURE.json": {"bytes":8735,"sha256":"4e986623ae78ed55fd6133fbc6f73153b93a2f61c19a99ce30914c42e2022302"},
+     "DEPENDENCY_PLAN.json": {"bytes":845871,"sha256":"68a2ab4ff8b205fc45c6dd3e84f8f2503b46a009add97995b8a862231c978c59"},
+-    "HOST_RUNTIME_EPOCH.json": {"bytes":5056,"sha256":"dc2d160620127226fc35e51c82412307465b49c8a2a4402f4ae98fdbbf74b7e5"},
++    "HOST_RUNTIME_EPOCH.json": {"bytes":5056,"sha256":"4dfd1e66b9e07a882fc68795e2b10a8b3546355ed79aad5ce7fe896f11dcd051"},
+     "LOCK_GRAPH.json": {"bytes":316398,"sha256":"62f815053c8b31dd4a523b959f415632f81cc2747909935c2dbe22aa6b32a662"},
+     "MEMORY_OVERLAY.json": {"bytes":7122,"sha256":"22c4bd85e067538f1360b4879a3131f045ea1beda2d4b48565d9fb379d8d4a4d"},
+     "MODULES.json": {"bytes":60117,"sha256":"be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"},
+@@ -21,8 +21,8 @@
+     "ORIGINAL_WRAPPER_PROTOCOL_ZH.md": {"bytes":7853,"sha256":"64d6e84c7bf58ea174a891424a57852f994f69d74f5adc5b3db2785899c2539a"},
+     "OWNER_REUSE.patch": {"bytes":2930,"sha256":"44c9d14e84e3f4b8803ed9acad1c4683661da5f8d336b60d0bc019ee82f1dbf0"},
+     "PROFILE_OVERLAY.json": {"bytes":16611,"sha256":"0f478b8b0b27628fbc04f19c5db86f8b76e26b71a4ca245974e391da41abbc64"},
+-    "PROTOCOL_ZH.md": {"bytes":13661,"sha256":"8a513adcb9e7d192a325d112c4f3d321051d1d23fd1e8c26cc0629ea2e9e6079"},
+-    "SOURCE_BINDINGS.json": {"bytes":21336,"sha256":"c06df1186632c136c2d09f19e9d94cba15121ccb6a3ae8928a2238d06b00b40d"},
++    "PROTOCOL_ZH.md": {"bytes":9040,"sha256":"bab2a4eaa5d93dd44676adcc38e79620d286e3edb0d55aab8a2b251361a531d3"},
++    "SOURCE_BINDINGS.json": {"bytes":27192,"sha256":"320bf2de1f75dadd0afe7a4163e96ab6b509fb9e00d0767f5a6db1bfae656b03"},
+     "SOURCE_SELECTION.json": {"bytes":769,"sha256":"7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4"},
+     "TEST_ATTACH.patch": {"bytes":332,"sha256":"f70e640a5d5be73f7cb8929bdbfe48e244a922aa6c4926ac1a1070495141aec9"},
+     "TOOL_PLAN.json": {"bytes":13780,"sha256":"208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"},
+@@ -39,9 +39,9 @@
+     "borrow_mutation_rejected.rs": {"bytes":302,"sha256":"af0b1497ddf5db869b8ed1904b6000fd1fef5a5719b10dc5a663ec4ce18b4064"},
+     "borrow_ok.rs": {"bytes":643,"sha256":"22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0"},
+     "build_profile.py": {"bytes":1778,"sha256":"a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"},
+-    "byte_inputs.py": {"bytes":9535,"sha256":"1939da78339afcf995fe66173a3a952a9e346296f0b68a6a29c5f1c111c32e4a"},
++    "byte_inputs.py": {"bytes":9535,"sha256":"8b8316aee49dc46cab0a49c7242d716380f8415aecac2a1622b48ca3ef6dcbeb"},
+     "cargo_disk.py": {"bytes":8957,"sha256":"0c42b58ba2c369619dcccf9f3d77616c62b10f0b1ce48e16e798326b9490d2eb"},
+-    "compile_resources.py": {"bytes":10364,"sha256":"7a1ff912c8c4660f37462644df6b47f2e4e01f302ce3af6a3be27a25f77e7517"},
++    "compile_resources.py": {"bytes":15077,"sha256":"2fe2a88bc86e7695ad17a3baf0b863df53afd7d7e8c474f46d7b9be7e5ff525d"},
+     "compiler_epoch.py": {"bytes":8699,"sha256":"853a89537a27387cecc4a4cddc4e82535f25f6ca8ad61b9ba563dc87e2a7aad5"},
+     "event_write_rejected.rs": {"bytes":234,"sha256":"eacde52bfa7eea172905e71c07be5acbc9e0d08d1031ce40a936231267560692"},
+     "generation_execution.rs": {"bytes":17124,"sha256":"eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485"},
+@@ -57,15 +57,16 @@
+     "owned_cache.py": {"bytes":9233,"sha256":"4a58a72182c29d57a9bdec34c4af44d9fa0b2fa2ac281803a25557d7ac3d9b9c"},
+     "owned_command.py": {"bytes":10535,"sha256":"3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"},
+     "prepare_cache.py": {"bytes":7123,"sha256":"93db7e3ef4aaa501d9280a55b1e93a0294f1110f8d3175d9b84a57793192ee1d"},
+-    "run_stage.py": {"bytes":4098,"sha256":"0293456f8f8f4e79aabb03544d29700807c54502854001642ef008b3277d1e87"},
++    "run_stage.py": {"bytes":4362,"sha256":"59d4d54fbfec225bde4ac333de8fc767148501f4502eb37948a29913b230086f"},
+     "warm_state.py": {"bytes":12605,"sha256":"d4b09e0b7b3dbbc26068dee2a63bf6b6863ab838df9a4ae30f46e5c798d81afc"},
+-    "worker_build.py": {"bytes":20753,"sha256":"8e3eee4477e7cc6ab5391a59c18a8c439ad0f0b757fe05edcfc4087bd7f47ce0"},
++    "worker_build.py": {"bytes":21240,"sha256":"c27f563a0d3be3218503f357c71ead17a24ea265493ac00f0b9838946ad69aa8"},
+     "worker_cache_reuse.py": {"bytes":9882,"sha256":"c3e23c75a788b84291074482c211b4480ffb998157d77e7e096f3a4342d1513e"},
+     "worker_checks.py": {"bytes":15909,"sha256":"cf9e01b3aad6f671d01658fea4600e8fe0f3b7acd4fe0e741b689dde2d25cdd2"},
+-    "worker_disk.py": {"bytes":13065,"sha256":"028a630c6fb6c4d326786da526b999e681695a7aa99c284d0877b5edec98a68d"},
+-    "worker_inputs.py": {"bytes":41033,"sha256":"dde2a2b815e17ca332bd5ade35235373a7f1d5b342a7837563ff5d5c4e99209a"},
+-    "worker_proc_observation.py": {"bytes":8966,"sha256":"81b8824e7cfa2b9239d28c4b48c006cf8032509c9fa1dfb0f93aa710bf00ed45"},
+-    "cache_repair_epoch.py": {"bytes":30747,"sha256":"f60e77cc5cddd3a6666fffd31647f230ace96ce499821ad51bf14fa1be09b7ca"}
++    "worker_disk.py": {"bytes":13181,"sha256":"09636c3fa690d25bc202201a356721669cf28d635cd092d040d234507b697f7b"},
++    "worker_inputs.py": {"bytes":48960,"sha256":"ff02817accea3d9eae19a51c8b75d595058cfb244312f9a4c6c45bac41366832"},
++    "worker_proc_observation.py": {"bytes":9130,"sha256":"356a349c8b093cedc4784dbb4f8abb9c1ba3fa93b670a4a98f2c16755e1f9ce8"},
++    "cache_repair_epoch.py": {"bytes":30747,"sha256":"f60e77cc5cddd3a6666fffd31647f230ace96ce499821ad51bf14fa1be09b7ca"},
++    "audio_text_completion_tests.split.rs": {"bytes":18646,"sha256":"33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d"}
+   },
+   "external_files": {
+     "/usr/bin/python3.14": {"bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"},
+@@ -127,7 +128,10 @@
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1/RESULT.json": {"bytes":4581793,"sha256":"819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"},
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1/OUTPUT_MANIFEST.json": {"bytes":1506,"sha256":"a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"},
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/validation_run_v1/RESULT.json": {"bytes":1232451,"sha256":"08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50"},
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/validation_run_v1/OUTPUT_MANIFEST.json": {"bytes":120,"sha256":"8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"}
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/validation_run_v1/OUTPUT_MANIFEST.json": {"bytes":120,"sha256":"8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"},
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1/RESULT.json": {"bytes":4646628,"sha256":"becf7456bdf0662195f190bc7e46a23a954cf795fb53f0562a5d95b153dd17a2"},
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1/OUTPUT_MANIFEST.json": {"bytes":1736,"sha256":"18e6148e7df9ff9eadc6689255b57da9143ee5ae7c69af1febef447d36e43208"},
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1/PATCHED_TREE_MANIFEST.json": {"bytes":1782434,"sha256":"a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"}
+   },
+   "current_entry_commands": ["build"],
+   "expected_cases": 40,
+@@ -139,19 +143,27 @@
+   "new_cache_copies": 0,
+   "warm_parent_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+   "host_runtime_epoch_authorization": {"schema":"ndu.worker.explicit-new-host-runtime-epoch.v8","diagnostic_H":{"job_id":"1a2ad1b1c9f-d253-2643a","request_digest":"fe2b1a1d03bc82f89f8c5b5cd8158f929098d8fa662fdfc39a5041012dd72087","exit_code":0,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},"original_profile":{"bytes":64682,"sha256":"c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"},"current_profile":{"bytes":64682,"sha256":"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"},"diagnostic_result":{"bytes":3978,"sha256":"6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"},"diagnostic_manifest":{"bytes":1302,"sha256":"0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"},"differences":{"bytes":18394,"sha256":"a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"},"historical_v7_passed":false,"old_environment_reproduction":false,"current_whole_profile_equality_required_before_after":true,"system_library_modifications_authorized":false},
+-  "parent_source_freeze": {"bytes":25098,"sha256":"d054e9da9cbf9b27dd03059230f2f845232d3324f2e14dfd0b5a991a4cf10083"},
++  "parent_source_freeze": {"bytes":26293,"sha256":"5bc5c5fb7afa0d7bf7fe854b9a5a03d73e651626978d84b424e944cf3ecbebb7"},
+   "actual_v9_H": {"job_id":"1a2ad708b9a-d253-26c75","request_digest":"9117cdec2de07f8ecbcd45075f68734d796ab84b3b47058d6644bd3fce813dba","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},
+   "actual_cache_isolation": {"root":"/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1","H":{"job_id":"1a2adadcc24-d253-27436","request_digest":"ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f","exit_code":0,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":426,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true},"result":{"bytes":38830,"sha256":"c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2"},"manifest":{"bytes":273,"sha256":"381f951c88582e60a1369ae788174161ee7c92771ede996c22b414c4c9456f64"},"authority":{"bytes":657,"sha256":"4f6949c3d457e0529fbe0b8fed9b544771c8ec39f1a89cc55a698a3771ece1a8"},"source_freeze":{"bytes":281,"sha256":"f24f2eacbfa9cbcf6fe1b4f48334a7ee45bef623c81a61302b525b7c2e76d7b7"},"source_publication":"4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"},
+   "existing_resource_read_only": true,
+-  "only_macro_added_bytes": 34,
+-  "expected_final_tree": {"files":10461,"bytes":110391927},
++  "expected_final_tree": {"files":10461,"bytes":110392201,"derived_manifest":{"bytes":1782434,"sha256":"9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"}},
+   "encoder8_and_thin4_excluded": true,
+   "all_numeric_owner_caps_unchanged": true,
+-  "retained_metadata_baseline": "first complete current-v12 scan; prior failed snapshots unchanged",
+-  "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
++  "retained_metadata_baseline": "first complete current-v13 scan; prior failed snapshots unchanged",
++  "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
+   "actual_v10_H": {"job_id":"1a2add19e00-d253-27838","request_digest":"a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},
+   "actual_rules_cache_isolation": {"root":"/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1","H":{"job_id":"1a2adec04af-d253-27b47","request_digest":"fae9a065696ca5871a1e61e19608dff1588a26e7cd2b302ac538533f5e281eee","exit_code":0,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":427,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},"result":{"bytes":37547,"sha256":"5af196c77fd9ac57a819fd5d3a6499c84bd8ed9bc610a5b3060ea1c27c01cf83"},"manifest":{"bytes":273,"sha256":"570ef593a8a079a01c27f942b6f7a91ea9243e215a63f33176f0b506e9cea39e"},"journal":{"bytes":35300,"sha256":"a712eb90c6be2d781308ae3941aacab64e5e311d038903978da932272a21c03e"},"authority":{"bytes":1338,"sha256":"d645183b2df7ab0f78408fc32387412cf435f682d102cf63d899def0093d7a9e"},"source_freeze":{"bytes":281,"sha256":"eb61b1f132e698a26702b87cfbd06d3979291a23d4b715072ca224280311d617"},"source_publication":"6fb484173dd9c149f4b3ee0ac120551622605b51"},
+   "actual_saved_rules_observation": {"publication":"4cc060db831df4997b40011fc9c896f05f95623c","H":{"job_id":"1a2add65f7e-d253-278b6","request_digest":"d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008","exit_code":0,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":31505,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},"files":{"OBSERVATION.json":{"bytes":31505,"sha256":"f728d0536cd12b011dc466f04b184a30ff0e2fb63f7c0b842636cf655ba77e4a"},"RULES_PACK_FULL_SHA_INFO.json":{"bytes":670,"sha256":"8aa82e66a8397251fd73706cbd7322d176d52f103994bba9c875a2c53e1d9942"}}},
+   "actual_v11_H": {"job_id":"1a2ae1653c2-d253-28017","request_digest":"40b7f526992cc50ee97e04ff08a9189c89a53457c54b3903b58129ecb240fb99","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},
+-  "current_paths": {"root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12","source_root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1","output_root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1","authority":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json"}
++  "current_paths": {"root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13","source_root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1","output_root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1","authority":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json"},
++  "existing_macro_read_only": true,
++  "macro_write_calls": 0,
++  "only_fixture_added_bytes": 274,
++  "expected_before_tree": {"files":10461,"bytes":110391927,"actual_manifest":{"bytes":1782434,"sha256":"a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"}},
++  "actual_v12_H": {"job_id":"1a2ae4441ed-d253-28524","request_digest":"bdeefa030c2bbec313e51a586a07bfb414e27fccbd1d63321c62ddef4f217ed8","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false},
++  "actual_v12_passed": false,
++  "actual_v12_cases": 6,
++  "past_six_not_counted_as_current": true,
++  "bootstrap": {"payloads":63,"files_with_freeze":64,"read_calls_including_original_owner":65,"cap_calls":65,"cap_bytes":4194304,"external_inputs":63,"source_identities":127}
+ }
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,81 +1,83 @@
+ {
+-  "schema": "ndu.worker.current-root-successor.materialization-map.v12",
+-  "target_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
++  "schema": "ndu.worker.actual-v12-fixture.materialization-map.v13",
++  "target_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
+   "create_only": true,
+   "no_links": true,
+   "mode": 420,
+-  "file_count": 63,
+-  "total_bytes": 1945756,
+-  "new_file_count": 11,
+-  "reuse_file_count": 52,
++  "file_count": 64,
++  "total_bytes": 1981884,
++  "new_file_count": 13,
++  "reuse_file_count": 51,
+   "root_only_batch_materialization": true,
+   "no_build_dependencies_materialized": true,
+-  "existing_build_roots_not_materialized": ["/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9","/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10"],
+-  "runtime_only_checkout_macro_replacement": "codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs",
++  "existing_build_roots_not_materialized": ["/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9","/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12","/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11"],
+   "MODULES_must_already_exist": true,
+   "files": [
+-    {"relative":"AUDIO_LIB.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/AUDIO_LIB.patch","bytes":402,"sha256":"1ce57dfea8586268217abdb178edaaa0cf310bea57c8abe48176dc955c5b09bb","blob_sha":"5742eb8d3875ca867c81a342671be5e9a3a0865f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/AUDIO_LIB.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/AUDIO_LIB.patch"}},
+-    {"relative":"AUDIO_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/AUDIO_OVERLAY.json","bytes":6101,"sha256":"979b3bb6f151508408c7e3f31622576aaa5c852df229cd604c4b841ccec87df1","blob_sha":"44cf40f4bb1743cdda7700d3625c85cf8ae00532","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/AUDIO_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/AUDIO_OVERLAY.json"}},
+-    {"relative":"audio_owner_driver_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_driver_tests.rs","bytes":9721,"sha256":"6f0f108f17acfe181fc738c01b9a6109464872345833703ef5a75c9f9b09bbc7","blob_sha":"769ca7613241ab7d5b64e42ebb8ff14f99b66ec4","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_owner_driver_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_driver_tests.rs"}},
+-    {"relative":"audio_owner_driver.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_driver.rs","bytes":23659,"sha256":"cafb161f374321304587f4cb98ebf1bef55bf2ff788dc46cb7599612b056b900","blob_sha":"ee88ddb709bcb3535b86a02e1dac3a1fa606893f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_owner_driver.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_driver.rs"}},
+-    {"relative":"audio_owner_io.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_io.rs","bytes":9702,"sha256":"a0518f83a5b71cd08fa3677a33b2e36177e67e04e8a31e3d8de21820002cfe00","blob_sha":"ad3726f3a605699c148bac5bdc338228c61a2410","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_owner_io.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_io.rs"}},
+-    {"relative":"audio_qualification.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_qualification.py","bytes":8792,"sha256":"22fdce6f688b7e5b0dea1b9f9bbf0db8ccb9dd0851be78b6b902bf204934b058","blob_sha":"ffb85bae5aa95cf666a1dfaf325a77b4ec36d2d5","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_qualification.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_qualification.py"}},
+-    {"relative":"audio_text_artifact.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_artifact.rs","bytes":16365,"sha256":"a625b804b15ad0b6350eefa549a82e77423b49f597838fab3caa17bb5597436a","blob_sha":"ea69a7b6156935d0f133fc3a6177995ac7b208d5","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_text_artifact.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_artifact.rs"}},
+-    {"relative":"audio_text_completion_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_completion_tests.rs","bytes":18372,"sha256":"fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644","blob_sha":"0718bb6e32b05fe987b38be0891354271ff7f261","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_text_completion_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_completion_tests.rs"}},
+-    {"relative":"audio_text_completion.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_completion.rs","bytes":11409,"sha256":"93b7a13871005009510614f0cd11f7da43104b6d76ba781d5dcc6d3ba0d31ee3","blob_sha":"c86813b322cb64e63acdd4520e159fcf9d28c5d5","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_text_completion.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_completion.rs"}},
+-    {"relative":"audio_worker_lib.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_worker_lib.rs","bytes":9253,"sha256":"6326ced7b4e2375106d3dbf71c61a774d3f2ed82d910451d054a0dc176b0e7df","blob_sha":"560dd1f9715cb51bdfbd8b15ad3502fe979f9ed3","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/audio_worker_lib.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_worker_lib.rs"}},
+-    {"relative":"borrow_escape_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_escape_rejected.rs","bytes":270,"sha256":"5e87a6e98d7c9c55dbe8a63ebdb617d91947af60258e1726a72234b870754439","blob_sha":"72ebfc9c2c7a2b6336f186508bd32a68fdd85baf","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/borrow_escape_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_escape_rejected.rs"}},
+-    {"relative":"borrow_mutation_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_mutation_rejected.rs","bytes":302,"sha256":"af0b1497ddf5db869b8ed1904b6000fd1fef5a5719b10dc5a663ec4ce18b4064","blob_sha":"e834043d939b7fd88ad7ccaaa07ac18623ee59eb","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/borrow_mutation_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_mutation_rejected.rs"}},
+-    {"relative":"borrow_ok.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_ok.rs","bytes":643,"sha256":"22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0","blob_sha":"3429442b3b0e5ba5ef7667ca666a717f9975c912","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/borrow_ok.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_ok.rs"}},
+-    {"relative":"BUILD_AUTH.template.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/BUILD_AUTH.template.json","bytes":12250,"sha256":"26671b417bf95409a249888f114f8fbf61711a149aae9b585f885d39b5476a0a","blob_sha":"616edea542c9c837ad8eafb497b87ec3cc70be40","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"build_profile.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/build_profile.py","bytes":1778,"sha256":"a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e","blob_sha":"6e6b62e24ac1bb67b50f9476056031d6167c3007","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/build_profile.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/build_profile.py"}},
+-    {"relative":"byte_inputs.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/byte_inputs.py","bytes":9535,"sha256":"1939da78339afcf995fe66173a3a952a9e346296f0b68a6a29c5f1c111c32e4a","blob_sha":"02bdcb0b7c3c2518785dabc4daddf01db2875c64","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"CACHE_LINK_PAIRS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CACHE_LINK_PAIRS.json","bytes":6302,"sha256":"d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a","blob_sha":"1edeb7aa4d74ebcd32ccb784c437f5d44035567f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/CACHE_LINK_PAIRS.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/CACHE_LINK_PAIRS.json"}},
+-    {"relative":"CACHE_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CACHE_PLAN.json","bytes":29820,"sha256":"655dab916b21be1da88831b1305fccfe9772990a63b662ffac5e0bbf08f4fc1a","blob_sha":"e1bec804226a1fe6a677df4f857841b6468a9748","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/CACHE_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/CACHE_PLAN.json"}},
+-    {"relative":"cache_repair_epoch.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/cache_repair_epoch.py","bytes":30747,"sha256":"f60e77cc5cddd3a6666fffd31647f230ace96ce499821ad51bf14fa1be09b7ca","blob_sha":"893c0ea54dd341285a61423050a69243c5a50291","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/cache_repair_epoch.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"89bab5b51138f6c9e6309de051c9960741b77326","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_11/source_v1/cache_repair_epoch.py"}},
+-    {"relative":"cargo_disk.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/cargo_disk.py","bytes":8957,"sha256":"0c42b58ba2c369619dcccf9f3d77616c62b10f0b1ce48e16e798326b9490d2eb","blob_sha":"7ade470c60baae0fa1f9b3223c153c085c9928d5","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/cargo_disk.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/cargo_disk.py"}},
+-    {"relative":"compile_resources.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/compile_resources.py","bytes":10364,"sha256":"7a1ff912c8c4660f37462644df6b47f2e4e01f302ce3af6a3be27a25f77e7517","blob_sha":"7d794e6392827ffdf788ecb1517f98e1c556a068","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/compile_resources.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"89bab5b51138f6c9e6309de051c9960741b77326","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_11/source_v1/compile_resources.py"}},
+-    {"relative":"compiler_epoch.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/compiler_epoch.py","bytes":8699,"sha256":"853a89537a27387cecc4a4cddc4e82535f25f6ca8ad61b9ba563dc87e2a7aad5","blob_sha":"869854c6d85abc04cb1855f6e6bc11ed8ccf236f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/compiler_epoch.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"4d1a6282c13ed43d8ce4bbd85da7e7a93ede3d5f","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_08/source_v1/compiler_epoch.py"}},
+-    {"relative":"CONFIG_CLOSURE.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CONFIG_CLOSURE.json","bytes":8735,"sha256":"4e986623ae78ed55fd6133fbc6f73153b93a2f61c19a99ce30914c42e2022302","blob_sha":"e1d5c79311b9c77b0db1e2e841ad712ce915d22a","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/CONFIG_CLOSURE.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/source/CONFIG_CLOSURE.json"}},
+-    {"relative":"DEPENDENCY_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/DEPENDENCY_PLAN.json","bytes":845871,"sha256":"68a2ab4ff8b205fc45c6dd3e84f8f2503b46a009add97995b8a862231c978c59","blob_sha":"5c665c300ea8d1400d1d75b9209ad2bb4d532a69","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/DEPENDENCY_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/DEPENDENCY_PLAN.json"}},
+-    {"relative":"event_write_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/event_write_rejected.rs","bytes":234,"sha256":"eacde52bfa7eea172905e71c07be5acbc9e0d08d1031ce40a936231267560692","blob_sha":"f7f54db5a699a09bea6cf30522dd59484cd3aa22","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/event_write_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/event_write_rejected.rs"}},
+-    {"relative":"generation_execution.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/generation_execution.rs","bytes":17124,"sha256":"eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485","blob_sha":"15ad5a0b1a0c3f04b03bbf190f4cd1196b015834","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/generation_execution.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-infer-worker-host/tests/generation_execution.rs"}},
+-    {"relative":"HOST_RUNTIME_EPOCH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/HOST_RUNTIME_EPOCH.json","bytes":5056,"sha256":"dc2d160620127226fc35e51c82412307465b49c8a2a4402f4ae98fdbbf74b7e5","blob_sha":"a6b60bc6877e3cb34e908d63b19a650a662d581b","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"LOCK_GRAPH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/LOCK_GRAPH.json","bytes":316398,"sha256":"62f815053c8b31dd4a523b959f415632f81cc2747909935c2dbe22aa6b32a662","blob_sha":"7e0df1938bc7f0374c265cfeb3331bed631df92d","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/LOCK_GRAPH.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/LOCK_GRAPH.json"}},
+-    {"relative":"memory_model_worker_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/memory_model_worker_tests.rs","bytes":33500,"sha256":"77772ef16ac3946aff726cea5e2e6e943a5891d6b1adcbeb01bb98ede514ddbd","blob_sha":"604d6f114f89128177bd08d0376cc3e1bd8318a5","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/memory_model_worker_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs"}},
+-    {"relative":"memory_model_worker.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/memory_model_worker.rs","bytes":38855,"sha256":"cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760","blob_sha":"da6edd38ddd35b39d2c200909891e573ff19fe88","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/memory_model_worker.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker.rs"}},
+-    {"relative":"MEMORY_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/MEMORY_OVERLAY.json","bytes":7122,"sha256":"22c4bd85e067538f1360b4879a3131f045ea1beda2d4b48565d9fb379d8d4a4d","blob_sha":"05e81204a556102c6caa6a7a4c7887fd8088e97d","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/MEMORY_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_03/source_v1/MEMORY_OVERLAY.json"}},
+-    {"relative":"model_worker_generation.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/model_worker_generation.rs","bytes":10142,"sha256":"30294900d659f88cd4f7bc1735ae53698a7ca26ea153c342e37ffac6e185ed68","blob_sha":"a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/model_worker_generation.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs"}},
+-    {"relative":"MODULES.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/MODULES.json","bytes":60117,"sha256":"be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5","blob_sha":"e4a5965a06b0af917130bd929158e714684a91bc","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/MODULES.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"3681dd297fe6b30b1bd27ca13b20e4d78c5ab655","repo_path":"docs/modules/MODULES.json"}},
+-    {"relative":"ndu_profile_evaluator_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_evaluator_tests.rs","bytes":23633,"sha256":"39f826f0a572de0f26a2f013ee417a7a1b4b520f1cfe3a69693281ad0bcf2a18","blob_sha":"ee0e316cbaca0d6782ddb7d20615eaa29846562d","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ndu_profile_evaluator_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/evaluator_tests.rs"}},
+-    {"relative":"ndu_profile_evaluator.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_evaluator.rs","bytes":27249,"sha256":"678c65a238719842400cc91d462db9889a95d108089fcd4b5b4c90395897ac41","blob_sha":"33d8035d417713e9df685ce228a28b66ccc093b0","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ndu_profile_evaluator.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/evaluator.rs"}},
+-    {"relative":"ndu_profile_owner_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_owner_tests.rs","bytes":11994,"sha256":"f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09","blob_sha":"aea06aeb38db13cbe240cd51d8f2cfb98e7a889c","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ndu_profile_owner_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"101d10a568823fd34f3cff3fba8caf175883d632","repo_path":"codex-rs/hepta-ndu/src/owner_tests.rs"}},
+-    {"relative":"ndu_profile_owner.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_owner.rs","bytes":13070,"sha256":"87ed7598550614a12287e5d1d192753c699576e96600e2d352a61baa61369c8c","blob_sha":"e3e010447e6bed393317e17b7c6875d2e0661d90","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ndu_profile_owner.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/owner.rs"}},
+-    {"relative":"ndu_profile_scoring.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_scoring.rs","bytes":5848,"sha256":"0f222b725365c668dc99e7bff0c9c8908d9e0befe34ce28a94fb29e1254e934d","blob_sha":"b341fcb662a1b50ff66be9202d730fbcfad76e8d","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ndu_profile_scoring.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/scoring.rs"}},
+-    {"relative":"observed_path_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/observed_path_tests.rs","bytes":6810,"sha256":"e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87","blob_sha":"10b599e67c64c214c29041564e020f4e038c1759","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/observed_path_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/observed_path_tests.rs"}},
+-    {"relative":"OBSERVED_PATH.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/OBSERVED_PATH.patch","bytes":694,"sha256":"a0e52233b86271c2b126a34c398ee611b6ba283fb0b3107ca746b3591bb9669e","blob_sha":"8f73101ef94a989150f23c301d23c84eac4b7d55","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/OBSERVED_PATH.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/OBSERVED_PATH.patch"}},
+-    {"relative":"ORIGINAL_BUILD_AUTH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_BUILD_AUTH.json","bytes":7029,"sha256":"5a72778a96e12846c6eef8e186bad7c5e907d00b66ef8322359668057abd7ac7","blob_sha":"783e823922625b6f66d86cf9c86b47086fb7e39c","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ORIGINAL_BUILD_AUTH.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_BUILD_AUTH.json"}},
+-    {"relative":"ORIGINAL_VALIDATION_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_VALIDATION_PLAN.json","bytes":7017,"sha256":"5e651e4d4bc1cd7b52ff7114fd5990079f227f5bf338ea87d1287ad1aa0b1c72","blob_sha":"21162baf4b9aa29a27a6717185c3e53cbe0598f6","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ORIGINAL_VALIDATION_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_VALIDATION_PLAN.json"}},
+-    {"relative":"ORIGINAL_WRAPPER_PROTOCOL_ZH.md","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_WRAPPER_PROTOCOL_ZH.md","bytes":7853,"sha256":"64d6e84c7bf58ea174a891424a57852f994f69d74f5adc5b3db2785899c2539a","blob_sha":"bdad48fb79ca958a3fa93ad6dffa9d137583c466","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/ORIGINAL_WRAPPER_PROTOCOL_ZH.md","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_WRAPPER_PROTOCOL_ZH.md"}},
+-    {"relative":"owned_cache.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/owned_cache.py","bytes":9233,"sha256":"4a58a72182c29d57a9bdec34c4af44d9fa0b2fa2ac281803a25557d7ac3d9b9c","blob_sha":"6a30db440f8e35e5b03efecf86d9a15d71f52dd0","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/owned_cache.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/source/owned_cache.py"}},
+-    {"relative":"owned_command.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/owned_command.py","bytes":10535,"sha256":"3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e","blob_sha":"6b52886a069e834bb7a76ec6302da90ab971b423","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/owned_command.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/owned_command.py"}},
+-    {"relative":"OWNER_REUSE.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/OWNER_REUSE.patch","bytes":2930,"sha256":"44c9d14e84e3f4b8803ed9acad1c4683661da5f8d336b60d0bc019ee82f1dbf0","blob_sha":"efb77d59b4e9d52332ee5b23417376edde572b98","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/OWNER_REUSE.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/OWNER_REUSE.patch"}},
+-    {"relative":"prepare_cache.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/prepare_cache.py","bytes":7123,"sha256":"93db7e3ef4aaa501d9280a55b1e93a0294f1110f8d3175d9b84a57793192ee1d","blob_sha":"655f331ba8f1aee3edc2ceefa5380bd1876fbf4f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/prepare_cache.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/prepare_cache.py"}},
+-    {"relative":"PROFILE_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/PROFILE_OVERLAY.json","bytes":16611,"sha256":"0f478b8b0b27628fbc04f19c5db86f8b76e26b71a4ca245974e391da41abbc64","blob_sha":"e262aae4acda3a678af598e58b8b989141fdf34e","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/PROFILE_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"795732207e33421e6a526f0a932ca42494085638","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_04/source_v1/PROFILE_OVERLAY.json"}},
+-    {"relative":"PROTOCOL_ZH.md","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/PROTOCOL_ZH.md","bytes":13661,"sha256":"8a513adcb9e7d192a325d112c4f3d321051d1d23fd1e8c26cc0629ea2e9e6079","blob_sha":"304ed082196b30c744be625e06f1adb082b42c5f","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"run_stage.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/run_stage.py","bytes":4098,"sha256":"0293456f8f8f4e79aabb03544d29700807c54502854001642ef008b3277d1e87","blob_sha":"3518d059f1e879a9a70d02d30a0f813544eacc18","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"SOURCE_BINDINGS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/SOURCE_BINDINGS.json","bytes":21336,"sha256":"c06df1186632c136c2d09f19e9d94cba15121ccb6a3ae8928a2238d06b00b40d","blob_sha":"06991c6e460540d2cec1c72eacf4af7b06bffd1e","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"SOURCE_FREEZE.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/SOURCE_FREEZE.json","bytes":26293,"sha256":"5bc5c5fb7afa0d7bf7fe854b9a5a03d73e651626978d84b424e944cf3ecbebb7","blob_sha":"cf8bae82b8a42b4fbe4f3c9e02a07a936359dfe4","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"SOURCE_SELECTION.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/SOURCE_SELECTION.json","bytes":769,"sha256":"7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4","blob_sha":"902b593c80b8ef1af2df7946adce9b16caa6ef63","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/SOURCE_SELECTION.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/SOURCE_SELECTION.json"}},
+-    {"relative":"TEST_ATTACH.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/TEST_ATTACH.patch","bytes":332,"sha256":"f70e640a5d5be73f7cb8929bdbfe48e244a922aa6c4926ac1a1070495141aec9","blob_sha":"3d52995cf4c69b72c2f781273e9568221415d46f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/TEST_ATTACH.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/TEST_ATTACH.patch"}},
+-    {"relative":"TOOL_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/TOOL_PLAN.json","bytes":13780,"sha256":"208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473","blob_sha":"51ca68590cb2a6fc17979cbff36af1e1a630d946","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/TOOL_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/TOOL_PLAN.json"}},
+-    {"relative":"warm_state.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/warm_state.py","bytes":12605,"sha256":"d4b09e0b7b3dbbc26068dee2a63bf6b6863ab838df9a4ae30f46e5c798d81afc","blob_sha":"8a9fd7c293ceae8fcc1a1e5007f19d174bf11fbb","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/warm_state.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/warm_state.py"}},
+-    {"relative":"worker_build.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_build.py","bytes":20753,"sha256":"8e3eee4477e7cc6ab5391a59c18a8c439ad0f0b757fe05edcfc4087bd7f47ce0","blob_sha":"e3f3e7eab27c06096230c9812b5f7864f31167d3","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"worker_cache_reuse.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_cache_reuse.py","bytes":9882,"sha256":"c3e23c75a788b84291074482c211b4480ffb998157d77e7e096f3a4342d1513e","blob_sha":"72c79e4950f4db0fe8dc9cd1a1850824e7d5d06f","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/worker_cache_reuse.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02/source_v1/worker_cache_reuse.py"}},
+-    {"relative":"worker_checks.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_checks.py","bytes":15909,"sha256":"cf9e01b3aad6f671d01658fea4600e8fe0f3b7acd4fe0e741b689dde2d25cdd2","blob_sha":"8491ebab16b0563d5151ae1dac65fbe141a5f3b0","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/worker_checks.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/worker_checks.py"}},
+-    {"relative":"worker_disk.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_disk.py","bytes":13065,"sha256":"028a630c6fb6c4d326786da526b999e681695a7aa99c284d0877b5edec98a68d","blob_sha":"da4953fa62dd457eac447cb17f0853ea3e1dedf5","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"worker_inputs.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_inputs.py","bytes":41033,"sha256":"dde2a2b815e17ca332bd5ade35235373a7f1d5b342a7837563ff5d5c4e99209a","blob_sha":"a6bcea9ef9979201291f0ef101cff50b2e242ff2","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"worker_proc_observation.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_proc_observation.py","bytes":8966,"sha256":"81b8824e7cfa2b9239d28c4b48c006cf8032509c9fa1dfb0f93aa710bf00ed45","blob_sha":"f6fe5cb57fdce67d30a1bb3e1aa4e776445a5adb","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
+-    {"relative":"WRAPPER_BINDINGS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/WRAPPER_BINDINGS.json","bytes":9048,"sha256":"8d9a635329868c42d4b082771d690b45243a1a38f9f82c45a655d3943306b5bf","blob_sha":"29b24ca122996067d49ac89e6c504ef2e863af49","source_kind":"unchanged_v11_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1/WRAPPER_BINDINGS.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/WRAPPER_BINDINGS.json"}}
+-  ]
++    {"relative":"AUDIO_LIB.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/AUDIO_LIB.patch","bytes":402,"sha256":"1ce57dfea8586268217abdb178edaaa0cf310bea57c8abe48176dc955c5b09bb","blob_sha":"5742eb8d3875ca867c81a342671be5e9a3a0865f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/AUDIO_LIB.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/AUDIO_LIB.patch"}},
++    {"relative":"AUDIO_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/AUDIO_OVERLAY.json","bytes":6101,"sha256":"979b3bb6f151508408c7e3f31622576aaa5c852df229cd604c4b841ccec87df1","blob_sha":"44cf40f4bb1743cdda7700d3625c85cf8ae00532","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/AUDIO_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/AUDIO_OVERLAY.json"}},
++    {"relative":"audio_owner_driver_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_owner_driver_tests.rs","bytes":9721,"sha256":"6f0f108f17acfe181fc738c01b9a6109464872345833703ef5a75c9f9b09bbc7","blob_sha":"769ca7613241ab7d5b64e42ebb8ff14f99b66ec4","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_driver_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_driver_tests.rs"}},
++    {"relative":"audio_owner_driver.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_owner_driver.rs","bytes":23659,"sha256":"cafb161f374321304587f4cb98ebf1bef55bf2ff788dc46cb7599612b056b900","blob_sha":"ee88ddb709bcb3535b86a02e1dac3a1fa606893f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_driver.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_driver.rs"}},
++    {"relative":"audio_owner_io.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_owner_io.rs","bytes":9702,"sha256":"a0518f83a5b71cd08fa3677a33b2e36177e67e04e8a31e3d8de21820002cfe00","blob_sha":"ad3726f3a605699c148bac5bdc338228c61a2410","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_owner_io.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_owner_io.rs"}},
++    {"relative":"audio_qualification.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_qualification.py","bytes":8792,"sha256":"22fdce6f688b7e5b0dea1b9f9bbf0db8ccb9dd0851be78b6b902bf204934b058","blob_sha":"ffb85bae5aa95cf666a1dfaf325a77b4ec36d2d5","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_qualification.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_qualification.py"}},
++    {"relative":"audio_text_artifact.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_text_artifact.rs","bytes":16365,"sha256":"a625b804b15ad0b6350eefa549a82e77423b49f597838fab3caa17bb5597436a","blob_sha":"ea69a7b6156935d0f133fc3a6177995ac7b208d5","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_artifact.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_artifact.rs"}},
++    {"relative":"audio_text_completion_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_text_completion_tests.rs","bytes":18372,"sha256":"fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644","blob_sha":"0718bb6e32b05fe987b38be0891354271ff7f261","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_completion_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_completion_tests.rs"}},
++    {"relative":"audio_text_completion.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_text_completion.rs","bytes":11409,"sha256":"93b7a13871005009510614f0cd11f7da43104b6d76ba781d5dcc6d3ba0d31ee3","blob_sha":"c86813b322cb64e63acdd4520e159fcf9d28c5d5","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_text_completion.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_text_completion.rs"}},
++    {"relative":"audio_worker_lib.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_worker_lib.rs","bytes":9253,"sha256":"6326ced7b4e2375106d3dbf71c61a774d3f2ed82d910451d054a0dc176b0e7df","blob_sha":"560dd1f9715cb51bdfbd8b15ad3502fe979f9ed3","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/audio_worker_lib.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/audio_worker_lib.rs"}},
++    {"relative":"borrow_escape_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/borrow_escape_rejected.rs","bytes":270,"sha256":"5e87a6e98d7c9c55dbe8a63ebdb617d91947af60258e1726a72234b870754439","blob_sha":"72ebfc9c2c7a2b6336f186508bd32a68fdd85baf","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_escape_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_escape_rejected.rs"}},
++    {"relative":"borrow_mutation_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/borrow_mutation_rejected.rs","bytes":302,"sha256":"af0b1497ddf5db869b8ed1904b6000fd1fef5a5719b10dc5a663ec4ce18b4064","blob_sha":"e834043d939b7fd88ad7ccaaa07ac18623ee59eb","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_mutation_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_mutation_rejected.rs"}},
++    {"relative":"borrow_ok.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/borrow_ok.rs","bytes":643,"sha256":"22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0","blob_sha":"3429442b3b0e5ba5ef7667ca666a717f9975c912","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/borrow_ok.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/borrow_ok.rs"}},
++    {"relative":"BUILD_AUTH.template.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/BUILD_AUTH.template.json","bytes":13111,"sha256":"0c3a34744c810909c3c204f00635f16ad2cd100a5aab7ac8254b46919d7311b5","blob_sha":"edae878e7e3bec00b6238c815165723168c4ccfa","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"build_profile.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/build_profile.py","bytes":1778,"sha256":"a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e","blob_sha":"6e6b62e24ac1bb67b50f9476056031d6167c3007","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/build_profile.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/build_profile.py"}},
++    {"relative":"byte_inputs.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/byte_inputs.py","bytes":9535,"sha256":"8b8316aee49dc46cab0a49c7242d716380f8415aecac2a1622b48ca3ef6dcbeb","blob_sha":"6ecf015dbc409231fbd4cf9aaa379d0614e896dd","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"CACHE_LINK_PAIRS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/CACHE_LINK_PAIRS.json","bytes":6302,"sha256":"d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a","blob_sha":"1edeb7aa4d74ebcd32ccb784c437f5d44035567f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CACHE_LINK_PAIRS.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/CACHE_LINK_PAIRS.json"}},
++    {"relative":"CACHE_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/CACHE_PLAN.json","bytes":29820,"sha256":"655dab916b21be1da88831b1305fccfe9772990a63b662ffac5e0bbf08f4fc1a","blob_sha":"e1bec804226a1fe6a677df4f857841b6468a9748","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CACHE_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/CACHE_PLAN.json"}},
++    {"relative":"cache_repair_epoch.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/cache_repair_epoch.py","bytes":30747,"sha256":"f60e77cc5cddd3a6666fffd31647f230ace96ce499821ad51bf14fa1be09b7ca","blob_sha":"893c0ea54dd341285a61423050a69243c5a50291","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/cache_repair_epoch.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"89bab5b51138f6c9e6309de051c9960741b77326","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_11/source_v1/cache_repair_epoch.py"}},
++    {"relative":"cargo_disk.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/cargo_disk.py","bytes":8957,"sha256":"0c42b58ba2c369619dcccf9f3d77616c62b10f0b1ce48e16e798326b9490d2eb","blob_sha":"7ade470c60baae0fa1f9b3223c153c085c9928d5","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/cargo_disk.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/cargo_disk.py"}},
++    {"relative":"compile_resources.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/compile_resources.py","bytes":15077,"sha256":"2fe2a88bc86e7695ad17a3baf0b863df53afd7d7e8c474f46d7b9be7e5ff525d","blob_sha":"2e0a0fba9b1b0e5c918b2089c2fc9d71fde823f1","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"compiler_epoch.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/compiler_epoch.py","bytes":8699,"sha256":"853a89537a27387cecc4a4cddc4e82535f25f6ca8ad61b9ba563dc87e2a7aad5","blob_sha":"869854c6d85abc04cb1855f6e6bc11ed8ccf236f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/compiler_epoch.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"4d1a6282c13ed43d8ce4bbd85da7e7a93ede3d5f","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_08/source_v1/compiler_epoch.py"}},
++    {"relative":"CONFIG_CLOSURE.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/CONFIG_CLOSURE.json","bytes":8735,"sha256":"4e986623ae78ed55fd6133fbc6f73153b93a2f61c19a99ce30914c42e2022302","blob_sha":"e1d5c79311b9c77b0db1e2e841ad712ce915d22a","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/CONFIG_CLOSURE.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/source/CONFIG_CLOSURE.json"}},
++    {"relative":"DEPENDENCY_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/DEPENDENCY_PLAN.json","bytes":845871,"sha256":"68a2ab4ff8b205fc45c6dd3e84f8f2503b46a009add97995b8a862231c978c59","blob_sha":"5c665c300ea8d1400d1d75b9209ad2bb4d532a69","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/DEPENDENCY_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/DEPENDENCY_PLAN.json"}},
++    {"relative":"event_write_rejected.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/event_write_rejected.rs","bytes":234,"sha256":"eacde52bfa7eea172905e71c07be5acbc9e0d08d1031ce40a936231267560692","blob_sha":"f7f54db5a699a09bea6cf30522dd59484cd3aa22","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/event_write_rejected.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/event_write_rejected.rs"}},
++    {"relative":"generation_execution.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/generation_execution.rs","bytes":17124,"sha256":"eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485","blob_sha":"15ad5a0b1a0c3f04b03bbf190f4cd1196b015834","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/generation_execution.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-infer-worker-host/tests/generation_execution.rs"}},
++    {"relative":"HOST_RUNTIME_EPOCH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/HOST_RUNTIME_EPOCH.json","bytes":5056,"sha256":"4dfd1e66b9e07a882fc68795e2b10a8b3546355ed79aad5ce7fe896f11dcd051","blob_sha":"dfcdfb741cc8521a747ad7c077ce8b03b204ba07","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"LOCK_GRAPH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/LOCK_GRAPH.json","bytes":316398,"sha256":"62f815053c8b31dd4a523b959f415632f81cc2747909935c2dbe22aa6b32a662","blob_sha":"7e0df1938bc7f0374c265cfeb3331bed631df92d","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/LOCK_GRAPH.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/LOCK_GRAPH.json"}},
++    {"relative":"memory_model_worker_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/memory_model_worker_tests.rs","bytes":33500,"sha256":"77772ef16ac3946aff726cea5e2e6e943a5891d6b1adcbeb01bb98ede514ddbd","blob_sha":"604d6f114f89128177bd08d0376cc3e1bd8318a5","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/memory_model_worker_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs"}},
++    {"relative":"memory_model_worker.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/memory_model_worker.rs","bytes":38855,"sha256":"cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760","blob_sha":"da6edd38ddd35b39d2c200909891e573ff19fe88","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/memory_model_worker.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker.rs"}},
++    {"relative":"MEMORY_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/MEMORY_OVERLAY.json","bytes":7122,"sha256":"22c4bd85e067538f1360b4879a3131f045ea1beda2d4b48565d9fb379d8d4a4d","blob_sha":"05e81204a556102c6caa6a7a4c7887fd8088e97d","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/MEMORY_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"665712e71710672aac8ff4e27512fb9878ea6a76","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_03/source_v1/MEMORY_OVERLAY.json"}},
++    {"relative":"model_worker_generation.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/model_worker_generation.rs","bytes":10142,"sha256":"30294900d659f88cd4f7bc1735ae53698a7ca26ea153c342e37ffac6e185ed68","blob_sha":"a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/model_worker_generation.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs"}},
++    {"relative":"MODULES.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/MODULES.json","bytes":60117,"sha256":"be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5","blob_sha":"e4a5965a06b0af917130bd929158e714684a91bc","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/MODULES.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"3681dd297fe6b30b1bd27ca13b20e4d78c5ab655","repo_path":"docs/modules/MODULES.json"}},
++    {"relative":"ndu_profile_evaluator_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ndu_profile_evaluator_tests.rs","bytes":23633,"sha256":"39f826f0a572de0f26a2f013ee417a7a1b4b520f1cfe3a69693281ad0bcf2a18","blob_sha":"ee0e316cbaca0d6782ddb7d20615eaa29846562d","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_evaluator_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/evaluator_tests.rs"}},
++    {"relative":"ndu_profile_evaluator.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ndu_profile_evaluator.rs","bytes":27249,"sha256":"678c65a238719842400cc91d462db9889a95d108089fcd4b5b4c90395897ac41","blob_sha":"33d8035d417713e9df685ce228a28b66ccc093b0","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_evaluator.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/evaluator.rs"}},
++    {"relative":"ndu_profile_owner_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ndu_profile_owner_tests.rs","bytes":11994,"sha256":"f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09","blob_sha":"aea06aeb38db13cbe240cd51d8f2cfb98e7a889c","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_owner_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"101d10a568823fd34f3cff3fba8caf175883d632","repo_path":"codex-rs/hepta-ndu/src/owner_tests.rs"}},
++    {"relative":"ndu_profile_owner.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ndu_profile_owner.rs","bytes":13070,"sha256":"87ed7598550614a12287e5d1d192753c699576e96600e2d352a61baa61369c8c","blob_sha":"e3e010447e6bed393317e17b7c6875d2e0661d90","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_owner.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/owner.rs"}},
++    {"relative":"ndu_profile_scoring.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ndu_profile_scoring.rs","bytes":5848,"sha256":"0f222b725365c668dc99e7bff0c9c8908d9e0befe34ce28a94fb29e1254e934d","blob_sha":"b341fcb662a1b50ff66be9202d730fbcfad76e8d","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ndu_profile_scoring.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"f10639a7423c185d277c39a9b71375f44852fcbe","repo_path":"codex-rs/hepta-ndu/src/scoring.rs"}},
++    {"relative":"observed_path_tests.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/observed_path_tests.rs","bytes":6810,"sha256":"e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87","blob_sha":"10b599e67c64c214c29041564e020f4e038c1759","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/observed_path_tests.rs","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/observed_path_tests.rs"}},
++    {"relative":"OBSERVED_PATH.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/OBSERVED_PATH.patch","bytes":694,"sha256":"a0e52233b86271c2b126a34c398ee611b6ba283fb0b3107ca746b3591bb9669e","blob_sha":"8f73101ef94a989150f23c301d23c84eac4b7d55","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/OBSERVED_PATH.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/OBSERVED_PATH.patch"}},
++    {"relative":"ORIGINAL_BUILD_AUTH.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ORIGINAL_BUILD_AUTH.json","bytes":7029,"sha256":"5a72778a96e12846c6eef8e186bad7c5e907d00b66ef8322359668057abd7ac7","blob_sha":"783e823922625b6f66d86cf9c86b47086fb7e39c","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_BUILD_AUTH.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_BUILD_AUTH.json"}},
++    {"relative":"ORIGINAL_VALIDATION_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ORIGINAL_VALIDATION_PLAN.json","bytes":7017,"sha256":"5e651e4d4bc1cd7b52ff7114fd5990079f227f5bf338ea87d1287ad1aa0b1c72","blob_sha":"21162baf4b9aa29a27a6717185c3e53cbe0598f6","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_VALIDATION_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_VALIDATION_PLAN.json"}},
++    {"relative":"ORIGINAL_WRAPPER_PROTOCOL_ZH.md","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/ORIGINAL_WRAPPER_PROTOCOL_ZH.md","bytes":7853,"sha256":"64d6e84c7bf58ea174a891424a57852f994f69d74f5adc5b3db2785899c2539a","blob_sha":"bdad48fb79ca958a3fa93ad6dffa9d137583c466","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/ORIGINAL_WRAPPER_PROTOCOL_ZH.md","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/ORIGINAL_WRAPPER_PROTOCOL_ZH.md"}},
++    {"relative":"owned_cache.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/owned_cache.py","bytes":9233,"sha256":"4a58a72182c29d57a9bdec34c4af44d9fa0b2fa2ac281803a25557d7ac3d9b9c","blob_sha":"6a30db440f8e35e5b03efecf86d9a15d71f52dd0","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/owned_cache.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/source/owned_cache.py"}},
++    {"relative":"owned_command.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/owned_command.py","bytes":10535,"sha256":"3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e","blob_sha":"6b52886a069e834bb7a76ec6302da90ab971b423","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/owned_command.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/owned_command.py"}},
++    {"relative":"OWNER_REUSE.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/OWNER_REUSE.patch","bytes":2930,"sha256":"44c9d14e84e3f4b8803ed9acad1c4683661da5f8d336b60d0bc019ee82f1dbf0","blob_sha":"efb77d59b4e9d52332ee5b23417376edde572b98","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/OWNER_REUSE.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/OWNER_REUSE.patch"}},
++    {"relative":"prepare_cache.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/prepare_cache.py","bytes":7123,"sha256":"93db7e3ef4aaa501d9280a55b1e93a0294f1110f8d3175d9b84a57793192ee1d","blob_sha":"655f331ba8f1aee3edc2ceefa5380bd1876fbf4f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/prepare_cache.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/prepare_cache.py"}},
++    {"relative":"PROFILE_OVERLAY.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/PROFILE_OVERLAY.json","bytes":16611,"sha256":"0f478b8b0b27628fbc04f19c5db86f8b76e26b71a4ca245974e391da41abbc64","blob_sha":"e262aae4acda3a678af598e58b8b989141fdf34e","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/PROFILE_OVERLAY.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"795732207e33421e6a526f0a932ca42494085638","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_04/source_v1/PROFILE_OVERLAY.json"}},
++    {"relative":"PROTOCOL_ZH.md","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/PROTOCOL_ZH.md","bytes":9040,"sha256":"bab2a4eaa5d93dd44676adcc38e79620d286e3edb0d55aab8a2b251361a531d3","blob_sha":"778a27728f68ccb6a6ef0e84f435cfa74352ba4f","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"run_stage.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/run_stage.py","bytes":4362,"sha256":"59d4d54fbfec225bde4ac333de8fc767148501f4502eb37948a29913b230086f","blob_sha":"f64e6c459adc5cf0c29c12c3270e6c78bc663cda","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"SOURCE_BINDINGS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/SOURCE_BINDINGS.json","bytes":27192,"sha256":"320bf2de1f75dadd0afe7a4163e96ab6b509fb9e00d0767f5a6db1bfae656b03","blob_sha":"476c51e55d78436346f12c9cc2419fc03e96bec4","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"SOURCE_FREEZE.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/SOURCE_FREEZE.json","bytes":28008,"sha256":"d71732369bb342fe826b62080fb29335fe546241a28926d2480d06eb6a63f242","blob_sha":"ad8ddfe3b25aa3652209f085067310855205c5eb","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"SOURCE_SELECTION.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/SOURCE_SELECTION.json","bytes":769,"sha256":"7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4","blob_sha":"902b593c80b8ef1af2df7946adce9b16caa6ef63","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/SOURCE_SELECTION.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/SOURCE_SELECTION.json"}},
++    {"relative":"TEST_ATTACH.patch","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/TEST_ATTACH.patch","bytes":332,"sha256":"f70e640a5d5be73f7cb8929bdbfe48e244a922aa6c4926ac1a1070495141aec9","blob_sha":"3d52995cf4c69b72c2f781273e9568221415d46f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/TEST_ATTACH.patch","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/TEST_ATTACH.patch"}},
++    {"relative":"TOOL_PLAN.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/TOOL_PLAN.json","bytes":13780,"sha256":"208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473","blob_sha":"51ca68590cb2a6fc17979cbff36af1e1a630d946","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/TOOL_PLAN.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/TOOL_PLAN.json"}},
++    {"relative":"warm_state.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/warm_state.py","bytes":12605,"sha256":"d4b09e0b7b3dbbc26068dee2a63bf6b6863ab838df9a4ae30f46e5c798d81afc","blob_sha":"8a9fd7c293ceae8fcc1a1e5007f19d174bf11fbb","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/warm_state.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"0d1e29c9360b1033496d270f18572f93ab0ef9d7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_10/source_v1/warm_state.py"}},
++    {"relative":"worker_build.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_build.py","bytes":21240,"sha256":"c27f563a0d3be3218503f357c71ead17a24ea265493ac00f0b9838946ad69aa8","blob_sha":"cffcb73790061afb9db2a1af25e93a721b26e95e","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"worker_cache_reuse.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_cache_reuse.py","bytes":9882,"sha256":"c3e23c75a788b84291074482c211b4480ffb998157d77e7e096f3a4342d1513e","blob_sha":"72c79e4950f4db0fe8dc9cd1a1850824e7d5d06f","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_cache_reuse.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_02/source_v1/worker_cache_reuse.py"}},
++    {"relative":"worker_checks.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_checks.py","bytes":15909,"sha256":"cf9e01b3aad6f671d01658fea4600e8fe0f3b7acd4fe0e741b689dde2d25cdd2","blob_sha":"8491ebab16b0563d5151ae1dac65fbe141a5f3b0","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/worker_checks.py","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"6f6d40552b703486e69af7467f87e2418a78c47a","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_06/source_v1/worker_checks.py"}},
++    {"relative":"worker_disk.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_disk.py","bytes":13181,"sha256":"09636c3fa690d25bc202201a356721669cf28d635cd092d040d234507b697f7b","blob_sha":"c2b8cedde16dc9a4a3e3f654829fb91ae7289ea1","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"worker_inputs.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_inputs.py","bytes":48960,"sha256":"ff02817accea3d9eae19a51c8b75d595058cfb244312f9a4c6c45bac41366832","blob_sha":"7b56ed4df90e4a9df9018f53da9351b5a1051756","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"worker_proc_observation.py","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/worker_proc_observation.py","bytes":9130,"sha256":"356a349c8b093cedc4784dbb4f8abb9c1ba3fa93b670a4a98f2c16755e1f9ce8","blob_sha":"539792641cdc9492369221f2a144614d7e7fc39e","source_kind":"new_immutable_blob","normal_ref":null,"normal_publication_by_Root_pending":true},
++    {"relative":"WRAPPER_BINDINGS.json","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/WRAPPER_BINDINGS.json","bytes":9048,"sha256":"8d9a635329868c42d4b082771d690b45243a1a38f9f82c45a655d3943306b5bf","blob_sha":"29b24ca122996067d49ac89e6c504ef2e863af49","source_kind":"unchanged_v12_payload","reuse_native_source":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/WRAPPER_BINDINGS.json","copy_requires_full_input_and_output_SHA":true,"normal_ref":{"ref":"220ce93aa86e15a41003f80bbda7a5b9791731cb","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/real_validation_v1/source/WRAPPER_BINDINGS.json"}},
++    {"relative":"audio_text_completion_tests.split.rs","destination":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/audio_text_completion_tests.split.rs","bytes":18646,"sha256":"33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d","blob_sha":"14e63d690b1dbc5c9071b5381ff65b74705948c6","source_kind":"new_immutable_blob","normal_ref":{"ref":"6214d7188574ca7ff22f8a7aeadbbb23f71aa8c7","repo_path":"research/ndu_completion_20261219/generation_worker_observed_path_20261222/audio_fixture_split_v1/audio_text_completion_tests.rs"},"normal_publication_by_Root_pending":false,"source_is_already_reviewed_full_candidate":true}
++  ],
++  "runtime_only_checkout_fixture_replacement": "codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs",
++  "installed_6810_macro_read_only": true
+ }
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,11 +1,11 @@
+ {
+-  "schema": "ndu.worker.current-root-successor-one-request.v12",
++  "schema": "ndu.worker.actual-v12-fixture-one-request.v13",
+   "source_only": true,
+   "executed": false,
+   "request_template": {
+     "host": "rog",
+     "executable": "/usr/bin/python3.14",
+-    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
++    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
+     "timeout_seconds": 1800,
+     "memory_max_bytes": 4294967296,
+     "cpu_quota_percent": 200,
+@@ -13,31 +13,30 @@
+       "-I",
+       "-S",
+       "-B",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1/run_stage.py",
+-      "5bc5c5fb7afa0d7bf7fe854b9a5a03d73e651626978d84b424e944cf3ecbebb7",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1/run_stage.py",
++      "d71732369bb342fe826b62080fb29335fe546241a28926d2480d06eb6a63f242",
+       "build",
+-      "ROOT_ACTUAL_V12_BUILD_AUTH_SHA256"
++      "ROOT_ACTUAL_V13_BUILD_AUTH_SHA256"
+     ],
+-    "idempotency_key": "ndu-worker-current-root-joined-epoch-original17-audio23-282018167c22-v12"
++    "idempotency_key": "ndu-worker-actual-v12-audio-fixture-original17-audio23-282018167c22-v13"
+   },
+-  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json",
++  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json",
+   "authority_template": {
+-    "bytes": 12250,
+-    "sha256": "26671b417bf95409a249888f114f8fbf61711a149aae9b585f885d39b5476a0a",
+-    "blob": "616edea542c9c837ad8eafb497b87ec3cc70be40",
+-    "lines": 375
++    "bytes": 13111,
++    "sha256": "0c3a34744c810909c3c204f00635f16ad2cd100a5aab7ac8254b46919d7311b5",
++    "blob": "edae878e7e3bec00b6238c815165723168c4ccfa"
+   },
+   "authority_fill_fields": [
+     "source_freeze_sha256"
+   ],
+   "source_freeze": {
+-    "bytes": 26293,
+-    "sha256": "5bc5c5fb7afa0d7bf7fe854b9a5a03d73e651626978d84b424e944cf3ecbebb7",
+-    "blob": "cf8bae82b8a42b4fbe4f3c9e02a07a936359dfe4"
++    "bytes": 28008,
++    "sha256": "d71732369bb342fe826b62080fb29335fe546241a28926d2480d06eb6a63f242",
++    "blob": "ad8ddfe3b25aa3652209f085067310855205c5eb"
+   },
+-  "materialization_files": 63,
+-  "materialization_bytes": 1945756,
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
++  "materialization_files": 64,
++  "materialization_bytes": 1981884,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
+   "canonical_checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+   "canonical_cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+   "canonical_target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+@@ -86,14 +85,14 @@
+     "source_publication": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"
+   },
+   "stage_order": [
+-    "Root verifies complete63 source bytes, fixed prior r2/r3 and v11 failure originals; writes only new v12 source and exact BUILD_AUTH",
+-    "all123 static source identities; SOURCE/RUN_ROOT/OUTPUT and freeze/current authority paths must match; complete v11 RESULT/MF retained compactly",
+-    "all original v9/r2/v10/observation/r3 and older failure admissions; corrected HOST_RUNTIME_EPOCH.new_root must equal v12 RUN_ROOT; six epoch originals and complete97 profile unchanged",
+-    "original owned-cache/proc and first complete current14-root baseline under unchanged numeric caps",
+-    "complete canonical v6 source/evidence and2268 cache; existing MODULES read-only; original6776B native macro and full10461 tree",
+-    "one fixed macro backup/temp/replace/fsync/readback; full10461/110391927B tree",
+-    "original6 profile tests, one locked offline shared worker compile,4 borrow,4 runtime,3 memory,23 audio in10 original commands",
+-    "all original closes plus complete v11 RESULT/MF reread with same pin/metadata/compact facts; original exact result/output gates and final strict14-root sample"
++    "Root verifies complete64 source bytes and all fixed evidence; writes only new v13 source and exact BUILD_AUTH",
++    "bootstrap65/4MiB then all127 static source identities; exact current SOURCE/RUN_ROOT/OUTPUT/freeze/authority paths; v12 RESULT/MF full reads with compact facts",
++    "all original v11 and older failure/r2/r3 admissions; HOST_RUNTIME_EPOCH.new_root exactly v13; original six evidence files and complete97 profile",
++    "original owned-cache/proc and first complete current15-root baseline under unchanged numeric caps",
++    "complete canonical v6 source/evidence and2268 cache; compose installed MODULES+6810-byte macro and exact v12 full10461/110391927 tree; actual tree_identities before return",
++    "only equivalent audio fixture backup/temp/replace/fsync/readback; complete10461/110392201 tree and manifest",
++    "original6 profile tests; one locked offline worker compile;4 borrow,4 runtime,3 memory,23 audio in10 original commands",
++    "all original closes plus complete v12 RESULT/MF reread with same pin/metadata/compact facts; all127 source identities and full tree; original exact result/output gates and strict15-root scan"
+   ],
+   "original_command_case_block_unchanged": true,
+   "expected_owned_commands": 10,
+@@ -129,37 +128,39 @@
+     "scan_attempts": 600
+   },
+   "bootstrap": {
+-    "files": 64,
+-    "returned_bytes": 1953479,
++    "files": 65,
++    "returned_bytes": 1989607,
+     "per_read_extra_byte_reservation": true,
+-    "summed_request_upper": 1953543,
++    "summed_request_upper": 1989672,
+     "cap_bytes": 4194304,
+-    "cap_calls": 64
++    "cap_calls": 65,
++    "explicit_payloads": 63,
++    "explicit_external_inputs": 63
+   },
+   "fixed_domains": {
+-    "roots": 14,
++    "roots": 15,
+     "original_assets": 1,
+-    "retained": 11,
++    "retained": 12,
+     "active": 2,
+     "repair_root_count": 1
+   },
+-  "source_identity_count": 123,
+-  "external_identity_count": 60,
++  "source_identity_count": 127,
++  "external_identity_count": 63,
+   "no_new_cache_or_tree_copy": true,
+   "no_GETs": true,
+   "existing_MODULES_writes": 0,
+-  "macro_additional_native_bytes": 34,
++  "macro_additional_native_bytes": 0,
+   "no_global_writer_or_namespace_CAS_claim": true,
+   "new_after_gate_alias_whitelist": false,
+   "evidence_required": [
+     "integer exit0, complete/durable/terminal_confirmed, dual EOF and no timeout/cancel",
+-    "all40 current exact cases and10 fully closed original commands",
+-    "all31 fixed v9/r2/v10/observation/r3 evidence files and complete v11 RESULT/MF read in each of two passes; compact v11 records only",
++    "all40 current exact cases and10 fully closed original commands, no prior-six aggregation",
++    "all original saved failures/r2/r3 evidence admissions and before/after gates; new v12 RESULT/MF full reads with compact facts; actual v12 whole tree",
+     "all original owned1278 and original/warm2268 bytes, fixed pairs and unchanged nlink gates",
+     "all10461 exact final checkout files and strict same97-row current compiler profile before/after",
+-    "all123 current static source identities and original100 warm source pins; exact current AUTH",
+-    "all14 current retained/active domains with full scans; retained baselines equal first complete current-v12 observation",
+-    "complete outputs under original caps; no late failure; v11 remains historical failure"
++    "all127 current source identities and original100 warm source pins; exact current AUTH",
++    "all15 current retained/active domains under unchanged numeric caps; stable current retained baselines; no global writer claim",
++    "complete new outputs without late failure; v12 remains historical H1,6 PASS,compile101"
+   ],
+   "encoder8_included": false,
+   "thin4_included": false,
+@@ -169,16 +170,16 @@
+   "actual_Cargo": null,
+   "actual_tests": null,
+   "materialization_map": {
+-    "bytes": 43117,
+-    "sha256": "ef9c5bc6aa970b8745ed576401a2e05703bc1c14fcf149b72b813a709eee6ca4",
+-    "blob": "191286e7aeea2fd05e0735b19c460a62f3326709"
++    "bytes": 43672,
++    "sha256": "f697d40dc4cd941fa89a0fad27243dab8e15e152ff2ab201d806255e05fd6cd1",
++    "blob": "190a65e2aef8484eb08b04d7232254021289d193"
+   },
+   "normal_ref_reuse": {
+-    "bytes": 18261,
+-    "sha256": "83f6e5736f6957697b921db14107d832754306c711bfd035ffcf63e43a9262be",
+-    "blob": "9288f5ed1ad8f93c41b8999129269ebe47f39a4b"
++    "bytes": 32798,
++    "sha256": "7b694445857787e4f8712a95e3f0a7a8e8f5854ba9840dff0b9903fe75fb7725",
++    "blob": "e19aa6e51d2815dba08ee86655a0bd73d4c54be4"
+   },
+-  "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
++  "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
+   "actual_v10_H": {
+     "job_id": "1a2add19e00-d253-27838",
+     "request_digest": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914",
+@@ -292,16 +293,42 @@
+     }
+   },
+   "current_root_semantic_contract": {
+-    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
+-    "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/validation_run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/transport_v1/BUILD_AUTH.json"
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
++    "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1",
++    "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/transport_v1/BUILD_AUTH.json"
+   },
+   "new_epoch_plan_payload": {
+     "name": "source_v1/HOST_RUNTIME_EPOCH.json",
+     "bytes": 5056,
+-    "sha256": "dc2d160620127226fc35e51c82412307465b49c8a2a4402f4ae98fdbbf74b7e5",
+-    "blob": "a6b60bc6877e3cb34e908d63b19a650a662d581b",
+-    "lines": 132
++    "sha256": "4dfd1e66b9e07a882fc68795e2b10a8b3546355ed79aad5ce7fe896f11dcd051",
++    "blob": "dfcdfb741cc8521a747ad7c077ce8b03b204ba07"
++  },
++  "fixture_additional_native_bytes": 274,
++  "actual_v12_H": {
++    "job_id": "1a2ae4441ed-d253-28524",
++    "request_digest": "bdeefa030c2bbec313e51a586a07bfb414e27fccbd1d63321c62ddef4f217ed8",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "actual_v12_files": {
++    "RESULT.json": {
++      "bytes": 4646628,
++      "sha256": "becf7456bdf0662195f190bc7e46a23a954cf795fb53f0562a5d95b153dd17a2"
++    },
++    "OUTPUT_MANIFEST.json": {
++      "bytes": 1736,
++      "sha256": "18e6148e7df9ff9eadc6689255b57da9143ee5ae7c69af1febef447d36e43208"
++    },
++    "PATCHED_TREE_MANIFEST.json": {
++      "bytes": 1782434,
++      "sha256": "a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"
++    }
+   }
+ }

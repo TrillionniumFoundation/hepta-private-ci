@@ -1,0 +1,94 @@
+{
+  "attempted_not_passed": 1,
+  "bootstrap_read_reservation": 19059,
+  "cases": [
+    {
+      "attempted": true,
+      "name": "T01_tail_contract_nonvacuous",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 0,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T02_tail_fixed_call_table_and_accesses",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 1,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T03_tail_original_f3_contract_and_normal_domain",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 2,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T04_tail_no_callee_private_readback",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 3,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T05_tail_complete_external_byte_projection",
+      "negative_control": false,
+      "passed": true,
+      "query_index": 4,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "T06_tail_return_slot_and_epilogue",
+      "negative_control": false,
+      "passed": false,
+      "query_index": 5,
+      "status": "incomplete"
+    }
+  ],
+  "cleanup_errors": [],
+  "compiler_before_after_equal": true,
+  "elapsed_before_metadata_seconds": 37.96507631498389,
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: conditional tail validation incomplete:E_HIA_SAFE_CORE: copy obligation:tail_return_slot_and_epilogue",
+    "notes": [],
+    "type": "SafeCoreRejected"
+  },
+  "inherited_before_after_equal": true,
+  "input_before_after_equal": true,
+  "neural_model_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "new_leaf_solver_calls": 0,
+  "new_solver_checks": {
+    "answers": {
+      "sat": 1,
+      "unknown": 1,
+      "unsat": 4
+    },
+    "planned_max": 9,
+    "returned": 6,
+    "started": 6
+  },
+  "not_run_cases": 7,
+  "old_buffer_solver_checks_reexecuted": 0,
+  "passed": false,
+  "production_adopted": false,
+  "requires_actual_H0_and_full_EOF": true,
+  "schema": "ndu.affine-publish-tail-qualification.v1",
+  "source_before_after_equal": true,
+  "tracked_io_before_metadata": {
+    "os_close_attempts": 2269,
+    "os_open_attempts": 2269,
+    "os_read_calls": 5116,
+    "read_calls": 2269,
+    "read_reserved": 73648342,
+    "read_returned": 73646073
+  },
+  "whole_affine_proved": false
+}

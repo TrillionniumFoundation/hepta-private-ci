@@ -1,0 +1,43 @@
+# H=3核心两源：独立静态审阅
+
+结论：指定public_model.py与public_oracle.py全文静态审阅暂未发现确定功能错误。此结论不覆盖尚未交付的reference/fixtures、不代表实际求解通过；只读/AST，无模型、oracle或枚举执行。
+
+public_model.py：91行/4062B，SHA f5c6c2c3cea8e3a6fcd8bfaa85f1ca9782ec10540cfe570762b5a70ba05c5c58。
+public_oracle.py：110行/4743B，SHA 0c58387bf946a6b3119d7422f286df3339f8b98718f74938a4591bc4f94b6f62。
+作者CORE_MANIFEST：450a9e39d71760bb72f4bb50ab96909288f60ccf2fa64cea5caef41f3d3b3fa6。实际全文读取2a6244/0。
+
+## 1．信息结构
+
+root.history为空，所有history全局唯一，每条后继history严格等于parent+(action,receipt)。因此没有压缩DAG或同一公开历史的两个独立决策节点。一个action内相同receipt强制相同child；child的remaining/budget一致性同时强制这些结果有同一duration/charge。不能靠隐藏结果索引为同receipt安排不同策略。
+
+相同receipt/child的不同结果可以有不同flow；DP将它们加权，而policy不读取回放器的mass、paid_flow或隐藏结果序号。因此未把离线保留的隐藏回报自动提升成策略信息。
+
+范围：输入必须已是正确的公开history/belief核。验证器只能检查结构，不能知道某个receipt标签是否实际可观测，也不能独立证明贝叶斯聚合正确。隐藏/公开bit和u fixtures需要据真实信息约定构造，不能只给隐藏原子换公开名字。
+
+## 2．正支持可完成性先于最优值
+
+Profile要求每action概率是非负Fraction并严格和为1；每个正概率结果在safe中检查duration、各预算分量和后继viable。没有epsilon裁剪，任意小正概率的高费用/无法完成结果都使动作不安全。
+
+p=0结果保留在输入语法闭包，并接受同样的类型/后继状态一致性约束；safe、solve和replay三处均跳过其执行。故零概率的语法负预算/过时后继不被误算为实际失败路径。支持在真实部署中是否为0，仍属于冻结物理核的来源条件。
+
+负remaining或负budget先于committed检查被拒；非STOP至少耗一格。每个STOP源必须mask=3、受支持结算费用/时长可付，且Profile强制child.committed=true。committed必须mask=3且无动作，故结算后不能继续行动或再收费。mask完成但未提交的h=0状态不会自动成功，只可能通过可付费的零时长STOP完成。
+
+## 3．最优值和同一见证
+
+viable=False返回None；可行非终态才形成候选，其best直接取全部安全动作的真实Fraction最大值，没有免费0初始化。全部值为负仍返回真实负最优。
+
+子值先优化再按非负物理概率及正discount组合，是当前局部仿射目标的合法归纳。profile.beta是单位时钟折扣因子，不是CE风险参数。此核心未实现一般非线性aggregator，也不宣称对受共享神经参数约束的政策库自由拼接最优。
+
+policy合并保留根动作和各正概率子见证；同child若出现多次，必须选同动作。replay从原始动作outcomes重新逐路径累积flow、折扣、实际charge和history；最后同时核总概率1、同policy可达键集合及报告value精确相等，没有用最高值与最低费分别拼接。
+
+committed值为beta^remaining×payoff；回放前缀discount再乘此值，使固定终点折扣不因提前提交而缩短。各段flow在其真实开始折扣累积。componentwise_worst_charge明确是各资源分量最坏值，可来自不同叶，不伪称存在同一个同时达所有分量最大值的路径。
+
+## 4．后续协议及fixtures需要明确的范围
+
+- tied_actions仅是当前solve节点的动作并列；根唯一动作不等于完整policy唯一。下游有tie时不得由根列表推断gradient_contract的严格全policy gap。
+- 回放charge从该profile.root开始累计；先前encoder/lookup/规划费用须由root状态/前置动作或单独账本声明，不能从这两个源码推断已覆盖全部外部计算费。
+- flow与硬charge是分别声明的输入。fixture应独立核费用定价和折扣，不能把schema通过当成实际费用来源正确。
+- 大量合同由assert实施，正式外层必须拒绝-O并核sys.flags.optimize==0和__debug__；本次静态审不代替该运行门。
+- 枚举参照须从每个公开节点的原始动作笛卡尔积开始，独立逐路径筛可行，不用Oracle.safe/viable/solve过滤。未审其代码前不称独立优化路线已经建立。
+
+下一步在作者定版reference和fixtures后继续完整静态核对：隐藏/公开信息对照、零概率与稀有高费、收费STOP/吸收、负值、固定H折扣、同见证回放及明确枚举计数。没有新增或执行测试。

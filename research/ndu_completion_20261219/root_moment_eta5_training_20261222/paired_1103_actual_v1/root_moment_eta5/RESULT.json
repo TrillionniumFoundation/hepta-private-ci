@@ -1,0 +1,360 @@
+{
+  "arm": "joint",
+  "buffers_unchanged": true,
+  "changed_parameters": [
+    "alpha",
+    "beta",
+    "theta.encoder__0__bias",
+    "theta.encoder__0__weight",
+    "theta.encoder__2__bias",
+    "theta.encoder__2__weight",
+    "theta.image_head__bias",
+    "theta.image_head__weight",
+    "theta.image_refiner__0__bias",
+    "theta.image_refiner__0__weight",
+    "theta.image_refiner__2__bias",
+    "theta.image_refiner__2__weight",
+    "theta.text_head__bias",
+    "theta.text_head__weight",
+    "theta.text_refiner__0__bias",
+    "theta.text_refiner__0__weight",
+    "theta.text_refiner__2__bias",
+    "theta.text_refiner__2__weight"
+  ],
+  "completed_updates": 600,
+  "cpu_seconds": 20.297646814,
+  "eta": 5,
+  "final_training": {
+    "macs": 7185.17966603168,
+    "quality": 0.8445594697366628,
+    "root_moment_eta5": 0.14216468651700812,
+    "route_probability": [
+      0.6839252497544743,
+      0.3155174443308105,
+      0.0005129269549072729,
+      1.1083241384840175e-05,
+      3.3295718423547736e-05
+    ],
+    "utility": 0.8086335714065045
+  },
+  "fixed_parameters_unchanged": true,
+  "initial_arrays_decoded": {
+    "actor": {
+      "bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "initial_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "initial_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "mean": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "population_std": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "scale": {
+        "bytes": 768,
+        "dtype": "<f8",
+        "shape": [
+          96
+        ]
+      },
+      "standard_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "standard_initial_bias": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "shape": [
+          3
+        ]
+      },
+      "standard_initial_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "standard_weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      },
+      "weight": {
+        "bytes": 2304,
+        "dtype": "<f8",
+        "shape": [
+          96,
+          3
+        ]
+      }
+    },
+    "generator": {
+      "actor.0.bias": {
+        "bytes": 64,
+        "dtype": "<f4",
+        "shape": [
+          16
+        ]
+      },
+      "actor.0.weight": {
+        "bytes": 5952,
+        "dtype": "<f4",
+        "shape": [
+          16,
+          93
+        ]
+      },
+      "actor.2.bias": {
+        "bytes": 12,
+        "dtype": "<f4",
+        "shape": [
+          3
+        ]
+      },
+      "actor.2.weight": {
+        "bytes": 192,
+        "dtype": "<f4",
+        "shape": [
+          3,
+          16
+        ]
+      },
+      "encoder.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "encoder.0.weight": {
+        "bytes": 16384,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          128
+        ]
+      },
+      "encoder.2.bias": {
+        "bytes": 64,
+        "dtype": "<f4",
+        "shape": [
+          16
+        ]
+      },
+      "encoder.2.weight": {
+        "bytes": 2048,
+        "dtype": "<f4",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "image_head.bias": {
+        "bytes": 256,
+        "dtype": "<f4",
+        "shape": [
+          64
+        ]
+      },
+      "image_head.weight": {
+        "bytes": 4096,
+        "dtype": "<f4",
+        "shape": [
+          64,
+          16
+        ]
+      },
+      "image_refiner.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "image_refiner.0.weight": {
+        "bytes": 11520,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          90
+        ]
+      },
+      "image_refiner.2.bias": {
+        "bytes": 256,
+        "dtype": "<f4",
+        "shape": [
+          64
+        ]
+      },
+      "image_refiner.2.weight": {
+        "bytes": 8192,
+        "dtype": "<f4",
+        "shape": [
+          64,
+          32
+        ]
+      },
+      "text_head.bias": {
+        "bytes": 40,
+        "dtype": "<f4",
+        "shape": [
+          10
+        ]
+      },
+      "text_head.weight": {
+        "bytes": 640,
+        "dtype": "<f4",
+        "shape": [
+          10,
+          16
+        ]
+      },
+      "text_refiner.0.bias": {
+        "bytes": 128,
+        "dtype": "<f4",
+        "shape": [
+          32
+        ]
+      },
+      "text_refiner.0.weight": {
+        "bytes": 11520,
+        "dtype": "<f4",
+        "shape": [
+          32,
+          90
+        ]
+      },
+      "text_refiner.2.bias": {
+        "bytes": 40,
+        "dtype": "<f4",
+        "shape": [
+          10
+        ]
+      },
+      "text_refiner.2.weight": {
+        "bytes": 1280,
+        "dtype": "<f4",
+        "shape": [
+          10,
+          32
+        ]
+      }
+    }
+  },
+  "initial_training": {
+    "macs": 7238.706693099558,
+    "quality": 0.8180171960075455,
+    "root_moment_eta5": 0.1802862628785541,
+    "route_probability": [
+      0.6711954173105267,
+      0.3264009720427297,
+      0.002399848611697617,
+      2.7139338996939514e-06,
+      1.0481011464157893e-06
+    ],
+    "utility": 0.7818236625420477
+  },
+  "loss_reduction": "mean_per_context_joint_moment",
+  "measured_scope": "initial scoring, updates, saves and final scoring; setup excluded",
+  "numeric_scope": "continuous_F64_surrogate_not_physical_qplus",
+  "optimizer_state_reinitialized": true,
+  "parameter_after": {
+    "alpha": "ed9edd94aa26a3cac935c8dd580968b04facc6a0ff89069abe2e101dc83638bf",
+    "beta": "a17f1b780adbee2a87e0a00844008e47af9e30d9fd3a4accbc18744e82df8f08",
+    "theta.encoder__0__bias": "b489d2b3a95cdda88b0765c8307d1e121e16a73a7094e80a3fb0a91c159f8248",
+    "theta.encoder__0__weight": "81278427ea44e52adf1817f49260330502ffc378bb849036e2a8102fa87363bf",
+    "theta.encoder__2__bias": "8a2ad195ac78566b1503cb295f9b8b040849501e7b37adacc92446f5923e40c2",
+    "theta.encoder__2__weight": "1155d5a6bfc276843bbea334a1dc8704887a89276fe98edef2e6da007e76659e",
+    "theta.image_head__bias": "cf55d56a968b9b7328f832fb5397a39cf9b35e6838c49949425363c263bc8426",
+    "theta.image_head__weight": "80ff7d76ec53d0672a8d852f3cdbb616461d2f0e3057f8fec3246a3cbff1c45a",
+    "theta.image_refiner__0__bias": "eb7b0bb6ad7d36269b18fb9ae77c55d52261a1bce3a9f1ce2b5e00b8e147cd41",
+    "theta.image_refiner__0__weight": "afa13cb1b0d41c9bad8ce8fbb0438cdc7940033a8d8b4aa1bd638128b8a04b16",
+    "theta.image_refiner__2__bias": "b840a57d34b8cc01160400933924e1da96532d431b2984619db9b9145e73cfa8",
+    "theta.image_refiner__2__weight": "9b92c8ad3746357c6fcdf8e8ea9dd0d4756b8433b9cf34978b9ebc872dfe97b4",
+    "theta.text_head__bias": "6e12b9bc39940b8b03254aad25f1ef90f17c5813e3bf481a452f8a79123b6393",
+    "theta.text_head__weight": "7b74c7742e6c3b5decbae342344b18ba4bd1a05e3dd0b80badd8a04585539363",
+    "theta.text_refiner__0__bias": "13f330fc6766da1a48ec75aff0c317722a1aafdaa28b7a720d55a907d069896f",
+    "theta.text_refiner__0__weight": "c22b451b380ba184a84d82e5c7881acad5f5dd8aa4b71efdee8f5437208b489a",
+    "theta.text_refiner__2__bias": "0242d9f3eeb2288d5599951bf9e39c5925cb565122a6e6c2f73ebcfb642fa71b",
+    "theta.text_refiner__2__weight": "b86dccc65491bbb0fbd3d5c20492f09fa3ef3e19cc2fab2b721aff96c90bb811"
+  },
+  "parameter_before": {
+    "alpha": "b9f38876934b616f1d5d54306295740c448265cd3ec797daa30785e4e067bf42",
+    "beta": "1c3d90315741299c8e2f2991e92e65f784dd68485b972ec8dc90694c98b0262c",
+    "theta.encoder__0__bias": "db07b233715f6677dc24c1387d9c6de09da6ab5244824d9f80edb6754d617671",
+    "theta.encoder__0__weight": "b27fbf3c07b05c8b9cddbb3e2effd6d195a65de9478f3e62862a5a888e816cf3",
+    "theta.encoder__2__bias": "b0f620e007866f031f77bd2eed09403a0928d13e90c6b677c77563f1311e6c33",
+    "theta.encoder__2__weight": "f318c6214ee9516c7565052884c4739b2504f1b96b509d95c3b1180235dd7fdb",
+    "theta.image_head__bias": "2d63b43255aeaea0a531831e5793d8f3363da5b632620d851dd1298def27ac7b",
+    "theta.image_head__weight": "76864e3be2035b1a7a376c46c97e09d20d01d2d5243e75f723ceed9817a69045",
+    "theta.image_refiner__0__bias": "d4c320d8aa10656b4cf79c7b9849608a23c88047a4b98ca24c74c4a207c7b9b2",
+    "theta.image_refiner__0__weight": "cee0476046b1192f9507c722ee9f0ea02c251dfa2a3d194f2a870f0b38213c86",
+    "theta.image_refiner__2__bias": "909357e6070080136cfbe351e33ccda7d4c98a30e7fcb30af75735eef72a5473",
+    "theta.image_refiner__2__weight": "2d62ba73f358780464b0f89efc40637feb84672fd4de2f62ee6fd4b1f619d425",
+    "theta.text_head__bias": "ad300f24f8408814d414232ae51657ddd1ceffdf3a9df0a1ca29fb756dae6af9",
+    "theta.text_head__weight": "23789880451d1535f82a3a5cc71ddad1cacbb673684d9986944363267a56601a",
+    "theta.text_refiner__0__bias": "4e5ed6663835ef99dc9098c919b85d0035c4177726e5bd0e14beddafd4eb9cc3",
+    "theta.text_refiner__0__weight": "67c6b0b50e72b9be8c34caf37041bc9eb5e8f33f84eaef4e5f8fde33664ea257",
+    "theta.text_refiner__2__bias": "8e13f88808bfbbdabc163e5812efb9818f0c6f2ed35f4305265b5c7aa17b7b61",
+    "theta.text_refiner__2__weight": "29360036088cc0dabd54f053d46188d844ce64775612d1b8548b58aa15bd62f5"
+  },
+  "peak_rss_scope": "cumulative process peak, not a per-fit isolated memory measurement",
+  "process_peak_rss_kib": 415696,
+  "seed": 1103,
+  "trainable_parameters": {
+    "alpha": 288,
+    "beta": 3,
+    "theta.encoder__0__bias": 32,
+    "theta.encoder__0__weight": 4096,
+    "theta.encoder__2__bias": 16,
+    "theta.encoder__2__weight": 512,
+    "theta.image_head__bias": 64,
+    "theta.image_head__weight": 1024,
+    "theta.image_refiner__0__bias": 32,
+    "theta.image_refiner__0__weight": 2880,
+    "theta.image_refiner__2__bias": 64,
+    "theta.image_refiner__2__weight": 2048,
+    "theta.text_head__bias": 10,
+    "theta.text_head__weight": 160,
+    "theta.text_refiner__0__bias": 32,
+    "theta.text_refiner__0__weight": 2880,
+    "theta.text_refiner__2__bias": 10,
+    "theta.text_refiner__2__weight": 320
+  },
+  "training_objective": "root_moment_eta5",
+  "wall_seconds": 12.503442991990596
+}

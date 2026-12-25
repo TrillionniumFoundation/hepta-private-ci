@@ -1,0 +1,36 @@
+{
+  "schema": "ndu.hia.model-copy-source-status.v3",
+  "status": "frozen_source_only",
+  "root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+  "runtime_files": 10,
+  "python_modules": 8,
+  "config_files": 2,
+  "source_seal_changed_after_write": false,
+  "known_blockers": [],
+  "independent_review": {
+    "reviewer": "/root/repository_audit_v3",
+    "r2": "Full 13-file/6-owner read; only final count blocker found",
+    "r3": "Full patch and final entry plus other seven Python/two config read; count/bytes/stdout/deadline fix closes F1; no further concrete finding",
+    "scope": "static source review only"
+  },
+  "parent": {
+    "root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_02",
+    "source_manifest_sha256": "78acacf230fae3bff7df111c84a0d081fcb66fa883b2f12d328b15b06e963842",
+    "status": "blocked_source_only",
+    "unchanged": true,
+    "actual_AST_exit_code": 0,
+    "actual_transaction_runs": 0,
+    "defect": "Final count could omit final two metadata files"
+  },
+  "actual_AST": {
+    "job_id": "1a2a7264e99-d253-19dc2",
+    "exit_code": 0,
+    "modules": 8,
+    "parsed_lines": 1391
+  },
+  "actual_model_copy_transactions": 0,
+  "actual_HIA_calls": 0,
+  "actual_Native_calls": 0,
+  "actual_model_calls": 0,
+  "transaction_request_scope": "Root alone supplies actual publication receipt and dispatches v3; original context timestamps and receipts retained."
+}

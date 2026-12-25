@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.hia.full-f10.root-actual-review.v1",
+  "client_date": "2026-12-22",
+  "client_timezone": "America/New_York",
+  "H": {
+    "job_id": "1a2a907df97-d253-1e7c0",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 285,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "1b5ad9cb45805f8a566c9e2b6221f7049b9cec00eb906f37180ef26a0b4917ba",
+  "source_publication": "b290e7ebeee3f6e00d44cfc8dcad6009da02302e",
+  "source_freeze_sha256": "64e2d06c6f3140df8834c84d149fe7600111cbb83ea76bbade9bc70d67d06ed4",
+  "result_sha256": "db6f8456f0345bc237afeb2e439c60915263137c454dcdb10a2a5ff5d9616765",
+  "proof_sha256": "7161c4385e5bd04ee3b42cd834dbc43b30b11ce1e43c390964be913d2ac3c783",
+  "manifest_sha256": "4444c494ac926062a0ad1d113034a72d0673cba4d7276b0a73511be8136adc85",
+  "full_original_files": 23,
+  "full_original_bytes": 2324701,
+  "all_full_bytes_SHA_and_manifest_verified": true,
+  "all10_query_bytes_and_separate_result_rows_equal": true,
+  "cases": 10,
+  "actual_solver_checks": 10,
+  "sat": 4,
+  "unsat": 6,
+  "unknown": 0,
+  "source_before_after_equal": true,
+  "inherited_before_after_equal": true,
+  "compiler_before_after_equal": true,
+  "input_before_after_equal": true,
+  "counts": {
+    "core": {
+      "complete": true,
+      "cutoff_paths": 0,
+      "maximum_backedges": 64,
+      "popped_states": 195,
+      "processed_blocks": 195,
+      "processed_operations": 323,
+      "pruned_false_paths": 65,
+      "started": true,
+      "terminal_outcomes": 65
+    },
+    "core_cutoffs": 0,
+    "core_invariant_observations": 65,
+    "machine_cutoffs": 0,
+    "machine_extra_invariant_word_reads": 130,
+    "machine_header_observations": 65,
+    "machine_outcomes": 65,
+    "machine_states": 130,
+    "machine_steps": 3303,
+    "maximum_backedges": 64,
+    "maximum_stack_bytes": 792,
+    "symbolic_result_stores": 65
+  },
+  "precise_counterexamples": [
+    {
+      "name": "L08_wrong_Core_shift_increment",
+      "u64_witness_hex": [
+        "0000000000000001"
+      ]
+    },
+    {
+      "name": "L09_wrong_machine_counter",
+      "u64_witness_hex": [
+        "0000000000000004"
+      ]
+    },
+    {
+      "name": "L10_insufficient_unroll",
+      "u64_witness_hex": [
+        "8000000000000000"
+      ]
+    }
+  ],
+  "conditional_scope": [
+    "The full fixed text is IMMUTABLE and DISJOINT from writable result and stack.",
+    "Execution begins at the fixed local f10 offset under the private argument/result ABI.",
+    "Valid initialized disjoint argument/result/stack storage; no concurrent writes or asynchronous faults.",
+    "UD2 is nonreturning abort; original Python word/x86 models and fixed Z3 are trusted."
+  ],
+  "complete_fixed_f10_in_Python_models": true,
+  "whole_affine_lowering_refinement": false,
+  "hardware_ISA_proved": false,
+  "production_adopted": false,
+  "actual_proof_elapsed_seconds": 2.2765895021148026,
+  "final_stdout": {
+    "passed": true,
+    "cases": 10,
+    "files": 23,
+    "bytes": 2324701,
+    "tracked_io_final": {
+      "read_calls": 2282,
+      "os_open_attempts": 2282,
+      "os_read_calls": 5239,
+      "os_close_attempts": 2282,
+      "read_reserved": 80514252,
+      "read_returned": 80511970
+    },
+    "elapsed_before_stdout_seconds": 4.836855232948437
+  },
+  "archive": {
+    "name": "HIA_Full_F10_v1_Actual.zip",
+    "bytes": 2328921,
+    "sha256": "a0187ee48d21f9320959d1cba48b50eeab2dbc7e63939e230cda414406aed3ab"
+  },
+  "archive_created_in_Root_JS": true,
+  "archive_written_to_remote_host": false,
+  "archive_full_Git_readback_required": true,
+  "original_files_unchanged": true,
+  "new_Native_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "neural_model_calls": 0,
+  "old_solver_replays": 0
+}

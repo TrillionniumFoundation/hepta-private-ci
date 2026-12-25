@@ -1,0 +1,77 @@
+{
+  "schema": "ndu.affine-local-leaf.root-actual-review.v1",
+  "H": {
+    "job_id": "1a2a8db058d-d253-1e1e9",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 284,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "29a893112b7b5c91ac454e7f683f5d32be9348a0b034e6846888cf1d8b0cbda8",
+  "full_original_files": 33,
+  "full_original_bytes": 128365,
+  "all_full_bytes_and_sha_read": true,
+  "finite_cases": 18,
+  "finite_passed": 18,
+  "not_run": 0,
+  "SMT_started": 15,
+  "SMT_returned": 15,
+  "SAT": 3,
+  "UNSAT": 12,
+  "expected_results_all_equal": true,
+  "source_and_1080_compiler_dependencies_and_six_inputs_equal": true,
+  "actual_solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "local_functions": [
+    {
+      "function": "f4",
+      "decode": 33,
+      "processed_core_blocks": 1,
+      "processed_core_ops": 5,
+      "machine_paths": 2,
+      "machine_steps": 32,
+      "maximum_stack_bytes": 696
+    },
+    {
+      "function": "f6",
+      "decode": 132,
+      "processed_core_blocks": 5,
+      "processed_core_ops": 17,
+      "machine_paths": 5,
+      "machine_steps": 130,
+      "maximum_stack_bytes": 1000
+    },
+    {
+      "function": "f11",
+      "decode": 524,
+      "processed_core_blocks": 17,
+      "processed_core_ops": 106,
+      "machine_paths": 16,
+      "machine_steps": 699,
+      "maximum_stack_bytes": 2296
+    }
+  ],
+  "source_contract_sha256": "238ee3620fd07eb8bc1734483be17c311bc58b5cc62b75bc2f1e52b87c5747ad",
+  "explicit_model_premises_not_hardware_facts": [
+    "Immutable text for entire execution",
+    "Text disjoint from writable result/stack",
+    "Private ABI and caller-supplied live nonwrapping disjoint ranges",
+    "Exact local offset reached; caller mapping not proved"
+  ],
+  "whole_affine_proved": false,
+  "hardware_ISA_proved": false,
+  "production_adopted": false,
+  "serialized_receipt_execution_authority": false,
+  "Native_or_model_calls": 0
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.e96.paired-ideal-increment.source-bindings.v1",
+  "status": "SOURCE_ONLY",
+  "execution_ready": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prefix": "research/ndu_completion_20261219/e96_pixel_psd_majorizer_20261222/paired_delta_b_v1/",
+  "parent_delivery": {
+    "blob": "05810c9ea982a62efa6170983bedfcb202aca461",
+    "bytes": 4287,
+    "sha256": "e6909927b1fdf1da16603763ce61b14e96be5c99b584d9a9521292f1edb22402",
+    "lines": 125,
+    "full_readback_equal": true
+  },
+  "unchanged_dependencies": {
+    "certified_activations.py": {
+      "blob": "2802602f0e2e69e7effc677f8628ebf9521abd8e",
+      "bytes": 3349,
+      "sha256": "209b0d81bcea34612071dc0b888c08a99ad403b1161053d3ab7febff45058248",
+      "lines": 94,
+      "full_readback_equal": true
+    },
+    "pixel_ideal_gradient.py": {
+      "blob": "006308928b9eb422c9b052e0bc0dd3956c8677db",
+      "bytes": 4954,
+      "sha256": "75980e934ce17593b3cf7908db62f56554ba61adcb202fd0323cf0a6e2b13c18",
+      "lines": 110,
+      "full_readback_equal": true
+    },
+    "SOURCE_BINDINGS.json": {
+      "blob": "5f908fd3d923836183949d7aa96401517e2dce38",
+      "bytes": 11359,
+      "sha256": "a0c3d33bf2eae261b6e1127f4ddae7b08b1a6c195a2ff4c0772b11f2e1f88041",
+      "lines": 251,
+      "full_readback_equal": true
+    },
+    "DELTA_B_BRIDGE_ZH.md": {
+      "blob": "05580fff085eebdec7af761064920f5580d23468",
+      "bytes": 16198,
+      "sha256": "09d6169440b21fbd8d9fbff05a382e54de54d4c9157c275727b11ed3b8bd207e",
+      "lines": 207,
+      "full_readback_equal": true
+    },
+    "interval_math.py": {
+      "path": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/source/interval_math.py",
+      "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+      "blob": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+      "bytes": 7826,
+      "sha256": "d676ccf409997dc7ffd40c9490a79b242c38de478416eba20105a611b1fa017d",
+      "lines": 241
+    }
+  },
+  "source_identity_scope": "The parent bindings retain complete model/law/target/cancellation provenance. No new actual state/data/H packet is claimed.",
+  "fixed_profile": {
+    "r": "1/16",
+    "eta": 5,
+    "epsilon": "1/512",
+    "coordinates": [
+      "d64",
+      "u32"
+    ],
+    "ideal_contexts": 10,
+    "actual_images": 110,
+    "grid_bits": 160,
+    "input_integer_bits": 4096,
+    "internal_bits": 16384
+  },
+  "new_components": {
+    "baseline_states": {
+      "ticks_upper": 313600,
+      "reservation": 330000,
+      "exp_upper": 960,
+      "input_conversions_upper": 5988
+    },
+    "paired_increment": {
+      "ticks_upper": 255820,
+      "reservation": 280000,
+      "exp_upper": 672,
+      "input_conversions_upper": 3168
+    },
+    "machine_increment_residual": {
+      "ticks_upper": 113007,
+      "reservation": 140000,
+      "exp_upper": 0,
+      "input_conversions_upper": 15425
+    }
+  },
+  "budget_scope": "Static successful-primitive bounds only. Future caller must count attempts, partial failures, inputs, all Work, IO and wall time, with its own finite whole-task contract. No old 225m CE cap reuse.",
+  "pending": {
+    "certified_baseline_state": null,
+    "actual_same_step_machine_pairs": null,
+    "source_data_runtime_admission": null,
+    "component_qualification": null,
+    "whole_task_budget": null,
+    "physical_acceptance": null,
+    "future_B": null
+  },
+  "assertions_not_made": [
+    "Torch/libm correctly rounded",
+    "finite points certify continuous machine error",
+    "zero no-update is strict-root success",
+    "old oracles qualify new components",
+    "external data selects a new direction"
+  ],
+  "new_H_calls": 0,
+  "new_exp_execution": 0,
+  "new_model_AD_LP_SMT_calls": 0,
+  "Python_import_AST": 0,
+  "Git_ref_writes": 0,
+  "ROG_materialized": false
+}

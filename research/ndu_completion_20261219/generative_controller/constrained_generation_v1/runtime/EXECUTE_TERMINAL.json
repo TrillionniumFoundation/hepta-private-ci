@@ -1,0 +1,285 @@
+{
+  "ok": true,
+  "result": {
+    "account": "sunfo",
+    "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "adapter_job_id": "ac3a0247-f4a3-4069-9ce2-b5ae0e042e29",
+    "artifact_manifest": {
+      "ndu_constrained96/ADAPTER_TENSOR_CHECKS.json": {
+        "sha256": "673d9537ccb00ccad34fc9b87d28a286cd439c7a4d50051bc03078abc88c7c25",
+        "size": 51
+      },
+      "ndu_constrained96/INPUTS.json": {
+        "sha256": "78274940422d33d10cb49994ae6e003d11dd4e267425cace369ecef78870410e",
+        "size": 22932
+      },
+      "ndu_constrained96/MODEL_MANIFEST.json": {
+        "sha256": "9718ff1859cbd0804b0e4522d054bdc3e177f46e859736462f4e0ec08876c353",
+        "size": 24
+      },
+      "ndu_constrained96/ORIGINAL_ARTIFACTS.tar.gz": {
+        "sha256": "f0325f6e489a740775377eb726e8765b0dcd3fc8413bfa0c9f13f14138965efb",
+        "size": 12208
+      },
+      "ndu_constrained96/ORIGINAL_ARTIFACT_MANIFEST.json": {
+        "sha256": "2a4c802f8ca10258bc6b6e03518d94b8fa72e8650d96011db83d787aa20cccbf",
+        "size": 1397
+      },
+      "ndu_constrained96/OUTPUTS.json": {
+        "sha256": "f3c502b84961be1158429968e4d09713b464e32f44308bb730650c3bbcdc9c14",
+        "size": 77
+      },
+      "ndu_constrained96/PLAN.json": {
+        "sha256": "c9b4dd72df9c16cb71b03f25ffd803e7ec9f9a05eab02ebf64a594cfe7517ec4",
+        "size": 3808
+      },
+      "ndu_constrained96/PREDICTIONS_FIXED_BEFORE_SCORING.json": {
+        "sha256": "b25afb276a4271e5838062514377d54b61e289e7575da30919d744cc665d6aff",
+        "size": 29
+      },
+      "ndu_constrained96/RUN_MANIFEST.json": {
+        "sha256": "c446c11af79f59f5fbe1ecfd9334db50a553606cf0a7982f5b898bbee26b52ea",
+        "size": 6179
+      },
+      "ndu_constrained96/TOKENIZER_ADMISSION.json": {
+        "sha256": "673d9537ccb00ccad34fc9b87d28a286cd439c7a4d50051bc03078abc88c7c25",
+        "size": 51
+      },
+      "ndu_constrained96/dependencies.log": {
+        "sha256": "504c99ebcb8a8432408390881d3078889eaca4e0d1563a486e3c7105760314d9",
+        "size": 4346
+      },
+      "stderr": {
+        "sha256": "824d5745a51935b2b2c97274d06a9edc17eb3e9a5010ed1b283d88d5f554b673",
+        "size": 289
+      },
+      "stdout": {
+        "sha256": "1f49738083685630501f06aa3b6d00f866f5c6621e55c3c84288cedfd58a6706",
+        "size": 138
+      }
+    },
+    "created_at": "2026-12-20T04:06:57.637624+00:00",
+    "digest": "d3f364f44c0944aa4e9b4aa1300e2af419cfd3ee1b85023930559021551e2bf6",
+    "effects": {
+      "allocate": {
+        "at": "2026-12-20T04:09:10.024652+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-20T04:09:25.051737+00:00",
+        "status": "confirmed"
+      },
+      "run": {
+        "at": "2026-12-20T04:09:43.196951+00:00",
+        "status": "confirmed"
+      },
+      "submit_local": {
+        "at": "2026-12-20T04:09:42.015738+00:00",
+        "status": "confirmed"
+      }
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-20T04:06:57.625133+00:00",
+          "observed_at": "2026-12-20T04:06:42.578567+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 15.048,
+      "observed_at": "2026-12-20T04:06:57.625372+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-20T04:06:57.637645+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-20T04:09:05.092134+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-20T04:09:10.024681+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-20T04:09:25.047778+00:00",
+        "event": "effect_response_received",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-20T04:09:25.051751+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-20T04:09:42.011805+00:00",
+        "event": "effect_response_received",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-20T04:09:42.015752+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-20T04:09:43.187586+00:00",
+        "event": "effect_response_received",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-20T04:09:43.192495+00:00",
+        "event": "adapter_job_bound"
+      },
+      {
+        "at": "2026-12-20T04:09:43.196983+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-20T04:10:48.189591+00:00",
+        "event": "effect_response_received",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-20T04:10:54.560008+00:00",
+        "event": "observed_original_binding"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "ndu_constrained96/ADAPTER_TENSOR_CHECKS.json",
+        "ndu_constrained96/INPUTS.json",
+        "ndu_constrained96/MODEL_MANIFEST.json",
+        "ndu_constrained96/ORIGINAL_ARTIFACTS.tar.gz",
+        "ndu_constrained96/ORIGINAL_ARTIFACT_MANIFEST.json",
+        "ndu_constrained96/OUTPUTS.json",
+        "ndu_constrained96/PLAN.json",
+        "ndu_constrained96/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "ndu_constrained96/RUN_MANIFEST.json",
+        "ndu_constrained96/TOKENIZER_ADMISSION.json",
+        "ndu_constrained96/dependencies.log"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "sunfo",
+      "requested_provider": "colab",
+      "source_sha256": "4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db",
+      "timeout": 600
+    },
+    "lease_until": 0,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "T4",
+      "compute_succeeded": false,
+      "provider_terminal_state": "failed"
+    },
+    "provider": "colab",
+    "provider_request_id": "hc-b07cc4be255e50453e4f7b87019acb61c900b091",
+    "provision_key": "hc-b07cc4be255e50453e4f7b87019acb61c900b091",
+    "receipts": {
+      "allocate": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-usc1f0-1gdrxt0h8jcx7",
+        "kernel_submit_attempts": 0,
+        "key": "hc-b07cc4be255e50453e4f7b87019acb61c900b091",
+        "owned_kernel": false,
+        "owned_runtime": true,
+        "phase": "runtime_ready",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-20T04:09:24.943946+00:00"
+      },
+      "bind": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-usc1f0-1gdrxt0h8jcx7",
+        "kernel_id": "5a5d4f53-a93a-4ecb-9d3d-73908ba95a4b",
+        "kernel_submit_attempts": 1,
+        "key": "hc-b07cc4be255e50453e4f7b87019acb61c900b091",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "3e138bf9171a62ee013019697e5f4b0f24adc71e686d966ea51bf5cc0c5122bd",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-20T04:09:41.867381+00:00"
+      },
+      "observation": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db",
+        "endpoint": "gpu-t4-s-ft-usc1f0-1gdrxt0h8jcx7",
+        "error_code": null,
+        "job_id": "ac3a0247-f4a3-4069-9ce2-b5ae0e042e29",
+        "kernel_id": "5a5d4f53-a93a-4ecb-9d3d-73908ba95a4b",
+        "local_only_cancel": false,
+        "payload_sha256": "34df14e840dbc94fd1e118260ee57f4c0d28993765a656a2c31ea9856f548657",
+        "session_id": "63673a22-d5b2-4812-81ab-b7e760790fa3",
+        "state": "failed",
+        "submit_attempts": 1,
+        "updated_at": 1797739827.0472538
+      },
+      "run": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db",
+        "endpoint": "gpu-t4-s-ft-usc1f0-1gdrxt0h8jcx7",
+        "error_code": null,
+        "job_id": "ac3a0247-f4a3-4069-9ce2-b5ae0e042e29",
+        "kernel_id": "5a5d4f53-a93a-4ecb-9d3d-73908ba95a4b",
+        "local_only_cancel": false,
+        "payload_sha256": "34df14e840dbc94fd1e118260ee57f4c0d28993765a656a2c31ea9856f548657",
+        "session_id": "63673a22-d5b2-4812-81ab-b7e760790fa3",
+        "state": "failed",
+        "submit_attempts": 1,
+        "updated_at": 1797739827.0472538
+      },
+      "submit_local": {
+        "cloud_execution_stopped": false,
+        "code_sha256": "4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db",
+        "endpoint": "gpu-t4-s-ft-usc1f0-1gdrxt0h8jcx7",
+        "error_code": null,
+        "job_id": "ac3a0247-f4a3-4069-9ce2-b5ae0e042e29",
+        "kernel_id": "5a5d4f53-a93a-4ecb-9d3d-73908ba95a4b",
+        "local_only_cancel": false,
+        "payload_sha256": "34df14e840dbc94fd1e118260ee57f4c0d28993765a656a2c31ea9856f548657",
+        "session_id": "63673a22-d5b2-4812-81ab-b7e760790fa3",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1797739783.125602
+      }
+    },
+    "request_id": "ndu-constrained96-cbdf-20261219-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/b07cc4be255e50453e4f7b87019acb61c900b0911f7442df7f6e0eca2d3e6250/source.py",
+    "state": "REMOTE_TERMINAL",
+    "updated_at": "2026-12-20T04:10:54.559990+00:00"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.ndu.constrained-actor-independent-review.v1",
+  "verdict": "source_passed_actual_execution_and_recovery_pending",
+  "source_sha256": "79d4778a64a17a1b66de43ee624c5607f5ea2145bf7e4c3e8883d6a02b9af6ae",
+  "bundle_sha256": "1c080620bce591baf8fb2cbab135086f2555c0224a481e76e719e84c4c7ec9bb",
+  "bundle_bytes": 111823,
+  "plan_sha256": "8cd7c85f9aea0bbe65fa3cd34ba34257d73523adda685b39a052bdf310faff1a",
+  "source_findings_closed": [
+    "observed_wall_to_failure_retained",
+    "last_success_not_relabeled_on_global_finalization_error",
+    "known_decoded_ids_token_cost_and_observation_time_persisted_before_gzip"
+  ],
+  "checks": {
+    "all_24_snapshot_members_verified": true,
+    "bundle_literal_sources_inputs_plan_and_seven_modules_identical": true,
+    "bundle_code_not_executed_by_review": true,
+    "input_bytes_identical_to_free_cohort": true,
+    "model_weight_transport_prompt_sampling_seeds_match_declared_baseline": true,
+    "tokenizers_pin_matches_previous_actual_0_21_4": true,
+    "fixed_provider_artifacts": 12,
+    "fixed_tar_archives": 8,
+    "full_score_support_not_trimmed": true,
+    "capacity_reserved_before_dispatch": true,
+    "failed_raw_validation_keeps_output_retained_false": true,
+    "timing_boundaries_explicit": true,
+    "no_sealed_targets_enter_actor": true
+  },
+  "existing_ledger_verification_reviewed": {
+    "checks": 3,
+    "passed": 3,
+    "rerun_by_reviewer": false
+  },
+  "pending": [
+    "root_published_bundle_and_single_request_authorization",
+    "actual_tokenizer_cpu_preflight",
+    "actual_192_call_generation",
+    "provider_terminal_and_release",
+    "all_originals_recovery",
+    "independent_semantic_admission"
+  ],
+  "activity": {
+    "remote_processes_started": 0,
+    "model_calls": 0,
+    "gpu_calls": 0,
+    "sealed_labels_read": 0,
+    "prior_boundary_tests_repeated": 0
+  },
+  "durability_scope": "File fsync and atomic replace; no directory fsync or cross-file power-loss transaction claim"
+}

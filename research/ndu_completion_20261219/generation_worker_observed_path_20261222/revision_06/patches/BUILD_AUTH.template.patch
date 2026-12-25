@@ -1,0 +1,68 @@
+--- a/source_v1/BUILD_AUTH.template.json
++++ b/source_v1/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "ndu.worker.build.authorization.v5",
++  "schema": "ndu.worker.build.authorization.v6",
+   "source_freeze_sha256": null,
+   "dependency_H": {
+     "job_id": "1a2abd2ccb1-d253-23a86",
+@@ -25,7 +25,7 @@
+     "bytes": 3595166,
+     "sha256": "9713d92e81c4bc94186132f8a41de343962dc4daf0f965e65a8229481efbbcbc"
+   },
+-  "instruction": "Only Root fills current source_freeze_sha256, writes new v5 transport and binds its whole SHA in one build request. Preserve original dependency and all v1/v2/v3/v4 failures. v4 native six passed but framework completed zero; v3/v4 command closure does not change historical v1 false.",
++  "instruction": "Root binds only this v6 source_freeze_sha256, writes a separate actual transport and binds its whole SHA in the request. Cadence H/result/manifest pins are the exact completed actuals supplied by Root; runtime must reread all 35 originals and before/after identities. Original dependency and all v1-v5 failures remain, including v5 historical process_group_absent=false. This is not a v6 Cargo/test pass.",
+   "retained_v2_H": {
+     "job_id": "1a2ac34f445-d253-24746",
+     "request_digest": "aaac638ca4187cc272f7b61e1f41f60b610225a04da198db6e7b56ea1ca83e3e",
+@@ -85,5 +85,49 @@
+   "retained_v4_manifest": {
+     "bytes": 938,
+     "sha256": "78f315f5558551e471235e11a8255b9dd71075fe57f8a2d3aaf53af2463635fd"
++  },
++  "retained_v5_H": {
++    "job_id": "1a2ac9afafe-d253-255a5",
++    "request_digest": "3a09aed7aa49b9487dcdd7d91bc6a04ae5ff2499b9250ee338d43d006c414180",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v5_result": {
++    "bytes": 3984772,
++    "sha256": "9381775a103b30c8576080abdb1646613ebff1d05c15458927676a5bb8533703"
++  },
++  "retained_v5_manifest": {
++    "bytes": 1739,
++    "sha256": "7280c20256aeff637ed0330b6216f271f2e092fbe7c32150f803bb28a065e0e8"
++  },
++  "cadence_H": {
++    "job_id": "1a2acbc3fd8-d253-25a99",
++    "request_digest": "eb7135747cdd0695a901d039068fc6931f7925cf2d856f7b1e376cf7a9ebe51e",
++    "exit_code": 0,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "cadence_result": {
++    "bytes": 18975,
++    "sha256": "3f2f5bd5762fe9134bae704284d331bd914ae27bc6b7e1f3d485addc1c9dc86b"
++  },
++  "cadence_manifest": {
++    "bytes": 6281,
++    "sha256": "7a7b1577ca26ad7f0452cc06207a84df79aaff37b14c964a43e138f985598f1c"
++  },
++  "cadence_source_freeze": {
++    "bytes": 632,
++    "sha256": "c7168ea2fb2fd0f5ae2516bfe67aed7b3c8ba95aa1db3ae804f14159f51ecd3c"
+   }
+ }

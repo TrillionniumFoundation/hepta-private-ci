@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.audio-fixture-json-structural-split.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_manifest": {
+    "bytes": 1223,
+    "sha256": "fa67eac70b1a30f382f0ce220676002598da0ad6197388425f24c53a012d34ae",
+    "blob": "582833ed6f66bc4c9460419c44c37527a333cbaf"
+  },
+  "parent": {
+    "blob": "0718bb6e32b05fe987b38be0891354271ff7f261",
+    "bytes": 18372,
+    "sha256": "fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644"
+  },
+  "target": "codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs",
+  "files": [
+    {
+      "name": "audio_text_completion_tests.rs",
+      "bytes": 18646,
+      "sha256": "33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d",
+      "blob": "14e63d690b1dbc5c9071b5381ff65b74705948c6"
+    },
+    {
+      "name": "FIXTURE_JSON_SPLIT.patch",
+      "bytes": 2592,
+      "sha256": "1984ca8eccceee394bc109bf2860522bed612ba7d67dd305c96e4124322d3f67",
+      "blob": "3446fb70ae5d082ec9e6b29e354ec6b9b11743d3"
+    },
+    {
+      "name": "FIELD_EQUIVALENCE.json",
+      "bytes": 4052,
+      "sha256": "e01f3441d5101a0caf0af3d1d43d24d263143a69cf8477a9cf5fc3752b899d2d",
+      "blob": "0ae9e9225c256a39dab97a8251f0c1cd2f5c410c"
+    },
+    {
+      "name": "REVIEW_AND_SUCCESSOR_ZH.md",
+      "bytes": 4019,
+      "sha256": "5dfd2c7f991f269493f0e9d98d7d4bf32566280ff1f8ac34eb1f477cc410d64a",
+      "blob": "7df5c1d5c1b66e7d30e0e047638e0c13e999577f"
+    }
+  ],
+  "change": {
+    "hunks": 4,
+    "added": 10,
+    "deleted": 2,
+    "old_lines": 310,
+    "new_lines": 318
+  },
+  "verification": "full-source read; body literal concatenation; whole-file inverse; patch both directions; blob full readback",
+  "root_publication_guidance": "Candidate is the full 318-line successor. Existing production file should be changed by +10/-2 patch; immutable archive can contain complete source separately.",
+  "new_successor_actual_parent": null,
+  "tests_executed": false,
+  "scope": "Fixture structural split only; original 23 audio/40 worker case list and Owner remain unchanged."
+}

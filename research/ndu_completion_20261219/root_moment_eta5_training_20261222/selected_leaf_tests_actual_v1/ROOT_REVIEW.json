@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.root.selected-leaf-twelve-tests.actual-review.v1",
+  "source_ref": "6d2edf682d80046f1a5e84843626ed2ce8a56dc6",
+  "actual_H": {
+    "job_id": "1a2ac4f9fa0-d253-24b20",
+    "request_digest": "fc44d4a830fdca7d9f1ea20230774bcfdfd08b06dc2837e2c5227b1290d14675",
+    "status": {
+      "at_unix_ms": 1798187235561,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2ac4f9fa0-d253-24b20",
+      "launch_nonce": "82d651fd4b8a21023b91abef27774e15",
+      "log_bytes": {
+        "stderr": {
+          "seen": 1737,
+          "stored": 1737
+        },
+        "stdout": {
+          "seen": 140,
+          "stored": 140
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "streams": {
+      "stdout_bytes": 140,
+      "stderr_bytes": 1737,
+      "both_eof": true
+    }
+  },
+  "result": {
+    "bytes": 640121,
+    "sha256": "9a5a5338d0b67ac2c6235892732060f99cbb666940cb1b9d4b885969a8098463"
+  },
+  "manifest": {
+    "bytes": 113,
+    "sha256": "978a6a52e0fd2ab38584b532dfb5683a228a741e5ea30b27b00a1b2d9ff770e1"
+  },
+  "source_files_full_native_and_normal": 10,
+  "source_payload_and_freeze_before_after_equal": true,
+  "critical_files": 14,
+  "critical_before_after_equal": true,
+  "critical_IO": {
+    "cleanup_errors": [],
+    "opens": 28,
+    "read_calls": 1002,
+    "reserved_bytes": 998606552,
+    "returned_bytes": 998606496
+  },
+  "testsRun": 12,
+  "test_names": [
+    "test_01_support_boundaries_and_explicit_rng",
+    "test_02_selected_values_match_full_tree",
+    "test_03_no_full_tree_and_per_operator_mac",
+    "test_04_full_support_expectation_and_all_parameter_gradients",
+    "test_05_one_leaf_each_stratum_independent_scalar_formula",
+    "test_06_probability_gradient_and_stopped_proposal",
+    "test_07_reward_gradient",
+    "test_08_fixed_cost_probability_gradient",
+    "test_09_sample_count_weighted_context_batches",
+    "test_10_original_default_and_state_are_unchanged",
+    "test_11_invalid_contracts_reject_before_forward",
+    "test_12_budget_and_partial_failure_ledger"
+  ],
+  "registered_work": {
+    "attempted_mac": 13907008,
+    "importance_units": 3,
+    "moment_exp_returned": 2050,
+    "reference_calls": 8,
+    "reference_moment_exp": 3200,
+    "reference_returned_mac": 10342912,
+    "returned_mac": 13902912,
+    "reverse_calls": 14,
+    "selected_calls": 23,
+    "selected_completed": 10
+  },
+  "all_reference_reverse_unit_returned": true,
+  "elapsed_seconds": 5.202282754005864,
+  "cpu_seconds": 4.324415555,
+  "optimizer_updates": 0,
+  "numeric_profile": {
+    "FE_TONEAREST": 0,
+    "deterministic": true,
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "interop_threads": 1,
+    "numpy": "2.3.5",
+    "prefix": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "threads": 2,
+    "torch": "2.14.0+cpu"
+  },
+  "scope": "Twelve fixed synthetic semantic tests including all active parameter gradients at the frozen finite cases; no training, external generalization, actual end-to-end speed or global-optimality claim.",
+  "root_original_files_received": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "raw_result_encoding": "Each base64 part decodes to original UTF-8 bytes; concatenation matches full original SHA256."
+}

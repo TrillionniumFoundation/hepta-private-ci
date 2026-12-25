@@ -1,0 +1,159 @@
+{
+  "bootstrap": {
+    "dispatcher_sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "inventory_command_executed": false,
+    "observed_utc": "2026-12-20T12:44:05.601093+00:00",
+    "payload_bytes": 14731,
+    "payload_sha256": "32382f97477b34ccb078779018247e3aa3db966cd17065f9510e8a6e2b77f076",
+    "provider_calls": 0,
+    "release_verification_completed": true,
+    "schema": "hepta.ndu.original-v4-provider-readonly-bootstrap.v1",
+    "verified_release": "private-inputs-process-control-v1"
+  },
+  "observation": {
+    "account_verified": true,
+    "actual_gpu_seconds": "unknown",
+    "actual_training_steps": "unknown",
+    "assignment_list_count": 0,
+    "assignment_read_attempts": 1,
+    "assignment_read_completed_utc": "2026-12-20T12:44:17.285663+00:00",
+    "assignment_read_started_utc": "2026-12-20T12:44:13.944339+00:00",
+    "authentication_scope": "Installed noninteractive Backend; issuer reads/credential refresh may occur. No credential values are logged.",
+    "automatic_observation_retries": 0,
+    "business_mutation": false,
+    "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+    "checkpoint_retrieval_performed": false,
+    "control_closure_sha256": "eb59390fcf87f21f75860e318c6b48a971b375f7b89cd99954c1d5f78608c94b",
+    "controller_query_mode": "ro",
+    "controller_row": {
+      "bytes": 6073,
+      "is_provider_observation": false,
+      "sha256": "b6d109244df5a515b4313e1e202ac5a642c710394df1d01979a3ed669c597f9e",
+      "state": "RECONCILIATION_REQUIRED",
+      "updated_at": "2026-12-20T05:39:09.390622+00:00"
+    },
+    "dispatcher_sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "historical_cost": "unknown",
+    "interpretation": "Current exact-endpoint match count only; no claim about historical execution, release, or cost.",
+    "kernel_observation": "not_requested_without_unique_original_assignment",
+    "model_calls": 0,
+    "observed_end_utc": "2026-12-20T12:44:17.326184+00:00",
+    "observed_start_utc": "2026-12-20T12:44:05.706456+00:00",
+    "observer_payload_sha256": "32382f97477b34ccb078779018247e3aa3db966cd17065f9510e8a6e2b77f076",
+    "original_endpoint_match_count": 0,
+    "original_identity_verified": true,
+    "passed": true,
+    "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "provision_record": {
+      "bytes": 1807,
+      "endpoint_sha256": "159ec75e116df9ed0ca0bab503f126bfa124ffa70e021d0b5ded5c8e3e5cca44",
+      "kernel_id_sha256": "23aa3a7d15ee42b6d6f682d4f2af0ccc443e5ec6d5932613aa888fee933e0310",
+      "kernel_path_sha256": "b4bfdf6124586faf475eab5cc9de1f909e6f0d751b56ef1072eec8a229204d7b",
+      "phase": "bound",
+      "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+      "server_session_id_sha256": "7ebe271ca325aa45c7a04e2e591b82e5e17bcf34d15c748383640b615bbb3c95",
+      "sha256": "00a0fc41db9183702f5c37808a30b6dbe71ab4384dc9d4eb5202de7cfea743b9",
+      "updated_at": "2026-12-20T05:35:14.236153+00:00"
+    },
+    "query_only": 1,
+    "resource_release": "unknown",
+    "schema": "hepta.ndu.original-v4-provider-readonly-observation.v1",
+    "session_read_attempts": 0,
+    "source_and_original_provision_unchanged": true,
+    "source_identities": {
+      "account_launcher.py": {
+        "bytes": 10561,
+        "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b"
+      },
+      "authorize_colab.py": {
+        "bytes": 17919,
+        "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9"
+      },
+      "manage_colab.py": {
+        "bytes": 64212,
+        "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6"
+      },
+      "sdk_client.py": {
+        "bytes": 11772,
+        "sha256": "7081d2c9decbc9a4cafb4ab89202c7e7a644f72bd74a7e846bffce5344839a06"
+      }
+    },
+    "state_file_observation_is_atomic": false,
+    "state_files_after": {
+      "job_ledger": {
+        "bytes": 43933696,
+        "exists": true,
+        "sha256": "5315346bcc3924b8acaf4cbbd2f102012606abccd215417152f200f3476a98b8"
+      },
+      "job_ledger-journal": {
+        "exists": false
+      },
+      "job_ledger-shm": {
+        "exists": false
+      },
+      "job_ledger-wal": {
+        "exists": false
+      },
+      "original_profile": {
+        "bytes": 545,
+        "exists": true,
+        "sha256": "a6df00cc43af656cb9980f5f6c4d37de03f43e5bf9012aaf13c284374de5c937"
+      },
+      "original_provision": {
+        "bytes": 1807,
+        "exists": true,
+        "sha256": "00a0fc41db9183702f5c37808a30b6dbe71ab4384dc9d4eb5202de7cfea743b9"
+      },
+      "session_state": {
+        "bytes": 262762,
+        "exists": true,
+        "sha256": "ec352ec9c395e8da5b0e0a5a5bb527450ca7501a9ce0a5ba67e1db539ab113c2"
+      }
+    },
+    "state_files_before": {
+      "job_ledger": {
+        "bytes": 43933696,
+        "exists": true,
+        "sha256": "5315346bcc3924b8acaf4cbbd2f102012606abccd215417152f200f3476a98b8"
+      },
+      "job_ledger-journal": {
+        "exists": false
+      },
+      "job_ledger-shm": {
+        "exists": false
+      },
+      "job_ledger-wal": {
+        "exists": false
+      },
+      "original_profile": {
+        "bytes": 545,
+        "exists": true,
+        "sha256": "a6df00cc43af656cb9980f5f6c4d37de03f43e5bf9012aaf13c284374de5c937"
+      },
+      "original_provision": {
+        "bytes": 1807,
+        "exists": true,
+        "sha256": "00a0fc41db9183702f5c37808a30b6dbe71ab4384dc9d4eb5202de7cfea743b9"
+      },
+      "session_state": {
+        "bytes": 262762,
+        "exists": true,
+        "sha256": "ec352ec9c395e8da5b0e0a5a5bb527450ca7501a9ce0a5ba67e1db539ab113c2"
+      }
+    },
+    "state_files_unchanged": true,
+    "unique_original_assignment": false,
+    "verified_control_release": "private-inputs-process-control-v1",
+    "wall_seconds": 11.619754885090515
+  },
+  "original_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_stdout": {
+    "bytes": 5524,
+    "sha256": "940e05bdeda996da47086e88392bb0fb174fa56cb2ad34f2645a2162ccf2b4cd"
+  },
+  "representation": "Derived JSON parsed from the exact private stdout; not original serialized process-stream bytes.",
+  "schema": "hepta.ndu.v4.public-provider-observation.v1"
+}

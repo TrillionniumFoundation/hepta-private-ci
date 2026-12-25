@@ -1,0 +1,61 @@
+--- qualification_owner_review_v1/qualification_owner.py
++++ qualification_owner_review_v2/qualification_owner.py
+@@ -14,9 +14,9 @@
+ 
+ BOOT_BYTES = 5778
+ BOOT_SHA = "656e704aa666710d5d0bca32b2fe8a92719f738d423d798911d85a451193a5e3"
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_review_v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_review_v1")
+ OUTPUT = Path("/home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1")
++AUTH = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_authorization_v2/AUTHORIZATION.json")
+-AUTH = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_authorization_v1/AUTHORIZATION.json")
+ 
+ 
+ def load_bytes(name,path,raw):
+--- qualification_owner_review_v1/e96_qual_owner_gate.py
++++ qualification_owner_review_v2/e96_qual_owner_gate.py
+@@ -92,18 +92,17 @@
+ 
+ 
+ def publication(value,manifest,known=None):
++    commit = value["observed_commit"]
+-    commit = value["commit"]
+     need(type(commit) is str and len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)
+          and (known is None or commit == known)
+          and value["source_manifest_sha256"] == manifest
++         and value["normal_ref_full_content_and_blob_equal"] is True
++         and value["verified_ref_update_succeeded"] is True,
++         "actual_connector_publication_projection")
+-         and value["all_content_and_blob_equal"] is True
+-         and type(value["actual_ref"]["exit_code"]) is int
+-         and value["actual_ref"] == dict(exit_code=0,observed_commit=commit),
+-         "actual_root_publication_projection")
+ 
+ 
+ def authorize(auth,spec,own_pin):
++    need(auth["schema"] == "hepta.e96.qualification-owner-authorization.v2"
+-    need(auth["schema"] == "hepta.e96.qualification-owner-authorization.v1"
+          and auth["stage"] == "fixed_60_synthetic_cases"
+          and auth["idempotency_key"] == "ndu-e96-finite-qualification-282018167c22-v1"
+          and auth["run_root"] == "/home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1"
+--- qualification_owner_review_v1/OWNER_ZH.md
++++ qualification_owner_review_v2/OWNER_ZH.md
+@@ -4,7 +4,7 @@
+ 
+ 本包只接已发表的60个合成例，不改四核、driver v2或资格例。实际命令调用 qualification_owner.py；它在一个新H进程内调用 qualify_e96.execute，不创建子进程，不导入Torch，不读33个真实科学数据文件。H的180s/512MiB/CPU100是真正外层预算；没有本包自动串联E96科学或LP的路径。
+ 
++固定新输出根为 /home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1。必须不存在；已有路径、失败或UNKNOWN均保留，不能换key重放。唯一key是 ndu-e96-finite-qualification-282018167c22-v1。运行前Root须发表本包并提供真实GitHub connector投影：observed_commit、normal_ref_full_content_and_blob_equal、verified_ref_update_succeeded以及source manifest SHA。这里没有git子进程，不要求或伪造exit_code。固定core dcdbfe2、driver c2aef8c、资格 a1f87e3 的完整身份已写入校验器。
+-固定新输出根为 /home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1。必须不存在；已有路径、失败或UNKNOWN均保留，不能换key重放。唯一key是 ndu-e96-finite-qualification-282018167c22-v1。运行前Root须发表本包并提供实际正常ref全文与blob回读的授权投影，固定core dcdbfe2、driver c2aef8c、资格 a1f87e3 的完整身份已写入校验器。
+ 
+ ## 资格调用和时间门
+ 
+--- qualification_owner_review_v1/REQUESTS.json
++++ qualification_owner_review_v2/REQUESTS.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.qualification-owner-proposed-request.v2","source_only":true,"authorized":false,"request":{"host":"rog","executable":"/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python","args":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_review_v2/qualification_owner.py","--authorization-sha256","<actual_AUTHORIZATION_json_SHA256>"],"idempotency_key":"ndu-e96-finite-qualification-282018167c22-v1","timeout_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"nice":10},"authorization_path":"/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_authorization_v2/AUTHORIZATION.json","working_directory_scope":"All file operands absolute; actual H cwd must be recorded, no claimed fixed cwd.","outer_actual_terminal_required":["exit_code_0","output_complete","output_durable","terminal_publication_confirmed","stdout_eof","stderr_eof"]}
+-{"schema":"hepta.e96.qualification-owner-proposed-request.v1","source_only":true,"authorized":false,"request":{"host":"rog","executable":"/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python","args":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_review_v1/qualification_owner.py","--authorization-sha256","<actual_AUTHORIZATION_json_SHA256>"],"idempotency_key":"ndu-e96-finite-qualification-282018167c22-v1","timeout_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"nice":10},"authorization_path":"/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/qualification_owner_authorization_v1/AUTHORIZATION.json","working_directory_scope":"All file operands absolute; actual H cwd must be recorded, no claimed fixed cwd.","outer_actual_terminal_required":["exit_code_0","output_complete","output_durable","terminal_publication_confirmed","stdout_eof","stderr_eof"]}
+--- qualification_owner_review_v1/AUTHORIZATION_TEMPLATE.json
++++ qualification_owner_review_v2/AUTHORIZATION_TEMPLATE.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.qualification-owner-authorization.v2","stage":"fixed_60_synthetic_cases","idempotency_key":"ndu-e96-finite-qualification-282018167c22-v1","run_root":"/home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1","new_scientific_stage_authorized":false,"owner_manifest":{"bytes":"<actual_owner_manifest_bytes>","sha256":"<actual_owner_manifest_SHA256>"},"publications":{"owner":{"observed_commit":"<actual_owner_publication_commit>","source_manifest_sha256":"<actual_owner_manifest_SHA256>","normal_ref_full_content_and_blob_equal":"<actual_Root_boolean_true_after_full_normal_ref_readback>","verified_ref_update_succeeded":"<actual_Root_boolean_true_from_connector_ref_update>"},"core":{"observed_commit":"dcdbfe219e814d54764bbdeb46e783eecafddba5","source_manifest_sha256":"dbb961cf98ae2a8112722c921c4324306b604235476967cf5b51d8b963fa712d","normal_ref_full_content_and_blob_equal":"<actual_Root_boolean_true_after_full_normal_ref_readback>","verified_ref_update_succeeded":"<actual_Root_boolean_true_from_connector_ref_update>"},"driver":{"observed_commit":"c2aef8cc4bd5e3f87258fdf5a912a8292b54710e","source_manifest_sha256":"59b426ee5b5586707eb485673d7203e92ca3977b97bfb6bf2d0cb7778cc40bbe","normal_ref_full_content_and_blob_equal":"<actual_Root_boolean_true_after_full_normal_ref_readback>","verified_ref_update_succeeded":"<actual_Root_boolean_true_from_connector_ref_update>"},"qualification":{"observed_commit":"a1f87e3b82ac7da1ac27660ea88b95fa79669613","source_manifest_sha256":"f87b8a700fe241cc2c00c698d6409f8418a05b5797eda32a60616ef1963ce971","normal_ref_full_content_and_blob_equal":"<actual_Root_boolean_true_after_full_normal_ref_readback>","verified_ref_update_succeeded":"<actual_Root_boolean_true_from_connector_ref_update>"}}}
+-{"schema":"hepta.e96.qualification-owner-authorization.v1","stage":"fixed_60_synthetic_cases","idempotency_key":"ndu-e96-finite-qualification-282018167c22-v1","run_root":"/home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1","new_scientific_stage_authorized":false,"owner_manifest":{"bytes":"<actual_owner_manifest_bytes>","sha256":"<actual_owner_manifest_SHA256>"},"publications":{"owner":{"commit":"<actual_owner_publication_commit>","source_manifest_sha256":"<actual_owner_manifest_SHA256>","all_content_and_blob_equal":"<actual_Root_boolean_true_after_full_readback>","actual_ref":{"exit_code":"<actual_integer_zero>","observed_commit":"<actual_owner_publication_commit>"}},"core":{"commit":"dcdbfe219e814d54764bbdeb46e783eecafddba5","source_manifest_sha256":"dbb961cf98ae2a8112722c921c4324306b604235476967cf5b51d8b963fa712d","all_content_and_blob_equal":"<actual_Root_boolean_true_after_full_readback>","actual_ref":{"exit_code":"<actual_integer_zero>","observed_commit":"dcdbfe219e814d54764bbdeb46e783eecafddba5"}},"driver":{"commit":"c2aef8cc4bd5e3f87258fdf5a912a8292b54710e","source_manifest_sha256":"59b426ee5b5586707eb485673d7203e92ca3977b97bfb6bf2d0cb7778cc40bbe","all_content_and_blob_equal":"<actual_Root_boolean_true_after_full_readback>","actual_ref":{"exit_code":"<actual_integer_zero>","observed_commit":"c2aef8cc4bd5e3f87258fdf5a912a8292b54710e"}},"qualification":{"commit":"a1f87e3b82ac7da1ac27660ea88b95fa79669613","source_manifest_sha256":"f87b8a700fe241cc2c00c698d6409f8418a05b5797eda32a60616ef1963ce971","all_content_and_blob_equal":"<actual_Root_boolean_true_after_full_readback>","actual_ref":{"exit_code":"<actual_integer_zero>","observed_commit":"a1f87e3b82ac7da1ac27660ea88b95fa79669613"}}}}

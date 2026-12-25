@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.root-moment-pair.authorization.v1",
+  "profile": "root_moment_eta5_paired_1103_600x64_v1",
+  "entry": {
+    "bytes": 7554,
+    "sha256": "b51fcc3d8218ba89e5bffdd008b1f681efbebcbe4ed27131a7487435e0d3e362"
+  },
+  "publication": "ba675786d5326cd8a5b6fb598c9ba56a5411d546",
+  "source_manifest": {
+    "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_entry_v1/SOURCE_MANIFEST.json",
+    "ref": "ba675786d5326cd8a5b6fb598c9ba56a5411d546",
+    "bytes": 4424,
+    "sha256": "2d5200d9c1aabe51ea2380f3096a4219c51ff9397ceadeccf23aed49313b34f4"
+  },
+  "work_seconds": 1800,
+  "fixture": {
+    "source_manifest_sha256": "f633f6fabe5f8f67e6d477a0023b608d878f87a72105277c18eee276cf454cd6",
+    "job_id": "1a2ac218c42-d253-244fb",
+    "request_digest": "509146eb118e5814734d7d999519b49581e19daa86b5b6babb36b0678f5fd0d7",
+    "actual_exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "tests_passed": 8,
+    "result": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1/run_v1/RESULT.json",
+      "bytes": 604090,
+      "sha256": "8e9cfab1bdb9fe8edabb64dd52bfa5172510fe91d14cd2bff983a272769399a1"
+    },
+    "stdout": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/fixture_actual_v1/stdout.txt",
+      "bytes": 139,
+      "sha256": "5debcafc082d525013dba963a35b073b088a01eb7c54a1bb3764c91e135edf8c"
+    },
+    "stderr": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/fixture_actual_v1/stderr.txt",
+      "bytes": 1304,
+      "sha256": "0e2aed813cc183ee4fd72ffa19998c3ee60ee96600f83d303ced5cbb02e27dd9"
+    },
+    "runner_source_freeze_sha256": "641e022b1fe7c330411df67ceffe57245d72713ab9162b8462b2c135b9e54f03",
+    "actual_publication": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+    "candidate_source_join_checked": true
+  },
+  "runtime": {
+    "preflight_complete": true,
+    "prefix": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "full_profile": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1/source_v1/RUNTIME.json",
+      "bytes": 9668,
+      "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec"
+    },
+    "actual_preflight_H": {
+      "job_id": "1a2ac218c42-d253-244fb",
+      "request_digest": "509146eb118e5814734d7d999519b49581e19daa86b5b6babb36b0678f5fd0d7",
+      "actual_exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "primary_files": {
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/lib/python3.14/site-packages/numpy/__init__.py": {
+        "bytes": 25919,
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+      },
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/lib/python3.14/site-packages/torch/__init__.py": {
+        "bytes": 130530,
+        "sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"
+      }
+    },
+    "scope": "Entry rereads three runtime primary files. The actual eight-test prerequisite read 14 critical runtime files before and after. This is not a new 703-file installed-runtime qualification."
+  },
+  "input_directory": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs",
+  "cohort_path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+  "output": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1",
+  "automatic_retry": false
+}

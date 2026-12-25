@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.internal-soft-law.saved-source-preparation-request.v2",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v2/materialize_sources.py",
+      "--source-bytes",
+      "14752",
+      "--source-sha256",
+      "775357dcd130a28058d33641efc0063d63a699532eadd3b00fbc59f930b6f4da"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-internal-soft-law-saved-source-prepare-282018167c22-v2"
+  },
+  "prepare_only_inputs": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v2/materialize_sources.py",
+      "blob_sha": "1d86ba7a9ef03bcba375f77fa2eb145538533d04",
+      "bytes": 14752,
+      "sha256": "775357dcd130a28058d33641efc0063d63a699532eadd3b00fbc59f930b6f4da"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_v2/SOURCE_BUNDLE.json",
+      "blob_sha": "95a5be7b1908fa96a4f7705b031cae88e929eb18",
+      "bytes": 458339,
+      "sha256": "502610af41aff2fcf6b0f1193a6c013957bad9fe9be23d952da996cda80b1594"
+    }
+  ],
+  "prerequisite_parent_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+  "target_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_execution_source_v2",
+  "output_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_source_prepare_result_v2",
+  "expected_target": {
+    "files": 32,
+    "bytes": 416824,
+    "map_blob": "de72e26561744787e4eb6f4c936365be9126e764",
+    "map_bytes": 11174,
+    "map_sha256": "75513b0f14dd604c70442295c2800fb0eb0a49d139e9a32e534f40dc15f91685"
+  },
+  "expected_reports": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "late_report": "FINALIZATION_FAILED.json",
+  "original_successful_parent": {
+    "source_blob": "d47400df0a6cfb9407bf97558e26f600a4b9aaa3",
+    "source_bytes": 13622,
+    "source_sha256": "387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467",
+    "actual_commit": "d334e716d85957cbaf4927d708cd606496bf0842"
+  },
+  "necessary_authorized_delta": "Only v2 fixed paths, bundle/map pins and exact total416824. The original unique CONDITIONAL_Q32_RESULT80492 cap and every other cap/IO/failure mechanism are unchanged.",
+  "prerequisites": [
+    "Root reviews/publishes these immutable artifacts and create-only prepares exactly two input files under fixed PREP.",
+    "TARGET and OUTPUT must not already exist. Refusal preserves existing paths; do not remove/overwrite or switch keys automatically.",
+    "No candidate source parsing/import/execution. Only fixed JSON metadata, UTF8 bytes, SHA, native file identity/write/readback.",
+    "Root receives actual materialization RESULT/MANIFEST and target identities before any separately authorized consumer H."
+  ],
+  "actual_H": null,
+  "immediate_frozen_parent": {
+    "source_blob": "7ad5039ade5a5ace24098d6927be880b775309f3",
+    "source_bytes": 14752,
+    "source_sha256": "b76964abaaf8c8d3fbdfbf310982f2efaf50f97a47af04ddda5c29b218ac9dab",
+    "delivery_blob": "91a183d2f84ae74b0bb74eacec471fce3dd09ecd"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_freeze_commit": "2114a08fe2a5953a30099d142c00500ad91feb0d",
+  "command": "python -B research/ndu_completion_20261219/continuation_theory/conditioning_diagnostic.py --archives /workspace/scratch/ec2b5fce1984/ndu_originals_continuation",
+  "execution_response": {
+    "chunk_id": "b787c2",
+    "wall_time_seconds": 0.000024477,
+    "exit_code": 1,
+    "original_token_count": 144,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_theory/conditioning_diagnostic.py\", line 223, in <module>\n    result = run(args.archives)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_theory/conditioning_diagnostic.py\", line 153, in run\n    assert row[0].decode() == plan[\"task_facts\"][i][\"caption\"]\n           ^^^^^^^^^^^^^\nAttributeError: 'tuple' object has no attribute 'decode'\n"
+  },
+  "scope": "Original tool response; wall_time_seconds is the poll wait, not total scientific runtime."
+}

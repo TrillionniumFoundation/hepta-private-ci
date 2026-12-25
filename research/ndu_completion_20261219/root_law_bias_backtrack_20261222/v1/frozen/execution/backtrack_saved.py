@@ -1,0 +1,115 @@
+"""Complete parent closure of the finite search; only saved bytes and exact arithmetic are consumed."""
+import hashlib
+import struct
+
+PROOF = dict(array_node_bindings=144384, table_consistency_checks=144384,
+    endpoint_laws=1024, leaf_numerators=327680, reward_score_attempts=327680,
+    new_reward_evaluations=327680, new_qplus_CE_interval_calls=1024)
+
+
+def check(boot, output, plan, root, arithmetic):
+    inner = output / "science"
+    helper = boot.load("parent_saved_helpers", root / "execution/parent_complete_outputs.py")
+    saved_work = boot.load("backtrack_saved_work", root / "execution/saved_work.py")
+    rows = boot.load("backtrack_saved_rows", root / "execution/backtrack_saved_rows.py")
+    control = boot.load("backtrack_saved_control", root / "execution/backtrack_saved_control.py")
+    exact = boot.load("backtrack_saved_math", root / "source/backtrack_math.py")
+    files = boot.inventory(inner)
+    boot.need(helper.read_json(inner / "MANIFEST.json") == {n: v for n, v in files.items() if n != "MANIFEST.json"},
+              "complete_finite_search_inner_manifest")
+    driver, result = [helper.read_json(inner / n) for n in ("DRIVER_RESULT.json", "RESULT.json")]
+    boot.need(driver["passed"] is True and driver["phase"] == "science" and driver["science_called"] is True
+              and driver["first_error"] is None and not driver["errors"]
+              and driver["identity_before"] == driver["identity_after"]
+              and result["schema"] == "hepta.root-law-bias.finite-backtrack-result.v1"
+              and result["passed"] is True and result["failure"] is None
+              and result["work_plan_validated"] is True and result["plan"] == plan
+              and not driver["io_after_result"]["errors"] and not result["io_before_final_result"]["errors"],
+              "actual_complete_child_and_finite_search")
+    trials = result["trials"]
+    boot.need(type(trials) is list and len(trials) <= 24
+              and set(files) == control.expected_files(trials) and len(files) == 8 + 41 * len(trials)
+              and max(v["bytes"] for v in files.values()) <= 1 << 27
+              and sum(v["bytes"] for v in files.values()) <= plan["limits_proposed"]["output_limit_bytes"],
+              "exact_bounded_variable_trial_inventory")
+    frozen = control.candidate_plan(boot, root, helper, exact)
+    boot.need(helper.read_json(inner / "CANDIDATE_PLAN.json") == frozen
+              and result["direction_sources"] == frozen["source_bindings"],
+              "all_saved_candidates_match_fixed_word_certificate")
+    ids = helper.read_json(inner / "INPUT_ORDER.json")["ids"]
+    boot.need(len(ids) == len(set(ids)) == 512 and all(type(v) is int for v in ids)
+              and hashlib.sha256(struct.pack("<512q", *ids)).hexdigest() == result["array_before"]["ids"]["sha256"]
+              and set(result["array_before"]) == {"public", "ids", "targets", "labels"}
+              and len(result["input_before"]) == 10
+              and result["input_before"] == result["input_after"] and result["array_before"] == result["array_after"],
+              "same_complete_training_input_order_and_arrays")
+    reads = result["source_npz_reads"]
+    boot.need(len(reads) == 11 and len({r["path"] for r in reads}) == 10
+              and all(r["opened"] is r["returned"] is True for r in reads)
+              and {r["path"] for r in reads} == {r["path"] for r in result["input_before"].values()}
+              and result["reverse_macs"] is None
+              and result["new_reverse_API_calls"] == result["optimizer_steps"] == result["explicit_sampler_draws"] == 0
+              and result["upstream_reverse_API_calls"] == 4608
+              and result["integer_program_gradient_claimed"] is result["finite_eight_step_success_guaranteed"] is False
+              and result["real_holdout_qualified"] is result["production_adopted"] is False
+              and result["scientific_pass_is_not_proposal_acceptance"] is True,
+              "training_only_fixed_source_reads_and_honest_gradient_scope")
+    cleanup = result["model_cleanup"]
+    boot.need(set(cleanup) == {"7103", "8207", "9301"}
+              and all(all(row[k] is True for k in ("restored", "observer_restored", "gradients_clean"))
+                      and row["cleanup_role_copy_attempted"] is False for row in cleanup.values()),
+              "all_models_restored_without_extra_unrecorded_complete_trial_copy")
+    traces = {}
+
+    def visit(name, count, action):
+        iterator = helper.records(boot, inner / name, count)
+        while True:
+            try:
+                index, row = next(iterator)
+            except StopIteration as end:
+                size = end.value
+                break
+            action(index, row)
+        io = result["io_before_final_result"]
+        boot.need(name not in traces and io["records_written"][name] == count
+                  and io["raw_reserved_bytes"][name] == size, "saved_trial_stream_count_and_full_bytes")
+        traces[name] = dict(records=count, uncompressed_bytes=size)
+    acceptance = control.check_control(boot, inner, result, frozen, helper, visit)
+    work, candidates, trial_checks = saved_work.SavedWork(boot.need), {}, {}
+    for trial in trials:
+        seed, k = trial["seed"], trial["k"]
+        proposed = frozen["candidates"][str(seed)][k]
+        answer = rows.check_trial(boot, inner, trial, proposed, ids, helper, arithmetic, work, visit, exact)
+        label = str(seed) + "/k" + str(k)
+        candidates[label], trial_checks[label] = answer["candidate"], answer
+    count, actual, stored = len(trials), work.report(), result["actual_work"]
+    boot.need(actual["phases"] == stored["phases"] and actual["totals"] == stored["totals"]
+              and stored["reverse_macs"] is None and stored["optimizer_steps"] == stored["sampler_draws"] == 0
+              and stored["new_reverse_API_calls"] == 0 and stored["upstream_reverse_API_calls"] == 4608
+              and stored["pair_rows"] == count * 512 and stored["volumes"] == count * 16
+              and set(stored["proof"]) <= set(PROOF)
+              and all(stored["proof"].get(k, 0) == count * v for k, v in PROOF.items())
+              and result["all_witnesses_compared"] == count * 10, "full_actual_saved_work_refold")
+    io, final_io = result["io_before_final_result"], driver["io_after_result"]
+    caps = dict(total_bytes=(1 << 30) - (8 << 20), file_bytes=1 << 27, line_bytes=1 << 24,
+                stream_raw_bytes=1 << 27, array_payload_bytes=1 << 26)
+    boot.need(io["caps"] == final_io["caps"] == caps
+              and set(traces) == set(io["records_written"]) == set(io["raw_reserved_bytes"])
+              and sorted(traces) == io["streams_closed"] and len(traces) == 1 + 17 * count
+              and sum(v["records"] for v in traces.values()) == 1 + 524 * count
+              and all(final_io[key] == io[key] for key in
+                      ("records_written", "raw_reserved_bytes", "streams_closed")),
+              "every_full_evidence_stream_closed_under_original_caps")
+    tracked = {n: v for n, v in files.items() if n not in {"START.json", "DRIVER_RESULT.json", "MANIFEST.json"}}
+    boot.need(sum(v["bytes"] for v in tracked.values()) == final_io["compressed_written_bytes"]
+              and sum(v["bytes"] for n, v in tracked.items() if n != "RESULT.json") == io["compressed_written_bytes"]
+              and final_io["compressed_written_bytes"] <= caps["total_bytes"]
+              and driver["proposal_acceptance"] == acceptance, "actual_final_bytes_and_first_candidate_acceptance")
+    boot.need(all(type(result[k]) is int and result[k] >= 0 for k in
+                  ("elapsed_before_result_ns", "cpu_before_result_ns"))
+              and all(type(driver[k]) is int and driver[k] >= 0 for k in
+                      ("before_final_artifacts_wall_ns", "before_final_artifacts_cpu_ns")), "actual_child_costs_retained")
+    return dict(files=files, traces=traces, folded_work=actual["totals"], candidates=candidates,
+        acceptance=acceptance, trial_checks=trial_checks, completed_trials=count,
+        upstream_reverse_API_calls=4608, new_reverse_API_calls=0,
+        scope="Complete saved trial evidence, exact schedule/gates and work; no model, gradient, q+ law or exp/log rerun.")

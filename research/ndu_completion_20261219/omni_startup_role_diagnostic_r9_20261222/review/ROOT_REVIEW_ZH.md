@@ -1,0 +1,11 @@
+# Startup V2：root 源码审阅
+root完整读取278行观察器、合同、保存证据和116行V1→V2差异，并再次读取Python官方site/命令行说明与固定Debian打包规则。
+来源报告准确区分官方安装布局与实际Colab文件身份；Debian3.13.5的内容不能用于断言本次CPython3.13.18目标字节。
+V2立即复制入口module字段，只将初始叶lstat缺失记为optional missing；中途消失仍失败，读完目标后再核链接与父链。
+只读白名单为有限精确角色/元数据文件；父目录NOFOLLOW、root所有权和不可组/其他用户写、目标普通单链接和首末身份均实际检查。
+已检查24MiB总读、各文件上限、2MiB输出及35s共享时钟；声明的官方provider外层60s仍须由真实submit参数落实。
+同PID exec进入新的空pycache前缀，不产生候选子进程。初次启动、初始目录创建或exec失败可能没有候选JSON，必须保留官方退出/双流。
+collection_complete只指本组观察完成；代码持续记录provenance_verified=false及production_admission=false，不改变旧LoadedClosure。
+本轮不推测R8过去的目标hash，不补填R7未知字段。新provider取得的实际内容与官方精确版本对照后，才能设计窄角色修复。
+执行须绑定本次源码发布/readback、生成payload的完整字节和唯一正常create/bind/submit/run/fetch/release身份。无模型、依赖安装或旧任务重跑。
+该源码审阅未执行候选。V1在原目录保留，正式后继采用V2；若真实版本/链/权限不同，则保留失败再按证据分析。

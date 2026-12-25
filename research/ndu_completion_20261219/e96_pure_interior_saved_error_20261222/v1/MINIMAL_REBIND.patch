@@ -1,0 +1,94 @@
+--- a/run_saved_error.py
++++ b/run_saved_error.py
+@@ -10,14 +10,11 @@
+ import sys
+ import time
+ 
++ROOT=Path("/home/qian-qi/.cache/ndu-e96-pure-interior-saved-error-diagnostic-source-282018167c22-v1/source_v1")
+-ROOT=Path("/home/qian-qi/.cache/ndu-e96-saved-error-diagnostic-source-282018167c22-v1/execution_review_v1")
+ BASE=Path("/home/qian-qi/.cache")
++STAGES={"actual":{"root":BASE/"ndu-e96-pure-interior-saved-error-diagnostic-result-282018167c22-v1",
++                  "work":780,"final":850,"output_bytes":512<<20}}
++AUTH_ROOT=BASE/"ndu-e96-pure-interior-saved-error-diagnostic-authorizations-282018167c22-v1"
+-STAGES={
+-    "qualification":{"root":BASE/"ndu-e96-saved-error-diagnostic-qualification-282018167c22-v1",
+-                     "work":80,"final":110,"output_bytes":16<<20},
+-    "actual":{"root":BASE/"ndu-e96-saved-error-diagnostic-result-282018167c22-v1",
+-              "work":780,"final":850,"output_bytes":512<<20}}
+-AUTH_ROOT=BASE/"ndu-e96-saved-error-diagnostic-authorizations-282018167c22-v1"
+ READ_BYTES,READ_FILES=8<<30,4096
+ STAT=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
+ MODULES=("exact_cost","bounded_npz","baseline_io","npz_cheap_io","e96_saved_control",
+@@ -226,8 +223,11 @@
+     return dict(files=pins,module_files=modules,mapped_files=sorted(mapped))
+ 
+ 
++def qualification_admission(auth,reads,bundle,source_pins):
++    reuse=bundle["qualification_reuse"]
+-def qualification_admission(auth,reads,mpin):
+     record=auth["qualification"]
++    need(record==reuse["actual"] and reuse["scope"]=="original_15_cases_and_unchanged_algorithms_only",
++         "exact_retained_qualification_no_new_epoch_PASS_claim")
+     need(type(record) is dict and set(record)=={"H","RESULT"},"actual_qualification_required")
+     h=record["H"]
+     need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+@@ -236,16 +236,28 @@
+          ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof"))
+          and type(h["job_id"]) is str and type(h["request_digest"]) is str and len(h["request_digest"])==64,
+          "real_completed_qualification_H")
++    path=Path(reuse["result_path"])
+-    path=STAGES["qualification"]["root"]/"result_v1"/"RESULT.json"
+     raw,pin=reads.read(path,record["RESULT"],16<<20);saved=parse(raw)
+     need(saved["complete"] is True and saved["stage"]=="qualification" and saved["first_failure"] is None
++         and saved["cleanup_failures"]==[] and saved["source_manifest"]==reuse["source_manifest"]
+-         and saved["cleanup_failures"]==[] and saved["source_manifest"]==mpin
+          and saved["source_before"]==saved["source_after"]
+          and saved["runtime_first_last_files_equal"] is True
+          and saved["diagnosis"]["complete"] is True and saved["diagnosis"]["cases"]==15
+          and saved["diagnosis"]["returned"]==11 and saved["diagnosis"]["specified_rejections"]==4,
+          "same_actual_qualification_result")
++    old_manifest=reuse["source_root"]+"/SOURCE_MANIFEST.json"
++    need(source_pins[old_manifest]==saved["source_before"][old_manifest]==reuse["source_manifest"],
++         "original_qualification_manifest_still_byte_bound")
++    need(set(reuse["unchanged_modules"])==set(MODULES)-{"saved_error_admission"},
++         "complete_unchanged_algorithm_module_mapping")
++    for name,old_path in reuse["unchanged_modules"].items():
++        current=bundle["modules"][name]
++        need(saved["source_before"][old_path]==saved["source_after"][old_path]
++             ==current["pin"]==source_pins[current["path"]],
++             "actual_qualified_algorithm_bytes_unchanged:"+name)
++    return {"H":h,"RESULT":pin,"qualified_source_manifest":reuse["source_manifest"],
++            "unchanged_modules":list(reuse["unchanged_modules"]),
++            "new_epoch_or_changed_entry_qualified_by_old_run":False}
+-    return {"H":h,"RESULT":pin}
+ 
+ 
+ def main():
+@@ -297,7 +309,7 @@
+         if stage=="qualification":
+             diagnosis=modules["qualify_saved_error"].execute(check,outputs.save,progress)
+         else:
++            qualification=qualification_admission(auth,reads,bundle,source_before)
+-            qualification=qualification_admission(auth,reads,mpin)
+             diagnosis=modules["saved_error_study"].execute(parse(values[str(ROOT/"INPUTS.json")]),
+                 auth,reads,outputs,parse,check,progress)
+     except BaseException as error:first=error
+--- a/saved_error_admission.py
++++ b/saved_error_admission.py
+@@ -2,11 +2,11 @@
+ from saved_error_budget import need
+ from saved_error_rows import identical
+ 
++SOURCE_ROOT="/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1"
++SOURCE_PIN={"bytes":21771,"sha256":"f9c0df35fbd4832cbcb81ea2961211ab8e40b5ae31052845154b97749bd4ffb5"}
++SCIENCE_ROOT="/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/science_run_v1"
++H_ID="1a2aa6f7b4c-d253-2154c"
++H_DIGEST="d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea"
+-SOURCE_ROOT="/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1"
+-SOURCE_PIN={"bytes":21551,"sha256":"f9baab2837d3ae193e2c28f5116bc35c54bf7f056c1f2d736114a4843c6776ed"}
+-SCIENCE_ROOT="/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/science_run_v1"
+-H_ID="1a2a94d607c-d253-1f273"
+-H_DIGEST="4b20f2dc23848bbbff787707324a788ac9e4d617c8f604a5dc12d8f5a4319986"
+ SEEDS=(7103,8207,9301)
+ 
+ 

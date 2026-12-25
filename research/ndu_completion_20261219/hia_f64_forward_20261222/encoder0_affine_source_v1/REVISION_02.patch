@@ -1,0 +1,225 @@
+--- a/source/qualification_io.py
++++ b/source/qualification_io.py
+@@ -138,12 +138,81 @@
+     return payload
+ 
+ 
++def model_origin(book, binding):
++    origin = binding["model_generation_source"]
++    root = Path(origin["root"])
++    expected = ("RESULT.json", "OUTPUT_MANIFEST.json", "transaction/RESULT.json",
++                "transaction/MODEL_MAPPING.json", "transaction/INITIAL_HEAD.json")
++    if set(origin["files"]) != set(expected):
++        raise ValueError("model_origin_inventory")
++    records = {name: json.loads(book.read(root / name, origin["files"][name]["bytes"],
++                                         origin["files"][name]["sha256"])) for name in expected}
++    outer, manifest = records["RESULT.json"], records["OUTPUT_MANIFEST.json"]
++    child, mapping, head = (records[name] for name in expected[2:])
++    observed = outer["actual_child"]
++    if (outer["schema"] != "ndu.hia.mixed96-model-copy-owned-run.v1" or
++            outer["passed"] is not True or outer["first_error"] is not None or outer["cleanup_errors"] or
++            observed["returncode"] != 0 or observed["first_error"] is not None or
++            observed["cleanup_error"] is not None or observed["eof"] != {"stdout": True, "stderr": True} or
++            any(observed[name] is not True for name in
++                ("started", "passed", "wait_returned", "waitpid_ECHILD", "process_group_absent")) or
++            outer["after_inputs"]["source_and_runtime_unchanged"] is not True):
++        raise ValueError("model_origin_actual_child")
++    child_pin = origin["files"]["transaction/RESULT.json"]
++    if (outer["child"] != {"path": "transaction/RESULT.json", **child_pin, "summary": child} or
++            child["schema"] != "ndu.hia.mixed96-model-copy-transaction.v1" or
++            child["passed"] is not True or child["transaction_complete"] is not True or
++            child["first_error"] is not None or child["cleanup_errors"] or
++            len(child["checks"]) != 13 or any(value is not True for value in child["checks"].values()) or
++            child["checks"]["restore_all_21_roles_and_119864_bytes"] is not True):
++        raise ValueError("model_origin_transaction")
++    manifest_pin = origin["files"]["OUTPUT_MANIFEST.json"]
++    if (manifest["count"] != 562 or len(manifest["files"]) != 562 or
++            manifest["excludes"] != ["OUTPUT_MANIFEST.json", "RESULT.json"] or
++            manifest["bytes"] != sum(pin["bytes"] for pin in manifest["files"].values()) or
++            outer["complete_pre_result_output"] != {
++                "bytes": manifest["bytes"], "files": manifest["count"],
++                "manifest_bytes": manifest_pin["bytes"], "manifest_sha256": manifest_pin["sha256"]}):
++        raise ValueError("model_origin_manifest")
++    for name in expected[2:]:
++        if manifest["files"][name] != origin["files"][name]:
++            raise ValueError("model_origin_manifest_member:" + name)
++    model = binding["model"]
++    artifact = "transaction/state/artifacts/" + model["sha256"]
++    if (str(root / artifact) != model["path"] or
++            manifest["files"][artifact] != {"bytes": model["bytes"], "sha256": model["sha256"]}):
++        raise ValueError("model_origin_parent_artifact")
++    identity = {role["name"]: {key: role[key] for key in ("dtype", "sha256", "shape")}
++                for role in model["roles"]}
++    checkpoint = {key: binding["checkpoint"][key] for key in ("path", "bytes", "sha256")}
++    layout = {key: binding["model_layout_source"][key] for key in ("bytes", "sha256")}
++    saved_layout = {key: mapping["model_inputs"]["base_spec"][key] for key in layout}
++    if (len(identity) != 21 or mapping["original_identity"] != identity or
++            mapping["full_parent_sha256"] != model["sha256"] or
++            mapping["candidate_seed"] != binding["selection"]["seed"] or
++            mapping["model_inputs"]["checkpoint"] != checkpoint or saved_layout != layout):
++        raise ValueError("model_origin_mapping")
++    if (head["state"] != "ready" or head["generation"] != 0 or head["epoch"] != 0 or
++            head["byte_length"] != model["bytes"] or head["artifact"]["sha256"] != model["sha256"] or
++            any(head[name] is not None for name in ("candidate_artifact", "pending_stage", "reservation")) or
++            head["model_binding"]["schema"] != "ndu.hia.isolated-mixed96-model-binding.v1" or
++            head["model_binding"]["byte_length"] != model["bytes"] or
++            head["model_binding"]["parent_sha256"] != model["sha256"] or
++            head["model_binding"]["original_identity"] != identity or
++            head["model_binding"]["model_inputs"] != mapping["model_inputs"]):
++        raise ValueError("model_origin_initial_head")
++    return {"actual_result_sha256": origin["files"]["RESULT.json"]["sha256"],
++            "actual_manifest_sha256": manifest_pin["sha256"],
++            "parent_artifact": artifact, "role_count": 21, "initial_generation": 0}
++
++
+ def inputs(book, binding):
+     model = binding["model"]
+     raw_model = book.read(model["path"], model["bytes"], model["sha256"])
+     layout_pin = binding["model_layout_source"]
+     layout = json.loads(book.read(layout_pin["path"], layout_pin["bytes"], layout_pin["sha256"]))
++    # This fixed preflight predates materialization; its null is historical evidence.
++    if layout["layout"] != model["roles"] or layout["full_flat_parent_sha256"] is not None:
+-    if layout["layout"] != model["roles"] or layout["full_flat_parent_sha256"] != model["sha256"]:
+         raise ValueError("model_layout_source")
+     end = 0
+     for role in model["roles"]:
+@@ -154,6 +223,7 @@
+             raise ValueError("model_role_identity")
+     if end != 119864 or len(model["roles"]) != 21:
+         raise ValueError("model_complete_roles")
++    origin_report = model_origin(book, binding)
+     data_pin = binding["data"]
+     raw_data = book.read(data_pin["path"], data_pin["bytes"], data_pin["sha256"])
+     members = {}
+@@ -199,7 +269,8 @@
+         raise ValueError("wire_identity")
+     return wire, {"seed": 7103, "row_index": 0, "input_id": 1059,
+                   "model_roles": 21, "model_bytes": 119864, "input_bytes": 1024,
++                  "wire_sha256": digest(wire), "targets_labels_decoded": False,
++                  "model_generation_source": origin_report}
+-                  "wire_sha256": digest(wire), "targets_labels_decoded": False}
+ 
+ 
+ def inventory(root, checkpoint):
+--- a/INPUT_BINDINGS.json
++++ b/INPUT_BINDINGS.json
+@@ -279,5 +279,31 @@
+     "tanh_included": false,
+     "targets_or_labels_decoded": false,
+     "production_adoption": false
++  },
++  "model_generation_source": {
++    "root": "/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1/run_v1",
++    "scope": "Existing completed HIA96 parent snapshot provenance; no model forward and no replay. Historical layout null is preserved.",
++    "files": {
++      "RESULT.json": {
++        "bytes": 7796,
++        "sha256": "d18abc5bf2dd55da8eb939174a9ea64a83c94169c2c3976383a474a4dbe87458"
++      },
++      "OUTPUT_MANIFEST.json": {
++        "bytes": 101799,
++        "sha256": "4edfaff2524c8cd154a546a3a30e4e19b2512ffa745f3cea9d6bef26241175e5"
++      },
++      "transaction/RESULT.json": {
++        "bytes": 5707,
++        "sha256": "e2b84c27b347842b618409b3a9612e6e42da8ce6e723f2db24b507193ae90b6b"
++      },
++      "transaction/MODEL_MAPPING.json": {
++        "bytes": 9909,
++        "sha256": "6c7fce180cf8882240a3eba11eb171c2335a28e8d641408120cbcd71d32f615b"
++      },
++      "transaction/INITIAL_HEAD.json": {
++        "bytes": 10334,
++        "sha256": "ea8a67f1aab4c8558c380248ace5c179d8f2eaf666a1774694584dcac422be8c"
++      }
++    }
+   }
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,9 +1,9 @@
++# 固定真实输入的 encoder.0 单层 Native 数值资格（v2 来源修订）
+-# 固定真实输入的 encoder.0 单层 Native 数值资格
+ ## 1. 范围与真实输入
++本 v2 仅为来源接线的 SOURCE ONLY 修订，未执行资格、编译、Native、SMT或模型。v1 原实际资格在任何编译/case之前因 model_layout_source 失败，原件保持。原 lowering_refinement 要求不变，本程序当前不在其可证明子集内。本请求不 adopt、不发布生产slot、不改 installed/repaired tree 或 Final Native V3。
+-这是一次有限、独立数值研究的 SOURCE ONLY 包；尚未执行 H 进程、编译、Native、SMT、模型或资格。原 lowering_refinement 要求不变，本程序当前不在其可证明子集内。本请求不 adopt、不发布生产slot、不改 installed/repaired tree 或 Final Native V3。
+ 新入口只替换固定库 f0；f1–f14 后缀24393 B逐字保留，SHA a62fcd803b32b6ae67adc8d03b6655c14eec40a62995cc6924cad7bf18a1ddab。机械预览29964 B/cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f不是已经编译的artifact。
+ 输入事前固定 seed7103、原顺序第0行，实际ID1059。来自既存data.npz的x.npy首行<f4，精确升<f8；未解码target.npy/label.npy，没有合成主输入。archive/member/512 B原行/1024 B升精度行及120888 B完整wire的SHA均在INPUT_BINDINGS。
++wire前119864 B是原实际HIA96事务的完整模型父快照。历史 MODEL_INPUTS 的21角色布局仍逐字匹配，full_flat_parent_sha256=null 保持原意；生成身份改由固定实际 HIA96 RESULT、OUTPUT_MANIFEST、transaction/RESULT、MODEL_MAPPING、INITIAL_HEAD 五件交叉绑定。核实际 child0/完整EOF与收尾、13检查、完整父artifact清单、initial ready head、原checkpoint身份和21角色，再逐件核实际模型字节/shape/SHA。五件135545 B均经原Bytes登记并首末完整回读，不重做旧事务。encoder.0 bias=[6424,6680)，weight=[6680,39448)，其余模型角色一并绑定且不修改。
+-wire前119864 B是原实际HIA96事务的完整模型父快照；逐件核21角色/shape/SHA。encoder.0 bias=[6424,6680)，weight=[6680,39448)，其余模型角色一并绑定且不修改。
+ | ABI参数 | 固定含义 |
+ |---|---|
+ | readbuf | 恰120888 B，模型119864 B + 128个LE binary64输入字 |
+@@ -29,7 +29,7 @@
+ 原check_dependency逐字核实际Git blob/冷源闭包，执行前后复核；本包不写编译器树。fresh B0一次、B1/B2/B3三次、两个module编译，总计最多5次编译器Native调用，28次数值调用。
+ 直接调用该编译器原tools.qualify_hia_selfhost.invoke及hia_selfhost_child.py；不重写Popen/loader/owner。每次20s wall/10s CPU/256MiB address/8MiB stack；原request/output/完整stdout/stderr/receipt原路径保留。
+ 原workspace_header含0/8/16/24四计数，不声称保存完整workspace。NativeBuild的linker观测仅按其原receipt范围，不把它说成原始linker双流。
++Root 已正常取得 exact d3e2 checkout；v1 的 DEPENDENCY_PLAN、UPSTREAM_BINDINGS 和空 selection 模板按原字节保留为当时来源计划，不再表示当前可用性。Root 将既有实际 RUNTIME_SELECTION.json 原字节绑定到本新根，并填请求的实际 Python/selection SHA；入口仍以原 runtime/book 门首末核依赖，不自行取仓或重建依赖。
+-当前未确认本地完整d3e2 checkout，也未填实际Python/ld/git身份。它们是Root派发前的明确输入。DEPENDENCY_PLAN与RUNTIME_SELECTION.template只列固定来源和待填项，不擅自下载安装或猜路径。
+ ## 5. 有界失败、完整记录和接受
+ H1020s/1GiB/CPU100；work900s，final1000s，stdout flush后再检查期限。原build/link/Git保留各自期限；所有新迭代检查截止时间。这些是失败界限，不是完成时长保证。
+ 全run最终≤512文件/64MiB，包含RESULT和OUTPUT_MANIFEST；单件≤16MiB。新薄入口IO局部读128MiB/写8MiB，原builder/byte-runner IO另存原件，不假称已纳入此局部计数。
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.encoder0.affine.source-freeze.v1",
++  "scope": "SOURCE ONLY v2 provenance repair; original affine v1 failed before build/cases. No v2 Core parse/Native/SMT/reference/qualification execution.",
+-  "scope": "SOURCE ONLY; no Core parse/Native/SMT/reference/qualification execution.",
+   "files": {
+     "DEPENDENCIES_ZH.md": {
+       "bytes": 1548,
+@@ -11,16 +11,16 @@
+       "sha256": "e5b59c7008613980bc5623c6d2bfeb4375fb593393ca5bd4b0c9c5e4b0eb52cc"
+     },
+     "INPUT_BINDINGS.json": {
++      "bytes": 11627,
++      "sha256": "a0bc626592bbc85e1c1f5d291069a1fd87744a7842c4a52140a4ae83dbc4cc9d"
+-      "bytes": 10575,
+-      "sha256": "d69ddced4c965ddb04267868855dfc9a307417bf250c7e17a03e04bde69d9900"
+     },
+     "MINIMAL_CORE_DIFF.patch": {
+       "bytes": 10290,
+       "sha256": "052a94ffa44a4d939b61fcfc83ae313b65ad7e1a240af7d62cea73263d5a3f5d"
+     },
+     "PROTOCOL_ZH.md": {
++      "bytes": 7382,
++      "sha256": "38084f7c8597c680146d91ac0d3249f168e1b35c44a205e54473a30cb24529a7"
+-      "bytes": 6690,
+-      "sha256": "9c1af741728b17abcc003ff08f5d631711fc852377084fbbf3e169ad0b86ca15"
+     },
+     "RUNTIME_SELECTION.template.json": {
+       "bytes": 453,
+@@ -67,8 +67,8 @@
+       "sha256": "63d020285a891d425bdf8aaa700fe413caad9947e2ee02226f12da6618474346"
+     },
+     "source/qualification_io.py": {
++      "bytes": 14607,
++      "sha256": "857b442a60481f7249b84791760bafb526f899daa568dc07a93ea1a72a7bdf3c"
+-      "bytes": 9639,
+-      "sha256": "3eaede75b3bd605aaa7cd3aa756cdeba154c17108f1b7980908a7d041063eb6a"
+     },
+     "source/run_qualification.py": {
+       "bytes": 15848,
+--- a/QUALIFICATION_REQUEST.template.json
++++ b/QUALIFICATION_REQUEST.template.json
+@@ -5,15 +5,15 @@
+     "-I",
+     "-S",
+     "-B",
++    "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/source/run_qualification.py",
++    "49917ec363e2084eb3483924c63582e7a34c9bdd03fa0b8fa0eddc9bada1302d",
+-    "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1/source/run_qualification.py",
+-    "b3b408d693ca939f26a73b62fe730b73e922893aeb40a5745f7fe8648539cec1",
+     "$ACTUAL_RUNTIME_SELECTION_SHA256"
+   ],
++  "cwd": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2",
+-  "cwd": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v1",
+   "env": {
+     "GIT_TERMINAL_PROMPT": "0"
+   },
++  "idempotency_key": "ndu-hia-encoder0-affine-qualification-282018167c22-v2",
+-  "idempotency_key": "ndu-hia-encoder0-affine-qualification-282018167c22-v1",
+   "timeout_seconds": 1020,
+   "memory_max_bytes": 1073741824,
+   "cpu_quota_percent": 100

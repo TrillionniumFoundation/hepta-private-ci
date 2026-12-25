@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.e96.saved-MAC-vertices.direct-entry-resources.v1",
+  "source_only": true,
+  "execution_ready": "only_after_Root_publication_and_exact_authorization",
+  "proposed_request": {
+    "H_seconds": 900,
+    "memory_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "study_seconds": 840,
+    "finalization_seconds": 880
+  },
+  "data_input": {
+    "unique_files": 33,
+    "read_calls": 66,
+    "one_pass_bytes": 33292532,
+    "two_pass_bytes": 66585064,
+    "byte_cap": 67108864,
+    "call_cap": 66,
+    "single_file_cap": 4194304,
+    "NPZ_files": 6,
+    "NPZ_total_declared_cap": 67108864,
+    "NPZ_single_declared_cap": 16777216,
+    "gzip_streams": 6,
+    "gzip_data_cap": 75497472,
+    "gzip_additional_EOF_return_cap": 6,
+    "gzip_line_cap": 131072
+  },
+  "base_arithmetic": {
+    "unchanged_core": true,
+    "complete_counts": {
+      "anchor_roundings_attempted": 15360,
+      "anchor_roundings_returned": 15360,
+      "count_products": 15360,
+      "dyadic_inputs": 1489920,
+      "dyadic_operations": 67875840,
+      "fraction_checks": 1135929
+    },
+    "caps": {
+      "fraction_checks": 2000000,
+      "dyadic_inputs": 2000000,
+      "dyadic_operations": 70000000,
+      "count_products": 15360,
+      "anchor_roundings_attempted": 15360,
+      "anchor_roundings_returned": 15360
+    },
+    "scope": "Existing old-proof admission, Aggregate and CostExpansion exact arithmetic replay, with no model or AD."
+  },
+  "new_arithmetic": {
+    "complete_fraction_attempts": 13202983,
+    "fraction_attempt_cap": 15000000,
+    "complete_dyadic_differences": 3244032,
+    "dyadic_operation_cap": 4000000,
+    "returned_fraction_bit_cap": 16384,
+    "dyadic_raw_bit_cap": 16384,
+    "complete_weight_F64_roundings": 6144,
+    "per_seed_breakdown": {
+      "recover_exact_weight": 4096,
+      "precompute_coefficient_times_weight": 2048,
+      "MAC_row_functions": 3260416,
+      "MAC_row_sum": 49152,
+      "MAC_mean_and_saved_comparison": 192,
+      "saved_moment_and_three_signed_derivative_rows": 197120,
+      "vertex_kernel": 887874,
+      "uniform_root_objective_comparison": 96
+    },
+    "global_zero_constructor": 1,
+    "pinned_vertex_small_Fraction_literals_per_seed": 395010,
+    "pinned_vertex_import_Fraction_literals": 2,
+    "scope": "Each new checked Fraction operation is reserved before evaluation. Unchanged core counts returned checks under its original scope. Vertex fixed small constant constructors are separate, not hidden as scalar requests. Integer/GCD, JSON, arrays, compression and SHA work is measured by actual wall/CPU and IO."
+  },
+  "output_proposal": {
+    "complete_MAC_rows": 1536,
+    "complete_vertex_records": 6147,
+    "reference_dimension": 96,
+    "objectives": 3,
+    "constraints": 6144,
+    "compressed_data_cap": 192937984,
+    "metadata_reserve": 8388608,
+    "per_file_compressed_cap": 67108864,
+    "per_stream_raw_cap": 134217728,
+    "raw_streams": 6,
+    "line_cap": 16777216,
+    "final_aggregate_cap": 201326592,
+    "final_file_cap": 32
+  },
+  "new_science": {
+    "model_calls": 0,
+    "AD_calls": 0,
+    "LP_solves": 0,
+    "formed_parameter_candidates": 0
+  },
+  "failure": "Any cap, missing bytes, mean/identity mismatch or partial generator is incomplete. Never rank failure, infeasibility or zero optimum. No retry or old artifact modification.",
+  "metadata_and_runtime": {
+    "reused_book_read_cap": 536870912,
+    "reused_book_call_cap": 4000,
+    "bootstrap_fixed_files": 2,
+    "bootstrap_complete_bytes": 13132,
+    "bootstrap_failure_extra_bytes_at_most": 2,
+    "scope": "Book metadata/runtime/source/output rereads are distinct from the 64MiB original input ReadSet. Imports and decoder internals are measured by real wall/CPU."
+  },
+  "combined_explicit_regular_read_caps": 603992910,
+  "finalization": {
+    "data_writer_bytes_cap": 192937984,
+    "metadata_total_reservation_cap": 8388608,
+    "final_all_files_bytes_cap": 201326592,
+    "final_all_files_count_cap": 32,
+    "complete_files": 16,
+    "source_first_last_required": true,
+    "runtime_first_last_required": true,
+    "final_RESULT_and_MANIFEST_inventory_required": true,
+    "after_stdout_final_deadline_required": true
+  },
+  "no_process_owner_added": true,
+  "new_subprocesses": 0
+}

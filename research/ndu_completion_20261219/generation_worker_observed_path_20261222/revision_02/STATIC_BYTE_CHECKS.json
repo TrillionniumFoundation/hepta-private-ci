@@ -1,0 +1,147 @@
+{
+  "schema": "ndu.worker.successor.literal-static-checks.v2",
+  "source_only": true,
+  "old_runtime_payload_files": 37,
+  "new_runtime_payload_files": 42,
+  "new_materialized_files": 43,
+  "new_payload_bytes": 1508340,
+  "bootstrap_whole_reads": 44,
+  "bootstrap_return_bytes": 1524610,
+  "source_freeze": {
+    "bytes": 8547,
+    "sha256": "67bf8fc153fdd6b19c6c012763c9181d961fcd3a3b931d350136a7ed93f40c38"
+  },
+  "source_changes": [
+    {
+      "name": "byte_inputs.py",
+      "parent": {
+        "bytes": 9470,
+        "sha256": "6a8b433f10defa17373b09317052a418f529e854a0171fa192663407c9decb07"
+      },
+      "candidate": {
+        "bytes": 9470,
+        "sha256": "4187b4a41cdc7a3aa3bb4e3adb813921cfe981b968fb23fdb6a474b174fd8e75"
+      },
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "name": "run_stage.py",
+      "parent": {
+        "bytes": 4247,
+        "sha256": "00f98bba2a35f70b119cf33b22977bc2906162814d571fa32820e9cb0d7ac082"
+      },
+      "candidate": {
+        "bytes": 3980,
+        "sha256": "691af346338ae6be6aef9a1b03257dfdee45a73ab8e62e640a0cafa251190b9f"
+      },
+      "hunks": 4,
+      "added": 5,
+      "deleted": 9
+    },
+    {
+      "name": "worker_disk.py",
+      "parent": {
+        "bytes": 5046,
+        "sha256": "1d27a6c6eb8f1f36665e64b8b15d993c8bcf23328508d3454eaad434704c686e"
+      },
+      "candidate": {
+        "bytes": 8934,
+        "sha256": "e4f7e702a907309e919d7047a067afda9478f5a47aa99016ec3d36e360d3ebea"
+      },
+      "hunks": 3,
+      "added": 129,
+      "deleted": 46
+    },
+    {
+      "name": "worker_inputs.py",
+      "parent": {
+        "bytes": 10234,
+        "sha256": "6cee8d47e21793c4698a84fc1490735326fde9eb6f7b4df111e192b736b74366"
+      },
+      "candidate": {
+        "bytes": 9161,
+        "sha256": "ea76965400c96f63131dab801127c69cc0b701d81c15a9e46797db84cb798077"
+      },
+      "hunks": 5,
+      "added": 17,
+      "deleted": 29
+    },
+    {
+      "name": "worker_checks.py",
+      "parent": {
+        "bytes": 10806,
+        "sha256": "8b6818928580da57c8b0cbbcb574ad99c6313f9de89dd736da1ff2211129908b"
+      },
+      "candidate": {
+        "bytes": 12812,
+        "sha256": "19360a3823bf01cf074b76a7f36ddbf6f7b7a5db723826361d8f81e03eaf3025"
+      },
+      "hunks": 5,
+      "added": 32,
+      "deleted": 3
+    },
+    {
+      "name": "worker_build.py",
+      "parent": {
+        "bytes": 11464,
+        "sha256": "c73c682e1a98c6d1a8945dcefde6f167f76dc3adf1e65520aaa8e1ee1c834035"
+      },
+      "candidate": {
+        "bytes": 13229,
+        "sha256": "4dd6b2622490d97412f9994e67b342e122efea3f89dfd660ff95a1f3cbc117bc"
+      },
+      "hunks": 9,
+      "added": 50,
+      "deleted": 20
+    }
+  ],
+  "finish_function_exact_peer_candidate": true,
+  "five_profile_parent_native_full_reads": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/src/scoring.rs",
+      "bytes": 5450,
+      "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7",
+      "version": "66306:35547570:5450:1798162338013143428:1798162338013143428",
+      "exact_Git_parent": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/src/evaluator.rs",
+      "bytes": 27013,
+      "sha256": "e041cbf28216e99f945d5cfc8d9f6632cac921c500f025ad53e3b296a14b3782",
+      "version": "66306:35547527:27013:1798162337974571751:1798162337974571751",
+      "exact_Git_parent": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/src/owner.rs",
+      "bytes": 12890,
+      "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69",
+      "version": "66306:35547557:12890:1798162338000369869:1798162338000369869",
+      "exact_Git_parent": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "bytes": 17324,
+      "sha256": "452bb469d29fb0fcaf7641fac0028b249bb07ef265068d6a26c2b9d59763f1b3",
+      "version": "66306:35547528:17324:1798162337975615574:1798162337975615574",
+      "exact_Git_parent": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "bytes": 9738,
+      "sha256": "6e927dc3bdb58a6c543ce62e64b8d41879a690ccd3501f3f9fd3541ac73ed1b7",
+      "version": "66306:35547558:9738:1798162338001250717:1798162338001250717",
+      "exact_Git_parent": true
+    }
+  ],
+  "profile_patch_exact_five": true,
+  "profile_overlay_byte_delta": 9279,
+  "original_wrapper13_exact": true,
+  "all_source_only": true,
+  "AST_import_runs": 0,
+  "H": 0,
+  "Cargo": 0,
+  "model": 0,
+  "ref_updates": 0
+}

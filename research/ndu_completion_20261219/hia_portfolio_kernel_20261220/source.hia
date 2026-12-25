@@ -1,0 +1,58 @@
+hia-asm.v1 hepta.hia.program.v8 portfolio_choice_q16
+exports(choose)
+fn choose(budget:u32,allowed:u8,p0:u64,p1:u64,p2:u64,p3:u64) -> (u32) effects() entry(entry)
+block entry(budget:u32,allowed:u8,p0:u64,p1:u64,p2:u64,p3:u64)
+  high_mask:u64 = const() {"value":18446744069414584320}
+  zero64:u64 = const() {"value":0}
+  zero8:u8 = const() {"value":0}
+  four:u32 = const() {"value":4}
+  priority0:u64 = const() {"value":4}
+  allowed_bit0:u8 = const() {"value":1}
+  cost0:u32 = int.cast(p0) {"mode":"wrap"}
+  value_high0:u64 = bit.and(p0,high_mask)
+  rank0:u64 = bit.or(value_high0,priority0)
+  affordable0:bool = compare.le(cost0,budget)
+  mask_bit0:u8 = bit.and(allowed,allowed_bit0)
+  enabled0:bool = compare.ne(mask_bit0,zero8)
+  legal0:bool = bool.and(affordable0,enabled0)
+  candidate0:u64 = select(legal0,rank0,zero64)
+  priority1:u64 = const() {"value":3}
+  allowed_bit1:u8 = const() {"value":2}
+  cost1:u32 = int.cast(p1) {"mode":"wrap"}
+  value_high1:u64 = bit.and(p1,high_mask)
+  rank1:u64 = bit.or(value_high1,priority1)
+  affordable1:bool = compare.le(cost1,budget)
+  mask_bit1:u8 = bit.and(allowed,allowed_bit1)
+  enabled1:bool = compare.ne(mask_bit1,zero8)
+  legal1:bool = bool.and(affordable1,enabled1)
+  candidate1:u64 = select(legal1,rank1,zero64)
+  larger1:bool = compare.gt(candidate1,candidate0)
+  best1:u64 = select(larger1,candidate1,candidate0)
+  priority2:u64 = const() {"value":2}
+  allowed_bit2:u8 = const() {"value":4}
+  cost2:u32 = int.cast(p2) {"mode":"wrap"}
+  value_high2:u64 = bit.and(p2,high_mask)
+  rank2:u64 = bit.or(value_high2,priority2)
+  affordable2:bool = compare.le(cost2,budget)
+  mask_bit2:u8 = bit.and(allowed,allowed_bit2)
+  enabled2:bool = compare.ne(mask_bit2,zero8)
+  legal2:bool = bool.and(affordable2,enabled2)
+  candidate2:u64 = select(legal2,rank2,zero64)
+  larger2:bool = compare.gt(candidate2,best1)
+  best2:u64 = select(larger2,candidate2,best1)
+  priority3:u64 = const() {"value":1}
+  allowed_bit3:u8 = const() {"value":8}
+  cost3:u32 = int.cast(p3) {"mode":"wrap"}
+  value_high3:u64 = bit.and(p3,high_mask)
+  rank3:u64 = bit.or(value_high3,priority3)
+  affordable3:bool = compare.le(cost3,budget)
+  mask_bit3:u8 = bit.and(allowed,allowed_bit3)
+  enabled3:bool = compare.ne(mask_bit3,zero8)
+  legal3:bool = bool.and(affordable3,enabled3)
+  candidate3:u64 = select(legal3,rank3,zero64)
+  larger3:bool = compare.gt(candidate3,best2)
+  best3:u64 = select(larger3,candidate3,best2)
+  winning_priority:u32 = int.cast(best3) {"mode":"wrap"}
+  chosen:u32 = int.sub.wrap(four,winning_priority)
+  ret(chosen)
+end

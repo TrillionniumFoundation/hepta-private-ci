@@ -1,0 +1,151 @@
+--- driver_review_v1/e96_input_io.py
++++ driver_review_v2/e96_input_io.py
+@@ -58,9 +58,21 @@
+         need(self.calls < READ_CALLS, "input_read_call_cap")
+         self.calls += 1
+         self.started.add((role, final))
++        event = dict(role=role, final=final, bytes=0, complete=False,
++                     close_attempted=False, close_returned=False, close_failure=None)
+-        event = dict(role=role, final=final, bytes=0, complete=False)
+         self.events.append(event)
+         wall, cpu, fd = time.perf_counter_ns(), time.process_time_ns(), None
++        primary = None
++        def close_once():
++            nonlocal fd
++            closing, fd = fd, None
++            event["close_attempted"] = True
++            try:
++                os.close(closing)
++                event["close_returned"] = True
++            except BaseException as error:
++                event["close_failure"] = dict(type=type(error).__name__, message=str(error))
++                raise
+         try:
+             check()
+             path = Path(pin["path"])
+@@ -85,19 +97,25 @@
+             observed = dict(bytes=event["bytes"], sha256=digest.hexdigest())
+             need(observed == {k: pin[k] for k in ("bytes", "sha256")}, "complete_input_pin")
+             result = b"".join(chunks)
++            close_once()
+-            closing, fd = fd, None
+-            os.close(closing)
+             check()
+             (self.after if final else self.before)[role] = observed
+             event.update(complete=True, **observed)
+             return result
+         except BaseException as error:
++            primary = error
+             event.update(error_type=type(error).__name__, error=str(error))
+             raise
+         finally:
++            try:
++                if fd is not None:
++                    try:
++                        close_once()
++                    except BaseException:
++                        if primary is None:
++                            raise
++            finally:
++                event.update(wall_ns=time.perf_counter_ns()-wall, cpu_ns=time.process_time_ns()-cpu)
+-            if fd is not None:
+-                os.close(fd)
+-            event.update(wall_ns=time.perf_counter_ns()-wall, cpu_ns=time.process_time_ns()-cpu)
+ 
+     def json(self, role):
+         need(self.pins[role]["bytes"] <= 150000, "saved_JSON_cap")
+@@ -116,7 +134,12 @@
+     def report(self):
+         return dict(calls=self.calls, bytes=self.bytes, caps=dict(calls=READ_CALLS, bytes=READ_BYTES),
+             before=dict(self.before), after=dict(self.after), events=self.events,
++            saved_streams=[s.report() for s in self.streams],
++            saved_stream_totals=dict(streams=len(self.streams),
++                data_returned_decompressed_bytes=sum(s.bytes for s in self.streams),
++                eof_probe_returned_bytes=sum(s.eof_probe_bytes for s in self.streams),
++                returned_decompressed_bytes=sum(s.bytes+s.eof_probe_bytes for s in self.streams)),
++            npz_events=self.npz_events,
+-            saved_streams=[s.report() for s in self.streams], npz_events=self.npz_events,
+             npz_declared_bytes=self.npz_declared_bytes, npz_declared_cap=64 << 20,
+             scope="Actual bytes returned by os.read; JSON/ZIP/gzip internal work is separate.")
+ 
+@@ -126,26 +149,41 @@
+         self.role, self.expected, self.cap, self.checkpoint = role, expected, cap, checkpoint
+         self.stream = gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb")
+         self.rows, self.bytes, self.eof, self.closed = 0, 0, False, False
++        self.eof_probe_attempted, self.eof_probe_bytes, self.failure = False, 0, None
+ 
+     def next(self):
++        need(self.failure is None, "saved_stream_failed_no_retry")
++        try:
++            self.checkpoint()
++            need(not self.eof and not self.closed and self.rows < self.expected, "saved_stream_row_cap")
++            remaining = self.cap - self.bytes
++            need(remaining > 0, "complete_bounded_saved_JSON_line")
++            raw = self.stream.readline(min(131073, remaining))
++            self.bytes += len(raw)
++            need(0 < len(raw) <= 131072 and raw.endswith(b"\n") and self.bytes <= self.cap,
++                 "complete_bounded_saved_JSON_line")
++            result = strict_json(raw)
++            self.rows += 1
++            return result
++        except BaseException as error:
++            self.failure = dict(type=type(error).__name__, message=str(error))
++            raise
+-        self.checkpoint()
+-        need(not self.eof and not self.closed and self.rows < self.expected, "saved_stream_row_cap")
+-        raw = self.stream.readline(131073)
+-        self.bytes += len(raw)
+-        need(0 < len(raw) <= 131072 and raw.endswith(b"\n") and self.bytes <= self.cap,
+-             "complete_bounded_saved_JSON_line")
+-        result = strict_json(raw)
+-        self.rows += 1
+-        return result
+ 
+     def finish(self):
++        need(self.failure is None, "saved_stream_failed_no_retry")
++        try:
++            self.checkpoint()
++            need(self.rows == self.expected and not self.eof and not self.closed
++                 and not self.eof_probe_attempted, "all_saved_stream_rows")
++            self.eof_probe_attempted = True
++            extra = self.stream.read(1)
++            self.eof_probe_bytes = len(extra)
++            need(not extra and self.bytes <= self.cap, "saved_stream_exact_EOF")
++            self.eof = True
++            self.close()
++        except BaseException as error:
++            self.failure = dict(type=type(error).__name__, message=str(error))
++            raise
+-        self.checkpoint()
+-        need(self.rows == self.expected and not self.eof and not self.closed, "all_saved_stream_rows")
+-        extra = self.stream.read(1)
+-        self.bytes += len(extra)
+-        need(not extra and self.bytes <= self.cap, "saved_stream_exact_EOF")
+-        self.eof = True
+-        self.close()
+ 
+     def close(self):
+         if not self.closed:
+@@ -154,6 +192,8 @@
+ 
+     def report(self):
+         return dict(role=self.role, rows=self.rows, expected=self.expected,
++            data_returned_decompressed_bytes=self.bytes, raw_cap=self.cap, line_cap=131072,
++            eof_probe_attempted=self.eof_probe_attempted, eof_probe_returned_bytes=self.eof_probe_bytes,
++            eof_probe_cap=1, returned_decompressed_bytes=self.bytes+self.eof_probe_bytes,
++            eof_verified=self.eof, closed=self.closed, failure=self.failure,
++            scope="API-returned data bytes and one separate EOF probe; zlib internal work is not counted.")
+-            returned_decompressed_bytes=self.bytes, raw_cap=self.cap, line_cap=131072,
+-            eof_verified=self.eof, closed=self.closed,
+-            scope="Bytes returned by gzip.readline/read; no claimed count of zlib internal work.")
+--- driver_review_v1/DRIVER_ZH.md
++++ driver_review_v2/DRIVER_ZH.md
+@@ -22,7 +22,7 @@
+ 
+ INPUT_PLAN.json 与已发表 core 原件逐字相同，SHA 7b2d807c1312a44137ff5e7fc9828c7f555915d4d091ab71c1d9e366e865b7e7。33个唯一输入文件，一遍26,296,177 B；完整初末两遍应为66次读取、52,592,354 B。ReadSet 逐实际 os.read 返回字节记账，cap64MiB、66次、单文件4MiB，普通canonical文件、O_NOFOLLOW、打开前后fstat与完整 SHA。失败读取也消耗一次机会，不重读失败输入来覆盖事实。
+ 
++每个 gzip 保存流恰好512 SOURCE_ROWS、5120 anchors、512 REFERENCE_TRACE。逐行上限131072 B，next 的实际读取长度还受 cap−已返回数据字节约束；数据额度耗尽时拒绝，失败后禁止再次 next/finish。每seed数据字节 cap 仍为16MiB、8MiB、32MiB；9流合计168MiB（176,160,768 B）。finish 另预留每流最多1个 EOF 探针返回字节，attempt 与实际0/1 B分别记账，因此9流API总返回字节硬上界为176,160,777 B。多余探针字节必拒绝，不能算成合格数据；成功时全部探针返回0 B。缺行、多行、坏JSON、重复键或非有限常量均失败。这里记录的是 gzip API返回字节，不冒充 zlib 内部全部运算计量。ReadSet 的读入主错保留原 error_type/error；关闭尝试及其独立 close_failure 另记。fd 在关闭尝试前解除持有，不重试 close；嵌套 finally 始终记录实际 wall/CPU。
+-每个 gzip 保存流恰好512 SOURCE_ROWS、5120 anchors、512 REFERENCE_TRACE。逐行上限131072 B；每seed的解压返回字节上限分别16MiB、8MiB、32MiB；9流总上限168MiB。终端另读1字节证明EOF并触发 gzip footer 验证；缺行、多行、坏JSON、重复键或非有限常量均失败。这里记录的是 gzip API返回字节，不冒充 zlib 内部全部运算计量。
+ 
+ 13个 NPZ 先查ZIP目录：唯一 .npy 平面成员、无加密、只stored/deflated、最多128成员，单文件声明展开量≤16MiB、全任务声明量≤64MiB；先读≤10000 B的NPY头，要求非object、有限维/尺寸、shape×itemsize与ZIP成员字节恰好相符，再 allow_pickle=False 从同一已验字节解码。每个实际数组形状/类型/字节数另记，未知实际展开量不记0。这是上限，不是已执行观测。
+ 

@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.owner-observed-path.patch-map.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+  "patch": {
+    "path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/OWNER_EVENT_HOOKS.patch",
+    "bytes": 5013,
+    "sha256": "31cba519da6655cfb32eb3a085ccebd31541467ce9703c6cbe3dbcb2ceda6e86"
+  },
+  "changed_files": [
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "parent": {
+        "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+        "git_blob": "de6033ea8bd5657f6c096d510e48839d5ffdfb74",
+        "bytes": 9604,
+        "sha256": "300f5996a4beec4f937ac99805075dd41d081cf2186b594f548270ff27003fea"
+      },
+      "candidate": {
+        "bytes": 11080,
+        "sha256": "68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc",
+        "materialized_path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/generation_execution.rs"
+      },
+      "diff": {
+        "hunks": 8,
+        "added": 44,
+        "deleted": 1,
+        "exact_reconstruction": true
+      }
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "parent": {
+        "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+        "git_blob": "85a057b1a06f9f99438b13c6886cce242e3fb90f",
+        "bytes": 8464,
+        "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842"
+      },
+      "candidate": {
+        "bytes": 8757,
+        "sha256": "c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f",
+        "materialized_path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/generation_completion.rs"
+      },
+      "diff": {
+        "hunks": 1,
+        "added": 8,
+        "deleted": 0,
+        "exact_reconstruction": true
+      }
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/lib.rs",
+      "parent": {
+        "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+        "git_blob": "79242407640a04beaff241d27a1c08f796cf5259",
+        "bytes": 10506,
+        "sha256": "fcb4a4cd3c6fbcb004e3836d29cdb979b8559f2c02d33c3d5a453b3c21a39dd2"
+      },
+      "candidate": {
+        "bytes": 10740,
+        "sha256": "d08e436c97d4a8b344b3c90ad3951710493a593d6699c9c25013b118937947db",
+        "materialized_path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/lib.rs"
+      },
+      "diff": {
+        "hunks": 1,
+        "added": 4,
+        "deleted": 0,
+        "exact_reconstruction": true
+      }
+    }
+  ],
+  "new_files": [
+    {
+      "source": {
+        "path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/source/generation_execution_evidence.rs",
+        "bytes": 8613,
+        "sha256": "d4bdf870588d36c0dafbefa5bf42446ebd6148c77d32c25e101c66c85a31776a"
+      },
+      "target": "codex-rs/hepta-ndu/src/generation_execution_evidence.rs",
+      "must_be_absent_in_parent": true
+    },
+    {
+      "source": {
+        "path": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/source/generation_execution_evidence_tests.rs",
+        "bytes": 10133,
+        "sha256": "ec009f87da6441645ce34729cf1e988907c7ab4e8c3998204fc577e2ee793dab"
+      },
+      "target": "codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs",
+      "must_be_absent_in_parent": true
+    }
+  ],
+  "apply_contract": [
+    "Require complete parent bytes/SHA and original Git blob for each changed file.",
+    "Apply all 10 exact hunks without offset/fuzz or skipped hunks; require every complete candidate SHA.",
+    "Copy both fixed new modules into their declared target paths; require absent destinations.",
+    "Create an isolated candidate; do not replace the frozen original checkout or any current branch.",
+    "Previous exporter candidate_v2 capability patches are separate unmerged candidates; this map binds the actual original owner at this commit. Do not silently apply this map to their different materialized hashes."
+  ],
+  "text_reconstruction": true,
+  "Rust_build_performed": false,
+  "Git_written": false
+}

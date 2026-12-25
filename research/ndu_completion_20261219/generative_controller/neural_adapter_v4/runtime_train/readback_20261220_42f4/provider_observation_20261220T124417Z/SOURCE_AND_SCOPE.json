@@ -1,0 +1,99 @@
+{
+  "account_launcher_entry_source": {
+    "bytes": 1025,
+    "sha256": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a"
+  },
+  "bounded_scope": {
+    "artifact_reads": 0,
+    "automatic_observation_retries": 0,
+    "configuration_or_whitelist_modified": false,
+    "journal_or_manager_mutation_methods_called": false,
+    "jupyter_session_calls": 0,
+    "list_assignments_calls": 1,
+    "model_calls": 0,
+    "native_target_access": false,
+    "new_training_calls": 0
+  },
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "control_closure_sha256": "eb59390fcf87f21f75860e318c6b48a971b375f7b89cd99954c1d5f78608c94b",
+  "dispatcher_source": {
+    "bytes": 25699,
+    "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+  },
+  "history_limits": [
+    "The new empty list is a current provider observation, not a retroactive explanation of the old FIXED_RUNTIME_NOT_FOUND result.",
+    "No verified current assignment was available for Jupyter/artifact readback.",
+    "Historical optimizer steps, checkpoint production, GPU time, cost and release remain unknown.",
+    "Controller state was read again but its unchanged historical row is not provider state."
+  ],
+  "installed_sources": {
+    "account_launcher.py": {
+      "bytes": 10561,
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b"
+    },
+    "authorize_colab.py": {
+      "bytes": 17919,
+      "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9"
+    },
+    "manage_colab.py": {
+      "bytes": 64212,
+      "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6"
+    },
+    "sdk_client.py": {
+      "bytes": 11772,
+      "sha256": "7081d2c9decbc9a4cafb4ab89202c7e7a644f72bd74a7e846bffce5344839a06"
+    }
+  },
+  "private_originals": {
+    "bytes_excluding_private_manifest": 629083,
+    "files_excluding_private_manifest": 26,
+    "manifest": {
+      "bytes": 4574,
+      "sha256": "4bffc049e4bf56db52e52ccfdfba5239af939411fc3a1a8b6a62b315f4fbf009"
+    }
+  },
+  "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "redactions": [
+    "Operator absolute home path",
+    "Account alias",
+    "Original endpoint string",
+    "Original kernel ID string",
+    "Launch argv/stdin and SSH connection metadata omitted from public terminal projection"
+  ],
+  "release_map_source": {
+    "bytes": 14565,
+    "sha256": "65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491"
+  },
+  "schema": "hepta.ndu.v4.public-provider-observer-scope.v1",
+  "sdk_static_review": {
+    "backend": "Uses existing Backend and its AuthorizedSession(max_refresh_attempts=0). Existing noninteractive identity verification may use issuer reads or credential refresh; this is not counted as a model call.",
+    "jupyter": "Existing Backend.jupyter GET /api/sessions was permitted only if original endpoint matched uniquely and its original T4 spec matched; actual call count zero.",
+    "list_assignments": "Calls _issue_request for /tun/m/assignments with default GET and ListedAssignments schema, then returns assignments. No allocate, assign, reconciliation, unassign or retry call in this path."
+  },
+  "source_representations": [
+    {
+      "actual_executed_source": {
+        "bytes": 2113,
+        "sha256": "338eb31c84ee1c29c505f289f93c542fbba30e4a975e11e3d64f97e5411a4ecd"
+      },
+      "public_name": "OBSERVER_BOOTSTRAP.redacted.py.txt",
+      "public_representation": {
+        "bytes": 2127,
+        "sha256": "c265d9f680f5445b2f3991dc4a578bea7e4e474b983ed7394e6e6f8efa870796"
+      },
+      "scope": "Review-only redacted representation. Not the exact executed source and not a runnable replacement for its frozen SHA-bound payload."
+    },
+    {
+      "actual_executed_source": {
+        "bytes": 14731,
+        "sha256": "32382f97477b34ccb078779018247e3aa3db966cd17065f9510e8a6e2b77f076"
+      },
+      "public_name": "OBSERVER_PAYLOAD.redacted.py.txt",
+      "public_representation": {
+        "bytes": 14718,
+        "sha256": "90feaf4b5fc3babee45b8e915697d164aad216dc976706f6751463ef87d301f9"
+      },
+      "scope": "Review-only redacted representation. Not the exact executed source and not a runnable replacement for its frozen SHA-bound payload."
+    }
+  ]
+}

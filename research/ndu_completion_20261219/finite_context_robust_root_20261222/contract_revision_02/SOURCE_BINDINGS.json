@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.finite-context-robust-root.source-bindings.v1",
+  "source_only": true,
+  "training_contexts": 512,
+  "seeds": [
+    7103,
+    8207,
+    9301
+  ],
+  "proposed_context_law": {
+    "nominal": "uniform_512",
+    "uncertainty": "(1-epsilon)*uniform + epsilon*simplex",
+    "epsilon": "1/512",
+    "chosen_from": "N only; no USPS tuning",
+    "status": "proposed_source_only_not_executed"
+  },
+  "actual_source_publication": "25bf188261c28bd02aff01ad4dbac23101ae6a3a",
+  "sources": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/SOURCE_FREEZE.json",
+      "bytes": 20410,
+      "sha256": "5540ccc6723ea595efeb5ac7588e2483a19d26550239e0721bdc3266055e434c"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/source/row_metrics.py",
+      "bytes": 8047,
+      "sha256": "b986c5004ce9a4f37f55785273538dc9c0a38d4c23a7b9c43820c65ea5dfc0af"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/source/references/interval_math.py",
+      "bytes": 7826,
+      "sha256": "d676ccf409997dc7ffd40c9490a79b242c38de478416eba20105a611b1fa017d"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/source/staged_root.py",
+      "bytes": 10833,
+      "sha256": "8467eeeb1a442c4796cabcc25a331fc36cbbe17ecccd0f39280fcc49ec777fa2"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hard-mac-endpoint-efficiency-runtime-282018167c22-v2/frozen_v1/source/staged_metrics.py",
+      "bytes": 4024,
+      "sha256": "a7778ab9f33b021eddff7f4100aab08d05d8bf878b35d172dc716d5954642eb1"
+    }
+  ],
+  "implementation_status": "mathematical contract only; no new runner, owner, qualification or candidate",
+  "claim_scope": "same fixed finite 512-context support; no new-domain guarantee",
+  "actual_execution": {
+    "model": 0,
+    "numerical_exp_log": 0,
+    "rank": 0,
+    "LP": 0,
+    "qualification": 0,
+    "HIA": 0,
+    "Git": 0
+  },
+  "required_saved_values": "full per-context moments and expected quality/pixel/MAC differences for both endpoints; absent CE remains unknown",
+  "retained_old_results": "all previous training and USPS acceptance/rejection records remain unchanged",
+  "revision": "02",
+  "preserved_preceding_draft": {
+    "root": "/home/qian-qi/.cache/ndu-finite-context-robust-root-contract-282018167c22-v1/source_v1",
+    "manifest": {
+      "bytes": 391,
+      "sha256": "21364607906c5d4c4e892ffb3eab95df4d74aae20150b167e3ba886acec80657"
+    }
+  },
+  "only_revision": "Clarify the outside-support counterexample also holds for bounded rewards; no unbounded-loss or actual neural-network construction claim."
+}

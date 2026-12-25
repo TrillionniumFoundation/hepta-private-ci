@@ -1,0 +1,152 @@
+{
+  "billing_or_secrets_read": false,
+  "continuous_polling": false,
+  "historical_runs": [
+    {
+      "all_steps_empty": true,
+      "cancellation_cause": "unknown",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-21T07:53:08Z",
+      "event": "pull_request",
+      "head_branch": "research/ndu-completion-control-20261219-ec2b",
+      "head_sha": "4da4cf3115b98b16cbc39e8b9f8ee958f2f161a6",
+      "id": 50755024842,
+      "jobs_by_conclusion": {
+        "cancelled": 6,
+        "skipped": 7
+      },
+      "no_positive_runner_id_in_response": true,
+      "original_queue_cause": "unknown",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-21T08:01:31Z"
+    },
+    {
+      "all_steps_empty": true,
+      "cancellation_cause": "unknown",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-21T07:13:34Z",
+      "event": "pull_request",
+      "head_branch": "research/ndu-completion-control-20261219-ec2b",
+      "head_sha": "ebf2909c20e1face3139fe089a23fd8bff0efd12",
+      "id": 50749378360,
+      "jobs_by_conclusion": {
+        "cancelled": 6,
+        "skipped": 7
+      },
+      "no_positive_runner_id_in_response": true,
+      "original_queue_cause": "unknown",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-21T07:18:45Z"
+    }
+  ],
+  "main": {
+    "blocking_jobs": [
+      {
+        "conclusion": null,
+        "id": 156528027396,
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "name": "Codespell / Check for spelling errors",
+        "runner_id": 0,
+        "status": "queued",
+        "steps": []
+      },
+      {
+        "conclusion": null,
+        "id": 156528027593,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "Select blocking CI scope",
+        "runner_id": 0,
+        "status": "queued",
+        "steps": []
+      },
+      {
+        "conclusion": null,
+        "id": 156528027897,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Blob size policy / Blob size policy",
+        "runner_id": 0,
+        "status": "queued",
+        "steps": []
+      }
+    ],
+    "blocking_run": {
+      "conclusion": null,
+      "event": "push",
+      "head_sha": "7e6060e2290d126527565933ba74a50836990ed0",
+      "id": 50725735398,
+      "status": "queued"
+    },
+    "check_runs_total": 37,
+    "checks_by_conclusion": {
+      "None": 27,
+      "cancelled": 1,
+      "failure": 4,
+      "skipped": 3,
+      "success": 2
+    },
+    "checks_by_status": {
+      "completed": 10,
+      "queued": 27
+    },
+    "legacy_status_state": "pending",
+    "legacy_status_total": 0,
+    "protected": true,
+    "required_checks_in_response": [],
+    "required_status_configuration": {
+      "checks": [
+        {
+          "app_id": 15368,
+          "context": "CI required"
+        },
+        {
+          "app_id": 15368,
+          "context": "Architecture required"
+        }
+      ],
+      "contexts": [
+        "CI required",
+        "Architecture required"
+      ],
+      "enforcement_level": "non_admins"
+    },
+    "sha": "7e6060e2290d126527565933ba74a50836990ed0"
+  },
+  "mutating_api_calls": 0,
+  "native_test_results_promoted_to_github_required_pass": false,
+  "schema": "hepta.ndu.ci-queue-readonly-snapshot.v1",
+  "workflow_states": {
+    "workflow_336746106": {
+      "id": 336746106,
+      "name": "blocking-ci",
+      "path": ".github/workflows/blocking-ci.yml",
+      "state": "active"
+    },
+    "workflow_architecture": {
+      "id": 344551465,
+      "name": "Hepta architecture convergence",
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "state": "active"
+    },
+    "workflow_blob": {
+      "id": 336746104,
+      "name": "blob-size-policy",
+      "path": ".github/workflows/blob-size-policy.yml",
+      "state": "active"
+    },
+    "workflow_codespell": {
+      "id": 336746112,
+      "name": "Codespell",
+      "path": ".github/workflows/codespell.yml",
+      "state": "active"
+    }
+  },
+  "workflow_triggered_or_rerun": false
+}

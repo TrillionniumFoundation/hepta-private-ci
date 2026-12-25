@@ -1,0 +1,844 @@
+{
+  "private_bundle_identity": {
+    "bytes": 474695,
+    "filename": "MAIN_BUILD_AND_GATE_RECEIPTS_ORIGINALS.json",
+    "sha256": "f0fd326ac11ad6a2c404fdba250ec914970c272a1d83e9de1811212abde3c1b3"
+  },
+  "receipts": [
+    {
+      "store_key": "main_required_builds_request",
+      "value": {
+        "args": [
+          "-c",
+          "import hashlib,json,pathlib,subprocess,sys,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=root,text=True).strip()==commit\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"],cwd=root,text=True).strip()==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not subprocess.check_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"],cwd=root,text=True).strip()\nmanifest=json.loads((base/\"preflight_source_manifest.json\").read_text())\nassert manifest[\"commit\"]==commit\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"path\"]\nsteps=[]\nfor stage,args in [\n (\"required-codex-test-prerequisite\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"build\",\"--locked\",\"-p\",\"codex-cli\",\"--bin\",\"codex\"]),\n (\"normal-cell-population-cli\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"build\",\"--locked\",\"-p\",\"codex-hepta-neuron\",\"--bin\",\"hepta-cell-population\"])\n]:\n print(json.dumps({\"stage\":stage,\"argv\":args,\"event\":\"begin\",\"source_commit\":commit},sort_keys=True),flush=True)\n began=time.monotonic()\n p=subprocess.run(args,cwd=root/\"codex-rs\")\n row={\"stage\":stage,\"exit_code\":p.returncode,\"wall_seconds\":time.monotonic()-began}\n steps.append(row)\n print(json.dumps(row,sort_keys=True),flush=True)\n if p.returncode: raise SystemExit(p.returncode)\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nbinaries=[]\nfor name in (\"codex\",\"hepta-cell-population\"):\n path=target/\"debug\"/name\n raw=path.read_bytes()\n binaries.append({\"name\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"built_from_source_commit\":commit})\nresult={\"schema\":\"hepta.ndu.merged-native-required-binaries.v1\",\"source_commit\":commit,\"steps\":steps,\"binaries\":binaries,\"tests_executed\":False,\"old_checkout_mutated\":False}\n(base/\"build_result.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-main-required-cli-builds-7fc137fc-20261220-v1",
+        "timeout_seconds": 3600
+      }
+    },
+    {
+      "store_key": "main_required_builds_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 3523,
+            "original_utf8_sha256": "e0035873d689b8074766be5be87e6e9621f50a6826ac066fc3dc01b47b885a1b",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import hashlib,json,pathlib,subprocess,sys,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=root,text=True).strip()==commit\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"],cwd=root,text=True).strip()==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not subprocess.check_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"],cwd=root,text=True).strip()\nmanifest=json.loads((base/\"preflight_source_manifest.json\").read_text())\nassert manifest[\"commit\"]==commit\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"path\"]\nsteps=[]\nfor stage,args in [\n (\"required-codex-test-prerequisite\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"build\",\"--locked\",\"-p\",\"codex-cli\",\"--bin\",\"codex\"]),\n (\"normal-cell-population-cli\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"build\",\"--locked\",\"-p\",\"codex-hepta-neuron\",\"--bin\",\"hepta-cell-population\"])\n]:\n print(json.dumps({\"stage\":stage,\"argv\":args,\"event\":\"begin\",\"source_commit\":commit},sort_keys=True),flush=True)\n began=time.monotonic()\n p=subprocess.run(args,cwd=root/\"codex-rs\")\n row={\"stage\":stage,\"exit_code\":p.returncode,\"wall_seconds\":time.monotonic()-began}\n steps.append(row)\n print(json.dumps(row,sort_keys=True),flush=True)\n if p.returncode: raise SystemExit(p.returncode)\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nbinaries=[]\nfor name in (\"codex\",\"hepta-cell-population\"):\n path=target/\"debug\"/name\n raw=path.read_bytes()\n binaries.append({\"name\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"built_from_source_commit\":commit})\nresult={\"schema\":\"hepta.ndu.merged-native-required-binaries.v1\",\"source_commit\":commit,\"steps\":steps,\"binaries\":binaries,\"tests_executed\":False,\"old_checkout_mutated\":False}\n(base/\"build_result.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+                ],
+                "created_unix_ms": 1797755439466,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "CARGO_BUILD_JOBS",
+                  "CARGO_PROFILE_DEV_DEBUG",
+                  "CARGO_TARGET_DIR",
+                  "GCM_INTERACTIVE",
+                  "GIT_TERMINAL_PROMPT",
+                  "PATH",
+                  "RUSTUP_TOOLCHAIN"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a29293096a-774e-bdab",
+                "idempotency_key": "hepta-42f4deba94c4-main-required-cli-builds-7fc137fc-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a29293096a-774e-bdab",
+                "request_digest": "a94953e84ce55a910b448c6d50c4381d1c440a316b78d35bd6646cb9b5ff20f3",
+                "request_fingerprint": 12198373322897316497,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a29293096a-774e-bdab"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a29293096a-774e-bdab"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_required_builds_terminal_final",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 741,
+            "original_utf8_sha256": "2f909e5718020da5f996847287580adc841121ba9f617a4b2731d3e440d78a06",
+            "parsed": {
+              "at_unix_ms": 1797756377286,
+              "audit_recorded": true,
+              "automatic_retry": false,
+              "cancelled": false,
+              "exit_code": 0,
+              "job_id": "1a29293096a-774e-bdab",
+              "launch_nonce": "31d11355a99ce68f9394c3734566ee60",
+              "log_bytes": {
+                "stderr": {
+                  "seen": 119885,
+                  "stored": 119885
+                },
+                "stdout": {
+                  "seen": 1446,
+                  "stored": 1446
+                }
+              },
+              "log_errors": {
+                "stderr": null,
+                "stdout": null
+              },
+              "log_synced": {
+                "stderr": true,
+                "stdout": true
+              },
+              "log_truncated": {
+                "stderr": false,
+                "stdout": false
+              },
+              "output_complete": true,
+              "output_durable": true,
+              "state": "succeeded",
+              "terminal_publication_confirmed": true,
+              "terminal_publication_protocol": 1,
+              "timed_out": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_required_builds_status_transport_error_01",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 101,
+            "original_utf8_sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028",
+            "text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        }
+      }
+    },
+    {
+      "store_key": "main_build_completion_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 741,
+              "original_utf8_sha256": "2f909e5718020da5f996847287580adc841121ba9f617a4b2731d3e440d78a06",
+              "parsed": {
+                "at_unix_ms": 1797756377286,
+                "audit_recorded": true,
+                "automatic_retry": false,
+                "cancelled": false,
+                "exit_code": 0,
+                "job_id": "1a29293096a-774e-bdab",
+                "launch_nonce": "31d11355a99ce68f9394c3734566ee60",
+                "log_bytes": {
+                  "stderr": {
+                    "seen": 119885,
+                    "stored": 119885
+                  },
+                  "stdout": {
+                    "seen": 1446,
+                    "stored": 1446
+                  }
+                },
+                "log_errors": {
+                  "stderr": null,
+                  "stdout": null
+                },
+                "log_synced": {
+                  "stderr": true,
+                  "stdout": true
+                },
+                "log_truncated": {
+                  "stderr": false,
+                  "stdout": false
+                },
+                "output_complete": true,
+                "output_durable": true,
+                "state": "succeeded",
+                "terminal_publication_confirmed": true,
+                "terminal_publication_protocol": 1,
+                "timed_out": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_build_completion_1",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 1393,
+              "original_utf8_sha256": "4528b04f7b64129c62052ee88744ead0fbbb415e36c7e569201a535c16e7e262",
+              "parsed": {
+                "atomic_snapshot": false,
+                "encoding": "utf-8",
+                "files": [
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/build_result.json",
+                    "sha256": "3bca65a02fff9bcc8d5c1ae3f52967f44f3655933c36f9bf9c520278948e1203",
+                    "size": 930,
+                    "text": "{\n  \"binaries\": [\n    {\n      \"built_from_source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n      \"bytes\": 565222448,\n      \"name\": \"codex\",\n      \"sha256\": \"d312dbebe655cf5d3a4dbd55b8c2aa425ef7d9229cbfbcc3c6ec7db0f297826b\"\n    },\n    {\n      \"built_from_source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n      \"bytes\": 2260272,\n      \"name\": \"hepta-cell-population\",\n      \"sha256\": \"9345f8d3b1c4561bfbbbb3942272d987e1847781f7e64fa9809fa0310c0ff73d\"\n    }\n  ],\n  \"old_checkout_mutated\": false,\n  \"schema\": \"hepta.ndu.merged-native-required-binaries.v1\",\n  \"source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n  \"steps\": [\n    {\n      \"exit_code\": 0,\n      \"stage\": \"required-codex-test-prerequisite\",\n      \"wall_seconds\": 902.7863682252355\n    },\n    {\n      \"exit_code\": 0,\n      \"stage\": \"normal-cell-population-cli\",\n      \"wall_seconds\": 30.823821044061333\n    }\n  ],\n  \"tests_executed\": false\n}\n",
+                    "version": "2050:50073432:930:1797756377217521961:1797756377217521961"
+                  }
+                ],
+                "snapshot_scope": "independent_file",
+                "truncated": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_build_terminal_read_1",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 101,
+            "original_utf8_sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028",
+            "text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        }
+      }
+    },
+    {
+      "store_key": "main_build_snapshot_request",
+      "value": {
+        "args": [
+          "-c",
+          "import gzip,hashlib,json,pathlib\njob=\"1a29293096a-774e-bdab\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\ndest=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/required_build_logs_snapshot\")\nexit_raw=(source/\"exit.json\").read_bytes()\nassert hashlib.sha256(exit_raw).hexdigest()==\"a36fe707e38274987a66ad21d29889cdebd57d1ec4c09ae9db7f3e18eec1eeb1\"\nterminal=json.loads(exit_raw)\nassert terminal[\"job_id\"]==job and terminal[\"exit_code\"]==0 and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nassert all(terminal[\"log_synced\"].values()) and not any(terminal[\"log_truncated\"].values())\ndest.mkdir(mode=0o700)\nrows=[]\nfor name in (\"stdout\",\"stderr\"):\n raw=(source/(name+\".log\")).read_bytes()\n assert len(raw)==terminal[\"log_bytes\"][name][\"stored\"]==terminal[\"log_bytes\"][name][\"seen\"]\n compressed=gzip.compress(raw,compresslevel=9,mtime=0)\n assert gzip.decompress(compressed)==raw\n target=dest/(name+\".log.gz\")\n target.write_bytes(compressed); target.chmod(0o600)\n rows.append({\"stream\":name,\"raw_bytes\":len(raw),\"raw_sha256\":hashlib.sha256(raw).hexdigest(),\"compressed_filename\":target.name,\"compressed_bytes\":len(compressed),\"compressed_sha256\":hashlib.sha256(compressed).hexdigest(),\"gzip_mtime\":0,\"lossless_verified\":True})\nresult={\"schema\":\"hepta.ndu.native-original-log-lossless-snapshot.v1\",\"original_job_id\":job,\"original_exit_json_sha256\":hashlib.sha256(exit_raw).hexdigest(),\"original_source_modified\":False,\"new_build_or_test_started\":False,\"files\":rows}\n(dest/\"MANIFEST.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-helper-build-original-log-snapshot-20261220-v1",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "store_key": "main_build_snapshot_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 2995,
+            "original_utf8_sha256": "3f9e7aca6ac87642678ae2f69340883c883817400633458e3dcfb240e171b52d",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import gzip,hashlib,json,pathlib\njob=\"1a29293096a-774e-bdab\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\ndest=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/required_build_logs_snapshot\")\nexit_raw=(source/\"exit.json\").read_bytes()\nassert hashlib.sha256(exit_raw).hexdigest()==\"a36fe707e38274987a66ad21d29889cdebd57d1ec4c09ae9db7f3e18eec1eeb1\"\nterminal=json.loads(exit_raw)\nassert terminal[\"job_id\"]==job and terminal[\"exit_code\"]==0 and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nassert all(terminal[\"log_synced\"].values()) and not any(terminal[\"log_truncated\"].values())\ndest.mkdir(mode=0o700)\nrows=[]\nfor name in (\"stdout\",\"stderr\"):\n raw=(source/(name+\".log\")).read_bytes()\n assert len(raw)==terminal[\"log_bytes\"][name][\"stored\"]==terminal[\"log_bytes\"][name][\"seen\"]\n compressed=gzip.compress(raw,compresslevel=9,mtime=0)\n assert gzip.decompress(compressed)==raw\n target=dest/(name+\".log.gz\")\n target.write_bytes(compressed); target.chmod(0o600)\n rows.append({\"stream\":name,\"raw_bytes\":len(raw),\"raw_sha256\":hashlib.sha256(raw).hexdigest(),\"compressed_filename\":target.name,\"compressed_bytes\":len(compressed),\"compressed_sha256\":hashlib.sha256(compressed).hexdigest(),\"gzip_mtime\":0,\"lossless_verified\":True})\nresult={\"schema\":\"hepta.ndu.native-original-log-lossless-snapshot.v1\",\"original_job_id\":job,\"original_exit_json_sha256\":hashlib.sha256(exit_raw).hexdigest(),\"original_source_modified\":False,\"new_build_or_test_started\":False,\"files\":rows}\n(dest/\"MANIFEST.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+                ],
+                "created_unix_ms": 1797756926393,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "CARGO_BUILD_JOBS",
+                  "CARGO_PROFILE_DEV_DEBUG",
+                  "CARGO_TARGET_DIR",
+                  "GCM_INTERACTIVE",
+                  "GIT_TERMINAL_PROMPT",
+                  "PATH",
+                  "RUSTUP_TOOLCHAIN"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a292a9b9b9-774e-bed9",
+                "idempotency_key": "hepta-42f4deba94c4-helper-build-original-log-snapshot-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a9b9b9-774e-bed9",
+                "request_digest": "715713f553102bce8fec3249d59a86d891cb98dadad655afab275a127e9ec590",
+                "request_fingerprint": 8167018393641167822,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a292a9b9b9-774e-bed9"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a292a9b9b9-774e-bed9"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_build_snapshot_terminal",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 101,
+            "original_utf8_sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028",
+            "text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        }
+      }
+    },
+    {
+      "store_key": "main_build_snapshot_terminal_final",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 729,
+            "original_utf8_sha256": "59a7dc535f9319fa80af30fb80d88b20d842bcf4010ae9b55dd6ffbc97bf1ee1",
+            "parsed": {
+              "at_unix_ms": 1797756929953,
+              "audit_recorded": true,
+              "automatic_retry": false,
+              "cancelled": false,
+              "exit_code": 0,
+              "job_id": "1a292a9b9b9-774e-bed9",
+              "launch_nonce": "2da85eedc359854694748855a98c4a9a",
+              "log_bytes": {
+                "stderr": {
+                  "seen": 0,
+                  "stored": 0
+                },
+                "stdout": {
+                  "seen": 934,
+                  "stored": 934
+                }
+              },
+              "log_errors": {
+                "stderr": null,
+                "stdout": null
+              },
+              "log_synced": {
+                "stderr": true,
+                "stdout": true
+              },
+              "log_truncated": {
+                "stderr": false,
+                "stdout": false
+              },
+              "output_complete": true,
+              "output_durable": true,
+              "state": "succeeded",
+              "terminal_publication_confirmed": true,
+              "terminal_publication_protocol": 1,
+              "timed_out": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_native_gates_request",
+      "value": {
+        "args": [
+          "-c",
+          "import hashlib,json,pathlib,subprocess,sys,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\ndef checked_output(args,cwd=root):\n return subprocess.check_output(args,cwd=cwd,text=True).strip()\nassert checked_output([\"git\",\"rev-parse\",\"HEAD\"])==commit\nassert checked_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not checked_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nmanifest=json.loads((base/\"preflight_source_manifest.json\").read_text())\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"path\"]\nbinaries=json.loads((base/\"build_result.json\").read_text())[\"binaries\"]\nfor row in binaries:\n raw=(target/\"debug\"/row[\"name\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"name\"]\nversions={\"rustc\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"cargo_nextest\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"])}\nprint(json.dumps({\"stage\":\"final-source-and-binary-preflight\",\"source_commit\":commit,\"source_files_unchanged\":len(manifest[\"files\"]),\"binaries\":binaries,\"versions\":versions},sort_keys=True),flush=True)\ncommands=[\n (\"four-real-cell-population-subprocess-tests\",[\"/usr/bin/python3\",str(root/\"scripts/test_hepta_cell_population.py\"),str(target/\"debug/hepta-cell-population\"),\"-v\"]),\n (\"three-package-nextest\",[\"<DESKTOP_HOME>/.cargo/bin/just\",\"test\",\"-p\",\"codex-hepta-infer-core\",\"-p\",\"codex-hepta-infer-worker-host\",\"-p\",\"codex-hepta-neuron\",\"--test-threads\",\"1\",\"--retries\",\"0\"])\n]\nsteps=[]\nexit_code=0\nfor stage,args in commands:\n print(json.dumps({\"stage\":stage,\"event\":\"begin\",\"argv\":args,\"source_commit\":commit},sort_keys=True),flush=True)\n began=time.monotonic()\n p=subprocess.run(args,cwd=root)\n row={\"stage\":stage,\"exit_code\":p.returncode,\"wall_seconds\":time.monotonic()-began}\n steps.append(row)\n print(json.dumps(row,sort_keys=True),flush=True)\n if p.returncode:\n  exit_code=p.returncode\n  break\nchanged=[]\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n if len(raw)!=row[\"bytes\"] or hashlib.sha256(raw).hexdigest()!=row[\"sha256\"]: changed.append(row[\"path\"])\npost={\"source_commit\":checked_output([\"git\",\"rev-parse\",\"HEAD\"]),\"source_tree\":checked_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"]),\"source_files_checked\":len(manifest[\"files\"]),\"changed_source_paths\":changed,\"git_status\":checked_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"]),\"cargo_lock_sha256\":hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()}\nresult={\"schema\":\"hepta.ndu.merged-native-gates.v1\",\"source_commit\":commit,\"versions\":versions,\"binaries\":binaries,\"steps\":steps,\"postflight\":post,\"old_checkout_mutated\":False,\"automatic_test_retries\":0,\"existing_nextest_watchdog_unchanged\":True}\n(base/\"gates_result.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\nif changed or post[\"source_commit\"]!=commit: raise SystemExit(3)\nraise SystemExit(exit_code)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HEPTA_COGNITIVE_TEST_CODEX_EXE": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/codex",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-main-merged-gates-7fc137fc-20261220-v1",
+        "timeout_seconds": 1800
+      }
+    },
+    {
+      "store_key": "main_native_gates_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 4910,
+            "original_utf8_sha256": "5e3e90faa20c35d97d160245dfe2e013d2e50accc4dad2b67d1a6bdc142758c4",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import hashlib,json,pathlib,subprocess,sys,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\ndef checked_output(args,cwd=root):\n return subprocess.check_output(args,cwd=cwd,text=True).strip()\nassert checked_output([\"git\",\"rev-parse\",\"HEAD\"])==commit\nassert checked_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not checked_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nmanifest=json.loads((base/\"preflight_source_manifest.json\").read_text())\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"path\"]\nbinaries=json.loads((base/\"build_result.json\").read_text())[\"binaries\"]\nfor row in binaries:\n raw=(target/\"debug\"/row[\"name\"]).read_bytes()\n assert len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],row[\"name\"]\nversions={\"rustc\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"cargo_nextest\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":checked_output([\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"])}\nprint(json.dumps({\"stage\":\"final-source-and-binary-preflight\",\"source_commit\":commit,\"source_files_unchanged\":len(manifest[\"files\"]),\"binaries\":binaries,\"versions\":versions},sort_keys=True),flush=True)\ncommands=[\n (\"four-real-cell-population-subprocess-tests\",[\"/usr/bin/python3\",str(root/\"scripts/test_hepta_cell_population.py\"),str(target/\"debug/hepta-cell-population\"),\"-v\"]),\n (\"three-package-nextest\",[\"<DESKTOP_HOME>/.cargo/bin/just\",\"test\",\"-p\",\"codex-hepta-infer-core\",\"-p\",\"codex-hepta-infer-worker-host\",\"-p\",\"codex-hepta-neuron\",\"--test-threads\",\"1\",\"--retries\",\"0\"])\n]\nsteps=[]\nexit_code=0\nfor stage,args in commands:\n print(json.dumps({\"stage\":stage,\"event\":\"begin\",\"argv\":args,\"source_commit\":commit},sort_keys=True),flush=True)\n began=time.monotonic()\n p=subprocess.run(args,cwd=root)\n row={\"stage\":stage,\"exit_code\":p.returncode,\"wall_seconds\":time.monotonic()-began}\n steps.append(row)\n print(json.dumps(row,sort_keys=True),flush=True)\n if p.returncode:\n  exit_code=p.returncode\n  break\nchanged=[]\nfor row in manifest[\"files\"]:\n raw=(root/row[\"path\"]).read_bytes()\n if len(raw)!=row[\"bytes\"] or hashlib.sha256(raw).hexdigest()!=row[\"sha256\"]: changed.append(row[\"path\"])\npost={\"source_commit\":checked_output([\"git\",\"rev-parse\",\"HEAD\"]),\"source_tree\":checked_output([\"git\",\"rev-parse\",\"HEAD^{tree}\"]),\"source_files_checked\":len(manifest[\"files\"]),\"changed_source_paths\":changed,\"git_status\":checked_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"]),\"cargo_lock_sha256\":hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()}\nresult={\"schema\":\"hepta.ndu.merged-native-gates.v1\",\"source_commit\":commit,\"versions\":versions,\"binaries\":binaries,\"steps\":steps,\"postflight\":post,\"old_checkout_mutated\":False,\"automatic_test_retries\":0,\"existing_nextest_watchdog_unchanged\":True}\n(base/\"gates_result.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\nif changed or post[\"source_commit\"]!=commit: raise SystemExit(3)\nraise SystemExit(exit_code)\n"
+                ],
+                "created_unix_ms": 1797756549142,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "CARGO_BUILD_JOBS",
+                  "CARGO_PROFILE_DEV_DEBUG",
+                  "CARGO_TARGET_DIR",
+                  "GCM_INTERACTIVE",
+                  "GIT_TERMINAL_PROMPT",
+                  "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+                  "PATH",
+                  "RUSTUP_TOOLCHAIN"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a292a3f816-774e-be92",
+                "idempotency_key": "hepta-42f4deba94c4-main-merged-gates-7fc137fc-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92",
+                "request_digest": "234fefedc1a60df5bb3240ae18044b6245d787f57fa108fc911238950205f72e",
+                "request_fingerprint": 2544516118922792437,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a292a3f816-774e-be92"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a292a3f816-774e-be92"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_native_gates_status_02",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 738,
+            "original_utf8_sha256": "ae15f99526054e3afb0bdb6b22c15cb0569007015b59e0394b24bb01a3790d05",
+            "parsed": {
+              "at_unix_ms": 1797756939632,
+              "audit_recorded": true,
+              "automatic_retry": false,
+              "cancelled": false,
+              "exit_code": 254,
+              "job_id": "1a292a3f816-774e-be92",
+              "launch_nonce": "2062a76e2adef6a31952fe8497d773d3",
+              "log_bytes": {
+                "stderr": {
+                  "seen": 87704,
+                  "stored": 87704
+                },
+                "stdout": {
+                  "seen": 3100,
+                  "stored": 3100
+                }
+              },
+              "log_errors": {
+                "stderr": null,
+                "stdout": null
+              },
+              "log_synced": {
+                "stderr": true,
+                "stdout": true
+              },
+              "log_truncated": {
+                "stderr": false,
+                "stdout": false
+              },
+              "output_complete": true,
+              "output_durable": true,
+              "state": "failed",
+              "terminal_publication_confirmed": true,
+              "terminal_publication_protocol": 1,
+              "timed_out": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_gate_failure_context_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 4913,
+              "original_utf8_sha256": "d36b38329befd3e344049f43a52f138248e0315610dc6aaf4de1c7b74301aced",
+              "parsed": {
+                "atomic_snapshot": false,
+                "encoding": "utf-8",
+                "files": [
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92/launch.json",
+                    "sha256": "48017db714a5d93f0b36ea6130e7314aba3865162ed99c9993157dd8edcf14d7",
+                    "size": 96,
+                    "text": "{\"backend\": \"systemd\", \"launcher_pid\": null, \"unit\": \"hepta-runtime-job-1a292a3f816-774e-be92\"}\n",
+                    "version": "2050:17573274:96:1797756555109967063:1797756555115061218"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92/child.json",
+                    "sha256": "01ffc4978d3882a028493386bc0b084b10cfcada95200613fa7232117115f8c9",
+                    "size": 118,
+                    "text": "{\"identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"8c55b477-233a-4771-995a-6f666f6299b3:310665001\"}, \"pid\": 4042333}\n",
+                    "version": "2050:17573280:118:1797756555272516470:1797756555280056117"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92/started.json",
+                    "sha256": "030f21f5a199177c6f4c2572433fc89900218b609f9c581febd92fe218eb88d1",
+                    "size": 332,
+                    "text": "{\"at_unix_ms\": 1797756555172, \"invocation_id\": \"e7202bd898164ce191f800999d84d1ca\", \"job_id\": \"1a292a3f816-774e-be92\", \"launch_nonce\": \"2062a76e2adef6a31952fe8497d773d3\", \"supervisor_identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"8c55b477-233a-4771-995a-6f666f6299b3:310664983\"}, \"supervisor_pid\": 4042326, \"supervisor_uid\": 1000}",
+                    "version": "2050:17573277:332:1797756555227911193:1797756555227911193"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92/exit.json",
+                    "sha256": "24ffbcd118daecf3aa45e7c334ec2c77e4f3660649b656e14542243cc29a3a4c",
+                    "size": 510,
+                    "text": "{\"at_unix_ms\": 1797756939632, \"cancelled\": false, \"exit_code\": 254, \"job_id\": \"1a292a3f816-774e-be92\", \"launch_nonce\": \"2062a76e2adef6a31952fe8497d773d3\", \"log_bytes\": {\"stderr\": {\"seen\": 87704, \"stored\": 87704}, \"stdout\": {\"seen\": 3100, \"stored\": 3100}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}\n",
+                    "version": "2050:17573431:510:1797756939632627155:1797756939669045561"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292a3f816-774e-be92/exit.witness.json",
+                    "sha256": "bdb6ad069f2e1c65988f1274b8762779ce15f91f6f74c7fc26f444c78831db11",
+                    "size": 207,
+                    "text": "{\"exit_sha256\": \"24ffbcd118daecf3aa45e7c334ec2c77e4f3660649b656e14542243cc29a3a4c\", \"job_id\": \"1a292a3f816-774e-be92\", \"launch_nonce\": \"2062a76e2adef6a31952fe8497d773d3\", \"terminal_publication_protocol\": 1}\n",
+                    "version": "2050:17573432:207:1797756939712848599:1797756939766042505"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/gates_result.json",
+                    "sha256": "6da8427208dab04a7a598c2e93a3f8ccbf030f90f595734073053ded7d74a9eb",
+                    "size": 1605,
+                    "text": "{\n  \"automatic_test_retries\": 0,\n  \"binaries\": [\n    {\n      \"built_from_source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n      \"bytes\": 565222448,\n      \"name\": \"codex\",\n      \"sha256\": \"d312dbebe655cf5d3a4dbd55b8c2aa425ef7d9229cbfbcc3c6ec7db0f297826b\"\n    },\n    {\n      \"built_from_source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n      \"bytes\": 2260272,\n      \"name\": \"hepta-cell-population\",\n      \"sha256\": \"9345f8d3b1c4561bfbbbb3942272d987e1847781f7e64fa9809fa0310c0ff73d\"\n    }\n  ],\n  \"existing_nextest_watchdog_unchanged\": true,\n  \"old_checkout_mutated\": false,\n  \"postflight\": {\n    \"cargo_lock_sha256\": \"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\",\n    \"changed_source_paths\": [],\n    \"git_status\": \"\",\n    \"source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n    \"source_files_checked\": 243,\n    \"source_tree\": \"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\n  },\n  \"schema\": \"hepta.ndu.merged-native-gates.v1\",\n  \"source_commit\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n  \"steps\": [\n    {\n      \"exit_code\": 0,\n      \"stage\": \"four-real-cell-population-subprocess-tests\",\n      \"wall_seconds\": 0.9729609577916563\n    },\n    {\n      \"exit_code\": 254,\n      \"stage\": \"three-package-nextest\",\n      \"wall_seconds\": 313.03641345212236\n    }\n  ],\n  \"versions\": {\n    \"cargo_nextest\": \"cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\\nrelease: 0.9.137\\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\\ncommit-date: 2026-05-26\\nhost: x86_64-unknown-linux-gnu\",\n    \"just\": \"just 1.51.0\",\n    \"rustc\": \"rustc 1.96.0 (ac68faa20 2026-05-25)\"\n  }\n}\n",
+                    "version": "2050:50085644:1605:1797756939525152138:1797756939525152138"
+                  }
+                ],
+                "snapshot_scope": "independent_file",
+                "truncated": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_gate_failure_diagnostic_view",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 101,
+            "original_utf8_sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028",
+            "text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        }
+      }
+    },
+    {
+      "store_key": "main_gate_snapshot_request",
+      "value": {
+        "args": [
+          "-c",
+          "import gzip,hashlib,json,pathlib,re\njob=\"1a292a3f816-774e-be92\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\ndest=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/failed_gate_logs_snapshot\")\nterminal_raw=(source/\"exit.json\").read_bytes()\nterminal=json.loads(terminal_raw)\nassert terminal[\"job_id\"]==job and terminal[\"exit_code\"]==254 and terminal[\"launch_nonce\"]==\"2062a76e2adef6a31952fe8497d773d3\"\nassert terminal[\"output_complete\"] and terminal[\"output_durable\"]\nassert all(terminal[\"log_synced\"].values()) and not any(terminal[\"log_truncated\"].values())\ndest.mkdir(mode=0o700)\nrows=[]\nstderr=None\nfor name,expected in ((\"stdout\",3100),(\"stderr\",87704)):\n raw=(source/(name+\".log\")).read_bytes()\n assert len(raw)==expected==terminal[\"log_bytes\"][name][\"stored\"]==terminal[\"log_bytes\"][name][\"seen\"]\n compressed=gzip.compress(raw,compresslevel=9,mtime=0)\n assert gzip.decompress(compressed)==raw\n target=dest/(name+\".log.gz\"); target.write_bytes(compressed); target.chmod(0o600)\n rows.append({\"stream\":name,\"raw_bytes\":len(raw),\"raw_sha256\":hashlib.sha256(raw).hexdigest(),\"compressed_filename\":target.name,\"compressed_bytes\":len(compressed),\"compressed_sha256\":hashlib.sha256(compressed).hexdigest(),\"lossless_verified\":True,\"gzip_mtime\":0})\n if name==\"stderr\": stderr=raw.decode()\nclean=re.sub(r\"\\x1b\\[[0-?]*[ -/]*[@-~]\",\"\",stderr).splitlines()\nindexes=[i for i,line in enumerate(clean) if re.search(r\"(?i)(^error(?:\\\\[|:)|panicked|sigint|sigkill|out of memory)\",line.strip())]\ncontexts=[{\"line\":i+1,\"text\":\"\\n\".join(clean[max(0,i-4):min(len(clean),i+5)])} for i in indexes]\nmarkers=[line for line in clean if line.strip().startswith((\"Starting \",\"Summary \")) or (\"Finished\" in line and \"profile\" in line)]\nresult={\"schema\":\"hepta.ndu.failed-native-gate-log-snapshot.v1\",\"original_job_id\":job,\"terminal_exit_code\":254,\"original_exit_json_sha256\":hashlib.sha256(terminal_raw).hexdigest(),\"files\":rows,\"error_contexts\":contexts,\"observed_phase_markers\":markers,\"original_source_modified\":False,\"new_build_or_test_started\":False}\n(dest/\"MANIFEST.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-failed-gate-original-log-snapshot-20261220-v1",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "store_key": "main_gate_snapshot_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 3595,
+            "original_utf8_sha256": "9430b204e89794738e191e924500f279388323312ef571afacc5447f0e111eb9",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import gzip,hashlib,json,pathlib,re\njob=\"1a292a3f816-774e-be92\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\ndest=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/failed_gate_logs_snapshot\")\nterminal_raw=(source/\"exit.json\").read_bytes()\nterminal=json.loads(terminal_raw)\nassert terminal[\"job_id\"]==job and terminal[\"exit_code\"]==254 and terminal[\"launch_nonce\"]==\"2062a76e2adef6a31952fe8497d773d3\"\nassert terminal[\"output_complete\"] and terminal[\"output_durable\"]\nassert all(terminal[\"log_synced\"].values()) and not any(terminal[\"log_truncated\"].values())\ndest.mkdir(mode=0o700)\nrows=[]\nstderr=None\nfor name,expected in ((\"stdout\",3100),(\"stderr\",87704)):\n raw=(source/(name+\".log\")).read_bytes()\n assert len(raw)==expected==terminal[\"log_bytes\"][name][\"stored\"]==terminal[\"log_bytes\"][name][\"seen\"]\n compressed=gzip.compress(raw,compresslevel=9,mtime=0)\n assert gzip.decompress(compressed)==raw\n target=dest/(name+\".log.gz\"); target.write_bytes(compressed); target.chmod(0o600)\n rows.append({\"stream\":name,\"raw_bytes\":len(raw),\"raw_sha256\":hashlib.sha256(raw).hexdigest(),\"compressed_filename\":target.name,\"compressed_bytes\":len(compressed),\"compressed_sha256\":hashlib.sha256(compressed).hexdigest(),\"lossless_verified\":True,\"gzip_mtime\":0})\n if name==\"stderr\": stderr=raw.decode()\nclean=re.sub(r\"\\x1b\\[[0-?]*[ -/]*[@-~]\",\"\",stderr).splitlines()\nindexes=[i for i,line in enumerate(clean) if re.search(r\"(?i)(^error(?:\\\\[|:)|panicked|sigint|sigkill|out of memory)\",line.strip())]\ncontexts=[{\"line\":i+1,\"text\":\"\\n\".join(clean[max(0,i-4):min(len(clean),i+5)])} for i in indexes]\nmarkers=[line for line in clean if line.strip().startswith((\"Starting \",\"Summary \")) or (\"Finished\" in line and \"profile\" in line)]\nresult={\"schema\":\"hepta.ndu.failed-native-gate-log-snapshot.v1\",\"original_job_id\":job,\"terminal_exit_code\":254,\"original_exit_json_sha256\":hashlib.sha256(terminal_raw).hexdigest(),\"files\":rows,\"error_contexts\":contexts,\"observed_phase_markers\":markers,\"original_source_modified\":False,\"new_build_or_test_started\":False}\n(dest/\"MANIFEST.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+                ],
+                "created_unix_ms": 1797757262105,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "CARGO_BUILD_JOBS",
+                  "CARGO_PROFILE_DEV_DEBUG",
+                  "CARGO_TARGET_DIR",
+                  "GCM_INTERACTIVE",
+                  "GIT_TERMINAL_PROMPT",
+                  "PATH",
+                  "RUSTUP_TOOLCHAIN"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a292aed919-774e-bf14",
+                "idempotency_key": "hepta-42f4deba94c4-failed-gate-original-log-snapshot-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292aed919-774e-bf14",
+                "request_digest": "be3e72a9df512ec4325475a72b0e2293a956f1b95184b1537c2179db033f8cb1",
+                "request_fingerprint": 13708520389684047556,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a292aed919-774e-bf14"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a292aed919-774e-bf14"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_gate_snapshot_probe_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 5746,
+              "original_utf8_sha256": "92c3a64dd7cee1720a54809569755fae8696f2ae66e67e7c6f921d90281e0f8b",
+              "parsed": {
+                "audit_recorded": true,
+                "job_id": "1a292aed919-774e-bf14",
+                "stderr": {
+                  "eof": true,
+                  "next_offset": 1789,
+                  "offset": 0,
+                  "size": 1789,
+                  "text": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"/usr/lib/python3.12/re/__init__.py\", line 177, in search\n    return _compile(pattern, flags).search(string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/__init__.py\", line 307, in _compile\n    p = _compiler.compile(pattern, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_compiler.py\", line 745, in compile\n    p = _parser.parse(p, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 979, in parse\n    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 460, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 862, in _parse\n    p = _parse_sub(source, state, sub_verbose, nested + 1)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 460, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 862, in _parse\n    p = _parse_sub(source, state, sub_verbose, nested + 1)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 460, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 568, in _parse\n    raise source.error(\"unterminated character set\",\nre.error: unterminated character set at position 16\n"
+                },
+                "stdout": {
+                  "eof": true,
+                  "next_offset": 0,
+                  "offset": 0,
+                  "size": 0,
+                  "text": ""
+                }
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_gate_owned_unit_diagnostic_request",
+      "value": {
+        "args": [
+          "-c",
+          "import hashlib,json,pathlib,subprocess\njob=\"1a292a3f816-774e-be92\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\nraw=(source/\"exit.json\").read_bytes()\nassert hashlib.sha256(raw).hexdigest()==\"24ffbcd118daecf3aa45e7c334ec2c77e4f3660649b656e14542243cc29a3a4c\"\nterminal=json.loads(raw)\nassert terminal[\"exit_code\"]==254 and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nunit=json.loads((source/\"launch.json\").read_text())[\"unit\"]\nassert unit==\"hepta-runtime-job-\"+job\ncommands=[\n [\"systemctl\",\"--user\",\"show\",unit+\".service\",\"--property=Id,LoadState,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,ExecMainStartTimestamp,ExecMainExitTimestamp,MainPID,ControlGroup,MemoryMax,OOMPolicy,RuntimeMaxUSec,TimeoutStopUSec,KillMode,KillSignal,FinalKillSignal\"],\n [\"journalctl\",\"--user\",\"--unit\",unit+\".service\",\"--since=@1797756500\",\"--until=@1797757000\",\"--lines=200\",\"--no-pager\",\"--output=json\"]\n]\nprint(json.dumps({\"stage\":\"owned-unit-diagnostic\",\"original_job_id\":job,\"original_terminal_sha256\":hashlib.sha256(raw).hexdigest(),\"no_new_build_or_test\":True}),flush=True)\nfor argv in commands:\n try:\n  p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=30)\n  result={\"argv\":argv,\"returncode\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}\n except subprocess.TimeoutExpired as e:\n  result={\"argv\":argv,\"diagnostic_command_timeout_seconds\":30,\"stdout\":str(e.stdout),\"stderr\":str(e.stderr)}\n print(json.dumps(result,sort_keys=True),flush=True)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-gate-failure-owned-unit-diagnostic-20261220-v1",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "store_key": "main_gate_owned_unit_diagnostic_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 2694,
+            "original_utf8_sha256": "8128b898b5b5e1295dc82b7ec3997c8ff426591fd6bcc5c4180958fda4223671",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import hashlib,json,pathlib,subprocess\njob=\"1a292a3f816-774e-be92\"\nsource=pathlib.Path(\"<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs\")/job\nraw=(source/\"exit.json\").read_bytes()\nassert hashlib.sha256(raw).hexdigest()==\"24ffbcd118daecf3aa45e7c334ec2c77e4f3660649b656e14542243cc29a3a4c\"\nterminal=json.loads(raw)\nassert terminal[\"exit_code\"]==254 and terminal[\"output_complete\"] and terminal[\"output_durable\"]\nunit=json.loads((source/\"launch.json\").read_text())[\"unit\"]\nassert unit==\"hepta-runtime-job-\"+job\ncommands=[\n [\"systemctl\",\"--user\",\"show\",unit+\".service\",\"--property=Id,LoadState,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,ExecMainStartTimestamp,ExecMainExitTimestamp,MainPID,ControlGroup,MemoryMax,OOMPolicy,RuntimeMaxUSec,TimeoutStopUSec,KillMode,KillSignal,FinalKillSignal\"],\n [\"journalctl\",\"--user\",\"--unit\",unit+\".service\",\"--since=@1797756500\",\"--until=@1797757000\",\"--lines=200\",\"--no-pager\",\"--output=json\"]\n]\nprint(json.dumps({\"stage\":\"owned-unit-diagnostic\",\"original_job_id\":job,\"original_terminal_sha256\":hashlib.sha256(raw).hexdigest(),\"no_new_build_or_test\":True}),flush=True)\nfor argv in commands:\n try:\n  p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=30)\n  result={\"argv\":argv,\"returncode\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}\n except subprocess.TimeoutExpired as e:\n  result={\"argv\":argv,\"diagnostic_command_timeout_seconds\":30,\"stdout\":str(e.stdout),\"stderr\":str(e.stderr)}\n print(json.dumps(result,sort_keys=True),flush=True)\n"
+                ],
+                "created_unix_ms": 1797757628530,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "PATH"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a292b47072-774e-bf51",
+                "idempotency_key": "hepta-42f4deba94c4-gate-failure-owned-unit-diagnostic-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292b47072-774e-bf51",
+                "request_digest": "3e60f7d4d92a391148ffe1d4ef66fa7be46fb23a068cfd9a867fd8f610d9ab14",
+                "request_fingerprint": 4494864921664305425,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a292b47072-774e-bf51"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a292b47072-774e-bf51"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_gate_owned_unit_diagnostic_result_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 731,
+              "original_utf8_sha256": "8e83d45ab9e549c6d73654b7283bc9e95244dc46ca3b15570ae40252755c1440",
+              "parsed": {
+                "at_unix_ms": 1797757630274,
+                "audit_recorded": true,
+                "automatic_retry": false,
+                "cancelled": false,
+                "exit_code": 0,
+                "job_id": "1a292b47072-774e-bf51",
+                "launch_nonce": "5dd70976aacef3c1808918b6d35097d8",
+                "log_bytes": {
+                  "stderr": {
+                    "seen": 0,
+                    "stored": 0
+                  },
+                  "stdout": {
+                    "seen": 7876,
+                    "stored": 7876
+                  }
+                },
+                "log_errors": {
+                  "stderr": null,
+                  "stdout": null
+                },
+                "log_synced": {
+                  "stderr": true,
+                  "stdout": true
+                },
+                "log_truncated": {
+                  "stderr": false,
+                  "stdout": false
+                },
+                "output_complete": true,
+                "output_durable": true,
+                "state": "succeeded",
+                "terminal_publication_confirmed": true,
+                "terminal_publication_protocol": 1,
+                "timed_out": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    }
+  ],
+  "representation": "DERIVED parsed and reserialized native receipts. Private home/SSH target/transport address/host name/email values are redacted. Duplicate hexadecimal/base64 byte payloads and stdin are omitted. Full native text strings, exact logs, and private runner source are retained privately; no derived serialization is presented as the original.",
+  "schema": "hepta.ndu.derived-native-main-gate-receipts.v1"
+}

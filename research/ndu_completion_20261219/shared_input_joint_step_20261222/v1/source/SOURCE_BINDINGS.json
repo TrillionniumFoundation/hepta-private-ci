@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.shared-external-input-joint-step.source-bindings.v2",
+  "status": "SOURCE_ONLY",
+  "parent_science_commit": "66f6d3b1f8a3b35c37bd25a89ba196a27d255790",
+  "parent_science_prefix": "research/ndu_completion_20261219/joint_tanh_parameter_step_20261222/v1/qualification/",
+  "parent_source_freeze_sha256": "26790f10dd98f3ad6fbf0c382ecc4abb7772f13bb2454c054772872f6ea1fe35",
+  "parent_actual_science_job": "1a2a4017f5e-d253-14ac2",
+  "parent_actual_science_result_sha256": "792eed9a2a6331942338f8298d354a04a0e8ee830393d76d8e2b959dbaa7c7e5",
+  "parent_actual_original_manifest_sha256": "93de5c5ec62754bd1cb0d9d8979bd131c15c857401125f439a4238fbe6dc151f",
+  "parent_actual_scope": "17 cases / 193 checks / 210 records; three independent initial thetas, no claim of this new batch",
+  "references": [
+    {
+      "name": "finite_ndu.py",
+      "original_relative": "source/references/finite_ndu.py",
+      "new_relative": "references_v1/finite_ndu.py",
+      "bytes": 13609,
+      "sha256": "ffd10b2e3201f4377cf5b5244a902cb4cb77da24c7d18b5cb4bdc8c7f1951709",
+      "git_blob": "8010cc2e8b3342cee4d745f7b94f7dde7c181909"
+    },
+    {
+      "name": "joint_history_graph.py",
+      "original_relative": "source/references/joint_history_graph.py",
+      "new_relative": "references_v1/joint_history_graph.py",
+      "bytes": 10020,
+      "sha256": "97c4af77b758410493eedfd316062e630941750a25523515a6632757eec22214",
+      "git_blob": "6d7c3213be493fc01394baa7d905e1be0085ae5b"
+    },
+    {
+      "name": "joint_global_bounds.py",
+      "original_relative": "source/references/joint_global_bounds.py",
+      "new_relative": "references_v1/joint_global_bounds.py",
+      "bytes": 5698,
+      "sha256": "8aeabba2065eaeee962fb42e8ea3d68aeb51f98e37daa3f2823d6c58208c0e9c",
+      "git_blob": "3632a20b773477ba773bac10e6b20c7c3a32c22c"
+    },
+    {
+      "name": "joint_interval_primitives.py",
+      "original_relative": "source/references/joint_interval_primitives.py",
+      "new_relative": "references_v1/joint_interval_primitives.py",
+      "bytes": 7630,
+      "sha256": "b8db19f90bbbeaab0604efba99e4361f642c4463e98a25d1f91d655abe9c1514",
+      "git_blob": "feb2d6274723bb63b30503950041de708f596c28"
+    },
+    {
+      "name": "interval_math.py",
+      "original_relative": "source/references/interval_math.py",
+      "new_relative": "references_v1/interval_math.py",
+      "bytes": 7826,
+      "sha256": "d676ccf409997dc7ffd40c9490a79b242c38de478416eba20105a611b1fa017d",
+      "git_blob": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1"
+    },
+    {
+      "name": "step_math.py",
+      "original_relative": "source/step_math.py",
+      "new_relative": "references_v1/step_math.py",
+      "bytes": 7395,
+      "sha256": "105efa6136462067c4d864c3be96ba8aa91b72d274f80972a97f7b52f726f075",
+      "git_blob": "5672145b540bed78a238dc79dcc07c0eb7ecfd68"
+    }
+  ],
+  "runtime_metadata_reuse_only": {
+    "runtime_extra_sha256": "e1a9c84ba624ec090e277ab9d1249df121efa291ea6cb862204afa1f3c614e93",
+    "numpy_files_sha256": "29a20b00460d9c44dba560eb9e815594e7db6d462429ebc1573d0f90e61071ca",
+    "current_identity_not_yet_rechecked_for_new_experiment": true
+  },
+  "imports_after_gate": {
+    "source": "source_v1",
+    "references": "references_v1",
+    "must_verify_before_candidate_import": true
+  },
+  "original_files_modified": false,
+  "execution_ready": false,
+  "numerical_execution": 0,
+  "v1_preserved": {
+    "candidate_sha256": "824a644a272af2c4795c5a835e44914372b8278d971929d489f0903056303bd1",
+    "science_commit": "879e8bed7fbb9530d16542586e6acceb3d3d3018",
+    "documents_commit": "2e88046a65ab217fa6efa1e6ae521b382ad178d8"
+  },
+  "canonical_prefix": "research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/",
+  "reference_storage": "Git references remain at parent_science_commit/path; stage may copy exact bytes to references_v1 only",
+  "saved_default_fixture": {
+    "stage_relative": "fixtures_v1/default_feature1_initial.json",
+    "original_role": "old Float case1 trace/policy/gradient/reverse leaves/visits",
+    "bytes": 26159,
+    "sha256": "d73921b4eb568bfad71a5293abf116058353b40dc9b972fd5ef82ef2ed4a700b",
+    "original_manifest_sha256": "93de5c5ec62754bd1cb0d9d8979bd131c15c857401125f439a4238fbe6dc151f",
+    "original_job": "1a2a4017f5e-d253-14ac2"
+  }
+}

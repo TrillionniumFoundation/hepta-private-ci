@@ -1,0 +1,727 @@
+{
+  "evaluation_data_read": false,
+  "seeds": [
+    {
+      "arms": {
+        "controller_only": {
+          "batch_index_sha256": "7e26926892b64c4c0cb764099de27bfeb87b00bf30aaa7c2011fc1f3c156d6c5",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.3245621241118757,
+              "delta_linf": 0.20449139177799225,
+              "final_l2": 3.5658173779554656,
+              "initial_l2": 2.573049219977743,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.396714305254264,
+              "initial_l2": 9.396714305254264,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 14.318255876104086,
+              "initial_l2": 14.318255876104086,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63000,
+            "filename": "controller_only.npz",
+            "sha256": "12a0bf3815fd2594f26ee0d035fb9021a4b4899da147472112404b236eac9795"
+          },
+          "last_training_batch": {
+            "arm": "controller_only",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 4.399010241962969,
+            "seed": 1103,
+            "step": 240,
+            "step_wall_seconds": 0.016648950055241585,
+            "supervised_before_update": 0.8932070732116699,
+            "utility_before_update": 0.5834079384803772
+          },
+          "steps": 240,
+          "wall_seconds": 4.399125219322741
+        },
+        "joint": {
+          "batch_index_sha256": "7e26926892b64c4c0cb764099de27bfeb87b00bf30aaa7c2011fc1f3c156d6c5",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.3574750135503506,
+              "delta_linf": 0.21000319719314575,
+              "final_l2": 3.589669581312318,
+              "initial_l2": 2.573049219977743,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.6548321958037782,
+              "delta_linf": 0.13798489049077034,
+              "final_l2": 10.05743786134159,
+              "initial_l2": 9.396714305254264,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 4.097349043384961,
+              "delta_linf": 0.21507209539413452,
+              "final_l2": 16.624860218826278,
+              "initial_l2": 14.318255876104086,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63135,
+            "filename": "joint.npz",
+            "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+          },
+          "last_training_batch": {
+            "arm": "joint",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.3720712889917195,
+            "seed": 1103,
+            "step": 240,
+            "step_wall_seconds": 0.033323117066174746,
+            "supervised_before_update": 0.7574276328086853,
+            "utility_before_update": 0.7158649563789368
+          },
+          "steps": 240,
+          "wall_seconds": 7.372177937068045
+        },
+        "joint_frozen_encoder": {
+          "batch_index_sha256": "7e26926892b64c4c0cb764099de27bfeb87b00bf30aaa7c2011fc1f3c156d6c5",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.3365401800572485,
+              "delta_linf": 0.20891572535037994,
+              "final_l2": 3.5738865086605047,
+              "initial_l2": 2.573049219977743,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.396714305254264,
+              "initial_l2": 9.396714305254264,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 4.139979895542591,
+              "delta_linf": 0.19884106516838074,
+              "final_l2": 16.558499709559204,
+              "initial_l2": 14.318255876104086,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63069,
+            "filename": "joint_frozen_encoder.npz",
+            "sha256": "760c5a8d32d0c4ec0d61956cce5d86888f26738bdbc5287a1d7bb5985d5fea19"
+          },
+          "last_training_batch": {
+            "arm": "joint_frozen_encoder",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.061277529690415,
+            "seed": 1103,
+            "step": 240,
+            "step_wall_seconds": 0.028507160022854805,
+            "supervised_before_update": 0.7805356979370117,
+            "utility_before_update": 0.6759147644042969
+          },
+          "steps": 240,
+          "wall_seconds": 7.061383065767586
+        },
+        "supervised_controller": {
+          "batch_index_sha256": "7e26926892b64c4c0cb764099de27bfeb87b00bf30aaa7c2011fc1f3c156d6c5",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.3336727832265414,
+              "delta_linf": 0.20828399062156677,
+              "final_l2": 3.5706002205660807,
+              "initial_l2": 2.573049219977743,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.52508091531809,
+              "delta_linf": 0.12107819318771362,
+              "final_l2": 10.057381215779838,
+              "initial_l2": 9.396714305254264,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 3.9053634952107754,
+              "delta_linf": 0.19624559581279755,
+              "final_l2": 16.34563472666577,
+              "initial_l2": 14.318255876104086,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63066,
+            "filename": "supervised_controller.npz",
+            "sha256": "ee59f4e1f4e221d7f5726a1ed2c4eee28a36ce7afb245684ff5bf13b5a253412"
+          },
+          "last_training_batch": {
+            "arm": "supervised_controller",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.828094871714711,
+            "seed": 1103,
+            "step": 240,
+            "step_wall_seconds": 0.030806180089712143,
+            "supervised_before_update": 0.6588412523269653,
+            "utility_before_update": 0.6857332587242126
+          },
+          "steps": 240,
+          "wall_seconds": 7.828217593021691
+        }
+      },
+      "initial_checkpoint": {
+        "bytes": 62408,
+        "filename": "initial.npz",
+        "sha256": "a24d234b4f64e46d7220a967e4facc81cdb6a8a8e97653786dadf3907d6b827c"
+      },
+      "seed": 1103,
+      "warmup": {
+        "batch_index_sha256": "75d1720be78f78e5cc86cad2b1a707418b1f74ae976d64063c65a5b36905de4b",
+        "changes_from_initial": {
+          "actor": {
+            "changed_coordinates": 0,
+            "delta_l2": 0.0,
+            "delta_linf": 0.0,
+            "final_l2": 2.573049219977743,
+            "initial_l2": 2.573049219977743,
+            "parameters": 1555
+          },
+          "encoder": {
+            "changed_coordinates": 4656,
+            "delta_l2": 7.876149742715861,
+            "delta_linf": 0.5098364055156708,
+            "final_l2": 9.396714305254264,
+            "initial_l2": 4.024609832904855,
+            "parameters": 4656
+          },
+          "generator": {
+            "changed_coordinates": 9524,
+            "delta_l2": 11.289534290325426,
+            "delta_linf": 0.6205757558345795,
+            "final_l2": 14.318255876104086,
+            "initial_l2": 8.590861282440256,
+            "parameters": 9524
+          }
+        },
+        "checkpoint": {
+          "bytes": 62920,
+          "filename": "warmup.npz",
+          "sha256": "7ee0876b16cd95757073197453b037f6912652df868f2b31113e2e2b2ba0b9dd"
+        },
+        "last_training_batch": {
+          "arm": "warmup",
+          "batch_size": 64,
+          "elapsed_wall_seconds": 6.609763883985579,
+          "seed": 1103,
+          "step": 240,
+          "step_wall_seconds": 0.02552043180912733,
+          "supervised_before_update": 1.1208471059799194,
+          "utility_before_update": 0.4838132858276367
+        },
+        "steps": 240,
+        "wall_seconds": 6.609870878048241
+      }
+    },
+    {
+      "arms": {
+        "controller_only": {
+          "batch_index_sha256": "5684a5ad39daa5b8df5b018c2d457899f77a7a2edb957f9f335e7c9aca1b6440",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.599322372748053,
+              "delta_linf": 0.24687881767749786,
+              "final_l2": 3.6948570771497096,
+              "initial_l2": 2.560477052762584,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.68495517229524,
+              "initial_l2": 9.68495517229524,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 14.978110120617439,
+              "initial_l2": 14.978110120617439,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63073,
+            "filename": "controller_only.npz",
+            "sha256": "561ed0355c3389630e2a3a022e801ea254687582f6537e9dffa276fa94cc9d65"
+          },
+          "last_training_batch": {
+            "arm": "controller_only",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 4.229549951385707,
+            "seed": 2207,
+            "step": 240,
+            "step_wall_seconds": 0.01866922713816166,
+            "supervised_before_update": 0.8407126665115356,
+            "utility_before_update": 0.6605201959609985
+          },
+          "steps": 240,
+          "wall_seconds": 4.229659824166447
+        },
+        "joint": {
+          "batch_index_sha256": "5684a5ad39daa5b8df5b018c2d457899f77a7a2edb957f9f335e7c9aca1b6440",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.60090541151957,
+              "delta_linf": 0.2729354053735733,
+              "final_l2": 3.660053018718837,
+              "initial_l2": 2.560477052762584,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.498177129680785,
+              "delta_linf": 0.1253565549850464,
+              "final_l2": 10.308536594953074,
+              "initial_l2": 9.68495517229524,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 3.886023707381201,
+              "delta_linf": 0.20317792519927025,
+              "final_l2": 17.18687122777247,
+              "initial_l2": 14.978110120617439,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63092,
+            "filename": "joint.npz",
+            "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070"
+          },
+          "last_training_batch": {
+            "arm": "joint",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.407162625808269,
+            "seed": 2207,
+            "step": 240,
+            "step_wall_seconds": 0.029944598209112883,
+            "supervised_before_update": 0.7614600658416748,
+            "utility_before_update": 0.739567756652832
+          },
+          "steps": 240,
+          "wall_seconds": 7.407267605885863
+        },
+        "joint_frozen_encoder": {
+          "batch_index_sha256": "5684a5ad39daa5b8df5b018c2d457899f77a7a2edb957f9f335e7c9aca1b6440",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.605826891412069,
+              "delta_linf": 0.2818615585565567,
+              "final_l2": 3.666592213432171,
+              "initial_l2": 2.560477052762584,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.68495517229524,
+              "initial_l2": 9.68495517229524,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 3.959810166342804,
+              "delta_linf": 0.20047962293028831,
+              "final_l2": 17.09207900734009,
+              "initial_l2": 14.978110120617439,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63079,
+            "filename": "joint_frozen_encoder.npz",
+            "sha256": "b9d431c8d36f3fff86d939f3c22efb04b01654fbfc86baac2dd408c6851c754b"
+          },
+          "last_training_batch": {
+            "arm": "joint_frozen_encoder",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.0901085822843015,
+            "seed": 2207,
+            "step": 240,
+            "step_wall_seconds": 0.028793879318982363,
+            "supervised_before_update": 0.8275166749954224,
+            "utility_before_update": 0.7070820927619934
+          },
+          "steps": 240,
+          "wall_seconds": 7.0902242618612945
+        },
+        "supervised_controller": {
+          "batch_index_sha256": "5684a5ad39daa5b8df5b018c2d457899f77a7a2edb957f9f335e7c9aca1b6440",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.5487096310215,
+              "delta_linf": 0.2668520659208298,
+              "final_l2": 3.6309948399647864,
+              "initial_l2": 2.560477052762584,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.4728670522712362,
+              "delta_linf": 0.1255466341972351,
+              "final_l2": 10.392064225973197,
+              "initial_l2": 9.68495517229524,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 3.960170246428172,
+              "delta_linf": 0.19628602266311646,
+              "final_l2": 17.134359899168086,
+              "initial_l2": 14.978110120617439,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63103,
+            "filename": "supervised_controller.npz",
+            "sha256": "8953c99ebe182a7f699cda7cf4b7a67cee60ca2aff05b4b28e1d24f0a163595c"
+          },
+          "last_training_batch": {
+            "arm": "supervised_controller",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 8.229266239330173,
+            "seed": 2207,
+            "step": 240,
+            "step_wall_seconds": 0.03147678496316075,
+            "supervised_before_update": 0.6420210599899292,
+            "utility_before_update": 0.7275393009185791
+          },
+          "steps": 240,
+          "wall_seconds": 8.22938039433211
+        }
+      },
+      "initial_checkpoint": {
+        "bytes": 62480,
+        "filename": "initial.npz",
+        "sha256": "321b5b784f6fe07807af7e1d2d51065da7f7c4493dd882aea83e9fa1f49b3968"
+      },
+      "seed": 2207,
+      "warmup": {
+        "batch_index_sha256": "f10a5078e0cf54cda537a029f34e0d1bab5d4346df3f992e118c88fc12059fa1",
+        "changes_from_initial": {
+          "actor": {
+            "changed_coordinates": 0,
+            "delta_l2": 0.0,
+            "delta_linf": 0.0,
+            "final_l2": 2.560477052762584,
+            "initial_l2": 2.560477052762584,
+            "parameters": 1555
+          },
+          "encoder": {
+            "changed_coordinates": 4656,
+            "delta_l2": 8.188780707997031,
+            "delta_linf": 0.5456734746694565,
+            "final_l2": 9.68495517229524,
+            "initial_l2": 3.9995835405311877,
+            "parameters": 4656
+          },
+          "generator": {
+            "changed_coordinates": 9524,
+            "delta_l2": 12.170775496998328,
+            "delta_linf": 0.6010957956314087,
+            "final_l2": 14.978110120617439,
+            "initial_l2": 8.524812545212455,
+            "parameters": 9524
+          }
+        },
+        "checkpoint": {
+          "bytes": 62984,
+          "filename": "warmup.npz",
+          "sha256": "e350e60a35408623eab06bfba8080e13097a33bdc8ff5212a074c7b3608b54dc"
+        },
+        "last_training_batch": {
+          "arm": "warmup",
+          "batch_size": 64,
+          "elapsed_wall_seconds": 6.47574256407097,
+          "seed": 2207,
+          "step": 240,
+          "step_wall_seconds": 0.02472316287457943,
+          "supervised_before_update": 0.8616908192634583,
+          "utility_before_update": 0.5789578557014465
+        },
+        "steps": 240,
+        "wall_seconds": 6.475856671109796
+      }
+    },
+    {
+      "arms": {
+        "controller_only": {
+          "batch_index_sha256": "a372da0ac8159a0abb11b6a418eb43e556cb83a3967efc289e66e7112ff9c3af",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.6563618598281105,
+              "delta_linf": 0.2410156950354576,
+              "final_l2": 3.752603418035789,
+              "initial_l2": 2.524131532674504,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.547067185600103,
+              "initial_l2": 9.547067185600103,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 15.085385576284724,
+              "initial_l2": 15.085385576284724,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63054,
+            "filename": "controller_only.npz",
+            "sha256": "c44836565f4a122061daad142a6e4c383ef3fdd8089ec926356cbed763eb9819"
+          },
+          "last_training_batch": {
+            "arm": "controller_only",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 4.450694329105318,
+            "seed": 3301,
+            "step": 240,
+            "step_wall_seconds": 0.022153002209961414,
+            "supervised_before_update": 0.8003187775611877,
+            "utility_before_update": 0.6444092392921448
+          },
+          "steps": 240,
+          "wall_seconds": 4.450873615220189
+        },
+        "joint": {
+          "batch_index_sha256": "a372da0ac8159a0abb11b6a418eb43e556cb83a3967efc289e66e7112ff9c3af",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.6598801106996226,
+              "delta_linf": 0.24804697930812836,
+              "final_l2": 3.7444244330048244,
+              "initial_l2": 2.524131532674504,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.4928788804936994,
+              "delta_linf": 0.13817808032035828,
+              "final_l2": 10.228676280896698,
+              "initial_l2": 9.547067185600103,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 4.039695526982616,
+              "delta_linf": 0.22708173096179962,
+              "final_l2": 17.419529116332043,
+              "initial_l2": 15.085385576284724,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63069,
+            "filename": "joint.npz",
+            "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+          },
+          "last_training_batch": {
+            "arm": "joint",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.917308405973017,
+            "seed": 3301,
+            "step": 240,
+            "step_wall_seconds": 0.03040782595053315,
+            "supervised_before_update": 0.6323579549789429,
+            "utility_before_update": 0.7608935236930847
+          },
+          "steps": 240,
+          "wall_seconds": 7.917420375160873
+        },
+        "joint_frozen_encoder": {
+          "batch_index_sha256": "a372da0ac8159a0abb11b6a418eb43e556cb83a3967efc289e66e7112ff9c3af",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.685217825252604,
+              "delta_linf": 0.2418006882071495,
+              "final_l2": 3.7649220526833904,
+              "initial_l2": 2.524131532674504,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 0,
+              "delta_l2": 0.0,
+              "delta_linf": 0.0,
+              "final_l2": 9.547067185600103,
+              "initial_l2": 9.547067185600103,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 4.028921764889006,
+              "delta_linf": 0.2102140188217163,
+              "final_l2": 17.313036009691615,
+              "initial_l2": 15.085385576284724,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63088,
+            "filename": "joint_frozen_encoder.npz",
+            "sha256": "f203d9b4d78228ac295ff127c27c016e06fda9d250d3b72a7b7a04123d61ba20"
+          },
+          "last_training_batch": {
+            "arm": "joint_frozen_encoder",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 7.920654471963644,
+            "seed": 3301,
+            "step": 240,
+            "step_wall_seconds": 0.03863889491185546,
+            "supervised_before_update": 0.6876144409179688,
+            "utility_before_update": 0.7304437756538391
+          },
+          "steps": 240,
+          "wall_seconds": 7.920774749014527
+        },
+        "supervised_controller": {
+          "batch_index_sha256": "a372da0ac8159a0abb11b6a418eb43e556cb83a3967efc289e66e7112ff9c3af",
+          "changes_from_warmup": {
+            "actor": {
+              "changed_coordinates": 1555,
+              "delta_l2": 2.674770175883574,
+              "delta_linf": 0.23925196379423141,
+              "final_l2": 3.7664407883388216,
+              "initial_l2": 2.524131532674504,
+              "parameters": 1555
+            },
+            "encoder": {
+              "changed_coordinates": 4656,
+              "delta_l2": 1.4279104294076304,
+              "delta_linf": 0.13099408149719238,
+              "final_l2": 10.220989082428096,
+              "initial_l2": 9.547067185600103,
+              "parameters": 4656
+            },
+            "generator": {
+              "changed_coordinates": 9524,
+              "delta_l2": 4.049934373758958,
+              "delta_linf": 0.2026677131652832,
+              "final_l2": 17.30455466850129,
+              "initial_l2": 15.085385576284724,
+              "parameters": 9524
+            }
+          },
+          "checkpoint": {
+            "bytes": 63114,
+            "filename": "supervised_controller.npz",
+            "sha256": "43dcf8d07cd3ff0e234884f8a41b5482315e703c441c3c8aed3db329f32c2e7f"
+          },
+          "last_training_batch": {
+            "arm": "supervised_controller",
+            "batch_size": 64,
+            "elapsed_wall_seconds": 8.631713483016938,
+            "seed": 3301,
+            "step": 240,
+            "step_wall_seconds": 0.041941030882298946,
+            "supervised_before_update": 0.545890748500824,
+            "utility_before_update": 0.7469446063041687
+          },
+          "steps": 240,
+          "wall_seconds": 8.631825421005487
+        }
+      },
+      "initial_checkpoint": {
+        "bytes": 62477,
+        "filename": "initial.npz",
+        "sha256": "36db4e14550e923df228ae005cbc1001c989cecdac6470d782c145e2bf87bbc5"
+      },
+      "seed": 3301,
+      "warmup": {
+        "batch_index_sha256": "0cd40ba6a6361177cbeb19c2d896ea6767e2b85f1150aa10bf7b3c7303634fa7",
+        "changes_from_initial": {
+          "actor": {
+            "changed_coordinates": 0,
+            "delta_l2": 0.0,
+            "delta_linf": 0.0,
+            "final_l2": 2.524131532674504,
+            "initial_l2": 2.524131532674504,
+            "parameters": 1555
+          },
+          "encoder": {
+            "changed_coordinates": 4656,
+            "delta_l2": 8.12938846677915,
+            "delta_linf": 0.5152268037199974,
+            "final_l2": 9.547067185600103,
+            "initial_l2": 4.069011841891372,
+            "parameters": 4656
+          },
+          "generator": {
+            "changed_coordinates": 9524,
+            "delta_l2": 12.323906060052092,
+            "delta_linf": 0.614983469247818,
+            "final_l2": 15.085385576284724,
+            "initial_l2": 8.548586130044084,
+            "parameters": 9524
+          }
+        },
+        "checkpoint": {
+          "bytes": 62976,
+          "filename": "warmup.npz",
+          "sha256": "29d795472d4f7fefe4ffce4eb6c47e964967c5c2fd9a2cbfce5d39295317bbf3"
+        },
+        "last_training_batch": {
+          "arm": "warmup",
+          "batch_size": 64,
+          "elapsed_wall_seconds": 6.9785928362980485,
+          "seed": 3301,
+          "step": 240,
+          "step_wall_seconds": 0.02629627101123333,
+          "supervised_before_update": 0.736612856388092,
+          "utility_before_update": 0.5951730012893677
+        },
+        "steps": 240,
+        "wall_seconds": 6.978711775969714
+      }
+    }
+  ],
+  "status": "completed",
+  "wall_seconds": 105.8347229459323
+}

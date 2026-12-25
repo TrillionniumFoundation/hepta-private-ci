@@ -1,0 +1,769 @@
+{
+  "format": {
+    "additional_required_fix_has_separate_identity": true,
+    "exit_code": 0,
+    "initial_format_only": true,
+    "job_id": "1a292cc019b-774e-c034",
+    "source_files": 482,
+    "test_suite_executed": false
+  },
+  "original_manifest_identity": {
+    "bytes": 90327,
+    "filename": "UNIFIED_C2CB_INITIAL_FORMAT_SOURCE_MANIFEST.json",
+    "sha256": "82ad485ef45a851ddf6b59e7b2bdead9ff4a43abcde15c93df877917b8a2f231"
+  },
+  "pack": {
+    "bytes": 235562,
+    "chunk_count": 15,
+    "commit_confirmed": true,
+    "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+    "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+  },
+  "private_original_bundle": {
+    "bytes": 412081,
+    "filename": "C2CB_PREPARATION_ORIGINALS.json",
+    "sha256": "2dd1a1937121a854c4154d5c52e5649e4bbc1cf75419ecdc922ee4dbf19a8dc2"
+  },
+  "receipts": [
+    {
+      "store_key": "main_final_pack_commit_request",
+      "value": {
+        "action": "commit",
+        "expected_version": "absent",
+        "host": "desktop",
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_commit_result",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 207,
+            "original_utf8_sha256": "b6a3bd0e2f82fcbdac10b48939eb4ed482278b0b7e8969179609f945a8717c9b",
+            "parsed": {
+              "committed": true,
+              "mode": 384,
+              "reused": false,
+              "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+              "size": 235562,
+              "version": "2050:50094655:235562:1797759110110395837:1797759113862271816"
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_format_request",
+      "value": {
+        "args": [
+          "-c",
+          "import gzip,hashlib,json,pathlib,subprocess,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\nprior=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\ncommit=\"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\"\ntree=\"cddd1ee0353adea22751cc7306e0565073f9dbce\"\nexpected_paths=json.loads(\"[\\\"codex-rs/hepta-agentd/src/intelligence_product.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\\\",\\\"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\\\",\\\"codex-rs/hepta-infer-worker-host/src/lib.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\\\",\\\"codex-rs/hepta-ndu/src/error.rs\\\",\\\"codex-rs/hepta-ndu/src/evaluator.rs\\\",\\\"codex-rs/hepta-ndu/src/evaluator_tests.rs\\\",\\\"codex-rs/hepta-ndu/src/model.rs\\\",\\\"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\\\",\\\"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\\\"]\")\ndef output(argv):\n return subprocess.check_output(argv,cwd=root,text=True).strip()\ndef identity(path):\n raw=(root/path).read_bytes()\n return {\"path\":path,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\nassert output([\"git\",\"rev-parse\",\"HEAD\"])==prior\nassert output([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nold=json.loads((base/\"preflight_source_manifest.json\").read_text())\nfor row in old[\"files\"]:\n now=identity(row[\"path\"])\n assert now[\"bytes\"]==row[\"bytes\"] and now[\"sha256\"]==row[\"sha256\"],row[\"path\"]\npacket=(base/\"source_c2cb2f3c_from_7fc137fc_exact.pack\").read_bytes()\nassert len(packet)==235562 and hashlib.sha256(packet).hexdigest()==\"ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509\"\np=subprocess.run([\"git\",\"index-pack\",\"--strict\",\"--stdin\"],input=packet,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nprint(json.dumps({\"stage\":\"exact-git-object-import\",\"exit_code\":p.returncode,\"stdout\":p.stdout.decode(),\"stderr\":p.stderr.decode(),\"pack_bytes\":len(packet),\"pack_sha256\":hashlib.sha256(packet).hexdigest()},sort_keys=True),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nassert output([\"git\",\"rev-parse\",commit+\"^{tree}\"])==tree\nactual_paths=output([\"git\",\"diff\",\"--name-only\",prior,commit,\"--\",\"codex-rs\",\"scripts\",\"justfile\"]).splitlines()\nassert actual_paths==expected_paths,actual_paths\nsubprocess.run([\"git\",\"checkout\",\"--detach\",commit],cwd=root,check=True)\nassert not output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nassert hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()==\"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\"\nbefore=[identity(path) for path in actual_paths]\ncommand=[\"<DESKTOP_HOME>/.cargo/bin/just\",\"fmt\",\"--base\",prior]\nprint(json.dumps({\"stage\":\"unified-scoped-format-begin\",\"source_commit\":commit,\"source_tree\":tree,\"runtime_changed_paths\":actual_paths,\"command\":command},sort_keys=True),flush=True)\nbegan=time.monotonic()\np=subprocess.run(command,cwd=root)\nelapsed=time.monotonic()-began\nchanged=output([\"git\",\"diff\",\"--name-only\"]).splitlines()\npatch=subprocess.check_output([\"git\",\"diff\",\"--binary\",\"--no-ext-diff\",\"HEAD\"],cwd=root)\npatch_path=base/\"c2cb2f3c.scoped_format.patch\"\npatch_path.write_bytes(patch)\npaths={row[\"path\"] for row in old[\"files\"]}\npaths.update(output([\"git\",\"ls-files\",\"--\",\"codex-rs/hepta-ndu\",\"codex-rs/hepta-agentd\"]).splitlines())\nmanifest={\"schema\":\"hepta.ndu.unified-native-source-manifest.v1\",\"base_commit\":commit,\"base_tree\":tree,\"format_base\":prior,\"format_changed_paths\":changed,\"files\":[identity(path) for path in sorted(paths)]}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\nmanifest_path=base/\"unified_formatted_source_manifest_c2cb2f3c.json\"\nmanifest_path.write_bytes(raw)\ncompressed=gzip.compress(raw,compresslevel=9,mtime=0)\n(base/\"unified_formatted_source_manifest_c2cb2f3c.json.gz\").write_bytes(compressed)\nresult={\"schema\":\"hepta.ndu.unified-scoped-format.v1\",\"source_commit\":commit,\"source_tree\":tree,\"format_base\":prior,\"exit_code\":p.returncode,\"wall_seconds\":elapsed,\"runtime_changed_paths\":actual_paths,\"before_format\":before,\"format_changed_paths\":changed,\"after_format\":[identity(path) for path in changed],\"patch\":{\"filename\":patch_path.name,\"bytes\":len(patch),\"sha256\":hashlib.sha256(patch).hexdigest()},\"source_manifest\":{\"filename\":manifest_path.name,\"source_files\":len(manifest[\"files\"]),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gzip_bytes\":len(compressed),\"gzip_sha256\":hashlib.sha256(compressed).hexdigest()},\"old_7fc_failure_preserved\":True,\"old_original_checkout_mutated\":False,\"new_build_or_test_started\":False,\"git_status\":output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])}\n(base/\"unified_format_result_c2cb2f3c.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\nraise SystemExit(p.returncode)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-final-source-format-c2cb2f3c-20261220-v1",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "store_key": "main_final_format_start",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 6958,
+            "original_utf8_sha256": "f63ae809590aeffd391050878bc73e9ce68c414881a24b47d8939f76b479a996",
+            "parsed": {
+              "audit_recorded": true,
+              "job": {
+                "args": [
+                  "-c",
+                  "import gzip,hashlib,json,pathlib,subprocess,time\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\nprior=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\ncommit=\"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\"\ntree=\"cddd1ee0353adea22751cc7306e0565073f9dbce\"\nexpected_paths=json.loads(\"[\\\"codex-rs/hepta-agentd/src/intelligence_product.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\\\",\\\"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\\\",\\\"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\\\",\\\"codex-rs/hepta-infer-worker-host/src/lib.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\\\",\\\"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\\\",\\\"codex-rs/hepta-ndu/src/error.rs\\\",\\\"codex-rs/hepta-ndu/src/evaluator.rs\\\",\\\"codex-rs/hepta-ndu/src/evaluator_tests.rs\\\",\\\"codex-rs/hepta-ndu/src/model.rs\\\",\\\"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\\\",\\\"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\\\"]\")\ndef output(argv):\n return subprocess.check_output(argv,cwd=root,text=True).strip()\ndef identity(path):\n raw=(root/path).read_bytes()\n return {\"path\":path,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\nassert output([\"git\",\"rev-parse\",\"HEAD\"])==prior\nassert output([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\nassert not output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nold=json.loads((base/\"preflight_source_manifest.json\").read_text())\nfor row in old[\"files\"]:\n now=identity(row[\"path\"])\n assert now[\"bytes\"]==row[\"bytes\"] and now[\"sha256\"]==row[\"sha256\"],row[\"path\"]\npacket=(base/\"source_c2cb2f3c_from_7fc137fc_exact.pack\").read_bytes()\nassert len(packet)==235562 and hashlib.sha256(packet).hexdigest()==\"ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509\"\np=subprocess.run([\"git\",\"index-pack\",\"--strict\",\"--stdin\"],input=packet,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nprint(json.dumps({\"stage\":\"exact-git-object-import\",\"exit_code\":p.returncode,\"stdout\":p.stdout.decode(),\"stderr\":p.stderr.decode(),\"pack_bytes\":len(packet),\"pack_sha256\":hashlib.sha256(packet).hexdigest()},sort_keys=True),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nassert output([\"git\",\"rev-parse\",commit+\"^{tree}\"])==tree\nactual_paths=output([\"git\",\"diff\",\"--name-only\",prior,commit,\"--\",\"codex-rs\",\"scripts\",\"justfile\"]).splitlines()\nassert actual_paths==expected_paths,actual_paths\nsubprocess.run([\"git\",\"checkout\",\"--detach\",commit],cwd=root,check=True)\nassert not output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nassert hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()==\"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\"\nbefore=[identity(path) for path in actual_paths]\ncommand=[\"<DESKTOP_HOME>/.cargo/bin/just\",\"fmt\",\"--base\",prior]\nprint(json.dumps({\"stage\":\"unified-scoped-format-begin\",\"source_commit\":commit,\"source_tree\":tree,\"runtime_changed_paths\":actual_paths,\"command\":command},sort_keys=True),flush=True)\nbegan=time.monotonic()\np=subprocess.run(command,cwd=root)\nelapsed=time.monotonic()-began\nchanged=output([\"git\",\"diff\",\"--name-only\"]).splitlines()\npatch=subprocess.check_output([\"git\",\"diff\",\"--binary\",\"--no-ext-diff\",\"HEAD\"],cwd=root)\npatch_path=base/\"c2cb2f3c.scoped_format.patch\"\npatch_path.write_bytes(patch)\npaths={row[\"path\"] for row in old[\"files\"]}\npaths.update(output([\"git\",\"ls-files\",\"--\",\"codex-rs/hepta-ndu\",\"codex-rs/hepta-agentd\"]).splitlines())\nmanifest={\"schema\":\"hepta.ndu.unified-native-source-manifest.v1\",\"base_commit\":commit,\"base_tree\":tree,\"format_base\":prior,\"format_changed_paths\":changed,\"files\":[identity(path) for path in sorted(paths)]}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\nmanifest_path=base/\"unified_formatted_source_manifest_c2cb2f3c.json\"\nmanifest_path.write_bytes(raw)\ncompressed=gzip.compress(raw,compresslevel=9,mtime=0)\n(base/\"unified_formatted_source_manifest_c2cb2f3c.json.gz\").write_bytes(compressed)\nresult={\"schema\":\"hepta.ndu.unified-scoped-format.v1\",\"source_commit\":commit,\"source_tree\":tree,\"format_base\":prior,\"exit_code\":p.returncode,\"wall_seconds\":elapsed,\"runtime_changed_paths\":actual_paths,\"before_format\":before,\"format_changed_paths\":changed,\"after_format\":[identity(path) for path in changed],\"patch\":{\"filename\":patch_path.name,\"bytes\":len(patch),\"sha256\":hashlib.sha256(patch).hexdigest()},\"source_manifest\":{\"filename\":manifest_path.name,\"source_files\":len(manifest[\"files\"]),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"gzip_bytes\":len(compressed),\"gzip_sha256\":hashlib.sha256(compressed).hexdigest()},\"old_7fc_failure_preserved\":True,\"old_original_checkout_mutated\":False,\"new_build_or_test_started\":False,\"git_status\":output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])}\n(base/\"unified_format_result_c2cb2f3c.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\nraise SystemExit(p.returncode)\n"
+                ],
+                "created_unix_ms": 1797759173019,
+                "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+                "env_keys": [
+                  "CARGO_BUILD_JOBS",
+                  "CARGO_PROFILE_DEV_DEBUG",
+                  "CARGO_TARGET_DIR",
+                  "GCM_INTERACTIVE",
+                  "GIT_TERMINAL_PROMPT",
+                  "PATH",
+                  "RUSTUP_TOOLCHAIN"
+                ],
+                "executable": "/usr/bin/python3",
+                "execution_mode": "operator",
+                "host": "desktop",
+                "id": "1a292cc019b-774e-c034",
+                "idempotency_key": "hepta-42f4deba94c4-final-source-format-c2cb2f3c-20261220-v1",
+                "launch_error": null,
+                "launch_state": "launched",
+                "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292cc019b-774e-c034",
+                "request_digest": "f7c36d12b11bacd0cba6c966be9e06f92f7757c4a487b54a5742de6524d3d290",
+                "request_fingerprint": 17853233274874997968,
+                "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+                "system_jobctl": false,
+                "unit": "hepta-runtime-job-1a292cc019b-774e-c034"
+              },
+              "launch": {
+                "backend": "systemd",
+                "launcher_pid": null,
+                "ok": true,
+                "unit": "hepta-runtime-job-1a292cc019b-774e-c034"
+              },
+              "local_record_pending": false,
+              "reused": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_format_poll_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 735,
+              "original_utf8_sha256": "c7e061630b686aa626362841208b06bd812186ff87b0263fa047a205c5896273",
+              "parsed": {
+                "at_unix_ms": 1797759176454,
+                "audit_recorded": true,
+                "automatic_retry": false,
+                "cancelled": false,
+                "exit_code": 0,
+                "job_id": "1a292cc019b-774e-c034",
+                "launch_nonce": "f50a9ee82c591ce1bdbf4098aecc6510",
+                "log_bytes": {
+                  "stderr": {
+                    "seen": 204,
+                    "stored": 204
+                  },
+                  "stdout": {
+                    "seen": 6445,
+                    "stored": 6445
+                  }
+                },
+                "log_errors": {
+                  "stderr": null,
+                  "stdout": null
+                },
+                "log_synced": {
+                  "stderr": true,
+                  "stdout": true
+                },
+                "log_truncated": {
+                  "stderr": false,
+                  "stdout": false
+                },
+                "output_complete": true,
+                "output_durable": true,
+                "state": "succeeded",
+                "terminal_publication_confirmed": true,
+                "terminal_publication_protocol": 1,
+                "timed_out": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_final_format_poll_1",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 13475,
+              "original_utf8_sha256": "68a261b5ef8c900968551669016b5ef91834cd22881b1869a69e3d00556d1e14",
+              "parsed": {
+                "audit_recorded": true,
+                "job_id": "1a292cc019b-774e-c034",
+                "stderr": {
+                  "eof": true,
+                  "next_offset": 204,
+                  "offset": 0,
+                  "size": 204,
+                  "text": "之前的 HEAD 位置是 7fc137fc research: publish Qwen interface evidence and finalize main integration sources\nHEAD 目前位于 c2cb2f3c Enforce evaluated NDU feasibility in canonical owner selection\n"
+                },
+                "stdout": {
+                  "eof": false,
+                  "next_offset": 4096,
+                  "offset": 0,
+                  "size": 6445,
+                  "text": "{\"exit_code\": 0, \"pack_bytes\": 235562, \"pack_sha256\": \"ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509\", \"stage\": \"exact-git-object-import\", \"stderr\": \"\", \"stdout\": \"pack\\ta6a1fba5778bf0521b7d3ce5299559c2724dd422\\n\"}\n{\"command\": [\"<DESKTOP_HOME>/.cargo/bin/just\", \"fmt\", \"--base\", \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"], \"runtime_changed_paths\": [\"codex-rs/hepta-agentd/src/intelligence_product.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\", \"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\", \"codex-rs/hepta-infer-worker-host/src/lib.rs\", \"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\", \"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\", \"codex-rs/hepta-ndu/src/error.rs\", \"codex-rs/hepta-ndu/src/evaluator.rs\", \"codex-rs/hepta-ndu/src/evaluator_tests.rs\", \"codex-rs/hepta-ndu/src/model.rs\", \"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\", \"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\"], \"source_commit\": \"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\", \"source_tree\": \"cddd1ee0353adea22751cc7306e0565073f9dbce\", \"stage\": \"unified-scoped-format-begin\"}\n{\"after_format\": [{\"bytes\": 18231, \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\", \"sha256\": \"191f2f71684708ea9cac04333f9c7cced6d47185cbf1c26b2ec3d3942b966faf\"}], \"before_format\": [{\"bytes\": 30047, \"path\": \"codex-rs/hepta-agentd/src/intelligence_product.rs\", \"sha256\": \"a56207696eaf4a5f580acae62074fe87d93d288bceab47385eb5f1f19a45d0a7\"}, {\"bytes\": 19100, \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\", \"sha256\": \"5e3f31ebcb027eaa541b78ef507ef6dc999022f0bb34c0a0fbd0e553704f064c\"}, {\"bytes\": 18197, \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\", \"sha256\": \"03f4df128fd0d24a83aad3f1d79f3632b014fc5694db38d157a30fad82d845ba\"}, {\"bytes\": 44018, \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\", \"sha256\": \"d2a8ed9a25c5e35bc2da30d42102cfe338d4e3e583264f466a625184432842c0\"}, {\"bytes\": 5838, \"path\": \"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\", \"sha256\": \"8c1b5ede89a64275cb6bcfeb9b06b83eea03cacb11fd86d77873da376ae09af0\"}, {\"bytes\": 9159, \"path\": \"codex-rs/hepta-infer-worker-host/src/lib.rs\", \"sha256\": \"059c4690da685d8fd080ca240146ffe47cecec58e4f458bb087b4d424e603390\"}, {\"bytes\": 3678, \"path\": \"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\", \"sha256\": \"30f9e00d7b2376b92b0e736e4eb264c3564c08325d99ee8c888d0bff4c44c410\"}, {\"bytes\": 22460, \"path\": \"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\", \"sha256\": \"fdf26ec63bc6a4e583011f1ff459e040e585146dd9de1117554baf19194ee0d0\"}, {\"bytes\": 6667, \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\", \"sha256\": \"edc8fc95ba8c374a7be8bcc29dbcf394976127e52536350c6f06c4b83d374e40\"}, {\"bytes\": 16859, \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\", \"sha256\": \"91f99913d49e0421ecf8be12ad1daf6122da62adb3f3ca76c20a1acb15a7167e\"}, {\"bytes\": 12269, \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\", \"sha256\": \"1c18c6f689497c09bee273eb7f22788f1bc001d413d7562d0ddd1cd387802993\"}, {\"bytes\": 10123, \"path\": \"codex-rs/hepta-ndu/src/error.rs\", \"sha256\": \"a847929fdfecea6a848697fda1d3d868d807246ef2e40b13d488c2660a211356\"}, {\"bytes\": 27013, \"path\": \"codex-rs/hepta-ndu/src/evaluator.rs\", \"sha256\": \"e041cbf28216e99f945d5cfc8d9f6632cac921c500f025ad53e3b296a14b3782\"}, {\"bytes\": 17324, \"path\": \"codex-rs/hepta-ndu/src/evaluator_tests.rs\", \"sha256\": \"452bb469d29fb0fcaf7641fac0028b249bb07ef265068d6a26c2b9d59763f1b3\"}, {\"bytes\": 6159, \"path\": \"codex-rs/hepta-ndu/src/model.rs\", \"sha256\": \"79aae7758ced7619b0618c5bf0a985ae5c069"
+                }
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_final_format_files_0",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 7498,
+              "original_utf8_sha256": "4755178a447538b48d809477c846e92a090e5f5fde816e8c1368db2eae824a25",
+              "parsed": {
+                "atomic_snapshot": false,
+                "encoding": "utf-8",
+                "files": [
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/c2cb2f3c.scoped_format.patch",
+                    "sha256": "f4e911df77d2ab5ad65a5a8233e8cbdd3315ef2cc3c1c4f356e9b7d3ae52a7a0",
+                    "size": 770,
+                    "text": "diff --git a/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\nindex 8a6f664d..b60d8f1b 100644\n--- a/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\n+++ b/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\n@@ -218,7 +218,10 @@ async fn feasible_intuition_choice_need_not_match_ndu_advisory() {\n     }\n     let utility = bind_utility_inputs(&mut value);\n     assert_eq!(\n-        (utility.base.disposition, utility.base.advisory_recommendation),\n+        (\n+            utility.base.disposition,\n+            utility.base.advisory_recommendation\n+        ),\n         (\n             EvaluationDisposition::UniqueParetoRecommendation,\n             Some(id(\"abstain\"))\n",
+                    "version": "2050:50094662:770:1797759176131802970:1797759176131802970"
+                  },
+                  {
+                    "eof": true,
+                    "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/unified_format_result_c2cb2f3c.json",
+                    "sha256": "0eb3ffa0303be186f1f7243d05f75d78038d347cd0ef0279ace8481cd84cf650",
+                    "size": 5618,
+                    "text": "{\n  \"after_format\": [\n    {\n      \"bytes\": 18231,\n      \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\",\n      \"sha256\": \"191f2f71684708ea9cac04333f9c7cced6d47185cbf1c26b2ec3d3942b966faf\"\n    }\n  ],\n  \"before_format\": [\n    {\n      \"bytes\": 30047,\n      \"path\": \"codex-rs/hepta-agentd/src/intelligence_product.rs\",\n      \"sha256\": \"a56207696eaf4a5f580acae62074fe87d93d288bceab47385eb5f1f19a45d0a7\"\n    },\n    {\n      \"bytes\": 19100,\n      \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\",\n      \"sha256\": \"5e3f31ebcb027eaa541b78ef507ef6dc999022f0bb34c0a0fbd0e553704f064c\"\n    },\n    {\n      \"bytes\": 18197,\n      \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\",\n      \"sha256\": \"03f4df128fd0d24a83aad3f1d79f3632b014fc5694db38d157a30fad82d845ba\"\n    },\n    {\n      \"bytes\": 44018,\n      \"path\": \"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\",\n      \"sha256\": \"d2a8ed9a25c5e35bc2da30d42102cfe338d4e3e583264f466a625184432842c0\"\n    },\n    {\n      \"bytes\": 5838,\n      \"path\": \"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\",\n      \"sha256\": \"8c1b5ede89a64275cb6bcfeb9b06b83eea03cacb11fd86d77873da376ae09af0\"\n    },\n    {\n      \"bytes\": 9159,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/lib.rs\",\n      \"sha256\": \"059c4690da685d8fd080ca240146ffe47cecec58e4f458bb087b4d424e603390\"\n    },\n    {\n      \"bytes\": 3678,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\",\n      \"sha256\": \"30f9e00d7b2376b92b0e736e4eb264c3564c08325d99ee8c888d0bff4c44c410\"\n    },\n    {\n      \"bytes\": 22460,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\",\n      \"sha256\": \"fdf26ec63bc6a4e583011f1ff459e040e585146dd9de1117554baf19194ee0d0\"\n    },\n    {\n      \"bytes\": 6667,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\",\n      \"sha256\": \"edc8fc95ba8c374a7be8bcc29dbcf394976127e52536350c6f06c4b83d374e40\"\n    },\n    {\n      \"bytes\": 16859,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\",\n      \"sha256\": \"91f99913d49e0421ecf8be12ad1daf6122da62adb3f3ca76c20a1acb15a7167e\"\n    },\n    {\n      \"bytes\": 12269,\n      \"path\": \"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\",\n      \"sha256\": \"1c18c6f689497c09bee273eb7f22788f1bc001d413d7562d0ddd1cd387802993\"\n    },\n    {\n      \"bytes\": 10123,\n      \"path\": \"codex-rs/hepta-ndu/src/error.rs\",\n      \"sha256\": \"a847929fdfecea6a848697fda1d3d868d807246ef2e40b13d488c2660a211356\"\n    },\n    {\n      \"bytes\": 27013,\n      \"path\": \"codex-rs/hepta-ndu/src/evaluator.rs\",\n      \"sha256\": \"e041cbf28216e99f945d5cfc8d9f6632cac921c500f025ad53e3b296a14b3782\"\n    },\n    {\n      \"bytes\": 17324,\n      \"path\": \"codex-rs/hepta-ndu/src/evaluator_tests.rs\",\n      \"sha256\": \"452bb469d29fb0fcaf7641fac0028b249bb07ef265068d6a26c2b9d59763f1b3\"\n    },\n    {\n      \"bytes\": 6159,\n      \"path\": \"codex-rs/hepta-ndu/src/model.rs\",\n      \"sha256\": \"79aae7758ced7619b0618c5bf0a985ae5c0696212e1a44163f419f9269ce8646\"\n    },\n    {\n      \"bytes\": 12840,\n      \"path\": \"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\",\n      \"sha256\": \"4262e00bb2054e9d495f993ff883f9e453300594fb7f1f90b8c8e813c0cf1b2d\"\n    },\n    {\n      \"bytes\": 12116,\n      \"path\": \"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\",\n      \"sha256\": \"87e60f2f63aad507abe7600baca3e84285c044f5a366459cd93674d9eb316dd2\"\n    }\n  ],\n  \"exit_code\": 0,\n  \"format_base\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\",\n  \"format_changed_paths\": [\n    \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\"\n  ],\n  \"git_status\": \"M codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\",\n  \"new_build_or_test_started\": false,\n  \"old_7fc_failure_preserved\": true,\n  \"old_original_checkout_mutated\": false,\n  \"patch\": {\n    \"bytes\": 770,\n    \"filename\": \"c2cb2f3c.scoped_format.patch\",\n    \"sha256\": \"f4e911df77d2ab5ad65a5a8233e8cbdd3315ef2cc3c1c4f356e9b7d3ae52a7a0\"\n  },\n  \"runtime_changed_paths\": [\n    \"codex-rs/hepta-agentd/src/intelligence_product.rs\",\n    \"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\",\n    \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\",\n    \"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\",\n    \"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\",\n    \"codex-rs/hepta-infer-worker-host/src/lib.rs\",\n    \"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\",\n    \"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\",\n    \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\",\n    \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\",\n    \"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\",\n    \"codex-rs/hepta-ndu/src/error.rs\",\n    \"codex-rs/hepta-ndu/src/evaluator.rs\",\n    \"codex-rs/hepta-ndu/src/evaluator_tests.rs\",\n    \"codex-rs/hepta-ndu/src/model.rs\",\n    \"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\",\n    \"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\"\n  ],\n  \"schema\": \"hepta.ndu.unified-scoped-format.v1\",\n  \"source_commit\": \"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\",\n  \"source_manifest\": {\n    \"bytes\": 90327,\n    \"filename\": \"unified_formatted_source_manifest_c2cb2f3c.json\",\n    \"gzip_bytes\": 26074,\n    \"gzip_sha256\": \"affafe7383474bcef372050d4d1351200c55f9e8b41dde449454ed3b7504de38\",\n    \"sha256\": \"82ad485ef45a851ddf6b59e7b2bdead9ff4a43abcde15c93df877917b8a2f231\",\n    \"source_files\": 482\n  },\n  \"source_tree\": \"cddd1ee0353adea22751cc7306e0565073f9dbce\",\n  \"wall_seconds\": 0.8620778848417103\n}\n",
+                    "version": "2050:50073317:5618:1797759176372305596:1797759176372305596"
+                  }
+                ],
+                "snapshot_scope": "independent_file",
+                "truncated": false
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_final_format_files_1",
+      "value": {
+        "status": "fulfilled",
+        "value": {
+          "derived_content": [
+            {
+              "original_utf8_bytes": 7503,
+              "original_utf8_sha256": "0a00fbc10a994c3aa661c7bcb588b3a6650db73607dcd1173aea8d25bf9bb3b0",
+              "parsed": {
+                "audit_recorded": true,
+                "job_id": "1a292cc019b-774e-c034",
+                "stderr": {
+                  "eof": true,
+                  "next_offset": 204,
+                  "offset": 204,
+                  "size": 204,
+                  "text": ""
+                },
+                "stdout": {
+                  "eof": true,
+                  "next_offset": 6445,
+                  "offset": 4096,
+                  "size": 6445,
+                  "text": "6212e1a44163f419f9269ce8646\"}, {\"bytes\": 12840, \"path\": \"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\", \"sha256\": \"4262e00bb2054e9d495f993ff883f9e453300594fb7f1f90b8c8e813c0cf1b2d\"}, {\"bytes\": 12116, \"path\": \"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\", \"sha256\": \"87e60f2f63aad507abe7600baca3e84285c044f5a366459cd93674d9eb316dd2\"}], \"exit_code\": 0, \"format_base\": \"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\", \"format_changed_paths\": [\"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\"], \"git_status\": \"M codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\", \"new_build_or_test_started\": false, \"old_7fc_failure_preserved\": true, \"old_original_checkout_mutated\": false, \"patch\": {\"bytes\": 770, \"filename\": \"c2cb2f3c.scoped_format.patch\", \"sha256\": \"f4e911df77d2ab5ad65a5a8233e8cbdd3315ef2cc3c1c4f356e9b7d3ae52a7a0\"}, \"runtime_changed_paths\": [\"codex-rs/hepta-agentd/src/intelligence_product.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_runner.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs\", \"codex-rs/hepta-agentd/src/intelligence_product_tests.rs\", \"codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md\", \"codex-rs/hepta-infer-worker-host/src/lib.rs\", \"codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs\", \"codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs\", \"codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\", \"codex-rs/hepta-ndu/src/error.rs\", \"codex-rs/hepta-ndu/src/evaluator.rs\", \"codex-rs/hepta-ndu/src/evaluator_tests.rs\", \"codex-rs/hepta-ndu/src/model.rs\", \"codex-rs/hepta-ndu/src/sngr_graph_shadow.rs\", \"codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs\"], \"schema\": \"hepta.ndu.unified-scoped-format.v1\", \"source_commit\": \"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\", \"source_manifest\": {\"bytes\": 90327, \"filename\": \"unified_formatted_source_manifest_c2cb2f3c.json\", \"gzip_bytes\": 26074, \"gzip_sha256\": \"affafe7383474bcef372050d4d1351200c55f9e8b41dde449454ed3b7504de38\", \"sha256\": \"82ad485ef45a851ddf6b59e7b2bdead9ff4a43abcde15c93df877917b8a2f231\", \"source_files\": 482}, \"source_tree\": \"cddd1ee0353adea22751cc7306e0565073f9dbce\", \"wall_seconds\": 0.8620778848417103}\n"
+                }
+              }
+            }
+          ],
+          "isError": false,
+          "structuredContent": null
+        }
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_0",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 0,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_0",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "04db62ded335143e31282b7de93881c534e911a8a4c802dadaa8d96c4faad563",
+            "parsed": {
+              "next_offset": 16384,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_1",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 16384,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_1",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "6816414af613ca7cd2c64d13a6c343cd5bff5bbd1c221d7cd2ab7c819e333aaf",
+            "parsed": {
+              "next_offset": 32768,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_2",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 32768,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_2",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "d392596a1b5a6aaf6d4fae26b75773c80f20128012b68c88ddc3d27c1528d487",
+            "parsed": {
+              "next_offset": 49152,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_3",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 49152,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_3",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "68c6a3b0dc61a14429ad51e3e997722684d8520533e2ff91721c93f68d5aec1b",
+            "parsed": {
+              "next_offset": 65536,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_4",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 65536,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_4",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "ef8ae1fa9993ee9b5db1b3796b3fe1c2494837e1df33341ddd9fdb667eca2b72",
+            "parsed": {
+              "next_offset": 81920,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_5",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 81920,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_5",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 80,
+            "original_utf8_sha256": "7a14007339c39fab53cfa3132913999a0cb08b5523367315375db2248b47db72",
+            "parsed": {
+              "next_offset": 98304,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_6",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 98304,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_6",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "cb752351b81fd58eec8c87f0de306e9900a894531efbb277d270946786fbd537",
+            "parsed": {
+              "next_offset": 114688,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_7",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 114688,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_7",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "1a21c7ec434ad94667000a69ae1aab0d4a2cddde2285786ac22670606aca4440",
+            "parsed": {
+              "next_offset": 131072,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_8",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 131072,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_8",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "fc3922f2ecdd5590e4b6ebf14a096c7679e446b1503da8ce8274b1a16008f432",
+            "parsed": {
+              "next_offset": 147456,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_9",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 147456,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_9",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "995ba28bfcd1cd705eb0ff7d74dc421047378e50a91ff6cbbb5a881fe7292f32",
+            "parsed": {
+              "next_offset": 163840,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_10",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 163840,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_10",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "b264a42791bfe62e217332a85a663705e285949b980813c0fa457024fe58937e",
+            "parsed": {
+              "next_offset": 180224,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_11",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 180224,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_11",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "782a654bba69bbf27f43753ae6c7b5e1809f35e5a1eae04d9fd6d658035cdf6d",
+            "parsed": {
+              "next_offset": 196608,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_12",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 196608,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_12",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "c02363e1c1e0d3400d4e8d2b699344ba888aeb9acfcd472a134fd629ba2e3560",
+            "parsed": {
+              "next_offset": 212992,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_13",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 212992,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_13",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "de77427e08a2c7a577cea7ee1e3251c2f4ae9b51dde819692f6b8bda79f23679",
+            "parsed": {
+              "next_offset": 229376,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_request_14",
+      "value": {
+        "action": "chunk",
+        "expected_version": "absent",
+        "host": "desktop",
+        "offset": 229376,
+        "path": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/source_c2cb2f3c_from_7fc137fc_exact.pack",
+        "sha256": "ca9db9ead81a02e141fd703c478087e93dc49abafae87e5ff078dd60ab7b1509",
+        "size": 235562,
+        "upload_id": "hepta-42f4-c2cb2f3c-20261220"
+      }
+    },
+    {
+      "store_key": "main_final_pack_upload_result_14",
+      "value": {
+        "derived_content": [
+          {
+            "original_utf8_bytes": 81,
+            "original_utf8_sha256": "0b3323f40cd4dc02c5eda99e25f4b8f23adea05fe0c35674ca2d5348ac2cfeae",
+            "parsed": {
+              "next_offset": 235562,
+              "upload_id": "hepta-42f4-c2cb2f3c-20261220",
+              "visible": false
+            }
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "representation": "DERIVED parsed/reserialized and redacted native receipts. Exact original native text strings and upload bytes remain private; Git pack byte fields and duplicated log byte encodings are omitted.",
+  "schema": "hepta.ndu.derived-c2cb-preparation-receipts.v1",
+  "source_commit": "c2cb2f3cecef6e9ef91f349057b08fb6248559a3",
+  "source_tree": "cddd1ee0353adea22751cc7306e0565073f9dbce"
+}

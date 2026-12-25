@@ -1,0 +1,123 @@
+{
+  "contract_version": "hepta.hia.agent-native.v1",
+  "request_id": "r-8dd2b900b87c462fe9b7ae7b0026020a392eef2d95a6a3e3f0ec2d49869bb635",
+  "result": {
+    "adopted": false,
+    "candidate": {
+      "id": "a-983d0e2f051240cbb46881805a7a8a7e",
+      "sha256": "aab57883c9ce6b891652117409bb4d4a5d7e952410d2d72432a3c2875d34592b",
+      "uri": "hia://artifacts/7d3d2f719ccd43fea66a10a72a98e96f"
+    },
+    "checks": [
+      {
+        "assumptions": [
+          {
+            "id": "identified_checker_execution",
+            "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+          }
+        ],
+        "assumptions_artifact": {
+          "id": "a-f10a9b08e9c14ee198fe0c6d3f4e30c1",
+          "sha256": "d8957e5afcf03e8792ff8babe1cf67384723bf01d516cb46e7865ec0c61ed107",
+          "uri": "hia://artifacts/31155fc7c3a14cffbf7f4698672f826a"
+        },
+        "checker": {
+          "auxiliary_checker_sha256": null,
+          "installation": {
+            "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+            "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+            "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+          },
+          "method": "core_admission",
+          "name": "hepta.hia_program.verify_program",
+          "python": {
+            "implementation": "CPython",
+            "version": "3.12.3"
+          },
+          "solver": null
+        },
+        "claim": "core_admission",
+        "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+        "evidence_artifact": {
+          "id": "a-d398c1dc881b4d06a9149da6240e2219",
+          "sha256": "752de5dc23096e2ad79d9c23481ee10dfcaf58de8397f9079853c46bd4c6aa09",
+          "uri": "hia://artifacts/8d00d836392f44b3aa237c3f69d67209"
+        },
+        "execution_authority_granted": false,
+        "global_safety_proved": false,
+        "profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "property": {
+          "id": "core_admission",
+          "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+        },
+        "schema": "hepta.hia.agent.proof-result.v1",
+        "status": "proved",
+        "subject": {
+          "base_core_sha256": null,
+          "base_program": null,
+          "candidate": {
+            "id": "a-983d0e2f051240cbb46881805a7a8a7e",
+            "sha256": "aab57883c9ce6b891652117409bb4d4a5d7e952410d2d72432a3c2875d34592b",
+            "uri": "hia://artifacts/7d3d2f719ccd43fea66a10a72a98e96f"
+          },
+          "candidate_core_sha256": "aab57883c9ce6b891652117409bb4d4a5d7e952410d2d72432a3c2875d34592b",
+          "context": {
+            "id": "ctx-4523b148fa014b84805d53bd9d082581",
+            "sha256": "3be7b8db1478c9dd9c8f15e3716ff7e435f12129c1096bc98beb182f673b91af"
+          },
+          "kind": "core",
+          "target_profile": {
+            "id": "hia-target-v1",
+            "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+          }
+        },
+        "unproved_obligations": [
+          {
+            "id": "checker_soundness",
+            "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+          },
+          {
+            "id": "whole_language_soundness",
+            "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+          },
+          {
+            "id": "core_to_machine_refinement",
+            "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+          },
+          {
+            "id": "abi_ffi_loading",
+            "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+          },
+          {
+            "id": "native_resources",
+            "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+          },
+          {
+            "id": "termination_outside_profile",
+            "statement": "Termination outside the checker's stated domain is not established."
+          },
+          {
+            "id": "concurrency_and_side_channels",
+            "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+          }
+        ],
+        "validator": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        }
+      }
+    ],
+    "subject": {
+      "kind": "core"
+    },
+    "verification_receipt": {
+      "id": "a-3709145af99748a3912add1bfa4ae768",
+      "sha256": "fe10a06f0de1872d0880ff0fb64aff591d925920e48cdb7639bf17a49dea9e2b",
+      "uri": "hia://artifacts/e19ef0508f084a4e8a8b0f429edbf23d"
+    }
+  },
+  "status": "completed"
+}

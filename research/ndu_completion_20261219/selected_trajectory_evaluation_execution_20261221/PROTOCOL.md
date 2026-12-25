@@ -1,0 +1,29 @@
+# 固定评估的独立执行外层候选
+
+本外层是候选源码，不构成生成、评分或训练授权。科学九源和外层四源分别冻结、Git预发布并回读后，才可按固定参数启动一次export。外部正式HeptaRuntime必须观察该collector真实终态exit0、输出完整及durable，核对全部封存成员之后，才允许另一次score；没有自动串联或重试。
+
+## 输入与身份
+
+外层只用标准库，运行在已核验ROG独立CPython3.14.4；精确解释器SHA52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41。ownership.py沿用固定a242cbb4618a7db9f4fbad0cfe928137ec27b2637024e3e87c1710e8bd7bb372原字节。四源清单为ownership.py、io_common.py、collect.py和本协议。
+
+科学目录固定为外层同级selected_trajectory_evaluation_20261221，实际启动只允许该已冻结目录的export.py或score.py。完整源、两freeze、两publication、解释器及参数文件前后绑定。业务参数以独立JSON文件交付，export只允许training/training-terminal/inputs/reference四项；score只允许export/export-receipt/export-receipt-sha256/targets/baselines/baseline-receipt六项，拒绝额外flag或非绝对路径。
+
+参数文件只保存路径和回执SHA。外层在启动前不打开公共输入、目标、旧评分数组或模型；数据隔离gate仍由已冻结科学程序执行。输出须独立新建，不放入训练、export、baseline、reference、输入目录或运行时目录。
+
+## 等候、归属与真实退出
+
+每种科学driver的owned wait窗口固定900秒，leader回收与adopted等待各至多5秒；这不是包含全部文件系统I/O的绝对上限。上游durable job另定明确1050秒总预算。准备时仍要求Linux x86_64/glibc、初始ECHILD、默认SIGCHLD和相同PID namespace。
+
+沿用Owner的start_new_session、WNOWAIT保留leader、仅信号自己创建的group、实际Popen.wait及最终ECHILD顺序。所有signal、wait、reap原事件保存。不从/proc数字猜PID，不承诺所有逃离进程组的live后代都能终止；无法取得完整清理或出现非预期adopted记录时整体失败。
+
+科学进程真正退出0之后，外层核对完整manifest、固定9模型/54law批/3231实际路径及score的27组/216配对，然后fsync科学文件和目录，保存DRIVER_WAIT原实际返回，事件日志的最后写入及close均成功后才创建EXIT_RECEIPT。receipt的actual_exit_scope是科学driver；它不是尚未退出的collector本身的OS终态。上游实际H终态原回包必须另外保存并在下一阶段前验收。
+
+最终ECHILD之后只执行字节哈希、JSON检查、fsync和文件封存，没有新的子进程或科学import。外层不导入NumPy/Torch，不运行生成器，不调整任何参数、目标或费用。
+
+## 失败与保存
+
+事件日志的write/flush/fsync异常只在内存锁存，不向Owner回调传播，确保已创建leader仍经过既定终止、真实wait及ECHILD检查。准备日志失败时拒绝创建leader，创建后日志失败则进入收尾。末次事件和journal.close同样纳入最终passed；任何锁存错误禁止成功receipt。RESULT分别记录cleanup完整性与journal完整性，并保留内存事件及日志错误；不把内存事件冒充已持久化JSONL，也不承诺磁盘无法写入时必能保存RESULT。
+
+首次非预期失败保留streams、events、已产生的部分科学目录、实际exit和源身份，不补跑、不放宽条件。若错误发生在独占输出创建前，正式durable job的原stdout/stderr和真实非零退出仍须保存，不能虚构已生成RESULT。迟到I/O或封存失败使外层非零；已有科学driver退出回执不覆盖这一失败。
+
+export与score分别使用新目录和稳定且不同的idempotency key。unknown身份依原作业查询，不换key冒充同一执行成功。原始大文件保留ROG，metadata子集和公开投影明确标范围；不删改已闭合训练或旧开发结果。

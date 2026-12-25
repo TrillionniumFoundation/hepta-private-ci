@@ -1,0 +1,141 @@
+--- draft_v1/source/hia_affine_leaf_binding.py
++++ revision_02/source/hia_affine_leaf_binding.py
+@@ -33,7 +33,8 @@
+     "selected_functions": 3, "leaf_text_bytes": 4096,
+     "blocks_per_leaf": 16, "operations_per_leaf": 80,
+     "decoded_instructions_per_leaf": 1024,
+-    "core_paths_per_leaf": 1024, "machine_paths_per_leaf": 4096,
++    "core_paths_per_leaf": 1024, "executed_core_operations_per_leaf": 8192,
++    "machine_paths_per_leaf": 4096,
+     "machine_steps_per_leaf": 65536, "private_stack_bytes": 4096,
+     "argument_table_bytes": 48, "result_table_bytes": 8,
+     "word_bits": 64, "memory_byte_bits": 8,
+--- draft_v1/source/hia_affine_leaf_reference.py
++++ revision_02/source/hia_affine_leaf_reference.py
+@@ -1,5 +1,6 @@
+ """Independent symbolic interpretation of the original three scalar Core bodies."""
+ from .hia_safe_core import _Theory, require
++from .hia_affine_leaf_binding import LIMITS
+ 
+ 
+ class LeafTheory(_Theory):
+@@ -34,7 +35,8 @@
+                 self.check_time()
+                 operations += 1
+                 self.core_counts["processed_operations"] = operations
+-                require(operations <= 8192, "local Core executed operation cap")
++                require(operations <= LIMITS["executed_core_operations_per_leaf"],
++                        "local Core executed operation cap")
+                 op, attrs = ins["op"], ins["attrs"]
+                 args = [env[name] for name in ins["args"]]
+                 out = ins["out"][0]
+--- draft_v1/source/qualify_affine_leaves.py
++++ revision_02/source/qualify_affine_leaves.py
+@@ -126,7 +126,7 @@
+     for relative, digest in sorted(expected.items()):
+         check(type(relative) is str and not Path(relative).is_absolute()
+               and ".." not in Path(relative).parts, "compiler_path")
+-        raw = read(root / relative, min(4194304, 80*1024*1024-total), digest)
++        raw = read(root / relative, 80*1024*1024-total, digest)
+         total += len(raw)
+         check(total <= 80*1024*1024, "compiler_snapshot_byte_cap")
+         result[relative] = hashlib.sha256(raw).hexdigest()
+@@ -169,10 +169,19 @@
+     freeze = None
+     compiler = None
+ 
++    def start_case(name):
++        for row in result["cases"]:
++            if row["name"] == name:
++                return row
++        row = {"name": name, "attempted": True, "passed": False, "status": "incomplete"}
++        result["cases"].append(row)
++        return row
++
+     def accepted(name, detail):
+-        result["cases"].append({"name": name, "passed": True, "detail": detail})
++        start_case(name).update(passed=True, status="passed", detail=detail)
+ 
+     def refused(name, operation, error_type, fragment):
++        start_case(name)
+         checkpoint()
+         try:
+             operation()
+@@ -235,25 +244,44 @@
+         binding, decoder, receipts, checker = (
+             modules["hia_affine_leaf_binding"], modules["hia_affine_leaf_decode"],
+             modules["hia_affine_leaf_receipt"], modules["hia_affine_leaf_proof"])
++        start_case("Q01_actual_binding")
+         checked, bound, _pins = binding.bind_retained_affine(payload, checkpoint)
+         check(tuple(bound) == ("f4", "f6", "f11"), "fixed_local_bodies")
+         accepted("Q01_actual_binding", {"canonical_core_sha256": checked.sha256,
+                                        "selected_ranges": {n: v["range"] for n,v in bound.items()}})
++        proof_error = None
+         try:
+             proof = checker.validate_affine_leaf_artifact(
+                 payload, expected_solver=expected_solver, query_directory=RUN / "queries")
+-        except binding.SafeCoreRejected as exc:
+-            proof = exc.validation
+-            raise
+-        for number, name in enumerate(("f4", "f6", "f11"), 2):
+-            rows = [r for r in proof["obligations"] if r["function"] == name]
+-            check([(r["name"], r["expected"]) for r in rows] ==
+-                  list(checker.ARTIFACT_OBLIGATIONS)
+-                  and all(r["started"] is True and r["returned"] is True
+-                          and r["result"] == r["expected"] for r in rows),
+-                  "actual_local_obligations:" + name)
+-            accepted("Q" + str(number).zfill(2) + "_" + name, {"queries": 5})
++        except BaseException as exc:
++            proof_error = exc
++            if isinstance(exc, binding.SafeCoreRejected):
++                proof = exc.validation
++        try:
++            if proof is not None:
++                for number, leaf in enumerate(proof["leaves"], 2):
++                    name = leaf["function"]
++                    case = start_case("Q" + str(number).zfill(2) + "_" + name)
++                    rows = [r for r in proof["obligations"] if r["function"] == name]
++                    matched = ([(r["name"], r["expected"]) for r in rows] ==
++                               list(checker.ARTIFACT_OBLIGATIONS)
++                               and all(r["started"] is True and r["returned"] is True
++                                       and r["result"] == r["expected"] for r in rows)
++                               and leaf["completed"] is True)
++                    case.update(passed=matched, status="passed" if matched else "incomplete",
++                                detail={"reported_queries": len(rows),
++                                        "derived_from_actual_local_proof_prefix": True})
++            check(proof is not None and proof["complete"] is True,
++                  "complete_local_proof_required")
++        except BaseException as exc:
++            if proof_error is None:
++                proof_error = exc
++            else:
++                proof_error.add_note("local proof prefix accounting: " + repr(exc))
++        if proof_error is not None:
++            raise proof_error
+         query_read = lambda name: read(RUN / "queries" / name, 1048576)
++        start_case("Q05_retained_query_custody")
+         custody = receipts.check_local_receipt(proof, query_read)
+         check(custody["whole_affine_proved"] is False, "scope_not_promoted")
+         accepted("Q05_retained_query_custody", custody)
+@@ -282,7 +310,8 @@
+         bad["obligations"].pop()
+         refused("Q18_incomplete_query_set", lambda: receipts.check_local_receipt(bad, query_read),
+                 binding.SafeCoreRejected, "complete local evidence")
+-        check(len(result["cases"]) == 18, "finite_case_count")
++        check(len(result["cases"]) == 18 and all(r["passed"] for r in result["cases"]),
++              "finite_case_count_and_outcomes")
+         result["passed"] = True
+     except BaseException as exc:
+         result["first_error"] = {"type": type(exc).__name__, "message": str(exc),
+@@ -316,7 +345,11 @@
+             result["cleanup_errors"].append({"stage": "final_identity", "error": repr(exc)})
+         if result["cleanup_errors"]:
+             result["passed"] = False
++            if result["first_error"] is None:
++                result["first_error"] = {"type": "CleanupFailure",
++                                         "detail": result["cleanup_errors"][0]}
+     result["not_run_case_count"] = 18-len(result["cases"])
++    result["attempted_not_passed_case_count"] = sum(not r["passed"] for r in result["cases"])
+     result["tracked_io_before_metadata"] = dict(COUNTS)
+     result["library_identity_max_data_bytes"] = 276824064 + 13172736
+     result["combined_read_reservation_ceiling_bytes"] = 576 * 1024 * 1024

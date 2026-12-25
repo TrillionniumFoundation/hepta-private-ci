@@ -1,0 +1,2137 @@
+{
+  "archive_identity": {
+    "bytes": 13725360,
+    "git_blob_sha1": "0ab786b4f782a385646f0baaee7d4f11bb43c36e",
+    "sha256": "e94679e38ff2466fda46510e945f8756dac5a7e0fa6f51b9259a9f2f60498872"
+  },
+  "archive_input": "/tmp/hepta-ndu-joint-f6da4ddb/delivery_v1/hepta-ndu-joint-20261220.zip",
+  "case_count": 24,
+  "cases": [
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1915973,
+        "git_blob_sha1": "e0e5cc9496baf3047c84257e1f837db72e790ded",
+        "sha256": "ee382ff334d1f4355919ad99f16873ffda31a33261982e99a5f2dd749493ad7e"
+      },
+      "finished_at_utc": "2026-12-21T02:20:08.697419+00:00",
+      "index": 0,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/00.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/00.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1915973,
+        "git_blob_sha1": "e0e5cc9496baf3047c84257e1f837db72e790ded",
+        "sha256": "ee382ff334d1f4355919ad99f16873ffda31a33261982e99a5f2dd749493ad7e"
+      },
+      "omitted_path": "run/exports/test/1103/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:03.897959+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.799429681617767,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924558,
+        "git_blob_sha1": "eccc43aedd3cf4692272e680b8e6e827deeff269",
+        "sha256": "c742ced7ba1f84190defe874366e844f66db17f80b127d061f4b409a70c8974f"
+      },
+      "finished_at_utc": "2026-12-21T02:20:12.998822+00:00",
+      "index": 1,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/01.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/01.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924558,
+        "git_blob_sha1": "eccc43aedd3cf4692272e680b8e6e827deeff269",
+        "sha256": "c742ced7ba1f84190defe874366e844f66db17f80b127d061f4b409a70c8974f"
+      },
+      "omitted_path": "run/exports/test/1103/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:08.699234+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.299557502381504,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924069,
+        "git_blob_sha1": "e14473079f42206df684e6af482e25777189dda5",
+        "sha256": "9f935da24a684cb89aa8da363957c12389c6779c45f636064ddfb5f714db2348"
+      },
+      "finished_at_utc": "2026-12-21T02:20:17.098189+00:00",
+      "index": 2,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/02.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/02.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924069,
+        "git_blob_sha1": "e14473079f42206df684e6af482e25777189dda5",
+        "sha256": "9f935da24a684cb89aa8da363957c12389c6779c45f636064ddfb5f714db2348"
+      },
+      "omitted_path": "run/exports/test/1103/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:13.000853+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.097291246056557,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1923577,
+        "git_blob_sha1": "0ece4d880c8ac082fa92037c47abf1f85f09abed",
+        "sha256": "c416e4dec48cba5147e23406fd51fc212cdf0bbcb60c52b4fdf060b259702142"
+      },
+      "finished_at_utc": "2026-12-21T02:20:21.292443+00:00",
+      "index": 3,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/03.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/03.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1923577,
+        "git_blob_sha1": "0ece4d880c8ac082fa92037c47abf1f85f09abed",
+        "sha256": "c416e4dec48cba5147e23406fd51fc212cdf0bbcb60c52b4fdf060b259702142"
+      },
+      "omitted_path": "run/exports/test/1103/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/1103/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:17.100447+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.191958887968212,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1917071,
+        "git_blob_sha1": "0a297ad18adbbe075fd06ad761c2261ea520253f",
+        "sha256": "452c9d676c5a854284ba773554991521107b8bd62cf8a5ea4bed4690e5a2e712"
+      },
+      "finished_at_utc": "2026-12-21T02:20:25.494757+00:00",
+      "index": 4,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/04.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/04.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1917071,
+        "git_blob_sha1": "0a297ad18adbbe075fd06ad761c2261ea520253f",
+        "sha256": "452c9d676c5a854284ba773554991521107b8bd62cf8a5ea4bed4690e5a2e712"
+      },
+      "omitted_path": "run/exports/test/2207/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:21.295461+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.199269412085414,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924091,
+        "git_blob_sha1": "9282b6788e8e452e7b1f0c623a27887e094dbaee",
+        "sha256": "57d344cff3b04716b7eba89d5dd750e771b1fdf0acb19f5df9edd62ffe32455a"
+      },
+      "finished_at_utc": "2026-12-21T02:20:30.400792+00:00",
+      "index": 5,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/05.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/05.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924091,
+        "git_blob_sha1": "9282b6788e8e452e7b1f0c623a27887e094dbaee",
+        "sha256": "57d344cff3b04716b7eba89d5dd750e771b1fdf0acb19f5df9edd62ffe32455a"
+      },
+      "omitted_path": "run/exports/test/2207/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:25.497282+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.90348080964759,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1923932,
+        "git_blob_sha1": "dfb278837eb78fd0430f2622ca65b636be7a7873",
+        "sha256": "8c38dbd1a766cb6eba91e7586b6209ac392f128868f6d7b8f181f45e9feff8ec"
+      },
+      "finished_at_utc": "2026-12-21T02:20:34.706206+00:00",
+      "index": 6,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/06.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/06.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1923932,
+        "git_blob_sha1": "dfb278837eb78fd0430f2622ca65b636be7a7873",
+        "sha256": "8c38dbd1a766cb6eba91e7586b6209ac392f128868f6d7b8f181f45e9feff8ec"
+      },
+      "omitted_path": "run/exports/test/2207/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:30.406314+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.299861072096974,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924070,
+        "git_blob_sha1": "7522cf4cd79f2b00d6934848de6e0f39d8eb0e06",
+        "sha256": "42ac4ddf6476345cc35c30942cedce9006018d24159cbece59401a48defedca1"
+      },
+      "finished_at_utc": "2026-12-21T02:20:38.898562+00:00",
+      "index": 7,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/07.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/07.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924070,
+        "git_blob_sha1": "7522cf4cd79f2b00d6934848de6e0f39d8eb0e06",
+        "sha256": "42ac4ddf6476345cc35c30942cedce9006018d24159cbece59401a48defedca1"
+      },
+      "omitted_path": "run/exports/test/2207/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/2207/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:34.709032+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.18949519097805,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1915823,
+        "git_blob_sha1": "214d420a563c5db8194e109783ac3c8530f905a2",
+        "sha256": "72513654b55ef66ee197ed8ff925ff9129a38623754ffc388aacadb971150b52"
+      },
+      "finished_at_utc": "2026-12-21T02:20:43.199285+00:00",
+      "index": 8,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/08.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/08.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1915823,
+        "git_blob_sha1": "214d420a563c5db8194e109783ac3c8530f905a2",
+        "sha256": "72513654b55ef66ee197ed8ff925ff9129a38623754ffc388aacadb971150b52"
+      },
+      "omitted_path": "run/exports/test/3301/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:38.903242+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.296012258622795,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924281,
+        "git_blob_sha1": "cb894dd908d25308e5236a5edbcebfdf4fcd0f67",
+        "sha256": "de7249962a8fd18427eacd650410485d6129a4b6b2d9422d1757308d5911a9d0"
+      },
+      "finished_at_utc": "2026-12-21T02:20:47.592388+00:00",
+      "index": 9,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/09.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/09.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924281,
+        "git_blob_sha1": "cb894dd908d25308e5236a5edbcebfdf4fcd0f67",
+        "sha256": "de7249962a8fd18427eacd650410485d6129a4b6b2d9422d1757308d5911a9d0"
+      },
+      "omitted_path": "run/exports/test/3301/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:43.201945+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.390421334654093,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924309,
+        "git_blob_sha1": "9635120b3e22570c47539cd768aa7c52ebe3bfe5",
+        "sha256": "113ca4b1390485638ff842fb074d0b3d3a3f033239aa047e0d4fed37f9bf73df"
+      },
+      "finished_at_utc": "2026-12-21T02:20:51.896794+00:00",
+      "index": 10,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/10.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/10.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924309,
+        "git_blob_sha1": "9635120b3e22570c47539cd768aa7c52ebe3bfe5",
+        "sha256": "113ca4b1390485638ff842fb074d0b3d3a3f033239aa047e0d4fed37f9bf73df"
+      },
+      "omitted_path": "run/exports/test/3301/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:47.595494+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.301275484729558,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1924352,
+        "git_blob_sha1": "8741ea4522df131c8c09b990baf5079892ade8d8",
+        "sha256": "ebde6a25734b38c514cd2b8bc46dfa3dcc1f9dae510ad5852c431043eccaaaec"
+      },
+      "finished_at_utc": "2026-12-21T02:20:56.149772+00:00",
+      "index": 11,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/11.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "fc62e41fc6ad5a5c80c2a9e1728bdb6422d2bded",
+          "path": "logs/11.stdout",
+          "sha256": "24e69e61fbcbc47cc961f380a0c4d6bc1e25bbc6b847712816bc9e36c32e7407"
+        }
+      },
+      "observed": {
+        "bytes": 1924352,
+        "git_blob_sha1": "8741ea4522df131c8c09b990baf5079892ade8d8",
+        "sha256": "ebde6a25734b38c514cd2b8bc46dfa3dcc1f9dae510ad5852c431043eccaaaec"
+      },
+      "omitted_path": "run/exports/test/3301/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "data/test_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/test/3301/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:51.900565+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.24917531805113,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1910137,
+        "git_blob_sha1": "b25525a4b810d2841b450a89b35387a069e32913",
+        "sha256": "100ed0dd8a0992a0a45cda3dbcbcedfa6484c8ee544e7b0195547381a4a1436a"
+      },
+      "finished_at_utc": "2026-12-21T02:21:00.353298+00:00",
+      "index": 12,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/12.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/12.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1910137,
+        "git_blob_sha1": "b25525a4b810d2841b450a89b35387a069e32913",
+        "sha256": "100ed0dd8a0992a0a45cda3dbcbcedfa6484c8ee544e7b0195547381a4a1436a"
+      },
+      "omitted_path": "run/exports/validation/1103/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:20:56.153685+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.199582162778825,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1919007,
+        "git_blob_sha1": "d804e006a4fd3b0ae9d46d288e269f4cbd035bee",
+        "sha256": "ff658b21a8604d87954f74ad1fdde76fce8295676d89d14537e857d2563e419b"
+      },
+      "finished_at_utc": "2026-12-21T02:21:04.754488+00:00",
+      "index": 13,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/13.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/13.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1919007,
+        "git_blob_sha1": "d804e006a4fd3b0ae9d46d288e269f4cbd035bee",
+        "sha256": "ff658b21a8604d87954f74ad1fdde76fce8295676d89d14537e857d2563e419b"
+      },
+      "omitted_path": "run/exports/validation/1103/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:00.357075+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.397383390925825,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918373,
+        "git_blob_sha1": "609957e92bc1e3129803a60236d872a57b7726bd",
+        "sha256": "d390ac5537008f9fae7b696d2f66c043cf9bed1e55fac076f23816087491681e"
+      },
+      "finished_at_utc": "2026-12-21T02:21:08.958925+00:00",
+      "index": 14,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/14.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/14.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918373,
+        "git_blob_sha1": "609957e92bc1e3129803a60236d872a57b7726bd",
+        "sha256": "d390ac5537008f9fae7b696d2f66c043cf9bed1e55fac076f23816087491681e"
+      },
+      "omitted_path": "run/exports/validation/1103/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:04.758163+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.200724554248154,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918238,
+        "git_blob_sha1": "76690640ac92588007da45e8681b85f3d6c9a477",
+        "sha256": "6b0c95f4fa49180a90710122a290e58d1051f63e49682cf96ffcda15ed744574"
+      },
+      "finished_at_utc": "2026-12-21T02:21:13.546447+00:00",
+      "index": 15,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/15.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/15.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918238,
+        "git_blob_sha1": "76690640ac92588007da45e8681b85f3d6c9a477",
+        "sha256": "6b0c95f4fa49180a90710122a290e58d1051f63e49682cf96ffcda15ed744574"
+      },
+      "omitted_path": "run/exports/validation/1103/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "1103",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/1103/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:08.964484+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.581941411830485,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1911211,
+        "git_blob_sha1": "b48328a98fb12a36972495cc7d743311d3bf7f13",
+        "sha256": "c992aa9eb796ece2a637673a64cd9718b4922201bd15873ba3345b2ed520eb71"
+      },
+      "finished_at_utc": "2026-12-21T02:21:17.946318+00:00",
+      "index": 16,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/16.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/16.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1911211,
+        "git_blob_sha1": "b48328a98fb12a36972495cc7d743311d3bf7f13",
+        "sha256": "c992aa9eb796ece2a637673a64cd9718b4922201bd15873ba3345b2ed520eb71"
+      },
+      "omitted_path": "run/exports/validation/2207/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:13.550288+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.396002886351198,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918845,
+        "git_blob_sha1": "031fd39137c2cecb13f712c77a0713056864d05c",
+        "sha256": "c97f079d6b99d948db8b4272baf9bfbe1ea42e0ba96af5f21cc26e15ad36efec"
+      },
+      "finished_at_utc": "2026-12-21T02:21:22.346236+00:00",
+      "index": 17,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/17.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/17.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918845,
+        "git_blob_sha1": "031fd39137c2cecb13f712c77a0713056864d05c",
+        "sha256": "c97f079d6b99d948db8b4272baf9bfbe1ea42e0ba96af5f21cc26e15ad36efec"
+      },
+      "omitted_path": "run/exports/validation/2207/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:17.950834+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.395369831006974,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918816,
+        "git_blob_sha1": "962fca2666b411b7864d2a2402fc1e822a43eb02",
+        "sha256": "e6b2255803080ff0b36521c03cfa8f60200ffefb7cee1c3ab3ba172abe7a944b"
+      },
+      "finished_at_utc": "2026-12-21T02:21:28.147358+00:00",
+      "index": 18,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/18.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/18.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918816,
+        "git_blob_sha1": "962fca2666b411b7864d2a2402fc1e822a43eb02",
+        "sha256": "e6b2255803080ff0b36521c03cfa8f60200ffefb7cee1c3ab3ba172abe7a944b"
+      },
+      "omitted_path": "run/exports/validation/2207/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:22.350783+00:00",
+      "timed_out": false,
+      "wall_seconds": 5.796545924153179,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918316,
+        "git_blob_sha1": "40ecb61a303de6a4f926c0d38eeaa8f69872b0dc",
+        "sha256": "6135e5496836dc8b4fd429e078cad42ad1e666f562d6ae8548515994a97756db"
+      },
+      "finished_at_utc": "2026-12-21T02:21:32.603118+00:00",
+      "index": 19,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/19.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/19.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918316,
+        "git_blob_sha1": "40ecb61a303de6a4f926c0d38eeaa8f69872b0dc",
+        "sha256": "6135e5496836dc8b4fd429e078cad42ad1e666f562d6ae8548515994a97756db"
+      },
+      "omitted_path": "run/exports/validation/2207/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "2207",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/2207/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:28.152096+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.450991598889232,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/controller_only"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1910374,
+        "git_blob_sha1": "bfca9ac6baf01101056c1cb556d2f7311fa288ec",
+        "sha256": "4510f35c0cdde56253e38fb68a4caf96dcee329870c05f095a6f19a7dcf850cf"
+      },
+      "finished_at_utc": "2026-12-21T02:21:37.008888+00:00",
+      "index": 20,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/20.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/20.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1910374,
+        "git_blob_sha1": "bfca9ac6baf01101056c1cb556d2f7311fa288ec",
+        "sha256": "4510f35c0cdde56253e38fb68a4caf96dcee329870c05f095a6f19a7dcf850cf"
+      },
+      "omitted_path": "run/exports/validation/3301/controller_only/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/controller_only"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:32.608101+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.40075775468722,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/joint"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918485,
+        "git_blob_sha1": "73004bffc1e60a5c137eafd2f42f18edc3e8f655",
+        "sha256": "fb8f450b3fc012516bdc01d4b56ac9f2fce369496bfd9b6cd9d2570731e0c8ec"
+      },
+      "finished_at_utc": "2026-12-21T02:21:41.697470+00:00",
+      "index": 21,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/21.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/21.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918485,
+        "git_blob_sha1": "73004bffc1e60a5c137eafd2f42f18edc3e8f655",
+        "sha256": "fb8f450b3fc012516bdc01d4b56ac9f2fce369496bfd9b6cd9d2570731e0c8ec"
+      },
+      "omitted_path": "run/exports/validation/3301/joint/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/joint"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:37.014076+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.683362971059978,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918737,
+        "git_blob_sha1": "135ca014de336787e9c8f9a5f603348daec4f9e3",
+        "sha256": "27eabdbb57486833d6de5d40ddfc9b93184db84ce2bc2c86b402bc2d873d3205"
+      },
+      "finished_at_utc": "2026-12-21T02:21:46.348952+00:00",
+      "index": 22,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/22.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/22.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918737,
+        "git_blob_sha1": "135ca014de336787e9c8f9a5f603348daec4f9e3",
+        "sha256": "27eabdbb57486833d6de5d40ddfc9b93184db84ce2bc2c86b402bc2d873d3205"
+      },
+      "omitted_path": "run/exports/validation/3301/joint_frozen_encoder/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/joint_frozen_encoder"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:41.706301+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.642619926016778,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    },
+    {
+      "comparisons": {
+        "bytes": true,
+        "git_blob_sha1": true,
+        "sha256": true
+      },
+      "executed_argv": [
+        "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/supervised_controller"
+      ],
+      "exit_code": 0,
+      "expected": {
+        "bytes": 1918683,
+        "git_blob_sha1": "069ffe258c86868b17be8e46635c901fd907f957",
+        "sha256": "91362f2aa75addb886d224c42686ca5a68abe88eb8bd36b396b3f09202410b38"
+      },
+      "finished_at_utc": "2026-12-21T02:21:50.892813+00:00",
+      "index": 23,
+      "input_identity_comparisons": {
+        "checkpoint_sha256": true,
+        "evaluator_sha256": true,
+        "inputs_sha256": true,
+        "source_sha256": true,
+        "train_sha256": true
+      },
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "logs/23.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50,
+          "git_blob_sha1": "94cb26c9f39831a3d09032a4a01c3edd14521a50",
+          "path": "logs/23.stdout",
+          "sha256": "2bf9fcfa7a77522b3907c59e6672d951f0695481b6a6e1ad2a622498569a7263"
+        }
+      },
+      "observed": {
+        "bytes": 1918683,
+        "git_blob_sha1": "069ffe258c86868b17be8e46635c901fd907f957",
+        "sha256": "91362f2aa75addb886d224c42686ca5a68abe88eb8bd36b396b3f09202410b38"
+      },
+      "omitted_path": "run/exports/validation/3301/supervised_controller/terminal_law.npz",
+      "passed": true,
+      "recipe_argv": [
+        "python",
+        "src/evaluate.py",
+        "export",
+        "--checkpoint",
+        "run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "data/validation_inputs.npz",
+        "--train",
+        "data/train.npz",
+        "--evaluator",
+        "run/external_evaluator.npz",
+        "--seed",
+        "3301",
+        "--output-dir",
+        "rebuilt_terminal_laws/validation/3301/supervised_controller"
+      ],
+      "saved_evaluator_bytes_unchanged": true,
+      "started_at_utc": "2026-12-21T02:21:46.354727+00:00",
+      "timed_out": false,
+      "wall_seconds": 4.538049310911447,
+      "working_directory": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb/scratch/hepta-ndu-joint-20261220"
+    }
+  ],
+  "child_environment_policy": {
+    "removed_names": [
+      "PYTHONPATH",
+      "PYTHONHOME"
+    ],
+    "set_values": {
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "cleanup": {
+    "attempted": true,
+    "new_scratch_file_count_before_removal": 752,
+    "scope": "Only this verification's newly created scratch directory and regenerated caches.",
+    "scratch_removed": true
+  },
+  "declared_source_commit": "0ea3651c1c4378c6fdd723f74893cbb988daf163",
+  "driver_exit_code": 0,
+  "driver_identity": {
+    "bytes": 13389,
+    "git_blob_sha1": "bd4766c959ebd641cd1f90e4a20cb7b612e2e338",
+    "sha256": "e1cba7d34c3b3945468a2eb76ddf5bafc65d5fa878e192a962cfb78d3c76cf74"
+  },
+  "environment": {
+    "cuda_available": false,
+    "export_thread_control": "The archived evaluate.py calls torch.set_num_threads(2).",
+    "joblib": "1.4.2",
+    "machine": "x86_64",
+    "numpy": "1.26.4",
+    "pillow": "11.3.0",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "scikit_learn": "1.5.2",
+    "scipy": "1.14.1",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2"
+    },
+    "threadpoolctl": "3.5.0",
+    "torch": "2.5.1+cpu",
+    "torch_interop_threads_on_driver_start": 24,
+    "torch_intraop_threads_on_driver_start": 2
+  },
+  "execution_policy": {
+    "cpu_quota_percent": 200,
+    "intraop_threads": 2,
+    "per_case_timeout_seconds": 180,
+    "sequential_cases": true,
+    "source_modifications": false
+  },
+  "extraction_verified_members": 584,
+  "failed_cases": [],
+  "finished_at_utc": "2026-12-21T02:21:50.966432+00:00",
+  "interpreter_substitution": {
+    "actual_python": "/tmp/hepta-ndu-joint-f6da4ddb-venv/bin/python",
+    "recipe_python": "python"
+  },
+  "original_terminal_law_inputs_read": false,
+  "passed_cases": 24,
+  "saved_evaluator_identity": {
+    "bytes": 6891,
+    "git_blob_sha1": "bb717db73ca8f732dbc3f982592f021b6a6b4b99",
+    "sha256": "ae0b46786109147dd19c8442184c87964e4916b47c952fec679ec4922ad27510"
+  },
+  "schema": "hepta.ndu.joint-digits.cache-rebuild-receipt.v1",
+  "scope": "24 omitted terminal laws, one reconstruction attempt each",
+  "source_identity": {
+    "src/FIVE_ROUTE_COST_AND_ADAPTIVITY_ZH.md": {
+      "bytes": 11612,
+      "git_blob_sha1": "cf423275f15c392be1866e3f67c112425054212d",
+      "sha256": "1c21ca21747d7eae4310fa13c0238b1dbeaf2032616b09c36d853c590ae6e3e3"
+    },
+    "src/PROTOCOL.md": {
+      "bytes": 6295,
+      "git_blob_sha1": "d8e426c4372c10199eee3079ed0b675abc6dce4c",
+      "sha256": "a5e5beac797c5300e253f7081d6eb5232af8e4c0022125f1b1d152be9dc66788"
+    },
+    "src/REPRODUCING.md": {
+      "bytes": 19923,
+      "git_blob_sha1": "f3b857ac4c105d3f0fb40b142865ff20d9d8e335",
+      "sha256": "39d949bd18e39c80d95ffcceebf01cabeb0a43a30d41926c1b1deb5d2c7a65e6"
+    },
+    "src/adaptivity_bound.py": {
+      "bytes": 8721,
+      "git_blob_sha1": "ca89f458c3fbe2298b0f8ca3efd817935f9edf94",
+      "sha256": "1cb59743447e3845ee6aace30b02e7b1b7c3af94d63607942b2f66cee1f86017"
+    },
+    "src/archive_results.py": {
+      "bytes": 24407,
+      "git_blob_sha1": "98aa580e2e6fae72ef23ae8f7fc53d646dc64201",
+      "sha256": "ca9d63c43f7bfdf4f093df412a1d4c41c77e848894318e5e0ea67cfcab4af582"
+    },
+    "src/data.py": {
+      "bytes": 6356,
+      "git_blob_sha1": "3f24fda8fe94498545667a80a836f216fb7eee70",
+      "sha256": "9c949c117fd3a860b5baef521c9dd9e520acc10b5c2366d4628dcfec7b5d53db"
+    },
+    "src/evaluate.py": {
+      "bytes": 17998,
+      "git_blob_sha1": "c35896e5c37e36871b3a11c126841c486248bc53",
+      "sha256": "97f9b793d42ef872b81a0a9547fe427b763b3104b37b191fadeb1be16a6dea4d"
+    },
+    "src/hia_bridge.py": {
+      "bytes": 9213,
+      "git_blob_sha1": "48c9073f907f6565b490c21e415491f93f719c38",
+      "sha256": "cd332ad80f50efa1f94bfadd1cfeefba768a4a006033e5678371546ade5700fb"
+    },
+    "src/hia_native_rollout.py": {
+      "bytes": 14583,
+      "git_blob_sha1": "0d448037906716fadd8cd263065a0e3b12eb5305",
+      "sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+    },
+    "src/model.py": {
+      "bytes": 10333,
+      "git_blob_sha1": "a8db9e2b8f0fb19eaab4761c60a103b34448c7ca",
+      "sha256": "e970eaea1247cfa312d452145a0a2f1126be19ca5387c77161e103f3ac0f9a4d"
+    },
+    "src/repo_audit_manifest.json": {
+      "bytes": 8248,
+      "git_blob_sha1": "2cefaf089e1a01aee8a215b3b2a2e701db813728",
+      "sha256": "f80381ad54eebb3bdb95091d6e93ff3716677475ccc14bc617a59b474b2fc913"
+    },
+    "src/repo_audit_notes.md": {
+      "bytes": 13919,
+      "git_blob_sha1": "4e9a318982bcd6727c5625a5891229340051b463",
+      "sha256": "1c846ea0391483da7838000cdbefca76072b9d8ae881a7b467dfa37ee81675d7"
+    },
+    "src/run_evaluation.py": {
+      "bytes": 5795,
+      "git_blob_sha1": "268e878d64ea8d37a62b1dad2f43eccb4a79eb6b",
+      "sha256": "0034a67dc58ad4b67656cbf0e9e7aba045a3217924d0b266d5f08903993c4ad6"
+    },
+    "src/summarize.py": {
+      "bytes": 9289,
+      "git_blob_sha1": "071a7199ebdcb3b525d219d20206d6cb2c3ccbdd",
+      "sha256": "f7c69c17c60fa540d4ad0e6abbcef7753168eebbf32625b72c0941999560ee2f"
+    },
+    "src/test_joint.py": {
+      "bytes": 17078,
+      "git_blob_sha1": "58c7db6a4df5a400cb832ffea281a3c8a543be43",
+      "sha256": "3137ccd51efa8c9a0182e51e9e3c6b9c698502449bfc1e2a6f38773986c22567"
+    },
+    "src/train.py": {
+      "bytes": 11892,
+      "git_blob_sha1": "836c90128603f622f13fd0a25508618c7984c350",
+      "sha256": "4219b07802ac31628d2c363e88135084c5b847ed5a5a8ceb1a82823f1d2f63e1"
+    }
+  },
+  "started_at_utc": "2026-12-21T02:19:58.768123+00:00",
+  "status": "passed",
+  "training_or_tuning_performed": false,
+  "verification_root": "/tmp/hepta-ndu-joint-cache-rebuild-f6da4ddb",
+  "wall_seconds": 112.19833788415417
+}

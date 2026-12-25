@@ -1,0 +1,30 @@
+{
+  "schema": "ndu.worker.compiler-profile-diagnostic.request.v1",
+  "source_only": true,
+  "actual": null,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/source_v1/run_compiler_profile.py",
+      "05f64ba6a0736e261bcdb08fccffbb4a8f980352415ff31341b768d6432efa3c"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-worker-compiler-profile-diagnostic-282018167c22-v1"
+  },
+  "new_output": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1",
+  "source_bindings": {
+    "bytes": 2586,
+    "sha256": "05f64ba6a0736e261bcdb08fccffbb4a8f980352415ff31341b768d6432efa3c",
+    "blob": "9341b5e7d89e3c727321a7c3ce890fc61216ac60"
+  },
+  "meaning_of_exit_zero": "Diagnosis collected, saved and source-closed; differing profiles do not authorize Cargo or alter the original gate.",
+  "no_retry": true,
+  "Root_only_execution": true
+}

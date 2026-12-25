@@ -1,0 +1,119 @@
+--- candidate_v2/source/policy_column_export.py
++++ candidate_v3/source/policy_column_export.py
+@@ -9,6 +9,7 @@
+     need, pair, projected_interval)
+ from policy_column_law import completion, cost, laws, reject_legacy, scope
+ from policy_column_trace import verify_path
++from policy_column_information import Information
+ 
+ MAX_NODES = 8192
+ MAX_LEAVES = 4096
+@@ -21,11 +22,19 @@
+     if policy.get("schema") in ("GenerationExecutionSessionV1",
+                                 "JointEntropicEstimateV1", "mean_conditional_ce"):
+         reject_legacy(policy["schema"])
++    if policy.get("schema") == "hepta.policy-column.full-tree.v1":
++        raise ColumnError("unsupported_missing_information_contract")
+     fields(policy, "schema policy_id scope initial_mac initial_cost_receipt_sha "
+            "path_budget_mac contexts nodes", "policy_fields")
++    need(policy["schema"] == "hepta.policy-column.full-tree.v2", "policy_schema")
+-    need(policy["schema"] == "hepta.policy-column.full-tree.v1", "policy_schema")
+     policy_id, common = ident(policy["policy_id"]), scope(policy["scope"])
++    need(type(law_document) is dict and "information_contract" in law_document,
++         "unsupported_missing_information_contract")
++    fields(law_document, "schema scope entries information_contract", "law_document_fields")
++    need(law_document["schema"] == "hepta.policy-column.joint-counts.v2", "law_schema")
++    catalog = laws({"schema": "hepta.policy-column.joint-counts.v1",
++                    "scope": law_document["scope"], "entries": law_document["entries"]}, common)
++    information = Information(law_document["information_contract"], common, catalog)
+-    catalog = laws(law_document, common)
+     initial = integer(policy["initial_mac"])
+     budget = integer(policy["path_budget_mac"], 1)
+     digest(policy["initial_cost_receipt_sha"])
+@@ -45,7 +54,7 @@
+             digest(node["estimate_digest"])
+             need(type(node["children"]) is list and len(node["children"]) <= 1024, "children_list")
+         elif action == "emit":
++            fields(node, "id state_id state_index kind action_id cost terminal_return_q32 moment completion owner_trace",
+-            fields(node, "id state_id state_index kind cost terminal_return_q32 moment completion owner_trace",
+                    "emit_fields")
+             integer(node["terminal_return_q32"], -(1 << 32), 1 << 32)
+         else:
+@@ -58,6 +67,8 @@
+         state_indices[state] = index
+         index_states[index] = state
+         cost(node["cost"])
++        ident(node["action_id"])
++        information.node_action(node)
+         nodes[nid] = node
+     w = Work()
+     one, zero = w.q(1), w.q(0)
+@@ -136,6 +147,7 @@
+             need(owner["config"]["initial_observation_digest"]
+                  == context["initial_observation_digest"], "initial_observation_binding")
+             verify_path(node["owner_trace"], history, nodes, owner, common)
++            information.path(context, node["owner_trace"], history, nodes)
+             need(session not in completed and receipt not in receipts, "reused_completion_record")
+             completed.add(session)
+             receipts.add(receipt)
+@@ -163,8 +175,11 @@
+         root_moment = {"kind": numeric_kind, "value": pair(low)}
+     else:
+         root_moment = {"kind": "saved_interval160", "value": projected_interval(low, high)}
++    information_report = information.finish()
+     return {
++        "schema": SCHEMA, "contract_revision": 3,
++        "information_policy": information_report,
++        "status": "bound_complete_column", "policy_id": policy_id,
+-        "schema": SCHEMA, "status": "bound_complete_column", "policy_id": policy_id,
+         "policy_source_sha": policy_sha, "joint_law_source_sha": law_sha,
+         "scope": common, "context_catalog_sha": canonical_digest(context_catalog),
+         "contexts": context_catalog, "root_moment": root_moment,
+--- candidate_v2/source/policy_column_fixtures.py
++++ candidate_v3/source/policy_column_fixtures.py
+@@ -8,6 +8,7 @@
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from policy_column_export import export_column, export_for_exact_solver
+ from policy_column_math import ColumnError, Q160, Work
++from policy_column_information_fixtures import attach_information, run_information_fixtures
+ 
+ def h(text):
+     return hashlib.sha256(text.encode("ascii")).hexdigest()
+@@ -50,10 +51,10 @@
+                   "value": value, "return_q32": 0, "eta_bits": s["eta_bits"],
+                   "target_sha": s["target_sha"], "verifier_source_sha": h("fixture.reference"),
+                   "verifier_receipt_sha": h("fixture.zero-return:" + nid)}
++        nodes.append({"id": nid, "state_id": state, "state_index": index, "kind": "emit", "action_id": "emit",
+-        nodes.append({"id": nid, "state_id": state, "state_index": index, "kind": "emit",
+                       "cost": charge(nid, mac), "terminal_return_q32": 0,
+                       "moment": moment, "completion": {}, "owner_trace": []})
++    p = {"schema": "hepta.policy-column.full-tree.v2", "policy_id": "fixture.policy",
+-    p = {"schema": "hepta.policy-column.full-tree.v1", "policy_id": "fixture.policy",
+          "scope": s, "initial_mac": 1, "initial_cost_receipt_sha": h("initial.cost"),
+          "path_budget_mac": 9, "contexts": contexts, "nodes": nodes}
+     atoms = []
+@@ -62,7 +63,7 @@
+                       "count": count, "sources": [
+                           {"sample_id": aid + str(i), "evidence_digest": h(aid + str(i))}
+                           for i in range(count)]})
++    law = {"schema": "hepta.policy-column.joint-counts.v2", "scope": copy.deepcopy(s),
+-    law = {"schema": "hepta.policy-column.joint-counts.v1", "scope": copy.deepcopy(s),
+            "entries": [{"state_id": "s0", "action_id": "a0", "estimate_digest": h("law"),
+                         "sample_count": 4, "atoms": atoms}]}
+     by_id = {n["id"]: n for n in nodes}
+@@ -106,6 +107,7 @@
+             "evidence": evidence, "decoder": {"completed": True, "required_mask": 3,
+             "completed_mask": 3, "output_digest": evidence["output_digest"],
+             "validator_digest": s["validator_sha"], "receipt_sha": h("decoder:" + str(session))}}
++    attach_information(p, law)
+     return p, law
+ 
+ def run():
+@@ -226,6 +228,7 @@
+         results.append({"name": "derived_bit_failure_is_incomplete", "outcome": "specified_reject", "code": exc.code})
+     else:
+         raise AssertionError("derived_bit_failure")
++    run_information_fixtures(positive, rejected, base, request, export_column)
+     print(json.dumps({"schema": "hepta.policy-column.semantic-fixtures.v1",
+                       "synthetic_only": True, "model_or_decoder_runs": 0,
+                       "cases": results, "complete": True}, sort_keys=True))

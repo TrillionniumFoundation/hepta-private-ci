@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.main.integration-refresh.delivery-manifest.v1",
+  "root": "/home/qian-qi/.cache/ndu-main-integration-refresh-282018167c22-v1",
+  "scope": "read-only source audit and complete Git inventory; no candidate execution or Git mutation",
+  "main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "research_code_snapshot": "3d05c133417907cb23a60fc664524e5ab827b0d5",
+  "last_research_ref": "043c775268a2afc597624c1bd35580b4c3b225f1",
+  "files": [
+    {
+      "path": "inventory_v1/TREE_00.json",
+      "bytes": 668969,
+      "sha256": "e9248dc5e224f06cf808b39d0fc1b05431cb431bd24ab87a5dc45b14f905c89a",
+      "lines": 1
+    },
+    {
+      "path": "inventory_v1/TREE_01.json",
+      "bytes": 721671,
+      "sha256": "9dbbf6fdb3bce453cb9e2763d878edd2bbcf40ed406799ca0e497bca0d9fd661",
+      "lines": 1
+    },
+    {
+      "path": "inventory_v1/TREE_02.json",
+      "bytes": 790059,
+      "sha256": "75b414915a9d3900f1715f6c1116254d3dad4040c8b726583454caca56ce954a",
+      "lines": 1
+    },
+    {
+      "path": "inventory_v1/TREE_03.json",
+      "bytes": 607969,
+      "sha256": "5214306012aa351f3c86823806896d35a79f4e529087320f42e88ffb75e26bcf",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/FROM_DD25_00.json",
+      "bytes": 352570,
+      "sha256": "d6f203d6cb71fa921809ad0488ece27f0da3ec36d25766200571337422091d60",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/FROM_DD25_01.json",
+      "bytes": 349645,
+      "sha256": "5d98923bb5759448e7e76cecc96d5dc381b1ba92eb9412704938d993141cec3e",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/FROM_DD25_02.json",
+      "bytes": 345613,
+      "sha256": "6dff8e2066d980d444cb54348c897330903a1eb08d0d8453693f040a9c474978",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/FROM_DD25_03.json",
+      "bytes": 196281,
+      "sha256": "added23ca0d46229158abc5165635bbeaa2409bfbe6ef4f5d6160b28d74ef7f2",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/FROM_17568.json",
+      "bytes": 174162,
+      "sha256": "46a27b829f352fff71abc539d391dd1fd0a1f8e7e305d1b92c5dfe2a99060bed",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/CODE_THREE_WAY.json",
+      "bytes": 36579,
+      "sha256": "b14d46a9292da6fc6a958b295ce3485567ab61fd05571deafe21c161e132f902",
+      "lines": 1
+    },
+    {
+      "path": "changes_v1/CHANGED_CODE_REVIEW_SCOPE.json",
+      "bytes": 7411,
+      "sha256": "74de5ada7f7e58d74e123e67cae61b3c5a4a71c7cfde2cf209af04740fda89ab",
+      "lines": 1
+    },
+    {
+      "path": "INDEX.json",
+      "bytes": 7909,
+      "sha256": "72b90f5e3f6c907d7d6aeabe7dae70b14f700c6157bd603ab5ecf5b94bb744be",
+      "lines": 1
+    },
+    {
+      "path": "review_v1/REVIEW_ZH.md",
+      "bytes": 26253,
+      "sha256": "6fc7d3752540fdcb691aef450afac89afe58a556b631586e735cd029c7fdfa09",
+      "lines": 136
+    },
+    {
+      "path": "review_v1/READ_IDENTITIES.json",
+      "bytes": 22450,
+      "sha256": "777873af6deb9e264c841f1118ca1bbb54519651a155d5dc66fd9ce0121abe1d",
+      "lines": 481
+    }
+  ],
+  "payload_count": 14,
+  "payload_bytes": 4307541,
+  "verification": {
+    "report_and_read_identities": "whole UTF-8 bytes read back and compared; full SHA/size/eof",
+    "inventory_and_large_delta_files": "regular-file tool full-byte SHA/size compared to exact written JSON; no model computation",
+    "index_and_code_three_way": "whole UTF-8 byte equality and full SHA/size/eof",
+    "source_payloads": "complete immutable Git text; per-file identities in READ_IDENTITIES; no all-repository semantic audit claim"
+  },
+  "suggested_text_groups": [
+    {
+      "group": 0,
+      "files": [
+        "review_v1/READ_IDENTITIES.json"
+      ],
+      "payload_lines": 481
+    },
+    {
+      "group": 1,
+      "files": [
+        "inventory_v1/TREE_00.json",
+        "inventory_v1/TREE_01.json",
+        "inventory_v1/TREE_02.json",
+        "inventory_v1/TREE_03.json",
+        "changes_v1/FROM_DD25_00.json",
+        "changes_v1/FROM_DD25_01.json",
+        "changes_v1/FROM_DD25_02.json",
+        "changes_v1/FROM_DD25_03.json",
+        "changes_v1/FROM_17568.json",
+        "changes_v1/CODE_THREE_WAY.json",
+        "changes_v1/CHANGED_CODE_REVIEW_SCOPE.json",
+        "INDEX.json",
+        "review_v1/REVIEW_ZH.md"
+      ],
+      "payload_lines": 148
+    }
+  ],
+  "not_executed": [
+    "H jobs",
+    "models",
+    "training",
+    "AST",
+    "SMT",
+    "LP",
+    "imports",
+    "Git writes",
+    "provider operations"
+  ]
+}

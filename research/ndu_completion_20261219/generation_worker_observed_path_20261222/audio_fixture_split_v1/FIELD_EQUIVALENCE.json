@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.audio-fixture-json-structural-split.v1",
+  "path": "codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs",
+  "parent": {
+    "blob": "0718bb6e32b05fe987b38be0891354271ff7f261",
+    "bytes": 18372,
+    "sha256": "fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644"
+  },
+  "candidate": {
+    "bytes": 18646,
+    "sha256": "33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d"
+  },
+  "root_fields": 44,
+  "groups": [
+    {
+      "group": 1,
+      "count": 16,
+      "fields": [
+        "schema",
+        "passed",
+        "model_revision",
+        "seed",
+        "max_new_tokens",
+        "requested_denoising_steps",
+        "actual_generate_attempts",
+        "actual_optimizer_updates",
+        "actual_backward_calls",
+        "audio_input_is_continuous_sensevoice",
+        "audio_output_decoder_called",
+        "image_or_video_output_claimed",
+        "linear_and_conv_macs_exclude_attention_norm_resample_fbank_softmax_and_quantization",
+        "non_mac_model_and_preprocessing_operations_in_request_wall",
+        "request_wall_excludes_final_evidence_write",
+        "owner_binding"
+      ],
+      "literal_body_bytes_sha256": {
+        "bytes": 770,
+        "sha256": "bd533cb3b0313697437fc2f183e67012159663281cecdfeb8bb02f636076f092"
+      }
+    },
+    {
+      "group": 2,
+      "count": 13,
+      "fields": [
+        "owner_checkpoint",
+        "owner_text_payload",
+        "input_preparation",
+        "canvas",
+        "generated_token_ids",
+        "generated_token_strings",
+        "decoded_text",
+        "history",
+        "remaining_masks",
+        "nontext_media_positions",
+        "linear_calls",
+        "conv1d_calls",
+        "core_calls"
+      ],
+      "literal_body_bytes_sha256": {
+        "bytes": 2235,
+        "sha256": "0d66f0a110002bc8716586a7867874043eea2524039aa35f11f075c2beb8d3e5"
+      }
+    },
+    {
+      "group": 3,
+      "count": 15,
+      "fields": [
+        "backbone_calls",
+        "call_counts",
+        "completed_linear_macs",
+        "completed_conv1d_macs",
+        "incomplete_operator_calls",
+        "cleanup_errors",
+        "resources_before",
+        "resources_after",
+        "request_wall_ns",
+        "request_cpu_ns",
+        "payload_completion_is_not_asr_accuracy",
+        "owner_binding_wall_ns",
+        "owner_binding_cpu_ns",
+        "owner_payload_projection_wall_ns",
+        "owner_payload_projection_cpu_ns"
+      ],
+      "literal_body_bytes_sha256": {
+        "bytes": 620,
+        "sha256": "0b055f89bd98595a6dbf1a7ec449d9d76b342ccfa7d319b5cccb51586c749a8f"
+      }
+    }
+  ],
+  "exact_original_body_concat": true,
+  "unique_root_fields": true,
+  "tail_from_write_report_exact": true,
+  "whole_parent_reconstructed_by_only_removing_split_and_merge": true,
+  "patch": {
+    "hunks": 4,
+    "added": 10,
+    "deleted": 2,
+    "old_lines": 310,
+    "new_lines": 318
+  },
+  "test_names": [
+    "audio_report_completion_keeps_payload_identity_and_partial_work",
+    "audio_report_rejects_foreign_request_and_decision_bindings",
+    "audio_report_rejects_incomplete_decoder_media_and_cleanup",
+    "audio_report_rejects_changed_input_checkpoint_and_cost_rows",
+    "audio_report_rejects_stale_whole_artifact_digest",
+    "audio_report_reader_rejects_link_oversize_and_duplicate_known_field",
+    "audio_report_contract_rejects_refine_cancelled_and_foreign_payload",
+    "audio_report_existing_session_seals_or_stops_without_refunding_modeled_units",
+    "audio_report_zero_prefix_is_not_prompt_token_identity",
+    "audio_report_rejects_prompt_tokens_substituted_for_zero_prefix",
+    "audio_report_rejects_history_not_final_canvas_and_earlier_prefix_change",
+    "audio_report_rejects_linear_frontend_gap_with_valid_row_lengths"
+  ],
+  "test_count": 12,
+  "all_original_test_source_exact": true,
+  "original_assertion_macro_counts": {
+    "assert!": 19,
+    "assert_eq!": 15,
+    "assert_ne!": 1
+  },
+  "candidate_assertions_identical": true,
+  "all_other_files_unchanged": true,
+  "actual_compile_or_tests": null
+}

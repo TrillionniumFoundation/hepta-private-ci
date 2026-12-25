@@ -1,0 +1,31 @@
+--- a/prepare_identity.py
++++ b/prepare_identity.py
+@@ -53,8 +53,7 @@
+         gate, runtime, contract = sys.modules["gate"], sys.modules["runtime_extra"], sys.modules["contract"]
+         old_runtime = json.loads((a.root / "execution/RUNTIME.json").read_bytes())
+         record["retained_runtime_before"] = gate.runtime_check(old_runtime)
++        extra, record["extra_runtime_before_IO"] = runtime.collect_profile()
+-        extra = dict(schema="hepta.selected-qplus-path.runtime-extra.v1", startup_sys_path=list(sys.path),
+-                     files=runtime.collect_files())
+         bindings = json.loads((a.root / "SOURCE_BINDINGS.json").read_bytes())
+         record["upstream_before"] = gate.upstream(a.root, bindings, "science")
+         literal_plan = contract.plans(a.root)
+@@ -64,14 +63,15 @@
+             contract.select(plan, phase)
+         record["retained_runtime_after"] = gate.runtime_check(old_runtime)
+         record["upstream_after"] = gate.upstream(a.root, bindings, "science")
++        after_extra, record["extra_runtime_after_IO"] = runtime.collect_profile()
+         boot.need(record["retained_runtime_after"] == record["retained_runtime_before"]
+                   and record["upstream_after"] == record["upstream_before"]
++                  and after_extra == extra and boot.inventory(a.root) == expected,
+-                  and runtime.collect_files() == extra["files"] and boot.inventory(a.root) == expected,
+                   "preparation_all_inputs_unchanged")
+         boot.need(not any(a.cache.iterdir()) and "torch" not in sys.modules and "numpy" not in sys.modules,
+                   "metadata_only_no_scientific_import")
++        boot.need(len(json.dumps(extra, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")) + 1 <= 1 << 20,
++                  "bounded_new_natural_stat_runtime_extra_before_write")
+-        boot.need(len(json.dumps(extra, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")) + 1 <= 262144,
+-                  "bounded_runtime_extra_before_write")
+         boot.save(a.root / "execution/RUNTIME_EXTRA.json", extra)
+         files = boot.inventory(a.root)
+         boot.need(files == expected | {"execution/RUNTIME_EXTRA.json": boot.identity(a.root / "execution/RUNTIME_EXTRA.json")},

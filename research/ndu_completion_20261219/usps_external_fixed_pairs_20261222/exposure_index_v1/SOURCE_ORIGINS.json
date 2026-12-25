@@ -1,0 +1,107 @@
+{
+  "schema": "ndu.known-exposure-index.source-origins.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_ref": "7b4b549708523cd0d60554e239687486637194cb",
+  "status": "source_only; no index, extraction, noise, model, import or AST executed",
+  "domains": [
+    {
+      "domain": "digits_all_1797",
+      "rows": 1797,
+      "members": [
+        "data/train.npz",
+        "data/validation_inputs.npz",
+        "data/validation_targets.npz",
+        "data/test_inputs.npz",
+        "data/test_targets.npz"
+      ],
+      "archive_prefix": "hepta-ndu-joint-20261220",
+      "git_archive": "research/ndu_completion_20261219/joint_control_digits_20261220/evidence/hepta-ndu-joint-20261220.tar.xz",
+      "archive_bytes": 9199020,
+      "archive_sha256": "fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b",
+      "git_archive_blob": "646782f27e5b627cf71be4746ec16cc53ea8e7ab",
+      "receipt_path": "research/ndu_completion_20261219/joint_control_digits_20261220/evidence/TRANSPORT_RECEIPT.json",
+      "original_training_rows": 1078,
+      "validation_rows": 359,
+      "test_rows": 360,
+      "current_locations_confirmed": false,
+      "noise_replay_permitted": false
+    },
+    {
+      "domain": "external_optdigits_3823",
+      "rows": 3823,
+      "members": [
+        "cohort/inputs.npz",
+        "cohort/targets.npz"
+      ],
+      "archive_prefix": "external_writers_run",
+      "full_archive_filename": "Hepta_NDU_External_Writers_Raw_Run_20261220.tar.xz",
+      "full_archive_bytes": 216375056,
+      "full_archive_sha256": "535cbc3f9bac359bdd58c9c144cfb2fcbfdf1c83b82a5087dc1e587c7d5c0583",
+      "full_archive_current_location": null,
+      "full_archive_git_path": null,
+      "receipt_prefix": "research/ndu_completion_20261219/low_cost_control_20261220/external_writers_results_20261220/evidence/",
+      "complete_manifest_blob": "ed80a1de6b8dce2232125ec391ef1c5a76097ae8",
+      "complete_manifest_sha256": "2e5ce28f6c39d3d31aaaa5ccb7ce7195b80c0f1ccd9a3d608bd9f91a8badb1fc",
+      "cohort_manifest_blob": "7e55ede0550dba657ace0ea4a95e8ccd7ccf0792",
+      "cohort_manifest_bytes": 1510,
+      "cohort_manifest_archive_pin": "0873c5b83c61cae619cd294296d899ad95730f8cf256eecbe18de8b27bbd0fe0",
+      "container_pins_only": true,
+      "separate_x_target_array_hashes_available": false,
+      "input_order_file_in_complete_inventory": false,
+      "compact_contains_inputs_or_targets": false,
+      "compact_blob": "5d18869d1cfba13c3af3cbdff788792408f7175a",
+      "compact_bytes": 1366136,
+      "compact_sha256": "fa8fa7fab24d3969c4f432f0e473c8018881f6e6cf66b1e1c345a70d3eefbe06",
+      "historical_python": "3.12.16",
+      "historical_numpy": "2.3.5",
+      "historical_seed_sequence": "[20261220,1000000+raw_row]",
+      "historical_row_order": "all retained raw rows, increasing raw_row; excluded_rows=0",
+      "prepare_source_path": "research/ndu_completion_20261219/low_cost_control_20261220/external_writers_20261220/prepare_cohort.py",
+      "prepare_source_blob": "43db03bf591cbc21fb6555200dc25381ef75d4ca",
+      "prepare_source_bytes": 7235,
+      "prepare_source_sha256": "a2c0026699e60aa3354a857117d52f7567f313fa183ebf92992c29deeda0c555",
+      "raw_tra_sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+      "raw_tes_sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+      "row_mapping_pixel_digest_scope": "64 clean uint8 pixels; not the 128 observed float32 values",
+      "noise_replay_permitted": false
+    },
+    {
+      "domain": "usps_test_2007",
+      "rows": 2007,
+      "raw_path": "/home/qian-qi/.cache/ndu-image-bias-usps-evaluation-282018167c22-v1/raw_v1/usps.t.bz2",
+      "raw_bytes": 1831726,
+      "raw_sha256": "a9c0164e797d60142a50604917f0baa604f326e9a689698763793fa5d12ffc4e",
+      "original_transform_path": "research/ndu_completion_20261219/image_bias_usps_evaluation_20261222/v1/source/usps_inputs.py",
+      "original_transform_blob": "e74c847a6d5f148afc71ae0f0afc781a4eebdc66",
+      "original_transform_bytes": 3093,
+      "deterministic_conversion_only": true,
+      "noise_replay_permitted": false
+    },
+    {
+      "domain": "current_training_512",
+      "rows": 512,
+      "path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47",
+      "source_rule": "read saved arrays; do not regenerate original noise",
+      "subset_ids_required_in": "digits_train",
+      "payload_equality_to_old_train_not_assumed": true
+    }
+  ],
+  "scope": {
+    "known_exposure_only": true,
+    "private_history_complete": false,
+    "pretraining_history_complete": false,
+    "semantic_independence": false,
+    "writer_disjointness": false,
+    "holdout_certification": false,
+    "raw_train_acquisition_complete": false,
+    "model_or_AD_calls": 0
+  },
+  "unresolved": [
+    "Obtain the exact seven historical NPZ containers at regular file locations; no resampling fallback.",
+    "Read and hash all nine declared files before and after construction.",
+    "USPS train acquisition and its first-512 cohort require separate actual completed receipts.",
+    "Index completion covers these declared domains only; no statement about undisclosed historical use."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "ndu.entropic-physical-budget-supplement-independent-review.v1",
+  "status": "MATHEMATICAL_REVIEW_COMPLETE_WITH_EXPLICIT_CONDITIONS",
+  "scope": [
+    "Feasible moment upper bound and complete legal-policy oracle lower bound",
+    "Unnormalized finite-horizon full-information Bellman residual accumulation",
+    "Normalized xi residual scaling and information/homogeneity limits",
+    "Joint Brownian and finite-activity uncompensated-jump generator",
+    "Conditional classical verification and integrability boundaries"
+  ],
+  "conclusions": {
+    "feasible_bound": "L=ell(lambda)-lambda dot b <= m_star <= m(candidate) <= U",
+    "CE_interval": "[-ln(U)/eta,-ln(L)/eta], only for 0<L<=U<infinity",
+    "feasible_regret_upper": "ln(U/L)/eta",
+    "residual_lower": "hatW0 - sum(epsilon_k including terminal), full reachable domain",
+    "normalized_residual": "must weight by reachable z; xi-only reduction needs stated homogeneity",
+    "generator_cross_term": "-eta*z*(sigma*kappa) dot W_sz",
+    "physical_terminal_cost": "lambda dot c_T, without exponential tilting",
+    "continuous_strong_duality_proved": false,
+    "NN_global_weight_optimality_proved": false,
+    "general_NDU_proved": false
+  },
+  "exact_counterexamples": [
+    "Incomplete two-policy column library falsely yields zero gap",
+    "One-step q=2 makes unweighted normalized residual lower bound exceed oracle",
+    "Shared jump kernel yields 2 while independent marginals yield 9/4"
+  ],
+  "excluded_claims": [
+    "Sample residual implies uniform residual",
+    "Finite activity alone implies finite exponential moments",
+    "Formal HJB implies smooth value or admissible optimal selector",
+    "Finite LP strong duality automatically extends to continuous/NN control"
+  ],
+  "actual_reference_results_used": false,
+  "source_or_original_results_modified": false,
+  "execution": {
+    "AST": 0,
+    "parser": 0,
+    "simplify": 0,
+    "Fraction_experiments": 0,
+    "LP": 0,
+    "SMT": 0,
+    "H": 0,
+    "Native": 0,
+    "models": 0,
+    "Git": 0
+  },
+  "related_prior_mathematical_report": {
+    "path": "/home/qian-qi/.cache/ndu-entropic-physical-budget-independent-review-282018167c22-v1/REVIEW_ZH.md",
+    "bytes": 11542,
+    "sha256": "357c74a42d7975bf65429bb5ba68ce5612e13a2baa8dfce3d51b0da9cbe794c8",
+    "role": "prior independent report; not empirical evidence"
+  },
+  "source_of_problem": "Root-supplied mathematical statements; this supplement derives the claims and necessary conditions"
+}

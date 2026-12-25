@@ -1,0 +1,38 @@
+--- /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/recovery_install_io.py
++++ /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/recovery_install_io.py
+@@ -11,7 +11,7 @@
+ VENV = ROOT / "venv"
+ SITE = VENV / "lib/python3.14/site-packages"
+ ARCHIVES = ROOT / "archives_resume_v1/complete_v1"
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2")
+ 
+ 
+ def need(ok, name):
+--- /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/recovery_record_check.py
++++ /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/recovery_record_check.py
+@@ -140,6 +140,7 @@
+                     need(digest==size=="","wheel_RECORD_self_entry")
+                 elif script:
+                     original=member(stage,archive,name,1<<20)
++                    matches(pin(original),digest,size)
+                     first,separator,rest=original.partition(b"\n")
+                     expected=original
+                     if first in (b"#!python",b"#!pythonw"):
+--- /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/materialize_runtime.py
++++ /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py
+@@ -10,7 +10,7 @@
+ import time
+ 
+ BEGAN=time.monotonic()
+-SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1")
++SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2")
+ PARENT=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1")
+ PLAN_PIN=dict(bytes=6748,sha256="212dd4c3f4184e69dce7998c49420d0664ce9c506eeba2feecf55db1d7d49981")
+ ARCHIVE_SOURCE_PIN=dict(bytes=1786,sha256="1039e39b596a27206403de500ae87b807b799ccafb1d93377ca4dd0495046e17")
+--- /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/REQUESTS.proposed.json
++++ /home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/REQUESTS.proposed.json
+@@ -1,1 +1,1 @@
+
+-{"schema":"hepta.e96.offline-materialization-requests.v1","source_only":true,"dispatch_authorized":false,"dispatcher":"Root only","requires":"Actual segmented complete H0+complete/durable/terminal/bothEOF, full original wheel SHA and ZIP bounds, Root review and matching AUTH SHA.","stages":[{"stage":"venv","program":"/usr/bin/python3.14","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/materialize_runtime.py","venv","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_VENV_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/VENV_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-venv-282018167c22-v1","H_seconds":60,"program_work_seconds":30,"program_final_seconds":50,"memory_bytes":1073741824,"CPU_percent":100,"actual":null},{"stage":"install","program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v1/materialize_runtime.py","install","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_INSTALL_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/INSTALL_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-install-282018167c22-v1","H_seconds":540,"program_work_seconds":510,"program_final_seconds":530,"memory_bytes":1073741824,"CPU_percent":100,"actual":null}],"aggregate_H_seconds":600,"aggregate_work_seconds":540,"aggregate_final_seconds":580,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","owned_root_bytes":4294967296,"owned_root_entries":65536,"per_phase_registered_verification":{"read_reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"scope":"Explicit source/archive/installed-payload verification reads; pip internal I/O not claimed as this counter.","bootstrap_read_calls_separate":2,"bootstrap_reserved_bytes":98306},"per_phase_metadata_output":{"bytes":67108864,"entries":16,"document_bytes":33554432},"network_connects_or_child_processes_allowed":0,"installer_optional_denied_probe_events_saved":true,"old_venv_or_gate_modified":false,"package_numeric_qualification_completed":false}
++{"schema":"hepta.e96.offline-materialization-requests.v1","source_only":true,"dispatch_authorized":false,"dispatcher":"Root only","requires":"Actual segmented complete H0+complete/durable/terminal/bothEOF, full original wheel SHA and ZIP bounds, Root review and matching AUTH SHA.","stages":[{"stage":"venv","program":"/usr/bin/python3.14","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py","venv","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_VENV_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/VENV_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-venv-282018167c22-v1","H_seconds":60,"program_work_seconds":30,"program_final_seconds":50,"memory_bytes":1073741824,"CPU_percent":100,"actual":null},{"stage":"install","program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/materialize_runtime.py","install","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_INSTALL_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/INSTALL_AUTHORIZATION.json","key":"ndu-e96-physical-runtime-install-282018167c22-v1","H_seconds":540,"program_work_seconds":510,"program_final_seconds":530,"memory_bytes":1073741824,"CPU_percent":100,"actual":null}],"aggregate_H_seconds":600,"aggregate_work_seconds":540,"aggregate_final_seconds":580,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","owned_root_bytes":4294967296,"owned_root_entries":65536,"per_phase_registered_verification":{"read_reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"scope":"Explicit source/archive/installed-payload verification reads; pip internal I/O not claimed as this counter.","bootstrap_read_calls_separate":2,"bootstrap_reserved_bytes":98306},"per_phase_metadata_output":{"bytes":67108864,"entries":16,"document_bytes":33554432},"network_connects_or_child_processes_allowed":0,"installer_optional_denied_probe_events_saved":true,"old_venv_or_gate_modified":false,"package_numeric_qualification_completed":false}

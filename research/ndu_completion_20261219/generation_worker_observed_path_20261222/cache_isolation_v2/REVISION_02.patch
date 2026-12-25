@@ -1,0 +1,228 @@
+--- a/isolate_cache.py
++++ b/isolate_cache.py
+@@ -7,11 +7,10 @@
+ import stat
+ import sys
+ import time
+-
+ ROOT = Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1")
+-SOURCE, OUTPUT = ROOT / "source_v1", ROOT / "repair_v1"
+-AUTH = ROOT / "AUTH_v1.json"
+-PLAN_PIN = {"bytes":3795,"sha256":"dd0bf58598d7a1eafc863999761317300cfaf4788206f908cd4c08a9441d87b3"}
++SOURCE, OUTPUT = ROOT / "source_v2", ROOT / "repair_v2"
++AUTH = ROOT / "AUTH_v2.json"
++PLAN_PIN = {"bytes":3935,"sha256":"df8c44acec4b9802f4a5c87f820fd0cd1f0b3706f17f8917463fabbb48f7cd12"}
+ B = 30241817
+ DIGEST = "e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab"
+ CAPS = {"h_seconds":120,"work_seconds":90,"final_seconds":110,"rss_bytes":268435456,"cpu_percent":100,"chunk_bytes":1048576,"read_bytes":402653184,"write_requested_bytes":134217728,"read_calls":512,"write_calls":512,"opens":512,"metadata_calls":4096,"namespace_mutations":64,"fsync_calls":128,"journal_bytes":1048576,"result_bytes":1048576,"manifest_bytes":65536,"new_payload_bytes":90725451,"peak_extra_payload_bytes_by_name":211692719,"work_read_bytes":369098752,"work_write_requested_bytes":100663296,"work_read_calls":448,"work_write_calls":448,"work_opens":448,"work_metadata_calls":3584,"work_namespace_mutations":48,"work_fsync_calls":112}
+@@ -119,7 +118,7 @@
+     parent = directory(Path(path).parent)
+     fd = None
+     try:
+-        fd = opened(Path(path).name, os.O_RDONLY | os.O_NOATIME | os.O_NONBLOCK, parent=parent)
++        fd = opened(Path(path).name, os.O_RDONLY | os.O_NONBLOCK, parent=parent)
+         found, raw, identity = hash_fd(fd, limit, keep)
+         need(expected is None or found == expected, "fixed_input_pin:" + str(path))
+         return found, raw, identity
+@@ -137,14 +136,12 @@
+     def invalid(value):
+         raise RuntimeError("nonfinite_json:" + value)
+     return json.loads(raw, parse_constant=invalid)
+-
+ class Journal:
+     def __init__(self, out):
+         self.out, self.bytes, self.written, self.durable = out, 0, 0, 0
+         charge("namespace_mutations", 1, 64)
+         self.fd = opened("JOURNAL.jsonl", os.O_WRONLY | os.O_CREAT | os.O_EXCL, parent=out)
+         sync(out)
+-
+     def emit(self, event, detail):
+         raw = encode(dict(sequence=self.written, event=event, detail=detail))
+         need(self.bytes + len(raw) <= 1048576, "journal_cap")
+@@ -198,7 +195,6 @@
+     same_name(group["alias_parent"], group["alias_name"], group["new_fd"], links)
+     need(meta(lambda: os.listxattr(group["new_fd"])) == [], "new_xattrs_empty")
+     return a
+-
+ INPUTS = {}
+ def fixed_input(path, limit, expected=None, keep=False):
+     pin, raw, identity = file_read(path, limit, expected, keep)
+@@ -213,18 +209,30 @@
+     raw = fixed_input(AUTH, 16384, keep=True)
+     need(hashlib.sha256(raw).hexdigest() == auth_sha, "authority_exact_bytes")
+     authority = parse(raw)
+-    need(set(authority) == {"schema", "key", "source_freeze", "source_publication",
+-         "namespace_exclusive", "known_build_processes_closed", "shared_inode_effect_ack"},
+-         "authority_fields")
+-    need(authority["schema"] == "ndu.worker-cache-isolation.authority.v1" and
+-         authority["key"] == "ndu-worker-v9-cache-isolation-282018167c22-v1" and
++    need(set(authority) == {"schema", "key", "source_freeze", "source_publication", "root_only_known_dispatcher",
++         "known_H_inventory_complete", "known_H_statuses", "shared_inode_effect_ack", "external_writer_exclusion"}, "authority_fields")
++    need(authority["schema"] == "ndu.worker-cache-isolation.authority.v2" and authority["key"] == "ndu-worker-v9-cache-isolation-282018167c22-v2" and
+          re.fullmatch("[0-9a-f]{40}", authority["source_publication"]) and
+-         all(authority[k] is True for k in ("namespace_exclusive",
+-         "known_build_processes_closed", "shared_inode_effect_ack")), "explicit_source_and_mutation_authority")
++         all(authority[k] is True for k in ("root_only_known_dispatcher",
++         "known_H_inventory_complete", "shared_inode_effect_ack")) and
++         authority["external_writer_exclusion"] is None, "explicit_known_scope_authority")
++    jobs = authority["known_H_statuses"]
++    fields = {"job_id","request_digest","exit_code","terminal_confirmed","complete","durable","stdout_eof","stderr_eof"}
++    need(type(jobs) is list and 1 <= len(jobs) <= 32, "finite_known_H_inventory")
++    for row in jobs:
++        need(set(row) == fields and type(row["job_id"]) is str and
++             re.fullmatch("[0-9a-z-]{1,96}", row["job_id"]) and
++             re.fullmatch("[0-9a-f]{64}", row["request_digest"]) and
++             type(row["exit_code"]) is int and all(row[k] is True for k in
++             ("terminal_confirmed","complete","durable","stdout_eof","stderr_eof")),
++             "known_H_terminal_receipt")
++    need(len({row["job_id"] for row in jobs}) == len(jobs) and
++         any(row["job_id"] == "1a2ad708b9a-d253-26c75" and row["exit_code"] == 1 for row in jobs), "distinct_receipts_include_v9")
++    STATE["known_H_statuses"] = jobs
++    STATE["external_writer_exclusion"] = None
+     freeze = parse(fixed_input(SOURCE / "SOURCE_FREEZE.json", 65536,
+                               authority["source_freeze"], True))
+-    need(freeze["schema"] == "ndu.worker-cache-isolation.source-freeze.v1" and
+-         set(freeze["files"]) == {"isolate_cache.py", "PLAN.json"}, "fixed_two_sources")
++    need(freeze["schema"] == "ndu.worker-cache-isolation.source-freeze.v1" and set(freeze["files"]) == {"isolate_cache.py", "PLAN.json"}, "fixed_two_sources")
+     fixed_input(SOURCE / "isolate_cache.py", 65536, freeze["files"]["isolate_cache.py"])
+     raw = fixed_input(SOURCE / "PLAN.json", 65536, freeze["files"]["PLAN.json"], True)
+     need({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} == PLAN_PIN,
+@@ -243,8 +251,15 @@
+          ["exact_two_owned_names_same_regular_inode", "single_new_cache_file",
+           "only_fixed_old_pack_alias", "retained_failed_root_unchanged"] and
+          previous["source_before"] == previous["source_after"], "v9_failure_preserved")
+-    STATE["authority_pin"] = INPUTS[str(AUTH)]["pin"]
+-    STATE["source_publication"] = authority["source_publication"]
++    need([x["name"] for x in previous["commands"]] == ["six_explicit_profile_tests","compile_real_worker_host"] and
++         [x["receipt"]["returncode"] for x in previous["commands"]] == [0, 101], "v9_two_known_owned_commands")
++    for row in previous["commands"]:
++        c = row["receipt"]
++        need(all(c[k] is True for k in ("wait_returned","waitpid_ECHILD","process_group_absent")) and
++             c["eof"] == {"stdout":True,"stderr":True} and c["cleanup_error"] is None, "v9_known_owned_child_closed")
++    STATE["v9_closed_commands"] = [{"name":x["name"], "returncode":x["receipt"]["returncode"]} for x in previous["commands"]]
++    STATE["v9_process_observations"] = previous["current_old_process_observations"]
++    STATE.update(authority_pin=INPUTS[str(AUTH)]["pin"], source_publication=authority["source_publication"])
+     return plan
+ def prepare_groups(plan):
+     groups = []
+@@ -424,7 +439,7 @@
+         sync(root)
+         out = opened(OUTPUT.name, os.O_RDONLY | os.O_DIRECTORY, parent=root)
+         journal = Journal(out)
+-        journal.emit("admitted", {"key":plan["key"], "namespace_exclusion":"asserted_by_Root_not_proved_by_script"})
++        journal.emit("admitted", {"key":plan["key"], "known_task_scope":"Root evidence only", "external_writer_exclusion":None})
+         groups = prepare_groups(plan)
+         isolate(plan, groups, journal)
+         CLOSING = True
+@@ -480,6 +495,5 @@
+           "work_after_outputs":WORK,"elapsed_seconds":time.monotonic()-START},
+           sort_keys=True, allow_nan=False), flush=True)
+     return code
+-
+ if __name__ == "__main__":
+     raise SystemExit(main())
+--- a/PLAN.json
++++ b/PLAN.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "ndu.worker-cache-isolation.plan.v1",
+-  "key": "ndu-worker-v9-cache-isolation-282018167c22-v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/source_v1",
+-  "output_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v1",
+-  "authority": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/AUTH_v1.json",
++  "schema": "ndu.worker-cache-isolation.plan.v2",
++  "key": "ndu-worker-v9-cache-isolation-282018167c22-v2",
++  "source_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/source_v2",
++  "output_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v2",
++  "authority": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/AUTH_v2.json",
+   "python": {
+     "path": "/usr/bin/python3.14",
+     "bytes": 7477160,
+@@ -35,7 +35,7 @@
+       "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/cargo_home"
+     }
+   ],
+-  "stage_name": ".ndu_pack_isolation_282018167c22_v1",
++  "stage_name": ".ndu_pack_isolation_282018167c22_v2",
+   "current_observation": {
+     "provenance": "Root's six completed h_file_info results, supplied in conversation; this is a later observation, not v9 failure-time metadata.",
+     "version": "66306:57965134:30241817:1798190243121268628:1798206266651111468",
+@@ -92,11 +92,14 @@
+     "unknown_names_addressed": false,
+     "unknown_names_payload_written": false,
+     "old_inode_nlink_and_ctime_change_acknowledged": true,
+-    "namespace_exclusion_required": true,
+-    "external_exclusion_proved_by_script": false,
+     "automatic_rollback": false,
+     "automatic_replay": false,
+     "retained_old_metadata_restored": false,
+-    "success_expected_old_nlink": 11
++    "success_expected_old_nlink": 11,
++    "known_task_single_dispatcher_required": true,
++    "known_related_H_terminal_evidence_required": true,
++    "external_writer_exclusion": null,
++    "atomic_CAS_claimed": false,
++    "interference_detection_is_observational": true
+   }
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,8 +1,8 @@
+-# Worker v9 六路径隔离：固定维护合同
++# Worker v9 六路径隔离 r2：已知任务范围与只读权限修订
+ 
+ ## 当前事实与边界
+ 
+-这是尚未执行的新维护候选。原 v9 RESULT 固定为2428670 B / 5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82；其失败和全部原件不改。
++这是尚未执行的 source-only r2。v1 源码与计划保留，未执行；本批不生成实际 AUTH 或可派发 REQUEST。r2 使用 source_v2、repair_v2、AUTH_v2.json 和独立 v2 key，不复用 v1 输出。原 v9 RESULT 固定为2428670 B / 5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82；其失败和全部原件不改。
+ Root后续六次file_info给出同一当前version 66306:57965134:30241817:1798190243121268628:1798206266651111468：普通文件0600、uid/gid1000、nlink17，30241817 B / e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab，xattr为空、ACL摘要为空表摘要。
+ 这些值是后续当前观察，绝不倒填v9失败瞬间。
+ 
+@@ -11,14 +11,25 @@
+ 不寻址、不打开、不写未知另11个名字。解除六已知名会使旧inode nlink17→11并改变ctime，未知11名的共享inode元数据自然反映该变化；Root已明确认可。
+ 旧fd只以O_RDONLY|O_NOATIME打开，代码不对它write/chmod/chown/utime，首末全SHA独立核对。
+ 
+-## 互斥与竞态
++## 普通只读权限修正
+ 
+-POSIX不能原子替换两个名字。本候选也不把lstat后rename称作原子CAS。
+-Root须在本次操作期间保证六个已拥有目录项和三个私有stage目录互斥修改，已知构建/复制进程已闭合。AUTH中的两个true是Root的前置声明，不是脚本自动证明。
+-若无法保证就不派；双stat不能把未知条件变成已证明。
+-旧inode的外部内容字段或链接数若出现已观察的非预期变化，操作拒绝并保留partial。不搜索未知别名。
+-本次成功不保证未来Cargo或复制器不会重新加链接；后继原nlink门继续生效。
++v1 的 file_read 无条件请求 O_NOATIME。Root 已核系统解释器属于 uid/gid0，任务 uid/gid1000，合同没有 CAP_FOWNER 前提；该打开会被权限拒绝。
++r2 对 AUTH、来源、解释器、旧 RESULT 和输出读回只用 O_RDONLY|O_NONBLOCK；共用 opened 仍加 O_NOFOLLOW|O_CLOEXEC。九字段 stamp 不含 atime，故允许正常读取引发的 atime 变化，无须修改内容/权限或假设能力。
++旧 pack 在六份当前完整 stamp 已核 uid/gid1000 后仍只读 O_RDONLY|O_NOATIME|O_NONBLOCK；本项不放宽旧 pack 门。
+ 
++## 已知任务闭合与竞态边界
++
++POSIX不能原子替换两个名字。本候选也不把lstat后rename称作原子CAS；外部未知writer的排除固定为 null。
++Root 只声明本次维护相关的已知任务由其单调度、已知任务清单完整且当前无已知冲突操作；维护期间不另派会修改这六名或三个stage的已知工作。这个声明不包含其他用户/未知进程。
++AUTH 的 known_H_statuses 是有限的1至32项实际终态投影，job_id互异，必须含本次 v9 H 1a2ad708b9a-d253-26c75 且其exit_code=1；每项包括 request_digest、整数exit_code、terminal_confirmed/complete/durable/stdout_eof/stderr_eof五个真实true。Root从原实际状态提取，不把缺失字段补成true。
++原八个已知unit及其观察直接来自已固定完整v9 RESULT，不要求重跑扫描。其两个快照完整保存到新结果：matches为空，但cwd_permission_denied=7、cwd_coverage_complete=false、proves_no_retained_root_writer=false。八unit当时未匹配不等于全局无writer。
++新代码另核v9的两个直属命令恰为six_explicit_profile_tests和compile_real_worker_host、returncode分别0/101、wait_returned/waitpid_ECHILD/process_group_absent全true、两EOF全true且cleanup_error为null。这是命名直属进程的历史闭合证据。
++AUTH完整性声明的已知范围由其终态清单与固定v9历史清单共同记录。若Root知道额外相关H/复制器，须先闭合并加入记录；脚本不自行发现所有外部进程，也不把H终态扩大为未知后代不存在。
++
++操作每步检查固定dirfd/目标与fd身份、旧inode内容字段和预期nlink、空xattr；目录逐级O_NOFOLLOW。新链接用os.link的EEXIST拒绝语义，最终重开canonical父路径。任何已观察不符都会拒绝并保留partial。
++这些是观测性拒绝机制，不能排除两个检查之间的瞬态变化或同uid对私有stage的干扰。rename到已检查的backup也不是原子CAS；不能声称未覆盖任何并发外部新对象。若要求对任意未知writer的无干扰证明，此源包不提供该保证。
++Root可核已知工作静止后评估是否派发；AUTH不要求其把未知外部排除填true。成功只说明记录的检查时点和本次字节/链接门通过，不保证未来Cargo或复制器不会重新加链接；后继原nlink门继续生效。
++
+ ## 固定算法
+ 
+ 1. 核AUTH、自身/PLAN freeze、系统Python和完整原v9失败RESULT；固定来源本轮首末重读，纳秒字段用Python整数。
+@@ -32,7 +43,7 @@
+ 9. 来源首末pin及本次metadata稳定，保存RESULT/清单和输出后的终端IO账。
+ 
+ rename旧名到backup不改变链接数，直到第7步旧inode仍有17名，其中六名只是位置改变。
+-保留backup减少异常时的对象损失风险，但不替代互斥前提。
++保留backup减少异常时的对象损失风险，但不构成全局互斥或两名原子替换证明。
+ 
+ ## 异常与持久记录
+ 
+@@ -77,4 +88,5 @@
+ 六inode/ctime和相关目录metadata由本次操作改变；旧报告无逐路径inventory，不能声称已证明除此之外全部旧metadata逐字相同。
+ 新epoch是独立基线，不把旧retained失败改成成功，也不以净bytes/entries零差替代身份。
+ 
+-AUTH模板的publication和互斥/闭合声明由Root核准后填写。repair_H、实际after、retained新基线和后继Cargo结果均保持未发生。
++本批冻结源码、计划、合同、差分及审阅清单，并给最小AUTH字段schema；不创建实际AUTH或运行请求。未来AUTH必须使用r2字段，不沿用v1的全局互斥声明。
++repair_H、实际after、retained新基线和后继Cargo结果均保持未发生。v10后继仍须固定既定v9树+已存在MODULES+单行macro补丁，不纳入新encoder8源码。

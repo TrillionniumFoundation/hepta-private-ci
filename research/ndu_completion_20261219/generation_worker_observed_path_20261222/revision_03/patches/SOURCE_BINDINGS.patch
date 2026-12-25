@@ -1,0 +1,121 @@
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,13 +1,12 @@
+ {
+-  "schema": "ndu.worker.real-fourteen-source-bindings.v2",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/source_v1",
++  "schema": "ndu.worker.real-seventeen-source-bindings.v3",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
++  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/source_v1",
+   "parent_freeze": {
+-    "bytes": 7030,
+-    "sha256": "2406b6a6d89381e1f4e5ee899ecc146fb8928552263b152f399abbfc18614070"
++    "bytes": 8547,
++    "sha256": "67bf8fc153fdd6b19c6c012763c9181d961fcd3a3b931d350136a7ed93f40c38"
+   },
+-  "retained_failed_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+   "original_dependency_publication": "5a856178d8b9bb25d245f66f07692bebae75ec1e",
+   "original_failure_publication": "23366d8a722eed68b01e7b12f4869ab9b5fa04f6",
+   "profile_production_commit": "f10639a7423c185d277c39a9b71375f44852fcbe",
+@@ -58,7 +57,6 @@
+     "cgroup_bytes_per_PID": 16384,
+     "cwd_return_bytes_per_matching_UID": 8192,
+     "matching_UID": 1000,
+-    "unit": "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+     "phases": [
+       "before_copy",
+       "before_compile"
+@@ -67,15 +65,26 @@
+     "full_cmdline_read": false,
+     "kill_signal": false,
+     "historical_group_absent": false,
+-    "scope": "Non-atomic current associations: cgroups of enumerated visible PIDs and cwd of UID1000; disappeared PIDs recorded. No global historical group closure or missing PID/PGID recovery. Permission/format/cap/identity failures reject."
++    "scope": "Two non-atomic current samples: every visible enumerated cgroup must be readable/valid, exact bound units reject, identity errors reject. Same-UID cwd PermissionError only is recorded unknown with incomplete cwd coverage; other errors reject, vanished PIDs are counted. Any observed retained-root cwd rejects. This is not a no-writer or historical group-closure proof. No env/cmdline/privilege/kill.",
++    "units": [
++      "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
++      "hepta-runtime-job-1a2ac34f445-d253-24746.service"
++    ],
++    "retained_roots": [
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"
++    ],
++    "cwd_unknown_cap": 64,
++    "proves_no_retained_root_writer": false,
++    "fixed_readonly_snapshot_required": true
+   },
+-  "expected_commands": 7,
+-  "expected_case_count": 14,
++  "expected_commands": 8,
++  "expected_case_count": 17,
+   "expected_profile_cases": 6,
+   "expected_borrow_cases": 4,
+   "expected_worker_runtime_cases": 4,
+   "exact_tree_files": 10454,
+-  "exact_tree_payload_bytes": 110237756,
++  "exact_tree_payload_bytes": 110242354,
+   "bootstrap_cap_bytes": 4194304,
+   "bootstrap_cap_calls": 64,
+   "read_cap_bytes": 8589934592,
+@@ -98,5 +107,58 @@
+   "source_only": true,
+   "AST_import_runs": 0,
+   "host_writes": 0,
+-  "ref_writes": 0
++  "ref_writes": 0,
++  "retained_failed_roots": [
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"
++  ],
++  "retained_v2_failure": {
++    "publication": "220ce93aa86e15a41003f80bbda7a5b9791731cb",
++    "root_review": {
++      "blob": "ccb2f1a94629afd308d49597199acd52c3febe4d",
++      "bytes": 4749,
++      "sha256": "bcb6d0727aefe7675e18ed92a880325b340db86624a2d62e8138e5a991f42b61"
++    },
++    "result": {
++      "bytes": 2387061,
++      "sha256": "5c84ff5f4c263c86adeefa94fade375a83a1edf0143d6577ef50162a59268d48"
++    },
++    "manifest": {
++      "bytes": 120,
++      "sha256": "452494fa684efb28994aed96886d0586f40b150a9d9e754360f837eb2c0fee00"
++    },
++    "H": {
++      "job_id": "1a2ac34f445-d253-24746",
++      "request_digest": "aaac638ca4187cc272f7b61e1f41f60b610225a04da198db6e7b56ea1ca83e3e",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "actual_cases": 0,
++    "commands": [],
++    "no_historical_group_absence_upgrade": true
++  },
++  "memory_overlay": {
++    "source_index_blob": "aaee673914d75dd48eb2b26ab1df7ba2d75cc349",
++    "new_source_files": 2,
++    "new_tests": 3,
++    "case_iterations": 6,
++    "filter": "model_worker::tests::ordinary_",
++    "artifact": "actual codex_hepta_infer_worker_host lib profile.test=true; independent full owned executable pin",
++    "no_production_pass_prefilled": true
++  },
++  "worker_memory_tests_seconds": 30,
++  "expected_worker_memory_cases": 3,
++  "bootstrap_runtime_payload_count": 45,
++  "proc_counterfixture": {
++    "source_manifest_blob": "3c9bcaeed41636996add72b0c9a297cf0adbf336",
++    "source_only": true,
++    "actual": null,
++    "scope": "six owned-file cases, separate 30s request; not a live proc observation"
++  }
+ }

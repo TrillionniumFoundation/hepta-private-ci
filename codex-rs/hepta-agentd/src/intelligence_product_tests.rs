@@ -379,6 +379,26 @@ fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
 
+// Test-only input construction for the real signed-ingress handoff guard.
+// Reuse the established owner fixture without creating an authority file or
+// evaluator evidence. The ingress test intentionally stops before owner use.
+pub(crate) fn objective_handoff_invocation_fixture()
+-> (crate::AgentdIntelligenceInvocationV1, Vec<OwnerBindingV1>) {
+    let Fixture {
+        request,
+        inputs,
+        owners,
+    } = fixture();
+    (
+        crate::AgentdIntelligenceInvocationV1 {
+            request,
+            inputs,
+            intuition_product: None,
+        },
+        owners,
+    )
+}
+
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
@@ -508,7 +528,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         }],
     };
 
-    let intuition_candidates = vec![CalibratedActionCandidateV1 {
+    let mut intuition_candidates = vec![CalibratedActionCandidateV1 {
         candidate_id: id("action.read"),
         legal: true,
         hard_veto: false,
@@ -518,6 +538,11 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: digest("action-support"),
     }];
+    let mut abstain = intuition_candidates[0].clone();
+    abstain.candidate_id = id("abstain");
+    abstain.utility = FixedQ32::ZERO;
+    abstain.support_digest = digest("abstain-support");
+    intuition_candidates.insert(/*index*/ 0, abstain);
     let intuition_candidate_digest =
         canonical_candidate_set_digest_v1(&intuition_candidates).expect("candidate digest");
     let intuition_order_digest =
@@ -544,7 +569,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
             truncation_digest: digest("truncation"),
             candidate_set_digest: intuition_candidate_digest,
             canonical_order_digest: intuition_order_digest,
-            candidate_count: 1,
+            candidate_count: u32::try_from(intuition_candidates.len()).expect("candidate count"),
             omitted_count_bound: 0,
         },
         calibration: CalibrationArtifactV1 {
@@ -624,10 +649,16 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
                 state_digest: objective_digest,
                 generator_id: id("intelligence.control"),
                 grammar_digest: digest("legal-grammar"),
-                candidates: vec![LegalActionCandidateV1 {
-                    candidate_id: id("action.read"),
-                    support_digest: digest("action-support"),
-                }],
+                candidates: vec![
+                    LegalActionCandidateV1 {
+                        candidate_id: id("abstain"),
+                        support_digest: digest("abstain-support"),
+                    },
+                    LegalActionCandidateV1 {
+                        candidate_id: id("action.read"),
+                        support_digest: digest("action-support"),
+                    },
+                ],
                 support_floor_ppm: 1,
             },
             budget: CanonicalBudgetV1 {
@@ -1002,6 +1033,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_evaluation_provider_tests.rs"]
+mod evaluation_provider_tests;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1087,8 +1121,10 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
+    let deadline = AgentdInvocationDeadlineV1::for_budget(invocation.request.budget.total_micros)
+        .expect("fixture preparation deadline");
     let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .prepare_for_run_start(&record, invocation.request, invocation.inputs, deadline)
         .await
         .expect("owner preparation");
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
@@ -1099,3 +1135,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+#[path = "intelligence_freshness_io_tests.rs"]
+mod freshness_io_tests;

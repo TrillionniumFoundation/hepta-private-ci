@@ -1,0 +1,1379 @@
+{
+  "actual_executed_inputs": 8628,
+  "adaptivity": {
+    "bytes": 49564,
+    "exit_code": 0,
+    "manifest_count": 24,
+    "numeric_scope": "float64 diagnostics from frozen exported laws; no rigorous interval enclosure",
+    "report_present": true,
+    "sha256": "af3aa4c7dd33ab87ca2de1e7b4c97af2de74801e76f2d86676d050f2e71d4a5c"
+  },
+  "argmax_mismatches": 0,
+  "commands": [
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/1103/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/1103/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 0,
+      "script": "hia_native_rollout.py",
+      "seconds": 5.437591469846666,
+      "stage": "native/validation/1103/controller_only",
+      "stderr": "00.stderr",
+      "stdout": "00.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/1103/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/1103/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 1,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.3980807620100677,
+      "stage": "native/validation/1103/supervised_controller",
+      "stderr": "01.stderr",
+      "stdout": "01.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/1103/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/1103/joint"
+      ],
+      "exit_code": 0,
+      "index": 2,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.5265187132172287,
+      "stage": "native/validation/1103/joint",
+      "stderr": "02.stderr",
+      "stdout": "02.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/1103/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/1103/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 3,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.4253628910519183,
+      "stage": "native/validation/1103/joint_frozen_encoder",
+      "stderr": "03.stderr",
+      "stdout": "03.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/2207/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/2207/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 4,
+      "script": "hia_native_rollout.py",
+      "seconds": 4.19782236777246,
+      "stage": "native/validation/2207/controller_only",
+      "stderr": "04.stderr",
+      "stdout": "04.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/2207/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/2207/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 5,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.9501985828392208,
+      "stage": "native/validation/2207/supervised_controller",
+      "stderr": "05.stderr",
+      "stdout": "05.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/2207/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/2207/joint"
+      ],
+      "exit_code": 0,
+      "index": 6,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.4044157080352306,
+      "stage": "native/validation/2207/joint",
+      "stderr": "06.stderr",
+      "stdout": "06.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/2207/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/2207/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 7,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.8938749162480235,
+      "stage": "native/validation/2207/joint_frozen_encoder",
+      "stderr": "07.stderr",
+      "stdout": "07.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/3301/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/3301/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 8,
+      "script": "hia_native_rollout.py",
+      "seconds": 4.105022888164967,
+      "stage": "native/validation/3301/controller_only",
+      "stderr": "08.stderr",
+      "stdout": "08.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/3301/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/3301/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 9,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.724048118107021,
+      "stage": "native/validation/3301/supervised_controller",
+      "stderr": "09.stderr",
+      "stdout": "09.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/3301/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/3301/joint"
+      ],
+      "exit_code": 0,
+      "index": 10,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.522622026037425,
+      "stage": "native/validation/3301/joint",
+      "stderr": "10.stderr",
+      "stdout": "10.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/validation_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/validation/3301/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/validation/3301/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 11,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.6477823927998543,
+      "stage": "native/validation/3301/joint_frozen_encoder",
+      "stderr": "11.stderr",
+      "stdout": "11.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/1103/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/1103/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 12,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.248245042283088,
+      "stage": "native/test/1103/controller_only",
+      "stderr": "12.stderr",
+      "stdout": "12.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/1103/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/1103/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 13,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.165321541018784,
+      "stage": "native/test/1103/supervised_controller",
+      "stderr": "13.stderr",
+      "stdout": "13.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/1103/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/1103/joint"
+      ],
+      "exit_code": 0,
+      "index": 14,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.0813534962944686,
+      "stage": "native/test/1103/joint",
+      "stderr": "14.stderr",
+      "stdout": "14.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_1103/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "1103",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/1103/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/1103/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 15,
+      "script": "hia_native_rollout.py",
+      "seconds": 2.951477915979922,
+      "stage": "native/test/1103/joint_frozen_encoder",
+      "stderr": "15.stderr",
+      "stdout": "15.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/2207/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/2207/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 16,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.1999468682333827,
+      "stage": "native/test/2207/controller_only",
+      "stderr": "16.stderr",
+      "stdout": "16.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/2207/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/2207/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 17,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.649608824867755,
+      "stage": "native/test/2207/supervised_controller",
+      "stderr": "17.stderr",
+      "stdout": "17.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/2207/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/2207/joint"
+      ],
+      "exit_code": 0,
+      "index": 18,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.372697806917131,
+      "stage": "native/test/2207/joint",
+      "stderr": "18.stderr",
+      "stdout": "18.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_2207/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "2207",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/2207/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/2207/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 19,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.3280647257342935,
+      "stage": "native/test/2207/joint_frozen_encoder",
+      "stderr": "19.stderr",
+      "stdout": "19.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/controller_only.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/3301/controller_only",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/3301/controller_only"
+      ],
+      "exit_code": 0,
+      "index": 20,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.448388434946537,
+      "stage": "native/test/3301/controller_only",
+      "stderr": "20.stderr",
+      "stdout": "20.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/supervised_controller.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/3301/supervised_controller",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/3301/supervised_controller"
+      ],
+      "exit_code": 0,
+      "index": 21,
+      "script": "hia_native_rollout.py",
+      "seconds": 4.049703110009432,
+      "stage": "native/test/3301/supervised_controller",
+      "stderr": "21.stderr",
+      "stdout": "21.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/joint.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/3301/joint",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/3301/joint"
+      ],
+      "exit_code": 0,
+      "index": 22,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.949334410019219,
+      "stage": "native/test/3301/joint",
+      "stderr": "22.stderr",
+      "stdout": "22.stdout"
+    },
+    {
+      "arguments": [
+        "--checkpoint",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/training/seed_3301/joint_frozen_encoder.npz",
+        "--inputs",
+        "/tmp/hepta-ndu-joint-f6da4ddb/data/test_inputs.npz",
+        "--seed",
+        "3301",
+        "--image",
+        "/tmp/hepta-ndu-joint-f6da4ddb/kernel/native_image.elf.bin",
+        "--export-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports/test/3301/joint_frozen_encoder",
+        "--output-dir",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/native/test/3301/joint_frozen_encoder"
+      ],
+      "exit_code": 0,
+      "index": 23,
+      "script": "hia_native_rollout.py",
+      "seconds": 3.9754747971892357,
+      "stage": "native/test/3301/joint_frozen_encoder",
+      "stderr": "23.stderr",
+      "stdout": "23.stdout"
+    },
+    {
+      "arguments": [
+        "--exports",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/exports",
+        "--output",
+        "/tmp/hepta-ndu-joint-f6da4ddb/run/adaptivity_bound.json"
+      ],
+      "exit_code": 0,
+      "index": 24,
+      "script": "adaptivity_bound.py",
+      "seconds": 1.2684511290863156,
+      "stage": "adaptivity",
+      "stderr": "24.stderr",
+      "stdout": "24.stdout"
+    }
+  ],
+  "completed_native_reports": 24,
+  "failures": [],
+  "finished_at_utc": "2026-12-21T02:05:09.201564+00:00",
+  "fixed_source_sha256": {
+    "adaptivity_bound.py": "1cb59743447e3845ee6aace30b02e7b1b7c3af94d63607942b2f66cee1f86017",
+    "hia_bridge.py": "cd332ad80f50efa1f94bfadd1cfeefba768a4a006033e5678371546ade5700fb",
+    "hia_native_rollout.py": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6",
+    "model.py": "e970eaea1247cfa312d452145a0a2f1126be19ca5387c77161e103f3ac0f9a4d"
+  },
+  "mac_scope": "Measured Linear-layer MACs; excludes activations, RNG, selector, IO.",
+  "macs": {
+    "max": 12064,
+    "mean": 12064.0,
+    "min": 12064,
+    "total": 104088192
+  },
+  "native_calls": 17256,
+  "native_passed": true,
+  "output_mismatches": {
+    "forced_stop": 0,
+    "image_uint8": 0,
+    "macs": 0,
+    "route": 0,
+    "token": 0
+  },
+  "prior_attempt": "Incorrect checkpoint path failed before native execution; cancelled; logs retained in native-integration-logs.",
+  "q16_original_job_id": "1a296552d37-d253-1a65",
+  "q16_replay": {
+    "bytes": 24075554,
+    "error": null,
+    "exit_code": 0,
+    "expected_states": 17256,
+    "float_ties": 0,
+    "greedy_cases": 8628,
+    "integer_ties": 0,
+    "margin_violations": 0,
+    "mismatch_counts": {
+      "matches_float_argmax": 0,
+      "matches_integer_reference": 0,
+      "record_matches_float_argmax": 0
+    },
+    "native_calls": 17256,
+    "passed": true,
+    "report_present": true,
+    "sha256": "f05b5a8199beaa78fe4f6366741b003e20570844280ad85d38625340092b0ec3"
+  },
+  "repetition_scope": "same split IDs repeated across 3 seeds and 4 arms",
+  "route_counts": {
+    "T": 8628
+  },
+  "runs": {
+    "test": {
+      "1103": {
+        "controller_only": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "12a0bf3815fd2594f26ee0d035fb9021a4b4899da147472112404b236eac9795",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "583c4a6503e3fb0980c6094c862c5853a3283aee62430ddaac5a5469c502945f",
+          "report_relative_path": "native/test/1103/controller_only/report.json",
+          "report_sha256": "04335be02de5be8237c49fdbc015899dd3b13612a0d4fedfc56735f6f80f012e",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "b9c378a34aa0aae3f77b08e4e685b2313b5ce606e514825b2ec41c9d170323b8",
+          "report_relative_path": "native/test/1103/joint/report.json",
+          "report_sha256": "8b12e1ac523878f36ac73a8d543f3732f12b66b5146c7b4c872d22409e01b9ff",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "760c5a8d32d0c4ec0d61956cce5d86888f26738bdbc5287a1d7bb5985d5fea19",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "d6ad7c006707b9dd2d3f9025867c7684eb0578d5f2d31cec154caf90a9d3134f",
+          "report_relative_path": "native/test/1103/joint_frozen_encoder/report.json",
+          "report_sha256": "b3f08cc1f4e773a7ab2e9cd8b2f0c3f061157ce06266a8a47deea6b129756723",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "ee59f4e1f4e221d7f5726a1ed2c4eee28a36ce7afb245684ff5bf13b5a253412",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "d28489ae0e47f9741bea9e4008ef9549cc02ffbf85ba3cc68b62bccfb3cded62",
+          "report_relative_path": "native/test/1103/supervised_controller/report.json",
+          "report_sha256": "62e69925fcead876d10bf0fc87d7eef244a3ffe3560ebf9b0edb47241554bc74",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      },
+      "2207": {
+        "controller_only": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "561ed0355c3389630e2a3a022e801ea254687582f6537e9dffa276fa94cc9d65",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "df3ec3439cf6cf9b932be209dce761a9b9f679de2be1d5221b00eb19e12285c8",
+          "report_relative_path": "native/test/2207/controller_only/report.json",
+          "report_sha256": "25132b9749dcbcc42cddbe9b1446c3d8e87d57047e785def2c18b4c877bbf82e",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "6a05505e2bfe0c2f642cd1cfe2a47540864468b41d01df854ef43f9a8e3dea2e",
+          "report_relative_path": "native/test/2207/joint/report.json",
+          "report_sha256": "1a9028ff0039568bb01d691e8b04f6130819e07d165735b57addb4667fb44c0f",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "b9d431c8d36f3fff86d939f3c22efb04b01654fbfc86baac2dd408c6851c754b",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "2f97602a7779b98bf377e857d58380103f3a5e884dee91f056efc40a30c87232",
+          "report_relative_path": "native/test/2207/joint_frozen_encoder/report.json",
+          "report_sha256": "5e3df5dcda3613552097d5f63b86fc04957b1cd4cde3daee0c793ee61e4c2f4f",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "8953c99ebe182a7f699cda7cf4b7a67cee60ca2aff05b4b28e1d24f0a163595c",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "846ed03f533b7fca5a456272a393846fab98845dd52e77712d4269d1aa114b29",
+          "report_relative_path": "native/test/2207/supervised_controller/report.json",
+          "report_sha256": "d85d341fb09f96608b1cfb503c5cb1ec40deb7331d08ac9cf15fbf8b74fa4c60",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      },
+      "3301": {
+        "controller_only": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "c44836565f4a122061daad142a6e4c383ef3fdd8089ec926356cbed763eb9819",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "a2c8eb2bb94b4c3457861649f88a5ed0ef0540e6b2d601688aa8fc54e5fe6216",
+          "report_relative_path": "native/test/3301/controller_only/report.json",
+          "report_sha256": "fded2cc1fa832a0f1409305045a303186edc4ceddfbd580e6fc81fd2d87bcb91",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "e406ac0cf8ffea90c95ccfcae934f53df84805affed7d7977cc53bf8711bcdf6",
+          "report_relative_path": "native/test/3301/joint/report.json",
+          "report_sha256": "db546bcf2a5da9e985f1255d61b68792ead65dfb7424c0c97e75f948501eb228",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "f203d9b4d78228ac295ff127c27c016e06fda9d250d3b72a7b7a04123d61ba20",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "b03e4e278cc555d6461ea404dc1e5132c72ceaf8d7b5617ddc44a9a52225eee7",
+          "report_relative_path": "native/test/3301/joint_frozen_encoder/report.json",
+          "report_sha256": "c81fa47f9c96c3c724dbc21b1c0b7c18086faf3d00dc07f9743eb72ce977984d",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 360,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "43dcf8d07cd3ff0e234884f8a41b5482315e703c441c3c8aed3db329f32c2e7f",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4343040
+          },
+          "native_calls": 720,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "dbc34e9c93590fe02d704bb4719620a990b63a6079e3f10070bcdcbcd3cd3a51",
+          "report_relative_path": "native/test/3301/supervised_controller/report.json",
+          "report_sha256": "4ae6164a26575457565b1c6207295a3f1b0cf457227803d49a4532a33d64606b",
+          "route_counts": {
+            "T": 360
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      }
+    },
+    "validation": {
+      "1103": {
+        "controller_only": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "12a0bf3815fd2594f26ee0d035fb9021a4b4899da147472112404b236eac9795",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "c741da1fa3ee70368409cb4f9e07075a89db11f7df35bb3cce1e36e91241ea7d",
+          "report_relative_path": "native/validation/1103/controller_only/report.json",
+          "report_sha256": "213f23a615ccc5fb4a1fba710d22699d73e7c52d11ed1bbb1d009ac1a81527e7",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "e6f5231445dd58725d14dd585c2e016571ff173dbb6af525056cf2e1f15c8050",
+          "report_relative_path": "native/validation/1103/joint/report.json",
+          "report_sha256": "1d6d1e14dc502578aebfa576321ec0ff945c49a676262a9bfc752ec9a8d4b87f",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "760c5a8d32d0c4ec0d61956cce5d86888f26738bdbc5287a1d7bb5985d5fea19",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "db96836e037c32c0c59b8135271b0ebd612efb7e8c4e3ff6f0fa8ac67b920f4c",
+          "report_relative_path": "native/validation/1103/joint_frozen_encoder/report.json",
+          "report_sha256": "bf052aeb8c8dbb01b9b8788c078242869bb25156962fa2fae0e3750e601bba69",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "ee59f4e1f4e221d7f5726a1ed2c4eee28a36ce7afb245684ff5bf13b5a253412",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "40e1f914f637fd4994769617988b98735d16f300773bb04676408b697cd93b41",
+          "report_relative_path": "native/validation/1103/supervised_controller/report.json",
+          "report_sha256": "ae4b07fabc2f17fc701547d206c7a87c8c06c76d462df3276e48479644616115",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      },
+      "2207": {
+        "controller_only": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "561ed0355c3389630e2a3a022e801ea254687582f6537e9dffa276fa94cc9d65",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "3849168abfaf153fbb07ed33948b7283666234079ccfdbc51a4ea792a39b4ebb",
+          "report_relative_path": "native/validation/2207/controller_only/report.json",
+          "report_sha256": "be1b7a11dbe31dcea5e06e5c9ef842458ec216d58be7fd00a3785b29b6b453c2",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "bf1d30ce81ad5865e6a4c4f7b2a13c0000e886f7e914728104079427bee4b7ee",
+          "report_relative_path": "native/validation/2207/joint/report.json",
+          "report_sha256": "de4ed3f43eee4b50eed0a1d6dbfa5872862c35173359ee99a8d6216db36c116f",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "b9d431c8d36f3fff86d939f3c22efb04b01654fbfc86baac2dd408c6851c754b",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "04b43f05c54a062ada00b8c1b6802d3fae662891fe7a9c2e0aad857a3307361c",
+          "report_relative_path": "native/validation/2207/joint_frozen_encoder/report.json",
+          "report_sha256": "ce594b79bbe49424a890344147d3c4f454692dd0768dcce8566b64080d7a2229",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "8953c99ebe182a7f699cda7cf4b7a67cee60ca2aff05b4b28e1d24f0a163595c",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "5667c0b6f9496181d01b628b08c0695e8567557c24fb7a4073c31e16ffcd1aeb",
+          "report_relative_path": "native/validation/2207/supervised_controller/report.json",
+          "report_sha256": "bec7ef58a18ab7c2e9b5cefeacb1470b800549ae9cba8c8721d8e6462289d7d1",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      },
+      "3301": {
+        "controller_only": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "c44836565f4a122061daad142a6e4c383ef3fdd8089ec926356cbed763eb9819",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "cd9623c156951ebc0d728a95cf5c53b1027886218d788f9cfa4b9676de636873",
+          "report_relative_path": "native/validation/3301/controller_only/report.json",
+          "report_sha256": "e3b712ffb523a26466120c22af70d4b65a5e35cb27b135cb7aa5551602eda1e0",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "97ce89f3fca90ef45fbb43fddd23d11c47235b6d6b8f6da5423d85b867533a00",
+          "report_relative_path": "native/validation/3301/joint/report.json",
+          "report_sha256": "82049db299bb655d9eba28200e3a2efc9fe6cd7ef918a44588bce8c8c17b3e96",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "joint_frozen_encoder": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "f203d9b4d78228ac295ff127c27c016e06fda9d250d3b72a7b7a04123d61ba20",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "8ac58acdb2df7ce4643d3d9d9bcc47d7a52ed6142f525e99a9fd89def112eb3e",
+          "report_relative_path": "native/validation/3301/joint_frozen_encoder/report.json",
+          "report_sha256": "5de7ce689343f3098483e6ce0a5bf1a4f628c054e8f38c20040f0777691699c1",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        },
+        "supervised_controller": {
+          "actual_inputs": 359,
+          "argmax_mismatches": 0,
+          "checkpoint_sha256": "43dcf8d07cd3ff0e234884f8a41b5482315e703c441c3c8aed3db329f32c2e7f",
+          "elf_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+          "inputs_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+          "linear_hooks_verified_every_input": true,
+          "macs": {
+            "max": 12064,
+            "mean": 12064.0,
+            "min": 12064,
+            "total": 4330976
+          },
+          "native_calls": 718,
+          "output_mismatches": {
+            "forced_stop": 0,
+            "image_uint8": 0,
+            "macs": 0,
+            "route": 0,
+            "token": 0
+          },
+          "passed": true,
+          "reference_manifest_sha256": "b3b6e3dbaff0eb0b99b9553efaed08e3d4af5ec26fbfd4d6555710882f7dd7c9",
+          "report_relative_path": "native/validation/3301/supervised_controller/report.json",
+          "report_sha256": "d9e3f1902292d2ba3a24734a6cb137d45c5676bf02e1f44cb867ed26fd19bcfb",
+          "route_counts": {
+            "T": 359
+          },
+          "source_sha256": "263ba02aff43902b76ae3bd0d3f5523a54e8084b4d670e1d6fb1f6400b37a9e6"
+        }
+      }
+    }
+  },
+  "schema": "hepta.ndu.joint-digits.native-integration-summary.v1",
+  "scope": "Native selector controls real learned greedy-actor paths; no stochastic-policy, global-Q or speed claim.",
+  "scores_read": false,
+  "seconds": 90.59994006156921,
+  "status": "completed",
+  "targets_read": false,
+  "unique_input_count": {
+    "test": 360,
+    "validation": 359
+  }
+}

@@ -1,0 +1,174 @@
+--- parent/helper
++++ candidate_v1/provider_cuda_copy.py
+@@ -46,6 +46,12 @@
+             "uid": st.st_uid, "gid": st.st_gid}
+ 
+ 
++def observed_directory(st, path, phase, observation):
++    # Save returned stat before the unchanged predicate can reject it.
++    observation["directory_check"] = {"path": str(path), "phase": phase, "stat": node(st)}
++    return directory(st)
++
++
+ def read_fixed(filename, deadline, observation):
+     need(filename in (PROVIDER, REFERENCE) and str(Path(filename)) == filename, "exact_path")
+     clock(deadline)
+@@ -56,7 +62,7 @@
+     try:
+         parent = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+         descriptors.append(parent)
+-        chain.append({"path": "/", "stat": directory(os.fstat(parent))})
++        chain.append({"path": "/", "stat": observed_directory(os.fstat(parent), "/", "open", observation)})
+         prefix = Path("/")
+         for part in parts[1:-1]:
+             clock(deadline)
+@@ -64,7 +70,7 @@
+                              dir_fd=parent)
+             descriptors.append(parent)
+             prefix /= part
+-            chain.append({"path": str(prefix), "stat": directory(os.fstat(parent))})
++            chain.append({"path": str(prefix), "stat": observed_directory(os.fstat(parent), prefix, "open", observation)})
+         before = node(os.stat(parts[-1], dir_fd=parent, follow_symlinks=False))
+         observation.update(stage="file_metadata", stat=before)
+         need(stat.S_ISREG(before["mode"]) and before["uid"] == 0 and
+@@ -94,7 +100,8 @@
+         need(Path(filename).resolve(strict=True) == Path(filename), "canonical_nonlink_path")
+         for item in chain:
+             clock(deadline)
+-            need(directory(os.lstat(item["path"])) == item["stat"], "directory_path_changed")
++            need(observed_directory(os.lstat(item["path"]), item["path"], "recheck", observation) ==
++                 item["stat"], "directory_path_changed")
+         need(node(os.lstat(filename)) == before, "file_path_changed")
+         need(actual == IDENTITY, "fixed_official_member_bytes")
+         clock(deadline)
+--- parent/fixture_fs
++++ qualification_v1/fixture_fs.py
+@@ -74,6 +74,10 @@
+         if fault in changes:
+             path, key, value = changes[fault]
+             setattr(self.nodes[path], key, value)
++        if fault in {"reference_parent_uid", "reference_parent_close_error"}:
++            self.nodes["/usr/local/lib"].st_uid = 1000
++        if fault == "reference_parent_write":
++            self.nodes["/usr/local/lib"].st_mode = stat.S_IFDIR | 0o775
+         if fault == "body_hash":
+             self.contents[self.provider] = bytes([body[0] ^ 1]) + body[1:]
+         if fault == "extra_byte":
+@@ -122,6 +126,13 @@
+     def lstat(self, path):
+         path = str(path)
+         result = self.stat(path)
++        if self.last_file == self.reference and path == "/usr/local/lib":
++            if self.fault == "reference_recheck_uid":
++                result.st_uid = 1000
++            elif self.fault == "reference_recheck_write":
++                result.st_mode = stat.S_IFDIR | 0o775
++            elif self.fault == "reference_recheck_inode":
++                result.st_ino += 1
+         if self.last_file == self.provider:
+             if self.fault == "changed_path_after_read" and path == self.provider:
+                 result.st_ino += 1
+@@ -151,7 +162,8 @@
+     def close(self, fd):
+         self.close_attempts.append(fd)
+         path = self.fds[fd]["path"]
+-        if path == self.provider and self.fault in {"close_error", "read_and_close_error"}:
++        if ((path == self.provider and self.fault in {"close_error", "read_and_close_error"}) or
++                (path == "/usr/local/lib" and self.fault == "reference_parent_close_error")):
+             raise OSError("fixture_close_error")
+         del self.fds[fd]
+ 
+--- parent/qualification_cases
++++ qualification_v1/qualification_cases.py
+@@ -155,9 +155,28 @@
+     return result
+ 
+ 
++def rejected_directory_saved(name, fs, observation):
++    path = "/usr/local/lib"
++    st = fs.nodes[path]
++    expected = {key: getattr(st, field) for key, field in (
++        ("dev", "st_dev"), ("inode", "st_ino"), ("mode", "st_mode"),
++        ("uid", "st_uid"), ("gid", "st_gid"), ("links", "st_nlink"),
++        ("bytes", "st_size"), ("mtime_ns", "st_mtime_ns"), ("ctime_ns", "st_ctime_ns"))}
++    phase = "recheck" if name.startswith("reference_recheck_") else "open"
++    if name == "reference_recheck_uid":
++        expected["uid"] = 1000
++    elif name == "reference_recheck_write":
++        expected["mode"] = 0o40775
++    elif name == "reference_recheck_inode":
++        expected["inode"] += 1
++    ref = observation.get("reference", {})
++    return (ref.get("directory_check") == {"path": path, "phase": phase, "stat": expected} and
++            observation.get("stage") == "official_reference_gate" and "provider" not in observation)
++
++
+ def run_case(case, helper, body, official, proof, closure_text):
+     name, group = case["name"], case["group"]
+-    fs = FakeOS(helper, body, name if group == "verify" else "")
++    fs = FakeOS(helper, body, name if group in {"verify", "reference_observation"} else "")
+     original = helper.os, helper.Path, helper.time
+     observation, error, unexpected_traceback = {}, None, None
+     try:
+@@ -182,14 +201,16 @@
+     accepted = error is None
+     rule_ok = accepted if case["accept"] else (error is not None and
+         error["type"] == case["error_type"] and error["message"].startswith(case["error_rule"]))
+-    if name == "read_and_close_error":
++    if name in {"read_and_close_error", "reference_parent_close_error"}:
+         rule_ok = rule_ok and any("provider_cuda_close_errors" in n and "fixture_close_error" in n
+                                   for n in error.get("notes", []))
+     checks = {"expected_classification": accepted == case["accept"], "first_error_rule": bool(rule_ok),
+         "bounded_mock_descriptor_lifecycle": fs.lifecycle(),
+         "helper_globals_restored": all(a is b for a, b in zip(original, (helper.os, helper.Path, helper.time)))}
++    if group == "reference_observation":
++        checks["rejected_directory_stat_saved"] = rejected_directory_saved(name, fs, observation)
+     observed = {key: {k: v for k, v in observation.get(key, {}).items()
+-                     if k in {"stage", "identity", "reads", "eof", "descriptors_closed", "close_errors"}}
++                     if k in {"stage", "identity", "reads", "eof", "descriptors_closed", "close_errors", "directory_check"}}
+                 for key in ("reference", "provider")}
+     return {"case": name, "scope": group, "accepted": accepted, "checks": checks, "error": error,
+         "unexpected_traceback": unexpected_traceback, "mock_reads": fs.reads,
+@@ -199,9 +220,9 @@
+ 
+ 
+ def run_all(helper, body, official, proof, closure_text, plan, deadline, records):
+-    need(plan["cases"] == 72 and plan["checks"] == 288 and plan["expected_accepts"] == 5
+-         and plan["expected_rejects"] == 67 and len(plan["items"]) == 72, "fixed_case_plan")
+-    need(len({x["name"] for x in plan["items"]}) == 72, "unique_case_names")
++    need(plan["cases"] == 78 and plan["checks"] == 318 and plan["expected_accepts"] == 5
++         and plan["expected_rejects"] == 73 and len(plan["items"]) == 78, "fixed_case_plan")
++    need(len({x["name"] for x in plan["items"]}) == 78, "unique_case_names")
+     for case in plan["items"]:
+         need(time.monotonic() < deadline, "qualification_program_deadline")
+         records.append(run_case(case, helper, body, official, proof, closure_text))
+--- parent/run_once
++++ qualification_v1/run_once.py
+@@ -94,8 +94,8 @@
+         plan = json.loads(Path(roles["case_plan"]["path"]).read_bytes())
+         closure_text = Path(roles["loaded_closure"]["path"]).read_text()
+         summary = qualification_cases.run_all(helper, body, official, proof, closure_text, plan, DEADLINE, records)
+-        need(summary["cases"] == 72 and summary["checks"] == 288 and summary["accepted"] == 5 and
+-             summary["rejected"] == 67 and summary["all_checks_true"], "qualification_fixed_results")
++        need(summary["cases"] == 78 and summary["checks"] == 318 and summary["accepted"] == 5 and
++             summary["rejected"] == 73 and summary["all_checks_true"], "qualification_fixed_results")
+     except BaseException as error:
+         failure = {"type": type(error).__name__, "message": str(error), "traceback": traceback.format_exc()}
+     finally:
+@@ -112,9 +112,9 @@
+                 failure = item
+             else:
+                 secondary.append(item)
+-    report = {"schema": "hepta.omni.cuda-copy.qualification-result.v1", "passed": failure is None,
++    report = {"schema": "hepta.omni.cuda-copy.directory-observation-qualification-result.v1", "passed": failure is None,
+         "failure": failure, "secondary_failures": secondary, "summary": summary, "cases": records,
+-        "not_run": 72 - len(records), "inputs_before": source_before, "inputs_after": source_after,
++        "not_run": 78 - len(records), "inputs_before": source_before, "inputs_after": source_after,
+         "official_reference": proof, "provider_copy_actual_identity": None,
+         "provider_copy_actual_passed": False, "model_calls": 0, "cloud_actions": 0,
+         "source_files_modified": 0, "elapsed_before_result": time.monotonic() - START,
+--- parent/case_plan
++++ qualification_v1/CASE_PLAN.json
+@@ -1 +1 @@
+-{"schema":"hepta.omni.cuda-copy.case-plan.v1","status":"SOURCE_ONLY_NOT_EXECUTED","cases":72,"checks":288,"expected_accepts":5,"expected_rejects":67,"checks_per_case":["expected_classification","first_error_rule","bounded_mock_descriptor_lifecycle","helper_globals_restored"],"items":[{"name":"official_wheel_fixture","group":"fixture","accept":true,"error_type":null,"error_rule":null},{"name":"official_elf","group":"elf","accept":true,"error_type":null,"error_rule":null},{"name":"exact_copy","group":"verify","accept":true,"error_type":null,"error_rule":null},{"name":"short_reads","group":"verify","accept":true,"error_type":null,"error_rule":null},{"name":"missing_official","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"wheel_name","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_version","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_url","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_sha","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"full_sha_false","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"record_sha","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"record_row","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_unique_fixed_official_record_member"},{"name":"record_count","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_unique_fixed_official_record_member"},{"name":"distribution_missing","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"known_missing","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"base","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_already_registered_official_reference"},{"name":"known_owner","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_already_registered_official_reference"},{"name":"known_stat","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_reference_stat_matches_registered_closure"},{"name":"file_symlink","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"parent_uid","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"parent_write","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"file_uid","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_write","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_hardlink","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_special","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_extent","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_extent"},{"name":"body_hash","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_official_member_bytes"},{"name":"early_eof","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_complete_bounded_read"},{"name":"extra_byte","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_read_extent_bound"},{"name":"read_limit","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_complete_bounded_read"},{"name":"changed_before_open","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_changed_before_open"},{"name":"changed_during_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_changed_during_read"},{"name":"changed_parent_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_directory_path_changed"},{"name":"changed_path_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_path_changed"},{"name":"canonical_changed","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_canonical_nonlink_path"},{"name":"deadline_before","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"deadline_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"deadline_final","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"parent_symlink","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_symlink_no_follow"},{"name":"open_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_open_error"},{"name":"read_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_read_error"},{"name":"close_error","group":"verify","accept":false,"error_type":"RuntimeError","error_rule":"provider_cuda_descriptor_close_failed:"},{"name":"read_and_close_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_read_error"},{"name":"empty_regions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_count"},{"name":"too_many_regions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_count"},{"name":"bad_region_shape","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_shape"},{"name":"bad_region_ascii","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"wrong_device","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"wrong_inode","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"shared_permissions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"wx_permissions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"no_executable","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_observed_executable_native_mapping"},{"name":"reversed_address","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"bad_offset","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"zero_inode","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"elf_magic","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_class","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_endian","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_type","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_machine","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_ph_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_sh_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_section_extent"},{"name":"elf_no_load","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_executable_load"},{"name":"elf_wx_load","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"elf_file_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"elf_memory_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"mapped_register_close","group":"integration","accept":true,"error_type":null,"error_rule":null},{"name":"wrong_role","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_exact_mapped_role"},{"name":"aliased_filename","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_exact_mapped_role"},{"name":"unknown_neighbor","group":"integration","accept":false,"error_type":"ValueError","error_rule":"unowned_loaded_file_outside_declared_system_roots"},{"name":"close_hash_change","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_official_member_bytes"},{"name":"repeat_stat_change","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_copy_unchanged"}]}
++{"schema":"hepta.omni.cuda-copy.directory-observation-case-plan.v1","status":"SOURCE_ONLY_NOT_EXECUTED","cases":78,"checks":318,"expected_accepts":5,"expected_rejects":73,"checks_per_case":["expected_classification","first_error_rule","bounded_mock_descriptor_lifecycle","helper_globals_restored"],"items":[{"name":"official_wheel_fixture","group":"fixture","accept":true,"error_type":null,"error_rule":null},{"name":"official_elf","group":"elf","accept":true,"error_type":null,"error_rule":null},{"name":"exact_copy","group":"verify","accept":true,"error_type":null,"error_rule":null},{"name":"short_reads","group":"verify","accept":true,"error_type":null,"error_rule":null},{"name":"missing_official","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"wheel_name","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_version","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_url","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"wheel_sha","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"full_sha_false","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"record_sha","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_whole_official_wheel"},{"name":"record_row","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_unique_fixed_official_record_member"},{"name":"record_count","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_unique_fixed_official_record_member"},{"name":"distribution_missing","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"known_missing","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_existing_verified_official_closure_required"},{"name":"base","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_already_registered_official_reference"},{"name":"known_owner","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_already_registered_official_reference"},{"name":"known_stat","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_reference_stat_matches_registered_closure"},{"name":"file_symlink","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"parent_uid","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"parent_write","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"file_uid","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_write","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_hardlink","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_special","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_ordinary_single_link_root_owned_file"},{"name":"file_extent","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_extent"},{"name":"body_hash","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_official_member_bytes"},{"name":"early_eof","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_complete_bounded_read"},{"name":"extra_byte","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_read_extent_bound"},{"name":"read_limit","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_complete_bounded_read"},{"name":"changed_before_open","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_changed_before_open"},{"name":"changed_during_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_changed_during_read"},{"name":"changed_parent_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_directory_path_changed"},{"name":"changed_path_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_file_path_changed"},{"name":"canonical_changed","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_canonical_nonlink_path"},{"name":"deadline_before","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"deadline_after_read","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"deadline_final","group":"verify","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_deadline"},{"name":"parent_symlink","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_symlink_no_follow"},{"name":"open_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_open_error"},{"name":"read_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_read_error"},{"name":"close_error","group":"verify","accept":false,"error_type":"RuntimeError","error_rule":"provider_cuda_descriptor_close_failed:"},{"name":"read_and_close_error","group":"verify","accept":false,"error_type":"OSError","error_rule":"fixture_read_error"},{"name":"empty_regions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_count"},{"name":"too_many_regions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_count"},{"name":"bad_region_shape","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_region_shape"},{"name":"bad_region_ascii","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"wrong_device","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"wrong_inode","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"shared_permissions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"wx_permissions","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"no_executable","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_observed_executable_native_mapping"},{"name":"reversed_address","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_mapped_backing_device_inode"},{"name":"bad_offset","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"zero_inode","group":"maps","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_private_native_mapping_fields"},{"name":"elf_magic","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_class","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_endian","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf64_little_endian"},{"name":"elf_type","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_machine","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_ph_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_header"},{"name":"elf_sh_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_section_extent"},{"name":"elf_no_load","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_executable_load"},{"name":"elf_wx_load","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"elf_file_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"elf_memory_extent","group":"elf","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_elf_load_extent"},{"name":"mapped_register_close","group":"integration","accept":true,"error_type":null,"error_rule":null},{"name":"wrong_role","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_exact_mapped_role"},{"name":"aliased_filename","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_exact_mapped_role"},{"name":"unknown_neighbor","group":"integration","accept":false,"error_type":"ValueError","error_rule":"unowned_loaded_file_outside_declared_system_roots"},{"name":"close_hash_change","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_fixed_official_member_bytes"},{"name":"repeat_stat_change","group":"integration","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_copy_unchanged"},{"name":"reference_parent_uid","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"reference_parent_write","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"reference_recheck_uid","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"reference_recheck_write","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"},{"name":"reference_recheck_inode","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_directory_path_changed"},{"name":"reference_parent_close_error","group":"reference_observation","accept":false,"error_type":"ValueError","error_rule":"provider_cuda_root_owned_nonwritable_directory"}],"added_checks_per_reference_case":["rejected_directory_stat_saved"]}

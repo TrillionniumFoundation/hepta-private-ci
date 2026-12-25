@@ -1,0 +1,155 @@
+diff --git a/codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs b/codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs
+index 43750ce..f855d91 100644
+--- a/codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs
++++ b/codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs
+@@ -136,11 +136,12 @@ fn exact_source_and_unknown_usage_survive_prepare_commit_and_reopen() {
+     assert_eq!(checked(fs::read(&fixture.0)), journal);
+     drop(control);
+     let mut control = fixture.open();
+-    assert_eq!(control.native_candidate("fixture-candidate"), Some(&prepared));
+-    let committed = checked(control.commit_native_candidate(
+-        "fixture-candidate",
+-        &prepared.preparation_digest,
+-    ));
++    assert_eq!(
++        control.native_candidate("fixture-candidate"),
++        Some(&prepared)
++    );
++    let committed =
++        checked(control.commit_native_candidate("fixture-candidate", &prepared.preparation_digest));
+     let mut expected = prepared;
+     expected.phase = NativeCandidatePhaseV1::Committed;
+     assert_eq!(committed, expected);
+@@ -151,10 +152,9 @@ fn exact_source_and_unknown_usage_survive_prepare_commit_and_reopen() {
+     let mut control = fixture.open();
+     let journal = checked(fs::read(&fixture.0));
+     assert_eq!(
+-        checked(control.commit_native_candidate(
+-            "fixture-candidate",
+-            &committed.preparation_digest,
+-        )),
++        checked(
++            control.commit_native_candidate("fixture-candidate", &committed.preparation_digest,)
++        ),
+         committed
+     );
+     assert_eq!(checked(fs::read(&fixture.0)), journal);
+@@ -224,10 +224,8 @@ fn source_refinement_fences_prepared_commit_and_replay() {
+     let mut control = fixture.open();
+     start(&mut control, "source");
+     let source = checked(control.settle_native("source", output()));
+-    let prepared = checked(control.prepare_native_candidate(
+-        binding(&source),
+-        output().output.into_bytes(),
+-    ));
++    let prepared =
++        checked(control.prepare_native_candidate(binding(&source), output().output.into_bytes()));
+     let mut refined = output();
+     refined.observed_output_tokens = Some(9);
+     checked(control.settle_native("source", refined));
+@@ -237,7 +235,10 @@ fn source_refinement_fences_prepared_commit_and_replay() {
+         Err(Error::StaleRevision)
+     );
+     assert_eq!(checked(fs::read(&fixture.0)), journal);
+-    assert_eq!(control.native_candidate("fixture-candidate"), Some(&prepared));
++    assert_eq!(
++        control.native_candidate("fixture-candidate"),
++        Some(&prepared)
++    );
+     assert!(control.native_candidate.pending_commit_bytes() > 0);
+     drop(control);
+     let mut control = fixture.open();
+diff --git a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+index 980749d..0427a78 100644
+--- a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+@@ -52,10 +52,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+                 2 => OutputGenerationProfile::V2(NativeGenerationProfileV2::from_json(&bytes)?),
+                 _ => return Err("unsupported generation profile schema_version".into()),
+             };
+-            Ok::<_, Box<dyn std::error::Error + Send + Sync>>((
+-                generation.session_id,
+-                profile,
+-            ))
++            Ok::<_, Box<dyn std::error::Error + Send + Sync>>((generation.session_id, profile))
+         })
+         .transpose()?;
+     let intelligence = options
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs b/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
+index 5ef9564..661d75e 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
+@@ -138,7 +138,7 @@ impl AppServerModelDriver {
+                         || durable.native_record(&latest.request.request_id) != Some(latest)
+                     {
+                         return Err(
+-                            "local completion no longer matches the evaluated candidate".into(),
++                            "local completion no longer matches the evaluated candidate".into()
+                         );
+                     }
+                     let existing = durable.native_candidate(&step.request_id).cloned();
+@@ -156,12 +156,13 @@ impl AppServerModelDriver {
+                         || source.request.worker_generation != self.config.generation
+                         || source.request.model != self.config.model
+                         || source.state != NativeReservationState::Released
+-                        || !source.observation.as_ref().is_some_and(|output| {
+-                            output.succeeded() && output.output == previous
+-                        })
++                        || !source
++                            .observation
++                            .as_ref()
++                            .is_some_and(|output| output.succeeded() && output.output == previous)
+                     {
+                         return Err(
+-                            "local completion source identity or observation changed".into(),
++                            "local completion source identity or observation changed".into()
+                         );
+                     }
+                     let decision_bytes = serde_json::to_vec(&json!({
+@@ -202,10 +203,11 @@ impl AppServerModelDriver {
+                     };
+                     completion = Some(prepared.clone());
+                     commit_attempted = true;
+-                    completion = Some(durable.commit_native_candidate(
+-                        &step.request_id,
+-                        &prepared.preparation_digest,
+-                    )?);
++                    completion =
++                        Some(durable.commit_native_candidate(
++                            &step.request_id,
++                            &prepared.preparation_digest,
++                        )?);
+                     control.observe_emission(GenerationCompletionEvidenceV1 {
+                         session_id: config.session_id,
+                         version: decision.version,
+@@ -221,8 +223,7 @@ impl AppServerModelDriver {
+                         || matches!(
+                             error.downcast_ref::<OwnerError>(),
+                             Some(OwnerError::Io(_) | OwnerError::WriterUnavailable)
+-                        )
+-                    {
++                        ) {
+                         GenerationExecutionStopV1::Indeterminate
+                     } else {
+                         GenerationExecutionStopV1::Rejected
+diff --git a/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs b/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs
+index 28c8da6..379a1b6 100644
+--- a/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs
+@@ -295,9 +295,13 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
+                     "version": report["steps"][1]["version"],
+                 })
+             );
+-            assert!(observed.requests()[2].body_json().to_string().contains(
+-                report["profile_digest"].as_str().ok_or("missing V2 digest")?
+-            ));
++            assert!(
++                observed.requests()[2].body_json().to_string().contains(
++                    report["profile_digest"]
++                        .as_str()
++                        .ok_or("missing V2 digest")?
++                )
++            );
+         }
+         if let Some(first) = original.get(request_id) {
+             if index == 4 {

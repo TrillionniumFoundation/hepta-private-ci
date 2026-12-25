@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.e96.mixed96.git-reuse-delivery.v1",
+  "files": {
+    "GIT_FILE_MAP.json": {
+      "bytes": 90831,
+      "sha256": "0cca81ac88412ea78508f25372e5fb607767752e58a0ba1fca24978ca76a0ca3",
+      "lines": 238
+    }
+  },
+  "source_bindings": [
+    {
+      "role": "assembly_map",
+      "path": "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/endpoint_assembly_review_v1/MATERIALIZATION_MAP.json",
+      "bytes": 24134,
+      "sha256": "5fe2731e7d1a6a36884dd5ff3cb21fb4e30146df9e8fb1cb2e710f25abd22828"
+    },
+    {
+      "role": "mixed_inputs",
+      "path": "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/endpoint_admission_review_v1/MIXED_INPUTS.json",
+      "bytes": 31664,
+      "sha256": "753ef999afe533be254e84108bb4db4197069536173d1eaca9bcd0d6338a0a87"
+    },
+    {
+      "role": "baseline_map",
+      "git_path": "research/ndu_completion_20261219/baseline_forward_reuse_20261222/candidate_publication_v1/GIT_FILE_MAP.json",
+      "bytes": 31273,
+      "sha256": "d90d6c4e7128fd9b866e963d15385dcfd5e81a3e75426c913659d67c848b19d1",
+      "git_blob_sha1": "f9fa6e3d075c1c226d11668218ed8af7447f2c17"
+    },
+    {
+      "role": "efficiency_map",
+      "git_path": "research/ndu_completion_20261219/endpoint_efficiency_20261222/revision_02/frozen_publication_v1/SOURCE_FILE_MAP.json",
+      "bytes": 42086,
+      "sha256": "01e8154b0b7e01433cfd530ea4afca5e1f103e404b910dc4fb7e727ea51caf30",
+      "git_blob_sha1": "23ec4a4c204b3d7748a002bde4c2b8727066b98d"
+    },
+    {
+      "role": "actual_freeze",
+      "git_path": "research/ndu_completion_20261219/e96_reference_projection_20261222/endpoint_freeze_actual_v1/frozen/SOURCE_FREEZE.json",
+      "bytes": 33645,
+      "sha256": "f1d88fb6ef7d45ac27e564b213a6e497de1ab2db1469ea1a0cb2ebaf607b6bb6",
+      "git_blob_sha1": "c3ff70a4b401d5bc544be6590a2f2d0947decc40"
+    }
+  ],
+  "mapping": {
+    "canonical_files": 211,
+    "bytes": 7095493,
+    "missing": 0,
+    "exact_actual_freeze_members_matched": 210,
+    "self_freeze_file_bound_separately": true,
+    "git_payloads_copied": 0,
+    "normal_ref_verified_209_at": "1e30bc088bc95e0683e582b4f144b0a4b10a5900",
+    "normal_ref_verified_new_2_at": "21db1e7befa48b9306d3bd89807c4f528e88943e",
+    "final_211_same_commit_readback": "Root responsibility"
+  },
+  "mapping_readback": {
+    "method": "h.binary_read",
+    "chunks": 2,
+    "bytes": 90831,
+    "sha256": "0cca81ac88412ea78508f25372e5fb607767752e58a0ba1fca24978ca76a0ca3",
+    "complete": true
+  },
+  "read_error_preserved": {
+    "tool": "h.read_multiple_files",
+    "error": "max_file_bytes must be 1..65536; larger files require binary_read",
+    "requested_max_file_bytes": 131072,
+    "process_job": false
+  },
+  "scope": {
+    "read_only_source_and_git": true,
+    "create_only_mapping": true,
+    "process_H_started": 0,
+    "science_or_metadata_or_assembly_started": 0,
+    "Git_writes": 0
+  },
+  "publication_group": {
+    "payload_text_lines": 238,
+    "maximum_lines_less_than": 500
+  }
+}

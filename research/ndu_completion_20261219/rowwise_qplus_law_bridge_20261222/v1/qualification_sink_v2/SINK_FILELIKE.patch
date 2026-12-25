@@ -1,0 +1,19 @@
+--- a/source/bridge_io.py
++++ b/source/bridge_io.py
+@@ -1,5 +1,6 @@
+ """Bounded direct gzip/ZIP evidence; no uncompressed spool and no failed-write retry."""
+ import gzip
++import io
+ import json
+ import os
+ from pathlib import Path, PurePosixPath
+@@ -32,6 +33,9 @@
+         except BaseException:
+             self.owner.latch()
+             raise
++
++    def read(self, size=-1):
++        raise io.UnsupportedOperation("write-only evidence sink")
+ 
+     def tell(self):
+         return self.position

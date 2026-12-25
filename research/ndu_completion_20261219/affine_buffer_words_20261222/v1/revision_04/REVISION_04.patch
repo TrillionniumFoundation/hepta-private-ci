@@ -1,0 +1,121 @@
+--- a/source/hia_affine_buffer_coverage.py
++++ b/source/hia_affine_buffer_coverage.py
+@@ -35,7 +35,7 @@
+         "constructors_started": 0, "constructors_returned": 0, "construction_seconds": 0.0,
+         "sexpr_calls_started": 0, "sexpr_calls_returned": 0,
+         "serialized_bytes": 0, "serialization_seconds": 0.0}
+-    record.update(method=COVERAGE_METHOD, function="f1", complete=False, first_error=None,
++    record.update(method=COVERAGE_METHOD, function=theory.function_name, complete=False, first_error=None,
+         limits=dict(COVERAGE_LIMITS), conservation_sources=dict(CONSERVATION_SOURCES),
+         work=work, roots={}, assumptions=[], new_solver_checks=0, new_simplify_calls=0,
+         no_new_assumptions=True, solver_results_used_as_premises=False)
+@@ -85,7 +85,7 @@
+ 
+     try:
+         theory.check_time()
+-        require(theory.function_name == machine.name == "f1"
++        require(theory.function_name == machine.name and machine.name in ("f1","f3")
+                 and machine.t is theory and observed is machine.outcomes
+                 and theory.core_counts["complete"] is True
+                 and getattr(machine,"run_complete",False) is True,
+@@ -172,7 +172,8 @@
+ def check_coverage_record(record, bounds_record, query_record, body, source_identity):
+     started = time.monotonic()
+     require(type(record) is dict and record.get("method") == COVERAGE_METHOD
+-            and record.get("function") == "f1" and record.get("complete") is True
++            and record.get("function") == body["function"] and body["function"] in ("f1","f3")
++            and record.get("complete") is True
+             and record.get("first_error") is None and record["limits"] == COVERAGE_LIMITS
+             and record["conservation_sources"] == CONSERVATION_SOURCES
+             and all(source_identity.get(k) == v for k,v in CONSERVATION_SOURCES.items())
+--- a/source/hia_affine_buffer_proof.py
++++ b/source/hia_affine_buffer_proof.py
+@@ -187,9 +187,9 @@
+             "solver": actual_solver, "solver_after": solver_after,
+             "limits": dict(LIMITS), "proof_limits": dict(PROOF_LIMITS),
+             "memory_bounds_method": METHOD, "memory_bounds_limits": dict(REDUCTION_LIMITS),
+-            "memory_bounds_functions": ["f1"],
++            "memory_bounds_functions": ["f1","f3"],
+             "coverage_method": COVERAGE_METHOD, "coverage_limits": dict(COVERAGE_LIMITS),
+-            "coverage_functions": ["f1"],
++            "coverage_functions": ["f1","f3"],
+             "assumptions": list(ASSUMPTIONS), "unproved": list(UNPROVED),
+             "phase": phase, "first_error": first, "io": files.state(),
+             "actual_queries": {"attempted": len(queries),
+@@ -258,7 +258,7 @@
+                 record = {"function": name, "name": label, "expected": expected,
+                     "query_file": name+"-"+str(index).zfill(2)+"-"+label+".smt2"}
+                 queries.append(record)
+-                if name == "f1" and index == 1:
++                if name in ("f1","f3") and index == 1:
+                     row["memory_bounds_reduction"] = {}
+                     original_fault = violation
+                     violation = reduce_memory_bounds(t, machine, assumptions, violation,
+@@ -267,7 +267,7 @@
+                         row["memory_bounds_reduction"]["query_join"])
+                     fault_context = (tuple(assumptions),original_fault,violation,
+                                      row["memory_bounds_reduction"])
+-                if name == "f1" and index == 3:
++                if name in ("f1","f3") and index == 3:
+                     row["coverage_reduction"] = {}
+                     violation = reduce_coverage(t,machine,reference,observed,
+                         reference_merge,machine_merge,assumptions,violation,
+--- a/source/hia_affine_buffer_receipt.py
++++ b/source/hia_affine_buffer_receipt.py
+@@ -24,11 +24,11 @@
+             and report["unproved"] == list(UNPROVED), "buffer exact bounds and conditional scope")
+     require(report["memory_bounds_method"] == METHOD
+             and report["memory_bounds_limits"] == REDUCTION_LIMITS
+-            and report["memory_bounds_functions"] == ["f1"],
++            and report["memory_bounds_functions"] == ["f1","f3"],
+             "buffer exact conditional bounds-reduction method")
+     require(report["coverage_method"] == COVERAGE_METHOD
+             and report["coverage_limits"] == COVERAGE_LIMITS
+-            and report["coverage_functions"] == ["f1"], "buffer exact frontier-reduction method")
++            and report["coverage_functions"] == ["f1","f3"], "buffer exact frontier-reduction method")
+     subject = report["subject"]
+     require(subject["full_source_sha256"] == PINS["source"][1]
+             and subject["full_flat_image_sha256"] == PINS["image"][1]
+@@ -115,22 +115,15 @@
+                 and m["header_observations"] == m["invariant_checks"],
+                 "buffer decode and explicit index-observation work")
+         query = rows[list(SUBJECTS).index(name)*len(OBLIGATIONS)+1]
+-        if name == "f1":
+-            reduction = check_reduction_record(row["memory_bounds_reduction"], query)
+-            bounds_custody.append({"function":name, **reduction})
+-            require(reduction["byte_records"] == m["byte_loads"]+m["byte_stores"]
+-                    and row["memory_bounds_reduction"]["fault_slots"] == m["memory_access_checks"],
+-                    "buffer reducer consumes the actual complete byte-fault inventory")
+-            coverage_query = rows[list(SUBJECTS).index(name)*len(OBLIGATIONS)+3]
+-            coverage = check_coverage_record(row["coverage_reduction"],
+-                row["memory_bounds_reduction"],coverage_query,row,identity)
+-            coverage_custody.append({"function":name, **coverage})
+-        else:
+-            require("memory_bounds_reduction" not in row and
+-                    "memory_bounds_reduction" not in query, "other bounds goal unchanged")
+-            require("coverage_reduction" not in row and "coverage_reduction" not in
+-                    rows[list(SUBJECTS).index(name)*len(OBLIGATIONS)+3],
+-                    "other coverage goal unchanged")
++        reduction = check_reduction_record(row["memory_bounds_reduction"], query)
++        bounds_custody.append({"function":name, **reduction})
++        require(reduction["byte_records"] == m["byte_loads"]+m["byte_stores"]
++                and row["memory_bounds_reduction"]["fault_slots"] == m["memory_access_checks"],
++                "buffer reducer consumes the actual complete byte-fault inventory")
++        coverage_query = rows[list(SUBJECTS).index(name)*len(OBLIGATIONS)+3]
++        coverage = check_coverage_record(row["coverage_reduction"],
++            row["memory_bounds_reduction"],coverage_query,row,identity)
++        coverage_custody.append({"function":name, **coverage})
+     io = report["io"]
+     require(io["attempted_files"] == io["completed_files"] == 28
+             and io["failures"] == [] and io["returned_write_bytes"] == io["reserved_bytes"]
+--- a/source/run_buffer_words.py
++++ b/source/run_buffer_words.py
+@@ -96,7 +96,7 @@
+     parser.add_argument("--selection-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-buffer-word-qualification.v1","source_revision":3,"passed":False,
++    result = {"schema":"ndu.affine-buffer-word-qualification.v1","source_revision":4,"passed":False,
+         "cases":[],"first_error":None,"cleanup_errors":[],
+         "whole_affine_proved":False,"production_adopted":False,
+         "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,

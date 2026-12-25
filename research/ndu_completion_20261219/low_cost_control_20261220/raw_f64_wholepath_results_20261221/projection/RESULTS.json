@@ -1,0 +1,332 @@
+{
+  "actual_counts": {
+    "completed_groups": 15,
+    "completed_workers": 75,
+    "formal_paths": 286725,
+    "returned_paths": 289125,
+    "trace_rows": 578250,
+    "warmup_paths": 2400
+  },
+  "actual_formal_calls": {
+    "F64_direct_logits": {
+      "actor_decisions": 79350,
+      "f64_dot_calls": 79350,
+      "generator_linear_calls": 273590,
+      "integer_dot_calls": 0,
+      "native_calls": 0
+    },
+    "guarded_HIA_fused": {
+      "actor_decisions": 79350,
+      "f64_dot_calls": 0,
+      "generator_linear_calls": 273590,
+      "integer_dot_calls": 79350,
+      "native_calls": 79350
+    },
+    "guarded_NumPy": {
+      "actor_decisions": 79350,
+      "f64_dot_calls": 0,
+      "generator_linear_calls": 273590,
+      "integer_dot_calls": 79350,
+      "native_calls": 0
+    },
+    "legacy_F64_softmax": {
+      "actor_decisions": 79350,
+      "f64_dot_calls": 79350,
+      "generator_linear_calls": 273590,
+      "integer_dot_calls": 0,
+      "native_calls": 0
+    },
+    "static_T": {
+      "generator_linear_calls": 344070
+    }
+  },
+  "actual_h_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "actual_popen_wait_return": 0,
+  "all_observed_groups_retained": true,
+  "all_ordered_comparisons": {
+    "F64_direct_logits": {
+      "guarded_HIA_fused": {
+        "baseline_over_candidate_wall": 1.1656557911984924,
+        "cpu_change_percent": -14.232429055164053,
+        "wall_change_percent": -14.211381477217222
+      },
+      "guarded_NumPy": {
+        "baseline_over_candidate_wall": 1.2969468652376728,
+        "cpu_change_percent": -22.966425398499425,
+        "wall_change_percent": -22.89583892731455
+      },
+      "legacy_F64_softmax": {
+        "baseline_over_candidate_wall": 1.055499304442924,
+        "cpu_change_percent": -5.258813992655775,
+        "wall_change_percent": -5.258109049367466
+      },
+      "static_T": {
+        "baseline_over_candidate_wall": 0.8040203993975957,
+        "cpu_change_percent": 24.40685789896966,
+        "wall_change_percent": 24.37495376351646
+      }
+    },
+    "guarded_HIA_fused": {
+      "F64_direct_logits": {
+        "baseline_over_candidate_wall": 0.8578861852278278,
+        "cpu_change_percent": 16.594184606578246,
+        "wall_change_percent": 16.56557911984924
+      },
+      "guarded_NumPy": {
+        "baseline_over_candidate_wall": 1.1126327986619369,
+        "cpu_change_percent": -10.183331820080232,
+        "wall_change_percent": -10.123088120122837
+      },
+      "legacy_F64_softmax": {
+        "baseline_over_candidate_wall": 0.9054982717991658,
+        "cpu_change_percent": 10.462713311864613,
+        "wall_change_percent": 10.436433855700855
+      },
+      "static_T": {
+        "baseline_over_candidate_wall": 0.6897579932845579,
+        "cpu_change_percent": 45.05116156196816,
+        "wall_change_percent": 44.97838513448769
+      }
+    },
+    "guarded_NumPy": {
+      "F64_direct_logits": {
+        "baseline_over_candidate_wall": 0.7710416107268545,
+        "cpu_change_percent": 29.813526786607202,
+        "wall_change_percent": 29.694686523767277
+      },
+      "guarded_HIA_fused": {
+        "baseline_over_candidate_wall": 0.8987691187987716,
+        "cpu_change_percent": 11.337908682696952,
+        "wall_change_percent": 11.263279866193688
+      },
+      "legacy_F64_softmax": {
+        "baseline_over_candidate_wall": 0.8138338838187468,
+        "cpu_change_percent": 22.986874875593145,
+        "wall_change_percent": 22.875198475112303
+      },
+      "static_T": {
+        "baseline_over_candidate_wall": 0.6199331838087712,
+        "cpu_change_percent": 61.496929803055345,
+        "wall_change_percent": 61.30770639767316
+      }
+    },
+    "legacy_F64_softmax": {
+      "F64_direct_logits": {
+        "baseline_over_candidate_wall": 0.9474189095063253,
+        "cpu_change_percent": 5.5507158124958655,
+        "wall_change_percent": 5.549930444292395
+      },
+      "guarded_HIA_fused": {
+        "baseline_over_candidate_wall": 1.1043643385570086,
+        "cpu_change_percent": -9.47171493273543,
+        "wall_change_percent": -9.450172820083424
+      },
+      "guarded_NumPy": {
+        "baseline_over_candidate_wall": 1.228751984751123,
+        "cpu_change_percent": -18.690510592163122,
+        "wall_change_percent": -18.616611618125322
+      },
+      "static_T": {
+        "baseline_over_candidate_wall": 0.7617441300181104,
+        "cpu_change_percent": 31.312329032197027,
+        "wall_change_percent": 31.27767718751244
+      }
+    },
+    "static_T": {
+      "F64_direct_logits": {
+        "baseline_over_candidate_wall": 1.2437495376351646,
+        "cpu_change_percent": -19.618579161279335,
+        "wall_change_percent": -19.59796006024043
+      },
+      "guarded_HIA_fused": {
+        "baseline_over_candidate_wall": 1.4497838513448769,
+        "cpu_change_percent": -31.058807855683103,
+        "wall_change_percent": -31.02420067154421
+      },
+      "guarded_NumPy": {
+        "baseline_over_candidate_wall": 1.6130770639767316,
+        "cpu_change_percent": -38.07931821245798,
+        "wall_change_percent": -38.00668161912289
+      },
+      "legacy_F64_softmax": {
+        "baseline_over_candidate_wall": 1.3127767718751244,
+        "cpu_change_percent": -23.845688567841506,
+        "wall_change_percent": -23.825586998188964
+      }
+    }
+  },
+  "comparison_counts": {
+    "formal_primary_pairs": 57345,
+    "repeated_path_comparisons": 231780,
+    "warmup_primary_pairs": 480
+  },
+  "descendant_cleanup": {
+    "complete": true,
+    "final_waitid": "ECHILD",
+    "live_polls": 0,
+    "observed": []
+  },
+  "environment_contract": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "byteorder": "little",
+    "cgroup_limits": {
+      "cpu.max": "200000 100000",
+      "memory.max": "2147483648"
+    },
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "fegetround": 0,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "openblas_identity": {
+      "bytes": 25034001,
+      "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+    },
+    "openblas_threads": 1,
+    "python": "3.14.4",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "formal_decision_modes": {
+    "F64_direct_logits": {
+      "direct_logits": 79350
+    },
+    "guarded_HIA_fused": {
+      "integer_strict": 79350
+    },
+    "guarded_NumPy": {
+      "integer_strict": 79350
+    },
+    "legacy_F64_softmax": {
+      "legacy_softmax": 79350
+    },
+    "static_T": {}
+  },
+  "formal_request_identities": 57345,
+  "formal_routes": {
+    "F64_direct_logits": {
+      "STOP": 35340,
+      "T": 21905,
+      "TI": 100
+    },
+    "guarded_HIA_fused": {
+      "STOP": 35340,
+      "T": 21905,
+      "TI": 100
+    },
+    "guarded_NumPy": {
+      "STOP": 35340,
+      "T": 21905,
+      "TI": 100
+    },
+    "legacy_F64_softmax": {
+      "STOP": 35340,
+      "T": 21905,
+      "TI": 100
+    },
+    "static_T": {
+      "T": 57345
+    }
+  },
+  "formal_totals": {
+    "F64_direct_logits": {
+      "cpu_ns": 6836082603.0,
+      "macs": 425903840,
+      "wall_ns": 6866176285.0
+    },
+    "guarded_HIA_fused": {
+      "cpu_ns": 7970474770.0,
+      "macs": 425903840,
+      "wall_ns": 8003598150.0
+    },
+    "guarded_NumPy": {
+      "cpu_ns": 8874159921.0,
+      "macs": 425903840,
+      "wall_ns": 8905065809.0
+    },
+    "legacy_F64_softmax": {
+      "cpu_ns": 7215534121.0,
+      "macs": 425903840,
+      "wall_ns": 7247244293.0
+    },
+    "static_T": {
+      "cpu_ns": 5494940326.0,
+      "macs": 515646240,
+      "wall_ns": 5520545799.0
+    }
+  },
+  "full_trace_reparsed_by_this_projector": false,
+  "independent_new_samples": false,
+  "natural_fallback_observed": false,
+  "parameter_updates": 0,
+  "primary_mismatches": 0,
+  "primary_pooled_ratios": {
+    "hia_wall_change_percent": -10.123088120122837,
+    "numpy_over_hia_cpu": 1.1133790868269695,
+    "numpy_over_hia_wall": 1.1126327986619369
+  },
+  "publication": "7034e6aed60215b5518f4124dc3a64d41805dce5",
+  "repeatability_mismatches": 0,
+  "round_repetitions": 5,
+  "schema": "hepta.raw96.wholepath.public-results.v1",
+  "scope": [
+    "All path windows include checks, full hex records and Python dictionaries.",
+    "Nested backend/fallback clocks are already included in path clocks.",
+    "RSS is the child process high-water value including imports/setup/all paths, in Linux KiB.",
+    "Stage load snapshots come from the parent driver; common cgroup limits were checked against both worker environments.",
+    "Latency, MAC and native-call totals here explicitly cover formal paths; 2400 warmups are separate real paths.",
+    "The reused 3823 inputs and five rounds are not independent new samples; no bootstrap or CI.",
+    "No global absence of unrelated concurrent work is proved."
+  ],
+  "source_freeze_sha256": "239a7e65e4eedc3b510ade7977278b1cdfbfc0bde02ab4e722528b29bc4794c5",
+  "source_summary_projection_only": true,
+  "targets_read": false,
+  "uninstrumented_production_latency_claimed": false,
+  "unique_input_rows": 3823,
+  "whole_driver_seconds": 112.98802119214088,
+  "whole_outer_seconds": 113.79321847087704
+}

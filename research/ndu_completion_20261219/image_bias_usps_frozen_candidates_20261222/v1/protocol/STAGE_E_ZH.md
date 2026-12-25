@@ -1,0 +1,9 @@
+# E：原Owner与独立metadata
+Owner沿原a242cbb4618a7db9f4fbad0cfe928137ec27b2637024e3e87c1710e8bd7bb372字节，实际Popen→wait→ECHILD及错误收尾不变。
+prepare_identity只执行标准库元数据/哈希；不调用usps_driver、converter、Owner或科学检查。实际PLAN和26pin缺一则拒绝。
+collect_once读取新冻结PLAN的child/owner/final/supervisor时间与输出预算；没有旧900s/1GiB隐含默认值。prelaunch仍30s。
+首次实际child调用前输出根/cache必须新建；owner等候预算、原leader/adopted的5秒等待含义保持，不改称新增TERM宽限。
+子进程返回后才读全保存结果与NPZ；通过必须actual child0、Owner完整ECHILD且observed[]、journal无错、首末身份一致、395科学成员检查全部通过。
+最后outer目录预计401件；真实含RESULT/MANIFEST的总字节和墙钟另行测量并核新上限，较早RESULT快照不可当最终完成。
+H权威terminal/stdout/stderr/双EOF必须另存；collector内部不伪造或自证H成功。首次失败保原partial，不换key或缩范围重跑。
+未来唯一请求仍待根将全部source、实际冻结和receipt发布回读；本交付不运行任何metadata/science，也不分配云资源。

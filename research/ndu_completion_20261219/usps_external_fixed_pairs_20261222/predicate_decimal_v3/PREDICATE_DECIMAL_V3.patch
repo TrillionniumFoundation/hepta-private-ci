@@ -1,0 +1,99 @@
+--- frozen_source_v2/paired_predicates.py
++++ predicate_decimal_v3/paired_predicates.py
+@@ -18,41 +18,55 @@
+-    return True if all(v is True for v in values) else None
+-
+-
+-def assess_external(summary, certificate, binding):
+-    """Caller must bind and independently fold the actual rows and both model identities."""
+-    need(type(binding) is dict and binding["schema"] == "ndu.external-fixed-pair.v1",
+-         "explicit_external_pair_binding")
+-    seed = summary["seed"]
+-    ids = list(range(4000000, 4000512))
+-    need(seed in SELECTED and binding["seed"] == seed
+-         and binding["selected_k"] == SELECTED[seed]
+-         and binding["epsilon"] == [1, 512] and binding["eta"] == 5
+-         and binding["input_ids"] == summary["input_ids"] == ids
+-         and summary["rows"] == 512
+-         and summary["context_law"] ==
+-             "uniform over all 512 candidate-external IDs before revelation",
+-         "fixed_parameters_and_new_context_order")
+-    need(summary["integer_MAC_identity_verified"] is True
+-         and number(summary["mean_integer_MAC_delta"]) ==
+-             number(summary["mean_delta"]["macs"]), "actual_integer_MAC_identity")
+-    d = summary["mean_delta"]
+-    cheap = dict(mean_quality_nondecrease=number(d["quality"]) >= 0,
+-                 mean_pixel_error_nonincrease=number(d["pixel_error"]) <= 0,
+-                 mean_path_MAC_nonincrease=number(d["macs"]) <= 0)
+-    need(summary["cheap_actual_checks"] == cheap, "same_three_cheap_predicates")
+-    gain = summary["root_net_CE_gain"]
+-    root, armijo = None, None
+-    if summary["CE_evaluation_status"] == "not_evaluated":
+-        need(not all(cheap.values()) and gain is None
+-             and summary["CE_rows_completed"] == 0, "uncomputed_CE_retained_unknown")
+-    else:
+-        need(summary["CE_evaluation_status"] == "evaluated"
+-             and summary["CE_rows_completed"] == 512
+-             and gain["denominator_power"] == 160, "complete_uniform_root_interval")
+-        need(all(type(gain[k]) is int and abs(gain[k]).bit_length() <= 16384
+-                 for k in ("lo", "hi")), "bounded_root_grid_integers")
+-        lo = Fraction(gain["lo"], 2 ** 160)
+-        hi = Fraction(gain["hi"], 2 ** 160)
+-        need(lo <= hi, "ordered_root_gain_interval")
+-        root = lo > 0
+-    need(certificate["epsilon"] == [1, 512] and certificate["eta"] == 5
++    return True if all(v is True for v in values) else None
++
++
++def root_grid_integer(text):
++    """Parse the producer's canonical decimal without changing global int limits."""
++    need(type(text) is str and 0 < len(text) <= 5463, "bounded_root_grid_text")
++    negative = text.startswith("-")
++    digits = text[1:] if negative else text
++    need(0 < len(digits) <= 5462 and all("0" <= c <= "9" for c in digits)
++         and (digits == "0" or digits[0] != "0") and not (negative and digits == "0"),
++         "canonical_root_grid_decimal")
++    value = 0
++    for at in range(0, len(digits), 9):
++        part = digits[at:at + 9]
++        value = value * (10 ** len(part)) + int(part)
++        need(value.bit_length() <= 16384, "bounded_root_grid_integers")
++    return -value if negative else value
++
++
++def assess_external(summary, certificate, binding):
++    """Caller must bind and independently fold the actual rows and both model identities."""
++    need(type(binding) is dict and binding["schema"] == "ndu.external-fixed-pair.v1",
++         "explicit_external_pair_binding")
++    seed = summary["seed"]
++    ids = list(range(4000000, 4000512))
++    need(seed in SELECTED and binding["seed"] == seed
++         and binding["selected_k"] == SELECTED[seed]
++         and binding["epsilon"] == [1, 512] and binding["eta"] == 5
++         and binding["input_ids"] == summary["input_ids"] == ids
++         and summary["rows"] == 512
++         and summary["context_law"] ==
++             "uniform over all 512 candidate-external IDs before revelation",
++         "fixed_parameters_and_new_context_order")
++    need(summary["integer_MAC_identity_verified"] is True
++         and number(summary["mean_integer_MAC_delta"]) ==
++             number(summary["mean_delta"]["macs"]), "actual_integer_MAC_identity")
++    d = summary["mean_delta"]
++    cheap = dict(mean_quality_nondecrease=number(d["quality"]) >= 0,
++                 mean_pixel_error_nonincrease=number(d["pixel_error"]) <= 0,
++                 mean_path_MAC_nonincrease=number(d["macs"]) <= 0)
++    need(summary["cheap_actual_checks"] == cheap, "same_three_cheap_predicates")
++    gain = summary["root_net_CE_gain"]
++    root, armijo = None, None
++    if summary["CE_evaluation_status"] == "not_evaluated":
++        need(not all(cheap.values()) and gain is None
++             and summary["CE_rows_completed"] == 0, "uncomputed_CE_retained_unknown")
++    else:
++        need(summary["CE_evaluation_status"] == "evaluated"
++             and summary["CE_rows_completed"] == 512
++             and gain["denominator_power"] == 160, "complete_uniform_root_interval")
++        lo = Fraction(root_grid_integer(gain["lo"]), 2 ** 160)
++        hi = Fraction(root_grid_integer(gain["hi"]), 2 ** 160)
++        need(lo <= hi, "ordered_root_gain_interval")
++        root = lo > 0
++    need(certificate["epsilon"] == [1, 512] and certificate["eta"] == 5

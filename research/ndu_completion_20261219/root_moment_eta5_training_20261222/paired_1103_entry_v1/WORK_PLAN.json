@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.root-moment-pair.work-plan.v1",
+  "status": "predeclared arithmetic workload; no execution or measured performance",
+  "source_lines_new_entry": 92,
+  "fit_implementation_reused": true,
+  "training": {
+    "fits": 2,
+    "seeds": [
+      1103
+    ],
+    "arm": "joint",
+    "modes": [
+      "mean_utility",
+      "root_moment_eta5"
+    ],
+    "updates_per_fit": 600,
+    "total_optimizer_updates": 1200,
+    "total_backward_calls": 1200,
+    "batch_size": 64,
+    "training_contexts": 1078,
+    "score_passes_per_fit": 2,
+    "score_batches_per_pass": 17,
+    "score_contexts_per_pass": 1078,
+    "total_objective_calls": 1268,
+    "total_context_evaluations": 81112,
+    "total_leaf_values": 25955840
+  },
+  "new_root_mode": {
+    "objective": "M_x = sum_leaf p_leaf * exp(-5*(quality_leaf - 5e-6*MAC_leaf))",
+    "fit_loss": "mean_x M_x",
+    "eta": 5,
+    "context_evaluations": 40556,
+    "explicit_moment_exp_elements": 12977920,
+    "log_calls_in_new_training_loss": 0,
+    "probability_detach": false,
+    "reward_detach": false,
+    "continuous_F64": true,
+    "physical_qplus_differentiated": false
+  },
+  "old_mode": {
+    "default_mean_utility_operator_order": "candidate fixture tests require exact parent values and gradients; actual result pending",
+    "new_moment_exp_elements": 0,
+    "final_root_moment_computed_by_this_fit": false
+  },
+  "planned_linear_work": {
+    "scope": "Dense linear forward products in the fully enumerated differentiable tree only; not inference path accounting; excludes reverse, nonlinear, optimizer, reductions, sorting, copying and IO.",
+    "per_context_components": {
+      "draft": 5792,
+      "text_refiner_first": 32000,
+      "image_refiner_first": 49280,
+      "text_refiner_after_image": 32000,
+      "image_refiner_after_text": 492800,
+      "actor_all_nodes": 34560
+    },
+    "per_context": 646432,
+    "total_pair": 52433392384,
+    "physical_path_budget_retained": 18000
+  },
+  "data_payloads": {
+    "training_arrays": 845152,
+    "cohort_arrays": 401408,
+    "shared_batches_and_train_ids_uncompressed": 315824,
+    "shared_batch_npz_actual_bytes": null,
+    "shared_batch_array_sha256": null
+  },
+  "execution_bounds": {
+    "program_deadline_start": "entry main start, includes admission/import/scoring/fits; both fits share one deadline",
+    "work_seconds_in_AUTH": null,
+    "maximum_work_seconds": 7200,
+    "work_deadline_is_checked_by_original_fit": "before each training/scoring batch; external H remains necessary for an in-progress native operation",
+    "H_timeout_seconds": null,
+    "memory_max_bytes": null,
+    "cpu_percent": null,
+    "output_bytes_cap": null,
+    "Root_must_fill_before_dispatch": true,
+    "claimed_aggregate_IO_or_memory_owner": false,
+    "threads": 2,
+    "interop_threads": 1
+  },
+  "source_io": {
+    "fixed_seven_role_bytes": 421416,
+    "source_and_input_reads_before_after": true,
+    "authorization_max_bytes": 65536,
+    "individual_pin_check_max_bytes": 16777216,
+    "original_fit_input_npz_and_output_manifest_IO": "Original common.arrays/npz/manifest unchanged; not hidden in linear MAC counts.",
+    "primary_runtime_files_checked_before_after": 3,
+    "full_runtime_profile_admission": "Root preflight, not newly implemented here"
+  },
+  "failure": {
+    "first_fit_failure_stops_second": true,
+    "automatic_retry": false,
+    "partial_journals_retained": true,
+    "completed_count_scope": "closed fits only; no zero-cost inference for interrupted fit",
+    "new_outer_result": "PAIR_RESULT.json",
+    "outer_result_readback": "exact serialized UTF-8 bytes",
+    "both_fit_result_manifests": "original fit RESULT.json and MANIFEST.json",
+    "pre_authorization_failure": "nonzero H before output creation; no successful result manufactured",
+    "late_source_or_result_failure": "nonzero, first fit error retained separately"
+  },
+  "physical_and_scientific_limits": {
+    "physical_qplus_evaluation": "not_run",
+    "certified_160bit_CE": "not_run",
+    "epsilon_robust_acceptance": "not_run",
+    "external_inputs_read": false,
+    "old_results_or_profiles_modified": false,
+    "observed_speedup_or_quality_gain": null
+  }
+}

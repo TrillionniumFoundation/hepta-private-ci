@@ -1,0 +1,100 @@
+{
+  "filter": {
+    "all_other_top_level_fields": "copied without numeric conversion",
+    "exact_expression": "[entry for entry in original['entries'] if entry.get('context_id') == 'ctx-730c8de8bab3429a9e0eac43c4e676e9']",
+    "excluded_entry_context": null,
+    "excluded_entry_count": 1803,
+    "included_entry_count": 4,
+    "original_entry_count": 1807,
+    "unattributed_history_is_this_study_cost": false
+  },
+  "filtered_record": {
+    "adoption_wall_ns": null,
+    "context": {
+      "id": "ctx-730c8de8bab3429a9e0eac43c4e676e9",
+      "sha256": "c670eab7e9a812fc4094a1ef92167732f0777064c3f21c40e7c092a9a1c56108"
+    },
+    "context_tool_wall_ns_before_evaluation": "22392406808",
+    "entries": [
+      {
+        "context_id": "ctx-730c8de8bab3429a9e0eac43c4e676e9",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-5e480d16133784495d2de4de9591da0fbf8887ffa695527321f4576ac2024109",
+        "sequence": 2284,
+        "status": "completed",
+        "tool": "hia_candidate",
+        "wall_ns": "66210629"
+      },
+      {
+        "context_id": "ctx-730c8de8bab3429a9e0eac43c4e676e9",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-86b3b08085da06c2ffea171dd38d23439de801c7f61aa01f27cf88211e0445ed",
+        "sequence": 2285,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "81843941"
+      },
+      {
+        "context_id": "ctx-730c8de8bab3429a9e0eac43c4e676e9",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-b8253f82e4f6ff2163e52955116c0e90bbff7a3af675b32e238a7b0b335ddf4e",
+        "sequence": 2286,
+        "status": "completed",
+        "tool": "hia_emit",
+        "wall_ns": "251386623"
+      },
+      {
+        "context_id": "ctx-730c8de8bab3429a9e0eac43c4e676e9",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-bd575a7fb4710658fcd9ee2cdde5820bc7d76565e7088e7547175f0048bb1f85",
+        "sequence": 2290,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "21992965615"
+      }
+    ],
+    "entries_truncated": false,
+    "evaluation_wall_ns_through_report": "7350094056",
+    "external_cost_source": "caller-supplied report, independently unmeasured",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "failed_attempts_retained": true,
+    "full_search_cost_complete": false,
+    "future_execution_count": "0",
+    "native_child_wall_ns": "259438977",
+    "net_optimization_benefit_proved": false,
+    "schema": "hepta.hia.agent.cost-ledger.v1",
+    "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+    "unattributed_discovery_artifact_read_wall_ns": "150314273865"
+  },
+  "nesting": {
+    "evaluation_wall_ns_through_report": "7350094056",
+    "independent_validation_elapsed_seconds_inside_verify": 21.267822598980274,
+    "native_child_is_inside_evaluation_not_an_additional_phase": true,
+    "native_child_wall_ns": "259438977",
+    "preparation_context_tool_wall_ns": "22392406808",
+    "unknown_external_costs_must_not_be_replaced_by_zero": true
+  },
+  "original": {
+    "bytes": 400981,
+    "path": "originals/cost_ledger.json",
+    "sha256": "bc712bbadd3c4755a3f9268f4bbdd4c3fb8c9b305c520c11d9d017b2c9ff8c0e"
+  },
+  "representation": "context-filtered derivative; unrelated null-context history excluded"
+}

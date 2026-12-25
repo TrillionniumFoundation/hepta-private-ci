@@ -1,0 +1,39 @@
+--- a/run_rescore.py
++++ b/run_rescore.py
+@@ -12,7 +12,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1")
++SOURCE, OUTPUT = ROOT / "source_v4", ROOT / "run_v4"
+-SOURCE, OUTPUT = ROOT / "source_v3", ROOT / "run_v1"
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ WRITES = dict(reserved_bytes=0, returned_bytes=0, files={}, attempts=[], cleanup_errors=[])
+ FINAL_DEADLINE = float("inf")
+@@ -61,7 +61,8 @@
+ 
+ def put(name, raw, emergency=False):
+     need("/" not in name and "\\" not in name and len(WRITES["attempts"]) < 28, "bounded_output_name")
++    limit = (6 if name == "RESULT.json" else 4) << 20
++    need(len(raw) <= limit and WRITES["reserved_bytes"] + len(raw) <= (8 << 20) - (0 if emergency else 65536),
+-    need(len(raw) <= 4 << 20 and WRITES["reserved_bytes"] + len(raw) <= (8 << 20) - (0 if emergency else 65536),
+          "whole_output_write_cap")
+     WRITES["reserved_bytes"] += len(raw)
+     item = dict(name=name, expected=pin(raw), returned=0, readback=False)
+@@ -146,7 +147,7 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
++    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=4, passed=False,
+-    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=3, passed=False,
+                   first_error=None, final_errors=[], outputs={}, source_before={}, source_after={},
+                   input_before={}, input_after={}, current_epoch=None, study=None,
+                   authorization=auth, authorization_pin=auth_pin, runtime_preflight_status="not_started")
+@@ -166,7 +167,7 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         plan = json.loads(source_raw["RESCORE_PLAN.json"])
+         need(auth["profile"] == plan["profile"] and plan["source_root"] == str(SOURCE)
++             and plan["output"] == str(OUTPUT) and plan["source_revision"] == 4
+-             and plan["output"] == str(OUTPUT) and plan["source_revision"] == 3
+              and len(plan["columns"]) == 7, "fixed_seven_plan")
+         column_sources(plan, json.loads(source_raw["COLUMNS_CATALOG.json"]),
+                        json.loads(source_raw["SAME_MU_ACTUAL_MANIFEST.json"]),

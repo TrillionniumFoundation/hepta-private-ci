@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.visibility32.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "publication_prefix": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/q32_source_v1",
+  "source_only": true,
+  "load_order": [
+    {
+      "name": "seven_lp_identity.js",
+      "blob": "a28baa9411c53f7a4a5640387483711a0e9ee051",
+      "bytes": 2231,
+      "sha256": "a51c61c0dfce637bcabbcd27ddd69d2e3a5514012082a571b55e75481ec4bc53",
+      "lines": 5,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "seven_lp_exact.js",
+      "blob": "09a79c2033d40c403391ddf8bd540a119d8cf4fd",
+      "bytes": 10567,
+      "sha256": "a2a151bce9e47dc78a9797638b78cbdade1a12d99a6135a2d3d30787da25ff33",
+      "lines": 142,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "seven_lp_catalog.js",
+      "blob": "b1b2a2877da82d3ccc88a55632439e06fdcb395f",
+      "bytes": 8642,
+      "sha256": "fc89a147d90acce433d7fecb37332a27ee4b5a7370a0bfa8b5a9df229d7a84a8",
+      "lines": 111,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "conditional12_work.js",
+      "blob": "cd7e65a18b53409cc3cf377960a12fd1c027b0a7",
+      "bytes": 3551,
+      "sha256": "99ebf9e81fa0e6df845377a88487feb8cc0bfff52ba6edc6eb855ab5c0a06f8d",
+      "lines": 77,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "conditional12_exact.js",
+      "blob": "91e20dc35e989f835aca89b5ef1e521af087ecc1",
+      "bytes": 11154,
+      "sha256": "c530c605c3093015e4cdd011b0abb92e7541289c27933a7e5271437bda95ba37",
+      "lines": 190,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "visibility12_builder.js",
+      "blob": "6d60dfb36b4b05f377b11ed35301cba23e3fd99d",
+      "bytes": 4195,
+      "sha256": "37163c3672e5b33288acb026b4fe60700c054d04e1324b08d7c74d204942c5fb",
+      "lines": 69,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "visibility12_packet.js",
+      "blob": "ee9f3fe405c922c314e4f13b0fdc274995b80575",
+      "bytes": 9102,
+      "sha256": "26688b6dde8b673f0a444cb985fe0b3a59dad7bd77386598358c4c8d09381c74",
+      "lines": 123,
+      "kind": "unchanged_dependency"
+    },
+    {
+      "name": "conditional12_weights.js",
+      "bytes": 4941,
+      "sha256": "2bf8ce221770c59a0b4014ee0ee6fd9ec5a1ea228e3d4c643d88d050d4e243af",
+      "blob": "469a84528bf37e21868089bb7e1a44a50de4fa60",
+      "lines": 81,
+      "kind": "new_source"
+    },
+    {
+      "name": "visibility32_selection.js",
+      "bytes": 6881,
+      "sha256": "08a8e6523d7d5a811830c24bf81fdd3a4e7a0ef5405af6b575b12702c24ccaee",
+      "blob": "e668ff415941dc52aec482604c5ea716af7e2281",
+      "lines": 99,
+      "kind": "new_source"
+    },
+    {
+      "name": "root_visibility32.js",
+      "bytes": 7016,
+      "sha256": "c8fad3593a827cd27090568c67f7eebbe6ac4aa2691c759041dd1189f7771b3f",
+      "blob": "ded40ca8df2c583edbeaba59ef3dad41d4d8a0a0",
+      "lines": 91,
+      "kind": "new_source"
+    },
+    {
+      "name": "visibility32_qualification.js",
+      "bytes": 9516,
+      "sha256": "ec1ef5d4e1ec9740f02901ffe3a0e0dde9c9aac3703dd1dd91fa503bd0928319",
+      "blob": "47b3b004b52c5554ddcb172907e8ada919ecfc2b",
+      "lines": 145,
+      "kind": "new_source"
+    },
+    {
+      "name": "run_visibility32.js",
+      "bytes": 1315,
+      "sha256": "41b7c6476270382627b2c22790046d81459844621a21b2217d639572546f0095",
+      "blob": "5a06f45ffc424207e3245ed4ed1bc4d1079a0bbf",
+      "lines": 20,
+      "kind": "new_source"
+    }
+  ],
+  "inputs": [
+    {
+      "argument": "packetText",
+      "name": "WORD_PACKET.json",
+      "blob": "493c4c1d436bff24cc8be24116631b55a6403b06",
+      "bytes": 1123530,
+      "sha256": "a3dba7b0ed8bd997f1501904e830c0f9f8d628208486cbc26d4a3de97fd471d2",
+      "ref": "d03309dfd067cd07c7ed76390900b947308f17aa",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/WORD_PACKET.json",
+      "read_scope": "retained exact packet identity; not re-decoded in this source-only turn"
+    },
+    {
+      "argument": "expectedText",
+      "name": "EXPECTED_PLAN.json",
+      "blob": "099d4616a8ea5f4f460f2bbec2e3bc1d2fe29884",
+      "bytes": 23781,
+      "sha256": "1aa39e6a671f8de5c4b243038d2e1cb0a759459ddbc0909dab31c16425f8eb1c",
+      "ref": "d03309dfd067cd07c7ed76390900b947308f17aa",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/EXPECTED_PLAN.json"
+    },
+    {
+      "argument": "featureText",
+      "name": "FEATURE.json",
+      "blob": "8aa18800bd13c6842820e41bd46f61ea40ec7464",
+      "bytes": 31736,
+      "sha256": "9eb180178edc000d92eeac359163cddc219b8a6e77ba0dabba47b318f9877124",
+      "ref": "04259194bb0dd78baaae244e3dcbcf05739ec098",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/feature_actual_v1/FEATURE.json"
+    },
+    {
+      "argument": "bindingText",
+      "name": "FEATURE_ACTUAL_BINDING.json",
+      "blob": "a3659379cec0b24285dcc15aa1024d23e17e54f0",
+      "bytes": 867,
+      "sha256": "b07a3da4847e74e97ef4bb7817e2dedfd7bf714c6151a16ca1c3b82c58298ef7",
+      "ref": "04259194bb0dd78baaae244e3dcbcf05739ec098",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/feature_actual_v1/FEATURE_ACTUAL_BINDING.json"
+    },
+    {
+      "argument": "optimumText",
+      "name": "CONDITIONAL12_RESULT.json",
+      "blob": "8adf1acb20b44f3489c851974d643c7820c24d8d",
+      "bytes": 67269,
+      "sha256": "dbaa22e4d9810a89d978d3c6a524fca8bb27443784197e17795cefd888517d92",
+      "ref": "d3099e89bafb2556159be05a16d3f5c0d82f97e7",
+      "path": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/conditional12_actual_v1/RESULT.json"
+    },
+    {
+      "argument": "bundleText",
+      "name": "WHOLE_POLICY_BUNDLES.json",
+      "blob": "1e7024adee17390751516b93acf9e4b3218b6124",
+      "bytes": 8474,
+      "sha256": "536aabaa35c9d3cf68c38637782c20be1c0a1a0e2ddba7ee63328724589265fe",
+      "source_index_blob": "4d5fcbd647b2f0cd773841e57338d36dc4a40093",
+      "read_scope": "full original immutable bundle JSON; no weight-file reads"
+    }
+  ],
+  "required_actual_sources": {
+    "conditional12_original_status": "exact_conditional_matrix_optimum",
+    "feature_binding": {
+      "schema": "hepta.visibility-bit.actual-binding.v1",
+      "feature": {
+        "bytes": 31736,
+        "sha256": "9eb180178edc000d92eeac359163cddc219b8a6e77ba0dabba47b318f9877124"
+      },
+      "source": {
+        "feature_module": {
+          "bytes": 11599,
+          "sha256": "fdc33ce516d0eafb4c2c66cb6c56eba4097bcf51866fe71c8ff99f5bffc2d073"
+        },
+        "source_freeze": {
+          "bytes": 659,
+          "sha256": "1f892e72200f576b017b62428bea31fe390ccc0a1248235b5aa4f7c5d09aeb88"
+        }
+      },
+      "producer_result": {
+        "bytes": 14191,
+        "sha256": "d68662e5cf5d1fb11ef882c9f8f79caa42ddb883fa07f272ec7ed6694f704659"
+      },
+      "producer_manifest": {
+        "bytes": 215,
+        "sha256": "0a31cbd304ceeb4b5a7554d8eb8f336ca02188f2f263dc244b192b3e21161a85"
+      },
+      "H": {
+        "job_id": "1a2adb48c09-d253-2752e",
+        "request_digest": "7e4310f0d81ca434d101ef5cec7dde4f088b63382fe87664fb0b8e607a68af5d",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "stdout_bytes": 453,
+        "stderr_bytes": 0
+      }
+    }
+  },
+  "actual_new_qualification": null,
+  "actual_new_Q32": null,
+  "execution_scope": "same saved finite table and public prototype bit only; Root is sole executor",
+  "excluded_old_replays": [
+    "conditional28",
+    "builder4",
+    "feature8",
+    "sevenLP",
+    "constantQ32",
+    "model",
+    "AD",
+    "RNG",
+    "H",
+    "host",
+    "ref"
+  ]
+}

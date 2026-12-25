@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.ndu.prospective-participant-sensitivity.v1",
+  "source": "scores/EXACT_CONDITIONAL_CONTEXTS.csv",
+  "source_sha256": "3c635fbdf6489357e9c73dddd95058de6533b0467b3b5380990394b979a49884",
+  "rho": 2,
+  "arithmetic": "80-digit Decimal on previously saved float64-derived inputs",
+  "status": "post-score descriptive sensitivity; not preregistered, no new model calls",
+  "scope": "Finite frozen cohort composition only; no p-value or population confidence interval",
+  "comparisons": [
+    {
+      "omitted_participant": null,
+      "values": {
+        "conditional_nll": {
+          "contexts": 48,
+          "ce_rho_2": "0.44626574132284280743705389625097133719233541206057991742823677055452947759785948",
+          "expected_missing_accuracy": "0.50645472497331362166666666666666666666666666666666666666666666666666666666666667",
+          "mean_exact_caption_probability": "0.096954079541338561805971144790820834839097916666666666666666666666666666666666667"
+        },
+        "ndu": {
+          "contexts": 48,
+          "ce_rho_2": "0.44794339756327978439729830363669950923862799670660437121260852892625478403921858",
+          "expected_missing_accuracy": "0.51224955475715997104166666666666666666666666666666666666666666666666666666666667",
+          "mean_exact_caption_probability": "0.11345102800553499815527717556130042702083145833333333333333333333333333333333333"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "0.00167765624043697696024440738572817204629258464602445378437175837172530644135910",
+        "expected_missing_accuracy": "0.00579482978384634937500000000000000000000000000000000000000000000000000000000000",
+        "mean_exact_caption_probability": "0.016496948464196436349306030770479592181733541666666666666666666666666666666666663"
+      }
+    },
+    {
+      "omitted_participant": "P01",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.42920032297561991406489564780852176257478216298980291241310733503337565795656527",
+          "expected_missing_accuracy": "0.487169644229527712",
+          "mean_exact_caption_probability": "0.0915370540045105559874992364897350018069175"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.42832805009147611608112388440454154342274542537060325678950916659928847316814105",
+          "expected_missing_accuracy": "0.49158907239163202875",
+          "mean_exact_caption_probability": "0.11156893009381077231256070112081051242499775"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "-0.00087227288414379798377176340398021915203673761919965562359816843408718478842422",
+        "expected_missing_accuracy": "0.00441942816210431675",
+        "mean_exact_caption_probability": "0.02003187608930021632506146463107551061808025"
+      }
+    },
+    {
+      "omitted_participant": "P13",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.45968562778717058865682299805949472013528823006432988963953586673632855277763546",
+          "expected_missing_accuracy": "0.5191966322101696515",
+          "mean_exact_caption_probability": "0.091520543796522905986663786851534685375"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.46461989058284423455094451656665425650163633580689664768126868815661545746676909",
+          "expected_missing_accuracy": "0.52842734648477082975",
+          "mean_exact_caption_probability": "0.1111901920660050547570471801628685299"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "0.00493426279567364589412151850715953636634810574256675804173282142028690468913363",
+        "expected_missing_accuracy": "0.00923071427460117825",
+        "mean_exact_caption_probability": "0.019669648269482148770383393311333844525"
+      }
+    },
+    {
+      "omitted_participant": "P19",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.44826053422852544991145965478597355530603433880387033403882981499315314099850799",
+          "expected_missing_accuracy": "0.51248676588726565825",
+          "mean_exact_caption_probability": "0.1103475187404043636415897686480503439319175"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.44637160080783775244197715740560960185442164332110679289466671439769127487170828",
+          "expected_missing_accuracy": "0.51398877413104255125",
+          "mean_exact_caption_probability": "0.12167678052034726506549386367240111242499775"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "-0.00188893342068769746948249738036395345161269548276354114416310059546186612679971",
+        "expected_missing_accuracy": "0.00150200824377689300",
+        "mean_exact_caption_probability": "0.01132926177994290142390409502435076849308025"
+      }
+    },
+    {
+      "omitted_participant": "P27",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.43958699145603306346325434888457883140785047792924022035565719145487108909326315",
+          "expected_missing_accuracy": "0.4969009116006592495",
+          "mean_exact_caption_probability": "0.0915544198624416459777754900076349743069175"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.44404083053123573428666267075717769258045064419800422832833875286414167708026646",
+          "expected_missing_accuracy": "0.5058624615398140065",
+          "mean_exact_caption_probability": "0.11123645303546179420007747075210138252499775"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "0.00445383907520267082340832187259886117260016626876400797268156140927058798700331",
+        "expected_missing_accuracy": "0.0089615499391547570",
+        "mean_exact_caption_probability": "0.01968203317302014822230198074446640821808025"
+      }
+    },
+    {
+      "omitted_participant": "P30",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.44709645199002841879709719460792630061534613312852267199049457445491967830551579",
+          "expected_missing_accuracy": "0.50589643086171959825",
+          "mean_exact_caption_probability": "0.0894308802929967114150745779989850018069175"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.44936092139860506952176705557235074915727980922954399567573221833266358314829586",
+          "expected_missing_accuracy": "0.51162320204857195025",
+          "mean_exact_caption_probability": "0.10349217121821947682345504867356051242499775"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "0.00226446940857665072466986096442444854193367610102132368523764387774390484278007",
+        "expected_missing_accuracy": "0.00572677118685235200",
+        "mean_exact_caption_probability": "0.01406129092522276540838047067457551061808025"
+      }
+    },
+    {
+      "omitted_participant": "P31",
+      "values": {
+        "conditional_nll": {
+          "contexts": 40,
+          "ce_rho_2": "0.45435208916241780981315364078213552157571501269619564062008158136253542776141802",
+          "expected_missing_accuracy": "0.5170779650505398605",
+          "mean_exact_caption_probability": "0.1073340605511551878272240087489850018069175"
+        },
+        "ndu": {
+          "contexts": 40,
+          "ce_rho_2": "0.45568332306824681531717159204021243679862745411106744830213853187950021842064775",
+          "expected_missing_accuracy": "0.52200647194712845975",
+          "mean_exact_caption_probability": "0.12154164109936562577302878898606051242499775"
+        }
+      },
+      "ndu_minus_conditional_nll": {
+        "ce_rho_2": "0.00133123390582900550401795125807691522291244141487180768205695051696479065922973",
+        "expected_missing_accuracy": "0.00492850689658859925",
+        "mean_exact_caption_probability": "0.01420758054821043794580478023707551061808025"
+      }
+    }
+  ],
+  "negative_leave_one_participant_out_ce_differences": 2,
+  "script_sha256": "e29f10ea7587d393263a5a22dcb7ea5b5fe28e59da2d90ae757244721a464e2f"
+}

@@ -1,0 +1,38 @@
+--- /home/qian-qi/.cache/ndu-interval-policy-column-source-282018167c22-v1/core_v1/interval_policy_fixtures.py
++++ /home/qian-qi/.cache/ndu-interval-policy-column-source-282018167c22-v1/execution_v1/source/interval_policy_fixtures_observed.py
+@@ -10,9 +10,12 @@
+ from policy_column_information_fixtures import attach_information
+ from policy_column_math import ColumnError
+ 
+-def run():
++def run(progress=None):
+     deadline = time.monotonic() + 20
+     result, work_reports = [], []
++    def notify(kind, row):
++        if progress is not None:
++            progress(kind, row)
+     def work():
+         return lp.Work(deadline)
+     def direct(columns, budget, eta=F(1)):
+@@ -26,13 +29,19 @@
+         work_reports.append(dict(w.counts))
+         return value
+     def positive(name, function):
+-        result.append(dict(name=name, outcome="return", detail=function()))
++        notify("start", {"name": name})
++        row = dict(name=name, outcome="return", detail=function())
++        result.append(row)
++        notify("return", row)
+     def reject(name, message, function, error_type=ValueError):
++        notify("start", {"name": name})
+         try:
+             function()
+         except error_type as exc:
+             assert str(exc) == message, (name, str(exc), message)
+-            result.append(dict(name=name, outcome="specified_reject", code=message))
++            row = dict(name=name, outcome="specified_reject", code=message)
++            result.append(row)
++            notify("return", row)
+         else:
+             raise AssertionError((name, "missing rejection"))
+ 

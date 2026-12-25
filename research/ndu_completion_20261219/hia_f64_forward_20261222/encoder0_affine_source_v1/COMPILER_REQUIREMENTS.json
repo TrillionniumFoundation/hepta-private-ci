@@ -1,0 +1,46 @@
+{
+  "schema": "ndu.encoder0.affine.compiler-inputs.v1",
+  "commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+  "tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+  "normal_repository": "https://github.com/TrillionniumFoundation/Hepta.git",
+  "known_local_exact_checkout_or_archive": null,
+  "contract": {
+    "path": "docs/HIA_SELFHOST_CORE_SUPPORT.json",
+    "bytes": 171295,
+    "sha256": "bc309c5904b12ed57b8530b71de18c9044b4d24cd87c9f4fe5768e77e6b21257",
+    "url": "https://github.com/TrillionniumFoundation/Hepta/blob/d3e2c90173cf733e42b299d0c4274df4b593a12f/docs/HIA_SELFHOST_CORE_SUPPORT.json"
+  },
+  "mandatory_source_set": "all tracked hepta/**, tools/**, examples/hia_bootstrap/**, the contract itself, union every exact key of contract.source_identity.files",
+  "cold_manifest_members": 915,
+  "cold_members_outside_three_prefixes": 355,
+  "extra_top_level": [
+    ".github",
+    "MANIFEST.in",
+    "README.md",
+    "benchmarks",
+    "docs",
+    "evidence",
+    "examples",
+    "experiments",
+    "pyproject.toml",
+    "review-evidence",
+    "rust",
+    "setup.py",
+    "tests"
+  ],
+  "warning": "The unmodified NativeBuild requires all 915 cold manifest members, including exact docs/tests/evidence/archive bytes; these are not optional merely because no test runs. Do not truncate this check.",
+  "git_requirements": [
+    "HEAD exactly fixed commit",
+    "HEAD^{tree} exactly fixed tree",
+    "git ls-tree -rz over the original NativeBuild selectors",
+    "actual complete bytes/mode verified against each Git blob",
+    "contract source_identity.files all hashes equal"
+  ],
+  "runtime_dependencies": [
+    "Linux x86_64 LP64",
+    "isolated Python >=3.11 with actual full identity",
+    "normal local git executable",
+    "GNU ld and its normal libc linkage"
+  ],
+  "no_root_owned_source_claim_invented": true
+}

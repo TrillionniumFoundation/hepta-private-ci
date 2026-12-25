@@ -1,0 +1,44 @@
+--- a/preparation_v1/byte_inputs.py
++++ b/preparation_v1/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3")
+ COMMIT = "17a779bd834e64f50acdef296e2813e9d23daea1"
+ URL = "https://github.com/TrillionniumFoundation/Hepta.git"
+ PYTHON = Path("/usr/bin/python3.14")
+@@ -131,6 +131,10 @@
+                 before = path.lstat()
+                 require(stat.S_ISLNK(before.st_mode), "expected_symlink")
+                 data = os.readlink(path).encode("utf-8", "strict")
++                resolved = path.resolve(strict=True)
++                require(resolved == root or root in resolved.parents,
++                        "tree_symlink_resolved_containment:" + rel)
++                check_time(deadline)
+                 require(stamp(path.lstat()) == stamp(before), "stable_symlink")
+                 observed = {"mode": "120000", "bytes": len(data), "sha256": sha256(data).hexdigest()}
+             else:
+--- a/preparation_v1/git_materialize.py
++++ b/preparation_v1/git_materialize.py
+@@ -11,7 +11,7 @@
+ import shutil
+ import sys
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3")
+ if len(sys.argv) != 2:
+     raise SystemExit("expected exact EXECUTION_BINDINGS SHA256")
+ raw_binding = (ROOT / "preparation_v1/EXECUTION_BINDINGS.json").read_bytes()
+--- a/preparation_v1/qualify_owned.py
++++ b/preparation_v1/qualify_owned.py
+@@ -8,7 +8,7 @@
+ import os
+ import sys
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3")
+ if len(sys.argv) != 3:
+     raise SystemExit("expected execution-binding and actual-materialization RESULT SHA256")
+ raw_binding = (ROOT / "preparation_v1/EXECUTION_BINDINGS.json").read_bytes()

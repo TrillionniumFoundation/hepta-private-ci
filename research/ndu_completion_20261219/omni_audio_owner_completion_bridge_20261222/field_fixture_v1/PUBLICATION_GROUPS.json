@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.audio-owner.field-fixture.publication-groups.v1",
+  "limits": {
+    "actual_added_deleted_lines_per_group": 499
+  },
+  "groups": [
+    {
+      "id": "entry",
+      "files": [
+        "source_v1/run_fields.py",
+        "SOURCE_FREEZE.json",
+        "REQUEST.proposed.json",
+        "CASE_PLAN.json"
+      ],
+      "actual_new_text_lines": 343
+    },
+    {
+      "id": "unchanged_fields",
+      "files": [
+        "source_v1/audio_input.py",
+        "source_v1/audio_owner_binding.py",
+        "source_v1/test_audio_owner_binding.py",
+        "PROTOCOL_ZH.md",
+        "SOURCE_BINDINGS.json"
+      ],
+      "actual_new_text_lines": 357
+    },
+    {
+      "id": "indexes",
+      "files": [
+        "PUBLICATION_GROUPS.json",
+        "SOURCE_MANIFEST.json",
+        "BLOB_INDEX.json"
+      ],
+      "scope": "metadata only; exact line total is recorded in BLOB_INDEX"
+    }
+  ],
+  "note": "Immutable Git blobs are the deliverable; Root alone creates trees/commits/refs or host files. Reused source bytes are unchanged."
+}

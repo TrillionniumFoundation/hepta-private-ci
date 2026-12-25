@@ -1,0 +1,235 @@
+{
+  "schema": "hepta-recursive-ndu-analytic-check-v1",
+  "scope": "Known Gaussian BSDE and localized deterministic driver; no neural training or full HJB solver.",
+  "source_sha256": "1b8434561102a0d1631d5ea213e323751631d9da70159aef1bd51153f0007d2c",
+  "gaussian_cases": [
+    {
+      "parameters": {
+        "T": 0.8,
+        "x": 0.4,
+        "b": 0.25,
+        "sigma": 0.3,
+        "a": 0.9,
+        "gamma": 0.6,
+        "r": 0.2,
+        "delta": 0.3,
+        "nu": 0.35
+      },
+      "Y0": 0.43313965172675734,
+      "analytic_gradient": {
+        "x": 0.5273810934004823,
+        "b": 0.36273185012804504,
+        "sigma": 0.01368173555123206,
+        "a": 0.5380534569695226,
+        "gamma": -0.2123328852819726,
+        "r": 0.38145635811685313,
+        "delta": -0.3174612143583712,
+        "nu": 0.1088195550384135
+      },
+      "adjoint_gradient": {
+        "x": 0.5273810934004823,
+        "b": 0.362731850128045,
+        "sigma": 0.01368173555123206,
+        "a": 0.5380534569695226,
+        "gamma": -0.2123328852819726,
+        "r": 0.38145635811685236,
+        "delta": -0.31746121435837077,
+        "nu": 0.1088195550384135
+      },
+      "central_difference_gradient": {
+        "x": 0.5273810934014467,
+        "b": 0.3627318501259191,
+        "sigma": 0.013681735552828476,
+        "a": 0.538053456969334,
+        "gamma": -0.21233288528127445,
+        "r": 0.38145635811726025,
+        "delta": -0.317461214371928,
+        "nu": 0.10881955503777573
+      },
+      "maximum_adjoint_error": 7.771561172376096e-16,
+      "maximum_finite_difference_error": 1.3556766820244093e-11,
+      "quadrature_256_to_512_difference": 1.2045919817182948e-14,
+      "encoder_phi_gradient": {
+        "adjoint": 0.6670901800222075,
+        "finite_difference": 0.6670901797817264
+      },
+      "drop_nu_P_from_Q_sigma_gradient": -0.11327441199358369,
+      "drop_nu_P_sigma_error": 0.12695614754481577
+    },
+    {
+      "parameters": {
+        "T": 0.8,
+        "x": 0.4,
+        "b": 0.25,
+        "sigma": 0.3,
+        "a": 0.9,
+        "gamma": 0.6,
+        "r": 0.2,
+        "delta": 0.0,
+        "nu": -0.4
+      },
+      "Y0": 0.42811520000000003,
+      "analytic_gradient": {
+        "x": 0.7576,
+        "b": 0.5420800000000001,
+        "sigma": -0.36083200000000004,
+        "a": 0.504,
+        "gamma": -0.16300800000000001,
+        "r": 0.3616000000000001,
+        "delta": -0.31467349333333333,
+        "nu": 0.16262400000000002
+      },
+      "adjoint_gradient": {
+        "x": 0.7576,
+        "b": 0.54208,
+        "sigma": -0.360832,
+        "a": 0.504,
+        "gamma": -0.16300800000000001,
+        "r": 0.36160000000000003,
+        "delta": -0.3146734933333333,
+        "nu": 0.16262400000000002
+      },
+      "central_difference_gradient": {
+        "x": 0.757600000000913,
+        "b": 0.5420800000016657,
+        "sigma": -0.3608320000000886,
+        "a": 0.5040000000011702,
+        "gamma": -0.16300799999813265,
+        "r": 0.36159999999979536,
+        "delta": -0.31467349334846073,
+        "nu": 0.16262399999827926
+      },
+      "maximum_adjoint_error": 1.1102230246251565e-16,
+      "maximum_finite_difference_error": 1.5127399333181302e-11,
+      "quadrature_256_to_512_difference": 5.551115123125783e-17,
+      "encoder_phi_gradient": {
+        "adjoint": 0.9582966221374257,
+        "finite_difference": 0.9582966218349419
+      },
+      "drop_nu_P_from_Q_sigma_gradient": -0.144,
+      "drop_nu_P_sigma_error": 0.21683200000000005
+    },
+    {
+      "parameters": {
+        "T": 1.2,
+        "x": 0.7,
+        "b": -0.15,
+        "sigma": 0.55,
+        "a": 0.9,
+        "gamma": 0.6,
+        "r": 0.2,
+        "delta": 0.7,
+        "nu": 0.15
+      },
+      "Y0": 0.2518602211588522,
+      "analytic_gradient": {
+        "x": 0.39057060456201736,
+        "b": 0.35778247101357197,
+        "sigma": -0.11728999662587976,
+        "a": 0.26722881400260035,
+        "gamma": -0.1610627779361828,
+        "r": 0.5399597765911075,
+        "delta": -0.2272006332396637,
+        "nu": 0.1967803590574646
+      },
+      "adjoint_gradient": {
+        "x": 0.39057060456201736,
+        "b": 0.3577824710135813,
+        "sigma": -0.11728999662587837,
+        "a": 0.26722881400260035,
+        "gamma": -0.1610627779361828,
+        "r": 0.5399597765911417,
+        "delta": -0.22720063323967263,
+        "nu": 0.1967803590574697
+      },
+      "central_difference_gradient": {
+        "x": 0.39057060456371134,
+        "b": 0.35778247101519994,
+        "sigma": -0.11728999662619087,
+        "a": 0.26722881400348397,
+        "gamma": -0.16106277793553891,
+        "r": 0.539959776590937,
+        "delta": -0.22720063325848414,
+        "nu": 0.1967803590588457
+      },
+      "maximum_adjoint_error": 3.419486915845482e-14,
+      "maximum_finite_difference_error": 1.8820445202294422e-11,
+      "quadrature_256_to_512_difference": 5.151434834260726e-13,
+      "encoder_phi_gradient": {
+        "adjoint": 0.6535496247525747,
+        "finite_difference": 0.6535496245796413
+      },
+      "drop_nu_P_from_Q_sigma_gradient": -0.17095736727791558,
+      "drop_nu_P_sigma_error": 0.05366737065203582
+    },
+    {
+      "parameters": {
+        "T": 0.8,
+        "x": 0.4,
+        "b": 0.25,
+        "sigma": 0.0,
+        "a": 0.9,
+        "gamma": 0.6,
+        "r": -0.1,
+        "delta": 0.3,
+        "nu": 0.4
+      },
+      "Y0": 0.3045454362681045,
+      "analytic_gradient": {
+        "x": 0.35365499866479,
+        "b": 0.3125105112280025,
+        "sigma": 0.125004204491201,
+        "a": 0.4719767166399321,
+        "gamma": -0.14159301499197965,
+        "r": 0.35277799712646707,
+        "delta": -0.2573657768858033,
+        "nu": 0.0
+      },
+      "adjoint_gradient": {
+        "x": 0.35365499866479,
+        "b": 0.3125105112280024,
+        "sigma": 0.12500420449120095,
+        "a": 0.4719767166399321,
+        "gamma": -0.14159301499197965,
+        "r": 0.3527779971264665,
+        "delta": -0.25736577688580337,
+        "nu": 0.0
+      },
+      "central_difference_gradient": {
+        "x": 0.35365499866657485,
+        "b": 0.3125105112272708,
+        "sigma": 0.125004204491741,
+        "a": 0.4719767166413979,
+        "gamma": -0.14159301499339083,
+        "r": 0.3527779971257416,
+        "delta": -0.2573657768970006,
+        "nu": 0.0
+      },
+      "maximum_adjoint_error": 5.551115123125783e-16,
+      "maximum_finite_difference_error": 1.1197265337159479e-11,
+      "quadrature_256_to_512_difference": 8.104628079763643e-15,
+      "encoder_phi_gradient": {
+        "adjoint": 0.4473421206738174,
+        "finite_difference": 0.4473421204326255
+      },
+      "drop_nu_P_from_Q_sigma_gradient": -0.0,
+      "drop_nu_P_sigma_error": 0.125004204491201
+    }
+  ],
+  "nonlinear_terminal": {
+    "alpha": 0.2,
+    "terminal": 0.4,
+    "T": 0.75,
+    "Y0": 0.4255319148936171,
+    "maximum_Y_on_path": 0.4255319148936171,
+    "terminal_gradient": 1.1317338162064283,
+    "alpha_gradient": 0.13580805794477144,
+    "terminal_finite_difference": 1.131733816209235,
+    "alpha_finite_difference": 0.13580805794943807,
+    "alpha_adjoint_integral": 0.13580805794477144,
+    "omit_recursive_weight_terminal_gradient": 1.0,
+    "omit_recursive_weight_error": 0.13173381620642832,
+    "localization_scope": "Smoothly extend outside [0,1]; actual solution remains inside."
+  },
+  "elapsed_seconds": 0.2200023549994512
+}

@@ -1,0 +1,345 @@
+--- revision_02/source/margin_certificate.py
++++ revision_03/source/margin_certificate.py
+@@ -1,7 +1,8 @@
+ """Exact certificates for four-reference strict margin; no solver or model calls."""
+ from fractions import Fraction as F
++import time
+ 
+-DIM, ROWS = 64, 4
++DIM, ROWS, FRACTION_BITS, PROOF_CHECK_CAP = 64, 4, 16384, 20000
+ LABELS = ("root_CE", "quality", "negative_pixel_error", "negative_MAC")
+ 
+ 
+@@ -10,39 +11,83 @@
+         raise ValueError(name)
+ 
+ 
++def scalar(value):
++    need(type(value) is F, "Fraction_required")
++    bits = max(abs(value.numerator).bit_length(), value.denominator.bit_length())
++    need(bits <= FRACTION_BITS, "fraction_bit_cap")
++    return value
++
++
++class ProofArithmetic:
++    """Independent proof checks; not part of the 700m simplex operation counter."""
++    def __init__(self):
++        self.attempted = self.returned = self.largest_bits = 0
++
++    def checked(self, value):
++        need(self.attempted < PROOF_CHECK_CAP, "proof_fraction_check_cap")
++        self.attempted += 1
++        need(type(value) is F, "Fraction_required")
++        self.largest_bits = max(self.largest_bits,
++            abs(value.numerator).bit_length(), value.denominator.bit_length())
++        scalar(value)
++        self.returned += 1
++        return value
++
++    def add(self, a, b):
++        return self.checked(a + b)
++
++    def mul(self, a, b):
++        return self.checked(a * b)
++
++    def div(self, a, b):
++        return self.checked(a / b)
++
++    def total(self, values):
++        answer = self.checked(F(0))
++        for value in values:
++            answer = self.add(answer, value)
++        return answer
++
++    def report(self):
++        return {"checked_attempted": self.attempted, "checked_returned": self.returned,
++                "maximum_fraction_bits": self.largest_bits, "fraction_bit_cap": FRACTION_BITS,
++                "checked_value_cap": PROOF_CHECK_CAP,
++                "scope": "Proof input/derived Fraction checks; not all CPU or simplex operations."}
++
++
+ def record(value):
+-    need(type(value) is F, "Fraction_required")
++    scalar(value)
+     return {"numerator_hex": hex(value.numerator), "denominator_hex": hex(value.denominator)}
+ 
+ 
+-def vector(values):
++def vector(values, work=None):
+     need(type(values) in (list, tuple) and len(values) == DIM, "64_vector")
+-    need(all(type(x) is F for x in values), "no_float_or_int_coefficients")
+-    return tuple(values)
++    return tuple((work.checked(x) if work is not None else scalar(x)) for x in values)
+ 
+ 
+-def rows(g0, g1, g2, cost):
+-    checked = tuple(vector(x) for x in (g0, g1, g2, cost))
+-    return checked[:3] + (tuple(-x for x in checked[3]),)
++def rows(g0, g1, g2, cost, work=None):
++    checked = tuple(vector(x, work) for x in (g0, g1, g2, cost))
++    negative = tuple((work.checked(-x) if work is not None else scalar(-x)) for x in checked[3])
++    return checked[:3] + (negative,)
+ 
+ 
+-def dot(left, right):
+-    return sum((a * b for a, b in zip(left, right, strict=True)), F(0))
++def dot(left, right, work):
++    return work.total(work.mul(a, b) for a, b in zip(left, right, strict=True))
+ 
+ 
+-def normalized(original):
++def normalized(original, work):
+     need(len(original) == ROWS, "four_reference_rows")
+-    values = tuple(vector(row) for row in original)
+-    norms = tuple(sum((abs(x) for x in row), F(0)) for row in values)
++    values = tuple(vector(row, work) for row in original)
++    norms = tuple(work.total(work.checked(abs(x)) for x in row) for row in values)
+     zeros = tuple(i for i, value in enumerate(norms) if value == 0)
+     if zeros:
+         return norms, None, zeros
+-    return norms, tuple(tuple(x / norm for x in row)
++    return norms, tuple(tuple(work.div(x, norm) for x in row)
+                         for row, norm in zip(values, norms, strict=True)), zeros
+ 
+ 
+-def zero_row_certificate(original):
+-    norms, _, zeros = normalized(original)
++def zero_row_certificate(original, work):
++    norms, _, zeros = normalized(original, work)
+     need(bool(zeros), "actual_zero_reference_row")
+     return {"kind": "zero_reference_row", "indices": list(zeros),
+             "labels": [LABELS[i] for i in zeros],
+@@ -52,27 +97,28 @@
+             "scope": "Only simultaneous strict first-order improvement of all four saved references."}
+ 
+ 
+-def certificate(original, u, kappa, weights):
++def certificate(original, u, kappa, weights, work):
+     """Recompute every constraint independently of the simplex dictionary."""
+-    norms, normal, zeros = normalized(original)
++    norms, normal, zeros = normalized(original, work)
+     need(not zeros, "zero_rows_require_separate_certificate")
+-    point = vector(u)
+-    need(type(kappa) is F and 0 <= kappa <= 1, "bounded_nonnegative_kappa")
+-    need(type(weights) in (list, tuple) and len(weights) == ROWS
+-         and all(type(x) is F and x >= 0 for x in weights), "nonnegative_dual_Fractions")
+-    need(sum(weights, F(0)) == 1, "dual_simplex_sum_exact")
+-    need(all(abs(x) <= 1 for x in point), "primal_box_exact")
+-    products = tuple(dot(row, point) for row in normal)
++    point, kappa = vector(u, work), work.checked(kappa)
++    need(0 <= kappa <= 1, "bounded_nonnegative_kappa")
++    need(type(weights) in (list, tuple) and len(weights) == ROWS, "four_dual_weights")
++    weights = tuple(work.checked(x) for x in weights)
++    need(all(x >= 0 for x in weights), "nonnegative_dual_Fractions")
++    need(work.total(weights) == 1, "dual_simplex_sum_exact")
++    need(all(work.checked(abs(x)) <= 1 for x in point), "primal_box_exact")
++    products = tuple(dot(row, point, work) for row in normal)
+     need(all(value >= kappa for value in products), "all_four_primal_margins")
+-    combined = tuple(sum((weights[i] * normal[i][j] for i in range(ROWS)), F(0))
++    combined = tuple(work.total(work.mul(weights[i], normal[i][j]) for i in range(ROWS))
+                      for j in range(DIM))
+-    bound = sum((abs(x) for x in combined), F(0))
++    bound = work.total(work.checked(abs(x)) for x in combined)
+     need(kappa == bound, "exact_primal_dual_equality")
+     status = ("positive_reference_margin" if kappa > 0
+               else "no_common_strict_reference_direction")
+     if kappa == 0:
+         need(all(x == 0 for x in combined), "zero_convex_hull_certificate")
+-    direction = tuple(x / 16 for x in point)
++    direction = tuple(work.div(x, F(16)) for x in point)
+     return {"kind": "exact_maxmin_primal_dual", "status": status,
+             "row_labels": list(LABELS), "row_l1_norms": [record(x) for x in norms],
+             "primal_u": [record(x) for x in point], "kappa": record(kappa),
+@@ -84,15 +130,15 @@
+             "scope": "Saved smooth references only; no F64 candidate or q+ endpoint guarantee."}
+ 
+ 
+-def parse_record(value):
++def parse_record(value, work):
+     need(type(value) is dict and set(value) == {"numerator_hex", "denominator_hex"},
+          "exact_fraction_record_fields")
+     numerator, denominator = value["numerator_hex"], value["denominator_hex"]
+     need(type(numerator) is str and type(denominator) is str
+          and len(numerator) <= 4100 and len(denominator) <= 4100, "bounded_hex_record")
+-    result = F(int(numerator, 16), int(denominator, 16))
+-    need(max(abs(result.numerator).bit_length(), result.denominator.bit_length()) <= 16384,
+-         "fraction_bit_cap")
++    n, d = int(numerator, 16), int(denominator, 16)
++    need(d > 0 and max(abs(n).bit_length(), d.bit_length()) <= FRACTION_BITS, "fraction_input_bit_cap")
++    result = work.checked(F(n, d))
+     need(record(result) == value, "canonical_reduced_fraction_record")
+     return result
+ 
+@@ -108,17 +154,32 @@
+         return len(left) == len(right) and all(identical(a, b) for a, b in zip(left, right))
+     return left == right
+ 
+-def verify_saved(g0, g1, g2, cost, proof):
+-    """Caller must separately bind input/publication identity and owner completion."""
+-    original = rows(g0, g1, g2, cost)
+-    need(type(proof) is dict, "proof_object")
+-    if proof.get("kind") == "zero_reference_row":
+-        expected = zero_row_certificate(original)
+-    else:
+-        need(proof.get("kind") == "exact_maxmin_primal_dual", "known_certificate_kind")
+-        expected = certificate(original,
+-            tuple(parse_record(x) for x in proof["primal_u"]),
+-            parse_record(proof["kappa"]),
+-            tuple(parse_record(x) for x in proof["dual_weights"]))
+-    need(identical(proof, expected), "complete_saved_certificate_exact_type_and_value")
+-    return expected["status"]
++def verify_saved(g0, g1, g2, cost, proof, observation):
++    """Caller binds source/owner separately; retain this fresh independent observation."""
++    need(type(observation) is dict and not observation, "fresh_verifier_observation")
++    work = ProofArithmetic()
++    wall, cpu = time.perf_counter_ns(), time.process_time_ns()
++    try:
++        original = rows(g0, g1, g2, cost, work)
++        need(type(proof) is dict, "proof_object")
++        if proof.get("kind") == "zero_reference_row":
++            expected = zero_row_certificate(original, work)
++        else:
++            need(proof.get("kind") == "exact_maxmin_primal_dual", "known_certificate_kind")
++            need(type(proof.get("primal_u")) is list and len(proof["primal_u"]) == DIM
++                 and type(proof.get("dual_weights")) is list and len(proof["dual_weights"]) == ROWS,
++                 "bounded_saved_vectors")
++            expected = certificate(original,
++                tuple(parse_record(x, work) for x in proof["primal_u"]),
++                parse_record(proof["kappa"], work),
++                tuple(parse_record(x, work) for x in proof["dual_weights"]), work)
++        need(identical(proof, expected), "complete_saved_certificate_exact_type_and_value")
++        observation.update(complete=True, status=expected["status"])
++        return expected["status"]
++    except BaseException as error:
++        observation.update(complete=False, status="unresolved_incomplete",
++            failure={"type": type(error).__name__, "message": str(error)})
++        raise
++    finally:
++        observation.update(fraction_checks=work.report(), wall_ns=time.perf_counter_ns()-wall,
++                           cpu_ns=time.process_time_ns()-cpu)
+--- revision_02/source/margin_simplex.py
++++ revision_03/source/margin_simplex.py
+@@ -5,7 +5,7 @@
+ """
+ from fractions import Fraction as F
+ import time
+-from margin_certificate import DIM, certificate, need, record, rows, zero_row_certificate
++from margin_certificate import DIM, ProofArithmetic, certificate, need, record, rows, zero_row_certificate
+ 
+ PIVOT_CAP, FRACTION_BITS = 20000, 16384
+ SCALAR_CAP = 700_000_000
+@@ -14,9 +14,10 @@
+ class Arithmetic:
+     def __init__(self, checkpoint):
+         self.checkpoint = checkpoint
+-        self.attempted = self.returned = self.largest_bits = 0
++        self.attempted = self.returned = self.largest_bits = self.checked_values = 0
+ 
+     def checked(self, value):
++        self.checked_values += 1
+         need(type(value) is F, "rational_scalar")
+         bits = max(abs(value.numerator).bit_length(), value.denominator.bit_length())
+         self.largest_bits = max(self.largest_bits, bits)
+@@ -37,8 +38,8 @@
+     def report(self):
+         return {"registered_scalar_attempted": self.attempted,
+                 "registered_scalar_returned": self.returned,
+-                "maximum_fraction_bits": self.largest_bits,
+-                "scope": "Normalization/pivot exact mul/sub/div only; not certificate work or all CPU."}
++                "maximum_fraction_bits": self.largest_bits, "checked_values": self.checked_values,
++                "scope": "Normalization/pivot/terminal mul/sub/div only; checked_values separate; not proof work or all CPU."}
+ 
+ 
+ def clean(values):
+@@ -63,6 +64,7 @@
+     need(callable(checkpoint) and callable(reserve) and callable(emit)
+          and type(state) is dict and not state, "fresh_observed_solver_callbacks")
+     arithmetic = Arithmetic(checkpoint)
++    proof_work = ProofArithmetic()
+     try:
+         checkpoint()
+         original = rows(g0, g1, g2, cost)
+@@ -70,17 +72,17 @@
+             for value in row:
+                 arithmetic.checked(value)
+         reservation = {"phase": "strict_margin_initialization_and_certificate",
+-                       "registered_scalar_upper": 20000}
++                       "registered_scalar_upper": 20000, "proof_fraction_checks_upper": 20000}
+         reserve(reservation)
+         state.update(status="initialization_reserved", active_reservation=reservation)
+         norms = []
+         for row in original:
+             norm = F(0)
+             for value in row:
+-                norm = arithmetic.operation("sub", norm, -abs(value))
++                norm = arithmetic.operation("sub", norm, arithmetic.checked(-arithmetic.checked(abs(value))))
+             norms.append(norm)
+         if any(norm == 0 for norm in norms):
+-            proof = zero_row_certificate(original)
++            proof = zero_row_certificate(original, proof_work)
+             checkpoint()
+             state.update(status="complete", complete=True, certificate=proof,
+                          completed_pivots=0)
+@@ -92,25 +94,25 @@
+         else:
+             normal = tuple(tuple(arithmetic.operation("div", x, norm) for x in row)
+                            for row, norm in zip(original, norms, strict=True))
+-            answer = dictionary(normal, original, checkpoint, reserve, emit, state, arithmetic)
++            answer = dictionary(normal, original, checkpoint, reserve, emit, state, arithmetic, proof_work)
+     except BaseException as error:
+         state.update(status="unresolved_incomplete", complete=False,
+                      failure={"type": type(error).__name__, "message": str(error)})
+         raise
+     finally:
+-        state.update(arithmetic=arithmetic.report(), wall_ns=time.perf_counter_ns()-wall,
++        state.update(arithmetic=arithmetic.report(), certificate_fraction_checks=proof_work.report(), wall_ns=time.perf_counter_ns()-wall,
+                      cpu_ns=time.process_time_ns()-cpu)
+     answer.update(state=dict(state), arithmetic=arithmetic.report(),
+                   wall_ns=state["wall_ns"], cpu_ns=state["cpu_ns"])
+     return answer
+ 
+ 
+-def dictionary(normal, original, checkpoint, reserve, emit, state, arithmetic):
++def dictionary(normal, original, checkpoint, reserve, emit, state, arithmetic, proof_work):
+     variable_count, row_count = 2 * DIM + 1, 4 + 2 * DIM
+     kappa_variable = 2 * DIM
+     tableau, rhs = [], []
+     for normal_row in normal:
+-        tableau.append(clean({j: -normal_row[j] for j in range(DIM)}
++        tableau.append(clean({j: arithmetic.checked(-normal_row[j]) for j in range(DIM)}
+             | {DIM+j: normal_row[j] for j in range(DIM)} | {kappa_variable: F(1)}))
+         rhs.append(F(0))
+     for j in range(2 * DIM):
+@@ -168,7 +170,7 @@
+         new_reduced = subtract_multiple({key: v for key, v in reduced.items() if key != entering},
+                                        coefficient, replacement, arithmetic)
+         new_value = arithmetic.operation("sub", value,
+-            arithmetic.operation("mul", -coefficient, new_rhs))
++            arithmetic.operation("mul", arithmetic.checked(-coefficient), new_rhs))
+         new_basic = list(basic)
+         new_basic[pivot_index] = entering
+         need(len(set(new_basic)) == row_count and all(v >= 0 for v in updated_rhs)
+@@ -184,15 +186,18 @@
+         state.pop("active_reservation", None)
+         emit(event)
+     solution = dict(zip(basic, rhs, strict=True))
+-    point = tuple(solution.get(j, F(0)) - solution.get(DIM+j, F(0)) for j in range(DIM))
++    point = tuple(arithmetic.operation("sub", solution.get(j, F(0)), solution.get(DIM+j, F(0)))
++                  for j in range(DIM))
+     need(solution.get(kappa_variable, F(0)) == value, "simplex_kappa_value")
+-    raw_weights = tuple(-reduced.get(variable_count+i, F(0)) for i in range(4))
+-    total = sum(raw_weights, F(0))
++    raw_weights = tuple(arithmetic.checked(-reduced.get(variable_count+i, F(0))) for i in range(4))
++    total = F(0)
++    for weight in raw_weights:
++        total = arithmetic.operation("sub", total, arithmetic.checked(-weight))
+     need(all(x >= 0 for x in raw_weights) and total >= 1, "raw_dual_sum_at_least_one")
+-    weights = tuple(x / total for x in raw_weights)
++    weights = tuple(arithmetic.operation("div", x, total) for x in raw_weights)
+     if value > 0:
+         need(total == 1, "positive_kappa_dual_complementarity")
+-    proof = certificate(original, point, value, weights)
++    proof = certificate(original, point, value, weights, proof_work)
+     checkpoint()
+     state.update(status="complete", complete=True, certificate=proof)
+     return {"schema": "hepta.hard-mac.strict-reference-margin.v1", "complete": True,

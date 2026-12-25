@@ -1,0 +1,33 @@
+{
+  "schema": "ndu.affine-buffer-finite-qualification-plan.v1",
+  "source_revision": 1,
+  "source_only": true,
+  "execution_performed": false,
+  "new_owner": false,
+  "cases": [
+    {"name":"B01_actual_two_body_binding","expected":"exact six original inputs and f1/f3 slices/signatures"},
+    {"name":"B02_fourteen_buffer_obligations","expected":"2 SAT and 12 UNSAT in fixed per-function order"},
+    {"name":"B03_saved_query_custody","expected":"14 scripts plus 14 independent result rows; original assumptions"},
+    {"name":"B04_changed_retained_image","expected":"SafeCoreRejected: retained input identity: image","solver_checks":0},
+    {"name":"B05_missing_loader_premise","expected":"SafeCoreRejected: buffer exact bounds and conditional scope","solver_checks":0},
+    {"name":"B06_no_whole_affine_promotion","expected":"SafeCoreRejected: buffer receipt does not authorize:","solver_checks":0},
+    {"name":"B07_reversed_read_byte_order","function":"f1","wrong_model":"byte loads read indices 7-i","input_words_hex":["0000000000100000","0000000000000008","0000000000000000"],"buffer_bytes_hex":"0102030405060708","expected":"sat"},
+    {"name":"B08_abort_rollback_loses_written_prefix","function":"f3","wrong_model":"abort restores original Array","input_words_hex":["0000000000100000","0000000000000003","0000000000000000","0807060504030201"],"buffer_bytes_hex":"0000000000000000","expected":"sat"},
+    {"name":"B09_seven_byte_Core_loop","function":"f1","wrong_model":"copied Core b1 v7 constant 8 becomes 7","input_words_hex":["0000000000100000","0000000000000008","0000000000000000"],"buffer_bytes_hex":"0102030405060708","expected":"sat"},
+    {"name":"B10_abort_mutates_result_byte","function":"f3","wrong_model":"abort flips bit zero of result byte zero","input_words_hex":["0000000000100000","0000000000000000","0000000000000000","0807060504030201"],"buffer_bytes_hex":"0000000000000000","expected":"sat"}
+  ],
+  "planned_cases": 10,
+  "main_Solver_checks": 14,
+  "negative_Solver_checks": 4,
+  "complete_answers": {"sat":6,"unsat":12,"unknown":0},
+  "new_Native": 0,
+  "new_compilations": 0,
+  "neural_models": 0,
+  "old_proof_replays": 0,
+  "work_bounds": {"successful_fixed_bindings":3,"changed_image_binding_attempts":1,"Core_model_attempts":6,"machine_model_attempts":6,"independent_byte_specifications":2,"Core_processed_operations":1536,"machine_steps":24576,"decoded_instructions":1536},
+  "budgets": {"H_wall_seconds":180,"H_memory_bytes":536870912,"H_cpu_percent":100,"main_wall_seconds":60,"negative_wall_seconds":20,"outer_cooperative_final_seconds":160,"query_bytes_each":1048576,"main_query_file_bytes":18874368,"negative_query_file_bytes_derived_from_8_members":8388608,"metadata_bytes_each":2097152,"complete_files":39,"output_files_cap":64,"output_bytes_cap":33554432,"tracked_outer_read_bytes_cap":268435456},
+  "identity_reads_outside_outer_book": {"checker_reads":2,"checker_bytes_each_max":5242880,"solver_identity_reads":3,"binding_bytes_each_max":4194304,"library_bytes_each_max":134217728,"maximum_bytes":425721856,"bootstrap_exact_reserved_bytes":19059,"scope":"Finite upper bounds; actual returned identity bytes not individually counted by inherited helper"},
+  "first_error_policy": "First exception retained; cleanup appended. Missing/UNKNOWN/timeout/cap/identity failure means incomplete and nonzero, remaining cases not_run.",
+  "publication_and_execution": "Root alone publishes and dispatches the single new key after source review.",
+  "scope": "Conditional exact f1/f3 supplied-image Python models and finite wrong-model controls; not whole affine/public lowering/hardware ISA."
+}

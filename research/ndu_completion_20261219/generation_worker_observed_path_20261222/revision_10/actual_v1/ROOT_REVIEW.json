@@ -1,0 +1,52 @@
+{
+  "schema": "ndu.worker.v10.actual.root-review.v1",
+  "H": {
+    "job_id": "1a2add19e00-d253-27838",
+    "request_digest": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_bytes": 406,
+    "stderr_bytes": 0,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "result": {
+    "bytes": 252508,
+    "sha256": "9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91"
+  },
+  "manifest": {
+    "bytes": 119,
+    "sha256": "0e7099a2f5d7d0770ea37572d694fc2fa4d094cb9c8fdcb6c20363b15d6f9921"
+  },
+  "all_two_original_outputs_full_read": true,
+  "source121_before_after_equal": true,
+  "first_error": {
+    "message": "exact_two_owned_names_same_regular_inode",
+    "type": "RuntimeError"
+  },
+  "cleanup_errors": [
+    {
+      "message": "cache_first_pass_must_be_complete",
+      "phase": "old_cache",
+      "type": "RuntimeError"
+    }
+  ],
+  "passed_cases": 0,
+  "commands_executed": 0,
+  "completed_original_pair_checks": 5,
+  "first_failed_relative": "git/db/rules_rust-7226a686fb7656c8/objects/pack/pack-731c0e9ba3ffb28fc68a6a7eb741e3c837885b07.pack",
+  "macro_stage": "not_reached",
+  "full_current40_passed": false,
+  "actual_output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/validation_run_v1",
+  "source_index_output_root_erratum": "author index says build_run_v1; executable/protocol and actual output are validation_run_v1",
+  "bootstrap": {
+    "read_calls": 64,
+    "returned_bytes": 1913060
+  },
+  "wall_ns": 4774628266,
+  "cache_payload_mutations": 0,
+  "prior_repair_current_admitted": true,
+  "prior_repair_current_after_complete": true
+}

@@ -1,0 +1,125 @@
+{
+  "base_head": "3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50",
+  "stage": "native-generation-installation-candidate-v2",
+  "notes": [
+    "Includes reviewed Stage2 fmt; existing Stage2 immutable manifest is retained as historical gate input.",
+    "Run same-source codex CLI prerequisite then just test --locked -p codex-hepta-infer-worker-host, scoped fix and fmt, and just bazel-lock-update.",
+    "No native pass claim for Stage3 or Stage4 yet."
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/.github/workflows/blocking-ci.yml",
+      "sha256": "da6825822fa6515638187fdbf5f13ecf582ad98edbc5ded113d1ca54aa6f2b80",
+      "bytes": 10806
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/Cargo.lock",
+      "sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "bytes": 419877
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "sha256": "6af7ac11fcf25c3adc1a8d9b1ac374738172ddd19caf73e08e6dcb7bdfb66c8e",
+      "bytes": 1808
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/GENERATION_EXECUTION.md",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/GENERATION_EXECUTION.md",
+      "sha256": "1a9201ee19314fc1e23be7c5178062c5f53fc253af61efe1ac0f9f36d280138f",
+      "bytes": 3335
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/NATIVE_GENERATION.md",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/NATIVE_GENERATION.md",
+      "sha256": "88f21a99ece73da2b54bb5d24053721cf8069097961957877018f62085bbe6be",
+      "bytes": 5012
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/NATIVE_GENERATION_CLI.md",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/NATIVE_GENERATION_CLI.md",
+      "sha256": "7b4e6d607047a561efd959a06a4c10fb05b1ee200c6c33c08291467198dcde9a",
+      "bytes": 2155
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "sha256": "4b68cb591fb3afec915fd7bb9d8856d74cd8e71e549d3c8f4a5185be0c526f67",
+      "bytes": 5522
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "sha256": "521e7a1d5be29b9972ad73c919118a8e84755c3f697b95170695bf47028fda1f",
+      "bytes": 38238
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "sha256": "c02d757e6c7bcd2abece49333293f705f52ee2a93de1260dc2cdd1f7defa6207",
+      "bytes": 9212
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "78dbade88b37a7e8a4728209c596e116f95041d90ef0033aca4e18a7cd97ec4d",
+      "bytes": 67770
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "sha256": "01df9c6ff562dcf6b617463ca7b9d68b0be23fba9ad1b23b39ccf6ae13ca2e04",
+      "bytes": 6721
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+      "sha256": "5a432ab3595e04739114645a2f2064681aace4310ee804c533ff44d7ae7cf9e5",
+      "bytes": 6916
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+      "sha256": "851e8f8144ec4d5d94f39131b0e38a1a55a9fb5bd8b40b552ab11379603d6c98",
+      "bytes": 9432
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+      "sha256": "a4e6f33d3290707781a98abff7b1d032a2d38abd18939bb617ace503343462c0",
+      "bytes": 10003
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_generation_tests.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/src/native_generation_tests.rs",
+      "sha256": "834905243b1541baabd37239673165cbea69f4844ddd4caa0f41539839e6f33e",
+      "bytes": 11587
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "sha256": "159920f23a2f75db1360134f3a7acb154afab17092656938bed333ed9d90d08d",
+      "bytes": 16956
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs",
+      "sha256": "19e63f9130c8421c5eacfd5762edc612afa5ca978931d5a1db0054b355fd061d",
+      "bytes": 8635
+    },
+    {
+      "path": "research/ndu_completion_20261219/continuation_integration/ci_shard0_observed_timing.log",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_integration/ci_shard0_observed_timing.log",
+      "sha256": "5cba1dbfaa232abbb969a67230278efeb536d058ca3b0ed72d685fdf0270b452",
+      "bytes": 2028
+    },
+    {
+      "path": "research/ndu_completion_20261219/continuation_integration/ci_timeout_evidence.json",
+      "source_path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_integration/ci_timeout_evidence.json",
+      "sha256": "1dbd6887a4cdc4e97a327ff312fb33576d941329369adeb28f85533c36c2ec08",
+      "bytes": 4187
+    }
+  ]
+}

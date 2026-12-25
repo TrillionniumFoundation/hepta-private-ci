@@ -1,0 +1,113 @@
+{
+  "plan": {
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "amsgrad": false,
+    "backward_macs": null,
+    "batch_seed_offset": 1200000,
+    "batch_size": 64,
+    "budget": 18000,
+    "categorical_draws": 0,
+    "diagnostic_batches": 204,
+    "diagnostic_forward_macs": 5174813952,
+    "diagnostic_gradient_atol": 2e-09,
+    "diagnostic_gradient_rtol": 2e-08,
+    "diagnostic_passes": 12,
+    "diagnostic_utility_atol": 2e-10,
+    "dtype": "float64",
+    "fee": 5e-06,
+    "finite_equivalence_failure_triggers_retry": false,
+    "fits": 6,
+    "foreach": false,
+    "fused": false,
+    "implementations": [
+      "dense_joint",
+      "shared_joint"
+    ],
+    "interop_threads": 1,
+    "intraop_threads": 2,
+    "parameter_elements": 14471,
+    "parameter_equivalence_tolerance": null,
+    "parameters": 18,
+    "phi_lr": 0.001,
+    "science_wait_seconds": 7200,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "sequence": [
+      [
+        1103,
+        "dense_joint"
+      ],
+      [
+        1103,
+        "shared_joint"
+      ],
+      [
+        2207,
+        "shared_joint"
+      ],
+      [
+        2207,
+        "dense_joint"
+      ],
+      [
+        3301,
+        "dense_joint"
+      ],
+      [
+        3301,
+        "shared_joint"
+      ]
+    ],
+    "steps": 600,
+    "theta_lr": 0.0001,
+    "total_forward_macs": 97342186752,
+    "training_forward_macs": 92167372800,
+    "training_rows": 1078,
+    "updates": 3600,
+    "validation_or_test": false,
+    "weight_decay": 0,
+    "whole_job_seconds": 7800
+  },
+  "schema": "hepta.factorized-paired-training.freeze.v1",
+  "sources": {
+    "DESIGN_ZH.md": {
+      "bytes": 7126,
+      "sha256": "1606030bddce3436135424f7d1d180a94e38be4bccdef0d5eaf0eeef18acc2ae"
+    },
+    "PROTOCOL_CANDIDATE.md": {
+      "bytes": 5901,
+      "sha256": "8bc0fe44c2e9319e147081f29d90ab00939e75b206ad5514c6de3e94154f8b04"
+    },
+    "compare_saved.py": {
+      "bytes": 14170,
+      "sha256": "3e34688da333eb532024b00c0e1eb04a9f886066675b1707be4ae25689046eb6"
+    },
+    "objectives.py": {
+      "bytes": 7956,
+      "sha256": "327fcfd0aa42b95aae1386bd17923b680c771593d33544ec822659fff7d0bcc7"
+    },
+    "paired_contract.py": {
+      "bytes": 10647,
+      "sha256": "ae51d2d87c0ad6a416a9c7cbd9fa0af85c0c3e69ee912e90307baa9341f2f9ba"
+    },
+    "paired_fit.py": {
+      "bytes": 13008,
+      "sha256": "7fc74b029b784f9bf8d6799b2c4bbd3adeafc22c445ce5bd855907132aca267e"
+    },
+    "paired_state.py": {
+      "bytes": 6964,
+      "sha256": "6600e06b1c00f7581cc0abc9f6c7edfc3c860ca79a9f90b599a93ebbf15cd81e"
+    },
+    "train.py": {
+      "bytes": 7534,
+      "sha256": "6d38f1058dd2fe093f56c193055385e7a0d26d46d30dabd2f6c4be15a80ee151"
+    }
+  }
+}

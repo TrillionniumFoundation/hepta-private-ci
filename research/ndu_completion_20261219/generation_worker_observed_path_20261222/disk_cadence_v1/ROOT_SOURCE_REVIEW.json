@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.root.disk-cadence-source-review.v1",
+  "user_date": "2026-12-22",
+  "delta": {
+    "hunks": 6,
+    "adds": 47,
+    "dels": 8,
+    "exact": true
+  },
+  "reviewed_sources": [
+    "owned_command.before.py",
+    "owned_command.after.py",
+    "cadence_cases.py",
+    "verify_disk_cadence.py",
+    "byte_inputs.py"
+  ],
+  "original_wait_kill_ECHILD_stream_cleanup_unchanged": true,
+  "interval_ns": 10000000000,
+  "interval_starts_after_sample_completion": true,
+  "command_deadline_passed_to_meter": true,
+  "carried_sample_source_separate_from_new_command_peak": true,
+  "no_new_measurement_peak_is_null": true,
+  "cases": 6,
+  "expected_actual_children": 5,
+  "expected_owner_calls": 6,
+  "expected_returns": 3,
+  "scope": "Real child/pipe and bounded controlled-delay actual file-scan fixtures; not the seven-root production scan or completed Cargo qualification.",
+  "cases_review": [
+    "Old pre-scan cadence rejects by a four-second deadline before draining a two-MiB payload under an observed pipe-capacity bound.",
+    "New code drains the same full two-MiB stdout and stderr payload.",
+    "A real thirteen-second child permits at least two scans whose starts are at least ten seconds after prior completion.",
+    "A separately completed same-meter sample may suppress a new scan without inventing a command peak.",
+    "The actual command deadline ends a delayed callback and preserves its partial failed row.",
+    "A future carried clock rejects before child creation, while prelaunch file costs remain visible."
+  ],
+  "finite_limits": {
+    "schema": "ndu.worker-disk-cadence-request.v1",
+    "source_only": true,
+    "executed": false,
+    "request_template": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "cwd": "/home/qian-qi/.cache/ndu-worker-disk-cadence-282018167c22-v1",
+      "timeout_seconds": 90,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-worker-disk-cadence-282018167c22-v1/source_v1/verify_disk_cadence.py",
+        "c7168ea2fb2fd0f5ae2516bfe67aed7b3c8ba95aa1db3ae804f14159f51ecd3c"
+      ],
+      "idempotency_key": "ndu-worker-disk-cadence-six-fixtures-282018167c22-v1"
+    },
+    "source_freeze": {
+      "bytes": 632,
+      "sha256": "c7168ea2fb2fd0f5ae2516bfe67aed7b3c8ba95aa1db3ae804f14159f51ecd3c",
+      "blob": "33260f5b5f85ec83259b6f069a7dfe9cf30f3365"
+    },
+    "work_seconds": 70,
+    "final_post_stdout_seconds": 80,
+    "original_owner_cleanup_seconds": 5,
+    "child_stdout_and_stderr_each_bytes": 3145728,
+    "output_files_max": 64,
+    "output_bytes_max": 16777216,
+    "metadata_write_bytes_max": 2097152,
+    "bootstrap_read_bytes_max": 67108864,
+    "bootstrap_read_calls_max": 256,
+    "new_Cargo": 0,
+    "new_model": 0,
+    "new_dependency_GET": 0,
+    "new_Rust_tests": 0,
+    "actual": null,
+    "no_replay_of_v5": true,
+    "full_build_qualification": false
+  },
+  "normal_reuse": {
+    "byte_inputs.py": {
+      "repo_path": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_04/source_v1/byte_inputs.py",
+      "ref": "f99f081605302907fcf77ed3d86d091a695d631a",
+      "blob": "9c1c755490874a93030bdd22d99b25cbbba9252a",
+      "bytes": 9470,
+      "sha256": "24a0f6d5f60c2678c748f8aa1514f28003a5b6303870f46a6e600912711f8a3a",
+      "full_equal": true
+    },
+    "owned_command.before.py": {
+      "repo_path": "research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v3/source_v1/owned_command.py",
+      "ref": "f99f081605302907fcf77ed3d86d091a695d631a",
+      "blob": "566c74baeedfa9e0b94c3fdc4cd9e80b0f881b0b",
+      "bytes": 7994,
+      "sha256": "37e918b99e0f92c78f813115a9936824f50ac8abe7b846b08204fe4bb1e4ec1d",
+      "full_equal": true
+    }
+  },
+  "actual_execution": null
+}

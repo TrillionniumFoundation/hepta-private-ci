@@ -1,0 +1,114 @@
+{
+  "schema": "ndu.encoder0.affine.work-plan.v1",
+  "status": "SOURCE_ONLY_NO_RUN",
+  "fixed_primary": {
+    "seed": 7103,
+    "row_index": 0,
+    "input_id": 1059,
+    "model_bytes": 119864,
+    "input_bytes": 1024,
+    "wire_bytes": 120888,
+    "output_bytes": 256,
+    "workspace_bytes": 288
+  },
+  "core_static_text": {
+    "functions": 15,
+    "blocks": 138,
+    "ssa_assignment_lines": 531,
+    "not_verified_core": true
+  },
+  "cases": {
+    "literal_scalar": 16,
+    "real_model_scalar": 4,
+    "real_affine": 1,
+    "modified_byte_affine_controls": 7,
+    "total": 28
+  },
+  "reference": {
+    "finite_literal": 14,
+    "real_model_scalar": 4,
+    "affine_multiply": 4096,
+    "affine_accumulate": 4096,
+    "affine_bias_add": 32,
+    "total": 8242,
+    "max_operations": 9000,
+    "maximum_fraction_values": 40000,
+    "bit_cap": 8192,
+    "no_hardware_float_arithmetic_or_exp_log": true
+  },
+  "registered_affine_counters_if_all_expected": {
+    "primary": [
+      4096,
+      4096,
+      32,
+      1
+    ],
+    "late_nan_weight": [
+      4095,
+      4095,
+      31,
+      0
+    ],
+    "late_inf_bias": [
+      4096,
+      4096,
+      31,
+      0
+    ],
+    "late_overflow": [
+      4096,
+      4095,
+      31,
+      0
+    ],
+    "first_nan": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "summed_multiply": 16383,
+    "summed_accumulate": 16382,
+    "summed_bias_add": 125,
+    "sum_arithmetic": 32890
+  },
+  "scalar_arithmetic_helpers_if_all_expected": 18,
+  "compiler": {
+    "fresh_B0_seed_emit_link": 1,
+    "B1_B2_B3_native": 3,
+    "module_native_compiles": 2,
+    "qualification_native": 28,
+    "maximum_native_child_invocations": 33,
+    "automatic_retry": 0,
+    "SMT_calls": 0,
+    "not_production_proof": true
+  },
+  "native_child_existing_limits": {
+    "wall_seconds": 20,
+    "cpu_seconds": 10,
+    "address_space_bytes": 268435456,
+    "stack_bytes": 8388608,
+    "file_bytes": 16777216,
+    "nofile": 32,
+    "max_source_output_workspace_each": 1048576,
+    "source": "tools/hia_selfhost_child.py unchanged"
+  },
+  "study": {
+    "H_timeout_seconds": 1020,
+    "H_memory_max_bytes": 1073741824,
+    "H_cpu_quota_percent": 100,
+    "cooperative_work_seconds": 900,
+    "cooperative_final_seconds": 1000,
+    "output_bytes_cap": 67108864,
+    "output_file_cap": 512,
+    "per_file_cap": 16777216,
+    "new_study_read_bytes_cap": 134217728,
+    "new_study_write_bytes_cap": 8388608,
+    "new_metadata_each_cap": 4194304
+  },
+  "limit_semantics": "Failure boundaries, not completion guarantees. Existing build/link/Git calls retain their original bounds; post-call/final/H nonzero prevents acceptance. CPU, wall and native-call timing are separate windows.",
+  "output_scope": "Retain all existing builder and byte-runner artifacts, independent CHECK files, CASE_PLAN, full inventory and RESULT; incomplete retains partial files/not_run.",
+  "production_linear_MAC_primary": 4096,
+  "production_bias_add_primary": 32,
+  "scope": "No Torch forward/training/policy/CE/adoption/hardware-instruction or speedup claim."
+}

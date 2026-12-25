@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "bytes": 608335,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1/CRITICS.json",
+      "sha256": "824f6652cae82001172eeb386b76794b5e51350fa64fa66132c6e301ee847cd3"
+    },
+    {
+      "bytes": 362,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1/CRITICS_FIXED_BEFORE_TEST_SCORING.json",
+      "sha256": "d338627ceeba423a65f6e55787e2259fd2f9106ea32380e067b7b89a76489685"
+    },
+    {
+      "bytes": 1706,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1/ONLINE_GATE.json",
+      "sha256": "884172fe7077d7e44ed56ce828d0c2d9826078013f719293b741231768eb1447"
+    }
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/fit_critic.py",
+    "--inputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/INPUTS.json",
+    "--outputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/OUTPUTS.json",
+    "--runtime",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/RUN_MANIFEST.json",
+    "--fixed",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+    "--selection-manifest",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/SELECTION_MANIFEST.json",
+    "--train-targets",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/scoring_only/TARGETS_train.json",
+    "--calibration-targets",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/scoring_only/TARGETS_calibration.json",
+    "--out",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1"
+  ],
+  "cwd": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller",
+  "exit_code": 0,
+  "finished_utc": "2026-12-20T01:58:57.964641+00:00",
+  "logs": [
+    {
+      "bytes": 0,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_execution_v1/fit.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_execution_v1/fit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sealed_targets_read": false,
+  "started_utc": "2026-12-20T01:58:56.747684+00:00",
+  "wall_seconds": 1.2169550909984537
+}

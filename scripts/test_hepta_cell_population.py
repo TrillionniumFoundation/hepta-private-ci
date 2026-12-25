@@ -31,7 +31,9 @@ def population():
                 bias_q24=[0, 0, 0],
                 abstain_threshold_q24=Q24,
             )
-            for name in ("perc", "mem", "pred", "ctrl", "verify", "act", "learn")
+            for name in sorted(
+                ("perc", "mem", "pred", "ctrl", "verify", "act", "learn")
+            )
         ],
     )
 

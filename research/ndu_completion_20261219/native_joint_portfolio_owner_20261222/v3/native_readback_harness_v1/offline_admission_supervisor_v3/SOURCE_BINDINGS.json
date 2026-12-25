@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.native-offline-admission.source-bindings.v3",
+  "native_commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+  "original_harness_root": "/home/qian-qi/.cache/ndu-native-target-readback-harness-282018167c22-v1",
+  "original_manifest": {
+    "bytes": 3734,
+    "sha256": "383987aadba7d26b2745f6de7f79d3fb174b553f0194a68bbcd1389fc2929e2d"
+  },
+  "original_prepared": {
+    "bytes": 4088,
+    "sha256": "e7eb6a9475552bc2a10e1f39531e2b926db9bd560c15858f573fc1ba734313c8"
+  },
+  "original_actual_execution_receipts": {
+    "bytes": 126924,
+    "path": "materialization_delivery_v1/H_EXECUTIONS.json",
+    "sha256": "c3c9bda35c7f4711a23a8ed91f056a6ecbfb718d12f913a6a31a1cdadcbe28d9"
+  },
+  "tools": {
+    "cargo": {
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "bytes": 42865872,
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+    },
+    "rustc": {
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "bytes": 646032,
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+    }
+  },
+  "headers": [
+    {
+      "path": "/usr/include/linux/landlock.h",
+      "bytes": 15925,
+      "sha256": "9c98c182e22f79632b35b67db69d06ad1dfcec167c775febc6cb9961ee13fe7d",
+      "eof": true
+    },
+    {
+      "path": "/usr/include/x86_64-linux-gnu/asm/unistd_64.h",
+      "bytes": 10430,
+      "sha256": "261fc370ad799ba94c342ce4a3f8a83232e5e76339ca3cea5e5090efcc22370a",
+      "eof": true
+    },
+    {
+      "path": "/usr/include/linux/prctl.h",
+      "bytes": 14701,
+      "sha256": "87e50dc83d684b8d78087b8a0ff0e5100c453ac1bba4480853374049362702dc",
+      "eof": true
+    }
+  ],
+  "landlock_source_checked": "Actual fixed ROG UAPI header struct packing, fs bits1/4..14, net bits0/1, ABI4; x86_64 syscall 444/445/446; PR_SET_NO_NEW_PRIVS=38",
+  "landlock_runtime_tested": false,
+  "metadata_executed": false,
+  "lock_verifier": {
+    "path": "verify_lock.py",
+    "sha256": "b403a47872b805cc3f2e70fb0cab242e445a7fbbdf4e5adedb56b5e50ce137b5",
+    "copied_unchanged_by_prepare_owned": true
+  },
+  "compiled_native": false,
+  "parent_v1": {
+    "source_manifest_sha256": "3593b6618865cc979330ea907c8ad245ba2f26b9087bdabb92b4cd5ad90583dc",
+    "failed_prepare_job": "1a2a555e2fa-d253-16be6",
+    "failed_result_sha256": "855f984b93f4e854c44a54c1bc3c44dbdb82f2d18358ab5338a90149e171193d",
+    "preserved": true
+  },
+  "cache_input_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v3/inputs/PINNED_CACHE_INPUTS.json.xz",
+    "bytes": 117664,
+    "sha256": "f0df5d8fab26e7f874511c89e939e6dcc51e557d182893e2a2c780a8392f7589",
+    "plaintext_sha256": "678d34c07e482f3b691b08f8bec85f663b77b5d5e3cd2259ef56acef37db431e"
+  },
+  "input_pin_job": "1a2a55e2b01-d253-16cca",
+  "input_pin_result": {
+    "path": "/home/qian-qi/.cache/ndu-native-offline-cache-inputs-282018167c22-v2/RESULT.json",
+    "bytes": 2277,
+    "sha256": "ba8c2f3df66701e8673948de7dcfdd8b0bdfccd70c2629962208cc2c46c40323"
+  },
+  "parent_v2": {
+    "source_manifest_sha256": "b0edc375a0aa4cdd3ce02e32cd6c12cbbd1ac0b209523800f63483662644be4f",
+    "prepare_job": "1a2a56dfe73-d253-16e02",
+    "prepare_result_sha256": "1456fbd17963ca46c6940c55920ce5bbf0dde639f750d6740b2eae87d628cca6",
+    "failed_core_metadata_job": "1a2a5742f1b-d253-16e74",
+    "failed_result_sha256": "ffe7e2c03dde2e6f97b0049afa4a7f90d4eda1041675c837f501032c6cd2717b",
+    "failure": "Popen stdin DEVNULL attempted /dev/null open; PermissionError before first Git child",
+    "cargo_started": false,
+    "state_id_metadata_started": false,
+    "preserved": true,
+    "public_result_package": "/home/qian-qi/.cache/ndu-native-offline-admission-execution-review-282018167c22-v2/MANIFEST.json",
+    "public_result_manifest_sha256": "a00718efa33d00f1f3c886f05f8dc5eb5cacec5272a18e4a9c6e763ee249d74f"
+  },
+  "v3_execution_performed": false,
+  "runtime_change": {
+    "path": "source/bounded_process.py",
+    "scope": "stdin only: parent opens /dev/null read-only and supplies fd to Popen; closes parent fd after launch",
+    "isolate_py_unchanged": true,
+    "filesystem_write_permissions_widened": false,
+    "budgets_changed": false
+  }
+}

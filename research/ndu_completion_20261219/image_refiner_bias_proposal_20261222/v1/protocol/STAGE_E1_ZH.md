@@ -1,0 +1,12 @@
+# Stage E1：首次科学导入前的源、运行库和旧输入门
+bootstrap沿已实际运行bridge字节实现，仅改为新freeze/publication schema；精确目录闭包、普通单链接、源hash和真实Git content/blob/ref receipt门保留。
+SOURCE_BINDINGS仍Stage A已发布原字节；新增MECHANICAL_REFERENCES显式列15机械成员，包含11科学参考、legacy_gate、runtime_extra、Owner和RUNTIME.json。
+每次snapshot核父a10完整42成员源树与父freeze，再核15原件和新副本逐字相同；只读10模型/数据输入身份，不打开旧数值law、V3提案或旧reward数组。
+原runtime_check只验证已列解释器/链接/库与package入口；runtime_extra新增当次stdlib/RNG字节闭包。保持已声明范围，不声称全部Torch依赖来源或一般沙箱。
+no-site/isolated/no-bytecode/无-O、小端与新的空pycache目录门保留；源目录恰冻结成员，不能靠额外同名模块覆盖stdlib。
+正式checkpoint消费、STEP600全参数与buffer恢复、512行/target/label及真实fit均只在发布门通过后的科学worker中发生。
+WORK_PLAN静态数据与freeze完全相等，resources同限900/960/1010/1020s、CPU200%、2GiB、启动2GiB余量、维持64MiB余量及1GiB总输出限额。
+两个Owner的5s字段仍是leader实际wait和adopted drain窗口，不是新TERM grace。Owner a242原字节不改，实际OS退出与最终ECHILD仍由外层收尾。
+source模块20件加references3件按精确路径核；metadata入口不导入这些科学模块，也不读取NPZ或初始化NumPy/Torch。
+旧512和MNIST评价历史不重新认证为新holdout；当前新实验只承诺原已曝光训练域。成功或拒绝的评价门由C/D固定执行。
+本组SOURCE ONLY；新freeze和正式request尚未运行。标准库metadata任务须另按root审定请求一次执行。

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "source/worker.py", line 307, in main
+    run(args, result, journal)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/worker.py", line 143, in run
+    closure.preimport_native()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "source/loaded_closure.py", line 113, in preimport_native
+    require(dist.version == version, "fixed_native_version:" + name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/official_wheels.py", line 22, in require
+    raise ValueError(code)
+ValueError: fixed_native_version:nvidia-nvjitlink

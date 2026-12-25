@@ -1,0 +1,26 @@
+--- published_v1/source/law_validation.py
++++ revision_v2/source/law_validation.py
+@@ -55,7 +55,7 @@
+     cast=max(abs(F.from_float(float(p))-p) for p in law)
+     reported=F.from_float(metrics[0]);distance=max(F(0),interval.lower()-reported,reported-interval.upper())
+     return dict(layout_max_abs=layout_error,cast_max_abs=exact_record(cast),
+-        fsum_residual=abs(math.fsum(converted)-1),positive_cast_underflows=sum(p>0 and v==0 for p,v in zip(law,converted)),
++        fsum_residual=abs(math.fsum(converted)-1),positive_cast_underflows=int(sum(p>0 and v==0 for p,v in zip(law,converted))),
+         F64_CE_distance_to_interval=exact_record(distance))
+ 
+ 
+--- published_v1/execution/EXECUTION_PROTOCOL_ZH.md
++++ revision_v2/execution/EXECUTION_PROTOCOL_ZH.md
+@@ -1,10 +1,10 @@
+ # Scalar-c：唯一完整执行合同（SOURCE ONLY）
+ 
+-本候选尚未执行边界例、NPZ解码、模型或新科学作业。A/B已独立发布的source-only记录保持原义。正式运行前，root统一核候选、生成/发布完整freeze并回读；本稿不预写成功，不新增用户审批。
++本v2修正候选尚未执行完整科学。v1已实际完成31例71检查，随后首条P* JSON因NumPy int64失败，q+未调用；原失败全树保留。v2仅将positive_cast_underflows显式转为原生int，不改变数值、reference、阈值、提案或PLAN；不使用default=str，也不放宽非有限值门。正式运行前，root统一核候选、生成/发布完整freeze并回读；本稿不预写成功，不新增用户审批。
+ 
+ ## 固定入口与来源
+ 
+-新独立任务根 `/home/qian-qi/.cache/hepta-ndu-scalar-c-282018167c22-v1`，frozen_v1与run_v1分离；输出全新create-only，不覆盖旧stateflag/shared-credit源或结果。source文件、4个原字节reference、execution源、原Owner与RUNTIME、完整INPUT_BINDINGS都进入单一SOURCE_FREEZE；freeze自身由调用者SHA绑定。
++新独立任务根 `/home/qian-qi/.cache/hepta-ndu-scalar-c-282018167c22-v2`，frozen_v2与run_v2分离；输出全新create-only，不覆盖旧stateflag/shared-credit源或结果。source文件、4个原字节reference、execution源、原Owner与RUNTIME、完整INPUT_BINDINGS都进入单一SOURCE_FREEZE；freeze自身由调用者SHA绑定。
+ 
+ 调用receipt必须为 `hepta.scalar-c.publication.v1`，含publication、全部frozen文件（含freeze）的bytes/SHA256字典files、readback_all_equal=true、actual_ls_remote={exit_code:0,observed_commit:publication}。receipt内容及SHA在运行前由root实际Git读回生成，不能把40位字符串当发布依据。它放任务根，不能进入已闭合frozen目录造成自引用。
+ 

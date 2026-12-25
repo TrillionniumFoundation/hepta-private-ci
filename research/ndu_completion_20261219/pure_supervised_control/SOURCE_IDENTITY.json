@@ -1,0 +1,104 @@
+{
+  "schema": "ndu-pure-supervised-s32-stage-draft.v1",
+  "status": "awaiting-root-review-and-github-freeze",
+  "science_dispatched": false,
+  "s32_outcomes_revealed_or_used_for_control": false,
+  "target_task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-pure-supervised-control-ec2b-20261219-v1",
+  "files": {
+    "RUN_BOUND.json": {
+      "bytes": 6909,
+      "sha256": "3f544c1b7256710e90ac0d73242c6d89038f9f54ffc237fc0e327969ebae3f22",
+      "git_blob": "b80b6ddaea955f888c25cbd3ba16e2123a306527"
+    },
+    "control/admit_training_inputs.py": {
+      "bytes": 25392,
+      "sha256": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+      "git_blob": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb"
+    },
+    "control/frozen_phase.py": {
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    },
+    "control/run_training_parent.py": {
+      "bytes": 28927,
+      "sha256": "6b133beb78963b900c0ff526b909285518e5e1fa49dec08ccad0ed64eda65d6a",
+      "git_blob": "1ef5bcbda29fc6b95ca7aba65aa14c361868e455"
+    },
+    "sources/SOURCE_MANIFEST.json": {
+      "bytes": 1221,
+      "sha256": "ed446e42f3248fa8b874be4c07ea3417b0cfe2fdffb598dfc3118822bfe6215a",
+      "git_blob": "2173271854771790c61be847ec4077a354a9e5b1"
+    },
+    "sources/empirical_entropic_interval.py": {
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "sources/neural_media_codecs.py": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "sources/neural_media_model.py": {
+      "bytes": 30177,
+      "sha256": "bd2155881fccb74e2a8114c46a3e177a55e819ac786edf474dc74ff5906ec3be",
+      "git_blob": "cdc5f399ab83b762cb145e52faa061cb848551b4"
+    },
+    "sources/neural_media_tree.py": {
+      "bytes": 18204,
+      "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+    },
+    "sources/neural_media_worker.py": {
+      "bytes": 28511,
+      "sha256": "fd22d105fd1982a7a8243319aed8d7351ac791794d5da990488ea12c07a961d8",
+      "git_blob": "96f5b0cc7e2faa94ef1031b7b4ac657449ac1972"
+    }
+  },
+  "manifest_identity": {
+    "bytes": 1221,
+    "sha256": "ed446e42f3248fa8b874be4c07ea3417b0cfe2fdffb598dfc3118822bfe6215a",
+    "git_blob": "2173271854771790c61be847ec4077a354a9e5b1"
+  },
+  "plan_identity": {
+    "bytes": 6909,
+    "sha256": "3f544c1b7256710e90ac0d73242c6d89038f9f54ffc237fc0e327969ebae3f22",
+    "git_blob": "b80b6ddaea955f888c25cbd3ba16e2123a306527"
+  },
+  "parent_identity": {
+    "bytes": 28927,
+    "sha256": "6b133beb78963b900c0ff526b909285518e5e1fa49dec08ccad0ed64eda65d6a",
+    "git_blob": "1ef5bcbda29fc6b95ca7aba65aa14c361868e455"
+  },
+  "existing_runtime_bank_and_origin_bindings_unchanged": true,
+  "limits_unchanged": true,
+  "output_schedule_files": 245,
+  "sum_of_output_file_caps": 52009516,
+  "expected_work": {
+    "cache_actual_head_emissions": 512,
+    "cache_actual_byte_decodes": 512,
+    "supervised_local_initial_calls": 64,
+    "supervised_local_flow_advances": 512,
+    "supervised_head_updates": 256,
+    "supervised_head_loss_graphs": 256,
+    "supervised_head_example_predictions": 155648,
+    "original_ndu_steps_completed": 0,
+    "supervised_intermediate_checkpoint_bytes_hashed": 26467936,
+    "evaluation_tree_head_emissions": 8512,
+    "evaluation_tree_byte_decodes": 8512,
+    "actual_head_emissions": 9024,
+    "actual_byte_decodes": 9024,
+    "proposal_surrogate_graphs": 8,
+    "full_supervised_local_initial_calls": 64,
+    "full_supervised_local_flow_advances": 512,
+    "full_supervised_soft_head_forwards": 4864,
+    "full_supervised_direct_loss_terms": 4864,
+    "full_supervised_loss_graphs": 8,
+    "full_supervised_steps_completed": 8
+  },
+  "pure_supervision_applies_to_proposals_only": true,
+  "gated_arm_still_uses_ndu_acceptance": true,
+  "compute_matched_baseline_claimed": false,
+  "positive_scientific_result_required_for_execution_pass": false
+}

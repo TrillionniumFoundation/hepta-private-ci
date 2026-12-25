@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.omni.zero.metadata-recovery.launch.v1",
+  "status": "source_only_not_authorized",
+  "original_failed_provider_job": "171912b2-ec85-488f-a795-18be72d456a7",
+  "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+  "host": "rog",
+  "account_alias": "qiqian",
+  "provision_key": "ndu-omni-zero-weight-research-282018167c22-v1",
+  "resource_contract": {
+    "max_file_bytes": 134217728,
+    "max_output_bytes": 8388608,
+    "max_wall_seconds": 3600,
+    "name": "research-3600s-128m-v1",
+    "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+  },
+  "creates_or_binds_runtime": false,
+  "changes_profile": false,
+  "submit_key": "ndu-omni-zero-metadata-282018167c22-v1",
+  "code_file": "/home/qian-qi/.cache/ndu-omni-zero-metadata-282018167c22-v1/collect_metadata.py",
+  "code_identity": {
+    "bytes": 8991,
+    "sha256": "4b8e0e906fe3c5e5faef46c6c042ff2278552ed32de904c5f4b43d533612a9ba"
+  },
+  "runtime_pin_source": "sealed V4 execution postflight 26 identities",
+  "H_command_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "scope": "ROG CLI/controller only; not a claim of cloud GPU/CPU quota"
+  },
+  "automatic_retry": false,
+  "steps": [
+    {
+      "name": "submit",
+      "H_timeout_seconds": 120,
+      "args": [
+        "qiqian",
+        "--provision-key",
+        "ndu-omni-zero-weight-research-282018167c22-v1",
+        "run",
+        "submit",
+        "--key",
+        "ndu-omni-zero-metadata-282018167c22-v1",
+        "--code-file",
+        "/home/qian-qi/.cache/ndu-omni-zero-metadata-282018167c22-v1/collect_metadata.py",
+        "--wall-seconds",
+        "120",
+        "--artifact",
+        "ndu_zero_metadata.json",
+        "--artifact",
+        "ndu_zero_metadata.tar.xz"
+      ]
+    },
+    {
+      "name": "run",
+      "H_timeout_seconds": 180,
+      "args": [
+        "qiqian",
+        "--provision-key",
+        "ndu-omni-zero-weight-research-282018167c22-v1",
+        "run",
+        "run",
+        "--job-id",
+        "<actual-new-submit-job-id>"
+      ]
+    },
+    {
+      "name": "status",
+      "H_timeout_seconds": 120,
+      "args": [
+        "qiqian",
+        "--provision-key",
+        "ndu-omni-zero-weight-research-282018167c22-v1",
+        "run",
+        "status",
+        "--job-id",
+        "<actual-new-submit-job-id>"
+      ]
+    },
+    {
+      "name": "read",
+      "H_timeout_seconds": 120,
+      "args": [
+        "qiqian",
+        "--provision-key",
+        "ndu-omni-zero-weight-research-282018167c22-v1",
+        "run",
+        "read",
+        "--job-id",
+        "<actual-new-submit-job-id>",
+        "--stream",
+        "<stdout-or-stderr>",
+        "--offset",
+        "<returned-next-offset>",
+        "--limit",
+        "16384"
+      ]
+    },
+    {
+      "name": "fetch",
+      "H_timeout_seconds": 180,
+      "args": [
+        "qiqian",
+        "--provision-key",
+        "ndu-omni-zero-weight-research-282018167c22-v1",
+        "run",
+        "fetch",
+        "--job-id",
+        "<actual-new-submit-job-id>",
+        "--artifact",
+        "<one-declared-artifact>",
+        "--destination",
+        "<new-owned-ROG-destination>"
+      ]
+    }
+  ]
+}

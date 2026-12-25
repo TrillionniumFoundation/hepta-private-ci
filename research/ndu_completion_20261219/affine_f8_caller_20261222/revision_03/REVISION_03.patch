@@ -1,0 +1,238 @@
+--- a/source/hia_affine_f8_evidence.py
++++ b/source/hia_affine_f8_evidence.py
+@@ -8,15 +8,16 @@
+ from .hia_affine_f7_proof import OBLIGATIONS as F7_OBLIGATIONS
+ from .hia_affine_f8_binding import CALLEES
+ 
+-F7_SOURCE_FREEZE = "f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811"
++F7_SOURCE_FREEZE = "c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9"
+ F7_SOURCES = {
+     "binding": "0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252",
+     "decode": "dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0",
+     "reference": "0455512b108984cbf3d49833fc6f62303a405f8eea06936fb46d842ad66e2a70",
+     "summary": "829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c",
+     "machine": "93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651",
+-    "proof": "1b57039298f729e4be8fc931a9ada268357574281953193e5c32333725148e0d",
+-    "receipt": "2805cf8b99f18663eeb856e97496d69967f6f55fd23c6095f7c48001cc5e4d6a"
++    "dag": "55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3",
++    "proof": "93408129e8805777c7b2a51089e1538d0ec0129ba5b7c61c32025cd7213e7844",
++    "receipt": "fbe47e4b4971a3f23f7bfddd86d19cf5f4fb7ee8ddd70d0b4aea45b9fd401a9f"
+ }
+ METADATA = frozenset(("F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"))
+ CASE_NAMES = [
+@@ -102,6 +103,7 @@
+     require(report["limits"]["model"]["combined_stack_bytes"] == 8192
+             and report["counts"]["maximum_parent_stack_bytes"] <= 4096,"retained f7 nested frame")
+     require(result["schema"] == "ndu.affine-f7-loop-caller-qualification.v1" and result["passed"] is True
++            and result["source_revision"] == 3
+             and result["first_error"] is None and result["cleanup_errors"] == []
+             and all(result[k] is True for k in ("source_before_after_equal","inherited_before_after_equal",
+                 "compiler_before_after_equal","input_before_after_equal","retained_callee_before_after_equal"))
+--- a/source/hia_affine_f8_proof.py
++++ b/source/hia_affine_f8_proof.py
+@@ -29,7 +29,7 @@
+     "hia_affine_call_binding.py":"395ea513fde1c36384eccf2c67b74f1c104695f1b24b9e57df6f09e1249a18dd",
+     "hia_affine_call_evidence.py":"897deef1d136afc962b675e73b2f7809e503062a747bcb00dd647a573879b175",
+ }
+-F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source")
++F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source")
+ F7_HASHES = {"hia_affine_f7_"+name+".py":digest for name,digest in F7_SOURCES.items()}
+ NEW_NAMES = tuple("hia_affine_f8_"+name for name in
+                  ("binding","decode","reference","summary","machine","evidence","proof","receipt"))
+--- a/source/run_f8.py
++++ b/source/run_f8.py
+@@ -14,12 +14,12 @@
+ LEAF = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02")
+ IO_SHA = "c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"
+ CALL = Path("/home/qian-qi/.cache/ndu-affine-call-capsule-source-282018167c22-v1")
+-F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1")
++F7_ROOT = Path("/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03")
+ F7_RUN = F7_ROOT/"qualification_run_v1"
+ LEAF_RUN = LEAF/"qualification_run_v1"
+ ACTUAL = ROOT/"transport_v1/F7_ACTUAL_BINDING.json"
+ F7_ORDER = tuple("hia_affine_f7_"+name for name in
+-                 ("binding","decode","reference","summary","machine","proof","receipt"))
++                 ("binding","decode","reference","summary","machine","dag","proof","receipt"))
+ ORDER = tuple("hia_affine_f8_"+name for name in
+               ("binding","decode","reference","summary","machine","evidence","proof","receipt"))
+ STARTED = time.monotonic()
+@@ -104,7 +104,7 @@
+     parser.add_argument("--f7-actual-binding-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-f8-caller-qualification.v1","source_revision":1,"passed":False,
++    result = {"schema":"ndu.affine-f8-caller-qualification.v1","source_revision":3,"passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,
+@@ -129,7 +129,7 @@
+         source_before = {k:hashlib.sha256(v).hexdigest() for k,v in source_map.items()}
+         bindings = json.loads(source_map["SOURCE_BINDINGS.json"])
+         inherited = {}
+-        require(len(bindings["inherited_source_files"]) == 16,"fixed inherited IO/checker count")
++        require(len(bindings["inherited_source_files"]) == 17,"fixed inherited IO/checker count")
+         for row in bindings["inherited_source_files"]:
+             require(row["path"].startswith(str(LEAF)+"/source/")
+                     or row["path"].startswith(str(CALL)+"/source/")
+--- a/CALL_COMPOSITION_ZH.md
++++ b/CALL_COMPOSITION_ZH.md
+@@ -41,12 +41,12 @@
+ ## 5. 不可省略的来源
+ f6消费原33件实际叶子完整原件及15查询对，不重放旧solver。
+ f7必须等待其真实完整原件：最终SOURCE_FREEZE、实际RESULT/PROOF、完整query/result及manifest。
+-本片只有已冻结f7 SOURCE_FREEZE f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811；
+-这个SHA仅为当前候选源码身份，不能代替未来成功证据，若f7需修订必须显式重新绑定。
++R3显式固定f7 SOURCE_FREEZE c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9；
++这个SHA仅为F7 R3源码身份，不能代替未来成功证据；F7 V1/V2实际未完成均保留，不能混用其结果。
+ 实际f7须证明两cutoff不可达、所用f6总jam引理及完整frame/return/observable范围。
+-在收到并核验这些字节前，没有f8派发请求、没有qualified=true、没有实际H字段。
++在收到并核验这些字节前，没有f8实际派发、没有qualified=true、没有实际H字段。
+ ## 6. 仍未闭合
+-f8的完整模型、资格及最终证据消费者尚待后续源码。
++f8完整模型和18项资格源码已冻结；本R3只重绑F7来源，实际资格仍待成功的F7 R3原件。
+ public wrapper、f0循环、f1/f3 buffer访问、三缓冲区alias/memory均不在本片。
+ whole_affine、hardware ISA、原public lowering_refinement及生产采用保持false。
+ 不改原image、不重编、不造owner、不更改installed或Final Native V3。
+--- a/PROOF_SCOPE_ZH.md
++++ b/PROOF_SCOPE_ZH.md
+@@ -4,8 +4,8 @@
+ ## 必须真实提供的前件
+ 1. 原 leaf 33 件 128365 B，按原三 pin、完整 manifest、15 个 query/result 和原 source/image/solver 再读验证；不再次求解。
+ 2. f7 必须提供真正输出的三 metadata pin，以及 manifest 所列 24 件加自身共 25 件。缺失、空槽、错误长度/SHA、不同 source/image/solver 一律拒绝。
+-3. f7 验证器源码固定本次已交付 f1d86d70… freeze 的七核心；该字符串是 expected source freeze，不伪称本 API 读取了 H 或出版回执。
+-4. 完整 f7 receipt 必须经原 check_f7_receipt，七主查询逐一配对；16 cases、11 actual Solver.check（5 SAT、6 UNSAT）、四反例及全部首末身份门均须真实成立。
++3. f7 验证器源码固定 c73b91fc… R3 freeze 的八核心（含 dag）；该字符串是 expected source freeze，不伪称本 API 读取了 H 或出版回执。
++4. 完整 f7 receipt 必须经固定 R3 check_f7_receipt，逐查询核 DAG 原根身份、解析 roundtrip 和实际 solver assertions 相同，七主查询逐一配对；16 cases、11 actual Solver.check（5 SAT、6 UNSAT）、四反例及全部首末身份门均须真实成立。
+ 5. f7 内原 leaf 合同必须与本次独立读取的 33 件所得合同逐字段相等；合计 58 件保留前件，所有新 callee solver checks 为 0。
+ ## 五个新义务
+ 沿原 ARTIFACT_OBLIGATIONS：前提非空 SAT；machine 内存门、ABI、两个模型完整覆盖、return/abort/八字节可观测 memory 对应各 UNSAT。
+@@ -21,6 +21,6 @@
+ 当前源码只构造条件化的完整 f8 Python 模型关系；不证明公共 caller 可达性、硬件 ISA、三个 affine buffer、原公共 lowering_refinement 或生产采用。
+ ## 固定局部资源
+ 每次 proof 总 60000 ms；五个 query 每个 1048576 B；复用 QueryFiles 的 40 文件/18874368 B 保留门。
+-Core 1024 processed blocks/8192 ops；machine 512 states/65536 steps；每模型 summary 1024，完整 decoder 至多 768 指令。
+-旧 33 件与新 f7 25 件只读，后者总量最多 32 MiB；完整 future entry 将在实际 metadata 取得后单独固定读写次数、最终文件集和 H 请求。
++Core 1024 processed blocks/8192 ops；machine 512 states/65536 steps；每对 reference/machine 共享累计 summary 1024，完整 decoder 至多 768 指令。
++旧 33 件与新 f7 25 件只读，后者总量最多 32 MiB；最终 entry 已固定读写上限、完整文件集和 H 请求模板；只有真实 F7 metadata 与 H 绑定仍待 Root 提供。
+ 当前没有执行 binding、解码、AST、SMT、Native 或模型，没有生成实际 f7/f8 PASS。
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,12 +1,12 @@
+ # F8 同映像完整 caller：有限资格与薄入口
+-状态：SOURCE ONLY；未运行本包。f7 的真实执行证据尚未收到，模板中没有预填实际通过、H 身份或未来 SHA。
++状态：SOURCE ONLY；未运行本包。F7 V1 query byte cap 与 F7 R2 unsupported operator:if 的实际失败均保持原样；本修订只接受 F7 R3，尚未收到其实际成功证据。模板不预填实际通过、H 身份或未来 SHA。
+ 本包不修改固定 d3 编译器、原 affine image、leaf/call/f7 源，不新增 owner，不调用 Native、编译器或模型。
+ ## 固定输入与唯一未决输入
+ 完整来源、大小、SHA、实际 build 的 1080 文件 inventory 与已存在 Z3 selection 均在 SOURCE_BINDINGS.json。
+-新源码 10 个 Python；原 leaf 六核心＋byte IO、call 两核心、f7 七核心共 16 继承件，均逐字固定。
+-六个实际 build 输入 305440 B；原 leaf 33 件 128365 B 首末重读。F7 必须是真实完整 25 件，source freeze f1d86d70… 不得替换。
+-Root 收齐 f7 的实际 H0、三终态、两 EOF、原 metadata 与全部 query/result 后，按模板 create-only 写 transport_v1/F7_ACTUAL_BINDING.json。
+-该实际绑定每行有 name/path/bytes/sha256，全部 path 只能在固定 f7 qualification_run_v1；三 metadata pin 与 manifest 必须逐字一致。
++新源码 10 个 Python；原 leaf 六核心＋byte IO、call 两核心、F7 R3 八核心（含 dag）共 17 继承件，均逐字固定。只有 evidence/proof/entry 三源的版本依赖接线改变，其余七源逐字保持。
++六个实际 build 输入 305440 B；原 leaf 33 件 128365 B 首末重读。F7 必须是真实完整 25 件，source freeze c73b91fc…、RESULT source_revision=3 及八源 SHA 不得替换。
++Root 收齐 F7 R3 的实际 H0、三终态、两 EOF、原 metadata 与全部 query/result 后，按模板 create-only 写 transport_v1/F7_ACTUAL_BINDING.json。
++该实际绑定每行有 name/path/bytes/sha256，全部 path 只能在固定 F7 revision_03/qualification_run_v1；三 metadata pin 与 manifest 必须逐字一致。
+ 唯一请求模板的 __ROOT_ACTUAL_F7_BINDING_SHA256__ 必须改为该实际文件的完整 SHA256。其他源/镜像/预算/key 不变。
+ 实际绑定不属于将来可改写的 source freeze；它是明确的请求输入，entry 验证固定 SHA 并首末相等。保留原模板与实际版本，不在模板上改写。
+ 该文件的 actual_H 是 Root 已观察结果的固定投影，entry 不查询 H；Root 对新 f8 任务仍须独立读实际 exit/全部终态/完整双流。
+@@ -17,6 +17,7 @@
+ f6 的 private frame 假定4096 B；f7 的已组合 private span假定8192 B。新 caller 明确整12288 B combined span与代码、external result分离。
+ CALL写真实返回地址，逐实参读取，并保留callee normal/abort、volatile clobber、callee-saved及返回地址ABI检查。
+ child-private bytes可任意改变；frame投影只基于原内存拒读当前RSP以下、DAG及固定prologue/LEAVE，不能称逐字保持。
++R3 check_f7_receipt 同时检查七查询的共享 DAG profile/限额、无新增自由常数/额外 check、原断言与解析断言及实际 solver.assertions 结构相同；消费旧查询不调用 parser 或 solver。
+ 五个新义务是非空 SAT，内存/ABI/完整覆盖/返回与abort及全部observable result bytes 对应各 UNSAT。
+ 所有callee语义都附带原前提；f7的额外总jam义务须实际通过并由保存证据消费，不能由当前预期推成事实。
+ ## 固定18案例
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.affine-f8-caller-source-bindings.v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1",
++  "source_root": "/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_03",
+   "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+   "compiler_tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+   "compiler_generation_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+@@ -16,13 +16,14 @@
+     {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/qualify_affine_leaves.py","bytes":19058,"sha256":"c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"},
+     {"path":"/home/qian-qi/.cache/ndu-affine-call-capsule-source-282018167c22-v1/source/hia_affine_call_binding.py","bytes":9003,"sha256":"395ea513fde1c36384eccf2c67b74f1c104695f1b24b9e57df6f09e1249a18dd"},
+     {"path":"/home/qian-qi/.cache/ndu-affine-call-capsule-source-282018167c22-v1/source/hia_affine_call_evidence.py","bytes":5602,"sha256":"897deef1d136afc962b675e73b2f7809e503062a747bcb00dd647a573879b175"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_binding.py","bytes":7915,"sha256":"0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_decode.py","bytes":7389,"sha256":"dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_reference.py","bytes":7531,"sha256":"0455512b108984cbf3d49833fc6f62303a405f8eea06936fb46d842ad66e2a70"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_summary.py","bytes":5548,"sha256":"829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_machine.py","bytes":9794,"sha256":"93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_proof.py","bytes":14147,"sha256":"1b57039298f729e4be8fc931a9ada268357574281953193e5c32333725148e0d"},
+-    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_receipt.py","bytes":5219,"sha256":"2805cf8b99f18663eeb856e97496d69967f6f55fd23c6095f7c48001cc5e4d6a"}
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_binding.py","bytes":7915,"sha256":"0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_decode.py","bytes":7389,"sha256":"dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_reference.py","bytes":7531,"sha256":"0455512b108984cbf3d49833fc6f62303a405f8eea06936fb46d842ad66e2a70"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_summary.py","bytes":5548,"sha256":"829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_machine.py","bytes":9794,"sha256":"93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_dag.py","bytes":9927,"sha256":"55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_proof.py","bytes":14825,"sha256":"93408129e8805777c7b2a51089e1538d0ec0129ba5b7c61c32025cd7213e7844"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/source/hia_affine_f7_receipt.py","bytes":6127,"sha256":"fbe47e4b4971a3f23f7bfddd86d19cf5f4fb7ee8ddd70d0b4aea45b9fd401a9f"}
+   ],
+   "inherited_freeze": {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/SOURCE_FREEZE.json","bytes":2467,"sha256":"3bc6df6fcc74411da9d3509c0b18ffec9eb2232f72156c8eeef7c3a46f9e37fd"},
+   "actual_inputs": [
+@@ -86,7 +87,7 @@
+     "independently consumed 33 saved local leaf files for f6 and 25 actual complete f7 files including its total-jam lemma",
+     "private ABI valid initialized independent argument/result/combined-stack storage; no concurrent/asynchronous modification"
+   ],
+-  "authority": {"source_only":true,"f7_actual_received":false,"execution_ready":false,"H_dispatcher":"Root","whole_affine":false,"production":false},
+-  "retained_f7": {"expected_source_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1","expected_source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/SOURCE_FREEZE.json","bytes":2592,"sha256":"f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811"},"expected_output_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/qualification_run_v1","expected_output_files":25,"actual":null,"actual_binding_path":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/transport_v1/F7_ACTUAL_BINDING.json","actual_binding_hash_source":"Root supplies exact SHA256 in the unique qualification request, after actual H closure/full artifacts","actual_binding_max_bytes":32768,"required_metadata":["F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"],"required_queries":11,"required_answers":{"sat":5,"unsat":6,"unknown":0},"required_cases":16,"consumer_h_queries":0,"prior_query_replays":0}
++  "authority": {"source_only":true,"f7_actual_received":false,"execution_ready":false,"H_dispatcher":"Root","whole_affine":false,"production":false,"revision":3},
++  "retained_f7": {"expected_source_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03","expected_source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/SOURCE_FREEZE.json","bytes":2708,"sha256":"c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9"},"expected_output_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1","expected_output_files":25,"actual":null,"actual_binding_path":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_03/transport_v1/F7_ACTUAL_BINDING.json","actual_binding_hash_source":"Root supplies exact SHA256 in the unique qualification request, after actual H closure/full artifacts","actual_binding_max_bytes":32768,"required_metadata":["F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"],"required_queries":11,"required_answers":{"sat":5,"unsat":6,"unknown":0},"required_cases":16,"consumer_h_queries":0,"prior_query_replays":0,"expected_source_revision":3,"expected_serialization_profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","prior_v1_actual_failure_retained":{"job_id":"1a2a95254d7-d253-1f31f","exit_code":1,"first_error":"f7 query byte cap","used_as_success":false},"prior_v2_actual_failure_retained":{"job_id":"1a2a973f058-d253-1f6b0","exit_code":1,"first_error":"f7 DAG unsupported operator:if","parser_calls":0,"solver_checks":0,"used_as_success":false}}
+ }
+ 
+--- a/QUALIFICATION_PLAN.json
++++ b/QUALIFICATION_PLAN.json
+@@ -37,6 +37,8 @@
+   "resources": {"memory_bytes":536870912,"CPU_percent":100,"final_output_bytes":33554432,"final_output_files":64,"planned_complete_files":23},
+   "io": {"existing_book_read_cap_bytes":268435456,"existing_query_file_bytes":1048576,"query_directories":2,"per_directory_files":40,"per_directory_reserved_bytes":18874368,"planned_query_result_files":20,"metadata_files":3,"each_metadata_bytes":2097152,"planned_complete_output_upper_bytes":27262976,"retained_files":58,"retained_leaf_bytes":128365,"retained_f7_bytes_max":33554432,"retained_passes":2,"actual_f7_binding_bytes_max":32768,"actual_f7_binding_passes":2,"compiler_passes":2,"compiler_payload_bytes":71953524,"source_freeze_payload_bytes_envelope":2097152,"inherited_bytes_envelope":1048576,"saved_query_read_file_max":28,"inventory_bytes_two_passes":54525952,"derived_book_read_upper_bytes":230246798,"bootstrap_read_reservation":19059,"source_identity_extra_reads_upper":10485760,"solver_identity_extra_reads_upper":415236096,"explicit_combined_read_API_upper_bytes":694176371,"in_memory_old_evidence_verification_scope":"full f7 success once plus bounded fixed missing/changed variants, leaf success once plus missing variant; SHA/JSON only, no old solver calls"},
+   "stop": "Any first exception, unknown, wrong answer, cap/deadline or identity mismatch is incomplete; keep partial and Root actual H/EOF. No retry.",
+-  "scope": {"full_f8_python_models_conditional":true,"hardware":false,"public_lowering":false,"whole_affine":false,"Native_calls":0,"compiler_builds":0,"models":0}
++  "scope": {"full_f8_python_models_conditional":true,"hardware":false,"public_lowering":false,"whole_affine":false,"Native_calls":0,"compiler_builds":0,"models":0},
++  "source_revision": 3,
++  "retained_f7_source": {"source_freeze_sha256":"c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9","source_revision":3,"serialization_profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","inherited_source_files":17,"actual_pass_received":false}
+ }
+ 
+--- a/F7_ACTUAL_BINDING.template.json
++++ b/F7_ACTUAL_BINDING.template.json
+@@ -1,31 +1,10 @@
+ {
+   "schema": "ndu.affine-f7-actual-evidence-binding.v1",
+-  "source_freeze_sha256": "f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811",
+-  "actual_H": {
+-    "job_id": null,
+-    "request_digest": null,
+-    "exit_code": null,
+-    "output_complete": null,
+-    "durable": null,
+-    "terminal_confirmed": null,
+-    "stdout_eof": null,
+-    "stderr_eof": null
+-  },
+-  "metadata_pins": {
+-    "F7_PROOF.json": {
+-      "bytes": null,
+-      "sha256": null
+-    },
+-    "RESULT.json": {
+-      "bytes": null,
+-      "sha256": null
+-    },
+-    "OUTPUT_MANIFEST.json": {
+-      "bytes": null,
+-      "sha256": null
+-    }
+-  },
++  "source_freeze_sha256": "c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9",
++  "actual_H": {"job_id":null,"request_digest":null,"exit_code":null,"output_complete":null,"durable":null,"terminal_confirmed":null,"stdout_eof":null,"stderr_eof":null},
++  "metadata_pins": {"F7_PROOF.json":{"bytes":null,"sha256":null},"RESULT.json":{"bytes":null,"sha256":null},"OUTPUT_MANIFEST.json":{"bytes":null,"sha256":null}},
+   "files": [],
+   "template_only": true,
+-  "instructions": "Root writes the distinct transport_v1/F7_ACTUAL_BINDING.json create-only using actual H and 25 actual original files; each file has name,path,bytes,sha256. This template cannot pass."
++  "instructions": "Root writes transport_v1/F7_ACTUAL_BINDING.json create-only using actual F7 revision_03 H and all 25 original files; each file has name,path,bytes,sha256. The V1/V2 failed jobs cannot qualify. This template cannot pass."
+ }
++

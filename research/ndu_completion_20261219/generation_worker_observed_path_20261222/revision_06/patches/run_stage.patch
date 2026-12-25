@@ -1,0 +1,27 @@
+--- a/source_v1/run_stage.py
++++ b/source_v1/run_stage.py
+@@ -1,4 +1,4 @@
+-"""One closed-cache successor: six NDU profile tests and eleven worker-host checks."""
++"""One shared build: original17 and audio23; fixed offline cache and original Owner."""
+ import time
+ START = time.monotonic()
+ from hashlib import sha256
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -84,7 +84,8 @@
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs",
+-                 "worker_disk", "worker_checks", "worker_cache_reuse", "worker_proc_observation", "worker_build"):
++                 "worker_disk", "worker_checks", "audio_qualification", "worker_cache_reuse",
++                 "worker_proc_observation", "worker_build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+     binding["_bootstrap_IO"] = dict(BOOT)
+     return sys.modules["worker_build"].main(binding, START, sys.argv[1], sys.argv[3])

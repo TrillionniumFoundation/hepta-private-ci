@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.omni.sampler.locality-bindings.v1",
+  "source_only": true,
+  "original_publication": "f7f630348e9f8c237b5b693fc71a9f2d60744739",
+  "original_freeze_sha256": "d63b42bb250c6a67a793a04fca5efb54936f3893db85e647ecaf6fa73b27d985",
+  "original_generation_source": {
+    "bytes": 30504,
+    "sha256": "3e1abbc12290bce9073dc1345d9557578cae90df898282a751d9b2ba4699a216"
+  },
+  "original_manifest": {
+    "bytes": 9758,
+    "sha256": "69fa2ce8d8c46bc4688276fdcf52f23729b54bcfd5120506417c72180cde302b"
+  },
+  "evidence_files": {
+    "case_006.json": {
+      "bytes": 28976,
+      "sha256": "979ed2d7c4772864209759052fb4c111d8edb08203adb9e3fe3c17b35cb11d08"
+    },
+    "case_007.json": {
+      "bytes": 45591,
+      "sha256": "695371171b42cbfa460fabe7ac750439c361637a3ae1bf6228ed79e8d60b9c81"
+    },
+    "case_009.json": {
+      "bytes": 22136,
+      "sha256": "f47e8cf7af769719ea5e8d7dce48c6ec097542734d1066e957725d1b1558a98c"
+    }
+  },
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/html/2603.06577v1#S3.SS4",
+      "role": "author paper fixed version",
+      "finding": "Global parallel entropy selection and soft position order; no Python empty-block/batch contract."
+    },
+    {
+      "url": "https://github.com/MiG-NJU/Omni-Diffusion",
+      "role": "official dynamic README, observed source-only",
+      "finding": "Inference entrypoint, no block_size or step_ratio contract found."
+    }
+  ],
+  "pending_gates": [
+    "Independent candidate static review",
+    "New source-only Spy/checker/owned runner implementation",
+    "Complete new freeze and actual publication receipt",
+    "One authorized new finite qualification",
+    "Any real-model quality or performance evaluation"
+  ]
+}

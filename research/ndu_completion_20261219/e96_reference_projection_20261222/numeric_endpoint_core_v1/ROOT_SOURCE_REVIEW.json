@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.root.robust-endpoint-core-source-review.v1",
+  "source_manifest": {
+    "bytes": 1297,
+    "sha256": "cdeb6d22582bfa30b09ca52ebe29ca3b01eb392de3b54ff2f3055d170c39e420"
+  },
+  "full_source_files": 11,
+  "full_source_bytes": 43270,
+  "full_source_and_parent_bytes_verified": true,
+  "exact_patches": [
+    {
+      "hunks": 1,
+      "added": 7,
+      "deleted": 5,
+      "name": "e96_staged_decision.py",
+      "exact": true
+    },
+    {
+      "hunks": 1,
+      "added": 3,
+      "deleted": 4,
+      "name": "e96_saved_reference.py",
+      "exact": true
+    },
+    {
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "name": "e96_bias_edit.py",
+      "exact": true
+    },
+    {
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "name": "e96_saved_roles.py",
+      "exact": true
+    },
+    {
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "name": "e96_backtrack_runtime.py",
+      "exact": true
+    }
+  ],
+  "independent_manifest": {
+    "bytes": 465,
+    "sha256": "3f2c9ebf220c945a3456f44edc68dc5aac148bd1d1eb158f5831df8b486e9f9b"
+  },
+  "review": "Root read all five full candidate modules and protocol/dependency/diff metadata; five original modules exactly reconstruct targets. Three runtime/copy/role modules change only the slot schema. Child/parent both consume actual stored-step p and p/4 through identical existing Work operations; original five physical gates and cheap CE short circuit remain.",
+  "boundary": "Source only. No model dispatch or actual candidate acceptance. Complete word provenance, started-set search/cache, final assembly and actual model five-gate evaluation remain separate."
+}

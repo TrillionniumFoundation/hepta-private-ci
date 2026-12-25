@@ -1,0 +1,121 @@
+{
+  "argmax_margin_examples": [
+    {
+      "reference_margin": [
+        "3",
+        "2"
+      ],
+      "same_argmax": false,
+      "sup_error": [
+        "1",
+        "1"
+      ],
+      "tie_rule": "smallest token id"
+    },
+    {
+      "reference_margin": [
+        "2",
+        "1"
+      ],
+      "same_argmax": false,
+      "sup_error": [
+        "1",
+        "1"
+      ],
+      "tie_rule": "smallest token id"
+    },
+    {
+      "reference_margin": [
+        "5",
+        "2"
+      ],
+      "same_argmax": true,
+      "sup_error": [
+        "1",
+        "1"
+      ],
+      "tie_rule": "smallest token id"
+    }
+  ],
+  "clip_pairs_checked": 49,
+  "eos_stable": true,
+  "passed": true,
+  "quantizer_scales": {
+    "pcm": [
+      "32767",
+      "1"
+    ],
+    "rgb_and_video": [
+      "255",
+      "2"
+    ]
+  },
+  "rounding_threshold_example": {
+    "distance": [
+      "1",
+      "4"
+    ],
+    "equal_distance_can_change_ties_even": true,
+    "reference": [
+      "5",
+      "4"
+    ],
+    "strictly_smaller_error_stable": true
+  },
+  "schema": "hepta.ndu.readout-stability-constant-oracle.v1",
+  "scientific_bank_models_or_outputs_opened": false,
+  "source_sha256": "08a01ab7bd0d43a8276851464a12dd088ba646786d94160e18fbbd7f36feac72",
+  "strict_training_gap_bound_verified": false,
+  "strong_convexity_tight_example": {
+    "bound_is_equality": true,
+    "gap": [
+      "20",
+      "231"
+    ],
+    "input": [
+      "-5",
+      "2"
+    ],
+    "lambda": [
+      "3",
+      "7"
+    ],
+    "parameter": [
+      "2",
+      "3"
+    ],
+    "scale": [
+      "11",
+      "5"
+    ],
+    "squared_prediction_error": [
+      "25",
+      "9"
+    ]
+  },
+  "training_calls": 0,
+  "utf8_payload_hex": "c3a9",
+  "utf8_prefix_checks": [
+    {
+      "allowed_count": 179,
+      "chosen_token": 195,
+      "margin": 4.0,
+      "position": 0,
+      "score_sup_error": 1.0
+    },
+    {
+      "allowed_count": 64,
+      "chosen_token": 169,
+      "margin": 4.0,
+      "position": 1,
+      "score_sup_error": 1.0
+    },
+    {
+      "allowed_count": 180,
+      "chosen_token": 256,
+      "margin": 4.0,
+      "position": 2,
+      "score_sup_error": 1.0
+    }
+  ]
+}

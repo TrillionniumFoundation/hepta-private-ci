@@ -1,0 +1,13 @@
+# Selected-path B组：根代理静态审阅
+
+已全文阅读 experiment_io.py 181行、qualification_paths.py 157行和QUALIFICATION_PROTOCOL.md 27行，共365行。候选清单SHA256为9bba9d9720f06b3efe66cde69e80cac03255b3c06095dad0fc85f3f5e75e1b14；两份Python仅作AST检查，无import、参数／数据读取、Torch图、资格或训练执行。未发现确定错误，结论不替代后继数值和真实退出资格。
+
+experiment_io固定七个既有train／初始化数组的字节身份，以及旧JointLowCost来源a03e34fd…。正式freeze要求15个科学文件的完整集合、PLAN、输入、参照源码一致，缺少后继文件不能提前执行。运行时限定CPU、Python3.14.4、NumPy2.3.5、Torch2.14.0+cpu及独立prefix，线程和确定性配置明确。输出采用新目录与独占创建；参照模型只在精确SHA核对后导入。verify中的publication格式门仅检验40字符身份，实际Git源码发布及前后字节回读仍由外层收据承担。
+
+资格为每seed单独构造selected和旧树两个参数／图实例；参数值身份一致且对象与data_ptr不同。固定两条训练输入1059／205，每输入强制320历史，三seed共1920。公共state、概率、quality、value、STOP事件和推理费用映射按旧树独立对照；对应真实随机路径另计，不能把forced枚举算成实际抽样。
+
+selected路径以exp(log_softmax)为canonical，旧树softmax只按预先固定容差比较。token分布归一化残差、选中log-prob、actor特征及概率首argmax分别检查。参照p0／pt全支持置信排序和所有actor首二间距须严格，访问到的间距不能替代全支持门；具体微分与扰动门在C组。
+
+实际sampler重放从保存的Generator原状态开始，按原draw顺序使用保存的概率及固定Torch multinomial，greedy actor不消耗抽样；最终状态逐字节对照。这证明本实现同库重放，未称作独立PRNG算法证明。每项检查写入并fsync，失败数组独占保存。完整失败trace、两条随机流、前后参数和权威wait收据仍须由后继runner／wrapper装配。
+
+A组独立静态审阅也已全文读取，绑定原四源168bc6d9…，未据此授予运行通过。B组没有修改A四源。本次无需扩大容差或修改原科学预算；后继全部18张量、事件三式、finite differences、完整诊断和实际退出范围尚未执行。

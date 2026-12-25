@@ -1,0 +1,128 @@
+--- a/selected_leaf.py
++++ b/selected_metrics.py
+@@ -1,5 +1,5 @@
++"""Versioned selected 320-leaf metrics for same-mu training constraints.
++The old selected_leaf.py and default model objective remain unchanged.
+-"""Selected dependency closures for the frozen dynamic 320-leaf root moment.
+-No full-tree evaluation, model mutation, optimizer, filesystem or hidden RNG.
+ """
+ import torch
+ 
+@@ -22,10 +22,11 @@
+ 
+ 
+ def new_work():
++    return dict(schema="hepta.selected-leaf.four-metric-work.v1", linear_events=[],
+-    return dict(schema="hepta.selected-leaf.forward-work.v1", linear_events=[],
+                 linear_attempted_mac=0, linear_returned_mac=0,
+                 moment_exp_attempted_elements=0, moment_exp_returned_elements=0,
++                planned_mac=None, metric_events=[], metric_scalar_attempted=0,
++                metric_scalar_returned=0, completed=False, first_error=None)
+-                planned_mac=None, completed=False, first_error=None)
+ 
+ 
+ def balanced_counts(batch):
+@@ -167,7 +168,36 @@
+     return mass * exponential / proposal.detach()
+ 
+ 
++MAX_METRIC_SCALAR = 263 * MAX_BATCH * 5 * MAX_DRAWS + 969 * MAX_BATCH
++
++
++def _metric(work, name, count, operation):
++    need(type(count) is int and 0 <= count <= MAX_METRIC_SCALAR - work["metric_scalar_attempted"],
++         "metric_scalar_budget")
++    row = dict(name=name, scalar_ops=count, returned=False)
++    work["metric_events"].append(row)
++    work["metric_scalar_attempted"] += count
++    value = operation()
++    row["returned"] = True
++    work["metric_scalar_returned"] += count
++    return value
++
++
++def _pixel(image, target, work, tag):
++    """The same normalized squared image error used inside JointLowCost.reward."""
++    b, d = len(target), image.numel() // 64
++    clean = target.reshape((b,) + (1,) * (image.ndim - 2) + (64,))
++    scaled = _metric(work, tag + "/weight_scale", 64 * b, lambda: 3.0 * clean)
++    weight = _metric(work, tag + "/weight_add", 64 * b, lambda: 1.0 + scaled)
++    denominator = _metric(work, tag + "/weight_sum", 63 * b, lambda: weight.sum(-1))
++    difference = _metric(work, tag + "/difference", 64 * d, lambda: image - clean)
++    squared = _metric(work, tag + "/square", 64 * d, lambda: difference.square())
++    weighted = _metric(work, tag + "/weighted_square", 64 * d, lambda: squared * weight)
++    total = _metric(work, tag + "/weighted_sum", 63 * d, lambda: weighted.sum(-1))
++    return _metric(work, tag + "/normalized", d, lambda: total / denominator)
++
++
++def selected_metrics(model, inputs, target, label, counts, words, *, work,
+-def selected_moment(model, inputs, target, label, counts, words, *, work,
+                     arm="joint", static=False, greedy=False,
+                     forward_mac_limit=MAX_FORWARD_MACS):
+     """Each route is an independently sampled stratum; return their sum, not /5.
+@@ -190,6 +220,7 @@
+         il = _linear(model, "image_head", h, work, "draft")
+         p0, image0 = tl.softmax(-1), il.sigmoid()
+         strata, estimated = {}, []
++        quality_parts, pixel_parts, cost_parts = [], [], []
+         offset = 0
+         for route, width, (leaf, chosen_count, proposal) in zip(ROUTES, WIDTHS, selected):
+             n = leaf.shape[1]
+@@ -230,16 +261,27 @@
+                     mass = mass * ai[..., 1] * pit.gather(-1, token1[..., None]).squeeze(-1)
+                     terminal_token = token1
+             quality = model.reward(image, terminal_token, target, label)
++            pixel = _pixel(image, target, work, route + "/pixel")
+             cost = model.costs[offset + leaf]
+             importance = _importance_term(mass, quality, cost, proposal, work)
++            count = mass.numel()
++            ratio = _metric(work, route + "/mass_over_q", count, lambda: mass / proposal.detach())
++            qm = _metric(work, route + "/quality_importance", count, lambda: ratio * quality)
++            pm = _metric(work, route + "/pixel_importance", count, lambda: ratio * pixel)
++            cm = _metric(work, route + "/cost_importance", count, lambda: ratio * cost)
++            quality_parts.append(_metric(work, route + "/quality_mean", count, lambda: qm.mean(-1)))
++            pixel_parts.append(_metric(work, route + "/pixel_mean", count, lambda: pm.mean(-1)))
++            cost_parts.append(_metric(work, route + "/cost_mean", count, lambda: cm.mean(-1)))
+             need(bool(torch.isfinite(importance).all()) and bool(torch.isfinite(mass).all())
++                 and bool(torch.isfinite(quality).all()) and bool(torch.isfinite(pixel).all())
++                 and bool(((pixel >= -2e-13) & (pixel <= 1 + 2e-13)).all())
+-                 and bool(torch.isfinite(quality).all())
+                  and bool(((mass >= 0) & (mass <= 1 + 2e-13)).all())
+                  and bool(((quality >= -2e-13) & (quality <= 1 + 2e-13)).all())
+                  and bool((cost <= BUDGET).all()), "finite_selected_leaf")
+             strata[route] = dict(leaf=leaf, proposal_count=chosen_count, proposal=proposal,
+                                 mass=mass, quality=quality, physical_cost=cost,
++                                importance_moment=importance, pixel_error=pixel,
++                                importance_quality=qm, importance_pixel=pm, importance_cost=cm)
+-                                importance_moment=importance)
+             estimated.append(importance.mean(-1))
+             offset += width
+         moment = torch.stack(estimated, dim=-1).sum(-1)
+@@ -249,9 +291,25 @@
+              and work["linear_attempted_mac"] == work["linear_returned_mac"] == plan_mac
+              and work["moment_exp_attempted_elements"] == work["moment_exp_returned_elements"]
+              == sum(index.numel() for index, _, _ in selected), "complete_forward_ledger")
++        quality = _metric(work, "sum_quality", 4 * batch,
++                          lambda: torch.stack(quality_parts, -1).sum(-1))
++        pixel = _metric(work, "sum_pixel", 4 * batch,
++                        lambda: torch.stack(pixel_parts, -1).sum(-1))
++        cost = _metric(work, "sum_cost", 4 * batch,
++                       lambda: torch.stack(cost_parts, -1).sum(-1))
++        negative_quality = _metric(work, "negative_quality", batch, lambda: -quality)
++        scaled_cost = _metric(work, "normalized_physical_cost", batch, lambda: cost / BUDGET)
++        table = torch.stack((moment, negative_quality, pixel, scaled_cost), -1)
++        expected = 263 * sum(index.numel() for index, _, _ in selected) + 969 * batch
++        need(bool(torch.isfinite(table).all()) and len(work["metric_events"]) == 80
++             and work["metric_scalar_attempted"] == work["metric_scalar_returned"] == expected,
++             "complete_selected_metric_ledger")
+         work["completed"] = True
++        return dict(schema="hepta.selected-leaf.four-metric-estimate.v1",
++                    estimated_moment=moment, loss=moment.mean(), strata=strata,
++                    metrics=table, quality=quality, pixel=pixel, macs=cost,
++                    metric_order=["moment_eta5", "negative_quality", "pixel", "mac_over_18000"])
++
+-        return dict(schema="hepta.selected-leaf.root-moment-estimate.v1",
+-                    estimated_moment=moment, loss=moment.mean(), strata=strata)
+     except BaseException as error:
+         if work["first_error"] is None:
+             work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])

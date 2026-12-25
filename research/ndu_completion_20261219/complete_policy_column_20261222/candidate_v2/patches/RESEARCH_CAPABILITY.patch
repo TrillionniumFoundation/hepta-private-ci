@@ -1,0 +1,46 @@
+--- a/codex-rs/hepta-ndu/src/generation_execution.rs
++++ b/codex-rs/hepta-ndu/src/generation_execution.rs
+@@ -285,3 +285,23 @@
+         Ok(())
+     }
+ }
++
++/// Existing execution evidence is one realized path, not a complete policy law.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GenerationPolicyColumnUnsupportedV1 {
++    DecoderNotCompleted,
++    MissingCompletePolicyLawPhysicalMacAndRootMoment,
++}
++
++impl GenerationExecutionSessionV1 {
++    /// Read-only capability gate; modeled units never become measured MACs.
++    /// A sealed bundle alone is insufficient for a complete-policy column.
++    pub fn require_complete_policy_column_source_v1(
++        &self,
++    ) -> Result<(), GenerationPolicyColumnUnsupportedV1> {
++        if self.phase != GenerationExecutionPhaseV1::Sealed || self.completion.is_none() {
++            return Err(GenerationPolicyColumnUnsupportedV1::DecoderNotCompleted);
++        }
++        Err(GenerationPolicyColumnUnsupportedV1::MissingCompletePolicyLawPhysicalMacAndRootMoment)
++    }
++}
+--- a/codex-rs/hepta-ndu/src/generation_completion.rs
++++ b/codex-rs/hepta-ndu/src/generation_completion.rs
+@@ -25,6 +25,7 @@
+ pub use execution::GenerationExecutionSessionV1;
+ pub use execution::GenerationExecutionSnapshotV1;
+ pub use execution::GenerationExecutionStopV1;
++pub use execution::GenerationPolicyColumnUnsupportedV1;
+ 
+ /// Caller-admitted completed output, including mandatory serialization cost.
+ #[derive(Clone, Copy, Debug, PartialEq)]
+--- a/codex-rs/hepta-ndu/src/lib.rs
++++ b/codex-rs/hepta-ndu/src/lib.rs
+@@ -89,6 +89,7 @@
+ pub use generation_completion::GenerationExecutionSessionV1;
+ pub use generation_completion::GenerationExecutionSnapshotV1;
+ pub use generation_completion::GenerationExecutionStopV1;
++pub use generation_completion::GenerationPolicyColumnUnsupportedV1;
+ pub use generation_completion::solve_generation_completion_v1;
+ pub use generation_control::GenerationActionV1;
+ pub use generation_control::GenerationActionValueV1;

@@ -1,0 +1,366 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+--- a/build.py
++++ b/build.py
+@@ -19,7 +19,7 @@
+ 
+ TREE = ROOT / "checkout_v1"
+ MAT = ROOT / "materialization_v1"
+-BUILD_ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4")
++BUILD_ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5")
+ OUTPUT = BUILD_ROOT / "build_run_v1"
+ AUTH = BUILD_ROOT / "transport_v1/BUILD_AUTH.json"
+ FILTER = "generation_completion::execution_evidence::tests::"
+@@ -66,7 +66,7 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 540, start + 580
+     OUTPUT.mkdir(mode=0o700)
+-    result = {"schema": "ndu.owner.real-crate-eight-tests.build-only-v4", "passed": False,
++    result = {"schema": "ndu.owner.real-crate-eight-tests.build-only-v5", "passed": False,
+         "first_error": None, "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"],
+         "planned_tests": 8, "planned_neural_backend_calls": 0, "physical_decoder_calls": 0,
+@@ -98,13 +98,13 @@
+         cache = pinned_json(MAT / "CACHE_MANIFEST.json", mat["artifacts"]["CACHE_MANIFEST.json"], deadline)
+         result["source_tree_before"] = tree_identities(TREE, expected, deadline)
+         require(build_profile.snapshot(deadline) == compiler, "exact_preflight_compiler_profile")
+-        owned_cache.check_original_copies(cache, deadline)
++        owned_cache.check_owned_snapshot(cache, deadline)
+         result["external_ancestor_configs_absent"] = no_ancestor_config()
+         require(file_identity(ROOT / "empty_git_config", deadline) ==
+                 {"bytes": 0, "sha256": sha256(b"").hexdigest()}, "fixed_empty_git_config")
+         require(shutil.disk_usage(ROOT).free >= 4 * 1024 ** 3, "build_free_bytes")
+         meter.sample(prepare_cache.ASSETS, deadline, strict=True)
+-        logs, target, temp = OUTPUT / "commands", prepare_cache.ASSETS / "target_v4", OUTPUT / "tmp"
++        logs, target, temp = OUTPUT / "commands", prepare_cache.ASSETS / "target_v5", OUTPUT / "tmp"
+         for path in (logs, target, temp):
+             path.mkdir(mode=0o700)
+         toolchain = Path(compiler["toolchain"])
+@@ -203,7 +203,7 @@
+         if compiler is not None:
+             require(build_profile.snapshot(final_deadline) == compiler, "compiler_profile_after")
+         if cache is not None:
+-            owned_cache.check_original_copies(cache, final_deadline)
++            owned_cache.check_owned_snapshot(cache, final_deadline)
+         if auth_pin is not None:
+             require(file_identity(AUTH, final_deadline) == auth_pin, "actual_authority_unchanged")
+         if mat is not None:
+--- a/owned_cache.py
++++ b/owned_cache.py
+@@ -1,15 +1,14 @@
+-"""Original cache bytes, per-run personal metadata, and unchanged owned pack gates."""
++"""Original owned snapshot bytes, same-run boundary metadata, and fixed configuration."""
+ from pathlib import Path
+ import json
+ import re
+ import stat
+ 
+ from byte_inputs import (SOURCE, require, check_time, raw_file, read_file,
+-                         file_identity, stamp)
++                         stamp)
+ from prepare_cache import CACHE
+ 
+ CHECKS = []
+-STAMP_FIELDS = ("dev", "inode", "mode", "uid", "gid", "nlink", "size", "mtime_ns", "ctime_ns")
+ 
+ 
+ def pairs(deadline, report):
+@@ -36,10 +35,60 @@
+     return result
+ 
+ 
+-def check_original_copies(report, deadline):
+-    state = {"complete": False, "copied_checked": 0, "personal_sources_checked": 0,
+-             "owned_pairs": [], "active_relative": None, "personal_reads": [],
+-             "historical_drift_relatives": [], "pass_index": len(CHECKS)}
++def check_configs(deadline, state, previous):
++    plan = json.loads(raw_file(SOURCE / "CONFIG_CLOSURE.json", deadline))
++    git = json.loads(raw_file(SOURCE / "CACHE_PLAN.json", deadline))["git"]
++    tree = CACHE.parent.parent / "checkout_v1"
++    files = {str(tree / ".cargo/config.toml"), str(tree / "codex-rs/.cargo/config.toml")}
++    absent = {str(CACHE / "config"), str(CACHE / "config.toml"),
++              str(tree / ".cargo/config"), str(tree / "codex-rs/.cargo/config")}
++    for ident, _, commit in git:
++        roots = (CACHE / "git/db" / ident, CACHE / "git/checkouts" / ident / commit[:7] / ".git")
++        files.update(str(p / "config") for p in roots)
++        for path in roots:
++            absent.update(str(path / "objects/info" / name) for name in ("alternates", "http-alternates"))
++        absent.add(str(roots[1] / "commondir"))
++    require(plan["schema"] == "ndu.owner.fixed-owned-dependency-config.v1"
++            and plan["root"] == str(CACHE.parent.parent)
++            and plan["cache_root"] == str(CACHE) and plan["tree_root"] == str(tree)
++            and len(git) == 5 and set(plan["files"]) == files and len(files) == 12
++            and set(plan["absent"]) == absent and len(plan["absent"]) == len(absent) == 29,
++            "exact_owned_configuration_scope")
++    current = {"complete": False, "files": [], "absent": [], "lstat_calls": 0}
++    state["configuration"] = current
++    for name in sorted(files):
++        row = {"path": name, "expected_pin": plan["files"][name],
++               "read_attempted": True, "read_returned": False, "pin": None, "metadata": None}
++        current["files"].append(row)
++        pin, _, metadata = read_file(Path(name), deadline, 65536)
++        row.update(read_returned=True, pin=pin, metadata=metadata)
++        require(pin == plan["files"][name], "fixed_configuration_bytes:" + name)
++    for name in sorted(absent):
++        row = {"path": name, "first_missing_component": None, "confirmed_absent": False}
++        current["absent"].append(row)
++        path = Path("/")
++        for part in Path(name).parts[1:]:
++            check_time(deadline)
++            path /= part
++            require(current["lstat_calls"] < 1024, "configuration_metadata_count")
++            current["lstat_calls"] += 1
++            try:
++                st = path.lstat()
++            except FileNotFoundError:
++                row["first_missing_component"], row["confirmed_absent"] = str(path), True
++                break
++            require(path != Path(name) and stat.S_ISDIR(st.st_mode),
++                    "no_unexpected_configuration_or_symlink:" + str(path))
++        require(row["confirmed_absent"], "fixed_configuration_absent:" + name)
++    require(previous is None or current["files"] == previous["configuration"]["files"],
++            "configuration_same_run_before_after")
++    current["complete"] = True
++
++
++def check_owned_snapshot(report, deadline):
++    state = {"complete": False, "copied_checked": 0, "personal_current_read_attempted": False,
++             "personal_current_observation": None, "owned_pairs": [], "active_relative": None,
++             "owned_reads": [], "pass_index": len(CHECKS), "configuration": None}
+     CHECKS.append(state)
+     require(len(CHECKS) <= 2, "two_cache_identity_passes")
+     require(report["copied_files"] == len(report["copied"]) == 1278,
+@@ -47,18 +96,27 @@
+     initial_pass = None if len(CHECKS) == 1 else CHECKS[0]
+     require(initial_pass is None or initial_pass["complete"], "cache_first_pass_must_be_complete")
+     baseline = {} if initial_pass is None else {r["relative"]: r["observed_metadata"]
+-                                        for r in initial_pass["personal_reads"]}
++                                               for r in initial_pass["owned_reads"]}
+     require(initial_pass is None or set(baseline) == set(report["copied"]),
+-            "complete_same_run_metadata_baseline")
+-    declared = pairs(deadline, report)
+-    inodes = set()
+-    previous = None if len(CHECKS) == 1 else CHECKS[0]["owned_pairs"]
++            "complete_same_run_owned_metadata_baseline")
++    check_configs(deadline, state, initial_pass)
++    declared, inodes = pairs(deadline, report), set()
++    previous = None if initial_pass is None else initial_pass["owned_pairs"]
+     for relative, row in report["copied"].items():
+         check_time(deadline)
+         state["active_relative"] = relative
++        observation = {"relative": relative, "expected_pin": row["pin"],
++            "historical_personal_source": row["source"],
++            "historical_materialization_metadata": row["source_metadata"],
++            "personal_current_read_attempted": False, "personal_current_observation": None,
++            "read_attempted": False, "read_returned": False, "observed_pin": None,
++            "observed_metadata": None, "run_before_metadata": baseline.get(relative),
++            "matches_original_bytes": None, "matches_run_metadata": None, "alias": None}
++        state["owned_reads"].append(observation)
++        first = CACHE / relative
+         if relative in declared:
+             pair = declared[relative]
+-            first, second = CACHE / relative, CACHE / pair["alias"]
++            second = CACHE / pair["alias"]
+             require(first.resolve(strict=True) == first and second.resolve(strict=True) == second,
+                     "owned_pack_no_symlink_components")
+             a, b = first.lstat(), second.lstat()
+@@ -68,8 +126,14 @@
+                     "exact_two_owned_names_same_regular_inode")
+             require((a.st_dev, a.st_ino) not in inodes, "separate_owned_pack_inodes")
+             inodes.add((a.st_dev, a.st_ino))
++            observation["read_attempted"] = True
+             p, _, ma = read_file(first, deadline, single=False)
++            observation.update(read_returned=True, observed_pin=p, observed_metadata=ma)
++            alias = {"path": str(second), "read_attempted": True, "read_returned": False,
++                     "pin": None, "metadata": None}
++            observation["alias"] = alias
+             q, _, mb = read_file(second, deadline, single=False)
++            alias.update(read_returned=True, pin=q, metadata=mb)
+             require(p == q == pair["pin"] == row["pin"] and ma == mb == list(stamp(a)),
+                     "two_owned_aliases_full_bytes")
+             require(stamp(first.lstat()) == stamp(second.lstat()) == stamp(a),
+@@ -78,32 +142,18 @@
+                 "pin": p, "metadata": ma, "owned_name_count": 2, "nlink": 2,
+                 "all_inode_names_are_owned": True, "charged_by_path": True})
+         else:
+-            require(file_identity(CACHE / relative, deadline) == row["pin"],
+-                    "copied_cache_unchanged")
+-        state["copied_checked"] += 1
+-        observation = {"relative": relative, "source": row["source"],
+-            "expected_pin": row["pin"], "materialization_metadata": row["source_metadata"],
+-            "read_attempted": True, "read_returned": False,
+-            "observed_pin": None, "observed_metadata": None,
+-            "run_before_metadata": baseline.get(relative),
+-            "matches_original_bytes": None, "matches_run_metadata": None,
+-            "historical_drift_fields": None}
+-        state["personal_reads"].append(observation)
+-        pin, _, metadata = read_file(row["source"], deadline, single=False)
+-        drift = [name for name, old, new in zip(STAMP_FIELDS, row["source_metadata"], metadata)
+-                 if old != new]
+-        observation.update(read_returned=True, observed_pin=pin, observed_metadata=metadata,
+-            matches_original_bytes=pin == row["pin"], historical_drift_fields=drift,
+-            matches_run_metadata=None if initial_pass is None else metadata == baseline[relative])
+-        if drift:
+-            state["historical_drift_relatives"].append(relative)
+-        require(observation["matches_original_bytes"], "original_cache_input_bytes")
++            observation["read_attempted"] = True
++            p, _, ma = read_file(first, deadline)
++            observation.update(read_returned=True, observed_pin=p, observed_metadata=ma)
++        observation.update(matches_original_bytes=p == row["pin"],
++            matches_run_metadata=None if initial_pass is None else ma == baseline[relative])
++        require(observation["matches_original_bytes"], "owned_cache_original_bytes")
+         require(initial_pass is None or observation["matches_run_metadata"],
+-                "current_run_cache_metadata_unchanged")
+-        state["personal_sources_checked"] += 1
++                "current_run_owned_cache_metadata_unchanged")
++        state["copied_checked"] += 1
+     require(len(state["owned_pairs"]) == 10, "all_ten_owned_pairs_checked")
+-    require(state["copied_checked"] == state["personal_sources_checked"] ==
+-            len(state["personal_reads"]) == 1278, "all_cache_inputs_before_complete")
++    require(state["copied_checked"] == len(state["owned_reads"]) == 1278,
++            "all_owned_cache_inputs_before_complete")
+     require(previous is None or state["owned_pairs"] == previous,
+             "owned_pair_identities_before_after")
+     state["active_relative"], state["complete"] = None, True
+--- a/resume_admission.py
++++ b/resume_admission.py
+@@ -1,4 +1,4 @@
+-"""Admit materialization, both closed failed builds, and the unchanged link observation."""
++"""Admit the owned materialization, three closed failures, and the original link observation."""
+ from hashlib import sha1, sha256
+ from pathlib import Path
+ import json
+@@ -16,6 +16,10 @@
+ CACHE_FAILURE_RESULT = {"bytes": 3605923, "sha256": "00ae9af415ccb92933146daf1bc685d42b38c240af884d72c27094c1533ebe0c"}
+ CACHE_FAILURE_FREEZE = "db6c323e988540f9d6a8c98b72fb79de02637f19d170ed77835bbbff837d0832"
+ CACHE_FAILURE_AUTH = "90f927a730ab0123dc6d0e7d899d280833b02c9720bf85af01a9d8a3cee1fbb4"
++MISSING_CACHE_ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4")
++MISSING_CACHE_RESULT = {"bytes": 3653915, "sha256": "589e507fddaded699004b95ed5a55f26ddae5560c63a692c830d295170be6617"}
++MISSING_CACHE_FREEZE = "ad65e5bec4ca5f378cb479ac701bf73530361898360118d0dec55f71fa6c020d"
++MISSING_CACHE_AUTH = "45cf66ecaba63c799fedbd160711b0b2b1cba1af9be710228b818c4ca4abe5a9"
+ FAILED_RECEIPT = {"bytes": 925, "sha256": "6b33eeebea69a6c9a80ef24eb0c78cc415da5c2bff301fca9fad005af1f206d7"}
+ INSPECTION = {"bytes": 3376, "sha256": "3e10e82d52da899b2b64ca05580e0d10d457c9f80b3ed91ae243264db86a1942"}
+ REV = "4253de9faabb4e5c6d81d946a5e35a90f87347ee"
+@@ -54,8 +58,17 @@
+         "idempotency_key": "ndu-generation-owner-rust-eight-tests-282018167c22-v3"}
+ 
+ 
++def missing_cache_request():
++    request = cache_failure_request()
++    request.update(cwd=str(MISSING_CACHE_ROOT),
++                   idempotency_key="ndu-generation-owner-rust-eight-tests-282018167c22-v4")
++    request["args"] = ["-I", "-S", "-B", str(MISSING_CACHE_ROOT / "source_v1/run_stage.py"),
++                       MISSING_CACHE_FREEZE, "build", MISSING_CACHE_AUTH]
++    return request
++
++
+ def admit(auth, freeze_sha, deadline):
+-    require(auth["schema"] == "ndu.owner.build-only-cache-epoch-admission.v4" and
++    require(auth["schema"] == "ndu.owner.build-only-owned-snapshot-admission.v5" and
+             auth["source_freeze_sha256"] == freeze_sha, "build_only_authority")
+     prior = pinned_json(ROOT / "transport_v1/BUILD_AUTH.json", OLD_AUTH, deadline)
+     require(prior["schema"] == "ndu.owner.actual-materialization-admission.v1" and
+@@ -72,25 +85,53 @@
+            "0070ff3baf6191ce460d387125ca5300431cb1377675cf542eed0033673bfb8f")
+     require(auth["cache_failure_H"]["request"] == cache_failure_request(),
+             "original_v3_cache_failure_request")
+-    failed = pinned_json(CACHE_FAILURE_ROOT / "build_run_v1/RESULT.json",
+-                         CACHE_FAILURE_RESULT, deadline)
++    h_gate(auth["missing_cache_H"], 1, "1a2ab243d8b-d253-228ae",
++           "4d45d940a228074a4586cb6fc4463df6f0e9c02d11a2f80c98f68e75965e0018")
++    require(auth["missing_cache_H"]["request"] == missing_cache_request(),
++            "original_v4_missing_cache_request")
++    failed = pinned_json(MISSING_CACHE_ROOT / "build_run_v1/RESULT.json",
++                         MISSING_CACHE_RESULT, deadline)
+     old = failed["lineage"]
+-    require(failed["schema"] == "ndu.owner.real-crate-eight-tests.build-only-v3"
+-            and failed["passed"] is False and failed["source_freeze_sha256"] == CACHE_FAILURE_FREEZE
+-            and failed["first_error"] == failed["final_error"] == {
+-                "type": "RuntimeError", "message": "original_cache_input_unchanged"}
++    missing_relative = "registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate"
++    require(failed["schema"] == "ndu.owner.real-crate-eight-tests.build-only-v4"
++            and failed["passed"] is False and failed["source_freeze_sha256"] == MISSING_CACHE_FREEZE
++            and failed["first_error"]["type"] == "FileNotFoundError"
++            and "/home/qian-qi/.cargo/" + missing_relative in failed["first_error"]["message"]
++            and failed["final_error"] == {"type": "RuntimeError",
++                                        "message": "cache_first_pass_must_be_complete"}
+             and failed["phases"] == {name: "not_run" for name in
+                 ("nucleo_tree", "rustc_version", "cargo_version", "compile", "tests")}
+             and failed["cleanup_errors"] == [] and failed["materialization_replayed"] is False
+             and failed["source_before"] == failed["source_after"]
+             and failed["source_tree_before"] == failed["source_tree_after"]
+-            and len(failed["source_tree_after"]) == 10453, "closed_v3_cache_failure_preserved")
++            and len(failed["source_tree_after"]) == 10453, "closed_v4_missing_cache_failure_preserved")
+     checks = failed["owned_cache_checks"]
+-    require(len(checks) == 2 and all(row["complete"] is False
++    require(len(checks) == 2 and all(row["complete"] is False for row in checks)
++            and checks[0]["active_relative"] == missing_relative
++            and checks[0]["copied_checked"] == 49 and checks[0]["personal_sources_checked"] == 48
++            and len(checks[0]["owned_pairs"]) == 10 and len(checks[0]["personal_reads"]) == 49
++            and len(checks[0]["historical_drift_relatives"]) == 28
++            and checks[1]["copied_checked"] == checks[1]["personal_sources_checked"] == 0
++            and checks[1]["owned_pairs"] == checks[1]["personal_reads"] == [],
++            "exact_v4_partial_owned_and_personal_observations")
++    last = checks[0]["personal_reads"][-1]
++    require(last["relative"] == missing_relative and last["read_attempted"] is True
++            and last["read_returned"] is False and last["observed_pin"] is None
++            and last["observed_metadata"] is None, "actual_v4_missing_read_not_returned")
++    legacy = old["cache_failure_work"]
++    require(old["cache_failure_H"] == auth["cache_failure_H"]
++            and old["cache_failure_result"] == CACHE_FAILURE_RESULT
++            and legacy["first_error"] == legacy["final_error"] ==
++                {"type": "RuntimeError", "message": "original_cache_input_unchanged"}
++            and legacy["phases"] == {name: "not_run" for name in
++                ("nucleo_tree", "rustc_version", "cargo_version", "compile", "tests")},
++            "original_v3_failure_via_complete_v4_result")
++    old_checks = legacy["owned_cache_checks"]
++    require(len(old_checks) == 2 and all(row["complete"] is False
+             and row["active_relative"] == "registry/cache/index.crates.io-1949cf8c6b5b557f/allocator-api2-0.2.21.crate"
+             and row["copied_checked"] == 21 and row["personal_sources_checked"] == 20
+-            and len(row["owned_pairs"]) == 10 for row in checks)
+-            and checks[0]["owned_pairs"] == checks[1]["owned_pairs"],
++            and len(row["owned_pairs"]) == 10 for row in old_checks)
++            and old_checks[0]["owned_pairs"] == old_checks[1]["owned_pairs"],
+             "exact_v3_partial_cache_observations")
+     require(old["original_materialization_authority"] == OLD_AUTH
+             and old["materialization_result"] == OLD_RESULT
+@@ -100,7 +141,7 @@
+                 "rustc_version": "completed", "tests": "not_run"}
+             and old["inspection_H"] == auth["inspection_H"]
+             and old["inspection_stdout"] == INSPECTION,
+-            "original_v2_failure_and_probe_via_complete_v3_result")
++            "original_v2_failure_and_probe_via_complete_v4_lineage")
+     receipt = pinned_json(ROOT / "build_run_v1/commands/compile_real_crate.receipt.json",
+                           FAILED_RECEIPT, deadline)
+     require(receipt["first_error"] == {"type": "RuntimeError", "message": "owned_file_symlink"}
+@@ -153,7 +194,9 @@
+         "failed_build_H": auth["failed_build_H"], "failed_build_result": FAILED_RESULT,
+         "failed_build_phases": old["failed_build_phases"], "failed_compile_receipt": receipt,
+         "cache_failure_H": auth["cache_failure_H"], "cache_failure_result": CACHE_FAILURE_RESULT,
+-        "cache_failure_work": {key: failed[key] for key in ("first_error", "final_error",
++        "cache_failure_work": legacy,
++        "missing_cache_H": auth["missing_cache_H"], "missing_cache_result": MISSING_CACHE_RESULT,
++        "missing_cache_work": {key: failed[key] for key in ("first_error", "final_error",
+             "phases", "owned_cache_checks", "IO", "IO_before_result", "wall_ns_before_result")},
+         "inspection_H": auth["inspection_H"], "inspection_stdout": INSPECTION,
+         "inspection_counts": observed["counts"], "license_target": TARGET_PIN,

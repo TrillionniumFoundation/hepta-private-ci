@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.positive-support-midpoint.qualification-bindings.v1",
+  "status": "source_only",
+  "candidate_profile": "hepta.positive-support-midpoint.binary64-ratio.v1",
+  "reference_component_sources": [
+    {
+      "source_path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-282018167c22-v1/source_v1/positive_midpoint.py",
+      "candidate_path": "references/positive_midpoint.py",
+      "bytes": 4051,
+      "sha256": "5d63ea86794c2b275af42c926128bd20e25a400a7440605fa4aa17e62fa74ed8"
+    },
+    {
+      "source_path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-282018167c22-v1/source_v1/THEORY_ZH.md",
+      "candidate_path": "references/THEORY_ZH.md",
+      "bytes": 11376,
+      "sha256": "cfdb66de482d468526334e10b10eff68c4a90c6a720129a5e5085b36b93c34d7"
+    },
+    {
+      "source_path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-282018167c22-v1/source_v1/PROTOCOL_ZH.md",
+      "candidate_path": "references/PROTOCOL_ZH.md",
+      "bytes": 3739,
+      "sha256": "9ac16637bd6f610e492e303c480eace84658cea153646c203038eb91fcfce273"
+    },
+    {
+      "source_path": "/home/qian-qi/.cache/ndu-positive-support-midpoint-282018167c22-v1/source_v1/SOURCE_BINDINGS.json",
+      "candidate_path": "references/SOURCE_BINDINGS.json",
+      "bytes": 2738,
+      "sha256": "25210311517cba8fb1c689a39d122ef1b11560252bf4f9a830e61d47eecd8f2b"
+    }
+  ],
+  "runtime_suggestion": {
+    "fractions": {
+      "bytes": 41453,
+      "resolved_path": "/usr/lib/python3.14/fractions.py",
+      "sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6"
+    },
+    "python": {
+      "bytes": 7477160,
+      "resolved_path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": [
+        3,
+        14,
+        4
+      ]
+    }
+  },
+  "runtime_evidence": {
+    "root": "/home/qian-qi/.cache/ndu-global-parameter-trust-runtime-282018167c22-v1",
+    "actual_capture_job": "1a2a286a323-d253-12554",
+    "source_only_capture": true,
+    "manifest_sha256": "8bbc9bacf6ec1935d7f595e389663ad665a463311d2b977d6b54f3750472a4bd",
+    "scope": "Selected interpreter and fractions file only; not an entire stdlib or native dependency closure."
+  },
+  "plan_authority": "qualify.py PLAN must be read by AST literal, not candidate import.",
+  "proposed_source_members": [
+    "grid_cases.py",
+    "path_checks.py",
+    "qualify.py",
+    "PROTOCOL_ZH.md",
+    "SOURCE_BINDINGS.json",
+    "references/positive_midpoint.py",
+    "references/THEORY_ZH.md",
+    "references/PROTOCOL_ZH.md",
+    "references/SOURCE_BINDINGS.json"
+  ],
+  "proposed_scientific_cases": 315,
+  "proposed_total_checks": 4548,
+  "proposed_journal_records": 4863,
+  "reference_methods": [
+    "Fraction.from_float exact normalization",
+    "Strict midpoint inequalities: full small-R enumeration / large-R binary search",
+    "Linear final-cell bucket subtraction",
+    "Independent explicit depth-two path multiplication and stage convolution"
+  ],
+  "shared_components": "Fixed input definitions, rational type, reference normalization; no claim of two unrelated model implementations.",
+  "interface_profile": {
+    "stage_classes": [
+      10,
+      3,
+      10,
+      3
+    ],
+    "grid_size": 4503599627370496,
+    "leaf_atoms": 900,
+    "positive_input": "1 followed by K-1 copies of 2^-80",
+    "tv_union_bound": "26/Q",
+    "negative_control": "Old 11/Q bound is not inherited."
+  },
+  "immutable_prior_scope": "Original four positive-support candidate files, old exact-midpoint/q52, old 99 candidates, MNIST data/outputs/missing masks and c remain unchanged.",
+  "numerical_execution_count": 0,
+  "model_execution_count": 0,
+  "formal_source_freeze_created": false,
+  "publisher": "root"
+}

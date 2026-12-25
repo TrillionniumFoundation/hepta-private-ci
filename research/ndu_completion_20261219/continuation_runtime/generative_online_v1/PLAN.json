@@ -1,0 +1,150 @@
+{
+  "actions": [
+    "copy",
+    "initial_generation",
+    "initial_then_refinement"
+  ],
+  "claim_boundary": "Participant-disjoint natural-annotation text restoration with a frozen public decoder. Decoder weights are not trained. No audiovisual semantic result, cross-model generalization, or pretraining independence is claimed.",
+  "cohort": {
+    "actor_input_identities": [
+      {
+        "bytes": 6445,
+        "name": "INPUTS_train.json",
+        "sha256": "c98f47d78e2a9b16335af11dd2c44181ad5b34468d710e18758df66a3e9a6777"
+      },
+      {
+        "bytes": 6480,
+        "name": "INPUTS_calibration.json",
+        "sha256": "6179e12ca650714b93a47c103c01f3502ac92df49f3decd1df752cd0e40b404e"
+      },
+      {
+        "bytes": 6477,
+        "name": "INPUTS_sealed_test.json",
+        "sha256": "71d85b63fedbcfea805ff58ed082494ad43ad7f835c8407a76e43d23d68a3f59"
+      }
+    ],
+    "actor_inputs": "sealed inputs from fixed 96-cohort source; no scoring labels or participant IDs",
+    "critic_implementation_commit": "d014fb09db7b343b37bb929e0ae13965861287e1",
+    "critic_plan_commit": "041f5b5d6e18459fc515b83c17459416317e2202",
+    "model_receives": "damaged text and prior response only",
+    "new_encoder_forward_calls": 0,
+    "old_participants_and_captions_excluded": true,
+    "packets": 32,
+    "packets_per_split": 32,
+    "participant_disjoint": true,
+    "participants_per_split": 4,
+    "pretraining_contamination_known": false,
+    "selection_plan_commit": "315a8e9ab1e64ac650f21b28b108a0419cfb35d8",
+    "source_license": "CC BY-NC 4.0",
+    "split_order": [
+      "sealed_test"
+    ],
+    "targets_exported_to_cloud": false
+  },
+  "control_inference": "Same frozen critic_inference.py, seven binary64 products reduced with math.fsum, clip, strict comparison.",
+  "failure_policy": "Keep partial outputs and terminal error stage. Do not silently retry uncertain cloud effects or replace failed responses.",
+  "frozen_artifacts": {
+    "CRITICS_FIXED_BEFORE_TEST_SCORING.json": {
+      "bytes": 362,
+      "sha256": "d338627ceeba423a65f6e55787e2259fd2f9106ea32380e067b7b89a76489685"
+    },
+    "INPUTS.json": {
+      "bytes": 7823,
+      "sha256": "0d5d9b9a50d9e9ea36e83a3d18e494b16db40beba67909a297efdcec1d1d8e01"
+    },
+    "ONLINE_GATE.json": {
+      "bytes": 1706,
+      "sha256": "884172fe7077d7e44ed56ce828d0c2d9826078013f719293b741231768eb1447"
+    }
+  },
+  "generation": {
+    "do_sample": true,
+    "enable_thinking": false,
+    "initial_seed_base": 2026122900,
+    "max_new_tokens": 64,
+    "maximum_calls": 160,
+    "minimum_calls": 128,
+    "model_prompt_and_sampling_parameters_unchanged_from_pilot_v2": true,
+    "new_cohort_seed_namespace_predeclared_before_generation": true,
+    "refinement_seed_base": 2026123900,
+    "same_seed_across_policies": true,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+  },
+  "historical_results_informed_method": true,
+  "inference_observables": [
+    "input length",
+    "candidate length",
+    "known-character violations",
+    "ASCII validity",
+    "output token count",
+    "actual synchronized generation wall time"
+  ],
+  "intent": "Fresh online execution of the predeclared NDU primary gate and both fixed comparison policies.",
+  "libraries": {
+    "huggingface-hub": "0.30.2",
+    "safetensors": "0.5.3",
+    "torch": "provider-installed, exact observed identity recorded",
+    "transformers": "4.51.3"
+  },
+  "model": {
+    "dtype": "float16",
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "training": false,
+    "trust_remote_code": false
+  },
+  "model_load": "One shared load; report setup separately; each policy generates its own fresh initial response.",
+  "no_controller_fitted_in_cloud_task": true,
+  "no_pilot_outcome_selected_prompt_or_model": true,
+  "online_outcome_used_for_policy_selection": false,
+  "outputs_fixed_before_scoring": true,
+  "policies": [
+    "ndu/known_projected/eta_1_256",
+    "always_initial/known_projected",
+    "always_refine/known_projected"
+  ],
+  "policy_order": "rotate the frozen policy list left by packet_index modulo 3",
+  "postprocess": [
+    "raw response retained",
+    "strip surrounding whitespace and one matching outer quote pair",
+    "known-character projection retained as a separate variant"
+  ],
+  "quality_metrics_after_retention": [
+    "all frozen text quality metrics",
+    "global empirical CE at all predeclared token rates",
+    "every actual dispatch, output token and measured latency",
+    "between-policy output differences under the same per-input seeds"
+  ],
+  "runtime": {
+    "account": "sunfo",
+    "account_rotation": false,
+    "allocation_attempts": 1,
+    "measured_planning_basis": {
+      "planned_maximum_calls": 160,
+      "prior_cohort_call_wall_seconds": 69.325236972,
+      "prior_cohort_calls": 192,
+      "prior_cohort_total_wall_seconds": 118.462798603,
+      "timeout_is_ceiling_not_requested_compute_duration": true
+    },
+    "provider": "colab",
+    "requested_accelerator": "T4",
+    "timeout_seconds": 600
+  },
+  "schema": "hepta.ndu.online-conditional-moment-comparison.v1",
+  "transport": {
+    "download_deadline_seconds": 180,
+    "existing_resource_limits_changed": false,
+    "minimum_address_space_bytes": 8589934592,
+    "model_weight_file_written": false,
+    "previous_trial": "V2 historical pilot completed all 32 calls, retained every original artifact, and released its one Colab T4 runtime. Same verified bounded public-weight loading is reused.",
+    "schema": "hepta.ndu.bounded-public-weight-memory-load.v1",
+    "weight": {
+      "bytes": 1503300328,
+      "path": "model.safetensors",
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    },
+    "weight_transport_unchanged_from_pilot_v2": true
+  }
+}

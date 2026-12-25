@@ -1,0 +1,77 @@
+{
+  "plan": {
+    "actual_paths": 3231,
+    "baselines": [
+      "initial_dynamic",
+      "actor_only",
+      "generator_only",
+      "joint",
+      "static_T",
+      "initial_static_T"
+    ],
+    "budget": 18000,
+    "fee": 5e-06,
+    "image_atol": 2e-11,
+    "independent_leaf_sum": "math.fsum",
+    "independent_pixel_sum": "math.fsum",
+    "law_batches": 54,
+    "mac_atol": 5e-09,
+    "mac_rtol": 2e-13,
+    "metric_atol": 3e-12,
+    "metric_rtol": 2e-12,
+    "model_rerun": false,
+    "new_groups": 27,
+    "old_scores_recomputed_from_images": false,
+    "paired_class_rows": 2160,
+    "paired_rows": 216,
+    "path_probability_atol": 2e-10,
+    "policies": [
+      "path_zero",
+      "path_loo",
+      "event_bound_loo"
+    ],
+    "probability_atol": 2e-13,
+    "retained_groups": 48,
+    "rng_transition_replayed": false,
+    "rows": 359,
+    "scorer_imported": false,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "strict_sign_tolerance": 0,
+    "train_development_rows": 36
+  },
+  "schema": "hepta.selected-evaluation-saved-audit.freeze.v1",
+  "sources": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 4730,
+      "sha256": "3427bc08798d3f46ca2878e99a68461ebdd865378dff9649654f7af3af868dd6"
+    },
+    "audit.py": {
+      "bytes": 8541,
+      "sha256": "ef24e91f9d45d314090a36573e939673b4fa39ee4d213ac45aa4f38bbc299661"
+    },
+    "audit_common.py": {
+      "bytes": 4652,
+      "sha256": "1edccec34827b899c21c6d397046e0ddca9382c8137d1143b22fb90e59499037"
+    },
+    "audit_gate.py": {
+      "bytes": 9181,
+      "sha256": "37210878a39b5b8c7cc84c9423b29ceca3132e8b0adddca0dac77a15ea54507e"
+    },
+    "audit_math.py": {
+      "bytes": 6031,
+      "sha256": "eef11f8db25eede628d137f22e16d75fce42c19c4a9f998d4efe85291f4517af"
+    },
+    "audit_paths.py": {
+      "bytes": 8248,
+      "sha256": "19ebbb52bbdc269d07a970d6029306f0394a45986451e02374e57b5a3f1e8e36"
+    },
+    "audit_tables.py": {
+      "bytes": 8448,
+      "sha256": "6345f18d45a10de780ea956db93c669c7a578ffbd975174b84913e0777aaad82"
+    }
+  }
+}

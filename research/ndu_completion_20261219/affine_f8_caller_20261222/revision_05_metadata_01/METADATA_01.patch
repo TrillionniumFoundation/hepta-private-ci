@@ -1,0 +1,92 @@
+--- a/CALL_COMPOSITION_ZH.md
++++ b/CALL_COMPOSITION_ZH.md
+@@ -1,5 +1,5 @@
+ # f8 同 image 三调用组合：固定局部合同
+-状态：SOURCE ONLY；f7实际资格尚未核收，下面对f7的使用是明确前提。
++状态：SOURCE ONLY；F7 R5 metadata01 的完整实际证据须由 Root 另行绑定；本文只给条件合同。
+ 不预填未来H、publication、RESULT/PROOF/MANIFEST SHA或passed值。
+ ## 1. 固定范围
+ 原完整image为35798 B / 01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742。
+@@ -41,12 +41,12 @@
+ ## 5. 不可省略的来源
+ f6消费原33件实际叶子完整原件及15查询对，不重放旧solver。
+ f7必须等待其真实完整原件：最终SOURCE_FREEZE、实际RESULT/PROOF、完整query/result及manifest。
+-R3显式固定f7 SOURCE_FREEZE c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9；
+-这个SHA仅为F7 R3源码身份，不能代替未来成功证据；F7 V1/V2实际未完成均保留，不能混用其结果。
++R5 metadata01显式固定f7 SOURCE_FREEZE de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15；
++这个SHA仅为F7 R5 metadata01源码身份，不能代替实际成功证据；F7 V1–R4实际未完成均保留，不能混用其结果。
+ 实际f7须证明两cutoff不可达、所用f6总jam引理及完整frame/return/observable范围。
+ 在收到并核验这些字节前，没有f8实际派发、没有qualified=true、没有实际H字段。
+ ## 6. 仍未闭合
+-f8完整模型和18项资格源码已冻结；本R3只重绑F7来源，实际资格仍待成功的F7 R3原件。
++f8完整模型和18项资格源码保持R5字节；本metadata01仅纠正描述，实际资格仍须成功的F7 R5 metadata01原件。
+ public wrapper、f0循环、f1/f3 buffer访问、三缓冲区alias/memory均不在本片。
+ whole_affine、hardware ISA、原public lowering_refinement及生产采用保持false。
+ 不改原image、不重编、不造owner、不更改installed或Final Native V3。
+--- a/PROOF_SCOPE_ZH.md
++++ b/PROOF_SCOPE_ZH.md
+@@ -1,11 +1,11 @@
+ # F8 完整 caller：C 源码与证据消费范围
+-状态：SOURCE ONLY。f7 的实际 H、三 metadata 和完整输出尚未收到，本文不声明其运行通过。
++状态：SOURCE ONLY。f7 的实际 H、三 metadata 和完整输出须由 Root 单独核收绑定；本文不代替实际证据。
+ 本包固定同一 d3 affine 的 f8 整体区间 [16276,19473)、三静态调用点和两个逐路径互斥的 f7 后继；不重新编译。
+ ## 必须真实提供的前件
+ 1. 原 leaf 33 件 128365 B，按原三 pin、完整 manifest、15 个 query/result 和原 source/image/solver 再读验证；不再次求解。
+ 2. f7 必须提供真正输出的三 metadata pin，以及 manifest 所列 24 件加自身共 25 件。缺失、空槽、错误长度/SHA、不同 source/image/solver 一律拒绝。
+-3. f7 验证器源码固定 c73b91fc… R3 freeze 的八核心（含 dag）；该字符串是 expected source freeze，不伪称本 API 读取了 H 或出版回执。
+-4. 完整 f7 receipt 必须经固定 R3 check_f7_receipt，逐查询核 DAG 原根身份、解析 roundtrip 和实际 solver assertions 相同，七主查询逐一配对；16 cases、11 actual Solver.check（5 SAT、6 UNSAT）、四反例及全部首末身份门均须真实成立。
++3. f7 验证器源码固定 de72ddbe… R5 metadata01 freeze 的十核心（含 dag、identity、observable）；该字符串是 expected source freeze，不伪称本 API 读取了 H 或出版回执。
++4. 完整 f7 receipt 必须经固定 R5 check_f7_receipt，逐查询核 DAG 原根身份、解析 roundtrip 和实际 solver assertions 相同，并核同次 coverage、原 merge/scalar 与全行 Store8 的条件约简；七主查询逐一配对，16 cases、11 actual Solver.check（5 SAT、6 UNSAT）、四反例及全部首末身份门均须真实成立。
+ 5. f7 内原 leaf 合同必须与本次独立读取的 33 件所得合同逐字段相等；合计 58 件保留前件，所有新 callee solver checks 为 0。
+ ## 五个新义务
+ 沿原 ARTIFACT_OBLIGATIONS：前提非空 SAT；machine 内存门、ABI、两个模型完整覆盖、return/abort/八字节可观测 memory 对应各 UNSAT。
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,5 +1,5 @@
+ # F8 同映像完整 caller：有限资格与薄入口
+-状态：SOURCE ONLY；未运行本包。F7 V1 query byte cap、R2 unsupported operator:if、R3第六查询UNKNOWN(timeout)与R4 guard双射拒绝均保持原样；本修订只接受 F7 R5 metadata01，尚未收到其实际成功证据。模板不预填实际通过、H 身份或未来 SHA。
++状态：SOURCE ONLY；未运行本包。F7 V1 query byte cap、R2 unsupported operator:if、R3第六查询UNKNOWN(timeout)与R4 guard双射拒绝均保持原样；本修订只接受 F7 R5 metadata01；其实际成功证据由 Root 独立绑定，源码模板不填实际通过、H 身份或未来 SHA。
+ 本包不修改固定 d3 编译器、原 affine image、leaf/call/f7 源，不新增 owner，不调用 Native、编译器或模型。
+ ## 固定输入与唯一未决输入
+ 完整来源、大小、SHA、实际 build 的 1080 文件 inventory 与已存在 Z3 selection 均在 SOURCE_BINDINGS.json。
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.affine-f8-caller-source-bindings.v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_05",
++  "source_root": "/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_05_metadata_01",
+   "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+   "compiler_tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+   "compiler_generation_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+@@ -82,7 +82,7 @@
+   "runtime_selection": {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/RUNTIME_SELECTION.root.v1.json","bytes":457,"sha256":"4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63"},
+   "runtime_selection_value": {"hepta_root":"/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout","z3_site":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site","solver_identity":{"name":"Z3","version":"4.15.4","binding_sha256":"47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61","library_sha256":"56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3"}},
+   "python_executable": {"path":"/usr/bin/python3.14","bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41","authority":"Root actual d3 dependency acquisition record; H request executable remains this path"},
+-  "subject": {"schema":"ndu.affine-f8-fixed-byte-subject.v1","execution_ready":false,"function":"f8","range":[16276,19473],"bytes":3197,"sha256":"2fdf8f0508f10bee3d303ddd723fe716478d359774e57252a779c647977672f0","source_sha256":"fb795cf3109a9fe68c8f0a301406939607b6a479979041de4e571672b9e35fc6","core_blocks":12,"core_operations":40,"first_encounter_names":92,"frame_bytes":2064,"byte_inspection_instructions":495,"byte_inspection_is_execution":false,"calls":[{"block":"b11","callee":"f6","args":["v118","v119"],"out":"v120","pc":2654,"range":[18888,18949],"sha256":"4e32e303de092bcc8fe1a50732d7b206bbd25a06f430433d6af603736093f467"},{"block":"b12","callee":"f7","args":["v126","v128","v142"],"out":"v143","pc":3033,"range":[19253,19328],"sha256":"900a6cec66701e5067e85b76938b1d43a2b87cf21975ba080288d47f62a5ce51"},{"block":"b13","callee":"f7","args":["v136","v138","v144"],"out":"v145","pc":3155,"range":[19375,19450],"sha256":"0ff9de3d9d5aee0986297c294854ecee7c86c06fa74d59752a6330fa1bd97a2d"}],"callee_f7_actual":null,"callee_f7_source_candidate_freeze_sha256":"f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811","new_H":0,"new_SMT":0,"new_Native":0,"new_compile":0,"whole_affine_proved":false},
++  "subject": {"schema":"ndu.affine-f8-fixed-byte-subject.v1","execution_ready":false,"function":"f8","range":[16276,19473],"bytes":3197,"sha256":"2fdf8f0508f10bee3d303ddd723fe716478d359774e57252a779c647977672f0","source_sha256":"fb795cf3109a9fe68c8f0a301406939607b6a479979041de4e571672b9e35fc6","core_blocks":12,"core_operations":40,"first_encounter_names":92,"frame_bytes":2064,"byte_inspection_instructions":495,"byte_inspection_is_execution":false,"calls":[{"block":"b11","callee":"f6","args":["v118","v119"],"out":"v120","pc":2654,"range":[18888,18949],"sha256":"4e32e303de092bcc8fe1a50732d7b206bbd25a06f430433d6af603736093f467"},{"block":"b12","callee":"f7","args":["v126","v128","v142"],"out":"v143","pc":3033,"range":[19253,19328],"sha256":"900a6cec66701e5067e85b76938b1d43a2b87cf21975ba080288d47f62a5ce51"},{"block":"b13","callee":"f7","args":["v136","v138","v144"],"out":"v145","pc":3155,"range":[19375,19450],"sha256":"0ff9de3d9d5aee0986297c294854ecee7c86c06fa74d59752a6330fa1bd97a2d"}],"callee_f7_actual":null,"callee_f7_source_candidate_freeze_sha256":"de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15","new_H":0,"new_SMT":0,"new_Native":0,"new_compile":0,"whole_affine_proved":false},
+   "limits": {"proof_query_bytes":1048576,"proof_ms":60000,"negative_total_seconds":20,"IO_and_post_stdout_seconds":160,"H_seconds":180,"memory_bytes":536870912,"CPU_percent":100,"parent_private_bytes":4096,"per_callee_private_bytes":{"f6":4096,"f7":8192},"combined_stack_bytes":12288},
+   "additional_assumptions": [
+     "immutable entire text and disjoint writable result/12288-byte combined stack",
+@@ -90,8 +90,8 @@
+     "private ABI valid initialized independent argument/result/combined-stack storage; no concurrent/asynchronous modification",
+     "retained F7 R5 original-coverage/whole-Array Store8/priority-merge theorem and semantics-preserving pure simplifier; no new caller SMT assumption"
+   ],
+-  "authority": {"source_only":true,"f7_actual_received":false,"execution_ready":false,"H_dispatcher":"Root","whole_affine":false,"production":false,"revision":4},
+-  "retained_f7": {"expected_source_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01","expected_source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01/SOURCE_FREEZE.json","bytes":4669,"sha256":"de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15"},"expected_output_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01/qualification_run_v1","expected_output_files":25,"actual":null,"actual_binding_path":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_05/transport_v1/F7_ACTUAL_BINDING.json","actual_binding_hash_source":"Root supplies exact SHA256 in the unique qualification request, after actual H closure/full artifacts","actual_binding_max_bytes":32768,"required_metadata":["F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"],"required_queries":11,"required_answers":{"sat":5,"unsat":6,"unknown":0},"required_cases":16,"consumer_h_queries":0,"prior_query_replays":0,"expected_source_revision":5,"expected_serialization_profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","prior_v1_actual_failure_retained":{"job_id":"1a2a95254d7-d253-1f31f","exit_code":1,"first_error":"f7 query byte cap","used_as_success":false},"prior_v2_actual_failure_retained":{"job_id":"1a2a973f058-d253-1f6b0","exit_code":1,"first_error":"f7 DAG unsupported operator:if","parser_calls":0,"solver_checks":0,"used_as_success":false},"prior_v3_actual_failure_retained":{"job_id":"1a2a98a0be8-d253-1f8c4","request_digest":"22c378d5ee7abf1f553e569d60f9b7b743d3bceb2e6f1c674fc35047479ac5ff","exit_code":1,"first_error":{"message":"E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: total validation deadline exhausted","notes":[],"type":"SafeCoreRejected"},"answers":{"sat":1,"unsat":4,"unknown":1},"main_checks":6,"used_as_success":false,"actual_metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/RESULT.json","bytes":2106,"sha256":"14d26385296e92e98b522c5652c2d1d19ca0748f55fb107110b08af8f923ef5c"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/F7_PROOF.json","bytes":34767,"sha256":"492225fc4561deeb911864e2e86f8dc5894e06c8b63f60783df18af23cafcfcf"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2731,"sha256":"fb00dfc418a837172d690943a583c97a5f321aa630cec474f49cb41a6a6fb521"}],"unknown_obligation":"core_to_final_image_return_abort_and_caller_bytes"},"expected_observable_reduction_profile":"ndu.f7.coverage-store8.scalar-goal.v1","expected_identity_profile":"ndu.f7.pairing.dag-identity.v1","required_reduction_certificate":"The exact R5 check_f7_receipt is consumed, including check_reduction, current coverage/AST/Store8 and original scalar; no previous partial answer can qualify.","prior_v4_actual_failure_retained":{"job_id":"1a2a9acbdcc-d253-1fd19","request_digest":"bb9ce15d35591be6a47544e9ff22c0e59ac5f6f0d8a9ac5ce253e611ce01b50d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":285,"stderr_bytes":0,"first_error":{"message":"E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: f7 pairing complete canonical guard bijection","notes":[],"type":"SafeCoreRejected"},"answers":{"sat":1,"unknown":0,"unsat":4},"main_checks":5,"used_as_success":false,"actual_metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/RESULT.json","bytes":2116,"sha256":"352665aac8dce833fe439a953988abaa2f456075d0dc4769160836665841fc09"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/F7_PROOF.json","bytes":608342,"sha256":"9b35bb8ad9f2c8f2ddea0a5369568c24b5f4a043a31a21aa259144955b7bf707"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2312,"sha256":"180b19ee2e9cb7d90b6e89a79f7fcf511549e481f052faba8bb41a89a8cdd2b8"}]},"expected_metadata_revision":1},
++  "authority": {"source_only":true,"f7_actual_received":false,"execution_ready":false,"H_dispatcher":"Root","whole_affine":false,"production":false,"revision":5},
++  "retained_f7": {"expected_source_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01","expected_source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01/SOURCE_FREEZE.json","bytes":4669,"sha256":"de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15"},"expected_output_root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_05_metadata_01/qualification_run_v1","expected_output_files":25,"actual":null,"actual_binding_path":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_05_metadata_01/transport_v1/F7_ACTUAL_BINDING.json","actual_binding_hash_source":"Root supplies exact SHA256 in the unique qualification request, after actual H closure/full artifacts","actual_binding_max_bytes":32768,"required_metadata":["F7_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"],"required_queries":11,"required_answers":{"sat":5,"unsat":6,"unknown":0},"required_cases":16,"consumer_h_queries":0,"prior_query_replays":0,"expected_source_revision":5,"expected_serialization_profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","prior_v1_actual_failure_retained":{"job_id":"1a2a95254d7-d253-1f31f","exit_code":1,"first_error":"f7 query byte cap","used_as_success":false},"prior_v2_actual_failure_retained":{"job_id":"1a2a973f058-d253-1f6b0","exit_code":1,"first_error":"f7 DAG unsupported operator:if","parser_calls":0,"solver_checks":0,"used_as_success":false},"prior_v3_actual_failure_retained":{"job_id":"1a2a98a0be8-d253-1f8c4","request_digest":"22c378d5ee7abf1f553e569d60f9b7b743d3bceb2e6f1c674fc35047479ac5ff","exit_code":1,"first_error":{"message":"E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: total validation deadline exhausted","notes":[],"type":"SafeCoreRejected"},"answers":{"sat":1,"unsat":4,"unknown":1},"main_checks":6,"used_as_success":false,"actual_metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/RESULT.json","bytes":2106,"sha256":"14d26385296e92e98b522c5652c2d1d19ca0748f55fb107110b08af8f923ef5c"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/F7_PROOF.json","bytes":34767,"sha256":"492225fc4561deeb911864e2e86f8dc5894e06c8b63f60783df18af23cafcfcf"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2731,"sha256":"fb00dfc418a837172d690943a583c97a5f321aa630cec474f49cb41a6a6fb521"}],"unknown_obligation":"core_to_final_image_return_abort_and_caller_bytes"},"expected_observable_reduction_profile":"ndu.f7.coverage-store8.scalar-goal.v1","expected_identity_profile":"ndu.f7.pairing.dag-identity.v1","required_reduction_certificate":"The exact R5 check_f7_receipt is consumed, including check_reduction, current coverage/AST/Store8 and original scalar; no previous partial answer can qualify.","prior_v4_actual_failure_retained":{"job_id":"1a2a9acbdcc-d253-1fd19","request_digest":"bb9ce15d35591be6a47544e9ff22c0e59ac5f6f0d8a9ac5ce253e611ce01b50d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":285,"stderr_bytes":0,"first_error":{"message":"E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: f7 pairing complete canonical guard bijection","notes":[],"type":"SafeCoreRejected"},"answers":{"sat":1,"unknown":0,"unsat":4},"main_checks":5,"used_as_success":false,"actual_metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/RESULT.json","bytes":2116,"sha256":"352665aac8dce833fe439a953988abaa2f456075d0dc4769160836665841fc09"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/F7_PROOF.json","bytes":608342,"sha256":"9b35bb8ad9f2c8f2ddea0a5369568c24b5f4a043a31a21aa259144955b7bf707"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2312,"sha256":"180b19ee2e9cb7d90b6e89a79f7fcf511549e481f052faba8bb41a89a8cdd2b8"}]},"expected_metadata_revision":1},
+   "source_revision": 5,
+   "prior_f8_source_only": {"root":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_04_metadata_01","source_manifest":{"path":"/home/qian-qi/.cache/ndu-affine-f8-caller-checker-source-282018167c22-v1/revision_04_metadata_01/SOURCE_MANIFEST.json","bytes":3495,"sha256":"01947614e89bed3ac14c7a14939d4fb365094c6e8b521ae23e658e7baecd2eaf"},"original_preserved":true,"metadata_correction_retained_at_original_root":true}
+ }
+--- a/SUBJECT.json
++++ b/SUBJECT.json
+@@ -21,7 +21,7 @@
+     {"block":"b13","callee":"f7","args":["v136","v138","v144"],"out":"v145","pc":3155,"range":[19375,19450],"sha256":"0ff9de3d9d5aee0986297c294854ecee7c86c06fa74d59752a6330fa1bd97a2d"}
+   ],
+   "callee_f7_actual": null,
+-  "callee_f7_source_candidate_freeze_sha256": "f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811",
++  "callee_f7_source_candidate_freeze_sha256": "de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15",
+   "new_H": 0,
+   "new_SMT": 0,
+   "new_Native": 0,

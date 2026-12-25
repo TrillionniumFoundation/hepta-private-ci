@@ -1,0 +1,136 @@
+{
+  "current_status": {
+    "phase_diagnostic": {
+      "actual_marker_count": null,
+      "elapsed_seconds": null,
+      "execution_started": false,
+      "outcome": null,
+      "state": "frozen_before_upload_and_execution",
+      "submitted": false,
+      "tests_started": false
+    },
+    "workspace_manifest_gate": "executed_exit_0_then_archived"
+  },
+  "historical_preparation_snapshot": {
+    "execution_order": [
+      "completed fresh helper build",
+      "original workspace manifest gate once",
+      "unmodified infer-pair gate once",
+      "unmodified signed regression once",
+      "separate instrumented phase two-case diagnostic once"
+    ],
+    "helper_result_sha256": "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+    "phase_diagnostic": {
+      "applied_source_expected_files": 494,
+      "driver": {
+        "bytes": 12213,
+        "filename": "V2_054CC_PHASE_DIAGNOSTIC_DRIVER.py",
+        "sha256": "afa3bff2c32a70663f194fe240f85da51348625b4555beee3ce30d569e8e6791"
+      },
+      "expected_just_argv": [
+        "<PRIVATE_JUST_EXECUTABLE>",
+        "--set",
+        "python",
+        "/usr/bin/python3 <PRIVATE_OBSERVER_PATH>",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission)",
+        "--success-output",
+        "final",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "format_must_preserve_approved_overlay_hashes": true,
+      "overlay_patch_sha256": "965f82c0cf016afa2dbc74cf04349ecf0fde4a08a0530306683fc2dca95b47f4",
+      "request": {
+        "args": [
+          "<PRIVATE_PHASE_DRIVER_PATH>",
+          "<PRIVATE_SOURCE_CHECKOUT>",
+          "<PRIVATE_ARTIFACTS_DIRECTORY>",
+          "<PRIVATE_TARGET_DIRECTORY>",
+          "<PRIVATE_OBSERVER_PATH>",
+          "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de"
+        ],
+        "cwd": "<PRIVATE_ARTIFACTS_DIRECTORY>",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<PRIVATE_TARGET_DIRECTORY>",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<PRIVATE_PATH_ENV>",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-objective-phase-diagnostic-054cc78a-20261220-v1",
+        "timeout_seconds": 3600
+      },
+      "separate_checkout": true
+    },
+    "schema": "hepta.ndu.native-v2-validation-execution-protocol.v1",
+    "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+    "state": "prepared_not_submitted",
+    "uninstrumented_gate_driver_sha256": "896517bf47a5ad984437534e748ecab3d3da93c6c29a3d41b6ecb4d3b427892f",
+    "workspace_manifest_gate": {
+      "driver": {
+        "bytes": 3624,
+        "filename": "V2_054CC_WORKSPACE_MANIFEST_GATE_DRIVER.py",
+        "sha256": "b64514cacdc46d9c6fe9452730a6dae4d25033b8ba9f0beaf9fcc3495fb1e9e3"
+      },
+      "original_script_argv": [
+        "/usr/bin/python3",
+        "<PRIVATE_SOURCE_CHECKOUT>/.github/scripts/verify_cargo_workspace_manifests.py"
+      ],
+      "request": {
+        "args": [
+          "<PRIVATE_WORKSPACE_DRIVER_PATH>",
+          "<PRIVATE_SOURCE_CHECKOUT>",
+          "<PRIVATE_ARTIFACTS_DIRECTORY>"
+        ],
+        "cwd": "<PRIVATE_SOURCE_CHECKOUT>",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<PRIVATE_TARGET_DIRECTORY>",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<PRIVATE_PATH_ENV>",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-v2-workspace-manifests-054cc78a-20261220-v1",
+        "timeout_seconds": 180
+      }
+    }
+  },
+  "historical_snapshot_note": "Nested prepared_not_submitted preserves the original preparation time; it is not the later workspace execution status.",
+  "private_snapshot_identity": {
+    "bytes": 4319,
+    "name": "V2_054CC_VALIDATION_EXECUTION_SPEC_PRIVATE.json",
+    "sha256": "cfc7a8ac46b5d5c54732328f3306b025c4ade4332aec1523ea3e12b0d5f91eeb"
+  },
+  "record_kind": "workspace_post_execution_archival_and_phase_pre_execution_freeze",
+  "redaction": {
+    "exact_mapping_retained_in": "V2_054CC_VALIDATION_EXECUTION_SPEC_PRIVATE.json",
+    "method": "Private path values replaced by role placeholders; other argv, environment and protocol fields retained.",
+    "placeholders": [
+      "<PRIVATE_WORKSPACE_DRIVER_PATH>",
+      "<PRIVATE_PHASE_DRIVER_PATH>",
+      "<PRIVATE_SOURCE_CHECKOUT>",
+      "<PRIVATE_ARTIFACTS_DIRECTORY>",
+      "<PRIVATE_TARGET_DIRECTORY>",
+      "<PRIVATE_OBSERVER_PATH>",
+      "<PRIVATE_PATH_ENV>",
+      "<PRIVATE_JUST_EXECUTABLE>"
+    ]
+  },
+  "schema": "hepta.ndu.native-v2-validation-public-execution-spec.v1"
+}

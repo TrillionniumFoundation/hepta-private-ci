@@ -1,0 +1,136 @@
+{
+  "automatic_retry": false,
+  "commands": [
+    {
+      "elapsed_seconds": 1.5173223630990833,
+      "exit_code": 0,
+      "label": "venv",
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 3.721530457958579,
+      "exit_code": 0,
+      "label": "pip_install",
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 0.36496808589436114,
+      "exit_code": 0,
+      "label": "pip_check",
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 0.31521026813425124,
+      "exit_code": 0,
+      "label": "pip_list",
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 2.130637444090098,
+      "exit_code": 0,
+      "label": "verify",
+      "timed_out": false
+    }
+  ],
+  "cuda_available_in_cpu_build": false,
+  "downloaded_wheel_bytes": 225161770,
+  "downloaded_wheel_count": 12,
+  "ended_utc": "2026-12-21T09:14:51.358745+00:00",
+  "evidence_manifest": {
+    "bytes": 4968,
+    "sha256": "b304eb98cda6ea4de6dbb4fca0a37be549a08f648e18d711b4e62948003f06ce"
+  },
+  "host_alias": "rog",
+  "host_gpu_availability_claimed": false,
+  "installation_elapsed_seconds": 251.1019765571691,
+  "installed_versions": {
+    "filelock": "3.20.0",
+    "fsspec": "2025.10.0",
+    "jinja2": "3.1.6",
+    "markupsafe": "3.0.3",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "numpy": "2.3.5",
+    "pip": "25.3",
+    "setuptools": "80.9.0",
+    "sympy": "1.14.0",
+    "torch": "2.14.0+cpu",
+    "typing_extensions": "4.15.0"
+  },
+  "job_id": "1a297de049f-d253-300e",
+  "lock_sha256": "f06d6cd14dd0344c6e04a3eb0c4ba43e69b9f82b7b2f3e1c29ce36deadacef48",
+  "modules_within_new_venv": true,
+  "pip_report": {
+    "bytes": 165934,
+    "sha256": "ed5349dbe8ee1eca63104b1af06c5d65f4c0f36494f0c6466ec01c3f67dbe7a7"
+  },
+  "preinstallation_remote_source_and_lock_sha_verified": true,
+  "private_run_manifest": {
+    "bytes": 12053,
+    "sha256": "2a7fe2a2a8c1bd9528daca4402beabf95196cc8c0650d05c083e5ea5c30fc42d"
+  },
+  "public_projection_root_review": {
+    "correction": "exclude MANIFEST.json from its own member set",
+    "finding": "public manifest recorded itself as zero bytes while its actual file had 471 bytes",
+    "first_manifest_sha256": "5a8e761ba2d6efa03b95729868b3860f3467bf117ae3cb4a08c36f64543c03ce",
+    "installation_repeated": false,
+    "private_manifest_members_verified": 81,
+    "public_original_payloads_verified": 2,
+    "schema": "hepta.joint-cpu-environment.root-projection-review.v1"
+  },
+  "python_version": "3.14.4",
+  "readback_audit": {
+    "all_five_commands_exit_zero": true,
+    "all_twelve_pip_artifacts_match": true,
+    "all_twelve_versions_match": true,
+    "audited_utc": "2026-12-21T09:18:00.885927+00:00",
+    "elapsed_seconds": 0.007221718999062432,
+    "every_evidence_hash_matches": true,
+    "job_id": "1a297de049f-d253-300e",
+    "local_evidence_files_including_manifest": 39,
+    "local_installer_or_model_executions": 0,
+    "passed": true,
+    "pip_report_bytes": 165934,
+    "raw_evidence_members": 38,
+    "remote_installations": 1,
+    "schema": "hepta.joint-cpu-environment.readback-audit.v1",
+    "source_identity_unchanged": true,
+    "source_publication": "0301d9ecf18ad1b08f536c86abd9edda461e4ee6",
+    "wheel_bytes_retained_on_rog": 225161770
+  },
+  "remote_installation_count": 1,
+  "requested_limits": {
+    "actual_nice_independently_observed": false,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "nice": 10,
+    "timeout_seconds": 660
+  },
+  "result": {
+    "bytes": 11244,
+    "sha256": "85fa87a71cf9ee0829a41528ca2ec34f747ecd99f2e5cf727c4d15e7aac493a9"
+  },
+  "schema": "hepta.joint-cpu-environment.result.v1",
+  "source_publication": "0301d9ecf18ad1b08f536c86abd9edda461e4ee6",
+  "source_sha256": "70e513d651345b05c0c9fc6fdc84354beee79b004769e2e7be129ba26a3a31ab",
+  "started_utc": "2026-12-21T09:10:40.256764+00:00",
+  "system_packages_modified": false,
+  "tensor_operations_executed": false,
+  "terminal": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "torch_cuda_build": null,
+  "torch_hip_build": null,
+  "training_executed": false,
+  "transfer_failures_retained": [
+    "Source transfer initially lacked its new parent directory; subsequent create succeeded.",
+    "Initial lock transfer contained wrapped base64; strict decoding rejected it before writing."
+  ]
+}

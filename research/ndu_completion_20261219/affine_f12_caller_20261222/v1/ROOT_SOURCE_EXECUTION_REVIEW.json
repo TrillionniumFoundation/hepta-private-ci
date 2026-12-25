@@ -1,0 +1,133 @@
+{
+  "schema": "ndu.affine-f12.root-source-execution-review.v1",
+  "client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "scope": "Full fixed Python Core/x86 caller-model source and one bounded finite qualification request; source publication does not report solver success.",
+  "candidate": {
+    "files": 25,
+    "bytes": 141739,
+    "payload_files": 24,
+    "source_freeze_files": 21,
+    "source_manifest": {
+      "bytes": 3736,
+      "sha256": "9c42c60be1451ab496ab2d623446fb9da03a3da4f48c1b7d1c41b8f87ed6d7ad"
+    },
+    "source_freeze": {
+      "bytes": 3264,
+      "sha256": "6052b420d50a3601ea677d13d1e5a893a017050b7c9aaf7ee6e80d4e63500dd6"
+    },
+    "groups": [
+      {
+        "id": "A",
+        "files": 6,
+        "lines": 436
+      },
+      {
+        "id": "B",
+        "files": 4,
+        "lines": 282
+      },
+      {
+        "id": "C",
+        "files": 5,
+        "lines": 424
+      },
+      {
+        "id": "D",
+        "files": 4,
+        "lines": 487
+      },
+      {
+        "id": "E",
+        "files": 6,
+        "lines": 250
+      }
+    ],
+    "all_bytes_and_manifest_and_freeze_verified": true,
+    "prior_f10_full23_original_pins_rejoined": true
+  },
+  "full_semantic_review": {
+    "modules": 10,
+    "documentation_and_request_and_plan": true,
+    "all_source_bytes_and_manifest_and_freeze": true,
+    "new_future_imports": 0,
+    "unchanged_inherited_sources": true
+  },
+  "independent_review": {
+    "scope": "A/B/C plus fixed qualification cases; not the complete final entry",
+    "files": 3,
+    "manifest_sha256": "6ed42b733fe71e5bbb97e738ba765033dd7f7757669ebbda6dfdb81bb4407e51"
+  },
+  "subject": {
+    "function": "f12",
+    "image_start": 23309,
+    "image_end_exclusive": 26802,
+    "image_bytes": 3493,
+    "core_blocks": 17,
+    "core_operations": 46,
+    "SSA_names": 105,
+    "frame_bytes": 2272,
+    "static_calls": 4,
+    "dynamic_calls_per_concrete_path_max": 3
+  },
+  "composition": {
+    "shared_pure_callee_functions": true,
+    "Core_and_machine_arguments_derived_separately": true,
+    "actual_argument_slot_and_return_word_reads": true,
+    "volatile_register_havoc": true,
+    "abort_before_normal_result_write": true,
+    "callee_frame_and_termination_contracts_are_premises": true,
+    "child_private_stack_projection_is_not_unchanged_memory_claim": true,
+    "combined_stack_bytes": 8192,
+    "text_immutable_and_separated_is_premise": true
+  },
+  "saved_callee_evidence": {
+    "files": 56,
+    "bytes": 2453066,
+    "prior_leaf_H": "1a2a8db058d-d253-1e1e9",
+    "prior_f10_H": "1a2a907df97-d253-1e7c0",
+    "prior_H0_and_complete_originals_verified_by_Root": true,
+    "current_full23_f10_pins_rejoined": true,
+    "entry_must_recheck_all56_before_and_after": true,
+    "new_solver_replays_of_old_queries": 0
+  },
+  "finite_plan": {
+    "cases": 14,
+    "new_solver_checks": 9,
+    "expected_sat": 5,
+    "expected_unsat": 4,
+    "expected_unknown": 0,
+    "successful_output_files": 21,
+    "planned_only_at_publication": true
+  },
+  "request": {
+    "idempotency_key": "ndu-affine-f12-caller-qualification-282018167c22-v1",
+    "H_seconds": 180,
+    "entry_seconds": 160,
+    "main_proof_seconds": 60,
+    "all_four_mutants_seconds": 20,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "source_request_bytes": 836,
+    "source_request_sha256": "b1f98db8e2d44b75399a78b28d62084e2a4566975cda99f99dae4e4d34cfc1f2"
+  },
+  "output_and_cost_scope": {
+    "final_bytes_cap": 33554432,
+    "final_files_cap": 64,
+    "per_query_or_result_bytes_cap": 1048576,
+    "original_tracked_read_cap_bytes": 268435456,
+    "additional_identity_reads_disclosed": true,
+    "all_explicit_read_domains_bound_less_than_MiB": 663,
+    "actual_counts_and_partial_failures_required": true
+  },
+  "authorization": "User authorized bounded proofs and experiments and automatic Git publication; Root is sole H dispatcher and Git publisher. No request widening, rekeying, or UNKNOWN replay.",
+  "closure_conditions": "Actual integer H0 plus complete/durable/terminal_confirmed and both complete EOF, all prescribed answers and cases, original artifacts and before/after source/runtime identity. Any error remains open.",
+  "claims": {
+    "whole_affine_proved": false,
+    "public_reachability_proved": false,
+    "hardware_ISA_proved": false,
+    "production_adopted": false,
+    "lowering_refinement_promoted": false
+  },
+  "status": "SOURCE_REVIEWED_EXECUTION_NOT_YET_DISPATCHED"
+}

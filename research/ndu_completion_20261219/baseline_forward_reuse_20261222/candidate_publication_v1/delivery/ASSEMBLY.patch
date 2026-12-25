@@ -1,0 +1,82 @@
+--- a/assemble_efficiency.py -> assemble_reuse.py
++++ b/assemble_efficiency.py -> assemble_reuse.py
+@@ -1,4 +1,4 @@
++"""Create-only baseline-reuse assembly using the unchanged bounded byte/AST assembler helpers."""
+-"""Create-only staged assembly using the unchanged bounded byte/AST assembler helpers."""
+ import ast
+ import hashlib
+ import importlib.util
+@@ -30,7 +30,7 @@
+     raise ValueError("stable_pinned_assembly_helper")
+ helper_read.update(path=str(prior_path),read_bytes=len(prior_raw),complete=True,
+                    identity=dict(bytes=len(prior_raw),sha256=PRIOR_SHA))
++spec=importlib.util.spec_from_file_location("baseline_reuse_assembly_prior",prior_path)
+-spec=importlib.util.spec_from_file_location("staged_assembly_prior",prior_path)
+ prior=importlib.util.module_from_spec(spec)
+ exec(compile(prior_raw,str(prior_path),"exec"),prior.__dict__)
+ prior.START=BEGAN
+@@ -51,14 +51,14 @@
+     a=p.parse_args();cpu=time.process_time_ns();made=False
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==1 and sys.flags.dont_write_bytecode==1,
+          "isolated_assert_enabled_bytes_only_assembly")
++    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_reuse.py",
+-    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_efficiency.py",
+          "fixed_assembly_entry_location")
+     manifest_raw,manifest_pin=read(a.review_root/"MANIFEST.json")
+     need(manifest_pin["sha256"]==a.manifest_sha256,"frozen_review_manifest")
+     review=raw_json(manifest_raw);source={}
+     for name,pin in review["files"].items():
+         safe_name(name);source[name]=read(a.review_root/name,pin)[0]
++    need("assemble_reuse.py" in source and "INPUT_BINDINGS.json" in source,
+-    need("assemble_efficiency.py" in source and "INPUT_BINDINGS.json" in source,
+          "complete_review_bundle")
+     binding=raw_json(source["INPUT_BINDINGS.json"])
+     need(binding["schema"]=="hepta.strict-margin.endpoint-input-bindings.v1"
+@@ -79,7 +79,7 @@
+     files={}
+     for name,pin in old["files"].items():
+         if (name.startswith(("source/","execution/")) and name!="execution/RUNTIME_EXTRA.json") or name=="SOURCE_BINDINGS.json":
++            files[name]=source[name] if name in source else read(base/name,pin)[0]
+-            files[name]=read(base/name,pin)[0]
+     legacy_raw,_=read(base/"MECHANICAL_REFERENCES.json",old["files"]["MECHANICAL_REFERENCES.json"])
+     need(binding["mechanical_contract"]["legacy_file"]=="MECHANICAL_REFERENCES.json"
+          and binding["mechanical_contract"]["strict_audit_file"]=="STRICT_MECHANICAL_REFERENCES.json"
+@@ -88,7 +88,8 @@
+          and identity(source["STRICT_MECHANICAL_REFERENCES.json"])==binding["mechanical_contract"]["strict_audit_identity"]
+          and source["MECHANICAL_REFERENCES.json"]==legacy_raw
+          and "STRICT_MECHANICAL_REFERENCES.json" in source
++         and identity(source["execution/upstream.py"])==binding["mechanical_contract"]["inherited_consumer_identity"],
++         "preserved_legacy_map_and_consumer_namespace")
+-         and "execution/upstream.py" not in source,"preserved_legacy_map_and_consumer_namespace")
+     need(raw_json(files["SOURCE_BINDINGS.json"])==binding["old_inputs_unchanged"],
+          "same_ten_original_input_and_model_bindings")
+     supplied={}
+@@ -126,10 +127,17 @@
+          and result["source_manifest_sha256"]==a.manifest_sha256
+          and result["schema"]=="hepta.strict-margin.endpoint-boundary-result.v1"
+          and result["passed"] is True and result["failure"] is None
++         and len(result["cases"])==len({v["name"] for v in result["cases"]})==115
+-         and len(result["cases"])==len({v["name"] for v in result["cases"]})==88
+          and [v["name"] for v in result["cases"]]==raw_json(source["BOUNDARY_PLAN.json"])["case_names"]
+          and result["legacy_case_names"]==raw_json(source["BOUNDARY_PLAN.json"])["case_names"][:70]
++         and result["stage_case_names"]==raw_json(source["BOUNDARY_PLAN.json"])["case_names"][70:88]
++         and result["cache_case_names"]==raw_json(source["BOUNDARY_PLAN.json"])["case_names"][88:]
++         and all(v["expected_error"]==raw_json(source["BOUNDARY_PLAN.json"])["cache_expected_errors"].get(v["name"])
++                 and (v["name"] not in raw_json(source["BOUNDARY_PLAN.json"])["cache_expected_errors"] or
++                      v["rejection"]["message"]==v["expected_error"]) for v in result["cases"])
++         and all(v["expected"]==("raises_ValueError" if v["name"] in
++                 raw_json(source["BOUNDARY_PLAN.json"])["raises_ValueError"] else "predicate_true")
++                 for v in result["cases"])
+-         and result["stage_case_names"]==raw_json(source["BOUNDARY_PLAN.json"])["case_names"][70:]
+          and all(v["passed"] is True for v in result["cases"]),"actual_all_finite_boundaries")
+     need(all(type(result[k]) is int and result[k]==0 for k in
+              ("model_calls","reverse_API_calls","LP_solves","NPZ_decodes","original_inputs_read","real_endpoint_calls")),
+@@ -178,7 +186,7 @@
+     need({str(p.relative_to(target)) for p in target.rglob("*") if p.is_file()}==set(current),
+          "complete_assembled_source_inventory")
+     for name,pin in current.items():read(target/name,pin)
++    report=dict(schema="hepta.baseline-reuse.endpoint-assembly-result.v1",passed=True,
+-    report=dict(schema="hepta.staged-endpoint.assembly-result.v1",passed=True,
+         source_plan=plan_pin,assembled_files=len(current),assembled_bytes=sum(v["bytes"] for v in current.values()),
+         post_metadata_expected_files=len(current)+2,source_files=current,
+         read_records=reads.copy(),reserved_read_bytes=prior.read_reserved,

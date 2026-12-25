@@ -1,0 +1,57 @@
+{
+  "schema": "ndu.encoder0.affine.publication-groups.v2",
+  "applies_to": "Existing canonical relative source paths from the Root-published v1; preserve the old commit and all old ROG bytes.",
+  "groups": [
+    {
+      "name": "A_minimal_runtime_and_identity",
+      "paths": [
+        "source/qualification_io.py",
+        "INPUT_BINDINGS.json",
+        "PROTOCOL_ZH.md",
+        "SOURCE_FREEZE.json",
+        "QUALIFICATION_REQUEST.template.json"
+      ],
+      "change_basis": "REVISION_02.patch against v1",
+      "actual_added_plus_deleted_lines": 131
+    },
+    {
+      "name": "B_revision_evidence",
+      "paths": [
+        "REVISION_02.patch",
+        "review/V1_FAILURE_AND_REUSE.json",
+        "HANDOFF_ZH.md"
+      ],
+      "change_basis": "new complete text files",
+      "actual_added_plus_deleted_lines": 346
+    },
+    {
+      "name": "C_reuse_and_freeze_metadata",
+      "paths": [
+        "SOURCE_REUSE_MAP.json",
+        "READBACK.json",
+        "PUBLICATION_GROUPS.json",
+        "SOURCE_MANIFEST.json"
+      ],
+      "change_basis": "new complete metadata; exact counts will be recorded by SOURCE_MANIFEST",
+      "planned_maximum_lines": 499
+    }
+  ],
+  "unchanged_source_files": [
+    "DEPENDENCIES_ZH.md",
+    "DEPENDENCY_PLAN.json",
+    "MINIMAL_CORE_DIFF.patch",
+    "RUNTIME_SELECTION.template.json",
+    "UPSTREAM_BINDINGS.json",
+    "WORK_PLAN.json",
+    "preview/encoder0_affine.hepta",
+    "references/finite_binary64.hepta",
+    "references/hia_native_build.py",
+    "review/INPUT_EXTRACTION.json",
+    "source/binary64_reference.py",
+    "source/encoder0_entry.hepta",
+    "source/qualification_cases.py",
+    "source/qualification_checks.py",
+    "source/run_qualification.py"
+  ],
+  "Git_operations_performed": 0
+}

@@ -1,0 +1,18 @@
+--- endpoint_core_v1/e96_backtrack_runtime.py
++++ endpoint_core_v2/e96_backtrack_runtime.py
+@@ -137,6 +137,7 @@
+                     primary, report["failure"] = error, failure(error)
+             try:
+                 roles = edit.report()
++                output.json("MODEL_ROLES.json", roles)
+                 if primary is None:
+                     expected_copies = 1045 if report["baseline_reuse_kind"] == "hit" else 2069
+                     need(roles["assignments"] == expected_copies
+@@ -148,7 +149,6 @@
+                                  and all(c["returned"] is c["validated"] is True for c in e["copies"])
+                                  for e in roles["assignment_events"]),
+                          "exact_complete_trial_two_parameter_copies")
+-                output.json("MODEL_ROLES.json", roles)
+             except BaseException as error:
+                 report["cleanup_errors"].append(failure(error))
+                 if primary is None:

@@ -1,0 +1,103 @@
+{
+  "configured_operator_hosts": 7,
+  "current_operator_health": {
+    "authenticated": true,
+    "reachable": true,
+    "ssh_roundtrip_ms": 1446.0552500000001,
+    "status": "healthy"
+  },
+  "historical_observation_is_current_provider_status": false,
+  "operator_health_scope": "Original cloud-routing operator; healthy host is not cloud GPU readiness",
+  "previous_provider_probe": {
+    "observed_at_new_york": "2026-12-20T20:17:54-05:00",
+    "observed_at_utc": "2026-12-21T01:17:54.657135+00:00",
+    "original_summary": {
+      "bytes": 3842,
+      "sha256": "cc4a68bb38f2a2bf74dd26ce525b3ed2f3ddb0cd918ff89eb0a4bd6a0989457f"
+    },
+    "probe": {
+      "all_candidates_blocked": true,
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "accelerator": "T4",
+          "active_runtime_count": null,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "candidate_number": 1,
+          "eligible": null,
+          "provider": "kaggle",
+          "ready": false
+        },
+        {
+          "accelerator": "T4",
+          "active_runtime_count": null,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "candidate_number": 2,
+          "eligible": null,
+          "provider": "kaggle",
+          "ready": false
+        },
+        {
+          "accelerator": "T4",
+          "active_runtime_count": null,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "candidate_number": 3,
+          "eligible": null,
+          "provider": "kaggle",
+          "ready": false
+        },
+        {
+          "accelerator": "T4",
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [
+            "AUTH_KEYRING_PROBE_TIMEOUT"
+          ],
+          "candidate_number": 4,
+          "eligible": true,
+          "provider": "colab",
+          "ready": false
+        },
+        {
+          "accelerator": "T4",
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [
+            "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+          ],
+          "candidate_number": 5,
+          "eligible": true,
+          "provider": "colab",
+          "ready": false
+        },
+        {
+          "accelerator": "T4",
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [
+            "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+          ],
+          "candidate_number": 6,
+          "eligible": true,
+          "provider": "colab",
+          "ready": false
+        }
+      ],
+      "command": "hepta-compute evaluate --accelerator T4 --timeout 600 --json",
+      "elapsed_seconds": 27.367,
+      "new_training_started": false,
+      "ready_candidates": 0,
+      "total_candidates": 6
+    }
+  },
+  "schema": "hepta.ndu.cloud-status.public-resource-history.v1"
+}

@@ -1,0 +1,73 @@
+--- a/worker_inputs.py
++++ b/worker_inputs.py
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4")
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5")
+ TREE = RUN_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+ DEPS = RUN_ROOT / "dependency_run_v1"
+@@ -137,6 +137,61 @@
+             "v1_historical_process_group_absent": False}
+ 
+ 
++RETAINED_V4 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4")
++V4_RESULT = {"bytes": 3969682, "sha256": "2f0fe412d6b4dbdf1f514a155cebb79870a2a79b6ef849326aaa72169dd271ec"}
++V4_MANIFEST = {"bytes": 938, "sha256": "78f315f5558551e471235e11a8255b9dd71075fe57f8a2d3aaf53af2463635fd"}
++V4_H = {"job_id": "1a2ac7d69b3-d253-25131",
++    "request_digest": "00b58dd820a9a647639ff4b19d739b27572cd4be2dab3adab4908be160ae12b1",
++    "exit_code": 1, "complete": True, "durable": True, "terminal_confirmed": True,
++    "stdout_eof": True, "stderr_eof": True, "timed_out": False, "cancelled": False}
++
++
++def retained_v4_failure(authority, deadline):
++    require(authority["retained_v4_H"] == V4_H and
++            authority["retained_v4_result"] == V4_RESULT and
++            authority["retained_v4_manifest"] == V4_MANIFEST, "exact_closed_v4_failure_authority")
++    output = RETAINED_V4 / "validation_run_v1"
++    manifest = pinned_json(output / "OUTPUT_MANIFEST.json", V4_MANIFEST, deadline)
++    require(len(manifest["files"]) == 7 and manifest["files"]["RESULT.json"] == V4_RESULT,
++            "complete_original_v4_manifest")
++    failure = pinned_json(output / "RESULT.json", V4_RESULT, deadline)
++    require(failure["schema"] == "ndu.worker.observed-path-real-seventeen.v4" and
++            failure["passed"] is False and failure["passed_cases"] == 0 and
++            failure["source_freeze_sha256"] == "6c3bbd56b87bb4c709ef3563796ffb6fb899b30dfa4fa50f33bea1a6e42e4f34" and
++            failure["source_before"] == failure["source_after"] and
++            failure["phases"] == dict(admission="completed", copy="completed", profile="incomplete",
++                compile="not_run", borrow="not_run", runtime="not_run", memory="not_run") and
++            failure["first_error"] == {"type": "RuntimeError",
++                "message": "returned_and_persisted_command_same"} and
++            failure["cleanup_errors"] == [] and failure["python_cleanup"] == [] and
++            len(failure["commands"]) == 1, "original_v4_receipt_comparison_failure_preserved")
++    command = failure["commands"][0]
++    name = "commands/six_explicit_profile_tests.receipt.json"
++    receipt_pin = manifest["files"][name]
++    receipt = pinned_json(output / name, receipt_pin, deadline)
++    require(command["name"] == "six_explicit_profile_tests" and command["expected_exit"] == 0 and
++            command["receipt_pin"] == receipt_pin and command["receipt"] == receipt and
++            type(receipt["returncode"]) is int and receipt["returncode"] == 0 and
++            all(receipt[k] is True for k in
++                ("started", "passed", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
++            receipt["eof"] == {"stdout": True, "stderr": True} and
++            receipt["first_error"] is None and receipt["cleanup_error"] is None,
++            "v4_single_successful_closed_profile_command_not_framework_success")
++    for stream in ("stdout", "stderr"):
++        name = "commands/six_explicit_profile_tests." + stream + ".bin"
++        pin = manifest["files"][name]
++        raw = raw_file(output / name, deadline, pin["bytes"])
++        require({"bytes": len(raw), "sha256": sha256(raw).hexdigest()} == pin == command[stream + "_pin"] and
++                receipt["observed_bytes"][stream] == pin["bytes"] and
++                receipt["retained_log_bytes"][stream] == pin["bytes"] and
++                receipt["observed_sha256"][stream] == pin["sha256"],
++                "complete_original_v4_profile_stream")
++    return {"root": str(RETAINED_V4), "result": V4_RESULT, "manifest": V4_MANIFEST,
++            "receipt": receipt_pin, "actual_H": V4_H, "framework_completed_cases": 0,
++            "native_profile_tests_passed": 6, "profile_command_exit": 0,
++            "v4_command_process_group_absent": True, "v1_historical_process_group_absent": False}
++
++
+ def dependent_cache(authority, deadline):
+     from worker_cache_reuse import prepare
+     return prepare(authority, deadline)

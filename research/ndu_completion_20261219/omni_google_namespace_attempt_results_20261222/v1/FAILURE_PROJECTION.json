@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.omni.qiqian-replacement-failure.public.v1",
+  "provider_job": "17a00658-82b6-4da5-8026-fe33a81af239",
+  "passed": false,
+  "failure": "one_exact_official_wheel_no_trial_fallback",
+  "failure_type": "ValueError",
+  "module_rejection": {
+    "active_distribution_owner": {
+      "name": "nx-cugraph-cu13",
+      "version": "26.6.0"
+    },
+    "distribution_owners": [
+      {
+        "name": "nx-cugraph-cu13",
+        "version": "26.6.0"
+      }
+    ],
+    "failure_rule": "one_exact_official_wheel_no_trial_fallback",
+    "failure_type": "ValueError",
+    "label": "imports",
+    "module_name": "_nx_cugraph._version",
+    "module_snapshot": {
+      "file": "imports.modules.json",
+      "identity": {
+        "bytes": 1295635,
+        "sha256": "aac5f0d1508fbd49ae8790948c6b8f5c67cc4623aa798f75dc71c83da76e7b7f"
+      },
+      "label": "imports",
+      "persisted": true
+    },
+    "original_filename": "/usr/local/lib/python3.13/dist-packages/_nx_cugraph/_version.py",
+    "rejection_record_identity": {
+      "bytes": 669,
+      "sha256": "7f78db99662e5c26cc8a0fc018ff58e3e5535b7e92052a0324ccd5a9073e596e"
+    },
+    "rejection_record_persisted": true,
+    "resolved_path": "/usr/local/lib/python3.13/dist-packages/_nx_cugraph/_version.py",
+    "stage": "module_loop"
+  },
+  "source_publication": "a10a55064b6d37ef92f18e2956ec3f0d1670b9f1",
+  "source_freeze_sha256": "a75ed3317ec21f4d03d8f31cac08f089f42c5b408b0843e2259d6fb0dfc60ce4",
+  "pre_ready_calls": {
+    "frontend_calls": 0,
+    "neural_calls_before_ready": 0
+  },
+  "weight_files_written": 0,
+  "optimizer_updates": 0,
+  "actual_requests": null,
+  "actual_backbone_forwards": null,
+  "worker_elapsed_seconds": 179.94013551399996,
+  "worker_cleanup_errors": [],
+  "google_namespace_verified": {
+    "distribution": "google-colab",
+    "module": "google",
+    "official_source": {
+      "commit": "b82964b68358d9e6304689cc3db59b5e035a88ad",
+      "distribution": "google-colab",
+      "git_blob": "ad2916be4ab6255dc8d87961ef621679f501c4f6",
+      "identity": {
+        "bytes": 774,
+        "sha256": "c2ae5d4e8e9c6e95ab2b0ffaa19dbb5ebcaf85f78743452b4d0f8d215ce9be02"
+      },
+      "member": "google/__init__.py",
+      "module": "google",
+      "path": "/usr/local/lib/python3.13/dist-packages/google/__init__.py",
+      "repository": "googlecolab/colabtools",
+      "version": "1.0.0"
+    },
+    "path": "/usr/local/lib/python3.13/dist-packages/google/__init__.py",
+    "version": "1.0.0",
+    "whole_distribution_verified": false,
+    "scope": "this exact namespace source member only; not the whole distribution"
+  },
+  "official_distribution_count": 70,
+  "official_wire_bytes": 2556277209,
+  "imports_observation_completed": false,
+  "native_abi_qualification_completed": false,
+  "checkpoint_and_text_execution_completed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/worker.py\", line 409, in main\n    run(args, result, journal)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/worker.py\", line 268, in run\n    result[\"imports_closure\"] = closure.observe(\"imports\", fetch=True)\n                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 449, in observe\n    self._loaded(filename, fetch, context)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 337, in _loaded\n    self.distribution(dist, fetch=fetch)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 166, in distribution\n    official = self.wheels.record(dist) if fetch else self.wheels.cache[key]\n               ~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 163, in record\n    selected = self.select(dist)\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 151, in select\n    require(len(options) == 1, \"one_exact_official_wheel_no_trial_fallback\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/17a00658-82b6-4da5-8026-fe33a81af239/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 22, in require\n    raise ValueError(code)\nValueError: one_exact_official_wheel_no_trial_fallback\n"
+}

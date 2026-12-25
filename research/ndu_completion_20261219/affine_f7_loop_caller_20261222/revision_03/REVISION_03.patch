@@ -1,0 +1,243 @@
+--- a/source/run_f7.py
++++ b/source/run_f7.py
+@@ -98,7 +98,7 @@
+     parser.add_argument("--selection-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-f7-loop-caller-qualification.v1","source_revision":2,"passed":False,
++    result = {"schema":"ndu.affine-f7-loop-caller-qualification.v1","source_revision":3,"passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,
+--- a/source/hia_affine_f7_dag.py
++++ b/source/hia_affine_f7_dag.py
+@@ -4,7 +4,7 @@
+ import time
+ from .hia_safe_core import require
+ 
+-SERIALIZATION_PROFILE = "ndu.f7.smtlib-shared-dag-exact-roundtrip.v2"
++SERIALIZATION_PROFILE = "ndu.f7.smtlib-shared-dag-exact-roundtrip.v3"
+ DAG_LIMITS = {
+     "assertions":64, "nodes":65536, "edges":262144, "arity":8192,
+     "free_constants":256, "depth":4096, "sort_bytes":96, "atom_bytes":256,
+@@ -12,16 +12,19 @@
+     "parser_calls":1, "extra_solver_checks":0,
+ }
+ PREFIX = "__f7d"
++# Fixed Z3 4.15.4 declaration kinds; internal display names are not SMT-LIB heads.
++# Values were read from the retained z3consts.py, SHA256 59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573.
+ SIMPLE = {
+-    "=":"=", "distinct":"distinct", "not":"not", "and":"and", "or":"or",
+-    "xor":"xor", "=>":"=>", "ite":"ite",
+-    "bvadd":"bvadd", "bvsub":"bvsub", "bvmul":"bvmul", "bvneg":"bvneg",
+-    "bvand":"bvand", "bvor":"bvor", "bvxor":"bvxor", "bvnot":"bvnot",
+-    "bvshl":"bvshl", "bvlshr":"bvlshr", "bvashr":"bvashr",
+-    "bvult":"bvult", "bvule":"bvule", "bvugt":"bvugt", "bvuge":"bvuge",
+-    "bvslt":"bvslt", "bvsle":"bvsle", "bvsgt":"bvsgt", "bvsge":"bvsge",
+-    "concat":"concat", "select":"select", "store":"store",
++    258:"=", 259:"distinct", 265:"not", 261:"and", 262:"or",
++    264:"xor", 266:"=>", 260:"ite",
++    1028:"bvadd", 1029:"bvsub", 1030:"bvmul", 1027:"bvneg",
++    1049:"bvand", 1050:"bvor", 1052:"bvxor", 1051:"bvnot",
++    1064:"bvshl", 1065:"bvlshr", 1066:"bvashr",
++    1045:"bvult", 1041:"bvule", 1047:"bvugt", 1043:"bvuge",
++    1046:"bvslt", 1042:"bvsle", 1048:"bvsgt", 1044:"bvsge",
++    1056:"concat", 769:"select", 768:"store",
+ }
++PARAMETERIZED = {1059:"extract",1058:"zero_extend",1057:"sign_extend",770:"const"}
+ 
+ 
+ def serialize_exact(z, theory, assertions, state):
+@@ -102,23 +105,23 @@
+         else:
+             require(kind != z.Z3_OP_UNINTERPRETED,"f7 DAG no unregistered function symbol")
+             params = declaration.params()
+-            if name in SIMPLE:
++            if kind in SIMPLE:
+                 require(params == [],"f7 DAG plain operator parameters")
+-                heads[key] = SIMPLE[name]
+-            elif name == "extract":
++                heads[key] = SIMPLE[kind]
++            elif kind == 1059:
+                 require(len(params) == 2 and all(type(p) is int for p in params)
+                         and 0 <= params[1] <= params[0] < 64 and count == 1,
+                         "f7 DAG extract parameters")
+                 heads[key] = "(_ extract "+str(params[0])+" "+str(params[1])+")"
+-            elif name in ("zero_extend","sign_extend"):
++            elif kind in (1058,1057):
+                 require(len(params) == 1 and type(params[0]) is int and 0 <= params[0] < 64
+                         and count == 1,"f7 DAG extension parameters")
+-                heads[key] = "(_ "+name+" "+str(params[0])+")"
+-            elif name == "const" and node.sort().kind() == z.Z3_ARRAY_SORT:
++                heads[key] = "(_ "+PARAMETERIZED[kind]+" "+str(params[0])+")"
++            elif kind == 770 and node.sort().kind() == z.Z3_ARRAY_SORT:
+                 require(count == 1,"f7 DAG constant-array arity")
+                 heads[key] = "(as const "+sort_text(node.sort())+")"
+             else:
+-                raise ValueError("f7 DAG unsupported operator:"+name)
++                raise ValueError("f7 DAG unsupported operator:"+name+" kind="+str(kind))
+         pending.append((node,True,depth))
+         for arg in reversed(args):
+             uses[arg.get_id()] = uses.get(arg.get_id(),0)+1
+--- a/DAG_SERIALIZATION_ZH.md
++++ b/DAG_SERIALIZATION_ZH.md
+@@ -1,4 +1,4 @@
+-# F7 查询共享 DAG 修订：范围、等价性和费用
++# F7 查询共享 DAG：R3 固定声明 kind 映射
+ 状态：SOURCE ONLY；0 次 parser、0 次 Solver.check、0 次资格/Native/模型执行。
+ 本修订消费同一实际 image、完整原 Core、原六输入与原33件叶子证据；不改任何模型转移、输入域、循环界、cutoff、不变式或七个义务。
+ ## 1. 实际原因与保存边界
+@@ -10,11 +10,17 @@
+ F7_PROOF 18766B/e42e9a2fe919da7c6a49f8783cd5b8f1bfbe4212d06cd22646f906b28901393f；
+ OUTPUT_MANIFEST 1902B/8dd409d503832263a328d1c34571eab8b18f46d665b449450801a7a68d5d0140。
+ 原源、失败和25件F8 v1均不改。这里没有运行旧key或本修订。
++R2 H 1a2a973f058-d253-1f6b0 实际exit1，首错为 f7 DAG unsupported operator:if。
++错误发生在 f6_core_formula inventory，22 nodes/35 edges；parser/check均0，原三件输出保持。
++R3只把声明内部display name改为固定decl.kind到SMT-LIB head的映射；不是新公式或简化。
+ ## 2. 唯一表示变化
+ 原 query_once 对完整 solver.sexpr() 打印；V2改为无重写的共享SMT-LIB表示。
+ 断言仍按原顺序为 assumptions 列表后接原 violation；根数上界64。
+ 对这些根按子节点有序、去重的拓扑遍历建立真实Z3 AST DAG。
+ 只支持当前模型的无量词Bool、1..64位BV、Array(BV64,BV8)；未知算子/类型明确拒绝。
++R3按固定Z3 4.15.4整数decl.kind选择原30种普通head与4种参数化head；ITE kind260打印ite，不使用内部名if。
++整数值逐项来自已保存z3consts.py，8062B/SHA59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573；完整表在OPERATOR_KINDS.json。
++参数化extract/extend/const保持原参数/sort检查；display name仅用于原自由常量名称和错误诊断，不能决定操作语义。
+ 保存每节点完整sort、声明kind、原子词或参数化head和有序子节点Merkle SHA。
+ 有序根SHA是原断言的结构身份；不是Z3进程局部get_id，也不是求解结论。
+ 共享非原子节点（入边计数加根出现次数大于1）各定义一次零参数 define-fun。
+@@ -73,4 +79,4 @@
+ 本实现调用既有公开parse/AST API，沿原binding/lib实际SHA身份门。
+ parser及Z3 AST语义仍属于原可信基础，绝不由此宣称硬件或公共lowering_refinement完成。
+ F8 v1硬绑F7 v1七源与freeze；不得只替换transport让它接受V2。
+-待V2真实完整结果后，F8必须另存最小修订，显式更新来源/helper/receipt与实际证据pins。
++F8 R2已显式绑定F7 R2但同样被实际失败阻断；后继须另存修订绑定F7 R3来源/helper/receipt及真实证据，不得只换transport。
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,6 +1,7 @@
+-# 同一实际 image 的完整 f7 条件化模型资格：revision_02
++# 同一实际 image 的完整 f7 条件化模型资格：revision_03
+ 状态：本修订 SOURCE ONLY，未执行parser、资格、求解器、Native、编译器或模型。
+ V1资格已实际exit1，在第4覆盖义务打印超过1MiB时停止；此前四次check=1SAT3UNSAT，不是完整F7证明。原件不改。
++R2实际exit1，Z3 ITE内部声明名if被旧head白名单拒绝；0 parser/0 check。R3按固定安装enum kind输出SMT-LIB ite及原其它head，不变更原断言或帽。
+ Root 是唯一发布者与实际派发者；任何旧结果与源码都保留原字节。
+ ## 1. 本次范围
+ 只接入原 f7 [13576,16276) 和其一次静态、至多八次实际的 f6调用。
+@@ -79,4 +80,4 @@
+ ## 9. 派发边界
+ QUALIFICATION_REQUEST使用已保存selection与精确freezeSHA，Root审阅/发布后唯一派发。
+ 本包没有执行H/process/parser/SMT/Native/模型/安装/Git；只有create-only源码写入和全文回读。
+-新的唯一key以-v2结尾；它是经Root审阅的新表示请求，不重放旧v1。F8 v1不能只换transport消费本修订。
++新的唯一key以-v3结尾；它是经Root审阅的新表示请求，不重放旧v1。F8 v1/v2都不能只换transport消费本修订。
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.affine-f7-loop-caller-source-bindings.v2",
+-  "source_root": "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02",
++  "source_root": "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03",
+   "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+   "compiler_tree": "8d8b0fb8d015fb7edab302498bb9ed4c74ab6f49",
+   "compiler_generation_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+@@ -80,9 +80,9 @@
+     "private ABI valid independent arg/result/stack and no concurrent/asynchronous modification"
+   ],
+   "authority": {"source_only":true,"execution_ready_after_Root_publication_only":true,"H_dispatcher":"Root","whole_affine":false,"production":false,"actual_parser_calls":0,"actual_Solver_check_calls":0},
+-  "source_revision": 2,
++  "source_revision": 3,
+   "prior_v1_failure": {"root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/qualification_run_v1","actual_H":{"job_id":"1a2a95254d7-d253-1f31f","request_digest":"8b924a6e3e3cb54574378e3ef9183c5ff88720df7636a0a70c853c021537f9b4","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":285,"stderr_bytes":0,"source":"Root actual collector; not queried or replayed by this revision"},"first_error":"f7 query byte cap","phase":"all_inputs_reach_a_terminal_model_outcome","actual_checks":4,"answers":{"sat":1,"unsat":3},"cases_passed":1,"cases_incomplete":1,"cases_not_run":14,"failed_query_check_started":false,"metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/qualification_run_v1/RESULT.json","bytes":2089,"sha256":"732a311c6e3fa2043916f12df65def3874a243493ac9e7d76598c779eb8ecc33"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/qualification_run_v1/F7_PROOF.json","bytes":18766,"sha256":"e42e9a2fe919da7c6a49f8783cd5b8f1bfbe4212d06cd22646f906b28901393f"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":1902,"sha256":"8dd409d503832263a328d1c34571eab8b18f46d665b449450801a7a68d5d0140"}],"source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/SOURCE_FREEZE.json","bytes":2592,"sha256":"f1d86d700a6cc1a26499bfa26f9f3ee3e25edf5b0f986e2a0c732411b97ec811"},"immutable":true},
+-  "serialization": {"profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v2","exact_original_assertion_roundtrip":true,"new_free_variables":0,"source_or_image_changes":0,"hidden_solver_calls":0,"retained_failures_modified":false,"helper":"source/hia_affine_f7_dag.py","helper_sha256":"af68c4958135e214eb4b70c338853fcf5dd4c45fff2919bd9f455c8241207211","limits":{"assertions":64,"nodes":65536,"edges":262144,"arity":8192,"free_constants":256,"depth":4096,"sort_bytes":96,"atom_bytes":256,"query_bytes":1048576,"identity_bytes":33554432,"parser_calls":1,"extra_solver_checks":0}},
++  "serialization": {"profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","exact_original_assertion_roundtrip":true,"new_free_variables":0,"source_or_image_changes":0,"hidden_solver_calls":0,"retained_failures_modified":false,"helper":"source/hia_affine_f7_dag.py","helper_sha256":"55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3","limits":{"assertions":64,"nodes":65536,"edges":262144,"arity":8192,"free_constants":256,"depth":4096,"sort_bytes":96,"atom_bytes":256,"query_bytes":1048576,"identity_bytes":33554432,"parser_calls":1,"extra_solver_checks":0},"declaration_kind_mapping":"fixed installed Z3 4.15.4 enum; internal name is diagnostic only","operator_kind_source":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site/z3/z3consts.py","bytes":8062,"sha256":"59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573"}},
+   "unchanged_v1_files": [
+     {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_binding.py","new_relative":"source/hia_affine_f7_binding.py","bytes":7915,"sha256":"0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252"},
+     {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_decode.py","new_relative":"source/hia_affine_f7_decode.py","bytes":7389,"sha256":"dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0"},
+@@ -90,5 +90,17 @@
+     {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_summary.py","new_relative":"source/hia_affine_f7_summary.py","bytes":5548,"sha256":"829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c"},
+     {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/hia_affine_f7_machine.py","new_relative":"source/hia_affine_f7_machine.py","bytes":9794,"sha256":"93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651"},
+     {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/source/qualification_cases.py","new_relative":"source/qualification_cases.py","bytes":7947,"sha256":"5f9d19287449ee21db6e5ceb8a505e15fee2360cdeb46842cb7065f9911fd489"}
++  ],
++  "prior_v2_failure": {"root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1","actual_H":{"job_id":"1a2a973f058-d253-1f6b0","request_digest":"89303c68c61f3470bb87fecb493fd96036238cd5564ed9dd46fb4e62ef13c56d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":283,"stderr_bytes":0,"source":"Root actual collector; not queried or replayed by this revision"},"first_error":"f7 DAG unsupported operator:if","phase":"f6_core_formula","nodes":22,"edges":35,"actual_parser_calls":0,"actual_solver_checks":0,"cases_passed":1,"cases_incomplete":1,"cases_not_run":14,"metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/RESULT.json","bytes":2084,"sha256":"04f5190b86e69dcdad2df0c8a4a6251383ae6c601891ae2e9df34a6d8c97457c"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/F7_PROOF.json","bytes":11549,"sha256":"38d83efd2d5d8a4b802e84a472fa16d420027f102a2086ba7feeac98189c04db"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":369,"sha256":"5b978b082b2701ee5abf812577281e465491c5047e234f9a57c24fdf4e0038cb"}],"source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/SOURCE_FREEZE.json","bytes":2576,"sha256":"d47dd2c9781acee18ee30bba6625fe2c18297cda515105f49a35a3cab5c19d61"},"immutable":true},
++  "unchanged_r2_files": [
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_binding.py","new_relative":"source/hia_affine_f7_binding.py","bytes":7915,"sha256":"0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_decode.py","new_relative":"source/hia_affine_f7_decode.py","bytes":7389,"sha256":"dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_reference.py","new_relative":"source/hia_affine_f7_reference.py","bytes":7531,"sha256":"0455512b108984cbf3d49833fc6f62303a405f8eea06936fb46d842ad66e2a70"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_summary.py","new_relative":"source/hia_affine_f7_summary.py","bytes":5548,"sha256":"829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_machine.py","new_relative":"source/hia_affine_f7_machine.py","bytes":9794,"sha256":"93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_proof.py","new_relative":"source/hia_affine_f7_proof.py","bytes":14825,"sha256":"93408129e8805777c7b2a51089e1538d0ec0129ba5b7c61c32025cd7213e7844"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/hia_affine_f7_receipt.py","new_relative":"source/hia_affine_f7_receipt.py","bytes":6127,"sha256":"fbe47e4b4971a3f23f7bfddd86d19cf5f4fb7ee8ddd70d0b4aea45b9fd401a9f"},
++    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/source/qualification_cases.py","new_relative":"source/qualification_cases.py","bytes":7947,"sha256":"5f9d19287449ee21db6e5ceb8a505e15fee2360cdeb46842cb7065f9911fd489"}
+   ]
+ }
++
+--- a/QUALIFICATION_PLAN.json
++++ b/QUALIFICATION_PLAN.json
+@@ -41,10 +41,12 @@
+   "bounded_calls": {"f7_Core_models":1,"f7_machine_models":4,"f6_original_Core_models":2,"old_window_decodes":3,"old_window_instruction_count":9,"declared_decoded_count_scope":"main model only","new_function_decode_attempts":6,"binding_attempts":4,"successful_binding_window_reads":3,"aggregate_upper_counts":{"machine_steps":2097152,"machine_states":16384,"core_operations":81920,"core_blocks":10240,"full_decoder_returned_instructions":3072,"window_decoder_returned_instructions":33}},
+   "time": {"H_seconds":180,"main_proof_seconds":60,"all_four_mutants_seconds":40,"IO_and_post_stdout_deadline_seconds":160},
+   "resources": {"memory_bytes":536870912,"CPU_percent":100,"final_output_bytes":33554432,"final_output_files":64,"planned_complete_files":25},
+-  "io": {"existing_book_read_cap_bytes":268435456,"existing_query_file_bytes":1048576,"query_directories":2,"per_directory_files":40,"per_directory_reserved_bytes":18874368,"planned_query_result_files":22,"planned_complete_output_upper_bytes":29360128,"metadata_files":3,"each_metadata_bytes":2097152,"bootstrap_read_reservation":19059,"source_identity_extra_reads_upper":10485760,"solver_identity_extra_reads_upper":415236096,"explicit_combined_read_API_upper_bytes":694176371,"compiler_passes":2,"compiler_payload_bytes":71953524,"complete_source_payload_files":17},
++  "io": {"existing_book_read_cap_bytes":268435456,"existing_query_file_bytes":1048576,"query_directories":2,"per_directory_files":40,"per_directory_reserved_bytes":18874368,"planned_query_result_files":22,"planned_complete_output_upper_bytes":29360128,"metadata_files":3,"each_metadata_bytes":2097152,"bootstrap_read_reservation":19059,"source_identity_extra_reads_upper":10485760,"solver_identity_extra_reads_upper":415236096,"explicit_combined_read_API_upper_bytes":694176371,"compiler_passes":2,"compiler_payload_bytes":71953524,"complete_source_payload_files":18},
+   "stop": "Any first exception, unknown, wrong answer, cap/deadline or identity mismatch is incomplete; keep partial and Root actual H/EOF. Never retry.",
+   "scope": {"full_f7_python_models_conditional":true,"f6_Core_formula":true,"hardware":false,"public_lowering":false,"whole_affine":false,"Native_calls":0,"compiler_builds":0,"models":0},
+-  "revision": 2,
++  "revision": 3,
+   "v1_failure_retained": true,
+-  "serialization": {"profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v2","exact_original_assertion_roundtrip":true,"new_free_variables":0,"source_or_image_changes":0,"hidden_solver_calls":0,"retained_failures_modified":false,"helper":"source/hia_affine_f7_dag.py","helper_sha256":"af68c4958135e214eb4b70c338853fcf5dd4c45fff2919bd9f455c8241207211","limits":{"assertions":64,"nodes":65536,"edges":262144,"arity":8192,"free_constants":256,"depth":4096,"sort_bytes":96,"atom_bytes":256,"query_bytes":1048576,"identity_bytes":33554432,"parser_calls":1,"extra_solver_checks":0},"aggregate_max_for_11_queries":{"nodes":720896,"edges":2883584,"walk_pops":4326080,"parser_calls":11,"identity_hash_input_bytes":369098752,"extra_solver_checks":0}}
++  "serialization": {"profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","exact_original_assertion_roundtrip":true,"new_free_variables":0,"source_or_image_changes":0,"hidden_solver_calls":0,"retained_failures_modified":false,"helper":"source/hia_affine_f7_dag.py","helper_sha256":"55789a360da361fc6fc016eca4ecaded906a54388552e5cee4bf009a0d6913e3","limits":{"assertions":64,"nodes":65536,"edges":262144,"arity":8192,"free_constants":256,"depth":4096,"sort_bytes":96,"atom_bytes":256,"query_bytes":1048576,"identity_bytes":33554432,"parser_calls":1,"extra_solver_checks":0},"aggregate_max_for_11_queries":{"nodes":720896,"edges":2883584,"walk_pops":4326080,"parser_calls":11,"identity_hash_input_bytes":369098752,"extra_solver_checks":0},"declaration_kind_mapping":"fixed installed Z3 4.15.4 enum; internal name is diagnostic only","operator_kind_source":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site/z3/z3consts.py","bytes":8062,"sha256":"59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573"}},
++  "v2_failure_retained": {"root":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1","actual_H":{"job_id":"1a2a973f058-d253-1f6b0","request_digest":"89303c68c61f3470bb87fecb493fd96036238cd5564ed9dd46fb4e62ef13c56d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":283,"stderr_bytes":0,"source":"Root actual collector; not queried or replayed by this revision"},"first_error":"f7 DAG unsupported operator:if","phase":"f6_core_formula","nodes":22,"edges":35,"actual_parser_calls":0,"actual_solver_checks":0,"cases_passed":1,"cases_incomplete":1,"cases_not_run":14,"metadata":[{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/RESULT.json","bytes":2084,"sha256":"04f5190b86e69dcdad2df0c8a4a6251383ae6c601891ae2e9df34a6d8c97457c"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/F7_PROOF.json","bytes":11549,"sha256":"38d83efd2d5d8a4b802e84a472fa16d420027f102a2086ba7feeac98189c04db"},{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":369,"sha256":"5b978b082b2701ee5abf812577281e465491c5047e234f9a57c24fdf4e0038cb"}],"source_freeze":{"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_02/SOURCE_FREEZE.json","bytes":2576,"sha256":"d47dd2c9781acee18ee30bba6625fe2c18297cda515105f49a35a3cab5c19d61"},"immutable":true}
+ }
++
+--- /dev/null
++++ b/OPERATOR_KINDS.json
+@@ -0,0 +1,52 @@
++{
++  "schema": "ndu.f7.fixed-z3-operator-kinds.v1",
++  "status": "SOURCE_ONLY",
++  "constants_source": {"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site/z3/z3consts.py","bytes":8062,"sha256":"59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573"},
++  "installed_version": "4.15.4",
++  "rows": [
++    {"name":"Z3_OP_EQ","value":258,"smtlib":"="},
++    {"name":"Z3_OP_DISTINCT","value":259,"smtlib":"distinct"},
++    {"name":"Z3_OP_NOT","value":265,"smtlib":"not"},
++    {"name":"Z3_OP_AND","value":261,"smtlib":"and"},
++    {"name":"Z3_OP_OR","value":262,"smtlib":"or"},
++    {"name":"Z3_OP_XOR","value":264,"smtlib":"xor"},
++    {"name":"Z3_OP_IMPLIES","value":266,"smtlib":"=>"},
++    {"name":"Z3_OP_ITE","value":260,"smtlib":"ite"},
++    {"name":"Z3_OP_BADD","value":1028,"smtlib":"bvadd"},
++    {"name":"Z3_OP_BSUB","value":1029,"smtlib":"bvsub"},
++    {"name":"Z3_OP_BMUL","value":1030,"smtlib":"bvmul"},
++    {"name":"Z3_OP_BNEG","value":1027,"smtlib":"bvneg"},
++    {"name":"Z3_OP_BAND","value":1049,"smtlib":"bvand"},
++    {"name":"Z3_OP_BOR","value":1050,"smtlib":"bvor"},
++    {"name":"Z3_OP_BXOR","value":1052,"smtlib":"bvxor"},
++    {"name":"Z3_OP_BNOT","value":1051,"smtlib":"bvnot"},
++    {"name":"Z3_OP_BSHL","value":1064,"smtlib":"bvshl"},
++    {"name":"Z3_OP_BLSHR","value":1065,"smtlib":"bvlshr"},
++    {"name":"Z3_OP_BASHR","value":1066,"smtlib":"bvashr"},
++    {"name":"Z3_OP_ULT","value":1045,"smtlib":"bvult"},
++    {"name":"Z3_OP_ULEQ","value":1041,"smtlib":"bvule"},
++    {"name":"Z3_OP_UGT","value":1047,"smtlib":"bvugt"},
++    {"name":"Z3_OP_UGEQ","value":1043,"smtlib":"bvuge"},
++    {"name":"Z3_OP_SLT","value":1046,"smtlib":"bvslt"},
++    {"name":"Z3_OP_SLEQ","value":1042,"smtlib":"bvsle"},
++    {"name":"Z3_OP_SGT","value":1048,"smtlib":"bvsgt"},
++    {"name":"Z3_OP_SGEQ","value":1044,"smtlib":"bvsge"},
++    {"name":"Z3_OP_CONCAT","value":1056,"smtlib":"concat"},
++    {"name":"Z3_OP_SELECT","value":769,"smtlib":"select"},
++    {"name":"Z3_OP_STORE","value":768,"smtlib":"store"},
++    {"name":"Z3_OP_EXTRACT","value":1059,"smtlib":"(_ extract hi lo)"},
++    {"name":"Z3_OP_ZERO_EXT","value":1058,"smtlib":"(_ zero_extend n)"},
++    {"name":"Z3_OP_SIGN_EXT","value":1057,"smtlib":"(_ sign_extend n)"},
++    {"name":"Z3_OP_CONST_ARRAY","value":770,"smtlib":"(as const ArraySort)"}
++  ],
++  "plain_operators": 30,
++  "parameterized_operators": 4,
++  "diagnostic_name_controls_semantics": false,
++  "no_simplification": true,
++  "parser_calls": 0,
++  "solver_checks": 0,
++  "local_source_reference": "installed z3/include/z3_api.h decl-kind documentation; selectively read, no claimed full-file hash",
++  "logical_operator_families_unchanged": true,
++  "unlisted_declaration_kinds_rejected": true
++}
++

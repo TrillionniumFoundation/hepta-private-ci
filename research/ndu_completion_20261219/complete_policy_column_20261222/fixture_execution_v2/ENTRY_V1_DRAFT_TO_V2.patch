@@ -1,0 +1,168 @@
+--- a/fixture_execution_v1/source/run_fixtures.py
++++ b/fixture_execution_v2/source/run_fixtures.py
+@@ -1,4 +1,4 @@
++"""One bounded, create-only stdlib execution of the 40 frozen synthetic cases (original 32 plus 8 new information cases)."""
+-"""One bounded, create-only stdlib execution of the 32 frozen synthetic cases."""
+ import time
+ START_NS, START_CPU_NS = time.monotonic_ns(), time.process_time_ns()
+ import hashlib
+@@ -10,17 +10,19 @@
+ import stat
+ import sys
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/fixture_execution_v2")
++CANDIDATE = ROOT.parent/"candidate_v3"
++OVERLAY = ROOT.parent/"candidate_v3_fixture_revision_01"
++OVERLAY_MF = (2030, "570464d0b23eb9987bc818e8a7d620ec8bd4972e6087f56fb11dba1f46c79f66")
++OUT = Path("/home/qian-qi/.cache/ndu-complete-policy-column-v3-fixture-result-282018167c22-v1")
+-ROOT = Path("/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/fixture_execution_v1")
+-CANDIDATE = ROOT.parent/"candidate_v2"
+-OUT = Path("/home/qian-qi/.cache/ndu-complete-policy-column-fixture-result-282018167c22-v1")
+ PYTHON = (Path("/usr/bin/python3.14"), 7477160,
+           "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
++CANDIDATE_MF = (4118, "368d92362eb90e1b6461c860fa6b7165ef095dcf6ed10cbee454b54cf39c010e")
+-CANDIDATE_MF = (3900, "58e4941f8503aafc6a2bde07dea5fcf93d85d8b1169815ddf1a2b78b02d0e5fd")
+ OWN_NAMES = {"source/run_fixtures.py", "source/policy_column_fixtures_observed.py",
+              "FIXTURE_PROGRESS.patch", "SOURCE_BINDINGS.json", "CASE_ORACLE.json",
+              "PROTOCOL_ZH.md", "PRODUCER_EVENT_CONTRACT_ZH.md"}
++ORDER = ["policy_column_math", "policy_column_law", "policy_column_trace", "policy_column_information",
++         "policy_column_export", "policy_column_information_fixtures", "policy_column_fixtures_observed"]
+-ORDER = ["policy_column_math", "policy_column_law", "policy_column_trace",
+-         "policy_column_export", "policy_column_fixtures_observed"]
+ CASE_NAMES = (
+     "exact_full_policy_same_physical_law", "interval160_original_words_preserved",
+     "exact_reference_solver_adapter", "drop_positive_joint_branch", "break_pairing",
+@@ -31,7 +33,11 @@
+     "interval_scale_changed", "interval_inverted", "root_weight_mass", "context_source_mismatch",
+     "target_mismatch", "reused_decoder_receipt", "extra_unreachable_node", "nonfinite_json",
+     "legacy_GenerationExecutionSessionV1", "legacy_JointEntropicEstimateV1",
++    "legacy_mean_conditional_ce", "source_sha", "derived_bit_failure_is_incomplete",
++    "hidden_atom_same_observation_policy_rejected", "distinct_revealed_observations_policy_admitted",
++    "same_visible_initial_input_context_label_not_information", "missing_information_contract_is_unsupported",
++    "missing_action_catalog_is_unsupported", "action_index_frozen_identity_mismatch",
++    "policy_cannot_forge_revealed_event", "perfect_recall_retains_earlier_revealed_event")
+-    "legacy_mean_conditional_ce", "source_sha", "derived_bit_failure_is_incomplete")
+ READ_CAP, WRITE_CAP, FAILURE_RESERVE = 32 << 20, 4 << 20, 512 << 10
+ 
+ def require(ok, code):
+@@ -195,7 +201,7 @@
+         nonlocal active
+         checkpoint()
+         index = len(returned_rows)
++        require(index < 40 and value["name"] == CASE_NAMES[index], "fixed_case_order")
+-        require(index < 32 and value["name"] == CASE_NAMES[index], "fixed_case_order")
+         if kind == "start":
+             require(active is None and rows[index]["status"] == "not_run", "one_case_start")
+             active = index
+@@ -222,7 +228,8 @@
+     def module_origins():
+         result = {}
+         allowed = {str(ROOT/"source/run_fixtures.py"), str(ROOT/"source/policy_column_fixtures_observed.py")}
++        allowed.update(str(CANDIDATE/"source"/(name + ".py")) for name in ORDER[:-1])
++        allowed.add(str(OVERLAY/"source/policy_column_information_fixtures.py"))
+-        allowed.update(str(CANDIDATE/"source"/(name + ".py")) for name in ORDER[:4])
+         for name, module in tuple(sys.modules.items()):
+             origin = getattr(module, "__file__", None)
+             if origin is None:
+@@ -262,21 +269,53 @@
+         cmf_raw = admitted(CANDIDATE/"SOURCE_MANIFEST.json",
+                            {"bytes": CANDIDATE_MF[0], "sha256": CANDIDATE_MF[1]})
+         cmf = json.loads(cmf_raw)
++        require(cmf["root"] == str(CANDIDATE) and len(cmf["files"]) == 13
++                and len(cmf["reused_rust_materialized_files"]) == 5, "complete_candidate_declared_files")
+-        require(cmf["root"] == str(CANDIDATE) and len(cmf["files"]) == 15
+-                and len(cmf["local_materialized_files"]) == 5, "complete_candidate_declared_files")
+         candidate = {}
++        for item in cmf["files"]:
+-        for item in cmf["files"] + cmf["local_materialized_files"]:
+             relative = Path(item["path"])
+             require(not relative.is_absolute() and ".." not in relative.parts
+                     and item["path"] not in candidate, "fixed_candidate_relative_path")
+             candidate[item["path"]] = admitted(CANDIDATE/relative,
+                 {"bytes": item["bytes"], "sha256": item["sha256"]})
++        parent = cmf["parent_manifest"]
++        require(parent == {"path": str(ROOT.parent/"candidate_v2/SOURCE_MANIFEST.json"),
++                           "bytes": 3900, "sha256": "58e4941f8503aafc6a2bde07dea5fcf93d85d8b1169815ddf1a2b78b02d0e5fd"},
++                "fixed_v2_rust_dependency_manifest")
++        parent_doc = json.loads(admitted(Path(parent["path"]),
++                                  {"bytes": parent["bytes"], "sha256": parent["sha256"]}))
++        rust_expected = [{"path": str(ROOT.parent/"candidate_v2"/item["path"]),
++                          "bytes": item["bytes"], "sha256": item["sha256"]}
++                         for item in parent_doc["local_materialized_files"]]
++        require(cmf["reused_rust_materialized_files"] == rust_expected, "unchanged_rust_text_map")
++        for item in rust_expected:
++            admitted(Path(item["path"]), {"bytes": item["bytes"], "sha256": item["sha256"]})
++        overlay_doc = json.loads(admitted(OVERLAY/"SOURCE_MANIFEST.json",
++                             {"bytes": OVERLAY_MF[0], "sha256": OVERLAY_MF[1]}))
++        require(overlay_doc["root"] == str(OVERLAY) and len(overlay_doc["files"]) == 6
++                and overlay_doc["parent_manifest"] == {
++                    "path": str(CANDIDATE/"SOURCE_MANIFEST.json"),
++                    "bytes": CANDIDATE_MF[0], "sha256": CANDIDATE_MF[1]}, "final_fixture_overlay")
++        overlay = {}
++        for item in overlay_doc["files"]:
++            relative = Path(item["path"])
++            require(not relative.is_absolute() and ".." not in relative.parts
++                    and item["path"] not in overlay, "overlay_relative_path")
++            overlay[item["path"]] = admitted(OVERLAY/relative,
++                {"bytes": item["bytes"], "sha256": item["sha256"]})
+         oracle = json.loads(own["CASE_ORACLE.json"])["cases"]
+         require([row["name"] for row in oracle] == list(CASE_NAMES)
++                and [row["outcome"] for row in oracle[:32]] == ["return"] * 3 + ["specified_reject"] * 29
++                and [row["outcome"] for row in oracle[32:]] ==
++                    ["specified_reject", "return"] + ["specified_reject"] * 5 + ["return"],
++                "original_32_plus_8_case_plan")
++        plan = json.loads(candidate["CASE_PLAN.json"])
++        require(plan["original_cases"] + plan["new_cases"] == oracle and plan["total"] == 40,
++                "unchanged_original_cases_and_separate_new_cases")
++        amended_plan = json.loads(overlay["CASE_PLAN.json"])
++        require(amended_plan["original_cases"] + amended_plan["new_cases"] == oracle
++                and amended_plan["fixture_amendment"]["old_trace_validator_calls"] == 3,
++                "same_40_outcomes_with_self_consistent_index_regression")
+-                and [row["outcome"] for row in oracle] == ["return"] * 3 + ["specified_reject"] * 29,
+-                "original_32_case_plan")
+-        require(json.loads(candidate["CASE_PLAN.json"])["cases"] == list(CASE_NAMES),
+-                "unchanged_original_case_names")
+         source_admitted = True
+         modules_before = module_origins()
+         for name in ORDER:
+@@ -285,6 +324,9 @@
+             path = (ROOT/"source/policy_column_fixtures_observed.py" if name == ORDER[-1]
+                     else CANDIDATE/"source"/(name + ".py"))
+             raw = own["source/policy_column_fixtures_observed.py"] if name == ORDER[-1] else candidate["source/" + name + ".py"]
++            if name == "policy_column_information_fixtures":
++                path = OVERLAY/"source/policy_column_information_fixtures.py"
++                raw = overlay["source/policy_column_information_fixtures.py"]
+             module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader=None))
+             module.__file__ = str(path)
+             sys.modules[name] = module
+@@ -339,10 +381,10 @@
+                 primary = failure(error)
+             cleanup.append({"phase": "final_module_scope", "error": failure(error)})
+         checkpoint()
++        final_inputs_ok = source_admitted and len(before) == 36 and before == after
+-        final_inputs_ok = source_admitted and len(before) == 30 and before == after
+         ok = work_ok and primary is None and not cleanup and final_inputs_ok
+         fixture = {"schema": "hepta.policy-column.fixture-observation.v1", "synthetic_only": True,
++                   "cases": rows, "complete_40_with_expected_outcomes": work_ok,
+-                   "cases": rows, "complete_32_with_expected_outcomes": work_ok,
+                    "first_error": primary, "cleanup_errors_before_results": list(cleanup),
+                    "original_fixture_stdout_utf8": "".join(stdout_parts),
+                    "original_complete_report": original_report, "model_or_decoder_runs": 0,
+@@ -363,7 +405,7 @@
+                   "limits": {"work_seconds": 20, "final_seconds": 27, "outer_H_seconds": 30,
+                              "read_bytes": READ_CAP, "write_bytes": WRITE_CAP,
+                              "outer_memory_bytes": 512 << 20, "outer_CPU_percent": 100},
++                  "adaptedness_scope": "Only frozen catalog finite-support semantics are tested; real producer/disclosure authentication remains false.",
+-                  "real_producer_or_policy_information_set_adaptivity_verified": False,
+                   "fraction_accounting": "Original per-export Work caps apply unchanged; no aggregate Fraction count is claimed.",
+                   "zero_work": ["model", "decoder", "Rust build", "LP", "exp/log", "subprocess", "network"],
+                   "success_requires_external_H_exit_0_and_complete_EOF": True}
+@@ -399,7 +441,7 @@
+             # and never convert a final-deadline violation into success.
+             for name, document in (
+                 ("FIXTURE_RESULT.json", {"schema": "hepta.policy-column.fixture-observation.v1",
++                    "synthetic_only": True, "cases": rows, "complete_40_with_expected_outcomes": work_ok,
+-                    "synthetic_only": True, "cases": rows, "complete_32_with_expected_outcomes": work_ok,
+                     "first_error": primary, "late_error": late,
+                     "original_fixture_stdout_utf8": "".join(stdout_parts),
+                     "original_complete_report": original_report, "model_or_decoder_runs": 0,

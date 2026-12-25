@@ -1,0 +1,173 @@
+{
+  "initial_attempt": {
+    "failure": "pip install: OSError Errno 27 File too large",
+    "parent_elapsed_seconds": 1.01880281199999,
+    "passed": false,
+    "probe_attempted": false,
+    "provider_exit": 1,
+    "resource_release": "Earlier official release observed separately",
+    "single_file_limit_bytes": 33554432
+  },
+  "limitations": [
+    "The fixed 8x64x64 linear test is not a model checkpoint or multimodal inference qualification.",
+    "NF4 is compared to its actual dequantized weights; the 0.13850879669189453 difference from unquantized weights remains.",
+    "allclose uses both atol=0.002 and rtol=0.002; the maximum absolute error can exceed atol.",
+    "Zero stochastic generation draws does not mean zero RNG operations: initializer seed is recorded, then weights are overwritten.",
+    "Base package versions are distribution metadata. In particular audio/vision binary imports are not qualified.",
+    "No model quality, training benefit, speedup, or full-checkpoint memory fit is inferred from this test."
+  ],
+  "probe": {
+    "base_package_metadata": {
+      "PyYAML": "6.0.5",
+      "filelock": "4.6.1",
+      "hydra-core": null,
+      "jaconv": null,
+      "jamo": null,
+      "jieba": "0.42.1",
+      "kaldi-native-fbank": null,
+      "kaldiio": null,
+      "librosa": "0.11.0",
+      "llvmlite": "0.46.0",
+      "modelscope": null,
+      "numba": "0.64.0",
+      "omegaconf": "2.4.0",
+      "oss2": null,
+      "packaging": "26.4",
+      "rapidfuzz": null,
+      "regex": "2025.11.3",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "sentencepiece": "0.2.3",
+      "six": "1.17.0",
+      "soundfile": "0.14.0",
+      "tensorboardX": null,
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "torch-complex": null,
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.29.1+cu130",
+      "tqdm": "4.67.3",
+      "umap-learn": "0.5.12",
+      "websockets": "15.0.1"
+    },
+    "checkpoint_loaded": false,
+    "cuda_memory": {
+      "free_total_after": [
+        15474688000,
+        15637086208
+      ],
+      "max_allocated": 8547840,
+      "max_reserved": 23068672
+    },
+    "dense_f16": {
+      "finite": true,
+      "matched": true,
+      "max_absolute_error": 0.00179290771484375
+    },
+    "device": {
+      "capability": [
+        7,
+        5
+      ],
+      "free_total_before": [
+        15527116800,
+        15637086208
+      ],
+      "name": "Tesla T4"
+    },
+    "elapsed_seconds": 22.555217783000046,
+    "fixed_test_weights_override_initializer": true,
+    "hf_quantizer_environment_validated": true,
+    "imports_complete": true,
+    "initializer_seed": 20261221,
+    "linear_macs": {
+      "cpu_reference_f32": 65536,
+      "cuda_f16": 32768,
+      "cuda_nf4": 32768,
+      "quantization_and_other_ops_not_in_linear_macs": true
+    },
+    "matrix_shape": [
+      8,
+      64,
+      64
+    ],
+    "model_downloaded": false,
+    "nf4": {
+      "finite": true,
+      "matched": true,
+      "max_absolute_difference_from_unquantized": 0.13850879669189453,
+      "max_absolute_error_to_dequantized_reference": 0.0029449462890625,
+      "output_dtype": "torch.float16",
+      "output_shape": [
+        8,
+        64
+      ],
+      "packed_weight_shape": [
+        2048,
+        1
+      ],
+      "weight_device": "cuda:0"
+    },
+    "passed": true,
+    "process_exit_requires_parent_wait": true,
+    "runtime": {
+      "cuda": "13.0",
+      "numpy": "2.4.6",
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130"
+    },
+    "schema": "hepta.ndu.omni.nf4-compatibility.probe.v1",
+    "stochastic_generation_draws": 0,
+    "tolerance": {
+      "atol": 0.002,
+      "rtol": 0.002
+    },
+    "training_performed": false,
+    "versions": {
+      "accelerate": "1.6.0",
+      "bitsandbytes": "0.51.0",
+      "huggingface-hub": "0.30.2",
+      "tokenizers": "0.21.4",
+      "transformers": "4.51.3"
+    }
+  },
+  "projection_scope": "Two original declared executions; copied original scientific artifacts. No rerun.",
+  "release_status_at_projection": {
+    "endpoint_observation": "separate operational observation pending at this projection",
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "failure_stage": "assignment lookup before provider unassign",
+    "observed_release_exit": 2,
+    "release_success_claimed": false,
+    "scientific_job_stopped_does_not_imply_resource_released": true
+  },
+  "research_attempt": {
+    "cloud_execution_stopped": true,
+    "limits_changed_inside_job": false,
+    "parent_elapsed_seconds": 29.94374335400005,
+    "passed": true,
+    "provider_exit": 0,
+    "provider_job_id": "48a65833-bffb-401d-9b2d-ea2b26f9eb13",
+    "provider_state": "succeeded",
+    "resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 134217728,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 3600
+      },
+      "name": "research-3600s-128m-v1",
+      "schema": "hepta-colab-resource-v1",
+      "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+    },
+    "subprocess_elapsed_seconds": {
+      "install": 3.97790321399998,
+      "probe": 25.96418626999997
+    }
+  },
+  "schema": "hepta.ndu.omni.nf4-compatibility.results.v1",
+  "source_material": {
+    "child_sha256": "90f532154cf4de784b090b282f5c1eb44939ce321c703cef90031e403b98fc19",
+    "lock_sha256": "22f9defc5b0cce04638241934ae70775d646d93b713fc9e44c1dd6e7fa821c90"
+  },
+  "source_publication": "42c6143e9ad409aca244a9c84fd385d6d5771e24"
+}

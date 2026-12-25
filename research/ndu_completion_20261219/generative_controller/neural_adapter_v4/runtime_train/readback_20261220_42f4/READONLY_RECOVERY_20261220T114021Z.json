@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.ndu.original-v4-row-after-host-recovery.v1",
+  "host": "rog",
+  "health": "authenticated and reachable before further observation",
+  "original_observer": {
+    "job_id": "1a292899d7e-774e-bd35",
+    "fifth_same_identity_status_and_read": "Both returned FileNotFoundError for the bound job directory after host authentication recovered.",
+    "historical_execution": "unknown; not overwritten by new observation"
+  },
+  "new_readonly_observer": {
+    "job_id": "1a29340b1ae-774e-c354",
+    "request_digest": "8e1402194f9581fc9ea022ae78f2c70872e2cc278add65fce77dc5f4ab7beac5",
+    "source_bytes": 5507,
+    "source_sha256": "8510a787abc2f4fa5592e0286c2fd6a76f1adef6ba72c9166ba701ec891fde16",
+    "source_identical_to_previous_observer": true,
+    "executable": "/usr/bin/python3",
+    "flags": [
+      "-c"
+    ],
+    "timeout_seconds": 30,
+    "additional_memory_limit_requested": false,
+    "initial_validation_rejection": "Non-absolute python3 was rejected before a job ID; corrected absolute executable retained the same operation key.",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "cancelled": false,
+    "timed_out": false
+  },
+  "observed_start_utc": "2026-12-20T11:40:21.251786+00:00",
+  "observed_end_utc": "2026-12-20T11:40:21.275430+00:00",
+  "query_wall_seconds": 0.023659962927922606,
+  "sqlite_version": "3.46.1",
+  "original_business_identity_verified": true,
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "observed_controller_state": "RECONCILIATION_REQUIRED",
+  "controller_row_updated_at": "2026-12-20T05:39:09.390622+00:00",
+  "controller_raw_row_bytes": 6073,
+  "controller_raw_row_sha256": "b6d109244df5a515b4313e1e202ac5a642c710394df1d01979a3ed669c597f9e",
+  "new_provider_observation": false,
+  "provider_api_calls": 0,
+  "model_calls": 0,
+  "business_mutation": false,
+  "interpretation": "A fresh read of the original local controller row, whose content still has its historical update time. It does not establish current provider runtime state, training outcome, actual usage, or resource release. Cached binding and submit lookup entries are historical ledger entries, not new provider API responses.",
+  "outputs_present_in_this_row": false,
+  "eligible_checkpoint_validation_performed": false,
+  "actual_training_steps": "unknown",
+  "actual_gpu_seconds": "unknown",
+  "actual_cost": "unknown",
+  "resource_release": "unknown",
+  "public_original_row": {
+    "name": "ORIGINAL_ROW_OBSERVATION_20261220T114021Z.json",
+    "bytes": 4925,
+    "sha256": "0c513bb5d1893a767d2e0f0ddc262a55fa7238d0fb99baf36a5824d3e7e26c4b",
+    "redaction": "Account alias replaced; exact value retained only privately."
+  },
+  "private_receipt_representations": [
+    {
+      "name": "HOST_HEALTH_AFTER_054CC.json",
+      "bytes": 791,
+      "sha256": "534926df3c767e6691ef3943c6d03f73c8a4bb1f1cd9d746352c0bf946591b74"
+    },
+    {
+      "name": "ORIGINAL_OBSERVER_READBACK_05.json",
+      "bytes": 1845,
+      "sha256": "4530adc4b1f7bb0de3e1a59d8547c7753de025835430235dfcacd5aefe22b7b8"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER_INTENT.json",
+      "bytes": 6961,
+      "sha256": "2445da0143d5d1eefd131649b27bd1134c49964a7b9117fffc3bd137f51e4493"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER_VALIDATION_REJECTION.json",
+      "bytes": 367,
+      "sha256": "6dd26b1c71dd9edd1c626ccb206dc7d2980716308e198439daabac218c723ff7"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER_ATTEMPT_02_INTENT.json",
+      "bytes": 7102,
+      "sha256": "b0c29f93906ed7d989574d8d6a4d692c9e50d927afa62fb1fc7a184bbf75085d"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER_START.json",
+      "bytes": 7779,
+      "sha256": "005cb4c5690f08545e5781ff84d3cdc18ac5b9c7a1fb6f42bdb0bdd231185813"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER_TERMINAL.json",
+      "bytes": 18419,
+      "sha256": "6082c7d7ab58c87f0727cfa2ceab528d82eaa9e5a49e7bf1df31fc8ac10c8358"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER.stdout.original.log",
+      "bytes": 4915,
+      "sha256": "9079aae82a34593229304bdb89ee89d79daebd60ce3a4989e5efb452fe3114e7"
+    },
+    {
+      "name": "READONLY_RECOVERY_OBSERVER.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

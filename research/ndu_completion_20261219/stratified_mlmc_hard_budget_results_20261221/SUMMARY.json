@@ -1,0 +1,127 @@
+{
+  "all_four_same_finite_mean": true,
+  "all_stratified_deterministic_calls_equal_budget": true,
+  "budgets": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "comparisons_to_direct": {
+    "conditioned_cap": {
+      "equal": 0,
+      "higher": 75,
+      "lower": 0
+    },
+    "direct_fine": {
+      "equal": 75,
+      "higher": 0,
+      "lower": 0
+    },
+    "stratified_oracle": {
+      "equal": 0,
+      "higher": 75,
+      "lower": 0
+    },
+    "zero_tail_cap": {
+      "equal": 0,
+      "higher": 75,
+      "lower": 0
+    }
+  },
+  "derived_after_run": true,
+  "execution_manifest": {
+    "bytes": 1981,
+    "sha256": "1c3f4b3778b6fe4a3e54179724a79f20219c518e037e7adc597a631c87c04eea"
+  },
+  "independent_saved_record_audit_completed": false,
+  "laws": 15,
+  "model_calls": 0,
+  "new_atoms": 0,
+  "new_random_draws": 0,
+  "publication": "c051d6ee2ef715b163343b3dc00988341c903c8f",
+  "raw_bytes_excluding_outer_manifest": 2175287,
+  "raw_manifest": {
+    "bytes": 1441,
+    "sha256": "22f990ce497db2e24a7535025ab0c476d1ade61a446e69e644d9edbebba0c86d"
+  },
+  "raw_payloads_excluding_outer_manifest": 12,
+  "rows": 75,
+  "schema": "hepta.mlmc-stratified.public-results.v1",
+  "scope": "Exact saved finite laws, common t4 and hard worst-case B; oracle positive integer allocations, not deployable critic training.",
+  "source_freeze_sha256": "aac9b5a76836b0874d309555e6963f9a42f56c8a78a2459fbdca1d63812d1079",
+  "state_json_bytes": 11483893,
+  "states": 76035,
+  "stratified_ratio_ranges_by_profile": {
+    "affine": {
+      "max_exact": "32/17",
+      "max_float": 1.8823529411764706,
+      "min_exact": "512/497",
+      "min_float": 1.0301810865191148
+    },
+    "cubic": {
+      "max_exact": "75965612/803635",
+      "max_float": 94.52750564621999,
+      "min_exact": "10559940800/3865642557",
+      "min_float": 2.731742690714588
+    },
+    "entropic": {
+      "max_exact": "38829506425647992269541559411539015370316/4958050162977480681364766896172488196499",
+      "max_float": 7.831608222844105,
+      "min_exact": "59274309693554400867456359033358236957381056/29949287207998797910642616639487239856996195",
+      "min_float": 1.9791559405702162
+    },
+    "quadratic": {
+      "max_exact": "113716/6853",
+      "max_float": 16.59360863855246,
+      "min_exact": "4606708928/2383710615",
+      "min_float": 1.932578937649275
+    },
+    "reciprocal": {
+      "max_exact": "184392444783107559234197108889752452086128281971595826854026612844/1459804501429150135964606966551217661187667963706370301023110171",
+      "max_float": 126.31310877763917,
+      "min_exact": "212804169993130248898140552485846095342194449262547742480857212930496/58696504096977633079506397956495682999529764532029390188052536265311",
+      "min_float": 3.6254999044157357
+    }
+  },
+  "stratified_vs_conditioned": {
+    "equal": 0,
+    "higher": 0,
+    "lower": 75
+  },
+  "timings": {
+    "outer_wall_seconds": 18.893455944999005,
+    "planning_cpu_ns_including_state_log": 17251653392,
+    "planning_wall_ns_including_state_log": 17371120409,
+    "science_wall_seconds_including_io": 17.627767379002762
+  },
+  "training_updates": 0,
+  "transitions": 7325130,
+  "variance_ratio_ranges_to_direct": {
+    "conditioned_cap": {
+      "max_exact": "357096550615326095133256299717295412105028332281911298051555853247905/354732493847283483039399492871945891668603315180647983148615771553",
+      "max_float": 1006.6643366735397,
+      "min_exact": "10117549690358545226208344060564392466343425/483551959813843054061476332803898354853377",
+      "min_float": 20.92339713451597
+    },
+    "direct_fine": {
+      "max_exact": "1",
+      "max_float": 1.0,
+      "min_exact": "1",
+      "min_float": 1.0
+    },
+    "stratified_oracle": {
+      "max_exact": "184392444783107559234197108889752452086128281971595826854026612844/1459804501429150135964606966551217661187667963706370301023110171",
+      "max_float": 126.31310877763917,
+      "min_exact": "512/497",
+      "min_float": 1.0301810865191148
+    },
+    "zero_tail_cap": {
+      "max_exact": "1816855501653935606585936089529984767505224116948108021558848366656549/1773662469236417415196997464359729458343016575903239915743078857765",
+      "max_float": 1024.352453280535,
+      "min_exact": "51106565691616643369355189262727438375845381/2417759799069215270307381664019491774266885",
+      "min_float": 21.13798306651122
+    }
+  }
+}

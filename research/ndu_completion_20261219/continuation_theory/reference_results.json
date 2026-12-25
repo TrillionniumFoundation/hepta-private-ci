@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "closest_integer_oracles": 105,
+    "edge_cases": 15,
+    "quantizer_vectors": 4290,
+    "risk_models": 8,
+    "risk_queries": 136,
+    "selected_plan_replays": 100,
+    "terminal_laws": 1024
+  },
+  "grid_max_tv": {
+    "direct:k1:M16": "0",
+    "direct:k1:M256": "0",
+    "direct:k1:M64": "0",
+    "direct:k2:M16": "0",
+    "direct:k2:M256": "0",
+    "direct:k2:M64": "0",
+    "direct:k3:M16": "0",
+    "direct:k3:M256": "0",
+    "direct:k3:M64": "0",
+    "direct:k4:M16": "0",
+    "direct:k4:M256": "0",
+    "direct:k4:M64": "0",
+    "direct:k5:M16": "0",
+    "direct:k5:M256": "0",
+    "direct:k5:M64": "0",
+    "reserve-one:k1:M16": "0",
+    "reserve-one:k1:M256": "0",
+    "reserve-one:k1:M64": "0",
+    "reserve-one:k2:M16": "1/16",
+    "reserve-one:k2:M256": "1/256",
+    "reserve-one:k2:M64": "1/64",
+    "reserve-one:k3:M16": "1/8",
+    "reserve-one:k3:M256": "1/128",
+    "reserve-one:k3:M64": "1/32",
+    "reserve-one:k4:M16": "3/16",
+    "reserve-one:k4:M256": "3/256",
+    "reserve-one:k4:M64": "3/64",
+    "reserve-one:k5:M16": "1/4",
+    "reserve-one:k5:M256": "1/64",
+    "reserve-one:k5:M64": "1/16"
+  },
+  "passed": true,
+  "pruned_points_per_case": [
+    4,
+    7,
+    8,
+    5,
+    3,
+    5,
+    7,
+    5
+  ],
+  "raw_terminal_policies_per_case": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "risk_allocation_example": {
+    "ce_decimal_diagnostic": "0.66845456796957380840292444602148632345119142231023710477610501918777485918077912",
+    "failure": "1/20",
+    "moment": "41/80"
+  },
+  "schema": "ndu-control-reference-v1",
+  "scope": "Exact finite known-model arithmetic; no neural or population claim",
+  "source_sha256": {
+    "quantization.py": "e8daa06a270de02dad7e31132829a32967394b90b1a84c9a6fefce1452bf0b97",
+    "risk_frontier.py": "e02485563f558b82ff1e65087874ee00d3cfdbe29237db1f9c378746371090fc",
+    "verify_reference.py": "cf90b20bfa958a54ac9792cfd36d24e7152dc1f72fd4be651fd97c86a5b25770"
+  }
+}

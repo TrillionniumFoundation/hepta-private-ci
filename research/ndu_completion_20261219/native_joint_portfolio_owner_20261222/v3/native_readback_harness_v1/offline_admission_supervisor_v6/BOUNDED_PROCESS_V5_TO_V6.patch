@@ -1,0 +1,65 @@
+--- v5/source/bounded_process.py
++++ v6/source/bounded_process.py
+@@ -13,6 +13,7 @@
+ HARD_BYTES = 8 * 1024**3
+ STOP_BYTES = 6 * 1024**3
+ LOG_BYTES = 64 * 1024**2
++FILE_COUNT_LIMIT = 88000
+ 
+ 
+ def write_json(path, value):
+@@ -63,7 +64,7 @@
+                 if not stat.S_ISDIR(item.st_mode):
+                     files += 1
+                     total += item.st_size
+-            if files > 50000:
++            if files > FILE_COUNT_LIMIT:
+                 raise RuntimeError("FILE_COUNT_LIMIT")
+         now = time.monotonic()
+         self.max_scan_gap = max(self.max_scan_gap, now-self.last_scan)
+@@ -82,6 +83,27 @@
+             maximum_sampled_bytes=self.maximum_bytes, latest_scan=self.latest,
+             storage_samples=self.scans, maximum_completed_sample_gap_seconds=self.max_scan_gap,
+             storage_guard="sampled apparent bytes, 6 GiB stop / 8 GiB final admission; not a filesystem project quota")
++
++
++def final_command_check(started, seconds, guard):
++    guard_error = None
++    try:
++        guard.check()
++    except Exception as error:
++        guard_error = dict(type=type(error).__name__, message=str(error))
++    checked = time.monotonic()
++    command_ok = checked-started < seconds
++    program_ok = checked-guard.start < guard.wall
++    reason = None if command_ok and program_ok and guard_error is None else (
++        "COMMAND_WALL_LIMIT" if not command_ok else
++        "PROGRAM_WALL_LIMIT" if not program_ok else "FINAL_PROGRAM_GUARD_FAILED")
++    return dict(schema="hepta.native-command.final-postcondition.v1",
++        started_monotonic=started, checked_monotonic=checked,
++        command_deadline_monotonic=started+seconds, program_deadline_monotonic=guard.start+guard.wall,
++        elapsed_seconds=checked-started, command_seconds=seconds, program_seconds=guard.wall,
++        command_deadline_satisfied=command_ok, program_deadline_satisfied=program_ok,
++        guard_error=guard_error, stop_reason=reason, timed_out=not command_ok or not program_ok,
++        passed=reason is None)
+ 
+ 
+ def command(logdir, name, argv, cwd, overrides, seconds, guard):
+@@ -175,10 +197,15 @@
+         counts[key]["truncated"] = counts[key]["seen"] != counts[key]["stored"]
+     code = None if process is None else process.returncode
+     complete = all(row["eof"] and not row["truncated"] for row in counts.values())
++    final = final_command_check(started, seconds, guard)
++    reason = reason or final["stop_reason"]
+     result = dict(name=name, argv=argv, cwd=str(cwd), environment_overrides=overrides,
+         returncode=code, launch_error=launch_error, stop_reason=reason, streams=counts,
+-        complete_double_eof=complete, elapsed_seconds=time.monotonic()-started,
+-        succeeded=code == 0 and launch_error is None and reason is None and complete,
++        complete_double_eof=complete, elapsed_seconds=final["elapsed_seconds"],
++        final_postcondition=final,
++        timed_out=final["timed_out"] or reason in (
++            "COMMAND_WALL_LIMIT", "PROGRAM_WALL_LIMIT", "PROCESS_NOT_EXITED_AFTER_EOF"),
++        succeeded=code == 0 and launch_error is None and reason is None and complete and final["passed"],
+         usage_before=before, usage_after=guard.snapshot())
+     write_json(logdir/(name+".RESULT.json"), result)
+     return result

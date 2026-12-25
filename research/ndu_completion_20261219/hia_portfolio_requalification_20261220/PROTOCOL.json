@@ -1,0 +1,92 @@
+{
+  "adoption": false,
+  "blind_test": false,
+  "call_order": "Original workload order, each entry exactly once; no warmup or repetitions beyond that one call.",
+  "checker_source": {
+    "bytes": 16493,
+    "path": "check_requalification.py",
+    "sha256": "6ee7e8284cb1a7080af379e1940ddd258464a68f94af7f7b38448a0a8b6d45fa"
+  },
+  "colab_kaggle_requests": 0,
+  "ctypes_argument_types": [
+    "c_uint32",
+    "c_uint8",
+    "c_uint64",
+    "c_uint64",
+    "c_uint64",
+    "c_uint64"
+  ],
+  "ctypes_result_type": "c_uint32",
+  "entrypoint": "choose",
+  "first_execution_claim": false,
+  "host_requirements": {
+    "byteorder": "little",
+    "machine": "x86_64",
+    "pointer_bytes": 8,
+    "system": "Linux"
+  },
+  "identity_and_transport": {
+    "case_fingerprint": "SHA-256 of ASCII canonical JSON with sorted keys, compact separators, function choose and arguments_decimal_strings.",
+    "case_id": "case-<zero-padded workload index>-<full input fingerprint>",
+    "every_row_source_hashes": [
+      "checker",
+      "protocol",
+      "workload",
+      "native_image"
+    ],
+    "loaded_image": "Byte-identical temporary snapshot of the digest-checked retained ELF, loaded with RTLD_LOCAL|RTLD_NOW; no compile, patch, optimization, or backend invocation.",
+    "u64_transport": "All arguments, decoded values and costs are serialized as decimal strings in new result rows; no JavaScript Number conversion."
+  },
+  "inputs": {
+    "native_image": {
+      "bytes": 13712,
+      "path": "../hia_portfolio_kernel_20261220/originals/native_image.elf.bin",
+      "published_commit": "e2e07f991cc224722103c7355cf659d5e6f0ee11",
+      "sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206"
+    },
+    "workload": {
+      "bytes": 47475,
+      "path": "../hia_portfolio_kernel_20261220/workload.json",
+      "published_commit": "5d3443913e617a5de6616fc377854a217db4339b",
+      "sha256": "000bd8b87ad1af8c0c6c6d6e42a85f567bd228a7763ac812d9368568787d4cea"
+    }
+  },
+  "native_execution_authority": "Root agent executes only after publishing these source/protocol bytes; this protocol does not authorize adoption, HIA job creation, training, or mutation of existing slots.",
+  "output_contract": {
+    "all_mismatches": "Record every returned mismatch and continue all remaining cases; all 376 complete argument/reference/actual records are present in a successful complete report, including mismatches.",
+    "case_and_report_integrity": "Record unchanged checker, protocol, workload and retained image identities after the calls; failure makes passed false.",
+    "command_from_this_directory": "python check_requalification.py requalification_results.json",
+    "exit_status": "0 only when passed; otherwise nonzero. Existing output names are never overwritten.",
+    "fatal_native_abort_or_signal": "The journal is flushed and fsynced before and after each call. A process-level crash leaves an incomplete journal; absence of a final complete report is not success and must not be silently retried.",
+    "journal": "requalification_results.json.cases.jsonl",
+    "overwrite": "Both result and journal must be absent; journal and result use exclusive-create. No force or resume option.",
+    "passed": "Exactly376 case results, all native results equal the independent reference, all workload annotations equal that reference, and all source identities unchanged.",
+    "python_call_exceptions": "Record exception type and a failed case, then continue; do not fabricate a native return.",
+    "result": "requalification_results.json"
+  },
+  "performance": {
+    "comparison": false,
+    "kernel_microbenchmark": false,
+    "timing": "Only whole qualification through case logging is recorded for accounting; final report serialization is excluded. This is not a speedup experiment."
+  },
+  "planned_native_calls": 376,
+  "prior_outcomes_known": true,
+  "purpose": "A newly frozen post-outcome recovery qualification of retained native bytes, replacing the evidence availability gap with a distinct new record; not reconstruction of the lost earlier run.",
+  "reference": {
+    "choice": "Iterate indices0..3 and update the current winner only for a strictly greater value; thus ties select the lowest index.",
+    "cost_scope": "Fixed known costs or previously established conservative upper bounds, not unknown random cost.",
+    "decode": "For each packed p_i, (value_i,cost_i)=divmod(p_i,2**32).",
+    "feasibility": "Bit i of low-four allowed mask is 1, and cost_i<=budget; allowed bits4..7 ignored.",
+    "implementation": "Independent Python integer arithmetic, with no import of HIA source, existing freeze oracle, old root readback, or dynamic portfolio reference.",
+    "no_feasible_action": 4,
+    "value_scope": "Unsigned nonnegative raw Q16.16 integers; no floating-point comparison and no implicit coverage of negative NDU.",
+    "workload_expected_annotations": "Retained and compared against the independent reference, never used to choose the reference result."
+  },
+  "remote_hia_requests": 0,
+  "schema": "hepta.ndu.hia-recovery-requalification.protocol.v1",
+  "source_and_protocol_must_be_published_before_native_calls": true,
+  "source_preparation_status": "Python AST parsed as a syntax-only read; checker not imported or executed and no native library loaded during preparation.",
+  "study_id": "hia_portfolio_requalification_20261220",
+  "unique_argument_tuples_required": 376,
+  "unknown_remote_pagination_request": "Unchanged and not queried by this study; a new local qualification does not complete the missing remote measurements artifact."
+}

@@ -1,0 +1,145 @@
+--- a/model.py
++++ b/model.py
+@@ -35,6 +35,11 @@
+     return torch.from_numpy(np.array(value, dtype=np.float64, copy=True))
+ 
+ 
++def _root_moment_eta5(mass, rewards, costs):
++    """Continuous-law net-reward moment; both probability and reward stay in the graph."""
++    return (mass * torch.exp(-5.0 * (rewards - FEE * costs))).sum(-1)
++
++
+ class JointLowCost(nn.Module):
+     def __init__(self, generator, actor):
+         super().__init__()
+@@ -153,7 +158,12 @@
+                  g(image_i[:, :, None, :], token1, target, label))
+         return torch.cat([part.reshape(len(target), -1) for part in parts], -1)
+ 
+-    def objective(self, inputs, target, label, static=False, greedy=False):
++    def objective(self, inputs, target, label, static=False, greedy=False,
++                  *, objective_mode="mean_utility"):
++        if objective_mode not in ("mean_utility", "root_moment_eta5"):
++            raise ValueError("Unknown training objective mode")
++        if objective_mode == "root_moment_eta5" and (static or greedy):
++            raise ValueError("root_moment_eta5 requires the stochastic 320-leaf dynamic tree")
+         if static:
+             h, tl, _, token0, p0, image0 = self.draft(inputs)
+             pt = (tl[:, None, :] + self.mlp("text_refiner", self.context(h, token0, image0))).softmax(-1)
+@@ -164,10 +174,14 @@
+             return dict(utility=quality - FEE * cost, quality=quality, macs=cost)
+         tree = self.tree(inputs)
+         mass = self.terminal_mass(tree, self.action_probabilities(tree, greedy=greedy))
+-        quality = (mass * self.flat_rewards(tree, target, label)).sum(-1)
++        rewards = self.flat_rewards(tree, target, label)
++        quality = (mass * rewards).sum(-1)
+         cost = (mass * self.costs).sum(-1)
+-        return dict(utility=quality - FEE * cost, quality=quality, macs=cost,
+-                    mass=mass, route_mass=torch.stack([part.sum(-1) for part in mass.split(WIDTHS, -1)], -1))
++        outcome = dict(utility=quality - FEE * cost, quality=quality, macs=cost,
++                       mass=mass, route_mass=torch.stack([part.sum(-1) for part in mass.split(WIDTHS, -1)], -1))
++        if objective_mode == "root_moment_eta5":
++            outcome["root_moment_eta5"] = _root_moment_eta5(mass, rewards, self.costs)
++        return outcome
+ 
+     def exported(self):
+         generator = {name: self.theta[key(name)].detach().cpu().numpy().copy() for name in GENERATOR_SHAPES}
+--- a/train.py
++++ b/train.py
+@@ -56,12 +56,27 @@
+                 "Training terminal law is not normalized")
+ 
+ 
++def _training_loss(outcome, objective_mode):
++    if objective_mode == "mean_utility":
++        return -outcome["utility"].mean()
++    if objective_mode == "root_moment_eta5":
++        moment = outcome["root_moment_eta5"]
++        require(moment.ndim == 1 and moment.shape == outcome["utility"].shape and moment.numel() > 0
++                and bool(torch.isfinite(moment).all()) and bool((moment > 0).all()),
++                "Invalid root_moment_eta5 batch")
++        return moment.mean()
++    raise ValueError("Unknown training objective mode")
++
++
+ @torch.no_grad()
+-def score_training(model, data, static, deadline):
++def score_training(model, data, static, deadline, *, objective_mode="mean_utility"):
+     collected = {name: [] for name in ("utility", "quality", "macs", "route_mass")}
++    if objective_mode == "root_moment_eta5":
++        collected["root_moment_eta5"] = []
+     for offset in range(0, len(data["id"]), 64):
+         require(time.monotonic() < deadline, "Deadline before training-set scoring batch")
+-        outcome = model.objective(*tensor_data(data, slice(offset, offset + 64)), static=static)
++        outcome = model.objective(*tensor_data(data, slice(offset, offset + 64)), static=static,
++                                  objective_mode=objective_mode)
+         check_outcome(outcome)
+         if static:
+             route = outcome["utility"].new_zeros((len(outcome["utility"]), 5)); route[:, 1] = 1
+@@ -71,10 +86,15 @@
+     arrays = {name: np.concatenate(parts) for name, parts in collected.items()}
+     summary = {name: float(arrays[name].mean()) for name in ("utility", "quality", "macs")}
+     summary["route_probability"] = arrays["route_mass"].mean(0).tolist()
++    if objective_mode == "root_moment_eta5":
++        summary["root_moment_eta5"] = float(arrays["root_moment_eta5"].mean())
+     return dict(id=data["id"], **arrays), summary
+ 
+ 
+-def fit(args, seed, arm, data, batches, deadline):
++def fit(args, seed, arm, data, batches, deadline, *, objective_mode="mean_utility"):
++    require(objective_mode in ("mean_utility", "root_moment_eta5"), "Unknown training objective mode")
++    require(objective_mode != "root_moment_eta5" or arm != "static_T",
++            "root_moment_eta5 requires the stochastic 320-leaf dynamic tree")
+     output = args.output / f"{seed}_{arm}"
+     output.mkdir()
+     model, inventory = initial(args.inputs, seed)
+@@ -93,10 +113,15 @@
+     info = dict(seed=seed, arm=arm, initial_arrays_decoded=inventory, parameter_before=before,
+                 trainable_parameters={name: int(p.numel()) for name, p in model.named_parameters() if p.requires_grad},
+                 completed_updates=0, optimizer_state_reinitialized=True)
++    if objective_mode == "root_moment_eta5":
++        info.update(training_objective="root_moment_eta5", eta=5,
++                    loss_reduction="mean_per_context_joint_moment",
++                    numeric_scope="continuous_F64_surrogate_not_physical_qplus")
+     generator, actor = model.exported()
+     npz(output / "initial_generator.npz", generator); npz(output / "initial_actor.npz", actor)
+     start_wall, start_cpu = time.monotonic(), time.process_time()
+-    before_values, info["initial_training"] = score_training(model, data, arm == "static_T", deadline)
++    before_values, info["initial_training"] = score_training(model, data, arm == "static_T", deadline,
++        objective_mode=objective_mode)
+     npz(output / "initial_training.npz", before_values)
+     dump(output / "START.json", info)
+     with (output / "updates.jsonl").open("x", encoding="utf-8") as journal, (output / "attempts.jsonl").open("x", encoding="utf-8") as attempts:
+@@ -108,9 +133,10 @@
+             wall, cpu = time.monotonic(), time.process_time()
+             attempt("update_started", step)
+             optimizer.zero_grad(set_to_none=True)
+-            outcome = model.objective(*tensor_data(data, indices), static=arm == "static_T")
++            outcome = model.objective(*tensor_data(data, indices), static=arm == "static_T",
++                                      objective_mode=objective_mode)
+             check_outcome(outcome)
+-            loss = -outcome["utility"].mean()
++            loss = _training_loss(outcome, objective_mode)
+             loss.backward()
+             squared = 0.0
+             for name, parameter in model.named_parameters():
+@@ -128,6 +154,9 @@
+                 batch_indices_sha256=hashlib.sha256(indices.tobytes()).hexdigest(),
+                 before={name: float(outcome[name].detach().mean()) for name in ("utility", "quality", "macs")},
+                 loss_gradient_norm=math.sqrt(squared))
++            if objective_mode == "root_moment_eta5":
++                row["before"]["root_moment_eta5"] = float(outcome["root_moment_eta5"].detach().mean())
++                row["training_loss"] = float(loss.detach())
+             require(math.isfinite(squared), "Gradient norm overflow before optimizer")
+             attempt("optimizer_entered", step)
+             try:
+@@ -157,7 +186,8 @@
+         for state_name, value in optimizer.state.get(parameter, {}).items():
+             state[name + "/" + state_name] = value.detach().cpu().numpy().copy() if torch.is_tensor(value) else np.asarray(value)
+     npz(output / "optimizer.npz", state)
+-    values, info["final_training"] = score_training(model, data, arm == "static_T", deadline)
++    values, info["final_training"] = score_training(model, data, arm == "static_T", deadline,
++        objective_mode=objective_mode)
+     npz(output / "final_training.npz", values)
+     info.update(parameter_after=after, changed_parameters=[name for name in before if before[name] != after[name]],
+         fixed_parameters_unchanged=True, buffers_unchanged=True, wall_seconds=time.monotonic()-start_wall,

@@ -1,0 +1,11 @@
+# C：实际wait后的保存字节与记录检查
+仅标准库，先核完整395成员及每件SHA/配额、inner manifest、实际driver成功和首末身份。
+逐条读取192gzip流的12042行，对12042嵌套端点重加全部Dense调用、返回事实、累计MAC、节点完成数与固定计划。
+全部189卷NPZ以ZipFile读取CRC，独立解析NPY magic/header/extent；不import NumPy，不执行模型。
+对每个输入索引/ID的NPY完整row bytes核TRACE中的array_identity，含概率、counts、全部images、leaf/reward/q+整数numerators；USPS输入4数组也核全payload。
+这些核对绑定保存数组与原调用记录，不宣称重新独立推导模型正确性或重新计算全law/CE。
+独立Fraction重加每行before/after/delta、重算七类负标志与三seed均值；整数端点重加160bit区间并向外除以2007。
+每行完整CE_INTERVALS与TRACE原区间完全相同、顺序完整，为另一个root-mixture分析保留所有两端点。
+每seed8029角色事件必须严格按baseline/baseline/candidate/baseline重复后最终baseline；完整角色身份必须等原保存候选，其他所有权重/缓冲不变。
+所有负行索引、pointwise标志及三个独立接受门均核，不用pooled平均替代。已训练域拒绝也必须出现。
+真实Owner/child/H成功仍由外层及原工具分别确认；本检查不创建模型结果、不重新拟合或解码原USPS压缩数据。

@@ -1,0 +1,15 @@
+# 46个有限代数例：轻量执行封套候选
+
+仅执行已审finite_examples.py的46例/260检查，不导入任何模型、旧科学oracle、训练数据或NPZ，不启动训练。source_stage为五件字节副本；入口直接使用已核验的完整源码作为固定Python的-c参数，避免重新打开入口产生来源歧义。
+
+运行collector必须-I -S -B、禁止-O；固定当前CPython3.12.16完整版本字符串/真实binary及显式stdlib文件身份。该清单覆盖声明文件，不冒称整个OS/libc/全部传递依赖冻结。Owner复用7343B/a242cbb4618a7db9f4fbad0cfe928137ec27b2637024e3e87c1710e8bd7bb372原字节，不复制修改。
+
+EXECUTION_FREEZE_DRAFT.json只是生成格式的草案，science_publication待实际Git发布身份；由root填最终freeze。collector前后核四源+candidate manifest、Owner、binary、显式stdlib及freeze。publication只与已固定字段相等，真正Git读取由上游root回执证明，不能由40位字符串自身证明。
+
+科学wait60s；原Owner在同命名空间、持有未reap leader的条件下只signal自己group，再真实Popen.wait最多5s和ECHILD确认最多5s。正常结束后的group检查亦保留。不声称对逃组live descendants普适回收；cleanup不完整或出现adopted成员则整体失败。上述窗口不包含全部文件I/O的绝对上界。
+
+emit的write/flush/fsync错误锁存，不能阻止正常Owner清理；末次emit和journal.close也纳入passed。首次科学、校验或清理错误保存原stderr/部分cases，禁止自动改源或容差重跑。若创建output/journal/START即失败且还没有child，真实外层非零仍必须保留，不虚构已产生WAIT文件。
+
+成功同时要求child实际0、未timeout、ECHILD/空observed、完整3件science输出/2成员内manifest、46顺序case与27/9/6/4分组、260检查及首末身份相同；再取得上游工具actual外层0/完整stdout/stderr。RESULT本身不替代上游实际退出。
+
+建议本地外层命令在单独新output执行，独立90s外层期限与必要5s强制结束需由实际启动器记录；不得将60+5+5或90+5称所有I/O绝对保证。封存START、原双流、events、DRIVER_WAIT、两层RESULT/MANIFEST、所有cases及上游工具原回包。当前仅source/AST，尚未运行collector或例子。

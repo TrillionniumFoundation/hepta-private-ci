@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.ndu.ascii-mask-token-decoder-plan.v1",
+  "intent": "Independent constrained-generation action for the fixed text-restoration task; preserve the existing free-generation negative result.",
+  "scientific_boundary": {
+    "decoder_weights_changed": false,
+    "training_calls": 0,
+    "scoring_only_targets_read_by_development": false,
+    "frozen_96_actor_modified": false,
+    "constraint_validity_is_not_semantic_accuracy": true,
+    "known_character_projection_is_not_model_improvement": true,
+    "local_token_filtering_is_not_global_conditional_sampling": true,
+    "new_cohort_semantic_result_claimed": false
+  },
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "weight_bytes": 1503300328,
+    "weight_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "tokenizer": {
+    "tokenizer_json_bytes": 11422654,
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_json_bytes": 9732,
+    "tokenizer_config_json_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "transformers_version": "4.51.3",
+    "tokenizers_version": "0.21.4",
+    "eos_token_ids": [151643, 151645],
+    "required_decoder": "sole ByteLevel, no Sequence or cleanup",
+    "ordinary_token_policy": "Base BPE vocabulary only; exclude every added/special token; require complete canonical byte-alphabet inverse and nonempty printable ASCII bytes of length at most 63.",
+    "single_byte_coverage": "Every printable ASCII byte except underscore, including space, must have an admitted ordinary one-byte token.",
+    "required_live_checks": [
+      "Pinned local tokenizer file byte counts and SHA256 identities",
+      "Output-relevant live backend configuration and special-token identity",
+      "Every admitted token individually decodes to its exact ASCII byte string with cleanup disabled",
+      "Every admitted token participates in a bounded concatenation decode check",
+      "Terminal EOS decodes to no text when special tokens are skipped",
+      "Every completed sequence's actual whole decode equals the FSA byte concatenation"
+    ],
+    "actual_fixed_tokenizer_admission": "pending actual tokenizer files and pinned library; synthetic checks do not satisfy this gate"
+  },
+  "input_contract": {
+    "cohort_minimum_bytes": 4,
+    "maximum_bytes": 63,
+    "alphabet": "printable ASCII 32 through 126",
+    "damage": "Even positions and all original spaces are visible; every other position is underscore. Original captions have no literal underscore or outer spaces.",
+    "known_positions": "Exact visible byte, including every space",
+    "missing_positions": "Printable nonspace ASCII 33 through 126, excluding underscore 95"
+  },
+  "automaton": {
+    "state": "Number of committed output bytes; initially zero",
+    "ordinary_transition": "Consume at least one byte, match all covered mask positions, and land in a state with a path to completion",
+    "eos_transition": "Allowed only after exactly the mask length has been consumed",
+    "maximum_non_eos_tokens": 63,
+    "maximum_tokens_including_eos": 64,
+    "dead_end_policy": "Reject before model dispatch; no unconstrained or projected fallback",
+    "state_update_source": "Actual committed generated token IDs after the fixed prompt boundary"
+  },
+  "adapter": {
+    "batch_size": 1,
+    "num_beams": 1,
+    "max_new_tokens": "mask byte length plus one",
+    "sampling": {"do_sample": true, "temperature": 0.7, "top_k": 20, "top_p": 0.8},
+    "processor_order": "Constraint first, then the pinned Transformers sampling warpers",
+    "other_stop_and_force_mechanisms": "Disabled; terminal EOS and the proven token bound only",
+    "nonfinite_or_empty_legal_scores": "Fail closed",
+    "output": "Exact raw completed ASCII bytes; do not call clean(), strip quotes, or project known characters",
+    "interruption": "Preserve the caller's attempted-call identity and unknown physical cost; never report partial bytes as completion"
+  },
+  "review_stages": [
+    "Pure token-byte FSA, finite-language tests, and proof",
+    "Strict ByteLevel tokenizer admission and adversarial admission tests",
+    "Pinned Transformers processor/decoder adapter and actual-tokenizer validation entry point"
+  ],
+  "execution_this_development_stage": {
+    "model_calls": 0,
+    "gpu_calls": 0,
+    "remote_compute_jobs": 0,
+    "cloud_experiment": "Root freezes the separate action and evaluation plan before any execution"
+  }
+}

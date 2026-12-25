@@ -1,0 +1,65 @@
+--- a/run_rescore.py
++++ b/run_rescore.py
+@@ -12,7 +12,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1")
++SOURCE, OUTPUT = ROOT / "source_v2", ROOT / "run_v1"
+-SOURCE, OUTPUT = ROOT / "source_v1", ROOT / "run_v1"
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ WRITES = dict(reserved_bytes=0, returned_bytes=0, files={}, attempts=[], cleanup_errors=[])
+ FINAL_DEADLINE = float("inf")
+@@ -146,7 +146,7 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
++    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=2, passed=False,
+-    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", passed=False,
+                   first_error=None, final_errors=[], outputs={}, source_before={}, source_after={},
+                   input_before={}, input_after={}, current_epoch=None, study=None,
+                   authorization=auth, authorization_pin=auth_pin)
+@@ -166,7 +166,8 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         plan = json.loads(source_raw["RESCORE_PLAN.json"])
+         need(auth["profile"] == plan["profile"] and plan["source_root"] == str(SOURCE)
++             and plan["output"] == str(OUTPUT) and plan["source_revision"] == 2
++             and len(plan["columns"]) == 7, "fixed_seven_plan")
+-             and plan["output"] == str(OUTPUT) and len(plan["columns"]) == 7, "fixed_seven_plan")
+         column_sources(plan, json.loads(source_raw["COLUMNS_CATALOG.json"]),
+                        json.loads(source_raw["SAME_MU_ACTUAL_MANIFEST.json"]),
+                        json.loads(source_raw["RAW_ACTUAL_MANIFEST.json"]))
+@@ -211,6 +212,7 @@
+         import numpy as np
+         import torch
+         import rescore_study as study
++        import rescore_layout_cases as layout
+         need(sys.version_info[:3] == (3, 14, 4) and np.__version__ == "2.3.5"
+              and torch.__version__ == "2.14.0+cpu" and torch.version.cuda is None and torch.version.hip is None,
+              "fixed_CPU_package_versions")
+@@ -218,13 +220,16 @@
+              "same_venv_package_paths")
+         names = ("bootstrap", "recovered_runtime", "rescore_runtime", "model", "train", "common",
+                  "same_mu_contract", "selected_metrics", "full_metrics", "training_shape",
++                 "same_mu_support", "rescore_arrays", "rescore_study", "rescore_layout_cases")
+-                 "same_mu_support", "rescore_arrays", "rescore_study")
+         need(all(Path(sys.modules[n].__file__).resolve() == SOURCE / (n + ".py") for n in names),
+              "actual_frozen_module_paths")
+         torch.set_num_threads(2); torch.set_num_interop_threads(1)
+         torch.use_deterministic_algorithms(True)
+         need(torch.get_default_device().type == "cpu" and rounding() == 0, "CPU_RNE")
+         record["study"] = study.new_record()
++        record["study"]["layout_qualification"] = {}
++        layout.run(record["study"]["decode"], start + 240, record["study"]["layout_qualification"])
++        need(list(layout.NAMES) == plan["layout_qualification"]["expected_names"], "fixed_layout_cases")
+         prepared = study.prepare(input_raw, plan, record["study"])
+         epoch.snapshot("before")
+         need(time.monotonic() < start + 240, "work_deadline_before_scores")
+@@ -266,6 +271,8 @@
+         and record["input_before"] == record["input_after"] == expected_inputs
+         and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+         and record["study"] is not None and tuple(record["study"]["completed"]) == study.ORDER
++        and record["study"]["layout_qualification"]["passed"] is True
++        and record["study"]["layout_qualification"]["first_error"] is None
+         and len(record["outputs"]) == 22 and q is not None
+         and record["qualification_after"] == {k: q[k] for k in ("result", "manifest")}
+         and not IO["cleanup_errors"] and not WRITES["cleanup_errors"])

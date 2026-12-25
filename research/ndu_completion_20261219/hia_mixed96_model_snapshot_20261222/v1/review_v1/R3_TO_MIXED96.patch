@@ -1,0 +1,328 @@
+--- a/source_v1/isolated_lease_backend.py
++++ b/source_v1/isolated_lease_backend.py
+@@ -51,7 +51,7 @@
+                 == {"params": ["u64"] * 3, "returns": ["u64"]}, "E_MODEL_COPY_EXACT_WORD_PROGRAM")
+         context = s._context(metadata["context"])
+         require(metadata["context"] == self.context and self.context["sha256"] != OLD_CONTEXT
+-                and context["budget"]["max_total_wall_ms"] == 1700000
++                and context["budget"]["max_total_wall_ms"] == 2300000
+                 and context["budget"]["max_native_wall_ms"] == 10000
+                 and context["budget"]["max_memory_bytes"] == "268435456", "E_MODEL_COPY_FRESH_CONTEXT")
+         s._budget(context)
+@@ -85,7 +85,7 @@
+     def invoke_word(self, expected, observed, replacement, *, observe):
+         require(all(type(v) is int and 0 <= v < 1 << 64
+                     for v in (expected, observed, replacement)), "E_MODEL_COPY_U64")
+-        require(len(self.events) < 128 and self.inspect() == self.cap_ms, "E_MODEL_COPY_CALL_CAP")
++        require(len(self.events) < 192 and self.inspect() == self.cap_ms, "E_MODEL_COPY_CALL_CAP")
+         args = [expected, observed, replacement]
+         event = {"ordinal": len(self.events), "arguments": args, "result": None,
+                  "first_error": None, "evidence_error": None, "returned": False,
+--- a/source_v1/fresh_admission.py
++++ b/source_v1/fresh_admission.py
+@@ -9,8 +9,8 @@
+ from fresh_evidence import measured, proofs
+ from byte_inputs import write_json
+ 
+-PREFIX = "ndu-real-model-snapshot-admission-282018167c22-v3/"
+-SLOT = "ndu_real_model_copy_v3"
++PREFIX = "ndu-mixed96-model-snapshot-admission-282018167c22-v1/"
++SLOT = "ndu_mixed96_model_copy_v1"
+ 
+ 
+ def prepare(service, pair, retained, deps, output, deadline):
+@@ -64,7 +64,7 @@
+         workload = {"schema": "hepta.hia.agent.workload.v1", "cases": [case],
+                     "warmup_iterations": 0, "repetitions": 1}
+         cost = json.loads(service.store.get(original["cost"]["artifact"])[0])
+-        cost["expected_invocations"] = "128"
++        cost["expected_invocations"] = "192"
+         def artifact(name, value):
+             return call(name, "hia_artifact", {"artifact_profile": service.profiles["artifact"],
+                 "source": {"kind": "utf8", "text": json.dumps(value, separators=(",", ":"),
+@@ -73,7 +73,7 @@
+         context_result = call("context", "hia_context", {
+             "compiler_profile": service.profiles["compiler"], "target_profile": service.profiles["target"],
+             "baseline_program": None, "workload": workload_ref, "objective": original["objective"]["artifact"],
+-            "budget": {"max_candidates": 1, "max_model_tokens": 0, "max_total_wall_ms": 1700000,
++            "budget": {"max_candidates": 1, "max_model_tokens": 0, "max_total_wall_ms": 2300000,
+                 "max_native_wall_ms": 10000, "max_memory_bytes": "268435456", "cost_policy": cost_ref}})
+         context = context_result["context"]
+         require(context != retained["adopt_request"]["context"], "E_MODEL_FRESH_DISTINCT_CONTEXT")
+@@ -111,13 +111,13 @@
+                  "context": context, "target_slot": SLOT, "expected_current": {"generation": "0", "epoch": "0"},
+                  "candidate_artifact": built["native_artifact"],
+                  "evaluation_receipt": evaluation["evaluation_receipt"], "verification_receipts": verification}
+-        result = {"schema": "ndu.hia.real-model-fresh-admission.v2", "passed": True,
++        result = {"schema": "ndu.hia.mixed96-model-fresh-admission.v1", "passed": True,
+                   "context": context, "context_manifest": context_result["manifest"],
+                   "native_artifact": built["native_artifact"], "adopt_request": adopt,
+                   "evaluation_receipt": evaluation["evaluation_receipt"], "workload_case": case,
+                   "proof_work": proof, "evaluation_work": observed,
+                   "normal_tool_calls_before_adoption": len(calls),
+-                  "context_total_wall_ms": 1700000, "phase_return_cap_seconds": 300,
++                  "context_total_wall_ms": 2300000, "phase_return_cap_seconds": 300,
+                   "first_model_word_only_not_repeated_12_plus_4": True}
+         require(len(calls) == 8, "E_MODEL_FRESH_CALL_COUNT")
+         clock()
+--- a/source_v1/snapshot_inputs.py
++++ b/source_v1/snapshot_inputs.py
+@@ -7,7 +7,8 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1")
++R3 = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
+ OUTPUT = ROOT / "run_v1"
+ OLD = Path("/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1")
+ REPAIR = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3")
+@@ -50,7 +51,7 @@
+     raw = path.read_bytes()
+     need(len(raw) <= 65536 and sha256(raw).hexdigest() == expected, "model_copy_source_binding")
+     value = json.loads(raw)
+-    need(value["root"] == str(ROOT) and value["schema"] == "ndu.hia.real-model-copy-sources.v2",
++    need(value["root"] == str(ROOT) and value["schema"] == "ndu.hia.mixed96-model-copy-sources.v1",
+          "model_copy_source_schema")
+     observed = {str(p) for p in (ROOT / "source_v1").iterdir()}
+     expected_set = {p for p in value["files"] if p.startswith(str(ROOT / "source_v1") + "/")}
+@@ -69,14 +70,14 @@
+     publication = json.loads(raw)
+     new = {str(Path(p).relative_to(ROOT)): pin for p, pin in bound["files"].items()
+            if ROOT in Path(p).parents}
+-    need(publication["schema"] == "ndu.hia.model-copy-source-publication.v1"
++    need(publication["schema"] == "ndu.hia.mixed96-model-copy-source-publication.v1"
+          and publication["source_binding_sha256"] == expected
+          and publication["full_content_readback"] is True and publication["files"] == new
+          and type(publication["source_commit"]) is str
+          and len(publication["source_commit"]) == 40
+          and all(c in "0123456789abcdef" for c in publication["source_commit"]),
+          "actual_model_copy_source_readback")
+-    sys.path[:0] = [str(ROOT / "source_v1"), str(OWNER / "source_v1"),
++    sys.path[:0] = [str(ROOT / "source_v1"), str(R3 / "source_v1"), str(OWNER / "source_v1"),
+                    str(OWNER / "references"), str(OLD / "source_v1")]
+     from entry_common import start, fixed_json, parent_gate, dependency_files
+     old_binding, parent_binding = start(OLD_BINDING, deadline)
+--- a/source_v1/snapshot_worker.py
++++ b/source_v1/snapshot_worker.py
+@@ -1,7 +1,7 @@
+ """One real-model copy transaction through one existing immutable Native lease."""
+ import time
+ STARTED = time.monotonic_ns()
+-DEADLINE = time.monotonic() + 1700
++DEADLINE = time.monotonic() + 2300
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,11 +9,11 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1")
+ OUT = ROOT / "run_v1/transaction"
+-STAGE = "ndu-real-model-snapshot-stage-282018167c22-v3"
+-COMMIT = "ndu-real-model-snapshot-commit-282018167c22-v3"
+-RESTORE = "ndu-real-model-snapshot-restore-282018167c22-v3"
++STAGE = "ndu-mixed96-model-snapshot-stage-282018167c22-v1"
++COMMIT = "ndu-mixed96-model-snapshot-commit-282018167c22-v1"
++RESTORE = "ndu-mixed96-model-snapshot-restore-282018167c22-v1"
+ 
+ 
+ def error_value(error):
+@@ -33,7 +33,7 @@
+     before = after = None
+     first = None
+     cleanups, input_reads, checks = [], [], {}
+-    result = {"schema": "ndu.hia.real-model-copy-transaction.v2", "passed": False,
++    result = {"schema": "ndu.hia.mixed96-model-copy-transaction.v1", "passed": False,
+               "first_error": None, "model_forward_calls": 0, "registered_Linear_MACs": 0,
+               "floating_continuation_evaluated": False, "hardware_or_batch_CAS": False,
+               "scientific_quality_adopted": False, "production_applied": False,
+@@ -60,9 +60,9 @@
+     try:
+         context = enter(sys.argv[1], sys.argv[2], DEADLINE)
+         from byte_inputs import check_time
+-        from checkpoint_snapshot import load_pair, check_model, wire
++        from mixed_snapshot import load_pair, check_model, wire
+         from isolated_lease_backend import IsolatedLeaseBackend, INSTALLATION
+-        from model_snapshot_owner import ModelSnapshotOwner
++        from mixed_model_owner import MixedModelSnapshotOwner
+         from fresh_admission import prepare
+         spec = json.loads((ROOT / "MODEL_INPUTS.json").read_bytes())
+         pair = load_pair(spec, DEADLINE, input_reads)
+@@ -99,23 +99,23 @@
+         parent_ref = backend.put(pair["parent"], "ndu-isolated-complete-model", {
+             "model_inputs": pair["model_inputs"], "role_table_ids": pair["role_table_ids"],
+             "production_applied": False})
+-        owner = ModelSnapshotOwner(OUT / "model-owner.sqlite3", backend, pair)
++        owner = MixedModelSnapshotOwner(OUT / "model-owner.sqlite3", backend, pair)
+         before = owner.initialize_model(parent_ref)
+         save("INITIAL_HEAD.json", before)
+         clock(DEADLINE)
+-        need(DEADLINE - time.monotonic() >= 1335, "full_128_call_reservation_before_stage")
++        need(DEADLINE - time.monotonic() >= 1975, "full_192_call_reservation_before_stage")
+         staged = owner.stage_model(STAGE, before)
+         save("STAGE.json", staged)
+         check("stage_keeps_complete_parent_active",
+               staged["head"]["artifact"] == before["artifact"] and staged["head"]["generation"] == 0
+               and owner.read(staged["head"]["artifact"]) == pair["parent"]
+-              and staged["cost"]["state"] == "await_decision" and len(backend.events) == 64)
++              and staged["cost"]["state"] == "await_decision" and len(backend.events) == 96)
+         committed = owner.commit_model_copy(COMMIT, staged["head"])
+         save("COMMIT.json", committed)
+         check("commit_is_complete_candidate_copy",
+               owner.read(committed["head"]["artifact"]) == pair["candidate"]
+               and committed["head"]["generation"] == 1 and committed["head"]["epoch"] == 2
+-              and committed["cost"]["state"] == "await_decision" and len(backend.events) == 64)
++              and committed["cost"]["state"] == "await_decision" and len(backend.events) == 96)
+         restored = owner.restore_model_copy(RESTORE, committed["head"])
+         save("RESTORE.json", restored)
+         after = owner.ready_snapshot()
+@@ -126,7 +126,7 @@
+               and after["pending_stage"] is None and after["candidate_artifact"] is None)
+         replay = owner.stage_model(STAGE, before)
+         check("completed_replay_returns_original_without_native", wire(replay) == wire(staged)
+-              and wire(owner.inspect()) == wire(after) and len(backend.events) == 128)
++              and wire(owner.inspect()) == wire(after) and len(backend.events) == 192)
+         for name, key, expected, code in (
+             ("conflicting_key_rejected", STAGE, after, "E_WSP_REQUEST_CONFLICT"),
+             ("stale_whole_parent_rejected", STAGE + "-stale", before, "E_WSP_STALE")):
+@@ -136,29 +136,32 @@
+             except BaseException as error:
+                 caught = getattr(error, "code", None)
+             check(name, caught == code and wire(owner.inspect()) == wire(after)
+-                  and len(backend.events) == 128)
++                  and len(backend.events) == 192)
+         cost = owner.ledger.report(STAGE)
+-        check("all_128_calls_settled_under_same_lease", cost["state"] == "complete"
+-              and cost["reserved_call_slots"] == cost["dispatches"] == cost["completed"] == 128
+-              and len(cost["calls"]) == 128 and all(c["state"] == "complete" for c in cost["calls"])
+-              and len(backend.events) == 128 and all(e["returned"] for e in backend.events))
+-        check("exact_64_forward_and_64_inverse",
+-              [c["direction"] for c in cost["calls"]] == ["forward"] * 64 + ["inverse"] * 64
+-              and [c["index"] for c in cost["calls"]] == list(range(64)) * 2)
++        check("all_192_calls_settled_under_same_lease", cost["state"] == "complete"
++              and cost["reserved_call_slots"] == cost["dispatches"] == cost["completed"] == 192
++              and len(cost["calls"]) == 192 and all(c["state"] == "complete" for c in cost["calls"])
++              and len(backend.events) == 192 and all(e["returned"] for e in backend.events))
++        check("exact_96_forward_and_96_inverse",
++              [c["direction"] for c in cost["calls"]] == ["forward"] * 96 + ["inverse"] * 96
++              and [c["index"] for c in cost["calls"]] == list(range(96)) * 2)
+         released = service.release_slot(lease)
+         save("RELEASE.json", released)
+         check("same_lease_normally_released", released == {
+             "released": True, "generation": lease["generation"], "artifact_retained": True})
+         result["lease_released"] = True
+-        result["native_calls"] = 128
++        result["native_calls"] = 192
+         result["admission_native_calls"] = fresh["evaluation_work"]["native_calls"]
+-        result["total_native_calls"] = 130
++        result["total_native_calls"] = 194
+         result["fresh_admission"] = fresh
+         result["native_measured_ns"] = str(sum(int(e["native_measured_ns"]) for e in backend.events))
+         result["total_native_measured_ns"] = str(int(result["native_measured_ns"])
+             + int(fresh["evaluation_work"]["native_measured_ns"]))
+         result["code_slot_adopted_only_in_isolated_copy"] = True
+         result["transaction_complete"] = True
++        result["word_slots_per_direction"] = 96
++        result["changed_words_by_selection"] = pair["changed_words_by_selection"]
++        result["other_roles_unchanged"] = 19
+         check_time(DEADLINE)
+     except BaseException as error:
+         fail(error)
+@@ -206,7 +209,7 @@
+         print(json.dumps({"passed": False, "first_error": first}), flush=True)
+         return 1
+     clock(DEADLINE)
+-    print(json.dumps({"passed": True, "native_calls": 128, "total_native_calls": 130, "model_forward_calls": 0,
++    print(json.dumps({"passed": True, "native_calls": 192, "total_native_calls": 194, "model_forward_calls": 0,
+                       "all_roles_restored": 21, "source_binding": sys.argv[1]}), flush=True)
+     clock(DEADLINE)
+     return 0
+--- a/source_v1/run_model_copy.py
++++ b/source_v1/run_model_copy.py
+@@ -1,7 +1,7 @@
+ """One normal owned transaction child; retain every partial result and real wait."""
+ import time
+ STARTED = time.monotonic_ns()
+-DEADLINE = time.monotonic() + 1750
++DEADLINE = time.monotonic() + 2350
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,7 +9,7 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-mixed96-model-snapshot-source-282018167c22-v1")
+ OUT = ROOT / "run_v1"
+ DISK_LIMIT = 64 * 1024 ** 2
+ 
+@@ -69,19 +69,19 @@
+             "whole_tree_files": len(context["parent"]["before"]),
+             "source_identity_before": context["binding"]["files"],
+             "original_state_before": context["old_state"],
+-            "child_wall_seconds": 1700, "outer_wall_seconds": 1750,
+-            "provider_wall_seconds": 1800, "memory_bytes": 1073741824,
++            "child_wall_seconds": 2300, "outer_wall_seconds": 2350,
++            "provider_wall_seconds": 2400, "memory_bytes": 1073741824,
+             "retained_output_bytes": DISK_LIMIT, "sampled_disk_limit": True,
+-            "model_forward_calls_planned": 0, "native_word_calls_planned": 128,
+-            "fresh_admission_native_calls_planned": 2, "total_native_calls_planned": 130,
++            "model_forward_calls_planned": 0, "native_word_calls_planned": 192,
++            "fresh_admission_native_calls_planned": 2, "total_native_calls_planned": 194,
+             "fresh_reference_cases_planned": 2, "fresh_builds_planned": 2,
+-            "fresh_solver_queries_planned": 5, "transaction_wall_seconds": 1330})
+-        need(DEADLINE - time.monotonic() >= 1720, "full_child_budget_after_preflight")
++            "fresh_solver_queries_planned": 5, "transaction_wall_seconds": 1970})
++        need(DEADLINE - time.monotonic() >= 2320, "full_child_budget_after_preflight")
+         command = ["/usr/bin/python3.14", "-I", "-S", "-B",
+                    str(ROOT / "source_v1/snapshot_worker.py"), sys.argv[1], sys.argv[2]]
+         env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "TMPDIR": str(OUT / "tmp")}
+         returned = run(command, TREE, env, OUT / "logs", "transaction",
+-                       min(DEADLINE - 20, time.monotonic() + 1710),
++                       min(DEADLINE - 20, time.monotonic() + 2310),
+                        4 * 1024 ** 2, disk_root=OUT, disk_limit=DISK_LIMIT,
+                        stderr_limit=4 * 1024 ** 2)
+         actual_child = returned["receipt"]
+@@ -95,8 +95,9 @@
+              and actual_child["process_group_absent"] is True
+              and all(actual_child["eof"].values()), "actual_owned_child_terminal")
+         need(child["passed"] is True and child["transaction_complete"] is True
+-             and child["native_calls"] == 128 and child["admission_native_calls"] == 2
+-             and child["total_native_calls"] == 130 and child["lease_released"] is True
++             and child["native_calls"] == 192 and child["admission_native_calls"] == 2
++             and child["total_native_calls"] == 194 and child["lease_released"] is True
++             and child["word_slots_per_direction"] == 96 and child["other_roles_unchanged"] == 19
+              and child["service_closed"] is True and child["model_owner_closed"] is True
+              and child["model_forward_calls"] == 0 and child["registered_Linear_MACs"] == 0
+              and child["first_error"] is None and child["cleanup_errors"] == []
+@@ -123,7 +124,7 @@
+             write("OUTPUT_MANIFEST.json", manifest)
+         except BaseException as error:
+             failure(error)
+-        result = {"schema": "ndu.hia.real-model-copy-owned-run.v2",
++        result = {"schema": "ndu.hia.mixed96-model-copy-owned-run.v1",
+             "passed": first is None and child is not None and after is not None and manifest is not None,
+             "source_binding_sha256": sys.argv[1], "publication_receipt_sha256": sys.argv[2],
+             "first_error": first, "cleanup_errors": cleanup, "actual_child": actual_child,
+@@ -136,7 +137,7 @@
+             "model_calls": 0, "Linear_MACs": 0,
+             "scientific_quality_adopted": False, "production_applied": False,
+             "installed_runtime_changed": False, "hardware_or_batch_CAS": False,
+-            "cost_scope": "fresh 2 builds, 5 SMT queries, 2 reference + 2 Native cases; then 128 reserved lease calls; zero model calls"}
++            "cost_scope": "fresh 2 builds, 5 SMT queries, 2 reference + 2 Native cases; then 192 reserved lease calls; zero model calls"}
+         try:
+             write("RESULT.json", result)
+         except BaseException as error:
+@@ -153,7 +154,7 @@
+             final_bytes += path.stat().st_size
+     need(final_count <= 2048 and final_bytes <= DISK_LIMIT,
+          f"final_output_bounds:files={final_count},bytes={final_bytes}")
+-    print(json.dumps({"passed": True, "native_word_calls": 128, "total_native_calls": 130, "model_calls": 0,
++    print(json.dumps({"passed": True, "native_word_calls": 192, "total_native_calls": 194, "model_calls": 0,
+           "restored_roles": 21, "final_count": final_count,
+           "output_bytes_including_final_metadata": final_bytes,
+           "elapsed_ns_through_result": time.monotonic_ns() - STARTED}), flush=True)

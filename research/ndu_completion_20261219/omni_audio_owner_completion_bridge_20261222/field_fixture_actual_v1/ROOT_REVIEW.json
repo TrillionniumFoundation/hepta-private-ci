@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.root.audio-owner-fields.actual-review.v1",
+  "source_ref": "ca62b2530654e726072f55ed32479c291620f4e0",
+  "job_id": "1a2ac60073b-d253-24d2b",
+  "request_digest": "cd54125fa3839c77e7b54c77c2c2a3c3174e058c0d6349cd15d809626c805f17",
+  "H_terminal": {
+    "at_unix_ms": 1798188304850,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2ac60073b-d253-24d2b",
+    "launch_nonce": "9ce6c057e90388b4a4551ccc272e5001",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 389,
+        "stored": 389
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "stdout_bytes": 389,
+    "stderr_bytes": 0,
+    "both_eof": true
+  },
+  "passed_cases": 5,
+  "cases": [
+    {
+      "name": "test_freezes_request_only_without_result_fields",
+      "status": "passed"
+    },
+    {
+      "name": "test_rejects_caller_completion_extra_and_boolean_integer",
+      "status": "passed"
+    },
+    {
+      "name": "test_rejects_wrong_payload_refine_and_unfunded_action",
+      "status": "passed"
+    },
+    {
+      "name": "test_derives_payload_from_returned_utf8_without_mutation",
+      "status": "passed"
+    },
+    {
+      "name": "test_refuses_prior_failure_cleanup_and_mask",
+      "status": "passed"
+    }
+  ],
+  "source_before_after_equal": true,
+  "source_reads": {
+    "calls": 34,
+    "file_attempts": 10,
+    "returned_bytes": 15004378
+  },
+  "wall_ns_before_outputs": 48970695,
+  "backend_or_model_or_decoder_calls": 0,
+  "rust_compilation": false,
+  "scope": "Five fixed synthetic Python field cases only; original data/weights/model/decoder and Rust worker integration not executed.",
+  "complete_original_artifacts": [
+    {
+      "name": "RESULT.json",
+      "bytes": 16700,
+      "sha256": "93ff094e8cc80817cc938918d2163cfb9d6b7e077db87a162f7046202f8370a9"
+    },
+    {
+      "name": "OUTPUT_MANIFEST.json",
+      "bytes": 226,
+      "sha256": "7721d30e6947897981c89a793f56cf452f0d7ab87a59c87612c9bf415d3d10af"
+    },
+    {
+      "name": "TEST_OUTPUT.txt",
+      "bytes": 853,
+      "sha256": "0059f37d1d12c1133dc47ddd6bec29980c09d140dfaf9eaf82beaa11a5f79b22"
+    }
+  ]
+}

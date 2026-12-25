@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.recursive-critic-residual.execution-request-template.v1",
+  "ready": false,
+  "source_only": true,
+  "unresolved": ["actual RUNTIME_EXTRA metadata and receipt", "science freeze and actual publication", "execution freeze and actual publication"],
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": ["-I", "-S", "-B", "-X", "pycache_prefix=/home/qian-qi/.cache/ndu-recursive-critic-residual-282018167c22-v1/cache_outer_v1", "/home/qian-qi/.cache/ndu-recursive-critic-residual-282018167c22-v1/execution_v1/collect_once.py", "--output", "/home/qian-qi/.cache/ndu-recursive-critic-residual-282018167c22-v1/run_v1", "--execution-freeze-sha256", "__ACTUAL_EXECUTION_FREEZE_SHA256__", "--execution-publication", "/home/qian-qi/.cache/ndu-recursive-critic-residual-282018167c22-v1/receipts_v1/EXECUTION_PUBLICATION.json", "--execution-publication-sha256", "__ACTUAL_EXECUTION_PUBLICATION_SHA256__"],
+    "cwd": "/home/qian-qi/.cache/ndu-recursive-critic-residual-282018167c22-v1",
+    "idempotency_key": "ndu-recursive-critic-residual-282018167c22-qualification-v1",
+    "timeout_seconds": 90,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "outside_collector_evidence": ["exact request", "H initial response and original job identity", "authoritative H terminal exit/timeout/cancel/durable/confirmed", "all stdout/stderr pages with independent offsets and both EOF", "source/runtime before/after", "all partial outputs on failure"],
+  "automatic_retry": false,
+  "science_counts": {"cases": 8, "checks": 108, "records": 116},
+  "cost_scope": "metadata/hash/setup, child wall/CPU evidence and outer/H wall recorded separately; no model cost or artificial sums"
+}

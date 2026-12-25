@@ -1,0 +1,138 @@
+{
+  "schema": "ndu.f7.r3.root-source-review.v1",
+  "client_date": "2026-12-22",
+  "source_publication": "517b345712944415687080f44d3048153bee2919",
+  "source_root": "/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_03",
+  "source_manifest": {
+    "bytes": 2941,
+    "sha256": "ad3997ed5f9858918142a8dc04282e07f764f5c9e285dc092dfc1b9dfa1a6d60"
+  },
+  "source_freeze": {
+    "bytes": 2708,
+    "sha256": "c73b91fc284f6759079fc7006476d6e0eb128d33c1036c2ef838407ef4a325f9"
+  },
+  "byte_join": {
+    "files": 22,
+    "bytes": 184731,
+    "freeze_files": 18,
+    "freeze_bytes": 176929,
+    "operator_constants": 34,
+    "source_sha_verified": true,
+    "python": [
+      {
+        "name": "source/hia_affine_f7_dag.py",
+        "exact_unchanged": false
+      },
+      {
+        "name": "source/run_f7.py",
+        "exact_unchanged": false
+      },
+      {
+        "name": "source/hia_affine_f7_binding.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_decode.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_reference.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_summary.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_machine.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_proof.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/hia_affine_f7_receipt.py",
+        "exact_unchanged": true
+      },
+      {
+        "name": "source/qualification_cases.py",
+        "exact_unchanged": true
+      }
+    ],
+    "patch": [
+      {
+        "name": "source/run_f7.py",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_text_equal": true
+      },
+      {
+        "name": "source/hia_affine_f7_dag.py",
+        "hunks": 3,
+        "added": 19,
+        "removed": 16,
+        "full_text_equal": true
+      },
+      {
+        "name": "DAG_SERIALIZATION_ZH.md",
+        "hunks": 3,
+        "added": 8,
+        "removed": 2,
+        "full_text_equal": true
+      },
+      {
+        "name": "PROTOCOL_ZH.md",
+        "hunks": 2,
+        "added": 3,
+        "removed": 2,
+        "full_text_equal": true
+      },
+      {
+        "name": "SOURCE_BINDINGS.json",
+        "hunks": 3,
+        "added": 15,
+        "removed": 3,
+        "full_text_equal": true
+      },
+      {
+        "name": "QUALIFICATION_PLAN.json",
+        "hunks": 1,
+        "added": 5,
+        "removed": 3,
+        "full_text_equal": true
+      },
+      {
+        "name": "OPERATOR_KINDS.json",
+        "hunks": 1,
+        "added": 52,
+        "removed": 0,
+        "full_text_equal": true
+      }
+    ],
+    "known_document_typo": "PROTOCOL says 17 payload files; actual frozen and admitted set contains 18, and PLAN reports 18."
+  },
+  "independent_manifest": {
+    "bytes": 520,
+    "sha256": "cd595304d79a49c7bd842d8b108f09408a721bdcc214e73603cea2b5dd25f2b4"
+  },
+  "root_semantic_review": [
+    "Fixed declaration kinds replace internal display-name operator selection; ITE260 prints ite",
+    "All 34 enum values joined to complete fixed installation constants file",
+    "No other model, original obligation, loop bound, cutoff, premise or budget change",
+    "Exact same-context ordered AST roundtrip and actual solver assertions equality remain mandatory",
+    "Original v1 byte-cap failure and v2 operator-name failure retained; no replay"
+  ],
+  "execution": {
+    "parser_calls": 0,
+    "solver_checks": 0,
+    "H": null
+  },
+  "scope": {
+    "source_review_only": true,
+    "whole_affine": false,
+    "hardware_semantics": false,
+    "production_adopted": false
+  }
+}

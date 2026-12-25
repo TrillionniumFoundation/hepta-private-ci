@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.ndu.independent-ascii-stage3-review-result.v1",
+  "verdict": "source_review_passed_runtime_gates_pending",
+  "original_stage3_verdict": "blocked_by_generation_config_model_default_inheritance",
+  "original_stage3_sha256": "b5c966e131d938ce2e32098489c7758fc486af3e42652d5911c053a89407587f",
+  "revised_stage3_sha256": "a952da8838f8965287fb8a925e4b8a6f1e66d8c3867f4d84e45dab3d9a5e67ac",
+  "required_source_fix": {
+    "finding": "Fresh GenerationConfig does not prevent inherited model defaults in pinned Transformers 4.51.3",
+    "status": "closed_by_explicit_use_model_defaults_false",
+    "actual_generate_call_sha256": "f088ac48557c04dbfa8d10adc9b40712b748f44d412ad30cb469f8c51ed6ab0d",
+    "directed_runtime_merge_gate_added": true,
+    "directed_runtime_merge_gate_executed": false
+  },
+  "source_checks": {
+    "all_six_v2_member_hashes_and_lengths_match": true,
+    "actual_processor_order_checked_against_official_pinned_source": true,
+    "actual_committed_suffix_replay": true,
+    "one_use_pre_dispatch_flag": true,
+    "proven_n_plus_one_eos_bound": true,
+    "all_finite_post_warper_support_preserved": true,
+    "exact_binary32_scores_and_actual_token_binding": true,
+    "frozen_canonical_initial_non_eos_aggregation": true,
+    "no_sealed_target_paths_or_reads_in_reviewed_sources": true
+  },
+  "pending_actual_gates": [
+    "fixed_tokenizer_file_and_live_backend_admission",
+    "actual_pinned_cpu_processor_warper_and_generation_config_merge_preflight",
+    "later_actor_source_admission_and_separate_remote_authorization"
+  ],
+  "review_activity": {
+    "remote_tasks": 0,
+    "model_calls": 0,
+    "gpu_calls": 0,
+    "sealed_labels_read": 0,
+    "pure_boundary_tests_repeated": 0,
+    "source_integrity_checks_only": true
+  },
+  "limitations": [
+    "No actual tokenizer, CPU dependency preflight, neural inference or quality scoring performed by this review",
+    "Actor persistent intent, call ledger and failure/cost accounting require subsequent independent actor review",
+    "Constrained stepwise distribution is not the original generator globally conditioned on full output validity",
+    "No semantic posterior, quality, global NDU or learned controller improvement claim"
+  ]
+}

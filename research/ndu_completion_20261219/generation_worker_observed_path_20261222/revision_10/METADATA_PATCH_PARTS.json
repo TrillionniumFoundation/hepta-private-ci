@@ -1,0 +1,60 @@
+{
+  "schema": "ndu.worker.v10.metadata-patch-parts.v1",
+  "encoding": "utf-8",
+  "concatenate_in_order": true,
+  "full_patch": {
+    "bytes": 59861,
+    "sha256": "3ee6591742879384ae8db888fb6851c4d5f9d23aecc1aa0d22d337734b924ab2",
+    "lines": 1036
+  },
+  "parts": [
+    {
+      "name": "V9_TO_V10_METADATA.patch.part01",
+      "bytes": 20914,
+      "sha256": "adb019a6ab8e87ed0e28886339934560bef065c12229394ddcf65e817d315f88",
+      "lines": 450,
+      "start_line": 1,
+      "end_line": 450
+    },
+    {
+      "name": "V9_TO_V10_METADATA.patch.part02",
+      "bytes": 18563,
+      "sha256": "eee758ac13372e2e5c0b27e5fb043554673fcf60861aa98c98c5f26f26998e8f",
+      "lines": 450,
+      "start_line": 451,
+      "end_line": 900
+    },
+    {
+      "name": "V9_TO_V10_METADATA.patch.part03",
+      "bytes": 20384,
+      "sha256": "3acfc23f1bb39423fa5e1cf2ef138c2026f806e4f2f06a899ad2272f192fad85",
+      "lines": 136,
+      "start_line": 901,
+      "end_line": 1036
+    }
+  ],
+  "targets": {
+    "BUILD_AUTH.template.json": {
+      "hunks": 3,
+      "added": 54,
+      "removed": 2
+    },
+    "HOST_RUNTIME_EPOCH.json": {
+      "hunks": 2,
+      "added": 17,
+      "removed": 3
+    },
+    "SOURCE_BINDINGS.json": {
+      "hunks": 3,
+      "added": 295,
+      "removed": 425
+    },
+    "PROTOCOL_ZH.md": {
+      "hunks": 1,
+      "added": 80,
+      "removed": 67
+    }
+  },
+  "exact_forward_and_reverse": true,
+  "not_runtime_payloads": true
+}

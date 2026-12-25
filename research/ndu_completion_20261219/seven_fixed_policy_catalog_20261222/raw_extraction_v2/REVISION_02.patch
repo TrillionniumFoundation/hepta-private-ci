@@ -1,0 +1,77 @@
+--- a/extract_catalog.py
++++ b/extract_catalog.py
+@@ -13,10 +13,10 @@
+ import time
+ import zipfile
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v1/extract_catalog.py")
+-OUTPUT = Path("/home/qian-qi/.cache/ndu-seven-policy-lp-extract-result-282018167c22-v1/result_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2/extract_catalog.py")
++OUTPUT = Path("/home/qian-qi/.cache/ndu-seven-policy-lp-extract-result-282018167c22-v2/result_v1")
+ RESCORE = Path("/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1")
+-FREEZE = dict(bytes=2933, sha256="388f343bcafe6f272e258e57c4cba6205ed3d95a39e373ee59b9d67c393dc5c7")
++FREEZE = dict(bytes=3017, sha256="50d329aa44215632f9321b1ee744994e4cb4dc977b4dc7d64d87ea55c6c2fe41")
+ PYTHON = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
+ ORDER = ("initial_baseline", "mean600", "full_root600", "raw_selected600", "cv_n1_600", "cv_n2_600", "same_mu600")
+ FIELDS = ("id", "metrics", "root_moment_eta5", "quality", "pixel", "macs", "utility", "route_mass")
+@@ -75,7 +75,7 @@
+         s = path.lstat(); item["before"] = stamp(s)
+         need(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and s.st_size == expected["bytes"], "regular_input_size")
+         need(IO["opens"] < 64 and IO["read_calls"] < 64
+-             and IO["reserved_bytes"] + s.st_size + 1 <= 32 << 20, "input_pre_read_cap")
++             and IO["reserved_bytes"] + s.st_size + 1 <= 40 << 20, "input_pre_read_cap")
+         IO["opens"] += 1
+         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+         stream = os.fdopen(fd, "rb"); fd = None
+@@ -226,7 +226,7 @@
+ def admitted_result(plan, result, manifest, freeze):
+     need(plan["ready"] is True and plan["automatic_retry"] is False
+          and plan["source_path"] == str(SOURCE) and plan["output"] == str(OUTPUT)
+-         and plan["actual_root"] == str(RESCORE / "run_v1"), "Root_completed_exact_plan")
++         and plan["actual_root"] == str(RESCORE / "run_v4"), "Root_completed_exact_plan")
+     h = plan["original_H"]
+     need(type(h) is dict and type(h["exit_code"]) is int and h["exit_code"] == 0
+          and all(h[k] is True for k in ("complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof"))
+@@ -236,10 +236,10 @@
+          and all(type(h[k]) is int and 0 <= h[k] < 1 << 53 for k in ("stdout_bytes", "stderr_bytes")),
+          "Root_terminal_projection_not_status_query")
+     need(result["schema"] == "hepta.seven-fixed-endpoint-rescore.result.v1"
+-         and result["source_revision"] == freeze["source_revision"] == 3 and result["passed"] is True
++         and result["source_revision"] == freeze["source_revision"] == 4 and result["passed"] is True
+          and result["first_error"] is None and result["final_errors"] == []
+          and result["runtime_preflight_status"] == "complete_in_this_H", "closed_rescore_result")
+-    need(result["authorization"]["source_freeze"] == FREEZE and freeze["source_root"] == str(RESCORE / "source_v3")
++    need(result["authorization"]["source_freeze"] == FREEZE and freeze["source_root"] == str(RESCORE / "source_v4")
+          and len(freeze["files"]) == 23 and result["source_before"] == result["source_after"] == freeze["files"]
+          and result["input_before"] == result["input_after"] == result["profile"]["input_files"]
+          and len(result["input_before"]) == 25, "rescore_source_input_join")
+@@ -271,6 +271,7 @@
+ 
+ def main():
+     record = dict(schema="hepta.seven-policy.raw-extraction.result.v1", passed=False, first_error=None,
++                  source_revision=2, producer_revision=4,
+                   final_errors=FINAL_ERRORS, work=WORK, IO=IO, members=[], original_H=None,
+                   accounting_scope="snapshot before RESULT serialization; terminal stdout has final accounting",
+                   status_query_performed=False, numpy=False, Torch=False, model_calls=0,
+@@ -292,9 +293,9 @@
+         read(Path(sys.executable), PYTHON, 8 << 20, "interpreter", "before")
+         need(plan["output"] == str(OUTPUT) and OUTPUT.parent.resolve(strict=True) == OUTPUT.parent, "fixed_new_output_parent")
+         OUTPUT.mkdir(exist_ok=False); made = True
+-        freeze = parse(read(RESCORE / "source_v3/SOURCE_FREEZE.json", FREEZE, 65536, "producer_freeze", "before"))
+-        result = parse(read(RESCORE / "run_v1/RESULT.json", plan["result"], 4 << 20, "producer_result", "before"))
+-        manifest = parse(read(RESCORE / "run_v1/MANIFEST.json", plan["manifest"], 131072, "producer_manifest", "before"))
++        freeze = parse(read(RESCORE / "source_v4/SOURCE_FREEZE.json", FREEZE, 65536, "producer_freeze", "before"))
++        result = parse(read(RESCORE / "run_v4/RESULT.json", plan["result"], 6 << 20, "producer_result", "before"))
++        manifest = parse(read(RESCORE / "run_v4/MANIFEST.json", plan["manifest"], 131072, "producer_manifest", "before"))
+         ep, study = admitted_result(plan, result, manifest, freeze)
+         record["original_H"] = plan["original_H"]
+         columns, first_ids = [], {}
+@@ -302,7 +303,7 @@
+             tables = {}
+             for domain, suffix in (("P", "P1078"), ("C", "C512")):
+                 name = a + "." + suffix + ".npz"
+-                raw = read(RESCORE / "run_v1" / name, plan["archives"][name], 1 << 18, name, "before")
++                raw = read(RESCORE / "run_v4" / name, plan["archives"][name], 1 << 18, name, "before")
+                 tables[domain] = archive(raw, name, domain, record["members"])
+                 WORK["interface_ID_words"] += 1078 if domain == "P" else 512
+                 need(WORK["interface_ID_words"] <= 11130, "interface_ID_word_cap")

@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.robust-vertex-LP.entry-static-review.v1",
+  "source_only": true,
+  "python_files": [
+    "vertex_matrix_io.py",
+    "vertex_saved_calls.py",
+    "qualify_vertex_lp.py",
+    "vertex_matrix_study.py",
+    "run_vertex_lp.py",
+    "vertex_lp_output.py"
+  ],
+  "manual_full_source_review": true,
+  "AST": {
+    "attempted": false,
+    "executed": false,
+    "reason": "No new AST attempt. Prior v1 local tool had no execution environment; no candidate import or numerical work."
+  },
+  "core_unchanged": {
+    "manifest_sha256": "d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7",
+    "commit": "57b450c3dfd377ddb297fe86beb2c412e091e13f"
+  },
+  "qualification": {
+    "planned_outcomes": 25,
+    "planned_API_attempts": 43,
+    "expected_rejections": 7,
+    "actual_execution": 0
+  },
+  "actual": {
+    "fixed_data_files": 10,
+    "one_pass": 61462714,
+    "two_pass": 122925428,
+    "API_upper": 12,
+    "actual_execution": 0
+  },
+  "proof_products": {
+    "records_per_complete_checker": 2144,
+    "actual_complete_checkers_upper": 6,
+    "record_bytes_upper_from_32768_bits_and_label_96": 16690,
+    "actual_raw_upper": 214700160,
+    "new_raw_stream_cap": 268435456,
+    "metadata_arrays_omitted": false,
+    "all_values_retained_in_separate_stream": true
+  },
+  "scope": {
+    "direct_entry_reused": true,
+    "new_owner_process": false,
+    "new_LP_or_fixture_or_AD_or_model_execution": false,
+    "all_caps_are_finite_failure_bounds": true,
+    "no_claim_of_guaranteed_actual_LP_completion": true
+  },
+  "revision": "execution_review_v2",
+  "parent": {
+    "manifest_bytes": 2634,
+    "manifest_sha256": "340f334096d73f53706f5a05c609cdf600a22629b87d224f86ff363b2f4f3326",
+    "executed": false
+  },
+  "only_algorithm_change": "Finite overflow case now uses two checked 16385-bit generated operands and registered mul; independently reads saved attempted/returned/max/complete counters."
+}

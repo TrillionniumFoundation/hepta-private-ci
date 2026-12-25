@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.ndu.runtime-receipt-redacted-derived.v1",
+  "representation": "Derived parsed and reserialized receipt; not byte-identical to private original.",
+  "original_identity": {
+    "bytes": 689,
+    "sha256": "033bf684b6da4b0fc2359827386293422966614817962eeaa51a45b9488073aa",
+    "representation": "Agent request arguments serialized before dispatch"
+  },
+  "transformations": [
+    "Private desktop home prefix replaced",
+    "Configured SSH destination replaced",
+    "Email addresses redacted",
+    "Redundant raw stream bytes_hex omitted"
+  ],
+  "original_stream_chunk_identities": {},
+  "original_offsets_and_sizes_are_not_derived_text_sizes": true,
+  "data": {
+    "host": "desktop",
+    "executable": "<DESKTOP_HOME>/.cargo/bin/just",
+    "args": [
+      "test",
+      "-p",
+      "codex-hepta-infer-core",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/worktree",
+    "env": {
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "PATH": "<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+    },
+    "idempotency_key": "hepta-42f4deba94c4-final-native-scoped-suite-20261220-v1",
+    "timeout_seconds": 1800
+  }
+}

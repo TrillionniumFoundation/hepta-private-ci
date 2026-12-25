@@ -1,0 +1,111 @@
+{
+  "attempted_not_passed": 1,
+  "bootstrap_read_reservation": 19059,
+  "cases": [
+    {
+      "attempted": true,
+      "detail": {
+        "canonical_core_sha256": "db2dea0cef514c07b94c059f5ee064da522493497daf0832fe7714023a9dbc9e",
+        "functions": [
+          "f1",
+          "f3"
+        ],
+        "subjects": {
+          "f1": {
+            "backedge": [
+              895,
+              226
+            ],
+            "byte_opcode": "0fb600",
+            "byte_site": 592,
+            "header_index": "v6",
+            "imul_site": 647,
+            "index_slot": -128,
+            "operations": 13,
+            "range": [
+              8483,
+              9406
+            ],
+            "text_sha256": "da8fadfa4a594772de4b9369b76072237c9b13928845c60b9311a49c099bac2a",
+            "types": [
+              "readbuf",
+              "u64"
+            ]
+          },
+          "f3": {
+            "backedge": [
+              878,
+              240
+            ],
+            "byte_opcode": "8810",
+            "byte_site": 646,
+            "header_index": "v7",
+            "imul_site": null,
+            "index_slot": -144,
+            "operations": 14,
+            "range": [
+              10329,
+              11252
+            ],
+            "text_sha256": "6f5246a9414f45ebe11077d6151c5a624cdb93f579bb011c58178430af04685e",
+            "types": [
+              "mutbuf",
+              "u64",
+              "u64"
+            ]
+          }
+        }
+      },
+      "name": "B01_actual_two_body_binding",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "B02_fourteen_buffer_obligations",
+      "passed": false,
+      "returned_query_count": 4,
+      "status": "incomplete"
+    }
+  ],
+  "cleanup_errors": [],
+  "compiler_before_after_equal": true,
+  "elapsed_before_metadata_seconds": 60.34197477600537,
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: buffer validation incomplete:E_HIA_SAFE_CORE: total validation deadline exhausted",
+    "notes": [],
+    "type": "SafeCoreRejected"
+  },
+  "inherited_before_after_equal": true,
+  "input_before_after_equal": true,
+  "neural_model_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "new_solver_checks": {
+    "answers": {
+      "sat": 1,
+      "unknown": 1,
+      "unsat": 2
+    },
+    "planned_max": 18,
+    "returned": 4,
+    "started": 4
+  },
+  "not_run_cases": 8,
+  "passed": false,
+  "prior_callee_solver_replays": 0,
+  "production_adopted": false,
+  "requires_actual_H0_and_full_EOF": true,
+  "schema": "ndu.affine-buffer-word-qualification.v1",
+  "source_before_after_equal": true,
+  "source_revision": 2,
+  "tracked_io_before_metadata": {
+    "os_close_attempts": 2230,
+    "os_open_attempts": 2230,
+    "os_read_calls": 5034,
+    "read_calls": 2230,
+    "read_reserved": 72974342,
+    "read_returned": 72972112
+  },
+  "whole_affine_proved": false
+}

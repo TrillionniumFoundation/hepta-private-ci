@@ -1,0 +1,23 @@
+{
+  "accepted_for_publication": true,
+  "candidate_executed": false,
+  "candidate_manifest_sha256": "e8de40ed691b816bd992e4ad95e53a28587882be27ed1a4a0017824c577f9af6",
+  "files_fully_read": [
+    "PROTOCOL.md",
+    "outer_v2.py",
+    "ownership.py"
+  ],
+  "freeze_sha256": "7ec495cde184ad780081a952d6acb239c0a89ea68770824868ab71c805631f41",
+  "old_failed_run_rewritten": false,
+  "reasoning": [
+    "Exact launched driver is bound to the unchanged scientific freeze.",
+    "Actual libc SIGCHLD flags, single thread, namespace and initial ECHILD are checked before creating a child.",
+    "WNOWAIT preserves the owned leader PID until its one group signal and real wait.",
+    "Only kernel-created owned leader/group identities are signalled.",
+    "ECHILD is distinguished from None and terminal child records.",
+    "Escaped live descendants remain cleanup_incomplete; no universal timeout cleanup claim.",
+    "A normal pass requires no unexpected adopted children and verified source identities."
+  ],
+  "schema": "hepta.ndu.wrapper-root-review.v2",
+  "scientific_sources_changed": false
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.root.f13-final-source-review.v2",
+  "client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "state": "SOURCE_REVIEWED_NOT_YET_EXECUTED",
+  "root": "/home/qian-qi/.cache/ndu-affine-f13-caller-checker-source-282018167c22-v1/revision_02",
+  "files": 21,
+  "bytes": 135062,
+  "manifest_sha256": "1e9263d8c2f173f1dbbd43576660fae5246c42e4889efe3aee9352e24bf36720",
+  "freeze_sha256": "e5043d6c52084b7807fb09e43cfa1a44c511f6c1400c2c0ae1fd4f817809789a",
+  "freeze_payload_files": 17,
+  "exact_revision": [
+    {
+      "hunks": 1,
+      "added": 13,
+      "deleted": 2,
+      "name": "hia_affine_f13_binding.py",
+      "exact": true
+    }
+  ],
+  "unchanged_modules": 7,
+  "actual_f12_originals": 21,
+  "actual_f12_bytes": 499834,
+  "actual_f12_H": "1a2a92a4f51-d253-1ecf5",
+  "actual_f12_publication": "11d0d796a70fa34fdc4e4307287b27cb778d64e1",
+  "root_scope": {
+    "all_21_source_originals_full": true,
+    "all_8_runtime_cores_semantically_read": true,
+    "finite_cases_and_runner_semantically_read": true,
+    "plans_bindings_protocol_request_semantically_read": true,
+    "original_revision_01_independent_report_read": true,
+    "revision_02_independent_report_read": true,
+    "actual_f12_custody_joined_to_root_full_bytes": true,
+    "actual_original_f12_solver_not_replayed": true,
+    "new_execution_count": 0
+  },
+  "static_revision": {
+    "original_failure": "Fixed 89-byte/13-instruction window exceeded old decoder 75-byte/11-instruction guard.",
+    "old_revision_H_dispatched": false,
+    "new_binding": "Exact whole-function decoder window with contiguous boundaries and thirteen original instructions; old public call decoder unchanged.",
+    "old_source_preserved": true
+  },
+  "subject": {
+    "full_function": "f13",
+    "range": [
+      26802,
+      29314
+    ],
+    "bytes": 2512,
+    "core_blocks": 7,
+    "core_operations": 52,
+    "frame_bytes": 1904,
+    "callee": "f12",
+    "local_call_pc": 2470,
+    "imul_sites": [
+      1832,
+      1857,
+      1882,
+      1907
+    ],
+    "four_argument_words": true,
+    "full_model_DAG": true
+  },
+  "resource_and_premises": {
+    "H_seconds": 180,
+    "entry_seconds": 160,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "new_solver_checks_expected": 10,
+    "expected_answers": {
+      "sat": 6,
+      "unsat": 4,
+      "unknown": 0
+    },
+    "finite_cases_expected": 17,
+    "main_proof_deadline_seconds": 60,
+    "five_mutants_shared_deadline_seconds": 20,
+    "normal_output_files_expected": 23,
+    "complete_raw_result_required": true,
+    "combined_stack_bytes_premise": 12288,
+    "child_private_bytes_projected_after_frame_checks": true,
+    "immutable_code_and_disjoint_buffers_are_premises": true,
+    "callee_termination_frame_and_pure_word_contracts_are_premises": true,
+    "new_native_compiler_neural_calls": 0
+  },
+  "execution_gate": {
+    "source_publication_and_normal_ref_readback_required": true,
+    "exact_request_file": "QUALIFICATION_REQUEST.json",
+    "idempotency_key": "ndu-affine-f13-caller-qualification-282018167c22-v2",
+    "actual_H_integer_zero_required": true,
+    "complete_durable_terminal_confirmed_required": true,
+    "both_streams_full_EOF_required": true,
+    "all_source_and_callee_before_after_required": true,
+    "partial_failure_preserved": true,
+    "unknown_not_replayed": true
+  },
+  "scope": {
+    "hardware_ISA_proved": false,
+    "whole_affine_proved": false,
+    "public_lowering_promoted": false,
+    "production_adopted": false,
+    "new_model_endpoint_success": false
+  },
+  "remaining": "Actual f13 run and complete result custody pending. f0/f1/f3/f7/f8, buffer contracts and public hardware/loader authority remain separate."
+}

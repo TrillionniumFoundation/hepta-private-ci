@@ -1,0 +1,120 @@
+{
+  "input_files": {
+    "actor_1103.npz": {
+      "bytes": 13456,
+      "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"
+    },
+    "actor_2207.npz": {
+      "bytes": 13459,
+      "sha256": "1da294f20f6d93200968ed0e7f050736c820ec59bdf0a11d138be704c7f1f3a2"
+    },
+    "actor_3301.npz": {
+      "bytes": 13453,
+      "sha256": "80997e6b7ca57fdc90460ecde1476581270d3cb715b6474c28fd33b4c2684144"
+    },
+    "generator_1103.npz": {
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    },
+    "generator_2207.npz": {
+      "bytes": 63092,
+      "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070"
+    },
+    "generator_3301.npz": {
+      "bytes": 63069,
+      "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+    },
+    "reference/frozen_generator.py": {
+      "bytes": 6765,
+      "sha256": "1c013d4acff9b264255ca790c2ee1a6ca0b7c24d2b731778502409c23c5f7e2b"
+    },
+    "reference/linear_actor.py": {
+      "bytes": 5087,
+      "sha256": "24182d21bd64614252b035e427d6d99b370f7dc5c3785f57b35f59be8dc3c621"
+    },
+    "train.npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    }
+  },
+  "plan": {
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "arms": [
+      "actor_only",
+      "generator_only",
+      "joint",
+      "static_T"
+    ],
+    "batch_seed_offset": 1200000,
+    "batch_size": 64,
+    "budget": 18000,
+    "difference_atol": 5e-09,
+    "difference_rtol": 2e-05,
+    "difference_steps": [
+      1e-05,
+      3e-06
+    ],
+    "direction_seed_offset": 1300000,
+    "dtype": "float64",
+    "feature_atol": 2e-11,
+    "gradient_atol": 2e-09,
+    "gradient_rtol": 2e-08,
+    "linear_mac_price": 5e-06,
+    "mass_sum_atol": 2e-13,
+    "objective_atol": 2e-10,
+    "phi_learning_rate": 0.001,
+    "probability_atol": 2e-10,
+    "qualification_ids": [
+      1059,
+      205
+    ],
+    "qualification_rows": [
+      0,
+      1
+    ],
+    "reward_atol": 2e-12,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "steps": 600,
+    "theta_learning_rate": 0.0001,
+    "torch_interop_threads": 1,
+    "torch_threads": 2,
+    "total_training_deadline_seconds": 7200,
+    "training_inputs": 1078,
+    "weight_decay": 0
+  },
+  "schema": "hepta.joint-low-cost-training.freeze.v1",
+  "source_files": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 4810,
+      "sha256": "7f463b33d522c4b756647d101a31f33d0f09c68eb382e9758d263bd104e2fe35"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 6519,
+      "sha256": "370331c3b24e39385b210b2eed8de45420c0e803181ac4ed0573d64415f298af"
+    },
+    "common.py": {
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952"
+    },
+    "model.py": {
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+    },
+    "qualify.py": {
+      "bytes": 11885,
+      "sha256": "aca3e223ca90ba243ef167e6d82b85c77f39a80206e880f6217073f03afc12de"
+    },
+    "train.py": {
+      "bytes": 13593,
+      "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3"
+    }
+  }
+}

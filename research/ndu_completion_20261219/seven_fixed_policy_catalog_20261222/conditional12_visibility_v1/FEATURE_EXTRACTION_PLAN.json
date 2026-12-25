@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.visibility-bit.partition-extraction.plan.v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "feature": {
+    "input": "explicitly supplied visibility mask in the fixed corrupted-digits prototype",
+    "zero_based_column": 64,
+    "selection_time": "before selecting one complete policy",
+    "states": [
+      0,
+      1
+    ],
+    "forbidden_inputs": [
+      "target values",
+      "label values",
+      "ID as a gate feature",
+      "policy outputs",
+      "hidden future randomness"
+    ],
+    "ID_use": "only complete row identity/order and C-to-P join"
+  },
+  "datasets": {
+    "P": {
+      "rows": 1078,
+      "x_shape": [
+        1078,
+        128
+      ],
+      "x_dtype": "<f4",
+      "id_shape": [
+        1078
+      ],
+      "id_dtype": "<i8",
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz",
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+      "id_raw": {
+        "bytes": 8624,
+        "sha256": "97a526e6d5ce46623589d3f6011e56f9ff39f3678794a16b25d27768baf6b864"
+      }
+    },
+    "C": {
+      "rows": 512,
+      "x_shape": [
+        512,
+        128
+      ],
+      "x_dtype": "<f4",
+      "id_shape": [
+        512
+      ],
+      "id_dtype": "<i8",
+      "path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47",
+      "id_raw": {
+        "bytes": 4096,
+        "sha256": "7cad6a27ab0585a3270778f1074010cbe20817e7e434bbfac1aa36580fd38c83"
+      }
+    }
+  },
+  "original_input_contract": {
+    "rescore_plan": {
+      "name": "RESCORE_PLAN.json",
+      "blob": "c50e642275d819c5dfe7778df56f14444286cc43",
+      "bytes": 32143,
+      "sha256": "382d4175b23c9aed884416544fcd5fece2020fc95e69a964a42118a595a3b4ce"
+    },
+    "common": {
+      "blob": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952"
+    },
+    "data_gate": {
+      "blob": "6727eb0f2a2bbd30d944bc8afab583dc73bd4ff6",
+      "bytes": 7697,
+      "sha256": "571eaa2fb0031dbb345e66c9d36ef90c558278e0c4b6a5d2849bdd002108b16c",
+      "scope": "original full x/target/label/id and exact C-prefix checks; new feature extractor does not rerun model"
+    }
+  },
+  "actual_catalog": {
+    "normal_ref": "d03309dfd067cd07c7ed76390900b947308f17aa",
+    "prefix": "research/ndu_completion_20261219/seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/",
+    "packet": {
+      "name": "WORD_PACKET.json",
+      "bytes": 1123530,
+      "sha256": "a3dba7b0ed8bd997f1501904e830c0f9f8d628208486cbc26d4a3de97fd471d2"
+    },
+    "expected": {
+      "name": "EXPECTED_PLAN.json",
+      "blob": "099d4616a8ea5f4f460f2bbec2e3bc1d2fe29884",
+      "bytes": 23781,
+      "sha256": "1aa39e6a671f8de5c4b243038d2e1cb0a759459ddbc0909dab31c16425f8eb1c"
+    },
+    "columns": [
+      "initial_baseline",
+      "mean600",
+      "full_root600",
+      "raw_selected600",
+      "cv_n1_600",
+      "cv_n2_600",
+      "same_mu600"
+    ],
+    "root_reported_constant_solution_not_reexecuted": true
+  },
+  "selected_members": [
+    "x.npy",
+    "id.npy"
+  ],
+  "archive_members_exact": [
+    "x.npy",
+    "target.npy",
+    "label.npy",
+    "id.npy"
+  ],
+  "byte_semantics": {
+    "npy_versions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "header_max": 1024,
+    "keys_exact": [
+      "descr",
+      "fortran_order",
+      "shape"
+    ],
+    "fortran_type": "bool only",
+    "order": "reshape according to strict C/F header, then canonical C-byte order; no float rounding",
+    "feature_byte_offset_C": "4*(128*row+64)",
+    "feature_byte_offset_F": "4*(row+64*rows)",
+    "accepted_feature_words": {
+      "80000000": 0,
+      "00000000": 0,
+      "3f800000": 1
+    },
+    "word_convention": "eight lower-case hex digits of the little-endian f32 bit pattern interpreted as u32",
+    "full_x_check": "all finite values in [0,1], all last64 visibility values in {+0,-0,+1}",
+    "ID_check": "complete <i8 values 0..1796, unique, exact expected-plan order, exact original raw-ID hashes",
+    "C_join": "all canonical C x bytes exactly equal P first512 x bytes; IDs and selected feature words exactly equal corresponding P prefix",
+    "no_target_or_label_decode": true,
+    "whole_archive_bytes_including_compressed_target_label_are_read_and_hashed": true
+  },
+  "finite_bounds": {
+    "archives": 2,
+    "central_members": 8,
+    "selected_members": 4,
+    "selected_payload_bytes": 826800,
+    "member_calls": 32,
+    "member_reserved_bytes": 1048576,
+    "header_bytes": 4096,
+    "all_x_words": 203520,
+    "visibility_words": 101760,
+    "ID_words": 1590,
+    "feature_words": 1590,
+    "prefix_x_bytes": 262144,
+    "hash_bytes": 8388608,
+    "work_ms": 20000,
+    "feature_JSON_bytes": 65536,
+    "selected_NPY_bytes_including_headers": 831000,
+    "header_AST_nodes": 512
+  },
+  "actual_partition": null,
+  "actual_feature_counts": null,
+  "actual_H": null,
+  "current_operations": {
+    "data_array_reads": 0,
+    "models": 0,
+    "AD": 0,
+    "feature_evaluation": 0
+  },
+  "remaining_host_adapter": "Implemented bounded fixed source/interpreter/input reader and create-only output entry; Root must materialize and authenticate the fixed request, then collect full H/results.",
+  "scope": "exact public-bit projection of fixed in-domain inputs, not holdout/generalization or learned encoder certification",
+  "previous_plan": {
+    "blob": "99f38cb9e1719958fbcaa72b16e4b06a79f8fc0f",
+    "bytes": 5343,
+    "sha256": "c0602ee448dceefbbba4b225c9af474a1c96d2e1a4f6b1d8833a0a070d8b781b"
+  },
+  "observability": {
+    "constructor": {
+      "blob": "3f24fda8fe94498545667a80a836f216fb7eee70",
+      "bytes": 6356,
+      "sha256": "9c949c117fd3a860b5baef521c9dd9e520acc10b5c2366d4628dcfec7b5d53db"
+    },
+    "at_preparation_commit": "c02642f8d4333d7af066cbd2c30be98c1d0e599b",
+    "source_at_preparation_commit_byte_equal": true,
+    "preparation_summary": {
+      "blob": "0168bffe3efd5f2e357efdb88a3f9e7eb47e071a",
+      "bytes": 3406,
+      "sha256": "8e94e107bcfe4f784c611f9f4e8b89cd99367eefe111ae991c463a5404849982"
+    },
+    "original_P_x_array_identity": "befdfab7b21f5eca13543150e94af644bdd30d3a23bd2b18f30d5308ca85bf0b",
+    "detail": "OBSERVABILITY_AND_BINDING_ZH.md",
+    "restriction": "prototype input contract only; ID seeded original data preparation but is forbidden as a gate feature"
+  },
+  "runtime": {
+    "source_root": "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-source-282018167c22-v1/frozen_v1",
+    "entry": "run_visibility_feature.py",
+    "modes": [
+      "qualification",
+      "actual"
+    ],
+    "original_IO_functions": "copied from c25f9a7d2858dcdf40d30572fc766526a8520c5b; fixed output names only changed",
+    "reads_cap": 64,
+    "read_reserved_bytes": 41943040,
+    "hash_bytes": 67108864,
+    "output_reserved_bytes": 2097152,
+    "work_seconds": 20,
+    "final_seconds": 27,
+    "H_seconds": 30,
+    "memory_mib": 256,
+    "cpu_percent": 100
+  }
+}

@@ -1,0 +1,254 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -1,4 +1,4 @@
++"""Original file gates; ROOT retains v2 inputs, SOURCE names the build-only successor."""
+-"""Fixed-byte helpers; owned subprocess supervision is reused unchanged."""
+ from hashlib import sha1, sha256
+ from pathlib import Path, PurePosixPath
+ import json
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v3/source_v1")
+-SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/build.py
++++ b/build.py
+@@ -10,14 +10,18 @@
+ 
+ from byte_inputs import (ROOT, SOURCE, PYTHON, require, check_time, raw_file, pinned_json,
+     source_identities, file_identity, tree_identities, write_json, IO, CLEANUP)
++from owned_command import run
++from cargo_disk import CargoDisk
++import owned_cache
++import resume_admission
+-from owned_command import run, owned_bytes
+ import prepare_cache
+ import build_profile
+ 
+ TREE = ROOT / "checkout_v1"
+ MAT = ROOT / "materialization_v1"
++BUILD_ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v3")
++OUTPUT = BUILD_ROOT / "build_run_v1"
++AUTH = BUILD_ROOT / "transport_v1/BUILD_AUTH.json"
+-OUTPUT = ROOT / "build_run_v1"
+-AUTH = ROOT / "transport_v1/BUILD_AUTH.json"
+ FILTER = "generation_completion::execution_evidence::tests::"
+ 
+ 
+@@ -62,15 +66,16 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 540, start + 580
+     OUTPUT.mkdir(mode=0o700)
++    result = {"schema": "ndu.owner.real-crate-eight-tests.build-only-v3", "passed": False,
+-    result = {"schema": "ndu.owner.real-crate-eight-tests.v1", "passed": False,
+         "first_error": None, "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"],
+         "planned_tests": 8, "planned_neural_backend_calls": 0, "physical_decoder_calls": 0,
+         "physical_MAC_evidence": False, "counterfactual_coverage": False,
+         "prior_Python_40_is_Rust_qualification": False}
+     before = mat = expected = compiler = cache = auth_pin = binary_pin = executable = None
++    meter = prior = None
+     active_phase = None
++    result["phases"] = {n: "not_run" for n in ("nucleo_tree", "rustc_version", "cargo_version", "compile", "tests")}
+-    result["phases"] = {n: "not_run" for n in ("rustc_version", "cargo_version", "compile", "tests")}
+     try:
+         require(Path(sys.executable).resolve() == PYTHON and re.fullmatch("[0-9a-f]{64}", auth_sha),
+                 "fixed_python_and_actual_auth")
+@@ -78,23 +83,12 @@
+         auth_pin = file_identity(AUTH, deadline, 1048576)
+         require(auth_pin["sha256"] == auth_sha, "root_actual_build_authority_pin")
+         auth = pinned_json(AUTH, auth_pin, deadline)
++        prior, link_metadata, target_metadata, lineage = resume_admission.admit(auth, freeze_sha, deadline)
++        result["lineage"] = lineage
++        meter = CargoDisk(link_metadata, target_metadata, deadline)
++        mat = pinned_json(MAT / "RESULT.json", prior["materialization_result"], deadline)
+-        require(auth["schema"] == "ndu.owner.actual-materialization-admission.v1" and
+-                auth["source_freeze_sha256"] == freeze_sha, "actual_authority_scope")
+-        h = auth["materialization_H"]
+-        require(type(h["exit_code"]) is int and h["exit_code"] == 0 and
+-                all(h[n] is True for n in ("output_complete", "durable", "terminal_confirmed",
+-                                           "stdout_eof", "stderr_eof")) and
+-                isinstance(h["job_id"], str) and bool(h["job_id"]) and
+-                re.fullmatch("[0-9a-f]{64}", h["request_digest"]), "actual_materialization_H0")
+-        wanted = {"host": "rog", "executable": str(PYTHON),
+-            "args": ["-I", "-S", "-B", str(SOURCE / "run_stage.py"), freeze_sha, "materialize", "-"],
+-            "cwd": str(ROOT), "timeout_seconds": 600, "memory_max_bytes": 2147483648,
+-            "cpu_quota_percent": 200,
+-            "idempotency_key": "ndu-generation-owner-source-materialize-282018167c22-v2"}
+-        require(h["request"] == wanted, "same_actual_materialization_request")
+-        mat = pinned_json(MAT / "RESULT.json", auth["materialization_result"], deadline)
+         require(mat["passed"] is True and mat["first_error"] is None and
++                mat["source_freeze_sha256"] == resume_admission.OLD_FREEZE and mat["tree_root"] == str(TREE)
+-                mat["source_freeze_sha256"] == freeze_sha and mat["tree_root"] == str(TREE)
+                 and mat["source_before"] == mat["source_after"] and
+                 mat["compilers_started"] == mat["tests_started"] == mat["dependency_downloads"] == 0,
+                 "completed_byte_materialization")
+@@ -104,12 +98,13 @@
+         cache = pinned_json(MAT / "CACHE_MANIFEST.json", mat["artifacts"]["CACHE_MANIFEST.json"], deadline)
+         result["source_tree_before"] = tree_identities(TREE, expected, deadline)
+         require(build_profile.snapshot(deadline) == compiler, "exact_preflight_compiler_profile")
++        owned_cache.check_original_copies(cache, deadline)
+-        prepare_cache.check_original_copies(cache, deadline)
+         result["external_ancestor_configs_absent"] = no_ancestor_config()
+         require(file_identity(ROOT / "empty_git_config", deadline) ==
+                 {"bytes": 0, "sha256": sha256(b"").hexdigest()}, "fixed_empty_git_config")
+         require(shutil.disk_usage(ROOT).free >= 4 * 1024 ** 3, "build_free_bytes")
++        meter.sample(prepare_cache.ASSETS, deadline, strict=True)
++        logs, target, temp = OUTPUT / "commands", prepare_cache.ASSETS / "target_v3", OUTPUT / "tmp"
+-        logs, target, temp = OUTPUT / "commands", prepare_cache.ASSETS / "target", OUTPUT / "tmp"
+         for path in (logs, target, temp):
+             path.mkdir(mode=0o700)
+         toolchain = Path(compiler["toolchain"])
+@@ -122,6 +117,13 @@
+             "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": "/usr/bin/x86_64-linux-gnu-gcc-13",
+             "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": str(ROOT / "empty_git_config"),
+             "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
++        active_phase = "nucleo_tree"
++        result["phases"][active_phase] = "started"
++        provenance = run(resume_admission.tree_argv(), TREE, env, logs, "nucleo_license_tree",
++                         deadline, 65536, stderr_limit=65536)
++        result["nucleo_tree"] = {"rows": resume_admission.tree_gate(provenance["stdout"]),
++                                "receipt": provenance["receipt"]}
++        result["phases"][active_phase], active_phase = "completed", None
+         for phase, exe in (("rustc_version", "rustc"), ("cargo_version", "cargo")):
+             active_phase = phase
+             result["phases"][phase] = "started"
+@@ -142,7 +144,7 @@
+         result["phases"][active_phase] = "started"
+         built = run(argv, TREE / "codex-rs", env, logs, "compile_real_crate", deadline,
+                     16 * 1024 ** 2, disk_root=prepare_cache.ASSETS, disk_limit=2 * 1024 ** 3,
++                    stderr_limit=16 * 1024 ** 2, disk_measure=meter)
+-                    stderr_limit=16 * 1024 ** 2)
+         result["compile_receipt"] = built["receipt"]
+         result["phases"]["compile"] = "completed"
+         active_phase = None
+@@ -172,7 +174,7 @@
+         tested = run([str(executable), FILTER, "--test-threads=1", "--color", "never", "--format", "pretty"],
+                      TREE / "codex-rs/hepta-ndu", env, logs, "eight_owner_tests", deadline,
+                      4 * 1024 ** 2, disk_root=prepare_cache.ASSETS, disk_limit=2 * 1024 ** 3,
++                     stderr_limit=4 * 1024 ** 2, disk_measure=meter)
+-                     stderr_limit=4 * 1024 ** 2)
+         result["tests_receipt"] = tested["receipt"]
+         result["phases"]["tests"] = "completed"
+         active_phase = None
+@@ -201,11 +203,11 @@
+         if compiler is not None:
+             require(build_profile.snapshot(final_deadline) == compiler, "compiler_profile_after")
+         if cache is not None:
++            owned_cache.check_original_copies(cache, final_deadline)
+-            prepare_cache.check_original_copies(cache, final_deadline)
+         if auth_pin is not None:
+             require(file_identity(AUTH, final_deadline) == auth_pin, "actual_authority_unchanged")
+         if mat is not None:
++            require(file_identity(MAT / "RESULT.json", final_deadline) == prior["materialization_result"],
+-            require(file_identity(MAT / "RESULT.json", final_deadline) == auth["materialization_result"],
+                     "materialization_result_unchanged")
+         if executable is not None and binary_pin is not None:
+             require(file_identity(executable, final_deadline) == binary_pin, "executed_binary_unchanged")
+@@ -213,13 +215,17 @@
+         require(file_identity(ROOT / "empty_git_config", final_deadline) ==
+                 {"bytes": 0, "sha256": sha256(b"").hexdigest()}, "empty_git_config_after")
+         require(not CLEANUP, "no_python_cleanup_error")
++        if meter is not None:
++            require(meter.sample(prepare_cache.ASSETS, final_deadline, strict=True) <= 2 * 1024 ** 3,
++                    "final_cache_plus_old_and_new_target_bytes")
+-        if prepare_cache.ASSETS.exists():
+-            require(owned_bytes(prepare_cache.ASSETS) <= 2 * 1024 ** 3, "final_cache_plus_target_bytes")
+     except BaseException as exc:
+         error = {"type": type(exc).__name__, "message": str(exc)}
+         result["first_error"] = result["first_error"] or error
+         result["final_error"] = error
+         result["passed"] = False
++    result["owned_cache_checks"] = list(owned_cache.CHECKS)
++    result["disk_accounting"] = None if meter is None else meter.report()
++    result["materialization_replayed"] = False
+     result.update({"source_before": before, "IO": dict(IO), "cleanup_errors": list(CLEANUP),
+                    "wall_ns_before_result": int((time.monotonic() - start) * 1000000000)})
+     return finish(OUTPUT, result, final_deadline)
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -1,4 +1,4 @@
++"""One build-only successor; the successful v2 materialization is never replayed."""
+-"""Two fixed stages. No model, Cargo, or candidate import occurs at source creation."""
+ import time
+ START = time.monotonic()
+ from hashlib import sha256
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v3/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -62,8 +62,8 @@
+ 
+ 
+ def main():
++    if len(sys.argv) != 4 or sys.argv[2] != "build":
++        raise RuntimeError("expected freeze_sha build actual_auth_sha")
+-    if len(sys.argv) != 4 or sys.argv[2] not in ("materialize", "build"):
+-        raise RuntimeError("expected freeze_sha stage auth_sha_or_dash")
+     raw = boot_read(SOURCE / "SOURCE_FREEZE.json", 1048576)
+     if sha256(raw).hexdigest() != sys.argv[1]:
+         raise RuntimeError("execution_source_freeze")
+@@ -82,13 +82,11 @@
+     if {"bytes": len(helper), "sha256": sha256(helper).hexdigest()} != OWNED_PIN:
+         raise RuntimeError("original_owned_command_pin")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
++    load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
++    for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "resume_admission", "build"):
+-    load_exact("owned_command", OWNED, helper)
+-    for name in ("blob_sink", "prepare_cache", "build_profile", "materialize", "build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+-    if sys.argv[2] == "materialize" and sys.argv[3] != "-":
+-        raise RuntimeError("no_unnecessary_materialization_authority")
+     binding["_bootstrap_IO"] = dict(BOOT)
++    return sys.modules["build"].main(binding, START, sys.argv[1], sys.argv[3])
+-    return sys.modules[sys.argv[2]].main(binding, START, sys.argv[1], sys.argv[3])
+ 
+ 
+ if __name__ == "__main__":
+--- a/owned_command.py
++++ b/owned_command.py
+@@ -36,7 +36,7 @@
+ 
+ def run(command, cwd, env, logroot, name, deadline, stdout_limit,
+         stdin=b"", sink=None, disk_root=None, disk_limit=3 * 1024 ** 3,
++        stderr_limit=8 * 1024 ** 2, disk_measure=None):
+-        stderr_limit=8 * 1024 ** 2):
+     check_time(deadline)
+     logroot = Path(logroot)
+     write_json(logroot / (name + ".argv.json"), {"argv": command, "cwd": str(cwd),
+@@ -98,7 +98,7 @@
+             check_time(deadline)
+             now = time.monotonic()
+             if disk_root is not None and now - last_disk_sample >= 1:
++                size = owned_bytes(disk_root) if disk_measure is None else disk_measure(disk_root)
+-                size = owned_bytes(disk_root)
+                 disk_peak_sampled = max(disk_peak_sampled, size)
+                 require(size <= disk_limit, "owned_disk_sample_limit")
+                 last_disk_sample = now
+@@ -156,7 +156,7 @@
+                 stream.close()
+             except BaseException as exc:
+                 cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
++        report = {"schema": "ndu.owner.cargo-build-command.v3", "argv": command,
+-        report = {"schema": "ndu.hia.isolated-command.v2", "argv": command,
+             "returncode": None if child is None else child.returncode,
+             "started": child is not None, "wait_returned": waited, "waitpid_ECHILD": echild,
+             "process_group_absent": absent, "eof": eof, "observed_bytes": counts,
+@@ -165,6 +165,8 @@
+             "first_error": first, "cleanup_error": cleanup,
+             "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+             "owned_disk_peak_sampled_bytes": disk_peak_sampled,
++            "disk_measurement": None if disk_measure is None else disk_measure.report(),
++            "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+             "passed": child is not None and child.returncode == 0 and all(eof.values())
+                       and waited and echild and absent and first is None and cleanup is None}
+         try:

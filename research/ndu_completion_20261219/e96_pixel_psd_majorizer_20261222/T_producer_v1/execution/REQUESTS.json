@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.e96.pixel-T.planned-request.v1",
+  "request": {
+    "program": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-e96-pixel-T-producer-result-282018167c22-v1/result_v1/pycache",
+      "/home/qian-qi/.cache/ndu-e96-pixel-T-producer-source-282018167c22-v1/execution_review_v1/run_T.py",
+      "produce",
+      "/home/qian-qi/.cache/ndu-e96-pixel-T-producer-282018167c22-v1_AUTH.root.json",
+      "ROOT_FILLED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache",
+    "idempotency_key": "ndu-e96-pixel-T-producer-282018167c22-v1",
+    "wall_seconds": 300,
+    "cooperative_work_seconds": 240,
+    "cooperative_final_seconds": 280,
+    "memory_max_bytes": 2147483648,
+    "cpu_max_percent": 100,
+    "stage_output": "/home/qian-qi/.cache/ndu-e96-pixel-T-producer-result-282018167c22-v1/result_v1",
+    "status": "not_dispatched",
+    "actual_H": null
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "sequence": [
+    "Root full source and independent review",
+    "Root materializes missing source bytes and verifies the entire declared tree; no overwrite of existing mismatches",
+    "Root publishes normal ref and fills external AUTH",
+    "One Root-dispatched bounded run: 16 fixed finite oracles first, then three baseline T producers",
+    "Root collects original terminal and both EOF; complete final manifest and original H remain distinct"
+  ],
+  "prohibited": [
+    "automatic dispatch",
+    "automatic retry",
+    "candidate model/AD/LP/exp/log execution",
+    "source mutation",
+    "treating T success as actual nine-gate acceptance"
+  ]
+}

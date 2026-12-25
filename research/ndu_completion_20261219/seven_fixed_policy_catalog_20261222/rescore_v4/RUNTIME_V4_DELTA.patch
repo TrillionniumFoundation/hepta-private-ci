@@ -1,0 +1,48 @@
+--- a/rescore_runtime.py
++++ b/rescore_runtime.py
+@@ -8,9 +8,9 @@
+ import recovered_runtime as old
+ 
+ MAP_CAP = 1 << 20
++BYTE_CAP, CALL_CAP, OPEN_CAP = 2 << 30, 16384, 4100
++FILE_CAP, MODULE_CAP = 2048, 4096
++READER_FILE_CAP, READER_CAP = 512, 8
+-BYTE_CAP, CALL_CAP, OPEN_CAP = 2 << 30, 12288, 3072
+-FILE_CAP, MODULE_CAP = 1280, 4096
+-READER_FILE_CAP, READER_CAP = 512, 6
+ VIRTUAL = {"torch.classes": ("_classes.py", "torch._classes", "_Classes", "classes"),
+            "torch.ops": ("_ops.py", "torch._ops", "_Ops", "ops")}
+ VIRTUAL_SOURCE_PINS = {
+@@ -246,6 +246,23 @@
+                  "virtual_alias_source_in_full_SHA_set")
+         return rows
+ 
++    def _after_budget(self, row):
++        # The first pass has now measured every file. Admit its complete second
++        # pass before scoring; this is a reservation projection, not returned I/O.
++        budget = dict(bytes=self.obs["reserved_bytes"] + 2 * (MAP_CAP + 1),
++                      calls=self.obs["reserved_calls"] + 2,
++                      opens=self.obs["opens"] + len(row["files"]) + 2,
++                      file_opens=sum(r["opens"] for r in self.obs["readers"]) + len(row["files"]))
++        for item in row["files"].values():
++            size = item["pin"]["bytes"]
++            budget["bytes"] += size + min(1 << 20, size + 1) + 1
++            budget["calls"] += (size + (1 << 20) - 1) // (1 << 20) + 2
++        row["complete_after_reservation"] = budget
++        need(budget["bytes"] <= BYTE_CAP and budget["calls"] <= CALL_CAP
++             and budget["opens"] <= OPEN_CAP
++             and budget["file_opens"] <= READER_FILE_CAP * READER_CAP,
++             "complete_after_snapshot_fits_current_budget")
++
+     def snapshot(self, phase):
+         need(phase in ("before", "after") and phase not in self.obs["snapshots"],
+              "one_loaded_snapshot_each_phase")
+@@ -288,6 +305,8 @@
+             need(sum(r["reserved_bytes"] for r in self.obs["readers"])
+                  + self.obs["maps_reads"] * (MAP_CAP + 1) <= self.obs["reserved_bytes"],
+                  "actual_reader_requests_within_reserved_bound")
++            if phase == "before":
++                self._after_budget(row)
+             if phase == "after":
+                 first = self.obs["snapshots"]["before"]
+                 need(first["complete"] and modules == first["modules"]

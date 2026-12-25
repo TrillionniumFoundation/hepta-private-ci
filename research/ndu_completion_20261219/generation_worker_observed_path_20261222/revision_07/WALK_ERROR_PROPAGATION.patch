@@ -1,0 +1,42 @@
+--- a/source_v1/warm_state.py
++++ b/source_v1/warm_state.py
+@@ -71,7 +71,10 @@
+     excluded = {"checkout_v1", "target_v1", "dependency_run_v1/cargo_home"}
+     row = {"complete": False, "files": {}, "directories": {}, "bytes": 0}
+     require(PREVIOUS.resolve(strict=True) == PREVIOUS, "canonical_previous_root")
+-    for directory, dirs, files in os.walk(PREVIOUS, followlinks=False):
++    def walk_error(exc):
++        raise exc
++
++    for directory, dirs, files in os.walk(PREVIOUS, followlinks=False, onerror=walk_error):
+         check_time(deadline)
+         directory = Path(directory)
+         rel_dir = directory.relative_to(PREVIOUS).as_posix()
+--- a/source_v1/worker_build.py
++++ b/source_v1/worker_build.py
+@@ -23,7 +23,10 @@
+ 
+ def inventory(deadline):
+     rows, total, metadata_bytes = {}, 0, 0
+-    for directory, dirs, files in os.walk(inputs.OUTPUT, followlinks=False):
++    def walk_error(exc):
++        raise exc
++
++    for directory, dirs, files in os.walk(inputs.OUTPUT, followlinks=False, onerror=walk_error):
+         require(not any((Path(directory) / n).is_symlink() for n in dirs), "no_output_dir_link")
+         for name in sorted(files):
+             check_time(deadline)
+--- a/source_v1/byte_inputs.py
++++ b/source_v1/byte_inputs.py
+@@ -168,7 +168,10 @@
+     require(root.resolve(strict=True) == root and root.is_dir(), "canonical_tree_root")
+     actual = {}
+     total = 0
+-    for directory, dirs, files in os.walk(root, followlinks=False):
++    def walk_error(exc):
++        raise exc
++
++    for directory, dirs, files in os.walk(root, followlinks=False, onerror=walk_error):
+         check_time(deadline)
+         for name in list(dirs):
+             path = Path(directory) / name

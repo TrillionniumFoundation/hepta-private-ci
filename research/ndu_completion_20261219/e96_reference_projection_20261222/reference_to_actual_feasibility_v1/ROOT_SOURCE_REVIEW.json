@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.reference-actual.feasibility.root-source-review.v1",
+  "scope": "Complete read and static mathematical/source review; no helper execution or new scientific process.",
+  "source_root": "/home/qian-qi/.cache/ndu-e96-reference-to-actual-feasibility-282018167c22-v1",
+  "manifest": {
+    "bytes": 1770,
+    "sha256": "51374b010ca9cbbc7dc17a470c85dc29106ccc85eff77ee051c90f73cff716a2"
+  },
+  "source_join": {
+    "files": 13,
+    "bytes": 72981,
+    "lines": 493,
+    "all_sha_and_manifest": true,
+    "source_only": true,
+    "helper_executed": false
+  },
+  "original_evidence_join": {
+    "items": 3,
+    "original_leaves_equal": 351,
+    "all_pins_equal_root": true,
+    "new_scientific_calculations": 0
+  },
+  "findings": [
+    "All 1536 hard vertex rows and 512 moment/root vertex rows use the fixed contamination polytope and identical context weights before/after.",
+    "Positive reference mhat and actual M0 remain distinct; signed moment bounds and the sufficient Armijo inequality preserve their required denominators.",
+    "The nonnegative per-input quantization envelope implies sup_W |w dot error| <= (1023/512) mean(b); the saved exact comparisons exclude this quantization term alone as explanation of all three MAC failures.",
+    "The saved strictly negative reference hard upper bounds and positive actual support imply positive finite-point residual lower bounds; these do not supply an upper bound on other steps.",
+    "Pixel split cancellation, weighted MSE curvature and ideal tanh/sigmoid MAC second-derivative bounds are conditional on the explicitly fixed model/reference.",
+    "Grid integer-row cross multiplication preserves positive denominators; positive, negative and zero slopes and strict root endpoints are handled without floating tolerance.",
+    "All 2049 rows are consumed even for an already empty interval; a selected integer is checked against every constructed exact row.",
+    "4096-bit input parts yield returned registered integer/Fraction quantities below the unchanged 16384-bit cap; this does not bound internal gcd temporaries.",
+    "Mixed-point objective optimality is only for the supplied affine conditional segment problem; RN-afterward actual p and actual NDU are not optimized by this kernel.",
+    "After forming a new mixed point, the caller must bind its independent origin and recompute the original 2048 rows at actual F64 displacement, p/p4 and original endpoint gates."
+  ],
+  "unresolved": [
+    "Source-dependent uniform paired machine bridge, derivative error, smooth remainder and saved-interval-loss bounds.",
+    "Execution qualification of grid_repair and its rejection/partial-progress contracts.",
+    "Actual new segment/interior candidate formation and endpoint evaluation; no current result is replaced.",
+    "Full multimodal training/inference and general dynamic recursive NDU guarantees."
+  ],
+  "new_H_jobs": 0,
+  "new_model_AD_LP_SMT_exp_log_calls": 0,
+  "helper_or_paper_oracles_executed": false,
+  "independent_review": {
+    "status": "No definite blocker within static scope",
+    "manifest_sha256": "fc55bbf74f4adfa1c093b749097ee3599918b5b745614dbdbc1c752bc282cbd5",
+    "root_join": {
+      "files": 3,
+      "bytes": 16451,
+      "package_files": 13,
+      "pins_equal_root": true,
+      "full_read": true
+    }
+  },
+  "historical_selection_modified": false,
+  "notation": "THEORY section 6 equation (10) bounds the MAC Taylor remainder, not total MAC; see MAC_TAYLOR_NOTATION_ZH.md."
+}

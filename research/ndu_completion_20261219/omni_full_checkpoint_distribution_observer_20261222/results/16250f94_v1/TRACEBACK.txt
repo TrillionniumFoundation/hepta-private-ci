@@ -1,0 +1,86 @@
+Traceback (most recent call last):
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/worker.py", line 319, in run
+    result["imports_closure"] = closure.observe("imports", fetch=True)
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/loaded_closure.py", line 449, in observe
+    self._loaded(filename, fetch, context)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/loaded_closure.py", line 337, in _loaded
+    self.distribution(dist, fetch=fetch)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/loaded_closure.py", line 166, in distribution
+    official = self.wheels.record(dist) if fetch else self.wheels.cache[key]
+               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/official_wheels.py", line 184, in record
+    response, size, row = self._open(selected["url"], WHEEL_CAP)
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/official_wheels.py", line 92, in _open
+    response = self.opener.open(req, timeout=min(30, self.deadline - time.monotonic()))
+  File "/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 1379, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1331, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1141, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1085, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1520, in connect
+    super().connect()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 844, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 983, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/import_policy.py", line 77, in audit
+    return self._checked_audit(event, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/import_policy.py", line 136, in _checked_audit
+    require(host in self.OFFICIAL_HOSTS, "official_provenance_https_host")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/full_common.py", line 23, in require
+    raise ValueError(code)
+ValueError: official_provenance_https_host
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/worker.py", line 462, in main
+    run(args, result, journal)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/worker.py", line 431, in run
+    require(not cleanup, "worker_cleanup_or_identity_failure")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/16250f94-107c-4c1a-84ff-52b5fe5ca7b8/work/ndu_full_checkpoint_text_pytorch_nvidia_v1/source/full_common.py", line 23, in require
+    raise ValueError(code)
+ValueError: worker_cleanup_or_identity_failure

@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.root.audio-owner-ten-actual-review.v1",
+  "user_date": "2026-12-22",
+  "source_publication": "dd915c4b89d79b260441c672d1d7c08e7cac628b",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-audio-owner-lifecycle-fixture-282018167c22-v2/source_v1/run_owner_fields.py",
+      "15037",
+      "a02b8e43605ca57a27774810c5fdc5f827ba2359c39af7c3aa239fd41f546dea"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-audio-owner-lifecycle-fixture-282018167c22-v2",
+    "timeout_seconds": 30,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-audio-owner-lifecycle-fixture-282018167c22-v2"
+  },
+  "H": {
+    "job_id": "1a2acb160e5-d253-2591a",
+    "request_digest": "3bec3457427ffefad3a16bd89ee7949ba98e8371a40fe0a7ea6fc077fdb6f10c",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 391,
+    "stderr_bytes": 0,
+    "both_EOF": true,
+    "no_timeout_or_cancellation": true
+  },
+  "passed_cases": 10,
+  "names": [
+    "test_closed_marker_after_complete_bytes",
+    "test_partial_body_is_not_committed_or_overwritten",
+    "test_same_run_cancellation_only",
+    "test_ready_pid_must_be_the_actual_owner_argument",
+    "test_wait_exit_zero_without_echild_is_not_terminal",
+    "test_complete_wait_is_not_model_success",
+    "test_real_file_symlink_is_rejected",
+    "test_reaped_cumulative_peak_requires_original_wait",
+    "test_manifest_weights_digest_uses_the_same_checkpoint_projection",
+    "test_remaining_budget_is_reserved_before_payload_read"
+  ],
+  "source_before_after_full_equal": true,
+  "source_entries_each_pass": 10,
+  "source_reads": {
+    "calls": 54,
+    "file_attempts": 20,
+    "returned_bytes": 15088790
+  },
+  "primary_originals_whole_Root_read": 3,
+  "result": {
+    "bytes": 27557,
+    "sha256": "25d79b3a1e8e7f5873e31d1020c75e100635155a53e4203f182440863094ae35"
+  },
+  "manifest": {
+    "bytes": 227,
+    "sha256": "9b7277894f233f4bdbdc959a0bde8650b5aa96c5b97033cbef968c2f1bab4038"
+  },
+  "test_output": {
+    "bytes": 1603,
+    "sha256": "8c47bd3cf8fbd8259dc8339cac1fe6ce103e949140dc113a69ca7043810ec3de"
+  },
+  "wall_ns_before_outputs": 110632076,
+  "first_error": null,
+  "cleanup_errors": [],
+  "backend_or_model_or_decoder_calls": 0,
+  "rust_compilation": false,
+  "conclusion": "Original nine control/file cases and the additional remaining-budget real-file boundary pass on this source epoch. Actual model, Rust audio23 and original Owner model lifecycle are separate remaining gates."
+}

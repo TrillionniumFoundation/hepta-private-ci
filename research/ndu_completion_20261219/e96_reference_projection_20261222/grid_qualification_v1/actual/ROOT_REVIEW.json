@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.ndu.grid-qualification.actual-root-review.v1",
+  "H": {
+    "job_id": "1a2a9b604f1-d253-1fe26",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 5758,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "request_digest": "a42348ba821b05e7fb64eb8d030d411a194368648bff400e128d52bd777b8884",
+    "idempotency_key": "ndu-reference-actual-grid-qualification-282018167c22-v1"
+  },
+  "source_manifest": {
+    "bytes": 2462,
+    "sha256": "97cd7e332ed1e5ec8e2a6a0d81109c1158c7b13beee46268fd024c17926a1cef"
+  },
+  "source_published_ref": "c1c0334e824f5deea098aac7a1351f66b3f3378f",
+  "source_review_ref": "5e2a743a62b38157d3369fc930205196e8006822",
+  "AUTH": {
+    "bytes": 418,
+    "sha256": "adc49ea72e81d7d3eb91e028596818c7313ebdbf0841898aab0dff8b6b915285"
+  },
+  "all_original_files": 24,
+  "all_original_bytes": 339384,
+  "full_original_read_SHA_and_manifest_equal": true,
+  "separate_case_files_exactly_match_RESULT": true,
+  "all_27_consumed_source_and_dependency_pins_equal": true,
+  "source_AUTH_before_after_equal": true,
+  "runtime_158_file_pins_before_after_equal": true,
+  "cases": 20,
+  "intersect_calls": 18,
+  "direct_Work_calls": 2,
+  "normal_returns": 13,
+  "specified_rejections": 7,
+  "empty_intersections": 3,
+  "all_cases_passed": true,
+  "case_intervals": {
+    "positive_weak": [
+      524288,
+      1048576
+    ],
+    "positive_strict": [
+      524289,
+      1048576
+    ],
+    "negative_weak": [
+      0,
+      524288
+    ],
+    "negative_strict": [
+      0,
+      524287
+    ],
+    "zero_weak_equal": [
+      0,
+      1048576
+    ],
+    "zero_strict_equal": [
+      1048577,
+      -1
+    ],
+    "conflicting_bounds": [
+      786432,
+      262144
+    ],
+    "outside_grid": [
+      1048577,
+      1048576
+    ],
+    "negative_threshold": [
+      0,
+      1048576
+    ],
+    "constant_objective": [
+      524288,
+      1048576
+    ],
+    "numerator_4096_allowed": [
+      0,
+      1048576
+    ],
+    "denominator_4096_allowed": [
+      0,
+      1048576
+    ]
+  },
+  "arithmetic": {
+    "API_attempted": {
+      "fraction_operations": 42,
+      "input_integer_checks": 406042,
+      "integer_operations": 258329
+    },
+    "API_returned": {
+      "fraction_operations": 41,
+      "input_integer_checks": 406041,
+      "integer_operations": 258329
+    },
+    "oracle": {
+      "attempted": {
+        "fraction_operations": 141524,
+        "input_integer_checks": 270,
+        "integer_operations": 6
+      },
+      "caps": {
+        "fraction_operations": 400000,
+        "input_integer_checks": 2000000,
+        "integer_operations": 100000
+      },
+      "first_failure": null,
+      "maximum_checked_fraction_bits": 16384,
+      "maximum_checked_integer_bits": 16384,
+      "returned": {
+        "fraction_operations": 141524,
+        "input_integer_checks": 270,
+        "integer_operations": 6
+      },
+      "returned_value_bit_cap": 16384,
+      "scope": "Registered Fraction-returning and integer arithmetic operations plus explicit integer checks. Python comparisons, parsing, gcd internals, hashing and codec work are process costs, not these counters."
+    }
+  },
+  "elapsed_script_before_final_artifacts_ns": 795516901,
+  "elapsed_script_before_stdout_ns": 801103086,
+  "timing_scope": "Script ledger start after stdlib imports; whole-request timing belongs to actual Root H.",
+  "first_failure": null,
+  "cleanup_failures": [],
+  "ZIP": {
+    "files": 24,
+    "bytes": 342312,
+    "sha256": "4b848087125b2ba9b09d3e0f0a8c67ecc52095c6ea5785450ed1a42e504e0e04",
+    "all_stored_payload_SHA_equal": true,
+    "independent_ZIP_parser_used": false
+  },
+  "scope": {
+    "synthetic_qualification_only": true,
+    "real_model_remainder_bounds_verified": false,
+    "physical_feasibility_claimed": false,
+    "new_model_calls": 0,
+    "new_AD_calls": 0,
+    "new_LP_calls": 0,
+    "new_exp_log_NPZ_calls": 0,
+    "original_science_status_modified": false
+  }
+}

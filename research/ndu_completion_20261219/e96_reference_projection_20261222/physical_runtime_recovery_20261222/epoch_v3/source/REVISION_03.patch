@@ -1,0 +1,201 @@
+--- a/qualify_runtime_epoch.py
++++ b/qualify_runtime_epoch.py
+@@ -10,14 +10,15 @@
+ import time
+ 
+ BEGAN=time.monotonic()
++SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v3")
++MATERIALIZATION=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4")
+-SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v2")
+-MATERIALIZATION=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3")
+ OLD=Path("/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution")
++C_PIN=dict(bytes=1532,sha256="1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03")
++INSTALL_PIN=dict(bytes=1213,sha256="52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208")
+-C_PIN=dict(bytes=1213,sha256="52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208")
+ CREATION_PIN=dict(bytes=1710,sha256="4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f")
+ CREATION_H=json.loads("{\"complete\":true,\"durable\":true,\"exit_code\":0,\"job_id\":\"1a2aa170d84-d253-20a73\",\"request_digest\":\"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2\",\"stderr_eof\":true,\"stdout_eof\":true,\"terminal_confirmed\":true}")
++IO_PIN=dict(bytes=10716,sha256="5ab57994537d3296cd72e6f265ac60d8a6724146ce757f469811a34c33650474")
++RECORD_PIN=dict(bytes=7867,sha256="a907d473724ec341e406e07c9dbe2305a12e89dcab5a52dc9aef8852fb1f1721")
+-IO_PIN=dict(bytes=10565,sha256="67e25ce3f23ce6cebde97a4519c2c7dbd7867dcf853b26a2c234a5b6b49f2dda")
+-RECORD_PIN=dict(bytes=7748,sha256="c5c85ddcd435efc505f11856f21010297df4be8e47e03987d9eeb5e9444815eb")
+ RUNTIME_PIN=dict(bytes=7555,sha256="af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343")
+ EXTRA_PIN=dict(bytes=190225,sha256="e1a9c84ba624ec090e277ab9d1249df121efa291ea6cb862204afa1f3c614e93")
+ 
+@@ -44,7 +45,7 @@
+     def __init__(self):
+         self.name="epoch"; self.started=BEGAN; self.cpu_started=time.process_time_ns()
+         self.work_limit=240; self.final_limit=280; self.finalizing=False
++        self.output=ROOT/"epoch_v3"; self.output.mkdir(exist_ok=False)
+-        self.output=ROOT/"epoch_v2"; self.output.mkdir(exist_ok=False)
+         self.first_error=None; self.cleanup=[]; self.originals=[]; self.written=set(); self.expected_outputs={}
+         self.files=Files(self.check); self.runtime=None; self.attempted_output_bytes=0
+         self.result=dict(schema="hepta.e96.physical-runtime-qualification.v1",passed=False,models=0,AD=0,LP=0,
+@@ -75,13 +76,13 @@
+         return code
+ 
+ 
++def actual_H(h,expected_exit=0):
+-def actual_H(h):
+     need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+          "terminal_confirmed","stdout_eof","stderr_eof"},"actual_H_eight_fields")
+     need(type(h["job_id"]) is str and h["job_id"] and re.fullmatch("[0-9a-f]{64}",h["request_digest"])
++         and type(h["exit_code"]) is int and h["exit_code"]==expected_exit
+-         and type(h["exit_code"]) is int and h["exit_code"]==0
+          and all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")),
++         "actual_prior_H_complete_with_preserved_exit")
+-         "actual_prior_H0_complete")
+ 
+ 
+ def original_json(stage,path,expected,cap=8<<20):
+@@ -112,36 +113,39 @@
+     previous=original_json(stage,MATERIALIZATION/"SOURCE_MANIFEST.json",C_PIN)
+     for name,value in previous["files"].items():
+         stage.original(MATERIALIZATION/name,value)
++    authpath=ROOT/"EPOCH_V3_AUTHORIZATION.json"
+-    authpath=ROOT/"EPOCH_V2_AUTHORIZATION.json"
+     authpin=dict(bytes=authpath.lstat().st_size,sha256=sys.argv[2])
+     auth=original_json(stage,authpath,authpin,65536)
+     need(auth["schema"]=="hepta.e96.runtime-epoch-authorization.v1"
+          and auth["authorization_is_actual"] is True and auth["source_manifest_sha256"]==sys.argv[1]
+          and auth["owned_root"]==str(ROOT)
++         and auth["idempotency_key"]=="ndu-e96-physical-runtime-epoch-282018167c22-v3",
+-         and auth["idempotency_key"]=="ndu-e96-physical-runtime-epoch-282018167c22-v2",
+          "actual_fixed_epoch_authorization")
++    actual_H(auth["verification_H"])
++    need(set(auth["verification_files"])=={"RESULT.json","MANIFEST.json","INSTALLED_FILES.json","RECORD_CHECK.json"},
++         "four_complete_verification_outputs")
+-    actual_H(auth["install_H"])
+-    need(set(auth["install_files"])=={"RESULT.json","MANIFEST.json","INSTALLED_FILES.json","RECORD_CHECK.json",
+-         "PIP_REPORT.json","requirements.txt"},"six_complete_install_outputs")
+     saved={}
++    for name,value in auth["verification_files"].items():
++        saved[name]=json.loads(stage.original(ROOT/"verification_v4"/name,value,32<<20))
+-    for name,value in auth["install_files"].items():
+-        raw=stage.original(ROOT/"install_v3"/name,value,32<<20)
+-        saved[name]=raw if name=="requirements.txt" else json.loads(raw)
+     result=saved["RESULT.json"]; mf=saved["MANIFEST.json"]
++    need(set(mf)==set(auth["verification_files"])-{"MANIFEST.json"}
++         and all(mf[name]==auth["verification_files"][name] for name in mf),"closed_verification_manifest_join")
++    need(result["schema"]=="hepta.e96.post-install-verification-result.v1" and result["stage"]=="verify_install"
+-    need(set(mf)==set(auth["install_files"])-{"MANIFEST.json"}
+-         and all(mf[name]==auth["install_files"][name] for name in mf),"closed_install_manifest_join")
+-    need(result["schema"]=="hepta.e96.offline-materialization-result.v1" and result["stage"]=="install"
+          and result["passed"] is True and result["first_error"] is None and not result["cleanup_errors"]
++         and not result["observed"]["cleanup_errors"] and not result["denied_effects"]
++         and result["source_manifest"]==C_PIN and result["runtime_qualification_completed"] is False
++         and result["installation_calls"]==result["package_imports"]==0,"actual_closed_verification_only_stage")
++    actual_H(result["archive_H"]); actual_H(result["creation_H"]); actual_H(result["prior_install_H"],1)
++    need(result["creation_source_manifest"]==CREATION_PIN and result["creation_H"]==CREATION_H
++         and result["prior_install_source_manifest"]==INSTALL_PIN
++         and result["prior_install_H"]["job_id"]=="1a2aa2609eb-d253-20c3e"
++         and result["prior_install_H"]["request_digest"]=="6e212f5628984ec32596f2269c3b1113468d22d5edd3e402949498c5e7fca070"
++         and result["prior_install_status"]["outer_exit_code"]==1
++         and result["prior_install_status"]["pip_return_code"]==0
++         and result["prior_install_status"]["first_error"]["message"]=="one_wheel_RECORD",
++         "C2_creation_C3_actual_failure_and_C4_verification_are_separate")
++    need(result["installed_files"]==auth["verification_files"]["INSTALLED_FILES.json"]
++         and result["record_check"]==auth["verification_files"]["RECORD_CHECK.json"]
+-         and not result["observed"]["cleanup_errors"] and result["pip_return_code"]==0
+-         and result["source_manifest"]==C_PIN and result["runtime_qualification_completed"] is False,
+-         "actual_same_closed_offline_install")
+-    actual_H(result["archive_H"]); actual_H(result["venv_H"])
+-    need(result["creation_source_manifest"]==CREATION_PIN and result["venv_H"]==CREATION_H
+-         and all(result["installer_platform_configuration"][k] is False
+-                 for k in ("include_lsb","include_uname","include_oslevel")),
+-         "same_C2_creation_and_C3_offline_platform_configuration")
+-    need(result["installed_files"]==auth["install_files"]["INSTALLED_FILES.json"]
+-         and result["record_check"]==auth["install_files"]["RECORD_CHECK.json"]
+          and saved["RECORD_CHECK.json"]["passed"] is True and len(saved["RECORD_CHECK.json"]["distributions"])==11,
+          "whole_original_wheel_RECORD_evidence")
+     archive_mf=original_json(stage,ARCHIVES/"MANIFEST.json",result["archive_files"]["MANIFEST.json"])
+@@ -164,8 +168,10 @@
+     extra_calls=stage.files.obs["read_calls"]+sum((v["bytes"]+1048575)//1048576+1 for v in future)+256
+     extra_opens=stage.files.obs["opens"]+len(future)+32
+     need(extra_bytes<=4<<30 and extra_calls<=131072 and extra_opens<=65536,"fixed_full_verification_budget_preflight")
++    stage.result.update(source_manifest=mfpin,authorization=authpin,verification_H=auth["verification_H"],
++        verification_files=auth["verification_files"],verification_source_manifest=C_PIN,
++        prior_install_H=result["prior_install_H"],prior_install_files=result["prior_install_files"],
++        prior_install_source_manifest=INSTALL_PIN,creation_source_manifest=CREATION_PIN,creation_H=CREATION_H,
+-    stage.result.update(source_manifest=mfpin,authorization=authpin,install_H=auth["install_H"],
+-        install_files=auth["install_files"],creation_source_manifest=CREATION_PIN,creation_H=CREATION_H,
+         planned_verification_upper=dict(reserved_bytes=extra_bytes,
+         read_calls=extra_calls,opens=extra_opens),old_runtime=RUNTIME_PIN,old_extra=EXTRA_PIN)
+     records=module(stage,"recovery_record_check",MATERIALIZATION/"recovery_record_check.py",RECORD_PIN)
+--- a/REQUESTS.proposed.json
++++ b/REQUESTS.proposed.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.runtime-epoch-request.v1","source_only":true,"dispatch_authorized":false,"program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v3/qualify_runtime_epoch.py","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_EPOCH_V3_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","key":"ndu-e96-physical-runtime-epoch-282018167c22-v3","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/EPOCH_V3_AUTHORIZATION.json","output":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/epoch_v3","H_seconds":300,"work_seconds":240,"final_seconds":280,"memory_bytes":1073741824,"CPU_percent":100,"output_bytes":67108864,"output_files":16,"original_qualification_plan_output_file_cap":128,"registered_verification":{"reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"preflight":"Actual closed installed/703/archive/source pins determine a conservative remaining upper; no cap increase on failure.","scope":"Explicit verification reads. Python/extension import I/O is not misreported as this counter.","bootstrap_calls":1,"bootstrap_reserved_bytes":10717},"finite_cases":9,"finite_API_calls":54,"synthetic_linear_calls":1,"synthetic_linear_MAC":4,"research_model_calls":0,"reverse_API_calls":0,"LP_calls":0,"requires":"Actual C4 verification-only H0 with all four outputs, preserved original C3 H1/pip0 and C2 creation H0, full installed/12 archives bytes, Root source publication and new AUTH.","actual":null}
+-{"schema":"hepta.e96.runtime-epoch-request.v1","source_only":true,"dispatch_authorized":false,"program":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python","argv_template":["-I","-S","-B","/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v2/qualify_runtime_epoch.py","ACTUAL_SOURCE_MANIFEST_SHA","ACTUAL_EPOCH_V2_AUTHORIZATION_SHA"],"cwd":"/home/qian-qi/.cache","key":"ndu-e96-physical-runtime-epoch-282018167c22-v2","authorization_path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/EPOCH_V2_AUTHORIZATION.json","output":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/epoch_v2","H_seconds":300,"work_seconds":240,"final_seconds":280,"memory_bytes":1073741824,"CPU_percent":100,"output_bytes":67108864,"output_files":16,"original_qualification_plan_output_file_cap":128,"registered_verification":{"reserved_bytes":4294967296,"read_calls":131072,"opens":65536,"preflight":"Actual closed installed/703/archive/source pins determine a conservative remaining upper; no cap increase on failure.","scope":"Explicit verification reads. Python/extension import I/O is not misreported as this counter.","bootstrap_calls":1,"bootstrap_reserved_bytes":10566},"finite_cases":9,"finite_API_calls":54,"synthetic_linear_calls":1,"synthetic_linear_MAC":4,"research_model_calls":0,"reverse_API_calls":0,"LP_calls":0,"requires":"Actual C3 install-only H0 with complete/durable/terminal/bothEOF and all six install_v3 artifacts, original C2 creation H0, Root review/publication and exact AUTH.","actual":null}
+--- a/AUTHORIZATION_TEMPLATE.json
++++ b/AUTHORIZATION_TEMPLATE.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.runtime-epoch-authorization.v1","authorization_is_actual":false,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","source_manifest_sha256":null,"source_publication_receipt":null,"idempotency_key":"ndu-e96-physical-runtime-epoch-282018167c22-v3","verification_H":{"job_id":null,"request_digest":null,"exit_code":null,"complete":null,"durable":null,"terminal_confirmed":null,"stdout_eof":null,"stderr_eof":null},"verification_files":{"RESULT.json":{"bytes":null,"sha256":null},"MANIFEST.json":{"bytes":null,"sha256":null},"INSTALLED_FILES.json":{"bytes":null,"sha256":null},"RECORD_CHECK.json":{"bytes":null,"sha256":null}}}
+-{"schema":"hepta.e96.runtime-epoch-authorization.v1","authorization_is_actual":false,"owned_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1","source_manifest_sha256":null,"install_H":{"job_id":null,"request_digest":null,"exit_code":null,"complete":null,"durable":null,"terminal_confirmed":null,"stdout_eof":null,"stderr_eof":null},"install_files":{"RESULT.json":{"bytes":null,"sha256":null},"MANIFEST.json":{"bytes":null,"sha256":null},"INSTALLED_FILES.json":{"bytes":null,"sha256":null},"RECORD_CHECK.json":{"bytes":null,"sha256":null},"PIP_REPORT.json":{"bytes":null,"sha256":null},"requirements.txt":{"bytes":null,"sha256":null}},"source_publication_receipt":null,"idempotency_key":"ndu-e96-physical-runtime-epoch-282018167c22-v2"}
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,1 +1,1 @@
++{"schema":"hepta.e96.runtime-epoch-bindings.v1","original_runtime":{"path":"/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution/RUNTIME.json","bytes":7555,"sha256":"af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343"},"original_extra":{"path":"/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution/RUNTIME_EXTRA.json","bytes":190225,"sha256":"e1a9c84ba624ec090e277ab9d1249df121efa291ea6cb862204afa1f3c614e93","full_read_confirmed":true,"declared_files":703,"original_bytes_sum":26937531,"system_files":692,"relocated_numpy_RNG_files":11},"qualification_plan":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1/QUALIFICATION_PLAN.json","bytes":2627,"sha256":"80aeac59dbfedcd57ab339c0ada304011b740afc35384c6b4fcf12c666b023ff"},"imported_parent_modules":{"recovery_install_io.py":{"bytes":10716,"sha256":"5ab57994537d3296cd72e6f265ac60d8a6724146ce757f469811a34c33650474"},"recovery_record_check.py":{"bytes":7867,"sha256":"a907d473724ec341e406e07c9dbe2305a12e89dcab5a52dc9aef8852fb1f1721"}},"old_epoch_and_failures_unchanged":true,"new_endpoint_gate_implemented_here":false,"original_creation_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/SOURCE_MANIFEST.json","bytes":1710,"sha256":"4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f"},"original_creation_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"parent_epoch_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v2/SOURCE_MANIFEST.json","bytes":981,"sha256":"7a8b582de8f005b58a77b570b7bdec5eee9f9f629eb70bee48d4a0945e75f203"},"verification_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4/SOURCE_MANIFEST.json","bytes":1532,"sha256":"1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03"},"verification_source_publication":null,"verification_actual":null,"verification_actual_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/verification_v4","original_install_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/SOURCE_MANIFEST.json","bytes":1213,"sha256":"52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208"},"original_failed_install_H":{"job_id":"1a2aa2609eb-d253-20c3e","request_digest":"6e212f5628984ec32596f2269c3b1113468d22d5edd3e402949498c5e7fca070","exit_code":1,"complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true}}
+-{"schema":"hepta.e96.runtime-epoch-bindings.v1","materialization_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/SOURCE_MANIFEST.json","bytes":1213,"sha256":"52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208"},"materialization_source_publication":null,"materialization_actual":null,"original_runtime":{"path":"/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution/RUNTIME.json","bytes":7555,"sha256":"af63a277d4a8650bd5cf16424602a457dcde21d3c2797ecb021d4224814ac343"},"original_extra":{"path":"/home/qian-qi/.cache/ndu-e96-robust-endpoint-runtime-282018167c22-v2/frozen_v1/execution/RUNTIME_EXTRA.json","bytes":190225,"sha256":"e1a9c84ba624ec090e277ab9d1249df121efa291ea6cb862204afa1f3c614e93","full_read_confirmed":true,"declared_files":703,"original_bytes_sum":26937531,"system_files":692,"relocated_numpy_RNG_files":11},"qualification_plan":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1/QUALIFICATION_PLAN.json","bytes":2627,"sha256":"80aeac59dbfedcd57ab339c0ada304011b740afc35384c6b4fcf12c666b023ff"},"imported_parent_modules":{"recovery_install_io.py":{"bytes":10565,"sha256":"67e25ce3f23ce6cebde97a4519c2c7dbd7867dcf853b26a2c234a5b6b49f2dda"},"recovery_record_check.py":{"bytes":7748,"sha256":"c5c85ddcd435efc505f11856f21010297df4be8e47e03987d9eeb5e9444815eb"}},"old_epoch_and_failures_unchanged":true,"new_endpoint_gate_implemented_here":false,"materialization_actual_root":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/install_v3","original_creation_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v2/SOURCE_MANIFEST.json","bytes":1710,"sha256":"4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f"},"original_creation_H":{"complete":true,"durable":true,"exit_code":0,"job_id":"1a2aa170d84-d253-20a73","request_digest":"2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2","stderr_eof":true,"stdout_eof":true,"terminal_confirmed":true},"parent_epoch_source_manifest":{"path":"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v1/SOURCE_MANIFEST.json","bytes":1256,"sha256":"b7ce5ec6122c7b4e2c4f7868019e5f5adc0fac1315b581a867bc5b6fb0c285fc"}}
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,25 +1,35 @@
++# 新物理运行库资格 D3：C2 创建、C3 安装失败、C4 验证分别绑定
++
++## 明确前提与原失败
++
++本包 source-only，保留未执行 D1/D2、C2安装失败和C3实际H1。C3 的 pip 返回0而 RECORD 唯一性检查失败，不能作为整体H0使用。D3只在新的C4 verification-only阶段真实H0、完整持久终态/双EOF、四件原件相接后运行；C4不安装、不改VENV，其完整installed SHA/metadata/原与installed RECORD是新的验证依据。
++
++D3显式固定 C4源MF1532 B/1c2af379…和两个helper新SHA；同时单列C3源MF1213 B/52d065a9…与原H1、pip0/one_wheel_RECORD，以及C2创建源MF1710 B/4a26c41d…/原H0。没有将不同阶段source或exit合并。AUTH字段改为verification_H/verification_files，正常四件为RESULT、MANIFEST、INSTALLED_FILES、RECORD_CHECK；C3旧pip report/requirements的来源在C4固定原件链内。
++
++## 保留的完整物理字节门
++
++完整当前VENV逐SHA并与C4 INSTALLED_FILES/自然metadata相等；全部原12archives、当前安装文件初末完整复核。C4的自然metadata依据已明确是原C3 owned_before_result的venv/投影，目录entries从C4新初始inventory取得，D3不假造C3缺失字段。
++
++原14关键文件、703个原范围标准库/RNG文件规则不变：692系统路径保留，11 RNG成员平移新SITE；原字节SHA保持，新自然inode/nlink/mode/uid/gid/时间另记。系统软链接链按原target核；不制造旧hardlink或继承旧libc10恢复H。
++
++全stdlib的.py/.so集合仍等于703表的系统部分，未知成员/不可读目录拒绝；已安装库完整SHA覆盖全部文件，未以dist-info替全库。D3不声称动态系统库或整个硬件ISA的形式正确性。
++
++## 原9例与54API
++
++epoch_runtime.py与D2/D1逐字相同。完整来源门后才导入NumPy2.3.5/Torch2.14.0+cpu；两个package entry、PCG64/SeedSequence和文件型sys.modules都落固定来源。torch.classes/torch.ops仍用exact type/name/sentinel/三方身份，不把虚拟文件名resolve成cwd路径。
++
++八个预声明F64字做numpy→torch→numpy原字节复制往返：正负0、正负最小subnormal、最小normal、1、最大正负有限值。另一个2×2 CPU F64 linear期望[2.75,5.75]，完整54 API attempted/returned单列，1 synthetic linear/4 MAC；研究模型、AD/LP/reverse为0。固定线程1/1、FE_TONEAREST、grad开启/inference关闭前后核对。有限例不声称任意浮点/模型功能正确。
++
++## 原预算与真实终态
++
++H300/work240/final280、1GiB/CPU100、64MiB/16输出、恢复根4GiB/65536entries保持。Files显式读预约4GiB/131072calls/65536opens；以真实installed/archive/703/source pins算初末剩余界，超帽失败不升限。bootstrap一次10717 B预约单列。导入器内部I/O不冒充显式读账。
++
++C4通用最终化保留全部输入末次SHA、metadata、结果pin、完整输出集合、stdout后截止；D3随后再核原runtime软链接/自然metadata及同一截止。迟到失败仍保存POST_FINAL_RUNTIME_FAILED/H非零，旧RESULT不能替代H终态。权限仍只有新epoch_v3 output写，网络/子进程拒绝；无pip、无安装、无VENV写权限。
++
++## 新身份与后继
++
++新源epoch_review_v3、output epoch_v3、AUTH EPOCH_V3_AUTHORIZATION.json、唯一key尾v3；旧所有目录不写。D3结果以verification_H/verification_files和prior_install_H/prior_install_files分别保存新H0依据与旧H1，source MF同样分列。
++
++后继端点须消费本D3实际五文件、新14/703 profile和完整installed epoch；不能继续用D2/旧C3成功模板。原pure-interior alpha0/24字值资格不代替物理资格。原3seed/512ID/96列/r=1/16/eta5/epsilon1/512/8步first-five-gates和独立robust后诊断不改。最终端点仍需独立source publication、同一10state和prelaunch实际通过。
++
++当前只做精确源码差分、全文回读，未执行C4/D3/导入/54API/H/模型/安装/Git。所有尚未执行的actual字段保持null；Root唯一派发和发布。
+-# 新物理运行库有限资格 D2：C3 安装与原 C2 创建分列
+-## 同一恢复链与实际前提
+-本包只消费 materialization_review_v3 的实际 install H0、完整持久双 EOF 及六件完整安装原件。C3 源 MF 固定 1213 B / 52d065a9…；当前 install H、结果、publication 均未知，不在此稿填写成功。旧失踪 venv、word ENOENT/127 和 B timeout/1 原件保留。
+-D 在新 venv/bin/python 以 -I -S -B 启动，显式追加唯一新 SITE；不执行 pip、不安装、不建另一运行库。重用 C 的有界 Files、完整库存和最终化方法，只加新 epoch 结果路径、240/280 秒及输出预预约。旧所有 gate/source 不改。
+-## 完整物理字节依据
+-完整安装文件表必须与 C 的 INSTALLED_FILES、自然 metadata 完全一致。全部文件初末逐 SHA，原十二 archive 初末逐 SHA；已完成的 original/installed RECORD 闭合证据与同一 C source/H 相接，未用版本文字替代全库。
+-原 RUNTIME 的 Python/libpython、四 NumPy、七 Torch 关键字节不变；新 pyvenv.cfg 和 Python 路径采用 C 真实新身份，共十四个明确文件。原 nlink10/3/旧恢复 H 不继承，也不制造硬链接。
+-原 RUNTIME_EXTRA 190225 B / e1a9c84b…已完整只读确认：703 条，共26937531 B；其中692条系统路径保留，11条 NumPy RNG 显式平移到新 SITE。系统三组既有符号链接逐个按原 target 检查，最终目标全 SHA；新自然 inode/nlink/mode/uid/gid/时间另记。
+-std lib 目录名集仍须恰好覆盖原 .py/.so 集合，新增未知文件不静默通过；/usr/lib/python314.zip 仍须不存在。扫描错误传播，不跳过不可读目录。D 不声称覆盖任意硬件 ISA 或所有非文件原生代码的来源。
+-## 实际导入与有限数值
+-先完成全库和703来源门，再导入 NumPy2.3.5/Torch2.14.0+cpu；两个 entry 与 PCG64/SeedSequence 实现路径匹配新文件表。文件型 sys.modules 的实际绝对路径限于固定 stdlib/新完整 installed/source 集合。
+-torch.classes/torch.ops 只按固定 owner/class/name/sentinel 和三方对象身份识别，不把两个虚拟文件名 resolve 成 cwd 文件；真实 _classes/_ops 仍在完整已安装文件 SHA 集内。无 __file__ 的名字另列，不伪填文件身份。
+-threads=1/1、FE_TONEAREST、grad开启/inference关闭前后检查。八个原预声明 binary64 字值逐个 NumPy→Torch→NumPy 字节往返，包含正负零、最小正负 subnormal、最小 normal、1及最大正负有限值；没有以少量例子声称全域浮点正确。
+-仅一项预声明 CPU F64 synthetic linear：输入[[1,2],[3,4]]、weight[[0.5,1]]、bias[0.25]，期望原始字节为[2.75,5.75]。共9 cases、54个显式 API，每项 attempted/returned 单列；唯一 synthetic linear=1、4 MAC，研究模型、reverse、LP均0。线性计算用 no_grad，退出后恢复原 grad 状态。
+-任一正常错误/超时均保留首错和已发生费用。每个有限 API 前后核同一截止，返回后超时仍记 returned 并让整体失败；预声明全部完成后才标合格。
+-## 预算和最终事实
+-H300/work240/final280、1 GiB、CPU100 保持原 D 计划。输出64 MiB；本实现最多16件，比原128更窄，写前累计预约。完整恢复根仍4 GiB/65536项，包含失败归档与分段。
+-显式校验读取仍4 GiB/131072次/65536 open；按真实已闭合 installed、archive、703及全部source pins先算保守初末上界。超过原帽直接失败，不升限。bootstrap另一次10566 B预约。导入器内部I/O不冒称为这些显式 counters。
+-C 通用最终化核全部原件、当前 venv metadata、结果和 MF 的末次 pin、完整库存、stdout后截止；D随后再核全部系统链接/自然 metadata 和同一截止，迟到失败保存POST_FINAL_RUNTIME_FAILED/H非零，旧 RESULT 不能替代实际终态。
+-Python tempfile 的目录缓存明确置于新资格 output，避免隐式探测旧临时目录；收尾实际全部输出文件必须与保存集合一致。Python audit 只允许新资格 output 内写入；网络/子进程请求拒绝并记录，被抑制的文件修改拒绝仍整体失败。这是 Python 可见边界，不声称任意 native 系统 sandbox。
+-## 后继与当前状态
+-D 通过也仅证明本固定新库身份与9个有限例。后续需独立新 endpoint gate/profile、同一十状态与 prelaunch；原三seed纯内点物理五门、epsilon鲁棒结果仍未运行。最终源码不得把新 epoch 伪称旧 runtime/source 字节相等。
+-当前只有 create-only 源码/文档和全文回读；所有 actual 字段 null，未执行 H、导入数值库、54 API、模型或安装。Root 唯一 dispatcher/Git publisher；source_publication_receipt 由 Root 审核实际正常ref，不在资格中伪造 git exit。
+-## 相对未执行 D1 的限定修改
+-原 epoch_review_v1 保持不改。本版只换 C3 source/IO pins、install_v3 输入和独立 epoch_v2 输出/AUTH/key；epoch_runtime.py 全字节复用，9例/54 API、703/14文件、资源/截止及拒绝门保持。C2 创建 H0 与其源MF另核，不能把 C3 源误说成原创建源；C3平台三个外部命令来源关闭的实际配置也须由其成功原件证明。C2安装H1和全部旧目录保留，本版没有实际安装/资格结果。

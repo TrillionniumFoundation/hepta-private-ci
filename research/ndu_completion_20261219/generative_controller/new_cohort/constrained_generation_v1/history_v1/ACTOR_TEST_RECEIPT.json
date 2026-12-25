@@ -1,0 +1,28 @@
+{
+  "fixed_archives": 8,
+  "gpu_calls": 0,
+  "initial_suite": {
+    "bundle_sha256": "ff00d15f8984c82b619fd9422e8f3fdaeb3b7c52eee9f98afd69d6f2037eca9a",
+    "cases": 6,
+    "command": "python -m unittest test_actor_admission -v",
+    "passed_cases": 6,
+    "source_sha256": "924962cdc36950841e99d4cf3fecbfbb38cde427b2a1d9d600d52cd6f112fecd",
+    "unit_tests": 2
+  },
+  "intermediate_failure": "PROVENANCE_PROBE_FAILURE.json",
+  "invalid_input_guards_unchanged_since_initial_suite": true,
+  "latest_targeted_probe": {
+    "bundle_sha256": "22e8ec07fffbb56d6d8e5c8cb5a49726211fe757de14930160019dffae318c72",
+    "command": "python -m unittest test_actor_admission.ActorAdmissionTests.test_valid_inputs_stop_before_any_dependency_install_or_model -v",
+    "passed": 1,
+    "purpose": "Final source/module admission and pure platform provenance reach intentional dependency stop before Torch import",
+    "source_sha256": "3265848f8647ee5fc570975fbcd0186cf62964f3ac9d67f5ee1f122f1161eac8",
+    "tests": 1
+  },
+  "live_tokenizer_processor_model_gates": "pending mandatory runtime preflight; no neural result claimed",
+  "model_calls": 0,
+  "network_calls": 0,
+  "provider_artifacts": 12,
+  "remote_tasks": 0,
+  "schema": "hepta.ndu.constrained-actor-local-validation.v1"
+}

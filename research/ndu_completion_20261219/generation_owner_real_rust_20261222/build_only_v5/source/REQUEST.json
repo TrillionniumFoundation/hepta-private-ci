@@ -1,0 +1,30 @@
+{
+  "schema": "ndu.owner.build-only-request.v5",
+  "dispatch_by_root_only": true,
+  "source_freeze": {
+    "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1/SOURCE_FREEZE.json",
+    "bytes": 13573,
+    "sha256": "0bae7132e5494e1765054fc3c7e1945721c1695b4beb8b19dfa317e3ce2c8bc1"
+  },
+  "actual_auth_path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/transport_v1/BUILD_AUTH.json",
+  "no_materialize_request": true,
+  "must_not_dispatch_template": true,
+  "build": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1/run_stage.py",
+      "0bae7132e5494e1765054fc3c7e1945721c1695b4beb8b19dfa317e3ce2c8bc1",
+      "build",
+      "REPLACE_WITH_ACTUAL_BUILD_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-generation-owner-rust-eight-tests-282018167c22-v5"
+  }
+}

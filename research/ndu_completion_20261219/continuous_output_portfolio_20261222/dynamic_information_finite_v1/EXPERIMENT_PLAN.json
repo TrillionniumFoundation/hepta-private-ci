@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.dynamic-information.finite-experiment-plan.v1",
+  "status_at_freeze": "source_only_not_run",
+  "parent_publication": "40c982d3a63e7c0fac9ab334931efd145ffbc8ce",
+  "intended_prefix": "research/ndu_completion_20261219/continuous_output_portfolio_20261222/dynamic_information_finite_v1/",
+  "execution": "Freeze all source and read it back, then invoke finiteInformationFiles once in session JavaScript. No H, host program, model, RNG, AD, exp/log, LP, SMT, or ref changes.",
+  "entropic": {
+    "decision_horizon": 2,
+    "hidden_states": [
+      0,
+      1
+    ],
+    "public_initial_observations": [
+      0,
+      1
+    ],
+    "first_actions": [
+      0,
+      1
+    ],
+    "next_observations": [
+      0,
+      1
+    ],
+    "terminal_actions": [
+      0,
+      1
+    ],
+    "prefix_atoms": "O and X independent fair; each (O,X) atom has physical mass 1/4. D=1 if O=X, otherwise 1/4. Prefix physical cost is 0 in this toy.",
+    "observation_protocol": "Only O, own u, and y are available to the policy. X,D,q,c and terminal hidden cost are not revealed before terminal action. Costs are audited physically; this is not a claim about the real owner's observations.",
+    "kernel_rows": [
+      {
+        "u": 0,
+        "physical_y_given_x": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "q_by_x": [
+          "1",
+          "1"
+        ],
+        "cost_by_x": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "u": 1,
+        "physical_y_given_x": [
+          [
+            "3/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ],
+        "q_by_x": [
+          "2",
+          "1/2"
+        ],
+        "cost_by_x": [
+          "2",
+          "4"
+        ]
+      }
+    ],
+    "terminal": "Y_a(X)=1/2 when a=X, otherwise 1; terminal physical cost is 1 for X=0, 3 for X=1. q denotes an exponential reward multiplier, not q+ probability.",
+    "objective": "E[D*q*Y]+lambda*E[c+cT], averaged over O only after conditional decisions. All branch probabilities are physical and strictly positive.",
+    "hard_budget": "Require c_u(X)+cT(X)<=cap for every physical-support X. Terminal actions have identical physical cost. Audit inadmissible prescriptions and retain their values; never use a risk-weighted expected cost to authorize them.",
+    "policies": "mask bits 0,1 give u(O). Bit 2+4*O+2*u+y gives a(O,u,y). Include all 8 continuation choices even when unvisited under the root bits.",
+    "complete_prescriptions": 1024,
+    "distinct_realized_trees": 64,
+    "extensions_per_realized_tree": 16,
+    "direct_paths_per_prescription": 8,
+    "direct_paths": 8192,
+    "erased_O": "Require both root u choices and all continuation choices to agree across O. Exactly 32 complete prescriptions (8 realized trees). Also solve its correct coarser filter from pi=(1/2,1/2), sigma=(5/16,5/16).",
+    "profile_oracles": [
+      {
+        "name": "entropic_unpriced_budget7",
+        "lambda": "0",
+        "cap": 7,
+        "valid": 1024,
+        "rejected": 0,
+        "erased_valid": 32,
+        "full_min": "11/32",
+        "erased_min": "15/32",
+        "gap": "1/8",
+        "first_mask": 514,
+        "first_M": "11/32",
+        "first_C": "4",
+        "minimizers": 16,
+        "erased_minimizers": 20
+      },
+      {
+        "name": "entropic_physical_lambda_quarter_budget7",
+        "lambda": "1/4",
+        "cap": 7,
+        "valid": 1024,
+        "rejected": 0,
+        "erased_valid": 32,
+        "full_min": "9/8",
+        "erased_min": "39/32",
+        "gap": "3/32",
+        "first_mask": 192,
+        "first_M": "3/8",
+        "first_C": "3",
+        "minimizers": 16,
+        "erased_minimizers": 16
+      },
+      {
+        "name": "entropic_unpriced_budget4",
+        "lambda": "0",
+        "cap": 4,
+        "valid": 256,
+        "rejected": 768,
+        "erased_valid": 16,
+        "full_min": "3/8",
+        "erased_min": "15/32",
+        "gap": "3/32",
+        "first_mask": 192,
+        "first_M": "3/8",
+        "first_C": "3",
+        "minimizers": 16,
+        "erased_minimizers": 16
+      }
+    ],
+    "filter": "ell=pi P1; sigma'=sigma Q/ell; pi'=pi P/ell; d'=d*r/ell; xi'=xi*ell/r=lambda/d'. Compute W and d*w separately. Preserve the common X/D atom. Risk masses r need not sum to 1.",
+    "physical_cost_counterexample": {
+      "O": 0,
+      "u": 1,
+      "correct_immediate": "3",
+      "wrong_sigma_immediate": "3/2",
+      "lambda": "1/4",
+      "correct_priced": "3/4",
+      "wrong_priced": "3/8"
+    }
+  },
+  "non_entropic": {
+    "phi": "exp(-eta*z)+exp(-2*eta*z), fixed eta>0; no numerical exponential is evaluated.",
+    "prefix": "L/H each probability 1/2. L has D=1/2. H has D=1/4 or 3/4 equiprobably. Same dummy physical state and E[D]=1/2, different E[D^2].",
+    "terminal": "A: Y=1. B: Y=1/4 with 27/40 or 2 with 13/40, conditionally independent of D. Physical costs are 0.",
+    "direct_quantity": "E[D*Y+(D*Y)^2]",
+    "filter_quantity": "sigma1*E[Y]+sigma2*E[Y^2]",
+    "complete_prescriptions": 4,
+    "direct_paths": 18,
+    "mask_values": [
+      "25/32",
+      "3987/5120",
+      "16167/20480",
+      "3223/4096"
+    ],
+    "full_min": "3987/5120",
+    "full_min_mask": 1,
+    "first_tilt_only_min": "25/32",
+    "gap": "13/5120",
+    "interpretation": "The first tilted moment is insufficient for this different fixed phi. Conditional same-phi tower is not disproved; retaining sigma1 and sigma2 restores this finite example."
+  },
+  "bounds": {
+    "rational_operations": 500000,
+    "registered_integer_checks": 5000000,
+    "gcd_modulo_steps": 5000000,
+    "integer_bits": 4096,
+    "comparisons": 30000,
+    "policy_prescriptions": 1024,
+    "direct_entropic_paths": 8192,
+    "filter_events": 36,
+    "terminal_candidates": 72,
+    "phi_prescriptions": 4,
+    "phi_paths": 18,
+    "derived_BigInt_primitive_upper_bound": 200000000,
+    "derived_bound_scope": "Coarse static bound on explicit BigInt arithmetic/comparisons in this frozen program, not an observed hardware instruction count. Each product/add/div is paired with ck; R invocations are bounded by ck, gcd has its own cap, and bit-length sign checks add only a fixed number per ck/reservation. String conversion work is bounded separately by 4096 bits and fixed loop/output sizes.",
+    "output_ascii_bytes": 262144,
+    "external_input_bytes": 0,
+    "runtime_scope": "No elapsed-time, memory-isolation, or generic JS-owner claim. These are explicit finite loop/arithmetic/serialization limits."
+  },
+  "outputs": [
+    "RESULT.json",
+    "POLICY_TABLES.json"
+  ],
+  "failure_semantics": "First arithmetic/assertion failure preserves stage, counters, completed profile records, partial policy table and filter audit with passed=false. No altered inputs or silent retry. Serializer overflow refuses the output and is reported as an outer failure, never a successful result.",
+  "evidence_boundary": "This exhausts only the declared finite kernels and policy classes. No real encoder, multimodal kernel, model epoch, shared neural parameter class, continuous HJB, optimal stopping/reset, or NDU training improvement is certified."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.candidate-seal.final-source-identities.v1",
+  "baseline_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "tested_source_archive": "SOURCE_V2_FULL.json",
+  "final_sources_runtime_retested": false,
+  "mechanical_change": "Clippy removed one redundant bytes.clone() in a test; then repository scoped just fmt; no production behavior edit.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 31896,
+      "sha256": "19beaa70db2f5e861435ef05e631d364d554997988b88f2b532a8d9012c9ced2",
+      "tested_sha256": "c46180962586788e02f39da33162eb69a5929b3d6e7520e02f88de3a979bcc21",
+      "post_clippy_sha256": "c46180962586788e02f39da33162eb69a5929b3d6e7520e02f88de3a979bcc21"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/local_candidate_completion.rs",
+      "bytes": 13584,
+      "sha256": "d3686ca126801a973085befdc7abafe699426e3c46745aa164aa65ef8787d236",
+      "tested_sha256": "7338f7d10fd6b00cbb09d7330248e327241068230d64676bfefe04b7d150d8db",
+      "post_clippy_sha256": "7338f7d10fd6b00cbb09d7330248e327241068230d64676bfefe04b7d150d8db"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "bytes": 38291,
+      "sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6",
+      "tested_sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6",
+      "post_clippy_sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "bytes": 9816,
+      "sha256": "6fe0f309a0fe71ff2f1f0385bd212a4de6d19dd038ea106a57b839f9d9815193",
+      "tested_sha256": "ff2f2026ce9f4692074438234efd55ae3c52d35b8df97c03d650e9b5abba0a82",
+      "post_clippy_sha256": "ff2f2026ce9f4692074438234efd55ae3c52d35b8df97c03d650e9b5abba0a82"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs",
+      "bytes": 9970,
+      "sha256": "e96f1899d4bd2539a18acd56492de3c35ddade6f5c65eac91efc71257ff7d952",
+      "tested_sha256": "35de4e05968963096bb72627b7a9603a9042e2cc0915ae94eb565ca7da4abb26",
+      "post_clippy_sha256": "35de4e05968963096bb72627b7a9603a9042e2cc0915ae94eb565ca7da4abb26"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "bytes": 17042,
+      "sha256": "d202430a0db47d62adb9a1a29fca490285150a0e07ac5ec0c500a19804fc0619",
+      "tested_sha256": "d202430a0db47d62adb9a1a29fca490285150a0e07ac5ec0c500a19804fc0619",
+      "post_clippy_sha256": "d202430a0db47d62adb9a1a29fca490285150a0e07ac5ec0c500a19804fc0619"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution/local_candidate_tests.rs",
+      "bytes": 14219,
+      "sha256": "a55dae83750e0ca32c999a9f0a7749eeb7d39fa1ab8422409cbaa95e2b7e4d1c",
+      "tested_sha256": "d282502c67de126de71d7cae4c35c9fa5ab12edbaffbdec0eb7e9201d2310a10",
+      "post_clippy_sha256": "252bb4dadd2d4f7634068b670e97ab3a73276781b25519b59c1ef55714a37013"
+    }
+  ],
+  "native_cli_source_restored_sha256": "a52be8c3409758cf50a1a1c748295bf33856ae31a8282ee6eb1690b67db2f20a",
+  "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+  "extra_untracked_files": "Only four .hepta-lock-* runtime write-lock artifacts; not source edits and excluded from publication."
+}

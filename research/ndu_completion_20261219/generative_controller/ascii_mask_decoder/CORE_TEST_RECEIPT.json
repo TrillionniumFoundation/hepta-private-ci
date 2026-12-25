@@ -1,0 +1,35 @@
+{
+  "command": "python -B -m unittest -v test_mask_fsa",
+  "fixed_qwen_tokenizer_admission_passed": false,
+  "result": {
+    "chunk_id": "8a4fd2",
+    "exit_code": 0,
+    "original_token_count": 432,
+    "output": "test_current_cohort_damage_convention_is_checked_separately (test_mask_fsa.MaskFSATests.test_current_cohort_damage_convention_is_checked_separately) ... ok\ntest_dead_end_tokens_are_removed_before_dispatch (test_mask_fsa.MaskFSATests.test_dead_end_tokens_are_removed_before_dispatch) ... ok\ntest_each_hole_admits_only_printable_nonspace_nonunderscore (test_mask_fsa.MaskFSATests.test_each_hole_admits_only_printable_nonspace_nonunderscore) ... ok\ntest_empty_language_word_requires_one_terminal_eos (test_mask_fsa.MaskFSATests.test_empty_language_word_requires_one_terminal_eos) ... ok\ntest_eos_must_be_last_and_only_after_complete_length (test_mask_fsa.MaskFSATests.test_eos_must_be_last_and_only_after_complete_length) ... ok\ntest_finite_language_equals_independent_character_enumeration (test_mask_fsa.MaskFSATests.test_finite_language_equals_independent_character_enumeration) ... ok\ntest_input_table_mutation_cannot_change_compiled_transitions (test_mask_fsa.MaskFSATests.test_input_table_mutation_cannot_change_compiled_transitions) ... ok\ntest_invalid_or_zero_progress_token_bytes_are_rejected (test_mask_fsa.MaskFSATests.test_invalid_or_zero_progress_token_bytes_are_rejected) ... ok\ntest_known_spaces_and_quotes_are_preserved_without_cleanup (test_mask_fsa.MaskFSATests.test_known_spaces_and_quotes_are_preserved_without_cleanup) ... ok\ntest_longest_single_byte_path_uses_exactly_64_tokens (test_mask_fsa.MaskFSATests.test_longest_single_byte_path_uses_exactly_64_tokens) ... ok\ntest_token_may_cross_known_hole_and_space_positions (test_mask_fsa.MaskFSATests.test_token_may_cross_known_hole_and_space_positions) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.007s\n\nOK\n",
+    "wall_time_seconds": 0.032691471
+  },
+  "schema": "hepta.ndu.ascii-mask-core-tests.v1",
+  "scope": "Pure local token-byte FSA; no actual tokenizer, model, GPU, remote execution, or scoring-only targets",
+  "source_files": [
+    {
+      "bytes": 6393,
+      "path": "mask_fsa.py",
+      "sha256": "2300311d6a64447232172bbd58b1706008db8e850f554d98eaabf738a3751e05"
+    },
+    {
+      "bytes": 5861,
+      "path": "test_mask_fsa.py",
+      "sha256": "fa2f2b8f94e38458dfa8836129f56790b18deb348161a436721b55aeb61954b3"
+    },
+    {
+      "bytes": 4558,
+      "path": "PLAN.json",
+      "sha256": "d9224a9150eb64c112b487903aa9a03fcd2db97e632102e7a63d72acf6bd75b8"
+    },
+    {
+      "bytes": 7589,
+      "path": "PROOF_ZH.md",
+      "sha256": "8814ff97915bfa1c9fe89346a2ebee45734d1e18abd2eeb8732a12feb921952d"
+    }
+  ]
+}

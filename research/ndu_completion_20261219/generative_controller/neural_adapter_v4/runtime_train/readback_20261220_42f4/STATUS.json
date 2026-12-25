@@ -1,0 +1,109 @@
+{
+  "assembled_at_utc": "2026-12-20T08:22:46.858820+00:00",
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "current_original_directory_observation": {
+    "absence_or_provider_completion_claim": false,
+    "depth": 1,
+    "returned_listing": "source.py only"
+  },
+  "last_historical_router_observation": {
+    "not_reclassified_as_current_row_read": true,
+    "source": "../recovery_20261220/INSPECT_RECEIPT.json",
+    "state": "RECONCILIATION_REQUIRED",
+    "updated_at": "2026-12-20T05:39:09.390622+00:00"
+  },
+  "new_readonly_observer": {
+    "actual_query_execution": "unknown",
+    "automatic_retry": false,
+    "created_at_utc": "2026-12-20T08:20:22.014000+00:00",
+    "host": "rog",
+    "idempotency_key": "ndu-42f4-v4-readonly-router-row-20261220-v1",
+    "job_id": "1a292899d7e-774e-bd35",
+    "launch_state": "launch_unknown",
+    "launch_status_authoritative": false,
+    "log_read_01": {
+      "category": "configured_host_connection_closed",
+      "retained_at_utc": "2026-12-20T08:21:21.079Z",
+      "row_result_obtained": false,
+      "tool_is_error": true
+    },
+    "new_business_key_created": false,
+    "new_original_business_row_obtained": false,
+    "observer_started_again": false,
+    "request_digest": "8c43ea7bfd0c8113027b91292f09cbf9ef7db0e55f6be3272c0816278ff259f9",
+    "status_read_01": {
+      "category": "bound_job_directory_not_found",
+      "retained_at_utc": "2026-12-20T08:21:21.072Z",
+      "terminal_result_obtained": false,
+      "tool_is_error": true
+    }
+  },
+  "original_provider_observer": {
+    "exit_code": 2,
+    "host": "rog",
+    "job_id": "1a29201670b-774e-b676",
+    "meaning": "Fresh native retrieval of the same historical observer result, not a fresh provider query.",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "stdout": {
+      "bytes": 60,
+      "decoded_json": {
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "status": "blocked"
+      },
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "terminal_at_utc": "2026-12-20T05:52:25.187000+00:00",
+    "terminal_publication_confirmed": true
+  },
+  "private_receipt_representations": {
+    "original_directory.json": {
+      "bytes": 549,
+      "sha256": "608446464c9881f0c6c8d7273229aefa5e6db0c6de97752ce0a44b4df59f027e"
+    },
+    "original_directory_alias_error.json": {
+      "bytes": 514,
+      "sha256": "da866b69052c32a01a9b172deac9e22e12bb67569dec23561d90a96a0a03039a"
+    },
+    "original_provider_read.json": {
+      "bytes": 972,
+      "sha256": "5285d7783b80973683bbc8320d33c5d62e662976f6a5d300aacbc194f92a6a27"
+    },
+    "original_provider_status.json": {
+      "bytes": 1147,
+      "sha256": "fd7d7ae2e50b569993ece12d523eee23b40fd0bc265b7fab32fad8064b2f7b26"
+    },
+    "sqlite_observer_launch.json": {
+      "bytes": 7976,
+      "sha256": "cad91b9287276d992b705c3a46c51b249b5ce659cc34218e2ea54678fce18df6"
+    },
+    "sqlite_observer_read_01.json": {
+      "bytes": 556,
+      "sha256": "bb38649f7326b467a4b6d157de6a22202367af7cb7f3b7814ac99a7c0bbea56d"
+    },
+    "sqlite_observer_status_01.json": {
+      "bytes": 734,
+      "sha256": "5e9a92a23be483da1cd4d0727e31b5ad37bffbd8d5966477d3e9615389576e1c"
+    }
+  },
+  "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "schema": "hepta.ndu.original-v4-current-readback-status.v1",
+  "scope": {
+    "business_mutation_by_observer_source": false,
+    "new_cloud_resource_allocation": false,
+    "original_training_replayed": false,
+    "provider_API_calls_by_observer_source": 0,
+    "provision_submit_reconcile_release_calls": 0,
+    "unrelated_business_rows_selected": false,
+    "whole_database_export": false
+  },
+  "still_unresolved": {
+    "actual_billable_allocation_cost": null,
+    "actual_gpu_seconds": null,
+    "actual_training_effects": "unknown",
+    "never_dispatched_confirmed": false,
+    "release_confirmed": false,
+    "retained_eligible_checkpoints_from_prior_evidence": 0
+  }
+}

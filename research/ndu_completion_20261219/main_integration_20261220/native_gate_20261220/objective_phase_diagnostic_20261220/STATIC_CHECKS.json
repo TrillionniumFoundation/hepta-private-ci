@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.ndu.objective-phase-timing-static-check.v1",
+  "scope": "static string and source identity checks only; no Rust compilation or execution",
+  "git_apply_check_exit_code": 0,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs",
+      "base_matches_original_331": true,
+      "worktree_matches_manifest": true,
+      "await_before": 40,
+      "await_after": 40,
+      "assertion_and_panic_macros": 17,
+      "assertion_and_panic_bytes_unchanged": true,
+      "tokio_attributes_unchanged": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+      "base_matches_original_331": true,
+      "worktree_matches_manifest": true,
+      "await_before": 22,
+      "await_after": 22,
+      "assertion_and_panic_macros": 38,
+      "assertion_and_panic_bytes_unchanged": true,
+      "tokio_attributes_unchanged": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay_tests.rs",
+      "base_matches_original_331": true,
+      "worktree_matches_manifest": true,
+      "await_before": 37,
+      "await_after": 37,
+      "assertion_and_panic_macros": 37,
+      "assertion_and_panic_bytes_unchanged": true,
+      "tokio_attributes_unchanged": true
+    }
+  ],
+  "production_sources_changed": false,
+  "worktree_patch_applied": false,
+  "checked_patch": {
+    "filename": "objective_input_phase_timing.patch",
+    "bytes": 18144,
+    "sha256": "965f82c0cf016afa2dbc74cf04349ecf0fde4a08a0530306683fc2dca95b47f4"
+  },
+  "git_apply_check_whitespace_error_exit_code": 0
+}

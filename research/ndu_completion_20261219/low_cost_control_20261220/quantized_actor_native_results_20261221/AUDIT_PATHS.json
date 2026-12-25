@@ -1,0 +1,230 @@
+{
+  "actor_ids": [
+    "pre_1103_blind",
+    "pre_1103_confidence",
+    "pre_1103_state",
+    "pre_2207_blind",
+    "pre_2207_confidence",
+    "pre_2207_state",
+    "pre_3301_blind",
+    "pre_3301_confidence",
+    "pre_3301_state",
+    "raw_1103_blind",
+    "raw_1103_confidence",
+    "raw_1103_state",
+    "raw_2207_blind",
+    "raw_2207_confidence",
+    "raw_2207_state",
+    "raw_3301_blind",
+    "raw_3301_confidence",
+    "raw_3301_state"
+  ],
+  "anchors": {
+    "execution_manifest": {
+      "bytes": 1414,
+      "sha256": "659d5a4e8e3dcb8efd4ee13bd9cb944f43504593f6e6033062cb6230c71ec21f"
+    },
+    "execution_terminal": {
+      "bytes": 2566,
+      "sha256": "f1d7748fbaac156a6c08a8b1c696d86ee284b90211e4dd45e51a3b5760f77e90"
+    },
+    "run_manifest": {
+      "bytes": 188061,
+      "sha256": "c1689a6d26cc8fb101eb26399990774c1e9c4554d5930812825a0a161f9a5568"
+    },
+    "run_result": {
+      "bytes": 52183,
+      "sha256": "e758b752a9d906d893271d1cb6be6a8166eac53d0f519aaeb23f762b7bc543ab"
+    }
+  },
+  "build_members": [
+    "profile.json",
+    "profiles_MANIFEST.json",
+    "quantized_SOURCE_FREEZE.json",
+    "native_SOURCE_FREEZE.json",
+    "actor.core.json",
+    "actor.o",
+    "actor.so",
+    "object.receipt.json",
+    "shared.receipt.json",
+    "object.commands.json",
+    "shared.commands.json",
+    "object.elapsed.json",
+    "shared.elapsed.json"
+  ],
+  "coverage": {
+    "full_generator_native": false,
+    "generator_arithmetic": "F64",
+    "new_generalization_evidence": false,
+    "old_f64_comparison_scope": "same visited feature vector and same 576-responsibility menu",
+    "path_ambiguous_f64_fallbacks": 0,
+    "path_outside_fast_domain_fallbacks": 0,
+    "quality_evaluation": false,
+    "softmax_probability_equivalence": false,
+    "targets_read": false,
+    "training": false,
+    "universal_old_f64_equivalence": false,
+    "unvisited_routes": [
+      "I",
+      "IT"
+    ],
+    "validation_or_test_or_external_read": false,
+    "visited_routes": [
+      "STOP",
+      "T",
+      "TI"
+    ]
+  },
+  "fixture_actor_id": "all",
+  "fixture_records": {
+    "expected_semantic_rows": {
+      "action_returned": 216,
+      "input_returned": 978,
+      "liability_menu": 55,
+      "menu_type_refusal": 54,
+      "score_range_refusal": 108,
+      "tie_or_singleton": 36
+    },
+    "native_calls": 0,
+    "path": "Q/artifacts/fixtures/all/records.jsonl"
+  },
+  "global_files": {
+    "E/MANIFEST.json": "flat; excludes itself",
+    "E/OUTER_TERMINAL.json": "actual collected outer process exit",
+    "Q/MANIFEST.json": "flat; excludes itself",
+    "Q/PATH_CATALOG.json": "all 18 build/integer pairs plus fixtures",
+    "Q/RESULT.json": "hepta.quantized-native.all-stages.v1",
+    "R/MANIFEST.json": "nested output_complete/files; excludes itself",
+    "R/RESULT.json": "hepta.quantized-native.overall.v1"
+  },
+  "integer_records": {
+    "before_rows_per_actor": 228,
+    "calls_per_actor": 228,
+    "glob": "Q/artifacts/integer/{actor}/cases.jsonl",
+    "normal_per_actor": 198,
+    "output_bytes": 24,
+    "output_format": "<3q",
+    "packed_status": "ABI high 32 bits, Core low 32 bits",
+    "refused_per_actor": 30,
+    "returned_rows_per_actor": 228,
+    "vector_length": 96
+  },
+  "ledger": {
+    "actions": [
+      "STOP",
+      "T",
+      "I"
+    ],
+    "allowed_fee_pairs": [
+      [
+        288,
+        0
+      ],
+      [
+        288,
+        288
+      ],
+      [
+        0,
+        288
+      ]
+    ],
+    "decision_reserve": 576,
+    "draft_macs": 5792,
+    "f64_dot_macs": 288,
+    "image_macs": 4928,
+    "max_decisions": 2,
+    "native_dot_macs": 288,
+    "text_macs": 3200
+  },
+  "model_or_native_rerun": false,
+  "observed_routes": {
+    "I": 0,
+    "IT": 0,
+    "STOP": 266,
+    "T": 515,
+    "TI": 11
+  },
+  "observed_totals": {
+    "actual_paths": 792,
+    "admission_refusals": 288,
+    "ambiguous_f64_decisions": 0,
+    "diagnostic_dyadic_products": 379584,
+    "diagnostic_f64_dot_macs": 379584,
+    "diagnostic_integer_oracle_macs": 379584,
+    "diagnostic_rng_replay_draws": 1318,
+    "direct_f64_action_differences": 0,
+    "exact_real_action_differences": 0,
+    "generator_linear_calls": 4242,
+    "legacy_action_differences": 0,
+    "native_policy_calls": 1318,
+    "outside_f64_decisions": 0,
+    "policy_f64_macs": 0,
+    "policy_linear_macs": 6704256,
+    "requests": 1080,
+    "strict_action_decisions": 1318
+  },
+  "path_records": {
+    "actual_per_actor": 44,
+    "budgets": [
+      5791,
+      5792,
+      6080,
+      6367,
+      6368,
+      10143,
+      10144,
+      11871,
+      11872,
+      14783,
+      14784,
+      15071,
+      15072,
+      18000,
+      36000
+    ],
+    "coordinates": [
+      "physical",
+      "virtual18k"
+    ],
+    "events_glob": "Q/artifacts/paths/{actor}/events.jsonl",
+    "glob": "Q/artifacts/paths/{actor}/records.jsonl",
+    "image_bytes": 512,
+    "image_encoding": "little-endian F64 hex",
+    "input_ids": [
+      1059,
+      205
+    ],
+    "payload_shape": {
+      "image": [
+        64
+      ],
+      "token": "integer 0..9"
+    },
+    "refused_per_actor": 16,
+    "rows_per_actor": 60
+  },
+  "phases": {
+    "build": 18,
+    "fixtures": 1,
+    "integer": 18,
+    "paths": 18
+  },
+  "read_only": true,
+  "roots": {
+    "E": "quantized_actor_native_run_20261221_execution",
+    "Q": "R/qualification",
+    "R": "quantized_actor_native_run_20261221"
+  },
+  "schema": "hepta.quantized-native.audit-path-map.v1",
+  "source_freeze_sha256": "69e6ab9eddfd4d0848aa312b3c8173c2f9fde87b583c9edf463e9fc8720c84d5",
+  "source_publication": "c4af43003921c5f4a7635deeb09b907d2fe5b01e",
+  "stage_paths": {
+    "Q/artifacts/{phase}/{actor}/MANIFEST.json": "flat full inner member set",
+    "Q/artifacts/{phase}/{actor}/RESULT.json": "scientific stage terminal",
+    "Q/dispatch/{phase}/{actor}/COMPLETION.json": "actual wrapper OS exit + files binding",
+    "Q/dispatch/{phase}/{actor}/SPEC.json": "exact stage request",
+    "Q/owned/{phase}/{actor}/MANIFEST.json": "nested output_complete/files",
+    "Q/owned/{phase}/{actor}/RESULT.json": "owned child OS exit + ECHILD + input identities"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "actual_tensor_execution_status": "pending; not executed by reviewer",
+  "closed_issue": {
+    "name": "FP32 products under ambient autocast",
+    "resolution": "Both legal_logits and log_distribution explicitly disable device autocast; normalized dtype is checked. Test has an actual CPU bfloat16 positive control and exact FP32-law equality with nonzero B."
+  },
+  "confirmed": [
+    "Detached base buffer is nonpersistent and not a parameter; the code never merges BA into base or an embedding.",
+    "Random A and zero B preserve base output while permitting an initial B gradient; the test checks zero A and nonzero B gradients.",
+    "Stored detached hidden vectors are replayed without rerunning a transformer; selected log probabilities and unchanged adapter identity are checked.",
+    "Only nonempty sorted unique legal support is evaluated; nonfinite logits and underflow that removes positive support fail.",
+    "Independent-pair surrogate has the correct 1/2 coefficient; enumerated four-path/16-pair autograd comparison checks the expected gradient and a shared-path zero-gradient counterexample."
+  ],
+  "gpu_calls": 0,
+  "label_files_read": false,
+  "model_calls": 0,
+  "remaining_caller_obligations": [
+    "Bind the frozen base/model identity separately: parameter_identity intentionally covers only adapter parameters and specification.",
+    "Use parameter-independent actual FSA supports and hidden states from the fixed body; match exact sampling/replay head, temperature and arithmetic.",
+    "Establish independent paired trajectories conditional on input and parameters; this helper and artificial enumeration do not establish runtime independence.",
+    "Retain output/gradient/update costs and failures; these checks are not evidence of semantic improvement or real decoder training."
+  ],
+  "reviewed_files": [
+    {
+      "bytes": 7468,
+      "name": "head_objective.py",
+      "sha256": "acd07fc68a0e90df0546cfa69c4e9cd0d2c18ab3db29acd4dc6ee9173a00ae45"
+    },
+    {
+      "bytes": 5831,
+      "name": "verify_head.py",
+      "sha256": "93e192007de43d60fdf0dad6895e922e9113000934b319d1dc61c0a47dfef511"
+    },
+    {
+      "bytes": 2913,
+      "name": "run_cloud_check.py",
+      "sha256": "45d6be99d6cff68e1d9b8f81a9c2acdc465c5236cf5011e45664a6e3071d7af2"
+    },
+    {
+      "bytes": 1881,
+      "name": "build_check_bundle.py",
+      "sha256": "713ae1d15d7b9bba6c5b2145a26ce89c141a72570d25fa11a11017b142934202"
+    },
+    {
+      "bytes": 17039,
+      "name": "cloud_check_bundle.py",
+      "sha256": "e6e9c1ad589ae0b8b42849bb6ec3c0ef94e794834fe94f7b3eb6060af6f5f0cf"
+    }
+  ],
+  "schema": "hepta.ndu.trainable-head-independent-static-review.v2",
+  "source_freeze_sha256": "545dc9e01ab3de436c75f586e576dcd6812f53b096bb693f897b6056fe94c94f",
+  "source_identity_and_bundle_originals_verified": true,
+  "source_review_passed": true
+}

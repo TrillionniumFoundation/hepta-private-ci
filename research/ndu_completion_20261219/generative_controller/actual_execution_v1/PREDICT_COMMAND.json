@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/predict_critic.py",
+    "--inputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/INPUTS.json",
+    "--outputs",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/OUTPUTS.json",
+    "--runtime",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/RUN_MANIFEST.json",
+    "--fixed",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_text_cohort_v1/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+    "--critics",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1/CRITICS.json",
+    "--critics-fixed",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_fit_v1/CRITICS_FIXED_BEFORE_TEST_SCORING.json",
+    "--out",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller/actual_decisions_v1"
+  ],
+  "cwd": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/generative_controller",
+  "started_utc": "2026-12-20T01:59:07.637824+00:00",
+  "target_argument_present": false
+}

@@ -1,0 +1,148 @@
+--- parent/run_internal_law.py
++++ qualification_source_v2/run_single_path_checks.py
+@@ -1,4 +1,4 @@
+-"""One bounded fixed stage: eighteen examples OR three paid internal-law snapshots."""
++"""Only the new sixteen nonzero single-path checks; inherited bounded outer and Epoch."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -10,8 +10,8 @@
+ import time
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1")
+-SOURCE = ROOT / "execution_source_v1"
++ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
++SOURCE = ROOT / "qualification_source_v2"
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+@@ -122,19 +122,19 @@
+     global FINAL_DEADLINE, OUTPUT, STAGE, OUTPUT_CAP
+     start = time.monotonic(); FINAL_DEADLINE = start + 280
+     parser = argparse.ArgumentParser(__doc__)
+-    parser.add_argument("--stage", choices=("qualification", "capture"), required=True)
++    parser.add_argument("--stage", choices=("qualification",), required=True)
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+     STAGE = args.stage
+-    OUTPUT = ROOT / ("qualification_v1" if STAGE == "qualification" else "capture_v1")
++    OUTPUT = ROOT / ("qualification_v2" if STAGE == "qualification" else "capture_v1")
+     OUTPUT_CAP = (8 if STAGE == "qualification" else 96) << 20
+-    need(Path(__file__).resolve() == SOURCE / "run_internal_law.py", "fixed_source_root")
+-    need(args.authorization == ROOT / ("AUTH_" + STAGE + "_v1.json")
++    need(Path(__file__).resolve() == SOURCE / "run_single_path_checks.py", "fixed_source_root")
++    need(args.authorization == ROOT / ("AUTH_" + STAGE + "_v2.json")
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin))
+-    need(auth["schema"] == "hepta.internal-soft-law.authorization.v1"
++    need(auth["schema"] == "hepta.single-path.authorization.v2"
+          and auth["stage"] == STAGE and auth["source_root"] == str(SOURCE)
+          and auth["output"] == str(OUTPUT) and auth["source_review_complete"] is True
+          and auth["automatic_retry"] is False and auth["work_seconds"] == 240
+@@ -143,24 +143,24 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.internal-soft-law.owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.single-path.qualification-owner-result.v2", source_revision=2,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+         current_epoch=None, study=None, qualification_cases=None, qualification_admission=None,
+         qualification_after={}, authorization=auth, authorization_pin=auth_pin,
+         runtime_preflight_status="not_started",
+-        post_numeric_serialization_scope="Original v4 scope: NPZ compression/validation and JSON writes follow the numeric after-snapshot; no model call there.")
++        post_numeric_serialization_scope="Qualification JSON follows the inherited numeric after-snapshot; no NPZ, real weights, old18, or capture execution.")
+     sources, input_paths, expected_inputs, artifacts = {}, {}, {}, {}
+     epoch, study, rounding, np, torch, checks, q = None, None, None, None, None, None, None
+     try:
+         freeze_raw = checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"])
+         manifest_raw = checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"])
+         freeze, manifest = json.loads(freeze_raw), json.loads(manifest_raw)
+-        need(freeze["schema"] == "hepta.internal-soft-law.execution-freeze.v1"
++        need(freeze["schema"] == "hepta.single-path.qualification-freeze.v2"
+              and freeze["source_root"] == str(SOURCE), "fixed_execution_freeze")
+         sources = freeze["files"]
+-        need(len(sources) <= 32 and all("/" not in n and "\\" not in n for n in sources),
++        need(len(sources) == 34 and all("/" not in n and "\\" not in n for n in sources),
+              "bounded_flat_source_set")
+         need(all({k: manifest["files"][n][k] for k in ("bytes", "sha256")} == p for n, p in sources.items()),
+              "source_manifest_freeze_join")
+@@ -168,11 +168,16 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         core_sources(source_raw, sources)
+         plan, inputs = json.loads(source_raw["EXECUTION_PLAN.json"]), json.loads(source_raw["INPUT_PLAN.json"])
+-        need(plan["schema"] == "hepta.internal-soft-law.execution-plan.v1"
++        need(plan["schema"] == "hepta.single-path.qualification-plan.v2"
+              and plan["source_root"] == str(SOURCE) and plan["outputs"][STAGE] == str(OUTPUT)
+              and auth["profile"] == plan["profiles"][STAGE]
+              and inputs["current_runtime_history"] == plan["current_system"], "fixed_new_stage_plan")
+         record["profile"] = plan
++        fixed = json.loads(source_raw["SINGLE_PATH_PLAN.json"])
++        need(fixed["schema"] == "hepta.single-path.fixed-qualification-plan.v2"
++             and fixed["registered_names"] == plan["qualification_names"]
++             and sources["SINGLE_PATH_PLAN.json"] == plan["fixed_case_plan"]
++             and fixed["expected"] == plan["expected_case_work"], "fixed_single_path_oracles")
+         if STAGE == "capture":
+             rows = actual_inputs(inputs)
+             need(auth["input_paths"] == {n: r["path"] for n, r in rows.items()}, "fixed_fourteen_input_paths")
+@@ -217,7 +222,8 @@
+         import torch
+         import encodings.cp437
+         import law_capture_study as study
+-        import law_run_checks as checks
++        import law_run_checks as _unchanged_old_checks
++        import single_path_cases as checks
+         import evaluate_saved_law
+         need(sys.version_info[:3] == (3, 14, 4) and np.__version__ == "2.3.5"
+              and torch.__version__ == "2.14.0+cpu" and torch.version.cuda is None and torch.version.hip is None,
+@@ -235,14 +241,43 @@
+             record["study"] = study.new_record()
+             prepared = study.prepare(input_raw, inputs, record["study"])
+         else:
+-            need(list(checks.NAMES) == plan["qualification_names"], "exact_eighteen_planned_names")
+-            record["qualification_cases"] = checks.new_record()
++            need(list(checks.NAMES) == plan["qualification_names"], "exact_sixteen_planned_names")
++            record["qualification_cases"] = dict(passed=False, status="not_started",
++                partial_work_scope="If this call does not return, saved work prefix is unresolved, not zero.")
+         epoch.snapshot("before")
+         need(time.monotonic() < start + 240, "work_deadline_before_stage")
+         if STAGE == "capture":
+             study.capture(prepared, inputs, start + 240, record["study"], artifacts)
+         else:
+-            checks.run(record["qualification_cases"], start + 240)
++            record["qualification_cases"]["status"] = "started_in_this_H"
++            record["qualification_cases"] = checks.run_checks(start + 240)
++            case_result = record["qualification_cases"]
++            expected = plan["expected_case_work"]
++            need(case_result["schema"] == "hepta.single-path.qualification.v2"
++                 and case_result["passed"] is True and case_result["first_error"] is None
++                 and [r["name"] for r in case_result["cases"]] == plan["qualification_names"]
++                 and all(r["status"] == "passed" and r["error"] is None for r in case_result["cases"])
++                 and len(case_result["path_calls"]) == expected["generate_calls"]
++                 and sum(r["returned"] for r in case_result["path_calls"]) == expected["generate_returned"]
++                 and sum(r["error"] is not None for r in case_result["path_calls"]) == expected["generate_rejected"]
++                 and case_result["path_totals"] == plan["path_totals"]
++                 and case_result["reference_calls"] == expected["paid_reference_tree"]
++                 and case_result["reference_attempted_mac"] == case_result["reference_returned_mac"] == 646432
++                 and case_result["path_totals"]["linear_mac"] + case_result["reference_returned_mac"]
++                     == case_result["expected_total_linear_MAC"] == expected["total_linear_MAC"]
++                 and case_result["independent_reference_nodes"] == 17
++                 and case_result["independent_reference_width"] == 107
++                 and case_result["feature_export_records"] == expected["feature_export_records"]
++                 and len(case_result["reference_comparisons"]) == expected["full_reference_images"]
++                 and case_result["reference_observation"]["exports_attempted"]
++                     == case_result["reference_observation"]["exports_returned"]
++                     == expected["reference_observation_exports"]
++                 and case_result["reference_observation"]["values_attempted"]
++                     == case_result["reference_observation"]["values_returned"]
++                     == expected["reference_observation_values"]
++                 and case_result["actual_reverse_calls"] == case_result["training_updates"] == 0
++                 and case_result["final"]["parameters_have_no_grad"] is True,
++                 "complete_new_sixteen_actual_work_only")
+         need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1
+              and torch.are_deterministic_algorithms_enabled() and rounding() == 0, "numeric_settings_after")
+     except BaseException:

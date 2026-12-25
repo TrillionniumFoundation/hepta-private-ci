@@ -1,0 +1,7 @@
+# Worker warm v7 实际失败
+
+原40项当前完成0项；H退出1，完整持久终态及405/0字节双EOF。首错original_installed_compiler_profile，收尾另记compiler_after；Cargo和所有测试均未运行。
+
+104个固定源首末同字，旧失败与cadence证据首末同，旧cache1278项完整。两次当前compiler snapshot在比较时未保存，不能由错误字符串恢复具体差异或认定内容改变。后继先作有界只读差分。
+
+RESULT以三份base64原件分片保存，RESULT_PARTS.json给出顺序、长度与完整SHA；OUTPUT_MANIFEST.json保持宿主原文。Root已完整读回两个宿主原件，未把源码审查或历史测试记作本轮通过。

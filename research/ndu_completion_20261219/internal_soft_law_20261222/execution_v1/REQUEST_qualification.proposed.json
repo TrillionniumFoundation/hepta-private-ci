@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.internal-soft-law.request-template.v1",
+  "source_only": true,
+  "stage": "qualification",
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/qualification_v1/pycache",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/execution_source_v1/run_internal_law.py",
+      "--stage",
+      "qualification",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/AUTH_qualification_v1.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-internal-soft-law-qualification-282018167c22-v1"
+  },
+  "source_freeze": {
+    "bytes": 4582,
+    "sha256": "b92d6ecf126ed5ac198c1d27006656d78ffac16facb43f3f323a6f37d2cd54d9"
+  },
+  "source_manifest": {
+    "bytes": 7007,
+    "sha256": "b4e7373bb12319d4d977b863fdd666ada4d76ecc7906175889eeec7b9e76733a"
+  },
+  "expected_work": {
+    "cases": 18,
+    "normal_returns": 8,
+    "specified_rejections": 10,
+    "groups": 2,
+    "model_creation": 0,
+    "model_forward": 0,
+    "updates": 0,
+    "reverse": 0,
+    "scientific_RNG": 0,
+    "exp": 0,
+    "log": 0
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/qualification_v1",
+    "names": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "total_bytes": 8388608,
+    "RESULT_bytes": 6291456,
+    "snapshot_file_bytes": 25165824,
+    "ordinary_file_bytes": 4194304,
+    "complete_byte_readback": true
+  },
+  "authorization_template": {
+    "bytes": 2679,
+    "sha256": "3d1cb9018f1ef2648e8b93b727c804147300cf278258f43f2bc6185f997002f7"
+  },
+  "prerequisite_actual_qualification": null,
+  "prerequisites": [
+    "Root full source review and normal-ref publication; create-only materialize exactly32 source files and fill the exact source_publication/source_review_complete AUTH fields.",
+    "This request performs its own current18-file preflight, current complete modules/maps/files initial/final identities; earlier runtime names do not imply present success.",
+    "Only the new14law+4format cases; Torch is imported solely to close the same originalv4 loaded runtime. No model is created or scored.",
+    "One request under its new idempotency key; no automatic rerun or fallback. Preserve any partial/error outputs and the real external H status."
+  ],
+  "non_actions": [
+    "old rootQ32 sixteen qualification",
+    "6D or12D LP",
+    "training",
+    "AD",
+    "physical trajectory or decoder"
+  ],
+  "actual_H": null
+}

@@ -1,0 +1,27 @@
+{
+  "source_only_template": true,
+  "authorized_to_run": false,
+  "host": "rog",
+  "executable": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "pycache_prefix=/home/qian-qi/.cache/ndu-uniform-input-joint-step-282018167c22-v1/frozen_v1/fresh_cache",
+    "/home/qian-qi/.cache/ndu-uniform-input-joint-step-282018167c22-v1/frozen_v1/source/run_once.py",
+    "--freeze-sha256",
+    "ACTUAL_SOURCE_FREEZE_SHA256",
+    "--publication",
+    "/home/qian-qi/.cache/ndu-uniform-input-joint-step-282018167c22-v1/frozen_v1/receipts/PUBLICATION.json",
+    "--publication-sha256",
+    "ACTUAL_PUBLICATION_RECEIPT_SHA256",
+    "--output",
+    "/home/qian-qi/.cache/ndu-uniform-input-joint-step-282018167c22-v1/frozen_v1/run_v1"
+  ],
+  "idempotency_key": "ndu-uniform-input-joint-step-282018167c22-qualification-v1",
+  "timeout_seconds": 240,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 10
+}

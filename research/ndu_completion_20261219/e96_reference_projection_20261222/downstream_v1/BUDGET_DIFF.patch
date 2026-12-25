@@ -1,0 +1,41 @@
+--- qualified_v1/rational_budget.py
++++ downstream_v1/e96_sparse_budget.py
+@@ -2,7 +2,7 @@
+ from fractions import Fraction
+ import time
+ 
++CAPS = dict(fraction_returns=50000, operations=200000, bits=32768, raw_input_bits=4096, seconds=10)
+-CAPS = dict(fraction_returns=50000, operations=200000, bits=4096, seconds=10)
+ 
+ 
+ class BudgetExceeded(RuntimeError):
+@@ -71,13 +71,14 @@
+         self.time_check()
+         return value
+ 
++    def read(self, value, raw_input=False):
+-    def read(self, value):
+         self.need(type(value) is list and len(value) == 2, "rational_pair")
+         n, d = value
+         self.need(type(n) is int and type(d) is int, "integer_pair_not_bool")
+         bits = max(abs(n).bit_length(), abs(d).bit_length())
+         self.max_input_bits = max(self.max_input_bits, bits)
++        limit = CAPS["raw_input_bits"] if raw_input else CAPS["bits"]
++        self.need(bits <= limit and d > 0, "bounded_positive_denominator")
+-        self.need(bits <= CAPS["bits"] and d > 0, "bounded_positive_denominator")
+         q = self.fraction("construct", lambda: Fraction(n, d))
+         self.need(q.numerator == n and q.denominator == d, "canonical_rational_pair")
+         return q
+@@ -141,9 +142,9 @@
+     book.need(type(raw_B) is list and len(raw_B) == 3
+               and all(type(row) is list and len(row) == 32 for row in raw_B), "B_3_by_32")
+     book.need(type(raw_b) is list and len(raw_b) == 32, "b0_32")
++    B = [[book.read(x, raw_input=True) for x in row] for row in raw_B]
++    b = [book.read(x, raw_input=True) for x in raw_b]
++    return B, b, book.read([0, 1], raw_input=True), book.read([1, 1], raw_input=True)
+-    B = [[book.read(x) for x in row] for row in raw_B]
+-    b = [book.read(x) for x in raw_b]
+-    return B, b, book.read([0, 1]), book.read([1, 1])
+ 
+ 
+ def stopped(book, error, partial):

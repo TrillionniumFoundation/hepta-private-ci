@@ -1,0 +1,18 @@
+{
+  "schema": "ndu.worker.v11.fixed63-materialization-budget.v1",
+  "parent_source": {"bytes":13622,"sha256":"387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467","blob":"d47400df0a6cfb9407bf97558e26f600a4b9aaa3"},
+  "parent_success": {"ref":"d334e716d85957cbaf4927d708cd606496bf0842","result":{"bytes":86828,"sha256":"27302976bad5d1b0b9b7526648494648fc2cf3dbfd7619927986cc36caecdd4d","blob":"4e3b21e292fdad826d444bc4e944705c849eea0d"},"does_not_qualify_new63":true},
+  "prepare_inputs": {"files":2,"bytes":291004,"source":{"bytes":15967,"sha256":"bc9997ec7205d3b71a3d9b2c9fe6b05f4132c25ea398b894577efaeff14a2dfd","blob":"65a176ccc0cd32fa82eb861518194f2fc9dfe59d"},"bundle":{"bytes":275037,"sha256":"94fb4e4fb077f8fb1b4b4afeff237995a10ed49add7c0d141560116581023f35","blob":"8c9f85a3aa033816d28bb69b4aa535d84e3ecc48"}},
+  "readonly_inputs": {"files":51,"bytes":1733655,"max_file":845871,"root":"/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1","full_first_last_SHA_and_metadata":true},
+  "targets": {"files":63,"bytes":1931525,"inline_files":12,"inline_bytes":197870,"reused_files":51,"reused_bytes":1733655,"max_single_bytes":845871},
+  "normal": {"input_files_with_interpreter":54,"input_read_rounds":2,"target_read_rounds":2,"read_opens_before_reports":234,"read_opens_with_two_reports":236,"os_read_calls_if_each_file_request_returns_complete_then_EOF":472,"returned_bytes_before_reports":22866688,"reserved_bytes_before_reports":22866922,"report_read_returned_upper":1048832,"normal_reserved_read_upper":23915756,"normal_destination_files":65,"with_late_failure_file":66,"normal_source_write_bytes":1931525,"all_target_plus_RESULT_manifest_and_late_failure_reserved_upper":4028933},
+  "caps": {"H_seconds":60,"work_seconds":45,"final_seconds":55,"memory_bytes":134217728,"cpu_percent":100,"read_opens":240,"read_calls":512,"read_reserved_bytes":33554432,"max_read_file_bytes":8388608,"write_attempts":66,"write_calls":128,"write_reserved_bytes":4194304,"max_source_member_bytes":1048576,"max_report_bytes":1048576,"directory_sync_opens":8,"inventory_entries":63},
+  "parent_caps_changed": {"read_opens":[80,240],"read_calls":[256,512],"write_attempts":[35,66],"write_bytes":[2097152,4194304],"single_source_write":[65536,1048576],"inventory":[32,63]},
+  "parent_time_CPU_memory_readbyte_readfile_writecall_sync_caps_unchanged": true,
+  "short_IO": "Each os.read/os.write is still checked before call;512/128 are actual call ceilings, not guaranteed completion. Partial bytes and first/final errors retained.",
+  "source_mode": "fixed map420 =>0644 after explicit fchmod on only newly-created source descriptors; reports0600",
+  "hash_scope": "The explicit reader hashes all fixed inputs and target readbacks; inline UTF8 payloads and the complete frozen map are also hashed before any target creation. No candidate parsing/import/compile/exec.",
+  "not_global_atomic_snapshot": true,
+  "current_materialization_H": null,
+  "current_worker_validation_H": null
+}

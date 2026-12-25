@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/hepta-raw96-282018167c22/input/repo/research/ndu_completion_20261219/low_cost_control_20261220/raw_f64_actor_native_20261221/build_vector.py", line 78, in main
+    built = hia_core_api.build_core(document, output / ("vector." + suffix), backend="native",
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_core_api.py", line 311, in build_core
+    return build_program_machine(verify_core(program), output, kind=kind,
+                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 961, in verify_program
+    functions, block_maps = _primitive_structure(data)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 840, in _primitive_structure
+    return _reference_primitive_structure(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 860, in _reference_primitive_structure
+    blocks = _function_shape(fn, recursive_chain=supports_feature(data["schema"], "recursive_chain"),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 519, in _function_shape
+    return _reference_function_shape(fn,recursive_chain=recursive_chain,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 603, in _reference_function_shape
+    _reject("unreachable blocks are not admitted", "E_HIA_CFG")
+  File "/home/qian-qi/hepta-raw96-282018167c22/compiler/hepta/hia_program.py", line 61, in _reject
+    raise HIAProgramRejected(message, code)
+hepta.hia_program.HIAProgramRejected: E_HIA_CFG: unreachable blocks are not admitted
+

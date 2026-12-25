@@ -1,0 +1,391 @@
+{
+  "actual_summary_exit_code": 0,
+  "actual_training_exit_code": 0,
+  "backward_macs": null,
+  "derived_public_projection": true,
+  "execution_freeze_sha256": "2374c9e5f16bb93a97b9a80720a153ef5c9edd752a6c68ec9d02617965a5573c",
+  "fit_update_events": 18000,
+  "fits": 6,
+  "full_streams_complete_and_durable": true,
+  "gradient_tensor_comparisons": 32400,
+  "limitations": [
+    "Three predeclared pairs on a shared host",
+    "Each gradient is at its own evolving parameter state",
+    "Backward MAC unknown",
+    "No validation/test or general-model speed claim"
+  ],
+  "original_bytes": 885215722,
+  "original_files": 127,
+  "original_manifest": {
+    "bytes": 19757,
+    "sha256": "15fef1a3c83b816fd096ed495371b1b956685ec6bca8e1141209a18ec46df07e"
+  },
+  "parameter_bitwise_equivalence_claimed": false,
+  "parameter_equivalence_tolerance": null,
+  "parameter_tensor_comparisons": 32454,
+  "publication": "5e8d18f553c55b5772780857a6d3d7dc02940327",
+  "runtime_versions": {
+    "interop": 1,
+    "intraop": 2,
+    "numpy": "2.3.5",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "torch": "2.14.0+cpu"
+  },
+  "saved_summary_manifest": {
+    "bytes": 772,
+    "sha256": "5bd917a5c6e5c80e65739607f4f8bf88143b2b4f73459f5b5deabb236c38fedd"
+  },
+  "saved_summary_source": {
+    "bytes": 19496,
+    "sha256": "de7febb221f7b2a6ed3b9bbdaff59386bf648ffb7fe4015073034a404ee2109c"
+  },
+  "schema": "hepta.factorized-paired-training.public-results.v1",
+  "scientific_cpu_before_final_seal": 226.252767078,
+  "scientific_totals": {
+    "completed_updates": 3600,
+    "diagnostic_batches": 204,
+    "diagnostic_forward_macs": 5174813952,
+    "diagnostic_passes": 12,
+    "optimizer_calls_returned": 3600,
+    "training_forward_macs": 92167372800
+  },
+  "scientific_wall_before_final_seal": 121.8349386160262,
+  "seeds": [
+    {
+      "backward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 11.320191876999989,
+          "wall_seconds": 5.173657865030691
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 5.088079682999968,
+          "wall_seconds": 2.0903046424500644
+        },
+        "shared_minus_dense_cpu": -6.23211219400002,
+        "shared_minus_dense_wall": -3.0833532225806266
+      },
+      "complete_seed_distribution": {
+        "compressed": {
+          "bytes": 13397,
+          "sha256": "b14bd6aeae5a9e49cc6b3413883fb4f5db2a7fd087d91043d0c8953c63839f66"
+        },
+        "file": "seed_1103.json.gz",
+        "uncompressed": {
+          "bytes": 81499,
+          "sha256": "e79a99d5d3c11fad8f57f6b9d8b118c8712933de0ae8124c6c1910a43f4c1b23"
+        }
+      },
+      "costs": {
+        "dense_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 1393707392,
+          "training_forward_macs": 24822988800
+        },
+        "shared_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 331230592,
+          "training_forward_macs": 5899468800
+        }
+      },
+      "dense_over_shared_wall_ratio": 1.1314838177353383,
+      "final_training_J": {
+        "dense_l2": 27.822472046899847,
+        "dense_maxabs": 0.9528740843947,
+        "dense_mean": 0.8107638565993273,
+        "elements": 1078,
+        "exact_bytes_equal": false,
+        "l2": 5.34019118661428e-15,
+        "maxabs": 1.1379786002407855e-15,
+        "maximum_signed": 7.771561172376096e-16,
+        "minimum_signed": -1.1379786002407855e-15,
+        "negative": 323,
+        "positive": 332,
+        "relative_l2": 1.9193805559809405e-16,
+        "relative_maxabs": 1.1942591564589256e-15,
+        "shared_mean": 0.8107638565993273,
+        "zero": 423
+      },
+      "first_parameter_difference": {
+        "parameter": "alpha",
+        "step": 1
+      },
+      "fit_timing": {
+        "dense_joint": {
+          "cpu_seconds": 37.784782551,
+          "wall_seconds": 19.260774745140225
+        },
+        "shared_joint": {
+          "cpu_seconds": 33.539221518,
+          "wall_seconds": 17.02258082991466
+        }
+      },
+      "gradient_diagnostic_band_rows": 0,
+      "gradient_own_state_maxabs": 1.734723475976807e-16,
+      "parameter_maxabs": 8.881784197001252e-16,
+      "parameter_nonidentical_rows": 10571,
+      "seed": 1103,
+      "sign": "dense_minus_shared",
+      "update_forward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 12.267043285999947,
+          "wall_seconds": 5.479140614857897
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 14.508273162999942,
+          "wall_seconds": 6.636806740425527
+        },
+        "shared_minus_dense_cpu": 2.241229876999995,
+        "shared_minus_dense_wall": 1.15766612556763
+      },
+      "utility_diagnostic_band_rows": 0,
+      "utility_updates": {
+        "count": 600,
+        "maximum": 2.220446049250313e-16,
+        "mean": 5.366077952354923e-18,
+        "minimum": -2.220446049250313e-16,
+        "nearest_rank": {
+          "0": -2.220446049250313e-16,
+          "0.5": 0.0,
+          "0.95": 1.1102230246251565e-16,
+          "0.99": 2.220446049250313e-16,
+          "1": 2.220446049250313e-16
+        },
+        "negative": 63,
+        "outside_old_diagnostic_band": 0,
+        "positive": 99,
+        "zero": 438
+      }
+    },
+    {
+      "backward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 11.133764599999907,
+          "wall_seconds": 5.080795004963875
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 5.104384463000002,
+          "wall_seconds": 2.069563552038744
+        },
+        "shared_minus_dense_cpu": -6.0293801369999045,
+        "shared_minus_dense_wall": -3.0112314529251307
+      },
+      "complete_seed_distribution": {
+        "compressed": {
+          "bytes": 13564,
+          "sha256": "5cf167160f55531928c77ec7394f7a0cdc66c447e1537328f3b6fc5fdb6e0da7"
+        },
+        "file": "seed_2207.json.gz",
+        "uncompressed": {
+          "bytes": 81464,
+          "sha256": "288a5eb0f7f839dd342d91906e64fac59c56e97468eb46e9b185f5769ac6b92a"
+        }
+      },
+      "costs": {
+        "dense_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 1393707392,
+          "training_forward_macs": 24822988800
+        },
+        "shared_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 331230592,
+          "training_forward_macs": 5899468800
+        }
+      },
+      "dense_over_shared_wall_ratio": 1.0939348449291557,
+      "final_training_J": {
+        "dense_l2": 28.355142627774633,
+        "dense_maxabs": 0.9508465466497789,
+        "dense_mean": 0.8365573671409141,
+        "elements": 1078,
+        "exact_bytes_equal": false,
+        "l2": 5.998879455009453e-15,
+        "maxabs": 1.8318679906315083e-15,
+        "maximum_signed": 9.992007221626409e-16,
+        "minimum_signed": -1.8318679906315083e-15,
+        "negative": 360,
+        "positive": 350,
+        "relative_l2": 2.1156230930516947e-16,
+        "relative_maxabs": 1.926565329690609e-15,
+        "shared_mean": 0.8365573671409141,
+        "zero": 368
+      },
+      "first_parameter_difference": {
+        "parameter": "alpha",
+        "step": 1
+      },
+      "fit_timing": {
+        "dense_joint": {
+          "cpu_seconds": 36.978104715,
+          "wall_seconds": 18.76992186717689
+        },
+        "shared_joint": {
+          "cpu_seconds": 33.76317499400001,
+          "wall_seconds": 17.15817167190835
+        }
+      },
+      "gradient_diagnostic_band_rows": 0,
+      "gradient_own_state_maxabs": 1.9255430583342559e-16,
+      "parameter_maxabs": 4.718447854656915e-15,
+      "parameter_nonidentical_rows": 10752,
+      "seed": 2207,
+      "sign": "dense_minus_shared",
+      "update_forward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 11.847191614999474,
+          "wall_seconds": 5.171340083703399
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 14.66847584300011,
+          "wall_seconds": 6.659905493957922
+        },
+        "shared_minus_dense_cpu": 2.8212842280006356,
+        "shared_minus_dense_wall": 1.4885654102545232
+      },
+      "utility_diagnostic_band_rows": 0,
+      "utility_updates": {
+        "count": 600,
+        "maximum": 2.220446049250313e-16,
+        "mean": -9.251858538542971e-19,
+        "minimum": -2.220446049250313e-16,
+        "nearest_rank": {
+          "0": -2.220446049250313e-16,
+          "0.5": 0.0,
+          "0.95": 1.1102230246251565e-16,
+          "0.99": 2.220446049250313e-16,
+          "1": 2.220446049250313e-16
+        },
+        "negative": 91,
+        "outside_old_diagnostic_band": 0,
+        "positive": 94,
+        "zero": 415
+      }
+    },
+    {
+      "backward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 11.251691196000138,
+          "wall_seconds": 5.092771119903773
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 5.2208989780000365,
+          "wall_seconds": 2.0846911356784403
+        },
+        "shared_minus_dense_cpu": -6.0307922180001015,
+        "shared_minus_dense_wall": -3.0080799842253327
+      },
+      "complete_seed_distribution": {
+        "compressed": {
+          "bytes": 13439,
+          "sha256": "387c3d39222d969e9567d4bc46f79a04374f7d0a57c7b66c64953a5a687c0016"
+        },
+        "file": "seed_3301.json.gz",
+        "uncompressed": {
+          "bytes": 81463,
+          "sha256": "1b30cf35b544af409d3272555fb0e0d7b6a92c42ccfff696809c883d9a00abe3"
+        }
+      },
+      "costs": {
+        "dense_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 1393707392,
+          "training_forward_macs": 24822988800
+        },
+        "shared_joint": {
+          "backward_macs": null,
+          "diagnostic_forward_macs": 331230592,
+          "training_forward_macs": 5899468800
+        }
+      },
+      "dense_over_shared_wall_ratio": 1.086685826032125,
+      "final_training_J": {
+        "dense_l2": 28.56556394996138,
+        "dense_maxabs": 0.9544822541314439,
+        "dense_mean": 0.8432825130202258,
+        "elements": 1078,
+        "exact_bytes_equal": false,
+        "l2": 4.929669037225861e-15,
+        "maxabs": 7.771561172376096e-16,
+        "maximum_signed": 7.771561172376096e-16,
+        "minimum_signed": -7.771561172376096e-16,
+        "negative": 300,
+        "positive": 313,
+        "relative_l2": 1.725738391113586e-16,
+        "relative_maxabs": 8.142174606952782e-16,
+        "shared_mean": 0.8432825130202258,
+        "zero": 465
+      },
+      "first_parameter_difference": {
+        "parameter": "alpha",
+        "step": 1
+      },
+      "fit_timing": {
+        "dense_joint": {
+          "cpu_seconds": 36.959356912000004,
+          "wall_seconds": 18.746659143129364
+        },
+        "shared_joint": {
+          "cpu_seconds": 33.93571885200001,
+          "wall_seconds": 17.25122265703976
+        }
+      },
+      "gradient_diagnostic_band_rows": 0,
+      "gradient_own_state_maxabs": 1.2836953722228372e-16,
+      "parameter_maxabs": 9.43689570931383e-16,
+      "parameter_nonidentical_rows": 10593,
+      "seed": 3301,
+      "sign": "dense_minus_shared",
+      "update_forward": {
+        "dense": {
+          "calls": 600,
+          "cpu_seconds": 11.70885064500007,
+          "wall_seconds": 5.245388379087672
+        },
+        "shared": {
+          "calls": 600,
+          "cpu_seconds": 14.775099236000244,
+          "wall_seconds": 6.764090132433921
+        },
+        "shared_minus_dense_cpu": 3.066248591000175,
+        "shared_minus_dense_wall": 1.5187017533462495
+      },
+      "utility_diagnostic_band_rows": 0,
+      "utility_updates": {
+        "count": 600,
+        "maximum": 2.220446049250313e-16,
+        "mean": -3.7007434154171887e-19,
+        "minimum": -2.220446049250313e-16,
+        "nearest_rank": {
+          "0": -2.220446049250313e-16,
+          "0.5": 0.0,
+          "0.95": 1.1102230246251565e-16,
+          "0.99": 2.220446049250313e-16,
+          "1": 2.220446049250313e-16
+        },
+        "negative": 77,
+        "outside_old_diagnostic_band": 0,
+        "positive": 74,
+        "zero": 449
+      }
+    }
+  ],
+  "significance_claimed": false,
+  "source_freeze_sha256": "29f952cca3af58d31a3d7ded4cddd0c20f602783b2362d13142020878d4c8b41",
+  "summary_cpu_seconds": 2.342353431,
+  "summary_scope": "All original file SHA and closure; NPY raw-row/component/checkpoint bytes; 18 Adam clocks and events; saved comparison distributions. Tensor numerical differences are summarized from original closed comparison, not recomputed from floats.",
+  "summary_wall_seconds": 2.3585663011763245,
+  "total_forward_macs": 97342186752,
+  "training_rows": 1078,
+  "updates": 3600,
+  "validation_or_test": false
+}

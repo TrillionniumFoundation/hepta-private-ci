@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.native-state-reduced-profile.requests.v1",
+  "phase": "SOURCE_ONLY",
+  "requests": [
+    {
+      "phase": "prepare_owned",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2/source/prepare.py"
+        ],
+        "idempotency_key": "ndu-native-state-reduced-prepare-owned-282018167c22-v2",
+        "timeout_seconds": 90,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "build_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2/source/build.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-state-reduced-build-state-id-282018167c22-v2",
+        "timeout_seconds": 900,
+        "cpu_quota_percent": 200,
+        "memory_max_bytes": 4294967296,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "seal_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2/source/seal_receipt.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-state-reduced-seal-state-id-282018167c22-v2",
+        "timeout_seconds": 30,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 268435456,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "readback_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2/source/readback.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-state-reduced-readback-state-id-282018167c22-v2",
+        "timeout_seconds": 120,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "nice": 10
+      }
+    }
+  ]
+}

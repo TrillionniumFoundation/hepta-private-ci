@@ -1,0 +1,230 @@
+{
+  "decoder_dependency_versions": {
+    "jinja2": "3.1.6",
+    "numpy": "2.4.6",
+    "tokenizers": "0.21.4"
+  },
+  "device": {
+    "capability": [
+      7,
+      5
+    ],
+    "name": "Tesla T4",
+    "torch_cuda": "13.0",
+    "total_memory_bytes": 15637086208
+  },
+  "dispatch_intents": 0,
+  "failure": {
+    "bounded_message_urls_redacted": "I/O error: IO Error: File too large (os error 27)",
+    "frames": [
+      {
+        "file": "frozen_ndu_text_pilot.py",
+        "function": "<module>",
+        "line": 110
+      },
+      {
+        "file": "_validators.py",
+        "function": "_inner_fn",
+        "line": 114
+      },
+      {
+        "file": "_snapshot_download.py",
+        "function": "snapshot_download",
+        "line": 296
+      },
+      {
+        "file": "concurrent.py",
+        "function": "thread_map",
+        "line": 69
+      },
+      {
+        "file": "concurrent.py",
+        "function": "_executor_map",
+        "line": 51
+      },
+      {
+        "file": "std.py",
+        "function": "__iter__",
+        "line": 1181
+      },
+      {
+        "file": "_base.py",
+        "function": "result_iterator",
+        "line": 625
+      },
+      {
+        "file": "_base.py",
+        "function": "_result_or_cancel",
+        "line": 318
+      },
+      {
+        "file": "_base.py",
+        "function": "result",
+        "line": 460
+      },
+      {
+        "file": "_base.py",
+        "function": "__get_result",
+        "line": 402
+      },
+      {
+        "file": "thread.py",
+        "function": "run",
+        "line": 59
+      },
+      {
+        "file": "_snapshot_download.py",
+        "function": "_inner_hf_hub_download",
+        "line": 270
+      },
+      {
+        "file": "_validators.py",
+        "function": "_inner_fn",
+        "line": 114
+      },
+      {
+        "file": "file_download.py",
+        "function": "hf_hub_download",
+        "line": 961
+      },
+      {
+        "file": "file_download.py",
+        "function": "_hf_hub_download_to_cache_dir",
+        "line": 1112
+      },
+      {
+        "file": "file_download.py",
+        "function": "_download_to_tmp_and_move",
+        "line": 1661
+      },
+      {
+        "file": "file_download.py",
+        "function": "xet_get",
+        "line": 580
+      }
+    ],
+    "stage": "download_pinned_public_model",
+    "type": "OSError"
+  },
+  "generation_attempts": [],
+  "imported_versions": {
+    "huggingface-hub": "0.30.2",
+    "safetensors": "0.5.3",
+    "transformers": "4.51.3"
+  },
+  "input_count": 16,
+  "libraries": {
+    "huggingface-hub": "0.30.2",
+    "safetensors": "0.5.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3"
+  },
+  "model_training_calls": 0,
+  "output_retained_calls": 0,
+  "passed": false,
+  "plan": {
+    "actions": [
+      "copy",
+      "initial_generation",
+      "initial_then_refinement"
+    ],
+    "claim_boundary": "This is one real text generation cell within a four-payload development benchmark. It is not an end-to-end multimodal foundation model, new generalization result, learned transition law, or proof that its model confidence is a calibrated semantic utility.",
+    "cohort": {
+      "both_splits_previously_studied": true,
+      "historical_evaluation_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "historical_training_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "model_receives": "damaged text and its prior response only",
+      "new_encoder_forward_calls": 0,
+      "new_generalization_cohort": false,
+      "packets": 16,
+      "targets_exported_to_cloud": false
+    },
+    "failure_policy": "Keep partial outputs and terminal error stage. Do not silently retry uncertain cloud effects or replace failed responses.",
+    "generation": {
+      "calls_per_packet": 2,
+      "do_sample": true,
+      "enable_thinking": false,
+      "initial_seed_base": 2026121900,
+      "max_new_tokens": 64,
+      "maximum_calls": 32,
+      "refinement_seed_base": 2026122000,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "historical_results_informed_method": true,
+    "inference_observables": [
+      "input length",
+      "candidate length",
+      "known-character violations",
+      "ASCII validity",
+      "output token count",
+      "actual synchronized generation wall time"
+    ],
+    "intent": "Replace the non-generative text readout with an actual frozen causal decoder and retain every first and refinement response for a later controller comparison.",
+    "libraries": {
+      "huggingface-hub": "0.30.2",
+      "safetensors": "0.5.3",
+      "torch": "provider-installed, exact observed identity recorded",
+      "transformers": "4.51.3"
+    },
+    "model": {
+      "dtype": "float16",
+      "id": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "training": false,
+      "trust_remote_code": false
+    },
+    "no_controller_fitted_in_cloud_task": true,
+    "no_pilot_outcome_selected_prompt_or_model": true,
+    "outputs_fixed_before_scoring": true,
+    "postprocess": [
+      "raw response retained",
+      "strip surrounding whitespace and one matching outer quote pair",
+      "known-character projection retained as a separate variant"
+    ],
+    "quality_metrics_after_retention": [
+      "exact caption",
+      "normalized Levenshtein",
+      "fixed-length missing-character accuracy",
+      "known-character preservation",
+      "joint four-modality utility with every unchanged numeric comparator",
+      "measured latency and token Pareto comparisons"
+    ],
+    "runtime": {
+      "account": "sunfo",
+      "account_rotation": false,
+      "allocation_attempts": 1,
+      "provider": "colab",
+      "requested_accelerator": "T4",
+      "timeout_seconds": 600
+    },
+    "schema": "hepta.ndu.generative-text-cell-development-pilot.v1"
+  },
+  "python": "3.13.18",
+  "schema": "hepta.ndu.generative-text-runtime.v1",
+  "source_sha256": "34f1e6058c6c44ba8b8603ce8893e74683ea3e4529773658338ab776a78532cc",
+  "stage": "download_pinned_public_model",
+  "synchronized_completed_calls": 0,
+  "target_bytes_received": 0,
+  "uncertain_physical_call_count": 0,
+  "wall_seconds": 21.829687607999972
+}

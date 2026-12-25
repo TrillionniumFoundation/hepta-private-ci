@@ -1,0 +1,476 @@
+diff --git a/codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs b/codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs
+--- a/codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs
++++ b/codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs
+@@ -26,6 +26,10 @@
+ use crate::authbus_ingress::authbus_text_claims;
+ use crate::authbus_ingress::submit;
+ 
++#[path = "objective_input_phase_timing_test_support.rs"]
++mod phase_timing;
++use phase_timing::PhaseTiming;
++
+ struct Fixture {
+     _temp: tempfile::TempDir,
+     state: Arc<AgentdState>,
+@@ -43,7 +47,18 @@
+         .await
+     }
+ 
+-    async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
++    fn with_profile(
++        profile: crate::intuition_policy_serving::ServingProfile,
++    ) -> impl std::future::Future<Output = Self> {
++        Self::with_profile_timing(profile, PhaseTiming::disabled())
++    }
++
++    async fn with_profile_timing(
++        profile: crate::intuition_policy_serving::ServingProfile,
++        timing: PhaseTiming,
++    ) -> Self {
++        let _fixture_phase = timing.phase("fixture.total");
++        let phase = timing.phase("fixture.fleet");
+         let temp = tempfile::tempdir().unwrap();
+         let root = temp.path().canonicalize().unwrap();
+         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
+@@ -89,6 +104,8 @@
+             .unwrap();
+         let trust_file = identity.home_root.join("text-trust.json");
+         let checkpoint_file = root.join("authbus-replay-checkpoint.json");
++        drop(phase);
++        let phase = timing.phase("fixture.evidence.open");
+         // The external fixture witness is captured from the canonical empty owner,
+         // never invented from a label or recaptured from a suspect backup.
+         let evidence = codex_hepta_evidence::HeptaEvidenceStore::open(
+@@ -99,11 +116,15 @@
+         )
+         .await
+         .expect("evidence owner");
++        drop(phase);
++        let phase = timing.phase("fixture.evidence.frontier_and_drop");
+         let frontier = evidence
+             .authbus_replay_frontier_digest()
+             .await
+             .expect("initial frontier");
+         drop(evidence);
++        drop(phase);
++        let phase = timing.phase("fixture.checkpoint_and_state");
+         let checkpoint = serde_json::json!({
+             "schema_version": 1,
+             "agent_id": identity.agent_id.to_string(),
+@@ -122,10 +143,14 @@
+             .unwrap(),
+         );
+         state.refresh_generation().unwrap();
++        drop(phase);
++        let phase = timing.phase("fixture.cognitive.open");
+         let cognitive =
+             codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
+                 .await
+                 .unwrap();
++        drop(phase);
++        let phase = timing.phase("fixture.readiness_and_trust");
+         state.attach_cognitive_store(Arc::new(cognitive)).unwrap();
+         state.mark_runtime_prerequisites_ready().unwrap();
+         state.mark_app_server_ready().unwrap();
+@@ -138,6 +163,8 @@
+             checkpoint_file,
+         };
+         fixture.trust(/*revoked*/ false);
++        drop(phase);
++        let phase = timing.phase("fixture.text_ingress.open");
+         let host = TextIngress::open(
+             fixture.state.identity(),
+             fixture.trust_file.clone(),
+@@ -146,6 +173,7 @@
+         .await
+         .unwrap();
+         assert!(fixture.state.authbus.set(Arc::new(host)).is_ok());
++        drop(phase);
+         fixture
+     }
+ 
+diff --git a/codex-rs/hepta-agentd/src/objective_input_tests.rs b/codex-rs/hepta-agentd/src/objective_input_tests.rs
+--- a/codex-rs/hepta-agentd/src/objective_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_tests.rs
+@@ -1,6 +1,7 @@
+ //! Actual control socket -> AuthBus -> durable ObjectiveStart capture.
+ //! Reuses the signed SQLite/fleet fixture, with explicit development dispatch.
+ use super::Fixture;
++use super::PhaseTiming;
+ use crate::AgentdClient;
+ use crate::AgentdControlServer;
+ use crate::AgentdObjectiveInputOwnerV1;
+@@ -320,7 +321,12 @@
+ 
+ #[tokio::test]
+ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_replay() {
+-    let fixture = Fixture::with_profile(ServingProfile::Development).await;
++    let timing = PhaseTiming::new(
++        "objective_input_capture_bounds_before_clone_and_preserves_durable_replay",
++        "main",
++    );
++    let _case_phase = timing.phase("test_body");
++    let fixture = Fixture::with_profile_timing(ServingProfile::Development, timing).await;
+     let owner = Arc::new(
+         AgentdObjectiveInputOwnerV1::new(
+             fixture.state.identity().agent_id.clone(),
+@@ -332,17 +338,24 @@
+         )
+         .unwrap(),
+     );
++    let phase = timing.phase("capture.attach");
+     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
++    drop(phase);
++    let phase = timing.phase("request.first");
+     client
+         .objective_start(request(&fixture, 1, &[]))
+         .await
+         .unwrap();
++    drop(phase);
+     let first = owner.get(&id("run.capture.1")).unwrap().unwrap();
++    let phase = timing.phase("request.second");
+     let second = request(&fixture, 2, &["read"]);
+     let outcome = client.objective_start(second.clone()).await.unwrap();
++    drop(phase);
+     assert!(
+         matches!(outcome, ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled")
+     );
++    let phase = timing.phase("request.second_status");
+     assert!(
+         client
+             .run_status(second.body.run_id.clone())
+@@ -350,14 +363,21 @@
+             .unwrap()
+             .is_some()
+     );
++    drop(phase);
+     assert_eq!(owner.capacity_refusals().unwrap(), 1);
+     assert!(owner.get(&id("run.capture.2")).unwrap().is_none());
+     assert_eq!(owner.take(&id("run.capture.1")).unwrap(), Some(first));
++    let phase = timing.phase("request.replay");
+     let replay = client.objective_start(second).await.unwrap();
++    drop(phase);
+     assert!(matches!(replay, ObjectiveStartOutcome::Admitted { receipt } if receipt.idempotent));
+     assert!(owner.get(&id("run.capture.2")).unwrap().is_some());
++    let phase = timing.phase("server.cancel");
+     cancellation.cancel();
++    drop(phase);
++    let phase = timing.phase("server.join");
+     task.await.unwrap().unwrap();
++    drop(phase);
+ 
+     enum CaptureFault {
+         Generation,
+@@ -369,7 +389,13 @@
+         CaptureFault::Agent,
+         CaptureFault::Bytes,
+     ] {
+-        let fixture = Fixture::with_profile(ServingProfile::Development).await;
++        let timing = timing.with_fixture(match &fault {
++            CaptureFault::Generation => "fault_generation",
++            CaptureFault::Agent => "fault_agent",
++            CaptureFault::Bytes => "fault_bytes",
++        });
++        let _iteration_phase = timing.phase("iteration_and_local_drops");
++        let fixture = Fixture::with_profile_timing(ServingProfile::Development, timing).await;
+         let identity = fixture.state.identity();
+         let (agent, generation, maximum_objective_bytes) = match fault {
+             CaptureFault::Generation => (identity.agent_id.clone(), 2, 1_048_576),
+@@ -392,15 +418,20 @@
+             )
+             .unwrap(),
+         );
++        let phase = timing.phase("capture.attach");
+         let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
++        drop(phase);
++        let phase = timing.phase("request.fault");
+         let result = client
+             .objective_start(request(&fixture, 1, &["read"]))
+             .await;
++        drop(phase);
+         match fault {
+             CaptureFault::Bytes => {
+                 assert!(
+                     matches!(result.unwrap(), ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled")
+                 );
++                let phase = timing.phase("request.fault_status");
+                 assert!(
+                     client
+                         .run_status("run.capture.1".to_string())
+@@ -408,6 +439,7 @@
+                         .unwrap()
+                         .is_some()
+                 );
++                drop(phase);
+                 assert_eq!(owner.capacity_refusals().unwrap(), 1);
+             }
+             CaptureFault::Generation | CaptureFault::Agent => {
+@@ -417,8 +449,12 @@
+             }
+         }
+         assert!(owner.get(&id("run.capture.1")).unwrap().is_none());
++        let phase = timing.phase("server.cancel");
+         cancellation.cancel();
++        drop(phase);
++        let phase = timing.phase("server.join");
+         task.await.unwrap().unwrap();
++        drop(phase);
+     }
+ }
+ 
+diff --git a/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs b/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
+--- a/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
+@@ -113,12 +113,22 @@
+ 
+ #[tokio::test]
+ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permission() {
++    let timing = PhaseTiming::new(
++        "objective_input_replay_keeps_real_provenance_and_current_explicit_permission",
++        "case",
++    );
++    let _case_phase = timing.phase("test_body");
+     enum Withdrawal {
+         Grant,
+         Memory,
+     }
+     for withdrawal in [Withdrawal::Grant, Withdrawal::Memory] {
+-        let fixture = Fixture::with_profile(ServingProfile::Development).await;
++        let timing = timing.with_fixture(match &withdrawal {
++            Withdrawal::Grant => "withdraw_grant",
++            Withdrawal::Memory => "withdraw_memory",
++        });
++        let _iteration_phase = timing.phase("iteration_and_local_drops");
++        let fixture = Fixture::with_profile_timing(ServingProfile::Development, timing).await;
+         let identity = fixture.state.identity();
+         let capture = Arc::new(
+             AgentdObjectiveInputOwnerV1::new(
+@@ -131,28 +141,38 @@
+             )
+             .unwrap(),
+         );
++        let phase = timing.phase("capture.attach");
+         let (client, cancellation, task) = attach(&fixture, Arc::clone(&capture)).await;
++        drop(phase);
+         let should_run = matches!(withdrawal, Withdrawal::Grant);
+         let actions: &[&str] = if should_run { &["read"] } else { &[] };
++        let phase = timing.phase("request.objective_start");
+         client
+             .objective_start(request(&fixture, 1, actions))
+             .await
+             .unwrap();
++        drop(phase);
+         let observed = capture.get(&id("run.capture.1")).unwrap().unwrap();
++        let phase = timing.phase("replay.store.open_initial");
+         let store = CognitiveStore::open(&identity.layout).await.unwrap();
++        drop(phase);
+         let access = CognitiveAccess::agent_private(identity.agent_id.clone());
+         let receiver = consumer();
+         let receiver_access = CognitiveAccess::agent_private(receiver.agent_id().clone());
++        let phase = timing.phase("replay.reject_foreign_save");
+         assert!(
+             observed
+                 .save_for_replay(&store, &receiver_access, now_seconds())
+                 .await
+                 .is_err()
+         );
++        drop(phase);
++        let phase = timing.phase("replay.save");
+         let saved = observed
+             .save_for_replay(&store, &access, now_seconds())
+             .await
+             .unwrap();
++        drop(phase);
+         assert_eq!(saved.observation_digest(), observed.observation_digest());
+         assert!(saved.memory().content.len() <= 64 * 1024);
+         let expected_document: serde_json::Value =
+@@ -165,6 +185,7 @@
+             expected_document["protocol_bytes"],
+             serde_json::to_value(&observed.record().objective_function_v1_bytes).unwrap()
+         );
++        let phase = timing.phase("replay.reject_absent");
+         assert!(
+             saved
+                 .admit_replay(
+@@ -176,6 +197,8 @@
+                 .await
+                 .is_err()
+         );
++        drop(phase);
++        let phase = timing.phase("replay.grant_recall");
+         let recall = grant(
+             &store,
+             &access,
+@@ -183,6 +206,8 @@
+             SharedExperiencePurposeV1::Recall,
+         )
+         .await;
++        drop(phase);
++        let phase = timing.phase("replay.reject_recall");
+         assert!(
+             saved
+                 .admit_replay(
+@@ -194,10 +219,14 @@
+                 .await
+                 .is_err()
+         );
++        drop(phase);
++        let phase = timing.phase("replay.grant_replay");
+         let allowed = grant(&store, &access, saved.memory(), purpose()).await;
++        drop(phase);
+ 
+         // Even identical caller-authored JSON at another Memory identity cannot
+         // replace the owner-produced saved observation capability.
++        let phase = timing.phase("replay.copy_and_reject");
+         let copied = store
+             .remember_memory(
+                 &access,
+@@ -223,8 +252,14 @@
+                 .await
+                 .is_err()
+         );
++        drop(phase);
++        let phase = timing.phase("replay.store.close");
+         store.close().await;
++        drop(phase);
++        let phase = timing.phase("replay.store.reopen");
+         let store = CognitiveStore::open(&identity.layout).await.unwrap();
++        drop(phase);
++        let phase = timing.phase("replay.receiver_store.open");
+         let clean_root = tempfile::tempdir().unwrap();
+         let clean_layout = HeptaFleetRoot::parse(clean_root.path().to_path_buf())
+             .unwrap()
+@@ -232,6 +267,8 @@
+         let receiver_store = CognitiveStore::open(&clean_layout.agent(receiver.agent_id()))
+             .await
+             .unwrap();
++        drop(phase);
++        let phase = timing.phase("replay.permissions_and_read");
+         assert!(
+             receiver_store
+                 .latest_memory(&receiver_access, &saved.memory().id.memory_id)
+@@ -299,6 +336,8 @@
+             json!(exported.observation_digest().into_array())
+         );
+         assert!(shared.read_observation(&receiver_store).await.is_err());
++        drop(phase);
++        let phase = timing.phase("replay.withdraw");
+         match withdrawal {
+             Withdrawal::Grant => store
+                 .revoke_shared_experience(&access, &allowed)
+@@ -324,6 +363,8 @@
+                     .unwrap();
+             }
+         }
++        drop(phase);
++        let phase = timing.phase("replay.reject_withdrawn");
+         assert!(
+             saved
+                 .admit_replay(&store, &receiver, allowed.policy_id(), &purpose())
+@@ -332,6 +373,8 @@
+         );
+         assert!(shared.read_observation(&store).await.is_err());
+         assert_eq!(exported, observed); // Withdrawal cannot erase an earlier export.
++        drop(phase);
++        let phase = timing.phase("request.run_status");
+         assert_eq!(
+             client
+                 .run_status("run.capture.1".to_string())
+@@ -340,8 +383,13 @@
+                 .is_some(),
+             should_run
+         );
++        drop(phase);
++        let phase = timing.phase("server.cancel");
+         cancellation.cancel();
++        drop(phase);
++        let phase = timing.phase("server.join");
+         task.await.unwrap().unwrap();
++        drop(phase);
+     }
+ }
+ 
+diff --git a/codex-rs/hepta-agentd/src/objective_input_phase_timing_test_support.rs b/codex-rs/hepta-agentd/src/objective_input_phase_timing_test_support.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_phase_timing_test_support.rs
+@@ -0,0 +1,79 @@
++//! Phase markers for two explicitly selected test cases only.
++//! No Tokio scheduling, timeout, task, database, or assertion changes.
++
++use std::io::Write;
++use std::time::Instant;
++
++#[derive(Clone, Copy)]
++pub(super) struct PhaseTiming {
++    case: &'static str,
++    fixture: &'static str,
++    origin: Option<Instant>,
++}
++
++impl PhaseTiming {
++    pub(super) fn disabled() -> Self {
++        Self {
++            case: "",
++            fixture: "",
++            origin: None,
++        }
++    }
++
++    pub(super) fn new(case: &'static str, fixture: &'static str) -> Self {
++        Self {
++            case,
++            fixture,
++            origin: Some(Instant::now()),
++        }
++    }
++
++    pub(super) fn with_fixture(self, fixture: &'static str) -> Self {
++        Self { fixture, ..self }
++    }
++
++    pub(super) fn phase(self, label: &'static str) -> PhaseMarker {
++        let started = self.origin.map(|origin| {
++            let started = Instant::now();
++            let pid = std::process::id();
++            let case = self.case;
++            let fixture = self.fixture;
++            let total_us = started.duration_since(origin).as_micros();
++            let _ = writeln!(
++                std::io::stderr().lock(),
++                "[objective-input-phase] pid={pid} case={case} fixture={fixture} phase={label} event=begin total_us={total_us} phase_us=0"
++            );
++            started
++        });
++        PhaseMarker {
++            timing: self,
++            label,
++            started,
++        }
++    }
++}
++
++pub(super) struct PhaseMarker {
++    timing: PhaseTiming,
++    label: &'static str,
++    started: Option<Instant>,
++}
++
++impl Drop for PhaseMarker {
++    fn drop(&mut self) {
++        if let (Some(origin), Some(started)) = (self.timing.origin, self.started) {
++            let finished = Instant::now();
++            let pid = std::process::id();
++            let case = self.timing.case;
++            let fixture = self.timing.fixture;
++            let label = self.label;
++            let total_us = finished.duration_since(origin).as_micros();
++            let phase_us = finished.duration_since(started).as_micros();
++            let unwinding = std::thread::panicking();
++            let _ = writeln!(
++                std::io::stderr().lock(),
++                "[objective-input-phase] pid={pid} case={case} fixture={fixture} phase={label} event=end total_us={total_us} phase_us={phase_us} unwinding={unwinding}"
++            );
++        }
++    }
++}

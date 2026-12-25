@@ -1,0 +1,162 @@
+{
+  "artifact_identities": {
+    "export": {
+      "manifest": "64d0600714464c38128a040238134c49ec5d8c6779f2e67ed4257b29ef6aaf43",
+      "members": 183,
+      "receipt": "08387bd95ad93c0054c39cc6084e476a25bc97607093195dd025b0acf5d5470b",
+      "result": "e7f88fe25e681ae664d09d469520f735a26a914b64eb32674938944d8a42ac01"
+    },
+    "score": {
+      "manifest": "f4bf6be91a52b22de9c535209795475d21dd586a66822357bc3d10e22e628a69",
+      "members": 104,
+      "receipt": "b83dc886008dd782d955e84ea7de2f43616b68597fdb7bffc936cd4f528d964c",
+      "result": "a8ea939550c7b129ffabf484b5ac01238975fd18dac0cfe04f70e0089c2a554f"
+    },
+    "training": {
+      "manifest": "7bd85976250682631f9b9420912f22f0cb4d4184bf476e4c153a6b9acc339d7f",
+      "members": 149,
+      "receipt": "2ba127f5cdb2ecb61607729dfe2c9541e6a954661dfab8dbdf9d2e6908f2272b",
+      "result": "0701122798a63aaeafd9de10f70946bdfc4966bb90e8cba6b5c2ce8ef701f338"
+    }
+  },
+  "audit_source_exposure": "Parent supplied selected aggregate results during drafting; no output files or targets opened before source freeze",
+  "author_independent": false,
+  "automatic_retry": false,
+  "evaluation_source_identities": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 4415,
+      "sha256": "a7d7aa72c2358f7bd2a4c80db34acb1b97d1e424907356a7655c32452bb8a342"
+    },
+    "checkpoint_gate.py": {
+      "bytes": 7536,
+      "sha256": "e599492ffc5d9f47566338c99a50d1f26c67a195f351584e07dcec24634be118"
+    },
+    "eval_common.py": {
+      "bytes": 5773,
+      "sha256": "715152d469cb40740983e03c873f6b8ec0b746294b4126d6ad587aec94d2e62f"
+    },
+    "export.py": {
+      "bytes": 8444,
+      "sha256": "c3968b776737e8ae0ef1e2579bc2357108a42b8e7856756eeca0efa7d12ec43a"
+    },
+    "laws.py": {
+      "bytes": 3504,
+      "sha256": "d66f88d28b47ee286a1eeb6d0fbe86300b66f508ff9b3edd65ec5d9ea37f6ee0"
+    },
+    "paths.py": {
+      "bytes": 15392,
+      "sha256": "bfab4aab41cebead80f7c5c7ed937cba0a4c320029f8bce93e1017c40b5dfca7"
+    },
+    "score.py": {
+      "bytes": 15499,
+      "sha256": "d3291be9bd304a5ff4699a6a97fbe795e1672c7a8c41534bb1eddd370d5cbace"
+    },
+    "score_stats.py": {
+      "bytes": 5970,
+      "sha256": "02fd5b8f623b05e18166294a20bd96407489efef38146bdb5c4408fa39607638"
+    }
+  },
+  "execution_receipts": {
+    "export": {
+      "actual_exit_code": 0,
+      "actual_wait": {
+        "bytes": 2235,
+        "sha256": "1fa64fdd960910945d83eb001749180c1942e4d8c02fb98f6a61f55570cae547"
+      },
+      "exit_confirmed": true,
+      "export_manifest_sha256": "64d0600714464c38128a040238134c49ec5d8c6779f2e67ed4257b29ef6aaf43",
+      "export_result_sha256": "e7f88fe25e681ae664d09d469520f735a26a914b64eb32674938944d8a42ac01",
+      "output_complete": true,
+      "output_durable": true,
+      "output_members": 183,
+      "schema": "hepta.joint-low-cost-evaluation.export-exit.v1",
+      "source_freeze_sha256": "8e635b7b98affde0bd21b3c5d2261e0f1be50e9abefbe4a658b84a475c0a52da",
+      "source_publication": "897d7ff62f206a54ffb616fa532b34701c9eb75c",
+      "terminal_state": "succeeded"
+    },
+    "score": {
+      "actual_exit_code": 0,
+      "actual_wait": {
+        "bytes": 2135,
+        "sha256": "aee70c593efe7d03b74736cdd27247a67eb1af5b8f19dc71c86f3fd97a4ac29e"
+      },
+      "exit_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "output_members": 104,
+      "schema": "hepta.joint-low-cost-evaluation.score-exit.v1",
+      "score_manifest_sha256": "f4bf6be91a52b22de9c535209795475d21dd586a66822357bc3d10e22e628a69",
+      "score_result_sha256": "a8ea939550c7b129ffabf484b5ac01238975fd18dac0cfe04f70e0089c2a554f",
+      "source_freeze_sha256": "8e635b7b98affde0bd21b3c5d2261e0f1be50e9abefbe4a658b84a475c0a52da",
+      "source_publication": "897d7ff62f206a54ffb616fa532b34701c9eb75c",
+      "terminal_state": "succeeded"
+    },
+    "training": {
+      "actual_exit_code": 0,
+      "closed_fits": 12,
+      "completed_optimizer_updates": 7200,
+      "evaluation_started_by_this_review": false,
+      "exit_confirmed": true,
+      "full_raw_manifest_sha256": "828817d80b678d8d78780ac47ee1ce333bace753805b27dc386f81a43f37751d",
+      "job_id": "1a298034be8-d253-314a",
+      "output_complete": true,
+      "output_durable": true,
+      "raw_terminal_sha256": "44571402cf3780f3ae3370495ea6e65e59c68344c4c1eeca2493831aee9c63ab",
+      "root_raw_members_verified": 307,
+      "root_training_members_verified": 149,
+      "schema": "hepta.joint-low-cost-training.training-exit.v1",
+      "source_freeze_sha256": "6495e0d549b6cb5e325916b7ca598b8bd87442610b4f469a2df0037fef74355b",
+      "source_publication": "ecbb793d13f54ffd9f432f40f889abe613f8a0e5",
+      "terminal_state": "succeeded",
+      "training_manifest_sha256": "7bd85976250682631f9b9420912f22f0cb4d4184bf476e4c153a6b9acc339d7f",
+      "training_result_sha256": "0701122798a63aaeafd9de10f70946bdfc4966bb90e8cba6b5c2ce8ef701f338"
+    }
+  },
+  "full_manifests_before_target": true,
+  "implementation_independent": true,
+  "model_executed": false,
+  "native_executed": false,
+  "numpy": "2.3.5",
+  "passed": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "same_author_as_score": true,
+  "schema": "hepta.joint-low-cost-evaluation.saved-audit.v1",
+  "scorer_imported": false,
+  "source_before": {
+    "freeze": {
+      "bytes": 1287,
+      "sha256": "8d1acc9dbeac11146925c3037598ef9faf43137a75f614d12b14a4525eb96a67"
+    },
+    "sources": {
+      "PROTOCOL_ZH.md": {
+        "bytes": 4153,
+        "sha256": "52dbd26e10b60f5b2ee62f9a03d4c2f27a3f56d6b104ebaba057de76ee0df5b4"
+      },
+      "audit_common.py": {
+        "bytes": 4699,
+        "sha256": "b713377d552ab89990b2174963ede6937dd755f1f997dc15fcbb5cdc4338cd0a"
+      },
+      "audit_laws.py": {
+        "bytes": 6772,
+        "sha256": "59598a7496ea1b433a7fdcd44e7d4fb96688a7ac17d8fb2d0ec8268c309604a3"
+      },
+      "audit_saved.py": {
+        "bytes": 16117,
+        "sha256": "af4bff1b2ea4dcefefbb6a53fcba64dca7cef04e91e52f429d353930afdf73b0"
+      },
+      "audit_tables.py": {
+        "bytes": 6807,
+        "sha256": "ac828a5d71317f11fe8a6722342a22a1af6410822afb40538117dcaebfa6964e"
+      },
+      "audit_traces.py": {
+        "bytes": 8098,
+        "sha256": "f5cbbd413e485cd2fb7addda711f119bf7713daa289e47f4281d49048dcbbb0c"
+      }
+    }
+  },
+  "started_utc": "2026-12-21T11:03:22.168345+00:00",
+  "target_opened": false,
+  "training_fit_count": 12,
+  "training_optimizer_updates": 7200,
+  "training_performed": false
+}
