@@ -8,8 +8,10 @@ export AV_CACHE="$(cd "$AV_CACHE" && pwd -P)"
 here="$(cd "$(dirname "$0")" && pwd -P)"
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
-cp -a "$here"/. "$stage/"
-cd "$stage"
+copy="$stage/experiments/multimodal_output_portfolio/joint_feedback_20261224"
+mkdir -p "$copy"
+cp -a "$here"/. "$copy/"
+cd "$copy"
 set -e
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -m py_compile *.py
@@ -104,4 +106,16 @@ python3 signal_quadratic.py
 sha256sum --check checks.signal
 
 python3 verify_elicit.py
+python3 test_terminal_math.py
+python3 verify_terminal_edit.py
+python3 test_sure.py
+python3 verify_sure.py
+python3 verify_exposure.py
+python3 test_interval.py
+python3 verify_interval.py
+python3 verify_late.py
+python3 -c "from test_lombard import labels; labels()"
+python3 verify_lombard.py
+python3 verify_blocks.py
+python3 verify_origin.py
 echo "Public replay passed"
