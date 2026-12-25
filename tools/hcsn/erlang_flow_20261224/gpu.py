@@ -7,7 +7,7 @@ from data import tensors
 from study import fit
 
 
-def image_data():
+def image_data(raw_data=False):
     import hashlib
     import io
     from urllib.request import urlopen
@@ -20,6 +20,8 @@ def image_data():
         y = np.concatenate((data["y_train"],data["y_test"])).astype(np.int64)
     pooled = F.adaptive_avg_pool2d(raw[:,None].float()/255,(8,28))[:,0].numpy()
     order = np.random.default_rng(8283).permutation(60000)
+    if raw_data:
+        return raw, y, order
     return tensors(pooled,y,[order[:55000],order[55000:],np.arange(60000,70000)])
 
 
