@@ -231,7 +231,7 @@ fn actual_withdrawal_append_is_persisted_and_rollback_below_observed_floor_is_re
         .fixture("original read-view fixture");
     drop(service);
     let reopened = LearningArtifactOwnerService::open(LearningArtifactOwnerServiceConfigV1 {
-        root: directory.root.clone(),
+        root: directory.root,
         trust: trust(
             &key(),
             old.scope_digest().fixture("original read-view fixture"),

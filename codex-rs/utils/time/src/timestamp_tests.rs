@@ -33,6 +33,10 @@ fn preserves_signed_utc_spelling_and_relaxed_legacy_inputs() {
         ("-262143-1-1T0:0:0Z", "-262143-01-01T00:00:00Z"),
         ("+262142-12-31T23:59:59Z", "+262142-12-31T23:59:59Z"),
         ("2016-12-31T23:59:60.1Z", "2016-12-31T23:59:60.100Z"),
+        (
+            "2016-12-31T23:59:60.123456789Z",
+            "2016-12-31T23:59:60.123456789Z",
+        ),
         ("2017-01-01T00:59:60+01:00", "2016-12-31T23:59:60Z"),
     ];
     for (input, canonical) in vectors {
@@ -110,6 +114,7 @@ fn preserves_signed_epoch_and_duration_refusals() {
         .expect("pre-epoch timestamp");
     assert_eq!(before.timestamp(), -1);
     assert_eq!(before.timestamp_millis(), -1);
+    assert_eq!(before.timestamp_nanos_opt(), Some(-1));
     assert_eq!(before.timestamp_subsec_nanos(), 999_999_999);
 
     // Windows SystemTime uses 100ns intervals. Check a negative fractional
@@ -121,6 +126,9 @@ fn preserves_signed_epoch_and_duration_refusals() {
         Timestamp::from_timestamp(/*seconds*/ -1, /*nanoseconds*/ 999_999_900)
             .expect("pre-epoch clock timestamp")
     );
+    assert_eq!(clock_timestamp.timestamp(), -1);
+    assert_eq!(clock_timestamp.timestamp_millis(), -1);
+    assert_eq!(clock_timestamp.timestamp_nanos_opt(), Some(-100));
     assert_eq!(clock_timestamp.to_system_time(), Some(clock_before));
 
     // Always exercise the 1ns SystemTime request too. Compare with the actual
@@ -296,4 +304,63 @@ fn system_time_conversion_preserves_signed_fraction_and_normalizes_leap_seconds(
         let timestamp = Timestamp::parse_from_rfc3339(input).expect(input);
         assert_eq!(timestamp.to_system_time(), Some(expected), "{input}");
     }
+}
+
+#[test]
+fn persisted_timestamps_keep_fraction_width_and_epoch_floor() {
+    for (input, encoded, seconds, millis) in [
+        (
+            "2026-01-01T00:00:00.1Z",
+            "\"2026-01-01T00:00:00.100Z\"",
+            1_767_225_600,
+            1_767_225_600_100,
+        ),
+        (
+            "1969-12-31T23:59:59.999999999Z",
+            "\"1969-12-31T23:59:59.999999999Z\"",
+            -1,
+            -1,
+        ),
+        (
+            "1970-01-01T05:30:00.0001+05:30",
+            "\"1970-01-01T00:00:00.000100Z\"",
+            0,
+            0,
+        ),
+    ] {
+        let value: Timestamp = input.parse().expect("timestamp");
+        assert_eq!(
+            (
+                serde_json::to_string(&value).expect("persisted timestamp"),
+                value.timestamp(),
+                value.timestamp_millis()
+            ),
+            (encoded.to_string(), seconds, millis)
+        );
+    }
+}
+
+#[test]
+fn represented_leap_second_arithmetic_preserves_its_extra_second() {
+    let leap: Timestamp = "2016-12-31T23:59:60.500Z".parse().expect("leap second");
+    assert_eq!(
+        (leap - time::Duration::seconds(1))
+            .to_rfc3339_opts(super::SecondsFormat::AutoSi, /*use_z*/ true),
+        "2016-12-31T23:59:59.500Z"
+    );
+    assert_eq!(
+        (leap + time::Duration::seconds(1))
+            .to_rfc3339_opts(super::SecondsFormat::AutoSi, /*use_z*/ true),
+        "2017-01-01T00:00:00.500Z"
+    );
+    assert_eq!(
+        (leap - time::Duration::milliseconds(750))
+            .to_rfc3339_opts(super::SecondsFormat::AutoSi, /*use_z*/ true),
+        "2016-12-31T23:59:59.750Z"
+    );
+    assert_eq!(
+        (leap + time::Duration::milliseconds(250))
+            .to_rfc3339_opts(super::SecondsFormat::AutoSi, /*use_z*/ true),
+        "2016-12-31T23:59:60.750Z"
+    );
 }

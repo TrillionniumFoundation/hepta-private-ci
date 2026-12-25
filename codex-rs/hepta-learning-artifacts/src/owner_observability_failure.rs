@@ -112,7 +112,7 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         | ArtifactOwnerHostError::PathBoundary => {
             ArtifactOwnerFailureClassV1::UnauthorizedOrIntegrity
         }
-        ArtifactOwnerHostError::Storage(error) => classify_storage_error(error),
+        ArtifactOwnerHostError::Storage(error) => classify_storage_error(*error),
         ArtifactOwnerHostError::ParameterShards(_)
         | ArtifactOwnerHostError::ShardedPayloadRequired
         | ArtifactOwnerHostError::LegacyShardedCheckpoint
@@ -122,7 +122,7 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
     }
 }
 
-fn classify_storage_error(error: &ArtifactStorageError) -> ArtifactOwnerFailureClassV1 {
+fn classify_storage_error(error: ArtifactStorageError) -> ArtifactOwnerFailureClassV1 {
     match error {
         ArtifactStorageError::Indeterminate | ArtifactStorageError::Io(_) => {
             ArtifactOwnerFailureClassV1::PersistenceUnknown

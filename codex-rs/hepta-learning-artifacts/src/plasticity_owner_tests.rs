@@ -59,10 +59,9 @@ fn registry() -> ArtifactRegistry {
 }
 
 fn root(_label: &str) -> std::path::PathBuf {
-    let root = tempfile::tempdir()
+    tempfile::tempdir()
         .expect("private fixture directory")
-        .keep();
-    root
+        .keep()
 }
 
 #[test]
