@@ -111,12 +111,15 @@ pub(super) async fn second_round(
     let left = trial(host, control, server, "b2-proposal", proposal, "read").await?;
     let right = trial(host, control, server, "b2-parent", parent_action, "read").await?;
     assert_eq!(left.intent.outcome.value, right.intent.outcome.value);
-    let measured =
-        if left.intent.outcome.value.ok_or("left")? > right.intent.outcome.value.ok_or("right")? {
-            LearningEvaluationDispositionV1::Qualified
-        } else {
-            LearningEvaluationDispositionV1::NoUpdate
-        };
+    let measured = if strictly_better(
+        ScoreUse::Evaluate,
+        right.intent.outcome.value.ok_or("right")?,
+        left.intent.outcome.value.ok_or("left")?,
+    )? {
+        LearningEvaluationDispositionV1::Qualified
+    } else {
+        LearningEvaluationDispositionV1::NoUpdate
+    };
     ports.evaluation = Some((
         measured,
         Digest32::of_parts(&[

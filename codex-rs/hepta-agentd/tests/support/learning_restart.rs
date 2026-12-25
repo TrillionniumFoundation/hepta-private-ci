@@ -83,7 +83,11 @@ pub(super) fn resume(expected: &str, control: &str) -> TestResult<()> {
         let sense = fixture::id("terminal");
         let read = loaded.predict(&sense, &fixture::id("read"))?;
         let abstain = loaded.predict(&sense, &fixture::id("abstain"))?;
-        assert!(read.value > abstain.value);
+        assert!(strictly_better(
+            ScoreUse::Recover,
+            abstain.value,
+            read.value
+        )?);
         "read"
     };
     assert_eq!(decision, expected);

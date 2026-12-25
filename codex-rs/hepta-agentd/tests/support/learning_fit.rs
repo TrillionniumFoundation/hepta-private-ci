@@ -22,8 +22,44 @@ use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use std::fs::File;
+use std::io::Read;
 use std::io::Write;
+use std::os::unix::net::UnixStream;
 use std::path::Path;
+
+#[derive(Clone, Copy)]
+#[repr(u8)]
+enum ScoreUse {
+    Predict = 1,
+    Evaluate = 2,
+    Recover = 3,
+}
+
+// The external numeric implementation is opt-in for this fixture only.
+// No identifiers, model payload, journal entries, keys or labels cross the socket.
+// A configured peer must answer and must agree with the strict host contract.
+fn strictly_better(stage: ScoreUse, incumbent: FixedQ32, proposed: FixedQ32) -> TestResult<bool> {
+    let expected = proposed > incumbent;
+    let Some(path) = std::env::var_os("HEPTA_TEST_HIA_SCORE_SOCKET") else {
+        return Ok(expected);
+    };
+    let mut peer = UnixStream::connect(path)?;
+    let timeout = Some(Duration::from_secs(3));
+    peer.set_read_timeout(timeout)?;
+    peer.set_write_timeout(timeout)?;
+    let mut frame = [0_u8; 17];
+    frame[0] = stage as u8;
+    frame[1..9].copy_from_slice(&incumbent.raw().to_le_bytes());
+    frame[9..].copy_from_slice(&proposed.raw().to_le_bytes());
+    peer.write_all(&frame)?;
+    peer.shutdown(std::net::Shutdown::Write)?;
+    let mut reply = [0_u8; 2];
+    peer.read_exact(&mut reply)?;
+    if reply[0] != frame[0] || reply[1] > 1 || (reply[1] == 1) != expected {
+        return Err("numeric score contract mismatch".into());
+    }
+    Ok(reply[1] == 1)
+}
 
 struct Fit {
     handle: SharedTerminalRuntimeHandleV1,
@@ -147,11 +183,13 @@ impl Fit {
             assert_eq!(read.value, FixedQ32::ONE);
             assert_eq!(abstain.value, FixedQ32::ZERO);
         }
-        Ok(if read.value > abstain.value {
-            "read"
-        } else {
-            "abstain"
-        })
+        Ok(
+            if strictly_better(ScoreUse::Predict, abstain.value, read.value)? {
+                "read"
+            } else {
+                "abstain"
+            },
+        )
     }
 
     async fn respond(&mut self, stage: Stage, snapshot: &Snapshot) -> TestResult<Option<Receipt>> {
@@ -502,8 +540,11 @@ async fn exercise(key: &'static str) -> TestResult<()> {
     )
     .await?;
     let b2 = trial(&mut host, &mut control, &server, "b-parent", "abstain", key).await?;
-    let update = b1.intent.outcome.value.ok_or("candidate score")?
-        > b2.intent.outcome.value.ok_or("baseline")?;
+    let update = strictly_better(
+        ScoreUse::Evaluate,
+        b2.intent.outcome.value.ok_or("baseline")?,
+        b1.intent.outcome.value.ok_or("candidate score")?,
+    )?;
     let disposition = if update {
         LearningEvaluationDispositionV1::Qualified
     } else {
