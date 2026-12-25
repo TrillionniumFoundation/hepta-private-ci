@@ -818,3 +818,49 @@ def retained_v13_cancelled(authority, deadline):
             pin = V13_FILES["commands/six_explicit_profile_tests."+stream+".bin"]
             require(profile["observed_bytes"][stream] == profile["retained_log_bytes"][stream] == pin["bytes"] and
                     profile["observed_sha256"][stream] == pin["sha256"],
+                    "v13_profile_streams_match_receipt")
+        from worker_checks import PROFILE_NAMES
+        lines = data["commands/six_explicit_profile_tests.stdout.bin"].decode("utf-8","strict").splitlines()
+        names = [line[5:-7] for line in lines if line.startswith("test ") and line.endswith(" ... ok")]
+        require(len(names) == 6 and sorted(names) == sorted(PROFILE_NAMES) and
+                "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.02s" in lines,
+                "original_v13_six_names_not_new_forty")
+        require(profile_argv["cwd"] == compile_argv["cwd"] == str(TREE/"codex-rs") and
+                profile_argv["stdin_bytes"] == compile_argv["stdin_bytes"] == 0 and
+                compile_argv["argv"] == [
+                    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+                    "test","--locked","--offline","-p","codex-hepta-infer-worker-host",
+                    "--test","generation_execution","--lib","--no-run","--profile","ci-test",
+                    "--target","x86_64-unknown-linux-gnu","-j","2","--message-format=json"],
+                "v13_partial_compile_is_original_default_feature_command")
+        counts = {"compiler-artifact":0,"build-script-executed":0,"compiler-message":0}
+        rows = data["commands/compile_real_worker_host.stdout.bin"].decode("utf-8","strict").splitlines()
+        require(len(rows) == 1380, "v13_saved_partial_compile_record_count")
+        for encoded in rows:
+            check_time(deadline)
+            value = json.loads(encoded)
+            require(value["reason"] in counts, "v13_no_build_finished_or_other_record")
+            counts[value["reason"]] += 1
+            if value["reason"] == "compiler-message":
+                require(value["message"]["level"] == "warning", "v13_saved_diagnostic_not_error")
+        require(counts == {"compiler-artifact":1174,"build-script-executed":104,"compiler-message":102},
+                "same_v13_partial_cargo_observation")
+        tree = json.loads(data["PATCHED_TREE_MANIFEST.json"])
+        require(len(tree) == 10461 and sum(x["bytes"] for x in tree.values()) == 110392201 and
+                tree["codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs"] ==
+                    {"mode":"100644","bytes":18646,"sha256":"33dbe5c9076fa16e79e6cc05206579064a48eeb524b08f1cdb435468f9bb745d"},
+                "v13_saved_tree_has_installed_fixture_not_a_new_host_tree_check")
+        row["facts"] = {"observed_profile_passed":6,"new_forty_credit":0,
+            "compile_records":counts,"compile_build_finished":False,"compile_success":False,
+            "compile_receipt_present":False,"compile_process_group_absent":None,
+            "compile_wait_or_pipe_EOF_proved":False,"producer_RESULT_or_manifest_present":False,
+            "historical_source_before_after_available":False,"tree_files":10461,"tree_bytes":110392201,
+            "current_tree_still_requires_full_read":True,"sender_of_cancellation":None,
+            "global_writer_absence_proved":False,"past_six_not_counted_as_current":True}
+        require(len(json.dumps(row,sort_keys=True,separators=(",",":")).encode()) <= 16384,
+                "compact_v13_observation_not_embedded_raw_files")
+        row["complete"] = True
+        return row
+    except BaseException as exc:
+        row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+        raise
