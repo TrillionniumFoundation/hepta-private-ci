@@ -45,21 +45,31 @@ fn state(value: &hcsn_qvi::State) -> Value {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args_os().skip(/*n*/ 1);
-    let output_path = args.next().ok_or("expected output, control and binding paths")?;
-    let control_path = args.next().ok_or("expected output, control and binding paths")?;
-    let binding_path = args.next().ok_or("expected output, control and binding paths")?;
+    let output_path = args
+        .next()
+        .ok_or("expected output, control and binding paths")?;
+    let control_path = args
+        .next()
+        .ok_or("expected output, control and binding paths")?;
+    let binding_path = args
+        .next()
+        .ok_or("expected output, control and binding paths")?;
     if args.next().is_some() {
         return Err("expected exactly three artifact paths".into());
     }
     let mut output_bytes = Vec::new();
-    std::fs::File::open(output_path)?.take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1)
+    std::fs::File::open(output_path)?
+        .take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1)
         .read_to_end(&mut output_bytes)?;
     let output_model = HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?;
     let mut control_bytes = Vec::new();
-    std::fs::File::open(control_path)?.take(HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2 as u64 + 1)
+    std::fs::File::open(control_path)?
+        .take(HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2 as u64 + 1)
         .read_to_end(&mut control_bytes)?;
     let mut binding_bytes = Vec::new();
-    std::fs::File::open(binding_path)?.take(/*limit*/ 4097).read_to_end(&mut binding_bytes)?;
+    std::fs::File::open(binding_path)?
+        .take(/*limit*/ 4097)
+        .read_to_end(&mut binding_bytes)?;
     if binding_bytes.len() > 4096 {
         return Err("binding input exceeds limit".into());
     }
@@ -78,7 +88,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("F64 model roundtrip differs".into());
     }
     let mut bytes = Vec::new();
-    std::io::stdin().take(/*limit*/ 801).read_to_end(&mut bytes)?;
+    std::io::stdin()
+        .take(/*limit*/ 801)
+        .read_to_end(&mut bytes)?;
     if bytes.len() != 800 || &bytes[..8] != b"HCSNP400" || bytes[8..12] != 1_u32.to_be_bytes() {
         return Err("expected exact HCSNP400 version 1 request".into());
     }

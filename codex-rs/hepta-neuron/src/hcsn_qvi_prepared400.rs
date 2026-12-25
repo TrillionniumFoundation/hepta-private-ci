@@ -133,7 +133,10 @@ impl HcsnQviPrepared400V1<'_> {
             return Err(HcsnQviPrepared400ErrorV1::Binding);
         }
         if request.route_codes.len() > 2
-            || request.route_codes.iter().any(|code| !matches!(*code, 1 | 2))
+            || request
+                .route_codes
+                .iter()
+                .any(|code| !matches!(*code, 1 | 2))
         {
             return Err(HcsnQviPrepared400ErrorV1::Route);
         }
@@ -147,7 +150,12 @@ impl HcsnQviPrepared400V1<'_> {
         if charged_units > HCSN_QVI_PREPARED400_BUDGET_V1 {
             return Err(HcsnQviPrepared400ErrorV1::Budget);
         }
-        let Self { owner, mut cursor, binding, .. } = self;
+        let Self {
+            owner,
+            mut cursor,
+            binding,
+            ..
+        } = self;
         let initial_state = cursor.state().clone();
         let encoded = cursor.encoded();
         let mut route = Vec::with_capacity(request.route_codes.len());
