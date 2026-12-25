@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.research.cells-artifact-integrity.v1",
+  "scope": "Offline final assembly integrity checks only; no scientific, native or model re-execution.",
+  "exact_official_artifact_sha256": {
+    "official/VERIFICATION_RECEIPT.json": "40100f911f2a3b1d800b1d1a6258e8dd8c59a4e05208dca8becc9199dc2e12ba",
+    "official/LOWERING_EVIDENCE.json": "3b447bbcc47091d6a4a31b215a725bf2d6e62288aa2b9fb806f7399deed6486c",
+    "official/EVALUATION_RECEIPT.json": "37d7623f35ce247c15fe77784443c35f1ca1e09872903abd44e623fdae8cf322",
+    "official/COST_LEDGER.json": "4951fc9300e5b50a662959d1a66c279bde1b1d6b40592df7de5eb0987f476fb4",
+    "official/MEASUREMENTS.json": "6de78705880a68a961bc9ec371a8e2d2597320853d07a1ad8e1c6f8648f76bed"
+  },
+  "formal_proof_smt_matches_standalone": [
+    {
+      "name": "00-caller_contract_nonvacuous.smt2",
+      "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f"
+    },
+    {
+      "name": "01-machine_memory_access_bounds.smt2",
+      "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+    },
+    {
+      "name": "02-sysv_stack_alignment_and_preservation.smt2",
+      "sha256": "9b197333903cb235968171293c89b57ce21379c7d18e9b3192a58d0b8932b0d6"
+    },
+    {
+      "name": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "sha256": "93a1cd183bbde19e739b81ece31b5699f4502560767f1e578d81ad875b224f39"
+    },
+    {
+      "name": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "sha256": "6ce350ea3cf9e780575d3202c0b598e3098853c6f4fdaf62978b4dbebd66e369"
+    }
+  ],
+  "formal_native_reports": [
+    {
+      "role": "baseline",
+      "completed_cases": 35,
+      "all_mismatch_false": true,
+      "artifact_sha256": "fe382a1a0296779b2e2110aa10ce5c68cddca3ffef33b324ebbae5312a97853a"
+    },
+    {
+      "role": "candidate",
+      "completed_cases": 35,
+      "all_mismatch_false": true,
+      "artifact_sha256": "fe382a1a0296779b2e2110aa10ce5c68cddca3ffef33b324ebbae5312a97853a"
+    }
+  ],
+  "blocker_evidence_digests_match": true,
+  "independent_reviews_pin_final_documents": true,
+  "adopted": false
+}

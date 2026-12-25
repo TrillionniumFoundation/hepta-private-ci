@@ -1,0 +1,10 @@
+{
+  "panel": "17a9de1d102f945a78227527baeea5549c5ce68cd125841fbb0a22fdf17859d4",
+  "freeze": "4fdfb368d4453b8bc7b038d8b89e731f59c30f1b244871c0cbfe0f149dee154b",
+  "basis": "same Q24 features, equally-weighted rows in ascending group and action order. Same SUM squared loss with unpenalized intercept by centering and lambda*norm(W)^2/2. 24 training rows and 4 outputs. No reuse of eval covariates for fit.",
+  "final": "lambda = trace(centered train Gram)/24 as in prior protocol; full fit only",
+  "prefixes": "lambda = trace(centered first group Gram)/4 frozen before subsequent groups; six applications covering 4 to 24 rows, each output all weights + bias. Different from final if group distribution changes. Also retry dual at all prefixes with warm-start CG.",
+  "algorithms": "(1) direct recompute centered dual Cholesky, (2) matrix-free reverse gradient descent steepest line search, (3) matrix-free conjugate gradient with exact line search, (4) online centered sample inverse Schur complement with block rank increments, (5) direct solve based on normal equations dual and np.linalg.solve. Six-prefix warm CG as extra.",
+  "comparison": "full-primal gradient relative Frobenius norm <= 1e-8, verify numerical residuals and decisions against recomputed Cholesky on train+eval after timing. FP64, one thread, randomized paired method order, 3 warmups, 31 timed rounds; retain all samples. Explicit gradients on linear head, no claim of LM training speed or BP replacement in deep layers. Feature encoding cost excluded and separately displayed. No selection by score.",
+  "regularization": "Prefix regularizer is one function of first four train features. Primary remains final with all 24 training features. No test labels, training tuning, or grid search."
+}

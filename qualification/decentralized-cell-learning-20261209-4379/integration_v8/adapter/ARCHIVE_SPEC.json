@@ -1,0 +1,12 @@
+{
+  "schema": "offline_tau_pairs_v1",
+  "scope": "Public stored tool-class projections. Evaluation log user messages are simulated. No actual live access.",
+  "preinspection": "File shape, call and ID counts and task0/trial0 event types were inspected before freezing the matching and withdrawal audit. No labels, reward, task goals or arguments used.",
+  "archive": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "source_key": ["source_blob", "trial", "task_id", "assistant_message_ordinal", "retained_item_ordinal"],
+  "response_qualification": "Require one retained assistant call, immediately followed by a tool observation in this same trajectory with nonblank equal ID and equal registered tool name. Require output presence, but never inspect semantic content.",
+  "exclude": ["think", "arguments", "message content", "answers", "reward", "task goals", "hidden state"],
+  "withdrawals": "For each matched proposal, withdraw the pair and all later linked pairs of its trajectory. Other source records remain fixed. Verify exact class counts and active index against fresh scans. Separately verify all individual trajectory removals.",
+  "controls": ["ordered pairing", "trajectory-local call_id", "trajectory-local (call_id,name)", "file-wide call_id", "missing ID", "swapped function name", "drop a result", "same ID and name only with state separated by position"],
+  "claim": "A matched return is not independent agreement, a physical attempt, a permission, a complete visible action roster or a verified success."
+}

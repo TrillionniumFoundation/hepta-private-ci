@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "stages": [
+    {
+      "name": "scoped-fix",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-intelligence"
+      ],
+      "returncode": 0,
+      "wall_seconds": 27.435722342226654
+    },
+    {
+      "name": "fmt",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 2.3195248818956316
+    }
+  ],
+  "formatted_sources_sha256": "412517312b5cd99e23db18d0bc388eace1a2dd177805c6c75d0f7c091a6efaae",
+  "formatted_sources_bytes": 38673,
+  "files": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs",
+      "sha256": "77d8e4f2a679e82707d972ed3e37b70fa64b5ad175fd8c1e1878c3547ff435a5",
+      "bytes": 2804,
+      "lines": 87,
+      "prebuild_sha256": "9ef35bcc47a3fa14eed45d85ca3c63ca1e723fa2da8b8ed095b63e654ee233c8"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout.rs",
+      "sha256": "560f6d3e830f6b00ba0b4e8184c479ab10bd0dbcf7b7de8987a0c50b6fd1e7d2",
+      "bytes": 14584,
+      "lines": 352,
+      "prebuild_sha256": "86e88c576f7151b8d0212e0241d8cd349be682974d76ca805628a2de5d922178"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs",
+      "sha256": "1aaf14ea4413e93a81d6e9e9092e3eec7691ccd50e2263f6fe81b8b85e269d8e",
+      "bytes": 3194,
+      "lines": 86,
+      "prebuild_sha256": "e10bf17c538ac9a924fbd927f33ecfbd7937996a2e245f2b4b2d4532b547c866"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs",
+      "sha256": "c12d7f20437325c7e15064063a25de3ebb114acd69ababc5d73d4b14a7c4bf88",
+      "bytes": 7743,
+      "lines": 215,
+      "prebuild_sha256": "467a0627ad2d5de403aff346c310a2542ce8f6f04ced1bcb5e3f86241f07cc87"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs",
+      "sha256": "2cac073f98a71a76ddff7a430f1d16a97b19658b2c48796b84c54fdcea05787d",
+      "bytes": 5572,
+      "lines": 173,
+      "prebuild_sha256": "90b1c0517a89792f687491665a3d498dd7f3880f521334e61e1eb51e3955ac95"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs",
+      "sha256": "27ea51843ff38718d44908b2d1cdebbc3681d535b9e51e2bf32dc829f96aa443",
+      "bytes": 9059,
+      "lines": 252,
+      "prebuild_sha256": "f478138b8593a1d16fa2d4f5b26b508cb5687b1de8a6d06c4cc8608853f33816"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs",
+      "sha256": "0ad91a96c6582404944ce9c5c585624490a31f5025450dba2d13ad3a9ee42806",
+      "bytes": 2671,
+      "lines": 86,
+      "prebuild_sha256": "90b5604d75990998e49966f032bf0afc1027afaaed2d47f0e43869b904a97a59"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "sha256": "11cb12aaf5621380e32064fcf3a5b5218f93bb9e19d0122793265b42dc505cbd",
+      "bytes": 13953,
+      "lines": 360,
+      "prebuild_sha256": "e6358389a2c63908df4e8e86932e38df5332991911dcf492cf53bcf54f697b86"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_edit.rs",
+      "sha256": "8c2ef78d416f87896b771f19275aeaeb5634b1900c3f04a3ac9881efbbbc3b4f",
+      "bytes": 10226,
+      "lines": 296,
+      "prebuild_sha256": "f576bfd072436167435396297d48269f5b1b8d992a5609232796abc7b1c69a68"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_edit_tests.rs",
+      "sha256": "1b2deb493da9c1958eefc3c38a625e096a50e2dcaa3045e9523eaed5d87623f2",
+      "bytes": 10332,
+      "lines": 312,
+      "prebuild_sha256": "1ff55f9b95b9db986bf0b23419a0d0d0ad591c15ea69f6ce4fb4499644984ae2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/cell_head_edit.rs",
+      "sha256": "e31ace76a8cc6b6164a87421e8d4cab6e56e0c17fbf8a13de6eb2e31cd76cdfe",
+      "bytes": 12312,
+      "lines": 372,
+      "prebuild_sha256": "a52684d7906ced33186bd503f20edd810caa167b7ad99d1cf6d68fcff07bdacf"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "5445b136367e4224e553f407605e8ec6c4c6767c34bec9de4e64752f186b34fc",
+      "bytes": 13688,
+      "lines": 368,
+      "prebuild_sha256": "5445b136367e4224e553f407605e8ec6c4c6767c34bec9de4e64752f186b34fc"
+    }
+  ],
+  "git_status": " M codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs\n M codex-rs/hepta-intelligence/src/lib.rs\n M codex-rs/hepta-neuron/src/lib.rs\n?? codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs\n?? codex-rs/hepta-neuron/examples/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit_tests.rs\n",
+  "test_summaries": {
+    "neuron-test": "solution\n        PASS [   0.028s] (186/201) codex-hepta-neuron witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history\n        PASS [   0.011s] (187/201) codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs\n        PASS [   0.011s] (188/201) codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow\n        PASS [   0.010s] (189/201) codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins\n        PASS [   0.023s] (190/201) codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields\n        PASS [   0.018s] (191/201) codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity\n        PASS [   0.014s] (192/201) codex-hepta-neuron::hcsn_shadow_readout rejects_stale_request_digest_and_rehashed_column_permutation\n        PASS [   0.033s] (193/201) codex-hepta-neuron::hcsn_shadow_readout rejects_mutated_artifact_even_with_independently_replaced_artifact_pin\n        PASS [   0.011s] (194/201) codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow\n        PASS [   0.011s] (195/201) codex-hepta-neuron::hcsn_shadow_readout shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable\n        PASS [   0.012s] (196/201) codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch\n        PASS [   0.007s] (197/201) codex-hepta-neuron::plasticity_allocation_probe oversized_eligibility_projection_is_rejected_without_copying_payload\n        PASS [   0.008s] (198/201) codex-hepta-neuron::plasticity_allocation_probe oversized_feedback_is_rejected_without_copying_payload\n        PASS [   0.006s] (199/201) codex-hepta-neuron::plasticity_allocation_probe oversized_modulator_projection_is_rejected_without_copying_payload\n        PASS [   0.382s] (200/201) codex-hepta-neuron sparse::tests::long_replay_remains_bounded_and_immutable\n        PASS [   2.822s] (201/201) codex-hepta-neuron journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [   5.001s] 201 tests run: 201 passed, 0 skipped\n",
+    "intelligence-test": "94) codex-hepta-intelligence tests::highest_eligible_candidate_is_selected_without_effect_authority\n        PASS [   0.007s] (80/94) codex-hepta-intelligence tests::no_eligible_candidate_abstains\n        PASS [   0.012s] (81/94) codex-hepta-intelligence tests::maximum_candidate_receipt_is_canonical_and_digest_complete\n        PASS [   0.009s] (82/94) codex-hepta-intelligence topology_canary_product::tests::payload_binds_every_caller_asserted_canary_fact\n        PASS [   0.010s] (83/94) codex-hepta-intelligence vertical_tests::candidate_outside_compiled_legal_actions_fails_closed\n        PASS [   0.010s] (84/94) codex-hepta-intelligence vertical_tests::objective_soft_dimensions_must_bind_the_ndu_profile\n        PASS [   0.176s] (85/94) codex-hepta-intelligence prompt_pipeline::tests::tokenizer_identity_and_registry_cost_drift_fail_closed\n        PASS [   0.012s] (86/94) codex-hepta-intelligence vertical_tests::omitted_cognitive_read_evidence_fails_closed\n        PASS [   0.010s] (87/94) codex-hepta-intelligence vertical_tests::selected_objective_profile_digest_cannot_be_replaced\n        PASS [   0.009s] (88/94) codex-hepta-intelligence vertical_tests::tampered_read_evidence_binding_fails_before_context_compilation\n        PASS [   0.011s] (89/94) codex-hepta-intelligence vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority\n        PASS [   0.060s] (90/94) codex-hepta-intelligence topology_product::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record\n        PASS [   0.013s] (91/94) codex-hepta-intelligence vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering\n        PASS [   0.009s] (92/94) codex-hepta-intelligence::lane_f_shadow_vertical lane_f_native_shadow_vertical_closes_without_effect_authority\n        PASS [   2.882s] (93/94) codex-hepta-intelligence evaluated_shadow::tests::invalid_authentication_artifact_or_dataset_never_calls_any_port\n        PASS [   0.147s] (94/94) codex-hepta-intelligence::intuition_frozen_qualification frozen_model_and_data_produce_signed_current_generation_policy_decision\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [   2.976s] 94 tests run: 94 passed, 0 skipped\n"
+  },
+  "cargo_lock_sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2"
+}

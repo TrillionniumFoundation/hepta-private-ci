@@ -1,0 +1,505 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/third_party/curve25519-dalek-4.1.3#curve25519-dalek@4.1.3` which wasn't produced by cargo metadata
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+    |
+258 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+    |
+270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+    |
+309 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+    |
+322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+    |
+335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+   |
+68 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+   |
+89 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+    |
+432 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+    |
+456 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+    |
+479 |         let c9_19: u32x8 = unsafe {
+    |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+    |
+663 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: `curve25519-dalek` (lib) generated 27 warnings
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-learning-ledger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.31s
+────────────
+ Nextest run ID 941571b1-2cc2-4798-b752-0f6a1f38aaf9 with nextest profile: local
+    Starting 143 tests across 1 binary (2 tests skipped)
+        PASS [   0.008s] (  1/143) codex-hepta-learning-ledger causal_v2::tests::ledger_03_rejects_shared_credential_chain
+        PASS [   0.008s] (  2/143) codex-hepta-learning-ledger causal_v2::tests::ledger_04_validates_terminal_watermark_and_correction_lineage
+        PASS [   0.008s] (  3/143) codex-hepta-learning-ledger causal_v2::tests::ledger_candidate_receipt_binds_generator_relative_completeness
+        PASS [   0.008s] (  4/143) codex-hepta-learning-ledger causal_v2::tests::ledger_credit_batch_enforces_conservation
+        PASS [   0.008s] (  5/143) codex-hepta-learning-ledger causal_v2::tests::ledger_dataset_freeze_is_order_independent_and_rejects_duplicates
+        PASS [   0.009s] (  6/143) codex-hepta-learning-ledger checkpoint::tests::checkpoint_revocation_frontier_changes_without_rewriting_history
+        PASS [   0.008s] (  7/143) codex-hepta-learning-ledger dataset_receipt_v3::tests::fixed_q32_dependency_remains_linked_for_dataset_receipts
+        PASS [   0.008s] (  8/143) codex-hepta-learning-ledger dataset_receipt_v3::tests::ledger_05_dataset_receipt_is_self_verifying
+        PASS [   0.007s] (  9/143) codex-hepta-learning-ledger dataset_receipt_v3::tests::ledger_05_dataset_receipt_rejects_semantic_field_drift
+        PASS [   0.026s] ( 10/143) codex-hepta-learning-ledger durable::inspection_tests::corrupted_complete_frame_and_invalid_domains_are_rejected
+        PASS [   0.036s] ( 11/143) codex-hepta-learning-ledger durable::inspection_tests::complete_suffix_needs_current_witness_and_never_returns_old_prefix
+        PASS [   0.023s] ( 12/143) codex-hepta-learning-ledger durable::inspection_tests::missing_and_mismatched_acknowledged_history_never_mutate_file
+        PASS [   0.036s] ( 13/143) codex-hepta-learning-ledger durable::inspection_tests::current_revocations_survive_readonly_projection
+        PASS [   0.032s] ( 14/143) codex-hepta-learning-ledger durable::inspection_tests::os_readonly_inspection_matches_writer_and_preserves_bytes
+        PASS [   0.036s] ( 15/143) codex-hepta-learning-ledger durable::inspection_tests::partial_tail_is_never_repaired_by_reader
+        PASS [   0.028s] ( 16/143) codex-hepta-learning-ledger durable::inspection_tests::reader_coexists_with_shared_lock_but_does_not_unlock_another_reader
+        PASS [   0.028s] ( 17/143) codex-hepta-learning-ledger durable::inspection_tests::rejection_releases_own_lock_even_with_transient_duplicate
+        PASS [   0.036s] ( 18/143) codex-hepta-learning-ledger durable::tests::canonical_candidate_permutation_retry_after_later_events_never_appends
+        PASS [   0.022s] ( 19/143) codex-hepta-learning-ledger durable::tests::canonical_event_and_file_match_independent_integer_byte_oracle
+        PASS [   0.023s] ( 20/143) codex-hepta-learning-ledger durable::tests::changed_identity_and_stale_predecessor_reject_without_mutating_either_store
+        PASS [   0.011s] ( 21/143) codex-hepta-learning-ledger durable::tests::codec_rejects_every_truncation_unknown_variant_and_trailing_bytes
+        PASS [   0.029s] ( 22/143) codex-hepta-learning-ledger durable::tests::complete_corruption_invalid_length_prefix_and_rehashed_bad_lineage_reject
+        PASS [   0.018s] ( 23/143) codex-hepta-learning-ledger durable::tests::empty_recovery_is_not_creation_and_existing_history_is_never_overwritten
+        PASS [   0.017s] ( 24/143) codex-hepta-learning-ledger durable::tests::exclusive_writer_fencing_releases_on_drop
+        PASS [   0.022s] ( 25/143) codex-hepta-learning-ledger durable::tests::failed_constructor_releases_acquired_lock_with_transient_duplicate
+        PASS [   0.021s] ( 26/143) codex-hepta-learning-ledger durable::tests::failed_recovery_releases_acquired_lock_before_store_exists
+        PASS [   0.020s] ( 27/143) codex-hepta-learning-ledger durable::tests::failed_write_poisons_memory_and_requires_recovery
+        PASS [   0.248s] ( 28/143) codex-hepta-learning-ledger durable::tests::acknowledged_revocation_cannot_disappear_as_a_valid_prefix_or_partial_tail
+        PASS [   0.021s] ( 29/143) codex-hepta-learning-ledger durable::tests::full_unacknowledged_frame_is_synced_and_deduplicated_on_recover
+        PASS [   0.019s] ( 30/143) codex-hepta-learning-ledger durable::tests::invalid_causal_facts_and_oversized_candidate_sets_fail_before_io
+        PASS [   0.019s] ( 31/143) codex-hepta-learning-ledger durable::tests::malformed_domain_anchor_and_excess_file_reject_without_changes
+        PASS [   0.024s] ( 32/143) codex-hepta-learning-ledger durable::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive
+        PASS [   0.027s] ( 33/143) codex-hepta-learning-ledger durable::tests::record_quota_allows_exact_retry_but_not_a_new_event
+        PASS [   0.054s] ( 34/143) codex-hepta-learning-ledger durable::tests::persisted_causal_events_replay_exact_core_and_revocation_excludes_descendants
+        PASS [   0.028s] ( 35/143) codex-hepta-learning-ledger durable::tests::retrieval_assignment_tag_four_replays_exactly_after_reopen
+        PASS [   0.044s] ( 36/143) codex-hepta-learning-ledger durable::tests::wrong_anchor_never_repairs_tail_and_matching_early_anchor_preserves_later_frames
+        PASS [   0.009s] ( 37/143) codex-hepta-learning-ledger ledger::tests::append_is_deterministic_and_idempotent
+        PASS [   0.009s] ( 38/143) codex-hepta-learning-ledger ledger::tests::atomic_credit_batch_enforces_terminal_value_and_conservation
+        PASS [   0.009s] ( 39/143) codex-hepta-learning-ledger ledger::tests::atomic_credit_rejects_legacy_outcome_and_credential_or_key_reuse
+        PASS [   0.009s] ( 40/143) codex-hepta-learning-ledger ledger::tests::authenticated_corrections_form_one_linear_head_without_forks
+        PASS [   0.007s] ( 41/143) codex-hepta-learning-ledger ledger::tests::authenticated_outcome_rejects_legacy_decision_ancestry
+        PASS [   0.007s] ( 42/143) codex-hepta-learning-ledger ledger::tests::canonical_runtime_delivery_is_ingested_with_runtime_owned_observer
+        PASS [   0.007s] ( 43/143) codex-hepta-learning-ledger ledger::tests::credit_cannot_be_double_counted
+        PASS [   0.007s] ( 44/143) codex-hepta-learning-ledger ledger::tests::evaluated_policy_cannot_label_its_own_outcome
+        PASS [   0.008s] ( 45/143) codex-hepta-learning-ledger ledger::tests::explicit_unlearning_lineage_revokes_source_and_derived_credit
+        PASS [   0.008s] ( 46/143) codex-hepta-learning-ledger ledger::tests::incomplete_or_duplicate_candidate_sets_fail_closed
+        PASS [   0.257s] ( 47/143) codex-hepta-learning-ledger ledger::tests::indexed_active_reads_match_scan_after_growth_revocation_and_replay
+        PASS [   0.489s] ( 48/143) codex-hepta-learning-ledger ledger::tests::indexed_historical_retry_survives_growth_and_snapshot_recovery
+        PASS [   0.008s] ( 49/143) codex-hepta-learning-ledger ledger::tests::invalid_runtime_delivery_contract_cannot_enter_ledger
+        PASS [   0.007s] ( 50/143) codex-hepta-learning-ledger ledger::tests::outcome_and_credit_cannot_attach_to_revoked_ancestors
+        PASS [   0.007s] ( 51/143) codex-hepta-learning-ledger ledger::tests::prompt_delivery_requires_live_episode_and_independent_runtime_observer
+        PASS [   0.007s] ( 52/143) codex-hepta-learning-ledger ledger::tests::rejected_runtime_delivery_preserves_rejection_lineage
+        PASS [   0.007s] ( 53/143) codex-hepta-learning-ledger ledger::tests::revocation_removes_descendants_and_snapshot_restore_does_not_resurrect
+        PASS [   0.009s] ( 54/143) codex-hepta-learning-ledger ledger::tests::revoked_decision_logically_removes_prompt_delivery_lineage
+        PASS [   0.008s] ( 55/143) codex-hepta-learning-ledger ledger::tests::tampered_snapshot_chain_is_rejected
+        PASS [   0.008s] ( 56/143) codex-hepta-learning-ledger ledger::tests::zero_propensity_and_missing_abstain_fail_closed
+        PASS [   0.087s] ( 57/143) codex-hepta-learning-ledger production::tests::corrupt_or_missing_witness_history_never_falls_back_to_reinitialization
+        PASS [   0.008s] ( 58/143) codex-hepta-learning-ledger production::tests::crash_after_ledger_sync_before_witness_child
+        PASS [   1.554s] ( 59/143) codex-hepta-learning-ledger checkpoint::tests::checkpoint_is_content_addressed_and_supports_binary_lookup
+        PASS [   0.158s] ( 60/143) codex-hepta-learning-ledger production::tests::dataset_freeze_counts_decisions_without_any_outcome_as_pending
+        PASS [   0.308s] ( 61/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::episode_projection_tests::correction_and_unlearning_rebuild_labels_without_rewriting_input
+        PASS [   0.208s] ( 62/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::episode_projection_tests::forged_cut_stale_frontier_and_wrong_objective_never_produce_current_episodes
+        PASS [   0.189s] ( 63/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::episode_projection_tests::input_excludes_teacher_action_and_postdecision_support_commitments
+        PASS [   0.299s] ( 64/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::episode_projection_tests::owner_episode_keeps_unknown_states_and_exact_chosen_propensity
+        PASS [   0.122s] ( 65/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::callback_failure_publishes_no_projection_or_ledger_mutation
+        PASS [   1.878s] ( 66/143) codex-hepta-learning-ledger durable::tests::unacknowledged_partial_tail_recovers_exact_predecessor_at_every_cut
+        PASS [   0.297s] ( 67/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::all_preflight_failures_leave_callback_uninvoked
+        PASS [   0.211s] ( 68/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::correction_rejects_old_cut_then_rebuilds_from_seed
+        PASS [   0.274s] ( 69/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::cold_replay_preserves_order_and_duplicate_or_conflicting_feedback
+        PASS [   0.297s] ( 70/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::missing_pending_and_censored_outcomes_never_become_zero_labels
+        PASS [   0.220s] ( 71/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::unlearning_rejects_old_cut_and_removes_label_from_fresh_projection
+        PASS [   0.297s] ( 72/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::real_witness_write_failure_requires_original_event_reconciliation
+        PASS [   0.109s] ( 73/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_rejects_a_truncated_frontier_and_matching_prefix
+        PASS [   0.117s] ( 74/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_recomputes_cuts_watermark_and_outcome_counts
+        PASS [   0.108s] ( 75/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipt_rebinds_to_its_causal_ledger
+        PASS [   0.145s] ( 76/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_requires_exact_owner_sources
+        PASS [   0.579s] ( 77/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::feedback_projection_tests::real_process_exit_after_commit_or_during_callback_rebuilds_original_feedback
+        PASS [   0.016s] ( 78/143) codex-hepta-learning-ledger production::tests::directory_durability_requires_an_actual_directory_handle
+        PASS [   3.163s] ( 79/143) codex-hepta-learning-ledger checkpoint::tests::recovery_work_receipt_covers_full_single_segment_record_profile
+        PASS [   0.140s] ( 80/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipt_rebinds_with_a_retrieval_assignment_before_freeze
+        PASS [   0.117s] ( 81/143) codex-hepta-learning-ledger production::tests::historical_append_tests::all_evidence_dimensions_and_even_valid_resigning_must_match_original_commitment
+        PASS [   0.134s] ( 82/143) codex-hepta-learning-ledger production::tests::historical_append_tests::absent_conflicting_and_canonical_permutation_requests_follow_existing_identity
+        PASS [   0.237s] ( 83/143) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipts_rebind_each_objective_in_a_shared_ledger
+        PASS [   0.143s] ( 84/143) codex-hepta-learning-ledger production::tests::historical_append_tests::expired_lost_ack_reads_exact_history_before_and_after_owner_reopen
+        PASS [   0.154s] ( 85/143) codex-hepta-learning-ledger production::tests::historical_append_tests::poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged
+        PASS [   0.168s] ( 86/143) codex-hepta-learning-ledger production::tests::historical_append_tests::source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts
+        PASS [   0.096s] ( 87/143) codex-hepta-learning-ledger production::tests::lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness
+        PASS [   0.133s] ( 88/143) codex-hepta-learning-ledger production::tests::process_death_between_ledger_and_witness_reconciles_without_redispatch
+        PASS [   0.129s] ( 89/143) codex-hepta-learning-ledger production::tests::production_writer_recovers_against_independent_witness
+        PASS [   0.088s] ( 90/143) codex-hepta-learning-ledger production::tests::production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollback
+        PASS [   0.010s] ( 91/143) codex-hepta-learning-ledger protocol::tests::credit_and_episode_views_bind_exact_snapshot_history
+        PASS [   0.008s] ( 92/143) codex-hepta-learning-ledger protocol::tests::dataset_v3_has_deterministic_registered_v1_compatibility_view
+        PASS [   0.008s] ( 93/143) codex-hepta-learning-ledger protocol::tests::registered_decision_and_outcome_adapters_round_trip_canonical_json
+        PASS [   0.007s] ( 94/143) codex-hepta-learning-ledger protocol::tests::registered_protocols_reject_unknown_fields
+        PASS [   0.008s] ( 95/143) codex-hepta-learning-ledger retrieval_assignment::tests::bridge_preserves_complete_and_incomplete_assignment_facts
+        PASS [   0.012s] ( 96/143) codex-hepta-learning-ledger retrieval_assignment::tests::delivery_aware_bridge_binds_only_the_final_exposed_subset
+        PASS [   0.009s] ( 97/143) codex-hepta-learning-ledger retrieval_assignment::tests::downstream_policy_and_delivery_propensity_are_bound_separately
+        PASS [   0.007s] ( 98/143) codex-hepta-learning-ledger retrieval_assignment::tests::normalization_preserves_selected_and_delivered_candidate_identity
+        PASS [   0.008s] ( 99/143) codex-hepta-learning-ledger retrieval_assignment::tests::owner_bridge_uses_canonical_digest_indices_not_input_positions
+        PASS [   0.193s] (100/143) codex-hepta-learning-ledger production::tests::production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
+        PASS [   0.010s] (101/143) codex-hepta-learning-ledger retrieval_assignment::tests::selected_set_exceeding_decoder_capacity_is_rejected_atomically
+        PASS [   0.044s] (102/143) codex-hepta-learning-ledger retrieval_assignment::tests::maximum_retrieval_assignment_fits_existing_bounded_event_frame
+        PASS [   0.047s] (103/143) codex-hepta-learning-ledger retrieval_assignment::tests::retrieval_encoding_has_a_distinct_tag_and_bounded_roundtrip
+        PASS [   0.029s] (104/143) codex-hepta-learning-ledger run_start::tests::acknowledged_missing_history_never_repairs_as_success
+        PASS [   0.030s] (105/143) codex-hepta-learning-ledger run_start::tests::committed_record_reopens_and_ack_loss_retry_is_idempotent
+        PASS [   0.019s] (106/143) codex-hepta-learning-ledger run_start::tests::durable_conflict_roundtrip_replays_exact_receipt_without_runtime_snapshot
+        PASS [   0.023s] (107/143) codex-hepta-learning-ledger run_start::tests::durable_run_start_roundtrip_replays_exact_objective_bytes
+        PASS [   0.018s] (108/143) codex-hepta-learning-ledger run_start::tests::objective_payload_digest_mismatch_rejects_before_io
+        PASS [   0.039s] (109/143) codex-hepta-learning-ledger run_start::tests::exact_retry_is_idempotent_but_run_id_drift_conflicts
+        PASS [   0.014s] (110/143) codex-hepta-learning-ledger run_start::tests::objective_protocol_digest_mismatch_rejects_before_io
+        PASS [   0.042s] (111/143) codex-hepta-learning-ledger run_start::tests::incomplete_unacknowledged_tail_recovers_to_last_synced_frame
+        PASS [   0.027s] (112/143) codex-hepta-learning-ledger run_start::tests::predecessor_and_binding_are_fenced
+        PASS [   0.028s] (113/143) codex-hepta-learning-ledger run_start::tests::semantic_or_protocol_drift_after_reopen_conflicts
+        PASS [   0.008s] (114/143) codex-hepta-learning-ledger segments::tests::crash_child
+        PASS [   0.037s] (115/143) codex-hepta-learning-ledger segments::tests::capacity_rejection_and_wrong_successor_never_mutate_the_owner
+        PASS [   0.047s] (116/143) codex-hepta-learning-ledger segments::tests::checkpoint_prevents_missing_empty_successor_and_seal_resurrection
+        PASS [   0.074s] (117/143) codex-hepta-learning-ledger segments::tests::cross_segment_causality_revocation_and_historical_retry_keep_one_identity
+        PASS [   0.051s] (118/143) codex-hepta-learning-ledger segments::tests::original_v1_and_segmented_v2_share_the_real_durable_port_not_a_fixture
+        PASS [   0.181s] (119/143) codex-hepta-learning-ledger segments::tests::incomplete_final_frame_is_repaired_only_after_minimum_anchor_validation
+        PASS [   0.131s] (120/143) codex-hepta-learning-ledger segments::tests::process_exit_after_seal_or_successor_preserves_unknown_outcome_without_redispatch
+        PASS [   0.059s] (121/143) codex-hepta-learning-ledger segments::tests::reordered_history_wrong_limits_and_corruption_fail_without_repair
+        PASS [   0.058s] (122/143) codex-hepta-learning-ledger segments::tests::sealed_prefix_is_readable_while_the_new_segment_writer_remains_active
+        PASS [   0.010s] (123/143) codex-hepta-learning-ledger shadow_tests::bridge_recomputes_intuition_and_appends_complete_candidate_set
+        PASS [   0.065s] (124/143) codex-hepta-learning-ledger segments::tests::witnessed_sealed_last_segment_can_rotate_but_never_append_after_restart
+        PASS [   0.010s] (125/143) codex-hepta-learning-ledger shadow_tests::caller_supplied_candidate_set_digest_drift_fails_closed
+        PASS [   0.007s] (126/143) codex-hepta-learning-ledger shadow_tests::low_confidence_is_logged_as_explicit_abstain_with_nonzero_propensity
+        PASS [   0.009s] (127/143) codex-hepta-learning-ledger shadow_tests::exact_shadow_replay_is_idempotent
+        PASS [   0.007s] (128/143) codex-hepta-learning-ledger shadow_tests::reserved_abstain_cannot_be_smuggled_into_policy_candidates
+        PASS [   0.008s] (129/143) codex-hepta-learning-ledger shadow_tests::shadow_bridge_does_not_weaken_independent_terminal_outcome_rules
+        PASS [   0.069s] (130/143) codex-hepta-learning-ledger signed_evidence::tests::distinct_keys_do_not_make_one_controller_independent
+        PASS [   0.068s] (131/143) codex-hepta-learning-ledger signed_evidence::tests::observer_and_evaluator_require_pairwise_independence
+        PASS [   0.038s] (132/143) codex-hepta-learning-ledger signed_evidence::tests::trust_epoch_revocation_scope_and_expiry_fail_closed
+        PASS [   0.051s] (133/143) codex-hepta-learning-ledger signed_evidence::tests::signed_evidence_binds_actual_bytes_and_credential_not_digest_claims
+        PASS [   0.038s] (134/143) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_preserves_original_window_and_scheduled_revocation
+        PASS [   0.062s] (135/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback
+        PASS [   0.095s] (136/143) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_reads_current_key_role_credential_controller_and_epoch
+        PASS [   0.012s] (137/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_retroactive_effective_time
+        PASS [   0.011s] (138/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_root_substitution_and_revocation
+        PASS [   0.036s] (139/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rotation_is_monotonic_and_content_addressed
+        PASS [   0.034s] (140/143) codex-hepta-learning-ledger witness::tests::witness_advances_monotonically_and_recovers_exact_frontier
+        PASS [   0.013s] (141/143) codex-hepta-learning-ledger witness::tests::witness_rejects_skips_and_binding_mismatch
+        PASS [   8.863s] (142/143) codex-hepta-learning-ledger production::tests::product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen
+        SLOW [> 30.000s] (───────) codex-hepta-learning-ledger segments::tests::history_exceeds_v1_record_capacity_without_resetting_chain_or_limits
+        PASS [  48.825s] (143/143) codex-hepta-learning-ledger segments::tests::history_exceeds_v1_record_capacity_without_resetting_chain_or_limits
+────────────
+     Summary [  52.628s] 143 tests run: 143 passed (1 slow), 2 skipped

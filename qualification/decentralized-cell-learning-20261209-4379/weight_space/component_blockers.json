@@ -1,0 +1,148 @@
+{
+  "schema": "hepta-weight-component-blockers-v1",
+  "entries": [
+    {
+      "id": "WSP-EXACT-ADMISSIBILITY",
+      "area": "Frozen feature exact edit feasibility and minimum norm",
+      "status": "QUALIFIED_COMPONENT",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/WSP_ADMISSIBILITY.zh-CN.md",
+          "sha256": "1d9e18f94e93a1e87d1f62774dce7c51d8f82c3d0b0632fa2f1fb10a6ce9a009"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/edit_admissibility.rs",
+          "sha256": "27a3fd20f4b40746813d7e47090e80958b15bb187198ee28ed268ac8be713a75"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/native_v1_snapshot/NATIVE_STDOUT.jsonl",
+          "sha256": "6cfd01aa31139972a00c4f3b1e9c01a9f0fa698d58b77802a17cf3e45e5b7a54"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/hepta_delivery_work/qualification/decentralized-cell-learning-20261209-4379/weight_space/SOURCE_FREEZE.json",
+          "sha256": "7a279076132c48f1c275ac231b810c6554f1d378edae11f9105f789b548d42df"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/hepta_delivery_work/qualification/decentralized-cell-learning-20261209-4379/weight_space/native_formatted_v1/FORMATTED_NATIVE_QUALIFICATION.json",
+          "sha256": "412247ce26ed0ecd6f779a3aacfc760b21771fa20add93302ce5d4a0cd88d0c9"
+        }
+      ],
+      "exact_remaining_condition": "The exact rational theorem and bounded original Rust implementation are qualified. The current format-only delivery variant (Rust source836a7f50, binary4dbf6bfa) was separately qualified in an isolated original-formatter fixture by just fmt/check, Rust8, Python13 and the same153 frozen native cases; this does not replace the original source or v3 same-binary receipt and adds no model samples. Production float deployment, real feature extraction and model utility remain separate conditions. Scope <=32 features, <=96 constraints, <=16 outputs, checked i128; no repository-wide Cargo qualification is claimed.",
+      "owner_scope": "weight_editing; standalone fixed-feature component and separately qualified formatted delivery variant, not production adoption"
+    },
+    {
+      "id": "WSP-ORACLE-MALFORMED-V3",
+      "area": "Independent witness verifier malformed input rejection",
+      "status": "CLOSED_LOCAL",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/edit_admissibility.py",
+          "sha256": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/test_edit_admissibility.py",
+          "sha256": "70dc4c827463a88ef9493707a83c4a2e52b91895d13d496901fed9c3a3d34911"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/chain_delivery/WEIGHT_REVIEW_V3.json",
+          "sha256": "30e9e083f29bf68e58670eae52d5b7e0e5d775cb38dce7f22512fbb4e3196a2a"
+        }
+      ],
+      "exact_remaining_condition": "None for the three independently found malformed cases and exact scalar regression: all rejected; 13 tests and frozen 153 valid cases preserve intended semantics. Broader runtime security is outside this result.",
+      "owner_scope": "weight_editing with independent chain_pouw_audit review"
+    },
+    {
+      "id": "WSP-NATIVE-V3-IDENTITY",
+      "area": "Current v3 oracle compared with original native binary",
+      "status": "CLOSED_LOCAL",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/native_v3_snapshot/REPEAT_RESULT.json",
+          "sha256": "d09743dde8fd70e8208350dd88de98c7015f8d552f8aa473009d7b2a031d0fdc"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/native_v3_snapshot/native_controls_v3.json",
+          "sha256": "146222f5210aebfc07bc40cee888d0ea159860c06789ec5310a5feb6385e6614"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/native_v3_snapshot/TOOL_RECEIPTS.json",
+          "sha256": "aff1f39b3177ef569d698065a5873448d64ad2e07987e35738feb51ee4960a7d"
+        }
+      ],
+      "exact_remaining_condition": "None for version closure: job 1a25dcd8fb4-10ced-133 succeeded exit 0; current v3 13 tests plus 153 native controls pass; original binary and both oracle hashes preserved. No model training or speed claim.",
+      "owner_scope": "weight_editing; Linux desktop native control execution"
+    },
+    {
+      "id": "BP-ORIGINAL-ARCHIVE-RECOVERY",
+      "area": "Original completed SCAN BP evidence retrieval",
+      "status": "CLOSED_LOCAL",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/bp_complete/BP_ARCHIVE_RECOVERY.json",
+          "sha256": "345916ce22b42301e8ebced8942d0b345589474c1dcc9d4ce29567773be1b03d"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/sealed_readout/SEALED_READOUT_RESULT.json",
+          "sha256": "fbd87c56086e53f2a0f8b6febf0400a919ea9c8cffd8edbacd2c92b34ed636be"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/TERMINAL_MANIFEST.json",
+          "sha256": "a31dc7c11c3fa513579b97da6cc3199f800aca46ee18e6e0f6987701c872a014"
+        }
+      ],
+      "exact_remaining_condition": "No archive transport blocker remains for the 22 recovered original JSONs. Per-example prediction-versus-label verification has also completed under BP-SCAN-INDEPENDENT-REVIEW; that separate component records its original-array checks and scientific scope. Neither archive recovery nor evidence verification reran BP.",
+      "owner_scope": "root transport recovery; weight_editing independent review"
+    },
+    {
+      "id": "BP-SCAN-INDEPENDENT-REVIEW",
+      "area": "Completed three-arm fixed SCAN comparison",
+      "status": "QUALIFIED_COMPONENT",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/BP_COMPLETE_INDEPENDENT_REVIEW.json",
+          "sha256": "8097c396753b9afe735ba1d5b70347210aab98d5195261cc4f7babe9db5bd109"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/review_bp_evidence.py",
+          "sha256": "3b10676bc60df7bb607765128373a06e1379b858d68fdc3e9aaeed18168e97df"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/BP_COMPLETED_COMPARISON.zh-CN.md",
+          "sha256": "42d08a1b2b953307fd71bc821ccd5a1f7da3c1c6b0c9f9fe88760a31db1cc274"
+        }
+      ],
+      "exact_remaining_condition": "All original three-arm selections, costs and all final BP primary/strict/construction/fit-ID metrics have been independently checked; 2199 evidence checks pass, zero new model calls. This closes the fixed public SCAN archive review. New independent tasks, equal information and original editing-synthesis cost remain required for a general quality/time claim, tracked separately.",
+      "owner_scope": "weight_editing independent review of original completed fixed SCAN comparison; root recovered exact raw arrays"
+    },
+    {
+      "id": "WSP-REAL-MODEL-ADOPTION",
+      "area": "Float model deployment and transactional use",
+      "status": "OPEN_INTEGRATION",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/WSP_ADMISSIBILITY.zh-CN.md",
+          "sha256": "1d9e18f94e93a1e87d1f62774dce7c51d8f82c3d0b0632fa2f1fb10a6ce9a009"
+        }
+      ],
+      "exact_remaining_condition": "Bind actual parent/encoder/coordinate/guard bytes; validated floating-point solve and forward; independent retention and joint Circuit utility; atomic parent compare-and-swap and rollback in real hepta-neuron runtime.",
+      "owner_scope": "production hepta-neuron integration"
+    },
+    {
+      "id": "WSP-GENERAL-BP-SUPERIORITY",
+      "area": "General no-BP training quality and end-to-end time advantage",
+      "status": "OPEN_SCIENCE",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/4379076ac21a/weight_work/WSP_ADMISSIBILITY.zh-CN.md",
+          "sha256": "1d9e18f94e93a1e87d1f62774dce7c51d8f82c3d0b0632fa2f1fb10a6ce9a009"
+        },
+        {
+          "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/implementation/PROTOCOL.json",
+          "sha256": "dd8953dc53522f0ac92f7764b21432b525106094afc5c940e5566ed5da8b41d3"
+        }
+      ],
+      "exact_remaining_condition": "Same information and frozen target quality under full data/features/target-generation/search/validation/communication/deployment cost, strong BP and retrieval controls, independent real-task cohorts and replication. Fixed-feature exact algebra and a selected public SCAN edit cannot prove a general replacement for BP or foundation-model superiority.",
+      "owner_scope": "future frozen scientific comparison; no automatic closure from component tests"
+    }
+  ]
+}

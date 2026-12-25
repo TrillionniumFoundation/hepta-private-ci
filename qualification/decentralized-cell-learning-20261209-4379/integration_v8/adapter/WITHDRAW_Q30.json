@@ -1,0 +1,63 @@
+{
+  "arithmetic": "owner RNE Q30, i64 sums, same scipy solver, RNE Q24",
+  "domains": {
+    "airline": {
+      "base_aggregate": "a55c6625135d33b4d5be7967a0d048db9c0d3e7c0208f48e5900e8226df30321",
+      "base_head": "f12c98277fd4a06de203a83555ad83eb0d65a5be1edf31fa269e86c9da72b0ef",
+      "baseline_cold_profiles": 20,
+      "cases": {
+        "episode": {
+          "changed_heads": 240,
+          "q24_head_matches": 240,
+          "q30_aggregate_matches": 240,
+          "trials": 240
+        },
+        "profile": {
+          "changed_heads": 20,
+          "q24_head_matches": 20,
+          "q30_aggregate_matches": 20,
+          "trials": 20
+        },
+        "suffix": {
+          "changed_heads": 20,
+          "q24_head_matches": 20,
+          "q30_aggregate_matches": 20,
+          "trials": 20
+        }
+      },
+      "evidence_sha256": "eb70c5f00f0e410281cdd9b96746793b7a8d70bcd5039aef236556296b2f4f46",
+      "max_absolute_accumulation_bound": 9019431321600,
+      "old_float_head": "a76b387f74feb2a08392078d4f7e35a5469702c8e6b166647b9be9b94a07ad9f"
+    },
+    "retail": {
+      "base_aggregate": "fb0c3ddeb724decba1c4452d0d5285971ff0faff646bf42fbc1f7567a8050410",
+      "base_head": "b0cf358f95be540771763c504367cc8b314c1cc0f12eb994cb50c1750d49a073",
+      "baseline_cold_profiles": 31,
+      "cases": {
+        "episode": {
+          "changed_heads": 512,
+          "q24_head_matches": 512,
+          "q30_aggregate_matches": 512,
+          "trials": 512
+        },
+        "profile": {
+          "changed_heads": 31,
+          "q24_head_matches": 31,
+          "q30_aggregate_matches": 31,
+          "trials": 31
+        },
+        "suffix": {
+          "changed_heads": 31,
+          "q24_head_matches": 31,
+          "q30_aggregate_matches": 31,
+          "trials": 31
+        }
+      },
+      "evidence_sha256": "3907d5b09d217ff0af4a06ab0c80f0c7d5fa621fec1a87b21d5d09ce12565c13",
+      "max_absolute_accumulation_bound": 13737706318255,
+      "old_float_head": "14964309f2773d0fadb372d80a1fc0ea019498a41e95b330bed8d60af3e34869"
+    }
+  },
+  "plan_sha256": "2c81cf445b702ec6a8ab4287cd150bfcb201960d2c17833d72afeea508969b53",
+  "scope": "independent Q30 profiles with immutable unaffected cold profile cache"
+}

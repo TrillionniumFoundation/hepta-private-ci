@@ -1,0 +1,12 @@
+{
+  "schema": "hepta.portfolio-postselection-gate.v1",
+  "dependency": "audit_batch.py 70635e0ed71b3d75cc7d3bafedabcd75b57352fbbae5df678dc59f355ee1615c",
+  "design": "Paired new worlds. Six roles size 8/32/128/256 each. stable/independent/mixed/clustered/one_bad/noisy. 128 each. Seeds 438150000+size_index*10000+mode_index*1000+r, separate draws seed +1000000. 3072 worlds.",
+  "rules": "Exact same per-role strategy as AUDIT vs early futility with same full draw preselected, no early pass. Single family of six per-role budget 1/120 each; compare separately to a single portfolio test at 1/20, with or without two pilot probes per role, keep only all-pass pilot groups. Conditional all-pass gate on unseen rest charging pilots even from rejections. Stop on first error. Not joint risk for selecting between arms.",
+  "metrics": "Probe, release, net ticks same as audit, adopted units (roles or aggregated portfolios), nonpositive adopted, count roles with negative gross transfer across accepted. Abstain zero; all pilot and audit costs remain. New synthetic post hoc optimization, no user/model inputs.",
+  "frozen_utc": "2026-12-10T08:15:23.000495+00:00",
+  "source": "portfolio.py",
+  "source_sha256": "1829c5eb17df45f30dbbcbc94c4a3f00996fcefc3ee49a5f3e9ee05c3effeb08",
+  "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "planned_calls": 1
+}

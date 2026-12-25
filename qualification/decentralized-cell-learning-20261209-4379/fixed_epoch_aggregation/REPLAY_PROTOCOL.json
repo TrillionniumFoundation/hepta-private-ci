@@ -1,0 +1,118 @@
+{
+  "case_order": "baseline cold process, then two concurrent independent cold partition processes on the same Linux host",
+  "cases": {
+    "baseline": {
+      "episode_indices": [
+        0,
+        1
+      ]
+    },
+    "episode-0": {
+      "episode_indices": [
+        0
+      ]
+    },
+    "episode-1": {
+      "episode_indices": [
+        1
+      ]
+    }
+  },
+  "diagnostic_formula": "abs(a-b) <= tolerance*(1+max(abs(a),abs(b))); always also retain exact bits",
+  "diagnostic_tolerance": 1e-10,
+  "existing_unit_rows_replayed": 4,
+  "feature_names": [
+    "event",
+    "content_0",
+    "content_1",
+    "risk",
+    "margin",
+    "occupation",
+    "call"
+  ],
+  "initial_state": "fresh original configuration-derived initial state per episode; frozen parameter bits from the original native fixture; no mid-episode resets",
+  "merge_order": [
+    "episode-0",
+    "episode-1"
+  ],
+  "merge_rule": "add raw Gram and cross, add one ridge diag(I,0), one torch.linalg.solve; never synthesize a single-owner state or cost journal",
+  "native_cross_owner_atomic_merge_qualified": false,
+  "new_task_episodes": 0,
+  "new_unique_unit_rows": 0,
+  "objective": "sum squared error + ridge times squared feature weights; unpenalized bias",
+  "planned_additional_merge_equation_solves": 1,
+  "planned_forward_examples": 8,
+  "planned_original_observe_calls": 6,
+  "planned_original_propose_calls": 3,
+  "preregistered_before_any_hcsn_run": true,
+  "reject_attempts": [
+    "one repeated source shard under another delivery name",
+    "one validly hashed different observation-law epoch"
+  ],
+  "ridge_bits_hex": "3f847ae147ae147b",
+  "schema": "hepta.hcsn-fixed-epoch-partition-protocol.v1",
+  "source_anchors": [
+    {
+      "git_blob_sha1": "07e310fbe50895076078507b9ec07d302404d5e2",
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-streaming-ridge-v1.json",
+      "sha256": "823d38d4c208f7c608f79659b0c5cc8251f1409909daacf71dd417d6298480a2",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/codex-rs/hepta-neuron/tests/fixtures/hcsn-streaming-ridge-v1.json"
+    },
+    {
+      "git_blob_sha1": "02d49b790a58146c34f9d8501da8c2ef1ec236e2",
+      "path": "qualification/hcsn_adaptive/batched_flow.py",
+      "sha256": "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_adaptive/batched_flow.py"
+    },
+    {
+      "git_blob_sha1": "df240554e8bd3fec6d430863b604ec34792b2072",
+      "path": "qualification/hcsn_adaptive/budget.py",
+      "sha256": "5906df0d47ef07c415b7b8b3646c4964c85e7e27c0d5db8d58f311be8306e9c2",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_adaptive/budget.py"
+    },
+    {
+      "git_blob_sha1": "26da3fb6052793bef8f404e0c23490d2f6a8f3ad",
+      "path": "qualification/hcsn_adaptive/finite_control.py",
+      "sha256": "5410243f27c886c332f53b7d36b50724044a15307dcd34f7fcca6c2dbce4dc4e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_adaptive/finite_control.py"
+    },
+    {
+      "git_blob_sha1": "d45b2734acdecb7f765bc8c5c33e7d948ec7fede",
+      "path": "qualification/hcsn_adaptive/flow_semantics.py",
+      "sha256": "7426362010c6eb808a5072ceda4531f6238c3ff3db8ca0cfe541c9ded5fc0a0b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_adaptive/flow_semantics.py"
+    },
+    {
+      "git_blob_sha1": "2e071a049969ff86eaf28c63aead648a8738a549",
+      "path": "qualification/hcsn_adaptive/impulse_execution.py",
+      "sha256": "9762d40383607989b3f1af4e6468ab9b56703ee7e9a688d1208060c885fc6d88",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_adaptive/impulse_execution.py"
+    },
+    {
+      "git_blob_sha1": "a4c334f57435a78df66e4e917cd46faf7f4c93ff",
+      "path": "qualification/hcsn_streaming/backend.py",
+      "sha256": "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_streaming/backend.py"
+    },
+    {
+      "git_blob_sha1": "e1f9062f7e861c615b7b24407b2e6f3b202da645",
+      "path": "qualification/hcsn_streaming/backend_tests.py",
+      "sha256": "8a18b52ae60867d489b273f3c520b503f2886d682f913061b2a6b1927437ffaf",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_streaming/backend_tests.py"
+    },
+    {
+      "git_blob_sha1": "08488984e59a1f2c2be783437d80cba5536008f9",
+      "path": "qualification/hcsn_streaming/request.py",
+      "sha256": "641dda5e01dd4bbbf8cb0e3a8e7be710a34819ab26c60f0078712801980d88b8",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_streaming/request.py"
+    },
+    {
+      "git_blob_sha1": "fc0322aa90a51c4c5a491d30dc8d1bd2dd7a0957",
+      "path": "qualification/hcsn_training/population_generator.py",
+      "sha256": "a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8b538954e3db0763b9eb24b6159d17b80f286f26/qualification/hcsn_training/population_generator.py"
+    }
+  ],
+  "source_authentication_qualified": false,
+  "source_commit": "8b538954e3db0763b9eb24b6159d17b80f286f26"
+}

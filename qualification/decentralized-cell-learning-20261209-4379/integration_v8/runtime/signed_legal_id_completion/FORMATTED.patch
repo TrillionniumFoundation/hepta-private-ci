@@ -1,0 +1,205 @@
+diff --git a/codex-rs/hepta-agentd/src/objective_input_decision_tests.rs b/codex-rs/hepta-agentd/src/objective_input_decision_tests.rs
+--- a/codex-rs/hepta-agentd/src/objective_input_decision_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_decision_tests.rs
+@@ -459,3 +459,6 @@
+     );
+     source.finish().await;
+ }
++
++#[path = "objective_input_legal_ids_tests.rs"]
++mod legal_ids;
+diff --git a/codex-rs/hepta-agentd/src/objective_input_legal_ids_tests.rs b/codex-rs/hepta-agentd/src/objective_input_legal_ids_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_legal_ids_tests.rs
+@@ -0,0 +1,190 @@
++//! Closed synthetic policy. No tool execution, reward or learned encoder.
++use super::*;
++use crate::ObjectiveDecisionStatisticsV1;
++use codex_hepta_types::ProbabilityQ32;
++use std::assert_eq;
++
++// The synthetic run snapshot is the entire authenticated RunStart record.
++// ONE is the probability of this test rule, never an external estimate.
++impl DecisionFixture {
++    fn append_legal(
++        &mut self,
++        run_id: StableId,
++        candidates: Vec<StableId>,
++        record: Digest32,
++        protocol: Digest32,
++    ) -> Digest32 {
++        assert_eq!(candidates, vec![id("abstain"), id("action.read")]);
++        let selected = candidates[1].clone();
++        let decision = ProductionDecisionV2 {
++            record_id: id("new-legal-v1"),
++            episode_id: run_id,
++            run_snapshot_digest: record,
++            objective_digest: self.writer.verifier().objective_digest(),
++            policy_digest: digest("fixed-two-slate-choose-only-non-abstain.v1"),
++            candidate_ids: candidates.clone(),
++            selected_candidate_id: selected,
++            selected_propensity: ProbabilityQ32::ONE,
++            completeness: CandidateSetCompletenessReceiptV1 {
++                set_id: id("fixture-candidate-set"),
++                state_digest: record,
++                generator_id: id("generator"),
++                generator_code_digest: digest("fixture-generator"),
++                grammar_digest: protocol,
++                hard_filter_digest: digest("fixture-hard-filter"),
++                truncation_digest: digest("fixture-truncation"),
++                candidates_digest: candidate_ids_digest_v2(&candidates),
++                candidate_count: 2,
++                omitted_count_bound: 0,
++                canonical_order_digest: candidate_order_digest_v2(&candidates),
++                complete_for_generator: true,
++            },
++            support_digest: protocol,
++        };
++        let evidence = self.sign(0, &decision_signing_payload_v2(&decision).unwrap());
++        self.writer
++            .append_decision(
++                self.writer.snapshot().unwrap().head_digest,
++                decision,
++                &evidence,
++                crate::authbus_ingress::now_ms().unwrap(),
++            )
++            .unwrap()
++            .event_digest
++    }
++}
++
++async fn exercise(exact: bool) {
++    let source = FeatureFixture::new(0).await;
++    let semantic_profile = encoder_profile();
++    let profile = crate::ObjectiveJsonEncoderProfileV1 {
++        encoder_digest: semantic_profile.encoder_digest,
++        encoder_generation: semantic_profile.encoder_generation,
++        output_width: semantic_profile.output_width,
++        parameter_scope: semantic_profile.parameter_scope.clone(),
++        ordered_cell_ids: semantic_profile.ordered_cell_ids.clone(),
++    };
++    let request = source.request();
++    let json_request = crate::ObjectiveJsonEncodeRequestV1 {
++        request_id: id("objective-json-decision-request"),
++        observation_digest: request.observation_digest,
++        source_authority_epoch: request.source_authority_epoch,
++        source_generation: request.source_generation,
++    };
++    let mut encoder = fixture_encoder(&semantic_profile);
++    let json = source
++        .replay
++        .encode_json_body_for_cells(&source.store, json_request, &profile, &mut encoder)
++        .await
++        .unwrap();
++    let mut learning = DecisionFixture::new(json.objective_digest());
++
++    let body = &source.observed.record().objective_function_v1_bytes;
++    assert_eq!(Digest32::of_bytes(body), json.protocol_digest());
++    assert_eq!(
++        json.protocol_digest().to_string(),
++        "8b3e8c8228263c0281cfdd2b76b0dac2e4234c776ed747c83c14e394d2be2159"
++    );
++    let wire: serde_json::Value = serde_json::from_slice(body).unwrap();
++    assert_eq!(wire["forbiddenActionClasses"], serde_json::json!([]));
++    let roster: Vec<_> = wire["allowedActionClasses"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .map(|action| {
++            assert_eq!(action["confirmation"], "not_required");
++            id(action["id"].as_str().unwrap())
++        })
++        .collect();
++    assert_eq!(roster, vec![id("abstain"), id("action.read")]);
++    let event = if exact {
++        learning.append_legal(
++            json.run_id().clone(),
++            roster.clone(),
++            source.observed.record_digest(),
++            json.protocol_digest(),
++        )
++    } else {
++        learning.append(json.run_id().clone(), id("legacy-raw-id-control"))
++    };
++    let projection = learning
++        .writer
++        .read_current_learning_decisions_v1(64)
++        .unwrap();
++    let signed = relation(&source, &learning, &projection, event, 0).await;
++    let json_joined = json
++        .join_learning_decision(
++            &source.store,
++            &learning.writer,
++            &projection,
++            &profile,
++            event,
++            &signed,
++        )
++        .await
++        .unwrap();
++    json_joined
++        .revalidate(&source.store, &learning.writer)
++        .await
++        .unwrap();
++
++    let teacher = json_joined.decision().teacher_decision();
++    let stats = ObjectiveDecisionStatisticsV1::rebuild(
++        &source.store,
++        &learning.writer,
++        &projection,
++        profile.digest().unwrap(),
++        &[0, 1],
++        &roster,
++        &[&json_joined],
++    )
++    .await;
++    assert_eq!(learning.writer.records().unwrap().len(), 1);
++    if exact {
++        let stats = stats.unwrap();
++        assert_eq!(teacher.candidate_ids, roster);
++        assert_eq!(teacher.selected_candidate_id, id("action.read"));
++        assert_eq!(teacher.selected_propensity, ProbabilityQ32::ONE);
++        assert_eq!(stats.authority(), AuthorityPosture::DENY_ALL);
++        assert_eq!(stats.n(), 1);
++        assert_eq!(stats.cross_q48()[2], vec![0, 1_i128 << 48]);
++        source
++            .store
++            .revoke_shared_experience(&source.access, &source.source)
++            .await
++            .unwrap();
++        assert!(
++            json_joined
++                .revalidate(&source.store, &learning.writer)
++                .await
++                .is_err()
++        );
++    } else {
++        assert_eq!(teacher.selected_candidate_id, id("read"));
++        assert!(!roster.contains(&teacher.selected_candidate_id));
++        assert!(matches!(
++            stats,
++            Err(crate::ObjectiveDecisionStatisticsErrorV1::Binding(
++                "action roster"
++            ))
++        ));
++    }
++    println!(
++        "SIGNED_LEGAL_IDS={} {} {} {}",
++        exact,
++        json.protocol_digest(),
++        event,
++        teacher.selected_candidate_id.as_str()
++    );
++    source.finish().await;
++}
++
++#[tokio::test]
++async fn objective_legal_ids_exact_signed_deterministic_action() {
++    exercise(true).await;
++}
++
++#[tokio::test]
++async fn objective_legal_ids_reject_raw_name_in_signed_event() {
++    exercise(false).await;
++}

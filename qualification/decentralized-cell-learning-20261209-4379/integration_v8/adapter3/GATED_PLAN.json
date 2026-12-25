@@ -1,0 +1,14 @@
+{
+ "scope": "Further post-hoc engineering. Counts on dev/test are already known. No choice is tuned on them. Freeze all previous X and learned base coefficients. Evaluate one-step teacher-state predictions only.",
+ "selection": "Compare all methods in both domains and both fixed input spaces. Independent user profiles in dev and test. Report paired changes and incidence. Use fixed gs lambda with no search.",
+ "protocol": "Start each episode with empty local state. Read exact prior count per observed base key and the last assistant action previously emitted at that key in this episode. Construct no signal on the first visit. Write the current assistant decision only after constructing the current query. Verify the same features can be reconstructed by reading the prior action prefix without current labels.",
+ "controls": ["base","copy_previous","count","last_action","combined","active_input"],
+ "sparse_features": {
+   "count": "One indicator for (immediate previous action, number of earlier visits to current key), with positive visits capped at the fixed 30-action archive limit.",
+   "last_action": "One indicator for prior output at the same base key.",
+   "combined": "Both indicator families.",
+   "active_input": "The old input on repeats; zero on all first visits."
+ },
+ "training": "Freeze base. Train a ridge residual against the actual signed Q24 logits on active training rows only. Add Q24-truncated residual to baseline output. Copy control uses prior observed assistant output for repeats. No validation re-ranking or teacher routing. Counts are recomputed on the historical prefixes.",
+ "test": "Compare all outcomes including paired wins and losses, report number of active rows, support, counter requirements and exact first-visit stability."
+}

@@ -1,0 +1,487 @@
+{
+  "schema": "hepta.semantic_transfer.retained_review.v1",
+  "scope": "Static review plus retained aggregate arithmetic; no simulation reruns, re-grading, RNG, new controls, model or native calls.",
+  "source_commit": "3b37680436ef89ff5440f00b2df539f1dca78f44",
+  "integrated_commit": "76f866ad33dc88eec82092d34de06484d9b185c1",
+  "readme_sha256": "3d3a470bf6e4b2bbce045f5929109e46fc7d14ad08caf928109ba42c3e9c2107",
+  "records": {
+    "RISK": {
+      "sha256": {
+        "RISK_PROTOCOL.json": "ff974a81ae829461800f13f80b0bd35180432076389c8dcdaa39b03ef45bf440",
+        "RISK_EXECUTION.json": "116735f55c0e5785f7fc4f43e092d1eb433f2b03bd3f55d6b8d494e056bc8ed0",
+        "RISK_RESULT.jsonl.xz": "26f7043366dfb05bac24ac5fd3c5e42bdb731ee0298e48e0f01913ed3e798d36",
+        "RISK_STDERR.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "risk_graph.py": "c68d85cfd39a7d0dd8f2b4a8574f76c80fc502a8728660560d9bac878e17e74e"
+      },
+      "unpacked_sha256": "fe44535e337074e164e5db40b2fc73731f9d1ebe51684410fcfd1a4a9636c75b",
+      "strata": 10,
+      "worlds": 1280,
+      "header": {
+        "schema": "hepta.role-edge-risk.v1",
+        "arms": [
+          "any_agreement",
+          "mask_pack",
+          "persistent",
+          "oracle"
+        ],
+        "columns": [
+          "correct",
+          "wrong",
+          "abstain",
+          "net",
+          "true_edges",
+          "false_edges",
+          "any_false",
+          "conflicting_queries",
+          "false_transfers",
+          "eligible_edges"
+        ],
+        "repetitions": 128,
+        "new_user_or_model_tasks": 0
+      },
+      "recounted": {
+        "6:0": {
+          "worlds_ever_false": [
+            125,
+            8,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            -718,
+            -10,
+            0,
+            0
+          ]
+        },
+        "6:1": {
+          "worlds_ever_false": [
+            126,
+            6,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            294,
+            247,
+            0,
+            1522
+          ]
+        },
+        "6:2": {
+          "worlds_ever_false": [
+            120,
+            4,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            1452,
+            480,
+            0,
+            2922
+          ]
+        },
+        "6:3": {
+          "worlds_ever_false": [
+            120,
+            5,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            2337,
+            732,
+            0,
+            4374
+          ]
+        },
+        "6:shift": {
+          "worlds_ever_false": [
+            128,
+            128,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            -415,
+            -346,
+            0,
+            0
+          ]
+        },
+        "24:0": {
+          "worlds_ever_false": [
+            119,
+            7,
+            1,
+            0
+          ],
+          "net_by_arm": [
+            -1306,
+            -40,
+            -10,
+            0
+          ]
+        },
+        "24:1": {
+          "worlds_ever_false": [
+            118,
+            9,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            4297,
+            4104,
+            3574,
+            6018
+          ]
+        },
+        "24:2": {
+          "worlds_ever_false": [
+            110,
+            4,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            9662,
+            8156,
+            7074,
+            11864
+          ]
+        },
+        "24:3": {
+          "worlds_ever_false": [
+            103,
+            4,
+            0,
+            0
+          ],
+          "net_by_arm": [
+            15330,
+            12383,
+            10680,
+            17996
+          ]
+        },
+        "24:shift": {
+          "worlds_ever_false": [
+            128,
+            128,
+            128,
+            0
+          ],
+          "net_by_arm": [
+            -1101,
+            -1101,
+            -1101,
+            0
+          ]
+        }
+      }
+    },
+    "AUDIT": {
+      "sha256": {
+        "AUDIT_PROTOCOL.json": "8913184ad5361f4f8addb288485bfed781f15d091b5c1246e34265eb459851b0",
+        "AUDIT_EXECUTION.json": "262753a86280c89806d800069f5a8f07083ff926f914f77427ff3dff8477ea35",
+        "AUDIT_RESULT.jsonl.xz": "55467d219b17c75cade0d056f9f7e290bfa43258a218523c6de0766df3f88472",
+        "AUDIT_STDERR.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "audit_batch.py": "70635e0ed71b3d75cc7d3bafedabcd75b57352fbbae5df678dc59f355ee1615c"
+      },
+      "unpacked_sha256": "a533156c4fa80075e2d26ecce661ac5102b2d77bc8240ef43c04b29fe430ee29",
+      "strata": 16,
+      "worlds": 2048,
+      "header": {
+        "schema": "hepta.finite-transfer-gate.v1",
+        "exact": {
+          "population_sizes_and_bad_counts": 33152,
+          "max_bad_acceptance_fraction": [
+            736971701700,
+            88749815264600
+          ]
+        },
+        "units": "1/8; abstain 0, success 1 or failure -1, cost 1/8 per use, 1/4 per probe",
+        "columns": [
+          "naive",
+          "truth_oracle_without_probes",
+          "probes",
+          "adopted_roles",
+          "released",
+          "net",
+          "nonpositive_adopted",
+          "prefix_net",
+          "prefix_nonpositive_adopted",
+          "infeasible_roles"
+        ]
+      },
+      "recounted": {
+        "8:stable": [
+          43008,
+          43008,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "8:independent": [
+          -30784,
+          208,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "8:mixed": [
+          6512,
+          21656,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "8:clustered": [
+          -6144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "32:stable": [
+          172032,
+          172032,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "32:independent": [
+          -122928,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "32:mixed": [
+          22800,
+          86016,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "32:clustered": [
+          -24576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768
+        ],
+        "128:stable": [
+          688128,
+          688128,
+          15360,
+          768,
+          82944,
+          549888,
+          0,
+          549888,
+          0,
+          0
+        ],
+        "128:independent": [
+          -489312,
+          0,
+          15360,
+          0,
+          0,
+          -30720,
+          0,
+          -30720,
+          0,
+          0
+        ],
+        "128:mixed": [
+          99424,
+          344064,
+          15360,
+          384,
+          41472,
+          259584,
+          0,
+          259584,
+          0,
+          0
+        ],
+        "128:clustered": [
+          -98304,
+          0,
+          15360,
+          0,
+          0,
+          -30720,
+          0,
+          -236544,
+          768,
+          0
+        ],
+        "256:stable": [
+          1376256,
+          1376256,
+          13824,
+          768,
+          182784,
+          1251840,
+          0,
+          1251840,
+          0,
+          0
+        ],
+        "256:independent": [
+          -986176,
+          0,
+          13824,
+          0,
+          0,
+          -27648,
+          0,
+          -27648,
+          0,
+          0
+        ],
+        "256:mixed": [
+          192432,
+          688128,
+          13824,
+          384,
+          91392,
+          612096,
+          0,
+          612096,
+          0,
+          0
+        ],
+        "256:clustered": [
+          -196608,
+          0,
+          13824,
+          0,
+          0,
+          -27648,
+          0,
+          -321024,
+          768,
+          0
+        ]
+      }
+    },
+    "PORTFOLIO": {
+      "sha256": {
+        "PORTFOLIO_PROTOCOL.json": "896b6ed5b09a122a5a41f6c9b708b2d0356d48d61e0429be8e8b6a673ddb13c3",
+        "PORTFOLIO_EXECUTION.json": "78920a0a78a3094ab9fa65b61f5b6d4e14164635681ebba00094d95a5724c9b8",
+        "PORTFOLIO_RESULT.jsonl.xz": "088d0f767c0cb6f81fd433f6e2430d2626d4af3d04594f4ad52ed83384087b6d",
+        "PORTFOLIO_STDERR.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "portfolio.py": "1829c5eb17df45f30dbbcbc94c4a3f00996fcefc3ee49a5f3e9ee05c3effeb08"
+      },
+      "unpacked_sha256": "afd1239c926d86b0c118aa1fa71ff1a4a73186e90f38d2e34bf059a33659e76b",
+      "strata": 24,
+      "worlds": 3072,
+      "header": {
+        "arms": [
+          "per_role",
+          "futility",
+          "pool",
+          "pilot_pool"
+        ],
+        "columns": [
+          "probes",
+          "released",
+          "net_ticks",
+          "accepted_units",
+          "nonpositive_accepted_units",
+          "negative_gross_roles"
+        ]
+      },
+      "recounted": [
+        [
+          175104,
+          813454,
+          5033666,
+          4678,
+          2,
+          2
+        ],
+        [
+          114126,
+          813454,
+          5155622,
+          4678,
+          2,
+          2
+        ],
+        [
+          10801,
+          666606,
+          3942160,
+          1067,
+          10,
+          363
+        ],
+        [
+          49211,
+          848247,
+          5564747,
+          1571,
+          3,
+          32
+        ]
+      ]
+    }
+  },
+  "checked_vectors": {
+    "risk_world_snapshot_arm": 25600,
+    "audit_world": 2048,
+    "portfolio_world_arm": 12288
+  },
+  "method_limits": [
+    "Extrema for 33152 pairs (M,K) are retained aggregate outputs, not a per-case trace. Count and strict inequality were independently checked, not re-executed. Source proof and execution identities complement this limitation.",
+    "Trials expose aggregate rows, not hidden tables, per-probe draws or individual query traces. This audit checks retained arithmetic, scheduling, source dataflow and stated boundaries; it does not regenerate random samples or independently attest chronology.",
+    "A computationally fixed pseudo-random seed allows replay. It is not a deployment mechanism for uniformly sampling commitments unknown at commitment time."
+  ]
+}

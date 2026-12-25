@@ -1,0 +1,12 @@
+{
+"study":"tau_agent_transfer_v1",
+"utc_before_outcomes":"2026-12-10T10:39Z",
+"source":"https://github.com/sierra-research/tau-bench",
+"commit":"59a200c6d575d595120f1cb70fea53cef0632f6b",
+"blobs":{"gpt-4o-airline.json":"a5f0d91569e740b949b37a181993b3f1822a86f4","gpt-4o-retail.json":"27f588d9157513c3ad11de3db9e824021152d580","sonnet-35-new-airline.json":"303ee85957d7c49d73a438179f35f062e51a1491","sonnet-35-new-retail.json":"f2296500688950bac6c54578752ef134961aee06"},
+"unit":"domain plus simulator user ID, all tasks teachers trials together. SHA256('hepta4379tauV1|'+domain+'|'+user), sorted within domain. Test = last ceil(N/5), validation = preceding ceil(N/5), rest train. Teacher model names, task IDs, reference plans, future, private thoughts, rewards, and user identifiers excluded from predictor.",
+"target":"Next recorded visible action class including reply given the observed prefix, all assistant records. Score tail classes even if absent in training. Drop think decisions, omit all think inputs, mark missing reply or malformed action as unmodelled and count. Stop teacher-state claim at first disagreement. No external tool dispatch.",
+"primary":"Per-group mean of balanced per-teacher next-action accuracy. Equal weight to trajectories within a teacher and profile. Report each teacher, tool-only, initial call, tool macro recall and exact sequence. Primary fixed model separate domain linear ridge with structured context on both teachers vs stronger on validation of two single-teacher variants with same predeclared rule. No validation/test refit. Include majority reply, previous trigger frequency, multiclass logistic and exact full-gradient controls. Fit in balanced trial counts under 4 trials per teacher with equal-episode and equal-profile weights. Extra pooled full data separate.",
+"learning_curve":"Per-domain training profile count nested at 1, 1/4, 1/2, full. Compare duplicates to new profiles. Fixed encoder remains independent of test set. Bootstrap over synthetic profile not messages. Intervals descriptive. Do not aggregate benchmark task reward as policy value.",
+"operating_scope":"Original tau test tasks reused as local research data with profile separation. This is neither official task pass rate nor new user traffic. No private prompts. No live training or authority."
+}

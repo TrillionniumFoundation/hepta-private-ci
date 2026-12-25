@@ -1,0 +1,384 @@
+{
+ "checks": {
+  "canaries_absent_both_files": true,
+  "clean_replay_hooks": {
+   "agent_end": 3,
+   "agent_start": 6,
+   "approved": 3,
+   "checks_ok": 3,
+   "llm_end": 6,
+   "llm_start": 6,
+   "physical": 6,
+   "tool_end": 3,
+   "tool_start": 3
+  },
+  "events_main": {
+   "agent_end": 14,
+   "agent_start": 28,
+   "approved": 14,
+   "checks_ok": 9,
+   "checks_wrong": 2,
+   "declined": 2,
+   "llm_end": 28,
+   "llm_start": 28,
+   "physical": 28,
+   "tool_end": 14,
+   "tool_start": 14
+  },
+  "fresh_cold_replay_equal": true,
+  "independent_dual_checks": 17,
+  "network_events": {},
+  "peak_simultaneous_mock_calls": 7,
+  "regrant_blocked": 3,
+  "signed_edits": [
+   7,
+   -7
+  ],
+  "stale_cut_blocked": 3,
+  "stale_inference_blocked": 3
+ },
+ "denied": {
+  "after": {
+   "approved": 1,
+   "ends": 1,
+   "starts": 1,
+   "verified": 0,
+   "visible": 0
+  },
+  "completed_unsealed": {
+   "approved": 1,
+   "ends": 1,
+   "starts": 1,
+   "verified": 0,
+   "visible": 0
+  },
+  "decided": {
+   "approved": 1,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 0
+  },
+  "hooks": {
+   "agent_end": 1,
+   "agent_start": 2,
+   "approved": 1,
+   "llm_end": 2,
+   "llm_start": 2,
+   "physical": 2,
+   "tool_end": 1,
+   "tool_start": 1
+  },
+  "pending": {
+   "approved": 0,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 0
+  },
+  "rejected_changed_bindings": {},
+  "seals": [
+   {
+    "head_support": 0,
+    "mode": "ordinary",
+    "proposed": 0,
+    "verified_ordinals": []
+   }
+  ],
+  "snapshot": {
+   "head": null,
+   "heldout": {
+    "abstain": 4,
+    "correct": 0,
+    "trials": 4
+   },
+   "rows": 0
+  }
+ },
+ "mixed": {
+  "after": {
+   "approved": 7,
+   "ends": 7,
+   "starts": 7,
+   "verified": 1,
+   "visible": 7
+  },
+  "completed_unsealed": {
+   "approved": 7,
+   "ends": 7,
+   "starts": 7,
+   "verified": 0,
+   "visible": 7
+  },
+  "decided": {
+   "approved": 7,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 8
+  },
+  "hooks": {
+   "agent_end": 7,
+   "agent_start": 14,
+   "approved": 7,
+   "checks_ok": 3,
+   "checks_wrong": 2,
+   "declined": 2,
+   "llm_end": 14,
+   "llm_start": 14,
+   "physical": 14,
+   "tool_end": 7,
+   "tool_start": 7
+  },
+  "order": {
+   "ends": [
+    1,
+    0
+   ],
+   "starts": [
+    0,
+    1
+   ]
+  },
+  "pending": {
+   "approved": 0,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 9
+  },
+  "rejected_changed_bindings": {
+   "argument": 1,
+   "id": 1,
+   "method": 1
+  },
+  "seals": [
+   {
+    "head_support": 6,
+    "mode": "reverse",
+    "proposed": 2,
+    "verified_ordinals": []
+   },
+   {
+    "head_support": 7,
+    "mode": "partial",
+    "proposed": 2,
+    "verified_ordinals": [
+     1
+    ]
+   },
+   {
+    "head_support": 7,
+    "mode": "wrong",
+    "proposed": 1,
+    "verified_ordinals": []
+   },
+   {
+    "head_support": 7,
+    "mode": "reject",
+    "proposed": 1,
+    "verified_ordinals": []
+   },
+   {
+    "head_support": 7,
+    "mode": "withdraw_pending",
+    "proposed": 0,
+    "verified_ordinals": []
+   },
+   {
+    "head_support": 7,
+    "mode": "withdraw_in_flight",
+    "proposed": 0,
+    "verified_ordinals": []
+   },
+   {
+    "head_support": 7,
+    "mode": "wrong_tool",
+    "proposed": 1,
+    "verified_ordinals": []
+   }
+  ],
+  "snapshot": {
+   "head": "057d96f213f39dc3ae31a8b8faf5e50c94d07e31975aa207a9cbd4fcac4b6961",
+   "heldout": {
+    "abstain": 0,
+    "correct": 4,
+    "trials": 4
+   },
+   "rows": 7
+  }
+ },
+ "seed": {
+  "after": {
+   "approved": 6,
+   "ends": 6,
+   "starts": 6,
+   "verified": 6,
+   "visible": 6
+  },
+  "completed_unsealed": {
+   "approved": 6,
+   "ends": 6,
+   "starts": 6,
+   "verified": 0,
+   "visible": 6
+  },
+  "decided": {
+   "approved": 6,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 6
+  },
+  "hooks": {
+   "agent_end": 6,
+   "agent_start": 12,
+   "approved": 6,
+   "checks_ok": 6,
+   "llm_end": 12,
+   "llm_start": 12,
+   "physical": 12,
+   "tool_end": 6,
+   "tool_start": 6
+  },
+  "pending": {
+   "approved": 0,
+   "ends": 0,
+   "starts": 0,
+   "verified": 0,
+   "visible": 6
+  },
+  "rejected_changed_bindings": {},
+  "seals": [
+   {
+    "head_support": 1,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   },
+   {
+    "head_support": 2,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   },
+   {
+    "head_support": 3,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   },
+   {
+    "head_support": 4,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   },
+   {
+    "head_support": 5,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   },
+   {
+    "head_support": 6,
+    "mode": "ordinary",
+    "proposed": 1,
+    "verified_ordinals": [
+     0
+    ]
+   }
+  ],
+  "snapshot": {
+   "head": "be0cf95897652bf1a50dde99e270991bbc4f7214d546b2927789ec738a0c1ace",
+   "heldout": {
+    "abstain": 0,
+    "correct": 4,
+    "trials": 4
+   },
+   "rows": 6
+  }
+ },
+ "student_after_B": {
+  "correct": 2,
+  "events": {
+   "agent_end": 4,
+   "agent_start": 8,
+   "approved": 4,
+   "llm_end": 8,
+   "llm_start": 8,
+   "physical": 8,
+   "tool_end": 4,
+   "tool_start": 4
+  },
+  "no_writes": true,
+  "trials": 4
+ },
+ "student_after_mixed": {
+  "correct": 4,
+  "events": {
+   "agent_end": 4,
+   "agent_start": 8,
+   "approved": 4,
+   "llm_end": 8,
+   "llm_start": 8,
+   "physical": 8,
+   "tool_end": 4,
+   "tool_start": 4
+  },
+  "no_writes": true,
+  "trials": 4
+ },
+ "student_seed": {
+  "correct": 4,
+  "events": {
+   "agent_end": 4,
+   "agent_start": 8,
+   "approved": 4,
+   "llm_end": 8,
+   "llm_start": 8,
+   "physical": 8,
+   "tool_end": 4,
+   "tool_start": 4
+  },
+  "no_writes": true,
+  "trials": 4
+ },
+ "withdraw_A": {
+  "head": null,
+  "heldout": {
+   "abstain": 4,
+   "correct": 0,
+   "trials": 4
+  },
+  "rows": 0
+ },
+ "withdraw_B": {
+  "head": "9f2321232bc46a704f3e9c7514e7a432bed5b0ceffac964b3e242e53506ff45a",
+  "heldout": {
+   "abstain": 0,
+   "correct": 2,
+   "trials": 4
+  },
+  "rows": 3
+ },
+ "withdraw_F": {
+  "head": null,
+  "heldout": {
+   "abstain": 4,
+   "correct": 0,
+   "trials": 4
+  },
+  "rows": 0
+ }
+}

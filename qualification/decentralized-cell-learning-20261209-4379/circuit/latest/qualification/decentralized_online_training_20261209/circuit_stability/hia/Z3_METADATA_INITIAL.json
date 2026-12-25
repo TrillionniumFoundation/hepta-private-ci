@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,urllib.request,hashlib,platform\nurl='https://pypi.org/pypi/z3-solver/4.15.4.0/json'\nwith urllib.request.urlopen(url,timeout=15) as r:\n raw=r.read(1048577)\n if len(raw)>1048576:raise RuntimeError('Metadata bound')\nv=json.loads(raw)\nassert v['info']['version']=='4.15.4.0' and v['info']['name']=='z3-solver'\nfiles=[{k:x[k] for k in ('filename','url','size','digests','packagetype','python_version','yanked')} for x in v['urls'] if 'manylinux' in x['filename'] and 'x86_64' in x['filename']]\nassert 1<=len(files)<=4\nprint(json.dumps({'schema':'hia-private-solver-official-metadata-v1','url':url,'metadata_sha256':hashlib.sha256(raw).hexdigest(),'metadata_bytes':len(raw),'system':platform.system(),'machine':platform.machine(),'files':files,'downloaded_wheels':0,'installed_packages':0,'model_calls':0,'solver_calls':0}))\n"
+    ],
+    "created_unix_ms": 1796820020767,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "x230",
+    "id": "1a25ad1ae1f-e37d-22f11",
+    "idempotency_key": "hepta-row-gain-z3-official-metadata-0910-001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25ad1ae1f-e37d-22f11",
+    "request_digest": "909af3803fcc175d17aa7aa7edad7825e2611dcedd13cc75fa8f67a26b82d825",
+    "request_fingerprint": 10419908420026767000,
+    "ssh_target": "x230-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25ad1ae1f-e37d-22f11"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25ad1ae1f-e37d-22f11"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "hepta-q24-smt-model-independent-integer-review-v3",
+  "status": "PASS",
+  "source_sha256": "68d736650be556758e5e41225c43eca7ec6248953fcd721b54f6a7d285adf5d8",
+  "request_sha256": "08fdaf7605b1cb3b8cf11f00e9c000e00c577b3805800f58d1f0f31f5c22841f",
+  "z3_result_sha256": "7f7cc037680e9eba3f29d1aa348716f5e291b565d9e2e4aeb8fb47dbe9c6b07d",
+  "z3_model_sha256": "7b2b1ecdb331b5d60bffc68ab4cd7d09a5444e5dbe2feadaca9612a17921e80a",
+  "query_sha256": "6329a656bb969af1ea77b5f662277d3651af51f89f81a5b2014cf27f73c155dd",
+  "new_query_assertions": {
+    "declared_integer_variables": 97,
+    "defined_integer_accumulators": 32,
+    "assertions": 495,
+    "failures": [],
+    "passed": true
+  },
+  "original_feasible_point_encoding_control": {
+    "declared_integer_variables": 97,
+    "defined_integer_accumulators": 32,
+    "assertions": 430,
+    "failures": [],
+    "passed": true
+  },
+  "observations": [
+    {
+      "request_id": "router_fit-python_interval-00",
+      "role": "guard",
+      "gap_q24": 2984517,
+      "drift_q24": 4194304,
+      "scores": [
+        5976869,
+        8961386
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-python_interval-01",
+      "role": "guard",
+      "gap_q24": 15423035,
+      "drift_q24": 2345413,
+      "scores": [
+        16118417,
+        695382
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-python_unique-00",
+      "role": "guard",
+      "gap_q24": 15060483,
+      "drift_q24": 1248581,
+      "scores": [
+        15535921,
+        475438
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-python_unique-01",
+      "role": "guard",
+      "gap_q24": 14089116,
+      "drift_q24": 1593681,
+      "scores": [
+        14868224,
+        779108
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-sql_counts-00",
+      "role": "guard",
+      "gap_q24": 8653714,
+      "drift_q24": 2635367,
+      "scores": [
+        10395852,
+        1742138
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-sql_counts-01",
+      "role": "guard",
+      "gap_q24": 1,
+      "drift_q24": 1089255,
+      "scores": [
+        1804661,
+        1804660
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-sql_missing-00",
+      "role": "guard",
+      "gap_q24": 13776965,
+      "drift_q24": 773755,
+      "scores": [
+        970093,
+        14747058
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_fit-sql_missing-01",
+      "role": "guard",
+      "gap_q24": 15955032,
+      "drift_q24": 1645400,
+      "scores": [
+        -298225,
+        15656807
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-python_interval-00",
+      "role": "guard",
+      "gap_q24": 8479582,
+      "drift_q24": 2095234,
+      "scores": [
+        11785113,
+        3305531
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-python_interval-01",
+      "role": "guard",
+      "gap_q24": 9087836,
+      "drift_q24": 2506829,
+      "scores": [
+        12630656,
+        3542820
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-python_unique-00",
+      "role": "guard",
+      "gap_q24": 16475442,
+      "drift_q24": 792883,
+      "scores": [
+        16226042,
+        -249400
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-python_unique-01",
+      "role": "guard",
+      "gap_q24": 12572984,
+      "drift_q24": 881716,
+      "scores": [
+        14720182,
+        2147198
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-sql_counts-00",
+      "role": "guard",
+      "gap_q24": 591797,
+      "drift_q24": 1924120,
+      "scores": [
+        3712660,
+        3120863
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-sql_missing-00",
+      "role": "guard",
+      "gap_q24": 14188229,
+      "drift_q24": 711727,
+      "scores": [
+        -85766,
+        14102463
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-sql_missing-01",
+      "role": "guard",
+      "gap_q24": 13798773,
+      "drift_q24": 1616539,
+      "scores": [
+        -119611,
+        13679162
+      ],
+      "auxiliary_numerics_unchanged": true
+    },
+    {
+      "request_id": "router_select-sql_counts-01",
+      "role": "target",
+      "gap_q24": 65536,
+      "drift_q24": 3837369,
+      "scores": [
+        4964970,
+        5030506
+      ],
+      "auxiliary_numerics_unchanged": true
+    }
+  ],
+  "all_64_deltas_and_all_32_scores_match_full_integer_head": true,
+  "native_integer_contract_optimum_q24": 11442199,
+  "optimality_reason": "This feasible witness meets the previously proved global integer lower bound. Fixed-model SAT is only validation, not the source of the lower bound.",
+  "new_solver_calls": 0,
+  "new_model_calls": 0,
+  "new_backward_calls": 0,
+  "native_runtime_calls": 0,
+  "independent_full_head_reference_evaluations": 32
+}
