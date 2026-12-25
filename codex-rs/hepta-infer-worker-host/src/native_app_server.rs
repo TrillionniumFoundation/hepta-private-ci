@@ -488,7 +488,17 @@ impl AppServerModelDriver {
             .as_ref()
             .ok_or("reconciled terminal receipt omitted turn id")?
             .as_str();
-        let turn = validation::reconciled_turn(record, &observed.response().thread.turns, turn_id)?;
+        let turn = match validation::reconciled_turn(
+            record,
+            &observed.response().thread.turns,
+            turn_id,
+        ) {
+            Ok(turn) => turn,
+            Err(error) => {
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                return Err(error);
+            }
+        };
 
         let mut output_text = String::new();
         for item in &turn.items {
