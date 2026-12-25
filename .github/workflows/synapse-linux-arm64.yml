@@ -1,6 +1,9 @@
 name: Synapse Linux ARM64 qualification
 
 on:
+  pull_request:
+    paths:
+      - codex-rs/hepta-matrix-store/**
   workflow_dispatch:
   workflow_call:
 

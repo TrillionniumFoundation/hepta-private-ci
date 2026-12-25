@@ -59,6 +59,11 @@ use crate::RoomThreadBindingDraft;
 use crate::model::MAX_PAGE_ITEMS;
 use crate::model::MAX_PAYLOAD_BYTES;
 
+use self::store_diagnostic::SqlxSite;
+
+#[path = "store_diagnostic.rs"]
+mod store_diagnostic;
+
 #[path = "admission_diagnostics.rs"]
 mod admission_diagnostics;
 
@@ -1045,7 +1050,7 @@ impl MatrixDurableStore {
         if let Some(queued_submission_id) = draft.queued_submission_id.as_deref() {
             validate_local_identity(queued_submission_id)?;
         }
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let mut transaction = self.pool.begin().await.map_err(SqlxSite::AdmissionBegin.unavailable())?;
         admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ReadDispatch);
         let existing = inbox_dispatch_by_event_tx(&mut transaction, &draft.event_id)
             .await?
@@ -1073,7 +1078,7 @@ impl MatrixDurableStore {
                     admission_diagnostics::set_step(
                         admission_diagnostics::AdmissionStep::IdempotentCommit,
                     );
-                    transaction.commit().await.map_err(unavailable)?;
+                    transaction.commit().await.map_err(SqlxSite::AdmissionIdempotentCommit.unavailable())?;
                     return Ok(existing);
                 }
                 return Err(MatrixDurableError::Conflict);
@@ -1124,7 +1129,7 @@ impl MatrixDurableStore {
         .bind(&draft.client_user_message_id)
         .execute(&mut *transaction)
         .await
-        .map_err(unavailable)?;
+        .map_err(SqlxSite::AdmissionUpdate.unavailable())?;
         if updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
         }
@@ -1147,7 +1152,7 @@ impl MatrixDurableStore {
             ..existing
         };
         admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::Commit);
-        transaction.commit().await.map_err(unavailable)?;
+        transaction.commit().await.map_err(SqlxSite::AdmissionCommit.unavailable())?;
         Ok(record)
     }
 
@@ -2803,7 +2808,7 @@ impl MatrixDurableStore {
         .bind(to_i64(recorded_at_ms)?)
         .execute(&mut **transaction)
         .await
-        .map_err(unavailable)?;
+        .map_err(SqlxSite::AppendChange.unavailable())?;
         admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::PruneChange);
         sqlx::query(
             "DELETE FROM change_log
@@ -2812,7 +2817,7 @@ impl MatrixDurableStore {
         .bind(to_i64(self.config.event_capacity as u64)?)
         .execute(&mut **transaction)
         .await
-        .map_err(unavailable)?;
+        .map_err(SqlxSite::TrimChange.unavailable())?;
         Ok(())
     }
 
@@ -2976,11 +2981,11 @@ async fn require_binding_identity(
     .bind(room_id.as_str())
     .fetch_optional(&mut **transaction)
     .await
-    .map_err(unavailable)?
+    .map_err(SqlxSite::LoadBinding.unavailable())?
     .ok_or(MatrixDurableError::AccessDenied)?;
-    let owner: String = row.try_get("owner_agent_id").map_err(unavailable)?;
-    let stored_revision = to_u64(row.try_get("revision").map_err(unavailable)?)?;
-    let stored_generation = to_u64(row.try_get("generation").map_err(unavailable)?)?;
+    let owner: String = row.try_get("owner_agent_id").map_err(SqlxSite::DecodeBinding.unavailable())?;
+    let stored_revision = to_u64(row.try_get("revision").map_err(SqlxSite::DecodeBinding.unavailable())?)?;
+    let stored_generation = to_u64(row.try_get("generation").map_err(SqlxSite::DecodeBinding.unavailable())?)?;
     if owner != owner_agent_id.as_str()
         || stored_revision != revision
         || stored_generation != generation
@@ -3063,7 +3068,7 @@ async fn room_thread_tx(
     .bind(to_i64(generation)?)
     .fetch_optional(&mut **transaction)
     .await
-    .map_err(unavailable)?
+    .map_err(SqlxSite::LoadRoomThread.unavailable())?
     .map(|row| room_thread_from_row(&row))
     .transpose()
 }
@@ -3082,7 +3087,7 @@ async fn inbox_dispatch_by_event_tx(
     .bind(event_id.as_str())
     .fetch_optional(&mut **transaction)
     .await
-    .map_err(unavailable)?
+    .map_err(SqlxSite::LoadDispatch.unavailable())?
     .map(|row| inbox_dispatch_from_row(&row))
     .transpose()
 }
@@ -3123,7 +3128,7 @@ async fn ensure_dispatch_thread_tx(
     .bind(dispatch.room_id.as_str())
     .fetch_one(&mut **transaction)
     .await
-    .map_err(unavailable)?;
+    .map_err(SqlxSite::CountOtherThread.unavailable())?;
     if conflicting_thread != 0 {
         return Err(MatrixDurableError::Conflict);
     }
@@ -3142,7 +3147,7 @@ async fn ensure_dispatch_thread_tx(
         .bind(project_id)
         .execute(&mut **transaction)
         .await
-        .map_err(unavailable)?;
+        .map_err(SqlxSite::BindRoomThread.unavailable())?;
         if updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
         }
@@ -3550,20 +3555,20 @@ fn room_binding_from_row(row: &SqliteRow) -> Result<RoomBinding, MatrixDurableEr
 }
 
 fn room_thread_from_row(row: &SqliteRow) -> Result<RoomThreadBinding, MatrixDurableError> {
-    let project_id: String = row.try_get("project_id").map_err(unavailable)?;
+    let project_id: String = row.try_get("project_id").map_err(SqlxSite::DecodeRoomThread.unavailable())?;
     validate_stored_identity(&project_id)?;
-    let thread_id: Option<String> = row.try_get("thread_id").map_err(unavailable)?;
+    let thread_id: Option<String> = row.try_get("thread_id").map_err(SqlxSite::DecodeRoomThread.unavailable())?;
     if let Some(thread_id) = thread_id.as_deref() {
         validate_stored_identity(thread_id)?;
     }
     Ok(RoomThreadBinding {
-        room_id: MatrixRoomId::parse(row.try_get::<String, _>("room_id").map_err(unavailable)?)
+        room_id: MatrixRoomId::parse(row.try_get::<String, _>("room_id").map_err(SqlxSite::DecodeRoomThread.unavailable())?)
             .map_err(|_| MatrixDurableError::Corrupt)?,
-        binding_revision: to_u64(row.try_get("binding_revision").map_err(unavailable)?)?,
-        generation: to_u64(row.try_get("generation").map_err(unavailable)?)?,
+        binding_revision: to_u64(row.try_get("binding_revision").map_err(SqlxSite::DecodeRoomThread.unavailable())?)?,
+        generation: to_u64(row.try_get("generation").map_err(SqlxSite::DecodeRoomThread.unavailable())?)?,
         project_id,
         thread_id,
-        changed_at_ms: to_u64(row.try_get("changed_at_ms").map_err(unavailable)?)?,
+        changed_at_ms: to_u64(row.try_get("changed_at_ms").map_err(SqlxSite::DecodeRoomThread.unavailable())?)?,
     })
 }
 
@@ -3624,17 +3629,17 @@ fn inbox_from_row(row: &SqliteRow) -> Result<InboxRecord, MatrixDurableError> {
 fn inbox_dispatch_from_row(row: &SqliteRow) -> Result<InboxDispatchRecord, MatrixDurableError> {
     let state = InboxDispatchState::parse(
         row.try_get::<String, _>("state")
-            .map_err(unavailable)?
+            .map_err(SqlxSite::DecodeDispatch.unavailable())?
             .as_str(),
     )
     .ok_or(MatrixDurableError::Corrupt)?;
     let client_user_message_id: String =
-        row.try_get("client_user_message_id").map_err(unavailable)?;
-    let project_id: String = row.try_get("project_id").map_err(unavailable)?;
-    let thread_id: Option<String> = row.try_get("thread_id").map_err(unavailable)?;
+        row.try_get("client_user_message_id").map_err(SqlxSite::DecodeDispatch.unavailable())?;
+    let project_id: String = row.try_get("project_id").map_err(SqlxSite::DecodeDispatch.unavailable())?;
+    let thread_id: Option<String> = row.try_get("thread_id").map_err(SqlxSite::DecodeDispatch.unavailable())?;
     let queued_submission_id: Option<String> =
-        row.try_get("queued_submission_id").map_err(unavailable)?;
-    let turn_id: Option<String> = row.try_get("turn_id").map_err(unavailable)?;
+        row.try_get("queued_submission_id").map_err(SqlxSite::DecodeDispatch.unavailable())?;
+    let turn_id: Option<String> = row.try_get("turn_id").map_err(SqlxSite::DecodeDispatch.unavailable())?;
     validate_stored_identity(&client_user_message_id)?;
     validate_stored_identity(&project_id)?;
     if let Some(thread_id) = thread_id.as_deref() {
@@ -3647,23 +3652,23 @@ fn inbox_dispatch_from_row(row: &SqliteRow) -> Result<InboxDispatchRecord, Matri
         validate_stored_identity(turn_id)?;
     }
     let record = InboxDispatchRecord {
-        event_id: MatrixEventId::parse(row.try_get::<String, _>("event_id").map_err(unavailable)?)
+        event_id: MatrixEventId::parse(row.try_get::<String, _>("event_id").map_err(SqlxSite::DecodeDispatch.unavailable())?)
             .map_err(|_| MatrixDurableError::Corrupt)?,
         client_user_message_id,
-        room_id: MatrixRoomId::parse(row.try_get::<String, _>("room_id").map_err(unavailable)?)
+        room_id: MatrixRoomId::parse(row.try_get::<String, _>("room_id").map_err(SqlxSite::DecodeDispatch.unavailable())?)
             .map_err(|_| MatrixDurableError::Corrupt)?,
-        binding_revision: to_u64(row.try_get("binding_revision").map_err(unavailable)?)?,
-        generation: to_u64(row.try_get("generation").map_err(unavailable)?)?,
+        binding_revision: to_u64(row.try_get("binding_revision").map_err(SqlxSite::DecodeDispatch.unavailable())?)?,
+        generation: to_u64(row.try_get("generation").map_err(SqlxSite::DecodeDispatch.unavailable())?)?,
         project_id,
         state,
         thread_id,
         queued_submission_id,
         turn_id,
-        begun_at_ms: to_u64(row.try_get("begun_at_ms").map_err(unavailable)?)?,
-        updated_at_ms: to_u64(row.try_get("updated_at_ms").map_err(unavailable)?)?,
+        begun_at_ms: to_u64(row.try_get("begun_at_ms").map_err(SqlxSite::DecodeDispatch.unavailable())?)?,
+        updated_at_ms: to_u64(row.try_get("updated_at_ms").map_err(SqlxSite::DecodeDispatch.unavailable())?)?,
         completed_at_ms: row
             .try_get::<Option<i64>, _>("completed_at_ms")
-            .map_err(unavailable)?
+            .map_err(SqlxSite::DecodeDispatch.unavailable())?
             .map(to_u64)
             .transpose()?,
     };
