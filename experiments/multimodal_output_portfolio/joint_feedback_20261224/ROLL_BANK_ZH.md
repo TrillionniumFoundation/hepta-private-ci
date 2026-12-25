@@ -1,6 +1,6 @@
 # 同样的本期增益，应该给下游读出什么
 
-[初始设计](ROLL_BANK.md) · [五组训练](roll-freeze.json) · [交换](roll-results.json) · [实付](roll-live.json) · [条件增量设计](INNOVATION.md) · [再训练](conditional-freeze.json) · [再交换](conditional-results.json) · [再执行](conditional-live.json)
+[初始设计](ROLL_BANK.md) · [五组训练](roll-freeze.json) · [交换](roll-results.json) · [实付](roll-live.json) · [条件增量设计](historical_pressure/INNOVATION.md) · [再训练](conditional-freeze.json) · [再交换](conditional-results.json) · [再执行](conditional-live.json)
 
 ## 先校准驱动单位
 

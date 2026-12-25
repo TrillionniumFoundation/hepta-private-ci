@@ -11,7 +11,8 @@ def verify():
     modes = {"local", "difference", "tangent", "static"}
     for doc in (fit, derivative, report, live):
         for k, v in doc["sources"].items():
-            check(sha(k) == v, k)
+            path = "historical_pressure/" + k if doc is fit and k == "INNOVATION.md" else k
+            check(sha(path) == v, path)
     check(set(derivative["models"]) == modes and len(fit["models"]) == 24 and
           fit["pinned"] == derivative["pinned"] == read("roll-freeze")["pinned"], "paired model")
     for name, row in derivative["models"].items():
