@@ -827,3 +827,10 @@ python check_cdf.py --object "$out/online_cdf.o"
 python check_restart_grid.py --root "$out"
 (cd "$out" && for k in tiny austen;do python "$src/restart_grid.py" "$out" "$k";done)
 ```
+
+稀有转移的有理数复核与原文重放。复用刚才的同一 HIA 对象，保留旧的加一记录以作对比。
+
+```bash
+python check_restart_tail.py --object "$out/online_cdf.o"
+(cd "$out" && python "$src/restart_tail.py" "$out/online_cdf.o" "$out")
+```
