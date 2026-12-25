@@ -623,9 +623,11 @@ for split in official fold; do
   for i in {0..4}; do
     python "$src/nominal_edit.py" "$shd" "$out" "$split" "$i"
     python "$src/nominal_pilot.py" "$shd" "$out" "$split" "$i"
+    python "$src/nominal_shift.py" "$shd" "$out" "$split" "$i"
   done
 done
 python "$src/check_nominal_edit.py"
 python "$src/check_nominal_pilot.py"
+python "$src/check_nominal_shift.py"
 )
 ```

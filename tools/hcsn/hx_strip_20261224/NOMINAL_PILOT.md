@@ -1,6 +1,6 @@
 # 不反传的个人校准能提高留出成绩吗
 
-[预先约定](NOMINAL_PILOT_PLAN.md) · [编辑器](nominal_pilot.py) · [独立检查](check_nominal_pilot.py) · [偏斜构成压力测试](NOMINAL_SHIFT_PLAN.md)
+[预先约定](NOMINAL_PILOT_PLAN.md) · [编辑器](nominal_pilot.py) · [独立检查](check_nominal_pilot.py) · [偏斜构成压力测试](NOMINAL_SHIFT.md)
 
 **对同一人的一段无标签输入，改首层 24 个偏置具有可测收益，末端也能编辑。** 这些改动在注意力、线性递推和 LIF 上也有效。它们用于已训练模型的个性化，不足以说明学习基础表示的 BP 可以去掉。
 
