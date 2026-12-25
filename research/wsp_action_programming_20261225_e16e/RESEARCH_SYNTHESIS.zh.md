@@ -112,6 +112,24 @@ BP 在开发集相对 zero159 的 mean 和 J 失败；第二批 pooled 和 IID �
 
 为避免继续投入不足量的重复实验，`statistical_planning` 对已经暴露的逐世界配对矩做了单独资源规划。若下一轮固定两个 teacher＋bias 候选、两种 law、两父策略，只检验 pooled mean／calls 的 16 项新族，取经验 Bernstein 的对数上界 7，在未来均值和方差等于当前规划假设时，最小偶数样本上限为 14,758。效果缩为一半／四分之一时分别为 33,668／80,854。按旧 15 标签流水线线性外推约为 2.79／6.36／15.27 CPU 小时，不能当成新五标签或云平台的实测耗时。这是 0.319 CPU 秒的既有样本分析，不是未来成功概率、当前新置信结论或总体 CVaR／J 证明；原 96 项族保持原样。
 
+### 5.6 包含 CVaR 的联合验收及源码支持收紧
+
+后续把风险也纳入未来固定验收。每个世界提供其完整条件PMF，而不是把同一世界里的支付原子当独立样本。固定候选阈值ηc，对父策略全部预声明阈值η考察逐世界差 `Fp(η)−Fc(ηc)`。候选CVaR被其固定阈值函数上界控制；父CVaR以网格最小值减覆盖误差作下界。单一父阈值会给出错误方向，已用精确反例排除。
+
+采用 [Maurer–Pontil Theorem11](https://arxiv.org/html/0907.3740v1) 的经验Bernstein界。该定理允许独立但非同分布的观测，故固定均衡IID/OOD的pooled样本可用；其方差保留域间均值差。同一联合事件上的三个分量下界可组成 `LJ=Lmean+Lrisk/4+Lcalls/100`，无须另造J的置信族。新协议不追溯修改现有96项结果。
+
+第一版全区间网格有98,376个坐标，pilot全效果情景的最小总数312,230，按旧流水线外推58.96 CPU小时。继续审阅实际状态机发现更紧的不变量：READ最多3次，失败完成最多READ次数，每次REPAIR都必须消费一个未修复故障，因此REPAIR最多3次。128个控制fixture覆盖9,646状态、16,332边；独立审阅另检查真正的after−before边费用、终端无费用及源码消费链。由源码得到IID/OOD费用上界约0.525/1.05，加保守浮点误差后风险坐标宽度明显下降。v2同一统计合同的规划总数降为68,550，旧流水线外推12.94 CPU小时。实现还修复了与原2^40 cap无关的非2幂上界搜索缺陷。
+
+第三版利用生成器的有限损失集合进一步减少阈值：IID480、OOD300、pooled729个名义损失。输入常量与累计运算误差合计小于2^-39，在每个名义损失右侧加2^-39，所有总体损失原子均被向右覆盖，CVaR网格误差至多2^-38。它不要求非均匀网格的最大间距很小。未来族缩为12,120个坐标，α=0.05，保守对数上界13.1。全部12,294个保存原子的覆盖与24个完整cohort瓶颈的精确Fraction矩核验通过，最大矩数值误差低于4.2e−16。
+
+| 未来规划情景 | v1宽区间网格 | v2源码费用上界 | v3源码损失集合 |
+|---|---:|---:|---:|
+| pilot效果 | 312,230 | 68,550 | 56,234 |
+| 一半效果 | 679,212 | 150,264 | 128,374 |
+| 四分之一效果 | 1,607,316 | 371,956 | 320,568 |
+
+v3计算12.875115662 CPU秒；只读取既有PMF，没有新世界、模型前向或训练。56,234仍是条件资源规划，且整数最小值附近的余量很小，不能等同未来成功概率或已实现总体显著性。四策略新评估器的实际吞吐、未来固定样本和保守数值置信实现另行资格；旧15标签的10.62小时外推不冒充它们的实测成本。
+
 ## 6. 最新方法复现与真实电路修改
 
 文献完整分层审阅见 [WEIGHT_SPACE_LITERATURE_20261225.zh.md](WEIGHT_SPACE_LITERATURE_20261225.zh.md)。本轮读取的最新工作包括 12 月 24 日 LoopedWSP、12 月 22 日 NeuroCRISPR v2 与 Knowledge Editing 探索，以及 WeightCode、WeightBench、Standard Library、Sim-to-real WSP、COOL-MC。arXiv 版本不被自动称为已发表顶会成果。
@@ -126,6 +144,10 @@ NeuroCRISPR 的固定读出吸收先有八项独立合成检查，继而落到�
 
 同研究分支的并行 Colab 结果还包括 COOL-MC 作者保留策略重放、两步 33 维 belief alpha-value 编译。本工作阅读了其固定提交和回执，没有把它们计为自己的新 GPT 搜索。COOL-MC 保留了准确率提高但安全概率降为零的阶段；alpha-value 以精确 Bayes 和 Q48 外向区间处理系数。这些结果共同支持把形式化任务性质置于局部拟合指标之上。
 
+最近的全六步factored-value v2在原12例中只完成2例，第三例因有理数计算开销触发预算，498.883535556 CPU秒失败成本完整保留。后续 [v3固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0bb818703c5bd35ab7575f0eb205a852adb374b1/research/wsp_weight_space_20261225_7b12/neuron/factored_value_v3)以公分母整数内核完成相同12例、56个合法动作值，全部与逐分支规范化Bayes递归精确相等，并保持旧两步56值与已完成六步10值。396个费用控制节点、437条边、15,841系数和253,472字节Q48参数不变。该并行Colab科学阶段259.574038892 CPU秒，正式采集并释放。Q48参考区间严格决定9例，3例abstain保留；完整六步HIA执行、全177世界收益和总体质量仍未由这12例资格替代。
+
+另一个并行WEBench记分核验重算11张作者表，暴露构造网络、训练网络、Repair/Edit和未计分失败纳入规则之间的明显区别；它属于记分复核，没有新增模型推理。固定来源与解释已加入文献综述。
+
 并发新增的 LoopedWSP 迷宫研究还完成 140 次求解及两类 Reset 删除／恢复消融：原例 12/12，删除缓冲或旧指针清理均为 0/12，精确恢复回到 12/12。这里的成功是固定作者电路中的已知系数恢复，未证明任意已训练网络可自动定位修复。更新内容和来源已并入文献综述。
 
 ## 7. REA 式 HIA 子系统的实现范围
@@ -139,9 +161,15 @@ REA 借鉴点是可追踪的检查、假设、实验和反馈组织。系统应�
 3. 实际 159 权重补丁及逆补丁；开发集接受和拒绝路径都执行过，验收失败恢复原字节。
 4. 文件 CAS、fsync、SQLite WAL/FULL、启动隔离、所有者／generation、重新 admission 与 consume 的持久化控制。进程 SIGKILL、陈旧租约及重入被专门验证；不将进程中断测试等同硬件断电证明。
 
-最新 `confirmed_owner_v3` 已将固定的新确认集证据、实际 159 字参数编辑、原生 affine、原生质量比较与持久 owner 串接。teacher direct＋bias 通过 12 组经验质量门；原 support direct＋bias 实际失败并恢复完整父参数。11 个子进程覆盖 5 次计划 SIGKILL；成功轮 255 次正式原生调用、33 个新租约全部释放。真实 affine 覆盖预先固定的 16 个 candidate×row 对，因事务／恢复重放执行 40 次，全部分数、动作及 tie 与独立参考相同。它不是全部新世界行的 HIA 前向。首次使用 STOP=0 专用比较器比较任意端点被拒绝，后改用已 admission 的 affine 内核，原失败与成本仍保留；两轮和准备合计 73.602336 CPU 秒、273 次原生调用、36 个租约。
+最新 `confirmed_owner_v3` 已将固定的新确认集证据、实际 159 字参数编辑、原生 affine、原生质量比较与持久 owner 串接。teacher direct＋bias 通过 12 组经验质量门；原 support direct＋bias 实际失败并恢复完整父参数。11 个子进程覆盖 5 次计划 SIGKILL；成功轮 255 次正式原生调用、33 个新租约全部释放。真实 affine 覆盖预先固定的 16 个 candidate×row 对，因事务／恢复重放执行 40 次，全部分数、动作及 tie 与独立参考相同。它不是全部新世界行的 HIA 前向。首次使用 STOP=0 专用比较器比较任意端点被拒绝，后改用已 admission 的 affine 内核，原失败与成本仍保留；两轮、准备及最终静态复核合计 73.646903 CPU 秒、273 次原生调用、36 个租约。
 
 同分支并发的 [alpha33 原生只读执行](https://github.com/TrillionniumFoundation/hepta-runtime/tree/9a640d316eb088b38d341bbb85ec7ee9310d086f/experiments/weight/hia_ndu_owner_20261225_7b12/maxaffine_native_v1)覆盖 875 次 owner 调用、29,505 个向量点积、105 个完整动作决定；[完整 generation owner](https://github.com/TrillionniumFoundation/hepta-runtime/tree/28875b860b9b6edd48c3ba3a15e7c02c099c7478/experiments/weight/hia_ndu_owner_20261225_7b12/maxaffine_generation_v1)新增 36 项故障／并发检查，并对真实两字改动做 HIA 点积后因缺少端到端质量证据而拒绝发布。本文读取了固定提交和结果；这些并行工作独立计量，未算作本线程重新执行。
+
+随后 [generation recovery](https://github.com/TrillionniumFoundation/hepta-runtime/tree/1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e/experiments/weight/hia_ndu_owner_20261225_7b12/generation_recovery_v1)在27个隔离fixture中完成57项检查：已发布版本确认失败后，完整恢复祖先参数并发布新的单调generation，保留失败fence、旧reader及未知操作。其执行ticket尚未绑定正式Runtime派发；本包没有新增HIA调用，不能挪作生产native恢复资格。
+
+实际root MCP的semantic路径仍是147参数的endpoint-replay合同。独立源审计找到复用现有resident worker接入有限159 owner的路径，但当前`weight_close`取消worker不自动完成HIA lease释放；资格harness的父进程清理也未覆盖acquire返回与本地事件fsync之间的中断窗口。这是必须由真实服务持久owner绑定或已资格取得协议解决的生命周期问题，不能靠改schema或维度数字闭合。对应审计保留在`runtime_api_integration`，没有把方案当成实现。
+
+另一个 [首次分歧分布复用推导](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/82c4b2913ce6cd1d458984060ef779588b194aae/research/wsp_weight_space_20261225_7b12/neuron/ndu_distribution_reuse_v1)把局部动作检查接到完整分布：共同路径首次动作分歧质量为δ，则TV≤δ、W1≤(U−L)δ，CVaR95改变量≤min(U−L,20W1)。δ=0可复用完整结果；δ>0用保留累计费用的有符号后缀分布更新。既有256世界归档2,048项精确比较全部通过，1,756项δ=0。它不是新确认集或实测在线加速，也不能把扰动绝对值上界误作正收益下界。
 
 完整 Bayes／encoder、策略规划、全部 PMF 与质量审阅仍在来源固定的宿主实现中。当前原语不能覆盖任意 dtype、任意权重规模、一般 first-passage 语义或所有非线性网络。真实修改价格仍未知，任何全局 NDU 成本比较应保留未定价状态。
 

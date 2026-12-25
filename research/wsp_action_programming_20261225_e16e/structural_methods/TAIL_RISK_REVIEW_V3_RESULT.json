@@ -1,0 +1,147 @@
+{
+  "Actor_calls": 0,
+  "CPU_seconds": 0.231232069,
+  "PMFS_read_or_generated": 0,
+  "actual_source_error_plus_grid_rounding_below_envelope": true,
+  "aggregate_pin": {
+    "bytes": 221053,
+    "sha256": "a83c60a1c8cf278198353af90206ab6c6d7ca82d65ed0692bffa3eee60b3594e"
+  },
+  "completed": true,
+  "component_minimum_count_checks": 216,
+  "counterexamples": {
+    "pooled_intersection_loses_atom": "-159/160",
+    "pooled_intersection_size": 51,
+    "uniform_duration_omits_mixed_fee": "7/160",
+    "uniform_duration_true_F64_fee": "6305039478318695/144115188075855872",
+    "uniform_duration_uncovered_distance": "18014398516035569/3602879701896396800",
+    "unshifted_nominal_under_only_envelope_assumption_CVaR_error": "19/549755813888"
+  },
+  "coverage_endpoint_checks": 4527,
+  "domain_alphabets": {
+    "iid": {
+      "count_cases": 40,
+      "fee_count": 160,
+      "input_error": "3/144115188075855872",
+      "integer_scale": 800,
+      "loss_count": 480,
+      "operation_error": "3/562949953421312"
+    },
+    "ood": {
+      "count_cases": 40,
+      "fee_count": 102,
+      "input_error": "129/3602879701896396800",
+      "integer_scale": 100,
+      "loss_count": 300,
+      "operation_error": "3/562949953421312"
+    }
+  },
+  "exact_current_predecessor_checks": 432,
+  "family_size": 12120,
+  "grid_pin": {
+    "bytes": 61524,
+    "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+  },
+  "grid_sizes": {
+    "iid": 480,
+    "ood": 300,
+    "pooled": 729
+  },
+  "largest_grid_F64_rounding_error": "1/5629499534213120",
+  "limitations": [
+    "v3 omits mean/calls moments; frozen v1 aggregate is a required independent replay dependency",
+    "Floating pilot moments are planning inputs, not outward enclosures of true moments",
+    "Original 24 complete-cohort exact moment checks are read as reported evidence, not rerun"
+  ],
+  "log_upper_exact_series_degree": 64,
+  "new_scientific_worlds": 0,
+  "no_root_helpers_executed": true,
+  "plan_rows_checked": 72,
+  "population_or_power_qualification": false,
+  "result": {
+    "bytes": 55356,
+    "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+  },
+  "review_source": {
+    "bytes": 15767,
+    "sha256": "71e78e35434a47bb92419e98135c837b3ab905cab59cb7cef92f6beba1f1490d"
+  },
+  "risk_width_checks": 12072,
+  "rng_calls": 0,
+  "root_exact_moment_checks_not_reexecuted": 24,
+  "root_reported_atom_coverage_not_reexecuted": 12294,
+  "scenarios": [
+    {
+      "effect_fraction": 1,
+      "full_family_mean_calls_only_N": 54628,
+      "future_per_stratum_N": 28117,
+      "future_total_N": 56234,
+      "limiting_group_indices": [
+        5
+      ],
+      "old_15_label_pipeline_linear_CPU_hours": 10.618171711194687
+    },
+    {
+      "effect_fraction": 0.5,
+      "full_family_mean_calls_only_N": 128374,
+      "future_per_stratum_N": 64187,
+      "future_total_N": 128374,
+      "limiting_group_indices": [
+        21
+      ],
+      "old_15_label_pipeline_linear_CPU_hours": 24.239733528699844
+    },
+    {
+      "effect_fraction": 0.25,
+      "full_family_mean_calls_only_N": 320568,
+      "future_per_stratum_N": 160284,
+      "future_total_N": 320568,
+      "limiting_group_indices": [
+        21
+      ],
+      "old_15_label_pipeline_linear_CPU_hours": 60.530036439062826
+    }
+  ],
+  "source_pins": {
+    "DESIGN.zh.md": {
+      "bytes": 2738,
+      "sha256": "0c9ba7704fdb1e9db87fbc270f3d95733ed075724cdbe52ebc0b541a83d4322e"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1669,
+      "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+    },
+    "alphabet.py": {
+      "bytes": 4221,
+      "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+    },
+    "plan.py": {
+      "bytes": 17464,
+      "sha256": "970889e4bc21d69e984892de4628d6839c3bc4e275f210f2241efcff1a100ab4"
+    },
+    "v1/PROTOCOL.json": {
+      "bytes": 4562,
+      "sha256": "a0b09ddfa79f0ba1fe900d888336a306464127d60f1e5530b6538d83602e8642"
+    },
+    "v1/plan.py": {
+      "bytes": 22010,
+      "sha256": "093b01abbb5ae295b18d84c78d0d83d1d105b1ec7e90d34d55780ddf19e923b4"
+    },
+    "v1/reference.py": {
+      "bytes": 7334,
+      "sha256": "466a287fed313c03c6e5a8701957653b65bc60717d35eab0ac71f07e0704c124"
+    },
+    "v2/numerics.py": {
+      "bytes": 6334,
+      "sha256": "7811306d6533611082cb1699ecf7c8dd7de695a9c8b9ac87a1cb425dd3822c60"
+    }
+  },
+  "support_review": {
+    "bytes": 4929,
+    "sha256": "b5602ce8ae2e2d55101268001792256b695b38a426c8480dca90c0221426b677"
+  },
+  "v1_mean_calls_dependency": {
+    "bytes": 1240501,
+    "sha256": "d3ea359db4395c660a7da94b53a3d6240aba25a9bee2cf88409dbf38956ca012"
+  }
+}
