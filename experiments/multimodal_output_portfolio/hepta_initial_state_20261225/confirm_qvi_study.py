@@ -113,9 +113,9 @@ def main():
     start = time.perf_counter()
     for j, candidate in enumerate(selection["candidates"]):
         name = candidate["candidate_id"]
-        if candidate["kind"] == "static":
+        if candidate["kind"] in ("static", "direct"):
             execution = infer.infer_static(parameters, mean, run["arm"], observed[indices],
-                                            int(candidate["static_depth"]))
+                                            0 if candidate["kind"] == "direct" else int(candidate["static_depth"]))
         elif candidate["kind"] == "dynamic":
             relative = Path(candidate["policy_path"])
             if relative.is_absolute() or ".." in relative.parts:
@@ -131,8 +131,8 @@ def main():
             labels[indices], indices, args.output/name, 202612257+j)
         print(json.dumps({"candidate_id": name, **results[name]}), flush=True)
     selected = selection["selected_candidate_id"]
-    baseline = min((c for c in selection["candidates"] if c["kind"] == "static"),
-                   key=lambda c: (-c["validation"]["root_ce"], c["validation"]["mean_charged_work"], ids.index(c["candidate_id"])))
+    baseline = min((c for c in selection["candidates"] if c["kind"] in ("static", "direct")),
+                   key=lambda c: (-c["validation"]["root_ce_eta4"], c["validation"]["mean_work"], ids.index(c["candidate_id"])))
     baseline_id = baseline["candidate_id"]
     rng = np.random.default_rng(202612258)
     draws = rng.integers(0, len(indices), size=(2000, len(indices)))
