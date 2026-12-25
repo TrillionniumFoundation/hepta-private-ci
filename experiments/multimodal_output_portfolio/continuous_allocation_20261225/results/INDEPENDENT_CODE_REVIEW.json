@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.continuous-allocation.independent-code-review.v1",
+  "status": "no_blocking_defect_found_in_reviewed_chain",
+  "mode": "read-only source and retained receipt audit; no scientific rerun",
+  "source": [
+    {
+      "path": "/workspace/scratch/29c21622cfa1/source/experiments/multimodal_output_portfolio/continuous_allocation_20261225/QUALIFICATION_PROTOCOL.json",
+      "expected": "c4ab7050ae19ee6da42177ad4a2cab0977642b65be076d48a0b9e8b58b12d106",
+      "actual": "c4ab7050ae19ee6da42177ad4a2cab0977642b65be076d48a0b9e8b58b12d106",
+      "match": true
+    },
+    {
+      "path": "/workspace/scratch/29c21622cfa1/source/experiments/multimodal_output_portfolio/continuous_allocation_20261225/THEORY_ZH.md",
+      "expected": "02450cf8a9eb4658f8e6aad7673a38058e182f198f2f52b37576d0351ca48470",
+      "actual": "02450cf8a9eb4658f8e6aad7673a38058e182f198f2f52b37576d0351ca48470",
+      "match": true
+    },
+    {
+      "path": "/workspace/scratch/29c21622cfa1/source/experiments/multimodal_output_portfolio/continuous_allocation_20261225/allocation.py",
+      "expected": "e1574d93874372a7c5dfbb4d3864b2636dbeec29d3e892058543a2f36a560d9f",
+      "actual": "e1574d93874372a7c5dfbb4d3864b2636dbeec29d3e892058543a2f36a560d9f",
+      "match": true
+    },
+    {
+      "path": "/workspace/scratch/29c21622cfa1/source/experiments/multimodal_output_portfolio/continuous_allocation_20261225/verify_allocation.py",
+      "expected": "686950b37cc3ce2ee243b08a386f32ecb4eb477cbe2c66501ae4b96267dd9d0c",
+      "actual": "686950b37cc3ce2ee243b08a386f32ecb4eb477cbe2c66501ae4b96267dd9d0c",
+      "match": true
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/directions.json",
+      "expected": "cf04a58e285d997a914aa7abd7aed7d218f03720dfb244c8fc494a60759b7574",
+      "actual": "cf04a58e285d997a914aa7abd7aed7d218f03720dfb244c8fc494a60759b7574",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/forward.npz",
+      "expected": "01e8270319e6d89f344d39b501a0b29e33863b2d5d997faeb07ac2ac7c074d77",
+      "actual": "01e8270319e6d89f344d39b501a0b29e33863b2d5d997faeb07ac2ac7c074d77",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/gradient.npz",
+      "expected": "9b49be8cd0222b81fb51b020da05f2f1c01b77145a0213ffd134401ae1bd65f1",
+      "actual": "9b49be8cd0222b81fb51b020da05f2f1c01b77145a0213ffd134401ae1bd65f1",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/omitted_feedback_gradient.npz",
+      "expected": "a46aae8dc2bcd45fde466079d75e051e9c46042e4a497e6eedbfe2fde7bfb236",
+      "actual": "a46aae8dc2bcd45fde466079d75e051e9c46042e4a497e6eedbfe2fde7bfb236",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/parameters.npz",
+      "expected": "3a0cc6e3d1760a4780f1b6984f21c41aa97722b792267e6a9f6c1c350f558e6d",
+      "actual": "3a0cc6e3d1760a4780f1b6984f21c41aa97722b792267e6a9f6c1c350f558e6d",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/physical_mixture_and_lottery.npz",
+      "expected": "66383376e836f09885627c895ed1b79ce72c0296b9031ffbfacdb97bc29dfa69",
+      "actual": "66383376e836f09885627c895ed1b79ce72c0296b9031ffbfacdb97bc29dfa69",
+      "match": true
+    },
+    {
+      "path": "/tmp/hepta_ndu_29c21622cfa1/continuous_allocation_qualification_20261225/synthetic_inputs.npz",
+      "expected": "0ea3904ea695817e20486d360378a9bef31199714ef431f74cfd48254c908e63",
+      "actual": "0ea3904ea695817e20486d360378a9bef31199714ef431f74cfd48254c908e63",
+      "match": true
+    }
+  ],
+  "reviewed_contracts": [
+    "each 16-tick rollout receives actual carried full State and held actuator mix",
+    "second-segment full state cotangent reaches first segment",
+    "current boundary actor feedback uses 2/SPAN and encoded feedback is accumulated",
+    "all actual held-input bars sum over the 16 ticks of each segment",
+    "one initial_pullback after both full-law pullbacks, including B3 deposit",
+    "shared driver and encoder contributions accumulate and use stable tanh derivative",
+    "constant budget 37 accounts encoder1 + actor2 + ticks32 + outputs2",
+    "four forced endpoints are qualification inputs, not learned-policy feasibility claims",
+    "physical half-shares execute a single nonlinear trajectory; uniform endpoint mixture is a different terminal law"
+  ],
+  "retained_numerical_receipt": {
+    "sha256": "c96d8db6251fd311f171f78351a425204b4ff78e85225fe1102f7b8c9b256fb4",
+    "directions": 22,
+    "maximum_scaled_error": 3.5684268853610618e-12,
+    "maximum_omitted_feedback_difference": 4.047049845726163e-05,
+    "maximum_endpoint_error": 1.1102230246251565e-16
+  },
+  "limitations": [
+    "finite synthetic derivative qualification is not global optimization",
+    "the two actuators are neural held-input directions, without assigned modality resource semantics",
+    "15 visible policy features do not claim sufficient state for arbitrary optimal controls",
+    "no preference-recursive NDU or full Merton solution and no task performance improvement claim"
+  ],
+  "code_modified": false,
+  "numerical_experiment_repeated": false
+}
