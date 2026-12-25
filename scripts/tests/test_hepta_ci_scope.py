@@ -400,6 +400,8 @@ class ScopeTests(unittest.TestCase):
             git("init", "-q")
             # Finish Git maintenance before the fixture removes its repository.
             git("config", "maintenance.autoDetach", "false")
+            git("config", "maintenance.auto", "false")
+            git("config", "gc.auto", "0")
             git("config", "user.name", "Scope Test")
             git("config", "user.email", "scope@localhost")
             old = root / "codex-rs/hepta-infer-core/src/old.rs"
@@ -468,6 +470,18 @@ class ScopeTests(unittest.TestCase):
         self.assertIn("--minimum-tests 30", owner_line)
         self.assertIn("just test --locked -p codex-hepta-control-plane", owner_line)
         self.assertIn("--lib ndu_publication --retries 0 --test-threads 1", owner_line)
+
+    def test_plasticity_rollover_host_descriptor_and_regressions_require_learning(self):
+        for name in [
+            "plasticity_host.rs",
+            "plasticity_process_bootstrap.rs",
+            "plasticity_rollover_boundary_tests.rs",
+            "plasticity_process_bootstrap_lineage_tests.rs",
+        ]:
+            with self.subTest(name=name):
+                scope = select([f"codex-rs/hepta-agentd/src/{name}"])
+                self.assertTrue(scope["learning"])
+                self.assertTrue(scope["native"])
 
 
 class CliCrateRootRegressionTests(unittest.TestCase):
