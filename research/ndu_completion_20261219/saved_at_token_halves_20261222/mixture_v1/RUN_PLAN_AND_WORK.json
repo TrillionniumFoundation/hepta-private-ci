@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.saved-at-token-halves.mean-reference-mixture-plan.v1",
+  "parent_catalog_index": {
+    "relative": "DELIVERY_INDEX.json",
+    "blob_sha": "b367cc1e0f86a9f503a40962f4969c902efbb0c7",
+    "bytes": 3093,
+    "sha256": "82c8fc6effbf829eede6941ffb4ff1dd96eaff79710e4c1b2474c991f6de3b8b",
+    "lines": 98,
+    "full_readback": "full_equal"
+  },
+  "parent_catalog_manifest": {
+    "relative": "SOURCE_MANIFEST.json",
+    "blob_sha": "ca6dd01fc4511e9c3e36a837bc39f17ce00b9873",
+    "bytes": 3413,
+    "sha256": "1c964abfd63e008e9b3da2ff4c7bfefcbabb42fdfb282f69400539be431f0e1b",
+    "lines": 98,
+    "full_readback": "full_equal"
+  },
+  "parent_result": {
+    "relative": "RESULT.json",
+    "blob_sha": "079836fac5d87482c59073e94a532c7825d09ac6",
+    "bytes": 714934,
+    "sha256": "3ccb39db6ae6c617a4f58eb864bd4a4974166b50c8fe534f342e1a38b599768b",
+    "lines": 1,
+    "full_readback": "full_equal"
+  },
+  "original_inputs": {
+    "relative": "INPUTS_AND_READS.json",
+    "blob_sha": "acd9e6f86624f81cf7b643781157ab09ea152297",
+    "bytes": 10753,
+    "sha256": "27ad2b42b980d3ef9671bf21ccf5d9d2cbd4643d28b89fd7a73e89f6adb3a3a7",
+    "lines": 242,
+    "full_readback": "full_equal"
+  },
+  "scope": {
+    "reference": "mean600 original_at/original_at",
+    "contexts": [
+      {
+        "index": 0,
+        "identity": 1059
+      },
+      {
+        "index": 1,
+        "identity": 205
+      }
+    ],
+    "objective": "uniform terminal exp(-5 reward) moment",
+    "constraints": "two identical-mu vertices x four rows plus rawMAC",
+    "epsilon": "1/512",
+    "model": "fixed mean600",
+    "refiner": "fixed mean600",
+    "original_at_linear_cost_retained": true
+  },
+  "construction": {
+    "variables": [
+      "Emit_low",
+      "continue_I_low",
+      "Emit_high",
+      "continue_I_high"
+    ],
+    "rows": 16,
+    "primal_bases_per_bound": 1820,
+    "bounds": 2,
+    "rounding": "none; exact positive denominator row scaling",
+    "only_moment_coefficients_interval": true
+  },
+  "execution": [
+    {
+      "stage": "builder",
+      "passed": true,
+      "work": {
+        "rational_operations": 406,
+        "gcd_steps": 58825,
+        "rows": 32
+      },
+      "caps": {
+        "rational_operations": 20000,
+        "gcd_steps": 1000000,
+        "rows": 32
+      }
+    },
+    {
+      "stage": "two_LP",
+      "passed": true,
+      "work": {
+        "primal_bases": 3640,
+        "dual_bases": 2,
+        "determinants": 15738,
+        "bareiss_updates": 186752,
+        "row_evaluations": 34000,
+        "integer_checks": 1081812,
+        "gcd_steps": 16462
+      },
+      "caps": {
+        "primal_bases": 3640,
+        "dual_bases": 3640,
+        "determinants": 40000,
+        "bareiss_updates": 600000,
+        "row_evaluations": 60000,
+        "integer_checks": 4000000,
+        "gcd_steps": 1000000
+      }
+    },
+    {
+      "stage": "16_objective_corners",
+      "passed": true,
+      "work": {
+        "corners": 16,
+        "determinants": 80,
+        "determinant_terms": 1920,
+        "integer_checks": 10398,
+        "gcd_steps": 21617
+      },
+      "caps": {
+        "corners": 16,
+        "determinants": 80,
+        "determinant_terms": 1920,
+        "integer_checks": 40000,
+        "gcd_steps": 100000
+      }
+    },
+    {
+      "stage": "leaf_verifier_attempt_01",
+      "passed": false,
+      "first_error": "SyntaxError: negative hexadecimal BigInt input",
+      "dynamic_work": null,
+      "upper_caps": {
+        "leaf_rows": 640,
+        "weighted_mass_terms": 5760,
+        "rational_operations": 10000,
+        "gcd_steps": 500000,
+        "integer_checks": 300000,
+        "vertices": 2
+      }
+    },
+    {
+      "stage": "leaf_verifier_attempt_02",
+      "passed": true,
+      "work": {
+        "leaf_rows": 640,
+        "weighted_mass_terms": 5760,
+        "rational_operations": 428,
+        "gcd_steps": 103157,
+        "integer_checks": 18241,
+        "vertices": 2
+      },
+      "caps": {
+        "leaf_rows": 640,
+        "weighted_mass_terms": 5760,
+        "rational_operations": 10000,
+        "gcd_steps": 500000,
+        "integer_checks": 300000,
+        "vertices": 2
+      }
+    }
+  ],
+  "bytes_generated_by_actual_algebra_files": [
+    "LP_INPUT.json",
+    "LP_RESULT.json",
+    "OBJECTIVE_BOX_CERTIFICATE.json",
+    "COMPLETE_LAW_VERIFICATION.json"
+  ],
+  "unpublished_runtime_claims": {
+    "H": false,
+    "host": false,
+    "model": false,
+    "exp": false,
+    "log": false,
+    "physical_dispatcher": false
+  },
+  "no_hidden_original_catalog_reexecution": true,
+  "root_coin_selector_cost": null,
+  "qualification_scope": "fixed saved-data algebra and certificates; no new standalone fixture or physical generation run"
+}

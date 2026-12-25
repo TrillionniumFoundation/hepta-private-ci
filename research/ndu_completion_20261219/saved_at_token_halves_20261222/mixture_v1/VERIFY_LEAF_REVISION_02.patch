@@ -1,0 +1,21 @@
+--- verifier_attempt_01/verify_mixture_leaf.js
++++ verify_mixture_leaf.js
+@@ -7,5 +7,6 @@
+   function I(n){hit("integer_checks");need((n<0n?-n:n).toString(2).length<=16384,"integer_bits");return n;}
+   function R(n,d=1n){hit("rational_operations");I(n);I(d);need(d>0n,"den");let a=n<0n?-n:n,b=d;while(b){hit("gcd_steps");[a,b]=[b,a%b];}return [n/a,d/a];}
++  const signedHex=s=>{need(typeof s==="string"&&/^-?0x[0-9a-f]+$/.test(s),"signed_hex");return I(s[0]==="-"?-BigInt(s.slice(1)):BigInt(s));};
++  const read=o=>R(BigInt(o.n),BigInt(o.d)),oldR=o=>R(signedHex(o.numerator_hex),signedHex(o.denominator_hex));
+-  const read=o=>R(BigInt(o.n),BigInt(o.d)),oldR=o=>R(BigInt(o.numerator_hex),BigInt(o.denominator_hex));
+   const add=(a,b)=>R(I(a[0]*b[1]+b[0]*a[1]),I(a[1]*b[1]));
+   const sub=(a,b)=>R(I(a[0]*b[1]-b[0]*a[1]),I(a[1]*b[1]));
+@@ -15,4 +16,5 @@
+   const json=a=>({n:String(a[0]),d:String(a[1])}),hex=n=>"0x"+n.toString(16);
+   const fold=(xs,w)=>add(mul(xs[0],w[0]),mul(xs[1],w[1]));
++  try {
+   need(solution.passed===true&&catalog.passed===true&&rewardStudy.passed===true,"inputs_completed");
+   const x=solution.solutions[1].point.map(read),one=R(1n),zero=R(0n);
+@@ -82,3 +84,4 @@
+     profile:"counterfactual_fixed_linear_MAC",selector_coin_cost:null,physical_execution_verified:false,
+     new_exp:0,new_log:0,new_model:0,work,caps};
++  } catch(error) {return {schema:"hepta.saved-at-token-halves.mean-reference-full-leaf-verification.v1",passed:false,first_error:{type:error.name,message:String(error.message)},work,caps,new_model:0,new_exp:0,new_log:0};}
+ }
