@@ -1,6 +1,28 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V43 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V44 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V44 当前增量：末次对偶、动态信息状态与统一新运行库
+
+保存的同μ600末次dual已按原C512真实ID顺序与全部四指标逐项相配。原始601记录文件全哈希两次固定，本次只回读record 0与600共32768 B；没有把端点检查称为整条轨迹重放。末次λ非负、L1精确等于4611686018423204635/4611686018427387904，严格小于1；记录0全零。主方法和Root独立的2^512共同分母实现一致。[精确端点结果](same_mu_fixed_training_20261222/terminal_dual_saved_diagnostic_v1/actual_v1/RESULT.json)，发表758a7ced。
+
+末次λ·g约0.0022232777161109757，精确Γ=1内层支持值约0.0024014326214287485，尚有约0.0001781549053177727的内层差距。当前λ下相对baseline罚目标差约−0.008439904227379074；即使把内层求到精确sup，该差仍约−0.008261749322061302。因此内层残差不是当前违规终点仍获偏好的唯一原因。此处没有λ*、全局外层gap或训练最优性结论。[独立复算](same_mu_fixed_training_20261222/terminal_dual_saved_diagnostic_v1/actual_v1/ROOT_INDEPENDENT_CHECK.json)。
+
+编译环境诊断H 1a2ad1b1c9f-d253-2643a已退出0、完整持久终态、120/0双EOF；0次compiler/Cargo/model调用。97路径完整profile的两次当前观测逐字相同；与原profile有44个叶差异，其中42项为7路径的metadata，另外2项确为libc.so.6及libm.so.6内容SHA变化。六份原件217720 B全部保存；这次较晚观测不重建v7未保存的失败时刻snapshot，也不推断哪个更新者或二进制等价。[完整差分及原件](generation_worker_observed_path_20261222/compiler_profile_diagnostic_v1/actual_v1/ROOT_REVIEW.json)，发表a8becd69。
+
+后继v8必须明确启用新运行库epoch，保留旧profile、v7失败和97路径TOOL_PLAN，完整保存新profile首末快照，并重新执行原40项；当前仍未执行v8。原v7的0/40不会被历史v6六项或后续source审阅补记成功，系统库也不回滚。
+
+六个固定训练终点都已在保存证据中接回共同18参数起点、P1078、C512和600×64批表。历史mean600、full-root600、raw-selected600、CV n1、CV n2缺逐输入pixel，不能用1−quality或零值补齐；历史完整两列只含baseline与sameμ600。[七列可用性审阅](same_mu_fixed_training_20261222/fixed_seven_columns_availability_v1/ROOT_REVIEW.json)，发表15ae3c8e。
+
+由于实际运行库内容已变，原“五个旧终点补评、复用另两列”方案在执行前改为全部七列在同一新epoch重评。固定119批、4877975872 forward linear MAC、2414720叶exp，0训练/反向/参数更新/重新选点；此为待执行预算。新表须保存真实ID、全部四指标及原raw MAC/route mass，逐字段保留与旧表的全部可比差异。尚无新七列结果或有限目录LP最优解。
+
+encoder/NDU的有限隐藏状态推导已完成：设D=exp(−ηA)，保留物理后验π(x)=P(X=x|h)和σ(x)=E[D·1_X|h]。固定联合核下，用物理观测概率ℓ归一化二者；实际成本按π计量，不能改用σ。规范化ρ=σ/(σ1)、ξ=λ/(σ1)后，ξ下一步为ξℓ/r，其中r是倾斜续接质量而非物理概率。[完整推导](continuous_output_portfolio_20261222/dynamic_information_v1/DYNAMIC_INFORMATION_STATE_ZH.md)，发表40c982d3。
+
+该推导要求有限递减rank、正确隐藏/观测状态、条件联合核、固定epoch/η、完整预算与指定可拼接策略类。十项固定有理手算已被Root复放，包括隐藏D/X相关性、错误成本测度、共享增量和不同φ需要额外矩的反例；完整公共历史策略穷举与Bellman对照仍在准备。这里不把有限模型的信息充分条件直接认定为实际全模态encoder充分性，也不把非熵φ一概称为时间不一致。[已执行手算审阅](continuous_output_portfolio_20261222/dynamic_information_v1/ROOT_REVIEW.json)。
+
+HIA v3新增独立source审阅已发表5f06d732：25份文本185189 B完整首末核同，4处源文件11个精确hunk，原28假设、17个guard目标、10个返回分量和64 rewrite帽保持。它不增加SMT/runtime执行，也不扩大既有13项实际证明的范围。[审阅](affine_publish_tail_20261222/v3/runtime_independent_review/REVIEW_ZH.md)。
+
+工具执行环境重置后，研究分支5f06d732及上述25份已发表文件338409 B已按Git blob身份逐字恢复核对；所有已完成H均保持终态，未重复启动。后续变更从核实的当前分支推进。当前并行闭合v8原40项、七固定权重统一评分和有限历史策略穷举，再衔接有限列组合、薄音频Owner四项及真实模型。Colab授权、Kaggle未知提交、真实四模态端到端、同预算优势与剩余全仓语义审计继续开放。以下V43及更早段落保留其历史时点，本节优先。
 
 ## V43 当前增量：终点硬门、有限罚项与完整策略组合
 
