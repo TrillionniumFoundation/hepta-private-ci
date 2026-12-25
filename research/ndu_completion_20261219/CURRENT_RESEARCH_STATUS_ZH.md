@@ -1,8 +1,33 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V35 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V36 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V35 增量：曲率严格缩小四倍，完整 Rust 结果及外部样本实际闭合
+## V36 增量：外部155源、24项实际资格及三候选科学运行
+
+[实际装配](usps_external_fixed_pairs_20261222/actual_assembly/H_AND_ROOT_REVIEW.json)与metadata已完整核收并发表299d9f582db9bf34c5848a9cf9af9d2fab353b2b。装配H 1a2ab9af632-d253-23440实际0：153件1202099 B，467次Book读取3786618 B，完整RESULT224723 B。metadata H 1a2ab9effb9-d253-234a3实际0：14关键文件、703附加来源、17248安装项及上游首末同，新增freeze后155件1519945 B。0模型/数组解码/科学导入。
+
+[155件正常ref映射](usps_external_fixed_pairs_20261222/runtime_v1/EXTERNAL155_GIT_FILE_MAP.json)固定024a9bc3a3c280de6f798ed238712e69cddda422。Root和独立方分别完整读回，逐SHA256及Git blob核同；Root normal branch前后HEAD相同。125继承、新23接线、predicate、4原pair源码及extra/freeze均有实际Git文件路径，不把checkpoint子串当独立文件。新freeze24020 B/SHA256 9da786a311ee81561aee02f3c1db838a07f127675fc5ccc77183c39dcca06064。
+
+[接口资格实际原件](usps_external_fixed_pairs_20261222/external_qualification_actual_v1/RESULT.json)发表de46e3406b3e5c14c655c858e3fa615ea0e0131d。H 1a2aba5f412-d253-23565实际0、完整持久终态、双EOF124/0；44094 B RESULT/SHA256 24a2c128b8df02a7dfb9000aa601c9029d251b6a7aa307d811aa1b1563cbb5c2。24/24通过，154源、runtime、case顺序同freeze；覆盖decimal、区间未决、slot/ID/MAC、H类型、130/178库存、首错和部分读。0模型/AD/NPZ/真实档案/exp-log；不等于科学收益。
+
+[实际prelaunch](usps_external_fixed_pairs_20261222/actual_prelaunch/ROOT_REVIEW.json)H 1a2aba77d9f-d253-2358f实际0、双EOF31/0。完整694520 B RESULT/SHA256 e00cf9f6c368b261a2618ae504a6cd67fd3faa0ee6c6a0b4e9e53e8f13affd4e已Root核收；前后identity同，三个owned输出位置未占用，可用123050618880 B，高于固定6GiB。
+
+[三点科学运行](usps_external_fixed_pairs_20261222/science_actual_v1/DISPATCH.json)已单次发出：H 1a2aba86cc6-d253-235a1，请求摘要6514f14ddf02507cff219aa8b8a7d09d3711d4858a64346ffae48d18ab523079。固定7103/k4、8207/k6、9301/k4、首512 cohort，每点fresh baseline，八外部比较，Armijo为not_evaluated；指标失败继续其余固定点。此刻尚待真实终态/完整原件，不报告外部接受或泛化成功。H3000s是原资源上限，不是研究持续时长；0新选k/方向/AD。
+
+Ray28件242808 B入口已source-only交付并Root完整取回；core9不改，old/sharp_quarter显式分开，26资格和两实际配置尚未运行。未知delta/B、实际九门和physical success保持null。Rust wrapper仅+7行共享借用转发及4条wrapper/4个借用编译输入，尚未实际编译。原T11JSON已重新完整核收647179 B，六gzip正在完整接收；尚不称全部17原件发表。
+
+### 当前下一步
+
+| 方向 | 已有实际依据 | 尚需闭合 |
+| --- | --- | --- |
+| 外部固定三候选 | 原队列、155源、24资格、prelaunch通过 | 三组完整原件、八指标及成本 |
+| 曲率步长 | 四倍更紧证明、旧T实际、两profile源码 | 六gzip、26资格、旧/新射线与96字 |
+| Rust执行 | 原真实crate八例、wrapper最小源 | worker-host依赖及四路径/借用实际验证 |
+| 全局NDU和HIA | 连续控制/共同根目标及有限实际算子 | δ/B、共享encoder训练、whole-f0、真实codec/decoder及同预算优势 |
+
+以下V35及更早段落保留历史状态；当前以V36及后续实际回执为准。
+
+## 历史 V35 增量：曲率严格缩小四倍，完整 Rust 结果及外部样本实际闭合
 
 [新曲率证明](e96_pixel_psd_majorizer_20261222/sharp_quarter_theory_v1/SHARP_QUARTER_ZH.md) 已发表并独立复核，提交 f7c9e2c9cb3df1624c89f7d25990436dfbd9c2d6。对原固定 hidden-tanh / output-sigmoid 图，直接控制 sigmoid 平方损失的导数，可将旧方向曲率 K 和精确对角 T 都缩小到四分之一；Taylor 项相应为旧 sᵀTs/8。保存的160格整数可显式使用 ceil(q/4)，顶点额外上包小于5/(4·2^160)。原固定 skip、上下文、I/IT 完整质量消去与非负权重条件仍须成立。旧 T、旧实际端点与旧 ray 源没有重标；新 profile 必须显式记录。零斜率且正曲率仍可能强制 alpha=0；delta/B 尚未确定，实际九门继续独立验证。
 
