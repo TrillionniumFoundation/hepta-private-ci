@@ -32,6 +32,12 @@ def sigmoid(x):
     return np.where(x >= 0, 1 / (1 + e), e / (1 + e))
 
 
+def sigmoid_derivative(x):
+    """Match the retained native tangent even when sigmoid rounds to one."""
+    e = np.exp(-np.abs(np.asarray(x, dtype=np.float64)))
+    return e / (1+e)**2
+
+
 @dataclass
 class State:
     boundary: np.ndarray
@@ -123,8 +129,7 @@ def initial_pullback(parameters, inputs, adapter, state, cotangent):
     _, derivative = deposition(state.boundary)
     bbar = cotangent.boundary + np.sum(cotangent.active * derivative, axis=2)
     raw = parameters[68:76][None, :] + (0 if adapter is None else inputs @ adapter[:, :5].T + adapter[:, 5])
-    s = sigmoid(raw)
-    raw_bar = bbar * SPAN * s * (1-s)
+    raw_bar = bbar * SPAN * sigmoid_derivative(raw)
     parameter_bar = np.zeros(76)
     parameter_bar[68:76] = raw_bar.sum(axis=0)
     input_bar = np.zeros_like(inputs)
@@ -295,8 +300,7 @@ def pullback(trace, boundary_cotangents, terminal=None):
         flux_bar = DT*(bar.active[:, :, 1:]-bar.active[:, :, :-1])
         velocity_bar = DT*boundary_bar - np.sum(flux_bar*(old.active[:, :, :-1]+old.active[:, :, 1:]), axis=2)/(2*SPACING)
         previous.boundary += boundary_bar-RELAXATION*velocity_bar
-        sig = sigmoid(current.drive)
-        drive_bar = RELAXATION*SPAN*sig*(1-sig)*velocity_bar
+        drive_bar = RELAXATION*SPAN*sigmoid_derivative(current.drive)*velocity_bar
         parameter_bar[20:28] += drive_bar.sum(0)
         parameter_bar[:20] += (drive_bar[:, :4].T @ trace.inputs[t]).ravel()
         input_bar[t] = drive_bar[:, :4] @ p[:20].reshape(4, 5)

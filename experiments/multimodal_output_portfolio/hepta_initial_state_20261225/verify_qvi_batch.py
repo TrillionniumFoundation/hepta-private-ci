@@ -1,5 +1,6 @@
 """Frozen-reference parity and independent finite-difference qualification."""
 import argparse
+from decimal import Decimal, localcontext
 import hashlib
 import json
 from pathlib import Path
@@ -120,6 +121,23 @@ def derivative_checks(parameters):
             "released_initial_age_covered": True}
 
 
+def saturation_check():
+    """Ideal analytic derivative evaluated in F64, not an IEEE FD theorem."""
+    rows = []
+    with localcontext() as context:
+        context.prec = 350
+        for value in (-700., -80., -40., -1., 0., 1., 40., 80., 700.):
+            e = (-abs(Decimal(value))).exp()
+            expected = float(e/(1+e)**2)
+            actual = float(q.sigmoid_derivative(value))
+            relative = abs(actual-expected)/expected
+            if relative > 5e-15:
+                raise AssertionError({"saturated_value": value, "relative_error": relative})
+            rows.append({"raw": value, "analytic_f64": actual,
+                         "decimal350_reference_f64": expected, "relative_error": relative})
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fixtures", type=Path, required=True)
@@ -129,10 +147,10 @@ def main():
         raise FileExistsError(args.output)
     start = time.perf_counter()
     parameters = teacher(args.fixtures / "teacher.hcsnq")
-    result = {"profile": "full-law-qvi-batch-qualification-v1",
+    result = {"profile": "full-law-qvi-batch-qualification-v2",
               "source_sha256": {p.name: digest(p) for p in (Path(q.__file__), Path(__file__))},
               "golden": golden_check(parameters, args.fixtures / "zero128.golden"),
-              "adjoint": derivative_checks(parameters)}
+              "adjoint": derivative_checks(parameters), "saturation": saturation_check()}
     result["wall_seconds"] = time.perf_counter()-start
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")

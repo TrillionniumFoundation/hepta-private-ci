@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.full-law-initial-state.qualification.v1",
+  "schema": "hepta.full-law-initial-state.qualification.v2",
   "status_at_source_freeze": "not_executed",
   "native_equations_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
   "native_equations_path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
@@ -15,6 +15,11 @@
   "random_seed": 202612253,
   "gradient_steps": [0.00002, 0.00001],
   "gradient_scaled_tolerance": 0.000002,
+  "saturation_raw_values": [-700, -80, -40, -1, 0, 1, 40, 80, 700],
+  "saturation_reference_decimal_precision": 350,
+  "saturation_relative_tolerance": 5e-15,
+  "previous_executed_source_commit": "fa830a2aaed5dad8676ca69c9ca782984bcb1a30",
+  "revision_reason": "Match the native exp(-abs(raw))/(1+exp(-abs(raw)))^2 derivative when sigmoid rounds to one; retain the original moderate-domain qualification unchanged.",
   "gradient_coverage": {
     "body_coordinates": 76,
     "held_input_coordinates": 10,
