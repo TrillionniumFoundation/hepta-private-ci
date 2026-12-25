@@ -161,6 +161,7 @@ pub use cell_journal::CellSparseMemWitnessedReadSetV1;
 pub use cell_journal::CellTemporalMemEncoderV1;
 pub use cell_journal::CellTemporalMemObservationV1;
 pub use cell_journal::CellTemporalMemSlotV1;
+pub use cell_journal::CellTemporalMemUseV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_journal::CellWitnessedHistoryV1;
 pub use cell_journal::PreparedSparseSplitV1;

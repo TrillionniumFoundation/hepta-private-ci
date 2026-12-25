@@ -298,6 +298,20 @@ fn run_phase(phase: u8) {
             let mut original_request =
                 request("next-trace", /*time*/ 20, /*observation*/ 0);
             original_request.observation = checked(std::fs::read("next-observation"));
+            let evidence = checked(
+                owner.witnessed_temporal_mem_use(&original_request, CellTemporalMemSlotV1::Latest),
+            );
+            assert_eq!(evidence.source.memory.receipt.operation_id, id("six"));
+            assert_eq!(
+                evidence.source.trace.receipt.operation_id,
+                id("first-trace")
+            );
+            assert_eq!(
+                evidence.admission.model_request.feature_vector_q24,
+                vec![6 * Q, 4 * Q]
+            );
+            assert_eq!(evidence.receipt, end.trace.receipt);
+            assert_eq!(Some(evidence.observed_at), head);
             let CellStepEntryV1::Replayed(replayed) = checked(enter_cell_step(
                 &binding::bound_spec().definition,
                 &owner,

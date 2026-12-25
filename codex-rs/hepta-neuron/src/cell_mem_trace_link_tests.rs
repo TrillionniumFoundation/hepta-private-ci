@@ -222,3 +222,6 @@ fn a_different_encoder_cannot_be_silently_replaced() {
         Err(CellExecutionError::IncompatibleBundle)
     );
 }
+
+#[path = "cell_temporal_use_history_tests.rs"]
+mod history;

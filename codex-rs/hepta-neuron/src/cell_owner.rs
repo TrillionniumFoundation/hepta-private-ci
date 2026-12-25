@@ -118,6 +118,24 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         Ok((&partition.snapshot, receipt))
     }
 
+    /// Last append in this partition, even at a later reset or admission.
+    /// Replay must compare it with the exact predecessor snapshot.
+    pub(crate) fn last_committed(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<&CellDecisionReceiptV1, CellExecutionError> {
+        let partition = self
+            .partitions
+            .iter()
+            .find(|p| &p.snapshot.scope == scope)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        partition
+            .receipts
+            .last()
+            .ok_or(CellExecutionError::CommitConflict)
+    }
+
     pub(crate) fn check_host_queue_age(
         &self,
         scope: &CellScopeV1,

@@ -72,6 +72,10 @@ mod trace_link;
 pub use trace_link::CellTemporalMemEncoderV1;
 pub use trace_link::CellTemporalMemSlotV1;
 
+#[path = "cell_temporal_use_history.rs"]
+mod temporal_use_history;
+pub use temporal_use_history::CellTemporalMemUseV1;
+
 #[path = "cell_split_profile.rs"]
 mod split;
 pub use split::PreparedSparseSplitV1;
@@ -366,6 +370,30 @@ fn replay_journal<K: CellKernelV1>(
     expected: Option<JournalAnchor>,
     replay: &Replay<K>,
 ) -> Result<ReplayedJournal<K>, CellExecutionError> {
+    replay_observed(
+        file,
+        header,
+        (specs, mem_specs),
+        max_records,
+        expected,
+        replay,
+        |_, _, _| {},
+    )
+}
+
+// Observations stay private until the caller verifies the complete stream,
+// the exact terminal head and its independent witness. Never expose callbacks
+// to clients, and never let a query result short-circuit validation.
+fn replay_observed<K: CellKernelV1>(
+    file: &mut File,
+    header: &[u8],
+    tables: (&[CellJournalPartitionV1<K>], &[CellMemJournalPartitionV1]),
+    max_records: usize,
+    expected: Option<JournalAnchor>,
+    replay: &Replay<K>,
+    mut after: impl FnMut(JournalAnchor, &CellPartitionOwnerV1<K>, &CellMemStoreV1),
+) -> Result<ReplayedJournal<K>, CellExecutionError> {
+    let (specs, mem_specs) = tables;
     let length = file
         .metadata()
         .map_err(|_| CellExecutionError::OwnerUnavailable)?
@@ -433,6 +461,7 @@ fn replay_journal<K: CellKernelV1>(
             max_records,
             owner.pending_record_reservations() + mem_owner.reservations(),
         )?;
+        after(anchor, &owner, &mem_owner);
         if expected == Some(anchor) {
             witnessed = true;
         }

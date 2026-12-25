@@ -91,6 +91,18 @@ impl CellMemStoreV1 {
         Ok((&partition.snapshot, receipt))
     }
 
+    /// Last append, which may predate an owner reset. The reader must
+    /// compare its after-state with the current snapshot.
+    pub(crate) fn last_committed(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<&CellMemReceiptV1, CellExecutionError> {
+        self.0[self.index(scope)?]
+            .receipts
+            .last()
+            .ok_or(CellExecutionError::CommitConflict)
+    }
+
     pub(crate) fn snapshot(
         &self,
         scope: &CellScopeV1,

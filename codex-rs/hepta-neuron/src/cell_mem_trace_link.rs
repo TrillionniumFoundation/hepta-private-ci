@@ -82,7 +82,16 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         slot: CellTemporalMemSlotV1,
     ) -> Result<Vec<u8>, CellExecutionError> {
         self.require_temporal_mem_current(current)?;
-        let definition = &self.specs[0].definition;
+        Self::encode_temporal_mem_source(&self.specs[0].definition, current, slot)
+    }
+
+    // Pure encoding. Both call sites separately establish the source, either
+    // at the current head or inside a fully verified historical replay.
+    pub(super) fn encode_temporal_mem_source(
+        definition: &crate::CellDefinitionV1<TemporalTraceConfigV1>,
+        current: &CellTemporalMemObservationV1,
+        slot: CellTemporalMemSlotV1,
+    ) -> Result<Vec<u8>, CellExecutionError> {
         if definition.runtime.encoder_digest != CellTemporalMemEncoderV1::identity()
             || definition.runtime.input_feature_dimension != 2
             || definition.max_input_bytes < LEN
