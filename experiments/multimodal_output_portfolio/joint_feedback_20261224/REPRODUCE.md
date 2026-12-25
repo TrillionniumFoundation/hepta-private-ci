@@ -646,3 +646,35 @@ python3 signal_exact.py
 python3 signal_quadratic.py
 python3 verify_signal.py
 ~~~
+
+## 30　跨语料复核
+
+先完成第 27 节。另用空的私有临时目录 RAV_ROOT。保持 AV_CACHE、ROLLSRC、DEBIT、单线程和指定依赖。须满足 [RAVDESS 的非商业研究许可和署名条件](RAV_TRANSFER.md)，只读取官方 Video_Speech 语音表演，累计约 13.36 GB。FFmpeg 7.1.6。两个并行读取器在每位演员处理完后移除自己的下载包，保存约 30 MiB 的私有特征。本仓不提供原始媒体。每包支持续读，失败时复用同一目录执行。test_rav_metric 和 verify_rav 不需要下载数据。
+
+~~~
+mkdir -p "$RAV_ROOT"
+python3 test_rav_metric.py
+python3 rav_reader.py --workers 2
+python3 rav_eval.py "$DEBIT"
+python3 verify_rav.py
+~~~
+
+## 31　重配和条件偏好
+
+保持第 27、30 节全部输入和 x86-64 原生库。test_rebalance 与 test_bounded 无需媒体，仍需设置第 20、21 节导入路径和 PyTorch。仅核验汇总时可单独执行 verify_rebalance、verify_bounded，二者仅用标准库。拟合与原生运行记录有实测秒数，重跑时依次刷新对应依赖，比较数值及控制决定。为避免把新旧记录混用，建议在独立副本中执行。
+
+~~~
+python3 test_rebalance.py
+python3 rebalance_stream.py "$DEBIT" cal
+python3 rebalance_fit.py
+python3 rebalance_stream.py "$DEBIT" outer
+for stage in cal outer rav0 rav1; do python3 rebalance_live.py "$DEBIT" "$stage" || exit 1; done
+python3 rebalance_eval.py
+python3 rebalance_explain.py
+python3 verify_rebalance.py
+python3 test_bounded.py
+python3 bounded_market.py
+python3 bounded_live.py "$DEBIT"
+python3 bounded_eval.py
+python3 verify_bounded.py
+~~~

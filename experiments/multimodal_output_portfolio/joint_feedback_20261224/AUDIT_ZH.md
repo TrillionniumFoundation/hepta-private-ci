@@ -96,3 +96,11 @@
 
 - [输出完成控制的 Brownian 变换](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a5321bd1ba5990401d3c47d8d63735fd385a084a/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/general_BSDE/v2/GENERAL_BSDE_LINEARIZATION_ZH.md)明确要求共同固定的单调函数。其线性化的策略聚合还需匹配根随机选择的信息流。本目录随时间改变系数的风险使用不同的条件变换，已单独推导幂递推，不能直接套用这个线性结论。
 - [RAVDESS 计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/13faf9c0360f6dc06e2909e49e65c27ab9ee7705/tools/hcsn/hx_strip_20261224/ROLL_RAV_PLAN.md)用 24 名外部演员的语音视听配对检索，限 6 种表演。这里的[外测](RAV_TRANSFER.md)采用全部 8 种语音表演，独立从原始发布核对分包，做有序字符及连续物理预测。二者不能合并计为同一指标。
+
+## 第六次增量核对
+
+主干仍是 c85ff8b8，远端 5,905 个分支头。取回本分支 25c096f0，相对复核主干只有本目录 788 个新增文件。解包、编译并运行 80 个公开入口和 9 个附加依赖测试。两个整数区间推导程序还各自从存档份额重算。第一次汇总命令将前一条输出与摘要命令接在同一行，未生成有效校验清单。修正命令后用 git show 逐个对照复算文件与远端内容，两份均逐字节相同。
+
+- [HCSN 六选配对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6843003de31bca82072fddbbb89cb61fb9b6983c/tools/hcsn/hx_strip_20261224/ROLL_RAV.md)已完成 1,152 个视听片段的跨语料对应实验。之后的[置信度校准](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd888072d528eddc1f7e3c648f94639c0c4e8509/tools/hcsn/hx_strip_20261224/ROLL_CALIBRATE.md)用兼容八步模型改变评分尺度，已经看过外测结果，固定半径 2 的源留出 NLL 增加 .122，外测却减少 .411。相关[债券面额模型](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd888072d528eddc1f7e3c648f94639c0c4e8509/tools/hcsn/hx_strip_20261224/NOMINAL.md)处理按发行面额的移动边界。此处并未把它计为端到端生成收益。
+- [完成控制 V28](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c636c7770793e74de2189505f09f233064d17b9c/research/ndu_completion_20261219/CURRENT_RESEARCH_STATUS_ZH.md)记录 CRRA 参考 16 个案例、14 个精确线性规划，HIA 字缓冲 R4 的 10 个案例及 18 个有限求解结果。新的纯内点物理试验在该提交时未收齐，完整行动列还须保证同一可见历史上的动作一致及目录绑定。[增广控制推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c636c7770793e74de2189505f09f233064d17b9c/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/control_oracle/v2/CONTROL_ORACLE_ZH.md)对固定单调变换补充了短时一致性条件。本文[信号构造](SIGNAL_ZH.md)用直接的两期积分和整数区间证明，未假设任意状态依赖变换都自动满足那些条件。
+- 七类 Cell 研究头仍为 68d5180b。后续本目录的[跨语料检验](RAV_ZH.md)、[策略联合求解](REBALANCE_ZH.md)和[偏好限幅](BOUNDED_ZH.md)均观察到训练内外的差异。它们不能推导为默认 Agentd 的生成、采用和跨进程复用已通过。
