@@ -321,6 +321,14 @@ impl<D: ModelDriver> InferenceWorker<D> {
         request: WorkerRequest,
     ) -> Result<InferenceExecutionObservation, Error> {
         self.validate_run_request(now_ms, model_id, &request)?;
+        let other_residents_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total.checked_add(model.handle.observed_memory_bytes)
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.cancelled {
             return Ok(InferenceExecutionObservation {
@@ -370,7 +378,12 @@ impl<D: ModelDriver> InferenceWorker<D> {
             .handle
             .observed_memory_bytes
             .max(observed.observed_memory_bytes);
-        if observed_memory_bytes > self.grant.maximum_memory_bytes {
+        // Keep the returned observation scoped to the selected model, while
+        // checking its peak together with every other loaded resident.
+        if other_residents_bytes
+            .checked_add(observed_memory_bytes)
+            .is_none_or(|total| total > self.grant.maximum_memory_bytes)
+        {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
