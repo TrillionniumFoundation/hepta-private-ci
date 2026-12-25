@@ -1,0 +1,259 @@
+{
+  "schema": "hepta.hcsn.fixed-H.cloud-preparation.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "status": "prepared_before_frozen_package_and_scientific_submission",
+  "protocol": {
+    "path": "tools/hcsn/fixed_upper_pilot_20261222/PROTOCOL.json",
+    "sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+    "seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ]
+  },
+  "input_classification": {
+    "research_source": "Task-owned new HCSN research source; repository name is not used to infer its visibility.",
+    "execution_visibility": "authenticated_account_runtime (current installed router execution_configuration)",
+    "contract_scope": "The public-ml profile accepts task source and forbids private-input protocol flags/manifests. No requirement that the source repository itself be public was found in the inspected profile/router.",
+    "package_scope": "Only eight enumerated research source/protocol files and DATA.npz plus DATA_MANIFEST.json. No old model, initializer, trained checkpoint, source archive, private input manifest, or external input reference.",
+    "data": "The selected 384 input rows are independently verified members of the public UCI PenDigits training file; five encoded features are reconstructed exactly from public coordinates and sequence position.",
+    "license": {
+      "name": "CC BY 4.0",
+      "citation": "Alpaydin, E. and Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits. UCI Machine Learning Repository.",
+      "doi": "10.24432/C5MG6K",
+      "official_page": "https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits",
+      "attribution_in_cloud_source": true
+    },
+    "evidence": {
+      "host": "rog",
+      "job_id": "1a2a0bd16ad-d253-e84d",
+      "idempotency_key": "hcsn-c0011f66-public-pendigits-384-provenance-20261222-v1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "stdout_bytes": 1166,
+      "stdout_complete": true,
+      "schema": "hepta.hcsn.public-pendigits-membership.v1",
+      "url": "https://archive.ics.uci.edu/static/public/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits.zip",
+      "archive_bytes": 1668118,
+      "archive_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+      "only_member_opened": "pendigits.tra",
+      "training_file_bytes": 502098,
+      "training_file_sha256": "e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3",
+      "training_rows": 7494,
+      "selected_count": 384,
+      "missing_selected_indices": [],
+      "all_selected_rows_are_public_training_rows": true,
+      "official_test_members_opened": false,
+      "local_feature_reconstruction": [
+        {
+          "split": "fit",
+          "count": 128,
+          "source_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+          "all_five_features_exactly_rebuilt": true,
+          "selected_raw_rows_sha256": "3940703b5316213465186545c2f5f2a4cb6ea6f85cb49df9cc2382beab5ca1a8"
+        },
+        {
+          "split": "development",
+          "count": 256,
+          "source_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+          "all_five_features_exactly_rebuilt": true,
+          "selected_raw_rows_sha256": "5e40a5c416bbcf51b1249bb8b42d474ee688b34065a73e804cc8e9c17b45f904"
+        }
+      ]
+    }
+  },
+  "installed_contract": {
+    "host": "rog",
+    "entry": "/home/qian-qi/.local/bin/hepta-compute",
+    "entry_sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+    "release": "v22-colab-release-recovery-7372",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "resource_profiles_sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+    "router_source_sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+    "source_observation_job": "1a2a0b75846-d253-e76c",
+    "collection_source_observation_job": "1a2a0ba7bae-d253-e7e4",
+    "source_max_bytes": 262144,
+    "source_encoding": "UTF-8",
+    "max_wall_seconds": 600,
+    "max_artifact_bytes": 33554432,
+    "max_output_bytes": 8388608,
+    "max_work_file_bytes": 1073741824,
+    "scientific_artifact_limit_bytes": 16777216,
+    "runner_science_deadline_seconds": 555,
+    "packaging_reserve_seconds": 45,
+    "lease_seconds": 900,
+    "provider": "colab",
+    "accelerator": "cpu",
+    "network": "provider_default; no explicit --internet or external input references requested"
+  },
+  "account_evidence": {
+    "source": "research/hcsn_audit_20261222/COMPUTE_CONTINUATION.json",
+    "cpu_observation_job": "1a2a0b2b53e-d253-e6b6",
+    "ready_at_observation": [
+      "sunfo",
+      "tomas"
+    ],
+    "other_colab": "qiqian existing runtime requires explicit binding; not touched",
+    "kaggle": "All three evaluated accounts returned HTTP_ERROR",
+    "limitation": "Readiness is an observation, not a reservation. Plan re-evaluates the selected account."
+  },
+  "submission_policy": {
+    "frozen_git_commit_required": true,
+    "all_eight_source_files_compared_to_commit": true,
+    "package_manifest_sha256_required_for_each_action": true,
+    "new_request_ids": [
+      {
+        "seed": 11,
+        "account": "sunfo",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "artifact": "SEED_11.zip"
+      },
+      {
+        "seed": 29,
+        "account": "tomas",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "artifact": "SEED_29.zip"
+      },
+      {
+        "seed": 47,
+        "account": "sunfo",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+        "artifact": "SEED_47.zip"
+      },
+      {
+        "seed": 71,
+        "account": "tomas",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+        "artifact": "SEED_71.zip"
+      },
+      {
+        "seed": 101,
+        "account": "sunfo",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+        "artifact": "SEED_101.zip"
+      }
+    ],
+    "plan_and_execute_single_attempt": true,
+    "unknown_dispatch_action": "Inspect and collect original request ID; never submit a replacement ID.",
+    "parallelism": "At most one scientific task per account; sunfo and tomas may run in parallel. Confirm preceding task release before planning its account's next seed.",
+    "scheduling": "Explicit current-session actions only; no scheduled or recurring tasks.",
+    "original_unknown_request": "hcsn-c0011f66-normalized-build-run-20261222-v1 remains unrelated and is not replayed."
+  },
+  "collection": {
+    "command": "hepta-compute collect --request-id <original fixed ID> --max-bytes 33554432 --json",
+    "retained_before_release": "Router verifies log chunk hashes/cursors, artifact manifest size/hash, fetch verification, and local retained bytes before release.",
+    "ownership": "Only original provision_key, owned_runtime=true, ready phase, exactly one runtime_submit_attempt, and original nonempty endpoint grant task custody.",
+    "release": "collect invokes original keyed release only after require_colab_ownership; no arbitrary account/runtime cancellation.",
+    "completion": "COLLECTED follows a matching released receipt; RELEASE_PENDING preserves verified outputs but blocks scheduling another seed on that account.",
+    "failure_artifacts": "Runner preserves available traces and packages SEED_N.zip on budget or runtime failure. Collect even when scientific child exits 1. No silent rerun.",
+    "limits": "Collected transport integrity does not validate scientific conclusions; root must inspect all seed results, partial traces, and protocol identities."
+  },
+  "helper": {
+    "path": "tools/hcsn/fixed_upper_pilot_20261222/cloud_control.py",
+    "helper_sha256": "ed85d9ed5cafca67cd89a55faabb5d1784ca73b27ecd3b63699c1e1ecbe452ea",
+    "helper_bytes": 15229,
+    "helper_lines": 292,
+    "helper_and_embedded_wrapper_syntax_valid": true,
+    "cloud_operation_performed": false,
+    "verification_scope": "Syntax plus five synthetic wrapper subprocess cases; no scientific fitting. Frozen build and real cloud plan/execute remain pending.",
+    "format_execution": {
+      "host": "desktop",
+      "job_id": "1a2a0c452dc-d253-e944",
+      "state": "succeeded",
+      "output_complete": true,
+      "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+      "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+      "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.29177754186093807,
+      "stdout": "",
+      "stderr": "",
+      "files_checked": 24,
+      "before_matches": true,
+      "after_unchanged": true,
+      "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+    },
+    "synthetic_wrapper_cases": [
+      {
+        "case": "missing_dependency",
+        "wrapper_exit": 1,
+        "artifact_bytes": 972,
+        "child_exit": 1,
+        "failure_zip": true,
+        "stdout_retained": 14,
+        "stderr_retained": 254
+      },
+      {
+        "case": "zero_exit_missing_artifact",
+        "wrapper_exit": 1,
+        "artifact_bytes": 796,
+        "child_exit": 0,
+        "failure_zip": true,
+        "stdout_retained": 20,
+        "stderr_retained": 0
+      },
+      {
+        "case": "bounded_failure_logs",
+        "wrapper_exit": 1,
+        "artifact_bytes": 883,
+        "child_exit": 9,
+        "failure_zip": true,
+        "stdout_retained": 65536,
+        "stderr_retained": 12
+      },
+      {
+        "case": "existing_archive_exit_0",
+        "wrapper_exit": 0,
+        "artifact_bytes": 128,
+        "normal_artifact_byte_identical": true
+      },
+      {
+        "case": "existing_archive_exit_7",
+        "wrapper_exit": 1,
+        "artifact_bytes": 128,
+        "normal_artifact_byte_identical": true
+      }
+    ],
+    "wrapper_timeout_seconds": 585,
+    "failure_log_max_bytes_per_stream": 65536
+  },
+  "staging": {
+    "host": "rog",
+    "job_id": "1a2a0c11ed7-d253-e8da",
+    "schema": "hepta.hcsn.fixed-H.staging.v1",
+    "directory": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1",
+    "mode": "0o700",
+    "package_directory": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/package",
+    "receipt_directory": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts",
+    "cloud_resource_allocated": false,
+    "helper_transfer": {
+      "mode": 384,
+      "sha256": "ed85d9ed5cafca67cd89a55faabb5d1784ca73b27ecd3b63699c1e1ecbe452ea",
+      "size": 15229,
+      "version": "66306:32818890:15229:1797993549361796591:1797993549363484229",
+      "written": 15229
+    },
+    "scientific_package_uploaded": false,
+    "previous_helper_transfer": {
+      "mode": 384,
+      "sha256": "859cd65051efdd2648f59e45573a512ba125ccde221129a5a27b7136d9706d3f",
+      "size": 12207,
+      "version": "66306:32818539:12207:1797993349857502187:1797993349858487691",
+      "written": 12207
+    }
+  },
+  "mutation_state": {
+    "cloud_plan_created": false,
+    "cloud_runtime_allocated": false,
+    "scientific_training_submitted": false,
+    "shared_other_task_runtime_touched": false,
+    "cloud_or_runtime_configuration_modified": false
+  }
+}

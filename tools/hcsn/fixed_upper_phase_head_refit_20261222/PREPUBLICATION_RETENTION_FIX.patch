@@ -1,0 +1,30 @@
+--- run_seed_candidate_v1.py.txt
++++ run_seed.py
+@@ -97,6 +97,15 @@
+         for split in ('fit', 'development'):
+             name = arm+'_'+split+'_logits'
+             outputs[name] = original_outputs[name].copy()
++
++
++def last_retained_head(trace):
++    accepted = [row for row in trace.get('trials', []) if row.get('accepted')]
++    if accepted:
++        return np.asarray(accepted[-1]['weights'], dtype=float)
++    if trace.get('states'):
++        return np.asarray(trace['states'][-1]['weights'], dtype=float)
++    return None
+ 
+ 
+ def endpoint_score(parameters, outputs):
+@@ -192,8 +201,9 @@
+         result.update(status='budget_exhausted' if isinstance(exc, BudgetExpired) else 'failed',
+                       error=dict(type=type(exc).__name__, message=str(exc)))
+     finally:
+-        if trace.get(NEW_ARM, {}).get('states'):
+-            parameters['head_refit_last_retained'] = np.asarray(trace[NEW_ARM]['states'][-1]['weights'], dtype=float)
++        retained = last_retained_head(trace.get(NEW_ARM, {}))
++        if retained is not None:
++            parameters['head_refit_last_retained'] = retained
+         result.update(optimizer_status=trace.get(NEW_ARM, {}).get('status'),
+             phases=timings.phases, compute_envelope=dict(
+                 wall_seconds=time.perf_counter()-start, cpu_seconds=time.process_time()-cpu),

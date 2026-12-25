@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "result": {
+    "account": "tomas",
+    "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+    "created_at": "2026-12-22T02:31:34.877848+00:00",
+    "digest": "8faa19cffc82b073a692a5988c12a9d8de71f1d4deb136f8a76a42443e586861",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-22T02:31:34.872839+00:00",
+          "observed_at": "2026-12-22T02:31:22.095354+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 12.778,
+      "observed_at": "2026-12-22T02:31:34.873066+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-22T02:31:34.877861+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "CORETAB_REPLAY_OUTPUTS.zip"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "tomas",
+      "requested_provider": "colab",
+      "source_sha256": "493e9d9098b207bac6eb13bb52db49d5453b7b3f44305f4814cc6ba6a5bdafa4",
+      "timeout": 30
+    },
+    "lease_until": 1797907594.87786,
+    "provider": "colab",
+    "provider_request_id": "hc-b7eb68b544883c3cee2f697d54e76a160c45b7af",
+    "provision_key": "hc-b7eb68b544883c3cee2f697d54e76a160c45b7af",
+    "receipts": {},
+    "request_id": "wsp0b80-coretab-churn-round02-compatible-v1",
+    "router_version": "0.1.9-private-stage-absence-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/REDACTED_LOCAL_PATH",
+    "state": "PLANNED",
+    "updated_at": "2026-12-22T02:31:34.877857+00:00"
+  }
+}

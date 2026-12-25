@@ -1,0 +1,215 @@
+{
+  "check_queries": 40,
+  "coordinator": {
+    "bytes": 3246,
+    "sha256": "0cb6bb63ffe2886309e74dc6e1f4c81c376bc5debe065b72d0f8b67639336c60"
+  },
+  "cpu_support": {
+    "bytes": 7279,
+    "sha256": "d493b4bc1401a2308ef12f0f72780f0ccc38a44827dc2186da466f57cf816ea7"
+  },
+  "cpu_worker": {
+    "bytes": 13788,
+    "sha256": "1310241fd80edb111b73d203652f63034ceba8f712546ea96c4bf3d6d9700b54"
+  },
+  "epoch_wall_seconds": 6600,
+  "failure": "keep originals and partial checkpoints; no automatic replay; every child starts once",
+  "group_CPU_percent": 200,
+  "group_memory_bytes": 2147483648,
+  "historical_test": "previously exposed 3568 rows; not fresh holdout",
+  "optimizer_updates": 3000,
+  "parallelism": 2,
+  "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "per_worker_artifact_bytes": 33554432,
+  "per_worker_work_bytes": 1073741824,
+  "qualification": "completed original 65-row numerical parity and flush comparison, no optimizer updates",
+  "resource_limits_detail": "2 GiB aggregate cgroup; per-child 3 GiB address space, 900/901 CPU seconds, 64 MiB/file; 1 GiB workdir periodic check every 2s; outer 6600s group wall",
+  "rulegen_2065_rows": "separate preferred Colab GPU epoch, unchanged 2 learning rates x 300 updates",
+  "schema": "hepta.scan.cpu-resource-epoch.v1",
+  "scientific_grid_unchanged": true,
+  "selector": "original 8 queries per family; unchanged base included; no historical-test selection",
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "total_child_CPU_upper_seconds": 9010,
+  "trajectories": [
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94778,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/f1_full_lr0.py",
+      "fit_rows": 65,
+      "id": "f1_full_lr0",
+      "lr": 1e-05,
+      "method": "f1_full",
+      "permitted_coordinates": 803975,
+      "sha256": "6873f7560821cc54c7c055558a3afb71191f776e5da612a299bf3dc5ffec26b4"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94780,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/f1_full_lr1.py",
+      "fit_rows": 65,
+      "id": "f1_full_lr1",
+      "lr": 0.0001,
+      "method": "f1_full",
+      "permitted_coordinates": 803975,
+      "sha256": "7c517b6bddd63147e69d6b4252f0c5c3a4a82708d813e758f394fbf191902948"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94772,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/same257_lr0.py",
+      "fit_rows": 65,
+      "id": "same257_lr0",
+      "lr": 0.001,
+      "method": "same257",
+      "permitted_coordinates": 257,
+      "sha256": "722437414dca6080cae0cc727bf6966d141be4b361c770e4a2ec97d31994e13c"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94770,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/same257_lr1.py",
+      "fit_rows": 65,
+      "id": "same257_lr1",
+      "lr": 0.01,
+      "method": "same257",
+      "permitted_coordinates": 257,
+      "sha256": "fa20efccee7ef70e7d511bfae2caaa8c68c4e20df0aed2d15d2380cc0d0fb938"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94824,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_emb_head_lr0.py",
+      "fit_rows": 65,
+      "id": "seq_grad_emb_head_lr0",
+      "lr": 0.001,
+      "method": "seq_grad_emb_head",
+      "permitted_coordinates": 3079,
+      "sha256": "7af1b28e2600550f120961dfe4740ab37bfe357cbb3e77989911deecd4d8c93b"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94822,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_emb_head_lr1.py",
+      "fit_rows": 65,
+      "id": "seq_grad_emb_head_lr1",
+      "lr": 0.01,
+      "method": "seq_grad_emb_head",
+      "permitted_coordinates": 3079,
+      "sha256": "d068ec53e1cee41ecc7ae155c1a4a8fa4605907ef6743ad6128b97f9f5c5400e"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94806,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_full_lr0.py",
+      "fit_rows": 65,
+      "id": "seq_grad_full_lr0",
+      "lr": 0.001,
+      "method": "seq_grad_full",
+      "permitted_coordinates": 803975,
+      "sha256": "99653ace943ee0a628543616911f3cbb85cfb0400e5ce82a3171d91d32421b6e"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94806,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_full_lr1.py",
+      "fit_rows": 65,
+      "id": "seq_grad_full_lr1",
+      "lr": 0.01,
+      "method": "seq_grad_full",
+      "permitted_coordinates": 803975,
+      "sha256": "e3fda0d2d586a55b6381efdde8a1d2271b357290b96d0bbf2b06c099e257a7a2"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94817,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_new_row_lr0.py",
+      "fit_rows": 65,
+      "id": "seq_grad_new_row_lr0",
+      "lr": 0.001,
+      "method": "seq_grad_new_row",
+      "permitted_coordinates": 128,
+      "sha256": "04c7668a81a0f56b2fad56f15f566bc9f376e8fff354aaec9734ee425f84891c"
+    },
+    {
+      "budget_CPU_seconds": 900,
+      "budget_wall_seconds": 1200,
+      "bytes": 94815,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/seq_grad_new_row_lr1.py",
+      "fit_rows": 65,
+      "id": "seq_grad_new_row_lr1",
+      "lr": 0.01,
+      "method": "seq_grad_new_row",
+      "permitted_coordinates": 128,
+      "sha256": "a19799130718e7017ef7eeb39379254b333f7727a314e26538113a45ca9287de"
+    }
+  ]
+}

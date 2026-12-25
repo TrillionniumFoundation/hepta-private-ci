@@ -1,0 +1,34 @@
+{
+  "identity": "wsp0b80-weightcode-scan-20261221-r1",
+  "checked_unix": 1797872463.6031904,
+  "method": "Independent FP64 base+saved-delta then FP32 cast; semantic parameter hashes and byte-level NPZ hash; no program execution and no model forward",
+  "checks": {
+    "official_exit_zero": true,
+    "official_matches_paper": true,
+    "all_child_finite": true,
+    "base_hash_matches_private": true,
+    "delta_file_hash_matches_official": true,
+    "independent_child_hash_matches_preregistered": true,
+    "exact_change_count_257": true,
+    "new_full_2568": true,
+    "old_full_1000": true,
+    "old_no_fixed_or_broken": true
+  },
+  "all_checks_pass": true,
+  "base_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "delta_npz_sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005",
+  "delta_semantic_sha256": "0c252b553da38e7278761270de9f5f303e28c6e9d34f77dbe4528b47c0dc3488",
+  "child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+  "changed_by_tensor": {
+    "tok_emb.weight": 128,
+    "head.weight": 128,
+    "head.bias": 1
+  },
+  "all_parameters": 803975,
+  "additional_model_forwards": 0,
+  "additional_weight_program_executions": 0,
+  "wall_seconds": 0.09972712400485761,
+  "user_cpu_seconds": 0.04563499999999998,
+  "system_cpu_seconds": 0.04323999999999997,
+  "prior_audit_correction": "First audit compared semantic delta hash to a file hash; corrected after inspecting upstream harness/program.py. Saved as identity_audit_attempt1.json; no scientific replay repeated."
+}

@@ -1,0 +1,73 @@
+--- rebind_paths.py (unexecuted v1)
++++ rebind_paths_v2.py (metadata correction)
+@@ -1,6 +1,7 @@
+ """Rebind private input paths for the same sealed packages. No provider or science."""
+ import copy
+ import hashlib
++import importlib.util
+ import json
+ import os
+ from pathlib import Path
+@@ -47,6 +48,11 @@
+ source=json.loads(source_raw)
+ for row in source["files"]:
+     assert pin(read(SOURCE/row["name"])) == {k:row[k] for k in ("bytes","sha256")}
++helper_path=SOURCE/"colab_private_protocol.py"
++assert pin(read(helper_path))["sha256"] == "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
++spec=importlib.util.spec_from_file_location("fixedc_original_private_protocol", helper_path)
++official_private=importlib.util.module_from_spec(spec)
++spec.loader.exec_module(official_private)
+ original_raw=read(ORIGINAL/"PREPARED_INDEX.json")
+ assert pin(original_raw)["sha256"] == EXPECTED_INDEX
+ index=json.loads(original_raw)
+@@ -59,7 +65,7 @@
+     raw=read(ORIGINAL/name)
+     assert pin(raw) == source[key] and raw == read(SOURCE/name)
+     create(DEST/name,raw)
+-records, all_cases, unchanged, total = [], [], [], len(read(DEST/"CODE.zip"))+len(read(DEST/"stage_entry.py"))
++records, all_cases, unchanged, protocol_archives, total = [], [], [], [], len(read(DEST/"CODE.zip"))+len(read(DEST/"stage_entry.py"))
+ for n, old in enumerate(index["batches"]):
+     assert time.monotonic()-WALL < 30
+     assert old["batch_index"] == n and old["request_id"] == f"wsp0b80-fixedc-305-v2-c{n:02}"
+@@ -88,6 +94,11 @@
+     row["batch_path"]=str(after/"BATCH.json")
+     row["declaration_path"]=str(after/"PRIVATE_INPUT_MANIFEST.json")
+     row["declaration"]=pin(new_decl)
++    updated_protocol=official_private.plan_contract(new_decl, row["request_id"])
++    assert {k:v for k,v in updated_protocol.items() if k!="archive"} == {k:v for k,v in old["private_protocol"].items() if k!="archive"}
++    protocol_archives.append({"batch_index":n,"before":old["private_protocol"]["archive"],
++                              "after":updated_protocol["archive"]})
++    row["private_protocol"]=updated_protocol
+     row["plan_argv"][0]="/REDACTED_LOCAL_PATH"
+     row["plan_argv"][row["plan_argv"].index("--source")+1]=str(DEST/"stage_entry.py")
+     row["plan_argv"][row["plan_argv"].index("--private-input-manifest")+1]=row["declaration_path"]
+@@ -95,22 +106,25 @@
+ assert all_cases == list(range(305))
+ bound=copy.deepcopy(index);bound["batches"]=records
+ bound["metadata_path_rebinding"]={
+-    "schema":"fixed-c305-opaque-path-rebinding-v1",
++    "schema":"fixed-c305-opaque-path-rebinding-v2",
+     "original_prepared_index":pin(original_raw),
+     "original_index_path":str(ORIGINAL/"PREPARED_INDEX.json"),
+     "remote_construct_path":str(DEST),
+     "original_top_level_preparation_counts_and_timing_are_historical":True,
+-    "all_scientific_bytes_unchanged":True,"official_contract_to_be_reverified_by_plan":True,
++    "all_scientific_bytes_unchanged":True,"original_official_plan_contract_recomputed":True,
++    "official_contract_to_be_reverified_by_plan":True,
+     "provider_plan_or_execute_calls":0,"scientific_object_decodes":0,
+     "account_binding_verified":False,"cpu_seconds_before_write":time.process_time()-CPU,
+     "wall_seconds_before_write":time.monotonic()-WALL}
+ bound_raw=canonical(bound);create(DEST/"PREPARED_INDEX.json",bound_raw)
+-receipt={"schema":"fixed-c305-opaque-path-rebinding-receipt-v1",
++receipt={"schema":"fixed-c305-opaque-path-rebinding-receipt-v2",
+     "original_prepared_index":pin(original_raw),"rebound_prepared_index":pin(bound_raw),
+     "source_manifest":pin(source_raw),"remote_root":str(ROOT),"case_count":305,
+-    "batch_count":20,"unchanged_objects":unchanged,"source_and_payload_bytes_unchanged":True,
++    "batch_count":20,"unchanged_objects":unchanged,
++    "private_archive_derived_rebindings":protocol_archives,"source_and_payload_bytes_unchanged":True,
+     "allowed_changes":["absolute declaration paths","declaration byte pins",
+                        "batch path","plan argv executable/source/manifest paths",
++                       "formal private archive identity derived from rebound declaration",
+                        "explicit rebinding provenance"],
+     "new_private_file_owner_uid":os.getuid(),"new_private_file_mode":"0600",
+     "physical_construct_bytes":total+len(bound_raw),

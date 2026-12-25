@@ -1,0 +1,426 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-probe-cloud-execution.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "status": "planned_zero_dispatch_after_account_lock_refusal",
+  "draft": true,
+  "final_ready": false,
+  "frozen_commit": "17393c34600d922a62b3bb2b55916eb45b22b9ce",
+  "protocol_sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784",
+  "package": {
+    "manifest_sha256": "54f8c204e3087d044ba41dad661f2d238f295e51fff57ef432f02bb5dbd7a89a",
+    "schema": "hepta.hcsn.fixed-H.history-probe-cloud-package.v1",
+    "commit": "17393c34600d922a62b3bb2b55916eb45b22b9ce",
+    "protocol_sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784",
+    "bundle_sha256": "7ef344080b9b759b328781daedd62ecdc5de6f00e356ef5308afc0118cff0848",
+    "bundle_bytes": 67241,
+    "files": {
+      "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+        "bytes": 15492,
+        "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+      },
+      "tools/hcsn/fixed_upper_cost_20261222/coupled.py": {
+        "bytes": 11405,
+        "sha256": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb"
+      },
+      "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": {
+        "bytes": 12285,
+        "sha256": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93"
+      },
+      "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": {
+        "bytes": 10351,
+        "sha256": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/prepare.py": {
+        "bytes": 5706,
+        "sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/readout.py": {
+        "bytes": 7365,
+        "sha256": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/run_seed.py": {
+        "bytes": 16355,
+        "sha256": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/PROTOCOL.json": {
+        "bytes": 3914,
+        "sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+      },
+      "tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py": {
+        "bytes": 18206,
+        "sha256": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e"
+      },
+      "tools/hcsn/fixed_upper_history_probe_20261222/PROTOCOL.json": {
+        "bytes": 8164,
+        "sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784"
+      },
+      "data/DATA.npz": {
+        "bytes": 130554,
+        "sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c"
+      },
+      "data/DATA_MANIFEST.json": {
+        "bytes": 7289,
+        "sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737"
+      }
+    },
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "entry_sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+    "tasks": [
+      {
+        "seed": 11,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+        "account": "sunfo",
+        "source": "seed_11.py",
+        "source_sha256": "78762e0998e527c33fe4c150f21763bf37a0bc61384340d5216e6279e6732072",
+        "source_bytes": 96647,
+        "artifact": "HISTORY_SEED_11.zip"
+      },
+      {
+        "seed": 29,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v1",
+        "account": "sunfo",
+        "source": "seed_29.py",
+        "source_sha256": "f87b672cb4f77f227c5401b0edfbd3c6afc5816ba5b647c6058a2b538fab4e8f",
+        "source_bytes": 96647,
+        "artifact": "HISTORY_SEED_29.zip"
+      },
+      {
+        "seed": 47,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v1",
+        "account": "sunfo",
+        "source": "seed_47.py",
+        "source_sha256": "17ad4b4821302509c30f6dc1bcf1a0364404857e24b5aaff1a0f099d21e4c243",
+        "source_bytes": 96647,
+        "artifact": "HISTORY_SEED_47.zip"
+      },
+      {
+        "seed": 71,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v1",
+        "account": "sunfo",
+        "source": "seed_71.py",
+        "source_sha256": "955bd90835c518f514387a2880b5ebc934c7d4ed9a80522b63bc053e43eac5bf",
+        "source_bytes": 96647,
+        "artifact": "HISTORY_SEED_71.zip"
+      },
+      {
+        "seed": 101,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v1",
+        "account": "sunfo",
+        "source": "seed_101.py",
+        "source_sha256": "b71fd7eb2e55011b9ba446265181886ccd9713364b560b04f40627411fe07d2d",
+        "source_bytes": 96648,
+        "artifact": "HISTORY_SEED_101.zip"
+      }
+    ]
+  },
+  "route": {
+    "provider": "colab",
+    "account": "sunfo",
+    "accelerator": "cpu",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "threads": 1,
+    "serial": true,
+    "scientific_wall_limit_seconds": 600
+  },
+  "tasks": [
+    {
+      "seed": 11,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+      "account": "sunfo",
+      "source": "seed_11.py",
+      "source_sha256": "78762e0998e527c33fe4c150f21763bf37a0bc61384340d5216e6279e6732072",
+      "source_bytes": 96647,
+      "artifact": "HISTORY_SEED_11.zip",
+      "state": "planned_zero_dispatch_after_account_lock_refusal",
+      "operations": [
+        {
+          "operation": "native_plan",
+          "host": "rog",
+          "job_id": "1a2a0f09aeb-d253-ef64",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-native-plan-s11-20261222-v1",
+          "created_unix_ms": 1797996452587,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+            "seed": 11,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 11.781854374101385,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2312,
+            "stdout_sha256": "2c590a0ac1ba1791cb7a979438c48ed20aeae13aaa1dc246410827bd5535ba7e",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v1/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-plan-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0f12912-d253-ef81",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-native-execute-s11-20261222-v1",
+          "created_unix_ms": 1797996488978,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+            "seed": 11,
+            "operation": "execute",
+            "exit_code": 2,
+            "elapsed_seconds": 120.15252360515296,
+            "router_state": null,
+            "provider": null,
+            "account": null,
+            "error": {
+              "code": "ACCOUNT_OR_REQUEST_BUSY",
+              "details": {}
+            },
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 69,
+            "stdout_sha256": "cb0cda2b37048b1de621fcbe9ac25cf2c8434015fc74e31309e3fcb8e189779d",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v1/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-execute-1",
+            "automatic_retry": false
+          },
+          "process_state": "failed",
+          "process_exit_code": 1,
+          "scientific_dispatch_known": false
+        },
+        {
+          "operation": "native_inspect",
+          "host": "rog",
+          "job_id": "1a2a0f3de1f-d253-eff3",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-inspect-after-busy-s11-20261222-v1",
+          "created_unix_ms": 1797996666399,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+            "seed": 11,
+            "operation": "inspect",
+            "exit_code": 0,
+            "elapsed_seconds": 0.13588046096265316,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2312,
+            "stdout_sha256": "2c590a0ac1ba1791cb7a979438c48ed20aeae13aaa1dc246410827bd5535ba7e",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v1/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-inspect-afterbusy1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        }
+      ],
+      "resource_released": false,
+      "scientific_submit_attempts": 0,
+      "native_execute_invocations": 1,
+      "scientific_dispatch_known": true
+    },
+    {
+      "seed": 29,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v1",
+      "account": "sunfo",
+      "source": "seed_29.py",
+      "source_sha256": "f87b672cb4f77f227c5401b0edfbd3c6afc5816ba5b647c6058a2b538fab4e8f",
+      "source_bytes": 96647,
+      "artifact": "HISTORY_SEED_29.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 47,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v1",
+      "account": "sunfo",
+      "source": "seed_47.py",
+      "source_sha256": "17ad4b4821302509c30f6dc1bcf1a0364404857e24b5aaff1a0f099d21e4c243",
+      "source_bytes": 96647,
+      "artifact": "HISTORY_SEED_47.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 71,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v1",
+      "account": "sunfo",
+      "source": "seed_71.py",
+      "source_sha256": "955bd90835c518f514387a2880b5ebc934c7d4ed9a80522b63bc053e43eac5bf",
+      "source_bytes": 96647,
+      "artifact": "HISTORY_SEED_71.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 101,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v1",
+      "account": "sunfo",
+      "source": "seed_101.py",
+      "source_sha256": "b71fd7eb2e55011b9ba446265181886ccd9713364b560b04f40627411fe07d2d",
+      "source_bytes": 96648,
+      "artifact": "HISTORY_SEED_101.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    }
+  ],
+  "accounting": {
+    "monetary_cost": null,
+    "monetary_cost_status": "not reported by provider adapter; no currency cost inferred",
+    "collected_seed_count": 0,
+    "completed_seed_count": 0,
+    "scientific_process_wall_seconds": 0.0,
+    "scientific_process_cpu_seconds": 0.0,
+    "per_operation_receipt_accounting": [
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-execute-1.result.json",
+        "operation": "execute",
+        "elapsed_seconds": 120.15252360515296,
+        "exit_code": 2,
+        "router_state": null
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-inspect-afterbusy1.result.json",
+        "operation": "inspect",
+        "elapsed_seconds": 0.13588046096265316,
+        "exit_code": 0,
+        "router_state": "PLANNED"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-plan-1.result.json",
+        "operation": "plan",
+        "elapsed_seconds": 11.781854374101385,
+        "exit_code": 0,
+        "router_state": "PLANNED"
+      }
+    ],
+    "operation_wall_seconds": {
+      "plan": 11.781854374101385,
+      "execute": 120.15252360515296,
+      "inspect": 0.13588046096265316,
+      "collect": 0
+    },
+    "timing_relationship": "Scientific timing is contained in execute command timing; command sums exclude inter-command waiting and must not be added to scientific timing."
+  },
+  "raw_receipts_retained_on_rog": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v1/receipts",
+  "original_pilot_scientific_package_unchanged": true,
+  "automatic_scientific_retry": false,
+  "other_task_runtime_touched": false,
+  "package_review_authorization": {
+    "reviewer": "/root",
+    "approved": true,
+    "scope": "10 frozen scientific files, both data hashes, 5 original request IDs, exact mandatory runner argv, task-owned sunfo sequential",
+    "manifest_sha256": "54f8c204e3087d044ba41dad661f2d238f295e51fff57ef432f02bb5dbd7a89a"
+  },
+  "routing_recovery_authorization": {
+    "from": "/root",
+    "scope": "After original request inspection establishes zero dispatch/allocation, refresh readiness and use available task-owned Colab CPU account without changing frozen science/data/budget; no unrelated runtime action."
+  },
+  "published_receipt_index": [
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-execute-1.result.json",
+      "original_sha256": "66270666955314ef5749dee29755b56ea1de45177c903995ec6e6cb8afe37cfe",
+      "published_sha256": "66270666955314ef5749dee29755b56ea1de45177c903995ec6e6cb8afe37cfe",
+      "bytes": 1150
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-execute-1.started.json",
+      "original_sha256": "30ced5ea11593b83965ca56a703f9f71900ffb638f083f38bfb0544377b3aad0",
+      "published_sha256": "30ced5ea11593b83965ca56a703f9f71900ffb638f083f38bfb0544377b3aad0",
+      "bytes": 587
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-inspect-afterbusy1.result.json",
+      "original_sha256": "73a63d3f92cbb36333c57df5d31d2d8e856e0adbdb0d18d2478921d340e3758d",
+      "published_sha256": "73a63d3f92cbb36333c57df5d31d2d8e856e0adbdb0d18d2478921d340e3758d",
+      "bytes": 1115
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-inspect-afterbusy1.started.json",
+      "original_sha256": "eaf46315402931d369e6ee1838bb59e90e42fd03d92049fbae8dc4758fa3e770",
+      "published_sha256": "eaf46315402931d369e6ee1838bb59e90e42fd03d92049fbae8dc4758fa3e770",
+      "bytes": 610
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-plan-1.result.json",
+      "original_sha256": "754b6ec121692be41ac9c621ab1bb97b404de9936310f661cb4898ae7ea97f57",
+      "published_sha256": "754b6ec121692be41ac9c621ab1bb97b404de9936310f661cb4898ae7ea97f57",
+      "bytes": 1099
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1-native-plan-1.started.json",
+      "original_sha256": "ac44e38df08e1470878668d814b503fefe4f6063b7e44d87dc8be5f1c113f726",
+      "published_sha256": "ac44e38df08e1470878668d814b503fefe4f6063b7e44d87dc8be5f1c113f726",
+      "bytes": 1009
+    }
+  ],
+  "publication_scope": "Sanitized operation summaries and start receipts only; raw responses and runtime endpoints retained privately in task staging."
+}

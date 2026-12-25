@@ -1,0 +1,68 @@
+{
+  "CPU_seconds": 1.206820113,
+  "caveat": "Toy geometry qualification only; no Hepta feasibility or risk claim.",
+  "completed": true,
+  "confirmation_worlds_read": 0,
+  "new_Hepta_worlds": 0,
+  "original_development_worlds_read": 0,
+  "peak_rss_kib": 60888,
+  "real_model_forwards": 0,
+  "real_weight_updates": 0,
+  "source_sha256": "45638604b0050a32c481546f06edb17875dcf1f44eceec75d5440a5c607985c9",
+  "tests": [
+    {
+      "name": "first_argmax_earlier_bad_tie",
+      "non_strict_wrong": true,
+      "positive_margin_rejects": true
+    },
+    {
+      "name": "root_only_guard_insufficient",
+      "root_gain": "-1/2"
+    },
+    {
+      "name": "safe_ray_noop_does_not_imply_polytope_noop",
+      "new_delta": [
+        "2",
+        "-2"
+      ],
+      "old_ray_upper": "1/16",
+      "squared_norm": "8"
+    },
+    {
+      "dual": [
+        "1",
+        "1"
+      ],
+      "name": "identical_features_farkas",
+      "strict_dual_value": "1/1048576",
+      "transpose_product": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "mean_gain": "9/10",
+      "name": "mean_safe_tail_unsafe",
+      "new_loss_CVaR95": "1",
+      "old_loss_CVaR95": "0"
+    },
+    {
+      "name": "all_state_advantage_identity",
+      "policies_laws": 16,
+      "safe_policy_laws": 8
+    },
+    {
+      "actual_root_score_gap": 9.5367431640625e-07,
+      "iterations": 2,
+      "max_parameter_error": 7.771561172376096e-16,
+      "name": "147D_SLSQP_known_minimum",
+      "objective": 0.9394549727448982,
+      "safe_other_score_gap": -7.771561172376096e-16
+    }
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "wall_seconds": 1.2069472820003284
+}

@@ -1,0 +1,576 @@
+{
+  "repository": "lzrbit/ALTER",
+  "commit": "770e482888011db216801645a3971f4627831254",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "4508cfc5a89379ec42b0bf3e4ecfca663176db2b1042bcb2fab391eae7e0fb4f",
+      "bytes": 254
+    },
+    {
+      "path": "ARTIFACTS.md",
+      "sha256": "410372ba550d971a6882a06e8814765483c54116551bcdc4450a2f45c9321a08",
+      "bytes": 8421
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "2cbbf074185c6f9c9faba89a0a7e90dc0b98b4b5de71a9a43e306567a6589790",
+      "bytes": 1074
+    },
+    {
+      "path": "README.md",
+      "sha256": "5aa0c9af88f7c6ccde5eaa1b6ee5ed3308b9c9bec4c6581716f63c4eb160722b",
+      "bytes": 15914
+    },
+    {
+      "path": "env.example.sh",
+      "sha256": "312f6e7fa97d36714870fb5dec705e7f910eb7133b29508a031a4eb8995972df",
+      "bytes": 2424
+    },
+    {
+      "path": "examples/minimal_ridge.py",
+      "sha256": "fa381ab411cca693c1dbd732af3028131d861ee232e0b446735aa38f8289479b",
+      "bytes": 6041
+    },
+    {
+      "path": "harness/README.md",
+      "sha256": "763b459dda7b6be30f2d346f78ed5d2e8501b3e80adb39516e4087a8a2ac0bb7",
+      "bytes": 5673
+    },
+    {
+      "path": "harness/client/wsp_mcp.py",
+      "sha256": "406e1da40dfdb28fa29eea6fa8241fb83b2670535972531490a6e12d22b2ae6a",
+      "bytes": 36714
+    },
+    {
+      "path": "harness/prompts/editor_p2/RULES.md",
+      "sha256": "165e00194464f4e8910705ed3180e768108edde435ddab3d33b3459a53ad2d9f",
+      "bytes": 5519
+    },
+    {
+      "path": "harness/prompts/editor_p2/SHA256SUMS",
+      "sha256": "8ec78b675f9f495f24cc9d6301d0cbf8c383b178f6996b5e1cd8f80775edbaaa",
+      "bytes": 224
+    },
+    {
+      "path": "harness/prompts/editor_p2/TASK.md",
+      "sha256": "d143f43b92af2ad7491b98a5c85d42667778c627b1d1c5bc8076be6af1e2f176",
+      "bytes": 7212
+    },
+    {
+      "path": "harness/prompts/editor_p2/TOOLS.md",
+      "sha256": "110dc9235aa55838ba6b480f505114dc197b0622bd5140c59b89fe97e582bf54",
+      "bytes": 16425
+    },
+    {
+      "path": "harness/scripts/build_kernel_inputs.py",
+      "sha256": "3242b6b5dba1848537290ca9277051e2c4683dc7c31a6bef53c257ca4efb5a9b",
+      "bytes": 34585
+    },
+    {
+      "path": "harness/scripts/build_pool.py",
+      "sha256": "a8a673e3309ce4971525a42c1f8b680dd13c83144cd2cf7b311da9bc43514583",
+      "bytes": 17435
+    },
+    {
+      "path": "harness/scripts/canary.py",
+      "sha256": "cba2a929bab61d136d4ba9c873c1668007ff76ce44bfa0ea981c10ce22bac307",
+      "bytes": 23015
+    },
+    {
+      "path": "harness/scripts/kernel_sandbox.sh",
+      "sha256": "06545ff741f0bd93db10640d9b4750766cb323617597c8d0e6232c0d7679b380",
+      "bytes": 11658
+    },
+    {
+      "path": "harness/scripts/kernel_supervisor.py",
+      "sha256": "281d32e521aacc4a6aef7a8b9292f637b1dbce7d98c44ff6eeda7ef6cb52135a",
+      "bytes": 25170
+    },
+    {
+      "path": "harness/scripts/new_session.py",
+      "sha256": "049695b65f9c94e7c857b00fdf4efc0fb715853653a4b535a357fb4f22dbf139",
+      "bytes": 28463
+    },
+    {
+      "path": "harness/scripts/wsp_gate",
+      "sha256": "ec94ccb0871cd201d22aa8477abb6012c58f826bc8aa08d6d47dac6d2ca9b911",
+      "bytes": 1512
+    },
+    {
+      "path": "harness/wsp_harness/__init__.py",
+      "sha256": "bc49931adef46e642e434af665e8ed9ea2bd3931e10b15a7de5c955cf463e7f2",
+      "bytes": 236
+    },
+    {
+      "path": "harness/wsp_harness/cards.py",
+      "sha256": "0d02b9892840b2a76e3ac5ca69f5e44cc3f8bcc3c04e47773c3745df039bd56c",
+      "bytes": 3842
+    },
+    {
+      "path": "harness/wsp_harness/gateway.py",
+      "sha256": "512b707e370ecdfae0aee753838220b8abb5d2f15d6212a6a72b92cd3a03f421",
+      "bytes": 60129
+    },
+    {
+      "path": "harness/wsp_harness/kernel.py",
+      "sha256": "11ea21f2921f33ee5ad875a2c56eccc29182fd5007f2b4064ce87f88b4104757",
+      "bytes": 33041
+    },
+    {
+      "path": "harness/wsp_harness/kernel_client.py",
+      "sha256": "2ccc81517aafd13eece48088aaed4a02a118c3d68bc215c192dd215f446a8d52",
+      "bytes": 81119
+    },
+    {
+      "path": "harness/wsp_harness/kernel_prelude.py",
+      "sha256": "4644c84ad1a7877925144a404b2457c17a6f9bd0e6b080c3d37ee1856922bbb1",
+      "bytes": 34143
+    },
+    {
+      "path": "harness/wsp_harness/paths.py",
+      "sha256": "13a4e4b9fae59a26fe2f699beaf2e8a24f4e476eeb95c6e96f5d97ce0303e8c0",
+      "bytes": 2232
+    },
+    {
+      "path": "harness/wsp_harness/probe_service.py",
+      "sha256": "27935ec21db69d09708b7e231a4a0548308346075da3f60079be0c90c21ab91c",
+      "bytes": 36256
+    },
+    {
+      "path": "harness/wsp_harness/schemas.py",
+      "sha256": "601ed6f664a0574394fa05a9f2d2ba9df061aaa879250897d32727a31a033e75",
+      "bytes": 29641
+    },
+    {
+      "path": "harness/wsp_harness/services.py",
+      "sha256": "2034322b2f13884a7ec07f50e8170b4a194888ce2a5db25016ae0d525244e3c3",
+      "bytes": 74773
+    },
+    {
+      "path": "harness/wsp_harness/session.py",
+      "sha256": "590041038e9bbdab072853fde43d5fe20a2b357e7bb816fb4e5a203cfcb75762",
+      "bytes": 52086
+    },
+    {
+      "path": "harness/wsp_harness/worker.py",
+      "sha256": "572fe97dab28054797628902133d861185270ebb9244ee522faee650484b960b",
+      "bytes": 87664
+    },
+    {
+      "path": "programs/README.md",
+      "sha256": "09c777e18b7f2e8a2f57adef950f630022734a20f85d9b114eb0e7e5ba34bbbd",
+      "bytes": 3491
+    },
+    {
+      "path": "programs/session_s0.5/program.py",
+      "sha256": "a71e05b9a1d482e1b5f71bcda19922ef040d174f934c7abae420e2d59255cccc",
+      "bytes": 708
+    },
+    {
+      "path": "programs/session_s0.5/rationale.txt",
+      "sha256": "6fb4b24bfee497940cf38bfaa7036f0cde73fd6dcf1d0d34209252dc5c6a01dd",
+      "bytes": 1608
+    },
+    {
+      "path": "programs/session_s3/program.py",
+      "sha256": "e73dbccb487c8a0c5310f5eec05962991b1faa5f95da2e8239396751b8892999",
+      "bytes": 1252
+    },
+    {
+      "path": "programs/session_s3/rationale.txt",
+      "sha256": "6a1639f4ee37e48b5121da63410b9e036afc709af32f7082f19561584ddd098b",
+      "bytes": 1344
+    },
+    {
+      "path": "programs/session_s4_a/program.py",
+      "sha256": "c6ca04fe3de4fd8041d11a387089c0dcc3db8aa577495a031ce0024871504d19",
+      "bytes": 1204
+    },
+    {
+      "path": "programs/session_s4_a/rationale.txt",
+      "sha256": "f0a1a92d6c1b7ae65e74654b801883fc75ac03e551bc7c810d4b62fe8b7029a5",
+      "bytes": 1668
+    },
+    {
+      "path": "programs/session_s4_b/program.py",
+      "sha256": "f9b0ef7034d29fae085d5cc2fd34f6b40e8a47d8c3772947c636cdeeb6e25dd2",
+      "bytes": 1365
+    },
+    {
+      "path": "programs/session_s4_b/rationale.txt",
+      "sha256": "3d605e2b491bcff988915a43f3ffa4de5b6cd01417af4b07f1f5403ed50d610d",
+      "bytes": 1306
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "c94845a07f6dc1a810663674e87d48a40540f73aea6e13ee479dec5ea5cbd200",
+      "bytes": 1091
+    },
+    {
+      "path": "requirements/pi05.lock.txt",
+      "sha256": "4bd2f2d7c971e1d69a1767188fb785d2e1e5875f068011ec76049913d277c134",
+      "bytes": 3209
+    },
+    {
+      "path": "scripts/analysis/paper_tables.py",
+      "sha256": "6b1480c9eb34cba7679b4a49cc0f4098433b57cda198056813ad8018de771c6e",
+      "bytes": 10983
+    },
+    {
+      "path": "scripts/analysis/select_rule.py",
+      "sha256": "9df627dcb0971f0abab5a49224c03a663fd8b6a378f99f88e2580d5e75b44106",
+      "bytes": 7105
+    },
+    {
+      "path": "scripts/baselines/calibrate_lambda.py",
+      "sha256": "47b4f150709737a501636fbc7c568ee790c46f735b588abb73a9069c9c0a74d4",
+      "bytes": 8258
+    },
+    {
+      "path": "scripts/baselines/make_bases.py",
+      "sha256": "93b7f0d9280e62f7d5fe5c6689d694ba9794f3dcad189960a0b9161244bc27d8",
+      "bytes": 8138
+    },
+    {
+      "path": "scripts/baselines/make_fisher.py",
+      "sha256": "bc137912c8bff628adf241fb0385402bce8e015a8b3f22f98d640ff29155aa7d",
+      "bytes": 12445
+    },
+    {
+      "path": "scripts/eval/eval_arm.sh",
+      "sha256": "1b2df56b3fe9533fb15f4e96cd3e8bb279df07c3fe609e9b65af583acdc33f08",
+      "bytes": 4123
+    },
+    {
+      "path": "scripts/eval/make_plan.py",
+      "sha256": "f5d4eff4ee4988a50d2cb42c6c4c729d0241e59d360df0ed385b58f1c9af5f8c",
+      "bytes": 16585
+    },
+    {
+      "path": "scripts/layouts/make_heldout_layouts.sh",
+      "sha256": "a21418195e78eb93e6108bef5a850b9f08b53b373f2535ba9df3b4cfa85ddf0e",
+      "bytes": 3860
+    },
+    {
+      "path": "scripts/layouts/make_wide_states.py",
+      "sha256": "06a45cb0fa0e4aae41d7cd51e3b7d1667f04c7b0c879f7e1dadf16c7efe13786",
+      "bytes": 20521
+    },
+    {
+      "path": "scripts/layouts/usable_seeds.py",
+      "sha256": "a6981f0766ae04bb46b8bcb1020a5afdf5132976fa04d289545105e6bbc37541",
+      "bytes": 2072
+    },
+    {
+      "path": "scripts/layouts/wsp_layouts.py",
+      "sha256": "3b88fae95c3ff0fd02dacfe9648485b4f0c49fb57bf08ea2da6f46017236c8ba",
+      "bytes": 15710
+    },
+    {
+      "path": "scripts/moments/record_acts.py",
+      "sha256": "e15c53422283f16b55d6a53f76af2f8096275126f9ae94c255418c18ada980ec",
+      "bytes": 4081
+    },
+    {
+      "path": "scripts/moments/record_task2_acts.py",
+      "sha256": "046c63ccf3c5a8a9c3eda39d20ac8bed7e441990bb1ad4ed1faaf9963f0c8e0b",
+      "bytes": 3881
+    },
+    {
+      "path": "scripts/sequence/mix_guard.py",
+      "sha256": "3b4fca7af5c5e4a506fab7bfc9ab3fba95b5ffa748e8e389f2d1729c142e45dd",
+      "bytes": 6203
+    },
+    {
+      "path": "scripts/sequence/record_seq_acts.py",
+      "sha256": "baaed3326ded2886a8effe9ee7a873a2beccc2dd85615ec88190b24b458e6fcf",
+      "bytes": 9714
+    },
+    {
+      "path": "scripts/sequence/train_step2.sh",
+      "sha256": "bed2897114707237666fd174beb9a06b5b432fd17c12cc4e5d70126b5f7d2064",
+      "bytes": 5904
+    },
+    {
+      "path": "scripts/setup/fix_after_download.py",
+      "sha256": "6f625d5d7167a7f44b2fc891900e64533e2e4f0cb384e146b94bf82b1ed8e888",
+      "bytes": 7260
+    },
+    {
+      "path": "scripts/setup/hf_egl_probe_stub/egl_probe/__init__.py",
+      "sha256": "132298f760fe99f58a3d28cc510e2b33560a4bf843107625c00da45a09c245d7",
+      "bytes": 923
+    },
+    {
+      "path": "scripts/setup/hf_egl_probe_stub/pyproject.toml",
+      "sha256": "8bf6275d577865880f4acc5421d36b1b6f69ffa9267dac804fa8b06c0bc84d39",
+      "bytes": 387
+    },
+    {
+      "path": "scripts/setup/install_env.sh",
+      "sha256": "84dc58e93832b47936305fa2820abd0dc7db4e8849e5db3ce5e23475e24a7fa9",
+      "bytes": 4816
+    },
+    {
+      "path": "scripts/train/scale_adapter.py",
+      "sha256": "6b9543cebe672b3af1964af4b86be558ce0d88a8a2b3b6940fa0e7ac28e98450",
+      "bytes": 2575
+    },
+    {
+      "path": "scripts/train/train_learner.sh",
+      "sha256": "0d41c16b4a7906e69d75e5bb310a238bf8e291a58856b0a7fc31c34da4ef3b3e",
+      "bytes": 4183
+    },
+    {
+      "path": "scripts/train/train_lora.sh",
+      "sha256": "70fa95d1b85d77baf3d1bb232af0195b5eba8398e0bc6de5a03c874741438e8f",
+      "bytes": 3577
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "sha256": "0a74895b6d85f748062823e63888e397cf4590433510e6ec1e354c9373543fd7",
+      "bytes": 7048
+    },
+    {
+      "path": "tests/test_cli_smoke.py",
+      "sha256": "805977f0fe02552de97a575435f42df4a3ea8fb3ab2b52fd42c05d2a7d47dfa5",
+      "bytes": 2626
+    },
+    {
+      "path": "tests/test_fix_after_download.py",
+      "sha256": "4aba5033ee989213ed027d1105a1a2552e33ec230ad73ad3c95c63f59060f4ac",
+      "bytes": 5104
+    },
+    {
+      "path": "tests/test_programs.py",
+      "sha256": "47c7ae42a359db7e7947617e82f80a136f4d791f93ea3b297d8a0e6a284bf528",
+      "bytes": 5058
+    },
+    {
+      "path": "wsp_cl/__init__.py",
+      "sha256": "7815a8781106e59ee7991eda4eb6dbb06d75c2078850af94ec6ac91adfd67379",
+      "bytes": 774
+    },
+    {
+      "path": "wsp_cl/concat.py",
+      "sha256": "16552860a3d3090f61ef4430fa00adc5cde02b800343301d714ab5a4a5eaa3ba",
+      "bytes": 3128
+    },
+    {
+      "path": "wsp_cl/edit.py",
+      "sha256": "aaa4d46aaa379fb917f265e64cce34ffd9514d8c144928eb803a07ab7cb10149",
+      "bytes": 3751
+    },
+    {
+      "path": "wsp_cl/guard_mix.py",
+      "sha256": "c1792df0bb1995e68828f1b06dcd783663310c7fd97e3a0c9d5d9100ffd7d1fa",
+      "bytes": 2535
+    },
+    {
+      "path": "wsp_cl/lora.py",
+      "sha256": "4606bd35cb9b8a8cf6fc86332f31b0758c2a00fd6e93a94ac4864be3e8e16558",
+      "bytes": 31885
+    },
+    {
+      "path": "wsp_cl/moments.py",
+      "sha256": "3cd5b51b21dcdc4915d79d36da4e9021c758c6cfe0dd7228992464e4a500696c",
+      "bytes": 7824
+    },
+    {
+      "path": "wsp_cl/operators.py",
+      "sha256": "17449b9ece3a08d3b1150ad80bb331b2b01466be14579e836477dc340efba548",
+      "bytes": 17749
+    },
+    {
+      "path": "wsp_cl/program_env.py",
+      "sha256": "e1716fee0a6ba1830c8ee025fef2677a034174d27fed95150530499b17f2711b",
+      "bytes": 6191
+    },
+    {
+      "path": "wsp_cl/ridge_path.py",
+      "sha256": "8d39e21f79dacda4fcf882880e925bb52c1dcc31801b0d49948f374a12c92af2",
+      "bytes": 4093
+    },
+    {
+      "path": "wsp_eval/__init__.py",
+      "sha256": "41d5511c1163c273c0812fbc1a9a3e452d5d45fa232da016815f675dc9e17666",
+      "bytes": 177
+    },
+    {
+      "path": "wsp_eval/acts.py",
+      "sha256": "7064ebb3c551879ca325edc7aaa5b9b31986d176c3f5fc6ad5dc0b81e1a14e46",
+      "bytes": 23342
+    },
+    {
+      "path": "wsp_eval/evalrun.py",
+      "sha256": "bf9e4a718085ec09d37aacc912b22f1ec4fb66188743d3c56f30929a6940aa06",
+      "bytes": 82257
+    },
+    {
+      "path": "wsp_eval/frontier.py",
+      "sha256": "d55c0827e89a6f7141d7a7c2675af8daa2d942a040b90c3713830dc76c1b051f",
+      "bytes": 5353
+    },
+    {
+      "path": "wsp_eval/probes.py",
+      "sha256": "81693375e3101e9c02e3bf9dc94806b1c9d9f88597349ac84cb6abcc4129de07",
+      "bytes": 61018
+    },
+    {
+      "path": "wsp_eval/screen.py",
+      "sha256": "b9881baac3cdbf2c42ac1e1bbb82899a5de8f1fc13d1886119c4c36531525897",
+      "bytes": 2807
+    },
+    {
+      "path": "wsp_eval/stats.py",
+      "sha256": "ce58beb20ac623e7665ca40d1430e9d795a533b270991e9c3b7a46bfec26323f",
+      "bytes": 73549
+    },
+    {
+      "path": "wsp_eval/strict.py",
+      "sha256": "57a6573418fa6fb5ad5e3bd0e6d8b5dc4d5c18a34823e6ee049192f4a7df6138",
+      "bytes": 22362
+    },
+    {
+      "path": "wsp_policy/__init__.py",
+      "sha256": "0cf6f125215235e4404f887d269a0a43caf8e58e8f4b6315ab3cd4c9149c1a3f",
+      "bytes": 320
+    },
+    {
+      "path": "wsp_policy/core/__init__.py",
+      "sha256": "3142e6549fa4c48eec514b14b0dcdc759cc779b0f8d084a270c60433448d1641",
+      "bytes": 175
+    },
+    {
+      "path": "wsp_policy/core/ledger.py",
+      "sha256": "71dc6e2446b36313a4bc1bfb83a377b57a9d87918d3a7ceda7532a5e8c55eae0",
+      "bytes": 2346
+    },
+    {
+      "path": "wsp_policy/core/registry.py",
+      "sha256": "22338cb452a551fa4e5c9da5d32e593432844f51bde76d548ee21f9825af5608",
+      "bytes": 1717
+    },
+    {
+      "path": "wsp_policy/core/types.py",
+      "sha256": "39dcbcf251736b413592a7f621c2a9f8d75b31deacf644ee41ffc2ec6612ac6c",
+      "bytes": 4218
+    },
+    {
+      "path": "wsp_policy/data/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/data/dataset_ref.py",
+      "sha256": "048ef7c1ce2f217e6d8983d5814f104ea69d3fc1e8d53f3dc47db07a376d23c5",
+      "bytes": 1878
+    },
+    {
+      "path": "wsp_policy/envs/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/envs/libero.py",
+      "sha256": "65fabb25e21e580cbb8264b3c9e0aeaa1894c031a95b684864ed8462f0c0dfbe",
+      "bytes": 18476
+    },
+    {
+      "path": "wsp_policy/learners/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/learners/cl/__init__.py",
+      "sha256": "fbc43eaf2607d42b8ecc4d1790c1e31cd64954fb8ab35c03d6684f4094e94785",
+      "bytes": 692
+    },
+    {
+      "path": "wsp_policy/learners/cl/ewc.py",
+      "sha256": "56a4e2e6c94303a5f32d029959ea6597c0802f800b492973d5776fc1458a91f9",
+      "bytes": 5091
+    },
+    {
+      "path": "wsp_policy/learners/cl/inflora.py",
+      "sha256": "1265a5dd3197350e868996432765d10444a1a0a999545b5f96b0e8e62f339139",
+      "bytes": 4559
+    },
+    {
+      "path": "wsp_policy/learners/cl/kl_anchor.py",
+      "sha256": "8a8f3fea9d47f1d6037caa015b5187d2302b988598cb029bb78418c611ffe8de",
+      "bytes": 3243
+    },
+    {
+      "path": "wsp_policy/learners/cl/lora_layers.py",
+      "sha256": "ecaeefa03fc90bb2c353df9c4d16c3e15a3deefa9c0cd20f4094429a3de9d27d",
+      "bytes": 5468
+    },
+    {
+      "path": "wsp_policy/learners/cl/olora.py",
+      "sha256": "233f9da782c5e2e6548ea82cd763f15a850569176eba21dc3b50c0cc139e096a",
+      "bytes": 4127
+    },
+    {
+      "path": "wsp_policy/learners/cl/retain.py",
+      "sha256": "63f25de6fe6511263ed982a1babd95ce6677e53401e356a8654d355922069631",
+      "bytes": 5852
+    },
+    {
+      "path": "wsp_policy/learners/cl/stacked.py",
+      "sha256": "9dbb3a9b3c57dadc91c53828fe543d644b70eedd515b0ca314d956c1330f69de",
+      "bytes": 10519
+    },
+    {
+      "path": "wsp_policy/learners/hooks.py",
+      "sha256": "f6b83b7fb815c1bdc596b8fa1fac0f3eced028031bad75379d7dbdaba2d294f3",
+      "bytes": 11989
+    },
+    {
+      "path": "wsp_policy/learners/lerobot_hook.py",
+      "sha256": "8ed05e9e706f4b1eeb05b6e5b48ca4c29cbaa7747e539a3bab96cfa38ab8b2a2",
+      "bytes": 14983
+    },
+    {
+      "path": "wsp_policy/learners/pi05_flow.py",
+      "sha256": "2674bd470ad54cf6268938fb8553ba9b488204be4ac68151e96314e30c1a5a9e",
+      "bytes": 7116
+    },
+    {
+      "path": "wsp_policy/paths.py",
+      "sha256": "47122e4a4f7bb70d4bea1f104e49a834657aaaac687c9cf02179c1e977e43702",
+      "bytes": 1469
+    },
+    {
+      "path": "wsp_policy/policies/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/policies/pi05.py",
+      "sha256": "570a5a8c7a95a2ad84d5dbc7908858239965083930e50e72ee2c1f4dc8febaa2",
+      "bytes": 10315
+    },
+    {
+      "path": "wsp_policy/probes/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/probes/fm_loss.py",
+      "sha256": "1d79e0297f788a952473a480f606c5886a0194c082c64618615f4a95f94a2c3b",
+      "bytes": 60181
+    },
+    {
+      "path": "wsp_policy/programs/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "wsp_policy/programs/primitives.py",
+      "sha256": "170af2e604538b1d5c26a98a81bd8bd3d7a30f2746b9ce1f9d8c436667c34fc9",
+      "bytes": 2332
+    }
+  ]
+}

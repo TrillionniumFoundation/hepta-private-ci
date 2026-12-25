@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.hcsn.fixed-H.controller-correction.v1",
+  "before_commit": "836edf60ca41ba26eee07a67fb123d554d1c5c44",
+  "before_sha256": "ed85d9ed5cafca67cd89a55faabb5d1784ca73b27ecd3b63699c1e1ecbe452ea",
+  "after_sha256": "174267fea8a7ea07422a54f279f16232414c693d5c5560d2bb16b62bf8c9302a",
+  "static_argv_matched_live_help_job": "1a2a0ca0dcf-d253-e9f6",
+  "base_argv": "argv = [str(ENTRY), args.action, '--request-id', task['request_id']]",
+  "plan_only_extra": "argv += ['--provider', 'colab', '--account', task['account'], '--accelerator', 'cpu', '--timeout', '600', '--source', str(source.resolve()), '--artifact', task['artifact'], '--colab-resource-profile', PROFILE, '--json']",
+  "build_function_ast_unchanged": true,
+  "all_five_frozen_sources_unchanged": true,
+  "account_summary": "requested_account separate from actual router account",
+  "scientific_execution_repeated": false
+}

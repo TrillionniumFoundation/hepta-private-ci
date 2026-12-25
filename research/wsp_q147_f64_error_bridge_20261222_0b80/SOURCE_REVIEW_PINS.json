@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.wsp.source_math_review.v1",
+  "status": "SOURCE_ONLY_CONDITIONAL_THEOREM",
+  "task": "q147_same_box_actual_f64_argmax_feasibility",
+  "no_new_scientific_execution": true,
+  "new_model_forward_calls": 0,
+  "new_lp_calls": 0,
+  "new_dp_calls": 0,
+  "actual_farkas_gap_recomputed": false,
+  "large_CSR_hidden_world_opened": false,
+  "review_inputs_and_note": [
+    {
+      "path": "q147_filtered_teacher_box_lp_v1/full_review_v4/teacher_geometry.py",
+      "bytes": 8069,
+      "sha256": "73eb6fccb6a49824753b5c1780a4596495bd2ec9efee3640485e26b19fad4aee",
+      "utf8_lines": 162
+    },
+    {
+      "path": "q147_filtered_teacher_box_lp_v1/full_review_v4/cached_program.py",
+      "bytes": 5115,
+      "sha256": "dbd049dba79e73b093a18dfc652a3bafc1a8ea3751565e4a0f0f841da877faa8",
+      "utf8_lines": 90
+    },
+    {
+      "path": "q147_filtered_teacher_box_lp_v1/full_review_v4/joint_deploy.original.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26",
+      "utf8_lines": 83
+    },
+    {
+      "path": "q147_filtered_teacher_box_lp_v1/full_review_v4/ORIGINAL_NUMERIC_PROFILE.json",
+      "bytes": 1547,
+      "sha256": "184e362b2f4514bbf97f27f2ca5b90d91ed812b68c5f2e65012201d5be8beba8",
+      "utf8_lines": 1
+    },
+    {
+      "path": "q147_filtered_teacher_box_lp_v1/full_review_v4/numeric_profile.py",
+      "bytes": 4115,
+      "sha256": "ad1b75e05e3c57617bbc6f72a537c6d7f658b5a77b54bb09ec00a2e65dece74b",
+      "utf8_lines": 91
+    },
+    {
+      "path": "ownc_head196_v2_source/head_common.py",
+      "bytes": 7751,
+      "sha256": "ad29450c67b51f4c964ed426305b2d06951a1fac71b07e4848e84c4346800868",
+      "utf8_lines": 120
+    },
+    {
+      "path": "q147_margin_free_farkas_theory_v1/MARGIN_FREE_SUFFICIENT_CRITERION_ZH.md",
+      "bytes": 6691,
+      "sha256": "01453d59fc08e5e16cce777a86aec4011c2970c8cff58523f72fa9925e1ab4ce",
+      "utf8_lines": 120
+    },
+    {
+      "path": "q147_f64_feasibility_theory_v1/F64_ARGMAX_BRIDGE_FEASIBILITY_ZH.md",
+      "bytes": 11219,
+      "sha256": "09c1a0ddb21917dc1a9e75d7f5cae8f525e7c4eb3eb19ef08949e1fd4b33fffa",
+      "utf8_lines": 157
+    }
+  ],
+  "source_correction": "Q1/Q2/Q3 exact absolute 49-term dot of stored words; Q0 exact zero; Q4/Q5 fixed stored parent score words. This is not the old actual-parent-output-centered surrogate.",
+  "conditional_bridge": "delta_m - m*Lambda > sum_i lambda_i*(E_teacher+E_competitor)/s_i; sufficient common-bound rule delta_m > (m+2E)*Lambda.",
+  "unclosed_contracts": [
+    "actual NumPy/BLAS fixed-shape arithmetic graph and <=100 RNE rounding bound with stated underflow handling",
+    "unchanged protected fourth output row has identical machine result across candidate calls, or an independent terminal-error bound relative to stored Q4/Q5",
+    "same saved H48 for any scope extension from cached head to full Actor"
+  ],
+  "publication_authorized_in_this_subtask": false
+}

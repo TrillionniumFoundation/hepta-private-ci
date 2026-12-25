@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-22T01:15:26.142193+00:00",
+  "exact_request": {
+    "args": [
+      "-I",
+      "-S",
+      "/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-v1/run.py",
+      "--root",
+      "/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-v1",
+      "--protocol-sha256",
+      "c57047144a59e7ee84420e42807b58c0ef2a59f2763de48b38495ff1c1f94afe"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-v1",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "ROCR_VISIBLE_DEVICES": "",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "wsp0b80-affine-saved512-scientific-v1",
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 30
+  },
+  "expected_files": {
+    "LAUNCH_REQUEST.json": "233c6fbd86efde568cb170120813fbf4cc12be14e675324d13004922fb4cee7a",
+    "PROTOCOL_FROZEN.json": "c57047144a59e7ee84420e42807b58c0ef2a59f2763de48b38495ff1c1f94afe",
+    "ROOT_APPROVAL.json": "5cf21d8fa6580857994b49cb215fc3f798166522b54f0318fea393b68d6b3a9b",
+    "run.py": "067ec6ecb03f21c07d7dba3800281c3fc0172d558f7c20fea891fcf3b686d121"
+  },
+  "last_completed_prepare_job": "1a29b484791-d253-6df7",
+  "no_new_key_on_unknown": true,
+  "prepared_input_bytes": 915095,
+  "prepared_input_count": 34,
+  "schema": "hepta.research.affine512.launch-intent.v1",
+  "state": "PREPARED_NOT_YET_DISPATCHED"
+}
