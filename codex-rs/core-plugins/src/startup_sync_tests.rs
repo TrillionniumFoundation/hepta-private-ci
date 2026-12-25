@@ -1482,6 +1482,8 @@ fn curated_zip_permission_application_masks_special_and_nonowner_write_bits() {
         .permissions()
         .mode();
     assert_eq!(mode & 0o7777, 0o755);
+    assert_eq!(safe_zip_file_mode(0o100777), 0o755);
+    assert_eq!(safe_zip_file_mode(0o100666), 0o644);
 }
 
 fn curated_repo_zipball_bytes(sha: &str) -> Vec<u8> {
