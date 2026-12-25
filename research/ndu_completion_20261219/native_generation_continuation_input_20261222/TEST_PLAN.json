@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.generation-continuation-input.test-plan.v1",
+  "status": "source_only_unexecuted",
+  "crate": "codex-hepta-ndu",
+  "test_target": "lib",
+  "prefix": "generation_continuation_input::tests::",
+  "exact_cases": [
+    {"name":"generation_continuation_input::tests::continuation_complete_payoffs_change_original_dp_selection","expected":"old Emit 1/4; new Refine 3/4, begin agrees and charges 2 units once"},
+    {"name":"generation_continuation_input::tests::continuation_forecast_keeps_original_observe_and_completion_gates","expected":"pending plan rejects; unsupported successor rejects; separate observed completion required"},
+    {"name":"generation_continuation_input::tests::continuation_scope_and_fresh_initial_observation_are_required","expected":"six changed identity fields and stale initial observation reject"},
+    {"name":"generation_continuation_input::tests::continuation_complete_ordered_slots_cannot_create_an_emit","expected":"missing terminal, extra charge and newly fabricated Emit reject"},
+    {"name":"generation_continuation_input::tests::continuation_nonfinite_and_out_of_unit_payoffs_reject","expected":"four invalid terminal values and four invalid stage charges reject"},
+    {"name":"generation_continuation_input::tests::continuation_original_transition_and_budget_validation_remains","expected":"zero transition mass rejects in original solver; budget1 keeps Emit"},
+    {"name":"generation_continuation_input::tests::continuation_fixed_entropic_profile_differs_from_mean_of_values","expected":"fixed ExpectedValue chooses Refine; fixed eta5 chooses Emit; mixing utility scope rejects"},
+    {"name":"generation_continuation_input::tests::continuation_finite_rank_requires_a_real_legal_terminal_slot","expected":"no legal terminal within horizon remains original NoFeasibleCompletion"}
+  ],
+  "planned_source_counts": {"new_api_calls":26,"new_api_returned":5,"new_api_rejected":21,"additional_original_baseline_session":1,"original_solver_attempts":8,"transition_validation_failure":1,"solver_success_but_no_initial_completion":1,"returned_original_sessions":6,"aggregate_planned_table_cells":108},
+  "future_verification": [
+    "compile the real crate and list exactly these eight names before running; zero tests is failure",
+    "retain full command stdout/stderr/receipt and all failures in the original Owner framework",
+    "keep all original generation_completion/generation_execution tests unchanged; no old40 result is substituted",
+    "no model inference, AD, network, host mutation or test process was run to create this package"
+  ],
+  "finite_bounds": {"new_input_pass_states":256,"new_input_pass_charges":2048,"original_solver_per_call_cells":500000,"original_solver_per_call_edge_work":8000000},
+  "remaining": [
+    "source has not been compiled",
+    "a real initial full-model numerical producer is not supplied",
+    "no Native CLI/dispatch integration or in-flight model replacement",
+    "no floating-point or learned-state calibration certificate"
+  ],
+  "actual": null
+}

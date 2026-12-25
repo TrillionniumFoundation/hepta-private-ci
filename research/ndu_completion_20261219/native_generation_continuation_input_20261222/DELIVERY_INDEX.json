@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.generation-continuation-input.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_parent": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+  "manifest": {"bytes":2781,"sha256":"534e7cffcd734ececf3c10bf95df04ec6d76c5568c0fe76d67be316b64c381af","blob":"a7fa4a2db6255afc9ab32071591a6c8a015634a8"},
+  "files": [
+    {"kind":"source","path":"codex-rs/hepta-ndu/src/generation_continuation_input.rs","bytes":6989,"sha256":"4794a1388316e0f6885d840ea7fc966c5e5e77cb7ec48740b9bdf4862c0650d0","blob":"910a7b2b51a5710ff63eb899839381a428f443d6","lines":189},
+    {"kind":"source","path":"codex-rs/hepta-ndu/src/generation_continuation_input_tests.rs","bytes":10968,"sha256":"292fa209b4ef5615a66cee9f0bb47478adc0995ae11680c578ee52ec06df47d5","blob":"32511eb67aff8c489752dbb2ed460d94710518c6","lines":250},
+    {"kind":"source","path":"codex-rs/hepta-ndu/src/lib.rs","bytes":11135,"sha256":"d0298ea280a959ab0653f211985a35a5eb6a4abc3cd41b6a594df653b247d6a8","blob":"2975bc94803bebec2e1ff1ebd2aeeb7f6f347814","lines":247},
+    {"kind":"patch","path":"CONTINUATION_INPUT.patch","bytes":989,"sha256":"aabe51b7c0317b7913609dba1050c0fffe8e7cb07e97cb1b437fc3f7a8e2b213","blob":"446e4284d351a66687fc01fb0c43dd8d3ebcf0db","lines":22},
+    {"kind":"proof","path":"CONTINUATION_SELECTION_ZH.md","bytes":16871,"sha256":"78b3cc6b48c50e325e156cb7859edfaa5ed2439f828ad64f5d337fbaf482e677","blob":"3b596bc7f7270b8f17090710be92d26b06324ab3","lines":188},
+    {"kind":"index","path":"CORE_INDEX.json","bytes":2328,"sha256":"d6c1ade3522f8f7c6337826f5888a4286d101ce492725230e023359f0b7cca6e","blob":"5400ff1ed5031652c0101940ec55afea5bbe8e02","lines":22},
+    {"kind":"metadata","path":"SOURCE_MAP.json","bytes":1994,"sha256":"6bf862f4b64198ec4df417662cc2e20602e8561735a4d76801d91eb58d4193d6","blob":"379bde24d791cb16c870a52dc536aaa25ca79ff1","lines":23},
+    {"kind":"metadata","path":"TEST_PLAN.json","bytes":3047,"sha256":"762df9e2c1013d605360ed83b5eb3bf51a63cc44e2ff2f0ded6f7a9c04d1ce2c","blob":"6690989992e5d72f2033e99ca789db7d636c99ab","lines":32},
+    {"kind":"metadata","path":"READ_IDENTITIES.json","bytes":5983,"sha256":"1f12d1046fbf782f61837692b8773f189e82a08eda1db1a503ab9df42e55a09e","blob":"4a73383e0d0d8a066f0761ef27cd55f85ee28e32","lines":32},
+    {"kind":"metadata","path":"PUBLICATION_PLAN.json","bytes":1043,"sha256":"d9d7c4396388d84c6b0e598bf422ad79388fbb6eace9bcb0e77af91e87fc4f4c","blob":"692286b70ce21ecb20d8ec1c907f8f01abd5121d","lines":18}
+  ],
+  "payload_files": 10,
+  "payload_bytes": 61347,
+  "source_summary": {"files":3,"new":2,"modified":1,"existing_delta_hunks":2,"added":445,"deleted":0,"exact_forward_reverse":true},
+  "minimal_entry": "start_generation_continuation_v1",
+  "semantics": [
+    "Consumes complete ordered terminal utility and stage-charge tables before session creation.",
+    "Preserves original graph, probabilities, integer costs, horizon, allowed emissions and fixed utility profile.",
+    "Calls the original GenerationExecutionSessionV1::new exactly once; returns that session and its actual finite-model digest.",
+    "No in-flight model replacement, new Owner, action-advisory injection or completion fabrication."
+  ],
+  "mathematics": {"finite_rank_proof":true,"entropic_moment_transform":true,"exact_deterministic_example":"old Emit=1/4; new Refine=7/8-1/8=3/4","risk_vs_mean_counterexample":true,"field_mask_aliasing_counterexample":true,"physical_expected_budget_distinguished":true},
+  "validation": {"source_tests":8,"actual_tests":null,"actual_compilation":null,"source_calls":{"new_entry":26,"returned":5,"rejected":21,"original_solver_attempts":8},"original40_10_replayed":false},
+  "read_scope": {"objects":16,"bytes":184947,"full_first_last_equal":true,"includes_initial_and_final_proof":true,"new_paths_absent_in_fixed_parent":true},
+  "remaining": [
+    "Current Native loop still calls original constructor; no new CLI production port is falsely claimed.",
+    "Existing numeric heads do not supply an authenticated complete future g/c/law/state model.",
+    "V1 fresh Emit draw and V2 seal-of-observed-candidate require different terminal-value provenance.",
+    "All future NDU hard-action masks, state sufficiency, physical-law calibration and numerical bounds remain explicit prerequisites.",
+    "The original fixed finite solver is binary64; no certified real-arithmetic optimum or arbitrary learned recursive NDU claim."
+  ],
+  "publication_groups": [
+    {"name":"new finite entry plus8sourcecases and attachment","added":445,"deleted":0},
+    {"name":"proof/interface","added":188,"deleted":0},
+    {"name":"support metadata","below500":true}
+  ],
+  "execution": {"H":0,"host_writes":0,"refs":0,"tree_or_commit":0,"compiler_or_AST_or_import":0,"model_or_AD":0,"immutable_blobs_only":true},
+  "prior_first_batch_core": {"bytes":2343,"sha256":"62a93bb26de1a5fe64094e6938f71715d87b30dbf883aef8d9ce2612eb5c7ffc","blob":"3084ea34f20e5e9a9288c9efbaa813ff01b949d0"},
+  "new_final_core": {"bytes":2328,"sha256":"d6c1ade3522f8f7c6337826f5888a4286d101ce492725230e023359f0b7cca6e","blob":"5400ff1ed5031652c0101940ec55afea5bbe8e02"}
+}
