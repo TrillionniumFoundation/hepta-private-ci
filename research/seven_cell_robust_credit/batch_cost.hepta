@@ -1,0 +1,29 @@
+hia-asm.v1 hepta.hia.program.v8 batch_cost
+exports(batch_cost)
+fn batch_cost(here:u64,next:u64,count:u64,price:u64,tail:u64) -> (u64) effects(trap) entry(entry)
+block entry(here:u64,next:u64,count:u64,price:u64,tail:u64)
+  size:u64 = const() {"value":64}
+  cap:u64 = const() {"value":4096}
+  limit:u64 = const() {"value":1099511627776}
+  a:bool = compare.lt(here,next)
+  b:bool = compare.le(next,size)
+  c:bool = compare.le(count,cap)
+  d:bool = compare.le(price,cap)
+  e:bool = compare.le(tail,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  first:bool = bool.and(ab,cd)
+  valid:bool = bool.and(first,e)
+  branch valid score(here,next,count,price,tail) reject()
+block score(i:u64,j:u64,n:u64,r:u64,value:u64)
+  four:u64 = const() {"value":4}
+  width:u64 = int.sub.checked(j,i)
+  scaled:u64 = int.mul.checked(width,four)
+  fee:u64 = int.add.checked(scaled,r)
+  charge:u64 = int.mul.checked(fee,n)
+  total:u64 = int.add.checked(charge,value)
+  ret(total)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
