@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.hcsn-training-inference-semantic-audit.manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_refs": {
+    "main": "cc50d7e0cabefe53f9da8f02d29b139f72107122",
+    "research": "39c0ecdfb3911a9d9fbd79f74802e4cf6f6cb232"
+  },
+  "logical_prefix": "research/ndu_completion_20261219/hcsn_training_inference_semantic_audit_20261222/increment_v1",
+  "files": [
+    {
+      "relative": "TRAINING_INFERENCE_GAPS_ZH.md",
+      "blob_sha": "b5fc169066c075e74f423b95ea8cce6c852c50fc",
+      "bytes": 25849,
+      "sha256": "3e509ff78945d7559882d3ad5957dcc6839eaaf972ca3974c7b6b9f7599ead18",
+      "lines": 121,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "READ_COVERAGE.json",
+      "blob_sha": "f2961ccd33355ad2c38c99b0e5b6c646e637e9c3",
+      "bytes": 61761,
+      "sha256": "a8308c54e4bd8c11fb7fb12981f16215e8d08fb0a6cc7e10aaa40971ba62505d",
+      "lines": 82,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "SELECTED_MODULE_COVERAGE.tsv",
+      "blob_sha": "00e4cb3a7f3521b168838ff34bcc620700c2ab68",
+      "bytes": 21689,
+      "sha256": "b55b636b566acf2f8ca79cfe9f055c44ab014610a40dcb355091428bb86fd8ca",
+      "lines": 142,
+      "full_readback": "full_equal"
+    }
+  ],
+  "payload_files": 3,
+  "payload_bytes": 109299,
+  "payload_lines": 345,
+  "semantics": "Full source/read scope and test-evidence scope are separate; no runtime or production-code changes.",
+  "execution": {
+    "new_H": 0,
+    "model": 0,
+    "training": 0,
+    "compiler": 0,
+    "host_write": 0,
+    "ref_write": 0
+  },
+  "source_read_stats": {
+    "records": 60,
+    "total_read_object_bytes": 1090395,
+    "full_semantic_source_bytes": 385951,
+    "status_counts": {
+      "full_semantic_read": 46,
+      "full_document_read": 4,
+      "full_test_source_read": 5,
+      "full_record_read": 4,
+      "full_index_read": 1
+    },
+    "novel_blob_objects_vs_prior": 59,
+    "previous_full_source_reread": [
+      "tools/hcsn/digital_read_before_20261031/native/owner.rs"
+    ]
+  }
+}
