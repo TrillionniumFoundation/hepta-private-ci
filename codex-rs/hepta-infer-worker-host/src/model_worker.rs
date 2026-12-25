@@ -274,6 +274,18 @@ impl<D: ModelDriver> InferenceWorker<D> {
             return Err(error);
         }
         // Do not rely on the driver to honor the budget it was given.
+        // Opaque handles are owned by one loaded model. If a buggy driver
+        // returns an already-live handle for another manifest, unloading the
+        // new handle could also unload the original model. Keep both physical
+        // outcomes quarantined for owner-led generation reconciliation.
+        if self
+            .models
+            .values()
+            .any(|loaded| loaded.handle.opaque_id == handle.opaque_id)
+        {
+            self.poisoned = true;
+            return Err(Error::IndeterminateLifecycle);
+        }
         if handle.observed_memory_bytes > remaining_memory_bytes {
             if self.driver.unload(handle).is_err() {
                 self.poisoned = true;
@@ -336,6 +348,15 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        // Every loaded model retains its residency during the selected run.
+        let other_resident_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total.checked_add(model.handle.observed_memory_bytes)
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.model_digest != loaded.manifest.model_digest
             || request.reservation_model_digest != loaded.manifest.model_digest
@@ -398,7 +419,10 @@ impl<D: ModelDriver> InferenceWorker<D> {
             .handle
             .observed_memory_bytes
             .max(observed.observed_memory_bytes);
-        if observed_memory_bytes > self.grant.maximum_memory_bytes {
+        if observed_memory_bytes
+            .checked_add(other_resident_bytes)
+            .is_none_or(|bytes| bytes > self.grant.maximum_memory_bytes)
+        {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -1028,3 +1052,7 @@ mod tests;
 #[cfg(test)]
 #[path = "model_worker_retained_tests.rs"]
 mod retained_tests;
+
+#[cfg(test)]
+#[path = "model_worker_fence_tests.rs"]
+mod fence_tests;

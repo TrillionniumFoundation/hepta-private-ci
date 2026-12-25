@@ -49,6 +49,7 @@ jobs:
       - name: Install the current pinned Rust toolchain
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
+          toolchain: "1.96.0"
           components: rustfmt
       - name: Install official test runners
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
@@ -62,6 +63,8 @@ jobs:
           git diff --check
           rustc --version --verbose
           cargo --version
+          test "$(rustc --version | awk '{print $2}')" = "1.96.0"
+          grep -Fx 'channel = "1.96.0"' codex-rs/rust-toolchain.toml
       - name: Require the reviewed lockfile to exclude the legacy YAML packages
         shell: bash
         run: |
