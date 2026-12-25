@@ -7,6 +7,8 @@ use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
 use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
+use codex_hepta_infer_worker_host::native_app_server::NativeDurableTerminalLearningV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceLearningRunV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnObservationOwnerV1;
@@ -23,8 +25,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let options = match cli::parse(std::env::args().skip(1))? {
         cli::Invocation::Help => {
             println!(
-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--capture-native-turn-record ABSOLUTE_NEW_FILE] [--remember-native-turn-with-dev-owner]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch. Capture is opt-in, plain-input only, and requires an existing private canonical parent directory. File export grants no Memory, Replay or training permission. The explicit dev-owner option stores a private Provisional record through a separately configured owner; it grants no sharing or training permission.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
+                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--capture-native-turn-record ABSOLUTE_NEW_FILE] [--remember-native-turn-with-dev-owner] [--native-capture-config ABSOLUTE_JSON --native-capture-config-digest HEX]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch. Plain record capture is opt-in, plain-input only, and requires an existing private canonical parent directory. File export grants no Memory, Replay or training permission. The explicit dev-owner option stores a private Provisional record through a separately configured owner; it grants no sharing or training permission.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port. Native process capture also requires the existing capture owner, Replay source, original Generator Decision and independent Observer; select it explicitly with both capture configuration options."
             );
+            println!(
+                "Linux explicit Generator intent: hepta-infer-worker capture-decision --operation admit|history --config ABSOLUTE_JSON --config-digest HEX. This separate command never dispatches a provider or creates a Generator signature; retain the original configuration for history after any unknown reply."
+            );
+            return Ok(());
+        }
+        cli::Invocation::Decision(options) => {
+            let result = codex_hepta_infer_worker_host::run_native_capture_decision_command_v1(
+                &options.config,
+                options.digest.parse()?,
+                options.operation,
+            )
+            .await?;
+            println!("{}", serde_json::to_string(&result)?);
             return Ok(());
         }
         cli::Invocation::Run(options) => *options,
@@ -50,6 +65,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         model: options.model,
         timeout: Duration::from_millis(options.timeout_ms),
     };
+    let learning = options
+        .native_capture_config
+        .map(|(path, digest)| {
+            NativeDurableTerminalLearningV1::open_process(&path, digest.parse()?, &config)
+        })
+        .transpose()?;
     let remember_client = options
         .remember_dev_owner
         .then(|| {
@@ -97,8 +118,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             signal.cancel();
         }
     });
-    let result = match intelligence {
-        Some(binding) => {
+    let mut capture_status = None;
+    let result = match (intelligence, learning.as_ref()) {
+        (Some(binding), Some(learning)) => driver
+            .run_intelligence_with_durable_learning(
+                &mut control,
+                NativeIntelligenceLearningRunV1 {
+                    admission,
+                    prompt,
+                    context_query: options.context_query,
+                    intelligence: binding,
+                },
+                Some(learning),
+                &cancellation,
+            )
+            .await
+            .map(|result| {
+                capture_status = Some(result.capture.process_status());
+                result.output
+            }),
+        (Some(binding), None) => {
             driver
                 .run_intelligence(
                     &mut control,
@@ -110,7 +149,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
-        None => {
+        (None, None) => {
             driver
                 .run(
                     &mut control,
@@ -121,10 +160,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
+        (None, Some(_)) => return Err("native capture requires an intelligence handoff".into()),
     };
     signal_task.abort();
     let output = result?;
-    println!("{}", serde_json::to_string(&output)?);
+    if let Some(capture) = capture_status {
+        println!(
+            "{}",
+            serde_json::to_string(&serde_json::json!({"output":&output, "capture":capture}))?
+        );
+    } else {
+        println!("{}", serde_json::to_string(&output)?);
+    }
     if !output.terminal_observed {
         return Err("model outcome is indeterminate; this request was not replayed".into());
     }
