@@ -445,7 +445,7 @@ jobs:
       - name: Bind source before installing native inputs
         run: |
           set -euo pipefail
-          printf 'CARGO_TARGET_DIR=%s/native-presentation-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/native-presentation-target\n' "${RUNNER_TEMP:?}" >> "${GITHUB_ENV:?}"
           mkdir -p "$RUNNER_TEMP/native-presentation-evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/native-presentation-evidence/tested-head.txt"
           git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/native-presentation-evidence/tested-tree.txt"
