@@ -1,0 +1,56 @@
+{
+  "schema": "ndu.worker.v7.saved-parent-field-join.v1",
+  "scope": "Deterministic JSON field comparison of fully reassembled v6 RESULT and manifest, no candidate execution.",
+  "result": {
+    "bytes": 4019941,
+    "sha256": "6072960c53356779ad19a3db1379f817b5a4015b69d5d567022899f0c7a47e24"
+  },
+  "checks": {
+    "flags": {
+      "schema": true,
+      "passed": true,
+      "passed_cases": true,
+      "source_freeze": true,
+      "source_count": true,
+      "source_same": true,
+      "first_error": true,
+      "commands": true,
+      "manifest_names": true,
+      "cache_pin": true,
+      "cache_members": true
+    },
+    "phases": {
+      "admission": "completed",
+      "audio": "not_run",
+      "borrow": "not_run",
+      "compile": "incomplete",
+      "copy": "completed",
+      "memory": "not_run",
+      "profile": "completed",
+      "runtime": "not_run"
+    },
+    "cleanup": [
+      {
+        "message": "retained_failed_root_unchanged",
+        "phase": "disk",
+        "type": "RuntimeError"
+      }
+    ],
+    "receipt": {
+      "returncode": -9,
+      "passed": false,
+      "wait_returned": true,
+      "waitpid_ECHILD": true,
+      "process_group_absent": false,
+      "eof": {
+        "stderr": true,
+        "stdout": true
+      },
+      "first_error": {
+        "message": "retained_failed_root_unchanged",
+        "type": "RuntimeError"
+      }
+    },
+    "source_manifest_members": 12
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "ndu.worker.warm-v7.walk-error-fix01.v1",
+  "source_only": true,
+  "parent_core_index": {
+    "bytes": 7695,
+    "sha256": "aa617367e6b2024f1a63ec6d60f7bf8d10085fc0e16f475dfe355148045783f5",
+    "blob": "011774390a174bd6eed0059e00ead4a4851a2212"
+  },
+  "files": {
+    "source_v1/warm_state.py": {
+      "bytes": 12501,
+      "sha256": "c8199a5fe43a75a1c440a89046b1a74e227df5773e9c1ee0d07eee13f53057ef",
+      "blob": "5304eae3b7d072960c148fc28802ec9d9aaa770a"
+    },
+    "source_v1/worker_build.py": {
+      "bytes": 17300,
+      "sha256": "b68bba917b6cd30954e23fd8798adf5c243a84a65849b7f5de40b23eb4862bf3",
+      "blob": "f3cfb5b124a1fcb67ed19ad6c96ceadb308641ac"
+    },
+    "source_v1/byte_inputs.py": {
+      "bytes": 9534,
+      "sha256": "211c924223df1d5f3da78bde4f3fd1e1d365eb9e6cf4e1eedf062e5ba65cea9f",
+      "blob": "b9cdfa70ca1b341ba9b87861627685535af2f22b"
+    },
+    "WALK_ERROR_PROPAGATION.patch": {
+      "bytes": 1717,
+      "sha256": "bff48a817762b070fae923ab4c92ce2e95937cb04f5fa4845c8c0efe09be20f6",
+      "blob": "1f28e4edce164a9b677c0920e6b6040e9648dc0d"
+    },
+    "WALK_ERROR_SCOPE_ZH.md": {
+      "bytes": 1755,
+      "sha256": "b3e95701298a1f6e5a7720ecf5797621953af10e4ec4aee1f5b189f17b80e95a",
+      "blob": "c5cb7ca7d3acadc50908e7b0f995079a16ec4d83"
+    }
+  },
+  "delta": [
+    {
+      "name": "warm_state.py",
+      "parent": {
+        "bytes": 12437,
+        "sha256": "2ffccb7e227c553476169b7c6cd0e1fe5d018c1a7de7c9515a608fc1a628be07",
+        "blob": "d2c2ea36b55b03cc0eb619386a5da68eecaa1d81"
+      },
+      "candidate": {
+        "bytes": 12501,
+        "sha256": "c8199a5fe43a75a1c440a89046b1a74e227df5773e9c1ee0d07eee13f53057ef",
+        "blob": "5304eae3b7d072960c148fc28802ec9d9aaa770a"
+      },
+      "hunks": 1,
+      "add": 4,
+      "del": 1
+    },
+    {
+      "name": "worker_build.py",
+      "parent": {
+        "bytes": 17236,
+        "sha256": "1dfdb8a3a2af44744d0c237ce7d7a8ad60b5676d8b40d212308b987e300d8d70",
+        "blob": "95d48b3bbbbc639a1280bbe3422aa7de172c1b47"
+      },
+      "candidate": {
+        "bytes": 17300,
+        "sha256": "b68bba917b6cd30954e23fd8798adf5c243a84a65849b7f5de40b23eb4862bf3",
+        "blob": "f3cfb5b124a1fcb67ed19ad6c96ceadb308641ac"
+      },
+      "hunks": 1,
+      "add": 4,
+      "del": 1
+    },
+    {
+      "name": "byte_inputs.py",
+      "parent": {
+        "bytes": 9470,
+        "sha256": "4dca4c88284d727dd6b78ac7ace9355209f8ab7f845f95e79f27db0cce02eef0",
+        "blob": "99dc89de6e90c0c2420bed61f84557cd48a0b3e3"
+      },
+      "candidate": {
+        "bytes": 9534,
+        "sha256": "211c924223df1d5f3da78bde4f3fd1e1d365eb9e6cf4e1eedf062e5ba65cea9f",
+        "blob": "b9cdfa70ca1b341ba9b87861627685535af2f22b"
+      },
+      "hunks": 1,
+      "add": 4,
+      "del": 1
+    }
+  ],
+  "unchanged_core_names": [
+    "worker_inputs.py",
+    "worker_proc_observation.py",
+    "worker_disk.py",
+    "run_stage.py"
+  ],
+  "actual": null,
+  "author_execution": 0,
+  "host_write": 0,
+  "ref_write": 0
+}
