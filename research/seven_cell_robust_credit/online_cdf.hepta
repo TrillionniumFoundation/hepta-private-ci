@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_online_cdf
+exports(online_cdf)
+fn online_cdf(old:u64,part:u64,total:u64,prior:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,part:u64,total:u64,prior:u64)
+  scale:u64 = const() {"value":17592186044416}
+  framecap:u64 = const() {"value":8192}
+  first:u64 = const() {"value":1}
+  priorcap:u64 = const() {"value":262144}
+  c0:bool = compare.le(old,scale)
+  c1:bool = compare.le(part,total)
+  c2:bool = compare.le(total,framecap)
+  c3:bool = compare.le(first,prior)
+  c4:bool = compare.le(prior,priorcap)
+  c01:bool = bool.and(c0,c1)
+  c34:bool = bool.and(c3,c4)
+  c012:bool = bool.and(c01,c2)
+  valid:bool = bool.and(c012,c34)
+  branch valid apply(old,part,total,prior) error()
+block apply(h:u64,k:u64,n:u64,w:u64)
+  three:u64 = const() {"value":3}
+  factor:u64 = const() {"value":47}
+  one:u64 = const() {"value":1}
+  raw:u64 = int.shl.checked(n,three)
+  den:u64 = int.add.checked(raw,w)
+  smoothing:u64 = int.mul.checked(h,w)
+  data:u64 = int.shl.checked(k,factor)
+  top:u64 = int.add.checked(data,smoothing)
+  half:u64 = int.shr.checked(den,one)
+  rounded:u64 = int.add.checked(top,half)
+  next:u64 = int.div.checked(rounded,den)
+  ret(next)
+block error()
+  reject:u64 = const() {"value":17592186044417}
+  ret(reject)
+end
