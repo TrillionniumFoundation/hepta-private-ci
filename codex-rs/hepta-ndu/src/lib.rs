@@ -263,6 +263,7 @@ pub use projection_store::NduProjectionStoreV1;
 pub use protocol::NduIterationContextV1;
 pub use protocol::NduIterationReceiptV1;
 pub use protocol::bind_solver_iteration_receipt_v1;
+pub use protocol::solve_preference_target_with_context_v1;
 pub use recursive::RecursiveUtilityError;
 pub use recursive::RecursiveUtilityPath;
 pub use recursive::RecursiveUtilityReceipt;
