@@ -1,0 +1,9 @@
+# 联合 v6 实际未完成：旧目录变化触发编译终止
+
+固定源码6f6d40552b703486e69af7467f87e2418a78c47a。H 1a2acd38444-d253-25d05实际返回1、完整持久终态、stdout211 B/stderr0 B双EOF。六项profile实际全部通过；worker编译未完成，borrow/runtime/memory/audio全部未运行，合计6/40。
+
+compile命令在262.530447308秒时因disk meter的retained_failed_root_unchanged首错终止，returncode=-9，wait_returned与waitpid_ECHILD为true，process_group_absent仍false。sample13完整累计12737513394 B，低于原20GiB帽；sample14旧v1记录由1658074926 B/60642 entries变为1419654506 B/60498 entries。它只说明净少144项、238420420 B；摘要不能恢复具体新增、删除、改名或写入者，不能据此归因Cargo GC。
+
+100项源首末相等；原cache1278项两遍完整核，new cache2268项343508292 B两遍内容pins相等；10项metadata改变，记录包括link count/ctime变化，因此未称整个metadata相等。v2–v5原失败与cadence资格首末保持。原目录不变门实际失败与process-group未消失字段均未改写。
+
+Root全文核收4019941 B RESULT、两个命令receipt、profile stdout、compile stderr与清单。RESULT按八个无损base64片保存并附完整join索引；长stderr另存原字节base64。完整Cargo stdout与PATCHED_TREE_MANIFEST仍保留native清单路径，当前未宣称Root完整重读所有13原件。失败的源、原件和输出目录保持；后继需先核当前原unit与固定输入，再决定可审阅的复用方案。
