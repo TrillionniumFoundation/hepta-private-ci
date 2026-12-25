@@ -858,10 +858,11 @@ mod tests {
         #[cfg(not(unix))]
         let codex_home = TempDir::new();
         let codex_home = codex_home.expect("create private test Codex home");
-        let config = Arc::new(build_test_config_for_codex_home(codex_home.path()).await);
-        let state_db = init_state_db(config.as_ref())
+        let mut config = build_test_config_for_codex_home(codex_home.path()).await;
+        let state_db = init_state_db(&mut config)
             .await
             .expect("state db should initialize for in-process test");
+        let config = Arc::new(config);
         let client = InProcessAppServerClient::start(InProcessClientStartArgs {
             arg0_paths: Arg0DispatchPaths::default(),
             config,
