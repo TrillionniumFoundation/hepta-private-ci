@@ -625,3 +625,180 @@ async fn settlement_rereads_registration_and_revocation_inside_the_commit_transa
 
 #[path = "settlement_issuer_tests.rs"]
 mod issuer_boundary;
+
+async fn dispatched(
+    store: &AuthBusAuthorityStore,
+    reservation: &QuotaReservation,
+) -> QuotaReservation {
+    store
+        .mark_dispatch_attempted(
+            &reservation.reservation_id,
+            reservation.revision,
+            reservation.effect_digest,
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
+        )
+        .await
+        .expect("mark dispatch")
+}
+
+async fn assert_accounting_unchanged(
+    store: &AuthBusAuthorityStore,
+    reservation: &QuotaReservation,
+    quota: &QuotaSnapshot,
+) {
+    assert_eq!(
+        store
+            .reservation(&reservation.reservation_id)
+            .await
+            .expect("read unchanged reservation"),
+        *reservation
+    );
+    assert_eq!(
+        store
+            .quota_snapshot(&reservation.quota_key)
+            .await
+            .expect("read unchanged quota"),
+        *quota
+    );
+}
+
+#[tokio::test]
+async fn terminal_replay_rechecks_signature_route_identity_and_expiry() {
+    let (_root, store, _decision, reservation) = configured().await;
+    let reservation = dispatched(&store, &reservation).await;
+    let key = SigningKey::from_bytes(&[92; 32]);
+    enroll_settlement(&store, &key).await;
+    let signed = evidence(
+        &key,
+        &reservation,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
+    let settled = store
+        .settle(&signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+        .await
+        .expect("first terminal commit");
+    let terminal = store
+        .reservation(&reservation.reservation_id)
+        .await
+        .expect("terminal reservation");
+    let quota = store
+        .quota_snapshot(&reservation.quota_key)
+        .await
+        .expect("terminal quota");
+
+    let mut bad_signature = SignedSettlementEvidence {
+        claims: signed.claims.clone(),
+        signature: signed.signature.clone(),
+    };
+    bad_signature.signature[0] ^= 1;
+    assert!(matches!(
+        store
+            .settle(&bad_signature, sample(/*revision*/ 7, /*wall_time_ms*/ 1_700))
+            .await,
+        Err(AuthBusAuthorityError::InvalidSettlementSignature)
+    ));
+    assert_accounting_unchanged(&store, &terminal, &quota).await;
+
+    let mut wrong_route = signed.claims.clone();
+    wrong_route.operation_id = id("operation:other");
+    let wrong_route = SignedSettlementEvidence {
+        signature: key.sign(&wrong_route.signing_bytes()).to_bytes().into(),
+        claims: wrong_route,
+    };
+    assert!(matches!(
+        store
+            .settle(&wrong_route, sample(/*revision*/ 8, /*wall_time_ms*/ 1_800))
+            .await,
+        Err(AuthBusAuthorityError::SettlementEvidenceMismatch)
+    ));
+    assert_accounting_unchanged(&store, &terminal, &quota).await;
+
+    let mut wrong_epoch = signed.claims.clone();
+    wrong_epoch.key_epoch = Generation::new(/*value*/ 2).expect("generation");
+    let wrong_epoch = SignedSettlementEvidence {
+        signature: key.sign(&wrong_epoch.signing_bytes()).to_bytes().into(),
+        claims: wrong_epoch,
+    };
+    assert!(matches!(
+        store
+            .settle(&wrong_epoch, sample(/*revision*/ 9, /*wall_time_ms*/ 1_900))
+            .await,
+        Err(AuthBusAuthorityError::IssuerMissing)
+    ));
+    let mut wrong_issuer = signed.claims.clone();
+    wrong_issuer.issuer_id = id("issuer:other");
+    let wrong_issuer = SignedSettlementEvidence {
+        signature: key.sign(&wrong_issuer.signing_bytes()).to_bytes().into(),
+        claims: wrong_issuer,
+    };
+    assert!(matches!(
+        store
+            .settle(&wrong_issuer, sample(/*revision*/ 10, /*wall_time_ms*/ 2_000))
+            .await,
+        Err(AuthBusAuthorityError::IssuerMissing)
+    ));
+    assert_accounting_unchanged(&store, &terminal, &quota).await;
+    assert_eq!(
+        store
+            .settle(&signed, sample(/*revision*/ 11, /*wall_time_ms*/ 2_100))
+            .await
+            .expect("unchanged authenticated terminal replay"),
+        settled
+    );
+    assert!(matches!(
+        store
+            .settle(&signed, sample(/*revision*/ 12, /*wall_time_ms*/ 3_600))
+            .await,
+        Err(AuthBusAuthorityError::InvalidSettlementEvidence)
+    ));
+    assert_accounting_unchanged(&store, &terminal, &quota).await;
+}
+
+#[tokio::test]
+async fn terminal_replay_rejects_a_revoked_cached_issuer() {
+    let (root, store, _decision, reservation) = configured().await;
+    let reservation = dispatched(&store, &reservation).await;
+    let key = SigningKey::from_bytes(&[93; 32]);
+    let cached = enroll_settlement(&store, &key).await;
+    let signed = evidence(
+        &key,
+        &reservation,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
+    store
+        .settle(&signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+        .await
+        .expect("first terminal commit");
+    let terminal = store
+        .reservation(&reservation.reservation_id)
+        .await
+        .expect("terminal reservation");
+    let quota = store
+        .quota_snapshot(&reservation.quota_key)
+        .await
+        .expect("terminal quota");
+    let other = AuthBusAuthorityStore::open(&root.path().join("authbus.sqlite"))
+        .await
+        .expect("open independent authority handle");
+    other
+        .revoke_issuer(
+            IssuerPurpose::Settlement,
+            &cached.issuer_id,
+            cached.key_epoch,
+            /*expected_revision*/ 1,
+        )
+        .await
+        .expect("revoke terminal signer");
+    assert_eq!(cached.state, crate::IssuerLifecycleState::Active);
+    assert!(matches!(
+        store
+            .settle(&signed, sample(/*revision*/ 7, /*wall_time_ms*/ 1_700))
+            .await,
+        Err(AuthBusAuthorityError::SettlementIssuerRevoked)
+    ));
+    assert_accounting_unchanged(&store, &terminal, &quota).await;
+}

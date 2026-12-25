@@ -233,7 +233,21 @@ impl AuthBusAuthorityStore {
         let reservation_id = &evidence.claims.reservation_id;
         let mut reservation = load_reservation(&mut tx, reservation_id).await?;
         let mut quota = load_quota(&mut tx, &reservation.quota_key).await?;
-        let raw_digest = evidence.receipt_digest();
+        let issuer = load_issuer(
+            &mut tx,
+            IssuerPurpose::Settlement,
+            &evidence.claims.issuer_id,
+            evidence.claims.key_epoch,
+        )
+        .await?;
+        self.require_key(&issuer.verifying_key)?;
+        let authenticated = evidence.authenticate(
+            &issuer,
+            &reservation.reservation_id,
+            &reservation.operation_id,
+            time.wall_time_ms,
+        )?;
+        let raw_digest = authenticated.evidence_digest();
         if matches!(
             reservation.state,
             ReservationState::Settled | ReservationState::Released
@@ -253,20 +267,6 @@ impl AuthBusAuthorityStore {
         ) {
             return Err(AuthBusAuthorityError::InvalidTransition);
         }
-        let issuer = load_issuer(
-            &mut tx,
-            IssuerPurpose::Settlement,
-            &evidence.claims.issuer_id,
-            evidence.claims.key_epoch,
-        )
-        .await?;
-        self.require_key(&issuer.verifying_key)?;
-        let authenticated = evidence.authenticate(
-            &issuer,
-            &reservation.reservation_id,
-            &reservation.operation_id,
-            time.wall_time_ms,
-        )?;
         if authenticated.claims().observed_at_ms < reservation.updated_at_ms {
             return Err(AuthBusAuthorityError::InvalidSettlementEvidence);
         }
