@@ -856,3 +856,12 @@ python restart_decouple_package.py "$out/tempo_job.py"
 (cd "$out" && python -c 'import tempo_job as a; a.run_context("shakespeare_bytes.txt")')
 (cd "$out" && python tempo_job.py)
 ```
+
+可变成本差的反传和增益写入。前两项只需权重与存档，第三项从原始文本复做每一次选择，第四项另存结果。
+
+```bash
+python check_restart_jet.py --native
+python check_restart_jet_fit.py
+python check_restart_jet_fit.py --root "$out"
+(cd "$out" && python "$src/restart_jet_fit.py" .)
+```
