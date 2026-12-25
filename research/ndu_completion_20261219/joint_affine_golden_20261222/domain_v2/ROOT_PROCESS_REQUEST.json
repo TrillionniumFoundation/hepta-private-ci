@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.root.golden-domain-v2.actual-request.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/execution_source_v2/run_affine_golden.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/AUTH_affine_golden_v2.json",
+      "--authorization-sha256",
+      "5a9b8bbd8a07ee1c06f8dbf2ea489b4f654101f1afb54677ca558e3f0eccc8e8"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-joint-affine-fit11-golden-domain-282018167c22-v2"
+  },
+  "authorization": {
+    "bytes": 911,
+    "sha256": "5a9b8bbd8a07ee1c06f8dbf2ea489b4f654101f1afb54677ca558e3f0eccc8e8"
+  },
+  "source_ref": "c45aeab4f53e885b57949b0b0da7a4c346aa4478",
+  "materialization": "exact create-only18 files and complete readback required before dispatch",
+  "actual_H": null
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.root.golden-domain-v2.source-review.v1",
+  "source_index_blob": "7b52439960fea0a08fc6629019d7d46d96f1dfff",
+  "patches": [
+    {
+      "patch": "core_v2/FIXTURE_PARAMETER.patch",
+      "hunks": 1,
+      "add": 3,
+      "del": 3,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "core_v2/PRODUCER_DOMAIN.patch",
+      "hunks": 4,
+      "add": 57,
+      "del": 6,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "core_v2/RUST_DOMAIN.patch",
+      "hunks": 4,
+      "add": 26,
+      "del": 3,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "execution_v2/ENTRY_DELTA.patch",
+      "hunks": 7,
+      "add": 20,
+      "del": 10,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "core_v2/RUST_FROM_ORIGINAL.patch",
+      "hunks": 1,
+      "add": 156,
+      "del": 0,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "payload_full_read": 25,
+  "payload_bytes": 152217,
+  "native_full_read": 17,
+  "native_bytes": 204505,
+  "freeze_manifest_map_exact": true,
+  "semantics": "Original fit11 model and original NumPy predictor unchanged; 14 positive dt0.75 states rebuilt via original initial/due/successor. Original unsupported dt1.0 retained as explicit pre-predict domain rejection. Two separate Rust tests unrun. Same-H runtime preflight and final identity/finite/serialization checks mandatory.",
+  "reviewed_entry_lines": 291,
+  "independent_review_scope": "Independent v1 source/domain-blocker audit; v2 author revision and Root source review. Not an independent execution claim.",
+  "actual_H": null,
+  "actual_numpy_prediction_returns": null,
+  "actual_Rust_tests": null
+}
