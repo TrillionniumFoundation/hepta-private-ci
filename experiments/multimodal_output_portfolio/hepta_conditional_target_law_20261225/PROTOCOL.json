@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.conditional-target.innovation-ndu.synthetic-protocol.v1",
+  "status_at_source_freeze": "source-only; no scientific execution before root publication",
+  "reference": {
+    "commit": "65f366d8fdfb29cb6cbd56bc40bbb1cf555be9a5",
+    "source_manifest_sha256": "85564470abd8597232e4ef5f7cae4dd1a06f1ffd57855138290eb20834b876f4",
+    "qualification_sha256": "18b33bb5c07ca886bced27096776a7c853020d92042dce4d4badb6d4d4c81c9d",
+    "results_commit": "c8ad3673e8e992abbae64449f120edc7c2463ed2",
+    "risk_kernel_sha256": "ca8bf68bbe87941f6e93cfeb463a2f6a8dbfbaf389bd0baf36e35c65c8113d39"
+  },
+  "physical_profile": {
+    "state_nodes": 21,
+    "edges": 20,
+    "ambient_state_coordinates": 400,
+    "mass_constraints": 8,
+    "refine_actions": [
+      "A",
+      "B"
+    ],
+    "innovations_per_action": [
+      -1,
+      1
+    ],
+    "innovation_probability": [
+      0.5,
+      0.5
+    ],
+    "qvi_ticks_per_refine": 16,
+    "max_refines": 2,
+    "actor_inputs": "current normalized boundary8 + fixed encoded input5 + depth/budget2",
+    "actor_probability_floor": "1/16 + (13/16) softmax",
+    "terminal_actor": "forced Emit, call still charged",
+    "eta": 4,
+    "abstract_unit_price": 0.0005,
+    "dynamic_work": "4+17*depth",
+    "static_bypass_work": "3+16*depth",
+    "cap": 38,
+    "fixed_preference_network_unchanged": true,
+    "target_law_conditioned_at_each_emit_before_recursion": true,
+    "target_law_factors_per_complete_atom": 1
+  },
+  "law_contracts": {
+    "general_score_snapshot": "complete finite joint law fixed when differentiating raw input; unequal support visible pixels are a mathematical score fixture, not the actual checkerboard completion posterior",
+    "masked_completion": "frozen affine law logits read only visible original x; all target support visible pixels copy x; total input VJP includes probability and support-image map derivatives",
+    "learned_from_real_data": false,
+    "realized_target_argument": false,
+    "policy_target_features": false,
+    "external_law_parameters_in_generator_optimizer": false,
+    "posterior_provider_runtime_cost_or_real_posterior_accuracy_claim": false
+  },
+  "fixture": {
+    "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+    "original_fixture_seed": 202612258,
+    "model_seed": 17,
+    "contexts": 3,
+    "generic_target_atoms_each": 3,
+    "local_direction_seed": 2026122591,
+    "full_direction_seed": 2026122592,
+    "map_direction_seed": 2026122593,
+    "generic_labels": [
+      [
+        0,
+        4,
+        9
+      ],
+      [
+        2,
+        2,
+        8
+      ],
+      [
+        7,
+        3,
+        8
+      ]
+    ],
+    "generic_probabilities": [
+      [
+        0.2,
+        0.5,
+        0.3
+      ],
+      [
+        0.4,
+        0.15,
+        0.45
+      ],
+      [
+        0.25,
+        0.35,
+        0.4
+      ]
+    ],
+    "law_support_templates": "explicit pixel-index formulas in conditional_qualification_support.py; no realized goal used"
+  },
+  "qualification": {
+    "central_steps": [
+      2e-05,
+      1e-05
+    ],
+    "local_scaled_tolerance": 3e-08,
+    "full_scaled_tolerance": 3e-07,
+    "singleton_and_permutation_max_abs": 3e-12,
+    "local_terminal_comparisons": 58,
+    "full_parameter_and_fixed_input_comparisons": 36,
+    "full_law_comparisons": 8,
+    "negative_control_comparisons": 4,
+    "frozen_map_total_input_comparisons": 6,
+    "total_central_comparisons": 112,
+    "independent_replay_paths": 21,
+    "independent_joint_atoms": 1890,
+    "preflight_and_identity_refusals": 17,
+    "negatives": [
+      "prior instead of target tilt",
+      "one shared root visible difference instead of per-node copy tilt",
+      "omitted frozen law map input chain",
+      "per-target implicit recursion then root mixture",
+      "independent target marginals instead of their joint law"
+    ],
+    "minimum_prior_gradient_difference": 1e-07,
+    "minimum_shared_copy_input_difference": 1e-09,
+    "minimum_map_input_difference": 1e-07,
+    "singleton_all_forward_words": true,
+    "singleton_all_generator_gradients_and_seven_static_routes": true,
+    "same_joint_support_exact_tv_modulus": true,
+    "first_failure_retained_without_same_source_retry": true,
+    "law_cotangents_bind_exact_tree_and_same_partial_input_object": true
+  },
+  "execution": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_conditional_target.py --teacher ORIGINAL_TEACHER --output NEW_ATTEMPT_DIRECTORY",
+    "scientific_child_timeout_seconds": 570,
+    "no_network_or_benchmark_input_needed": true,
+    "source_and_dependency_sha_before_and_after": true,
+    "full_fixture_gradient_state_arrays_and_original_stdout_stderr_retained": true
+  },
+  "scope": {
+    "benchmark_rows_read": 0,
+    "private_media_read": false,
+    "optimizer_updates": 0,
+    "validation_selection": 0,
+    "confirmation_517_access": 0,
+    "old_32_and_12_run_protocols_changed": false,
+    "unknown_real_target_law_learning_closed": false,
+    "continuous_time_limit_claim": false,
+    "global_optimality_claim": false
+  }
+}
