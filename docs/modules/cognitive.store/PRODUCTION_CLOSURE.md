@@ -1,166 +1,201 @@
 # cognitive.store production convergence
 
-Status: source candidate implementation plan and qualification contract.
+Status: source composition recorded; exact-candidate execution and deployment
+qualification remain separate gates.
 
-This document fixes the production ownership decision that was previously
-ambiguous between `hepta-cognitive-store` and `hepta-memory`.
+This document records the current ownership and recovery boundaries. The
+[technical guide](TECHNICAL.md) and [implementation map](IMPLEMENTATION_MAP.json)
+must describe the same source path and keep their execution claims tied to
+actual candidate receipts.
 
-## 1. Final ownership decision
+## 1. Ownership and current composition
 
-`codex-hepta-cognitive-store` is the product-facing authoritative owner of the
-memory and knowledge-fact domains.
+`codex-hepta-cognitive-store` exposes the canonical cognitive-store contracts and
+durable façade. Its [library root](../../../codex-rs/hepta-cognitive-store/src/lib.rs)
+compiles `durable` and `v2`. The [durable façade](../../../codex-rs/hepta-cognitive-store/src/durable.rs)
+re-exports the physical owner and writer/recovery types; it does not allocate a
+second database or introduce an independent persistence owner.
 
-`codex-hepta-memory` remains the physical SQLite durability engine and may own
-backend implementation details, migrations, projection tables and local
-transaction helpers. It is not a second product-facing cognitive-store
-boundary.
+The configured production mutation path is composed by
+[`AgentdProductionWriterHost`](../../../codex-rs/hepta-agentd/src/production_writer_host.rs):
 
-The canonical product composition is:
+| Boundary | Current source and responsibility |
+| --- | --- |
+| Host entry | `AgentdProductionWriterHost::open` delegates to `open_with_recovery`, requiring an exact-current-cut recovery input and externally verified production authority. |
+| Durable recovery | `DurableCognitiveStore::open_with_recovery` uses the physical `hepta-memory::CognitiveStore` owner. |
+| Writer acquisition | `ProductionDurableWriter::open_with_live_verifier` retains the authority verifier and acquires the owner writer generation. |
+| Product mutations | The host exposes the sealed `ProductionCognitiveMutation` capability for `remember_with_kg`, `correct_with_kg` and `forget_with_kg`. |
+| Durable state | The physical owner commits source, memory, KG and provenance changes in the existing SQLite database and its registered active generation. |
 
-```text
-product / agentd / observation
-        |
-        v
-codex-hepta-cognitive-store::ProductionCognitiveStore
-        |  authority + writer fence + owner boundary
-        v
-codex-hepta-memory::CognitiveStore
-        |  SQLite WAL/FULL + append-only durable tables
-        v
-cognitive_1.sqlite3
-```
+The [Agentd runtime](../../../codex-rs/hepta-agentd/src/runtime.rs) reuses the
+recovered host's cognitive store when a production writer host is configured.
+Without that host it can open the ordinary cognitive runtime after generation
+checks; this ordinary open does not establish the independently witnessed
+recovery or sealed production-mutation capability described above. Product
+operation composition requires the recovered writer host.
 
-Product code must not acquire a raw durable cognitive backend in order to
-perform authoritative writes. Qualification tests may exercise the backend
-directly, but those call sites are not production composition evidence.
+`AgentdProductionWriterHost::open_with_store` is gated by
+`qualification-cognitive-write`. It does not retain a live verifier or expose
+the host's production mutation capability. Its fixture results must remain
+identified by that feature profile.
 
 ## 2. Memory and knowledge-fact authority
 
-The durable memory ledger is the append-only `memory_revisions` family plus its
-citations and current-head projection.
+The durable memory ledger is the append-only `memory_revisions` family with its
+citations and current-head projection. Durable knowledge facts belong to the
+KG revision tables, including `kg_revision_fact_sets`, `kg_revision_entities`
+and `kg_revision_relations`, with their immutable citation/count invariants.
+The physical implementation is
+[`hepta-memory::CognitiveStore`](../../../codex-rs/hepta-memory/src/cognitive_store.rs).
 
-The durable knowledge-fact ledger is the append-only KG revision family:
+The in-memory [`AdmittedCognitiveStoreV2`](../../../codex-rs/hepta-cognitive-store/src/v2.rs)
+provides bounded semantic ledger, image and snapshot behavior. It does not
+replace the SQLite owner. `append_admitted_with_canonical_shadow` and
+`bind_canonical_event_to_durable_receipt` expose semantic observation/binding
+surfaces with deny-all authority. Their qualification tests and receipt checks
+do not establish that every normal runtime caller invokes those surfaces.
 
-- `kg_revision_fact_sets`
-- `kg_revision_entities`
-- `kg_revision_relations`
-- associated immutable citation/count invariants
+V2 and durable-owner lifecycle rules need an explicit compatibility mapping.
+The durable owner rejects resurrection from a tombstoned memory to an active
+memory; a subsequent authorized forget can advance the tombstoned revision.
+Replacing this behavior with V2's terminal-tombstone rule would change the
+product contract. Snapshot lease bounds and canonical-event/receipt binding
+also require their own tests before any broader equivalence claim.
 
-`MemoryKind::Fact` and the V2 `KnowledgeFactRecordV2`/frontier are semantic
-oracle and snapshot representations. They are not a second independently
-writable durable fact database. This resolves the previous ambiguity: the
-canonical durable fact authority is the SQLite KG revision chain, while V2
-fact records are deterministic projections used to verify owner semantics.
+## 3. Single-writer and mutation boundary
 
-## 3. Single-writer rule
+The configured product host must satisfy the following source contracts:
 
-A production mutation is legal only when all of the following hold:
+1. An independently authenticated exact-current-cut input and an externally
+   verified `ProductionAuthorityLease` identify the owner and recovery state.
+2. Recovery retains the exclusive store fence while the recovered writer is
+   admitted. The writer's OS lock, lease head and requested generation must
+   agree with the grant-bound owner/fence state.
+3. The retained verifier is checked again for production semantic mutation;
+   revocation must stop the write without advancing the durable cut.
+4. The sealed mutation capability performs operation admission, source/memory/KG
+   changes and provenance completion within the owner transaction.
+5. Failed semantic validation or native integrity validation must preserve the
+   transaction boundary and the appropriate durable outcome.
 
-1. the caller enters through `ProductionCognitiveStore`;
-2. an externally verified `ProductionAuthorityLease` matches the Agent owner;
-3. the grant-bound fencing token and authority/owner epochs match;
-4. `ProductionDurableWriter` holds the process-lifetime OS writer lock;
-5. the active lease head matches the requested generation;
-6. the SQLite transaction and append-only revision/CAS invariants succeed.
+The host shares the recovered owner with its read runtime. Tests that open the
+physical owner directly remain owner-level qualification; they do not prove
+the configured product-host composition by themselves.
 
-The lower-level raw-store constructor in Agentd is qualification-only and is
-kept solely for existing fixtures. It must not be used by product startup.
+## 4. Reopen and recovery guarantees
 
-## 4. Reopen, recovery and rollback protection
+### Ordinary durable reopen
 
-There are two distinct guarantees and they must not be conflated.
+`DurableCognitiveStore::open` opens/migrates and verifies the selected active
+SQLite generation. A close/reopen qualification must compare the selected
+database path, committed content and complete recovery anchor at the relevant
+cut. Capture a writer's comparison anchor after its intended lease release,
+because lease transitions are themselves durable state changes.
 
-### Durable reopen
+The real owner tests in
+[`cognitive_store_tests.rs`](../../../codex-rs/hepta-memory/src/cognitive_store_tests.rs)
+cover committed source retry through a live WAL and after awaited pool closure.
+The product tests in
+[`cognitive_store_product_writer.rs`](../../../codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs)
+exercise recovered host mutations and reopen. Their exact selected identities,
+feature graph and assertions must accompany any retirement-equivalence claim.
 
-Ordinary `ProductionCognitiveStore::open` opens/migrates the SQLite store,
-verifies required schema/integrity and reconstructs the same durable logical cut.
-The owner crate contains a mutate/drop/reopen test that compares exact recovery
-anchors before and after reopen.
+### Writable exact-cut recovery
 
-### Rollback-sensitive recovery admission
+Writable recovery is source-implemented in
+[`cognitive_store_recovery.rs`](../../../codex-rs/hepta-memory/src/cognitive_store_recovery.rs).
+It retains file descriptors and a store fence, bounds copying of database/WAL/
+journal state into a private generation, checks the independent current cut and
+production authority, verifies/checkpoints the copy and publishes the active
+generation. The host's `open` path calls this recovery boundary; it does not
+substitute an ordinary open when the requested recovery fails.
 
-`ProductionCognitiveStore::open_with_recovery` delegates to the descriptor-safe
-recovery boundary. It never falls back to ordinary open when recovery semantics
-were requested. The current `codex-state` backend still intentionally returns
-`Unavailable` for writer recovery until a descriptor-backed SQLite VFS,
-non-reconnecting writer connection and current writer fence are implemented.
-
-Therefore an exact-current-cut anchor is currently qualification evidence and a
-cold-image integrity input, not permission to resume a writer. No document may
-claim descriptor-bound writer recovery is complete until that backend exists and
-its fault-injection tests pass.
+The source implementation and the presence of
+[recovery tests](../../../codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs)
+are separate from successful exact-candidate execution and target-host
+qualification. An anchor captured from the same database is a useful test
+observation; a deployment host still has to authenticate its currentness
+independently before using it to admit a writer.
 
 ## 5. Legacy-to-owner cutover
 
-The repository currently uses the same `cognitive_1.sqlite3` durable format, so
-this convergence does not require copying durable records into a second database.
-The migration is a route/authority cutover, not a data duplication migration.
+The existing SQLite format remains the physical authority. Route convergence
+must preserve its memory, tombstone, citation, KG and provenance state; it does
+not introduce a dual-write phase.
 
-For an existing installation:
+For an intended installation transition:
 
-1. stop new production cognitive writes;
-2. drain local durable outbox work to a recorded watermark;
-3. release or expire the old production writer lease;
-4. capture an exact recovery anchor and counts/frontiers;
-5. verify `memory_revisions`, tombstones, citations, KG revision fact sets,
-   entities and relations against their declared invariants;
-6. start the new binary with the same durable database and a strictly newer
-   externally verified writer generation/epoch;
-7. open the writer only through `ProductionCognitiveStore`;
-8. capture the post-open anchor and verify that the pre-cutover logical cut is
-   unchanged before admitting a new mutation;
-9. perform one canary mutation, reopen the store, and verify the new cut;
-10. publish the new route/generation only after exact-head and synthetic-merge
-    qualification evidence is green.
+1. Quiesce new production writes and reconcile durable outbox outcomes to a
+   recorded watermark.
+2. Complete the supported old-writer lease transition and retain its terminal
+   state together with an independently authenticated current-cut witness.
+3. Verify the database/schema and memory/KG lineage invariants required by the
+   candidate binary.
+4. Supply the recovered host with that witness and externally verified authority.
+   Resuming an existing active generation and acquiring a successor generation
+   are different owner operations; qualification must exercise the intended one.
+5. Compare the recovered logical cut and any explicitly expected writer-lease
+   changes before admitting a semantic mutation. Writer acquisition must not be
+   mistaken for an unchanged whole-database anchor when it adds lease events.
+6. Execute a canary mutation through the sealed host capability, reconcile its
+   outcome and verify the resulting cut after reopen.
+7. Promote the route only with current exact-candidate and deterministic merge
+   evidence plus the deployment's acceptance record.
 
-No dual-write phase is permitted.
+The host must not manufacture a current-cut witness or authority grant in order
+to complete these steps.
 
 ## 6. Rollback
 
-Rollback is route based and preserves the same compatible SQLite state:
+Rollback requires a compatible reader/writer and the supported authority/lease
+transition for the current durable state:
 
-1. stop the new writer and drain/reconcile known local outcomes;
-2. release/rollback its lease and record the terminal lease head;
-3. verify the durable cut and schema are readable by the rollback binary;
-4. acquire a fresh rollback generation/authority lease; never reuse the old
-   active fence;
-5. reopen the same durable database through the authoritative owner seam;
-6. verify memory/KG counts, tombstones and frontiers before resuming writes.
+1. Quiesce the candidate writer and reconcile known durable outcomes.
+2. Record its terminal lease state and verify schema/format compatibility with
+   the rollback binary.
+3. Obtain the externally verified recovery/lease inputs for the intended writer
+   transition; an old active fence is not a substitute for that transition.
+4. Reopen through the supported recovered host boundary and verify the current
+   memory/KG cut before admitting writes.
 
-If schema compatibility is not satisfied, rollback stops. Restoring an old
-backup without an independently current witness is forbidden because it can
-resurrect deleted or superseded facts.
+If compatibility or independently current recovery evidence is absent, rollback
+qualification remains open. Logical tombstones do not prove physical erasure,
+backup deletion, derived-artifact revocation or model unlearning.
 
-## 7. Required production qualification
+## 7. Required qualification and source retirement
 
-The claim boundary may be raised to `productionImplementation=true` only after
-all repository-controlled checks below are green on the exact candidate and its
-deterministic base merge:
+The following evidence must identify the exact candidate, selected tests,
+feature graph and terminal result before the corresponding execution claim is
+raised:
 
-- `codex-hepta-cognitive-store` package tests, including durable SQLite reopen;
-- `codex-hepta-memory` package tests;
-- `codex-hepta-agentd` product composition tests;
-- strict Clippy/all-target compilation;
-- one-process writer exclusion and stale grant/epoch cases;
-- real SQLite CAS/concurrent writer tests;
-- migration/cutover idempotency and rollback compatibility checks;
-- module registry/docs/implementation-map validation.
+- Current cognitive-store semantic tests, including snapshot/image and
+  event/receipt compatibility assertions.
+- Physical memory-owner tests for WAL/close/reopen, CAS, transaction rollback,
+  migration and lease ownership.
+- Default product-host tests for exact-cut recovery, sealed semantic writes,
+  authority revocation and persistence of the final released cut. Qualification
+  feature fixtures remain a separate result.
+- Explicit child-process crash/reopen cases, with ignored tests selected
+  deliberately rather than counted from their source presence.
+- The intended native/default consumer graph and relevant strict compilation
+  checks, plus deployment-specific performance and platform evidence.
+- Consistent module registry, implementation map and documentation statements.
 
-Descriptor-bound corruption recovery is a separate blocking capability. Until
-`codex-state` can safely return an identity-bound durable writer pool, the
-recovery claim remains explicitly incomplete even if ordinary durable reopen is
-qualified.
+Before retiring a superseded source/test pair, map every old observable
+invariant to current reachable tests, qualify any missing assertions, remove
+stale route descriptions and verify that the original blobs remain recoverable
+from an independently checked backup. Recheck Rust module roots, build inputs,
+oracle manifests, references and documentation inventory on the retirement
+candidate. Keep that deletion separate from semantic changes and their tests.
 
 ## 8. Claim vocabulary
 
-Use these terms consistently:
-
-- **semantic oracle implemented**: V2 invariants exist and are tested;
-- **durable owner composed**: product path enters through
-  `ProductionCognitiveStore` and uses the SQLite backend;
-- **production implementation proved**: exact candidate tests/CI establish the
-  composed source implementation;
-- **recovery admission proved**: descriptor-bound writer recovery plus current
-  witness/fence is tested;
-- **activated / accepted / released**: external lifecycle states, never inferred
-  from source implementation.
+- **Source composition recorded**: the referenced host, façade, writer and
+  physical owner exist with the documented call relationships.
+- **Candidate execution qualified**: terminal receipts identify the exact
+  source, tested feature graph, real selected test identities and observed
+  outcomes.
+- **Recovery admission qualified**: exact-cut, descriptor/fence and authority
+  behavior have passed their required tests on the stated candidate/platform.
+- **Activated / accepted / released**: external lifecycle decisions with their
+  own records; source mappings and test fixtures do not imply these states.

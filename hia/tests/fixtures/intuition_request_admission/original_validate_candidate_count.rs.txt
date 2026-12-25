@@ -1,0 +1,6 @@
+pub(crate) fn validate_candidate_count(count: usize) -> Result<(), CalibratedError> {
+    if !(1..=MAX_CANDIDATES).contains(&count) {
+        return Err(CalibratedError::CandidateCountOutOfRange);
+    }
+    Ok(())
+}

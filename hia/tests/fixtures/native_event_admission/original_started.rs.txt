@@ -1,0 +1,6 @@
+                if record.state != NativeReservationState::Dispatching
+                    || record.dispatch_rejection.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_identity(&turn_id, "native turn")?;

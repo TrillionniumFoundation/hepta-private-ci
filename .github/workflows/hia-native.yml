@@ -1,0 +1,375 @@
+name: HIA native owners
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "hia/**"
+      - "codex-rs/**"
+      - "justfile"
+      - "scripts/run-nextest.py"
+      - "scripts/just-shell.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/test_hepta_ci_v8.py"
+      - "scripts/codex_package/**"
+      - ".github/workflows/hia-native.yml"
+      - ".github/actions/setup-rusty-v8/**"
+      - ".github/scripts/rusty_v8_bazel.py"
+  push:
+    branches: ["main", "rewrite/hia-native"]
+    paths:
+      - "hia/**"
+      - "codex-rs/**"
+      - "justfile"
+      - "scripts/run-nextest.py"
+      - "scripts/just-shell.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/test_hepta_ci_v8.py"
+      - "scripts/codex_package/**"
+      - ".github/workflows/hia-native.yml"
+      - ".github/actions/setup-rusty-v8/**"
+      - ".github/scripts/rusty_v8_bazel.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}::${{ github.event.pull_request.head.ref || github.ref_name }}"
+  # Supersede unfinished validation of older commits in the same PR or branch.
+  # Cancelled runs keep their logs and cannot satisfy the aggregate success gate.
+  cancel-in-progress: true
+
+jobs:
+  consumers:
+    name: consumer-${{ matrix.consumer_mode }}
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer_mode: [default, native]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_CONSUMER_MODE: "${{ matrix.consumer_mode }}"
+      CARGO_BUILD_JOBS: "2"
+      # Keep debug assertions and overflow checks; omit debug info and incremental caches.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Create task temporary directory
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          temporary = Path(os.environ["RUNNER_TEMP"]) / ("hia-native-" + os.environ["HIA_CONSUMER_MODE"] + "-tmp")
+          temporary.mkdir()
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              for name in ("TMPDIR", "TMP", "TEMP"):
+                  print(f"{name}={temporary}", file=output)
+          PY
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: source
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read exact compiler and Rust revisions
+        id: lock
+        working-directory: source
+        run: |
+          python3 - <<'PY'
+          import json, os, re, tomllib
+          from pathlib import Path
+          lock = json.loads(Path("hia/toolchain.json").read_text())
+          match = re.fullmatch(r"https://github.com/([^/]+/[^/]+)", lock["repository"])
+          if not match or not re.fullmatch(r"[0-9a-f]{40}", lock["revision"]):
+              raise ValueError("expected a GitHub repository and an exact Hepta commit")
+          rust = tomllib.loads(Path("codex-rs/rust-toolchain.toml").read_text())["toolchain"]["channel"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("repository=" + match[1].removesuffix(".git"), file=output)
+              print("revision=" + lock["revision"], file=output)
+              print("rust=" + rust, file=output)
+          PY
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: "${{ steps.lock.outputs.repository }}"
+          ref: "${{ steps.lock.outputs.revision }}"
+          path: compiler
+          persist-credentials: false
+          # A private compiler repository needs a separate read-only token.
+          token: "${{ secrets.HEPTA_READ_TOKEN || github.token }}"
+
+      - name: Fetch only the declared historical oracle
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess
+          from pathlib import Path
+          rows = json.loads(subprocess.check_output(
+              ["python3", "source/hia/validate.py", "--list-oracles"], text=True))
+          auth = base64.b64encode(("x-access-token:" + os.environ["GH_TOKEN"]).encode()).decode()
+          env = {**os.environ, "GIT_CONFIG_COUNT": "3",
+                 "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
+                 "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic " + auth,
+                 "GIT_CONFIG_KEY_1": "remote.origin.promisor", "GIT_CONFIG_VALUE_1": "true",
+                 "GIT_CONFIG_KEY_2": "remote.origin.partialclonefilter", "GIT_CONFIG_VALUE_2": "blob:none"}
+          workspaces = {"operations-claim": "hia-native-original-operations-claim",
+                        "ndu-fixed": "hia-native-original-ndu-fixed"}
+          for row in rows:
+              subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
+                              "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
+              raw = subprocess.check_output(["git", "-C", "source", "cat-file", "blob",
+                                             row["revision"] + ":" + row["path"]], env=env)
+              if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+                  raise ValueError("historical oracle hash differs")
+              if "workspace" in row:
+                  if row["workspace"] not in workspaces:
+                      raise ValueError("unknown historical workspace")
+                  tree = subprocess.check_output(["git", "-C", "source", "rev-parse",
+                                                  row["revision"] + "^{tree}"], env=env, text=True).strip()
+                  if tree != row["tree"]:
+                      raise ValueError("historical workspace tree differs")
+                  directory = Path(os.environ["RUNNER_TEMP"]) / workspaces[row["workspace"]]
+                  subprocess.run(["git", "-C", "source", "worktree", "add", "--detach",
+                                  str(directory), row["revision"]], check=True, env=env)
+          PY
+
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: "${{ steps.lock.outputs.rust }}"
+
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: just@1.51.0,nextest@0.9.154
+
+      - name: Prepare checksum-verified V8 artifacts
+        working-directory: source
+        env:
+          CODEX_REPO_ROOT: "${{ github.workspace }}/source"
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Install fixed DotSlash for existing integration tests
+        run: |
+          dotslash_install_dir="$(mktemp -d "${RUNNER_TEMP}/hia-dotslash.XXXXXX")"
+          curl --fail --location --retry 3 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$dotslash_install_dir/dotslash.tar.gz"
+          printf '%s  %s\n' \
+            ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$dotslash_install_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$dotslash_install_dir/dotslash.tar.gz" -C "$dotslash_install_dir"
+          sudo install -m 0755 "$dotslash_install_dir/dotslash" /usr/local/bin/dotslash
+          dotslash --version
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap apparmor-profiles
+
+      - name: Load Ubuntu bwrap namespace profile
+        run: |
+          apparmor_userns_before="$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)"
+          sudo install -m 0644 \
+            /usr/share/apparmor/extra-profiles/bwrap-userns-restrict \
+            /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = "$apparmor_userns_before"
+
+      - name: Verify Linux runtime prerequisites
+        working-directory: source/codex-rs
+        run: |
+          python3 ../hia/check_linux_runtime_prerequisites.py \
+            "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json" \
+            --require-apparmor-profile
+
+      - name: Prepare the pinned native source CLI from cold sources
+        run: |
+          python3 -B source/hia/native_source_preparation.py \
+            --hepta-root "${{ github.workspace }}/compiler" \
+            --output "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+
+      - name: Test validation orchestration
+        working-directory: source
+        run: |
+          python3 scripts/test_hepta_ci_v8.py
+          python3 hia/tests/test_validate.py
+          python3 hia/tests/test_validation_matrix.py
+          python3 hia/tests/test_target_provenance.py
+          python3 hia/tests/test_native_source_preparation.py
+          python3 hia/tests/test_consumer_runtime.py
+          python3 hia/tests/test_linux_runtime_apparmor.py
+          python3 hia/tests/test_exec_server_version_support.py
+          python3 hia/tests/test_agentd_fixture_policy.py
+          python3 hia/tests/test_agentd_test_support.py
+          python3 hia/tests/test_app_server_test_support.py
+          python3 hia/tests/test_supervisor_test_support.py
+          python3 hia/tests/test_platform_manifest.py
+          python3 hia/tests/test_crash_fixture_policy.py
+          python3 hia/tests/test_artifact_fixture_policy.py
+          python3 hia/tests/test_memory_fixture_policy.py
+          python3 hia/tests/test_memory_owner_runtime.py
+          python3 hia/tests/test_cognitive_revision_cli.py
+          python3 hia/tests/test_cognitive_revision_dependencies.py
+          python3 hia/tests/test_validation_paths.py
+          python3 hia/tests/test_operations_claim_transition_workspace.py
+
+      - name: Test Linux sandbox library
+        id: linux_sandbox
+        # Independent owners still run; the combined gate below requires both results.
+        continue-on-error: true
+        working-directory: source
+        env:
+          CARGO_TARGET_DIR: "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+        run: |
+          set -o pipefail
+          python3 -B hia/target_provenance.py --repo "$PWD" --target "$CARGO_TARGET_DIR" \
+            --report "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json" \
+            -- just test -p codex-linux-sandbox --lib --locked --profile local --ignore-default-filter --no-tests fail --retries 0 --run-ignored all 2>&1 | tee "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log"
+
+      - name: Build B1-B3 and validate current owners
+        id: native_owners
+        env:
+          HIA_SOURCE: "${{ github.workspace }}/compiler"
+          LINUX_SANDBOX_OUTCOME: "${{ steps.linux_sandbox.outcome }}"
+        run: |
+          qualifier_default_target="${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+          if [ "$LINUX_SANDBOX_OUTCOME" != "success" ]; then
+            qualifier_default_target="${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-owners-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+          fi
+          python3 source/hia/validate.py \
+            --native-source-producer "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/selection.json" \
+            --native-source-preparation "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}" \
+            --native-archive source/hia/native_archive.selection.json \
+            --native-elf-naming source/hia/native_elf_naming.selection.json \
+            --native-elf-shared source/hia/native_elf_shared.selection.json \
+            --consumer-mode "${{ matrix.consumer_mode }}" \
+            --default-target-dir "$qualifier_default_target" \
+            --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
+            --ndu-original-workspace "${{ runner.temp }}/hia-native-original-ndu-fixed" \
+            --output "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+
+      - name: Require Linux sandbox and native owner results
+        if: always()
+        env:
+          LINUX_SANDBOX_OUTCOME: "${{ steps.linux_sandbox.outcome }}"
+          NATIVE_OWNERS_OUTCOME: "${{ steps.native_owners.outcome }}"
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = {"linux_sandbox": os.environ["LINUX_SANDBOX_OUTCOME"],
+                     "native_owners": os.environ["NATIVE_OWNERS_OUTCOME"]}
+          print(json.dumps(results, sort_keys=True))
+          raise SystemExit(0 if all(value == "success" for value in results.values()) else 1)
+          PY
+
+      - name: Retain compact qualification evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-native-evidence-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: |
+            ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.jsonl
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/native-source-preparation/
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*-runtime.py
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Retain reports and failures
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: |
+            ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native
+            ${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/policy
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/exec-server-fixtures
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+          if-no-files-found: warn
+          retention-days: 14
+
+  native:
+    name: native
+    if: ${{ always() }}
+    needs: consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: source
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Read the exact compiler revision for evidence admission
+        id: lock
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          lock = json.loads(Path("source/hia/toolchain.json").read_text())
+          match = re.fullmatch(r"https://github.com/([^/]+/[^/]+)", lock["repository"])
+          if not match or not re.fullmatch(r"[0-9a-f]{40}", lock["revision"]):
+              raise ValueError("expected a GitHub repository and exact Hepta commit")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("repository=" + match[1].removesuffix(".git"), file=output)
+              print("revision=" + lock["revision"], file=output)
+          PY
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: "${{ steps.lock.outputs.repository }}"
+          ref: "${{ steps.lock.outputs.revision }}"
+          path: compiler
+          persist-credentials: false
+          token: "${{ secrets.HEPTA_READ_TOKEN || github.token }}"
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: "hia-native-evidence-*-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ runner.temp }}/hia-native-matrix-reports"
+          merge-multiple: false
+      - name: Require complete default and native consumer evidence
+        env:
+          MATRIX_RESULT: "${{ needs.consumers.result }}"
+          EXPECTED_REVISION: "${{ github.sha }}"
+        run: |
+          python3 source/hia/validation_matrix.py \
+            --repo source \
+            --reports "${{ runner.temp }}/hia-native-matrix-reports" \
+            --native-source-producer \
+            --hepta-root "${{ github.workspace }}/compiler" \
+            --native-archive \
+            --native-elf-naming \
+            --native-elf-shared \
+            --expected-revision "$EXPECTED_REVISION" \
+            --job-result "$MATRIX_RESULT"

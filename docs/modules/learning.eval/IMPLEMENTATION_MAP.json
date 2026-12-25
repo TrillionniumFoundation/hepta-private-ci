@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
+    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.eval",
@@ -244,10 +244,74 @@
           "symbol": "ProductQualificationReceiptV1::validate_integrity"
         }
       ]
+    },
+    {
+      "operation": "ProductArtifactPayloadV1::new",
+      "designOperation": "bind_bounded_immutable_policy_payload",
+      "nativeSymbol": "ProductArtifactPayloadV1::new",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-types/src/digest.rs",
+          "symbol": "Digest32::of_bytes"
+        }
+      ],
+      "sourceSemantics": "The original API retains an immutable nonempty policy payload bounded by 16 MiB and binds its digest, size, generation, runtime and adapter semantics. Payload identity alone does not qualify model execution or registry admission.",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_product_artifact_binding_composed_host_execution_unproved",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs"
+      ]
+    },
+    {
+      "operation": "freeze_product_artifact_evaluation_plan_v1",
+      "designOperation": "freeze_exact_ordered_policy_artifacts",
+      "nativeSymbol": "freeze_product_artifact_evaluation_plan_v1",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+          "symbol": "freeze_product_evaluation_plan_v1"
+        }
+      ],
+      "sourceSemantics": "The original estimand is bound to ordered candidate and baseline payload identities before holdout release. Existing role, temporal, nuisance-model and signed qualification contracts remain authoritative.",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_product_artifact_binding_composed_host_execution_unproved",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs"
+      ]
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::evaluate_artifact_temporal_comparison",
+      "designOperation": "evaluate_exact_artifact_payload_pair",
+      "nativeSymbol": "ProductEvaluationRunnerV1::evaluate_artifact_temporal_comparison",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+          "symbol": "ProductEvaluationRunnerV1::evaluate_temporal_comparison"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+          "symbol": "ProductArtifactHoldoutProviderV1::release_after_consumption"
+        }
+      ],
+      "sourceSemantics": "Preflight payload mismatch consumes no holdout. The trusted provider receives the pinned bytes only after the existing fenced consumption, and a returned identity mismatch yields no evaluation receipt while retaining durable consumption. Exact-plan replay preserves the original provider retry contract and does not grant publication or activation authority.",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_product_artifact_binding_composed_host_execution_unproved",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs"
+      ]
     }
   ],
   "repositoryControlledGaps": [
-    "Obtain passing exact-head and ordered-parent synthetic-merge learning.eval qualification artifacts for the final immutable candidate."
+    "Obtain passing exact-head and ordered-parent synthetic-merge learning.eval qualification artifacts for the final immutable candidate, including artifact payload preflight, durable mismatch recovery and signed qualification consumers."
   ],
   "externalEvidenceGates": [
     "target-host authentication and durable binding for ProductQualificationEvidenceSinkV1 and final-holdout namespace",
@@ -271,7 +335,7 @@
   "sourceRoot": [
     "codex-rs/hepta-intelligence-eval"
   ],
-  "sourceBaseStatus": "historical_registry_generation_baseline_not_current_candidate_identity",
+  "sourceBaseStatus": "current_source_observation_before_mapping_commit_not_execution_qualification",
   "currentQualificationTruth": {
     "productionContract": "codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md",
     "laneEMatrix": "docs/lane-e/LANE_E_IMPLEMENTATION_MATRIX.json",
@@ -279,7 +343,7 @@
     "workflow": ".github/workflows/hepta-lane-e-gap-closure.yml",
     "artifactSchema": "hepta.learning-eval.qualification-evidence.v1"
   },
-  "sourceBaseSemantics": "sourceBase identifies the registry generation baseline only; exact candidate commit/tree identity is emitted and attested by the Lane E qualification workflow and must not be inferred from sourceBase.",
+  "sourceBaseSemantics": "sourceBase identifies the observed source candidate before this mapping-only commit. Exact source objects bind the mapped implementation and tests; compiled consumer and ordered-parent merge execution remain independently qualified by their actual receipts.",
   "exactCandidateIdentitySource": {
     "workflow": ".github/workflows/hepta-lane-e-gap-closure.yml",
     "artifactSchema": "hepta.learning-eval.qualification-evidence.v1",
@@ -298,7 +362,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "bb774876e0cb7a3c2acda57eaacca9c042d75787"
+      "object": "0d665bf43999743ecae4af370a30114cbd3acadc"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+      "object": "6dc9fe64b5d76c262cc7d56299238f7d7e1b4406"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs",
+      "object": "13dfd487db95f0599f787974d17f19b2352d4929"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
@@ -306,11 +378,11 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
-      "object": "65d71a566c92610b2c8dfd655d66a66d3400d4b7"
+      "object": "9ae3af9b5a1af1e903388631a210923fc086456f"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
-      "object": "6ac0616799eca4fd6948f1cf859093fb2495c616"
+      "object": "4b47683c4da2ccb8274fd8758e8bc9396010cc47"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file_tests.rs",
@@ -321,12 +393,20 @@
       "object": "4cdfe5bc2a242dd9962e51e101e42f2bad503ca1"
     },
     {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "object": "20fd4abc0a58e7fdce0264e42dd2d0ace4d42474"
+    },
+    {
       "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
       "object": "a75053280ae55e6329eab4276034cbfebb8d23b3"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
       "object": "a0475e5638f7602ed235b49c911e3341583dfb1f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/memory_citation_gate_tests.rs",
+      "object": "9e0348741bfda6936eac5c8196d9968e331d9bee"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/metric_roles.rs",
@@ -354,7 +434,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
-      "object": "71de57078be9fa94539e8ba65094db048b770f4e"
+      "object": "4389c915bc8ce785e7bcd998e3d02818d05eae37"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/sequential.rs",
@@ -390,7 +470,11 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
-      "object": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
+      "object": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "object": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06"
     },
     {
       "path": "docs/modules/learning.eval/TECHNICAL.md",

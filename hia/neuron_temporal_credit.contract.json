@@ -1,0 +1,75 @@
+{
+  "schema": "codex.hia.neuron-temporal-credit.contract.v1",
+  "entry": "f0(source, output, workspace) -> u32",
+  "byte_order": "little-endian",
+  "signed_values": "i64 two's complement stored as u64 words",
+  "buffer_limit_bytes": 1048576,
+  "maximum_request_bytes": 544960,
+  "maximum_reply_bytes": 2112,
+  "workspace_bytes": 0,
+  "invalid_request": 4294967295,
+  "insufficient_output": 4294967294,
+  "failure_atomicity": "Every malformed/noncanonical request, out-of-range state, oversized buffer declaration, nonempty workspace and short output is rejected before writing any source, output or workspace byte. Valid replies write only their exact prefix; trailing output is preserved.",
+  "header": "128 bytes: version=1, operation, groups, eligibility_dimension, modulator_dimension, processed_feedback, lag, decay_q24, learning_rate_q24, group_cap, global_cap, arm, four zero reserved words.",
+  "operations": {
+    "1": {
+      "name": "feedback_step",
+      "request": "128 + 8*((g+1)*(d+m)+g); eligibility[d], modulator[m], g canonical group rows each eligibility_projection[d] then modulator_projection[m], previous_sums[g]. processed_feedback < 1024; original lag accepts all u64 values. All coefficients and vectors validated by HIA.",
+      "reply": "64 + 8*g; version=1, op=1, g, processed+1, computed_decay, computed_scalar_mean (zero for other arms), zero, zero; next_sums[g]."
+    },
+    "2": {
+      "name": "final_projection",
+      "request": "128 + 8*g; sums[g]. Dimensions, lag, decay, learning_rate and arm must be zero. processed_feedback <= 1024.",
+      "reply": "64 + 8*g; version=1, op=2, g, processed, projection_count, clipped_l1_before_global_projection, global_projection_flag, zero; final_deltas[g]."
+    },
+    "3": {
+      "name": "real_time_decay",
+      "request": "a=elapsed_us full u64; b=tau_us in1..u64::MAX; c=0",
+      "reply": "result=original integer Q48 exp recurrence rounded once to Q24, in0..Q"
+    },
+    "4": {
+      "name": "real_time_weighted",
+      "request": "a=full i64 reward encoded u64; b=decay in0..Q; c=0",
+      "reply": "result=original i128 reward*decay/Q, ties-even"
+    },
+    "5": {
+      "name": "real_time_blend",
+      "request": "a,b=full i64 previous/observed encoded u64; c=rho in0..Q",
+      "reply": "result=original i128 (previous*rho + observed*(Q-rho))/Q, ONE final ties-even rounding"
+    },
+    "6": {
+      "name": "real_time_due",
+      "request": "a=elapsed_us full u64; b=interval_us in1..u64::MAX; c=0",
+      "reply": "canonical0/1 from elapsed>=interval"
+    }
+  },
+  "numeric_bounds": {
+    "Q": 16777216,
+    "history_count": 1024,
+    "eligibility_dimension": 256,
+    "modulator_dimension": 8,
+    "groups": 256,
+    "eligibility_l1": 67108864,
+    "projection_l1": 16777216,
+    "feedback_modulator_component": 16777216,
+    "prior_sum_magnitude": "processed_feedback * 4Q per group (at most 2^36)",
+    "dot_product_magnitude": "at most 4Q*Q = 2^50 before Q24 rounding",
+    "largest_final_product_magnitude": "(4Q)*(4Q) = 2^52",
+    "scalar_sum_magnitude": "at most 256Q = 2^32",
+    "rounding": "Each Q24 multiply/dot rounds ties-to-even independently. Scalar mean and global L1 projection divide toward zero. Binary decay exponentiation follows the frozen Rust order, including no unnecessary final square.",
+    "applies_to": "Temporal operations 1 and 2. Full i64 reward/state and full u64 clock bounds for operations 3 through 6 are specified in their operation contracts and real_time_representation_proof."
+  },
+  "scope": "Complete temporal numeric chain for accumulate_temporal_credit_q24 and accumulate_frozen_temporal_credit_q24. Rust retains exact original validation and error priority, canonical sorting, identity pairing, visible/expired/withheld counts, both canonical digests and DENY_ALL. Existing public real_time_credit shadow/library APIs route clock arithmetic and their shared temporal accumulation/projection through this same HIA module. The whole-repository caller audit finds no Agentd, Fleet or durable owner caller of the real-time APIs; do not attribute the temporal preview caller to them. No persistent owner, authorization, attestation, adoption, algorithm, history limit or 1 MiB budget change.",
+  "actual_caller": "Agentd authenticated ObjectiveStart calls objective_frozen_credit::propose only with opt-in frozen-credit-preview. Agentd default rejects supplied preview batches. Agentd hia-native already forwards Neuron hia-native.",
+  "frozen_oracle": "Exact 82-tree temporal_credit.rs and plasticity.rs snapshots; independently verified block hashes; full original functions execute in typed consumer comparisons, extracted original numerical blocks execute in the raw ABI gate.",
+  "representation_proof": "For temporal operations 1 and 2, original i128 intermediates are retained in the frozen oracle. Every validated temporal intermediate fits i64 under the original temporal bounds, so sign-preserving u64 encoding plus checked unsigned magnitude math represents the same exact integers. Signed additions use two's-complement wrapping only within those proven signed bounds. Operations 3 through 6 use the full-domain limb, quotient/remainder and Q48 proof in real_time_representation_proof.",
+  "clock_header": "Operations 3..6 use exactly 128 bytes: version=1, operation, a, b, c, eleven zero reserved words. Reply exactly64 bytes: version=1, operation, echoed a,b,c, result, zero, zero. Same 1MiB buffer ceiling and zero workspace.",
+  "real_time_representation_proof": {
+    "proven_source": "NDU/types_fixed u64 limb multiplication, magnitude and quotient/remainder ties-even; Q48 specialization independently compared to frozen original i128 source.",
+    "ratio": "q=elapsed/tau; q>=32 is the exact original u128 tail condition. Otherwise q<32. Forty-eight remainder long-division steps compare r>=tau-r before doubling, so full u64 tau is safe; output exactly floor(elapsed*2^48/tau)<2^53.",
+    "q48_product": "0<=a,b<=2^48. Split at24 bits: ah*bh+((ah*bl+al*bh+(al*bl>>24))>>24) exactly floor(a*b/2^48), all products/carry sums fit u64. Taylor abs(term) falls; floor(floor(product/2^48)/i)=floor(product/(2^48*i)), sign alternation gives original signed toward-zero division.",
+    "q24_product": "For magnitude<=2^63 and weight<=Q, quotient=(magnitude>>24)*weight+(((magnitude&(Q-1))*weight)>>24), remainder=low_product&(Q-1). This exactly retains the original up-to87-bit product and its sign.",
+    "blend": "Combine both quotient/remainder pairs with sign-aware exact addition or subtraction/borrow, then perform one ties-even rounding. Convex weights sum toQ, so combined magnitude<=2^63. i64::MIN is preserved. Neither each term nor a translated difference is rounded separately.",
+    "ordering": "Original 16 Taylor terms, ceiling halvings, repeated Q48 truncation squarings and final Q24 RNE remain in order. Scalar/identity/time validation and future-payload filtering remain in Rust at original points."
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "base_commit": "f17cc3907ca5c059cfe6311326e08b9b87607048",
+  "base_tree": "c0be984433229064645ded5d58e467a6a652bc2a",
+  "callsite": "decide_calibrated_with_routing -> output_distribution after disposition selection and before digest_receipt.",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "host_work": "Bounded typed transport and complete source-echo/reply admission only; no probability recomputation, normalization or authority grant.",
+  "module": "intuition_distribution",
+  "native_error_mapping": "FFI refusal, invalid framing/echo/trailer or probability range panics. No fabricated CalibratedError or silent fallback. Checked conversions retain Debug panic text.",
+  "ownership": "Pure module; existing owners and single persistent writers retain authority. Actual receipts retain AuthorityPosture::DENY_ALL.",
+  "planned_qualification": {
+    "canonical_cases": 3501,
+    "golden_cases": 12,
+    "groups_per_symbol": {
+      "capacity": 791,
+      "concurrent": 256,
+      "malformed": 2248,
+      "oracle": 3501,
+      "workspace": 18,
+      "workspace-malformed": 8
+    },
+    "malformed_cases": 562,
+    "malformed_corpus": "independent reconstructed v2",
+    "malformed_sha256": "476a2fbe7f8fe4c8becbab80d07283ecc8852938e2faa8f930ee83e95263d26c",
+    "original_input_sha256": "d6709db45917e5893d3436358d774563215409cb0ef43bb67133df843a7e5ee1",
+    "original_native_call_ceiling": 13828,
+    "original_output_sha256": "4aa4ecb4ec69bd4b7b40b18baf295eb06cd5cd92ac3c7b65c66ea9e859346e7f",
+    "original_rust_commands": 6,
+    "original_rust_compile_seconds": 60,
+    "original_rust_debug_info": {
+      "checked": 2,
+      "optimized": "unchanged compiler default"
+    },
+    "original_rust_profiles": [
+      "checked-O0-overflow-yes",
+      "optimized-O3-overflow-no"
+    ],
+    "planned_native_calls": 13644,
+    "source_only_at_authoring": true,
+    "whole_product_qualified": false
+  },
+  "production_consumers": [
+    {
+      "entry": "decide_calibrated_with_routing -> output_distribution",
+      "feature": "hia-native -> bridge/intuition-distribution",
+      "package": "codex-hepta-intuition"
+    },
+    {
+      "entry": "configured canonical_continuation -> AgentdOwnerPortsV1::decide_intuition -> V2",
+      "feature": "hia-native -> Intuition/hia-native",
+      "package": "codex-hepta-agentd",
+      "unchanged": "outer objective guard, budget, provider defaults, receipt binding and writer"
+    },
+    {
+      "entry": "existing shadow/qualification V2/V3/V4 calls",
+      "feature": "hia-native -> Intuition/hia-native",
+      "package": "codex-hepta-intelligence",
+      "scope": "Existing library/shadow/qualification entry points; no new daemon route"
+    }
+  ],
+  "qualification_binding_scope": "Exact current typed adapter/tests, actual callers, original fixtures and preserved corpus, plus raw ABI/Python helper closure. Registries/build inputs bind through the complete candidate tree and manifest validation.",
+  "qualification_inputs": [
+    {
+      "bytes": 7506,
+      "git_blob": "55f5bf94c4c2836f7324d0b1a1c0cdffd415b646",
+      "path": "codex-rs/hepta-agentd/src/intelligence_intuition_distribution_tests.rs",
+      "sha256": "8c6a1924dd10040bd85a51b4b87f18d0a79d536217403a49e484beb833ceb293"
+    },
+    {
+      "bytes": 28456,
+      "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae"
+    },
+    {
+      "bytes": 43907,
+      "git_blob": "27c9ef23d780ac294e30e645e9f94b30202486fe",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "sha256": "ed3d8382e6ddd52aec9cd8af85dcc454e0dc0f27a2f470592e4ab4f4b05a740d"
+    },
+    {
+      "bytes": 21833,
+      "git_blob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa",
+      "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+      "sha256": "aa094bf710f9ab2e882dc2db8765faa05a255351c3a77154807dcfc310f8e577"
+    },
+    {
+      "bytes": 13515,
+      "git_blob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47",
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+      "sha256": "884ddf64fc4770130072d1f449e45b10a997d4daba265876f3ac1a702e533cde"
+    },
+    {
+      "bytes": 9219,
+      "git_blob": "40161e3c560b02d61da60c4de1725db6b4178359",
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "sha256": "320157ed6445b1a348025d16cae53eb2aabbb89791eedaa4a7a1ef05f03a38b2"
+    },
+    {
+      "bytes": 24640,
+      "git_blob": "6c9f8ede7bb772458d1097dae318695e2a2fbabe",
+      "path": "codex-rs/hepta-intuition/src/calibrated.rs",
+      "sha256": "a18b62bd66dd0e3f0e270c5689138d14f37e3d1667e44f767b945004ac7af576"
+    },
+    {
+      "bytes": 5305,
+      "git_blob": "0e1c701bcc49c68098a5e8fb583e3a4af331f880",
+      "path": "codex-rs/hepta-intuition/src/calibrated_binding.rs",
+      "sha256": "da2416e004d124c0bb0675d53fbb6d76de9d112ac0331cdb1c5fa722179ef379"
+    },
+    {
+      "bytes": 5826,
+      "git_blob": "801369c7baf0d6d9e08d0e1f19c5da755bc3aa50",
+      "path": "codex-rs/hepta-intuition/src/calibrated_distribution.rs",
+      "sha256": "5f5850797013358e2f786c999c0431999c569454324b2cf282cf79377e8a8a59"
+    },
+    {
+      "bytes": 21301,
+      "git_blob": "a653744f5dbbd0c8e1637423cb27e7500e991fe0",
+      "path": "codex-rs/hepta-intuition/src/calibrated_distribution_tests.rs",
+      "sha256": "7f2bccfe9e77cfdbd2e76a5ed0207cbae0fac628948ff4d919b152b944c489df"
+    },
+    {
+      "bytes": 2886,
+      "git_blob": "c2c5102141e5009552bcfe5300f7be82f5b439da",
+      "path": "codex-rs/hepta-intuition/src/production_native.rs",
+      "sha256": "0a99700fd68634822a4fa7e3769625b92abf2d29458a1961a8324d529081960e"
+    },
+    {
+      "bytes": 1583,
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a",
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "bytes": 648,
+      "git_blob": "2423e2bb3f3448c2ae9cce30eca3a46aeaa842b1",
+      "path": "codex-rs/utils/hia-native/src/intuition_distribution.rs",
+      "sha256": "75cde02ffc21090c74b9f485f2496f32103147e53f91669bcc8e6e1a83beb110"
+    },
+    {
+      "bytes": 17066,
+      "git_blob": "48406aaa41ff5813cfa2401559abd607b8902212",
+      "path": "hia/intuition_distribution.hepta",
+      "sha256": "5b458065bfce049f4da0ec7b3768c45b17c222fb932e07b4f8ab75bb67b75c41"
+    },
+    {
+      "bytes": 2598,
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf",
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337"
+    },
+    {
+      "bytes": 7288,
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d",
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0"
+    },
+    {
+      "bytes": 1378,
+      "git_blob": "802edcfbd438996ca65de095620e88953486d15d",
+      "path": "hia/tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt",
+      "sha256": "86df89aab62ec12594c3d16953dacf20a5bd688df7515eb2e6849853438f71fb"
+    },
+    {
+      "bytes": 14080,
+      "git_blob": "6047f9dd73e858ddad1952aa6615bd704fcf1ebd",
+      "path": "hia/tests/fixtures/intuition_distribution/corpus.json",
+      "sha256": "196e44e5c10b355cebf442d40819fcda1e82535593f9ffb1747d9e5040c0cf47"
+    },
+    {
+      "bytes": 4143,
+      "git_blob": "915a3ac420739b1105fdfa2efe30ce81b792623e",
+      "path": "hia/tests/fixtures/intuition_distribution/manifest.json",
+      "sha256": "77419e3b5d5c96dbf039bbdd72c7968cfb5fea37ab0b3cd1556f52bf257e5f12"
+    },
+    {
+      "bytes": 5281,
+      "git_blob": "3892b99189df2a6248c019dd914220fb37a27ce1",
+      "path": "hia/tests/fixtures/intuition_distribution/oracle_evaluate.rs.txt",
+      "sha256": "fe72f6c29fe2dd23b09ba3febf195a8f12f67ae060106b384fdab30d89ed8508"
+    },
+    {
+      "bytes": 794,
+      "git_blob": "9b9dec8070dc2a3cc9271f2f90a3e09787d1b278",
+      "path": "hia/tests/fixtures/intuition_distribution/oracle_main.rs.txt",
+      "sha256": "a003cda4e0c59a02be25dde60e72c63e3d163033d9f1bbd0bbe76036ee712bc9"
+    },
+    {
+      "bytes": 35056,
+      "git_blob": "31d6460dd2eae5953894ffefba6516e90a903325",
+      "path": "hia/tests/fixtures/intuition_distribution/original.rs.txt",
+      "sha256": "8bcd6bd04f9d25e53c0aa764d89d6494d5fe49082fbc6f73e424a5e643abe257"
+    },
+    {
+      "bytes": 23798,
+      "git_blob": "a4a7fc33571d82941be51e3dabea113a56528153",
+      "path": "hia/tests/fixtures/intuition_distribution/original_calibrated.rs.txt",
+      "sha256": "36626a0b10aa65e8f4e7e9c38ff0c924aa5a147a1a8f6eab9408d2918ab40195"
+    },
+    {
+      "bytes": 2471,
+      "git_blob": "0c5479c0aea2163ba3fbfa0f92dc47764c4ec5da",
+      "path": "hia/tests/fixtures/intuition_distribution/original_decide_calibrated_with_routing.rs.txt",
+      "sha256": "4b3eaaa8238a5155bbbe4e5eba85e951b6f0d87675e239e0f2b2b1796e5933de"
+    },
+    {
+      "bytes": 282097,
+      "git_blob": "11c28644d0b53f7a51e7c79e2c5f5ace1844b890",
+      "path": "hia/tests/fixtures/intuition_distribution/original_inputs.bin.zlib",
+      "sha256": "3fe1dbf1a68691692e19a1bc98e3c5da5cab97ded8eb7bf42817cdb02fba57ee"
+    },
+    {
+      "bytes": 1961,
+      "git_blob": "304662689ddaaffce2f4015bb98f146f29a8a58d",
+      "path": "hia/tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
+      "sha256": "8764737acf5b5e4386dd01c0b125d4c9ebe545842932eacffbb857d22859789c"
+    },
+    {
+      "bytes": 155,
+      "git_blob": "c77ce93ff008230c48f6ec9834148783341115ad",
+      "path": "hia/tests/fixtures/intuition_distribution/original_propensity.rs.txt",
+      "sha256": "6c8b6363a04af172f3f312373cfb4ef204aae7f980f5586a063caf4b98603024"
+    },
+    {
+      "bytes": 33427,
+      "git_blob": "8e676b4888832106d7b25ca28723afae9f3b5aaa",
+      "path": "hia/tests/fixtures/intuition_selection/original.rs.txt",
+      "sha256": "176da9a16d0a1fec458540ef4739895e19721b1f5bd319eed694dacdea75e89c"
+    },
+    {
+      "bytes": 648,
+      "git_blob": "4b568a0f3cc3dccac7f26652ce7545fb5cb60089",
+      "path": "hia/tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+      "sha256": "f16286901529e8a946451f070dafd565a706625c705c49a35aa1c37d8ee4bd19"
+    },
+    {
+      "bytes": 1707,
+      "git_blob": "11284c01d22de47f66c345024f849c83ac524f4a",
+      "path": "hia/tests/fixtures/intuition_selection/original_select.rs.txt",
+      "sha256": "41483095c486239cc9e3bbc5f2d40c5fbfbc786133c2e4293c8dd47aa7447925"
+    },
+    {
+      "bytes": 7382,
+      "git_blob": "16cae1e4e4394e2574e166f140476c16f94cdf5c",
+      "path": "hia/tests/intuition_distribution_cases.py",
+      "sha256": "295abddc7d651aa7ad25b83a962a3323f2082237cb93b0bcb8ae0dd9ab44ae89"
+    },
+    {
+      "bytes": 4745,
+      "git_blob": "f9dad06bb5b46ca0ed4e08d84736a7374eac126e",
+      "path": "hia/tests/intuition_distribution_oracle.py",
+      "sha256": "2885e60a65af37d491e74299abbbb5404d7692ede91abb58e76a6a2addb4895f"
+    },
+    {
+      "bytes": 17973,
+      "git_blob": "6938e088796445e38a48d47945d23992db709915",
+      "path": "hia/tests/native_archive_admission.py",
+      "sha256": "d3cb1b3a11b1a421d176cb4530f81430eabc19f168a65c9aa64cdef3d20bb7ac"
+    },
+    {
+      "bytes": 17430,
+      "git_blob": "e13119eb676100336af2c5f0e8b8de7240b61686",
+      "path": "hia/tests/native_elf_naming_admission.py",
+      "sha256": "8611a5c255a7c4576f28948befef831ba95a5c431d786a79a772de15fa525ea3"
+    },
+    {
+      "bytes": 29441,
+      "git_blob": "9596318f53aca4d9a7e59cab5f07c28f72328070",
+      "path": "hia/tests/native_elf_remainders_admission.py",
+      "sha256": "d77b7d7090ead9d69956134e4d287a5428061d1a3f401a6e4805336cda5027aa"
+    },
+    {
+      "bytes": 23900,
+      "git_blob": "81f4e5bcad37577e2268ae5f45c11e995b4696bc",
+      "path": "hia/tests/native_elf_shared_admission.py",
+      "sha256": "b71635b18cde348a1295846ca6df314379c65090c7d87fc73154482c669925a9"
+    },
+    {
+      "bytes": 10593,
+      "git_blob": "b35f0ac9b534bc1fe087a5c8bd3cd4c40d026307",
+      "path": "hia/tests/native_producer_admission.py",
+      "sha256": "c36b997352eed177e2d6d14537ae86bbd28788288f3c30ab532995eb1f743081"
+    },
+    {
+      "bytes": 10344,
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a",
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87"
+    },
+    {
+      "bytes": 15055,
+      "git_blob": "8a1bcb8901ddbe846df7c7a1f496001f6a85d943",
+      "path": "hia/tests/test_intuition_distribution_abi.py",
+      "sha256": "217a6cdce8462f11946cf31ec11bd30a32d8d0529c996e1c50602210ad744e6e"
+    },
+    {
+      "bytes": 30316,
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca",
+      "path": "hia/tests/test_network_host_abi.py",
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "bytes": 942,
+      "git_blob": "ce7b102690821968d06440ef04f157302827458f",
+      "path": "hia/tests/toolchain_identity.py",
+      "sha256": "0638315e537274a191831759c789390b22cc07206b17e4f5101bdb918986e9ca"
+    }
+  ],
+  "refusal": {
+    "malformed": 4294967295,
+    "no_buffer_mutation": true,
+    "priority": "Canonical validation before capacity; refused output/workspace unchanged.",
+    "short_output": 4294967294
+  },
+  "reply": {
+    "header_bytes": 64,
+    "header_words": [
+      "1",
+      "mode",
+      "disposition_tag",
+      "n",
+      "abstain_probability",
+      "slow_path_probability",
+      "source_len",
+      "probability_bytes:n*8"
+    ],
+    "length_formula": "80 + source_len + 8*n",
+    "maximum_bytes": 19728,
+    "minimum_bytes": 424,
+    "probability_region": "n original-order little-endian u64 probabilities after source echo",
+    "source_echo": "Complete exact source immediately after header",
+    "tail": "bytes beyond returned length unchanged",
+    "zero_trailer_bytes": 16
+  },
+  "request": {
+    "candidate_bytes": 144,
+    "candidate_id_capacity": 128,
+    "candidate_id_offset": 16,
+    "candidate_words": [
+      "id_bytes",
+      "assignment_probability"
+    ],
+    "canonical": "Exact length, admitted mode/tag/reason, reserved zero, deterministic abstain zero. Selected has reason zero and a 1..128-byte ASCII alphanumeric or ._:- ID; nonselected length/slot zero. Every candidate has admitted 1..128-byte ID, zero padding and Q32<=ONE. Complete validation precedes capacity.",
+    "header_bytes": 192,
+    "header_words": [
+      "1",
+      "mode:0 deterministic,1 CounterBased",
+      "n",
+      "tag:0 Selected,1 SlowPath,2 Abstained",
+      "reason",
+      "abstain_probability",
+      "selected_id_bytes",
+      "0"
+    ],
+    "length_formula": "192 + 144*n",
+    "maximum_bytes": 18624,
+    "maximum_candidates": 128,
+    "minimum_bytes": 336,
+    "minimum_candidates": 1,
+    "probability_max": 4294967296,
+    "public_preconditions": "Outer request validation precedes this function. Private qualification includes unsorted/duplicate/missing-selected IDs and nonnormalized CounterBased masses accepted by the original function.",
+    "reasons": {
+      "Abstained": [
+        0,
+        1
+      ],
+      "Selected": [
+        0
+      ],
+      "SlowPath": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "scalar_header_bytes": 64,
+    "selected_id_capacity": 128,
+    "selected_id_offset": 64
+  },
+  "schema": "codex.hia.intuition-distribution-buffer-contract.v1",
+  "scope": "Pure output_distribution at the existing calibrated callsite. Request admission, eligible filtering, assignment validation, selection, receipt hashing, provider defaults and authoritative writes retain their order and owner.",
+  "semantics": [
+    "SlowPath dominates either mode: all candidate probabilities and abstain are zero; slow is ONE.",
+    "Otherwise CounterBased preserves every original assignment probability and abstain without normalization, filtering, sorting or deduplication.",
+    "Otherwise deterministic Selected gives ONE to every original candidate whose complete StableId equals Selected, including duplicate matches in the private domain.",
+    "Deterministic Abstained gives abstain ONE; other deterministic states give abstain ZERO.",
+    "Candidate IDs and original order are retained exactly; the private function adds no public validation."
+  ],
+  "source_authority": {
+    "original_calibrated_git_blob": "a4a7fc33571d82941be51e3dabea113a56528153",
+    "original_calibrated_sha256": "36626a0b10aa65e8f4e7e9c38ff0c924aa5a147a1a8f6eab9408d2918ab40195",
+    "original_function_bytes": 1961,
+    "original_function_sha256": "8764737acf5b5e4386dd01c0b125d4c9ebe545842932eacffbb857d22859789c",
+    "recovery": "Independent reconstructed v2. Lost unpublished v1 kernel/adapter/driver identities are not reused or claimed recovered.",
+    "revision": "7c8e1aeb3776ea85225ebe31e2e0114f43bbe4ea",
+    "tree": "fc257ea1486d62500c6d3d96c8909d80024d9f11"
+  },
+  "source_bytes": 17066,
+  "source_git_blob": "48406aaa41ff5813cfa2401559abd607b8902212",
+  "source_sha256": "5b458065bfce049f4da0ec7b3768c45b17c222fb932e07b4f8ab75bb67b75c41",
+  "symbol": "codex_hia_intuition_distribution",
+  "workspace": {
+    "accepts_any_length": true,
+    "all_bytes_unchanged": true,
+    "minimum_bytes": 0
+  }
+}

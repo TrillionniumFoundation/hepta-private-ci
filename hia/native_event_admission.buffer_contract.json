@@ -1,0 +1,94 @@
+{
+  "schema": "codex.hia.native-event-admission-buffer-contract.v1",
+  "module": "native_event_admission",
+  "source_bytes": 19492,
+  "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597",
+  "entry": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "workspace_bytes": 0,
+  "request": {
+    "bytes": 296,
+    "endian": "little",
+    "words": {
+      "0": "schema=1",
+      "8": "reserved=0",
+      "16": "event 0..4",
+      "24": "state 0..5",
+      "32": "has dispatch rejection 0/1",
+      "40": "has turn id 0/1",
+      "48": "has observation 0/1",
+      "56": "cancel requested 0/1",
+      "64": "retry safe 0/1",
+      "72": "rejection status 0..2",
+      "80": "full reason UTF-8 byte length u64",
+      "88": "full turn UTF-8 byte length u64",
+      "224": "full response digest UTF-8 byte length u64"
+    },
+    "prefixes": [
+      {
+        "offset": 96,
+        "bytes": 128,
+        "field": "turn_id"
+      },
+      {
+        "offset": 232,
+        "bytes": 64,
+        "field": "response_digest"
+      }
+    ],
+    "events": [
+      "started",
+      "reject_before_start",
+      "cancel",
+      "stop",
+      "abort_before_effect"
+    ],
+    "states": [
+      "reserved",
+      "dispatching",
+      "running",
+      "cancelling",
+      "indeterminate",
+      "released"
+    ],
+    "rejection_statuses": [
+      "rejected",
+      "overloaded",
+      "unavailable"
+    ]
+  },
+  "reply": {
+    "bytes": 328,
+    "schema_offset": 0,
+    "status_offset": 8,
+    "source_echo_offset": 16,
+    "source_echo_bytes": 296,
+    "reserved_zero_offset": 312,
+    "reserved_zero_bytes": 16,
+    "statuses": {
+      "0": "Ok(())",
+      "1": "InvalidTransition",
+      "2": "InvalidIdentity(\"native turn\")",
+      "3": "InvalidDigest(\"native dispatch rejection\")"
+    }
+  },
+  "failure_returns": {
+    "invalid_frame": 4294967295,
+    "short_output": 4294967294,
+    "output_unchanged": true,
+    "structural_validation_precedes_capacity": true
+  },
+  "precedence": [
+    "All structural tags/flags/header/workspace/source extent are admitted before output capacity.",
+    "Started: original state/rejection checks precede the original turn identity helper.",
+    "RejectBeforeStart: original state/presence/reason checks precede digest, then retry/status consistency.",
+    "Cancel, Stop and AbortBeforeEffect preserve their exact original field subsets and predicates."
+  ],
+  "framing_semantics": "Reason content is not inspected by the original predicates; retain its full byte length. Turn and digest retain full lengths with bounded prefixes, including oversized-length rejection. Fields unused by the chosen event and prefix padding are ignored semantically and still echoed.",
+  "original_reference": {
+    "revision": "a33deef4920516731fd06d3256148daf31046211",
+    "tree": "c4818e5b48fd276b2247cc5c36f662e44551a1ff",
+    "manifest": "hia/tests/fixtures/native_event_admission/manifest.json"
+  },
+  "ownership": "Pure admission only. Existing Rust record lookup, mutation, revision arithmetic, single-writer journal append, token lifecycle and replay remain outside this ABI.",
+  "whole_product_qualified": false
+}

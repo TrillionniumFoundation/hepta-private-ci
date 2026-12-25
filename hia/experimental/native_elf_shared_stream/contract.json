@@ -1,0 +1,76 @@
+{
+  "schema": "codex.hia.experimental-native-elf-shared-stream-contract.v1",
+  "profile": "pinned-single-function-gnu-shared-window-v1",
+  "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "entry": "f0(readbuf, mutbuf, mutbuf) -> u32",
+  "input": "Complete canonical raw or normalized namespaced single-function ELF; bytes after the first 1 MiB use a bounded immutable workspace tail",
+  "output": "Requested window of the complete GNU ld-equivalent ET_DYN; HIA calculates all metadata and every byte",
+  "limits": {
+    "input_buffer_bytes": 1048576,
+    "output_buffer_bytes": 1048576,
+    "workspace_buffer_bytes": 1048576,
+    "raw_object_bytes": 1048576,
+    "source_artifact_bytes": 1049600,
+    "source_tail_bytes": 1024,
+    "total_artifact_derived_upper_bound": 2097152,
+    "symbol_name_bytes": 255
+  },
+  "workspace": {
+    "0": "u64 magic 3544410200133945672",
+    "8": "u64 total object bytes",
+    "16": "u64 requested output offset",
+    "24": "u64 expected total output, or zero for discovery",
+    "32": "u64 response total output",
+    "40": "u64 response bytes written",
+    "48": "reserved zero u64",
+    "56": "reserved zero u64",
+    "64": "144 private scratch bytes",
+    "208": "48 unused private bytes",
+    "256": "immutable object tail, at most 1024 bytes"
+  },
+  "semantics": {
+    "success": "exact window byte count, at most the supplied output capacity",
+    "invalid": 4294967295,
+    "no_space": 4294967294,
+    "refusal": "input/request/tail/output unchanged; private workspace may change",
+    "end_offset": "offset equal to total returns zero with total response",
+    "offset_checks": "offset must not exceed computed total; expected total must match when nonzero",
+    "output_tail": "bytes beyond returned prefix remain unchanged"
+  },
+  "whole_operation_limits": {
+    "cpu_seconds": 10,
+    "wall_seconds": 20,
+    "address_bytes": 268435456,
+    "stack_bytes": 8388608,
+    "file_bytes": 16777216,
+    "descriptors": 32,
+    "core_bytes": 0,
+    "core_dumpable": false,
+    "per_segment_reset": false
+  },
+  "excluded": [
+    "FD and multiobject linkage",
+    "B0 bootstrap and auxiliary shared linkage",
+    "general ELF objects",
+    "relocations",
+    "imports",
+    "multiple exports",
+    "whole CLI or toolchain host exit"
+  ],
+  "canonical_link_flags": [
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=gnu"
+  ],
+  "hash_style": "gnu"
+}

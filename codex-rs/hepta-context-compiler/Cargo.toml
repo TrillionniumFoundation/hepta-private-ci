@@ -13,9 +13,23 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = [
+    "codex-hepta-types/hia-native",
+    "codex-hepta-wire/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/context-selection",
+    "codex-utils-hia-native/context-v1-selection",
+]
+
 [dependencies]
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-wire = { path = "../hepta-wire" }
+codex-utils-hia-native = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

@@ -1,0 +1,18 @@
+                if record.state != NativeReservationState::Dispatching
+                    || record.turn_id.is_some()
+                    || record.observation.is_some()
+                    || rejection.reason.is_empty()
+                    || rejection.reason.len() > 4096
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_digest(&rejection.response_digest, "native dispatch rejection")?;
+                if rejection.retry_safe_before_admission
+                    && !matches!(
+                        rejection.status,
+                        NativeDispatchRejectionStatus::Overloaded
+                            | NativeDispatchRejectionStatus::Unavailable
+                    )
+                {
+                    return Err(Error::InvalidTransition);
+                }

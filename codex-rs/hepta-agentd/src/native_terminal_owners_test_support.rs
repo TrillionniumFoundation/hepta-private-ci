@@ -188,7 +188,13 @@ pub(crate) fn learning(
         WitnessMode::Writable => writable,
         WitnessMode::ReadOnly => {
             drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
+            let readonly = File::open(path.join("witness"))?;
+            let recovery_file = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(path.join("witness"))?;
+            LedgerWitnessStore::recover(recovery_file, binding)?
+                .with_append_file_for_qualification(readonly)
         }
     };
     let parent = open_directory(path)?;

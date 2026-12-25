@@ -16,24 +16,52 @@
 
 ## 2. 恢复已保留证据
 
-从仓库根目录执行。此步骤只需 Python 标准库，不需要下载 encoder、不训练模型、不再次打开 held 调参。
+48 个传输分片已移到独立保存包；仓库保留原始 [evidence/ARCHIVE.json](evidence/ARCHIVE.json) 及完整校验入口。[evidence/LOCATION.json](evidence/LOCATION.json) 记录保存包位置、版本、大小、SHA-256 和包内分片目录。原始索引、分片内容和历史结果均未改写。
+
+先从 LOCATION 中的 Library 链接取得 `Hepta_Private_CI_Memory_V6_Evidence_Preserved.zip`，将 `V6_PACKAGE` 设为已取得的本地文件。以下命令从仓库根目录执行，只需 Python 标准库。恢复器不会联网取得分片；缺失或损坏的输入会使恢复失败。
 
 ```sh
 V6_ROOT=qualification/memory-cell-v6
+V6_PACKAGE=/absolute/path/Hepta_Private_CI_Memory_V6_Evidence_Preserved.zip
+V6_PACKAGE_ROOT=work/memory-v6-preserved-source
 V6_EVIDENCE=work/memory-v6-evidence
+
+python - "$V6_PACKAGE" "$V6_ROOT/evidence/LOCATION.json" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+package = Path(sys.argv[1])
+expected = json.loads(Path(sys.argv[2]).read_text())["package"]
+if package.stat().st_size != expected["bytes"]:
+    raise SystemExit("preserved package size differs")
+checksum = hashlib.sha256()
+with package.open("rb") as stream:
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        checksum.update(block)
+if checksum.hexdigest() != expected["sha256"]:
+    raise SystemExit("preserved package checksum differs")
+PY
+
+python -m zipfile -e "$V6_PACKAGE" "$V6_PACKAGE_ROOT"
+V6_PARTS="$V6_PACKAGE_ROOT/qualification/memory-cell-v6/evidence"
 
 python "$V6_ROOT/tools/evidence_archive.py" unpack \
   --index "$V6_ROOT/evidence/ARCHIVE.json" \
+  --parts-directory "$V6_PARTS" \
   --output "$V6_EVIDENCE"
 ```
 
-输出目录必须尚不存在。工具按 index 的顺序拼接分片，验证各分片及整包 SHA-256，拒绝绝对路径、路径穿越、链接、重复／缺失成员，再逐文件核验长度与摘要。恢复后的文件数为 **1,971**，文件逻辑字节合计 **156,471,571 B**。
+使用新的保存包解包目录，证据输出目录必须尚不存在。工具按原 index 顺序，从显式指定的本地目录拼接分片；每片、整包及成员的长度与 SHA-256 校验保持不变，仍拒绝绝对路径、路径穿越、链接、重复／缺失成员。恢复后的文件数为 **1,971**，文件逻辑字节合计 **156,471,571 B**。
+
+旧调用方式继续兼容：省略 `--parts-directory` 时，只从 index 所在目录读取分片。已在旧 checkout、保存包或本地归档中将 index 与 48 片放在一起的使用者可继续原命令；当前仓库的 index 旁不再存储分片。指定外部目录后不会回退到其他目录，也不会跳过缺失证据。
 
 标准 `tar.xz` 压缩流共 **23,993,596 B**，SHA-256：
 
 `fd664ac8c417bff74ac805a3ab3e4b1e3624a126031239168a11c0524992cdf5`
 
-Git 中按 500,000 B 分片保存，共 48 片，最后一片 493,596 B。无需 Git LFS，也没有放宽仓库 512,000 B 的单 blob 限制。完整文件及分片清单见 [evidence/ARCHIVE.json](evidence/ARCHIVE.json)。
+保存包内保持原 500,000 B 分片，共 48 片，最后一片 493,596 B。完整文件及分片清单仍见原 [evidence/ARCHIVE.json](evidence/ARCHIVE.json)。保存包 ZIP 为 **24,073,583 B**，SHA-256 为 `b99dbf1bc66b32ada8c8c2d6d599b346f210dcf7451a394c987e10b5caa913fb`；分片迁出前已从持久副本重新取回并验证完整恢复。既有 Git 历史与独立完整 Git 备份继续保留原分片。
 
 | 解包位置 | 内容 |
 |---|---|
