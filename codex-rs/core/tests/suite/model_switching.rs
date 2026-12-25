@@ -1544,3 +1544,241 @@ async fn model_switch_to_smaller_model_updates_token_context_window() -> Result<
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn model_change_appends_model_instructions_developer_message_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = MockServer::start().await;
+    let resp_mock = mount_sse_sequence(
+        &server,
+        vec![sse_completed("resp-1"), sse_completed("resp-2")],
+    )
+    .await;
+
+    let mut builder = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_model("gpt-5.2");
+    let test = builder.build(&server).await?;
+    let next_model = "gpt-5.4";
+
+    test.codex
+        .start_or_steer_turn(read_only_user_turn(
+            &test,
+            vec![UserInput::Text {
+                text: "hello".into(),
+                text_elements: Vec::new(),
+            }],
+            test.session_configured.model.clone(),
+        ))
+        .await?;
+    wait_for_event(&test.codex, |ev| matches!(ev, EventMsg::TurnComplete(_))).await;
+
+    core_test_support::submit_thread_settings(
+        &test.codex,
+        ThreadSettingsOverrides {
+            model: Some(next_model.to_string()),
+            ..Default::default()
+        },
+    )
+    .await?;
+
+    test.codex
+        .start_or_steer_turn(read_only_user_turn(
+            &test,
+            vec![UserInput::Text {
+                text: "switch models".into(),
+                text_elements: Vec::new(),
+            }],
+            next_model.to_string(),
+        ))
+        .await?;
+    wait_for_event(&test.codex, |ev| matches!(ev, EventMsg::TurnComplete(_))).await;
+
+    let requests = resp_mock.requests();
+    assert_eq!(requests.len(), 2, "expected two model requests");
+
+    let second_request = requests.last().expect("expected second request");
+    second_request
+        .assert_durable_content_kinds(&test.codex, &["model_switch.instructions"])
+        .await;
+    let developer_texts = second_request.message_input_texts("developer");
+    let model_switch_text = developer_texts
+        .iter()
+        .find(|text| text.contains("<model_switch>"))
+        .expect("expected model switch message in developer input");
+    assert!(
+        model_switch_text.contains("The user was previously using a different model."),
+        "expected model switch preamble, got: {model_switch_text:?}"
+    );
+
+    test.codex.ensure_rollout_materialized().await;
+    test.codex.flush_rollout().await?;
+    let rollout_path = test.codex.rollout_path().expect("rollout path");
+    let model_states = std::fs::read_to_string(rollout_path)?
+        .lines()
+        .map(serde_json::from_str::<RolloutLine>)
+        .collect::<serde_json::Result<Vec<_>>>()?
+        .into_iter()
+        .filter_map(|line| match line.item {
+            RolloutItem::WorldState(item) => item
+                .state
+                .get("model")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_string),
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        model_states,
+        vec![
+            test.session_configured.model.clone(),
+            next_model.to_string()
+        ]
+    );
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn model_change_from_multimodal_to_text_strips_prior_media_content_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = MockServer::start().await;
+    let multimodal_model_slug = "test-multimodal-model";
+    let text_model_slug = "test-text-only-model";
+    let multimodal_model = test_model_info(
+        multimodal_model_slug,
+        "Test Multimodal Model",
+        "supports image and audio input",
+        vec![
+            InputModality::Text,
+            InputModality::Image,
+            InputModality::Audio,
+        ],
+    );
+    let text_model = test_model_info(
+        text_model_slug,
+        "Test Text Model",
+        "text only",
+        vec![InputModality::Text],
+    );
+    mount_models_once(
+        &server,
+        ModelsResponse {
+            models: vec![multimodal_model, text_model],
+        },
+    )
+    .await;
+
+    let responses = mount_sse_sequence(
+        &server,
+        vec![sse_completed("resp-1"), sse_completed("resp-2")],
+    )
+    .await;
+
+    let mut builder = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
+        .with_config(move |config| {
+            config.model = Some(multimodal_model_slug.to_string());
+        });
+    let test = builder.build(&server).await?;
+    let models_manager = test.thread_manager.get_models_manager();
+    let _ = models_manager
+        .list_models(
+            RefreshStrategy::OnlineIfUncached,
+            codex_core::test_support::default_http_client_factory(),
+        )
+        .await;
+    let image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="
+        .to_string();
+
+    test.codex
+        .start_or_steer_turn(read_only_user_turn(
+            &test,
+            vec![
+                UserInput::Image {
+                    image_url: image_url.clone(),
+                    detail: None,
+                },
+                UserInput::Audio {
+                    audio_url: "data:audio/wav;base64,YXVkaW8=".to_string(),
+                },
+                UserInput::Text {
+                    text: "first turn".to_string(),
+                    text_elements: Vec::new(),
+                },
+            ],
+            multimodal_model_slug.to_string(),
+        ))
+        .await?;
+    wait_for_event(&test.codex, |ev| matches!(ev, EventMsg::TurnComplete(_))).await;
+
+    test.codex
+        .start_or_steer_turn(read_only_user_turn(
+            &test,
+            vec![UserInput::Text {
+                text: "second turn".to_string(),
+                text_elements: Vec::new(),
+            }],
+            text_model_slug.to_string(),
+        ))
+        .await?;
+    wait_for_event(&test.codex, |ev| matches!(ev, EventMsg::TurnComplete(_))).await;
+
+    let requests = responses.requests();
+    assert_eq!(requests.len(), 2, "expected two model requests");
+
+    let first_request = requests.first().expect("expected first request");
+    first_request
+        .assert_durable_content_kinds(&test.codex, &["user.image", "user.audio", "user.text"])
+        .await;
+    assert!(
+        !first_request.message_input_image_urls("user").is_empty(),
+        "first request should include the uploaded image"
+    );
+    assert_eq!(
+        first_request.message_input_audio_urls("user"),
+        vec!["data:audio/wav;base64,YXVkaW8=".to_string()]
+    );
+
+    let second_request = requests.last().expect("expected second request");
+    assert_eq!(second_request.body_json()["model"], text_model_slug);
+    second_request
+        .assert_projected_durable_content_kinds(
+            &test.codex,
+            &["images.unsupported", "audio.unsupported", "user.text"],
+            &[InputModality::Text],
+            /*use_responses_lite*/ false,
+        )
+        .await;
+    assert!(
+        second_request.message_input_image_urls("user").is_empty(),
+        "second request should strip unsupported image content"
+    );
+    assert!(
+        second_request.message_input_audio_urls("user").is_empty(),
+        "second request should strip unsupported audio content"
+    );
+    let second_user_texts = second_request.message_input_texts("user");
+    assert!(
+        second_user_texts
+            .iter()
+            .any(|text| text == "image content omitted because you do not support image input"),
+        "second request should include the image-omitted placeholder text"
+    );
+    assert!(
+        second_user_texts
+            .iter()
+            .any(|text| text == "audio content omitted because you do not support audio input"),
+        "second request should include the audio-omitted placeholder text"
+    );
+    Ok(())
+}

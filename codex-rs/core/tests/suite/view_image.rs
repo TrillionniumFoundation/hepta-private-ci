@@ -1727,3 +1727,227 @@ async fn view_image_tool_returns_unsupported_message_for_text_only_model() -> an
 
     Ok(())
 }
+
+async fn assert_user_turn_local_image_resizes_to_external_provider(
+    original_dimensions: (u32, u32),
+    expected_dimensions: (u32, u32),
+    image_budget_policy: ImageBudgetPolicy,
+    resize_notice_expectation: ResizeNoticeExpectation,
+) -> anyhow::Result<()> {
+    let server = start_mock_server().await;
+
+    let builder = match image_budget_policy {
+        ImageBudgetPolicy::DetailBased | ImageBudgetPolicy::Unified => {
+            test_codex().with_config(|config| {
+                config.model_provider.mock_internal_chat_metadata = None;
+            })
+        }
+        ImageBudgetPolicy::UnifiedResponsesLiteWithoutOriginalSupport => test_codex()
+            .with_config(|config| {
+                config.model_provider.mock_internal_chat_metadata = None;
+            })
+            .with_model_info_override("gpt-5.4", |model_info| {
+                model_info.supports_image_detail_original = false;
+                model_info.use_responses_lite = true;
+            }),
+    };
+    let mut builder = builder.with_config(move |config| {
+        if image_budget_policy != ImageBudgetPolicy::DetailBased {
+            let _ = config.features.enable(Feature::UnifiedImageBudget);
+        }
+        if matches!(resize_notice_expectation, ResizeNoticeExpectation::Enabled) {
+            let _ = config.features.enable(Feature::ImageResizeNotice);
+        }
+    });
+    let test = builder.build_with_auto_env(&server).await?;
+    let TestCodex {
+        codex,
+        session_configured,
+        ..
+    } = &test;
+
+    let (original_width, original_height) = original_dimensions;
+    let local_image_dir = tempfile::tempdir()?;
+    let abs_path = local_image_dir.path().join("example.png");
+    let image = ImageBuffer::from_pixel(original_width, original_height, Rgba([20u8, 40, 60, 255]));
+    image.save(&abs_path)?;
+
+    let response = sse(vec![
+        ev_response_created("resp-1"),
+        ev_assistant_message("msg-1", "done"),
+        ev_completed("resp-1"),
+    ]);
+    let mock = responses::mount_sse_once(&server, response).await;
+
+    let session_model = session_configured.model.clone();
+
+    codex
+        .start_or_steer_turn(disabled_user_turn(
+            &test,
+            vec![UserInput::LocalImage {
+                path: abs_path.clone(),
+                detail: None,
+            }],
+            session_model,
+        ))
+        .await?;
+
+    wait_for_event_with_timeout(
+        codex,
+        |event| matches!(event, EventMsg::TurnComplete(_)),
+        // Empirically, image attachment can be slow under Bazel/RBE.
+        VIEW_IMAGE_TURN_COMPLETE_TIMEOUT,
+    )
+    .await;
+
+    let request = mock.single_request();
+    request
+        .assert_projected_durable_content_kinds(
+            codex,
+            &["user.text", "user.image", "user.text"],
+            &[
+                InputModality::Text,
+                InputModality::Image,
+                InputModality::Audio,
+            ],
+            image_budget_policy == ImageBudgetPolicy::UnifiedResponsesLiteWithoutOriginalSupport,
+        )
+        .await;
+    let body = request.body_json();
+    let input = body
+        .get("input")
+        .and_then(Value::as_array)
+        .context("request input")?;
+    let image_message =
+        find_image_message(&body).context("pending input image message not included in request")?;
+    let image_message_index = input
+        .iter()
+        .position(|item| std::ptr::eq(item, image_message))
+        .context("image message index")?;
+    let resize_notice_indices = input
+        .iter()
+        .enumerate()
+        .filter_map(|(index, item)| {
+            message_has_text_with_prefix(item, "<image_resize_notice>").then_some(index)
+        })
+        .collect::<Vec<_>>();
+    match resize_notice_expectation {
+        ResizeNoticeExpectation::Disabled => {
+            assert_eq!(resize_notice_indices, Vec::<usize>::new());
+        }
+        ResizeNoticeExpectation::Enabled => {
+            request
+                .assert_durable_content_kinds(codex, &["images.resize_notice"])
+                .await;
+            assert_eq!(resize_notice_indices, vec![image_message_index + 1]);
+            assert_developer_text_message(
+                &input[image_message_index + 1],
+                &format!(
+                    concat!(
+                        "<image_resize_notice>\n",
+                        "Image 1 of 1 in the preceding user message was resized from {}x{} to {}x{} pixels.\n",
+                        "</image_resize_notice>"
+                    ),
+                    original_width, original_height, expected_dimensions.0, expected_dimensions.1
+                ),
+            );
+        }
+    }
+    let image_url = image_message
+        .get("content")
+        .and_then(Value::as_array)
+        .and_then(|content| {
+            content.iter().find_map(|span| {
+                if span.get("type").and_then(Value::as_str) == Some("input_image") {
+                    span.get("image_url").and_then(Value::as_str)
+                } else {
+                    None
+                }
+            })
+        })
+        .context("image_url present")?;
+
+    let (prefix, encoded) = image_url
+        .split_once(',')
+        .context("image url contains data prefix")?;
+    assert_eq!(prefix, "data:image/png;base64");
+
+    let decoded = BASE64_STANDARD
+        .decode(encoded)
+        .context("image data decodes from base64 for request")?;
+    let resized = load_from_memory(&decoded).context("load resized image")?;
+    let (width, height) = resized.dimensions();
+    assert_eq!((width, height), expected_dimensions);
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn user_turn_with_local_image_attaches_image_external_provider_durable_metadata()
+-> anyhow::Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    assert_user_turn_local_image_resizes_to_external_provider(
+        (2304, 864),
+        (2048, 768),
+        ImageBudgetPolicy::DetailBased,
+        ResizeNoticeExpectation::Disabled,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn user_turn_with_vertical_local_image_resizes_to_square_bounds_external_provider_durable_metadata()
+-> anyhow::Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    assert_user_turn_local_image_resizes_to_external_provider(
+        (1024, 4096),
+        (512, 2048),
+        ImageBudgetPolicy::DetailBased,
+        ResizeNoticeExpectation::Disabled,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn user_turn_local_image_applies_patch_budget_and_reports_resize_external_provider_durable_metadata()
+-> anyhow::Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    assert_user_turn_local_image_resizes_to_external_provider(
+        (2048, 2048),
+        (1600, 1600),
+        ImageBudgetPolicy::DetailBased,
+        ResizeNoticeExpectation::Enabled,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn user_turn_unified_image_budget_enforces_dimension_and_patch_limits_external_provider_durable_metadata()
+-> anyhow::Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    assert_user_turn_local_image_resizes_to_external_provider(
+        (6401, 1),
+        (6000, 1),
+        ImageBudgetPolicy::Unified,
+        ResizeNoticeExpectation::Enabled,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn user_turn_unified_image_budget_supports_responses_lite_without_original_detail_external_provider_durable_metadata()
+-> anyhow::Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    assert_user_turn_local_image_resizes_to_external_provider(
+        (2304, 864),
+        (2304, 864),
+        ImageBudgetPolicy::UnifiedResponsesLiteWithoutOriginalSupport,
+        ResizeNoticeExpectation::Disabled,
+    )
+    .await
+}

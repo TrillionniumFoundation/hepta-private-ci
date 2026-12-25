@@ -1669,3 +1669,69 @@ async fn new_context_tool_skips_auto_compact_fallback() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn token_budget_guidance_precedes_standalone_context_window_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let response = mount_sse_sequence(
+        &server,
+        vec![sse(vec![
+            ev_response_created("resp-1"),
+            ev_completed("resp-1"),
+        ])],
+    )
+    .await;
+    let guidance_message = "Preserve important state before compaction.";
+    let test = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(move |config| {
+            config.model_context_window = Some(CONFIGURED_CONTEXT_WINDOW);
+            config.token_budget = Some(TokenBudgetConfig {
+                guidance_message: Some(guidance_message.to_string()),
+                ..TokenBudgetConfig::default()
+            });
+            config
+                .features
+                .enable(Feature::TokenBudget)
+                .expect("test config should allow token budget");
+        })
+        .build_with_auto_env(&server)
+        .await?;
+
+    test.submit_turn("inspect context guidance").await?;
+
+    let request = response.single_request();
+    request
+        .assert_durable_content_kinds(
+            &test.codex,
+            &[
+                "token_budget.context_window_guidance",
+                "permissions.instructions",
+            ],
+        )
+        .await;
+    request
+        .assert_durable_content_kinds(&test.codex, &["token_budget.context_window"])
+        .await;
+    let developer_texts = request.message_input_texts("developer");
+    let context_window_index = developer_texts
+        .iter()
+        .position(|text| text.starts_with(CONTEXT_WINDOW_OPEN_TAG))
+        .expect("context-window metadata should be present");
+    let guidance_index = developer_texts
+        .iter()
+        .position(|text| {
+            text == &format!(
+                "{CONTEXT_WINDOW_GUIDANCE_OPEN_TAG}\n{guidance_message}\n{CONTEXT_WINDOW_GUIDANCE_CLOSE_TAG}"
+            )
+        })
+        .expect("context-window guidance should be present");
+    assert!(guidance_index < context_window_index);
+
+    Ok(())
+}

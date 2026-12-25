@@ -657,3 +657,163 @@ async fn non_lite_uses_standalone_image_generation_by_default() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn responses_lite_prepares_images_external_provider_durable_metadata() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = responses::start_mock_server().await;
+    let response_mock = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![
+            responses::ev_response_created("resp-1"),
+            responses::ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+    let remote_image_url = "https://example.com/image.png";
+    let mut builder = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_model_info_override("gpt-5.4", |model_info| {
+            model_info.use_responses_lite = true;
+            configure_image_capable_model(model_info);
+        });
+    let test = builder.build(&server).await?;
+
+    test.codex
+        .start_or_steer_turn(TurnInputRequest::user_input(vec![
+            UserInput::Image {
+                image_url: image_url.to_string(),
+                detail: Some(ImageDetail::Original),
+            },
+            UserInput::Image {
+                image_url: remote_image_url.to_string(),
+                detail: Some(ImageDetail::High),
+            },
+        ]))
+        .await?;
+    wait_for_event(&test.codex, |event| {
+        matches!(event, EventMsg::TurnComplete(_))
+    })
+    .await;
+
+    let request = response_mock.single_request();
+    request
+        .assert_projected_durable_content_kinds(
+            &test.codex,
+            &["user.image", "images.preparation_error"],
+            &[
+                InputModality::Text,
+                InputModality::Image,
+                InputModality::Audio,
+            ],
+            /*use_responses_lite*/ true,
+        )
+        .await;
+    let user_content = request
+        .input()
+        .into_iter()
+        .rev()
+        .find(|item| item.get("role").and_then(Value::as_str) == Some("user"))
+        .and_then(|item| item.get("content").and_then(Value::as_array).cloned())
+        .context("request should contain user content")?;
+    assert_eq!(
+        user_content,
+        vec![
+            serde_json::json!({
+                "type": "input_image",
+                "image_url": image_url
+            }),
+            serde_json::json!({
+                "type": "input_text",
+                "text": "image content omitted because remote image URLs are not supported"
+            }),
+        ]
+    );
+    assert!(!request.body_json().to_string().contains(remote_image_url));
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn responses_lite_uses_input_items_for_instructions_and_tools_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = responses::start_mock_server().await;
+    let response_mock = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![
+            responses::ev_response_created("resp-1"),
+            responses::ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+
+    let mut builder = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_model_info_override("gpt-5.4", |model_info| {
+            model_info.use_responses_lite = true;
+            model_info.tool_mode = Some(ToolMode::CodeMode);
+        })
+        .with_config(|config| {
+            config.base_instructions = Some("test instructions".to_string());
+            config.code_mode.disable_in_process_fallback = true;
+        });
+    let test = builder.build(&server).await?;
+
+    test.submit_turn("hello").await?;
+
+    let body = response_mock.single_request().body_json();
+    assert!(body.get("instructions").is_none());
+    assert!(body.get("tools").is_none());
+
+    let input = body["input"]
+        .as_array()
+        .context("Responses request input should be an array")?;
+    assert_eq!(input[0]["type"], "additional_tools");
+    assert_eq!(input[0]["role"], "developer");
+    assert_eq!(
+        input[1],
+        serde_json::json!({
+            "type": "message",
+            "role": "developer",
+            "content": [{
+                "type": "input_text",
+                "text": "test instructions",
+            }],
+        })
+    );
+
+    let tools = additional_tools(&body)?;
+    let functions_namespaces = tools
+        .iter()
+        .filter(|tool| tool["type"] == "namespace" && tool["name"] == "functions")
+        .collect::<Vec<_>>();
+    assert_eq!(functions_namespaces.len(), 1);
+    assert_eq!(functions_namespaces[0]["description"], "");
+    assert!(has_namespaced_tool(tools, "functions", "wait"));
+    assert!(has_namespaced_tool(tools, "functions", "exec"));
+    assert!(
+        tools
+            .iter()
+            .all(|tool| { !matches!(tool["type"].as_str(), Some("function" | "custom")) })
+    );
+    let client_metadata = body["client_metadata"]
+        .as_object()
+        .context("Responses request should include client metadata")?;
+    let turn_metadata: Value = serde_json::from_str(
+        client_metadata["x-codex-turn-metadata"]
+            .as_str()
+            .context("Responses request should include turn metadata")?,
+    )?;
+
+    assert!(turn_metadata.get("tool_namespaces_info").is_none());
+
+    Ok(())
+}

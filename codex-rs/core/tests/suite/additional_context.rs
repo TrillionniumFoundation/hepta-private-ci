@@ -681,3 +681,108 @@ async fn additional_context_values_are_truncated_before_model_input() -> Result<
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn additional_context_is_model_visible_but_not_a_user_message_item_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let request = mount_sse_once(
+        &server,
+        sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
+    )
+    .await;
+    let test = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(|config| config.include_environment_context = false)
+        .build(&server)
+        .await?;
+
+    test.codex
+        .start_or_steer_turn(
+            TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "inspect the active tab".to_string(),
+                text_elements: Vec::new(),
+            }])
+            .with_additional_context(BTreeMap::from([
+                (
+                    "browser_info".to_string(),
+                    AdditionalContextEntry {
+                        value: "tab one".to_string(),
+                        kind: AdditionalContextKind::Untrusted,
+                    },
+                ),
+                (
+                    "automation_info".to_string(),
+                    AdditionalContextEntry {
+                        value: "run one".to_string(),
+                        kind: AdditionalContextKind::Application,
+                    },
+                ),
+            ])),
+        )
+        .await?;
+
+    let user_item = wait_for_event_match(&test.codex, |event| match event {
+        EventMsg::ItemCompleted(ItemCompletedEvent {
+            item: TurnItem::UserMessage(item),
+            ..
+        }) => Some(item.clone()),
+        _ => None,
+    })
+    .await;
+    assert_eq!(
+        user_item.content,
+        vec![UserInput::Text {
+            text: "inspect the active tab".to_string(),
+            text_elements: Vec::new(),
+        }]
+    );
+    wait_for_event_match(&test.codex, |event| {
+        matches!(event, EventMsg::TurnComplete(_)).then_some(())
+    })
+    .await;
+
+    let request = request.single_request();
+    let local_input = request.durable_input(&test.codex).await;
+    request
+        .assert_durable_content_kinds(&test.codex, &["additional_content.automation_info"])
+        .await;
+    request
+        .assert_durable_content_kinds(&test.codex, &["additional_content.browser_info"])
+        .await;
+    request
+        .assert_durable_content_kinds(&test.codex, &["user.text"])
+        .await;
+    insta::assert_snapshot!(
+        "additional_context_simple_input",
+        context_snapshot::format_labeled_items_snapshot(
+            "additional context is inserted before the user turn input.",
+            &[("Request", &local_input)],
+            &ContextSnapshotOptions::default()
+                .strip_capability_instructions()
+                .render_mode(ContextSnapshotRenderMode::KindWithTextPrefix { max_chars: 160 }),
+        )
+    );
+    let developer_context_texts = request
+        .message_input_texts("developer")
+        .into_iter()
+        .filter(|text| text.starts_with("<automation_info>"))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        developer_context_texts,
+        vec!["<automation_info>run one</automation_info>"]
+    );
+    assert_eq!(
+        request.message_input_texts("user"),
+        vec![
+            "<external_browser_info>tab one</external_browser_info>",
+            "inspect the active tab",
+        ]
+    );
+
+    Ok(())
+}

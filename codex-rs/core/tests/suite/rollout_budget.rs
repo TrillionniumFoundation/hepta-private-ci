@@ -585,3 +585,76 @@ async fn restates_the_current_remainder_after_rollback() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[test_case(None ; "weighted token usage")]
+#[test_case(Some(40.5) ; "provider budget units")]
+async fn adds_weighted_initial_and_threshold_reminders_external_provider_durable_metadata(
+    rollout_budget_units: Option<f64>,
+) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let responses = mount_sse_sequence(
+        &server,
+        vec![
+            sse(vec![
+                ev_response_created("resp-1"),
+                json!({
+                    "type": "response.completed",
+                    "response": {
+                        "id": "resp-1",
+                        "usage": {
+                            "input_tokens": 60,
+                            "input_tokens_details": { "cached_tokens": 40 },
+                            "output_tokens": 15,
+                            "output_tokens_details": null,
+                            "total_tokens": 75,
+                            "codex_rollout_budget_units": rollout_budget_units
+                        }
+                    }
+                }),
+            ]),
+            sse(vec![ev_response_created("resp-2"), ev_completed("resp-2")]),
+        ],
+    )
+    .await;
+    let test = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(|config| {
+            config.rollout_budget = Some(RolloutBudgetConfig {
+                sampling_token_weight: 2.0,
+                prefill_token_weight: 0.5,
+                ..rollout_budget()
+            });
+        })
+        .build(&server)
+        .await?;
+
+    test.submit_turn("first turn").await?;
+    test.submit_turn("second turn").await?;
+
+    let requests = responses.requests();
+    requests[0]
+        .assert_durable_content_kinds(&test.codex, &["rollout_budget.remaining_tokens"])
+        .await;
+    assert_eq!(
+        rollout_budget_texts(&requests[0]),
+        vec![rollout_budget_message(/*remaining_tokens*/ 100)]
+    );
+    assert_eq!(
+        rollout_budget_texts(&requests[1]),
+        vec![
+            rollout_budget_message(/*remaining_tokens*/ 100),
+            rollout_budget_message(if rollout_budget_units.is_some() {
+                59
+            } else {
+                60
+            }),
+        ]
+    );
+
+    Ok(())
+}

@@ -572,3 +572,96 @@ async fn sleep_tool_uses_configured_time_provider() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn environment_context_uses_external_current_time_on_each_turn_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let responses = mount_sse_sequence(
+        &server,
+        vec![
+            sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
+            sse(vec![ev_response_created("resp-2"), ev_completed("resp-2")]),
+        ],
+    )
+    .await;
+    let time_provider = Arc::new(TestTimeProvider::default());
+    let test = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(|config| {
+            enable_current_time_reminder(config, /*interval*/ 0, CurrentTimeSource::External);
+            config.include_environment_context = true;
+        })
+        .with_external_time_provider(time_provider.clone())
+        .build_with_auto_env(&server)
+        .await?;
+
+    test.submit_turn("first simulated day").await?;
+    time_provider
+        .current_time
+        .store(FIRST_TIME_UNIX_SECONDS + 86_400, Ordering::Relaxed);
+    test.submit_turn("second simulated day").await?;
+
+    let requests = responses.requests();
+    assert_eq!(requests.len(), 2);
+    for (request, timestamp) in requests
+        .iter()
+        .zip([FIRST_TIME_UNIX_SECONDS, FIRST_TIME_UNIX_SECONDS + 86_400])
+    {
+        request
+            .assert_durable_content_kinds(&test.codex, &["environments.environment_context"])
+            .await;
+        let current_date =
+            codex_utils_time::Timestamp::from_timestamp(timestamp, /*nanoseconds*/ 0)
+                .expect("test timestamp should be valid")
+                .format_local(codex_utils_time::LocalFormat::Date);
+        assert!(request.message_input_texts("user").iter().any(|text| {
+            text.contains("<environment_context>")
+                && text.contains(&format!("<current_date>{current_date}</current_date>"))
+        }));
+    }
+    assert_eq!(current_time_reminders(&requests[0]), vec![SECOND_REMINDER]);
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn system_time_source_adds_current_time_reminder_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let responses = mount_sse_once(
+        &server,
+        sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
+    )
+    .await;
+    let test = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(|config| {
+            enable_current_time_reminder(config, /*interval*/ 1, CurrentTimeSource::System)
+        })
+        .build(&server)
+        .await?;
+
+    test.submit_turn("what time is it?").await?;
+
+    let request = responses.single_request();
+    request
+        .assert_durable_content_kinds(&test.codex, &["current_time.reminder"])
+        .await;
+    let reminders = current_time_reminders(&request);
+    assert_eq!(reminders.len(), 1);
+    assert_regex_match(
+        r"^<current_time_reminder>It is \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC\.</current_time_reminder>$",
+        &reminders[0],
+    );
+
+    Ok(())
+}

@@ -2967,3 +2967,541 @@ async fn spawn_agent_tool_description_mentions_role_locked_settings() -> Result<
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn subagent_notification_is_included_without_wait_external_provider_durable_metadata()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let (test, _spawned_id) = setup_turn_one_with_spawned_child_external_provider(
+        &server, /*child_response_delay*/ None,
+    )
+    .await?;
+
+    let turn2 = mount_sse_once_match(
+        &server,
+        |req: &wiremock::Request| body_contains(req, TURN_2_NO_WAIT_PROMPT),
+        sse(vec![
+            ev_response_created("resp-turn2-1"),
+            ev_assistant_message("msg-turn2-1", "no wait path"),
+            ev_completed("resp-turn2-1"),
+        ]),
+    )
+    .await;
+    test.submit_turn(TURN_2_NO_WAIT_PROMPT).await?;
+
+    let turn2_requests = wait_for_requests(&turn2).await?;
+    let notification_request = turn2_requests
+        .iter()
+        .find(|request| request.body_contains_text("<subagent_notification>"))
+        .expect("notification must be present in an actual parent request");
+    notification_request
+        .assert_durable_content_kinds(&test.codex, &["multi_agent.subagent_notification"])
+        .await;
+
+    Ok(())
+}
+
+#[test_case(FullHistoryV2ModelSelection::ConfiguredDefault; "configured default with omitted fork_turns")]
+#[test_case(FullHistoryV2ModelSelection::ExplicitOverride; "explicit override with fork_turns all")]
+#[test_case(FullHistoryV2ModelSelection::WorldStateIdentity; "world state appends context window when agent identity changes")]
+#[test_case(FullHistoryV2ModelSelection::CurrentTimeReminders; "full fork drops inherited current-time reminders")]
+#[test_case(FullHistoryV2ModelSelection::MultiAgentModeInstructions; "full fork drops inherited multi-agent mode instructions")]
+#[test_case(FullHistoryV2ModelSelection::MultiAgentModeTransitions; "full fork restores explicit policy after proactive transition")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn spawned_full_history_v2_child_uses_model_precedence_without_dropping_context_external_provider_durable_metadata(
+    selection: FullHistoryV2ModelSelection,
+) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let seed_turn = mount_sse_once_match(
+        &server,
+        |req: &wiremock::Request| body_contains(req, TURN_0_FORK_PROMPT),
+        sse(vec![
+            ev_response_created("resp-seed-1"),
+            ev_assistant_message("msg-seed-1", "seeded"),
+            ev_completed("resp-seed-1"),
+        ]),
+    )
+    .await;
+    let (spawn_args, expected_model, expected_reasoning_effort) = match selection {
+        FullHistoryV2ModelSelection::ConfiguredDefault
+        | FullHistoryV2ModelSelection::WorldStateIdentity
+        | FullHistoryV2ModelSelection::CurrentTimeReminders
+        | FullHistoryV2ModelSelection::MultiAgentModeInstructions
+        | FullHistoryV2ModelSelection::MultiAgentModeTransitions => (
+            json!({
+                "message": CHILD_PROMPT,
+                "task_name": "worker",
+            }),
+            V2_DEFAULT_MODEL,
+            V2_DEFAULT_REASONING_EFFORT,
+        ),
+        FullHistoryV2ModelSelection::ExplicitOverride => (
+            json!({
+                "message": CHILD_PROMPT,
+                "task_name": "worker",
+                "fork_turns": "all",
+                "model": V2_REQUESTED_MODEL,
+                "reasoning_effort": V2_REQUESTED_REASONING_EFFORT,
+            }),
+            V2_REQUESTED_MODEL,
+            V2_REQUESTED_REASONING_EFFORT,
+        ),
+    };
+    let spawn_args = serde_json::to_string(&spawn_args)?;
+    let mode_transition_turns = if matches!(
+        selection,
+        FullHistoryV2ModelSelection::MultiAgentModeTransitions
+    ) {
+        Some((
+            mount_sse_once_match(
+                &server,
+                |req: &wiremock::Request| body_contains(req, FULL_HISTORY_PROACTIVE_PROMPT),
+                sse(vec![
+                    ev_response_created("resp-proactive-1"),
+                    ev_assistant_message("msg-proactive-1", "proactive done"),
+                    ev_completed("resp-proactive-1"),
+                ]),
+            )
+            .await,
+            mount_sse_once_match(
+                &server,
+                |req: &wiremock::Request| body_contains(req, FULL_HISTORY_EXPLICIT_PROMPT),
+                sse(vec![
+                    ev_response_created("resp-explicit-1"),
+                    ev_assistant_message("msg-explicit-1", "explicit done"),
+                    ev_completed("resp-explicit-1"),
+                ]),
+            )
+            .await,
+        ))
+    } else {
+        None
+    };
+    let spawn_turn = mount_sse_once_match(
+        &server,
+        |req: &wiremock::Request| body_contains(req, TURN_1_PROMPT),
+        sse(vec![
+            ev_response_created("resp-turn1-1"),
+            ev_function_call_with_namespace(
+                SPAWN_CALL_ID,
+                MULTI_AGENT_V2_NAMESPACE,
+                "spawn_agent",
+                &spawn_args,
+            ),
+            ev_completed("resp-turn1-1"),
+        ]),
+    )
+    .await;
+    let child_request_log = mount_sse_once_match(
+        &server,
+        |req: &wiremock::Request| {
+            body_contains(req, CHILD_PROMPT) && !body_contains(req, SPAWN_CALL_ID)
+        },
+        sse(vec![
+            ev_response_created("resp-child-1"),
+            ev_assistant_message("msg-child-1", "child done"),
+            ev_completed("resp-child-1"),
+        ]),
+    )
+    .await;
+    let _turn1_followup = mount_sse_once_match(
+        &server,
+        |req: &wiremock::Request| body_contains(req, SPAWN_CALL_ID),
+        sse(vec![
+            ev_response_created("resp-turn1-2"),
+            ev_assistant_message("msg-turn1-2", "parent done"),
+            ev_completed("resp-turn1-2"),
+        ]),
+    )
+    .await;
+    let mut builder = test_codex()
+        .with_config(|config| {
+            config.model_provider.mock_internal_chat_metadata = None;
+        })
+        .with_config(move |config| {
+            config
+                .features
+                .enable(Feature::Collab)
+                .expect("test config should allow feature update");
+            config
+                .features
+                .enable(Feature::MultiAgentV2)
+                .expect("test config should allow feature update");
+            let model_catalog = config.model_catalog.get_or_insert_with(|| {
+                bundled_models_response().expect("bundled models.json should parse")
+            });
+            for model in [INHERITED_MODEL, V2_DEFAULT_MODEL, V2_REQUESTED_MODEL] {
+                let model_info = model_catalog
+                    .models
+                    .iter_mut()
+                    .find(|model_info| model_info.slug == model)
+                    .unwrap_or_else(|| panic!("{model} should exist in bundled models.json"));
+                let multi_agent = model_info
+                    .model_messages
+                    .as_mut()
+                    .expect("bundled model should include model messages")
+                    .multi_agent
+                    .get_or_insert_with(MultiAgentMessages::default);
+                multi_agent.role = Some(MultiAgentRoleMessages {
+                    root: Some(format!("{model} root role.")),
+                    subagent: Some(format!("{model} subagent role.")),
+                });
+                if matches!(
+                    selection,
+                    FullHistoryV2ModelSelection::MultiAgentModeTransitions
+                ) && model == INHERITED_MODEL
+                {
+                    model_info
+                        .supported_reasoning_levels
+                        .push(ReasoningEffortPreset {
+                            effort: ReasoningEffort::Ultra,
+                            description: "Ultra".to_string(),
+                        });
+                }
+            }
+            if matches!(selection, FullHistoryV2ModelSelection::WorldStateIdentity) {
+                config
+                    .features
+                    .enable(Feature::TokenBudget)
+                    .expect("test config should allow feature update");
+                config.model_context_window = Some(128_000);
+            }
+            if matches!(selection, FullHistoryV2ModelSelection::ConfiguredDefault) {
+                config.developer_instructions = None;
+                config.multi_agent_v2.subagent_developer_instructions =
+                    Some(FULL_HISTORY_SUBAGENT_DEVELOPER_INSTRUCTIONS.to_string());
+            }
+            if matches!(selection, FullHistoryV2ModelSelection::CurrentTimeReminders) {
+                config
+                    .features
+                    .enable(Feature::CurrentTimeReminder)
+                    .expect("test config should allow feature update");
+                config.current_time_reminder = Some(CurrentTimeReminderConfig {
+                    reminder_interval_seconds: 0,
+                    ..CurrentTimeReminderConfig::default()
+                });
+            }
+            if matches!(
+                selection,
+                FullHistoryV2ModelSelection::MultiAgentModeInstructions
+            ) {
+                config.multi_agent_v2.multi_agent_mode_hint_text =
+                    Some(FULL_HISTORY_MULTI_AGENT_MODE_HINT.to_string());
+            }
+            if matches!(
+                selection,
+                FullHistoryV2ModelSelection::MultiAgentModeTransitions
+            ) {
+                config.multi_agent_v2.root_agent_usage_hint_text =
+                    Some(FULL_HISTORY_SHARED_USAGE_HINT.to_string());
+                config.multi_agent_v2.subagent_usage_hint_text =
+                    Some(FULL_HISTORY_SHARED_USAGE_HINT.to_string());
+            }
+            config.model = Some(INHERITED_MODEL.to_string());
+            config.model_reasoning_effort = Some(INHERITED_REASONING_EFFORT);
+            config.agent_default_subagent_model = Some(V2_DEFAULT_MODEL.to_string());
+            config.agent_default_subagent_reasoning_effort = Some(V2_DEFAULT_REASONING_EFFORT);
+        });
+    if matches!(selection, FullHistoryV2ModelSelection::WorldStateIdentity) {
+        builder = builder.with_history_mode(ThreadHistoryMode::Paginated);
+    }
+    let test = builder.build(&server).await?;
+    if matches!(selection, FullHistoryV2ModelSelection::WorldStateIdentity) {
+        test.codex.submit(Op::Compact).await?;
+        wait_for_event(&test.codex, |event| {
+            matches!(event, EventMsg::TurnComplete(_))
+        })
+        .await;
+    }
+
+    test.submit_turn(TURN_0_FORK_PROMPT).await?;
+    let _ = seed_turn.single_request();
+    if let Some((proactive_turn, explicit_turn)) = mode_transition_turns {
+        for (prompt, effort, approval_policy) in [
+            (
+                FULL_HISTORY_PROACTIVE_PROMPT,
+                ReasoningEffort::Ultra,
+                Some(AskForApproval::OnRequest),
+            ),
+            (FULL_HISTORY_EXPLICIT_PROMPT, ReasoningEffort::High, None),
+        ] {
+            test.codex
+                .start_or_steer_turn(
+                    TurnInputRequest::user_input(vec![UserInput::Text {
+                        text: prompt.to_string(),
+                        text_elements: Vec::new(),
+                    }])
+                    .with_thread_settings(ThreadSettingsOverrides {
+                        effort: Some(Some(effort)),
+                        approval_policy,
+                        ..Default::default()
+                    }),
+                )
+                .await?;
+            wait_for_event(&test.codex, |event| {
+                matches!(event, EventMsg::TurnComplete(_))
+            })
+            .await;
+        }
+        let proactive_request = proactive_turn.single_request();
+        let proactive_developer_messages = proactive_request.message_input_text_groups("developer");
+        assert!(
+            proactive_developer_messages.iter().any(|message| {
+                message.len() > 1
+                    && message
+                        .iter()
+                        .any(|text| text.contains(FULL_HISTORY_PROACTIVE_POLICY))
+            }),
+            "proactive policy should share a developer message with unrelated context: {proactive_developer_messages:?}"
+        );
+        let explicit_request = explicit_turn.single_request();
+        assert!(
+            explicit_request
+                .message_input_texts("developer")
+                .iter()
+                .any(|text| text.contains(FULL_HISTORY_EXPLICIT_POLICY)),
+            "restored parent policy should require an explicit delegation request"
+        );
+    }
+    test.submit_turn(TURN_1_PROMPT).await?;
+    let parent_request = spawn_turn.single_request();
+
+    let child_request = wait_for_request_with_model(&child_request_log, expected_model).await?;
+    let child_body = child_request.body_json();
+    let child_thread_id = ThreadId::from_string(
+        child_body["client_metadata"]["thread_id"]
+            .as_str()
+            .expect("child thread id"),
+    )?;
+    let child_thread = test.thread_manager.get_thread(child_thread_id).await?;
+    // Match the original Message annotation scope against actual child history and lite prefix.
+    // All wire item types remain covered by the metadata-leakage assertion in the helper.
+    let child_local_input = child_request.current_history_messages(&child_thread).await;
+    let child_has_content_kind = |kind: &str| {
+        child_local_input.iter().any(|item| {
+            item["internal_chat_message_metadata_passthrough"]["content_item_kinds"]
+                == json!([kind])
+        })
+    };
+    assert!(child_local_input.iter().any(|item| {
+        item.pointer("/internal_chat_message_metadata_passthrough/content_item_kinds")
+            .is_some()
+    }));
+
+    assert!(child_request.body_contains_text(TURN_0_FORK_PROMPT));
+    let misaligned_child_messages = child_local_input
+        .iter()
+        .filter(|&item| item["type"] == "message")
+        .filter(|&message| {
+            message["internal_chat_message_metadata_passthrough"]["content_item_kinds"]
+                .as_array()
+                .is_some_and(|kinds| {
+                    message["content"]
+                        .as_array()
+                        .is_none_or(|content| content.len() != kinds.len())
+                })
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    assert_eq!(misaligned_child_messages, Vec::<Value>::new());
+    let child_developer_messages = child_request.message_input_texts("developer");
+    if matches!(selection, FullHistoryV2ModelSelection::ConfiguredDefault) {
+        assert!(child_has_content_kind("generic.developer_instructions"));
+        assert_eq!(
+            (
+                parent_request.body_contains_text(FULL_HISTORY_SUBAGENT_DEVELOPER_INSTRUCTIONS),
+                child_developer_messages
+                    .iter()
+                    .filter(|text| text.as_str() == FULL_HISTORY_SUBAGENT_DEVELOPER_INSTRUCTIONS)
+                    .count(),
+            ),
+            (false, 1)
+        );
+    }
+    if !matches!(
+        selection,
+        FullHistoryV2ModelSelection::MultiAgentModeTransitions
+    ) {
+        assert!(child_has_content_kind("multi_agent.role_instructions"));
+        assert_eq!(
+            child_developer_messages
+                .iter()
+                .filter(|message| message.contains(&format!("{expected_model} subagent role.")))
+                .count(),
+            1
+        );
+    }
+    assert!(!child_developer_messages.iter().any(|message| {
+        message.contains(&format!("{INHERITED_MODEL} root role."))
+            || message.contains(&format!("{INHERITED_MODEL} subagent role."))
+    }));
+    if matches!(
+        selection,
+        FullHistoryV2ModelSelection::MultiAgentModeInstructions
+    ) {
+        let mode_instruction_count = |request: &ResponsesRequest| {
+            request
+                .message_input_texts("developer")
+                .into_iter()
+                .filter(|text| text.starts_with(MULTI_AGENT_MODE_OPEN_TAG))
+                .count()
+        };
+        assert_eq!(
+            (
+                mode_instruction_count(&parent_request),
+                mode_instruction_count(&child_request),
+            ),
+            (1, 1)
+        );
+    }
+    if matches!(
+        selection,
+        FullHistoryV2ModelSelection::MultiAgentModeTransitions
+    ) {
+        assert_eq!(
+            (
+                child_developer_messages
+                    .iter()
+                    .filter(|message| message.starts_with(MULTI_AGENT_MODE_OPEN_TAG))
+                    .count(),
+                child_developer_messages
+                    .iter()
+                    .filter(|message| message.contains(FULL_HISTORY_EXPLICIT_POLICY))
+                    .count(),
+                child_developer_messages
+                    .iter()
+                    .filter(|message| message.contains(FULL_HISTORY_PROACTIVE_POLICY))
+                    .count(),
+                child_developer_messages
+                    .iter()
+                    .filter(|message| message.contains(FULL_HISTORY_SHARED_USAGE_HINT))
+                    .count(),
+            ),
+            (1, 1, 0, 1)
+        );
+    }
+    if matches!(selection, FullHistoryV2ModelSelection::CurrentTimeReminders) {
+        let reminder_count = |request: &ResponsesRequest| {
+            request
+                .message_input_texts("developer")
+                .into_iter()
+                .filter(|text| text.starts_with("<current_time_reminder>"))
+                .count()
+        };
+        assert_eq!(reminder_count(&parent_request), 2);
+        assert_eq!(reminder_count(&child_request), 1);
+    }
+    if matches!(selection, FullHistoryV2ModelSelection::WorldStateIdentity) {
+        child_thread.flush_rollout().await?;
+        let child_rollout = codex_rollout::RolloutRecorder::get_rollout_history(
+            &child_thread
+                .rollout_path()
+                .expect("child rollout should exist"),
+        )
+        .await?;
+        let context_window_snapshots = child_rollout
+            .get_rollout_items()
+            .iter()
+            .filter_map(|item| match item {
+                RolloutItem::WorldState(world_state) => {
+                    world_state.state.get("context_window").cloned()
+                }
+                _ => None,
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            context_window_snapshots,
+            vec![json!("/root"), json!("/root/worker")]
+        );
+        let context_windows = child_request
+            .message_input_texts("developer")
+            .into_iter()
+            .filter(|text| text.starts_with("<context_window>\n"))
+            .collect::<Vec<_>>();
+        let identities = context_windows
+            .iter()
+            .map(|text| text.lines().nth(1).expect("agent identity"))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            identities,
+            ["Agent name: /root", "Agent name: /root/worker"]
+        );
+        let window_ids = context_windows
+            .iter()
+            .map(|text| {
+                text.lines()
+                    .find_map(|line| line.strip_prefix("Current context window id: "))
+                    .expect("context window id")
+            })
+            .collect::<Vec<_>>();
+        assert_ne!(window_ids[0], window_ids[1]);
+        let checkpoint = child_rollout
+            .get_rollout_items()
+            .iter()
+            .find_map(|item| match item {
+                RolloutItem::Compacted(checkpoint) => Some(checkpoint),
+                _ => None,
+            })
+            .expect("inherited compaction checkpoint");
+        assert!(
+            checkpoint
+                .replacement_history
+                .as_ref()
+                .is_some_and(|history| !history.is_empty())
+        );
+        assert_eq!(
+            (
+                checkpoint.window_number,
+                checkpoint.first_window_id.as_deref(),
+                checkpoint.previous_window_id.as_deref(),
+                checkpoint.window_id.as_deref(),
+            ),
+            (Some(0), Some(window_ids[1]), None, Some(window_ids[1]))
+        );
+        assert!(
+            child_request.has_message_with_input_texts("developer", |message| {
+                matches!(
+                    message,
+                    [text] if text.starts_with("<context_window>\nAgent name: /root/worker\n")
+                )
+            })
+        );
+    }
+    assert_eq!(
+        (
+            child_body["model"].clone(),
+            child_body["reasoning"]["effort"].clone(),
+        ),
+        (
+            json!(expected_model),
+            json!(expected_reasoning_effort.to_string()),
+        )
+    );
+
+    Ok(())
+}
+
+async fn setup_turn_one_with_spawned_child_external_provider(
+    server: &MockServer,
+    child_response_delay: Option<Duration>,
+) -> Result<(TestCodex, String)> {
+    let (test, spawned_id, _child_request_log) = setup_turn_one_with_custom_spawned_child(
+        server,
+        json!({
+            "message": CHILD_PROMPT,
+        }),
+        child_response_delay,
+        /*wait_for_parent_notification*/ true,
+        |builder| {
+            builder.with_config(|config| {
+                config.model_provider.mock_internal_chat_metadata = None;
+            })
+        },
+    )
+    .await?;
+    Ok((test, spawned_id))
+}
