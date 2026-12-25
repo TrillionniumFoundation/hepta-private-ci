@@ -1,0 +1,12 @@
+diff --git a/codex-rs/v8-poc/Cargo.toml b/codex-rs/v8-poc/Cargo.toml
+index 9615ab97..a34a1306 100644
+--- a/codex-rs/v8-poc/Cargo.toml
++++ b/codex-rs/v8-poc/Cargo.toml
+@@ -10,6 +10,7 @@ path = "src/lib.rs"
+ doctest = false
+ 
+ [features]
++default = ["sandbox"]
+ sandbox = ["v8/v8_enable_sandbox"]
+ 
+ [lints]
