@@ -30,6 +30,8 @@ python3 -B "$lab/replay.py" "$work/Hepta" "$work/Datasets" "$work/first"
 
 这一命令从四份 HIA 源文件构建共享库，复核 16 项 Python 测试、CPU 统计量、两轮策略和计分、时间核、留一来源交换、事后上限、三臂付费读取、七职责计算和 Rust 的输入。未传 `--population` 时，程序明确跳过 Rust 进程调用。更换链接器或构建版本可能改变二进制摘要，复核程序会停止。不要用新摘要覆盖旧实验锁。
 
+第五份 HIA 模块单独在[连续资格迹与离散误差实验](ELIGIBILITY.md)中构建，使用另一组十份公开序列。其复算指令另跑 5 项回归测试并检查全部参数的连续导数、原界反例、两个修正界、A/B 选择、C 计分和事后上限。CUDA 按该页选项执行或明确跳过。
+
 ## 2　Rust 联合候选
 
 原工作区的 [Rust 工具链](../../codex-rs/rust-toolchain.toml) 为 1.96.0，使用 just 和 cargo-nextest 0.9.154。需要完整的 Cargo 工作区、docs/modules、仓内工具及依赖要求的 V8 二进制和匹配的绑定。测试先构建真实 CLI，三个 native terminal capture 测例需要它。依赖下载和构建开销单独计量。
