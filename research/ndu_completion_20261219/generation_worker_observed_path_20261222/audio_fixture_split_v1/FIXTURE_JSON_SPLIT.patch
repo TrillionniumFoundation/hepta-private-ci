@@ -1,0 +1,42 @@
+--- a/codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs
+@@ -48,7 +48,7 @@
+         "completed":true,"macs":1,"in_channels":1,"out_channels":1,"groups":1,"kernel_size":[1]});
+     let resources = json!({"VmRSS_bytes":1024,"VmHWM_bytes":1024,"ru_maxrss_process_bytes":1024,
+         "cuda_allocated":1024,"cuda_reserved":1024,"cuda_peak_allocated":1024,"cuda_peak_reserved":1024});
++    let chunks = [json!({
+-    json!({
+         "schema":"hepta.omni.real-audio-text-request.v1","passed":true,
+         "model_revision":"2233ee1ae2aa2b63e00466197afdeea0ca9e0901",
+         "seed":20261220,"max_new_tokens":32,"requested_denoising_steps":8,
+@@ -59,6 +59,7 @@
+         "non_mac_model_and_preprocessing_operations_in_request_wall":true,
+         "request_wall_excludes_final_evidence_write":true,
+         "owner_binding":serde_json::from_str::<Value>(&v.binding_json().unwrap()).unwrap(),
++    }), json!({
+         "owner_checkpoint":{"all_shards_verified":true,"tensor_keys":1260,"audio_keys":921,
+             "original_shard_bytes":16075690238_u64,"shards":[
+             {"name":"model-00001-of-00004.safetensors","bytes":4992396112_u64,"sha256":"8b35dfdb5e496fd487d09b57b993bfd42726f8883d8b248c72a9c3e4aa623089"},
+@@ -80,6 +81,7 @@
+         "core_calls":[{"kind":"frontend","index":0,"completed":true},
+             {"kind":"audio_encoder","index":0,"completed":true,"output_shape":[1,5,512]},{"kind":"audio_projection","index":0,"completed":true,"output_shape":[1,5,3584]},
+             {"kind":"lm_head","index":0,"completed":true}],
++    }), json!({
+         "backbone_calls":[{"index":0,"shape":[1,40,3584],"linear_begin":282,"linear_end":479,"completed":true}],
+         "call_counts":{"frontend":1,"audio_encoder":1,"audio_projection":1,"lm_head":1},
+         "completed_linear_macs":479,"completed_conv1d_macs":70,"incomplete_operator_calls":0,
+@@ -87,7 +89,13 @@
+         "request_wall_ns":100,"request_cpu_ns":50,"payload_completion_is_not_asr_accuracy":true,
+         "owner_binding_wall_ns":1,"owner_binding_cpu_ns":1,
+         "owner_payload_projection_wall_ns":1,"owner_payload_projection_cpu_ns":1,
++    })];
++    let mut report = serde_json::Map::new();
++    for chunk in chunks {
++        let Value::Object(fields) = chunk else { unreachable!("fixture object literal"); };
++        report.extend(fields);
++    }
++    Value::Object(report)
+-    })
+ }
+ fn write_report(path: &PathBuf, value: &Value) -> String {
+     let mut raw = serde_json::to_vec(value).unwrap(); raw.push(b'\n');
