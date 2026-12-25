@@ -148,6 +148,63 @@ class FormatterScopeTests(unittest.TestCase):
             FMT.scoped_formatter_groups(["reports/BUILD.json"], check=True), ()
         )
 
+    def test_buildifier_scopes_exclude_json_evidence_and_keep_starlark_sources(self):
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "BUILD.platform",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "WORKSPACE.platform",
+            "MODULE.bazel",
+            "bazel/fixture.BUILD.bazel",
+            "bazel/fixture.MODULE.bazel",
+            "bazel/rules.bzl",
+            "bazel/rules.bzl.template",
+            "bazel/query.sky",
+            "bazel/query.sky.template",
+        ]
+        evidence = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.JSON",
+        ]
+        for path in sources:
+            self.write(path, 'filegroup(name = "fixture")\n')
+        for path in evidence:
+            self.write(path, '{"passed": true, "error": null}\n')
+        paths = FMT.changed_paths()
+        for check in (True, False):
+            with self.subTest(check=check):
+                scoped = tuple(
+                    group
+                    for group in FMT.scoped_formatter_groups(paths, check=check)
+                    if group.name == "Bazel/Starlark"
+                )
+                full = FMT.buildifier_formatter_group(check=check)
+                expected = FMT.FormatterGroup(
+                    "Bazel/Starlark",
+                    (
+                        FMT.Command(
+                            (
+                                "dotslash",
+                                str(self.root / "tools/buildifier"),
+                                "-mode=check" if check else "-mode=fix",
+                                "-lint=off",
+                                *sorted(sources),
+                            )
+                        ),
+                    ),
+                )
+                self.assertEqual((scoped, full), ((expected,), expected))
+                self.assertNotIn(
+                    "Bazel/Starlark",
+                    [
+                        group.name
+                        for group in FMT.scoped_formatter_groups(evidence, check=check)
+                    ],
+                )
+
     def test_explicit_full_python_scope_includes_github_helpers(self):
         group = FMT.python_scripts_formatter_group(check=True)
         self.assertEqual(group.commands[0].args[-2:], ("scripts", ".github"))

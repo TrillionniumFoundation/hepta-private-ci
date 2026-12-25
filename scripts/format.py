@@ -56,9 +56,12 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
 
 def is_buildifier_input(path: Path) -> bool:
     """Select Starlark sources without treating BUILD.json reports as code."""
+    if path.suffix.lower() == ".json":
+        return False
     name = path.name
     return (
         name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}
+        or name.startswith(("BUILD.", "WORKSPACE."))
         or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
         or ".bzl." in name
         or ".sky." in name

@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.format-json-classification-fix.v1",
+  "patch_sha256": "5ec7fec032d02a537fa814ab9305d8becc4e6496a836c0466ef491b530a2f9f2",
+  "files": {
+    "scripts/format.py": {
+      "sha256": "4b9676c4aec9bd99479cdd41a1e79fd6917500092eedf5a8cc188013dcf750e7",
+      "git_blob": "40ae42bca4a2494e7337ab2e23ccc9280a4298c1"
+    },
+    "scripts/test_hepta_format_scope.py": {
+      "sha256": "1032a26ec813ef2bdc15f86fbb4e5ca6063a3e76cce90b6378e4ec1070ad5345",
+      "git_blob": "eea2172cc29dd976eaf968ecb8cfbbd34a047aff"
+    }
+  },
+  "test_command": "python3 -m unittest scripts.test_hepta_format_scope -v",
+  "tests_passed": 33,
+  "regression_failed_before_fix": true,
+  "formatted_bytes_unchanged": true,
+  "ruff": {
+    "version": "0.15.13",
+    "lock": "scripts/uv.lock",
+    "command": [
+      "uv",
+      "run",
+      "--frozen",
+      "--project",
+      "scripts",
+      "ruff",
+      "format",
+      "scripts/format.py",
+      "scripts/test_hepta_format_scope.py"
+    ],
+    "exit_code": 0,
+    "stdout": "2 files left unchanged\n",
+    "source_unchanged": true
+  },
+  "base_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+  "original_evidence_sha256": "454cd71fdbca08f121b89989a23ab101830eba0bbbaa8d8188c4ed23dd589086",
+  "full_repo_ci_claimed": false
+}
