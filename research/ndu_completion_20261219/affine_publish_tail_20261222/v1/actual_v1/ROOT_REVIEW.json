@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.root.hia-tail-failed-actual.v1",
+  "user_date": "2026-12-22",
+  "source_publication": "f99f081605302907fcf77ed3d86d091a695d631a",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-affine-publish-tail-checker-source-282018167c22-v1/source/run_publish_tail.py",
+      "--freeze-sha256",
+      "fbd7bbd6f7f3235e663d396442e81470e2b117a6eb1aeb051027918b641e26ea",
+      "--selection",
+      "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/RUNTIME_SELECTION.root.v1.json",
+      "--selection-sha256",
+      "4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-affine-publish-tail-checker-source-282018167c22-v1",
+    "env": {
+      "GIT_TERMINAL_PROMPT": "0"
+    },
+    "idempotency_key": "ndu-affine-publish-tail-qualification-282018167c22-v1",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "H": {
+    "job_id": "1a2acb72115-d253-259e6",
+    "request_digest": "9d4c30470595e818cc178186c52eb575c25ff7c219afa94154c4366049b5cd35",
+    "status": {
+      "at_unix_ms": 1798194048794,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2acb72115-d253-259e6",
+      "launch_nonce": "2ab7f88466a2c05f974f3d4a55e250f1",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 285,
+          "stored": 285
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 285,
+    "stderr_bytes": 0,
+    "both_EOF": true
+  },
+  "passed": false,
+  "completed_passing_cases": 4,
+  "attempted_cases": 5,
+  "not_run_cases": 8,
+  "queries": [
+    {
+      "name": "tail_contract_nonvacuous",
+      "expected": "sat",
+      "result": "sat",
+      "started": true,
+      "returned": true,
+      "reason_unknown": null,
+      "timeout_ms_requested": 20000,
+      "query_bytes": 10528
+    },
+    {
+      "name": "tail_fixed_call_table_and_accesses",
+      "expected": "unsat",
+      "result": "unsat",
+      "started": true,
+      "returned": true,
+      "reason_unknown": null,
+      "timeout_ms_requested": 20000,
+      "query_bytes": 58507
+    },
+    {
+      "name": "tail_original_f3_contract_and_normal_domain",
+      "expected": "unsat",
+      "result": "unsat",
+      "started": true,
+      "returned": true,
+      "reason_unknown": null,
+      "timeout_ms_requested": 20000,
+      "query_bytes": 39622
+    },
+    {
+      "name": "tail_no_callee_private_readback",
+      "expected": "unsat",
+      "result": "unsat",
+      "started": true,
+      "returned": true,
+      "reason_unknown": null,
+      "timeout_ms_requested": 20000,
+      "query_bytes": 13087
+    },
+    {
+      "name": "tail_complete_external_byte_projection",
+      "expected": "unsat",
+      "result": "unknown",
+      "started": true,
+      "returned": true,
+      "reason_unknown": "timeout",
+      "timeout_ms_requested": 20000,
+      "query_bytes": 52830
+    }
+  ],
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: conditional tail validation incomplete:E_HIA_SAFE_CORE: copy obligation:tail_complete_external_byte_projection",
+    "notes": [],
+    "type": "SafeCoreRejected"
+  },
+  "cleanup_errors": [],
+  "originals": {
+    "files": 13,
+    "bytes": 205274,
+    "all_full_originals_Root_read": true,
+    "all_manifest_and_query_result_pairs_exact": true
+  },
+  "source_after": {
+    "source": true,
+    "inherited": true,
+    "compiler": true,
+    "inputs": true
+  },
+  "model_work": {
+    "byte_loads": 456,
+    "byte_stores": 400,
+    "instruction_steps": 96,
+    "runs": 4,
+    "summary_applications": 4,
+    "word_loads": 57,
+    "word_stores": 50
+  },
+  "retained_buffer_first_pass": {
+    "complete": true,
+    "current_caller_preconditions_still_required": true,
+    "f3_range": [
+      10329,
+      11252
+    ],
+    "internal_failed_read_bytes_unknown": false,
+    "previous_solver_checks_replayed": 0,
+    "query_result_pairs": 18,
+    "reads_returned": 39,
+    "reads_started": 39,
+    "retained_files": 39,
+    "retained_queries": 18,
+    "returned_bytes": 619419
+  },
+  "retained_buffer_second_pass": {},
+  "proof_elapsed_seconds": 35.393728722119704,
+  "outer_elapsed_before_stdout_seconds": 35.747384120943025,
+  "conclusion": "The first four goals pass. The complete external byte projection returned UNKNOWN with timeout; no complete tail theorem, final ABI goal, mutant result or later template case is promoted. The source/outer identities and full failure originals are preserved.",
+  "next_scope": "Improve an equivalent external-byte projection under the same original caller assumptions; separately review and execute a successor. Keep the original failure and conditional scope."
+}
