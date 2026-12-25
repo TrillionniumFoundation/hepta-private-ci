@@ -1,0 +1,18 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_holdback
+fn holdback(cash:u64,low:u64,high:u64) -> (u64) effects() entry(entry)
+block entry(cash:u64,low:u64,high:u64)
+  cap:u64 = const() {"value":68717379600000}
+  refuse:u64 = const() {"value":68717379600001}
+  largest:u64 = const() {"value":4294836225}
+  cost:u64 = int.sub.wrap(high,low)
+  rest:u64 = int.sub.wrap(cash,cost)
+  backwards:bool = compare.gt(low,high)
+  large:bool = compare.gt(high,largest)
+  broke:bool = compare.gt(cost,cash)
+  invalid:bool = compare.gt(cash,cap)
+  x:u64 = select(backwards,refuse,rest)
+  y:u64 = select(large,refuse,x)
+  z:u64 = select(invalid,refuse,y)
+  result:u64 = select(broke,refuse,z)
+  ret(result)
+end
