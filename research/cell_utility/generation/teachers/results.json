@@ -1,0 +1,825 @@
+{
+  "panels": {
+    "airline_claude": {
+      "coverage": {
+        "active_tasks": 17,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 420,
+        "selected": 68,
+        "tasks": 17,
+        "used": 68
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 1.999999999994593,
+        "max_discrepancy": 1.8189894035458565e-12,
+        "max_violation": 1.3121234959625903e-12
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.3791414338324128,
+          "later": 1.5263543979282168,
+          "loss": 1.5164571863392284,
+          "losses_for_primary": 0,
+          "seen": 0.34993067117555987,
+          "task": 1.4916628510723688,
+          "ties": 0,
+          "unseen": 1.5308401283624637,
+          "wins_for_primary": 17
+        },
+        "claude_mix": {
+          "first": 0.3507177852497209,
+          "later": 1.4277264235537683,
+          "loss": 1.418434877249752,
+          "losses_for_primary": 7,
+          "seen": 0.30697003878728507,
+          "task": 1.397683969116546,
+          "ties": 0,
+          "unseen": 1.4321389243714133,
+          "wins_for_primary": 10
+        },
+        "fixed": {
+          "first": 0.34546420575826087,
+          "later": 1.4324948196672296,
+          "loss": 1.4231168119857658,
+          "losses_for_primary": 0,
+          "seen": 0.30022158857677333,
+          "task": 1.402458680681942,
+          "ties": 0,
+          "unseen": 1.4369617925211575,
+          "wins_for_primary": 17
+        },
+        "gpt": {
+          "first": 0.36683271755088687,
+          "later": 1.9735749089407897,
+          "loss": 1.9597132564535593,
+          "losses_for_primary": 0,
+          "seen": 0.34977836006245905,
+          "task": 1.94006716675782,
+          "ties": 0,
+          "unseen": 1.9795632984157239,
+          "wins_for_primary": 17
+        },
+        "gpt_mix": {
+          "first": 0.34781452653824085,
+          "later": 1.4620057245169218,
+          "loss": 1.4523933976150243,
+          "losses_for_primary": 0,
+          "seen": 0.3070338205398656,
+          "task": 1.4318452139829407,
+          "ties": 0,
+          "unseen": 1.466515357277911,
+          "wins_for_primary": 17
+        },
+        "pair": {
+          "first": 0.3725943400445544,
+          "later": 1.5260588714824006,
+          "loss": 1.5161077265029401,
+          "losses_for_primary": 0,
+          "seen": 0.3452931464091605,
+          "task": 1.4912730225824928,
+          "ties": 0,
+          "unseen": 1.530543539154044,
+          "wins_for_primary": 17
+        },
+        "permuted": {
+          "first": 0.34542890529822,
+          "later": 1.4262892062869856,
+          "loss": 1.4169644309995524,
+          "losses_for_primary": 2,
+          "seen": 0.2962625157746996,
+          "task": 1.3961329166707848,
+          "ties": 0,
+          "unseen": 1.4307823686653296,
+          "wins_for_primary": 15
+        },
+        "pooled": {
+          "first": 0.34174029279150037,
+          "later": 1.4263215090746277,
+          "loss": 1.416964632784917,
+          "losses_for_primary": 6,
+          "seen": 0.29360224779185484,
+          "task": 1.3962812734771486,
+          "ties": 0,
+          "unseen": 1.430815373290521,
+          "wins_for_primary": 11
+        },
+        "primary": {
+          "first": 0.34534605455264183,
+          "later": 1.4246164129065224,
+          "loss": 1.4153053543387955,
+          "losses_for_primary": 0,
+          "seen": 0.29854779343531496,
+          "task": 1.3943577483041576,
+          "ties": 17,
+          "unseen": 1.4290746592313042,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 1.4149067360064669,
+      "passed": true,
+      "seen_responses": 82,
+      "seen_targets": 2880,
+      "targets": 236462,
+      "tests": {
+        "pooled": {
+          "interval": [
+            0.00032190348358818134,
+            0.004526457767265028
+          ],
+          "mean": 0.0019235251729908351,
+          "passed": true
+        }
+      },
+      "unseen": true
+    },
+    "airline_gpt": {
+      "coverage": {
+        "active_tasks": 17,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 412,
+        "selected": 68,
+        "tasks": 17,
+        "used": 68
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 2.0000000000004974,
+        "max_discrepancy": 9.094947017729282e-13,
+        "max_violation": 6.560617479812951e-13
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.3791414338324128,
+          "later": 1.8657345545386987,
+          "loss": 1.846402058642526,
+          "losses_for_primary": 0,
+          "seen": 0.35637980059330665,
+          "task": 1.8041287469077394,
+          "ties": 0,
+          "unseen": 1.8719075359958597,
+          "wins_for_primary": 17
+        },
+        "claude_mix": {
+          "first": 0.3507177852497209,
+          "later": 1.3624198878103924,
+          "loss": 1.3492631427175512,
+          "losses_for_primary": 0,
+          "seen": 0.31662863216210846,
+          "task": 1.3167309098212774,
+          "ties": 0,
+          "unseen": 1.3669392787490529,
+          "wins_for_primary": 17
+        },
+        "fixed": {
+          "first": 0.34546420575826087,
+          "later": 1.3287897208297677,
+          "loss": 1.3160020008948805,
+          "losses_for_primary": 0,
+          "seen": 0.3102102183441148,
+          "task": 1.283127684700413,
+          "ties": 0,
+          "unseen": 1.3332186561451205,
+          "wins_for_primary": 17
+        },
+        "gpt": {
+          "first": 0.36683271755088687,
+          "later": 1.400338605943558,
+          "loss": 1.3868983121148546,
+          "losses_for_primary": 0,
+          "seen": 0.35354360781964445,
+          "task": 1.3526299253860812,
+          "ties": 0,
+          "unseen": 1.4045867760730162,
+          "wins_for_primary": 17
+        },
+        "gpt_mix": {
+          "first": 0.34781452653824085,
+          "later": 1.319302338406472,
+          "loss": 1.3066685626446137,
+          "losses_for_primary": 9,
+          "seen": 0.31603735303301334,
+          "task": 1.2738686036031344,
+          "ties": 0,
+          "unseen": 1.3236257065703252,
+          "wins_for_primary": 8
+        },
+        "pair": {
+          "first": 0.3725943400445544,
+          "later": 1.3996394812016575,
+          "loss": 1.3862832065761095,
+          "losses_for_primary": 0,
+          "seen": 0.3573282618567264,
+          "task": 1.3517102027921333,
+          "ties": 0,
+          "unseen": 1.4038963575866859,
+          "wins_for_primary": 17
+        },
+        "permuted": {
+          "first": 0.34542890529822,
+          "later": 1.3227343389720234,
+          "loss": 1.3100249075730477,
+          "losses_for_primary": 1,
+          "seen": 0.30708269623823764,
+          "task": 1.2768539656288374,
+          "ties": 0,
+          "unseen": 1.3271927852471657,
+          "wins_for_primary": 16
+        },
+        "pooled": {
+          "first": 0.34174029279150037,
+          "later": 1.3231137381021962,
+          "loss": 1.3103514039841235,
+          "losses_for_primary": 5,
+          "seen": 0.30423012785671166,
+          "task": 1.2771183027473099,
+          "ties": 0,
+          "unseen": 1.3275736993453833,
+          "wins_for_primary": 12
+        },
+        "primary": {
+          "first": 0.34534605455264183,
+          "later": 1.3175450680074754,
+          "loss": 1.3049020433788203,
+          "losses_for_primary": 0,
+          "seen": 0.31100543114850215,
+          "task": 1.2717911165435134,
+          "ties": 17,
+          "unseen": 1.3219150828806487,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 1.3042606568951913,
+      "passed": true,
+      "seen_responses": 78,
+      "seen_targets": 2640,
+      "targets": 156868,
+      "tests": {
+        "pooled": {
+          "interval": [
+            0.001348956408723409,
+            0.010843228245646609
+          ],
+          "mean": 0.005327186203796581,
+          "passed": true
+        }
+      },
+      "unseen": true
+    },
+    "airline_o4": {
+      "coverage": {
+        "active_tasks": 17,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 399,
+        "selected": 68,
+        "tasks": 17,
+        "used": 68
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 2.0000000000018097,
+        "max_discrepancy": 1.8189894035458565e-12,
+        "max_violation": 1.3121234959625903e-12
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.3791414338324128,
+          "later": 3.331714049763205,
+          "loss": 3.2831175211978953,
+          "losses_for_primary": 0,
+          "seen": 0.3226458928697084,
+          "task": 3.11986394311901,
+          "ties": 0,
+          "unseen": 3.3992884296076076,
+          "wins_for_primary": 17
+        },
+        "claude_mix": {
+          "first": 0.3507177852497209,
+          "later": 2.338131785843628,
+          "loss": 2.3054208473455033,
+          "losses_for_primary": 0,
+          "seen": 0.26610675912457016,
+          "task": 2.167045464937803,
+          "ties": 0,
+          "unseen": 2.3854449110434675,
+          "wins_for_primary": 17
+        },
+        "fixed": {
+          "first": 0.34546420575826087,
+          "later": 2.3127683355677298,
+          "loss": 2.280388386358318,
+          "losses_for_primary": 7,
+          "seen": 0.2579620010995597,
+          "task": 2.140781921219642,
+          "ties": 0,
+          "unseen": 2.3597497651734765,
+          "wins_for_primary": 10
+        },
+        "gpt": {
+          "first": 0.36683271755088687,
+          "later": 2.462323065539396,
+          "loss": 2.4278332934657456,
+          "losses_for_primary": 1,
+          "seen": 0.3338484657051363,
+          "task": 2.2765099208733366,
+          "ties": 0,
+          "unseen": 2.5100026739487045,
+          "wins_for_primary": 16
+        },
+        "gpt_mix": {
+          "first": 0.34781452653824085,
+          "later": 2.31387458599192,
+          "loss": 2.2815151129937483,
+          "losses_for_primary": 12,
+          "seen": 0.2689419522996249,
+          "task": 2.1398981051661394,
+          "ties": 0,
+          "unseen": 2.360489844614761,
+          "wins_for_primary": 5
+        },
+        "pair": {
+          "first": 0.3725943400445544,
+          "later": 2.462769218598475,
+          "loss": 2.4283669340808705,
+          "losses_for_primary": 1,
+          "seen": 0.33525555739489393,
+          "task": 2.27732200829011,
+          "ties": 0,
+          "unseen": 2.5105020397530797,
+          "wins_for_primary": 16
+        },
+        "permuted": {
+          "first": 0.34542890529822,
+          "later": 2.32605243582186,
+          "loss": 2.2934532619831254,
+          "losses_for_primary": 1,
+          "seen": 0.25746604273841545,
+          "task": 2.1508778451654393,
+          "ties": 0,
+          "unseen": 2.37334677709301,
+          "wins_for_primary": 16
+        },
+        "pooled": {
+          "first": 0.34174029279150037,
+          "later": 2.342962718017922,
+          "loss": 2.310024506023296,
+          "losses_for_primary": 1,
+          "seen": 0.24863813982515306,
+          "task": 2.1650014265622106,
+          "ties": 0,
+          "unseen": 2.3909147008331915,
+          "wins_for_primary": 16
+        },
+        "primary": {
+          "first": 0.34534605455264183,
+          "later": 2.3138000373065455,
+          "loss": 2.2814011626146042,
+          "losses_for_primary": 0,
+          "seen": 0.2628615615276522,
+          "task": 2.1395868516315977,
+          "ties": 17,
+          "unseen": 2.3606100213908228,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 2.2804308103793316,
+      "passed": true,
+      "seen_responses": 112,
+      "seen_targets": 4680,
+      "targets": 123944,
+      "tests": {
+        "permuted": {
+          "interval": [
+            0.0064468380582849635,
+            0.016807687043892135
+          ],
+          "mean": 0.01129099353384154,
+          "passed": true
+        },
+        "pooled": {
+          "interval": [
+            0.012673916723150854,
+            0.045225084516349844
+          ],
+          "mean": 0.025414574930612447,
+          "passed": true
+        }
+      },
+      "unseen": true
+    },
+    "retail_claude": {
+      "coverage": {
+        "active_tasks": 38,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 1027,
+        "selected": 152,
+        "tasks": 38,
+        "used": 152
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 2.0000000000018097,
+        "max_discrepancy": 1.8189894035458565e-12,
+        "max_violation": 1.3121234959625903e-12
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.34560908536981805,
+          "later": 1.261642737469298,
+          "loss": 1.2529771562281566,
+          "losses_for_primary": 4,
+          "seen": 0.4712833854855516,
+          "task": 1.226576256508594,
+          "ties": 0,
+          "unseen": 1.2828654524143677,
+          "wins_for_primary": 34
+        },
+        "claude_mix": {
+          "first": 0.3348810661842731,
+          "later": 1.2371636381598379,
+          "loss": 1.228628140678932,
+          "losses_for_primary": 33,
+          "seen": 0.46057626706148364,
+          "task": 1.2025646630244236,
+          "ties": 0,
+          "unseen": 1.2579948348298202,
+          "wins_for_primary": 5
+        },
+        "fixed": {
+          "first": 0.3324789748976332,
+          "later": 1.2492428974788934,
+          "loss": 1.2405704079564095,
+          "losses_for_primary": 0,
+          "seen": 0.4713619177849786,
+          "task": 1.2145596358059485,
+          "ties": 0,
+          "unseen": 1.2699813256887478,
+          "wins_for_primary": 38
+        },
+        "gpt": {
+          "first": 0.335293226286282,
+          "later": 1.7696613261961682,
+          "loss": 1.756092356026805,
+          "losses_for_primary": 0,
+          "seen": 0.8461867689835898,
+          "task": 1.7270412313521335,
+          "ties": 0,
+          "unseen": 1.7908828695308339,
+          "wins_for_primary": 38
+        },
+        "gpt_mix": {
+          "first": 0.33216550445630405,
+          "later": 1.2864373805808564,
+          "loss": 1.2774100697940298,
+          "losses_for_primary": 0,
+          "seen": 0.5072549860333195,
+          "task": 1.2517370577305005,
+          "ties": 0,
+          "unseen": 1.306857180816661,
+          "wins_for_primary": 38
+        },
+        "pair": {
+          "first": 0.3401750747746054,
+          "later": 1.2620129748394517,
+          "loss": 1.2532924860278598,
+          "losses_for_primary": 4,
+          "seen": 0.4708702611307563,
+          "task": 1.2269140299357701,
+          "ties": 0,
+          "unseen": 1.2832086348775342,
+          "wins_for_primary": 34
+        },
+        "permuted": {
+          "first": 0.3326604116767411,
+          "later": 1.2420138610699594,
+          "loss": 1.233411473838258,
+          "losses_for_primary": 1,
+          "seen": 0.4629278784163792,
+          "task": 1.2072938209323956,
+          "ties": 0,
+          "unseen": 1.262871145602956,
+          "wins_for_primary": 37
+        },
+        "pooled": {
+          "first": 0.3315080703267015,
+          "later": 1.2422725495494642,
+          "loss": 1.2336568141251576,
+          "losses_for_primary": 4,
+          "seen": 0.46088082403523756,
+          "task": 1.207399047867764,
+          "ties": 0,
+          "unseen": 1.2632041362887436,
+          "wins_for_primary": 34
+        },
+        "primary": {
+          "first": 0.33249573968079,
+          "later": 1.2372106152154843,
+          "loss": 1.228652108400755,
+          "losses_for_primary": 0,
+          "seen": 0.45936283648088294,
+          "task": 1.2026031778086346,
+          "ties": 38,
+          "unseen": 1.2580661148475158,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 1.2280829553213883,
+      "passed": true,
+      "seen_responses": 226,
+      "seen_targets": 17752,
+      "targets": 482035,
+      "tests": {
+        "pooled": {
+          "interval": [
+            0.0033608334689885742,
+            0.00630146182401016
+          ],
+          "mean": 0.004795870059129333,
+          "passed": true
+        }
+      },
+      "unseen": true
+    },
+    "retail_gpt": {
+      "coverage": {
+        "active_tasks": 38,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 1032,
+        "selected": 152,
+        "tasks": 38,
+        "used": 152
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 2.0000000000018097,
+        "max_discrepancy": 9.094947017729282e-13,
+        "max_violation": 1.3121234959625903e-12
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.34560908536981805,
+          "later": 1.781979227460471,
+          "loss": 1.7644745963813235,
+          "losses_for_primary": 0,
+          "seen": 1.089008910067438,
+          "task": 1.7289853885368187,
+          "ties": 0,
+          "unseen": 1.796946670591665,
+          "wins_for_primary": 38
+        },
+        "claude_mix": {
+          "first": 0.3348810661842731,
+          "later": 1.2055747166019868,
+          "loss": 1.1949638227335477,
+          "losses_for_primary": 0,
+          "seen": 0.5661813716251017,
+          "task": 1.1756403041132564,
+          "ties": 0,
+          "unseen": 1.225191665284629,
+          "wins_for_primary": 38
+        },
+        "fixed": {
+          "first": 0.3324789748976332,
+          "later": 1.1730691356678307,
+          "loss": 1.1628251043963178,
+          "losses_for_primary": 0,
+          "seen": 0.5239502950804175,
+          "task": 1.1436697502837243,
+          "ties": 0,
+          "unseen": 1.1935381230434023,
+          "wins_for_primary": 38
+        },
+        "gpt": {
+          "first": 0.335293226286282,
+          "later": 1.2188392877168108,
+          "loss": 1.2080717652004598,
+          "losses_for_primary": 1,
+          "seen": 0.4983699551644241,
+          "task": 1.187044411953585,
+          "ties": 0,
+          "unseen": 1.2421896934826004,
+          "wins_for_primary": 37
+        },
+        "gpt_mix": {
+          "first": 0.33216550445630405,
+          "later": 1.1599278600575975,
+          "loss": 1.1498401575696324,
+          "losses_for_primary": 33,
+          "seen": 0.5059312577677064,
+          "task": 1.1308450574058104,
+          "ties": 0,
+          "unseen": 1.1807951831212211,
+          "wins_for_primary": 5
+        },
+        "pair": {
+          "first": 0.3401750747746054,
+          "later": 1.219190295435302,
+          "loss": 1.2084779889763098,
+          "losses_for_primary": 1,
+          "seen": 0.5008108310982239,
+          "task": 1.1874957478300854,
+          "ties": 0,
+          "unseen": 1.2424981041834064,
+          "wins_for_primary": 37
+        },
+        "permuted": {
+          "first": 0.3326604116767411,
+          "later": 1.1690665898799026,
+          "loss": 1.1588735476042842,
+          "losses_for_primary": 0,
+          "seen": 0.5165415399900414,
+          "task": 1.1397065140882918,
+          "ties": 0,
+          "unseen": 1.1897527662552745,
+          "wins_for_primary": 38
+        },
+        "pooled": {
+          "first": 0.3315080703267015,
+          "later": 1.1690372048734716,
+          "loss": 1.1588304774508729,
+          "losses_for_primary": 1,
+          "seen": 0.5149727832581402,
+          "task": 1.139550825109107,
+          "ties": 0,
+          "unseen": 1.1897830413639572,
+          "wins_for_primary": 37
+        },
+        "primary": {
+          "first": 0.33249573968079,
+          "later": 1.1605319279088506,
+          "loss": 1.1504408883011776,
+          "losses_for_primary": 0,
+          "seen": 0.5092399851833576,
+          "task": 1.1314642663922043,
+          "ties": 38,
+          "unseen": 1.1812657306753385,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 1.149685751819119,
+      "passed": true,
+      "seen_responses": 235,
+      "seen_targets": 17163,
+      "targets": 374178,
+      "tests": {
+        "pooled": {
+          "interval": [
+            0.006048163795275792,
+            0.010213492204096954
+          ],
+          "mean": 0.008086558716902533,
+          "passed": true
+        }
+      },
+      "unseen": true
+    },
+    "retail_o4": {
+      "coverage": {
+        "active_tasks": 38,
+        "missing_text": 0,
+        "no_replies": 0,
+        "replies": 1060,
+        "selected": 152,
+        "tasks": 38,
+        "used": 152
+      },
+      "guard": {
+        "bits_cap": 2.0,
+        "largest_regret_bits": 2.0000000000018097,
+        "max_discrepancy": 1.8189894035458565e-12,
+        "max_violation": 1.3121234959625903e-12
+      },
+      "metrics": {
+        "claude": {
+          "first": 0.34560908536981805,
+          "later": 3.5555119010203255,
+          "loss": 3.5131127652751224,
+          "losses_for_primary": 0,
+          "seen": 0.5730494923018499,
+          "task": 3.4245919887380527,
+          "ties": 0,
+          "unseen": 3.561943115615302,
+          "wins_for_primary": 38
+        },
+        "claude_mix": {
+          "first": 0.3348810661842731,
+          "later": 2.1446293662948506,
+          "loss": 2.12072466629368,
+          "losses_for_primary": 6,
+          "seen": 0.4621876936171873,
+          "task": 2.065452730124914,
+          "ties": 0,
+          "unseen": 2.148270652181947,
+          "wins_for_primary": 32
+        },
+        "fixed": {
+          "first": 0.3324789748976332,
+          "later": 2.1182858773218087,
+          "loss": 2.094697415733055,
+          "losses_for_primary": 38,
+          "seen": 0.44444316527929456,
+          "task": 2.039626354552283,
+          "ties": 0,
+          "unseen": 2.122105837157447,
+          "wins_for_primary": 0
+        },
+        "gpt": {
+          "first": 0.335293226286282,
+          "later": 2.3233796335770642,
+          "loss": 2.297119291661126,
+          "losses_for_primary": 0,
+          "seen": 0.5115745393217354,
+          "task": 2.2401817047816466,
+          "ties": 0,
+          "unseen": 2.326774699626761,
+          "wins_for_primary": 38
+        },
+        "gpt_mix": {
+          "first": 0.33216550445630405,
+          "later": 2.147021684902844,
+          "loss": 2.123049515659091,
+          "losses_for_primary": 6,
+          "seen": 0.450447084057403,
+          "task": 2.067270978532468,
+          "ties": 0,
+          "unseen": 2.150829109202447,
+          "wins_for_primary": 32
+        },
+        "pair": {
+          "first": 0.3401750747746054,
+          "later": 2.3237604754889642,
+          "loss": 2.297559586709082,
+          "losses_for_primary": 0,
+          "seen": 0.515824237112129,
+          "task": 2.2406742116148815,
+          "ties": 0,
+          "unseen": 2.327151725808291,
+          "wins_for_primary": 38
+        },
+        "permuted": {
+          "first": 0.3326604116767411,
+          "later": 2.158102469502912,
+          "loss": 2.133990472956658,
+          "losses_for_primary": 0,
+          "seen": 0.4439943076260238,
+          "task": 2.0775605352204383,
+          "ties": 0,
+          "unseen": 2.162058952157516,
+          "wins_for_primary": 38
+        },
+        "pooled": {
+          "first": 0.3315080703267015,
+          "later": 2.173394113610065,
+          "loss": 2.149064910870467,
+          "losses_for_primary": 0,
+          "seen": 0.4332449380711049,
+          "task": 2.091285408952379,
+          "ties": 0,
+          "unseen": 2.1775622874958827,
+          "wins_for_primary": 38
+        },
+        "primary": {
+          "first": 0.33249573968079,
+          "later": 2.137489959850711,
+          "loss": 2.113648055794565,
+          "losses_for_primary": 0,
+          "seen": 0.4505112087525412,
+          "task": 2.0576673879699974,
+          "ties": 38,
+          "unseen": 2.1412704391804147,
+          "wins_for_primary": 0
+        }
+      },
+      "oracle": 2.1128080334023123,
+      "passed": true,
+      "seen_responses": 170,
+      "seen_targets": 5640,
+      "targets": 345223,
+      "tests": {
+        "permuted": {
+          "interval": [
+            0.01564486183785934,
+            0.024731025028137114
+          ],
+          "mean": 0.019893147250441223,
+          "passed": true
+        },
+        "pooled": {
+          "interval": [
+            0.02726115023395381,
+            0.04040253518816194
+          ],
+          "mean": 0.033618020982382264,
+          "passed": true
+        }
+      },
+      "unseen": true
+    }
+  },
+  "passed": true
+}

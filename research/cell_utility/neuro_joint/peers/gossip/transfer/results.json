@@ -1,0 +1,480 @@
+{
+  "coverage": {
+    "airline": {
+      "fit": {
+        "empty_episodes": 0,
+        "episodes": 64,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 753,
+        "tasks": 16,
+        "unscored_assistant": 64,
+        "user_invocations": 0
+      },
+      "score": {
+        "empty_episodes": 0,
+        "episodes": 68,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 740,
+        "tasks": 17,
+        "unscored_assistant": 68,
+        "user_invocations": 0
+      },
+      "validation": {
+        "empty_episodes": 0,
+        "episodes": 68,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 751,
+        "tasks": 17,
+        "unscored_assistant": 68,
+        "user_invocations": 0
+      }
+    },
+    "retail": {
+      "fit": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 1904,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      },
+      "score": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 1848,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      },
+      "validation": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 1916,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      }
+    },
+    "telecom": {
+      "fit": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 4680,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      },
+      "score": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 3918,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      },
+      "validation": {
+        "empty_episodes": 0,
+        "episodes": 152,
+        "null_role": 0,
+        "other_role": 0,
+        "rows": 4671,
+        "tasks": 38,
+        "unscored_assistant": 152,
+        "user_invocations": 0
+      }
+    }
+  },
+  "domains": {
+    "airline": {
+      "active": 4,
+      "active_cross": 2,
+      "active_partners": {
+        "airline": 2,
+        "retail": 0,
+        "telecom": 2
+      },
+      "differences": {
+        "calibrated": {
+          "delta": 0.004624378330582438,
+          "hit_delta": 0.03421695478309365,
+          "interval": [
+            5.568136044272795e-05,
+            0.009196620744952989
+          ],
+          "passes": false
+        },
+        "full": {
+          "delta": 0.003396074922035149,
+          "hit_delta": -0.0010504201680672297,
+          "interval": [
+            0.001228412605230528,
+            0.0056217957643382365
+          ],
+          "passes": false
+        },
+        "mean": {
+          "delta": 0.00149852274347637,
+          "hit_delta": 0.0,
+          "interval": [
+            0.00011241041933335752,
+            0.002847700628449924
+          ],
+          "passes": false
+        },
+        "random": {
+          "delta": 0.001754786463627149,
+          "hit_delta": 0.001991947811789633,
+          "interval": [
+            -0.0003282101228399341,
+            0.0037785335119692007
+          ],
+          "passes": false
+        },
+        "refit": {
+          "delta": 0.004839891450799094,
+          "hit_delta": 0.006100081539659541,
+          "interval": [
+            0.001104279251364655,
+            0.008851296487912703
+          ],
+          "passes": false
+        },
+        "solo": {
+          "delta": 0.0016198252174454198,
+          "hit_delta": -0.0022560160427807473,
+          "interval": [
+            -0.0019092702743955282,
+            0.0050358135053159645
+          ],
+          "passes": false
+        }
+      },
+      "lower_brier_count": 9132,
+      "metrics": {
+        "calibrated": {
+          "brier": 0.1632254134445455,
+          "hit": 0.7528262557340524
+        },
+        "full": {
+          "brier": 0.1644537168530928,
+          "hit": 0.7880936306852133
+        },
+        "mean": {
+          "brier": 0.1663512690316516,
+          "hit": 0.7870432105171461
+        },
+        "pair": {
+          "brier": 0.1678497917751279,
+          "hit": 0.7870432105171461
+        },
+        "random": {
+          "brier": 0.16609500531150082,
+          "hit": 0.7850512627053565
+        },
+        "refit": {
+          "brier": 0.16300990032432888,
+          "hit": 0.7809431289774866
+        },
+        "solo": {
+          "brier": 0.16622996655768252,
+          "hit": 0.7892992265599269
+        }
+      },
+      "nominal_cross": 2,
+      "passes": false,
+      "random_range": {
+        "brier": [
+          0.16307158549737016,
+          0.16603470202192475,
+          0.16926610085480936
+        ],
+        "hit": [
+          0.7692179282675935,
+          0.7870432105171461,
+          0.790349646727994
+        ]
+      }
+    },
+    "retail": {
+      "active": 2,
+      "active_cross": 0,
+      "active_partners": {
+        "airline": 0,
+        "retail": 2,
+        "telecom": 0
+      },
+      "differences": {
+        "calibrated": {
+          "delta": -6.947411249000554e-05,
+          "hit_delta": 0.008173477239949049,
+          "interval": [
+            -0.0035214489675206443,
+            0.003071049697308647
+          ],
+          "passes": false
+        },
+        "full": {
+          "delta": 0.0007415769810146445,
+          "hit_delta": 0.0029328435491870327,
+          "interval": [
+            0.00015345542966821576,
+            0.0012941321580270248
+          ],
+          "passes": false
+        },
+        "mean": {
+          "delta": -0.00213424124796382,
+          "hit_delta": 0.0030854379538590073,
+          "interval": [
+            -0.0030950682962985567,
+            -0.0012049282098560217
+          ],
+          "passes": true
+        },
+        "random": {
+          "delta": -0.0013982649952443032,
+          "hit_delta": 0.002064192329113926,
+          "interval": [
+            -0.00208920483580406,
+            -0.0007395987227778431
+          ],
+          "passes": true
+        },
+        "refit": {
+          "delta": 0.0014645451107329545,
+          "hit_delta": 0.0017074055794114322,
+          "interval": [
+            -0.0021572328380365623,
+            0.0052552298742847585
+          ],
+          "passes": false
+        },
+        "solo": {
+          "delta": -0.00213424124796382,
+          "hit_delta": 0.0030854379538590073,
+          "interval": [
+            -0.0030950682962985567,
+            -0.0012049282098560217
+          ],
+          "passes": true
+        }
+      },
+      "lower_brier_count": 105,
+      "metrics": {
+        "calibrated": {
+          "brier": 0.16907907547904058,
+          "hit": 0.7519036758407074
+        },
+        "full": {
+          "brier": 0.16826802438553587,
+          "hit": 0.7571443095314695
+        },
+        "mean": {
+          "brier": 0.17114384261451435,
+          "hit": 0.7569917151267975
+        },
+        "pair": {
+          "brier": 0.16900960136655052,
+          "hit": 0.7600771530806565
+        },
+        "random": {
+          "brier": 0.1704078663617948,
+          "hit": 0.7580129607515425
+        },
+        "refit": {
+          "brier": 0.16754505625581753,
+          "hit": 0.7583697475012449
+        },
+        "solo": {
+          "brier": 0.17114384261451435,
+          "hit": 0.7569917151267975
+        }
+      },
+      "nominal_cross": 0,
+      "passes": false,
+      "random_range": {
+        "brier": [
+          0.16867723587227823,
+          0.17049163998474684,
+          0.17132089607500015
+        ],
+        "hit": [
+          0.7535106259635754,
+          0.7569917151267975,
+          0.7606253986946915
+        ]
+      }
+    },
+    "telecom": {
+      "active": 4,
+      "active_cross": 2,
+      "active_partners": {
+        "airline": 2,
+        "retail": 0,
+        "telecom": 2
+      },
+      "differences": {
+        "calibrated": {
+          "delta": 0.0035555307495496093,
+          "hit_delta": 0.00409731696368462,
+          "interval": [
+            0.0012766316500496795,
+            0.006011845058269022
+          ],
+          "passes": false
+        },
+        "full": {
+          "delta": 0.0016194867606687403,
+          "hit_delta": 0.0031471752475122176,
+          "interval": [
+            0.00032252797047444877,
+            0.002868906817376551
+          ],
+          "passes": false
+        },
+        "mean": {
+          "delta": -0.0009805162454345397,
+          "hit_delta": 0.0025773195876288685,
+          "interval": [
+            -0.0018598297539176704,
+            -0.00011917362768381671
+          ],
+          "passes": true
+        },
+        "random": {
+          "delta": -0.0014446057753100458,
+          "hit_delta": 0.001720095983475585,
+          "interval": [
+            -0.0021724669314308097,
+            -0.0006993286169069106
+          ],
+          "passes": true
+        },
+        "refit": {
+          "delta": 0.001970980280004176,
+          "hit_delta": -0.007290611256045903,
+          "interval": [
+            -0.0007754641004445036,
+            0.004914228087823463
+          ],
+          "passes": false
+        },
+        "solo": {
+          "delta": -0.0038011393689344835,
+          "hit_delta": 0.0016055235853845542,
+          "interval": [
+            -0.0053826162997698615,
+            -0.002132681038163847
+          ],
+          "passes": true
+        }
+      },
+      "lower_brier_count": 180,
+      "metrics": {
+        "calibrated": {
+          "brier": 0.16331959869204646,
+          "hit": 0.7611339890503835
+        },
+        "full": {
+          "brier": 0.16525564268092724,
+          "hit": 0.7620841307665559
+        },
+        "mean": {
+          "brier": 0.16785564568703057,
+          "hit": 0.7626539864264391
+        },
+        "pair": {
+          "brier": 0.1668751294415961,
+          "hit": 0.7652313060140681
+        },
+        "random": {
+          "brier": 0.16831973521690607,
+          "hit": 0.7635112100305924
+        },
+        "refit": {
+          "brier": 0.1649041491615919,
+          "hit": 0.7725219172701143
+        },
+        "solo": {
+          "brier": 0.17067626881053058,
+          "hit": 0.7636257824286834
+        }
+      },
+      "nominal_cross": 2,
+      "passes": false,
+      "random_range": {
+        "brier": [
+          0.16638891433702777,
+          0.16818001830855683,
+          0.17038744419321836
+        ],
+        "hit": [
+          0.7610484628410545,
+          0.7636257824286834,
+          0.7661424255193704
+        ]
+      }
+    }
+  },
+  "passes": false,
+  "selection": {
+    "best": 0.038607388115519614,
+    "candidates": 10395,
+    "costs": {
+      "compact": {
+        "download": 6372,
+        "frames": 24,
+        "header": 19,
+        "total": 20424,
+        "upload": 14052
+      },
+      "full": {
+        "download": 18312,
+        "frames": 24,
+        "header": 19,
+        "total": 32364,
+        "upload": 14052
+      },
+      "mean": {
+        "download": 6372,
+        "frames": 24,
+        "header": 19,
+        "total": 20424,
+        "upload": 14052
+      },
+      "pair": {
+        "download": 1872,
+        "frames": 24,
+        "header": 19,
+        "total": 15924,
+        "upload": 14052
+      },
+      "random": {
+        "download": 1872,
+        "frames": 24,
+        "header": 19,
+        "total": 15924,
+        "upload": 14052
+      }
+    },
+    "iterations": 2832,
+    "max_moment_error": 3.172375556692586e-16,
+    "maximum_gap": 9.992337660535082e-12,
+    "permutation_check": true,
+    "runner_up": 0.038334751860190176,
+    "tied_at_1e_minus_12": 1
+  }
+}

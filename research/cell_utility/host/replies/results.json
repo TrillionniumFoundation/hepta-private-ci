@@ -1,0 +1,102 @@
+{
+  "concurrent": {
+    "different": {
+      "after_retry": 48,
+      "committed": 1,
+      "conflicts": 7,
+      "mass": 6
+    },
+    "same": {
+      "after_retry": 6,
+      "committed": 1,
+      "conflicts": 7,
+      "mass": 6
+    }
+  },
+  "domains": {
+    "airline": {
+      "after": {
+        "markers": 823,
+        "sources": 0
+      },
+      "answers": 823,
+      "combined": {
+        "max_error": 2.220446049250313e-15,
+        "replies": 823,
+        "symbols": 357608
+      },
+      "counterfactual": {
+        "max_error": 2.220446049250313e-15,
+        "replies": 387,
+        "symbols": 196286
+      },
+      "remaining": {
+        "mass": 196286,
+        "unique": 33308
+      },
+      "source0": {
+        "mass": 161322,
+        "unique": 26447
+      },
+      "source1": {
+        "mass": 357608,
+        "unique": 46866
+      }
+    },
+    "retail": {
+      "after": {
+        "markers": 3353,
+        "sources": 0
+      },
+      "answers": 3353,
+      "combined": {
+        "max_error": 3.3306690738754696e-15,
+        "replies": 3353,
+        "symbols": 1395388
+      },
+      "counterfactual": {
+        "max_error": 2.55351295663786e-15,
+        "replies": 1774,
+        "symbols": 824288
+      },
+      "remaining": {
+        "mass": 824288,
+        "unique": 71449
+      },
+      "source0": {
+        "mass": 571100,
+        "unique": 49808
+      },
+      "source1": {
+        "mass": 1395388,
+        "unique": 92563
+      }
+    }
+  },
+  "measurements": {
+    "airline": {
+      "latency_ns": [
+        3022381,
+        7180873,
+        9891028,
+        56011750
+      ],
+      "score_cpu_ns": 6272425799,
+      "subscore_cpu_ns": 2992876142,
+      "withdraw_wall_ns": 5165971,
+      "writes_wall_ns": 2777328939
+    },
+    "retail": {
+      "latency_ns": [
+        2682685,
+        6853096,
+        8752109,
+        71960774
+      ],
+      "score_cpu_ns": 26567389225,
+      "subscore_cpu_ns": 12413411741,
+      "withdraw_wall_ns": 8542004,
+      "writes_wall_ns": 10332130037
+    }
+  }
+}
