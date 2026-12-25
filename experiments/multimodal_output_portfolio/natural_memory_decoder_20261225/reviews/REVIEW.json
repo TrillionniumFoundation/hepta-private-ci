@@ -1,0 +1,96 @@
+{
+  "schema": "natural-memory-independent-readonly-review-v1",
+  "status": "PASS_READ_ONLY_NO_BLOCKING_FINDING",
+  "reviewer": "ndu_theory",
+  "source_manifest": {
+    "bytes": 2785,
+    "sha256": "d0873a630b430ea8a11f39de6e0a54051c908f2d6eeab9822828f6c33b07b4bf"
+  },
+  "reviewed_files": {
+    "memory_codec.py": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "memory_inputs.py": {
+      "bytes": 4785,
+      "sha256": "e5ba723bd183e75f0fef9a06719a6f8d141d3206fa13e9f1c2df401fb48972bb"
+    },
+    "memory_store.py": {
+      "bytes": 3804,
+      "sha256": "7ec9bde926a80572cff660b61f368768c02b900e40b4d9b51ee2d5b19863ddf7"
+    },
+    "memory_objective.py": {
+      "bytes": 6145,
+      "sha256": "3898a9928a5186c9d437ff10edc6c914de8bacac6cc28750fb41bfd4d70fb2c7"
+    },
+    "memory_selection.py": {
+      "bytes": 2262,
+      "sha256": "f3a12e0f37abb1cc8a1b813ddacdcc2f9644bab13cc6458a7d1dc31f7b53ad47"
+    },
+    "memory_study.py": {
+      "bytes": 11558,
+      "sha256": "25446e6446cc8e5ce5364e5c2d008353e7d35f7d941a6759292ed7bfddef568c"
+    },
+    "run_memory_study.py": {
+      "bytes": 851,
+      "sha256": "8f9838a4c53fa97bd10b9537a174c661f98f27934aec67a45a14ebbf017b07d5"
+    },
+    "memory_parameters.py": {
+      "bytes": 5385,
+      "sha256": "a030cb0dc4d3723376b4d9d43bfe76ab9d66eb5e45bf57147054530b2e018c0f"
+    },
+    "memory_rollout.py": {
+      "bytes": 6792,
+      "sha256": "aae7f16ccada3d5db1df42487b330b1c91264ac9e2be5c46932a35fcbf0007cf"
+    },
+    "memory_soft.py": {
+      "bytes": 2908,
+      "sha256": "9da4a9cdce77d203745107b5584de7a40615b71bfcc5985f5e69b09953cc89a9"
+    },
+    "verify_memory.py": {
+      "bytes": 9886,
+      "sha256": "b0fb38ed94e74bd9dfad1ef8d674bb271e861ace2dd0b9f4e50f8ad872475ee1"
+    },
+    "memory_bootstrap.py": {
+      "bytes": 4299,
+      "sha256": "70d244c521e64d4db6ced996f2489acc2ea9ec6b089d425b86131f05689655f1"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 15488,
+      "sha256": "c1a4ba3f74ac8fe13eaa1239884a87d8ea728cbf793ecf4afb1218da58b17e8b"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3244,
+      "sha256": "c696eeec0a4c745a9856f08cd7c2c5977833efd7fca2e7e6d4a8109b2954c99f"
+    },
+    "UPSTREAM_PINS.json": {
+      "bytes": 2061,
+      "sha256": "284e84f83609cceca80522a5da3b125bf6bac6bbfd2db489abe6130516cb61de"
+    }
+  },
+  "execution": {
+    "scientific_imports": 0,
+    "model_executions": 0,
+    "media_decodes": 0,
+    "tests_run": 0,
+    "source_changes": 0
+  },
+  "checks": [
+    "Input memory admission derives shape/missing coordinates from damaged observations and fixed corruption contracts, with no target or context index passed to generation. Visible UTF-8 bytes, RGB samples and PCM16 words are retained; target corruption check runs after generation.",
+    "Actual first refinement is composed, serialized and decoded before feedback enters the original full F64 carry; soft feedback is a distinct continuous composition graph. Neither graph substitutes soft backward for actual codec forward.",
+    "Root and child action law and two half-probability innovation branches yield all 73 terminal atoms. The soft finite sum includes full policy and payoff dependence; pooled context aggregation is applied once.",
+    "Original path fees are retained once; memory setup and repeated visible-sample copy fees are additional explicit fixed charges. Transition is charged once for any refined path and no terminal unused carry is charged.",
+    "Six independent one-step proposals start from the same immutable full 22-block anchor. Selection uses all eight train contexts only, with legacy fallback and paired memory/legacy gates. A create-only selection seal precedes every eval observation.",
+    "Synthetic qualification includes exact legacy 76/9/73 parity, visible-copy VJP, target perturbation, eight nonzero-projection feedback paths, complete fees and rejected-anchor preservation. This read-only review does not replace its later execution."
+  ],
+  "scope_limits": [
+    "Both 8-context sets are previously used development data; empirical candidate acceptance provides no generalization guarantee.",
+    "The count16 actor, ASCII argmax and numeric quantizers are discrete. Proposed gradients belong to the separately declared soft graph and do not prove ascent of actual serialized reward.",
+    "At the actual zero-projection anchor, head-to-future-state feedback derivatives through that projection vanish; projection parameter derivatives can still be nonzero. The nonzero-projection synthetic fixture checks later feedback connectivity, not a nonzero anchor head-feedback gradient.",
+    "The fixed ASCII missing-byte decoder cannot restore a hidden multibyte Unicode character; such cases remain in the declared finite profile.",
+    "The copy-only comparator is reported independently, not part of the neural candidate gate. Same-anchor memory effects are decoder/composition effects, not parameter-learning effects.",
+    "Full tree enumeration cost is distinct from a sampled deployment path tariff; these are abstract fees, not measured FLOPs or latency.",
+    "I supplied pooled_objective.py and its two associated files; this is independent review of the teammate-owned memory wiring, not an independent review of my own pooled implementation."
+  ],
+  "blocking_findings": []
+}

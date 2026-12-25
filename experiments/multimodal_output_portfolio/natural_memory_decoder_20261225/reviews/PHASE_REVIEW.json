@@ -1,0 +1,72 @@
+{
+  "blocking_findings_remaining": [],
+  "checked_consequences": [
+    "Preparation computes exactly two complete same-anchor gradients and six independent proposals, retaining all 22 parameter blocks and both anchor identities.",
+    "All candidate reconstruction validates name, shape, dtype, offsets, lengths, per-block SHA and final whole-word identity; no optimization or direction recomputation in train/eval.",
+    "Prior complete manifest and source/environment/physical identity are checked; FILE_MANIFEST entries including FAILURE reject the phase.",
+    "Eval admits same preparation and full train predecessor, checks immutable selection external SHA and recomputes the frozen selection on all eight retained train panels before constructing Bank or reading eval observations.",
+    "Per train/eval phase remains 64 actual trees plus 56 soft trees, all eight candidates and eight contexts; copy-only is a separate reference.",
+    "USTAR maximum 72MiB+6000*(512+511)+1024=81636496 bytes <80MiB, independent of compression. Create-only parts, fsync and explicit index retain completed original prefixes.",
+    "Synthetic same-shape timing is explicitly a prospective scheduling estimate, not a worst-case wall-time proof; both 500s admission and hard native600s limits remain."
+  ],
+  "fixed_finding": {
+    "correction": "work_seconds=max(0,570-(store.started-PROCESS_STARTED)); actual cooperative deadline is entry+570, or immediately expired if already late. Existing entry>=60 admission retained.",
+    "initial_issue": "elapsed_before_stage preceded journal/store creation but work_seconds was measured from Store.started, extending the declared entry+570 deadline by their creation time.",
+    "review_method": "read-only exact source line and published replacement hash; no execution",
+    "where": "run_memory_phase.py, work_seconds after OriginalJournal/Store creation"
+  },
+  "limits": [
+    "Read-only engineering review, not evidence that any scientific phase, qualification, restore or hard-deadline recovery has executed.",
+    "An in-flight numeric operation can exceed the cooperative check interval; native deadline remains the ultimate cap.",
+    "Hard termination can leave a partial final USTAR record and no final index; such incomplete archives are not valid completed predecessor evidence.",
+    "A transport consumer must verify the complete declared part/index set and retained manifest; these source functions do not prove storage durability against every I/O failure.",
+    "Scientific pooled-objective formulas were reviewed separately; this incremental review does not repeat or expand that scope."
+  ],
+  "media_reads": 0,
+  "model_forwards": 0,
+  "original_manifest_before_correction": "293bae431dcf068bdc0fe0348b8d8ddc05f8eee0dad666b1250922cbfa5a65e6",
+  "reviewed_source": {
+    "PHASE_EXECUTION_ZH.md": {
+      "bytes": 8469,
+      "sha256": "ef9f9232fa98de50a626214e573d4b07fdff2f811ed11d84aa7c5439f2d85a48"
+    },
+    "memory_archive.py": {
+      "bytes": 3617,
+      "sha256": "cc0d77b9f97c1bae86efe303fd9e8686d95466c1e0db06a9f2afa72947dc94d8"
+    },
+    "memory_bootstrap.py": {
+      "bytes": 4299,
+      "sha256": "70d244c521e64d4db6ced996f2489acc2ea9ec6b089d425b86131f05689655f1"
+    },
+    "memory_phases.py": {
+      "bytes": 8391,
+      "sha256": "a4c11788f2b36e8936a6b82fe434eb9eac86ad7a9d7c022a8f8bf594cd60f21f"
+    },
+    "memory_restore.py": {
+      "bytes": 4462,
+      "sha256": "9a76a3a93908474bd23786004c821a3ce1731894aec33e876f5b7758602d5925"
+    },
+    "memory_selection.py": {
+      "bytes": 2262,
+      "sha256": "f3a12e0f37abb1cc8a1b813ddacdcc2f9644bab13cc6458a7d1dc31f7b53ad47"
+    },
+    "memory_store.py": {
+      "bytes": 4988,
+      "sha256": "2cba0f8869ef4b150dadd37d9a03092a86d3e13b57225e75559e7e199af1afad"
+    },
+    "plan_memory_time.py": {
+      "bytes": 3765,
+      "sha256": "7b92875b0743a5b66019a86a8268b165f01fa1c7d340a7e908ae3e4a0fa7db4f"
+    },
+    "run_memory_phase.py": {
+      "bytes": 4517,
+      "sha256": "73d53bddb8eaaa9b01b55d3910be8ea444cfb7f2d0f10c5b86c6b463c48f8aed"
+    }
+  },
+  "schema": "natural-memory-phase-independent-review-v1",
+  "science_executions": 0,
+  "scientific_imports": 0,
+  "source_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "source_mutations_by_reviewer": 0,
+  "status": "passed-after-pre-freeze-deadline-fix"
+}
