@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.hcsn.readout.trained-transfer-result.v1",
+  "status": "passed",
+  "seed": 71,
+  "source_inputs": {
+    "checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6",
+    "validation_sha256": "282444386d311f538f9ed7eabaeb7c7d81f75cfb8e5c45630e7a56fcd14c03db"
+  },
+  "validation_rows": 256,
+  "mapping_training_updates": 0,
+  "mapping_reads_labels_or_examples": false,
+  "source_training_updates": 240,
+  "source_optimizer_seconds": 1.0013381620001383,
+  "extra_mapping_seconds": 0.00025163999998767395,
+  "wall_seconds": 0.1746850950003136,
+  "mapped_parameter_maximum": 4.851348876988672,
+  "source_export_reproduction_error": 3.552713678800501e-15,
+  "mapped_output_error": 3.552713678800501e-15,
+  "mapped_probability_error": 6.661338147750939e-16,
+  "changed_pixels": 0,
+  "changed_paired_sampled_tokens": 0,
+  "common_cost_ce_error": 0.0,
+  "results": {
+    "direct": {
+      "root_ce_eta4_common_cost": 0.7323644921436463,
+      "mean_net_reward_common_cost": 0.8479357322944375,
+      "mean_correct_token_probability": 0.7272376867380066,
+      "greedy_accuracy_diagnostic": 0.73046875,
+      "mean_image_mse": 0.02736622214913139,
+      "common_work": 4.0,
+      "sampled_accuracy_diagnostic": 0.73046875
+    },
+    "all_boundary_last8": {
+      "root_ce_eta4_common_cost": 0.7323644921436463,
+      "mean_net_reward_common_cost": 0.8479357322944375,
+      "mean_correct_token_probability": 0.7272376867380066,
+      "greedy_accuracy_diagnostic": 0.73046875,
+      "mean_image_mse": 0.02736622214913139,
+      "common_work": 4.0,
+      "sampled_accuracy_diagnostic": 0.73046875
+    },
+    "legacy_profile_reuse_negative_control": {
+      "root_ce_eta4_common_cost": 0.5871375531172242,
+      "mean_net_reward_common_cost": 0.6907425716432289,
+      "mean_correct_token_probability": 0.4395305531090501,
+      "greedy_accuracy_diagnostic": 0.46484375,
+      "mean_image_mse": 0.05404540982259232,
+      "common_work": 4.0,
+      "sampled_accuracy_diagnostic": 0.44921875
+    }
+  },
+  "mapped_old_tariff_ce": 0.7328644921436462,
+  "old_tariff_difference_is_not_acceleration": true,
+  "confirmation_read": false,
+  "candidate_selection_performed": false,
+  "source_sha256": {
+    "readout_model.py": "2bf6e1f8ae441e68c5aad99772489fea25f75a41e9d70e69a81d69da9a13fac8",
+    "evaluate_transfer.py": "bb8761b9a3b6f643fd902c49f3341f1af1233b878f40d2d86464fe04ca02220f",
+    "TRANSFER_PROTOCOL.json": "be79e890752609404d0ba1bb2ad869fa0f4834b2b09558bce4475b94f8bf9276"
+  },
+  "artifacts": {
+    "paired_laws.npz": "673715c6e476a77571e6c0bb91678f8feb1bddabc9fef3bae0ed85992fc55968",
+    "physical_outputs.zip": "ea1c9b16856c47549a8f794b63755de8d717cadf21c2e45c6c88a31434c3275a",
+    "mapped_checkpoint.npz": "a02b79681014b75ea7fdbe8a7a52a150a02c994f7e5eb13ab0ce6e1bccef4ce7"
+  }
+}
