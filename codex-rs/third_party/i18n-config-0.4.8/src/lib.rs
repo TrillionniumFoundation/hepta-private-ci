@@ -372,6 +372,7 @@ impl I18nConfig {
 }
 
 /// Important i18n-config paths related to the current crate.
+#[derive(Debug)]
 pub struct CratePaths {
     /// The current crate directory path (where the `Cargo.toml` is
     /// located).

@@ -608,12 +608,27 @@ export class BrowserProfileHost {
             : "reconcile_error",
         );
       }
+      // Retain every immutable extension while keeping receipt metadata out
+      // of new lines. Standard fields come from the canonical constructor.
+      const durableOperation = Object.fromEntries(
+        Object.entries(durable).filter(
+          ([name]) =>
+            ![
+              "kind",
+              "networkAuthority",
+              "filesystemAuthority",
+              "credentialExportAuthority",
+            ].includes(name),
+        ),
+      );
       await this.#journal.recordObservation({
-        ...durable,
-        status: receipt.status,
-        outcomeDigest: receipt.outcomeDigest,
-        terminalObserved: receipt.terminalObserved,
-        observationReason: receipt.observationReason,
+        ...durableOperation,
+        ...this.#durableRecord(pseudoState, {
+          semantics: effectSemantics,
+          requestDigest: durable.requestDigest,
+          semanticDigest: durable.semanticDigest,
+          receipt,
+        }),
       });
       return receipt;
     });

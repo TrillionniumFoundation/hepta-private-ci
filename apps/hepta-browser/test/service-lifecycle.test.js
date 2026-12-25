@@ -133,7 +133,7 @@ function serviceOwner(
       const id = await this.request(method, input);
       const response = await parent.nextFrame();
       assert.equal(response.requestId, id);
-      assert.equal(response.payload.ok, true);
+      assert.equal(response.payload.ok, true, JSON.stringify(response.payload));
       return response.payload.result;
     },
   };
