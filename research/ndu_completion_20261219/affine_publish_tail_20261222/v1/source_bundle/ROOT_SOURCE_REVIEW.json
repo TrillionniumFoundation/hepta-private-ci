@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.root.hia-publish-tail-source-review.v1",
+  "user_date": "2026-12-22",
+  "source_read_scope": "All eight new Python modules, the tail lemmas and composition/proof text, exact source/template binder, same-image callee evidence consumer, original-entry delta, frozen source map and request.",
+  "entry_delta": {
+    "hunks": 9,
+    "adds": 37,
+    "dels": 21,
+    "exact": true
+  },
+  "fixed_image_window": {
+    "range": [
+      8160,
+      8323
+    ],
+    "bytes": 163,
+    "instructions": 24,
+    "call": 8264,
+    "target": 10329,
+    "continuation": 8269,
+    "normal_models": 1,
+    "mutant_models": 3
+  },
+  "proof_obligations": {
+    "queries": 9,
+    "expected_sat": 4,
+    "expected_unsat": 5,
+    "cases": 13,
+    "original_caller_conditions": 28,
+    "callee_conditions_to_prove": 20,
+    "post_call_reads_to_separate": 5,
+    "old_query_checks_replayed": 0
+  },
+  "formula_work": {
+    "runs": 4,
+    "instruction_steps": 96,
+    "summary_applications": 4,
+    "word_loads": 57,
+    "word_stores": 50,
+    "byte_loads": 456,
+    "byte_stores": 400
+  },
+  "reviewed_arguments": [
+    "Caller ranges are nonwrapping and pairwise separated; actual call argument/result/stack slots are goals, not extra assumptions.",
+    "The original f3 normal-domain and twenty caller conditions are independently implied by the original twenty-eight tail assumptions.",
+    "Omitted callee-private writes may be projected only after proving all five subsequent word reads disjoint; the final external byte array and ABI are checked separately.",
+    "The free initial byte array and observer address cover every byte outside the private caller stack; fixed mutants must yield observable countermodels.",
+    "Saved prior evidence includes each original query and independent result, exact same image/Core/source/solver and two whole reads; no old query is rerun."
+  ],
+  "limits": {
+    "H_seconds": 180,
+    "outer_seconds": 160,
+    "proof_seconds": 60,
+    "query_ms": 20000,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "native_files": 23,
+    "native_bytes": 131843,
+    "expected_output_files": 21
+  },
+  "limitations": [
+    "Conditional sequential local tail only; original caller reachability and complete affine model remain separate.",
+    "Hardware ISA correspondence, actual loader page permissions, atomic publication and production adoption are not inferred.",
+    "Explicit identity reads outside the old IO meter are described as bounded but not measured in that meter."
+  ],
+  "new_execution": null
+}
