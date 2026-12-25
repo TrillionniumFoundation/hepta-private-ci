@@ -90,3 +90,6 @@ fn an_exact_retry_remains_readable_at_the_durable_record_limit() {
     });
     assert_eq!(f.bytes(), before);
 }
+
+#[path = "cell_parameter_journal_fault_tests.rs"]
+mod faults;
