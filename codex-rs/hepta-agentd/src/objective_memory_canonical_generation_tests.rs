@@ -165,7 +165,8 @@ fn canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_an
                 < summary.find(&candidates.candidates[0].content),
             "the explicitly selected real Bellman model ranks raw +3 before -2"
         );
-        assert_eq!(ranking_count(&generation), 1);
+        // Initial read, prediction refresh, contribution, final-use guard and body.
+        assert_eq!(ranking_count(&generation), 5);
         {
             let calibrated = generation
                 .calibration
@@ -378,7 +379,8 @@ fn canonical_generation_secret_label_blocks_actual_context_issue_and_http_withou
         );
         test.app.completed(test.thread).await?;
         assert!(actual_posts(&server).await.is_empty());
-        assert_eq!(ranking_count(&generation), 1);
+        // The original read and prediction refresh precede the secret-label denial.
+        assert_eq!(ranking_count(&generation), 2);
         {
             let labels = generation
                 .classification
