@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn.zero-liquidity.cancellation.v1",
+  "rows": [
+    {
+      "liquidity": 0.01,
+      "reference_boundary": 67.44151539060366,
+      "native_boundary": 67.44151539060366,
+      "native_absolute_error": 2.089200134959637e-15,
+      "frozen_returncode": 0,
+      "literal_f64_boundary": 67.44151539060374,
+      "literal_f64_absolute_error": 8.735432842617166e-14
+    },
+    {
+      "liquidity": 0.002,
+      "reference_boundary": 65.52835627497936,
+      "native_boundary": 65.52835627497936,
+      "native_absolute_error": 1.451911110326774e-15,
+      "frozen_returncode": 0,
+      "literal_f64_boundary": 65.52835627497934,
+      "literal_f64_absolute_error": 1.566276582552878e-14
+    },
+    {
+      "liquidity": 0.001,
+      "reference_boundary": 65.28846294038796,
+      "native_boundary": 65.28846294038796,
+      "native_absolute_error": 3.605164471525304e-15,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.28846294038736,
+      "literal_f64_absolute_error": 6.004610625100094e-13
+    },
+    {
+      "liquidity": 1e-06,
+      "reference_boundary": 65.04864307932615,
+      "native_boundary": 65.04864307932615,
+      "native_absolute_error": 3.2308216826996398e-15,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.04864308012779,
+      "literal_f64_absolute_error": 8.016375453062277e-10
+    },
+    {
+      "liquidity": 1e-08,
+      "reference_boundary": 65.04840533746915,
+      "native_boundary": 65.04840533746915,
+      "native_absolute_error": 5.5420319025841406e-15,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.04840529713422,
+      "literal_f64_absolute_error": 4.0334919191510815e-08
+    },
+    {
+      "liquidity": 1e-10,
+      "reference_boundary": 65.04840296004974,
+      "native_boundary": 65.04840296004974,
+      "native_absolute_error": 5.150723624218169e-15,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.04840661848347,
+      "literal_f64_absolute_error": 3.65843372147694e-06
+    },
+    {
+      "liquidity": 1e-12,
+      "reference_boundary": 65.04840293627555,
+      "native_boundary": 65.04840293627556,
+      "native_absolute_error": 1.1593702484480303e-14,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.04798861401564,
+      "literal_f64_absolute_error": 0.0004143222599166189
+    },
+    {
+      "liquidity": 1e-14,
+      "reference_boundary": 65.04840293603782,
+      "native_boundary": 65.0484029360378,
+      "native_absolute_error": 8.27615014837118e-15,
+      "frozen_returncode": 2,
+      "literal_f64_boundary": 65.07160958294752,
+      "literal_f64_absolute_error": 0.02320664690970514
+    },
+    {
+      "liquidity": 0.0,
+      "reference_boundary": 65.04840293603542,
+      "native_boundary": 65.0484029360354,
+      "native_absolute_error": 8.476855729687277e-15,
+      "frozen_returncode": 2,
+      "literal_f64_error": "zero denominator at the removable q=r limit"
+    }
+  ],
+  "validator_sha256": "8ab305e3dd8e4a0f9eea20ed7d156157de4b0f06b2b6a2ca4a7574080208ccbf",
+  "probe_sha256": "fb81d44fdba4c11954d4648993aff8e45d723b8335a4861423a17f7ce011f6e8",
+  "binary_sha256": "e61b14f2e3a3887298087918582b0dbc880438b62cfa8505d2f149f68e3a893f",
+  "frozen_binary_sha256": "061d49f62904038771ef4ff0278d215987e2e027ea4b2f2cf5de1a76a834d92b",
+  "scope": "The literal Eq12 f64 calculation is a diagnostic reference. Frozen R22 already uses stable integral kernels; its actual defect addressed here is domain rejection below 0.002, not the literal formula's cancellation."
+}
