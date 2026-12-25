@@ -1,0 +1,1560 @@
+{
+  "schema": "codex.hia.stream-text-helpers-inputs.v1",
+  "valid_frames": [
+    {
+      "id": "empty",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "visible",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "payload",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "max-visible",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "max-payload",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "wide-both",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "4294967296",
+        "4294967296",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-push",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-finish",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-return",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "3",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-push",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-finish",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "6",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-return",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "3",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "normal-before-plan",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "first-start",
+      "words": [
+        "1",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "delta-before-start",
+      "words": [
+        "1",
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "10",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "end-before-start",
+      "words": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-without-plan",
+      "words": [
+        "1",
+        "2",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "11",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "normal-after-plan",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "later-start-clears",
+      "words": [
+        "1",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "delta-after-start",
+      "words": [
+        "1",
+        "2",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "10",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "end-after-start",
+      "words": [
+        "1",
+        "2",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-with-plan",
+      "words": [
+        "1",
+        "2",
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "12",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-normal",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "13",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-start",
+      "words": [
+        "1",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "14",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-delta",
+      "words": [
+        "1",
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "15",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-end",
+      "words": [
+        "1",
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "16",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "invalid_frames": [
+    {
+      "id": "version-zero",
+      "words": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "version-two",
+      "words": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "operation-four",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "operation-high",
+      "words": [
+        "1",
+        "4294967296",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-selector",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "reserved-first",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "reserved-second",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "collect-selector",
+      "words": [
+        "1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-state",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-state-high",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "4294967296",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-first",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-second",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extract-selector",
+      "words": [
+        "1",
+        "2",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extract-state",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extract-selector-high",
+      "words": [
+        "1",
+        "2",
+        "4294967296",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extract-count",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-selector",
+      "words": [
+        "1",
+        "3",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-state",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-second",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "map-selector-max",
+      "words": [
+        "1",
+        "3",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-0",
+      "text": ""
+    },
+    {
+      "id": "text-1",
+      "text": "plain text"
+    },
+    {
+      "id": "text-2",
+      "text": "😀λ中é\u0000"
+    },
+    {
+      "id": "text-3",
+      "text": "\n"
+    },
+    {
+      "id": "text-4",
+      "text": "\r\n"
+    },
+    {
+      "id": "text-5",
+      "text": "\u0000"
+    },
+    {
+      "id": "text-6",
+      "text": "<oai-mem-citation></oai-mem-citation>"
+    },
+    {
+      "id": "text-7",
+      "text": "a<oai-mem-citation>one</oai-mem-citation>b<oai-mem-citation>two</oai-mem-citation>c"
+    },
+    {
+      "id": "text-8",
+      "text": "<oai-mem-citation>unterminated"
+    },
+    {
+      "id": "text-9",
+      "text": "a<oai-mem-citation>x<oai-mem-citation>y</oai-mem-citation>z"
+    },
+    {
+      "id": "text-10",
+      "text": "<proposed_plan>\n</proposed_plan>\n"
+    },
+    {
+      "id": "text-11",
+      "text": "before\n<proposed_plan>\nfirst\n</proposed_plan>\nbetween\n<proposed_plan>\nlast\n</proposed_plan>\nafter"
+    },
+    {
+      "id": "text-12",
+      "text": "<proposed_plan>\nfirst\n</proposed_plan>\n<proposed_plan>\n</proposed_plan>\n"
+    },
+    {
+      "id": "text-13",
+      "text": "before\n<proposed_plan>\nunterminated"
+    },
+    {
+      "id": "text-14",
+      "text": "<proposed_plan> extra\nplain"
+    },
+    {
+      "id": "text-15",
+      "text": "inline <proposed_plan>\nno plan"
+    },
+    {
+      "id": "text-16",
+      "text": " \t<proposed_plan>\r\none\r\n \t</proposed_plan>\r\noutside"
+    },
+    {
+      "id": "text-17",
+      "text": "</proposed_plan>\n<proposed_plan>\nx\n"
+    },
+    {
+      "id": "text-18",
+      "text": "<proposed_plan>\n<oai-mem-citation>x</oai-mem-citation>\n</proposed_plan>\n"
+    },
+    {
+      "id": "text-19",
+      "text": "<oai-mem-citation><proposed_plan>\nx\n</proposed_plan></oai-mem-citation>"
+    },
+    {
+      "id": "text-20",
+      "text": "😀\u0000<oai-mem-citation>λ\u0000"
+    },
+    {
+      "id": "text-21",
+      "text": "a<oai-mem-citation></oai-mem-citation>b<oai-mem-"
+    },
+    {
+      "id": "text-22",
+      "text": "<proposed_plan>\nα\u0000😀\n</proposed_plan>\n"
+    },
+    {
+      "id": "text-23",
+      "text": "prefix\n"
+    },
+    {
+      "id": "text-24",
+      "text": "prefix\n<"
+    },
+    {
+      "id": "text-25",
+      "text": "prefix\n<o"
+    },
+    {
+      "id": "text-26",
+      "text": "prefix\n<oa"
+    },
+    {
+      "id": "text-27",
+      "text": "prefix\n<oai"
+    },
+    {
+      "id": "text-28",
+      "text": "prefix\n<oai-"
+    },
+    {
+      "id": "text-29",
+      "text": "prefix\n<oai-m"
+    },
+    {
+      "id": "text-30",
+      "text": "prefix\n<oai-me"
+    },
+    {
+      "id": "text-31",
+      "text": "prefix\n<oai-mem"
+    },
+    {
+      "id": "text-32",
+      "text": "prefix\n<oai-mem-"
+    },
+    {
+      "id": "text-33",
+      "text": "prefix\n<oai-mem-c"
+    },
+    {
+      "id": "text-34",
+      "text": "prefix\n<oai-mem-ci"
+    },
+    {
+      "id": "text-35",
+      "text": "prefix\n<oai-mem-cit"
+    },
+    {
+      "id": "text-36",
+      "text": "prefix\n<oai-mem-cita"
+    },
+    {
+      "id": "text-37",
+      "text": "prefix\n<oai-mem-citat"
+    },
+    {
+      "id": "text-38",
+      "text": "prefix\n<oai-mem-citati"
+    },
+    {
+      "id": "text-39",
+      "text": "prefix\n<oai-mem-citatio"
+    },
+    {
+      "id": "text-40",
+      "text": "prefix\n<oai-mem-citation"
+    },
+    {
+      "id": "text-41",
+      "text": "prefix\n<oai-mem-citation>"
+    },
+    {
+      "id": "text-42",
+      "text": "prefix\n</"
+    },
+    {
+      "id": "text-43",
+      "text": "prefix\n</o"
+    },
+    {
+      "id": "text-44",
+      "text": "prefix\n</oa"
+    },
+    {
+      "id": "text-45",
+      "text": "prefix\n</oai"
+    },
+    {
+      "id": "text-46",
+      "text": "prefix\n</oai-"
+    },
+    {
+      "id": "text-47",
+      "text": "prefix\n</oai-m"
+    },
+    {
+      "id": "text-48",
+      "text": "prefix\n</oai-me"
+    },
+    {
+      "id": "text-49",
+      "text": "prefix\n</oai-mem"
+    },
+    {
+      "id": "text-50",
+      "text": "prefix\n</oai-mem-"
+    },
+    {
+      "id": "text-51",
+      "text": "prefix\n</oai-mem-c"
+    },
+    {
+      "id": "text-52",
+      "text": "prefix\n</oai-mem-ci"
+    },
+    {
+      "id": "text-53",
+      "text": "prefix\n</oai-mem-cit"
+    },
+    {
+      "id": "text-54",
+      "text": "prefix\n</oai-mem-cita"
+    },
+    {
+      "id": "text-55",
+      "text": "prefix\n</oai-mem-citat"
+    },
+    {
+      "id": "text-56",
+      "text": "prefix\n</oai-mem-citati"
+    },
+    {
+      "id": "text-57",
+      "text": "prefix\n</oai-mem-citatio"
+    },
+    {
+      "id": "text-58",
+      "text": "prefix\n</oai-mem-citation"
+    },
+    {
+      "id": "text-59",
+      "text": "prefix\n</oai-mem-citation>"
+    },
+    {
+      "id": "text-60",
+      "text": "prefix\n<p"
+    },
+    {
+      "id": "text-61",
+      "text": "prefix\n<pr"
+    },
+    {
+      "id": "text-62",
+      "text": "prefix\n<pro"
+    },
+    {
+      "id": "text-63",
+      "text": "prefix\n<prop"
+    },
+    {
+      "id": "text-64",
+      "text": "prefix\n<propo"
+    },
+    {
+      "id": "text-65",
+      "text": "prefix\n<propos"
+    },
+    {
+      "id": "text-66",
+      "text": "prefix\n<propose"
+    },
+    {
+      "id": "text-67",
+      "text": "prefix\n<proposed"
+    },
+    {
+      "id": "text-68",
+      "text": "prefix\n<proposed_"
+    },
+    {
+      "id": "text-69",
+      "text": "prefix\n<proposed_p"
+    },
+    {
+      "id": "text-70",
+      "text": "prefix\n<proposed_pl"
+    },
+    {
+      "id": "text-71",
+      "text": "prefix\n<proposed_pla"
+    },
+    {
+      "id": "text-72",
+      "text": "prefix\n<proposed_plan"
+    },
+    {
+      "id": "text-73",
+      "text": "prefix\n<proposed_plan>"
+    },
+    {
+      "id": "text-74",
+      "text": "prefix\n</p"
+    },
+    {
+      "id": "text-75",
+      "text": "prefix\n</pr"
+    },
+    {
+      "id": "text-76",
+      "text": "prefix\n</pro"
+    },
+    {
+      "id": "text-77",
+      "text": "prefix\n</prop"
+    },
+    {
+      "id": "text-78",
+      "text": "prefix\n</propo"
+    },
+    {
+      "id": "text-79",
+      "text": "prefix\n</propos"
+    },
+    {
+      "id": "text-80",
+      "text": "prefix\n</propose"
+    },
+    {
+      "id": "text-81",
+      "text": "prefix\n</proposed"
+    },
+    {
+      "id": "text-82",
+      "text": "prefix\n</proposed_"
+    },
+    {
+      "id": "text-83",
+      "text": "prefix\n</proposed_p"
+    },
+    {
+      "id": "text-84",
+      "text": "prefix\n</proposed_pl"
+    },
+    {
+      "id": "text-85",
+      "text": "prefix\n</proposed_pla"
+    },
+    {
+      "id": "text-86",
+      "text": "prefix\n</proposed_plan"
+    },
+    {
+      "id": "text-87",
+      "text": "prefix\n</proposed_plan>"
+    },
+    {
+      "id": "text-88",
+      "text": "<proposed_plan></oai-mem-citation>   😀\t <oai-mem-citation>"
+    },
+    {
+      "id": "text-89",
+      "text": "<oai-mem-citation><<oai-mem-citation>\n😀\r\n<proposed_plan>\u0000\u0000"
+    },
+    {
+      "id": "text-90",
+      "text": "😀\u0000tail<proposed_plan><proposed_plan>tail\n \n"
+    },
+    {
+      "id": "text-91",
+      "text": "<<😀tail\t</proposed_plan>\t\u0000tail"
+    },
+    {
+      "id": "text-92",
+      "text": "xx\u0000\r\n\t</oai-mem-citation><proposed_plan><oai-mem-citation> "
+    },
+    {
+      "id": "text-93",
+      "text": "<proposed_plan>\n</oai-mem-citation>\n\u0000<proposed_plan>\nxx"
+    },
+    {
+      "id": "text-94",
+      "text": "\t<proposed_plan>\tx</proposed_plan></oai-mem-citation><oai-mem-citation>\u0000</proposed_plan>"
+    },
+    {
+      "id": "text-95",
+      "text": "</proposed_plan>\r\nx<proposed_plan>\u0000<oai-mem-citation><proposed_plan>< "
+    },
+    {
+      "id": "text-96",
+      "text": "\r\n😀😀tailxtail\r\ntail\t"
+    },
+    {
+      "id": "text-97",
+      "text": "😀</proposed_plan></proposed_plan>x😀<\u0000<\u0000"
+    },
+    {
+      "id": "text-98",
+      "text": "tail</proposed_plan>😀<oai-mem-citation></proposed_plan>😀</oai-mem-citation></oai-mem-citation>tail"
+    },
+    {
+      "id": "text-99",
+      "text": "<proposed_plan>\r\n <😀<\r\n\n<oai-mem-citation>"
+    },
+    {
+      "id": "text-100",
+      "text": "\n\u0000 tail<<oai-mem-citation>\t\t<proposed_plan>"
+    },
+    {
+      "id": "text-101",
+      "text": "😀\t😀</oai-mem-citation> <x\u0000tail"
+    },
+    {
+      "id": "text-102",
+      "text": "\r\n\u0000tail<proposed_plan> x<\r\n<proposed_plan>"
+    },
+    {
+      "id": "text-103",
+      "text": "x😀tail\n</oai-mem-citation></proposed_plan></oai-mem-citation>\tx"
+    },
+    {
+      "id": "text-104",
+      "text": "</proposed_plan></proposed_plan>\r\n</proposed_plan>\r\n\t<proposed_plan></proposed_plan></oai-mem-citation>"
+    },
+    {
+      "id": "text-105",
+      "text": "\t<<x\u0000\r\n<oai-mem-citation>\r\n\u0000"
+    },
+    {
+      "id": "text-106",
+      "text": "\n</proposed_plan>x\u0000😀<oai-mem-citation>\n\r\n<"
+    },
+    {
+      "id": "text-107",
+      "text": "\u0000</oai-mem-citation>tail<proposed_plan>\ntail</oai-mem-citation><oai-mem-citation></oai-mem-citation>"
+    },
+    {
+      "id": "text-108",
+      "text": "\n\n</proposed_plan>\t</proposed_plan><proposed_plan>x\r\n<oai-mem-citation>"
+    },
+    {
+      "id": "text-109",
+      "text": "x\t<proposed_plan><tail\n\u0000</oai-mem-citation>\u0000"
+    },
+    {
+      "id": "text-110",
+      "text": "<oai-mem-citation>\t<oai-mem-citation>\u0000</proposed_plan>\r\n<proposed_plan></oai-mem-citation>\n"
+    },
+    {
+      "id": "text-111",
+      "text": "\u0000\r\n</oai-mem-citation></proposed_plan></oai-mem-citation>\u0000\r\n\u0000<proposed_plan>"
+    },
+    {
+      "id": "text-112",
+      "text": "<proposed_plan><oai-mem-citation>\r\n<tailx\u0000</oai-mem-citation>\n"
+    },
+    {
+      "id": "text-113",
+      "text": "😀\u0000<proposed_plan>\u0000\n😀</oai-mem-citation><<"
+    },
+    {
+      "id": "text-114",
+      "text": "</proposed_plan>\t</oai-mem-citation></proposed_plan>x<x<proposed_plan>\t"
+    },
+    {
+      "id": "text-115",
+      "text": "</oai-mem-citation>tail<proposed_plan>\ttail \t\n\u0000"
+    },
+    {
+      "id": "text-116",
+      "text": "\r\n\u0000</oai-mem-citation></proposed_plan>😀<proposed_plan>\n😀\r\n"
+    },
+    {
+      "id": "text-117",
+      "text": "😀<proposed_plan> </oai-mem-citation>x<oai-mem-citation>\r\n\n</oai-mem-citation>"
+    },
+    {
+      "id": "text-118",
+      "text": "<tail\r\n\n<😀x\n</oai-mem-citation>"
+    },
+    {
+      "id": "text-119",
+      "text": "x</oai-mem-citation>😀</oai-mem-citation><proposed_plan>😀😀\r\n</proposed_plan>"
+    },
+    {
+      "id": "text-120",
+      "text": "<</oai-mem-citation>\r\ntail😀😀tail\u0000</proposed_plan>"
+    },
+    {
+      "id": "text-121",
+      "text": "\nxtail\r\nx</oai-mem-citation>\u0000<proposed_plan><oai-mem-citation>"
+    },
+    {
+      "id": "text-122",
+      "text": "\n<oai-mem-citation>😀 x</oai-mem-citation><oai-mem-citation>\r\n "
+    },
+    {
+      "id": "text-123",
+      "text": "tail\u0000\r\n\u0000<proposed_plan>\n<oai-mem-citation></proposed_plan>\n"
+    },
+    {
+      "id": "text-124",
+      "text": "tailx😀</oai-mem-citation><proposed_plan><\r\n\nx"
+    },
+    {
+      "id": "text-125",
+      "text": "<oai-mem-citation>x\u0000<oai-mem-citation></oai-mem-citation>tailtail\nx"
+    },
+    {
+      "id": "text-126",
+      "text": "<<oai-mem-citation>\n</oai-mem-citation>x</oai-mem-citation></proposed_plan><\t"
+    },
+    {
+      "id": "text-127",
+      "text": "😀<oai-mem-citation><oai-mem-citation></proposed_plan>x</proposed_plan> \r\ntail"
+    },
+    {
+      "id": "text-128",
+      "text": "x<oai-mem-citation>😀\u0000\r\n<oai-mem-citation></proposed_plan>\t\n"
+    },
+    {
+      "id": "text-129",
+      "text": "x\r\n\n😀</proposed_plan>\r\n<proposed_plan>\r\n\n"
+    },
+    {
+      "id": "text-130",
+      "text": "\ttailx \u0000\r\n</oai-mem-citation>\r\ntail"
+    },
+    {
+      "id": "text-131",
+      "text": "tail<<oai-mem-citation></proposed_plan>\n\r\n<oai-mem-citation>😀\u0000"
+    },
+    {
+      "id": "text-132",
+      "text": "\t\r\nx\r\n<proposed_plan>x <oai-mem-citation><proposed_plan>"
+    },
+    {
+      "id": "text-133",
+      "text": " \r\nx\t<\r\n </proposed_plan>\r\n"
+    },
+    {
+      "id": "text-134",
+      "text": "<\r\nx<proposed_plan>tail<proposed_plan></proposed_plan><oai-mem-citation>\u0000"
+    },
+    {
+      "id": "text-135",
+      "text": "\t 😀\t\r\nx <oai-mem-citation>tail"
+    },
+    {
+      "id": "text-136",
+      "text": "<oai-mem-citation></proposed_plan></oai-mem-citation>\u0000<\u0000tail\nx"
+    },
+    {
+      "id": "text-137",
+      "text": "tail<oai-mem-citation><oai-mem-citation>\n\tx\n\n<"
+    },
+    {
+      "id": "text-138",
+      "text": "<proposed_plan>\t< 😀<proposed_plan>\u0000\n</proposed_plan>"
+    },
+    {
+      "id": "text-139",
+      "text": "\r\n<oai-mem-citation></proposed_plan>  \r\n\u0000tail</oai-mem-citation>"
+    },
+    {
+      "id": "text-140",
+      "text": "<\r\n\r\n <proposed_plan> </proposed_plan>\n<oai-mem-citation>"
+    },
+    {
+      "id": "text-141",
+      "text": " <oai-mem-citation>😀\t\n\n</proposed_plan></oai-mem-citation><oai-mem-citation>"
+    },
+    {
+      "id": "text-142",
+      "text": " </proposed_plan>x  \t\u0000<oai-mem-citation>\r\n"
+    },
+    {
+      "id": "text-143",
+      "text": "\t<😀\t</proposed_plan></proposed_plan>\t \n"
+    },
+    {
+      "id": "text-144",
+      "text": "<proposed_plan>x😀😀\ttail\n\t<proposed_plan>"
+    },
+    {
+      "id": "text-145",
+      "text": "<oai-mem-citation>\n\ntail\n</proposed_plan>😀\r\n\n"
+    },
+    {
+      "id": "text-146",
+      "text": "</oai-mem-citation>tailtail\n\n\ntail</proposed_plan>tail"
+    },
+    {
+      "id": "text-147",
+      "text": " tail <oai-mem-citation></proposed_plan></proposed_plan><oai-mem-citation>😀 "
+    },
+    {
+      "id": "text-148",
+      "text": "\u0000<proposed_plan>\u0000 </proposed_plan></proposed_plan>tail\u0000\t"
+    },
+    {
+      "id": "text-149",
+      "text": "</oai-mem-citation>\r\n </oai-mem-citation>\n\r\n\n\u0000\n"
+    },
+    {
+      "id": "text-150",
+      "text": "😀\r\n\t\u0000</oai-mem-citation>tail</oai-mem-citation>\u0000<oai-mem-citation>"
+    },
+    {
+      "id": "text-151",
+      "text": "😀\r\nx\r\n\t</oai-mem-citation></oai-mem-citation>tail\t"
+    },
+    {
+      "id": "text-152",
+      "text": " tail\n<oai-mem-citation> tailtail<\r\n"
+    },
+    {
+      "id": "text-153",
+      "text": "\tx\t😀  \t😀\n"
+    },
+    {
+      "id": "text-154",
+      "text": "\r\ntail\n <\tx\r\n\t"
+    },
+    {
+      "id": "text-155",
+      "text": "tail<oai-mem-citation>\n\n😀\u0000\u0000<proposed_plan><oai-mem-citation>"
+    },
+    {
+      "id": "text-156",
+      "text": "\t\r\n<oai-mem-citation> \n\n\r\n\nx"
+    },
+    {
+      "id": "text-157",
+      "text": "<\t<proposed_plan>\u0000<\u0000😀</oai-mem-citation><proposed_plan>"
+    },
+    {
+      "id": "text-158",
+      "text": "\r\n</proposed_plan>tail<oai-mem-citation>\t<oai-mem-citation>\ttail "
+    },
+    {
+      "id": "text-159",
+      "text": "\n\u0000\r\n<oai-mem-citation></proposed_plan>\r\ntailx<oai-mem-citation>"
+    },
+    {
+      "id": "text-160",
+      "text": "<proposed_plan>tail\r\n<proposed_plan><oai-mem-citation></oai-mem-citation> 😀\t"
+    },
+    {
+      "id": "text-161",
+      "text": "\u0000\n<proposed_plan><oai-mem-citation>  </oai-mem-citation>\n\r\n"
+    },
+    {
+      "id": "text-162",
+      "text": "xx<<<x\u0000<<proposed_plan>"
+    },
+    {
+      "id": "text-163",
+      "text": "😀tail\n<  < </proposed_plan>"
+    },
+    {
+      "id": "text-164",
+      "text": "<<\r\nxx😀tail\n<"
+    },
+    {
+      "id": "text-165",
+      "text": "</oai-mem-citation><oai-mem-citation>tailtail\u0000\t< </oai-mem-citation>"
+    },
+    {
+      "id": "text-166",
+      "text": "</oai-mem-citation>😀<oai-mem-citation>😀<\u0000<proposed_plan>x😀"
+    },
+    {
+      "id": "text-167",
+      "text": "\u0000<oai-mem-citation>tailtail<proposed_plan><oai-mem-citation><proposed_plan>\t</oai-mem-citation>"
+    },
+    {
+      "id": "large-visible",
+      "text": {
+        "prefix": "",
+        "repeat": "😀",
+        "count": 262145,
+        "suffix": "<oai-mem-citation>tail</oai-mem-citation>\n<proposed_plan>\nlast\n</proposed_plan>\nend"
+      }
+    },
+    {
+      "id": "large-plan",
+      "text": {
+        "prefix": "<proposed_plan>\n",
+        "repeat": "λ",
+        "count": 524289,
+        "suffix": "\n</proposed_plan>\n"
+      }
+    }
+  ],
+  "is_empty": [
+    {
+      "visible": "",
+      "elements": []
+    },
+    {
+      "visible": "",
+      "elements": [
+        ""
+      ]
+    },
+    {
+      "visible": "",
+      "elements": [
+        "a"
+      ]
+    },
+    {
+      "visible": "",
+      "elements": [
+        "",
+        ""
+      ]
+    },
+    {
+      "visible": "x",
+      "elements": []
+    },
+    {
+      "visible": "x",
+      "elements": [
+        ""
+      ]
+    },
+    {
+      "visible": "x",
+      "elements": [
+        "a"
+      ]
+    },
+    {
+      "visible": "x",
+      "elements": [
+        "",
+        ""
+      ]
+    },
+    {
+      "visible": "😀",
+      "elements": []
+    },
+    {
+      "visible": "😀",
+      "elements": [
+        ""
+      ]
+    },
+    {
+      "visible": "😀",
+      "elements": [
+        "a"
+      ]
+    },
+    {
+      "visible": "😀",
+      "elements": [
+        "",
+        ""
+      ]
+    },
+    {
+      "visible": "\u0000",
+      "elements": []
+    },
+    {
+      "visible": "\u0000",
+      "elements": [
+        ""
+      ]
+    },
+    {
+      "visible": "\u0000",
+      "elements": [
+        "a"
+      ]
+    },
+    {
+      "visible": "\u0000",
+      "elements": [
+        "",
+        ""
+      ]
+    }
+  ]
+}

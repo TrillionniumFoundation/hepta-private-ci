@@ -2135,6 +2135,7 @@ dependencies = [
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
  "codex-utils-cli",
+ "codex-utils-hia-native",
  "codex-utils-json-to-toml",
  "codex-utils-path-uri",
  "codex-utils-pty",
@@ -2558,6 +2559,7 @@ dependencies = [
  "eventsource-stream",
  "futures",
  "http 1.5.0",
+ "pretty_assertions",
  "rand 0.9.3",
  "tokio",
  "tracing",
@@ -3121,6 +3123,7 @@ dependencies = [
  "codex-shell-command",
  "codex-test-binary-support",
  "codex-utils-absolute-path",
+ "codex-utils-hia-native",
  "codex-utils-home-dir",
  "codex-utils-path-uri",
  "codex-utils-pty",
@@ -3430,6 +3433,7 @@ dependencies = [
  "codex-hepta-automation",
  "codex-hepta-contracts",
  "codex-hepta-fleet",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3488,11 +3492,14 @@ dependencies = [
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
  "codex-utils-cli",
+ "codex-utils-hia-native",
  "codex-utils-home-dir",
  "codex-utils-path",
  "core_test_support",
  "ed25519-dalek",
  "http 1.5.0",
+ "pretty_assertions",
+ "rand 0.9.3",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3543,6 +3550,7 @@ dependencies = [
  "codex-hepta-types",
  "codex-state",
  "codex-utils-absolute-path",
+ "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
  "serde",
@@ -3585,7 +3593,9 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-learning-ledger",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "ed25519-dalek",
+ "pretty_assertions",
 ]
 
 [[package]]
@@ -3618,8 +3628,13 @@ name = "codex-hepta-cognitive-store"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-memory",
+ "codex-hepta-paths",
  "codex-hepta-types",
+ "pretty_assertions",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]
@@ -3628,6 +3643,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
  "ed25519-dalek",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3661,6 +3677,8 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-hepta-wire",
+ "codex-utils-hia-native",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3754,7 +3772,10 @@ dependencies = [
 name = "codex-hepta-infer-core"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
  "codex-hepta-types",
+ "codex-utils-hia-native",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3767,15 +3788,21 @@ dependencies = [
  "codex-app-server-protocol",
  "codex-hepta-agentd",
  "codex-hepta-codex-adapter",
+ "codex-hepta-cognitive-types",
  "codex-hepta-contracts",
  "codex-hepta-infer-core",
+ "codex-hepta-learning-ledger",
+ "codex-hepta-memory",
+ "codex-hepta-memory-retrieval",
  "codex-hepta-neuron",
  "codex-hepta-types",
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
+ "codex-utils-hia-native",
  "core_test_support",
  "ed25519-dalek",
  "libc",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3783,6 +3810,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "tokio-util",
+ "wiremock",
 ]
 
 [[package]]
@@ -3832,6 +3860,7 @@ name = "codex-hepta-intuition"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-hia-native",
 ]
 
 [[package]]
@@ -3840,6 +3869,8 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-prompt-registry",
  "codex-hepta-types",
+ "codex-utils-hia-native",
+ "pretty_assertions",
 ]
 
 [[package]]
@@ -3847,6 +3878,7 @@ name = "codex-hepta-learning-artifacts"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
  "tempfile",
@@ -3856,9 +3888,12 @@ dependencies = [
 name = "codex-hepta-learning-ledger"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-intuition",
  "codex-hepta-memory-retrieval",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "codex-utils-path",
  "ed25519-dalek",
  "pretty_assertions",
@@ -3970,6 +4005,7 @@ dependencies = [
  "codex-hepta-types",
  "codex-state",
  "codex-utils-absolute-path",
+ "codex-utils-hia-native",
  "ed25519-dalek",
  "futures",
  "libc",
@@ -3999,6 +4035,7 @@ dependencies = [
  "codex-utils-output-truncation",
  "codex-utils-path-uri",
  "codex-utils-time",
+ "pretty_assertions",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -4019,6 +4056,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
  "codex-hepta-types",
+ "codex-utils-hia-native",
 ]
 
 [[package]]
@@ -4040,6 +4078,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
  "tempfile",
@@ -4051,6 +4090,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-infer-core",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -4061,6 +4101,7 @@ name = "codex-hepta-objective"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -4074,7 +4115,9 @@ dependencies = [
  "codex-hepta-types",
  "codex-state",
  "codex-utils-absolute-path",
+ "codex-utils-hia-native",
  "ed25519-dalek",
+ "pretty_assertions",
  "sqlx",
  "tempfile",
  "tokio",
@@ -4133,7 +4176,9 @@ dependencies = [
  "codex-hepta-learning-ledger",
  "codex-hepta-prompt-registry",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "ed25519-dalek",
+ "pretty_assertions",
  "tempfile",
 ]
 
@@ -4143,8 +4188,10 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "codex-utils-path",
  "ed25519-dalek",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -4219,6 +4266,7 @@ dependencies = [
  "codex-hepta-types",
  "codex-uds",
  "codex-utils-cargo-bin",
+ "codex-utils-hia-native",
  "constant_time_eq 0.3.1",
  "ed25519-dalek",
  "jsonschema",
@@ -4241,6 +4289,7 @@ dependencies = [
 name = "codex-hepta-types"
 version = "0.0.0"
 dependencies = [
+ "codex-utils-hia-native",
  "sha2 0.10.9",
 ]
 
@@ -4249,6 +4298,7 @@ name = "codex-hepta-wire"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-hia-native",
 ]
 
 [[package]]
@@ -5529,6 +5579,10 @@ version = "0.0.0"
 
 [[package]]
 name = "codex-utils-fuzzy-match"
+version = "0.0.0"
+
+[[package]]
+name = "codex-utils-hia-native"
 version = "0.0.0"
 
 [[package]]
@@ -18828,7 +18882,3 @@ checksum = "410e9ecef634c709e3831c2cfdb8d9c32164fae1c67496d5b68fff728eec37fe"
 dependencies = [
  "zune-core 0.5.1",
 ]
-
-[[patch.unused]]
-name = "imbl"
-version = "6.1.0"

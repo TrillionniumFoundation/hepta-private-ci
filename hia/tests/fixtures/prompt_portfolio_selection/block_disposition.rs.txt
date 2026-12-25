@@ -1,0 +1,12 @@
+fn disposition_code(value: CandidateDisposition) -> u8 {
+    match value {
+        CandidateDisposition::Selected => 0,
+        CandidateDisposition::NotAdmitted => 1,
+        CandidateDisposition::Illegal => 2,
+        CandidateDisposition::NonPositiveGain => 3,
+        CandidateDisposition::OverBudget => 4,
+        CandidateDisposition::SelectionLimit => 5,
+        CandidateDisposition::GraphConflict => 6,
+        CandidateDisposition::GraphSubstitute => 7,
+    }
+}

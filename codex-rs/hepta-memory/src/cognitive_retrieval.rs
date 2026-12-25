@@ -32,6 +32,12 @@ use crate::cognitive_store::unavailable;
 
 #[path = "cognitive_retrieval_observation.rs"]
 mod observation;
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_retrieval_rank_native.rs"]
+mod rank_native;
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_revalidation_native.rs"]
+mod revalidation_native;
 use observation::ChannelOutput;
 pub use observation::ObservedRetrievalCandidate;
 pub use observation::RetrievalChannelObservation;
@@ -520,62 +526,75 @@ impl CognitiveStore {
         let explanation = self
             .explain_memory_head_tx(transaction, access, &binding.memory.memory_id)
             .await?;
-        let memory = &explanation.memory;
-        if memory.scope != binding.scope {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::Scope));
-        }
-        if memory.content_sha256 != binding.content_sha256 {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::ContentHash));
-        }
-        if memory.verification != binding.verification {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::Verification));
-        }
-        if memory.lifecycle != binding.lifecycle {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::Lifecycle));
-        }
-        if memory.valid_from_unix_seconds != binding.valid_from_unix_seconds
-            || memory.valid_to_unix_seconds != binding.valid_to_unix_seconds
+        #[cfg(feature = "hia-native")]
         {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::Validity));
-        }
-        let source_bindings = explanation
-            .citations
-            .iter()
-            .map(|source| SourceRevalidationBinding {
-                id: source.id.clone(),
-                scope: source.scope.clone(),
-                content_sha256: source.content_sha256.clone(),
+            let drift = revalidation_native::revalidate(&explanation, binding, now_unix_seconds)?;
+            Ok(match drift {
+                Some(drift) => RevalidationStatus::Stale(drift),
+                None => RevalidationStatus::Current(Box::new(explanation)),
             })
-            .collect::<Vec<_>>();
-        if source_bindings
-            .iter()
-            .map(|source| &source.id)
-            .collect::<Vec<_>>()
-            != binding
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let memory = &explanation.memory;
+            if memory.scope != binding.scope {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::Scope));
+            }
+            if memory.content_sha256 != binding.content_sha256 {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::ContentHash));
+            }
+            if memory.verification != binding.verification {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::Verification));
+            }
+            if memory.lifecycle != binding.lifecycle {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::Lifecycle));
+            }
+            if memory.valid_from_unix_seconds != binding.valid_from_unix_seconds
+                || memory.valid_to_unix_seconds != binding.valid_to_unix_seconds
+            {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::Validity));
+            }
+            let source_bindings = explanation
                 .citations
+                .iter()
+                .map(|source| SourceRevalidationBinding {
+                    id: source.id.clone(),
+                    scope: source.scope.clone(),
+                    content_sha256: source.content_sha256.clone(),
+                })
+                .collect::<Vec<_>>();
+            if source_bindings
                 .iter()
                 .map(|source| &source.id)
                 .collect::<Vec<_>>()
-        {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::CitationSet));
+                != binding
+                    .citations
+                    .iter()
+                    .map(|source| &source.id)
+                    .collect::<Vec<_>>()
+            {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::CitationSet));
+            }
+            if source_bindings != binding.citations {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::SourceHash));
+            }
+            if explanation.kg_projection_generation != binding.kg_projection_generation {
+                return Ok(RevalidationStatus::Stale(
+                    RevalidationDrift::KgProjectionGeneration,
+                ));
+            }
+            if explanation.kg_projection_generation_sha256
+                != binding.kg_projection_generation_sha256
+            {
+                return Ok(RevalidationStatus::Stale(
+                    RevalidationDrift::KgProjectionGenerationDigest,
+                ));
+            }
+            if !eligible(memory, now_unix_seconds) {
+                return Ok(RevalidationStatus::Stale(RevalidationDrift::NotEligible));
+            }
+            Ok(RevalidationStatus::Current(Box::new(explanation)))
         }
-        if source_bindings != binding.citations {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::SourceHash));
-        }
-        if explanation.kg_projection_generation != binding.kg_projection_generation {
-            return Ok(RevalidationStatus::Stale(
-                RevalidationDrift::KgProjectionGeneration,
-            ));
-        }
-        if explanation.kg_projection_generation_sha256 != binding.kg_projection_generation_sha256 {
-            return Ok(RevalidationStatus::Stale(
-                RevalidationDrift::KgProjectionGenerationDigest,
-            ));
-        }
-        if !eligible(memory, now_unix_seconds) {
-            return Ok(RevalidationStatus::Stale(RevalidationDrift::NotEligible));
-        }
-        Ok(RevalidationStatus::Current(Box::new(explanation)))
     }
 
     async fn projection_binding_for_scope_tx(
@@ -785,7 +804,7 @@ impl CognitiveStore {
         generations: &mut RetrievalGenerations,
         now: i64,
     ) -> Result<ChannelOutput<MemoryKey>, CognitiveStoreError> {
-        self.relation_channel_tx(transaction, seeds, generations, now, None)
+        self.relation_channel_tx(transaction, seeds, generations, now, /*semantic*/ None)
             .await
     }
 
@@ -1113,6 +1132,7 @@ fn bounded_fts_query(query: &str) -> Option<String> {
     (!terms.is_empty()).then(|| terms.into_iter().collect::<Vec<_>>().join(" OR "))
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn add_rrf_channel(
     ranked: &mut BTreeMap<MemoryKey, AggregatedRank>,
     channel: &[MemoryKey],
@@ -1193,3 +1213,7 @@ fn channel_limit() -> i64 {
 fn to_i64(value: u64, label: &str) -> Result<i64, CognitiveStoreError> {
     i64::try_from(value).map_err(|_| CognitiveStoreError::Invalid(format!("{label} exceeds i64")))
 }
+
+#[cfg(test)]
+#[path = "cognitive_revalidation_owner_tests.rs"]
+mod revalidation_owner_tests;

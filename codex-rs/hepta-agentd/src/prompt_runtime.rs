@@ -52,6 +52,12 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_current.rs"]
+mod current;
+
+pub use current::PromptBoundRetrievalContext;
+pub use current::PromptRegistryCurrentV1;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;

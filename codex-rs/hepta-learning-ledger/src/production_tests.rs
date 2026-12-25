@@ -23,6 +23,12 @@ use crate::SignedLearningTrustDistributionV1;
 use crate::TrustedLearningSignerV1;
 use crate::activate_learning_trust;
 
+#[path = "retrieval_outcome_relation_tests.rs"]
+mod retrieval_outcome_relation_tests;
+
+#[path = "retrieval_dataset_lineage_tests.rs"]
+mod retrieval_dataset_lineage_tests;
+
 #[path = "dataset_ledger_binding_tests.rs"]
 mod dataset_ledger_binding_tests;
 

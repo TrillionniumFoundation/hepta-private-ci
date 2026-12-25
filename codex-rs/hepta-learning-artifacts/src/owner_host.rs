@@ -6,6 +6,7 @@
 //! remain outside this component.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;
@@ -900,6 +901,13 @@ impl LearningArtifactOwnerHost {
         Ok(read_registry_snapshot(File::open(path)?, receipt)?)
     }
 
+    pub(crate) fn require_independent_current_head(&self) -> Result<(), ArtifactOwnerHostError> {
+        if self.required_current_head.is_none() {
+            return Err(ArtifactOwnerHostError::CurrentHeadFloorRequired);
+        }
+        Ok(())
+    }
+
     /// Return the authenticated exact registry view backing the newest signed
     /// CURRENT head discovered by this owner. The opaque result cannot be
     /// fabricated from a bare file and receipt by a product consumer.
@@ -958,29 +966,34 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut latest: BTreeMap<StableId, ArtifactOwnerPublicationCheckpointV1> = BTreeMap::new();
+        let mut operation_ids = BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
             let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
+            let path = entry.path();
+            let metadata = fs::symlink_metadata(&path)?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
             }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
+            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
                 continue;
             }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
-            match latest.get(&checkpoint.operation_id) {
-                Some(existing) if phase_code(existing.phase) >= phase_code(checkpoint.phase) => {}
-                Some(_) | None => {
-                    latest.insert(checkpoint.operation_id.clone(), checkpoint);
-                }
+            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
+            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            operation_ids.insert(checkpoint.operation_id);
+        }
+        // Startup and explicit recovery must agree on the latest valid phase.
+        let mut pending = Vec::new();
+        for operation_id in operation_ids {
+            let recovery = self
+                .recover_publication(&operation_id)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovery.checkpoint);
             }
         }
-        Ok(latest
-            .into_values()
-            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
-            .collect())
+        Ok(pending)
     }
 
     pub fn recover_publication(
@@ -1583,6 +1596,7 @@ pub enum ArtifactOwnerHostError {
     CurrentHeadFork,
     CurrentHeadExpired,
     CurrentHeadRollback,
+    CurrentHeadFloorRequired,
     CheckpointMissing,
     CheckpointGap,
     CheckpointMismatch,
@@ -1851,6 +1865,19 @@ mod tests {
             .resume_publication(snapshot, 21)
             .fixture("exact snapshot resumes");
         assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
+        assert_eq!(
+            reopened
+                .recovery_required_operations()
+                .fixture("startup recovery"),
+            vec![recovery.checkpoint],
+        );
+        let operation = id("operation");
+        let prepared = reopened.checkpoint_path(&operation, ArtifactPublicationPhaseV1::Prepared);
+        fs::remove_file(prepared).fixture("model a missing earlier phase");
+        assert!(matches!(
+            reopened.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointGap)
+        ));
     }
 
     #[test]
@@ -2085,6 +2112,7 @@ mod tests {
 
     #[test]
     fn owner_host_process_kill_reopen_matrix() {
+        let mut observations = Vec::new();
         let executable = std::env::current_exe().fixture("current test executable");
         for (stage, expected_phase) in [
             ("prepared", ArtifactPublicationPhaseV1::Prepared),
@@ -2123,8 +2151,11 @@ mod tests {
                 .spawn()
                 .fixture("spawn owner worker");
             wait_for_worker_marker(&mut child, directory.path(), stage);
+            let child_pid = child.id();
             child.kill().fixture("kill owner worker");
-            child.wait().fixture("reap owner worker");
+            let status = child.wait().fixture("reap owner worker");
+            let marker = fs::read(directory.path().join(format!("worker-{stage}.ready")))
+                .fixture("actual durable child marker");
 
             let key = signer();
             let scope_digest = withdrawal_scope().digest();
@@ -2140,6 +2171,13 @@ mod tests {
                 .fixture("recover process checkpoint")
                 .fixture("process checkpoint exists");
             assert_eq!(recovery.checkpoint.phase, expected_phase);
+            observations.push(crate::test_support::artifact_fixture_evidence::owner_stage(
+                stage,
+                child_pid,
+                status,
+                &marker,
+                phase_code(recovery.checkpoint.phase),
+            ));
 
             if stage == "head-effect" {
                 let current = reopened
@@ -2156,6 +2194,7 @@ mod tests {
                 );
             }
         }
+        crate::test_support::artifact_fixture_evidence::owner_host(&executable, &observations);
     }
 
     #[test]
@@ -2304,3 +2343,7 @@ mod tests {
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "artifact_registry_owner_native_tests.rs"]
+mod artifact_registry_native_tests;

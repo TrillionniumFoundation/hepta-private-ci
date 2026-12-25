@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "497b789671d22a77e51ccfd1e33705df84788f54",
+    "tree": "e345f5215ef4dcd0b9cfea25e369e1acce820ac5"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.artifacts",
@@ -196,12 +196,47 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
       "state": "source_implemented",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+          "symbol": "lifecycle_native_preserves_every_original_edge_actor_decision_and_digest"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+          "symbol": "lifecycle_native_preserves_digest_authority_and_actor_error_order"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+          "symbol": "artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies"
+        },
+        {
+          "path": "hia/tests/test_artifact_lifecycle_abi.py",
+          "symbol": "run"
+        }
+      ],
       "sourcePathExists": true,
       "designOperation": "lifecycle_journal_append",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "symbol": "validate_artifact_lifecycle_transition"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+          "symbol": "lifecycle"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+          "symbol": "artifact_lifecycle"
+        },
+        {
+          "path": "hia/artifact_lifecycle.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+      "sourceSemantics": "ArtifactLifecycleJournalV2::append retains its original head, actor, producer and event validation before invoking the lifecycle predicate. validate_artifact_lifecycle_transition keeps exact event-digest and identity checks, then uses the opt-in HIA predicate for the complete ten-state edge relation and producer self-decision restriction. The native typed boundary preserves the original error priority and rejects malformed or cross-domain replies as InternalInvariant. The journal still performs its original append only after validation; event hashes, authoritative writer, snapshot encoding and recovery are unchanged, with no duplicate append for comparison."
     },
     {
       "operation": "durable_withdrawal_snapshot",
@@ -235,12 +270,47 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
       "state": "source_implemented",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+          "symbol": "iteration_native_matches_every_original_state_pair"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+          "symbol": "iteration_native_keeps_candidate_rollback_validation_and_failed_transition_atomicity"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+          "symbol": "artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies"
+        },
+        {
+          "path": "hia/tests/test_artifact_lifecycle_abi.py",
+          "symbol": "run"
+        }
+      ],
       "sourcePathExists": true,
       "designOperation": "iteration_transition",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "a0b1fd3db118cba0498209e38ad650850270c807"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+          "symbol": "validate_iteration_transition"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+          "symbol": "iteration"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+          "symbol": "artifact_lifecycle"
+        },
+        {
+          "path": "hia/artifact_lifecycle.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "a0b1fd3db118cba0498209e38ad650850270c807",
+      "sourceSemantics": "IterationLedgerV1::transition retains the event budget, candidate lookup, evidence validation and cloned-candidate update order. The candidate's validate_iteration_transition delegates the complete twelve-state transition predicate to HIA when hia-native is enabled, including terminal-state refusal before invalid-edge reporting. Original transition error strings remain exact. Malformed transport or cross-domain replies fail before candidate mutation. Evidence identifiers, rollback admission, event construction, ledger append, snapshot recovery and the single authoritative writer retain their existing implementation and ordering."
     },
     {
       "operation": "owner_service_open",
@@ -352,6 +422,35 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourceBlob": "83bfc190f930409df01d099668370ad2d7578f7f"
+    },
+    {
+      "operation": "anchored_current_registry_view_for_recovery",
+      "designOperation": "anchored_current_registry_view_for_recovery",
+      "nativeSymbol": "pub fn anchored_current_registry_view(",
+      "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-learning-artifacts",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "symbol": "require_independent_current_head"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "symbol": "current_registry_view"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "symbol": "revalidate_current_registry_view"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility."
     }
   ],
   "currentNativeState": "immutable registry/storage, scoped withdrawal, V3 admission, durable lifecycle/withdrawal snapshots, ordered host-visible publication, one physical sensor-core writer, bounded iteration, explicit Agentd read consumption, and one CALLERS.toml-closed LearningArtifactOwnerService over the fenced Ed25519-authenticated owner host are source implemented; activation, target-host durability and independently governed selection/release remain separate",
@@ -435,16 +534,34 @@
     {
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
       "nativeSymbol": "PinnedCognitiveRanker"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "nativeSymbol": "PublishedTerminalArtifactV1::revalidate_anchored_owner",
+      "state": "source_composed_current_execution_and_activation_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "nativeSymbol": "PreparedTerminalPublicationV1::recover_acknowledged",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "cd0a1860b11c33c152b3d59ad331c3bb311924fc"
+      "object": "b03ae5f6dcadac751e4a651fe013ea02dc71568c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "object": "d7fd96126f0301975229f74cda332548e7aada28"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
+      "object": "d2cbaf21ff6d06472c7d05b62562142172f1537e"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts",
-      "object": "5468514d79680b9b53d023be0e183a7fdb4c4592"
+      "object": "18c6f21ac5b488ec6f47f9bb3ab1164961c8283e"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
@@ -452,27 +569,39 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
-      "object": "a847dcd71b355b05f36107de491bdbee8559d3d5"
+      "object": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/durable_snapshots.rs",
       "object": "f1e2bb61b6c5a8cff9b5742e2899f2dbde8b49bf"
     },
     {
+      "path": "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+      "object": "8e76c3533f2aa66b00f65a55ca1ad6c0c8fc2ec0"
+    },
+    {
       "path": "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
       "object": "774dd0060de75835ed5331bbc8d193d1675f9102"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+      "object": "ca136e91385f549722d3243bd2754fcb72b86558"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
       "object": "ceeddc93e1476c3aec2930c741aebc6dfc3ff247"
     },
     {
+      "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+      "object": "8679f2c35f23d7308266e3afba36d7184bab11a1"
+    },
+    {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
-      "object": "644747d123d262c94d62be685b7352d60124cee2"
+      "object": "2ca6165b5d03b2759cd56aa14b840b066b31eba5"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
-      "object": "b20bd96b5756f1b0dfd37636b68299d0c2d764d6"
+      "object": "07f66a883ec2153840bda02cd0143fade3e9dd8d"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
@@ -484,7 +613,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/registry.rs",
-      "object": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42"
+      "object": "7c73f2ec8ab94866874deda01cef25b4ef1d7294"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
@@ -499,12 +628,32 @@
       "object": "83c8c7ac939d059e024728343a9bb728ac7fa23f"
     },
     {
+      "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+      "object": "e8da8b680f64239a9750da1c71b031f4c528902f"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+      "object": "f49076d317024f12c614fc5ae00284a094ca81c9"
+    },
+    {
       "path": "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
       "object": "3d44ef849f169679db633160dd195e78226e2cb8"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+      "object": "fdea87f948fc1703e2aa463bae60213a176f7087"
+    },
+    {
       "path": "docs/modules/learning.artifacts/TECHNICAL.md",
       "object": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a"
+    },
+    {
+      "path": "hia/artifact_lifecycle.hepta",
+      "object": "5bb74236cce8f9cfc306cacbad0042aad5fdd200"
+    },
+    {
+      "path": "hia/tests/test_artifact_lifecycle_abi.py",
+      "object": "2abd2ef3028012822f6047e07499832cd9b57455"
     }
   ]
 }

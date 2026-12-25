@@ -1,0 +1,296 @@
+filegroup(
+    name = "build_inputs",
+    srcs = glob(["*.hepta"]) + [
+        "build.py",
+        "cargo_build.rs",
+        "cargo_fd_build.rs",
+        "cargo_fd_elf.rs",
+        "cargo_native_archive.rs",
+        "cargo_native_elf_naming.rs",
+        "cargo_native_elf_remainders.rs",
+        "cargo_native_elf_shared.rs",
+        "cargo_native_producer.rs",
+        "experimental/native_archive/archive_emit.hepta",
+        "experimental/native_archive/contract.json",
+        "experimental/native_elf_naming/contract.json",
+        "experimental/native_elf_naming/normalize.hepta",
+        "experimental/native_elf_remainders/fd_rename.contract.json",
+        "experimental/native_elf_remainders/fd_rename.hepta",
+        "experimental/native_elf_remainders/launcher_text.contract.json",
+        "experimental/native_elf_remainders/launcher_text.hepta",
+        "experimental/native_elf_shared_stream/child.py",
+        "experimental/native_elf_shared_stream/contract.json",
+        "experimental/native_elf_shared_stream/execute.py",
+        "experimental/native_elf_shared_stream/link_shared_stream.hepta",
+        "experimental/native_producer_entry_packing/child.py",
+        "experimental/native_producer_entry_packing/contract.json",
+        "experimental/native_producer_entry_packing/execute.py",
+        "experimental/native_producer_entry_packing/pack_entry_window.hepta",
+        "fd_archive.py",
+        "fd_build.py",
+        "fd_transfer.contract.json",
+        "fd_transfer.provenance.json",
+        "fd_transfer_syscalls.S",
+        "native_archive.selection.json",
+        "native_archive_backend.py",
+        "native_elf_naming.selection.json",
+        "native_elf_naming_backend.py",
+        "native_elf_remainders.selection.json",
+        "native_elf_remainders_backend.py",
+        "native_elf_shared.selection.json",
+        "native_elf_shared_backend.py",
+        "native_producer_budget.S",
+        "native_producer_budget.py",
+        "native_source_producer.py",
+        "toolchain.json",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "build_helpers",
+    srcs = [
+        "cargo_build.rs",
+        "cargo_native_archive.rs",
+        "cargo_native_elf_naming.rs",
+        "cargo_native_elf_remainders.rs",
+        "cargo_native_elf_shared.rs",
+        "cargo_native_producer.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "cargo_native_archive.rs",
+    "cargo_native_elf_naming.rs",
+    "cargo_native_elf_remainders.rs",
+    "cargo_native_elf_shared.rs",
+    "cargo_build.rs",
+    "cargo_native_producer.rs",
+    "cargo_fd_build.rs",
+    "cargo_fd_elf.rs",
+])
+
+filegroup(
+    name = "ndu_fixed_original",
+    srcs = [
+        "tests/fixtures/ndu_pareto/fixed.rs.txt",
+        "tests/fixtures/ndu_pareto/fixed_tests.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "memory_outcome_transition_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "tests/fixtures/memory_outcome_transition/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+# Exact original decision code is linked only by Memory differential tests.
+filegroup(
+    name = "memory_claim_transition_original_fixture",
+    srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "agent_run_deadline_original_fixture",
+    srcs = ["tests/fixtures/agent_run_deadline/original_step.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+filegroup(
+    name = "agent_run_transition_original_fixture",
+    srcs = ["tests/fixtures/agent_run_transition/original_owner.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_plasticity_original_fixture",
+    srcs = ["tests/fixtures/neuron_plasticity/original_step.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_temporal_credit_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_temporal_credit/original_helpers.rs",
+        "tests/fixtures/neuron_temporal_credit/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_real_time_credit_original_fixture",
+    srcs = ["tests/fixtures/neuron_real_time_credit/original_functions.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_interval_plan_original_fixture",
+    srcs = ["tests/fixtures/neuron_interval_plan/original_functions.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_calibration_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_calibration/original_calibrate.rs.txt",
+        "tests/fixtures/neuron_calibration/original_constants.rs.txt",
+        "tests/fixtures/neuron_calibration/original_prepare_output.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_runtime_config_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_runtime_config/original_constants.rs.txt",
+        "tests/fixtures/neuron_runtime_config/original_impl.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_output_plan_original_fixture",
+    srcs = ["tests/fixtures/neuron_output_plan/original_runtime_output.rs.txt"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_calibration_profile_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_calibration_profile/original_impl.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_maximum_error.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_ppm.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_profile.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_q24.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_tick_input_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_tick_input/original_bound.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_input.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_maximum_features.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_q24.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "inference_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/inference_admission/original_error.rs.txt",
+        "tests/fixtures/inference_admission/original_execute.rs.txt",
+        "tests/fixtures/inference_admission/original_lease.rs.txt",
+        "tests/fixtures/inference_admission/original_maximum_tokens.rs.txt",
+        "tests/fixtures/inference_admission/original_request.rs.txt",
+        "tests/fixtures/inference_admission/original_reservation.rs.txt",
+        "tests/fixtures/inference_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
+)
+
+filegroup(
+    name = "native_reserve_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_reserve_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_reserve_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_dispatch_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_event_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_event_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_event_admission/original_validators.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_observation_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
+        "tests/fixtures/native_observation_admission/original_helpers.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "knowledge_query_rules_original_fixture",
+    srcs = ["tests/fixtures/knowledge_query_rules/original_functions.rs.txt"],
+    visibility = ["//codex-rs/hepta-kg:__pkg__"],
+)
+
+filegroup(
+    name = "ndu_recursive_original_fixture",
+    srcs = [
+        "tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "tests/fixtures/ndu_recursive/original_mul.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-ndu:__pkg__"],
+)
+
+filegroup(
+    name = "memory_recall_decision_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "tests/fixtures/memory_recall_decision/original.json",
+        "tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "tests/fixtures/memory_recall_decision/recall_original.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "prompt_request_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_selection_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+        "tests/fixtures/intuition_selection/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_selection/original_select.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_assignment_original_fixture",
+    srcs = ["tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt"],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_distribution_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_distribution/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)

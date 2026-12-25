@@ -260,6 +260,23 @@ pub(crate) async fn load_canonical_generation_tx(
     projection_scope: &str,
     generation: i64,
 ) -> Result<KnowledgeGenerationV2, CognitiveStoreError> {
+    let (generation, _, _) =
+        load_canonical_projection_tx(transaction, projection_scope, generation).await?;
+    Ok(generation)
+}
+
+pub(crate) async fn load_canonical_projection_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    projection_scope: &str,
+    generation: i64,
+) -> Result<
+    (
+        KnowledgeGenerationV2,
+        Vec<ProjectionNode>,
+        Vec<ProjectionEdge>,
+    ),
+    CognitiveStoreError,
+> {
     if generation <= 0 {
         return Err(CognitiveStoreError::Corrupt(
             "KG generation must be positive".to_string(),
@@ -450,7 +467,7 @@ pub(crate) async fn load_canonical_generation_tx(
                 .to_string(),
         ));
     }
-    Ok(rebuilt)
+    Ok((rebuilt, nodes, edges))
 }
 
 pub(crate) async fn load_compact_edge_support_index_tx(

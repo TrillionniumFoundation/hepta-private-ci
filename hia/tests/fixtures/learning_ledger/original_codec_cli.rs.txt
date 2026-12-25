@@ -1,0 +1,519 @@
+//! Historical expected-byte implementation. Not the new Rust/HIA candidate.
+//! Every original fragment is pinned in original-provenance.json.
+#[path="original_model.rs"] mod model;
+pub use model::*;
+#[path="original_error.rs"] mod error;
+pub use error::*;
+use codex_hepta_types::{Digest32, FixedQ32, StableId};
+use std::{error::Error, fmt, io};
+use std::io::{Read, Write};
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct LedgerAnchor {
+    pub sequence: u64,
+    pub chain_digest: Digest32,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum LedgerRecovery {
+    Unacknowledged,
+    Acknowledged(LedgerAnchor),
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum DurableLedgerError {
+    InvalidBinding,
+    InvalidLimit,
+    InvalidAnchor,
+    Busy,
+    NotRegular,
+    NotDirectory,
+    AlreadyInitialized,
+    MissingHeader,
+    BindingMismatch,
+    AcknowledgedHistoryMissing,
+    AnchorMismatch,
+    IncompleteTail,
+    UnwitnessedTail,
+    Corrupt,
+    Conflict,
+    Capacity,
+    Indeterminate,
+    Poisoned,
+    Io(io::ErrorKind),
+    Semantic(LedgerError),
+}
+
+impl fmt::Display for DurableLedgerError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
+impl Error for DurableLedgerError {}
+impl From<io::Error> for DurableLedgerError {
+    fn from(error: io::Error) -> Self {
+        Self::Io(error.kind())
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct LedgerSegmentLimits {
+    pub records: usize,
+    pub bytes: u64,
+}
+
+mod ledger {
+    use super::*;
+    const EVENT_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
+#[derive(Clone, Copy)]
+enum EventKind {
+    RetrievalAssignment,
+    PromptDelivery,
+    Decision,
+    Outcome,
+    Credit,
+    Revocation,
+    AuthenticatedOutcomeV2,
+    CreditBatchV2,
+    AuthenticatedDecisionV2,
+    UnlearningLineageV1,
+}
+
+const fn event_kind_code(kind: EventKind) -> u8 {
+    match kind {
+        EventKind::Decision => 0,
+        EventKind::Outcome => 1,
+        EventKind::Credit => 2,
+        EventKind::Revocation => 3,
+        EventKind::AuthenticatedOutcomeV2 => 4,
+        EventKind::CreditBatchV2 => 5,
+        EventKind::UnlearningLineageV1 => 6,
+        EventKind::AuthenticatedDecisionV2 => 7,
+        EventKind::PromptDelivery => 8,
+        // 0..=8 are reserved for the canonical decision/outcome/prompt formats.
+        EventKind::RetrievalAssignment => 9,
+    }
+}
+
+fn event_kind(event: &LedgerEvent) -> u8 {
+    let kind = match event {
+        LedgerEvent::Decision(_) => EventKind::Decision,
+        LedgerEvent::RetrievalAssignment(_) => EventKind::RetrievalAssignment,
+        LedgerEvent::Outcome(_) => EventKind::Outcome,
+        LedgerEvent::Credit(_) => EventKind::Credit,
+        LedgerEvent::PromptDelivery(_) => EventKind::PromptDelivery,
+        LedgerEvent::Revocation(_) => EventKind::Revocation,
+        LedgerEvent::AuthenticatedDecisionV2(_) => EventKind::AuthenticatedDecisionV2,
+        LedgerEvent::AuthenticatedOutcomeV2(_) => EventKind::AuthenticatedOutcomeV2,
+        LedgerEvent::CreditBatchV2(_) => EventKind::CreditBatchV2,
+        LedgerEvent::UnlearningLineageV1(_) => EventKind::UnlearningLineageV1,
+    };
+    event_kind_code(kind)
+}
+pub(crate) fn encode_event(event: &LedgerEvent) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(EVENT_DIGEST_DOMAIN);
+    bytes.push(event_kind(event));
+    match event {
+        LedgerEvent::Decision(value) => push_decision(&mut bytes, value),
+        LedgerEvent::RetrievalAssignment(value) => push_retrieval_assignment(&mut bytes, value),
+        LedgerEvent::Outcome(value) => push_outcome(&mut bytes, value),
+        LedgerEvent::Credit(value) => push_credit(&mut bytes, value),
+        LedgerEvent::PromptDelivery(value) => push_prompt_delivery(&mut bytes, value),
+        LedgerEvent::Revocation(value) => push_revocation(&mut bytes, value),
+        LedgerEvent::AuthenticatedDecisionV2(value) => {
+            push_authenticated_decision(&mut bytes, value)
+        }
+        LedgerEvent::AuthenticatedOutcomeV2(value) => push_authenticated_outcome(&mut bytes, value),
+        LedgerEvent::CreditBatchV2(value) => push_credit_batch(&mut bytes, value),
+        LedgerEvent::UnlearningLineageV1(value) => push_unlearning(&mut bytes, value),
+    }
+    bytes
+}
+fn push_decision(bytes: &mut Vec<u8>, value: &EpisodeDecision) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.episode_id);
+    push_digest(bytes, value.objective_digest);
+    push_id(bytes, &value.policy_id);
+    push_ids(bytes, &value.candidate_ids);
+    push_id(bytes, &value.selected_candidate_id);
+    bytes.extend_from_slice(&value.selected_propensity.raw().to_be_bytes());
+    bytes.push(value.completeness.tag());
+    push_digest(bytes, value.support_digest);
+}
+
+fn push_retrieval_assignment(bytes: &mut Vec<u8>, value: &RetrievalAssignmentFact) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.episode_id);
+    push_digest(bytes, value.cue_digest);
+    push_digest(bytes, value.policy_digest);
+    push_digest(bytes, value.source_completeness_digest);
+    push_digest(bytes, value.candidate_union_digest);
+    push_digest(bytes, value.recall_packet_digest);
+    push_len(bytes, value.enumerated_candidate_digests.len());
+    for digest in &value.enumerated_candidate_digests {
+        push_digest(bytes, *digest);
+    }
+    push_len(bytes, value.legal_candidate_indices.len());
+    for index in &value.legal_candidate_indices {
+        bytes.extend_from_slice(&index.to_be_bytes());
+    }
+    push_len(bytes, value.selected_candidate_indices.len());
+    for index in &value.selected_candidate_indices {
+        bytes.extend_from_slice(&index.to_be_bytes());
+    }
+    push_len(bytes, value.delivered_candidate_indices.len());
+    for index in &value.delivered_candidate_indices {
+        bytes.extend_from_slice(&index.to_be_bytes());
+    }
+    bytes.push(u8::from(value.context_exposed));
+    match value.published_context_digest {
+        Some(digest) => {
+            bytes.push(1);
+            push_digest(bytes, digest);
+        }
+        None => bytes.push(0),
+    }
+    bytes.extend_from_slice(&value.omitted_by_policy_limits.to_be_bytes());
+    bytes.extend_from_slice(&value.assignment_propensity.raw().to_be_bytes());
+    match value.downstream_policy_digest {
+        Some(digest) => {
+            bytes.push(1);
+            push_digest(bytes, digest);
+        }
+        None => bytes.push(0),
+    }
+    bytes.extend_from_slice(&value.delivery_propensity.raw().to_be_bytes());
+    bytes.push(value.completeness.tag());
+    push_digest(bytes, value.support_digest);
+}
+
+fn push_authenticated_decision(bytes: &mut Vec<u8>, value: &AuthenticatedDecisionRecordV2) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.episode_id);
+    push_digest(bytes, value.run_snapshot_digest);
+    push_digest(bytes, value.objective_digest);
+    push_digest(bytes, value.policy_digest);
+    push_id(bytes, &value.generator_id);
+    push_id(bytes, &value.generator_controller_id);
+    push_digest(bytes, value.generator_credential_chain_digest);
+    push_digest(bytes, value.generator_signing_key_digest);
+    push_digest(bytes, value.generator_scope_digest);
+    bytes.extend_from_slice(&value.generator_authority_epoch.to_be_bytes());
+    push_ids(bytes, &value.candidate_ids);
+    push_id(bytes, &value.selected_candidate_id);
+    bytes.extend_from_slice(&value.selected_propensity.raw().to_be_bytes());
+    push_digest(bytes, value.candidate_completeness_digest);
+    push_digest(bytes, value.support_digest);
+    push_digest(bytes, value.authentication_digest);
+}
+
+fn push_outcome(bytes: &mut Vec<u8>, value: &OutcomeObservation) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.outcome_id);
+    push_id(bytes, &value.episode_id);
+    push_id(bytes, &value.observer_id);
+    bytes.extend_from_slice(&value.value.raw().to_be_bytes());
+    bytes.push(value.finality.tag());
+    push_digest(bytes, value.support_digest);
+}
+
+fn push_authenticated_outcome(bytes: &mut Vec<u8>, value: &AuthenticatedOutcomeRecordV2) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.outcome_id);
+    push_id(bytes, &value.episode_id);
+    push_id(bytes, &value.observer_id);
+    push_id(bytes, &value.observer_controller_id);
+    push_digest(bytes, value.observer_credential_chain_digest);
+    push_digest(bytes, value.observer_signing_key_digest);
+    push_digest(bytes, value.observer_scope_digest);
+    bytes.extend_from_slice(&value.observer_authority_epoch.to_be_bytes());
+    push_optional_u64(bytes, value.observed_at);
+    push_optional_fixed(bytes, value.value);
+    push_digest(bytes, value.unit_profile_digest);
+    push_digest(bytes, value.support_digest);
+    bytes.extend_from_slice(&value.latest_observable_at.to_be_bytes());
+    push_digest(bytes, value.expected_delay_profile_digest);
+    bytes.push(value.terminality.tag());
+    push_optional_id(bytes, value.censoring_reason.as_ref());
+    push_optional_id(bytes, value.correction_predecessor.as_ref());
+    push_optional_u64(bytes, value.finalized_at);
+    push_digest(bytes, value.authentication_digest);
+}
+
+fn push_credit(bytes: &mut Vec<u8>, value: &CreditAssignment) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.credit_id);
+    push_id(bytes, &value.episode_id);
+    push_id(bytes, &value.outcome_id);
+    push_id(bytes, &value.target_artifact_id);
+    push_id(bytes, &value.allocator_id);
+    bytes.extend_from_slice(&value.credit.raw().to_be_bytes());
+    push_digest(bytes, value.support_digest);
+}
+
+fn push_credit_batch(bytes: &mut Vec<u8>, value: &CreditAllocationBatchRecordV2) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.batch_id);
+    push_id(bytes, &value.episode_id);
+    push_id(bytes, &value.outcome_id);
+    push_id(bytes, &value.allocator_id);
+    push_id(bytes, &value.allocator_controller_id);
+    push_digest(bytes, value.allocator_credential_chain_digest);
+    push_digest(bytes, value.allocator_signing_key_digest);
+    push_digest(bytes, value.allocator_scope_digest);
+    bytes.extend_from_slice(&value.allocator_authority_epoch.to_be_bytes());
+    bytes.extend_from_slice(&value.terminal_outcome.raw().to_be_bytes());
+    push_len(bytes, value.allocations.len());
+    for allocation in &value.allocations {
+        push_id(bytes, &allocation.target_artifact_id);
+        bytes.extend_from_slice(&allocation.credit.raw().to_be_bytes());
+    }
+    bytes.extend_from_slice(&value.conservation_residual.raw().to_be_bytes());
+    push_digest(bytes, value.support_digest);
+    push_digest(bytes, value.authentication_digest);
+}
+
+fn push_prompt_delivery(bytes: &mut Vec<u8>, value: &PromptDeliveryObservation) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.episode_id);
+    push_id(bytes, &value.compilation_id);
+    push_id(bytes, &value.observer_id);
+    push_digest(bytes, value.portfolio_receipt_digest);
+    push_digest(bytes, value.provider_request_digest);
+    bytes.push(u8::from(value.delivered));
+    push_optional_digest(bytes, value.rejected_reason_digest);
+    push_optional_digest(bytes, value.observed_token_positions_digest);
+    bytes.push(u8::from(value.truncation_observed));
+    push_digest(bytes, value.context_delivery_observation_digest);
+    push_digest(bytes, value.support_digest);
+}
+
+fn push_revocation(bytes: &mut Vec<u8>, value: &Revocation) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.target_record_id);
+    push_id(bytes, &value.authority_id);
+    push_digest(bytes, value.reason_digest);
+}
+
+fn push_unlearning(bytes: &mut Vec<u8>, value: &UnlearningLineageEventV1) {
+    push_id(bytes, &value.record_id);
+    push_id(bytes, &value.lineage_id);
+    push_id(bytes, &value.source_record_id);
+    push_digest(bytes, value.source_event_digest);
+    push_id(bytes, &value.dataset_snapshot_id);
+    push_digest(bytes, value.dataset_digest);
+    push_id(bytes, &value.artifact_id);
+    push_id(bytes, &value.authority_id);
+    push_digest(bytes, value.reason_digest);
+    push_digest(bytes, value.authentication_digest);
+}
+
+fn push_ids(bytes: &mut Vec<u8>, values: &[StableId]) {
+    push_len(bytes, values.len());
+    for value in values {
+        push_id(bytes, value);
+    }
+}
+
+fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
+    let raw = value.as_str().as_bytes();
+    push_len(bytes, raw.len());
+    bytes.extend_from_slice(raw);
+}
+
+fn push_optional_id(bytes: &mut Vec<u8>, value: Option<&StableId>) {
+    match value {
+        Some(value) => {
+            bytes.push(1);
+            push_id(bytes, value);
+        }
+        None => bytes.push(0),
+    }
+}
+
+fn push_optional_u64(bytes: &mut Vec<u8>, value: Option<u64>) {
+    match value {
+        Some(value) => {
+            bytes.push(1);
+            bytes.extend_from_slice(&value.to_be_bytes());
+        }
+        None => bytes.push(0),
+    }
+}
+
+fn push_optional_fixed(bytes: &mut Vec<u8>, value: Option<FixedQ32>) {
+    match value {
+        Some(value) => {
+            bytes.push(1);
+            bytes.extend_from_slice(&value.raw().to_be_bytes());
+        }
+        None => bytes.push(0),
+    }
+}
+
+fn push_digest(bytes: &mut Vec<u8>, value: Digest32) {
+    bytes.extend_from_slice(value.as_array());
+}
+
+fn push_optional_digest(bytes: &mut Vec<u8>, value: Option<Digest32>) {
+    match value {
+        Some(digest) => {
+            bytes.push(1);
+            push_digest(bytes, digest);
+        }
+        None => bytes.push(0),
+    }
+}
+
+fn push_len(bytes: &mut Vec<u8>, value: usize) {
+    let converted = u32::try_from(value).unwrap_or(u32::MAX);
+    bytes.extend_from_slice(&converted.to_be_bytes());
+}
+}
+#[path="original_durable_codec.rs"]
+mod durable_codec;
+
+mod segment {
+    use super::*;
+    const MAGIC: &[u8;8] = b"HEPTLS02";
+fn header(
+    binding: Digest32,
+    limits: LedgerSegmentLimits,
+    index: usize,
+    prior: LedgerAnchor,
+) -> Vec<u8> {
+    let mut bytes = MAGIC.to_vec();
+    bytes.extend_from_slice(binding.as_array());
+    bytes.extend_from_slice(&(index as u64).to_be_bytes());
+    bytes.extend_from_slice(&prior.sequence.to_be_bytes());
+    bytes.extend_from_slice(prior.chain_digest.as_array());
+    bytes.extend_from_slice(&(limits.records as u64).to_be_bytes());
+    bytes.extend_from_slice(&limits.bytes.to_be_bytes());
+    let digest = Digest32::of_bytes(&bytes);
+    bytes.extend_from_slice(digest.as_array());
+    bytes
+}
+
+pub(crate) fn footer(binding: Digest32, index: usize, anchor: LedgerAnchor) -> Vec<u8> {
+    let mut bytes = vec![0, 0, 0, 0, 255, 255, 255, 255];
+    bytes.extend_from_slice(&anchor.sequence.to_be_bytes());
+    bytes.extend_from_slice(anchor.chain_digest.as_array());
+    let mut seal_bytes = b"hepta.learning-ledger.segment-seal.v2\0".to_vec();
+    seal_bytes.extend_from_slice(binding.as_array());
+    seal_bytes.extend_from_slice(&(index as u64).to_be_bytes());
+    seal_bytes.extend_from_slice(&bytes);
+    bytes.extend_from_slice(Digest32::of_bytes(&seal_bytes).as_array());
+    bytes
+}
+    pub(super) fn header_bytes(binding: Digest32, limits: LedgerSegmentLimits, index: usize, prior: LedgerAnchor) -> Vec<u8> { header(binding,limits,index,prior) }
+}
+
+mod transport {
+    include!("transport_body.rs");
+}
+
+fn word(input: &[u8], at: usize) -> Result<u64, ()> {
+    Ok(u64::from_le_bytes(input.get(at..at+8).ok_or(())?.try_into().map_err(|_| ())?))
+}
+fn digest(input: &[u8], at: usize) -> Result<Digest32, ()> {
+    Ok(Digest32::from_array(input.get(at..at+32).ok_or(())?.try_into().map_err(|_| ())?))
+}
+
+fn v1_header(binding: Digest32) -> Vec<u8> {
+    const MAGIC: &[u8;8]=b"HEPTLR01";
+        let mut header = MAGIC.to_vec();
+        header.extend_from_slice(binding.as_array());
+        let digest = Digest32::of_bytes(&header);
+        header.extend_from_slice(digest.as_array());
+    header
+}
+fn frame(payload: &[u8], sequence: u64, predecessor: Digest32, chain: Digest32) -> Vec<u8> {
+    const FRAME_OVERHEAD: usize=112;
+    let size = payload.len() as u32;
+    let mut frame = Vec::with_capacity(payload.len() + FRAME_OVERHEAD);
+    frame.extend_from_slice(&size.to_be_bytes());
+    frame.extend_from_slice(&(!size).to_be_bytes());
+    frame.extend_from_slice(&sequence.to_be_bytes());
+    frame.extend_from_slice(predecessor.as_array());
+    frame.extend_from_slice(&payload);
+    frame.extend_from_slice(chain.as_array());
+    let checksum = Digest32::of_bytes(&frame);
+    frame.extend_from_slice(checksum.as_array());
+    frame
+}
+fn envelope(op: u64, input: &[u8]) -> Result<Vec<u8>, ()> {
+    if input.len()>65648 { return Err(()); }
+    match op {
+        0 if input.len()>72 && input.len()<=65608 => Ok(frame(&input[72..],word(input,0)?,digest(input,8)?,digest(input,40)?)),
+        1 if input.len()==32 => Ok(v1_header(digest(input,0)?)),
+        2 if input.len()==96 => Ok(segment::header_bytes(digest(input,0)?, LedgerSegmentLimits {
+            records: usize::try_from(word(input,80)?).map_err(|_| ())?, bytes:word(input,88)? },
+            usize::try_from(word(input,32)?).map_err(|_| ())?, LedgerAnchor { sequence:word(input,40)?,chain_digest:digest(input,48)? })),
+        3 if input.len()==80 => Ok(segment::footer(digest(input,0)?,usize::try_from(word(input,32)?).map_err(|_| ())?,LedgerAnchor { sequence:word(input,40)?,chain_digest:digest(input,48)? })),
+        4 if input.len()<=65616 => Ok(Digest32::of_bytes(input).as_array().to_vec()),
+        5 if input.len()>=32 => {
+            let total=input.len();
+            let code=u64::from(Digest32::of_bytes(&input[..total-32]).as_array()!=&input[total-32..]);
+            Ok(code.to_le_bytes().to_vec())
+        },
+        6 if input.len()==104 => {
+            let binding=digest(input,0)?;
+            let header=&input[32..];
+            let code=if &header[..8]!=b"HEPTLR01" || Digest32::of_bytes(&header[..40]).as_array()!=&header[40..] {1u64}
+                else if &header[8..40]!=binding.as_array() {2} else {0};
+            Ok(code.to_le_bytes().to_vec())
+        },
+        7|8 if input.len()==8 => {
+            let size=u32::from_be_bytes(input[..4].try_into().map_err(|_| ())?);
+            let complement=u32::from_be_bytes(input[4..].try_into().map_err(|_| ())?);
+            let invalid=size!=!complement || size as usize>65536 || (op==7 && size==0);
+            let mut result=u64::from(invalid).to_le_bytes().to_vec();
+            result.extend_from_slice(&if invalid {0u64} else {u64::from(size)}.to_le_bytes()); Ok(result)
+        },
+        _ => Err(()),
+    }
+}
+
+fn evaluate(family: u64, op: u64, input: &[u8]) -> Result<Vec<u8>, ()> {
+    if input.len()>1024*1024 { return Err(()); }
+    match (family,op) {
+        (0,0) => { let event=transport::decode(input).map_err(|_| ())?; Ok(ledger::encode_event(&event)) },
+        (0,1) if input.len()<=65536 => {let event=durable_codec::decode_event(input).map_err(|_| ())?; transport::encode(&event).map_err(|_| ())},
+        (1,_) => envelope(op,input),
+        _ => Err(()),
+    }
+}
+
+fn response(input: &[u8]) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    if input.len()<24 || input.len()>1024*1024+24 {return Err("invalid bounded CLI envelope".into());}
+    let family=word(&input,0).map_err(|_| "family")?;let op=word(&input,8).map_err(|_| "op")?;
+    let capacity=word(&input,16).map_err(|_| "capacity")?;
+    if capacity>1024*1024 {return Err("capacity outside borrowed profile".into());}
+    let (code,body)=match evaluate(family,op,&input[24..]) {
+        Ok(bytes) if bytes.len() as u64<=capacity && !(family==0 && op==0 && bytes.len()>65536) => (bytes.len() as u64,bytes),
+        Ok(_) => (0xffff_fffe,Vec::new()), Err(()) => (0xffff_ffff,Vec::new()),
+    };
+    let mut result=code.to_le_bytes().to_vec();result.extend_from_slice(&body);Ok(result)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let batch=std::env::args().nth(1).as_deref()==Some("--batch");
+    let mut stdin=std::io::stdin().lock();let mut stdout=std::io::stdout().lock();
+    if batch {
+        let mut processed=0usize;
+        loop {
+            let mut size=[0u8;8];
+            let first=stdin.read(&mut size[..1])?;if first==0 {break;}
+            stdin.read_exact(&mut size[1..])?;
+            let n=usize::try_from(u64::from_le_bytes(size))?;
+            if !(24..=1024*1024+24).contains(&n) || processed>=16384 {return Err("invalid bounded batch frame".into());}
+            let mut request=vec![0;n];stdin.read_exact(&mut request)?;
+            let result=response(&request)?;stdout.write_all(&(result.len() as u64).to_le_bytes())?;stdout.write_all(&result)?;
+            processed+=1;
+        }
+    } else {
+        let mut input=Vec::new();stdin.take(1024*1024+25).read_to_end(&mut input)?;
+        stdout.write_all(&response(&input)?)?;
+    }
+    stdout.flush()?;Ok(())
+}

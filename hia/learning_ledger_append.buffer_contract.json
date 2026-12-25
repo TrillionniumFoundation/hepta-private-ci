@@ -1,0 +1,177 @@
+{
+  "apply": {
+    "exact_bytes": 88,
+    "fields": [
+      {
+        "name": "disposition",
+        "offset": 0,
+        "values": {
+          "Appended": 0,
+          "IdempotentReplay": 1
+        }
+      },
+      {
+        "name": "record_count",
+        "offset": 8,
+        "type": "u64"
+      },
+      {
+        "name": "sequence",
+        "offset": 16,
+        "type": "nonzero u64"
+      },
+      {
+        "bytes": 32,
+        "name": "current_head",
+        "offset": 24
+      },
+      {
+        "bytes": 32,
+        "name": "prepared_predecessor",
+        "offset": 56
+      }
+    ],
+    "representable_context": "When count=0 current_head is all zero, matching the original Vec::last().map_or(ZERO). Appended count=u64::MAX is invalid ABI: it is impossible for the original Vec and would overflow its unchecked len+1. Replay accepts count=u64::MAX and never evaluates addition.",
+    "semantic_order": [
+      "IdempotentReplay returns no-op without comparing head or sequence to the current ledger",
+      "Appended mismatched predecessor yields InternalInvariant before evaluating next sequence",
+      "otherwise compare original sequence to count+1; only acceptance permits original index_record and push"
+    ]
+  },
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "control": {
+    "encoding": "u64 little-endian",
+    "exact_bytes": 32,
+    "read_only": true,
+    "words": [
+      "version=1",
+      "operation: prepare=0, apply=1",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "entry": "f0",
+  "memory": {
+    "aliases": "same non-overlapping borrowed-buffer contract as existing bridge; unsupported aliasing is not exercised",
+    "allocations": 0,
+    "output": "write first 8 bytes only on accepted return; preserve tail; on ABI/capacity rejection preserve entire output",
+    "source": "unchanged",
+    "workspace": "all 32 bytes unchanged"
+  },
+  "native_symbol": "codex_hia_learning_ledger_append",
+  "original": {
+    "fixture_provenance": "hia/tests/fixtures/learning_ledger_append/provenance.json",
+    "ledger": {
+      "source_bytes": 63708,
+      "source_git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+      "source_sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+    },
+    "projected_vec_limits_not_full_ledger_allocation": true,
+    "revision": "c2bb3efbb7227cdd04eba439b3962cf39726cb4b",
+    "selected_blocks": [
+      {
+        "bytes": 666,
+        "name": "prepare_decision",
+        "retained_in_generated_file": true,
+        "sha256": "68f837d51cd0f9199326bb9744bafce16423df05d5c60ea86185d4d39ef6ae50",
+        "source_end_byte": 6377,
+        "source_start_byte": 5711
+      },
+      {
+        "bytes": 777,
+        "name": "apply",
+        "retained_in_generated_file": true,
+        "sha256": "93491464013bce184aae3cb8954f506072721ef2fe0183b3a8ad971b25cfa726",
+        "source_end_byte": 8050,
+        "source_start_byte": 7273
+      },
+      {
+        "bytes": 254,
+        "name": "receipt",
+        "retained_in_generated_file": true,
+        "sha256": "061bce09bbbbfd9b2cf2443583c7dc2841eb093b954e72c931f94d146b3abee3",
+        "source_end_byte": 51087,
+        "source_start_byte": 50833
+      }
+    ]
+  },
+  "prepare": {
+    "absence": "When present=0, position and all 32 existing digest bytes must be zero. Incoming digest is unrestricted.",
+    "exact_bytes": 96,
+    "fields": [
+      {
+        "name": "record_count",
+        "offset": 0,
+        "type": "u64"
+      },
+      {
+        "name": "record_limit",
+        "offset": 8,
+        "value": 1000000
+      },
+      {
+        "name": "existing_present",
+        "offset": 16,
+        "values": [
+          0,
+          1
+        ]
+      },
+      {
+        "name": "existing_position",
+        "offset": 24,
+        "type": "u64"
+      },
+      {
+        "bytes": 32,
+        "name": "incoming_digest",
+        "offset": 32
+      },
+      {
+        "bytes": 32,
+        "name": "existing_digest",
+        "offset": 64
+      }
+    ],
+    "semantic_order": [
+      "if present and unequal digest: IdentityConflict before position/capacity",
+      "if present and equal digest: position < count yields original-record replay; otherwise InternalInvariant",
+      "if absent: count >= 1000000 yields RecordLimitExceeded; otherwise continue original validate_event"
+    ]
+  },
+  "production_boundary": {
+    "core_normalize_digest_validate_retained": true,
+    "durable_and_segmented_write_sync_order_retained": true,
+    "index_and_record_mutation_retained": true,
+    "runtime_authority_scope_touched": false,
+    "sequence_and_chain_construction_retained": true,
+    "whole_persistence_rewritten": false
+  },
+  "profile": "borrowed-buffers-u32-v1",
+  "qualification_obligations": [
+    "Exact fixed public Core assembly, distinct from native execution.",
+    "Actual retained typed Rust expressions versus both original f0 and named native symbol for complete input corpus; preserve full results and rejected output/workspace.",
+    "Real new caller tests in default/native modes under the existing case deadlines and zero retries; do not re-count the prior 274.",
+    "Current producer/module/source/tool/frozen-artifact identities before and after; no mutable cache rlib guesses."
+  ],
+  "result": {
+    "accepted_return": 8,
+    "bytes": 8,
+    "canonicality_before_capacity": true,
+    "codes": {
+      "0": "prepare: continue validation; apply: commit permitted",
+      "1": "idempotent replay/no-op",
+      "2": "prepare IdentityConflict",
+      "3": "InternalInvariant",
+      "4": "prepare RecordLimitExceeded"
+    },
+    "encoding": "u64 little-endian",
+    "insufficient_output_return": 4294967294,
+    "invalid_return": 4294967295
+  },
+  "schema": "codex.hia.learning-ledger-append-buffer-contract.v1",
+  "scope": "Two pure decisions only: prepare digest replay/conflict, indexed position and record capacity; apply replay no-op versus predecessor/next-sequence acceptance. Rust still normalizes, hashes, validates, constructs sequences/chains, indexes, mutates and owns all persistent I/O/locks/fsync.",
+  "source_bytes": 10461,
+  "source_git_blob": "cab8ccad7c61bdb6a3b1a54c53af6062bcc9f328",
+  "source_sha256": "b68e70406791564c778f76c7f5bba722e873f9f2d633f8ceb5338768da80a7b4"
+}

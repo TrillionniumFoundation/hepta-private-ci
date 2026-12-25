@@ -1,0 +1,100 @@
+{
+  "schema": "codex.hia.prompt-lifecycle-revision-buffer-contract.v1",
+  "module": "prompt_lifecycle_revision",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_bytes": 9065,
+  "output_bytes": 72,
+  "workspace_bytes": 0,
+  "maximum_buffer_bytes": 1048576,
+  "source_words": [
+    "version=1",
+    "action:0=retire,1=revoke,2=advance",
+    "factor_present:0|1",
+    "lifecycle:0=draft,1=admitted,2=retired,3=revoked",
+    "revision:nonzero u64",
+    "reason_present:0|1",
+    "cutoff_unix_ms:u64"
+  ],
+  "output_words": [
+    "status:0=success,1=empty_reason,2=missing_factor,3=invalid_transition,4=revision_overflow",
+    "next_revision:nonzero iff success",
+    "exact seven source words"
+  ],
+  "canonical_constraints": [
+    "absent factor requires lifecycle=0",
+    "retire requires cutoff=0",
+    "advance requires absent factor, lifecycle=0, reason=0, cutoff=0"
+  ],
+  "domain_error_priority": [
+    "empty reason",
+    "revoke zero cutoff",
+    "factor missing",
+    "invalid lifecycle",
+    "revision overflow"
+  ],
+  "abi_failure": {
+    "invalid_request": 4294967295,
+    "insufficient_output": 4294967294,
+    "write_behavior": "No source, output, or workspace bytes change on ABI failure. Source, workspace and output tail are unchanged on all calls."
+  },
+  "scope": "Pure governed lifecycle/revision preflight only; original authority, locking and durable owner remain authoritative.",
+  "source_authority": {
+    "schema": "codex.hia.prompt-lifecycle-original.v1",
+    "revision": "a9858fa6b02fef35553b98f3fa9eda5cd0aa4dd9",
+    "files": [
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "fixture": "hia/tests/fixtures/prompt_registry_original.rs.txt",
+        "bytes": 36250,
+        "sha256": "0fb1d27852e5cb88514bfb2d814098b19d69dd1efd9497fe00281bbef6b15e9c",
+        "git_blob": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/identity.rs",
+        "fixture": "hia/tests/fixtures/prompt_revision_identity_original.rs.txt",
+        "bytes": 14230,
+        "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+        "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+      }
+    ]
+  },
+  "source_sha256": "50a29a73a668742a52fcafcce345253c34c77a7be514bf812a04b7eeeb2eba14",
+  "request_bytes": 56,
+  "selected_original_blocks": {
+    "lifecycle": {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "start_byte": 2201,
+      "bytes": 119,
+      "sha256": "93b998773a8b9ca1b75dd1ec9d44b181efe94114ff550ae320911545c27063db",
+      "first_line": 78
+    },
+    "retire": {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "start_byte": 24606,
+      "bytes": 472,
+      "sha256": "bdbe49f96b677ab55f7051ab264cccae04c89a4e96e7e0e5da356186428bbd33",
+      "first_line": 720
+    },
+    "revoke": {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "start_byte": 26115,
+      "bytes": 601,
+      "sha256": "25ac0f8748299490466e71220d85ef7ecafc54d7223f4837362e04636aea403e",
+      "first_line": 760
+    },
+    "next_revision": {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "start_byte": 32879,
+      "bytes": 130,
+      "sha256": "c89a87efb15cfbc2e67dbf76c11d971cd62586fb7c435a74ad813f43d19234c1",
+      "first_line": 943
+    },
+    "revision_type": {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "start_byte": 7956,
+      "bytes": 719,
+      "sha256": "e0943776bd1fb67cf9dae8c10643bb856b15b9f809fb38c5cb538261a5e600ba",
+      "first_line": 250
+    }
+  }
+}

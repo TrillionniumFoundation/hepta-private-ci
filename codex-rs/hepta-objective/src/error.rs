@@ -19,6 +19,7 @@ pub enum ObjectiveError {
     UnsupportedConstraintLanguage,
     FeasibilityBudgetExhausted,
     Arithmetic,
+    NativeBoundary,
 }
 
 impl ObjectiveError {
@@ -35,6 +36,7 @@ impl ObjectiveError {
             Self::AbstainUnavailable => "OBJ-E006",
             Self::FeasibilityBudgetExhausted => "OBJ-E007",
             Self::UntrustedAuthorityEscalation => "OBJ-E009",
+            Self::NativeBoundary => "OBJ-E010",
         }
     }
 }
@@ -60,6 +62,9 @@ impl fmt::Display for ObjectiveError {
                 "untrusted evidence cannot create privileged constraints or legal actions",
             ),
             Self::Arithmetic => formatter.write_str("objective fixed-point arithmetic failed"),
+            Self::NativeBoundary => {
+                formatter.write_str("objective native boundary rejected the result")
+            }
             Self::UnsupportedConstraintLanguage => {
                 formatter.write_str("objective constraint language is unsupported")
             }

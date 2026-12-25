@@ -21,6 +21,16 @@ pub mod native;
 mod neuron;
 pub use neuron::NeuronFeatureJournalRecordV1;
 
+#[path = "native_retrieval_terminal.rs"]
+mod retrieval_terminal;
+
+pub use retrieval_terminal::NativeRetrievalTerminalViewV1;
+
+#[path = "native_retrieval_selector.rs"]
+mod retrieval_selector;
+pub use retrieval_selector::NativeRetrievalAssignmentSelectorV1;
+pub use retrieval_selector::NativeRetrievalAssignmentTerminalViewV1;
+
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
@@ -178,6 +188,8 @@ pub struct DurableInferenceControl {
     file: File,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
+    retrieval_selectors: retrieval_selector::NativeRetrievalSelectorJournal,
+    native_pre_effect_owner: std::sync::Arc<()>,
     capture: capture::NativeCaptureJournal,
     neuron: neuron::NeuronFeatureJournal,
     capacity: usize,
@@ -218,6 +230,7 @@ impl DurableInferenceControl {
         })?;
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
+        let mut retrieval_selectors = retrieval_selector::NativeRetrievalSelectorJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
@@ -249,6 +262,8 @@ impl DurableInferenceControl {
             }
             if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
                 native.replay(json)?;
+            } else if let Some(json) = line.strip_prefix(retrieval_selector::JOURNAL_PREFIX) {
+                retrieval_selectors.replay(json, &native.records)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
             } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
@@ -285,6 +300,8 @@ impl DurableInferenceControl {
             file,
             records,
             native,
+            retrieval_selectors,
+            native_pre_effect_owner: std::sync::Arc::new(()),
             capture,
             neuron,
             capacity,

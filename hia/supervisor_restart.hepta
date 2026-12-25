@@ -1,0 +1,215 @@
+hia-asm.v1 hepta.hia.program.v9 codex_supervisor_restart
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  work:usize = buffer.len(workspace)
+  required:usize = const() {"value":88}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(size,required)
+  no_work:bool = compare.eq(work,empty)
+  envelope:bool = bool.and(exact,no_work)
+  branch envelope header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":8}
+  p2:usize = const() {"value":16}
+  p3:usize = const() {"value":24}
+  p4:usize = const() {"value":32}
+  p5:usize = const() {"value":40}
+  p6:usize = const() {"value":48}
+  p7:usize = const() {"value":56}
+  p8:usize = const() {"value":64}
+  p9:usize = const() {"value":72}
+  p10:usize = const() {"value":80}
+  schema:u64 = buffer.load.u64.le(hs,p0)
+  step:u64 = buffer.load.u64.le(hs,p1)
+  a:u64 = buffer.load.u64.le(hs,p2)
+  b:u64 = buffer.load.u64.le(hs,p3)
+  c:u64 = buffer.load.u64.le(hs,p4)
+  d:u64 = buffer.load.u64.le(hs,p5)
+  e:u64 = buffer.load.u64.le(hs,p6)
+  f:u64 = buffer.load.u64.le(hs,p7)
+  g:u64 = buffer.load.u64.le(hs,p8)
+  h:u64 = buffer.load.u64.le(hs,p9)
+  reserved:u64 = buffer.load.u64.le(hs,p10)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  version:bool = compare.eq(schema,one)
+  reserved_ok:bool = compare.eq(reserved,zero)
+  args_ok:bool = call(step,a,b,c,d,e,f,g,h) {"function":"valid_args"}
+  prefix_ok:bool = bool.and(version,reserved_ok)
+  valid:bool = bool.and(prefix_ok,args_ok)
+  branch valid capacity(hs,ho,step,a,b,c,d,e,f,g,h) invalid()
+block capacity(cs:readbuf,co:mutbuf,st:u64,ca:u64,cb:u64,cc:u64,cd:u64,ce:u64,cf:u64,cg:u64,ch:u64)
+  available:usize = buffer.len(co)
+  reply_bytes:usize = const() {"value":120}
+  enough:bool = compare.ge(available,reply_bytes)
+  branch enough evaluate(cs,co,st,ca,cb,cc,cd,ce,cf,cg,ch) short()
+block evaluate(es:readbuf,eo:mutbuf,et:u64,ea:u64,eb:u64,ec:u64,ed:u64,ee:u64,ef:u64,eg:u64,eh:u64)
+  _ = call(eo,et,ea,eb,ec,ed,ee,ef,eg,eh) {"function":"calculate"}
+  first:usize = const() {"value":0}
+  jump echo(es,eo,first)
+block echo(xs:readbuf,xo:mutbuf,xat:usize)
+  extent:usize = const() {"value":88}
+  more:bool = compare.lt(xat,extent)
+  branch more copy(xs,xo,xat) done()
+block copy(bs:readbuf,bo:mutbuf,bat:usize)
+  prefix:usize = const() {"value":16}
+  gap:usize = const() {"value":32}
+  stride:usize = const() {"value":1}
+  early:bool = compare.lt(bat,prefix)
+  shifted:usize = int.add.checked(bat,gap)
+  to:usize = select(early,bat,shifted)
+  byte:u8 = buffer.load(bs,bat)
+  _ = buffer.store(bo,to,byte)
+  next:usize = int.add.checked(bat,stride)
+  jump echo(bs,bo,next)
+block done()
+  written:u32 = const() {"value":120}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_args(step:u64,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64) -> (bool) effects() entry(entry)
+block entry(step:u64,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64)
+  one:u64 = const() {"value":1}
+  is_claim:bool = compare.eq(step,one)
+  branch is_claim claim(a,c,d,g) backoff(step,a,c,d,e,f,g,h)
+block claim(schema:u64,attempt:u64,maximum:u64,pending:u64)
+  u32max:u64 = const() {"value":4294967295}
+  boolmax:u64 = const() {"value":1}
+  schema_ok:bool = compare.le(schema,u32max)
+  attempt_ok:bool = compare.le(attempt,u32max)
+  maximum_ok:bool = compare.le(maximum,u32max)
+  pending_ok:bool = compare.le(pending,boolmax)
+  first:bool = bool.and(schema_ok,attempt_ok)
+  second:bool = bool.and(maximum_ok,pending_ok)
+  valid:bool = bool.and(first,second)
+  ret(valid)
+block backoff(bs:u64,ba:u64,bn:u64,bd:u64,be:u64,bf:u64,bg:u64,bh:u64)
+  two:u64 = const() {"value":2}
+  max_attempt:u64 = const() {"value":4294967295}
+  billion:u64 = const() {"value":1000000000}
+  zero:u64 = const() {"value":0}
+  step_ok:bool = compare.eq(bs,two)
+  ba_ok:bool = compare.le(ba,max_attempt)
+  nanos_ok:bool = compare.lt(bn,billion)
+  t0:u64 = bit.or(bd,be)
+  t1:u64 = bit.or(bf,bg)
+  t2:u64 = bit.or(t0,t1)
+  tail:u64 = bit.or(t2,bh)
+  tail_ok:bool = compare.eq(tail,zero)
+  bfirst:bool = bool.and(step_ok,ba_ok)
+  bsecond:bool = bool.and(nanos_ok,tail_ok)
+  bvalid:bool = bool.and(bfirst,bsecond)
+  ret(bvalid)
+end
+fn calculate(output:mutbuf,step:u64,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64)
+  one:u64 = const() {"value":1}
+  is_claim:bool = compare.eq(step,one)
+  branch is_claim claim(output,a,b,c,d,e,f,g,h) backoff(output,a,b,c)
+block claim(co:mutbuf,schema:u64,start:u64,attempt:u64,maximum:u64,now:u64,window:u64,pending:u64,next:u64)
+  cone:u64 = const() {"value":1}
+  czero:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,cone)
+  start_ok:bool = compare.ne(start,czero)
+  attempt_ok:bool = compare.le(attempt,maximum)
+  cfirst:bool = bool.and(schema_ok,start_ok)
+  cvalid:bool = bool.and(cfirst,attempt_ok)
+  branch cvalid clock(co,start,attempt,maximum,now,window,pending,next) bounds(co)
+block clock(ko:mutbuf,ks:u64,ka:u64,km:u64,kn:u64,kw:u64,kp:u64,kx:u64)
+  forward:bool = compare.ge(kn,ks)
+  branch forward window_check(ko,ks,ka,km,kn,kw,kp,kx) rollback(ko)
+block window_check(wo:mutbuf,ws:u64,wa:u64,wm:u64,wn:u64,ww:u64,wp:u64,wx:u64)
+  elapsed:u64 = int.sub.checked(wn,ws)
+  expired:bool = compare.ge(elapsed,ww)
+  wzero:u64 = const() {"value":0}
+  current_start:u64 = select(expired,wn,ws)
+  current_attempt:u64 = select(expired,wzero,wa)
+  current_pending:u64 = select(expired,wzero,wp)
+  replay:bool = compare.ne(current_pending,wzero)
+  branch replay pending_claim(wo,current_start,current_attempt,wn,wx) new_claim(wo,current_start,current_attempt,wm)
+block pending_claim(po:mutbuf,ps:u64,pa:u64,pn:u64,px:u64)
+  later:bool = compare.gt(px,pn)
+  top:u64 = select(later,px,pn)
+  remaining:u64 = int.sub.checked(top,pn)
+  replayed:u64 = const() {"value":1}
+  _ = call(po,replayed,pa,ps,remaining) {"function":"reply"}
+  ret()
+block new_claim(no:mutbuf,ns:u64,na:u64,nm:u64)
+  available:bool = compare.lt(na,nm)
+  branch available increment(no,ns,na) exhausted(no)
+block increment(io:mutbuf,is:u64,ia:u64)
+  ione:u64 = const() {"value":1}
+  izero:u64 = const() {"value":0}
+  inext:u64 = int.add.checked(ia,ione)
+  _ = call(io,izero,inext,is,izero) {"function":"reply"}
+  ret()
+block backoff(bo:mutbuf,ba:u64,bs:u64,bn:u64)
+  bzero:u64 = const() {"value":0}
+  none:bool = compare.eq(ba,bzero)
+  branch none no_backoff(bo) multiply(bo,ba,bs,bn)
+block no_backoff(zo:mutbuf)
+  zzero:u64 = const() {"value":0}
+  _ = call(zo,zzero,zzero,zzero,zzero) {"function":"reply"}
+  ret()
+block multiply(mo:mutbuf,ma:u64,ms:u64,mn:u64)
+  multiply_one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":16}
+  billion:u64 = const() {"value":1000000000}
+  u64max:u64 = const() {"value":18446744073709551615}
+  prior:u64 = int.sub.checked(ma,multiply_one)
+  below:bool = compare.lt(prior,cap)
+  shift:u64 = select(below,prior,cap)
+  multiplier:u64 = int.shl.checked(multiply_one,shift)
+  subsecond:u64 = int.mul.checked(mn,multiplier)
+  carry:u64 = int.div.checked(subsecond,billion)
+  fraction:u64 = int.rem.checked(subsecond,billion)
+  headroom:u64 = int.sub.checked(u64max,carry)
+  limit:u64 = int.div.checked(headroom,multiplier)
+  fits:bool = compare.le(ms,limit)
+  branch fits duration(mo,ms,multiplier,carry,fraction) overflow(mo)
+block duration(do:mutbuf,ds:u64,dm:u64,dc:u64,df:u64)
+  whole:u64 = int.mul.checked(ds,dm)
+  total:u64 = int.add.checked(whole,dc)
+  dzero:u64 = const() {"value":0}
+  _ = call(do,dzero,total,df,dzero) {"function":"reply"}
+  ret()
+block bounds(eo:mutbuf)
+  bounds_status:u64 = const() {"value":2}
+  bounds_zero:u64 = const() {"value":0}
+  _ = call(eo,bounds_status,bounds_zero,bounds_zero,bounds_zero) {"function":"reply"}
+  ret()
+block rollback(ro:mutbuf)
+  rollback_status:u64 = const() {"value":3}
+  rollback_zero:u64 = const() {"value":0}
+  _ = call(ro,rollback_status,rollback_zero,rollback_zero,rollback_zero) {"function":"reply"}
+  ret()
+block exhausted(xo:mutbuf)
+  exhausted_status:u64 = const() {"value":4}
+  exhausted_zero:u64 = const() {"value":0}
+  _ = call(xo,exhausted_status,exhausted_zero,exhausted_zero,exhausted_zero) {"function":"reply"}
+  ret()
+block overflow(vo:mutbuf)
+  overflow_status:u64 = const() {"value":5}
+  overflow_zero:u64 = const() {"value":0}
+  _ = call(vo,overflow_status,overflow_zero,overflow_zero,overflow_zero) {"function":"reply"}
+  ret()
+end
+fn reply(output:mutbuf,status:u64,a:u64,b:u64,c:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,status:u64,a:u64,b:u64,c:u64)
+  at0:usize = const() {"value":16}
+  at1:usize = const() {"value":24}
+  at2:usize = const() {"value":32}
+  at3:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,at0,status)
+  _ = buffer.store.u64.le(output,at1,a)
+  _ = buffer.store.u64.le(output,at2,b)
+  _ = buffer.store.u64.le(output,at3,c)
+  ret()
+end

@@ -74,6 +74,7 @@ pub enum IterationCandidateStateV1 {
 }
 
 impl IterationCandidateStateV1 {
+    #[cfg(any(not(feature = "hia-native"), test))]
     fn is_terminal(self) -> bool {
         matches!(
             self,
@@ -138,42 +139,49 @@ pub fn validate_iteration_transition(
     from: IterationCandidateStateV1,
     to: IterationCandidateStateV1,
 ) -> Result<(), String> {
-    if from.is_terminal() {
-        return Err("terminal iteration candidate cannot transition".to_string());
+    #[cfg(feature = "hia-native")]
+    {
+        crate::transition_native::iteration(from, to)
     }
-    let valid = matches!(
-        (from, to),
-        (
-            IterationCandidateStateV1::Drafted,
-            IterationCandidateStateV1::StaticallyValidated
-        ) | (
-            IterationCandidateStateV1::StaticallyValidated,
-            IterationCandidateStateV1::SandboxTested,
-        ) | (
-            IterationCandidateStateV1::SandboxTested,
-            IterationCandidateStateV1::IndependentlyEvaluated,
-        ) | (
-            IterationCandidateStateV1::IndependentlyEvaluated,
-            IterationCandidateStateV1::ReviewRequested,
-        ) | (
-            IterationCandidateStateV1::ReviewRequested,
-            IterationCandidateStateV1::AcceptedCandidate,
-        ) | (
-            IterationCandidateStateV1::AcceptedCandidate,
-            IterationCandidateStateV1::Selected,
-        ) | (
-            IterationCandidateStateV1::Selected,
-            IterationCandidateStateV1::Promoted
-        ) | (
-            IterationCandidateStateV1::Promoted,
-            IterationCandidateStateV1::Released
-        ) | (_, IterationCandidateStateV1::Rejected)
-            | (_, IterationCandidateStateV1::Quarantined)
-            | (_, IterationCandidateStateV1::Superseded)
-    );
-    valid
-        .then_some(())
-        .ok_or_else(|| "invalid iteration candidate transition".to_string())
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if from.is_terminal() {
+            return Err("terminal iteration candidate cannot transition".to_string());
+        }
+        let valid = matches!(
+            (from, to),
+            (
+                IterationCandidateStateV1::Drafted,
+                IterationCandidateStateV1::StaticallyValidated
+            ) | (
+                IterationCandidateStateV1::StaticallyValidated,
+                IterationCandidateStateV1::SandboxTested,
+            ) | (
+                IterationCandidateStateV1::SandboxTested,
+                IterationCandidateStateV1::IndependentlyEvaluated,
+            ) | (
+                IterationCandidateStateV1::IndependentlyEvaluated,
+                IterationCandidateStateV1::ReviewRequested,
+            ) | (
+                IterationCandidateStateV1::ReviewRequested,
+                IterationCandidateStateV1::AcceptedCandidate,
+            ) | (
+                IterationCandidateStateV1::AcceptedCandidate,
+                IterationCandidateStateV1::Selected,
+            ) | (
+                IterationCandidateStateV1::Selected,
+                IterationCandidateStateV1::Promoted
+            ) | (
+                IterationCandidateStateV1::Promoted,
+                IterationCandidateStateV1::Released
+            ) | (_, IterationCandidateStateV1::Rejected)
+                | (_, IterationCandidateStateV1::Quarantined)
+                | (_, IterationCandidateStateV1::Superseded)
+        );
+        valid
+            .then_some(())
+            .ok_or_else(|| "invalid iteration candidate transition".to_string())
+    }
 }
 
 #[cfg(test)]
@@ -248,3 +256,7 @@ mod tests {
 #[cfg(test)]
 #[path = "iteration_invariant_tests.rs"]
 mod invariant_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "iteration_native_tests.rs"]
+mod native_tests;

@@ -13,6 +13,7 @@ use crate::UtilityProfile;
 use crate::evaluator::normalize_axis_values;
 use crate::mul_q32_ties_even;
 
+#[cfg(any(not(feature = "hia-native"), test))]
 pub(crate) fn pareto_frontier(
     candidates: &[CandidateUtility],
     dimensions: &[(StableId, AxisDirection)],
@@ -36,6 +37,7 @@ pub(crate) fn pareto_frontier(
 /// by more than its tolerance. A -> B -> C preserves every weak inequality and
 /// the strict improvement from A -> B, so A -> C. Finite nonempty candidate sets
 /// therefore retain a maximal element, including with nonzero tolerances.
+#[cfg(any(not(feature = "hia-native"), test))]
 fn dominates(
     left: &CandidateUtility,
     right: &CandidateUtility,
