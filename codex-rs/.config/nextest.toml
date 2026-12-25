@@ -136,3 +136,12 @@ max-threads = 1
 [[profile.default.overrides]]
 filter = 'package(codex-hepta-agentd) & binary(=five_agent_rolling_upgrade)'
 test-group = 'hepta_agentd_rolling_fleet'
+
+# Match the existing FLEET_FIXTURE semaphore's intent under libtest.
+# Nextest runs tests in separate processes, so coordinate the two scenarios here.
+[test-groups.hepta_agentd_fleet_fixture]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-agentd) & binary(five_agent_rolling_upgrade)'
+test-group = 'hepta_agentd_fleet_fixture'
