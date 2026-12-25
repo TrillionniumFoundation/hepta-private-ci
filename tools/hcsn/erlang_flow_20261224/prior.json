@@ -1,0 +1,102 @@
+{
+  "main": {
+    "schema": "hepta.hcsn.boundary-inclusive.validation.v1",
+    "passed": true,
+    "checks": {
+      "original_a7_values": true,
+      "all_ten_coordinate_derivatives": true,
+      "near_boundary_equity_relative": true,
+      "near_boundary_equity_gradient_relative": true,
+      "exact_equity_value_and_all_first_derivatives_at_boundary": true,
+      "boundary_risk_and_recovery_values": true,
+      "positive_continuation_equity": true,
+      "risk_keeps_nonzero_one_sided_derivatives": true,
+      "interface_values": true,
+      "interface_gradients": true,
+      "negative_distance_and_unchanged_physical_box_rejected": true
+    },
+    "physical_profiles": 9,
+    "value_cases": 108,
+    "jacobian_cases": 19,
+    "coordinates": 10,
+    "oracle_decimal_digits": 80,
+    "oracle": "He-Xiong original Eq12/Eq8/A7",
+    "max_mixed_value_error": 2.7891565306864955e-14,
+    "max_mixed_jacobian_error": 2.630988694625356e-13,
+    "max_near_equity_relative_error": 5.423518090382052e-16,
+    "max_near_equity_jacobian_relative_error": 1.5148381983711627e-15,
+    "max_interface_mixed_value_error": 3.06808521483474e-14,
+    "max_interface_mixed_jacobian_error": 7.220214869050947e-13,
+    "max_boundary_identity_error": 0.0,
+    "one_sided_risk_slopes": {
+      "F": -4.140120748502603,
+      "G": -4.446661635217115
+    },
+    "max_one_sided_risk_slope_error": 8.137283965016015e-17,
+    "source_sha256": {
+      "boundary_channels_20261221/channels.rs": "b9b3132c434e045c73746174e9e10350b9ecbabbb33b089e517d1b0de26cc1ee",
+      "boundary_channels_20261221/main.rs": "be8ab0916d1f63e84dcd22ce6b335dad64e313a3a86d34c919003c39ac07faa5",
+      "boundary_channels_20261221/validate.py": "3936108be9d744f0df074605bae1788b29d5d361faf7590c186c7ebfb597ccd3",
+      "native_value_channels_r22_20261102/channels.rs": "cb36d1c4535c88bbf429db8e85c0527ee78e009543257b6a999d2b331faec517",
+      "native_value_channels_r22_20261102/dual.rs": "c7cbeeda8a05f4fe5245ae186554abecbb77fefcc008170d1edb9d4f17058b28"
+    },
+    "observations_sha256": "499609b1e0bb9b14c477b0dbcb061c1f54ecdc1120180b0c589e452098508b70",
+    "scope": "static financial channels; no reset, moving-boundary or task-training assertion"
+  },
+  "related": {
+    "initial": "071226ceeeec2b2ec2847a7f66407428be128ce1",
+    "second": "37ec0271088217f01951c91250fa34972990d705",
+    "third": "bd2234b01b8d51dabb32cc63e7650f1c2d62b8a4",
+    "initial_summary": [
+      "20 T4 artifacts, 1362 records including replays",
+      "Passed 122 checks"
+    ],
+    "strip": {
+      "B": 0.8709874861403623,
+      "weight": 0.052465931753855,
+      "cap": 0.31602209326338715,
+      "new_slope": 0.019770436023184845,
+      "book_slope": -0.35705382616543413,
+      "contact_slopes": [
+        -1.497792478762018e-15,
+        1.2027416100105862e-11
+      ],
+      "rejected": 4,
+      "max_a7_error": 4.440892098500626e-16,
+      "max_loss_error": 1.3322676295501878e-15,
+      "contracts": 4
+    },
+    "native_matches": 36898,
+    "second_checks": [
+      "cdf",
+      "refresh",
+      "restart_online",
+      "restart_grid",
+      "restart_tail"
+    ],
+    "third_checks": [
+      "refresh",
+      "renewal",
+      "restart_compile",
+      "restart_context",
+      "restart_jet",
+      "restart_jet_fit"
+    ]
+  },
+  "stdout_sha256": {
+    "old.json": "41c61524bbc7c5eceb0a53ee56e61649eab0e741fa94bc4e80d3572694941d27",
+    "with_torch.log": "72603d8cdc5194e3e20d7b58d814318a3f85f791fb5b2d05cdc7415496a9909b",
+    "hx_strip.log": "822df4a2db643c57958e4e140ae975a222b9afd2b5596466ffae424914d552e8",
+    "new_cdf.log": "8e31517586410cb51f16d26e142fafdd09ccbaa2a34491b459b9c3ff345dfa51",
+    "new_refresh.log": "ba4191a40ba4fd8a6700be53dc58562b5b75bd0b6f6abefa35c0a83be5369bd0",
+    "new_restart_online.log": "2ddcf81c0ab6292a811dc565e3a47bf44ed2881dd0fbd4be49b5a9be46af3f65",
+    "new_restart_grid.log": "a9f8b60426e8989b8beee389f02303d647e270df3624395cccbae35eb5c1ab66",
+    "new_restart_tail.log": "a7060741e8d4529786d2d9c777366b821328ee335160c25802bb8a860b735b60",
+    "newer_refresh.log": "e39673edf0d65145a7f51b73cfe15fa7be747af2612a745077d6e86cab0757db",
+    "newer_renewal.log": "df27812b3f002e1dc8511e050eb7c7b16f8391f7288d4f03c37d8ca094c0ad78",
+    "newer_restart_compile.log": "fcf189b3d5281942d8fded793f5f08a80e704b5e4cbaf21aecc666305b4431a2",
+    "newer_restart_context.log": "13920cf509362170393c4396e7eb40a5294b11fe38e68534cb5915bea023b412",
+    "newer_restart_jet.log": "58d507786f250074bb73b0ea0d5480e0e20fab896bfa2bde62209962ff156daf",
+    "newer_restart_jet_fit.log": "2fd5ce8141ef0a05301b85499cc8ac127e5f7b95f92eb8f9534af47610991f75"
+  }
+}
