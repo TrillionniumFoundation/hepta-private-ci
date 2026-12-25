@@ -419,6 +419,23 @@ async fn current_union_v2_fixture_preserves_memory_and_revokes_legacy_projection
             .expect("migration success")
     );
 
+    let replay_grant_migration =
+        sqlx::query("SELECT description, success FROM _sqlx_migrations WHERE version = 24")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("replay grant effect migration ledger entry");
+    assert_eq!(
+        replay_grant_migration
+            .try_get::<String, _>("description")
+            .expect("migration description"),
+        "replay grant effect"
+    );
+    assert!(
+        replay_grant_migration
+            .try_get::<bool, _>("success")
+            .expect("migration success")
+    );
+
     let migrated_shared_use_objects: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema
          WHERE (type = 'table' AND name = 'shared_experience_use_events')
@@ -450,6 +467,31 @@ async fn current_union_v2_fixture_preserves_memory_and_revokes_legacy_projection
     .execute(&migrated.pool)
     .await
     .expect("latest migration accepts a valid owner grant");
+    let missing_operation = sqlx::query(
+        "INSERT INTO replay_grant_effect_v1 (
+            operation_id, payload_sha256, policy_id, policy_revision,
+            receipt_json, receipt_sha256
+         ) VALUES ('migration-missing-operation', ?, ?, 1, '{}', ?)",
+    )
+    .bind("5".repeat(64))
+    .bind(&policy_id)
+    .bind("6".repeat(64))
+    .execute(&migrated.pool)
+    .await
+    .expect_err("migrated effect must reference an existing operation");
+    assert!(
+        missing_operation
+            .as_database_error()
+            .is_some_and(sqlx::error::DatabaseError::is_foreign_key_violation),
+        "the migrated operation relation must reject with a foreign-key violation: {missing_operation}"
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM replay_grant_effect_v1")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("migrated replay effect count"),
+        0
+    );
     assert!(
         sqlx::query(
             "UPDATE shared_experience_use_events SET expires_at = 201
