@@ -19,7 +19,7 @@ def complete_manifest(root):
     return identity(root/"FILE_MANIFEST.json")
 
 def main(plan):
-    old,parent=preflight(plan)
+    old,parent,reuse=preflight(plan)
     if any(os.environ.get(k)!="1" for k in
            ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","PYTHONDONTWRITEBYTECODE")):
         raise ValueError("Exact one-thread/no-bytecode flags are required")
@@ -40,15 +40,16 @@ def main(plan):
              "mode":plan["mode"],"binding":bound,"resource_admission":resource}
     store.journal("before_phase",mode=plan["mode"],binding=bound)
     try:
-        if plan["mode"]=="qualification":
-            from feasible_qualification import run
-            result=run(store,anchor,reference,bound,parent,plan["qualification_input"])
+        if plan["mode"]=="qualification_continuation":
+            from qualification_continuation import run
+            result=run(store,anchor,reference,bound,parent,plan["qualification_input"],
+                       plan["first_failed_phase"],reuse)
         else:
             if "qualification" not in plan:raise ValueError("The exact new first qualification is required")
             qr=Path(plan["qualification"])
             qreceipt=json.loads((qr/"PHASE_RECEIPT.json").read_bytes())
             qresult=json.loads((qr/"QUALIFICATION.json").read_bytes())
-            if (qreceipt["status"]!="passed" or qreceipt["mode"]!="qualification"
+            if (qreceipt["status"]!="passed" or qreceipt["mode"]!="qualification_continuation"
                     or qreceipt["binding"]!=bound or qresult["status"]!="passed" or qresult["binding"]!=bound):
                 raise ValueError("The new first qualification belongs to another source or environment")
             qualified={"parent":parent,"external_phase_manifest_sha256":plan["qualification_sha256"],
@@ -79,6 +80,11 @@ def main(plan):
         admit_source(plan["parent_source"],PARENT_MANIFEST)
         admit_source(plan["continuation_source"],CONTINUATION_MANIFEST)
         unchanged(reference);anchor.check();old.check_environment()
+        if reuse is not None:
+            from qualification_reuse import admit
+            checked=admit(plan["first_failed_phase"],plan["first_failed_source"],
+                          Path(__file__).resolve().parent,plan["source_manifest_sha256"],old)
+            if checked!=reuse:raise ValueError("Original qualification evidence changed during execution")
         receipt.update(status="passed",result_status=result["status"])
     except Exception as error:
         receipt.update(status="failed",error=repr(error),traceback=traceback.format_exc())

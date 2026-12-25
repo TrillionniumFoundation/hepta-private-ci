@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 
 def admission(mode,qualification=None):
-    if mode in ("qualification","assemble"):
+    if mode in ("qualification_continuation","assemble"):
         return {"mode":mode,"source_bounded_role":True,
                 "scope":"actual process deadline applies; no worst-case runtime claim"}
     if qualification is None:raise ValueError("The first new qualification is required")

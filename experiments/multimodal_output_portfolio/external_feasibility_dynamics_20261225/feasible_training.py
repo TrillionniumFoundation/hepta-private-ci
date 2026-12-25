@@ -76,7 +76,7 @@ def advance(store,anchor,reference,state,evaluator,segment_index,previous_sha):
                     directory=store.root/trial;directory.mkdir()
                     if candidate is not None:np.save(directory/"free_parameters.npy",candidate,allow_pickle=False)
                 write_json(store.root/trial/"decision.json",event)
-                store.journal("after_trial",iteration=iteration,**event)
+                store.journal("after_trial",iteration=iteration,trial_event=event)
             result=search(vector,ascent,current.metrics["external_root_ce"],
                 current.metrics["root_recursive_utility"],state["threshold"],phase,evaluate,record)
         except Exception as error:

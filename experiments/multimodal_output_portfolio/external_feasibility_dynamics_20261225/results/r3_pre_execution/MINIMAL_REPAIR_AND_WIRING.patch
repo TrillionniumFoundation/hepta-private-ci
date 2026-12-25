@@ -1,0 +1,149 @@
+--- 91cac0d0/feasible_training.py
++++ r3/feasible_training.py
+@@ -76,7 +76,7 @@
+                     directory=store.root/trial;directory.mkdir()
+                     if candidate is not None:np.save(directory/"free_parameters.npy",candidate,allow_pickle=False)
+                 write_json(store.root/trial/"decision.json",event)
+-                store.journal("after_trial",iteration=iteration,**event)
++                store.journal("after_trial",iteration=iteration,trial_event=event)
+             result=search(vector,ascent,current.metrics["external_root_ce"],
+                 current.metrics["root_recursive_utility"],state["threshold"],phase,evaluate,record)
+         except Exception as error:
+--- 91cac0d0/feasible_identity.py
++++ r3/feasible_identity.py
+@@ -37,7 +37,7 @@
+     return importlib.import_module("continuation_identity")
+ 
+ def preflight(plan):
+-    if plan["mode"] not in ("qualification","segment","assemble","selection","evaluation"):
++    if plan["mode"] not in ("qualification_continuation","segment","assemble","selection","evaluation"):
+         raise ValueError("Unknown explicit phase")
+     admit_source(Path(__file__).resolve().parent,plan["source_manifest_sha256"])
+     admit_source(plan["parent_source"],PARENT_MANIFEST)
+@@ -49,7 +49,11 @@
+     for label in ("qualification","previous","training","selection"):
+         if label in plan:old.verify_phase(plan[label],plan[label+"_sha256"])
+     for item in plan.get("segments",[]):old.verify_phase(item["path"],item["sha256"])
+-    if plan["mode"]=="qualification":
++    reuse=None
++    if plan["mode"]=="qualification_continuation":
++        from qualification_reuse import admit
++        reuse=admit(plan["first_failed_phase"],plan["first_failed_source"],
++                    Path(__file__).resolve().parent,plan["source_manifest_sha256"],old)
+         if identity(plan["qualification_input"])["sha256"]!=QUALIFICATION_INPUT_SHA256:
+             raise ValueError("The exact old qualification NPY differs")
+     if plan["mode"]=="segment":
+@@ -57,7 +61,7 @@
+             raise ValueError("Segment index must be 1..16")
+         if identity(plan["fit_file"])["sha256"]!=FIT_FILE_SHA256:
+             raise ValueError("The exact original fit NPY differs")
+-    return old,parent
++    return old,parent,reuse
+ 
+ def load(plan,old):
+     reference,anchor=old.load_originals(plan["parent_source"],plan["reference"],plan["anchor"])
+--- 91cac0d0/feasible_entry.py
++++ r3/feasible_entry.py
+@@ -19,7 +19,7 @@
+     return identity(root/"FILE_MANIFEST.json")
+ 
+ def main(plan):
+-    old,parent=preflight(plan)
++    old,parent,reuse=preflight(plan)
+     if any(os.environ.get(k)!="1" for k in
+            ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","PYTHONDONTWRITEBYTECODE")):
+         raise ValueError("Exact one-thread/no-bytecode flags are required")
+@@ -40,15 +40,16 @@
+              "mode":plan["mode"],"binding":bound,"resource_admission":resource}
+     store.journal("before_phase",mode=plan["mode"],binding=bound)
+     try:
+-        if plan["mode"]=="qualification":
+-            from feasible_qualification import run
+-            result=run(store,anchor,reference,bound,parent,plan["qualification_input"])
++        if plan["mode"]=="qualification_continuation":
++            from qualification_continuation import run
++            result=run(store,anchor,reference,bound,parent,plan["qualification_input"],
++                       plan["first_failed_phase"],reuse)
+         else:
+             if "qualification" not in plan:raise ValueError("The exact new first qualification is required")
+             qr=Path(plan["qualification"])
+             qreceipt=json.loads((qr/"PHASE_RECEIPT.json").read_bytes())
+             qresult=json.loads((qr/"QUALIFICATION.json").read_bytes())
+-            if (qreceipt["status"]!="passed" or qreceipt["mode"]!="qualification"
++            if (qreceipt["status"]!="passed" or qreceipt["mode"]!="qualification_continuation"
+                     or qreceipt["binding"]!=bound or qresult["status"]!="passed" or qresult["binding"]!=bound):
+                 raise ValueError("The new first qualification belongs to another source or environment")
+             qualified={"parent":parent,"external_phase_manifest_sha256":plan["qualification_sha256"],
+@@ -79,6 +80,11 @@
+         admit_source(plan["parent_source"],PARENT_MANIFEST)
+         admit_source(plan["continuation_source"],CONTINUATION_MANIFEST)
+         unchanged(reference);anchor.check();old.check_environment()
++        if reuse is not None:
++            from qualification_reuse import admit
++            checked=admit(plan["first_failed_phase"],plan["first_failed_source"],
++                          Path(__file__).resolve().parent,plan["source_manifest_sha256"],old)
++            if checked!=reuse:raise ValueError("Original qualification evidence changed during execution")
+         receipt.update(status="passed",result_status=result["status"])
+     except Exception as error:
+         receipt.update(status="failed",error=repr(error),traceback=traceback.format_exc())
+--- 91cac0d0/feasible_resources.py
++++ r3/feasible_resources.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ 
+ def admission(mode,qualification=None):
+-    if mode in ("qualification","assemble"):
++    if mode in ("qualification_continuation","assemble"):
+         return {"mode":mode,"source_bounded_role":True,
+                 "scope":"actual process deadline applies; no worst-case runtime claim"}
+     if qualification is None:raise ValueError("The first new qualification is required")
+--- 91cac0d0/run_once.py
++++ r3/run_once.py
+@@ -34,6 +34,11 @@
+         copy_file(location/"SOURCE_MANIFEST.json",root/label/"SOURCE_MANIFEST.json",
+                   identity(location/"SOURCE_MANIFEST.json"))
+     admit_source(parent,PARENT_MANIFEST);old=continuation(cont);old.check_environment()
++    reuse=None
++    if plan["mode"]=="qualification_continuation":
++        from qualification_reuse import admit
++        reuse=admit(plan["first_failed_phase"],plan["first_failed_source"],
++                    source,plan["source_manifest_sha256"],old)
+     spec=importlib.util.spec_from_file_location("qualified_parent_outer",parent/"run_once.py")
+     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+     helper.source_closure(dict(plan,source=str(parent),source_manifest_sha256=PARENT_MANIFEST),root)
+@@ -42,6 +47,17 @@
+         reference=str(root/"reference/weighted_root_control_20261225"),anchor=str(root/"ANCHOR.original.npz"))
+     helper.phase_input(plan["parent_qualification"],root/"parent_qualification",old.PARENT_QUALIFICATION)
+     child["parent_qualification"]=str(root/"parent_qualification")
++    if reuse is not None:
++        original_source=Path(plan["first_failed_source"])
++        previous=admit_source(original_source,reuse["original_source_manifest_sha256"])
++        destination=root/"first_failed_source"
++        for name,row in previous.items():copy_file(original_source/name,destination/name,row)
++        copy_file(original_source/"SOURCE_MANIFEST.json",destination/"SOURCE_MANIFEST.json",
++                  identity(original_source/"SOURCE_MANIFEST.json"))
++        helper.phase_input(plan["first_failed_phase"],root/"first_failed_phase",
++                           reuse["original_phase_manifest_sha256"])
++        child.update(first_failed_source=str(destination),first_failed_phase=str(root/"first_failed_phase"))
++        write(root/"PREIMPORT_REUSE_ADMISSION.json",reuse)
+     for label in ("qualification","previous","training","selection"):
+         if label in plan:
+             helper.phase_input(plan[label],root/label,plan[label+"_sha256"]);child[label]=str(root/label)
+@@ -67,7 +83,7 @@
+         "execution_profile":"independent local CPU; not public Colab 32MiB contract"}
+     archive=root/"external_feasibility.original.zip";stdout=stderr=b""
+     try:
+-        if plan["mode"] not in ("qualification","segment","assemble","selection","evaluation"):
++        if plan["mode"] not in ("qualification_continuation","segment","assemble","selection","evaluation"):
+             raise ValueError("Unknown explicitly requested phase")
+         staged=root/"staged";child=stage(plan,staged);child["output"]=str(root/"results")
+         write(root/"CHILD_PLAN.json",child)
+@@ -79,7 +95,7 @@
+         env=os.environ.copy()
+         for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","PYTHONDONTWRITEBYTECODE"):
+             env[k]="1"
+-        limit=110 if plan["mode"]=="qualification" else 570
++        limit=110 if plan["mode"]=="qualification_continuation" else 570
+         receipt.update(child_launched=True,child_timeout_seconds=limit);tick=time.perf_counter()
+         try:
+             process=subprocess.run(argv,cwd=staged/"feasibility",env=env,capture_output=True,timeout=limit,check=False)

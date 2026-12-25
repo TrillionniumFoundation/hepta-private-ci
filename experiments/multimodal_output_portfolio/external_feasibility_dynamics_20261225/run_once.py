@@ -34,6 +34,11 @@ def stage(plan,root):
         copy_file(location/"SOURCE_MANIFEST.json",root/label/"SOURCE_MANIFEST.json",
                   identity(location/"SOURCE_MANIFEST.json"))
     admit_source(parent,PARENT_MANIFEST);old=continuation(cont);old.check_environment()
+    reuse=None
+    if plan["mode"]=="qualification_continuation":
+        from qualification_reuse import admit
+        reuse=admit(plan["first_failed_phase"],plan["first_failed_source"],
+                    source,plan["source_manifest_sha256"],old)
     spec=importlib.util.spec_from_file_location("qualified_parent_outer",parent/"run_once.py")
     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
     helper.source_closure(dict(plan,source=str(parent),source_manifest_sha256=PARENT_MANIFEST),root)
@@ -42,6 +47,17 @@ def stage(plan,root):
         reference=str(root/"reference/weighted_root_control_20261225"),anchor=str(root/"ANCHOR.original.npz"))
     helper.phase_input(plan["parent_qualification"],root/"parent_qualification",old.PARENT_QUALIFICATION)
     child["parent_qualification"]=str(root/"parent_qualification")
+    if reuse is not None:
+        original_source=Path(plan["first_failed_source"])
+        previous=admit_source(original_source,reuse["original_source_manifest_sha256"])
+        destination=root/"first_failed_source"
+        for name,row in previous.items():copy_file(original_source/name,destination/name,row)
+        copy_file(original_source/"SOURCE_MANIFEST.json",destination/"SOURCE_MANIFEST.json",
+                  identity(original_source/"SOURCE_MANIFEST.json"))
+        helper.phase_input(plan["first_failed_phase"],root/"first_failed_phase",
+                           reuse["original_phase_manifest_sha256"])
+        child.update(first_failed_source=str(destination),first_failed_phase=str(root/"first_failed_phase"))
+        write(root/"PREIMPORT_REUSE_ADMISSION.json",reuse)
     for label in ("qualification","previous","training","selection"):
         if label in plan:
             helper.phase_input(plan[label],root/label,plan[label+"_sha256"]);child[label]=str(root/label)
@@ -67,7 +83,7 @@ def main(plan):
         "execution_profile":"independent local CPU; not public Colab 32MiB contract"}
     archive=root/"external_feasibility.original.zip";stdout=stderr=b""
     try:
-        if plan["mode"] not in ("qualification","segment","assemble","selection","evaluation"):
+        if plan["mode"] not in ("qualification_continuation","segment","assemble","selection","evaluation"):
             raise ValueError("Unknown explicitly requested phase")
         staged=root/"staged";child=stage(plan,staged);child["output"]=str(root/"results")
         write(root/"CHILD_PLAN.json",child)
@@ -79,7 +95,7 @@ def main(plan):
         env=os.environ.copy()
         for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","PYTHONDONTWRITEBYTECODE"):
             env[k]="1"
-        limit=110 if plan["mode"]=="qualification" else 570
+        limit=110 if plan["mode"]=="qualification_continuation" else 570
         receipt.update(child_launched=True,child_timeout_seconds=limit);tick=time.perf_counter()
         try:
             process=subprocess.run(argv,cwd=staged/"feasibility",env=env,capture_output=True,timeout=limit,check=False)

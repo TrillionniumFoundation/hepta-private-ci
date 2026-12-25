@@ -37,7 +37,7 @@ def continuation(root):
     return importlib.import_module("continuation_identity")
 
 def preflight(plan):
-    if plan["mode"] not in ("qualification","segment","assemble","selection","evaluation"):
+    if plan["mode"] not in ("qualification_continuation","segment","assemble","selection","evaluation"):
         raise ValueError("Unknown explicit phase")
     admit_source(Path(__file__).resolve().parent,plan["source_manifest_sha256"])
     admit_source(plan["parent_source"],PARENT_MANIFEST)
@@ -49,7 +49,11 @@ def preflight(plan):
     for label in ("qualification","previous","training","selection"):
         if label in plan:old.verify_phase(plan[label],plan[label+"_sha256"])
     for item in plan.get("segments",[]):old.verify_phase(item["path"],item["sha256"])
-    if plan["mode"]=="qualification":
+    reuse=None
+    if plan["mode"]=="qualification_continuation":
+        from qualification_reuse import admit
+        reuse=admit(plan["first_failed_phase"],plan["first_failed_source"],
+                    Path(__file__).resolve().parent,plan["source_manifest_sha256"],old)
         if identity(plan["qualification_input"])["sha256"]!=QUALIFICATION_INPUT_SHA256:
             raise ValueError("The exact old qualification NPY differs")
     if plan["mode"]=="segment":
@@ -57,7 +61,7 @@ def preflight(plan):
             raise ValueError("Segment index must be 1..16")
         if identity(plan["fit_file"])["sha256"]!=FIT_FILE_SHA256:
             raise ValueError("The exact original fit NPY differs")
-    return old,parent
+    return old,parent,reuse
 
 def load(plan,old):
     reference,anchor=old.load_originals(plan["parent_source"],plan["reference"],plan["anchor"])
