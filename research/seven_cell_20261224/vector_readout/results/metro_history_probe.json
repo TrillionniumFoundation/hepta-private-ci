@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.metro.bounded-history-probe.v1",
+  "patterns": {
+    "metro_token": "\\bmetro\\b",
+    "dataset_name": "Metro(?:[ _+-]|%20|%2b)*Interstate(?:[ _+-]|%20|%2b)*Traffic(?:[ _+-]|%20|%2b)*Volume",
+    "dataset_doi": "10[.]24432/C5X60B|C5X60B",
+    "uci_id": "UCI[\\s_:#/-]*492\\b|(?:dataset|static/public)/492\\b",
+    "station": "ATR[\\s_:-]*301\\b",
+    "column": "\\btraffic_volume\\b"
+  },
+  "limits": {
+    "max_blob_bytes": 1048576,
+    "max_unique_bytes": 67108864,
+    "lazy_fetch": false
+  },
+  "refs": {
+    "main": {
+      "commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+      "tree_read": true,
+      "tracked_blob_paths": 18326,
+      "eligible_paths": 12567,
+      "path_hits": [],
+      "scanned_paths": 544,
+      "scanned_unique_blobs": 544,
+      "scanned_path_bytes": 6532365,
+      "unavailable_paths": 12023,
+      "size_or_total_skipped_paths": 0,
+      "hits": []
+    },
+    "seven_credit": {
+      "commit": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+      "tree_read": true,
+      "tracked_blob_paths": 19165,
+      "eligible_paths": 13126,
+      "path_hits": [],
+      "scanned_paths": 1058,
+      "scanned_unique_blobs": 1058,
+      "scanned_path_bytes": 9485332,
+      "unavailable_paths": 12068,
+      "size_or_total_skipped_paths": 0,
+      "hits": []
+    },
+    "robust_credit": {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "tree_read": true,
+      "tracked_blob_paths": 18983,
+      "eligible_paths": 13008,
+      "path_hits": [],
+      "scanned_paths": 555,
+      "scanned_unique_blobs": 555,
+      "scanned_path_bytes": 6638603,
+      "unavailable_paths": 12453,
+      "size_or_total_skipped_paths": 0,
+      "hits": []
+    },
+    "cell_utility": {
+      "commit": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "tree_read": false,
+      "error": "fatal: not a tree object\n"
+    },
+    "mem_credit": {
+      "commit": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+      "tree_read": true,
+      "tracked_blob_paths": 18570,
+      "eligible_paths": 12737,
+      "path_hits": [],
+      "scanned_paths": 618,
+      "scanned_unique_blobs": 618,
+      "scanned_path_bytes": 7318100,
+      "unavailable_paths": 12119,
+      "size_or_total_skipped_paths": 0,
+      "hits": []
+    },
+    "delayed_forecast": {
+      "commit": "e9df078d4874ff2c9a10852940f56e5ec9eabdd3",
+      "tree_read": false,
+      "error": "fatal: not a tree object\n"
+    },
+    "observed_forecast": {
+      "commit": "bd2b4c164c508945e52823e6c98bbbb2261313cd",
+      "tree_read": false,
+      "error": "fatal: not a tree object\n"
+    }
+  },
+  "unique_blobs_scanned": 1074,
+  "unique_bytes_scanned": 9705540,
+  "client_date": "2026-12-25",
+  "client_timezone": "America/New_York",
+  "interpretation": "No confirmed prior Metro use found in the enumerated scope; not a proof of never-used status.",
+  "data_downloaded": false,
+  "scientific_models_executed": false,
+  "default_branch_index_queries": {
+    "Metro_Interstate_Traffic_Volume": 0,
+    "C5X60B": 0,
+    "UCI492": 0,
+    "Metro Interstate": 0,
+    "ATR301": 0,
+    "traffic_volume": 0,
+    "UCI 492": 0,
+    "ATR 301": 0,
+    "Metro": 1
+  },
+  "index_false_positive": {
+    "path": "codex-rs/core/tests/suite/search_tool.rs",
+    "blob": "3e1e79b4ff326918b6ed1a037bc088d609c9ff85",
+    "lines": [
+      1744,
+      1778
+    ],
+    "classification": "mock dynamic-tool description contains saffron metronome; no dataset use"
+  },
+  "pinned_main_indexes": [
+    {
+      "path": "research/hcsn_audit_20261221/ARCHIVE_MANIFEST.json",
+      "blob": "381c6ed54cbd3119754b3e47ed3f6f769aaffd33",
+      "bytes": 39479,
+      "sha256": "5273285bed1939f7221f79556eda1fe9fb5e62065afaad9feaba67f3720f7b11",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261221/baseline_delta_evidence/SELECTIVE_SOURCE_MANIFEST.json",
+      "blob": "ef839acb7d190c9d00b891b0241e70009c38a0e4",
+      "bytes": 2881,
+      "sha256": "d345eeed60563bf50f730a559ad09f824ed7c91ee62fe62240d349269ea077bc",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261222/HISTORY_PHASE_FINAL_MANIFEST.json",
+      "blob": "bc323526df63ddf739b5f9f522fa806fc1908621",
+      "bytes": 42031,
+      "sha256": "4070775c86a48b5931602d1c36bb5358ae9f067c36988d8c766c36d674a2bc84",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261221/evidence/HCSN_Branch_Additional_Sources_20261221.json",
+      "blob": "3f67fd9506ab99e693a1d228bb115812288796d1",
+      "bytes": 4250,
+      "sha256": "e026e201cd9281e759b8803c2bcfcc75a400e9af49c9e4f6baa5259a06f6058b",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261221/evidence/HCSN_Branch_Deep_Sources_20261221.json",
+      "blob": "2db59ec33dadd5a081209693d874815c17572179",
+      "bytes": 11787,
+      "sha256": "3bd78d7e53158b4b3fa930801e6a9b0eaacf3195124f89e63cb92044c1ec5ee0",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261221/evidence/HCSN_Branch_Result_Sources_20261221.json",
+      "blob": "622e21d07533749472412a39b7c8b27bfff702e5",
+      "bytes": 4071,
+      "sha256": "e8948ba539f4b9b85836d84d58334b8c8c81aa4c499a5ddecc6217a6e5cf858c",
+      "identifier_hits": 0
+    },
+    {
+      "path": "research/hcsn_audit_20261221/evidence/HCSN_Branch_Reviewed_Sources_20261221.json",
+      "blob": "8ae2afe200d918a435bf130a66dfd589d9a12b3d",
+      "bytes": 14660,
+      "sha256": "2a9658fe7b30374ac6c0597fac9857ecb526a3a69a32acc3b853bbbfa76d94c3",
+      "identifier_hits": 0
+    }
+  ],
+  "remote_tip_supplements": [
+    {
+      "ref_key": "delayed_forecast",
+      "returned_text_diff_chars": 280029,
+      "identifier_hits": 0,
+      "path": "qualification/cell_hmm_delayed_forecast_20261208/README.md",
+      "blob": "ab6e2ff74a684f5568677724626842c0b9711161",
+      "classification": "two-state HMM; no Metro use evidence"
+    },
+    {
+      "ref_key": "observed_forecast",
+      "returned_text_diff_chars": 17288,
+      "identifier_hits": 0,
+      "path": "qualification/cell_hmm_observed_forecast_20261209/last-observation-diagnosis/README.zh-CN.md",
+      "blob": "c63b8f542e2fc6a55bb95683518b180ad59e9aeb",
+      "classification": "binary history forecast diagnosis; no Metro use evidence"
+    },
+    {
+      "ref_key": "cell_utility",
+      "returned_text_diff_chars": 434,
+      "identifier_hits": 0,
+      "path": "research/cell_utility/hia_online/PAIRS_PLAN.md",
+      "blob": "5b71d2d3aa0f360273b0b228e45ffdba210b38d2",
+      "classification": "traffic means message byte budget; no Metro use evidence"
+    }
+  ],
+  "current_proposal": {
+    "path": "NEXT_PRED_PROTOCOL_ZH.md",
+    "sha256": "05f6f1604e8f76407c5197a7a41c88c2723318fe493c9ea3084bbb147732737c",
+    "introduction_commit": "c0b1cdbe751572b79b35dcffb1b25945dc02c144",
+    "math_revision_commit": "4aaa00eba8da1eb149821c25ad42a999d5432283",
+    "executed": false
+  },
+  "current_run_identity": {
+    "tetouan": "UCI 849",
+    "site": "UCI 864",
+    "evidence": [
+      "results/tetouan_source_manifest.json",
+      "results/site_source_manifest.json"
+    ]
+  }
+}

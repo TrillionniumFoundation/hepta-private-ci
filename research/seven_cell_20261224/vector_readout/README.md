@@ -118,9 +118,14 @@ SITE 31秒采样抖动与少数长间隔均保留，只复现原行窗口，不�
 ## 后续已实现的 signed 数值接口
 
 [SIGNED_PROFILE_ZH.md](SIGNED_PROFILE_ZH.md)给出另一个明确导出的 `readout_signed`，
-支持带正负号的预测残差及价值。原输入/参数域不变，输出不做概率裁剪，最大形状界为±520Q24。
+支持带正负号的预测残差及价值。原输入/参数域不变，输出不做区间裁剪，最大形状界为±520Q24。
 本地8项测试通过，包括96组随机矩阵与两种精确参考核对、正负ties-to-even、最大形状和实际ABI拒绝。
-原概率源码及已评分实验均未修改；此primitive尚无新的数据质量结果。
+原 `[0,1]` 读出源码及已评分实验均未修改；此primitive尚无新的数据质量结果。
+
+原 `readout` 的每个 head 是独立的 `[0,1]` score，Tetouan 使用它表示归一化负荷。
+它不保证概率语义、各 head 之和为 1 或校准。新增 Rust 参数 profile 因此命名为
+`UnitInterval`（制品字段 `unit_interval`），仍对应 `readout` 导出；完整 signed 数值接口与
+为兼容旧回执而受 L1 约束的 `SignedWire` 参数 profile 也须区分。
 
 [INTEGRATION_GAP_ZH.md](INTEGRATION_GAP_ZH.md)逐项核对真实参数owner、单标量Reader、
 source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一个累积产品。
@@ -131,3 +136,9 @@ source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一
 持久值残差与最终裁剪对照；新域资格尚未核定，协议未执行。
 其R2修订和[pred_math_review.py](pred_math_review.py)用4组合成人工例子核对单位、函数类、
 正则化几何和Q24平移边界，结果不包含任何新的真实数据拟合或评分。
+
+[候选数据历史核查](NEXT_PRED_DATA_HISTORY_ZH.md)限定并记录已检查的快照、正文及运行清单；
+未发现Metro既往使用原件，但不能据此证明全项目未见数据身份。
+[耦合稳定性](COUPLED_STABILITY_ZH.md)给出完整增益矩阵条件与两个固定数值系统：
+64次实际signed HIA调用、128个输出逐位匹配精确参考及逐步误差界。
+局部自反馈收缩和SignedWire参数合法不足以推出耦合稳定，实际七owner接线仍需单独验证。

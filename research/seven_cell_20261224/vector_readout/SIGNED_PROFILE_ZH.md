@@ -1,17 +1,19 @@
 # Signed affine：预测残差与带符号价值的数值接口
 
 2026-12-25。本文件对应新的 `signed-affine-q24-v1`，不改变已经冻结和评分的
-Tetouan/SITE 概率读出文件。当前改动关闭数值表达限制，尚未证明新的任务收益。
+Tetouan/SITE 单位区间读出文件。当前改动关闭数值表达限制，尚未证明新的任务收益。
 
 ## 为什么单独建立 profile
 
 原 `readout` 将结果裁剪到 [0,1]，适合明确要求这个范围的输出。
-预测残差可以为负，CTRL 的净价值也可以为负；把这些值送入原概率接口会丢失符号和幅度。
-新导出 `readout_signed` 返回不经概率裁剪的仿射值。不同符号名与 adapter 可以拒绝错装旧库，
+每个 head 是独立的 score，不保证概率语义、头间和为 1 或校准；Tetouan 的分数表示归一化负荷。
+新的 Rust 类型使用 `UnitInterval` / `unit_interval`，继续对应同一个 `readout` 导出。
+预测残差可以为负，CTRL 的净价值也可以为负；把这些值送入原有界接口会丢失符号和幅度。
+新导出 `readout_signed` 返回不经区间裁剪的仿射值。不同符号名与 adapter 可以拒绝错装旧库，
 宿主仍须绑定模型、归一化和量纲身份；本文件没有把两种布局混作原49参数 Reader。
 
 [readout_signed.hepta](readout_signed.hepta) 保留原批量预校验与点积结构，改为有符号舍入。
-原概率实现是已冻结实验的源码，保留两份是为了可重放；未来产品接口整合仍应复用一个公共实现。
+原有界实现是已冻结实验的源码，保留两份是为了可重放；未来产品接口整合仍应复用一个公共实现。
 [signed_adapter.py](signed_adapter.py) 复用原 adapter 的实际内存 guards、来源不变性、
 失败原子性和输出尾部检查。这个研究 adapter 不自行发布参数或改变默认 Agentd。
 
