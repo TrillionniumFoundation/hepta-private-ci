@@ -152,6 +152,24 @@ impl StoredCanonicalBinding {
         Ok(value)
     }
 
+    pub(super) fn selected_decision(
+        &self,
+    ) -> Result<(StableId, ProbabilityQ32), AgentdPromptRuntimeError> {
+        let snapshot = self.snapshot.restore()?;
+        let envelope = self.envelope.restore()?;
+        envelope
+            .verify_historical_identity(&snapshot, snapshot.objective_digest())
+            .map_err(|_| AgentdPromptRuntimeError::SourceValidationFailed)?;
+        let AdvisoryDecisionV1::Selected {
+            candidate_id,
+            propensity,
+        } = envelope.decision.decision
+        else {
+            return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+        };
+        Ok((candidate_id, propensity))
+    }
+
     pub(super) fn require_publication(
         &self,
         record: &RunStartRecordV1,
