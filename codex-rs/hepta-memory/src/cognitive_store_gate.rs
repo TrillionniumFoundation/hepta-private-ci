@@ -84,6 +84,20 @@ impl CognitiveCommitGate {
             drained.await;
         }
     }
+
+    #[cfg(all(
+        feature = "hia-native",
+        feature = "sqlite-error-capture",
+        target_os = "linux",
+        target_arch = "x86_64",
+        target_env = "gnu"
+    ))]
+    pub(crate) async fn retire_owned_tasks(&self) {
+        // Retirement is permanent for this generation. Existing transactions
+        // may settle, but no new guarded write may join the retiring pool.
+        self.0.allowed.store(/*val*/ false, Ordering::SeqCst);
+        self.close_owned_tasks().await;
+    }
 }
 
 pub(super) struct OwnedWriteTask(Arc<GateState>);

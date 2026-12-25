@@ -11,8 +11,8 @@ use codex_utils_hia_native::sqlite_error_capture::LinkObservation;
 use codex_utils_hia_native::sqlite_error_capture::ResultSnapshot;
 use codex_utils_hia_native::sqlite_error_capture::durable::DurableSession;
 
-use super::super::DurableWriterLock;
 use super::ExitObserver;
+use super::OwnerFences;
 use super::RetiredDatabase;
 use super::Settings;
 use super::protocol::Action;
@@ -70,7 +70,7 @@ pub(super) struct OwnerExit {
 pub(super) struct Resources {
     session: Option<DurableSession>,
     library: Option<Library>,
-    guard: Option<Arc<DurableWriterLock>>,
+    guard: Option<OwnerFences>,
     observer: ExitObserver,
     retirement: RetirementObserver,
     last_state: Option<ResultSnapshot>,
@@ -389,8 +389,9 @@ impl Resources {
     }
 
     fn retain(&mut self) {
-        // In-process quarantine is intentionally not durable recovery. The
-        // exact guard and namespace survive until process exit; no new writer.
+        // In-process quarantine is intentionally not durable recovery. Both
+        // writer and recovery fences survive with the namespace until process
+        // exit; an unresolved native handle cannot admit a recovered generation.
         if let Some(session) = self.session.take() {
             std::mem::forget(session);
         }

@@ -24,6 +24,12 @@ INPUTS_ENV = "HIA_SQLITE_ERROR_CAPTURE_INPUTS"
 INPUTS_SHA_ENV = INPUTS_ENV + "_SHA256"
 RECEIPT = "package/pic/rust-artifact-inputs.json"
 REQUIRED_CASES = {
+    "production_writer::sqlite_owner_worker::handoff_tests": (
+        "actual_handoff_keeps_recovery_fence_after_last_store_drop_until_native_join",
+        "actual_retirement_drains_acquisition_and_refuses_new_guarded_writes",
+        "actual_unpolled_retirement_retains_recovery_fence_after_last_store_drop",
+        "actual_native_unknown_retains_recovery_fence_after_disposal_and_join",
+    ),
     "production_writer::sqlite_owner_worker::tests": (
         "actual_owner_keeps_loader_and_guard_until_joined_cleanup",
         "actual_lost_begin_rolls_back_before_the_next_command",

@@ -59,8 +59,16 @@ pub(super) struct Settings {
 /// This handoff carries all five original close results and the actual guard.
 pub(super) struct RetiredDatabase {
     path: PathBuf,
-    guard: Arc<DurableWriterLock>,
+    guard: OwnerFences,
     retirement: retirement::RetirementObserver,
+}
+
+/// Keep both the writer locks and the exact original recovery/open fence.
+/// The retained store's pool is closed before a native handoff; this clone
+/// cannot acquire another connection or create a second physical writer.
+pub(super) struct OwnerFences {
+    writer: Arc<DurableWriterLock>,
+    _store: CognitiveStore,
 }
 
 impl RetiredDatabase {
@@ -290,3 +298,7 @@ impl Drop for Starting {
 #[cfg(test)]
 #[path = "production_sqlite_owner_worker_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "production_sqlite_owner_handoff_tests.rs"]
+mod handoff_tests;

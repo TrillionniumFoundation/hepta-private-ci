@@ -18,6 +18,7 @@ use std::task::Poll;
 use std::time::Duration;
 
 use super::super::DurableWriterLock;
+use super::OwnerFences;
 use super::RetiredDatabase;
 use crate::CognitiveStore;
 
@@ -45,6 +46,7 @@ impl RetirementBudget {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(in crate::production_writer) enum RetirementStage {
     Created,
+    DrainingOwnedTasks,
     Capturing,
     Closing { index: usize },
     PoolCompletion,
@@ -167,7 +169,7 @@ impl std::error::Error for RetirementFailure {
 }
 
 struct GuardHold {
-    guard: Option<Arc<DurableWriterLock>>,
+    guard: Option<OwnerFences>,
     observer: RetirementObserver,
 }
 
@@ -184,8 +186,8 @@ impl Drop for GuardHold {
                     };
                 }
             });
-            // A dropped close future has no result. Keep the original lock even
-            // if SQLx starts its own background drop/close of remaining handles.
+            // A dropped close future has no result. Keep the original writer
+            // and recovery fences even if SQLx starts background handle close.
             std::mem::forget(guard);
         }
     }
@@ -244,7 +246,10 @@ pub(super) fn start<'store>(
     })));
     // The actual guard is protected even if the returned future is never polled.
     let mut hold = GuardHold {
-        guard: Some(guard),
+        guard: Some(OwnerFences {
+            writer: guard,
+            _store: store.clone(),
+        }),
         observer: observer.clone(),
     };
     let progress = observer.clone();
@@ -253,6 +258,7 @@ pub(super) fn start<'store>(
             .guard
             .as_ref()
             .expect("owned guard")
+            .writer
             .covers_database(store.path())
         {
             Some(Refusal::WrongDatabaseGuard)
@@ -314,6 +320,8 @@ async fn close_captured(
     observer: &RetirementObserver,
     budget: RetirementBudget,
 ) -> Result<(), Refusal> {
+    observer.update(|state| state.stage = RetirementStage::DrainingOwnedTasks);
+    store.commit_gate.retire_owned_tasks().await;
     let mut owned = Vec::with_capacity(ORIGINAL_POOL_CAPACITY as usize);
     observer.update(|state| state.stage = RetirementStage::Capturing);
     for attempt in 0..budget.maximum_capture_polls {
@@ -359,6 +367,9 @@ async fn close_captured(
     observer.update(|state| state.stage = RetirementStage::PoolCompletion);
     pool_closed.await;
     observer.update(|state| state.pool_close_returned = true);
+    // A transaction checked out before retirement can finish while capture
+    // waits. Its physical connection returning is not its owner task's ACK.
+    store.commit_gate.retire_owned_tasks().await;
     if observer.inspect(|state| state.closes.iter().any(|close| close.result.is_err())) {
         Err(Refusal::CloseFailed)
     } else {
