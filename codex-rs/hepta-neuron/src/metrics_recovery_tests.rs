@@ -99,6 +99,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
+    // Windows exclusive locks deny `fs::read` from a second handle.
     drop(writer);
     let bytes = std::fs::read(&fixture.0).expect("bytes");
     let writer = fixture.open();

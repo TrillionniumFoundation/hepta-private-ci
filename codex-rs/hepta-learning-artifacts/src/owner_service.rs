@@ -87,8 +87,6 @@ mod observation;
 
 #[path = "owner_service_controls.rs"]
 mod controls;
-#[path = "owner_service_durable_control.rs"]
-mod durable_control;
 #[path = "owner_service_durable_withdrawals.rs"]
 mod durable_withdrawals;
 
@@ -207,6 +205,7 @@ impl LearningArtifactOwnerService {
             .first()
             .map(|checkpoint| checkpoint.operation_id.clone());
         let controls = controls::OwnerDurableControls::open(
+            &host,
             &config.root,
             &trust,
             config.storage_binding,

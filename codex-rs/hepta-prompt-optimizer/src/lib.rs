@@ -18,6 +18,7 @@ pub mod canonical;
 pub mod compat;
 mod graph;
 pub mod local_shadow;
+pub mod policy;
 pub mod resource_portfolio;
 pub mod verified;
 pub mod wire;

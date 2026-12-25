@@ -478,6 +478,224 @@ fn explicit_durable_withdrawals_reject_before_creating_store_on_unsupported_plat
 }
 
 #[cfg(unix)]
+enum UnsafeDrainRecord {
+    Symlink,
+    HardLink,
+    SharedPermissions,
+}
+
+#[cfg(unix)]
+fn assert_service_rejects_unsafe_drain_record(mutation: UnsafeDrainRecord) {
+    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::symlink;
+
+    let directory = artifact_test_dir();
+    let outside = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
+    let request = publish_request(&service);
+    service
+        .begin_drain_durable()
+        .fixture("persist private stop");
+    assert!(service.durable_drain_requested());
+    let path = directory.path().join("writer/DRAIN.v1");
+    let external = outside.path().join("DRAIN.v1");
+    let original = fs::read(&path).fixture("read private stop");
+    match mutation {
+        UnsafeDrainRecord::Symlink => {
+            fs::rename(&path, &external).fixture("move stop outside owner root");
+            symlink(&external, &path).fixture("substitute symlink");
+        }
+        UnsafeDrainRecord::HardLink => {
+            fs::hard_link(&path, &external).fixture("create alias outside owner root");
+        }
+        UnsafeDrainRecord::SharedPermissions => {
+            fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o640))
+                .fixture("make stop readable outside owner");
+        }
+    }
+
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
+    ));
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
+    assert!(service.status(config.now).draining);
+    assert!(!service.status(config.now).ready);
+    assert!(matches!(
+        service.publish(request),
+        Err(LearningArtifactOwnerServiceError::ShuttingDown)
+    ));
+    assert_eq!(fs::read(&path).fixture("unchanged rejected stop"), original);
+    drop(service);
+
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config.clone()),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
+    ));
+    assert_eq!(
+        fs::read(&path).fixture("unchanged rejected reopen"),
+        original
+    );
+    match mutation {
+        UnsafeDrainRecord::Symlink => {
+            fs::remove_file(&path).fixture("remove substituted link");
+            fs::rename(&external, &path).fixture("restore private stop");
+        }
+        UnsafeDrainRecord::HardLink => {
+            fs::remove_file(&external).fixture("remove external hard link");
+        }
+        UnsafeDrainRecord::SharedPermissions => {
+            fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o600))
+                .fixture("restore private permissions");
+        }
+    }
+    let service = LearningArtifactOwnerService::open(config).fixture("reconcile private stop");
+    assert!(service.durable_drain_requested());
+    assert!(service.is_drained());
+    assert_eq!(
+        fs::read(path).fixture("unchanged reconciled stop"),
+        original
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn durable_drain_service_rejects_symlink_on_retry_and_reopen() {
+    assert_service_rejects_unsafe_drain_record(UnsafeDrainRecord::Symlink);
+}
+
+#[cfg(unix)]
+#[test]
+fn durable_drain_service_rejects_hard_link_on_retry_and_reopen() {
+    assert_service_rejects_unsafe_drain_record(UnsafeDrainRecord::HardLink);
+}
+
+#[cfg(unix)]
+#[test]
+fn durable_drain_service_rejects_shared_permissions_on_retry_and_reopen() {
+    assert_service_rejects_unsafe_drain_record(UnsafeDrainRecord::SharedPermissions);
+}
+
+#[cfg(unix)]
+#[test]
+fn durable_drain_service_rejects_symlinked_writer_directory() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
+    let request = publish_request(&service);
+    service.begin_drain_durable().fixture("persist stop");
+    let writer = directory.path().join("writer");
+    let moved_writer = directory.path().join("moved-writer");
+    let original = fs::read(writer.join("DRAIN.v1")).fixture("read stop");
+    fs::rename(&writer, &moved_writer).fixture("move writer directory");
+    std::os::unix::fs::symlink(&moved_writer, &writer).fixture("substitute writer symlink");
+
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
+    ));
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
+    assert!(matches!(
+        service.publish(request),
+        Err(LearningArtifactOwnerServiceError::ShuttingDown)
+    ));
+    drop(service);
+    // Startup rejects the parent while opening the host, before controls run.
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config.clone()),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::PathBoundary
+        ))
+    ));
+    assert_eq!(
+        fs::read(moved_writer.join("DRAIN.v1")).fixture("unchanged stop outside writer path"),
+        original
+    );
+    fs::remove_file(&writer).fixture("remove writer symlink");
+    fs::rename(&moved_writer, &writer).fixture("restore writer directory");
+    let service = LearningArtifactOwnerService::open(config).fixture("reconcile restored writer");
+    assert!(service.durable_drain_requested());
+    assert!(service.is_drained());
+}
+
+#[cfg(unix)]
+#[test]
+fn durable_drain_service_preserves_uncertainty_while_record_is_locked() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
+    service.begin_drain_durable().fixture("persist stop");
+    let path = directory.path().join("writer/DRAIN.v1");
+    let original = fs::read(&path).fixture("read stop");
+    let locked = fs::File::open(&path).fixture("open stop for exclusive lock");
+    locked.try_lock().fixture("lock stop against validation");
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::WouldBlock
+    ));
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
+    assert!(service.status(config.now).draining);
+    assert!(!service.status(config.now).ready);
+    drop(service);
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config.clone()),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::WouldBlock
+    ));
+    locked.unlock().fixture("allow stop reconciliation");
+    let service = LearningArtifactOwnerService::open(config).fixture("reconcile unlocked stop");
+    assert!(service.durable_drain_requested());
+    assert!(service.is_drained());
+    assert_eq!(fs::read(path).fixture("unchanged unlocked stop"), original);
+}
+
+#[cfg(not(unix))]
+#[test]
+fn durable_drain_service_preserves_unsupported_write_and_reopen() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
+    let request = publish_request(&service);
+    let path = directory.path().join("writer/DRAIN.v1");
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::Unsupported
+    ));
+    assert!(!path.exists());
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
+    assert!(matches!(
+        service.publish(request),
+        Err(LearningArtifactOwnerServiceError::ShuttingDown)
+    ));
+    drop(service);
+
+    let registry = &config.trust.registry_id;
+    let scope = config.trust.withdrawal_scope_digest;
+    let binding = config.storage_binding;
+    let record = format!("HEPTA-ARTIFACT-DRAIN-V1\n{registry}\n{scope}\n{binding}\n");
+    fs::write(&path, &record).fixture("supply exact existing stop");
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config),
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::Unsupported
+    ));
+    assert_eq!(
+        fs::read(path).fixture("unchanged unsupported stop"),
+        record.as_bytes()
+    );
+}
+
+#[cfg(unix)]
 fn durable_files(root: &std::path::Path) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
     let mut directories = vec![root.to_owned()];
     let mut files = std::collections::BTreeMap::new();

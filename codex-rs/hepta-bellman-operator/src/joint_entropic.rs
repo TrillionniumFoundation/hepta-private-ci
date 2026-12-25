@@ -131,7 +131,7 @@ pub fn evaluate_joint_entropic(
     action: &StableId,
     target: &FrozenJointEntropicTargetV1,
 ) -> Result<JointEntropicEstimateV1, JointEntropicError> {
-    evaluate(model, state, action, target, None)
+    evaluate(model, state, action, target, /*control*/ None)
 }
 
 /// Shared host deadline/cancellation; three structural work units per joint atom.
@@ -152,7 +152,7 @@ fn evaluate(
     target: &FrozenJointEntropicTargetV1,
     control: Option<&WorkControlV1>,
 ) -> Result<JointEntropicEstimateV1, JointEntropicError> {
-    checkpoint(control, 0)?;
+    checkpoint(control, /*completed*/ 0)?;
     let prediction =
         predict_joint_transition(model, state, action).map_err(JointEntropicError::WorldModel)?;
     let atom_count = prediction.atoms.len();

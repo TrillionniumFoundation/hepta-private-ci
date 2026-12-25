@@ -10,19 +10,40 @@ use std::path::Path;
 use super::LearningArtifactOwnerService;
 use super::LearningArtifactOwnerServiceConfigV1;
 use super::LearningArtifactOwnerServiceError;
-use super::durable_control::DurableDrain;
 use super::durable_withdrawals::DurableWithdrawalFloor;
+use crate::ArtifactOwnerHostError;
 use crate::ArtifactOwnerTrustV1;
+use crate::ArtifactStorageError;
 use crate::DatasetWithdrawalRegistry;
+use crate::LearningArtifactOwnerHost;
 use codex_hepta_types::Digest32;
 
 pub(super) struct OwnerDurableControls {
-    drain: DurableDrain,
     withdrawals: Option<DurableWithdrawalFloor>,
     pub(super) initial_draining: bool,
     drain_durable: bool,
     drain_uncertain: bool,
     withdrawal_uncertain: bool,
+}
+
+fn drain_control_error(error: ArtifactOwnerHostError) -> LearningArtifactOwnerServiceError {
+    let kind = match &error {
+        ArtifactOwnerHostError::Io(kind)
+        | ArtifactOwnerHostError::Storage(ArtifactStorageError::Io(kind)) => *kind,
+        ArtifactOwnerHostError::IdentityConflict
+        | ArtifactOwnerHostError::PathBoundary
+        | ArtifactOwnerHostError::Capacity
+        | ArtifactOwnerHostError::Storage(
+            ArtifactStorageError::InvalidPath
+            | ArtifactStorageError::PathEscape
+            | ArtifactStorageError::NotRegular,
+        ) => io::ErrorKind::InvalidData,
+        ArtifactOwnerHostError::WriterFenceBusy => io::ErrorKind::WouldBlock,
+        // Host write/sync failures are already collapsed to Indeterminate.
+        // Keep that diagnostic without inventing a lost OS error kind.
+        _ => io::ErrorKind::Other,
+    };
+    LearningArtifactOwnerServiceError::ControlIo(io::Error::new(kind, error))
 }
 
 pub(super) fn require_platform_durability(
@@ -45,6 +66,7 @@ impl OwnerDurableControls {
     }
 
     pub(super) fn open(
+        host: &LearningArtifactOwnerHost,
         root: &Path,
         trust: &ArtifactOwnerTrustV1,
         binding: Digest32,
@@ -53,20 +75,13 @@ impl OwnerDurableControls {
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
         let root =
             std::fs::canonicalize(root).map_err(LearningArtifactOwnerServiceError::ControlIo)?;
-        let drain = DurableDrain::new(
-            &root,
-            &trust.registry_id,
-            trust.withdrawal_scope_digest,
-            binding,
-        );
-        let initial_draining = drain
-            .requested()
-            .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        let initial_draining = host
+            .has_durable_drain(binding)
+            .map_err(drain_control_error)?;
         if initial_draining {
             // The exact existing bytes can follow an uncertain earlier sync.
-            drain
-                .persist()
-                .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+            host.persist_durable_drain(binding)
+                .map_err(drain_control_error)?;
         }
         let floor = DurableWithdrawalFloor::new(
             &root,
@@ -90,7 +105,6 @@ impl OwnerDurableControls {
         };
         let withdrawal_uncertain = withdrawals.is_some();
         Ok(Self {
-            drain,
             withdrawals,
             initial_draining,
             drain_durable: initial_draining,
@@ -126,10 +140,9 @@ impl LearningArtifactOwnerService {
     pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
         self.begin_shutdown();
         self.controls.drain_uncertain = true;
-        self.controls
-            .drain
-            .persist()
-            .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        self.host
+            .persist_durable_drain(self.storage_binding)
+            .map_err(drain_control_error)?;
         self.controls.drain_durable = true;
         self.controls.drain_uncertain = false;
         Ok(())

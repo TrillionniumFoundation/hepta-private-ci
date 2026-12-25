@@ -88,6 +88,9 @@ pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_drain_control.rs"]
+mod drain_control;
+
 #[path = "owner_current_validity.rs"]
 mod current_validity;
 
@@ -1633,6 +1636,7 @@ mod tests {
     use std::process::Stdio;
     use std::thread;
     use std::time::Duration;
+    use std::time::Instant;
 
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
@@ -2082,18 +2086,30 @@ mod tests {
         worker_stage(&root, &stage);
     }
 
-    fn wait_for_worker_marker(child: &mut std::process::Child, root: &Path, stage: &str) {
+    fn wait_for_worker_marker(
+        child: &mut std::process::Child,
+        root: &Path,
+        stage: &str,
+    ) -> Result<(), String> {
         let marker = root.join(format!("worker-{stage}.ready"));
-        for _ in 0..500 {
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 30);
+        loop {
             if marker.is_file() {
-                return;
+                return Ok(());
             }
-            if child.try_wait().fixture("poll worker").is_some() {
-                panic!("owner worker exited before durable marker at stage {stage}");
+            if let Some(status) = child
+                .try_wait()
+                .map_err(|error| format!("poll owner worker at stage {stage}: {error}"))?
+            {
+                return Err(format!(
+                    "owner worker exited with {status} before durable marker at stage {stage}"
+                ));
             }
-            thread::sleep(Duration::from_millis(10));
+            if Instant::now() >= deadline {
+                return Err(format!("owner worker did not reach stage marker: {stage}"));
+            }
+            thread::sleep(Duration::from_millis(/*millis*/ 10));
         }
-        panic!("owner worker did not reach stage marker: {stage}");
     }
 
     #[test]
@@ -2135,9 +2151,13 @@ mod tests {
                 .stderr(Stdio::null())
                 .spawn()
                 .fixture("spawn owner worker");
-            wait_for_worker_marker(&mut child, directory.path(), stage);
-            child.kill().fixture("kill owner worker");
-            child.wait().fixture("reap owner worker");
+            let marker_result = wait_for_worker_marker(&mut child, directory.path(), stage);
+            // A failed marker wait must not leave an infinite worker behind.
+            let kill_result = child.kill();
+            let wait_result = child.wait();
+            marker_result.fixture("wait for durable owner marker");
+            kill_result.fixture("kill owner worker");
+            wait_result.fixture("reap owner worker");
 
             let key = signer();
             let scope_digest = withdrawal_scope().digest();
