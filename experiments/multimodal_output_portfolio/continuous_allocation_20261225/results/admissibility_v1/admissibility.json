@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.continuous-allocation.real-admissibility.v1",
+  "status": "passed",
+  "constants": {
+    "LOW": {
+      "nominal_exact": "-9/20",
+      "implementation_float_hex": "-0x1.ccccccccccccdp-2"
+    },
+    "HIGH": {
+      "nominal_exact": "-1/20",
+      "implementation_float_hex": "-0x1.999999999999ap-5"
+    },
+    "SPAN": {
+      "nominal_exact": "2/5",
+      "implementation_float_hex": "0x1.999999999999ap-2"
+    },
+    "DT": {
+      "nominal_exact": "1/80",
+      "implementation_float_hex": "0x1.999999999999ap-7"
+    },
+    "RELAXATION": {
+      "nominal_exact": "3/2",
+      "implementation_float_hex": "0x1.8000000000000p+0"
+    },
+    "MU": {
+      "nominal_exact": "-1/2",
+      "implementation_float_hex": "-0x1.0000000000000p-1"
+    },
+    "DIFFUSION": {
+      "nominal_exact": "1/32",
+      "implementation_float_hex": "0x1.0000000000000p-5"
+    },
+    "SPACING": {
+      "nominal_exact": "1/20",
+      "implementation_float_hex": "0x1.999999999999ap-5"
+    },
+    "RESET": {
+      "nominal_exact": "1/5",
+      "implementation_float_hex": "0x1.999999999999ap-3"
+    },
+    "SIGMA": {
+      "nominal_exact": "1/4",
+      "implementation_float_hex": "0x1.0000000000000p-2"
+    },
+    "R": {
+      "nominal_exact": "1/2",
+      "implementation_float_hex": "0x1.0000000000000p-1"
+    },
+    "TAU": {
+      "nominal_exact": "1/10",
+      "implementation_float_hex": "0x1.999999999999ap-4"
+    }
+  },
+  "exact_bounds": {
+    "boundary_target_weight": "3/160",
+    "velocity_bound": "3/5",
+    "relative_drift_bound": "11/10",
+    "minimum_neighbor_rate": "3/2",
+    "internal_stay": "11/16",
+    "minimum_endpoint_stay": "63/160"
+  },
+  "reset_coordinate": [
+    "9/2",
+    "25/2"
+  ],
+  "reset_support": [
+    3,
+    14
+  ],
+  "nonnegative_bernstein_and_partition_unity": true,
+  "c2_join_equalities": [
+    {
+      "offset": -1,
+      "order": 0,
+      "value": "0"
+    },
+    {
+      "offset": -1,
+      "order": 1,
+      "value": "0"
+    },
+    {
+      "offset": -1,
+      "order": 2,
+      "value": "0"
+    },
+    {
+      "offset": 0,
+      "order": 0,
+      "value": "1/6"
+    },
+    {
+      "offset": 0,
+      "order": 1,
+      "value": "-1/2"
+    },
+    {
+      "offset": 0,
+      "order": 2,
+      "value": "1"
+    },
+    {
+      "offset": 1,
+      "order": 0,
+      "value": "2/3"
+    },
+    {
+      "offset": 1,
+      "order": 1,
+      "value": "0"
+    },
+    {
+      "offset": 1,
+      "order": 2,
+      "value": "-2"
+    },
+    {
+      "offset": 2,
+      "order": 0,
+      "value": "1/6"
+    },
+    {
+      "offset": 2,
+      "order": 1,
+      "value": "1/2"
+    },
+    {
+      "offset": 2,
+      "order": 2,
+      "value": "1"
+    },
+    {
+      "offset": 3,
+      "order": 0,
+      "value": "0"
+    },
+    {
+      "offset": 3,
+      "order": 1,
+      "value": "0"
+    },
+    {
+      "offset": 3,
+      "order": 2,
+      "value": "0"
+    }
+  ],
+  "benchmark_rows_read": 0,
+  "floating_point_error_proof": false,
+  "scope": "rational identities in the declared real-arithmetic profile; analytic proof in ADMISSIBILITY_ZH.md",
+  "wall_seconds": 0.0006665509972663131,
+  "source_sha256": {
+    "verify_admissibility.py": "25fcf7fd77103a4a1278d0560c0158cf6635f59860e2dc4afb117a8028c636a9",
+    "ADMISSIBILITY_ZH.md": "49f15a532f97e2fcd4a2c9b48159a06c621fa3160d9440d75193089b547e18e8",
+    "allocation.py": "e1574d93874372a7c5dfbb4d3864b2636dbeec29d3e892058543a2f36a560d9f"
+  }
+}

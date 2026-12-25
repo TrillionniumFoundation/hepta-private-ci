@@ -321,15 +321,15 @@ def main():
             selection_file = args.output_dir / f"selection_seed{seed}_{kind}.json"
             selection_file.write_text(json.dumps(selection, indent=2)+"\n")
             dynamic = {split: metrics(theta, data[split]) for split in ("train", "validation", "heldout")}
-            statics = [metrics(theta, data["heldout"], schedule) for schedule in PROTOCOL["static_schedules"]]
+            static_results = [metrics(theta, data["heldout"], schedule) for schedule in PROTOCOL["static_schedules"]]
             filename = f"weights_seed{seed}_{kind}.npz"
             np.savez(args.output_dir/filename, theta=theta)
             row = dict(seed=seed, objective=kind, execution=execution, dynamic=dynamic,
-                       static_selection=selection, static_validation=validation, static_heldout=statics,
-                       selected_static_heldout=statics[selected], weights_file=filename,
+                       static_selection=selection, static_validation=validation, static_heldout=static_results,
+                       selected_static_heldout=static_results[selected], weights_file=filename,
                        weights_sha256=hashlib.sha256((args.output_dir/filename).read_bytes()).hexdigest(),
                        parameter_words_sha256=hashlib.sha256(theta.tobytes()).hexdigest(),
-                       dynamic_minus_selected_static_root_ce=dynamic["heldout"]["root_ce"]-statics[selected]["root_ce"])
+                       dynamic_minus_selected_static_root_ce=dynamic["heldout"]["root_ce"]-static_results[selected]["root_ce"])
             results.append(row)
             (args.output_dir/"results.json").write_text(json.dumps(dict(freeze=frozen, gradient_checks=checked, runs=results), indent=2)+"\n")
             print(json.dumps(dict(completed=kind, seed=seed, heldout=dynamic["heldout"],

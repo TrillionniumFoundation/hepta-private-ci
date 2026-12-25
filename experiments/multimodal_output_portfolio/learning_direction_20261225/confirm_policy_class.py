@@ -1,4 +1,4 @@
-"""Frozen policy-class confirmation; exact finite laws, no training or gradients."""
+"""Maintained confirmation entry; the original scientific sources stay hash-bound."""
 
 import argparse
 import gzip
@@ -8,14 +8,14 @@ import math
 from pathlib import Path
 import platform
 import re
+import sys
 import time
+import types
 
 import numpy as np
 
-import shared_learning_study as study
-
-
 HERE = Path(__file__).resolve().parent
+study = None  # Loaded only after checking the original experiment's source receipt.
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REPO_DIRECTORY = "experiments/multimodal_output_portfolio/learning_direction_20261225"
 PROTOCOL_NAME = "CONFIRM_POLICY_CLASS_PROTOCOL_ZH.md"
@@ -59,6 +59,51 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def load_historical_study(source_path, source_hashes):
+    """Execute only original, receipt-matched bytes, including both primitives.
+
+    A historical file keeps its original sibling primitive directory layout.
+    No source is imported or bytecode cache consumed before all hashes match.
+    """
+    source_path = Path(source_path).resolve(strict=True)
+    primitive_root = source_path.parent.parent / "recursive_training_20261224"
+    paths = {"shared_learning_study.py": source_path,
+             "restricted_actor.py": primitive_root / "restricted_actor.py",
+             "risk_kernel.py": primitive_root / "risk_kernel.py"}
+    require(set(source_hashes) == set(paths), "unexpected original source family")
+    contents = {}
+    for name, path in paths.items():
+        raw = path.read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == source_hashes[name],
+                f"original source changed: {name}")
+        contents[name] = raw
+    for name in paths:
+        existing = sys.modules.get(Path(name).stem)
+        require(existing is None or (
+            getattr(existing, "__hepta_verified_source_sha256__", None) == source_hashes[name]
+            and Path(existing.__file__).resolve() == paths[name].resolve()),
+            f"unverified module already loaded: {name}")
+    old_path, created = list(sys.path), []
+    try:
+        for name in ("risk_kernel.py", "restricted_actor.py", "shared_learning_study.py"):
+            module_name = Path(name).stem
+            if module_name in sys.modules:
+                continue
+            module = types.ModuleType(module_name)
+            module.__file__, module.__package__ = str(paths[name]), ""
+            sys.modules[module_name] = module
+            created.append(module_name)
+            exec(compile(contents[name], str(paths[name]), "exec"), module.__dict__)
+            module.__hepta_verified_source_sha256__ = source_hashes[name]
+        return sys.modules["shared_learning_study"]
+    except Exception:
+        for name in created:
+            sys.modules.pop(name, None)
+        raise
+    finally:
+        sys.path[:] = old_path
+
+
 def publication_identity():
     return {f"{REPO_DIRECTORY}/{name}": digest(HERE / name)
             for name in (Path(__file__).name, PROTOCOL_NAME)}
@@ -75,7 +120,8 @@ def verify_publication(path):
     return receipt
 
 
-def load_inputs(directory):
+def load_inputs(directory, historical_study_source=None):
+    global study
     directory = Path(directory)
     require(digest(directory / "results.json") == ORIGINAL_RESULTS_SHA256,
             "original results artifact mismatch")
@@ -83,13 +129,15 @@ def load_inputs(directory):
             "original protocol artifact mismatch")
     original = json.loads((directory / "results.json").read_text())
     freeze = original["freeze"]
+    selected_source = HERE / "shared_learning_study.py" if historical_study_source is None else historical_study_source
+    study = load_historical_study(selected_source, freeze["sources"])
     require(freeze["protocol"] == study.PROTOCOL, "original training protocol changed")
     require(study.PROTOCOL["static_schedules"] == [list(s) for s in SCHEDULES], "static support changed")
     for key in ("cost_per_unit", "initialization_units", "controller_units", "decoder_units",
                 "refinement_units", "hard_budget_units", "max_refinements"):
         require(study.PROTOCOL[key] == PROTOCOL[key], f"original {key} changed")
     require(study.PROTOCOL["eta_evaluation"] == PROTOCOL["eta"], "risk parameter changed")
-    source_paths = {"shared_learning_study.py": HERE / "shared_learning_study.py",
+    source_paths = {"shared_learning_study.py": Path(study.__file__),
                     "restricted_actor.py": study.PRIMITIVES / "restricted_actor.py",
                     "risk_kernel.py": study.PRIMITIVES / "risk_kernel.py"}
     for name, expected in freeze["sources"].items():
@@ -382,14 +430,18 @@ def main():
     parser.add_argument("--weights-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--publication-receipt", type=Path)
+    parser.add_argument("--historical-study-source", type=Path,
+                        help="original receipt-matched study file in its retained source layout")
     args = parser.parse_args()
     receipt = verify_publication(args.publication_receipt) if args.mode == "confirm" else None
     require(not args.output_dir.exists() or not any(args.output_dir.iterdir()),
             "output directory must be new or empty; prior results are never overwritten")
-    original, models, data = load_inputs(args.weights_dir)
+    original, models, data = load_inputs(args.weights_dir, args.historical_study_source)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_json(args.output_dir / "frozen_inputs.json", {
         "protocol": PROTOCOL, "publication": receipt, "source_identity": publication_identity(),
+        "original_study_source": {"path": study.__file__, "sha256": digest(study.__file__),
+                                  "explicit_historical_source": args.historical_study_source is not None},
         "original_freeze": original["freeze"], "original_results_sha256": ORIGINAL_RESULTS_SHA256,
         "weights": [{key: row[key] for key in ("seed", "objective", "weights_file", "weights_sha256",
                                                "parameter_words_sha256")} for row, _ in models]})

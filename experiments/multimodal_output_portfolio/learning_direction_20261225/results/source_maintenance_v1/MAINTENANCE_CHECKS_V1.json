@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.policy-class.source-maintenance-check.v1",
+  "status": "pass",
+  "original_study_sha256": "5dae3a68023fff85e89dcf29b6f629cd2316776c9e19402311e48a98526abe0a",
+  "maintained_study_sha256": "ad42ec34141c87328f787b238f0efc1558b2bd69c02eb0c7b608d686466f1854",
+  "original_entry_sha256": "064b1e8f4c7002c89d1000482240e1920d932a50833cec19d2fce7d6e0ad54d5",
+  "maintained_entry_sha256": "6039da55b9ecdfa166817acef63536f6c42f2fe210cc03fdf134e0ba68811440",
+  "original_identifier_codepoints": [
+    115,
+    116,
+    97,
+    116,
+    105,
+    99,
+    115
+  ],
+  "replacement_identifier": "static_results",
+  "binding": {
+    "scope": "main local",
+    "assignments": 1,
+    "loads": 3,
+    "original_lines": [
+      324,
+      328,
+      329,
+      332
+    ],
+    "fresh_identifier": true
+  },
+  "normalized_ast_identical": true,
+  "normalized_ast_sha256": "09f3c23dca60e87d53281c20cff9012e0ebbf94151de32d016308e1a3c143142",
+  "unchanged_confirmation_functions": [
+    "aggregate",
+    "confirm",
+    "confirmation_data",
+    "data_digest",
+    "digest",
+    "evaluate",
+    "identity_without_scores",
+    "physical_law",
+    "publication_identity",
+    "record_laws",
+    "require",
+    "routes",
+    "select",
+    "softmax",
+    "structural_checks",
+    "verify_publication",
+    "write_json"
+  ],
+  "loader_checks": [
+    "maintained_default_source_is_not_old_frozen_source",
+    "bad_historical_source_rejected_before_execution",
+    "bad_primitive_rejected_before_any_module_execution",
+    "unverified_preloaded_module_rejected",
+    "original_modules_load_only_after_all_hashes_match",
+    "verified_cache_reuse_preserves_source_identity",
+    "old_publication_receipt_does_not_approve_maintained_entry"
+  ],
+  "cli_help_exit_code": 0,
+  "source_hashes": {
+    "shared_learning_study.py": "5dae3a68023fff85e89dcf29b6f629cd2316776c9e19402311e48a98526abe0a",
+    "restricted_actor.py": "6d43e7679ba8315323437151c36f817f92471461f9177b63091038d9e0ead83c",
+    "risk_kernel.py": "ca8bf68bbe87941f6e93cfeb463a2f6a8dbfbaf389bd0baf36e35c65c8113d39"
+  },
+  "original_results_sha256": "f0ffe4d29fdaeae75978267e87eab0375812ff8e05a4f1474f56f435c17fbede",
+  "original_sources_or_results_modified": false,
+  "training_evaluation_or_confirmation_run": false,
+  "random_generation_guard": "numpy.random.default_rng raises throughout source-loader checks"
+}
