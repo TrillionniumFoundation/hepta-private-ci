@@ -1,0 +1,18 @@
+--- a/worker_dependencies.py
++++ b/worker_dependencies.py
+@@ -71,12 +71,12 @@
+ def copy_file(row, dest, deadline):
+     source = Path(row["source"])
++    limit = min(64 * 1024 ** 2, 384 * 1024 ** 2 - STATE["payload_bytes"])
+     st = source.lstat()
+-    require(st.st_size <= 64 * 1024 ** 2 and
+-            st.st_size <= 384 * 1024 ** 2 - STATE["payload_bytes"], "copy_extent_reservation")
++    require(st.st_size <= limit, "copy_extent_reservation")
+     stream, primary = dest.open("xb"), None
+     try:
+-        pin, _, identity = read_file(source, deadline, 64 * 1024 ** 2,
++        pin, _, identity = read_file(source, deadline, limit,
+             dest=stream, single=row["source_single_link"])
+         observation = {"source": str(source), "pin": pin, "metadata": identity,
+                        "single_link": row["source_single_link"], "expected_sha256": row["sha256"]}
+         STATE["local_observations"].append(observation)
