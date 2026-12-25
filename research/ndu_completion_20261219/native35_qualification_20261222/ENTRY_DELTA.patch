@@ -1,0 +1,480 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -1,25 +1,27 @@
+-"""Original remaining33 only, using the successful C01 and unchanged v16 artifacts."""
++"""Native35: independent unit29 and CLI6, unchanged original Owner and offline Cargo."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+ import json
+ import os
++import shutil
+ import stat
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1")
+-SOURCE = ROOT / "source_v1"
+-OUTPUT = ROOT / "run_v1"
+-AUTH_PATH = ROOT / "transport_v1/AUTH.json"
++ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+-OLD_OUTPUT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/validation_run_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+-PROBE_ROOT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1")
+-PROBE_OUTPUT = PROBE_ROOT / "probe_run_v1"
++UNIT_OUTPUT = ROOT / "unit29_v1"
++CLI_OUTPUT = ROOT / "cli6_v1"
++V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
++C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
++REMAINING_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/run_v1")
++PRIOR = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/build_run_v1/RESULT.json")
+ EXTERNAL = {
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py": {
+         "bytes": 9535,
+@@ -37,64 +39,71 @@
+         "bytes": 10535,
+         "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
+     },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_inputs.py": {
++        "bytes": 74347,
++        "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/cargo_disk.py": {
++        "bytes": 8957,
++        "sha256": "0c42b58ba2c369619dcccf9f3d77616c62b10f0b1ce48e16e798326b9490d2eb"
++    },
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/TOOL_PLAN.json": {
+         "bytes": 13780,
+         "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"
+     },
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/borrow_ok.rs": {
+-        "bytes": 643,
+-        "sha256": "22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0"
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/CACHE_LINK_PAIRS.json": {
++        "bytes": 6302,
++        "sha256": "d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a"
+     },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/ORIGINAL_BUILD_AUTH.json": {
++        "bytes": 7029,
++        "sha256": "5a72778a96e12846c6eef8e186bad7c5e907d00b66ef8322359668057abd7ac7"
++    },
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/validation_run_v1/RESULT.json": {
+         "bytes": 4740814,
+         "sha256": "e8c7ec7dd7b4eaa25925ef20bb49185c666533bb4c809aaf38f6641b0bd24348"
+     },
+-    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json": {
+-        "bytes": 64682,
+-        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+-    },
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/audio_qualification.py": {
+-        "bytes": 8792,
+-        "sha256": "22fdce6f688b7e5b0dea1b9f9bbf0db8ccb9dd0851be78b6b902bf204934b058"
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/validation_run_v1/PATCHED_TREE_MANIFEST.json": {
++        "bytes": 1782434,
++        "sha256": "9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"
+     },
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/borrow_mutation_rejected.rs": {
+-        "bytes": 302,
+-        "sha256": "af0b1497ddf5db869b8ed1904b6000fd1fef5a5719b10dc5a663ec4ce18b4064"
++    "/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/run_v1/RESULT.json": {
++        "bytes": 80837,
++        "sha256": "806ca74676d4fd1ddc9f216e8cd9abbc1529a7f43522215d7b3ef9814ec315a6"
+     },
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/borrow_escape_rejected.rs": {
+-        "bytes": 270,
+-        "sha256": "5e87a6e98d7c9c55dbe8a63ebdb617d91947af60258e1726a72234b870754439"
++    "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1/RESULT.json": {
++        "bytes": 16384,
++        "sha256": "9b658423a7f2043e8e403f1a51008c921b9536f6f5038525930f1a7f381c04d8"
+     },
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/event_write_rejected.rs": {
+-        "bytes": 234,
+-        "sha256": "eacde52bfa7eea172905e71c07be5acbc9e0d08d1031ce40a936231267560692"
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json": {
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+     },
+-    "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/source_v1/run_C01_probe.py": {
+-        "bytes": 23825,
+-        "sha256": "a89ed7181bf981091934f98413fcc7b807d756b78dc2a59566d2ea907dc0d6c7"
++    "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/build_run_v1/RESULT.json": {
++        "bytes": 6025693,
++        "sha256": "fd2e634383493b093d08a1d05bd1315740102445738d65adc7763eb1db2e2bdd"
+     },
+-    "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/source_v1/SOURCE_FREEZE.json": {
+-        "bytes": 2512,
+-        "sha256": "83fc9f7896788a1e767e1ad545e40e40048e062982fa2ce54594bb48c5493aca"
++    "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/empty_git_config": {
++        "bytes": 0,
++        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+ }
+-LIBRARIES = {
+-    "codex_hepta_infer_worker_host": {"bytes": 17602246,
+-        "sha256": "8447121998cb794266a35a23e38863b26636f2d2f631668119a19671a3c02851",
+-        "file": "libcodex_hepta_infer_worker_host-d523b23778789baf.rlib",
+-        "crate": "hepta-infer-worker-host"},
+-    "codex_hepta_ndu": {"bytes": 12950336,
+-        "sha256": "2e1a604c3407e1e0e9ba783d82a71536dfba543401b1a444f9c6266b63b7f83d",
+-        "file": "libcodex_hepta_ndu-125c057abfbe2d35.rlib", "crate": "hepta-ndu"},
+-}
+-BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
++RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
++                 "native35_proc.py", "SOURCE_TARGET_MAP.json", "SOURCE_CANDIDATES.json", "TEST_PLAN.json"}
++OLD_MODULES = ("byte_inputs", "build_profile", "worker_checks", "owned_command", "worker_inputs", "cargo_disk")
++NEW_MODULES = ("native35_install", "native35_tests", "native35_disk", "native35_proc")
+ START = time.monotonic()
+-WORK, FINAL = START + 540, START + 580
+-bio = checks = build_profile = audio = negative = None
++STAGE = sys.argv[2] if len(sys.argv) == 7 and sys.argv[1] == "--stage" else ""
++WORK = START + (1680 if STAGE == "unit29" else 540)
++FINAL = START + (1760 if STAGE == "unit29" else 580)
++OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
++AUTH_PATH = ROOT / "transport_v1" / ("AUTH." + STAGE + ".json")
++BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
++BOOT_SEEN = {}
++META_WRITTEN = 0
+ OUTPUT_CREATED = False
+ LAST_RESULT = None
+-
+-
++bio = checks = build_profile = inputs = install = tests = disk = proc = None
+ def need(ok, rule):
+     if not ok:
+         raise RuntimeError(rule)
+@@ -109,12 +118,14 @@
+             st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+ 
+ 
+-def boot_read(path, expected=None, deadline=WORK):
++def boot_read(path, expected=None, deadline=None):
++    deadline = WORK if deadline is None else deadline
+     need(time.monotonic() < deadline, "bootstrap_deadline")
+     path = Path(path)
+     before = path.lstat()
++    cap = expected["bytes"] if expected is not None else 65536
+     need(path.resolve(strict=True) == path and stat.S_ISREG(before.st_mode) and
+-         before.st_nlink == 1 and 0 <= before.st_size <= 65536, "bootstrap_regular_bound")
++         before.st_nlink == 1 and 0 <= before.st_size <= cap <= 2 * 1024 ** 2, "bootstrap_regular_bound")
+     need(BOOT["read_bytes"] + before.st_size + 1 <= 2 * 1024 ** 2 and
+          BOOT["read_calls"] < 32, "bootstrap_read_budget")
+     BOOT["read_calls"] += 1
+@@ -126,12 +137,15 @@
+     need(boot_stamp(path.lstat()) == boot_stamp(before) and len(raw) == before.st_size, "bootstrap_complete")
+     if expected is not None:
+         need(digest(raw) == expected, "bootstrap_fixed_pin:" + path.name)
++    BOOT_SEEN[str(path)] = {"pin": digest(raw), "metadata": list(boot_stamp(before))}
+     return raw
+ 
+ 
+ def put(name, value):
++    global META_WRITTEN
+     raw = (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+-    need(len(raw) <= 2 * 1024 ** 2, "metadata_member_bound")
++    need(len(raw) <= 8 * 1024 ** 2 - META_WRITTEN, "cumulative_new_metadata_limit")
++    META_WRITTEN += len(raw)
+     if bio is not None:
+         bio.write_new(OUTPUT / name, raw)
+     else:
+@@ -156,272 +170,310 @@
+     return raw, metadata
+ 
+ 
+-class OutputMeter:
+-    assets = OUTPUT
+-    aggregate_limit = 1024 ** 3
+-    last_completed_ns = None
+-    last_completed_source = None
+ 
+-    def __init__(self):
+-        self.samples = []
++def closed_command(command):
++    receipt, expected = command["receipt"], command["expected_exit"]
++    need(command["complete"] is True and expected in (0, 1) and
++         receipt["returncode"] == expected and
++         all(receipt[k] is True for k in ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
++         receipt["eof"] == {"stdout": True, "stderr": True} and receipt["cleanup_error"] is None and
++         receipt["passed"] is (expected == 0) and
++         receipt["first_error"] == (None if expected == 0 else
++             {"type": "RuntimeError", "message": "child_exit_nonzero"}),
++         "retained_original_owner_closed_command")
+ 
+-    def sample(self, root, deadline, strict=False):
+-        need(Path(root) == OUTPUT and OUTPUT.resolve(strict=True) == OUTPUT, "probe_disk_root")
+-        need(len(self.samples) < 64, "finite_probe_disk_samples")
+-        total = count = 0
+-        def walk_error(exc):
+-            raise exc
+-        for directory, dirs, files in os.walk(OUTPUT, followlinks=False, onerror=walk_error):
+-            bio.check_time(deadline)
+-            need(not any((Path(directory) / n).is_symlink() for n in dirs), "probe_no_dir_link")
+-            for name in files:
+-                path = Path(directory) / name
+-                st = path.lstat()
+-                need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1, "probe_regular_output")
+-                total += st.st_size
+-                count += 1
+-                need(count <= 256 and total <= self.aggregate_limit, "probe_output_disk_bound")
+-        self.last_completed_ns = time.monotonic_ns()
+-        self.last_completed_source = {"root": str(OUTPUT), "complete": True,
+-            "completed_ns": self.last_completed_ns, "bytes": total, "files": count}
+-        self.samples.append(dict(self.last_completed_source))
+-        return total
++def closed_h(h):
++    need(type(h) is dict and set(h) == {"job_id", "request_digest", "exit_code", "complete",
++         "durable", "terminal_confirmed", "stdout_eof", "stderr_eof"} and
++         type(h["job_id"]) is str and 0 < len(h["job_id"]) <= 128 and
++         set(h["job_id"]) <= set("0123456789abcdef-") and
++         type(h["request_digest"]) is str and len(h["request_digest"]) == 64 and
++         set(h["request_digest"]) <= set("0123456789abcdef") and
++         type(h["exit_code"]) is int and h["exit_code"] == 0 and
++         all(h[k] is True for k in ("complete", "durable", "terminal_confirmed",
++                                  "stdout_eof", "stderr_eof")), "closed_actual_unit29_H")
+ 
+-    def report(self):
+-        return {"scope": "only new diagnostic output; no Cargo or old target writes requested",
+-                "samples": self.samples, "aggregate_limit": self.aggregate_limit}
++def saved_parents(raw, profile):
++    parent = json.loads(raw[str(V16_OUTPUT / "RESULT.json")])
++    probe = json.loads(raw[str(C01_OUTPUT / "RESULT.json")])
++    remaining = json.loads(raw[str(REMAINING_OUTPUT / "RESULT.json")])
++    need(parent["schema"] == "ndu.worker.joint-original17-audio23.root-joined-epoch.v16" and
++         parent["passed"] is False and parent["passed_cases"] == 6 and
++         parent["source_freeze_sha256"] == "05cf7d6e04b14f260f218ac55e836541e074cfa67e3c1837d923dbe433c2016e" and
++         parent["source_before"] == parent["source_after"] and
++         parent["cleanup_errors"] == parent["python_cleanup"] == [] and
++         parent["phases"] == {"admission": "completed", "warm": "completed",
++             "profile": "completed", "compile": "completed", "borrow": "incomplete",
++             "runtime": "not_run", "memory": "not_run", "audio": "not_run"} and
++         [c["name"] for c in parent["commands"]] ==
++             ["six_explicit_profile_tests", "compile_real_worker_host", "C01"],
++         "retained_actual_v16_failure_and_real_compile")
++    for command in parent["commands"][:2]:
++        closed_command(command)
++    need(parent["host_runtime_epoch"]["admitted"] is True and
++         parent["host_runtime_epoch"]["first_error"] is None and
++         all(parent["host_runtime_epoch"]["snapshots"][k]["profile"] == profile and
++             parent["host_runtime_epoch"]["snapshots"][k]["equal_expected"] is True
++             for k in ("before", "after")), "same_saved_current_compiler_epoch")
++    need(probe["passed"] is probe["C01_passed"] is True and
++         probe["first_error"] is None and probe["cleanup_errors"] == probe["python_cleanup"] == [] and
++         probe["Cargo_calls"] == 0 and probe["actual_owner_attempts"] == 1 and
++         probe["inputs_before"] == probe["inputs_after"] and
++         probe["library_before"] == probe["library_after"] and
++         probe["parent"]["result"] == EXTERNAL[str(V16_OUTPUT / "RESULT.json")] and
++         len(probe["commands"]) == 1 and probe["commands"][0]["name"] == "C01",
++         "actual_separate_C01_pass")
++    closed_command(probe["commands"][0])
++    need(remaining["schema"] == "hepta.worker-v16.remaining33.v1" and
++         remaining["passed"] is True and remaining["passed_cases"] == 33 and
++         remaining["first_error"] is None and
++         remaining["cleanup_errors"] == remaining["python_cleanup"] == [] and
++         remaining["inputs_before"] == remaining["inputs_after"] and
++         remaining["artifacts_before"] == remaining["artifacts_after"] and
++         remaining["old_v16_passed"] is remaining["whole40_passed"] is False and
++         remaining["Cargo_calls"] == remaining["C01_calls"] == 0 and
++         remaining["C01_parent"]["result"] == EXTERNAL[str(C01_OUTPUT / "RESULT.json")] and
++         remaining["retained_v16"]["result"] == EXTERNAL[str(V16_OUTPUT / "RESULT.json")] and
++         [c["name"] for c in remaining["commands"]] == ["C02", "C03", "C04",
++             "four_worker_host_paths", "three_worker_memory_tests", "audio_23_list", "audio_23_run"],
++         "actual_remaining33_no_reclassification")
++    for command in remaining["commands"]:
++        closed_command(command)
++    original = parent["artifacts"]
++    artifacts = {"test": original["test"], "lib_test": original["lib_test"],
++                 **original["libraries"]}
++    need(set(artifacts) == {"test", "lib_test", "codex_hepta_infer_worker_host", "codex_hepta_ndu"},
++         "four_real_parent_artifacts")
++    for name, row in artifacts.items():
++        path, record = Path(row["path"]), row["compiler_artifact"]
++        need(path.parent == TARGET / "x86_64-unknown-linux-gnu/ci-test/deps" and
++             record["reason"] == "compiler-artifact" and str(path) in record["filenames"] and
++             row["path"] == remaining["artifacts_before"][name]["path"] and
++             row["pin"] == remaining["artifacts_before"][name]["pin"],
++             "same_executed_parent_artifacts")
++    snapshots = parent["new_cache_checks"]
++    need(len(snapshots) == 2 and all(s["complete"] is True and s["bytes"] == 343508292 and
++         len(s["files"]) == 2268 for s in snapshots) and
++         {k: r["pin"] for k, r in snapshots[0]["files"].items()} ==
++         {k: r["pin"] for k, r in snapshots[1]["files"].items()}, "same_closed_owned_cache_content")
++    return parent, artifacts, {"files": {k: r["pin"] for k, r in snapshots[-1]["files"].items()}}
+ 
++def environment(profile):
++    toolchain = Path(profile["toolchain"])
++    env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
++        "LC_ALL": "C.UTF-8", "TMPDIR": str(OUTPUT / "tmp"), "CARGO_HOME": str(CACHE),
++        "CARGO_TARGET_DIR": str(TARGET), "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never",
++        "CARGO_INCREMENTAL": "0", "RUST_BACKTRACE": "0", "RUSTC": str(toolchain / "bin/rustc"),
++        "RUSTDOC": str(toolchain / "bin/rustdoc"), "CC": "/usr/bin/x86_64-linux-gnu-gcc-13",
++        "AR": "/usr/bin/x86_64-linux-gnu-ar", "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER":
++        "/usr/bin/x86_64-linux-gnu-gcc-13", "GIT_CONFIG_NOSYSTEM": "1",
++        "GIT_CONFIG_GLOBAL": str(bio.ROOT / "empty_git_config"), "GIT_TERMINAL_PROMPT": "0",
++        "GIT_NO_LAZY_FETCH": "1"}
++    if STAGE == "cli6":
++        env["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = tests.CLI["path"]
++    return env
++
++
++def limits():
++    return {"H_seconds": 1800 if STAGE == "unit29" else 600, "memory_bytes": 8589934592,
++        "cpu_percent": 200, "work_seconds": 1680 if STAGE == "unit29" else 540,
++        "final_seconds": 1760 if STAGE == "unit29" else 580, "compile_seconds": 1500,
++        "list_seconds": 10, "unit_group_seconds": 60, "CLI_group_seconds": 180,
++        "compile_stream_bytes_each": 16 * 1024 ** 2, "test_stream_bytes_each": 1024 ** 2,
++        "artifact_bytes_each": 512 * 1024 ** 2, "artifact_bytes_total": 1024 ** 3,
++        "read_bytes": 8 * 1024 ** 3, "read_calls": 200000, "write_bytes": 1024 ** 3,
++        "metadata_bytes": 8 * 1024 ** 2, "output_bytes": 1024 ** 3, "output_files": 256,
++        "disk_total_bytes": 20 * 1024 ** 3, "disk_active_bytes": 12 * 1024 ** 3,
++        "disk_minimum_free_bytes": 12 * 1024 ** 3, "bootstrap_bytes": 2 * 1024 ** 2,
++        "bootstrap_reads": 32}
++
+ def main():
+-    global bio, checks, build_profile, audio, negative, OUTPUT_CREATED, LAST_RESULT
++    global bio, checks, build_profile, inputs, install, tests, disk, proc, OUTPUT_CREATED, LAST_RESULT
++    need(STAGE in ("unit29", "cli6"), "explicit_native_stage")
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+-    result = {"schema": "hepta.worker-v16.remaining33.v1", "passed": False,
++    result = {"schema": "hepta.native35.stage.v1", "stage": STAGE, "passed": False,
+         "first_error": None, "cleanup_errors": [], "passed_cases": 0,
+-        "phases": {k: "not_run" for k in ("admission", "negative_borrow", "runtime", "memory", "audio")},
+-        "old_v16_passed": False, "whole40_passed": False, "Cargo_calls": 0,
+-        "C01_calls": 0, "expected_commands": 7, "inputs_before": {}, "inputs_after": {},
+-        "artifacts_before": {}, "artifacts_after": {}, "compiler_snapshots": {}, "commands": []}
++        "phases": {k: "not_run" for k in ("admission", "install", "compile", "tests")},
++        "old_v16_passed": False, "old40_single_run_passed": False, "Cargo_calls": 0,
++        "original40_rerun": False, "expected_cases": 29 if STAGE == "unit29" else 6,
++        "expected_commands": 9 if STAGE == "unit29" else 4, "inputs_before": {},
++        "inputs_after": {}, "source_before": {}, "source_after": {},
++        "compiler_snapshots": {}, "commands": [], "artifacts": None,
++        "source_tree_manifest": None, "tree_after_complete": False,
++        "CLI_AppServer_fixed_tests_passed": None}
+     LAST_RESULT = result
+-    before_raw, expected_inputs = {}, dict(EXTERNAL)
+-    expected_profile = authority = freeze = None
++    expected_inputs, before_raw = dict(EXTERNAL), {}
++    expected_profile = freeze = authority = cache_manifest = current_tree = meter = None
+     phase = None
+-    meter = OutputMeter()
+-    def evidence(path, expected, limit):
+-        need(type(expected) is dict and set(expected) == {"bytes", "sha256"} and
+-             type(expected["bytes"]) is int and 0 < expected["bytes"] <= limit and
+-             type(expected["sha256"]) is str and len(expected["sha256"]) == 64 and
+-             set(expected["sha256"]) <= set("0123456789abcdef"), "fixed_evidence_pin")
+-        raw, metadata = pinned(path, expected, WORK)
+-        expected_inputs[str(path)], before_raw[str(path)] = expected, raw
+-        result["inputs_before"][str(path)] = {"pin": expected, "metadata": metadata}
++    def evidence(path, pin):
++        need(type(pin) is dict and set(pin) == {"bytes", "sha256"} and
++             type(pin["bytes"]) is int and 0 <= pin["bytes"] <= 8 * 1024 ** 2 and
++             type(pin["sha256"]) is str and len(pin["sha256"]) == 64 and
++             set(pin["sha256"]) <= set("0123456789abcdef"), "fixed_evidence_pin")
++        raw, metadata = pinned(path, pin, WORK)
++        expected_inputs[str(path)], before_raw[str(path)] = pin, raw
++        result["inputs_before"][str(path)] = {"pin": pin, "metadata": metadata}
+         return raw
+     try:
+         phase = "admission"
+         result["phases"][phase] = "started"
+-        need(sys.executable == "/usr/bin/python3.14" and len(sys.argv) == 5 and
+-             sys.argv[1] == "--source-freeze-sha256" and sys.argv[3] == "--authority-sha256" and
+-             all(len(x) == 64 and set(x) <= set("0123456789abcdef") for x in (sys.argv[2], sys.argv[4])),
+-             "fixed_stage_python_and_two_pins")
++        need(sys.executable == "/usr/bin/python3.14" and len(sys.argv) == 7 and
++             sys.argv[1] == "--stage" and sys.argv[3] == "--source-freeze-sha256" and
++             sys.argv[5] == "--authority-sha256" and
++             all(len(x) == 64 and set(x) <= set("0123456789abcdef") for x in (sys.argv[4], sys.argv[6])),
++             "fixed_native_python_stage_and_pins")
+         freeze_raw, auth_raw = boot_read(SOURCE / "SOURCE_FREEZE.json"), boot_read(AUTH_PATH)
+-        need(sha256(freeze_raw).hexdigest() == sys.argv[2] and
+-             sha256(auth_raw).hexdigest() == sys.argv[4], "Root_fixed_freeze_authority")
++        need(sha256(freeze_raw).hexdigest() == sys.argv[4] and
++             sha256(auth_raw).hexdigest() == sys.argv[6], "Root_fixed_freeze_authority")
+         freeze, authority = json.loads(freeze_raw), json.loads(auth_raw)
+-        paths = {"root": str(ROOT), "source_root": str(SOURCE), "output_root": str(OUTPUT),
+-                 "authority": str(AUTH_PATH)}
+-        need(freeze["schema"] == "hepta.worker-v16.remaining33-freeze.v1" and
+-             freeze["paths"] == paths and freeze["external_files"] == EXTERNAL and
+-             set(freeze["files"]) == {"run_remaining33.py", "negative_borrow.py"},
+-             "exact_stage_source_roots")
+-        need(set(authority) == {"schema", "approved", "source_freeze_sha256", "paths",
+-             "parent_result", "C01", "Cargo_allowed", "limits"} and
+-             authority["schema"] == "hepta.worker-v16.remaining33-authority.v1" and
+-             authority["approved"] is True and authority["source_freeze_sha256"] == sys.argv[2] and
+-             authority["paths"] == paths and authority["Cargo_allowed"] is False and
+-             authority["parent_result"] == EXTERNAL[str(OLD_OUTPUT / "RESULT.json")] and
+-             authority["limits"] == {"H_seconds": 600, "memory_bytes": 8589934592,
+-                 "cpu_percent": 200, "work_seconds": 540, "final_seconds": 580,
+-                 "negative_rustc_seconds_each": 30, "runtime_seconds": 60, "memory_seconds": 60,
+-                 "audio_list_seconds": 10, "audio_run_seconds": 30,
+-                 "stdout_bytes_each": 1048576, "stderr_bytes_each": 1048576},
+-             "exact_remaining33_authority")
+-        authorization = authority["C01"]
+-        need(type(authorization) is dict and set(authorization) == {"result", "authority", "H"},
+-             "only_fixed_C01_parent_slots")
+-        h = authorization["H"]
+-        need(type(h) is dict and set(h) == {"job_id", "request_digest", "exit_code",
+-             "complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof"} and
+-             type(h["job_id"]) is str and 0 < len(h["job_id"]) <= 128 and
+-             type(h["request_digest"]) is str and len(h["request_digest"]) == 64 and
+-             set(h["request_digest"]) <= set("0123456789abcdef") and
+-             type(h["exit_code"]) is int and h["exit_code"] == 0 and
+-             all(h[k] is True for k in ("complete", "durable", "terminal_confirmed",
+-                 "stdout_eof", "stderr_eof")), "actual_C01_closed_success_required")
+-        need(Path(__file__).resolve() == SOURCE / "run_remaining33.py", "fixed_entry_location")
++        roots = {"root": str(ROOT), "source_root": str(SOURCE), "tree": str(TREE),
++                 "target": str(TARGET), "cache": str(CACHE)}
++        paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH)}
++        parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
++                   (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT))}
++        need(freeze["schema"] == "hepta.native35.source-freeze.v1" and
++             freeze["roots"] == roots and freeze["external_files"] == EXTERNAL and
++             set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native_source_closure")
++        need(set(authority) == {"schema", "approved", "source_freeze_sha256", "stage", "paths",
++             "parents", "unit29", "Cargo_allowed", "source_overlay_allowed", "limits"} and
++             authority["schema"] == "hepta.native35.authority.v1" and authority["approved"] is True and
++             authority["source_freeze_sha256"] == sys.argv[4] and authority["stage"] == STAGE and
++             authority["paths"] == paths and authority["parents"] == parents and
++             authority["Cargo_allowed"] is (STAGE == "unit29") and
++             authority["source_overlay_allowed"] is (STAGE == "unit29") and
++             authority["limits"] == limits(), "exact_native35_authority")
++        need(Path(__file__).resolve() == SOURCE / "run_native35.py", "fixed_entry_location")
+         for name, pin in freeze["files"].items():
+             boot_read(SOURCE / name, pin)
+-        for name in ("byte_inputs.py", "build_profile.py", "worker_checks.py", "owned_command.py",
+-                     "audio_qualification.py"):
+-            boot_read(OLD_SOURCE / name, EXTERNAL[str(OLD_SOURCE / name)])
++        for name in OLD_MODULES:
++            boot_read(OLD_SOURCE / (name + ".py"), EXTERNAL[str(OLD_SOURCE / (name + ".py"))])
+         sys.path[:0] = [str(SOURCE), str(OLD_SOURCE)]
+-        bio = importlib.import_module("byte_inputs")
+-        checks = importlib.import_module("worker_checks")
+-        build_profile = importlib.import_module("build_profile")
+-        audio = importlib.import_module("audio_qualification")
+-        negative = importlib.import_module("negative_borrow")
+-        for name in ("byte_inputs", "build_profile", "worker_checks", "owned_command", "audio_qualification"):
+-            need(Path(sys.modules[name].__file__).resolve() == OLD_SOURCE / (name + ".py"),
+-                 "fixed_original_import:" + name)
+-        need(Path(negative.__file__).resolve() == SOURCE / "negative_borrow.py" and
+-             bio.SOURCE == OLD_SOURCE and not checks.OBSERVED and not checks.RESERVATIONS and
+-             not checks.BORROW_OBSERVED and not audio.OBSERVED["passed_expected_names"],
+-             "fresh_original_command_state")
+-        bio.WRITE_CAP, bio.METADATA_LIMIT = 8 * 1024 ** 2, 2 * 1024 ** 2
+-        need(bio.READ_CAP == 8 * 1024 ** 3, "unchanged_original_read_budget")
++        loaded = {name: importlib.import_module(name) for name in OLD_MODULES + NEW_MODULES}
++        for name in OLD_MODULES + NEW_MODULES:
++            root = OLD_SOURCE if name in OLD_MODULES else SOURCE
++            need(Path(loaded[name].__file__).resolve() == root / (name + ".py"),
++                 "fixed_runtime_import:" + name)
++        bio, checks, build_profile = loaded["byte_inputs"], loaded["worker_checks"], loaded["build_profile"]
++        inputs, install, tests = loaded["worker_inputs"], loaded["native35_install"], loaded["native35_tests"]
++        disk, proc = loaded["native35_disk"], loaded["native35_proc"]
++        need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
++             disk.RUN_ROOT == ROOT and not checks.OBSERVED and not checks.RESERVATIONS and
++             not inputs.CACHE_PASSES and bio.READ_CAP == 8 * 1024 ** 3 and
++             bio.READ_CALL_CAP == 200000 and bio.WRITE_CAP == 1024 ** 3,
