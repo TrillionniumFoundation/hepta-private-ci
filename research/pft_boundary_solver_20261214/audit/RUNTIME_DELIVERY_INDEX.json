@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.runtime-research-audit-delivery.v1",
+  "index_note": "Local verification files are immutable evidence inputs for root integration; this is not a claim that all scientific blockers or the original global collection contract are closed.",
+  "items": [
+    {
+      "name": "native_ridge",
+      "path": "rust-validation/VALIDATION.json",
+      "bytes": 4817,
+      "sha256": "7c8cd78e10c55067e190ef5378cecfad210e159a8fc6ad893428974eae955828",
+      "scope_status": "fixed e549 full 317; e0ae targeted 8 with 310 skipped; fix/fmt only"
+    },
+    {
+      "name": "native_box",
+      "path": "box-validation-20261214/VALIDATION.json",
+      "bytes": 1986,
+      "sha256": "ba06df2a3f7a774dc7c62f217bacc1daf4e396c04ef8be856bf3405592259b21",
+      "scope_status": "fixed 39bc targeted 9 with 318 skipped; fix/fmt only"
+    },
+    {
+      "name": "affine_reward",
+      "path": "cloud-round-20261214/ARTIFACT_VERIFICATION.json",
+      "bytes": 2698,
+      "sha256": "03ce5eedbefb32f8cfcfc93a3966738854f8655f226bf97f41349493252f96e7",
+      "scope_status": "COLLECTED; 24 archive members; independent reviews"
+    },
+    {
+      "name": "global_tail",
+      "path": "cloud-global-tail-20261214/PARTIAL_ARTIFACT_VERIFICATION.json",
+      "bytes": 1956,
+      "sha256": "4e1318a3e44493cc171111796ff84fadc9baf5713dd43634148dff379791db67",
+      "scope_status": "science result verified, 6 of 7 original artifacts; NOT COLLECTED; fixed runtime later not found"
+    },
+    {
+      "name": "reachability",
+      "path": "cloud-reachability-20261214/ARTIFACT_VERIFICATION.json",
+      "bytes": 1764,
+      "sha256": "9339abfaf3792a15c1776e3a7707c1ee13f85ed242d34bc0448c1402fe90921e",
+      "scope_status": "COLLECTED; 11 archive members; independent review"
+    },
+    {
+      "name": "interval_fallback",
+      "path": "cloud-interval-20261214/fallback/ARTIFACT_VERIFICATION.json",
+      "bytes": 3409,
+      "sha256": "00fc99639b5f991876d1695f283b5fa87278cca9b9f915f0efe986992013ee83",
+      "scope_status": "COLLECTED; 16 archive members; original request EXPIRED without provider effects; independent science readback 25 checks passed"
+    },
+    {
+      "name": "peer_rog_generate",
+      "path": "peer-round-20261214/rog-generate/ARTIFACT_VERIFICATION.json",
+      "bytes": 1902,
+      "sha256": "ee02aed987626d3f41489543b14b4c3cee55601ba6bdef1b0677ba84ff90df58",
+      "scope_status": "actual ROG source and own 384 rows; 9 archive members"
+    },
+    {
+      "name": "peer_colab_generate_merge",
+      "path": "peer-round-20261214/colab-generate-merge/ARTIFACT_VERIFICATION.json",
+      "bytes": 2122,
+      "sha256": "8fe4146e0146901c7d4b1dc41254ee9fb45ad6985eaefb114d6262c8e02469a7",
+      "scope_status": "actual Colab own 384 rows; COLLECTED; 10 archive members"
+    },
+    {
+      "name": "peer_rog_merge",
+      "path": "peer-round-20261214/rog-merge/ARTIFACT_VERIFICATION.json",
+      "bytes": 1997,
+      "sha256": "4a1723c454a2d459ef2c6aa2358b126e156c74fe9d2f94fba337d7bc22645452",
+      "scope_status": "actual ROG stats-only final merge; 9 archive members; exact full candidate equality"
+    },
+    {
+      "name": "native_peer_conformance",
+      "path": "native-peer-conformance-20261214/VALIDATION.json",
+      "bytes": 6269,
+      "sha256": "6bba0db1f44dc4dd4daba64378ebe4acc1bbc49c953b13d556bb819ff8edfa95",
+      "scope_status": "ROG verified row-witness conformance; not stats-only import; no model adoption or task-quality result"
+    },
+    {
+      "name": "native_sdd_conformance",
+      "path": "native-sdd-conformance-20261214/VALIDATION.json",
+      "bytes": 7827,
+      "sha256": "c8942de03d309cfd4c0841c63bdcece7f4bffcf8f035241d4a52bb9e4eb4fd0d",
+      "scope_status": "fixed 25cd342; full 334 tests; stats-only native 3 fixtures/27 checks; same candidate; scoped fix/fmt; no adoption"
+    }
+  ],
+  "native_peer_conformance": "fixed 936a; cargo build; full 327 tests; 3 frozen fixtures with 25 checks; scoped fix/fmt; original startup failure retained"
+}

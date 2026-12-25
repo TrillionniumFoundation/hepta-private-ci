@@ -1,0 +1,697 @@
+diff --git a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+index 5fc5e81d..6a09faa0 100644
+--- a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+@@ -3,10 +3,16 @@
+ use std::collections::BTreeSet;
+ use std::io::Read;
+ 
+-use codex_hepta_neuron::{CellHeadV1, HeadLearningContractV1, HeadRidgeConfigV1,
+-    HeadSddMomentsV1, compile_head_sdd_ridge_v1, head_ridge_objective_digest_v1,
+-    head_ridge_prior_digest_v1};
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::HeadLearningContractV1;
++use codex_hepta_neuron::HeadRidgeConfigV1;
++use codex_hepta_neuron::HeadSddMomentsV1;
++use codex_hepta_neuron::compile_head_sdd_ridge_v1;
++use codex_hepta_neuron::head_ridge_objective_digest_v1;
++use codex_hepta_neuron::head_ridge_prior_digest_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use serde::Deserialize;
+ use serde_json::json;
+ 
+@@ -68,89 +74,136 @@ struct Request {
+ }
+ 
+ fn parse_moments(values: &[String]) -> Result<Vec<i128>, Box<dyn std::error::Error>> {
+-    values.iter().map(|value| {
+-        let number = value.parse::<i128>()?;
+-        if number.to_string() != *value { return Err("noncanonical moment decimal".into()); }
+-        Ok(number)
+-    }).collect()
++    values
++        .iter()
++        .map(|value| {
++            let number = value.parse::<i128>()?;
++            if number.to_string() != *value {
++                return Err("noncanonical moment decimal".into());
++            }
++            Ok(number)
++        })
++        .collect()
+ }
+ 
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let mut input = Vec::new();
+     std::io::stdin().take(16_777_217).read_to_end(&mut input)?;
+-    if input.len() > 16_777_216 { return Err("input exceeds 16 MiB".into()); }
++    if input.len() > 16_777_216 {
++        return Err("input exceeds 16 MiB".into());
++    }
+     let request: Request = serde_json::from_slice(&input)?;
+     if request.profile != "hepta.head-sdd.import.research.v1"
+         || !(1..=256).contains(&request.shards.len())
+-        || request.provenance.packet_sha256.len() != request.shards.len() {
++        || request.provenance.packet_sha256.len() != request.shards.len()
++    {
+         return Err("unsupported profile or shard count".into());
+     }
+-    let packet_ids = request.provenance.packet_sha256.iter().map(|v| v.parse::<Digest32>())
++    let packet_ids = request
++        .provenance
++        .packet_sha256
++        .iter()
++        .map(|v| v.parse::<Digest32>())
+         .collect::<Result<Vec<_>, _>>()?;
+     let common = request.provenance.common_sha256.parse::<Digest32>()?;
+-    let canonical_candidate = request.provenance.canonical_candidate_sha256.parse::<Digest32>()?;
+-    if common.is_zero() || canonical_candidate.is_zero() || packet_ids.iter().any(|id| id.is_zero())
+-        || packet_ids.iter().collect::<BTreeSet<_>>().len() != packet_ids.len() {
++    let canonical_candidate = request
++        .provenance
++        .canonical_candidate_sha256
++        .parse::<Digest32>()?;
++    if common.is_zero()
++        || canonical_candidate.is_zero()
++        || packet_ids.iter().any(|id| id.is_zero())
++        || packet_ids.iter().collect::<BTreeSet<_>>().len() != packet_ids.len()
++    {
+         return Err("nonzero distinct provenance claims required".into());
+     }
+     let raw = request.contract;
+     let generation = Generation::new(raw.generation)?;
+     let encoder_digest = raw.encoder_digest.parse()?;
+-    let actions = raw.action_ids.into_iter().map(StableId::new).collect::<Result<Vec<_>, _>>()?;
+-    let prior = CellHeadV1::new(StableId::new(request.prior.cell_id)?, generation, encoder_digest,
+-        request.prior.head_digest.parse()?, raw.feature_width, actions.len(),
+-        request.prior.weights_q24, request.prior.bias_q24, request.prior.abstain_threshold_q24)?;
++    let actions = raw
++        .action_ids
++        .into_iter()
++        .map(StableId::new)
++        .collect::<Result<Vec<_>, _>>()?;
++    let prior = CellHeadV1::new(
++        StableId::new(request.prior.cell_id)?,
++        generation,
++        encoder_digest,
++        request.prior.head_digest.parse()?,
++        raw.feature_width,
++        actions.len(),
++        request.prior.weights_q24,
++        request.prior.bias_q24,
++        request.prior.abstain_threshold_q24,
++    )?;
+     let config = HeadRidgeConfigV1 {
+         regularization_q24: request.config.regularization_q24,
+         maximum_delta_squared_q48: request.config.maximum_delta_squared_q48_decimal.parse()?,
+         maximum_per_action_error_q24: request.config.maximum_per_action_error_q24,
+     };
+     let contract = HeadLearningContractV1 {
+-        encoder_digest, feature_schema_digest: raw.feature_schema_digest.parse()?,
+-        normalization_digest: raw.normalization_digest.parse()?, target_units_digest: raw.target_units_digest.parse()?,
++        encoder_digest,
++        feature_schema_digest: raw.feature_schema_digest.parse()?,
++        normalization_digest: raw.normalization_digest.parse()?,
++        target_units_digest: raw.target_units_digest.parse()?,
+         objective_digest: head_ridge_objective_digest_v1(config.regularization_q24),
+         prior_digest: head_ridge_prior_digest_v1(&prior, &actions)?,
+-        generation, feature_width: raw.feature_width, action_ids: actions,
++        generation,
++        feature_width: raw.feature_width,
++        action_ids: actions,
+     };
+     let mut merged: Option<HeadSddMomentsV1> = None;
+     let mut shard_results = Vec::new();
+     for shard in request.shards {
+-        let moments = HeadSddMomentsV1::from_declared_moments(contract.clone(),
+-            shard.sample_ids.into_iter().map(|value| value.parse()).collect::<Result<_, _>>()?,
+-            parse_moments(&shard.gram_q48_decimal)?, parse_moments(&shard.rhs_q48_decimal)?)?;
++        let moments = HeadSddMomentsV1::from_declared_moments(
++            contract.clone(),
++            shard
++                .sample_ids
++                .into_iter()
++                .map(|value| value.parse())
++                .collect::<Result<_, _>>()?,
++            parse_moments(&shard.gram_q48_decimal)?,
++            parse_moments(&shard.rhs_q48_decimal)?,
++        )?;
+         shard_results.push(json!({"sample_count":moments.sample_count(), "moments_digest":moments.digest().to_string(),
+             "minimum_diagonal_margin_q48_decimal":moments.minimum_diagonal_margin_q48().to_string()}));
+-        merged = Some(match merged { None => moments, Some(current) => current.merge_exact(&moments)? });
++        merged = Some(match merged {
++            None => moments,
++            Some(current) => current.merge_exact(&moments)?,
++        });
+     }
+     let moments = merged.ok_or("no moments")?;
+     let solution = compile_head_sdd_ridge_v1(&moments, &prior, &config)?;
+     let candidate = &solution.candidate;
+-    println!("{}", json!({
+-        "profile":"hepta.head-sdd.import-result.research.v1",
+-        "request_sha256":Digest32::of_bytes(&input).to_string(),
+-        "provenance":{"common_sha256":request.provenance.common_sha256,
+-            "packet_sha256":request.provenance.packet_sha256,
+-            "canonical_candidate_sha256":request.provenance.canonical_candidate_sha256},
+-        "shards":shard_results,
+-        "contract_digest":moments.contract().digest()?.to_string(),
+-        "objective_digest":moments.contract().objective_digest.to_string(),
+-        "prior_digest":moments.contract().prior_digest.to_string(),
+-        "statistics_digest":solution.statistics_digest.to_string(),
+-        "source_head_digest":solution.source_head_digest.to_string(),
+-        "sample_count":moments.sample_count(),
+-        "gram_q48_decimal":moments.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-        "rhs_q48_decimal":moments.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-        "minimum_diagonal_margin_q48_decimal":moments.minimum_diagonal_margin_q48().to_string(),
+-        "maximum_normal_residual_q72_decimal":solution.maximum_normal_residual_q72.to_string(),
+-        "per_action_error_upper_q24_decimal":solution.per_action_error_upper_q24.to_string(),
+-        "delta_squared_q48_decimal":solution.delta_squared_q48.to_string(),
+-        "candidate":{"cell_id":candidate.cell_id().as_str(), "generation":candidate.generation().get(),
+-            "encoder_digest":candidate.encoder_digest().to_string(), "head_digest":candidate.head_digest().to_string(),
+-            "input_width":candidate.input_width(), "action_width":candidate.action_width(),
+-            "weights_q24":candidate.weights_q24(), "bias_q24":candidate.bias_q24(),
+-            "abstain_threshold_q24":candidate.abstain_threshold_q24()},
+-        "head_installed":false, "action_execution_allowed":false,
+-        "scope":"Checked convex quadratic declaration; no row witness, source truth, privacy, or installation claim",
+-    }));
++    println!(
++        "{}",
++        json!({
++            "profile":"hepta.head-sdd.import-result.research.v1",
++            "request_sha256":Digest32::of_bytes(&input).to_string(),
++            "provenance":{"common_sha256":request.provenance.common_sha256,
++                "packet_sha256":request.provenance.packet_sha256,
++                "canonical_candidate_sha256":request.provenance.canonical_candidate_sha256},
++            "shards":shard_results,
++            "contract_digest":moments.contract().digest()?.to_string(),
++            "objective_digest":moments.contract().objective_digest.to_string(),
++            "prior_digest":moments.contract().prior_digest.to_string(),
++            "statistics_digest":solution.statistics_digest.to_string(),
++            "source_head_digest":solution.source_head_digest.to_string(),
++            "sample_count":moments.sample_count(),
++            "gram_q48_decimal":moments.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++            "rhs_q48_decimal":moments.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++            "minimum_diagonal_margin_q48_decimal":moments.minimum_diagonal_margin_q48().to_string(),
++            "maximum_normal_residual_q72_decimal":solution.maximum_normal_residual_q72.to_string(),
++            "per_action_error_upper_q24_decimal":solution.per_action_error_upper_q24.to_string(),
++            "delta_squared_q48_decimal":solution.delta_squared_q48.to_string(),
++            "candidate":{"cell_id":candidate.cell_id().as_str(), "generation":candidate.generation().get(),
++                "encoder_digest":candidate.encoder_digest().to_string(), "head_digest":candidate.head_digest().to_string(),
++                "input_width":candidate.input_width(), "action_width":candidate.action_width(),
++                "weights_q24":candidate.weights_q24(), "bias_q24":candidate.bias_q24(),
++                "abstain_threshold_q24":candidate.abstain_threshold_q24()},
++            "head_installed":false, "action_execution_allowed":false,
++            "scope":"Checked convex quadratic declaration; no row witness, source truth, privacy, or installation claim",
++        })
++    );
+     Ok(())
+ }
+diff --git a/codex-rs/hepta-neuron/src/head_ridge.rs b/codex-rs/hepta-neuron/src/head_ridge.rs
+index 8d9cfd54..f5127970 100644
+--- a/codex-rs/hepta-neuron/src/head_ridge.rs
++++ b/codex-rs/hepta-neuron/src/head_ridge.rs
+@@ -15,9 +15,9 @@ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
+ use crate::CellHeadV1;
+-use crate::HeadStatisticsV1;
+ use crate::HeadLearningContractV1;
+ use crate::HeadSddMomentsV1;
++use crate::HeadStatisticsV1;
+ use crate::MAX_CELL_HEAD_Q24_V1;
+ use crate::canonical_cell_head_digest_v1;
+ 
+@@ -123,11 +123,17 @@ pub fn compile_head_ridge_v1(
+     prior: &CellHeadV1,
+     config: &HeadRidgeConfigV1,
+ ) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+-    compile_ridge_moments(RidgeMoments {
+-        contract: statistics.contract(), sample_count: statistics.sample_count(),
+-        gram_q48: statistics.gram_q48(), rhs_q48: statistics.rhs_q48(),
+-        digest: statistics.digest().map_err(|_| HeadRidgeErrorV1::Binding)?,
+-    }, prior, config)
++    compile_ridge_moments(
++        RidgeMoments {
++            contract: statistics.contract(),
++            sample_count: statistics.sample_count(),
++            gram_q48: statistics.gram_q48(),
++            rhs_q48: statistics.rhs_q48(),
++            digest: statistics.digest().map_err(|_| HeadRidgeErrorV1::Binding)?,
++        },
++        prior,
++        config,
++    )
+ }
+ 
+ /// Solve a checked convex quadratic declaration, without claiming honest rows.
+@@ -137,10 +143,17 @@ pub fn compile_head_sdd_ridge_v1(
+     prior: &CellHeadV1,
+     config: &HeadRidgeConfigV1,
+ ) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+-    compile_ridge_moments(RidgeMoments {
+-        contract: moments.contract(), sample_count: moments.sample_count(),
+-        gram_q48: moments.gram_q48(), rhs_q48: moments.rhs_q48(), digest: moments.digest(),
+-    }, prior, config)
++    compile_ridge_moments(
++        RidgeMoments {
++            contract: moments.contract(),
++            sample_count: moments.sample_count(),
++            gram_q48: moments.gram_q48(),
++            rhs_q48: moments.rhs_q48(),
++            digest: moments.digest(),
++        },
++        prior,
++        config,
++    )
+ }
+ 
+ // Only the two checked concrete types above can reach this private view.
+diff --git a/codex-rs/hepta-neuron/src/head_sdd_moments.rs b/codex-rs/hepta-neuron/src/head_sdd_moments.rs
+index eff45d65..623ec822 100644
+--- a/codex-rs/hepta-neuron/src/head_sdd_moments.rs
++++ b/codex-rs/hepta-neuron/src/head_sdd_moments.rs
+@@ -65,7 +65,10 @@ impl HeadSddMomentsV1 {
+     ) -> Result<Self, HeadSddMomentsErrorV1> {
+         use HeadSddMomentsErrorV1 as E;
+         let contract_digest = contract.digest().map_err(|_| E::InvalidContract)?;
+-        if contract.feature_width > MAX_WIDTH || sample_ids.is_empty() || sample_ids.len() > MAX_ROWS {
++        if contract.feature_width > MAX_WIDTH
++            || sample_ids.is_empty()
++            || sample_ids.len() > MAX_ROWS
++        {
+             return Err(E::Capacity);
+         }
+         if sample_ids.iter().any(|id| id.is_zero()) {
+@@ -91,7 +94,11 @@ impl HeadSddMomentsV1 {
+         for row in 0..width {
+             for col in 0..width {
+                 let value = gram_q48[row * width + col];
+-                let limit = if row == bias || col == bias { bias_cross_bound } else { bound };
++                let limit = if row == bias || col == bias {
++                    bias_cross_bound
++                } else {
++                    bound
++                };
+                 if value.unsigned_abs() > limit as u128 {
+                     return Err(E::MomentRange);
+                 }
+@@ -105,7 +112,11 @@ impl HeadSddMomentsV1 {
+         }
+         for action in rhs_q48.chunks_exact(width) {
+             for (feature, value) in action.iter().enumerate() {
+-                let limit = if feature == bias { bias_cross_bound } else { bound };
++                let limit = if feature == bias {
++                    bias_cross_bound
++                } else {
++                    bound
++                };
+                 if value.unsigned_abs() > limit as u128 {
+                     return Err(E::MomentRange);
+                 }
+@@ -120,50 +131,88 @@ impl HeadSddMomentsV1 {
+             for col in 0..width {
+                 if row != col {
+                     off_diagonal = off_diagonal
+-                        .checked_add(gram_q48[row * width + col].checked_abs().ok_or(E::ArithmeticOverflow)?)
++                        .checked_add(
++                            gram_q48[row * width + col]
++                                .checked_abs()
++                                .ok_or(E::ArithmeticOverflow)?,
++                        )
+                         .ok_or(E::ArithmeticOverflow)?;
+                 }
+             }
+-            let margin = gram_q48[row * width + row].checked_sub(off_diagonal).ok_or(E::ArithmeticOverflow)?;
++            let margin = gram_q48[row * width + row]
++                .checked_sub(off_diagonal)
++                .ok_or(E::ArithmeticOverflow)?;
+             if margin < 0 {
+                 return Err(E::NotDiagonallyDominant);
+             }
+             minimum_margin = minimum_margin.min(margin);
+         }
+-        Ok(Self { contract, contract_digest, samples, gram_q48, rhs_q48,
+-                  minimum_diagonal_margin_q48: minimum_margin })
++        Ok(Self {
++            contract,
++            contract_digest,
++            samples,
++            gram_q48,
++            rhs_q48,
++            minimum_diagonal_margin_q48: minimum_margin,
++        })
+     }
+ 
+-    pub fn contract(&self) -> &HeadLearningContractV1 { &self.contract }
+-    pub fn sample_count(&self) -> usize { self.samples.len() }
+-    pub fn sample_ids(&self) -> &BTreeSet<Digest32> { &self.samples }
+-    pub fn gram_q48(&self) -> &[i128] { &self.gram_q48 }
+-    pub fn rhs_q48(&self) -> &[i128] { &self.rhs_q48 }
+-    pub fn minimum_diagonal_margin_q48(&self) -> i128 { self.minimum_diagonal_margin_q48 }
++    pub fn contract(&self) -> &HeadLearningContractV1 {
++        &self.contract
++    }
++    pub fn sample_count(&self) -> usize {
++        self.samples.len()
++    }
++    pub fn sample_ids(&self) -> &BTreeSet<Digest32> {
++        &self.samples
++    }
++    pub fn gram_q48(&self) -> &[i128] {
++        &self.gram_q48
++    }
++    pub fn rhs_q48(&self) -> &[i128] {
++        &self.rhs_q48
++    }
++    pub fn minimum_diagonal_margin_q48(&self) -> i128 {
++        self.minimum_diagonal_margin_q48
++    }
+ 
+     /// A separate domain avoids presenting declarations as row-witness identities.
+     pub fn digest(&self) -> Digest32 {
+         let mut bytes = b"hepta.head-moments.sdd-declared.q48.v1\0".to_vec();
+         bytes.extend_from_slice(self.contract_digest.as_array());
+         bytes.extend_from_slice(&(self.samples.len() as u64).to_be_bytes());
+-        for id in &self.samples { bytes.extend_from_slice(id.as_array()); }
+-        for value in self.gram_q48.iter().chain(&self.rhs_q48) { bytes.extend_from_slice(&value.to_be_bytes()); }
++        for id in &self.samples {
++            bytes.extend_from_slice(id.as_array());
++        }
++        for value in self.gram_q48.iter().chain(&self.rhs_q48) {
++            bytes.extend_from_slice(&value.to_be_bytes());
++        }
+         Digest32::of_bytes(&bytes)
+     }
+ 
+     /// Positive sums in the same canonical coordinates preserve SDD and PSD.
+     pub fn merge_exact(&self, source: &Self) -> Result<Self, HeadSddMomentsErrorV1> {
+         use HeadSddMomentsErrorV1 as E;
+-        if self.contract != source.contract { return Err(E::ContractMismatch); }
+-        if !self.samples.is_disjoint(&source.samples) { return Err(E::DuplicateSample); }
+-        if self.samples.len() + source.samples.len() > MAX_ROWS { return Err(E::Capacity); }
++        if self.contract != source.contract {
++            return Err(E::ContractMismatch);
++        }
++        if !self.samples.is_disjoint(&source.samples) {
++            return Err(E::DuplicateSample);
++        }
++        if self.samples.len() + source.samples.len() > MAX_ROWS {
++            return Err(E::Capacity);
++        }
+         let sum = |left: &[i128], right: &[i128]| {
+-            left.iter().zip(right).map(|(a, b)| a.checked_add(*b).ok_or(E::ArithmeticOverflow))
++            left.iter()
++                .zip(right)
++                .map(|(a, b)| a.checked_add(*b).ok_or(E::ArithmeticOverflow))
+                 .collect::<Result<Vec<_>, _>>()
+         };
+         Self::from_declared_moments(
+-            self.contract.clone(), self.samples.union(&source.samples).copied().collect(),
+-            sum(&self.gram_q48, &source.gram_q48)?, sum(&self.rhs_q48, &source.rhs_q48)?,
++            self.contract.clone(),
++            self.samples.union(&source.samples).copied().collect(),
++            sum(&self.gram_q48, &source.gram_q48)?,
++            sum(&self.rhs_q48, &source.rhs_q48)?,
+         )
+     }
+ }
+diff --git a/codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs b/codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs
+index a967129d..fbbf4056 100644
+--- a/codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs
+@@ -17,7 +17,10 @@ const Q: i64 = 1 << 24;
+ const Q2: i128 = (Q as i128) * (Q as i128);
+ 
+ fn must<T, E: fmt::Debug>(value: Result<T, E>) -> T {
+-    match value { Ok(value) => value, Err(error) => panic!("fixture: {error:?}") }
++    match value {
++        Ok(value) => value,
++        Err(error) => panic!("fixture: {error:?}"),
++    }
+ }
+ 
+ fn prior() -> CellHeadV1 {
+@@ -26,8 +29,19 @@ fn prior() -> CellHeadV1 {
+     let encoder = Digest32::of_bytes(b"sdd:synthetic-encoder");
+     let weights = vec![Q / 2, Q / 4, 0];
+     let bias = vec![-Q / 2, Q / 8, Q / 4];
+-    let digest = canonical_cell_head_digest_v1(&id, generation, encoder, 1, 1, &weights, &bias, Q / 2);
+-    must(CellHeadV1::new(id, generation, encoder, digest, 1, 1, weights, bias, Q / 2))
++    let digest =
++        canonical_cell_head_digest_v1(&id, generation, encoder, 1, 1, &weights, &bias, Q / 2);
++    must(CellHeadV1::new(
++        id,
++        generation,
++        encoder,
++        digest,
++        1,
++        1,
++        weights,
++        bias,
++        Q / 2,
++    ))
+ }
+ 
+ fn contract() -> HeadLearningContractV1 {
+@@ -40,30 +54,47 @@ fn contract() -> HeadLearningContractV1 {
+         target_units_digest: Digest32::of_bytes(b"sdd:target"),
+         objective_digest: head_ridge_objective_digest_v1(Q as u32),
+         prior_digest: must(head_ridge_prior_digest_v1(&head, &actions)),
+-        generation: head.generation(), feature_width: 1, action_ids: actions,
++        generation: head.generation(),
++        feature_width: 1,
++        action_ids: actions,
+     }
+ }
+ 
+-fn id(value: u8) -> Digest32 { Digest32::of_bytes(&[value]) }
++fn id(value: u8) -> Digest32 {
++    Digest32::of_bytes(&[value])
++}
+ 
+ fn rows() -> Vec<HeadTrainingRowV1> {
+     vec![
+-        HeadTrainingRowV1 { sample_id: id(1), features_q24: vec![-Q], targets_q24: vec![-Q] },
+-        HeadTrainingRowV1 { sample_id: id(2), features_q24: vec![Q], targets_q24: vec![3 * Q] },
++        HeadTrainingRowV1 {
++            sample_id: id(1),
++            features_q24: vec![-Q],
++            targets_q24: vec![-Q],
++        },
++        HeadTrainingRowV1 {
++            sample_id: id(2),
++            features_q24: vec![Q],
++            targets_q24: vec![3 * Q],
++        },
+     ]
+ }
+ 
+ fn import(rows: &[HeadTrainingRowV1]) -> HeadSddMomentsV1 {
+     let statistics = must(HeadStatisticsV1::from_rows(contract(), rows));
+     must(HeadSddMomentsV1::from_declared_moments(
+-        contract(), rows.iter().map(|row| row.sample_id).collect(),
+-        statistics.gram_q48().to_vec(), statistics.rhs_q48().to_vec(),
++        contract(),
++        rows.iter().map(|row| row.sample_id).collect(),
++        statistics.gram_q48().to_vec(),
++        statistics.rhs_q48().to_vec(),
+     ))
+ }
+ 
+ fn config() -> HeadRidgeConfigV1 {
+-    HeadRidgeConfigV1 { regularization_q24: Q as u32,
+-        maximum_delta_squared_q48: (4 * Q2) as u128, maximum_per_action_error_q24: 0 }
++    HeadRidgeConfigV1 {
++        regularization_q24: Q as u32,
++        maximum_delta_squared_q48: (4 * Q2) as u128,
++        maximum_per_action_error_q24: 0,
++    }
+ }
+ 
+ #[test]
+@@ -93,36 +124,74 @@ fn weak_sdd_shards_merge_in_either_order_with_identical_declaration() {
+     assert_eq!(merged, import(&data));
+     assert_eq!(merged.digest(), import(&data).digest());
+     assert_eq!(merged.sample_ids().len(), 2);
+-    assert_eq!(left.merge_exact(&left), Err(HeadSddMomentsErrorV1::DuplicateSample));
++    assert_eq!(
++        left.merge_exact(&left),
++        Err(HeadSddMomentsErrorV1::DuplicateSample)
++    );
+     let mut other_contract = contract();
+     other_contract.target_units_digest = Digest32::of_bytes(b"different-units");
+-    let other = must(HeadSddMomentsV1::from_declared_moments(other_contract, vec![id(3)],
+-        right.gram_q48().to_vec(), right.rhs_q48().to_vec()));
+-    assert_eq!(left.merge_exact(&other), Err(HeadSddMomentsErrorV1::ContractMismatch));
++    let other = must(HeadSddMomentsV1::from_declared_moments(
++        other_contract,
++        vec![id(3)],
++        right.gram_q48().to_vec(),
++        right.rhs_q48().to_vec(),
++    ));
++    assert_eq!(
++        left.merge_exact(&other),
++        Err(HeadSddMomentsErrorV1::ContractMismatch)
++    );
+ }
+ 
+ #[test]
+ fn declaration_rejects_sample_shape_and_contract_boundaries() {
+     use HeadSddMomentsErrorV1 as E;
+     let good = import(&rows());
+-    let check_ids = |ids| HeadSddMomentsV1::from_declared_moments(contract(), ids,
+-        good.gram_q48().to_vec(), good.rhs_q48().to_vec());
++    let check_ids = |ids| {
++        HeadSddMomentsV1::from_declared_moments(
++            contract(),
++            ids,
++            good.gram_q48().to_vec(),
++            good.rhs_q48().to_vec(),
++        )
++    };
+     assert_eq!(check_ids(vec![]), Err(E::Capacity));
+     assert_eq!(check_ids(vec![id(1); MAX_ROWS + 1]), Err(E::Capacity));
+     assert_eq!(check_ids(vec![id(1), id(1)]), Err(E::DuplicateSample));
+-    assert_eq!(check_ids(vec![id(1), Digest32::ZERO]), Err(E::InvalidSample));
+-    assert_eq!(HeadSddMomentsV1::from_declared_moments(contract(), vec![id(1), id(2)],
+-        vec![Q2; 3], vec![0; 2]), Err(E::Shape));
+-    assert_eq!(HeadSddMomentsV1::from_declared_moments(contract(), vec![id(1), id(2)],
+-        good.gram_q48().to_vec(), vec![0]), Err(E::Shape));
+-    let mut bad = contract(); bad.feature_width = 65;
+-    assert_eq!(HeadSddMomentsV1::from_declared_moments(bad, vec![id(1)], vec![], vec![]), Err(E::InvalidContract));
++    assert_eq!(
++        check_ids(vec![id(1), Digest32::ZERO]),
++        Err(E::InvalidSample)
++    );
++    assert_eq!(
++        HeadSddMomentsV1::from_declared_moments(
++            contract(),
++            vec![id(1), id(2)],
++            vec![Q2; 3],
++            vec![0; 2]
++        ),
++        Err(E::Shape)
++    );
++    assert_eq!(
++        HeadSddMomentsV1::from_declared_moments(
++            contract(),
++            vec![id(1), id(2)],
++            good.gram_q48().to_vec(),
++            vec![0]
++        ),
++        Err(E::Shape)
++    );
++    let mut bad = contract();
++    bad.feature_width = 65;
++    assert_eq!(
++        HeadSddMomentsV1::from_declared_moments(bad, vec![id(1)], vec![], vec![]),
++        Err(E::InvalidContract)
++    );
+ }
+ 
+ #[test]
+ fn exact_moment_gate_rejects_invalid_bias_units_range_symmetry_and_sdd() {
+     use HeadSddMomentsErrorV1 as E;
+-    let check = |g, t| HeadSddMomentsV1::from_declared_moments(contract(), vec![id(1), id(2)], g, t);
++    let check =
++        |g, t| HeadSddMomentsV1::from_declared_moments(contract(), vec![id(1), id(2)], g, t);
+     let g = vec![2 * Q2, 0, 0, 2 * Q2];
+     let cases = [
+         (vec![2 * Q2, Q as i128, 0, 2 * Q2], E::AsymmetricGram),
+@@ -133,7 +202,9 @@ fn exact_moment_gate_rejects_invalid_bias_units_range_symmetry_and_sdd() {
+         (vec![2 * Q2, 0, 0, 2 * Q2 + 1], E::BiasMoment),
+         (vec![2 * Q2, 1, 1, 2 * Q2], E::BiasMoment),
+     ];
+-    for (bad, error) in cases { assert_eq!(check(bad, vec![0, 0]), Err(error)); }
++    for (bad, error) in cases {
++        assert_eq!(check(bad, vec![0, 0]), Err(error));
++    }
+     assert_eq!(check(g.clone(), vec![0, 1]), Err(E::BiasMoment));
+     assert_eq!(check(g.clone(), vec![129 * Q2, 0]), Err(E::MomentRange));
+     assert_eq!(check(g, vec![0, 16 * Q2 + Q as i128]), Err(E::MomentRange));
+@@ -141,25 +212,44 @@ fn exact_moment_gate_rejects_invalid_bias_units_range_symmetry_and_sdd() {
+ 
+ #[test]
+ fn true_row_psd_without_sdd_is_explicitly_rejected_by_restricted_import() {
+-    let data = [HeadTrainingRowV1 { sample_id: id(8), features_q24: vec![2 * Q], targets_q24: vec![Q] }];
++    let data = [HeadTrainingRowV1 {
++        sample_id: id(8),
++        features_q24: vec![2 * Q],
++        targets_q24: vec![Q],
++    }];
+     let actual = must(HeadStatisticsV1::from_rows(contract(), &data));
+     // (2,1)(2,1)^T is PSD, but its bias row has 1 < |2|.
+-    assert_eq!(HeadSddMomentsV1::from_declared_moments(contract(), vec![id(8)],
+-        actual.gram_q48().to_vec(), actual.rhs_q48().to_vec()),
+-        Err(HeadSddMomentsErrorV1::NotDiagonallyDominant));
++    assert_eq!(
++        HeadSddMomentsV1::from_declared_moments(
++            contract(),
++            vec![id(8)],
++            actual.gram_q48().to_vec(),
++            actual.rhs_q48().to_vec()
++        ),
++        Err(HeadSddMomentsErrorV1::NotDiagonallyDominant)
++    );
+ }
+ 
+ #[test]
+ fn sdd_does_not_assert_joint_row_realizability_or_honest_moments() {
+     // n=1 and zero feature mean would force x=0, yet Gxx=Q² here.
+     // The admitted 2x2 positive-definite quadratic has rank 2 > n.
+-    let declaration = must(HeadSddMomentsV1::from_declared_moments(contract(), vec![id(9)],
+-        vec![Q2, 0, 0, Q2], vec![0, 0]));
++    let declaration = must(HeadSddMomentsV1::from_declared_moments(
++        contract(),
++        vec![id(9)],
++        vec![Q2, 0, 0, Q2],
++        vec![0, 0],
++    ));
+     assert_eq!(declaration.minimum_diagonal_margin_q48(), Q2);
+     let good = import(&rows());
+-    let mut forged_g = good.gram_q48().to_vec(); forged_g[0] += 4 * Q2;
+-    let forged = must(HeadSddMomentsV1::from_declared_moments(contract(),
+-        good.sample_ids().iter().copied().collect(), forged_g, good.rhs_q48().to_vec()));
++    let mut forged_g = good.gram_q48().to_vec();
++    forged_g[0] += 4 * Q2;
++    let forged = must(HeadSddMomentsV1::from_declared_moments(
++        contract(),
++        good.sample_ids().iter().copied().collect(),
++        forged_g,
++        good.rhs_q48().to_vec(),
++    ));
+     assert_ne!(good.digest(), forged.digest());
+     let a = must(compile_head_sdd_ridge_v1(&good, &prior(), &config()));
+     let b = must(compile_head_sdd_ridge_v1(&forged, &prior(), &config()));
+@@ -170,10 +260,22 @@ fn sdd_does_not_assert_joint_row_realizability_or_honest_moments() {
+ #[test]
+ fn imported_path_keeps_actual_lambda_prior_and_delta_gates() {
+     let good = import(&rows());
+-    let mut cfg = config(); cfg.regularization_q24 = 0;
+-    assert_eq!(compile_head_sdd_ridge_v1(&good, &prior(), &cfg), Err(HeadRidgeErrorV1::InvalidRegularization));
+-    cfg = config(); cfg.regularization_q24 += 1;
+-    assert_eq!(compile_head_sdd_ridge_v1(&good, &prior(), &cfg), Err(HeadRidgeErrorV1::Binding));
+-    cfg = config(); cfg.maximum_delta_squared_q48 = 0;
+-    assert_eq!(compile_head_sdd_ridge_v1(&good, &prior(), &cfg), Err(HeadRidgeErrorV1::TrustRegion));
++    let mut cfg = config();
++    cfg.regularization_q24 = 0;
++    assert_eq!(
++        compile_head_sdd_ridge_v1(&good, &prior(), &cfg),
++        Err(HeadRidgeErrorV1::InvalidRegularization)
++    );
++    cfg = config();
++    cfg.regularization_q24 += 1;
++    assert_eq!(
++        compile_head_sdd_ridge_v1(&good, &prior(), &cfg),
++        Err(HeadRidgeErrorV1::Binding)
++    );
++    cfg = config();
++    cfg.maximum_delta_squared_q48 = 0;
++    assert_eq!(
++        compile_head_sdd_ridge_v1(&good, &prior(), &cfg),
++        Err(HeadRidgeErrorV1::TrustRegion)
++    );
+ }

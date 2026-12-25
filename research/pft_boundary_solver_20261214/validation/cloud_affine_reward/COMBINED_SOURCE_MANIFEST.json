@@ -1,0 +1,29 @@
+{
+  "sha256": "552c5d043fe1c1660a6b400e0b6ee3e6293b72200e437ba956bd5d7bc25fdaab",
+  "bytes": 100319,
+  "workers": {
+    "affine": {
+      "sha256": "fe2bc78fbee4834c350a898383aff0b5d96764e921e252ac3db632b1125d7372",
+      "bytes": 37153,
+      "original_file": "affine_cloud_task.py"
+    },
+    "reward": {
+      "sha256": "ad6bc287faff0b8211118c6ff5913bff8b91c49ce274beee82d5ce87e7c969a4",
+      "bytes": 35213,
+      "original_file": "reward_cloud_task.py"
+    }
+  },
+  "artifacts": [
+    "combined_results.json",
+    "combined_manifest.json",
+    "cloud_results.zip"
+  ],
+  "requirements": [
+    "Python >= 3.10",
+    "numpy",
+    "scipy",
+    "mpmath"
+  ],
+  "device": "cpu",
+  "timeout_seconds": 480
+}

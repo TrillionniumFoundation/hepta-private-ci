@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.stats-only.native-validation-summary.v1",
+  "commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+  "tree": "de44cda6c655cbf92bedb8b3e1ca4449ae82c3e7",
+  "host": "rog",
+  "controller_job_id": "1a2754934f6-10ced-19efd",
+  "controller_request_digest": "590b9e01a574e438384d1fccdd3a3b4e4bf853ddcd6f13b55faee2dd6b42bc6c",
+  "terminal_state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "scope": "SDD checked declared-moment import; no raw rows, seeds, or probes passed to the native process; declarations do not prove data authenticity",
+  "stages": [
+    {
+      "stage": "build",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 4.916946807992645,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 898,
+      "stderr_sha256": "304e31778a4b073beaf0962f7490466e7939a63932265d16587ceb0ab3d49ac0"
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.119870678987354,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 48002,
+      "stderr_sha256": "70ef40f01df21a3dbe7ed8fa1ac442a0847b7b3c3673f181e0ab3df3feb35293",
+      "summary_lines": [
+        "     Summary [   6.984s] 334 tests run: 334 passed, 0 skipped"
+      ]
+    },
+    {
+      "stage": "conformance",
+      "argv": [
+        "/usr/bin/python3",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/stats_only_import/stats_conformance.py",
+        "run",
+        "--fixture",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/stats_only_import/fixture",
+        "--binary",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile",
+        "--output",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/attempt1/conformance-results"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.06413814192637801,
+      "stdout_bytes": 4130,
+      "stdout_sha256": "336554500064ba9b9e183bba03ba9414fc171168c94bd7399ffe7d564da78cb2",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "fix",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 8.609939767979085,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 946,
+      "stderr_sha256": "a5fc7e0eb72f6775a133519329dc91d688d84a7b4c9c19caf91e37c7c24a2b57"
+    },
+    {
+      "stage": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "e57464dc4df042e6ec18303d4d27e2db3748d15c"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.15022582199890167,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tests": {
+    "full_project": true,
+    "passed": 334,
+    "skipped": 0,
+    "nextest_seconds": 6.984
+  },
+  "conformance": {
+    "fixture_count": 3,
+    "check_count": 27,
+    "checks_all_true": true,
+    "runs": {
+      "bad_asymmetric": {
+        "input_sha256": "cd0e39ecad29705b09e4bbd2e1f810c53ed14bafd09378dfdf07cc4ab93bb49f",
+        "returncode": 1,
+        "stderr_sha256": "74046a0377dea2acc33fd6cb57cf821253d533ec09eeff9f09a6cfdf866b0734",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "bad_sdd": {
+        "input_sha256": "04fac967b92dd25088823857a8fdd84b3234c6d5ef290c3c04cf85c3c9158853",
+        "returncode": 1,
+        "stderr_sha256": "285e84fd563004fd2a4e0e923de5bcb9f10dc12cfa2f421959b896b7e7dfdf5c",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "baseline": {
+        "input_sha256": "a45fa6d51359b4646752fec185693385e1511bcb1a2f4d302487d90c79216ead",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d813e8164351d9e4314765f17fc35e1e65d37dab7beeb6f4acb1630fb43fc95e"
+      }
+    },
+    "candidate_head_digest": "8b8ae201569d05f9e63211de0efa117b635a7fccf9810159e1293d15424e0668",
+    "same_candidate_as_previous_row_witness_native": true,
+    "maximum_normal_residual_q72": "52565451900715008",
+    "per_action_error_upper_q24": "36",
+    "delta_squared_q48": "312585986475541",
+    "consumer_executed_in_this_run": false
+  },
+  "binary": {
+    "path": "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile",
+    "bytes": 16461792,
+    "sha256": "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.43"
+    ]
+  },
+  "abi": {
+    "format": "ELF64 x86_64",
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "referenced_glibc_versions": [
+      "2.2.5",
+      "2.3",
+      "2.3.4",
+      "2.14",
+      "2.16",
+      "2.18",
+      "2.28",
+      "2.30",
+      "2.32",
+      "2.33",
+      "2.34"
+    ],
+    "highest_referenced_glibc_version": "2.34",
+    "colab_execution_performed": false,
+    "colab_compatibility": "Conditional on target x86_64, matching loader and libraries, and required symbol versions; target currently untested"
+  },
+  "source_stage_attestation": "SOURCE_STAGE_ATTESTATION.json",
+  "fix_fmt_patch": {
+    "path": "25cd342-fix-fmt.patch",
+    "bytes": 31400,
+    "sha256": "00c4b7451778c8c66c0adf99052f6bc942691b8c73bbad36d52ddc38a820a51c",
+    "changed_paths": [
+      "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+      "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "codex-rs/hepta-neuron/src/head_sdd_moments.rs",
+      "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs"
+    ],
+    "tests_repeated_after_fix_fmt": false
+  },
+  "artifacts": {
+    "archive_sha256": "bf5f48249a4d51d9ab9ce141c0c338b7cbb54dcda8e7f28e50946db357754063",
+    "archive_bytes": 80849,
+    "manifest_sha256": "562a2339e0cda465859b7098dd053a04476630dd24ffa1005b49266ffe502abc",
+    "member_count": 51,
+    "all_member_sizes_hashes_verified": true
+  },
+  "timing": {
+    "started_unix_ns": 1797264063915577979,
+    "completed_unix_ns": 1797264089866752518,
+    "pipeline_elapsed_seconds": 25.951174539,
+    "qualification_inner_seconds": 0.023249564925208688,
+    "not_training_performance": true
+  },
+  "thresholds_or_fixture_changed": false,
+  "native_model_installed": false,
+  "old_tests_or_science_qualifiers_repeated_after_format": false
+}

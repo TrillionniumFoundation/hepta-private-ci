@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import pathlib,subprocess,json,hashlib,time\nb=pathlib.Path('/run/user/1000/pft-cloud-interval-20261214-v1');rid='pft-interval-oracle-cpu-20261214-27970-v1'\nsource=b/'interval_package_task.py';assert hashlib.sha256(source.read_bytes()).hexdigest()=='9486ad064b846558c7fa5a28675218697dd888de689ec2382d672a6f9d3e588b'\nplan=json.loads((b/'plan.stdout.json').read_bytes());assert plan.get('ok') is True and plan['result']['state']=='PLANNED' and plan['result']['request_id']==rid\nassert plan['result']['account_identity_sha256']=='1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'\nstages=[('execute',['/home/qian-qi/.local/bin/hepta-compute','execute','--request-id',rid],600),('inspect',['/home/qian-qi/.local/bin/hepta-compute','inspect','--request-id',rid],120),('collect',['/home/qian-qi/.local/bin/hepta-compute','collect','--request-id',rid,'--max-bytes','8388608'],300)]\nfor stage,cmd,timeout in stages:\n print(json.dumps({'phase':'start','stage':stage,'request_id':rid}),flush=True);start=time.monotonic()\n try:p=subprocess.run(cmd,capture_output=True,timeout=timeout);rc=p.returncode;out=p.stdout;err=p.stderr;timed=False\n except subprocess.TimeoutExpired as e:rc=None;out=e.stdout or b'';err=e.stderr or b'';timed=True\n (b/(stage+'.stdout.json')).write_bytes(out);(b/(stage+'.stderr.txt')).write_bytes(err)\n try:j=json.loads(out);inner=j.get('result',{})\n except Exception:j={};inner={}\n record={'stage':stage,'request_id':rid,'returncode':rc,'timed_out':timed,'elapsed_seconds':time.monotonic()-start,'stdout_bytes':len(out),'stdout_sha256':hashlib.sha256(out).hexdigest(),'stderr_bytes':len(err),'ok':j.get('ok'),'state':inner.get('state'),'provider':inner.get('provider'),'account_identity_sha256':inner.get('account_identity_sha256'),'adapter_job_id':inner.get('adapter_job_id'),'outcome':inner.get('outcome'),'error_code':j.get('error',{}).get('code'),'events':[{k:v for k,v in e.items() if k in ['at','event']} for e in inner.get('events',[])]}\n (b/(stage+'.observation.json')).write_text(json.dumps(record,indent=2)+'\\n');print(json.dumps(record),flush=True)\n if rc!=0 or j.get('ok') is not True:break\n if stage in ('execute','inspect') and inner.get('state')!='REMOTE_TERMINAL':break\n"
+    ],
+    "created_unix_ms": 1797259064831,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a274fcf5ff-10ced-199dc",
+    "idempotency_key": "pft-interval-execute-inspect-collect-20261214-v1",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a274fcf5ff-10ced-199dc",
+    "request_digest": "0e38a2459e88b88572dafb4b20c145418d5bba403dbabde0f401e78d91aef019",
+    "request_fingerprint": 1024747335122991237,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a274fcf5ff-10ced-199dc"
+  },
+  "launch": null,
+  "retried_launch": false,
+  "reused": true,
+  "status": {
+    "automatic_retry": false,
+    "job_id": "1a274fcf5ff-10ced-199dc",
+    "outcome": "unknown",
+    "state": "status_unavailable",
+    "status_authoritative": false
+  }
+}

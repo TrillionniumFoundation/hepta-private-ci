@@ -1,0 +1,98 @@
+{
+  "actual_own_packet": {
+    "bytes": 27830,
+    "sha256": "cfaa075450b9d42e1a70665173f4bde033ba5c5425b2794bf7e033087daabacd"
+  },
+  "actual_peer_packet": {
+    "bytes": 27804,
+    "sha256": "e19a5ea799c42657fe48d202c41d187ada09c615567e8d01bc511a7249b013d4"
+  },
+  "all_extracted_files_equal_zip_members": true,
+  "all_six_inputs_equal_frozen_sources_config_actual_rog_packet": true,
+  "candidate_sha256": "a60a6fb871c65f27b35a694d6a1b901801f3e5e5ae472594d4ee6964ae6a3ff5",
+  "controls": {
+    "rejection_controls": {
+      "content_sha_mismatch": {
+        "reason": "content digest",
+        "rejected": true
+      },
+      "duplicate_role": {
+        "reason": "duplicate role",
+        "rejected": true
+      },
+      "matrix_shape": {
+        "reason": "matrix shape",
+        "rejected": true
+      },
+      "missing_participant": {
+        "reason": "missing or extra participant",
+        "rejected": true
+      },
+      "out_of_allocation_sample": {
+        "reason": "allocated sample identities",
+        "rejected": true
+      },
+      "stale_generation_rehashed": {
+        "reason": "stale generation or epoch",
+        "rejected": true
+      },
+      "wrong_common_rehashed": {
+        "reason": "common digest",
+        "rejected": true
+      }
+    },
+    "rejections": 7,
+    "semantic_forgery": {
+      "candidate_sha256": "aea1f079ad60d066da3011425650b5aed547f5d6afbb19c5ba291b698d6ce6ba",
+      "meaning": "content binding is not proof that moments came from declared rows",
+      "structurally_accepted": true,
+      "weights_changed": true
+    }
+  },
+  "core_execution": {
+    "cpu_s": 0.26382722399999997,
+    "machine": "x86_64",
+    "mode": "local",
+    "own_raw_rows_present": true,
+    "peer_raw_rows_present": false,
+    "python": "3.13.18",
+    "role": "colab",
+    "source_sha256": {
+      "affine_transport.py": "8ea1f0609840d660a145e295c47359c9dcac25515f48a1b78a064acc1d13db2c",
+      "peer_round.py": "03a817f01cf9d4a7a5f008e0cdefae719c8e6f03e92c9fbf1a67c4d9875c83a9"
+    },
+    "system": "Linux",
+    "wall_s": 0.27190452299998924
+  },
+  "exact_normal_residual": "0/1",
+  "final_rog_replica_not_yet_audited": true,
+  "local_measurement": {
+    "generation_and_statistics_cpu_s": 0.138571319,
+    "generation_and_statistics_wall_s": 0.1387927760000025,
+    "raw_canonical_rows_json_bytes": 32952,
+    "raw_canonical_rows_sha256": "80aaa7633959d77cfc0fdad7787ad6e202e4c7aef73a5d465c06fd40e35b9aff",
+    "raw_json_includes_sample_ids": false,
+    "raw_local_rows_json_bytes": 32880,
+    "raw_local_rows_sha256": "8307c91697514a14a98e236fffba38fd02aa20e606fb5490e9b1ad872b57f1e5",
+    "raw_rows_transmitted": false,
+    "role": "colab",
+    "rows": 384,
+    "sample_ids_json_bytes": 25729,
+    "statistics_packet_bytes": 27830,
+    "timing_scope": "local row generation, exact moments, packet construction and size accounting"
+  },
+  "outer_worker_wall_ns": 341727522,
+  "provider_artifacts_verified": 3,
+  "provider_request": "pft-peer-colab-own-shard-merge-cpu-20261214-27970-v1",
+  "provider_state": "COLLECTED",
+  "role_id_counts": [
+    384,
+    384
+  ],
+  "role_ids_disjoint": true,
+  "schema": "peer.actual-colab-independent-review.v1",
+  "solve_cpu_s": 0.016829416000000014,
+  "solve_wall_s": 0.01714574699997229,
+  "summary_equal_core_result": true,
+  "zip_members_verified": 10
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.reachability-perturbation.cloud-source.v1",
+  "worker": {
+    "path": "perturbation_cloud_task.py",
+    "bytes": 46317,
+    "sha256": "7e779addf9a65736b4d188efbb987afccfc66a59d19d489b1d77b5e609ebf57f"
+  },
+  "provider_artifacts": [
+    "perturbation_package.zip",
+    "perturbation_package_manifest.json",
+    "perturbation_summary.json"
+  ],
+  "payload": {
+    "qualify_perturbation.py": {
+      "bytes": 24759,
+      "sha256": "1fcb52d8a8c1eed6ed359d41363be2588f49f8da865b5ea423c21f1bf80ef307"
+    },
+    "fixed_inputs.json": {
+      "bytes": 1141,
+      "sha256": "5eec2c81d8da4e056af686a575e6c8b64deddd3efd0593161738f135196591ba"
+    },
+    "PROTOCOL.zh-CN.md": {
+      "bytes": 3928,
+      "sha256": "b93fd4b45a0c5f262fe07a1430eb57c2e6d0be2fd7e0ec8ae66aa91d0d172621"
+    },
+    "source_manifest.json": {
+      "bytes": 587,
+      "sha256": "17e0b10b350c0e61e3a450836227f1ca496ecfda346e5371a0d4f991419ff126"
+    }
+  },
+  "runtime": {
+    "device": "CPU",
+    "dependencies": "Python standard library only",
+    "timeout_seconds": 180,
+    "network_required": false
+  },
+  "qualification_count": 4,
+  "local_results_embedded": false
+}
