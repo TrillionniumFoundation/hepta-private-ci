@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.root.C01-hostdeps.actual-review.v1",
+  "source_commit": "bc294f08cc83b4f3d3ff8bb5676866586ce9dbbe",
+  "authority_commit": "c48ee2b1130d705d4b47209eff8e377dfbe87e2b",
+  "job_id": "1a2af20dcea-d253-29bed",
+  "H_complete": true,
+  "stdout_EOF": 189,
+  "stderr_EOF": 0,
+  "result": {
+    "bytes": 16384,
+    "sha256": "9b658423a7f2043e8e403f1a51008c921b9536f6f5038525930f1a7f381c04d8",
+    "full_root_read": true
+  },
+  "all_10_outputs_full_root_read": true,
+  "new_C01_passed": true,
+  "actual_rustc": 1,
+  "actual_Cargo": 0,
+  "original_Owner_closed": true,
+  "exact_controlled_delta": true,
+  "rlibs_unchanged": 2,
+  "inputs_unchanged": 9,
+  "complete_current_compiler_profiles_equal": true,
+  "old_v16_passed": false,
+  "whole40_passed": false,
+  "three_negative_borrow_cases_run": false,
+  "runtime_memory_audio_run": false,
+  "elapsed_before_RESULT_seconds": 3.320705106,
+  "rmeta": {
+    "bytes": 50751,
+    "sha256": "def959fc902f235701952de00eee06e3412006edfd6983b991d92f8896f643af"
+  },
+  "IO": {
+    "read_bytes": 1524965546,
+    "read_calls": 1876,
+    "write_bytes": 133619,
+    "write_calls": 5
+  },
+  "scope": "This one controlled positive case succeeds with the fixed host dependency directory against the original successful v16 artifacts. Old failure remains. No general claim about every E0463 or compiler soundness."
+}
