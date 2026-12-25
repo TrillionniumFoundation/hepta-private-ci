@@ -262,3 +262,6 @@ async fn learning_runtime_no_update() -> TestResult<()> {
         .run_until(qualification(LearningEvaluationDispositionV1::NoUpdate))
         .await
 }
+
+#[path = "support/learning_fit.rs"]
+mod learning_fit;
