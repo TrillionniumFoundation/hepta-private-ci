@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.direct-restart.completed-colab-cohort.v1",
+  "science_and_qualification_publication": "f6f9c2911f4d53cefdaf874f9cba3bd576612d8f",
+  "science_manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+  "provider": "hepta-runtime Colab",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "owned_resources_released": true,
+  "scientific_executions_per_seed": 1,
+  "original_optimizer_continuation": false,
+  "zero_adam_at_new_step0": true,
+  "original_training_updates": 240,
+  "new_training_updates": 240,
+  "seeds": [
+    {
+      "seed": 17,
+      "candidate_comparison": [
+        {
+          "candidate_id": "original240",
+          "metrics": {
+            "root_ce_eta4": 0.7338116352483003,
+            "root_quality_ce_eta4": 0.7358116352483003,
+            "mean_correct_probability": 0.7309627297221777,
+            "mean_image_mse": 0.027673543312603674,
+            "mean_work": 4.0,
+            "sampled_correct_fraction": 0.73046875,
+            "physical_pngs": 256,
+            "physical_tokens": 256,
+            "model_forward_examples": 256,
+            "qvi_tick_examples": 0,
+            "legacy_moment_max_abs": 0.0,
+            "execution_and_codec_seconds": 0.16835868099951767
+          },
+          "law_sha256": "5a5e70bc3c371da0031148b4426d3dea7887952023eccb00ade346a55219912a",
+          "payload_archive_sha256": "d784f972e296290406be1e983794099aa5fd135f777c612ed4625bc8b9602e62",
+          "model_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64"
+        },
+        {
+          "candidate_id": "explicit_restart240",
+          "metrics": {
+            "root_ce_eta4": 0.7896906076483192,
+            "root_quality_ce_eta4": 0.7916906076483192,
+            "mean_correct_probability": 0.8157201278772703,
+            "mean_image_mse": 0.023451769948693156,
+            "mean_work": 4.0,
+            "sampled_correct_fraction": 0.81640625,
+            "physical_pngs": 256,
+            "physical_tokens": 256,
+            "model_forward_examples": 256,
+            "qvi_tick_examples": 0,
+            "legacy_moment_max_abs": 0.0,
+            "execution_and_codec_seconds": 0.18084571500003221
+          },
+          "law_sha256": "8caf4f2f8a8711a24ef2a9d830843d9825789b338008bef70f37ab2d0329025c",
+          "payload_archive_sha256": "b041375509a176cc51f486f50f4bc66ff5172340881857725ed8361401436867",
+          "model_checkpoint_sha256": "21c82322877db800e53d9941e0215231bc1e50fe5d341313cab43d36ecd19291"
+        }
+      ],
+      "restart_minus_original_ce": 0.055878972400018934,
+      "new_optimizer_seconds": 1.118908544000078,
+      "total_lineage_optimizer_seconds": 2.1198900699996557,
+      "total_lineage_updates": 480,
+      "stages": [
+        {
+          "name": "training",
+          "status": "completed",
+          "elapsed_seconds": 1.284344978000263
+        },
+        {
+          "name": "fixed_validation",
+          "status": "completed",
+          "elapsed_seconds": 0.4183302330002334
+        }
+      ],
+      "physical_png_members_verified": 512,
+      "physical_token_members_verified": 512,
+      "complete_240_history_retained": true,
+      "checkpoint_sha256": "21c82322877db800e53d9941e0215231bc1e50fe5d341313cab43d36ecd19291",
+      "original_provider_receipt_sha256": "b14476be78e234ae10c44ae105db0838d79bd5a3933b09981e97404c8684a3ec"
+    },
+    {
+      "seed": 71,
+      "candidate_comparison": [
+        {
+          "candidate_id": "original240",
+          "metrics": {
+            "root_ce_eta4": 0.7323644921436463,
+            "root_quality_ce_eta4": 0.7343644921436463,
+            "mean_correct_probability": 0.7272376867380066,
+            "mean_image_mse": 0.02736622214913139,
+            "mean_work": 4.0,
+            "sampled_correct_fraction": 0.73828125,
+            "physical_pngs": 256,
+            "physical_tokens": 256,
+            "model_forward_examples": 256,
+            "qvi_tick_examples": 0,
+            "legacy_moment_max_abs": 0.0,
+            "execution_and_codec_seconds": 0.16578495799998905
+          },
+          "law_sha256": "9040a7cb13451564a3d82fe1cad057748672111352b9aa3a538011101fd8ae3a",
+          "payload_archive_sha256": "5144f2ddd0602ec3c17874d13324f75b76d9dc5fca5249bf53d689cb6477b7c5",
+          "model_checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6"
+        },
+        {
+          "candidate_id": "explicit_restart240",
+          "metrics": {
+            "root_ce_eta4": 0.798319540895856,
+            "root_quality_ce_eta4": 0.800319540895856,
+            "mean_correct_probability": 0.8279794588720932,
+            "mean_image_mse": 0.023786447698086417,
+            "mean_work": 4.0,
+            "sampled_correct_fraction": 0.83203125,
+            "physical_pngs": 256,
+            "physical_tokens": 256,
+            "model_forward_examples": 256,
+            "qvi_tick_examples": 0,
+            "legacy_moment_max_abs": 0.0,
+            "execution_and_codec_seconds": 0.1328275010000084
+          },
+          "law_sha256": "08f2fce1f184ae25c7438a83d4055657dde98368c5c189e14da603477786b45d",
+          "payload_archive_sha256": "d0d11f6126003d06296b11a2340dba4f05f2a3e7bb8a7dea744caad18473c79b",
+          "model_checkpoint_sha256": "53aa34d40daf498d417267bfc15ae2ba41d71e9ae589bbf8de6ff5db00f7e4ae"
+        }
+      ],
+      "restart_minus_original_ce": 0.0659550487522097,
+      "new_optimizer_seconds": 1.1527179780000267,
+      "total_lineage_optimizer_seconds": 2.154056140000165,
+      "total_lineage_updates": 480,
+      "stages": [
+        {
+          "name": "training",
+          "status": "completed",
+          "elapsed_seconds": 1.3188001749999785
+        },
+        {
+          "name": "fixed_validation",
+          "status": "completed",
+          "elapsed_seconds": 0.3659693799999957
+        }
+      ],
+      "physical_png_members_verified": 512,
+      "physical_token_members_verified": 512,
+      "complete_240_history_retained": true,
+      "checkpoint_sha256": "53aa34d40daf498d417267bfc15ae2ba41d71e9ae589bbf8de6ff5db00f7e4ae",
+      "original_provider_receipt_sha256": "2bd37ec20f3cacd56ca27ace306b217c865d2eeccb8276cb05c488238e81b082"
+    }
+  ],
+  "new_selection_performed": false,
+  "old_study_choices_unchanged": true,
+  "confirmation_forward_examples": 0,
+  "fresh_generalization_claim": false,
+  "all_scientific_source_and_inputs_preserved": true,
+  "all_original_failures_preserved": true,
+  "runtime_environment_reconnection_after_completion_required_only_byte_retrieval_not_science_retry": true
+}
