@@ -53,6 +53,8 @@ Direct dependencies:
 - `learning.ledger`
 - `learning.artifacts`
 - `kernel.evidence`
+- `utility.ndu` (bounded MP1 research owner only)
+- `learning.operator` (immutable empirical joint evaluation)
 
 Authoritative write domains:
 
@@ -82,6 +84,23 @@ Ingress validates identity, version, size, scope and revision before domain logi
 Adapters translate one registered contract, verify final payload and grant immediately before the boundary, invoke one downstream capability, and map the observed terminal outcome. Queue acceptance or handler completion is never inferred as external success. Component interfaces support deterministic fixtures and fault injection.
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
+
+### MP1 joint-value qualification composition
+
+The existing `codex-hepta-shadow-qualification` package is assigned to `learning.eval`
+by `CARGO_BINDINGS.json`. Its MP1 adapter composes the immutable joint Bellman
+evaluator with the in-memory MP1 research session in `codex-hepta-ndu`. The NDU
+package does not depend on the qualification evaluator. The adapter binds the
+complete owner context, an explicitly sourced state encoding, four named modality
+actions and an independent Emit value before invoking the original owner once.
+It preserves policy eligibility, decoder reserve and pending actual-execution
+acknowledgments, and returns `DENY_ALL` authority.
+
+This path does not call an NDU durable projection writer or an external effect,
+install a production caller, authenticate encoder semantics, or select an artifact.
+It closes a research qualification composition gap only. The API, exact scope and
+validation commands are recorded in the
+[MP1 joint adapter implementation note](../../../experiments/multimodal_output_portfolio/native_joint_20261223/MP1_JOINT_ADAPTER_20261225_ZH.md).
 
 ### Multiscale DecisionCell integration target
 
