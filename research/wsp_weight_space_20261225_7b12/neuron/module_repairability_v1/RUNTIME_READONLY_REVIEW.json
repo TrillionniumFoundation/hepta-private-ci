@@ -1,0 +1,98 @@
+{
+  "commit": "99c5fa684ee116d0ccda9149575d67d36910f9c8",
+  "files": {
+    "codex-rs/hepta-neuron/src/runtime.rs": {
+      "bytes": 15566,
+      "git_blob_sha": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a"
+    },
+    "codex-rs/hepta-neuron/src/task_head_native.rs": {
+      "bytes": 12910,
+      "git_blob_sha": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227"
+    },
+    "codex-rs/hepta-neuron/src/weight_edit.rs": {
+      "bytes": 12185,
+      "git_blob_sha": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "sha256": "fe20f12d3c77cbca9cc50e135cbeb3811aad9a0bb355f2e581a7fb9b4b049461"
+    }
+  },
+  "product_binding_evidence": {
+    "conclusion": "No actual production caller or loaded checkpoint execution evidence is supplied by these reviewed files. This bounded search is not a proof of repository-wide absence.",
+    "needed": [
+      "Exact consuming call site and model/checkpoint/source identity",
+      "Validated feature/decoder mapping and original arithmetic/backend profile",
+      "Actual candidate application via its own typed owner and rollback receipt",
+      "Independent end-to-end quality and full resource/cost gates"
+    ],
+    "reviewed_runtime": "runtime.rs has config head/weights digests and model-request/port lifecycle. The two specific function/type symbols do not occur in the selected runtime/readiness/implementation-map/technical files searched."
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer_new_calls": {
+    "DP": 0,
+    "Rust_build": 0,
+    "gradient": 0,
+    "model": 0,
+    "native": 0,
+    "new_worlds": 0
+  },
+  "schema": "hepta-module-repairability-readonly-review-v1",
+  "scope": "Source and retrieval-byte review only. No Rust compilation, model, optimizer, DP, solver, native call or new sample.",
+  "task_head_native": {
+    "domain": {
+      "authority": "DENY_ALL",
+      "classes": "2..256",
+      "feature_layout": "concat-text-image-product-absolute-difference-cosine-v1",
+      "feature_width": "5..4096 and (width-1) divisible by4",
+      "mode": "SHADOW_ONLY",
+      "parameter_format": "gate/down/up/task contiguous little-endian F32",
+      "parameters_max": 262144,
+      "rank": "1..16",
+      "state": "zero_state_only"
+    },
+    "entry": [
+      "LoadedTaskHeadV1::from_artifact",
+      "LoadedTaskHeadV1::predict"
+    ],
+    "implemented": [
+      "Loads only bounded external byte slices with an external expected manifest digest; exact payload bytes/hash/shape and finite F32 parameters are verified before immutable Vec ownership. It resolves no payload paths.",
+      "Manifest denies unknown fields, fixes shadow/deny authority and required text+image mask. Prediction checks the complete feature-identity tuple, presence mask, shape and finite values before arithmetic.",
+      "F32 I/O with explicit F64 affine accumulation, F64 sigmoid and bounded-work erf GELU, rounded intermediate F32, stable softmax and strict-greater first-index tie. accepted means confidence threshold only."
+    ],
+    "limits": [
+      "This is a different zero-state multimodal task-head architecture, not the Pocket unmerged RowLoRA/GELU/ACT head and not E6 belief/continuation control.",
+      "Stored source-head pins and revocation_epoch are validated identifiers/equality fields, not live provenance or current revocation lookup; consuming owner must provide current trusted bindings.",
+      "The custom erf path and mixed F32/F64 arithmetic need source/build/numerical qualification against any proposed actual backend. Naming GELU-erf does not establish bit equality to Torch/ROCm or a quantified output enclosure.",
+      "No recurrent belief state, reset/first-passage process, NDU value, action or effect authority is granted."
+    ]
+  },
+  "three_models_must_stay_separate": [
+    "Current Rust zero-state task-head artifact",
+    "Research E6 hidden48/belief/continuation JSON model",
+    "Pocket4 six-factor F32 RowLoRA/ACT adapter"
+  ],
+  "weight_edit": {
+    "domain": {
+      "augmented_width_max": 257,
+      "edit_target": "caller-supplied frozen affine head, each output row ends with its bias",
+      "features_max": 256,
+      "outputs_max": 16,
+      "parameters_dtype": "binary64",
+      "rows_max": 512
+    },
+    "entry": "compile_affine_weight_edit_v1",
+    "implemented": [
+      "Returns new parameters without mutating supplied head or runtime. Nonzero checkpoint/encoder/state-schema/decoder/objective digests and exact per-constraint binding equality are required.",
+      "Declared event/decoder pairs distinguish endpoint complementary Bernoulli from first-hit with survival and ever-hit independent/joint channels. They do not collapse all Call/Put events to a single complementary probability.",
+      "Twice-reorthogonalized row QR produces a row-space candidate. Duplicate normalized-zero feature rows with inconsistent numerical targets reject. All requested rows are re-evaluated on represented candidate parameters.",
+      "Dot uses source-level separate f64 products and left-to-right accumulation including bias; finite checks, rank floor1e-12, orthogonality/residual tolerance1e-10 and represented-delta L2 check limit acceptance. Zero delta preserves each original parameter word."
+    ],
+    "limits": [
+      "Real-arithmetic minimum-norm characterization is not an exact floating-point optimum or exact trust-region certificate. Rank/residual and L2 comparisons are numerical; owner needs exact/outward budgets and actual decoder acceptance.",
+      "Bindings are caller declarations. No source execution, target correctness, feature sufficiency, first-passage/reset history or true NDU objective is established by the digest fields.",
+      "PreserveOutputs preserves only supplied rows within tolerance, not all reachable states or the end-to-end distribution. It does not implement action inequalities or a global recursive NDU proof.",
+      "The 768-feature Pocket scorer heads exceed MAX_WIDTH256. The ACT2 input width256 can fit geometry, but independent dense affine edits do not automatically preserve the actual rank1 two-row factor coupling, prefix64 mask, F32 rounding or original norm budget.",
+      "E6 H48 affine coordinates fit the type domain, but original nonlinear decoder, CPU/BLAS/FMA/order and full validation evidence must still be separately bound. No automatic equivalence to actual E6 or Pocket execution follows."
+    ]
+  }
+}
