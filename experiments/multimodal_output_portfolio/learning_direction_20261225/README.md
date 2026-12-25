@@ -19,6 +19,13 @@ Files:
 - `verify_direction_bounds.py`: complete Bernoulli sample-count enumeration,
   finite-sample bias checks, positive/negative step-bound checks.
 - `THEORY_ZH.md`: assumptions, proofs, source provenance and initial local results.
+- `shared_learning_study.py`: six actual shared-parameter training comparisons
+  with two binary outputs, exact physical laws, controller work, fixed data and
+  validation-selected static schedules.
+- `SHARED_STUDY_PROTOCOL_ZH.md`: the protocol frozen before full training,
+  including the pre-training correction to charge each controller invocation.
+- `plot_shared_learning_study.py`: all six held-out comparisons, preserving
+  negative results and individual seeds. Plotting additionally uses Matplotlib.
 
 Run from this directory:
 
@@ -29,6 +36,20 @@ python3 verify_direction_bounds.py --output /tmp/learning-direction-results.json
 The output path is explicit so a remote worker can retain its own execution
 receipt without overwriting local or historical evidence. This standard-library
 workload does not run a media model or assert model quality improvement.
+
+Run the independent finite learning study (requires NumPy):
+
+```bash
+python3 shared_learning_study.py --output-dir /tmp/ndu-shared-output
+python3 plot_shared_learning_study.py --results /tmp/ndu-shared-output/results.json --output /tmp/ndu-shared-output/comparison.png
+```
+
+The learning study enumerates a compatible finite terminal law and uses exact
+conditional gradients. It does not claim that the sampled-direction bounds are
+already wired into Adam, or that a tanh state is a Hepta/HCSN implementation.
+The six runs retain all parameter files, training traces, validation selections,
+and every static schedule's held-out metrics. Abstract work units are not
+measured FLOPs, hardware latency, or energy.
 
 Reviewed sources:
 
