@@ -179,3 +179,6 @@ fn invalid_duplicate_over_budget_and_pending_queries_cannot_return_a_partial_res
     assert_eq!(owner.head, head);
     assert!(owner.healthy);
 }
+
+#[path = "cell_temporal_forecast_tests.rs"]
+mod forecast;

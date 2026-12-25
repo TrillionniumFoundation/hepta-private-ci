@@ -81,7 +81,7 @@ struct Start {
     admission_anchor: JournalAnchor,
     source: CellTemporalMemObservationV1,
     admission: CellInferenceAdmissionV1<TemporalTraceConfigV1>,
-    writer: Result<(JournalAnchor, crate::CellMemReceiptV1), CellExecutionError>,
+    writer: Result<writes::Origin, CellExecutionError>,
 }
 
 impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
@@ -153,10 +153,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
             Some(head),
             &self.replay,
             |anchor, owner, mem_owner| {
-                if let Ok(receipt) = mem_owner.last_committed(&memory.scope)
-                    && consistent.is_ok()
-                {
-                    consistent = writers.observe(anchor, receipt);
+                if consistent.is_ok() {
+                    consistent = writers.observe(anchor, mem_owner, memory);
                 }
                 let pending = owner.pending_record_reservations() != 0;
                 if let Some(predecessor) = idle
@@ -251,9 +249,14 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
                 {
                     return Err(CellExecutionError::CommitConflict);
                 }
-                let (write_anchor, write) = writer?;
+                let writes::Origin {
+                    admitted: write_admission_anchor,
+                    committed: write_anchor,
+                    receipt: write,
+                } = writer?;
                 let commit_anchor = capture.commit.ok_or(CellExecutionError::CommitConflict)?;
-                if write_anchor.sequence > source.memory.shared_frame_anchor.sequence
+                if write_admission_anchor.sequence >= write_anchor.sequence
+                    || write_anchor.sequence > source.memory.shared_frame_anchor.sequence
                     || source.memory.shared_frame_anchor.sequence >= admission_anchor.sequence
                     || admission_anchor.sequence >= commit_anchor.sequence
                     || commit_anchor.sequence > head.sequence
@@ -270,6 +273,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
                         observed_at: head,
                     },
                     write,
+                    write_admission_anchor,
                     write_anchor,
                     commit_anchor,
                 })

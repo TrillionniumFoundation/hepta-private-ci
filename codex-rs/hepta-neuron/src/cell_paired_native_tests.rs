@@ -11,6 +11,9 @@ use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
+#[path = "cell_paired_forecast_tests.rs"]
+mod forecast;
+
 const CASE: &str = "cell_journal::tests::temporal::paired::native::four_process_pair";
 const PHASE: &str = "HEPTA_TEST_PAIR_PHASE";
 const PEER: &str = "HEPTA_TEST_PAIR_SOCKET";
@@ -271,6 +274,7 @@ fn run_phase(phase: u8) {
             let second = readback(&mut owner, "five");
             let seen = observe(&owner, "next-trace", &second);
             assert_eq!(values(&second), [Some(6 * q), Some(5 * q)]);
+            forecast::consume_second(&mut owner, &mut model, &seen);
             for (name, action, expected) in [
                 ("zero", CellMemActionV1::Write(0), [Some(6 * q), Some(0)]),
                 ("held", CellMemActionV1::Hold, [Some(6 * q), Some(0)]),
@@ -292,7 +296,11 @@ fn run_phase(phase: u8) {
         3 => {
             let head = owner.head;
             let last = readback(&mut owner, "lower");
-            let end = observe(&owner, "next-trace", &last);
+            let end = observe(&owner, "third-trace", &last);
+            assert_eq!(
+                forecast::preview(&mut owner).as_array().as_slice(),
+                checked(std::fs::read("preview")).as_slice()
+            );
             assert_eq!(values(&last), [Some(-8 * q), Some(-8 * q)]);
             assert_eq!(last.after.revision, 6);
             let mut original_request =
@@ -310,7 +318,12 @@ fn run_phase(phase: u8) {
                 evidence.admission.model_request.feature_vector_q24,
                 vec![6 * Q, 4 * Q]
             );
-            assert_eq!(evidence.receipt, end.trace.receipt);
+            let mut latest = request("third-trace", /*time*/ 30, /*observation*/ 0);
+            latest.observation = checked(std::fs::read("third-observation"));
+            let successor =
+                checked(owner.witnessed_temporal_mem_use(&latest, CellTemporalMemSlotV1::Latest));
+            assert_eq!(evidence.receipt, successor.source.trace.receipt);
+            assert_eq!(successor.receipt, end.trace.receipt);
             assert_eq!(Some(evidence.observed_at), head);
             let lineage = checked(owner.witnessed_temporal_mem_uses(&[(
                 &original_request,
@@ -333,7 +346,7 @@ fn run_phase(phase: u8) {
             )) else {
                 panic!("old read should still be bound to its original receipt");
             };
-            assert_eq!(*replayed, end.trace.receipt);
+            assert_eq!(*replayed, evidence.receipt);
             let original = readback(&mut owner, "six");
             assert_eq!(values(&original), [Some(6 * q), Some(6 * q)]);
             checked(owner.require_temporal_mem_current(&end));
@@ -341,7 +354,7 @@ fn run_phase(phase: u8) {
         }
         _ => panic!("phase"),
     }
-    assert_eq!(model.calls, usize::from(phase < 2));
+    assert_eq!(model.calls, usize::from(phase < 3));
     assert_eq!(
         checked(owner.pending_mem(&mem_spec().scope)).is_some(),
         phase < 2

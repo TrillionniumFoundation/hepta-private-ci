@@ -77,6 +77,10 @@ mod temporal_use_history;
 pub use temporal_use_history::CellTemporalMemLineageV1;
 pub use temporal_use_history::CellTemporalMemUseV1;
 
+#[path = "cell_temporal_forecast.rs"]
+mod temporal_forecast;
+pub use temporal_forecast::CellTemporalForecastPlanV1;
+
 #[path = "cell_split_profile.rs"]
 mod split;
 pub use split::PreparedSparseSplitV1;

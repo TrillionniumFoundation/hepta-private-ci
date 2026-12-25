@@ -14,28 +14,50 @@ use crate::CellMemStepInputV1;
 pub struct CellTemporalMemLineageV1 {
     pub evidence: CellTemporalMemUseV1,
     pub write: CellMemReceiptV1,
+    pub write_admission_anchor: JournalAnchor,
     pub write_anchor: JournalAnchor,
     pub commit_anchor: JournalAnchor,
 }
 
+#[derive(Clone)]
+pub(super) struct Origin {
+    pub(super) admitted: JournalAnchor,
+    pub(super) committed: JournalAnchor,
+    pub(super) receipt: CellMemReceiptV1,
+}
+
 #[derive(Default)]
 pub(super) struct Writers {
-    revision: u64,
-    slots: [Option<(JournalAnchor, CellMemReceiptV1)>; 2],
+    pending: Option<(JournalAnchor, Digest32)>,
+    slots: [Option<Origin>; 2],
 }
 
 impl Writers {
     pub(super) fn observe(
         &mut self,
         anchor: JournalAnchor,
-        receipt: &CellMemReceiptV1,
+        store: &CellMemStoreV1,
+        partition: &CellMemJournalPartitionV1,
     ) -> Result<(), CellExecutionError> {
-        // A host frontier reset leaves the previous receipt in place. It
-        // cannot create a new origin. Its successor starts from empty slots.
-        if self.revision == receipt.after.revision {
+        // CJ06 has exactly one MEM partition. Only admission creates a
+        // reservation, and only the matching commit consumes it. A reset
+        // leaves old receipts in place and must not refresh their anchors.
+        if store.reservations() != 0 {
+            if self.pending.is_none() {
+                let request = store
+                    .pending(&partition.scope)?
+                    .ok_or(CellExecutionError::CommitConflict)?;
+                self.pending = Some((anchor, request.digest()));
+            }
             return Ok(());
         }
-        self.revision = receipt.after.revision;
+        let Some((admitted, digest)) = self.pending.take() else {
+            return Ok(());
+        };
+        let receipt = store.last_committed(&partition.scope)?;
+        if receipt.operation_digest != digest {
+            return Err(CellExecutionError::CommitConflict);
+        }
         let before = receipt.before.checkpoint.registers()?;
         let after = receipt.after.checkpoint.registers()?;
         for (index, value) in after.iter().enumerate() {
@@ -51,7 +73,11 @@ impl Writers {
                 if request.digest() != receipt.operation_digest {
                     return Err(CellExecutionError::CommitConflict);
                 }
-                self.slots[index] = Some((anchor, receipt.clone()));
+                self.slots[index] = Some(Origin {
+                    admitted,
+                    committed: anchor,
+                    receipt: receipt.clone(),
+                });
             }
         }
         Ok(())
@@ -61,7 +87,7 @@ impl Writers {
         &self,
         slot: CellTemporalMemSlotV1,
         observed: &CellMemSnapshotV1,
-    ) -> Result<(JournalAnchor, CellMemReceiptV1), CellExecutionError> {
+    ) -> Result<Origin, CellExecutionError> {
         let index = match slot {
             CellTemporalMemSlotV1::First => 0,
             CellTemporalMemSlotV1::Latest => 1,
@@ -69,7 +95,7 @@ impl Writers {
         let origin = self.slots[index]
             .as_ref()
             .ok_or(CellExecutionError::CommitConflict)?;
-        let state = &origin.1.after;
+        let state = &origin.receipt.after;
         let new = state.checkpoint.registers()?[index];
         let current = observed.checkpoint.registers()?[index];
         if state.scope != observed.scope
