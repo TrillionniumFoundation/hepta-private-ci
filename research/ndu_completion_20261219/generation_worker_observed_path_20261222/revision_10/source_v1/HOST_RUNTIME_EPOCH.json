@@ -1,0 +1,132 @@
+{
+  "schema": "ndu.worker.host-runtime-epoch.v8",
+  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10",
+  "diagnostic_root": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1",
+  "publication": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+  "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/compiler_profile_diagnostic_v1/actual_v1/",
+  "files": {
+    "RESULT.json": {
+      "bytes": 3978,
+      "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
+    },
+    "DIFFERENCES.json": {
+      "bytes": 18394,
+      "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
+    },
+    "OUTPUT_MANIFEST.json": {
+      "bytes": 1302,
+      "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
+    },
+    "ORIGINAL_PROFILE.json": {
+      "bytes": 64682,
+      "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
+    },
+    "CURRENT_PROFILE_1.json": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "CURRENT_PROFILE_2.json": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    }
+  },
+  "authorization": {
+    "schema": "ndu.worker.explicit-new-host-runtime-epoch.v8",
+    "diagnostic_H": {
+      "job_id": "1a2ad1b1c9f-d253-2643a",
+      "request_digest": "fe2b1a1d03bc82f89f8c5b5cd8158f929098d8fa662fdfc39a5041012dd72087",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    "original_profile": {
+      "bytes": 64682,
+      "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
+    },
+    "current_profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "diagnostic_result": {
+      "bytes": 3978,
+      "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
+    },
+    "diagnostic_manifest": {
+      "bytes": 1302,
+      "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
+    },
+    "differences": {
+      "bytes": 18394,
+      "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
+    },
+    "historical_v7_passed": false,
+    "old_environment_reproduction": false,
+    "current_whole_profile_equality_required_before_after": true,
+    "system_library_modifications_authorized": false
+  },
+  "historical_profile_scope": "The original actual_parent return stays historical and must equal ORIGINAL_PROFILE.json. No old gate is made to pass.",
+  "current_epoch_scope": "All 97 declared rows and objects, complete content pins, metadata and aliases are compared before and after. The two actual diagnostic profiles are later observations, not reconstruction of the failed v7 instant.",
+  "original_TOOL_PLAN": {
+    "bytes": 13780,
+    "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"
+  },
+  "original_build_profile": {
+    "bytes": 1778,
+    "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+  },
+  "exact_difference_rows": 44,
+  "metadata_difference_rows": 42,
+  "content_hash_difference_rows": 2,
+  "changed_content_paths": [
+    "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6"
+  ],
+  "proof_scope": "Named installed input epoch only; not a full OS closure, not old-host reproduction, not compiler semantics or physical model execution.",
+  "limits": {
+    "fixed_evidence_files": 6,
+    "fixed_evidence_bytes": 217720,
+    "plan_bytes_cap": 65536,
+    "evidence_single_file_cap": 65536,
+    "leaf_difference_rows": 44,
+    "leaf_path_components": 4,
+    "leaf_scalar_json_bytes": 256,
+    "full_current_snapshot_attempts": 2,
+    "original_profile_bytes_cap_per_snapshot": 2147483648,
+    "new_solver_or_compiler_calls_in_epoch_module": 0
+  },
+  "actual_v8_H": {
+    "job_id": "1a2ad3eda56-d253-266e8",
+    "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "actual_v8_compile_passed": false,
+  "actual_v8_framework_completed_cases": 6,
+  "actual_v9_H": {
+    "job_id": "1a2ad708b9a-d253-26c75",
+    "request_digest": "9117cdec2de07f8ecbcd45075f68734d796ab84b3b47058d6644bd3fce813dba",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "epoch_reused_from_v8_without_content_or_reader_change": true,
+  "actual_v9_compile_passed": false,
+  "actual_v9_framework_completed_cases": 6,
+  "actual_v10_H": null
+}
