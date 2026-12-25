@@ -118,4 +118,8 @@ python3 -c "from test_lombard import labels; labels()"
 python3 verify_lombard.py
 python3 verify_blocks.py
 python3 verify_origin.py
+python3 verify_conditional_origin.py
+python3 verify_origin_gate.py
+python3 test_request_host.py
+python3 verify_request.py
 echo "Public replay passed"
