@@ -3,6 +3,7 @@
 //! Model identity remains separate from the selected action. The existing V1
 //! action-evidence input remains action evaluation, never model qualification.
 
+use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intelligence_eval::product_source16d_v1::ProductQualificationReceiptV1;
 use codex_hepta_intelligence_eval::product_source16d_v1::ProductTemporalEvaluationReceiptV1;
 use codex_hepta_intelligence_eval::product_source16d_v1::consume_product_qualification_v1;
