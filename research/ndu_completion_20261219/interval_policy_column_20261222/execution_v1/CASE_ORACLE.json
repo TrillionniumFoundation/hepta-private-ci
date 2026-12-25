@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.interval-column.fixed-oracle.v1",
+  "source_only": true,
+  "case_count": 22,
+  "returns": 10,
+  "specified_rejections": 12,
+  "cases": [
+    {
+      "name": "upper_moment_selects_budget_mixture_lower_LP_bounds_class",
+      "outcome": "return"
+    },
+    {
+      "name": "point_intervals_recover_original_128bit_exact_solution",
+      "outcome": "return"
+    },
+    {
+      "name": "one_bit_at_160_preserved_and_changes_selection",
+      "outcome": "return"
+    },
+    {
+      "name": "lower_cost_infeasible_proves_all_enclosed_costs_infeasible",
+      "outcome": "return"
+    },
+    {
+      "name": "upper_cost_infeasible_does_not_prove_actual_infeasible",
+      "outcome": "return"
+    },
+    {
+      "name": "cost_interval_conservative_choice_and_optimistic_lower",
+      "outcome": "return"
+    },
+    {
+      "name": "zero_cost_zero_budget_is_valid",
+      "outcome": "return"
+    },
+    {
+      "name": "eta_word_decoded_exactly_including_subnormal",
+      "outcome": "return"
+    },
+    {
+      "name": "complete_export_160bit_bounds_retained_old_adapter_still_rejects",
+      "outcome": "return"
+    },
+    {
+      "name": "complete_exact_export_preserves_point_case",
+      "outcome": "return"
+    },
+    {
+      "name": "empty_class",
+      "outcome": "specified_reject",
+      "code": "finite interval class"
+    },
+    {
+      "name": "inverted_moments",
+      "outcome": "specified_reject",
+      "code": "ordered coefficient bounds"
+    },
+    {
+      "name": "nonpositive_moment",
+      "outcome": "specified_reject",
+      "code": "nonnegative coefficient"
+    },
+    {
+      "name": "inverted_costs",
+      "outcome": "specified_reject",
+      "code": "ordered coefficient bounds"
+    },
+    {
+      "name": "float_coefficient",
+      "outcome": "specified_reject",
+      "code": "exact Fraction required"
+    },
+    {
+      "name": "new_profile_bit_cap",
+      "outcome": "specified_reject",
+      "code": "interval input bit cap"
+    },
+    {
+      "name": "noncanonical_budget",
+      "outcome": "specified_reject",
+      "code": "canonical integer text"
+    },
+    {
+      "name": "nonfinite_eta",
+      "outcome": "specified_reject",
+      "code": "positive finite eta"
+    },
+    {
+      "name": "altered_original_bytes_fail_source_pin",
+      "outcome": "specified_reject",
+      "code": "source_sha_mismatch"
+    },
+    {
+      "name": "prebuilt_column_cannot_skip_original_export",
+      "outcome": "specified_reject",
+      "code": "frozen request tuple"
+    },
+    {
+      "name": "different_model_epoch_not_comparable_columns",
+      "outcome": "specified_reject",
+      "code": "incomparable policy columns"
+    },
+    {
+      "name": "duplicate_policy",
+      "outcome": "specified_reject",
+      "code": "bounded unique policy ID"
+    }
+  ],
+  "numeric_expectations": [
+    {
+      "case": 1,
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "true_optimum": [
+        "1",
+        "5/2"
+      ],
+      "selected_moment": [
+        "3/2",
+        "5/2"
+      ],
+      "selected_cost": [
+        "2",
+        "2"
+      ],
+      "eta": "1",
+      "CE_loss_upper": "3/2"
+    },
+    {
+      "case": 2,
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "true_optimum": [
+        "2",
+        "2"
+      ],
+      "selected_cost": [
+        "2",
+        "2"
+      ],
+      "CE_loss_upper": "0"
+    },
+    {
+      "case": 3,
+      "weights": [
+        "0",
+        "1"
+      ],
+      "true_optimum": [
+        "1+2^-160",
+        "1+2^-160"
+      ],
+      "comparison": "one positive 160-bit unit is not rounded away"
+    },
+    {
+      "case": 4,
+      "status": "infeasible_for_all_enclosed_coefficients",
+      "reason": "lower physical cost 2 > budget 1"
+    },
+    {
+      "case": 5,
+      "status": "no_certified_feasible_mixture_actual_feasibility_unresolved",
+      "reason": "lower cost 1 <= budget 2 < upper cost 3"
+    },
+    {
+      "case": 6,
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "selected_cost": [
+        "1",
+        "2"
+      ],
+      "true_optimum": [
+        "1",
+        "5/2"
+      ]
+    },
+    {
+      "case": 7,
+      "weights": [
+        "1"
+      ],
+      "selected_cost": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "case": 8,
+      "eta_words": {
+        "4014000000000000": "5",
+        "0000000000000001": "2^-1074"
+      }
+    },
+    {
+      "case": 9,
+      "weights": [
+        "1"
+      ],
+      "selected_moment": [
+        "1-2^-160",
+        "1+2^-160"
+      ],
+      "selected_cost": [
+        "27/4",
+        "27/4"
+      ],
+      "eta": "5",
+      "leaf_mass": [
+        "3/8",
+        "1/8",
+        "1/2"
+      ],
+      "leaf_MAC": [
+        "7",
+        "9",
+        "6"
+      ],
+      "old_exact_adapter": "interval_requires_new_solver_contract"
+    },
+    {
+      "case": 10,
+      "selected_moment": [
+        "1",
+        "1"
+      ],
+      "CE_loss_upper": "0"
+    }
+  ],
+  "original_22_math_assertions_unchanged": true,
+  "actual": null
+}
