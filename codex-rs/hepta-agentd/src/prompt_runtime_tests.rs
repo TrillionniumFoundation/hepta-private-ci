@@ -137,6 +137,7 @@ fn delivered_terminal(
         end_turn: Some(true),
         terminal_reason_code: None,
         delivery_observation: Some(observation),
+        completed_output: None,
         observed_unix_ms,
     }
 }
@@ -230,6 +231,7 @@ fn non_dispatch_terminal_is_idempotent_and_retains_stage_for_retry() {
         end_turn: None,
         terminal_reason_code: Some("cancelled_before_send".to_owned()),
         delivery_observation: None,
+        completed_output: None,
         observed_unix_ms: 10,
     };
     owner
@@ -331,6 +333,7 @@ fn not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirem
                 end_turn: None,
                 terminal_reason_code: Some("pre_send_cancel".to_owned()),
                 delivery_observation: None,
+                completed_output: None,
                 observed_unix_ms: 10,
             })
             .unwrap_or_else(|error| panic!("not-dispatched record: {error}"));
@@ -466,6 +469,7 @@ fn indeterminate_terminal_reopens_blocked_and_reconciles_monotonically() {
                 end_turn: None,
                 terminal_reason_code: Some("ack_lost".to_owned()),
                 delivery_observation: None,
+                completed_output: None,
                 observed_unix_ms: 10,
             })
             .unwrap_or_else(|error| panic!("indeterminate record: {error}"));

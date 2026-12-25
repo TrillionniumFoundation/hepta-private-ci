@@ -25,6 +25,7 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_codex_adapter::PromptRuntimeAttachmentV1;
+use codex_hepta_codex_adapter::PromptRuntimeCompletedOutputV1;
 use codex_hepta_codex_adapter::PromptRuntimeDeveloperFragmentV1;
 use codex_hepta_codex_adapter::PromptRuntimeDispatchFuture;
 use codex_hepta_codex_adapter::PromptRuntimeDispatchRecordV1;
@@ -52,6 +53,10 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_completed_output.rs"]
+mod completed_output;
+use completed_output::StoredCompletedOutput;
+
 #[path = "prompt_runtime_compilation.rs"]
 mod compilation;
 #[path = "prompt_runtime_current.rs"]
@@ -76,6 +81,8 @@ const MAX_TERMINAL_RECORDS: usize = 1024;
 const MAX_DURABLE_STATE_BYTES: u64 = 8 * 1024 * 1024;
 const PROMPT_RUNTIME_CAPABILITY_ID: &str = "agentd.prompt-runtime";
 const PROMPT_RUNTIME_SCHEMA: u32 = 1;
+const COMPLETED_OUTPUT_RUNTIME_SCHEMA: u32 = 4;
+const CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA: u32 = 5;
 const STATE_FILE: &str = "prompt-runtime.json";
 const NEXT_FILE: &str = "prompt-runtime.next";
 const LOCK_FILE: &str = "prompt-runtime.lock";
@@ -135,6 +142,8 @@ struct PromptRuntimeState {
     canonical_runs: BTreeMap<PromptRuntimeKey, CanonicalRunCheckpoint>,
     // Monotone format upgrade: clearing a stage must not downgrade schema 2.
     canonical_schema: bool,
+    // Once physical output evidence is written, never encode an older schema.
+    completed_output_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -506,6 +515,9 @@ impl AgentdPromptRuntimeOwner {
             if !terminal_matches_dispatch(&record, dispatch) {
                 return Err(AgentdPromptRuntimeError::TerminalBindingMismatch);
             }
+            if record.completed_output.is_some() {
+                state.completed_output_schema = true;
+            }
 
             let key = dispatch_key(dispatch);
             if let Some(existing) = state.terminal_records.get(&record.attempt_id) {
@@ -729,6 +741,11 @@ fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeE
         || state.terminal_records.len() > MAX_TERMINAL_RECORDS
         || state.dispatch_order.len() != state.dispatch_records.len()
         || state.terminal_order.len() != state.terminal_records.len()
+        || (!state.completed_output_schema
+            && state
+                .terminal_records
+                .values()
+                .any(|record| record.completed_output.is_some()))
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
@@ -883,6 +900,8 @@ struct StoredTerminal {
     end_turn: Option<bool>,
     terminal_reason_code: Option<String>,
     delivery_observation: Option<StoredObservation>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    completed_output: Option<StoredCompletedOutput>,
     observed_unix_ms: u64,
 }
 
@@ -1050,10 +1069,11 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: if state.canonical_schema {
-            recovery::CANONICAL_RUNTIME_SCHEMA
-        } else {
-            PROMPT_RUNTIME_SCHEMA
+        schema: match (state.canonical_schema, state.completed_output_schema) {
+            (false, false) => PROMPT_RUNTIME_SCHEMA,
+            (true, false) => recovery::CANONICAL_RUNTIME_SCHEMA,
+            (false, true) => COMPLETED_OUTPUT_RUNTIME_SCHEMA,
+            (true, true) => CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA,
         },
         staged: state
             .staged
@@ -1088,7 +1108,12 @@ fn restore_state(
         PROMPT_RUNTIME_SCHEMA
             | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
             | recovery::CANONICAL_RUNTIME_SCHEMA
-    ) || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
+            | COMPLETED_OUTPUT_RUNTIME_SCHEMA
+            | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+    ) || (matches!(
+        stored.schema,
+        PROMPT_RUNTIME_SCHEMA | COMPLETED_OUTPUT_RUNTIME_SCHEMA
+    ) && !stored.canonical_runs.is_empty())
         || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
@@ -1097,7 +1122,16 @@ fn restore_state(
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
     let mut state = PromptRuntimeState::default();
-    state.canonical_schema = stored.schema != PROMPT_RUNTIME_SCHEMA;
+    state.canonical_schema = matches!(
+        stored.schema,
+        recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
+            | recovery::CANONICAL_RUNTIME_SCHEMA
+            | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+    );
+    state.completed_output_schema = matches!(
+        stored.schema,
+        COMPLETED_OUTPUT_RUNTIME_SCHEMA | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+    );
     for checkpoint in stored.canonical_runs {
         if state
             .canonical_runs
@@ -1238,6 +1272,10 @@ fn stored_terminal(value: &PromptRuntimeTerminalRecordV1) -> StoredTerminal {
         end_turn: value.end_turn,
         terminal_reason_code: value.terminal_reason_code.clone(),
         delivery_observation: value.delivery_observation.as_ref().map(stored_observation),
+        completed_output: value
+            .completed_output
+            .as_ref()
+            .map(StoredCompletedOutput::from),
         observed_unix_ms: value.observed_unix_ms,
     }
 }
@@ -1262,6 +1300,9 @@ fn restore_terminal(
             .delivery_observation
             .map(restore_observation)
             .transpose()?,
+        completed_output: stored
+            .completed_output
+            .map(PromptRuntimeCompletedOutputV1::from),
         observed_unix_ms: stored.observed_unix_ms,
     };
     value

@@ -40,6 +40,13 @@ use codex_hepta_types::PromptDeliveryRejectReasonV1;
 use codex_hepta_types::StableId;
 use tokio::sync::OnceCell;
 
+mod completed_output;
+pub use completed_output::PromptRuntimeCompletedOutputV1;
+
+/// Reader compatibility is qualified before this build-time producer switch.
+/// Keep this false in the designated, digest-pinned rollback build.
+pub const PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1: bool = false;
+
 const ATTACHMENT_DOMAIN: &[u8] = b"hepta.runtime-codex.prompt-attachment.v1";
 const MAX_DEVELOPER_FRAGMENTS: usize = 128;
 const MAX_DEVELOPER_FRAGMENT_BYTES: usize = 64 * 1024;
@@ -377,6 +384,8 @@ pub struct PromptRuntimeTerminalRecordV1 {
     pub end_turn: Option<bool>,
     pub terminal_reason_code: Option<String>,
     pub delivery_observation: Option<PromptDeliveryObservationV1>,
+    /// Absent in legacy records; absence must never be filled from delivery alone.
+    pub completed_output: Option<PromptRuntimeCompletedOutputV1>,
     pub observed_unix_ms: u64,
 }
 
@@ -400,6 +409,12 @@ impl PromptRuntimeTerminalRecordV1 {
             })
         {
             return Err(PromptRuntimeError::InvalidTerminalRecord);
+        }
+        if let Some(output) = &self.completed_output {
+            if self.outcome != PromptRuntimeTerminalOutcomeV1::Delivered {
+                return Err(PromptRuntimeError::InvalidTerminalRecord);
+            }
+            output.validate()?;
         }
         match self.outcome {
             PromptRuntimeTerminalOutcomeV1::Delivered => {
@@ -707,6 +722,7 @@ impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
                 terminal_reason_code,
                 end_turn,
                 delivery_observation,
+                completed_output,
             } = self.map_terminal(terminal).map_err(runtime_policy_error)?;
             let record = PromptRuntimeTerminalRecordV1 {
                 compilation_id: self.attachment.compilation_id.clone(),
@@ -722,6 +738,7 @@ impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
                 end_turn,
                 terminal_reason_code,
                 delivery_observation,
+                completed_output,
                 observed_unix_ms,
             };
             record.validate().map_err(runtime_policy_error)?;
@@ -740,6 +757,7 @@ struct MappedPromptTerminal {
     terminal_reason_code: Option<String>,
     end_turn: Option<bool>,
     delivery_observation: Option<PromptDeliveryObservationV1>,
+    completed_output: Option<PromptRuntimeCompletedOutputV1>,
 }
 
 impl PromptRuntimeAttemptLease {
@@ -773,7 +791,17 @@ impl PromptRuntimeAttemptLease {
         terminal: ModelProviderTerminal,
     ) -> Result<MappedPromptTerminal, PromptRuntimeError> {
         match terminal {
-            ModelProviderTerminal::Completed { end_turn, .. } => {
+            ModelProviderTerminal::Completed {
+                response_id_sha256,
+                response_items_sha256,
+                token_usage_sha256,
+                end_turn,
+            } => {
+                let completed_output = PromptRuntimeCompletedOutputV1::from_provider(
+                    &response_id_sha256,
+                    &response_items_sha256,
+                    &token_usage_sha256,
+                )?;
                 let observation = self
                     .delivery_observation(/*delivered*/ true, /*rejected_reason*/ None)?;
                 Ok(MappedPromptTerminal {
@@ -781,6 +809,8 @@ impl PromptRuntimeAttemptLease {
                     terminal_reason_code: None,
                     end_turn,
                     delivery_observation: Some(observation),
+                    completed_output: PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1
+                        .then_some(completed_output),
                 })
             }
             ModelProviderTerminal::Rejected { reason_code } => {
@@ -792,6 +822,7 @@ impl PromptRuntimeAttemptLease {
                     terminal_reason_code: Some(reason_code),
                     end_turn: None,
                     delivery_observation: Some(observation),
+                    completed_output: None,
                 })
             }
             ModelProviderTerminal::NotDispatched { reason_code } => Ok(MappedPromptTerminal {
@@ -799,18 +830,21 @@ impl PromptRuntimeAttemptLease {
                 terminal_reason_code: Some(reason_code),
                 end_turn: None,
                 delivery_observation: None,
+                completed_output: None,
             }),
             ModelProviderTerminal::Indeterminate { reason_code, .. } => Ok(MappedPromptTerminal {
                 outcome: PromptRuntimeTerminalOutcomeV1::Indeterminate,
                 terminal_reason_code: Some(reason_code),
                 end_turn: None,
                 delivery_observation: None,
+                completed_output: None,
             }),
             ModelProviderTerminal::CompletedUnary { .. } => Ok(MappedPromptTerminal {
                 outcome: PromptRuntimeTerminalOutcomeV1::Indeterminate,
                 terminal_reason_code: Some("unexpected_unary_terminal_for_turn".to_owned()),
                 end_turn: None,
                 delivery_observation: None,
+                completed_output: None,
             }),
         }
     }

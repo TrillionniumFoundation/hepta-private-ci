@@ -439,6 +439,7 @@ async fn actual_provider_delivery_does_not_turn_cold_objective_recovery_into_tas
                 observed_token_positions: None,
                 truncation_observed: false,
             }),
+            completed_output: None,
             observed_unix_ms: 10,
         })
         .expect("original actual terminal writer");
