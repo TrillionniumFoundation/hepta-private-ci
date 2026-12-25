@@ -155,9 +155,21 @@ pub struct PreparedNativeTerminalCaptureV1 {
     pub(super) decision: NativeTerminalDecisionV1,
     pub(super) predecessor: Digest32,
     pub(super) policy_id: Sha256Digest,
+    /// Process preflight deadline; legacy in-process preparation has none.
+    pub(super) admission_deadline_ms: Option<u64>,
+    /// Only a real process preflight supplies this owner-local incarnation pin.
+    pub(super) admitted_run: Option<crate::lane_b_runtime::RunSnapshotPinV1>,
 }
 
 impl PreparedNativeTerminalCaptureV1 {
+    /// Tighten a preparation's lifetime. This cannot extend an existing bound.
+    pub(crate) fn limit_admission_deadline_ms(&mut self, deadline_ms: u64) {
+        self.admission_deadline_ms = Some(
+            self.admission_deadline_ms
+                .map_or(deadline_ms, |existing| existing.min(deadline_ms)),
+        );
+    }
+
     /// Pin the exact durable ledger behind this preparation for read-only
     /// historical reconciliation. This digest conveys no append authority.
     pub fn ledger_binding_digest(&self) -> Digest32 {

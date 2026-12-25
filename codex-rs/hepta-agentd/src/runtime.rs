@@ -116,6 +116,18 @@ async fn run_composed_with_shutdown(
     let source16d_plasticity_bootstrap = config.take_source16d_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let cell_evidence_runtime = config.take_cell_evidence_runtime();
+    let native_capture_process = config.take_native_capture_process();
+    if native_capture_process.is_some() && circuit_task_runtime.is_some() {
+        return Err(AgentdError::Invalid(
+            "capture-only owner cannot share the Circuit task execution profile".into(),
+        ));
+    }
+    #[cfg(not(unix))]
+    if native_capture_process.is_some() {
+        return Err(AgentdError::Invalid(
+            "native capture process requires Unix peer credentials".into(),
+        ));
+    }
     let mut learning_iteration = config.take_learning_iteration_bootstrap();
     let circuit_learning_delivery = learning_iteration
         .as_mut()
@@ -826,6 +838,16 @@ async fn run_composed_with_shutdown(
                 "cell-evidence-owner",
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
+        }
+        #[cfg(unix)]
+        if let Some(owner) = native_capture_process {
+            let server = crate::native_capture_process_server::NativeCaptureProcessServerV1::bind(
+                owner,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?;
+            tasks.spawn_required("native-capture-owner", server.run())?;
         }
         spawn_automation_service(
             &mut tasks,

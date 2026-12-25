@@ -168,6 +168,7 @@ pub struct SharedTerminalModelV1 {
 
 /// Native consumer configuration, supplied by the existing owner composition.
 /// Caller identity is not inferred from Memory prose or a supplied model payload.
+#[derive(Clone)]
 pub struct AgentdSharedReplayHostV1 {
     pub(super) source: Arc<CognitiveStore>,
     pub(super) consumer: FederationConsumerAccess,

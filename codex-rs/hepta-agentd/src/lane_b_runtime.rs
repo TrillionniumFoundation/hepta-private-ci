@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 #[path = "lane_b_bound.rs"]
 mod bound;
@@ -180,12 +181,27 @@ pub enum AgentRunError {
 struct RunRecord {
     snapshot: RunSnapshot,
     incarnation: u64,
+    instance: Arc<()>,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
     compilation_receipt_digest: Option<String>,
     cancel_reason: Option<String>,
     cancel_ack_deadline_ms: Option<u64>,
+}
+
+/// Owner-local identity for one retained run incarnation. This cannot be
+/// reconstructed from a caller's snapshot or survive release and recreation.
+#[derive(Clone, Debug)]
+pub(crate) struct RunSnapshotPinV1 {
+    pub(crate) snapshot: RunSnapshot,
+    instance: Arc<()>,
+}
+
+impl RunSnapshotPinV1 {
+    pub(crate) fn same_instance(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.instance, &other.instance) && self.snapshot == other.snapshot
+    }
 }
 
 /// Owner-local Lane B coordinator for Agentd.
@@ -261,6 +277,7 @@ impl AgentRunCoordinator {
         let record = RunRecord {
             snapshot: snapshot.clone(),
             incarnation,
+            instance: Arc::new(()),
             revision: 1,
             phase: RunPhase::Admitted,
             context_digest: None,
@@ -482,6 +499,7 @@ impl AgentRunCoordinator {
         let record = RunRecord {
             snapshot: recovery.snapshot,
             incarnation,
+            instance: Arc::new(()),
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
@@ -578,6 +596,20 @@ impl AgentRunCoordinator {
         self.runs
             .get(run_id)
             .map(|record| receipt(record, /*idempotent*/ false))
+    }
+
+    /// Read one actual owner-retained snapshot/incarnation with its current
+    /// receipt. Cloning its pin never creates or renews run admission.
+    pub(crate) fn run_with_snapshot(&self, run_id: &str) -> Option<(RunReceipt, RunSnapshotPinV1)> {
+        self.runs.get(run_id).map(|record| {
+            (
+                receipt(record, /*idempotent*/ false),
+                RunSnapshotPinV1 {
+                    snapshot: record.snapshot.clone(),
+                    instance: Arc::clone(&record.instance),
+                },
+            )
+        })
     }
 
     pub(crate) fn run_observation(&self, run_id: &str) -> Option<(RunSnapshot, u64, RunReceipt)> {

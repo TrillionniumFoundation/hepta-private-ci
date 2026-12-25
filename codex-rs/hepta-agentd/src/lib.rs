@@ -94,6 +94,7 @@ mod cpu_policy;
 mod cpu_policy_consumer;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+mod dense_cell_head_model;
 #[cfg(target_os = "linux")]
 mod deployment_frontier;
 #[cfg(unix)]
@@ -132,6 +133,12 @@ mod learning_owner_evidence;
 mod learning_owner_journal;
 #[cfg(target_os = "linux")]
 mod learning_withdrawal;
+mod native_capture_process_bootstrap;
+mod native_capture_process_client;
+mod native_capture_process_io;
+#[cfg(unix)]
+mod native_capture_process_server;
+mod native_capture_process_wire;
 mod native_memory;
 mod native_memory_context_binding;
 #[cfg(test)]
@@ -292,6 +299,11 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use dense_cell_head_model::DenseCellHeadLoadErrorV1;
+pub use dense_cell_head_model::DenseCellHeadLoadSpecV1;
+pub use dense_cell_head_model::DenseCellHeadPredictionV1;
+pub use dense_cell_head_model::DenseCellHeadProfileV1;
+pub use dense_cell_head_model::PublishedDenseCellHeadV1;
 pub use hcsn_native24_model::HcsnNative24LoadV1;
 pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
 pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
@@ -651,6 +663,16 @@ pub use learning_iteration_evidence_client::LearningIterationEvidencePeerV1;
 #[cfg(target_os = "linux")]
 pub use learning_iteration_evidence_client::Source16dLearningIterationEvidenceClientV1;
 pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
+pub use native_capture_process_bootstrap::NativeCaptureProcessBootstrapV1;
+pub use native_capture_process_bootstrap::load_native_capture_process_bootstrap_v1;
+pub use native_capture_process_client::NativeCaptureProcessClientV1;
+pub use native_capture_process_client::PreparedNativeCaptureProcessV1;
+pub use native_capture_process_client::native_capture_socket_path_v1;
+pub use native_capture_process_wire::NativeCaptureDecisionAdmissionV1;
+pub use native_capture_process_wire::NativeCaptureDecisionWireV1;
+pub use native_capture_process_wire::NativeCapturePreflightReceiptV1;
+pub use native_capture_process_wire::NativeCapturePreflightV1;
+pub use native_capture_process_wire::NativeCaptureTrustWireV1;
 pub use native_memory::AgentdNativeMemoryCell;
 pub use native_memory_context_binding::NativeMemoryContextBindingV1;
 pub use native_memory_current::AgentdNativeMemoryContextHostV1;

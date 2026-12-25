@@ -62,7 +62,9 @@ codex_rust_crate(
         "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
     ],
     integration_compile_data_extra = [
+        "//codex-rs/hepta-automation:migration-sql",
         "//codex-rs/hepta-neuron:tests/fixtures/joint-synthetic-v1.json",
+        "src/dense_cell_head_test_support.rs",
         "src/dev_memory_owner_protocol.rs",
         "src/native_terminal_owners_test_support.rs",
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
@@ -248,6 +250,7 @@ rust_binary(
 rust_test(
     name = "hepta-agentd-cognitive-product-qualification-test-bin",
     srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
+    compile_data = ["//codex-rs/hepta-automation:migration-sql"],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "cognitive_product_e2e",
     crate_root = "tests/cognitive_product_e2e.rs",
@@ -336,6 +339,7 @@ rust_test(
     name = "hepta-agentd-cognitive-readonly-product-test-bin",
     srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
     compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS + [
+        "//codex-rs/hepta-automation:migration-sql",
         "src/native_terminal_owners_test_support.rs",
     ],
     crate_features = [],

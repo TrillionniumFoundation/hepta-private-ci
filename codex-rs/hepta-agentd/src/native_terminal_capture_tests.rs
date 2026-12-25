@@ -288,10 +288,127 @@ async fn native_capture_cancellation_leaves_no_current_use_from_preparation() {
 }
 
 #[tokio::test]
+async fn native_capture_prepared_before_deadline_cannot_append_after_it() {
+    let mut capture = Capture::new().await;
+    let task = capture.fixture.start();
+    let mut prepared = capture.prepare().await;
+    let now = crate::authbus_ingress::now_ms().expect("clock");
+    let deadline = now + 25;
+    prepared.limit_admission_deadline_ms(deadline);
+    // Later callers cannot accidentally relax the original process deadline.
+    prepared.limit_admission_deadline_ms(now + 30_000);
+    let signed = capture.signed(prepared.binding(), false, now + 30_000);
+    let before = capture.records();
+    let now = crate::authbus_ingress::now_ms().expect("clock");
+    tokio::time::sleep(Duration::from_millis(deadline.saturating_sub(now) + 1)).await;
+    let error = capture
+        .fixture
+        .handle
+        .call(Request::CommitNativeTerminal {
+            prepared,
+            signed: Box::new(signed),
+        })
+        .await;
+    assert!(matches!(error, Err(Error::CaptureRefused(inner))
+        if matches!(*inner, Error::Binding("native capture preflight expired before append"))));
+    assert_eq!(
+        capture.records(),
+        before,
+        "no durable Outcome after deadline"
+    );
+    capture.fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
+async fn native_capture_source_expiry_during_writer_wait_refuses_before_append() {
+    let mut capture = Capture::new().await;
+    let task = capture.fixture.start();
+    let now = crate::authbus_ingress::now_ms().expect("clock");
+    capture.grant.expires_at_unix_seconds = i64::try_from(now / 1_000 + 2).expect("seconds");
+    capture.source = capture
+        .fixture
+        .source
+        .grant_shared_experience(
+            &capture.access,
+            &capture.grant,
+            capture.source.policy_revision(),
+        )
+        .await
+        .expect("short real Replay window");
+    let prepared = capture.prepare().await;
+    let signed = capture.signed(prepared.binding(), false, now + 30_000);
+    let before = capture.records();
+    let learning = std::sync::Arc::clone(&capture.fixture.learning);
+    let expiry = u64::try_from(capture.grant.expires_at_unix_seconds).expect("expiry") * 1_000;
+    let (locked, entered) = std::sync::mpsc::channel();
+    let blocker = std::thread::spawn(move || {
+        learning
+            .with_writer(|_| {
+                locked.send(()).expect("signal sole writer lock");
+                let now = crate::authbus_ingress::now_ms().expect("clock");
+                std::thread::sleep(Duration::from_millis(expiry.saturating_sub(now) + 10));
+            })
+            .expect("test holds the actual sole writer");
+    });
+    entered
+        .recv_timeout(Duration::from_secs(1))
+        .expect("writer locked before Commit");
+    let error = capture
+        .fixture
+        .handle
+        .call(Request::CommitNativeTerminal {
+            prepared,
+            signed: Box::new(signed),
+        })
+        .await;
+    blocker.join().expect("release writer");
+    // The distinct reason proves the fresh source read succeeded and then
+    // expired while waiting for the writer, rather than being refused by the
+    // earlier Memory query. Before this guard the append was acknowledged and
+    // only the post-source check noticed expiry.
+    assert!(matches!(error, Err(Error::CaptureRefused(inner))
+        if matches!(inner.as_ref(), Error::Cell(crate::SharedTerminalCellError::Source(
+            codex_hepta_memory::CognitiveStoreError::AccessDenied(reason)))
+            if reason == "shared use time window ended")));
+    assert_eq!(
+        capture.records(),
+        before,
+        "known source expiry must precede durable append"
+    );
+    capture.fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
 async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes() {
     let mut capture = Capture::new().await;
     let task = capture.fixture.start();
     let prepared = capture.prepare().await;
+    let original = crate::NativeCaptureDecisionWireV1 {
+        original: capture.original.clone(),
+    };
+    let original_json = serde_json::to_vec(&original).expect("complete signed Decision wire");
+    assert_eq!(
+        serde_json::from_slice::<crate::NativeCaptureDecisionWireV1>(&original_json)
+            .expect("lossless original Decision"),
+        original
+    );
+    let trust = crate::NativeCaptureTrustWireV1 {
+        root: capture.fixture.signing.trust_root.clone(),
+        signed: capture.fixture.signing.distribution.clone(),
+    };
+    let trust_json = serde_json::to_vec(&trust).expect("root-signed trust wire");
+    let restored: crate::NativeCaptureTrustWireV1 =
+        serde_json::from_slice(&trust_json).expect("trust shape");
+    assert_eq!(restored, trust);
+    codex_hepta_learning_ledger::activate_learning_trust(
+        &restored.root,
+        restored.signed,
+        None,
+        crate::authbus_ingress::now_ms().expect("clock"),
+    )
+    .expect("wire preservation must retain the actual root signature");
     let historical = capture
         .fixture
         .learning
@@ -358,6 +475,49 @@ async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes
         capture.records().len(),
         1,
         "wire conversion must not append"
+    );
+    capture.fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
+async fn native_capture_prepared_cannot_outlive_activated_trust_delivery_lease() {
+    use ed25519_dalek::Signer;
+    let mut capture = Capture::new().await;
+    let task = capture.fixture.start();
+    let mut prepared = capture.prepare().await;
+    let now = crate::authbus_ingress::now_ms().expect("clock");
+    let mut trust = crate::NativeCaptureTrustWireV1 {
+        root: capture.fixture.signing.trust_root.clone(),
+        signed: capture.fixture.signing.distribution.clone(),
+    };
+    trust.signed.expires_at = now + 25;
+    trust.signed.signature = ed25519_dalek::SigningKey::from_bytes(&[99; 32])
+        .sign(&trust.signed.signing_bytes().expect("fixture distribution"))
+        .to_bytes();
+    codex_hepta_learning_ledger::activate_learning_trust(
+        &trust.root,
+        trust.signed.clone(),
+        None,
+        now,
+    )
+    .expect("real activation accepts the currently valid shorter delivery lease");
+    let expiry = crate::native_capture_process_bootstrap::configured_trust_deadline_ms(&trust);
+    prepared.limit_admission_deadline_ms(expiry);
+    let signed = capture.signed(prepared.binding(), false, now + 30_000);
+    let before = capture.records();
+    let now = crate::authbus_ingress::now_ms().expect("clock");
+    tokio::time::sleep(Duration::from_millis(expiry.saturating_sub(now) + 1)).await;
+    assert!(
+        matches!(capture.fixture.handle.call(Request::CommitNativeTerminal {
+        prepared, signed:Box::new(signed),
+    }).await, Err(Error::CaptureRefused(inner))
+        if matches!(*inner, Error::Binding("native capture preflight expired before append")))
+    );
+    assert_eq!(
+        capture.records(),
+        before,
+        "activation alone cannot extend the process lease"
     );
     capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
