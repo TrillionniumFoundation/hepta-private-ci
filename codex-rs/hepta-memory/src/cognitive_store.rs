@@ -71,16 +71,21 @@ pub use lease_clock::QualificationLeaseClock;
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
 
+#[path = "cognitive_store_publication.rs"]
+mod publication;
+pub use publication::CognitiveRecoveryGrantProvider;
+pub use publication::CognitiveRecoveryPublication;
+
 #[cfg(test)]
 #[path = "cognitive_store_gate_tests.rs"]
 mod gate_tests;
 
+#[path = "cognitive_existing.rs"]
+mod existing;
 #[path = "cognitive_legacy_lineage.rs"]
 mod legacy_lineage;
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
-#[path = "cognitive_existing.rs"]
-mod existing;
 #[cfg(windows)]
 #[path = "cognitive_store_windows.rs"]
 mod windows;
@@ -1862,8 +1867,12 @@ pub(crate) fn publish_active_database(
                 "sync cognitive active pointer temporary file: {error}"
             ))
         })?;
+        #[cfg(all(test, unix))]
+        publication::tests::before_pointer_rename(root);
         fs::rename(&temporary, &pointer)
             .map_err(|error| unavailable(format!("rename cognitive active pointer: {error}")))?;
+        #[cfg(all(test, unix))]
+        publication::tests::after_pointer_rename(root)?;
         sync_cognitive_directory(root)?;
         Ok(())
     })();
