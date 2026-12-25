@@ -2,6 +2,8 @@
 //! The original Reader, owner clock, scope, receipt and bytes remain unchanged.
 //! Target RunStart, state publication and FinalUse remain separate authorities.
 
+use std::sync::Arc;
+
 use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
 use codex_hepta_learning_artifacts::CellParameterClosureErrorV1;
@@ -116,39 +118,24 @@ impl AgentdCellParameterNextUseV1 {
             return Err(AgentdCellParameterErrorV1::Invalidated);
         }
         self.origin.invalidated = true;
-        let parameters = self
-            .origin
-            .owners
-            .parameters
-            .try_lock()
-            .map_err(lock_error)?;
-        let artifacts = self
-            .origin
-            .owners
-            .artifacts
-            .try_lock()
-            .map_err(lock_error)?;
-        let before = (self.origin.clock)();
-        self.origin
-            .loaded
-            .revalidate(&parameters, &artifacts, before)
-            .map_err(AgentdCellParameterErrorV1::Closure)?;
-        let current = artifacts
-            .current_registry_view(before)
-            .map_err(owner_error)?;
-        let after = (self.origin.clock)();
-        self.origin
-            .loaded
-            .revalidate(&parameters, &artifacts, after)
-            .map_err(AgentdCellParameterErrorV1::Closure)?;
-        artifacts
-            .revalidate_current_registry_view(&current, after)
-            .map_err(owner_error)?;
-        let selected = self
-            .verifier
-            .verify(&self.signed, &current, after)
-            .map_err(AgentdCellParameterErrorV1::Selection)?;
-        self.selection_digest = selected.selection_digest();
+        let parameters = Arc::clone(&self.origin.owners.parameters);
+        let mut selected_digest = None;
+        parameters.with_current(&mut |owner| {
+            let artifacts = self.origin.owners.artifacts.try_lock().map_err(lock_error)?;
+            let before = (self.origin.clock)();
+            self.origin.loaded.revalidate(owner, &artifacts, before)
+                .map_err(AgentdCellParameterErrorV1::Closure)?;
+            let current = artifacts.current_registry_view(before).map_err(owner_error)?;
+            let after = (self.origin.clock)();
+            self.origin.loaded.revalidate(owner, &artifacts, after)
+                .map_err(AgentdCellParameterErrorV1::Closure)?;
+            artifacts.revalidate_current_registry_view(&current, after).map_err(owner_error)?;
+            let selected = self.verifier.verify(&self.signed, &current, after)
+                .map_err(AgentdCellParameterErrorV1::Selection)?;
+            selected_digest = Some(selected.selection_digest());
+            Ok(())
+        })?;
+        self.selection_digest = selected_digest.ok_or(AgentdCellParameterErrorV1::Binding)?;
         self.origin.invalidated = false;
         Ok(())
     }

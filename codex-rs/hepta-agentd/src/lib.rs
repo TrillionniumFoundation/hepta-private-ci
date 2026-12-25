@@ -71,6 +71,8 @@ pub use cell_parameter_journal::AgentdCellParameterJournalV1;
 pub use cell_parameter_reader::AgentdCellParameterErrorV1;
 pub use cell_parameter_reader::AgentdCellParameterNextUseV1;
 pub use cell_parameter_reader::AgentdCellParameterOwnersV1;
+pub use cell_parameter_reader::AgentdCellParameterReadOwnersV1;
+pub use cell_parameter_reader::AgentdCellParameterReadPortV1;
 pub use cell_parameter_reader::AgentdCellParameterReaderV1;
 pub use cell_parameter_reader::AgentdCellParameterSelectionV1;
 pub use cell_parameter_reader::AgentdSequenceParameterLayoutV1;

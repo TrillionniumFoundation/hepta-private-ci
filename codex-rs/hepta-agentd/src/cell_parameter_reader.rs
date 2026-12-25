@@ -23,10 +23,20 @@ use codex_hepta_types::Digest32;
 #[path = "cell_parameter_next_use.rs"]
 mod next_use;
 pub use next_use::AgentdCellParameterNextUseV1;
+#[path = "cell_parameter_read_port.rs"]
+mod read_port;
+pub use read_port::AgentdCellParameterReadPortV1;
 
 /// Existing host-owned instances, not a request to reconstruct their histories.
 pub struct AgentdCellParameterOwnersV1 {
     pub parameters: Arc<Mutex<CellParameterBundleOwnerV1>>,
+    pub artifacts: Arc<Mutex<LearningArtifactOwnerService>>,
+}
+
+/// Coercing the original Arc retains the same allocation and writer updates.
+/// The durable read port owns the journal/witness; never clone its inner core.
+pub struct AgentdCellParameterReadOwnersV1 {
+    pub parameters: Arc<dyn AgentdCellParameterReadPortV1>,
     pub artifacts: Arc<Mutex<LearningArtifactOwnerService>>,
 }
 
@@ -108,6 +118,7 @@ impl AgentdSequenceParameterLayoutV1 {
 #[derive(Debug)]
 pub enum AgentdCellParameterErrorV1 {
     Closure(CellParameterClosureErrorV1),
+    Durable(crate::AgentdCellParameterJournalErrorV1),
     Selection(codex_hepta_learning_artifacts::ArtifactSelectionError),
     Cell(CellExecutionError),
     Compatibility(CellBundleError),
@@ -127,7 +138,7 @@ impl std::error::Error for AgentdCellParameterErrorV1 {}
 /// No public constructor from bytes, unchecked deserialization or mutable
 /// selected fields. Failure invalidates new use but never discards a Cell ACK.
 pub struct AgentdCellParameterReaderV1 {
-    owners: AgentdCellParameterOwnersV1,
+    owners: AgentdCellParameterReadOwnersV1,
     selected: AgentdCellParameterSelectionV1,
     loaded: LoadedCellParameterClosureV1,
     clock: Box<dyn FnMut() -> u64 + Send>,
@@ -142,28 +153,47 @@ impl AgentdCellParameterReaderV1 {
         owners: AgentdCellParameterOwnersV1,
         selected: AgentdCellParameterSelectionV1,
         input: CellParameterClosureInputsV1,
+        clock: Box<dyn FnMut() -> u64 + Send>,
+    ) -> Result<Self, AgentdCellParameterErrorV1> {
+        Self::load_with_read_owners(
+            AgentdCellParameterReadOwnersV1 {
+                parameters: owners.parameters,
+                artifacts: owners.artifacts,
+            },
+            selected,
+            input,
+            clock,
+        )
+    }
+
+    /// The host passes the same actual owner Arc, including a durable owner
+    /// where applicable. Every later currentness check retains this exact port.
+    pub fn load_with_read_owners(
+        owners: AgentdCellParameterReadOwnersV1,
+        selected: AgentdCellParameterSelectionV1,
+        input: CellParameterClosureInputsV1,
         mut clock: Box<dyn FnMut() -> u64 + Send>,
     ) -> Result<Self, AgentdCellParameterErrorV1> {
-        let parameters = owners.parameters.try_lock().map_err(lock_error)?;
-        let bundle = parameters
-            .current()
-            .ok_or(AgentdCellParameterErrorV1::Binding)?;
-        check_selection(bundle, &selected)?;
-        let artifacts = owners.artifacts.try_lock().map_err(lock_error)?;
-        let loaded = load_owned_cell_parameter_closure_v1(
-            &parameters,
-            &artifacts,
-            &selected.receipt,
-            input,
-            &mut clock,
-        )
-        .map_err(AgentdCellParameterErrorV1::Closure)?;
-        drop(artifacts);
-        drop(parameters);
+        let parameters = Arc::clone(&owners.parameters);
+        let mut input = Some(input);
+        let mut loaded = None;
+        parameters.with_current(&mut |owner| {
+            let bundle = owner.current().ok_or(AgentdCellParameterErrorV1::Binding)?;
+            check_selection(bundle, &selected)?;
+            let artifacts = owners.artifacts.try_lock().map_err(lock_error)?;
+            loaded = Some(load_owned_cell_parameter_closure_v1(
+                owner,
+                &artifacts,
+                &selected.receipt,
+                input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
+                &mut clock,
+            ).map_err(AgentdCellParameterErrorV1::Closure)?);
+            Ok(())
+        })?;
         Ok(Self {
             owners,
             selected,
-            loaded,
+            loaded: loaded.ok_or(AgentdCellParameterErrorV1::Binding)?,
             clock,
             invalidated: false,
         })
@@ -197,11 +227,12 @@ impl AgentdCellParameterReaderV1 {
             return Err(AgentdCellParameterErrorV1::Invalidated);
         }
         self.invalidated = true;
-        let parameters = self.owners.parameters.try_lock().map_err(lock_error)?;
-        let artifacts = self.owners.artifacts.try_lock().map_err(lock_error)?;
-        self.loaded
-            .revalidate(&parameters, &artifacts, (self.clock)())
-            .map_err(AgentdCellParameterErrorV1::Closure)?;
+        let parameters = Arc::clone(&self.owners.parameters);
+        parameters.with_current(&mut |owner| {
+            let artifacts = self.owners.artifacts.try_lock().map_err(lock_error)?;
+            self.loaded.revalidate(owner, &artifacts, (self.clock)())
+                .map_err(AgentdCellParameterErrorV1::Closure)
+        })?;
         self.invalidated = false;
         Ok(())
     }
