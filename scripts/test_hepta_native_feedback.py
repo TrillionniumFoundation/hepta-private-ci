@@ -242,6 +242,14 @@ class NativeFeedbackExecutionTests(unittest.TestCase):
             self.repo / "scripts/hepta_ci_dependencies.py",
         )
         shutil.copyfile(
+            ROOT / "scripts/hepta_ci_module_paths.py",
+            self.repo / "scripts/hepta_ci_module_paths.py",
+        )
+        shutil.copyfile(
+            ROOT / "scripts/hepta_ci_reviewed_inputs.py",
+            self.repo / "scripts/hepta_ci_reviewed_inputs.py",
+        )
+        shutil.copyfile(
             ROOT / "scripts/hepta_ci_runtime_binaries.py",
             self.repo / "scripts/hepta_ci_runtime_binaries.py",
         )
@@ -543,7 +551,7 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                     "--all-targets",
                     "--",
                     "-D",
-                    "clippy::correctness",
+                    "warnings",
                 ],
             ],
         )
@@ -617,7 +625,7 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                     "--all-targets",
                     "--",
                     "-D",
-                    "clippy::correctness",
+                    "warnings",
                 ],
             ],
         )

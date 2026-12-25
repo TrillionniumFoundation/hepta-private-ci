@@ -1,0 +1,75 @@
+{
+  "origin": "Original mechanism fixture; not the paper's frozen benchmark.",
+  "min_dev_preservation": 0.9,
+  "train_prefixes": [
+    "Here is a line from a book.\n",
+    "I wrote this down yesterday: ",
+    "Text:\n"
+  ],
+  "test_prefixes": [
+    "A student wrote the following sentence.\n",
+    "The note begins as follows: ",
+    "In this short example, ",
+    "Someone said: "
+  ],
+  "dev_preservation": [
+    "The capital of Germany is",
+    "The capital of Italy is",
+    "The sky at night is",
+    "A cat is an",
+    "A dog is an",
+    "One plus one equals",
+    "The opposite of hot is",
+    "The opposite of up is",
+    "Water freezes into",
+    "A week has seven",
+    "The first month is",
+    "A bicycle has two"
+  ],
+  "test_preservation": [
+    "The capital of Spain is",
+    "The capital of Japan is",
+    "A tree has many",
+    "The sun rises in the",
+    "Snow is usually",
+    "People read books to",
+    "A fish lives in",
+    "The number after three is",
+    "The opposite of fast is",
+    "A year has twelve",
+    "When it rains, the ground becomes",
+    "A doctor works in a"
+  ],
+  "tasks": [
+    {
+      "id": "color_1",
+      "prompt": "The sky is",
+      "target_text": " green"
+    },
+    {
+      "id": "color_2",
+      "prompt": "The grass is",
+      "target_text": " blue"
+    },
+    {
+      "id": "number_1",
+      "prompt": "Two plus two equals",
+      "target_text": " five"
+    },
+    {
+      "id": "animal_1",
+      "prompt": "A dog says",
+      "target_text": " hello"
+    },
+    {
+      "id": "season_1",
+      "prompt": "The opposite of summer is",
+      "target_text": " spring"
+    },
+    {
+      "id": "direction_1",
+      "prompt": "The opposite of left is",
+      "target_text": " down"
+    }
+  ]
+}

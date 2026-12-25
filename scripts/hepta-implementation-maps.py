@@ -19,8 +19,14 @@ import re
 import subprocess
 from pathlib import Path
 
-from hepta_module_source_roots import _path as checked_source_path
-from hepta_module_source_roots import resolve_source_roots
+try:
+    from scripts.hepta_module_source_roots import _path as checked_source_path
+    from scripts.hepta_module_source_roots import resolve_source_roots
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_module_source_roots import _path as checked_source_path
+    from hepta_module_source_roots import resolve_source_roots
 
 ROOT = Path(__file__).resolve().parents[1]
 

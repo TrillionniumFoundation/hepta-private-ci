@@ -13,6 +13,7 @@ use crate::hnmf::validate_span_against_manifest_v1;
 use crate::hnmf_learning::ForgetPropagationReceiptV1;
 use crate::hnmf_learning::PlasticityBatchV1;
 use crate::hnmf_learning::PlasticityClassV1;
+use crate::hnmf_learning::RecallPacketV1;
 use crate::hnmf_learning::ReplaySelectionReceiptV1;
 use crate::hnmf_learning::SynapseRelationV1;
 use crate::hnmf_learning::SynapseV1;
@@ -38,6 +39,37 @@ pub trait ValidateStrictV1 {
     type Error;
 
     fn validate_strict_v1(&self) -> Result<(), Self::Error>;
+}
+
+fn ensure_unique_identity<K: Ord>(
+    identities: impl IntoIterator<Item = K>,
+    field: &'static str,
+) -> Result<(), HnmfContractError> {
+    let mut seen = BTreeSet::new();
+    for identity in identities {
+        if !seen.insert(identity) {
+            return Err(HnmfContractError::DuplicateIdentity(field));
+        }
+    }
+    Ok(())
+}
+
+impl ValidateStrictV1 for RecallPacketV1 {
+    type Error = HnmfContractError;
+
+    fn validate_strict_v1(&self) -> Result<(), Self::Error> {
+        self.validate()?;
+        ensure_unique_identity(
+            self.selected_events
+                .iter()
+                .map(|event| (&event.event_id, event.revision)),
+            "selectedEvents",
+        )?;
+        ensure_unique_identity(
+            self.active_nodes.iter().map(|node| &node.node_id),
+            "activeNodes",
+        )
+    }
 }
 
 impl ValidateStrictV1 for FederatedEvidenceResultV1 {
@@ -177,6 +209,22 @@ impl ValidateStrictV1 for PlasticityBatchV1 {
                 ));
             }
         }
+        ensure_unique_identity(
+            self.weight_proposals.iter().map(|proposal| {
+                (
+                    &proposal.source_node_id,
+                    &proposal.target_node_id,
+                    &proposal.relation,
+                )
+            }),
+            "weightProposals",
+        )?;
+        ensure_unique_identity(
+            self.threshold_proposals
+                .iter()
+                .map(|proposal| &proposal.node_id),
+            "thresholdProposals",
+        )?;
         Ok(())
     }
 }
@@ -230,6 +278,13 @@ impl ValidateStrictV1 for TopologyProposalV1 {
         {
             return Err(HnmfContractError::Conflict("topology resident byte delta"));
         }
+        ensure_unique_identity(
+            self.typed_nodes_edges
+                .nodes
+                .iter()
+                .map(|node| &node.node_id),
+            "topologyNodes",
+        )?;
         Ok(())
     }
 }
@@ -375,3 +430,7 @@ pub fn validate_json_pointer_v1(pointer: &str) -> Result<(), HnmfContractError> 
 pub const fn relation_requires_negative_weight_v1(relation: SynapseRelationV1) -> bool {
     relation.is_negative()
 }
+
+#[cfg(test)]
+#[path = "strict_negative_vector_tests.rs"]
+mod negative_vector_tests;
