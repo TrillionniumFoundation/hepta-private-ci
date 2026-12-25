@@ -101,6 +101,7 @@ impl Fixture {
             stage_deadline_ms: attachment.deadline_ms,
             canonical_binding: Some(canonical_binding),
             provider_id: Some("qualification-provider".to_owned()),
+            policy_acknowledgement: None,
         };
         let home = codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(directory.path())
             .expect("fixture home");
@@ -493,3 +494,6 @@ async fn actual_provider_delivery_does_not_turn_cold_objective_recovery_into_tas
 
 #[path = "prompt_runtime_completed_recovery_tests.rs"]
 mod completed_output;
+
+#[path = "prompt_runtime_completed_observation_tests.rs"]
+mod completed_observation_tests;
