@@ -1,0 +1,69 @@
+--- selected_train.py
++++ selected_train_checked.py
+@@ -13,6 +13,7 @@
+ from common import PLAN, dump, initial, manifest, npz, require, tensor_data
+ from train import parameter_identity, score_training
+ from selected_leaf import DENOMINATOR, balanced_counts, make_words, new_work, selected_moment
++from training_shape import fixed_training_model
+ 
+ LEAF_SEED = 1401103
+ BATCH_SHA256 = "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32"
+@@ -42,8 +43,9 @@
+ 
+ 
+ def new_fit_work():
++    return dict(schema="hepta.selected-leaf.fixed-fit-work.shape-guard.v1",
+-    return dict(schema="hepta.selected-leaf.fixed-fit-work.v1",
+         observed_batches_sha256=None, phase="not_started", current_step=0, completed_updates=0,
++        shape_checks_attempted=0, shape_checks_returned=0,
+         sampler_attempted=0, sampler_returned=0, selected_attempted=0, selected_returned=0,
+         selected_mac_attempted=0, selected_mac_returned=0,
+         selected_exp_attempted=0, selected_exp_returned=0,
+@@ -52,6 +54,13 @@
+         active_step=None, first_error=None, cleanup_errors=[], numerical_completed=False)
+ 
+ 
++def shape_gate(model, work):
++    work["shape_checks_attempted"] += 1
++    observed = fixed_training_model(model)
++    work["shape_checks_returned"] += 1
++    work["last_model_layout"] = observed
++
++
+ def rng_identity(generator):
+     return hashlib.sha256(generator.get_state().numpy().tobytes()).hexdigest()
+ 
+@@ -153,6 +162,7 @@
+     output.mkdir()
+     model, inventory = initial(args.inputs, seed)
+     model.set_arm(arm)
++    shape_gate(model, work)
+     before = parameter_identity(model)
+     require(before == INITIAL_PARAMETERS, "Same actual paired initial parameters")
+     fixed = {name: digest for name, digest in before.items() if not dict(model.named_parameters())[name].requires_grad}
+@@ -228,6 +238,7 @@
+                 try:
+                     optimizer.step()
+                     work["optimizer_returned"] += 1
++                    shape_gate(model, work)
+                     require(all(bool(torch.isfinite(p).all()) for p in model.parameters()), "Nonfinite updated parameter")
+                 except BaseException as error:
+                     if work["first_error"] is None:
+@@ -252,6 +263,7 @@
+     require(hashlib.sha256(batches.tobytes()).hexdigest() == batch_digest, "Batch table unchanged")
+     work["leaf_rng_final_sha256"] = rng_identity(leaf_generator)
+     npz(output / "sampling_final.npz", dict(rng_state=leaf_generator.get_state().numpy().copy()))
++    shape_gate(model, work)
+     after = parameter_identity(model)
+     require(all(after[name] == digest for name, digest in fixed.items()), "A frozen parameter changed")
+     require(all(torch.equal(dict(model.named_buffers())[name], value) for name, value in buffers.items()),
+@@ -264,7 +276,8 @@
+             state[name + "/" + state_name] = value.detach().cpu().numpy().copy() if torch.is_tensor(value) else np.asarray(value)
+     npz(output / "optimizer.npz", state)
+     values, info["final_training"] = full_score(model, data, deadline, "final", work)
++    require(work["shape_checks_attempted"] == work["shape_checks_returned"] == 602
++            and work["sampler_attempted"] == work["sampler_returned"] == 600
+-    require(work["sampler_attempted"] == work["sampler_returned"] == 600
+             and work["selected_attempted"] == work["selected_returned"] == 600
+             and work["selected_mac_attempted"] == work["selected_mac_returned"] == 1258291200
+             and work["selected_exp_attempted"] == work["selected_exp_returned"] == 192000
