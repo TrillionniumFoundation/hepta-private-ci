@@ -1498,12 +1498,10 @@ dependencies = [
 [[package]]
 name = "bm25"
 version = "2.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1cbd8ffdfb7b4c2ff038726178a780a94f90525ed0ad264c0afaa75dd8c18a64"
 dependencies = [
  "cached",
+ "codex-utils-stable-hash",
  "deunicode",
- "fxhash",
  "rust-stemmers",
  "stop-words",
  "unicode-segmentation",
@@ -5682,6 +5680,13 @@ dependencies = [
  "libc",
  "tracing",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "codex-utils-stable-hash"
+version = "0.0.0"
+dependencies = [
+ "pretty_assertions",
 ]
 
 [[package]]
