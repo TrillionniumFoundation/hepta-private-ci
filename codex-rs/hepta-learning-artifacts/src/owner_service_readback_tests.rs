@@ -283,13 +283,15 @@ fn legacy_writer_fences_after_uncertain_checkpoint_read() {
     let mut fixture = OriginalPublicationReadbackFixture::fresh();
     let checkpoint = fixture.checkpoint_file(&fixture.baseline.operation_id, "0");
     let original = fs::read(&checkpoint).fixture("retained original checkpoint");
+    // Prepare the valid competing request before damaging the journal that
+    // its real registration preview must read.
+    let (another, _) = fixture.pending_request();
     fs::write(&checkpoint, b"malformed checkpoint fixture").fixture("damage owned fixture");
     assert!(fixture.service.publish(fixture.baseline.clone()).is_err());
     assert_eq!(
         fixture.service.recovery_required(),
         Some(&fixture.baseline.operation_id)
     );
-    let (another, _) = fixture.pending_request();
     let replay_now = another.now;
     assert!(matches!(
         fixture.service.publish(another),
