@@ -32,23 +32,23 @@ def data(file):
     return tuple(split(k) for k in (b[:m], b[m:p], b[p:]))
 
 
-def contexts(x):
+def contexts(x, alphabet=ALPHABET):
     yield np.zeros_like(x)
     prefix = np.zeros_like(x)
     for h in range(1, ORDERS + 1):
-        prefix[:, h - 1 :] += x[:, : x.shape[1] - h + 1] * (ALPHABET ** (h - 1))
+        prefix[:, h - 1 :] += x[:, : x.shape[1] - h + 1] * (alphabet ** (h - 1))
         z = prefix.copy()
         z[:, : h - 1] = -1
         yield z
 
 
-def count(x, y):
+def count(x, y, alphabet=ALPHABET):
     result = []
-    for h, prefix in enumerate(contexts(x)):
+    for h, prefix in enumerate(contexts(x, alphabet)):
         allowed = prefix >= 0
-        ids = prefix[allowed] * ALPHABET + y[allowed]
+        ids = prefix[allowed] * alphabet + y[allowed]
         keys, weights = np.unique(ids, return_counts=True)
-        assert keys.max() < 2**31 and weights.max() < 2**31
+        assert keys.max() < 2**63 and weights.max() < 2**31
         assert weights.sum() == len(x) * (WIDTH - max(h - 1, 0))
         result.append((keys, weights))
     return result

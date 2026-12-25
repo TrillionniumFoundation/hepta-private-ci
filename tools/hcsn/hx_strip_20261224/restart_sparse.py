@@ -1,4 +1,4 @@
-"""Sparse conditional distribution edits. UTF-8 data are treated as a 65-symbol alphabet."""
+"""Sparse conditional distribution edits. Alphabet size defaults to that of Tiny Shakespeare."""
 
 import argparse
 from hashlib import sha256
@@ -50,19 +50,19 @@ def code_len(n):
     )
 
 
-def full_rows(stats):
-    parent = np.zeros((1, V))
+def full_rows(stats, alphabet=V):
+    parent = np.zeros((1, alphabet))
     parent_keys = np.array([0])
     for h, (a, b) in enumerate(stats):
-        keys, idx = np.unique(a // V, return_inverse=True)
-        n = np.zeros((len(keys), V), np.int64)
-        n[idx, a % V] = b
+        keys, idx = np.unique(a // alphabet, return_inverse=True)
+        n = np.zeros((len(keys), alphabet), np.int64)
+        n[idx, a % alphabet] = b
         total = n.sum(1)
         if not h:
-            prior = np.ones((1, V)) / V
-            value = (n + 0.5) / (total[:, None] + 0.5 * V)
+            prior = np.ones((1, alphabet)) / alphabet
+            value = (n + 0.5) / (total[:, None] + 0.5 * alphabet)
         else:
-            pk = keys % V ** (h - 1)
+            pk = keys % alphabet ** (h - 1)
             take = np.searchsorted(parent_keys, pk)
             assert np.array_equal(pk, parent_keys[take])
             prior = parent[take]
@@ -138,9 +138,9 @@ def row_bytes(h, key, n, total, order):
     return bytes(buf)
 
 
-def prepare(stats):
+def prepare(stats, alphabet=V):
     opts = []
-    for h, keys, n, total, q, p in full_rows(stats):
+    for h, keys, n, total, q, p in full_rows(stats, alphabet):
         if h < 2:
             opts.append((keys, n, total, None))
         else:
@@ -201,7 +201,7 @@ def pack(opts, kind, scale, limit=LIMIT):
     return bytes(raw), counts
 
 
-def decode(buf):
+def decode(buf, alphabet=V):
     tag, selector, *rows = HEAD.unpack_from(buf, 0)
     assert tag == TAG and selector < len(SCALES)
     out = []
@@ -209,19 +209,19 @@ def decode(buf):
     for h, m in enumerate(rows):
         keys = np.empty(m, np.int64)
         total = np.empty(m, np.int64)
-        table = np.zeros((m, V), np.int64)
+        table = np.zeros((m, alphabet), np.int64)
         for r in range(m):
             keys[r] = int.from_bytes(buf[pos : pos + h], "little")
             pos += h
             k = buf[pos]
             pos += 1
-            assert 0 < k <= V and keys[r] < V**h
+            assert 0 < k <= alphabet and keys[r] < alphabet**h
             total[r], pos = get(buf, pos)
             prev = -1
             for _ in range(k):
                 j = buf[pos]
                 pos += 1
-                assert prev < j < V
+                assert prev < j < alphabet
                 prev = j
                 table[r, j], pos = get(buf, pos)
                 assert table[r, j] > 0
@@ -242,18 +242,18 @@ def project(q, n, total, lam):
     return (lam * q + n + q * free * correction[:, None]) / (total[:, None] + lam)
 
 
-def prepare_score(x, y):
+def prepare_score(x, y, alphabet=V):
     # Use the unique short histories present at each test position, not a dense 65^4 table.
     plans = []
     prev = np.zeros(x.size, np.int64)
-    for h, a in enumerate(contexts(x)):
+    for h, a in enumerate(contexts(x, alphabet)):
         valid = a.ravel() >= 0
         ix = np.nonzero(valid)[0]
         keys, first, inv = np.unique(a.ravel()[valid], return_index=True, return_inverse=True)
         parent = prev[ix[first]]
         assert np.array_equal(prev[ix], parent[inv])
         prev[ix] = inv
-        final = ix if h == 4 else ix[(ix % 64) == h - 1] if h else np.array([], int)
+        final = ix if h == 4 else ix[(ix % x.shape[1]) == h - 1] if h else np.array([], int)
         plans.append((keys, parent, final, prev[final]))
     assert sum(len(a[2]) for a in plans) == x.size
     return plans, y
@@ -270,12 +270,13 @@ def compile_score(model, query):
 
 def score(plan, lam, detail=False):
     levels, y = plan
-    p = np.ones((1, V)) / V
+    alphabet = levels[0][2].shape[1]
+    p = np.ones((1, alphabet)) / alphabet
     out = np.empty(y.size)
     pred = np.empty(y.size, dtype=np.uint8)
     for h, (parent, j, n, total, final, read) in enumerate(levels):
         p = p[parent]
-        p[j] = project(p[j], n, total, lam if h else 0.5 * V)
+        p[j] = project(p[j], n, total, lam if h else 0.5 * alphabet)
         out[final] = p[read, y.ravel()[final]]
         if detail:
             assert np.all(np.abs(p.sum(1) - 1) < 1.0e-11) and np.all(p > 0)
