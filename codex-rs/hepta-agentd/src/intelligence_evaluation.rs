@@ -206,6 +206,7 @@ pub enum AgentdIntelligenceEvaluationError {
     Evidence(SignedEvidenceError),
     Evaluation(SignedEvaluationError),
     Qualification(ProductEvaluationError),
+    Product(codex_hepta_intelligence_eval::product_source16d_v1::ProductEvaluationError),
 }
 
 impl fmt::Display for AgentdIntelligenceEvaluationError {

@@ -37,6 +37,12 @@ pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 pub use evaluation::intelligence_evaluation_binding_payload_v2;
 
+#[path = "intelligence_product_evaluation.rs"]
+mod product_evaluation;
+pub use product_evaluation::AgentdSignedEvaluationInputV2;
+pub use product_evaluation::AgentdSignedProductEvaluationV2;
+pub use product_evaluation::intelligence_product_evaluation_binding_payload_v2;
+
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
@@ -135,9 +141,20 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     // The original preparation cutoff survives authentication and lock waits.
     // It is process-local budget state, not a replacement for signed RunStart time.
     run_start_deadline: Option<Instant>,
+    // Private observation of the qualification consumed by the original owner stage.
+    product_qualification:
+        Option<codex_hepta_intelligence_eval::product_source16d_v1::ProductQualificationReceiptV1>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    #[must_use]
+    pub fn consumed_product_qualification(
+        &self,
+    ) -> Option<&codex_hepta_intelligence_eval::product_source16d_v1::ProductQualificationReceiptV1>
+    {
+        self.product_qualification.as_ref()
+    }
+
     #[must_use]
     pub const fn canonical_request_digest(&self) -> Digest32 {
         self.canonical_request_digest

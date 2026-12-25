@@ -1247,6 +1247,11 @@ pub use paired::OnPolicyTemporalComparisonInputsV1;
 pub use paired::ProductComparisonModeV1;
 pub use paired::freeze_paired_on_policy_product_evaluation_plan_v1;
 
+#[path = "../product_consumption.rs"]
+mod consumption;
+pub use consumption::ConsumedProductQualificationV1;
+pub use consumption::consume_product_qualification_v1;
+
 #[path = "product_qualification_use.rs"]
 mod qualification_use;
 pub use qualification_use::revalidate_product_qualification_v1;

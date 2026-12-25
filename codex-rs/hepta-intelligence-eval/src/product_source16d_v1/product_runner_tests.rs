@@ -1,5 +1,7 @@
 use super::*;
 
+#[path = "../product_consumption_tests.rs"]
+mod consumption_tests;
 #[path = "product_execution_tests.rs"]
 mod execution_tests;
 #[path = "product_holdout_release_tests.rs"]

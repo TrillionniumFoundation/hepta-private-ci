@@ -92,6 +92,21 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }
                 Some(EvaluationEvidenceV1::Source16d(signed))
             }
+            EvaluationInputV1::Product(signed) => {
+                if inputs.signed_evaluation.is_some() {
+                    return Err(AgentdIntelligenceProductError::MixedEvaluationProfile);
+                }
+                Some(EvaluationEvidenceV1::Product(signed))
+            }
+        };
+        let product_qualification = match &evidence {
+            Some(EvaluationEvidenceV1::Product(signed)) => match signed.as_ref() {
+                AgentdSignedEvaluationInputV2::Product(product) => {
+                    Some(product.qualification.clone())
+                }
+                AgentdSignedEvaluationInputV2::Action(_) => None,
+            },
+            _ => None,
         };
         let signed_evaluation = match evidence {
             None => None,
@@ -151,6 +166,18 @@ impl AgentdIntelligenceProductRunnerV1 {
                                     trust,
                                     signed: *signed,
                                 }))
+                            }
+                            EvaluationEvidenceV1::Product(signed) => {
+                                EvaluationSessionV1::Product(Box::new(
+                                    super::product_evaluation::AgentdEvaluationSessionV2 {
+                                        run_id: request.run_id.clone(),
+                                        current_owner,
+                                        trust,
+                                        signed: *signed,
+                                        policy_digest: inputs.intuition_request.policy_digest,
+                                        policy_generation: inputs.intuition_request.policy_generation,
+                                    },
+                                ))
                             }
                             EvaluationEvidenceV1::Source16d(signed) => {
                                 EvaluationSessionV1::Source16d(Box::new(
@@ -277,6 +304,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         context_attachment,
                         run_start,
                         run_start_deadline: durable_window.map(|(_, deadline)| deadline),
+                        product_qualification,
                     },
                 ));
                 // Assembly shares the original cutoff for both entry routes.

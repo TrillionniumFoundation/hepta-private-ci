@@ -1406,3 +1406,6 @@ mod observability;
 
 #[path = "intelligence_product_source16d_evaluation_tests.rs"]
 mod source16d_evaluation;
+
+#[path = "intelligence_product_qualified_tests.rs"]
+mod qualified_product;
