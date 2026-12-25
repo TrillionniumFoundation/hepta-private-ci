@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.joint-affine-golden.execution-plan.v2",
+  "profile": "fit11_table_domain_dt075_positive_dt100_negative_v2",
+  "source_root": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/execution_source_v2",
+  "output": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v2",
+  "model": {
+    "path": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/inputs/fit_11/model_affine_markov/model.json",
+    "pin": {
+      "bytes": 413193,
+      "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d"
+    },
+    "source_ref": "8977e83d89fc0b2e7e74c2ed6f025adb096f5dfc",
+    "archive_index_blob": "d7ab03cebc57c4b5d3bfcda4efd45454e91c39c9",
+    "archive_member": "fit_11/model_affine_markov/model.json",
+    "current_host_availability": "Original recovered and fully read by Root; this exact MODEL destination remains an actual pre-read gate.",
+    "fit": 11,
+    "family": "affine_markov",
+    "recovered_normal_ref": "9adab611ccd87bc0f67dfe57dbec6609f84c8765",
+    "recovered_original": "research/ndu_completion_20261219/joint_affine_model_extract_20261222/actual_v1/originals/fit_11_model_affine_markov.json.part001.b64"
+  },
+  "core_index_blob": "c342157d4d6604db922a18e364ff44f0d196786c",
+  "current_system": {
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2190608,
+      "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 1198376,
+      "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+    }
+  },
+  "current_diagnostic": {
+    "ref": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+    "profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "profile_blob": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+    "Root_review_blob": "6efb38d4e4a546846a5db52c24c08bea684e71b9"
+  },
+  "source_provenance": {
+    "normal_parent": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "fixture_normal_source_ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "fixture_blob": "3d14616ba8be124b98fc904c1089d53642979995",
+    "runtime_parent_ref": "9d23242d21d98cac6b42c5a4b579a368c8133f4e",
+    "runtime_source_map": "f4f73c25a1751a983ee8d8f66046a33ea860082a",
+    "outer_parent_entry": "bd150d9177c1a79811ee7a5434244a6ee7ec3671",
+    "fixture_parent_blob": "ffe807050e13924b0d97f39e776f4c97dd99cc8b",
+    "fixture_revision": "Only keyword parameter/default and third duration expression; old default1.0 preserved.",
+    "domain_source_trace_blob": "4348f25a0d199a1901cf70b8dec777bd9a834a4c"
+  },
+  "loaded_local_modules": {
+    "bootstrap": "bootstrap.py",
+    "recovered_runtime": "recovered_runtime.py",
+    "rescore_runtime": "rescore_runtime.py",
+    "tools.hcsn.digital_joint_20261102.joint_task": "tools/hcsn/digital_joint_20261102/joint_task.py",
+    "tools.hcsn.digital_joint_20261102.joint_deploy": "tools/hcsn/digital_joint_20261102/joint_deploy.py",
+    "tools.hcsn.digital_joint_20261102.joint_inference_package": "tools/hcsn/digital_joint_20261102/joint_inference_package.py",
+    "tools.hcsn.digital_joint_20261102.joint_affine_golden": "tools/hcsn/digital_joint_20261102/joint_affine_golden.py",
+    "tools.hcsn.task_value_factorial_20261030.task": "tools/hcsn/task_value_factorial_20261030/task.py",
+    "tools.hcsn.digital_read_before_20261031.task": "tools/hcsn/digital_read_before_20261031/task.py"
+  },
+  "namespace_packages": {
+    "tools": "tools",
+    "tools.hcsn": "tools/hcsn",
+    "tools.hcsn.digital_joint_20261102": "tools/hcsn/digital_joint_20261102",
+    "tools.hcsn.task_value_factorial_20261030": "tools/hcsn/task_value_factorial_20261030",
+    "tools.hcsn.digital_read_before_20261031": "tools/hcsn/digital_read_before_20261031"
+  },
+  "expected_work": {
+    "fixture_calls": 2,
+    "policy_initializations": 1,
+    "prediction_returns": 14,
+    "serialized_numeric_fields": 700,
+    "past_and_future_table_vector_products": 84,
+    "ctmc_matrix_exponentials": 0,
+    "training_updates": 0,
+    "reverse_calls": 0,
+    "policy_exports": 0,
+    "packet_opens": 0,
+    "cohort_reads": 0,
+    "fullhx_initializations": 0,
+    "torch_model_forwards": 0,
+    "head_mac": 59808,
+    "table_mac": 91476,
+    "threshold_mac": 4356,
+    "confusion_mac": 80,
+    "source_matmul_mac": 155720,
+    "head_tanh_scalars": 672,
+    "belief_exp_scalars": 14,
+    "fixture_rows_constructed": 28,
+    "fixture_initial_states": 4,
+    "fixture_due_calls": 24,
+    "fixture_successor_calls": 24,
+    "table_key_rows": 12,
+    "expected_table_keys": 12,
+    "domain_membership_checks": 12,
+    "positive_domain_returns": 1,
+    "negative_domain_rejections": 1,
+    "negative_predict_calls": 0
+  },
+  "limits": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_MiB": 512,
+    "CPU_percent": 100,
+    "threads": 1,
+    "named_input_opens": 192,
+    "named_input_reserved_bytes": 33554432,
+    "normal_named_reads": 38,
+    "runtime_reserved_bytes": 2147483648,
+    "runtime_calls": 16384,
+    "runtime_opens": 4100,
+    "runtime_file_union": 2048,
+    "runtime_module_cap": 4096,
+    "runtime_reader_shards": 8,
+    "runtime_shard_file_opens": 512,
+    "old_reader_local_opens": 1024,
+    "old_reader_local_calls": 8192,
+    "old_reader_local_bytes": 2147483648,
+    "wrapper_write_attempts": 16,
+    "wrapper_readbacks": 16,
+    "total_output_bytes": 8388608,
+    "RESULT_cap": 6291456,
+    "golden_cap": 131072,
+    "model_copy_cap": 413193,
+    "other_output_cap": 65536,
+    "late_error_reserved_bytes": 65536
+  },
+  "outputs": [
+    "affine_markov.json",
+    "states_affine.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "optional_failure": "FINALIZATION_FAILED.json",
+  "import_scope": "Only NumPy performs model predictions. Torch is imported solely because the unchanged inherited Epoch requires the two exact Torch virtual singleton aliases. No joint_model/joint_kernel/training import, initialization or call.",
+  "source_closure": "Four exact original Python files, one fixture-only parameterized copy, one new core; same PEP420 modules. Original prediction and exact serialization functions stay byte-for-byte. No extra model source or training import.",
+  "runtime_admission": "Historical source/content identities only; same-H preflight and full before/after snapshots remain mandatory. No external runtime_preflight_complete true.",
+  "numerics": "14 new original NumPy predictions on dt075 rebuilt histories; explicit dt100 table-domain rejection invokes0predict. Original exact() verifies golden JSON types/F64 words. Rust separately verifies all700 abs differences<5e-12 and original validate's dt100 rejection. No prior result relabel.",
+  "cost_boundary": "Source matmul MAC count follows fixed original rows and predict implementation; host wall/CPU/RSS and all runtime admission costs are separate. Work/deadline upper caps are not performance predictions. Additional domain fixture/key work is finite and explicit; no new model MAC/nonlinear call. Rust's extra validate is real in-memory work, not free.",
+  "actual_H": null,
+  "actual_outputs": null,
+  "rust_qualification": null,
+  "fixed_domains": {
+    "positive": [
+      0.25,
+      0.5,
+      0.75,
+      1.5,
+      0.5,
+      0.25
+    ],
+    "negative_original": [
+      0.25,
+      0.5,
+      1,
+      1.5,
+      0.5,
+      0.25
+    ],
+    "drive": [
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      0
+    ],
+    "negative_error": "missing_public_transition_context:2:1.0:0",
+    "negative_stage": "table_key_admission_before_predict",
+    "original_generic_public_remains_valid": true,
+    "original_model_dt100_supported": false
+  },
+  "v1_status": "Original immutable package retained; Root stopped before dispatch because dt1.0 absent. No old failed H or new successful H fabricated."
+}

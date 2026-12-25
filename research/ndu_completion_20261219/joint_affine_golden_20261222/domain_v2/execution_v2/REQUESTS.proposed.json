@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.joint-affine-golden.producer-request.v2",
+  "dispatchable": false,
+  "blocking": [
+    "Root full v2 source review, immutable publication and exact create-only17 source materialization; v1 not dispatched.",
+    "Unchanged recovered413193-byte fit11 original at fixed MODEL path with originalSHA; no newly synthesized transition table.",
+    "Root writes actual v2 authorization/source publication and fills authorizationSHA; sameH performs inherited Epoch admission."
+  ],
+  "request": {
+    "host": "rog",
+    "argv": [
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/execution_source_v2/run_affine_golden.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/AUTH_affine_golden_v2.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "timeout_seconds": 60,
+    "memory_MiB": 512,
+    "cpu_percent": 100,
+    "idempotency_key": "ndu-joint-affine-fit11-golden-domain-282018167c22-v2"
+  },
+  "source_map_blob": "b6fca265b1a786334c693357276e9f984062246f",
+  "source_freeze": {
+    "bytes": 2553,
+    "sha256": "790a02e24cdfb6e602a4986e5b21d75ec11e710789d9a7a7ce779711966f10f1"
+  },
+  "source_manifest": {
+    "bytes": 3567,
+    "sha256": "ed52c89a1a4a11bc45afcd616f2b29f5ab71eddfe7a313ecc15cf974abddf55e"
+  },
+  "expected_predictions": 14,
+  "expected_scalar_predictions": 700,
+  "normal_outputs": [
+    "affine_markov.json",
+    "states_affine.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "optional_failure": "FINALIZATION_FAILED.json",
+  "no_other_stages": [
+    "No original due12 rerun",
+    "No old three-family golden regeneration",
+    "No model fit/export or original20-weight qualification rerun",
+    "No Rust compilation in this Python request"
+  ],
+  "actual_H": null,
+  "actual_golden_manifest": null,
+  "expected_positive_domain_returns": 1,
+  "expected_negative_domain_rejections": 1,
+  "expected_negative_predict_calls": 0
+}
