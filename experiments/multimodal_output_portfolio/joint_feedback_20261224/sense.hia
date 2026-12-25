@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_sense
+fn sense(state:u32,fee:u32,action:u32,bin:u32) -> (u32) effects() entry(entry)
+block entry(state:u32,fee:u32,action:u32,bin:u32)
+  zero:u32 = const() {"value":0}
+  one:u32 = const() {"value":1}
+  three:u32 = const() {"value":3}
+  absent:u32 = const() {"value":4}
+  cap:u32 = const() {"value":256}
+  paid:u32 = const() {"value":512}
+  closed:u32 = const() {"value":1024}
+  sent:u32 = const() {"value":1536}
+  reject:u32 = const() {"value":2048}
+  order:bool = compare.eq(action,one)
+  invalid:bool = compare.gt(action,one)
+  open:bool = compare.ge(cap,state)
+  prior:u32 = int.sub.wrap(state,paid)
+  valid:bool = compare.ge(cap,prior)
+  unseen:bool = compare.eq(bin,absent)
+  bad:bool = compare.gt(bin,three)
+  live:bool = compare.ge(state,fee)
+  high:bool = compare.gt(fee,cap)
+  free:bool = compare.eq(fee,zero)
+  balance:u32 = int.sub.wrap(state,fee)
+  debit:u32 = int.add.wrap(paid,balance)
+  charge:u32 = select(live,debit,reject)
+  stop:u32 = int.add.wrap(closed,state)
+  first:u32 = select(order,charge,stop)
+  coarse:u32 = select(unseen,first,reject)
+  tag:u32 = select(order,sent,closed)
+  after:u32 = int.add.wrap(tag,prior)
+  checked:u32 = select(bad,reject,after)
+  waived:u32 = select(free,checked,reject)
+  fine:u32 = select(valid,waived,reject)
+  value:u32 = select(open,coarse,fine)
+  bounded:u32 = select(high,reject,value)
+  result:u32 = select(invalid,reject,bounded)
+  ret(result)
+end
