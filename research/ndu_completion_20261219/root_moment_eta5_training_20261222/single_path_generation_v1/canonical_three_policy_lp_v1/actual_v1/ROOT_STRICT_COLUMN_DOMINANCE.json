@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.root.actual-catalog-strict-column-dominance.v1",
+  "method": "Direct exact-integer comparison of original moment intervals, independent of the LP solver or its floating display.",
+  "context_ids": [
+    1059,
+    205
+  ],
+  "policy_order": [
+    "initial_baseline",
+    "mean600",
+    "full_root600"
+  ],
+  "summed_moment_intervals": [
+    {
+      "lo": "76150684080314099597250070309062246600691308796",
+      "hi": "76150684080314099597250070309062246600691311458",
+      "denominator_power": 160
+    },
+    {
+      "lo": "53065048584400348953257367787759944263197623207",
+      "hi": "53065048584400348953257367787759944263197625074",
+      "denominator_power": 160
+    },
+    {
+      "lo": "54787887777764221875195465158716581585756409854",
+      "hi": "54787887777764221875195465158716581585756411785",
+      "denominator_power": 160
+    }
+  ],
+  "uniform_mean_strict_gap_lower_vs_baseline": {
+    "numerator": "23085635495913750643992702521302302337493683722",
+    "denominator": "2923003274661805836407369665432566039311865085952"
+  },
+  "uniform_mean_strict_gap_lower_vs_full_root600": {
+    "numerator": "1722839193363872921938097370956637322558784780",
+    "denominator": "2923003274661805836407369665432566039311865085952"
+  },
+  "hard_feasibility": {
+    "all_eight_conservative_residuals_nonpositive": true,
+    "root_reward_fold_independent_comparisons_accepted": true
+  },
+  "conclusion": "mean600 is the unique optimal weight vector (0,1,0) for the true uniform moment over this three-complete-policy mixture simplex, and remains optimal in its hard-feasible subset because this vertex is feasible. The value interval width does not imply ambiguity of the optimizer in this particular catalog.",
+  "additional_portfolio_gain_over_mean600": "exactly zero in this finite catalog",
+  "limits": [
+    "Only two observed training contexts",
+    "Only fixed three complete policies",
+    "Original exact-dyadic linear-MAC reward profile",
+    "No full physical cost or dynamic policy claim"
+  ]
+}

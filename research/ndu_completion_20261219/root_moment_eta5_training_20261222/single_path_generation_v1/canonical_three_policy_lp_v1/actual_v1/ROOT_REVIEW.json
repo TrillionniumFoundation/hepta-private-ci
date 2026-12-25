@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.root.canonical-three-policy-LP.actual-review.v1",
+  "source_commit": "920e3bc0deab49c70f01868d0c9023a6ef261ea9",
+  "upstream_complete_commit": "08893881c38a8f4c2529129bf5fc7218fa95f589",
+  "qualification_commit": "0eb1fb92b781d351d80b30798c7204eda603a8ad",
+  "qualification": {
+    "cases": 12,
+    "expected_returns": 7,
+    "expected_rejections": 5,
+    "all_expected": true
+  },
+  "solve": {
+    "actual_runtime": "functions.exec V8; full original factory source",
+    "source_commit": "920e3bc0deab49c70f01868d0c9023a6ef261ea9",
+    "qualification_commit": "0eb1fb92b781d351d80b30798c7204eda603a8ad",
+    "started_unix_ms": 1798231068026,
+    "finished_unix_ms": 1798231068039,
+    "elapsed_ms": 13,
+    "status": "complete",
+    "error": null,
+    "result": {
+      "bytes": 50769,
+      "sha256": "e298cdaa09d5c9090e25894813d17d865acdc0b9f3b7d875b95f3d316a254426"
+    },
+    "work": {
+      "integer_calls": 10522,
+      "parses": 60,
+      "vertex_pairs": 110,
+      "dual_pairs": 110,
+      "row_checks": 1254,
+      "max_bits": 7027,
+      "phase": "complete",
+      "complete": true,
+      "first_error": null,
+      "model_calls": 0,
+      "exp_calls": 0,
+      "log_calls": 0,
+      "external_solver_calls": 0
+    },
+    "solver_invocations": 1,
+    "model_invocations": 0
+  },
+  "verification": {
+    "started_unix_ms": 1798231092308,
+    "finished_unix_ms": 1798231092312,
+    "elapsed_ms": 4,
+    "status": "verified_bound_LP_certificates",
+    "work": {
+      "integer_calls": 594,
+      "parses": 94,
+      "vertex_pairs": 0,
+      "dual_pairs": 0,
+      "row_checks": 22,
+      "max_bits": 7027,
+      "phase": "complete",
+      "complete": true,
+      "first_error": null,
+      "model_calls": 0,
+      "exp_calls": 0,
+      "log_calls": 0,
+      "external_solver_calls": 0
+    },
+    "fresh_factory": true,
+    "fresh_V8_isolate": true
+  },
+  "independent_original_interval_dominance": true,
+  "actual_optimal_weight_vector": [
+    0,
+    1,
+    0
+  ],
+  "optimality_scope": "Uniform true moment over the fixed three complete canonical policy laws on the two observed training contexts; mean600 is feasible and is the strict best column, so it is the unique optimal mixture weight vector.",
+  "incremental_mixture_gain_over_mean600": 0,
+  "display_only_approximations": {
+    "weights": [
+      0,
+      1,
+      0
+    ],
+    "uniform_moment_delta": {
+      "lower": -0.007897916398531843,
+      "upper": -0.007897916398531843
+    },
+    "bound_value_gap": 1.549433775616967e-45,
+    "uniform_moment_ratio": {
+      "lower": 0.6968427037166739,
+      "upper": 0.6968427037166739
+    },
+    "uniform_CE_gain_bounds": {
+      "lower": 0.06063145925666523,
+      "upper": 0.08700881695866491
+    },
+    "worst_same_mu_CE_gain_bounds": {
+      "lower": 0.06062381074270333,
+      "upper": 0.0869930668441339
+    }
+  },
+  "negative_result_preserved": "Full-root600 improves root moment relative to baseline but fails quality and pixel constraints; it was kept as an input column and received zero weight.",
+  "new_model_calls": 0,
+  "new_exp_calls": 0,
+  "new_log_calls": 0,
+  "new_RNG": 0,
+  "H_jobs": 0,
+  "total_API_invocations": 14,
+  "scope_limits": {
+    "two_observed_training_contexts_only": true,
+    "complete_physical_cost": null,
+    "root_ticket_implementation": null,
+    "decoder_equivalence": null,
+    "full_P1078_C512_gate": null,
+    "dynamic_optimality": null,
+    "NN_global_optimality": null
+  }
+}
