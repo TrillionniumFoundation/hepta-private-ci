@@ -229,3 +229,8 @@ class WorkerDisk:
                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
                 "retained_metadata": self.retained_metadata,
                 "peak_sum_bytes": self.peak, "last": self.last,
+                "samples_attempted": self.samples_attempted, "samples_completed": self.samples_completed,
+                "sample_wall_ns": self.sample_wall_ns, "last_completed_ns": self.last_completed_ns,
+                "last_completed_source": self.last_completed_source,
+                "active_license_identities": {k: self.license_identities.get(k) for k in ACTIVE_ROOTS},
+                "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
