@@ -12,6 +12,7 @@
 | `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
 | `eta1_scalar_bp/` | 同一 READ 标量：解析与 margin64 均 8/8；CE 固定步数均 7/8 | 已曝光八状态；保留全部 16 项表示资格与 128 backward 成本 |
 | `eta1_maxmargin/` | 同一 READ 坐标全 Q48 唯一最大共同 margin；8 actor + 8 codec | 同 η=1、同八行；保留连续 gap，不增加 J 或替换原候选 |
+| [Hepta 原生 maxmargin](https://github.com/TrillionniumFoundation/Hepta/tree/f54616877f0b10e59965199dfd16296432c47528/examples/hia_maxmargin_q53) | HIA 自行选 Q48 权重并构造参数；32 优化器 + 8 仿射 owned 调用、0 活动租约 | host 提供有身份的包络与舍入界；同八行全分数一致，无额外 J；324 编译源文件与固定 Git 身份一致 |
 | `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自 stop 的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
