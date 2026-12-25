@@ -1,0 +1,30 @@
+{
+  "phase": "Post-run independent read-only audit",
+  "frozen_at_utc": "2026-12-25T15:58:17.971784+00:00",
+  "source_study_freeze_SHA256": "0ed998278fbf632b7e31b695726e14f5b48f8f3da9aefeef07fcb63119c2e74e",
+  "audit_worlds": 16,
+  "saved_arms_per_world": 14,
+  "laws_per_world": 2,
+  "saved_PMFs": 448,
+  "pooled_PMFs": 56,
+  "methods": [
+    "Exact unit-mass and mean from saved payoff PMFs",
+    "CVaR95 via independent loss-quantile plus positive excess formula",
+    "Equal-world PMF pooling; no averaging CVaR",
+    "Stored exact calls re-aggregation only",
+    "Exact J and signed Q48 floor/ceiling",
+    "224 action-byte hashes and same-policy saved distribution identity"
+  ],
+  "synthetic_tail_checks": 3,
+  "new_Actor_DP_gradient_model_calls": 0,
+  "raw_model_or_world_graph_read": false,
+  "private_raw_inputs_not_published": true,
+  "limits": {
+    "CPU_soft_seconds": 19,
+    "CPU_hard_seconds": 20,
+    "wall_seconds": 30,
+    "address_space_bytes": 2147483648,
+    "single_core": true
+  },
+  "failure": "Retain failed audit, no automatic rerun or scientific execution."
+}
