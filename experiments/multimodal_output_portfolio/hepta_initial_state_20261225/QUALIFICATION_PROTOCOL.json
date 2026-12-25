@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.full-law-initial-state.qualification.v1",
+  "status_at_source_freeze": "not_executed",
+  "native_equations_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "native_equations_path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+  "reference_derivative_paths": [
+    "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+    "tools/hcsn/qvi_sensitivity_20261221/tangent.rs"
+  ],
+  "older_numpy_adjoint_commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+  "older_numpy_adjoint_path": "research/hcsn_continuous_boundary/mathematics/fv_adjoint/full_network_adjoint.py",
+  "golden": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/zero128.golden",
+  "golden_sha256": "b44422c16a1d9f237f54ed87b4de730c1f9e8c3eff9311303378954ead077a4b",
+  "golden_absolute_tolerance": 2e-11,
+  "random_seed": 202612253,
+  "gradient_steps": [0.00002, 0.00001],
+  "gradient_scaled_tolerance": 0.000002,
+  "gradient_coverage": {
+    "body_coordinates": 76,
+    "held_input_coordinates": 10,
+    "adapter_coordinates": 48,
+    "legal_full_initial_law_directions": 8,
+    "time_steps": 64,
+    "feature_readout_depths": [0, 8, 32, 64],
+    "terminal_cotangent": "all 400 state coordinates per example"
+  },
+  "run_rule": "Publish this source and protocol before qualification. Stop on any failed comparison. Corrections require a new source identity and retain the failed execution; no tolerance relaxation.",
+  "scope": "Finite F64 numerical qualification of the retained discrete full-law operator plus its input-conditioned cold-start chain; not a continuum, global optimization or task-quality result."
+}
