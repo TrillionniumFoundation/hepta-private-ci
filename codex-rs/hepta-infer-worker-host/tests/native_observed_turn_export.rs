@@ -28,7 +28,14 @@ use serde_json::Value;
 use sha2::Digest;
 #[cfg(target_os = "linux")]
 use sha2::Sha256;
+#[cfg(target_os = "linux")]
+use tokio::io::AsyncBufReadExt;
+#[cfg(target_os = "linux")]
+use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
+#[cfg(target_os = "linux")]
+use tokio::io::BufReader;
+#[cfg(not(target_os = "linux"))]
 use tokio::net::UnixListener;
 use tokio::process::Command;
 use tokio::time::timeout;
@@ -146,25 +153,64 @@ async fn native_cli_exports_only_fresh_settled_turn_and_preserves_model_outcome(
     // receives a private key or constructs a final-use/learning grant.
     let signer = SigningKey::from_bytes(&[79; 32]);
     let socket = root.join("authority.sock");
+    #[cfg(not(target_os = "linux"))]
     let listener = UnixListener::bind(&socket)?;
-    std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600))?;
-    // The test owns the listening issuer process. Provision its expected
-    // executable/cgroup/boot identity before spawning the production worker;
-    // no pin is learned from a connected peer and the worker receives no key.
+    // The test owns the small relay process, as in final_use_process. Provision
+    // its expected identity before the production worker connects. The debug
+    // integration harness may exceed the production executable-size bound.
     #[cfg(target_os = "linux")]
-    let issuer_process_identity = Some(IssuerProcessIdentityConfig {
-        executable_sha256: format!("{:x}", Sha256::digest(std::fs::read("/proc/self/exe")?)),
-        cgroup_sha256: format!(
-            "{:x}",
-            Sha256::digest(std::fs::read("/proc/self/cgroup")?.trim_ascii_end())
-        ),
-        boot_id_sha256: format!(
-            "{:x}",
-            Sha256::digest(std::fs::read("/proc/sys/kernel/random/boot_id")?.trim_ascii_end())
-        ),
-    });
+    let (mut issuer_process, mut issuer_reader, mut issuer_writer, issuer_process_identity) = {
+        let executable = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
+        let mut process = Command::new(executable)
+            .arg(&socket)
+            .arg("3")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::inherit())
+            .kill_on_drop(true)
+            .spawn()?;
+        let mut reader = BufReader::new(
+            process
+                .stdout
+                .take()
+                .ok_or("test issuer stdout was not piped")?,
+        );
+        let writer = process
+            .stdin
+            .take()
+            .ok_or("test issuer stdin was not piped")?;
+        let mut ready = [0_u8; 6];
+        timeout(
+            Duration::from_secs(/*secs*/ 40),
+            reader.read_exact(&mut ready),
+        )
+        .await??;
+        if ready != *b"ready\n" {
+            return Err("unexpected test issuer readiness message".into());
+        }
+        let pid = process
+            .id()
+            .ok_or("test issuer exited before identity capture")?;
+        let proc_root = PathBuf::from(format!("/proc/{pid}"));
+        let identity = IssuerProcessIdentityConfig {
+            executable_sha256: format!(
+                "{:x}",
+                Sha256::digest(std::fs::read(proc_root.join("exe"))?)
+            ),
+            cgroup_sha256: format!(
+                "{:x}",
+                Sha256::digest(std::fs::read(proc_root.join("cgroup"))?.trim_ascii_end())
+            ),
+            boot_id_sha256: format!(
+                "{:x}",
+                Sha256::digest(std::fs::read("/proc/sys/kernel/random/boot_id")?.trim_ascii_end())
+            ),
+        };
+        (process, reader, writer, Some(identity))
+    };
     #[cfg(not(target_os = "linux"))]
     let issuer_process_identity = None;
+    std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600))?;
     let authority = root.join("authority.json");
     std::fs::write(
         &authority,
@@ -185,6 +231,39 @@ async fn native_cli_exports_only_fresh_settled_turn_and_preserves_model_outcome(
     let failed_path = root.join("failed.json");
     let retained_path = root.join("retained-pending.json");
     let replaced_path = failed_path.clone();
+    #[cfg(target_os = "linux")]
+    let issuer = tokio::spawn(async move {
+        for nonce in 1..=3 {
+            // Waiting for the next frame preserves the original after-preflight
+            // replacement point without consuming any of the signed protocol.
+            if timeout(Duration::from_secs(/*secs*/ 40), issuer_reader.fill_buf())
+                .await??
+                .is_empty()
+            {
+                return Err("test issuer closed before the next request".into());
+            }
+            if nonce == 3 {
+                std::fs::rename(&replaced_path, &retained_path)?;
+                std::fs::write(&replaced_path, b"replacement must survive")?;
+            }
+            issuer_fixture::serve_connection(
+                &mut issuer_reader,
+                &mut issuer_writer,
+                Some(&signer),
+                FinalUseRevocations {
+                    authority_epoch: 9,
+                    revision: 1,
+                    revoked_grant_ids: BTreeSet::new(),
+                },
+                nonce,
+                /*denial_reason*/ None,
+            )
+            .await?;
+        }
+        // Retain stdin until the client's post-exchange process check completes.
+        Ok::<_, Box<dyn StdError + Send + Sync>>(issuer_writer)
+    });
+    #[cfg(not(target_os = "linux"))]
     let issuer = tokio::spawn(async move {
         for nonce in 1..=3 {
             let (stream, _) =
@@ -343,6 +422,17 @@ async fn native_cli_exports_only_fresh_settled_turn_and_preserves_model_outcome(
     assert_eq!(capture_status(&failed).unwrap()["status"], "failed");
     assert_eq!(std::fs::read(&failed_path)?, b"replacement must survive");
     assert_eq!(model_calls.requests().len(), 3);
+    #[cfg(target_os = "linux")]
+    {
+        drop(timeout(Duration::from_secs(/*secs*/ 5), issuer).await???);
+        if !timeout(Duration::from_secs(/*secs*/ 5), issuer_process.wait())
+            .await??
+            .success()
+        {
+            return Err("test issuer process failed".into());
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
     timeout(Duration::from_secs(/*secs*/ 5), issuer).await???;
     host.shutdown().await;
     Ok(())

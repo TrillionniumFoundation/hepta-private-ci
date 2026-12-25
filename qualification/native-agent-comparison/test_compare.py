@@ -219,6 +219,15 @@ class ComparatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ComparisonError, "scale identity must be integer"):
             compare(base, receipts)
 
+    def test_success_does_not_require_tool_calls(self):
+        base, receipts = fixture()
+        for receipt in receipts:
+            receipt["tool_calls"] = 0
+        result = compare(base, receipts)
+        self.assertEqual(result["scale_summaries"]["64"]["A"]["success_rate"], 1)
+        self.assertEqual(result["scale_summaries"]["64"]["A"]["tool_correct_rate"], 1)
+        self.assertFalse(result["independent_acceptance"])
+
 
 if __name__ == "__main__":
     unittest.main()

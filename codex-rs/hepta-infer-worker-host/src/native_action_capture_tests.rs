@@ -295,7 +295,17 @@ fn action_choice_refuses_missing_unknown_and_multiple_final_items() {
                 "{\"action_id\":\"accept\"}",
             )],
         ),
-        (TurnItemsView::Full, vec![final_item(), final_item()]),
+        (
+            TurnItemsView::Full,
+            vec![
+                final_item(),
+                message(
+                    "another-final",
+                    Some("final_answer"),
+                    "{\"action_id\":\"accept\"}",
+                ),
+            ],
+        ),
         (
             TurnItemsView::Summary,
             vec![

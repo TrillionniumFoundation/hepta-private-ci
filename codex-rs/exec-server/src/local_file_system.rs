@@ -326,6 +326,24 @@ impl ExecutorFileSystem for LocalFileSystem {
         ))
     }
 
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    fn read_file_bounded_authorized<'a>(
+        &'a self,
+        _path: &'a PathUri,
+        _sandbox: &'a FileSystemSandboxContext,
+        _max_bytes: usize,
+    ) -> ExecutorFileSystemFuture<'a, Vec<u8>> {
+        // The generic streaming fallback does not establish the stable-handle
+        // provenance promised by this endpoint. Match capability advertisement
+        // before opening anything, including under an unrestricted policy.
+        Box::pin(async {
+            Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "bounded authorized file reads are unsupported",
+            ))
+        })
+    }
+
     fn read_file_stream<'a>(
         &'a self,
         path: &'a PathUri,
@@ -1602,6 +1620,10 @@ fn system_time_to_unix_ms(time: SystemTime) -> i64 {
 #[cfg(all(test, any(unix, windows)))]
 #[path = "local_file_system_path_uri_tests.rs"]
 mod path_uri_tests;
+
+#[cfg(all(test, not(any(target_os = "linux", target_os = "macos"))))]
+#[path = "local_file_system_capability_tests.rs"]
+mod capability_tests;
 
 #[cfg(all(test, target_os = "linux"))]
 use crate::linux_authorized_read::secure_reopen_matching_identity;

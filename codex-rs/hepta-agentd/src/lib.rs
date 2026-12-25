@@ -1647,9 +1647,10 @@ mod root_generation_publication_inputs;
 #[cfg(target_os = "linux")]
 pub(crate) use root_generation_initial_client::OriginalRootInitialLearningTrustV1;
 
+mod native_shadow_execution;
 mod shadow_execution;
-pub use shadow_execution::ShadowExecutionCandidateV1;
-pub use shadow_execution::propose_native_shadow_execution_v1;
+pub use native_shadow_execution::ShadowExecutionCandidateV1;
+pub use native_shadow_execution::propose_native_shadow_execution_v1;
 pub use shadow_execution::propose_shadow_execution_v1;
 
 mod learning_iteration;

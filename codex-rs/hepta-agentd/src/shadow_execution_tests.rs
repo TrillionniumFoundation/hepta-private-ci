@@ -5,6 +5,8 @@ use pretty_assertions::assert_eq;
 use super::*;
 use codex_execution_core::Currentness;
 use codex_execution_core::EXECUTION_SCHEMA_VERSION;
+use codex_execution_core::ExecutionIntent;
+use codex_execution_core::ExecutionRecord;
 use codex_execution_core::FinalUse;
 
 fn digest(value: u8) -> String {

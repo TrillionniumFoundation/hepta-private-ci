@@ -133,12 +133,12 @@ impl DurablePromptRegistry {
         Ok(())
     }
 
-    #[cfg(all(test, unix))]
+    #[cfg(all(test, any(unix, windows)))]
     fn fail_directory_sync_after_rename_once(&self) {
         self.store.fail_directory_sync_after_rename_once.set(true);
     }
 
-    #[cfg(all(test, unix))]
+    #[cfg(all(test, any(unix, windows)))]
     fn fail_storage_full_before_rename_once(&self) {
         self.store.fail_storage_full_before_rename_once.set(true);
     }

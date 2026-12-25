@@ -365,7 +365,7 @@ fn metrics_owner_replacement_fences_readiness_without_replaying_wal() {
     let mut control =
         open_metrics_bound_native_control_v1(&journal, /*capacity*/ 32).expect("owner");
     control
-        .reserve_native(native_request("request.1"), /*maximum_in_flight*/ 1)
+        .reserve_native(native_request("request.1"), /*maximum_in_flight*/ 2)
         .expect("first WAL commit");
     assert!(control.flush_production_metrics());
     let before_wal = std::fs::read(&journal).expect("WAL before");

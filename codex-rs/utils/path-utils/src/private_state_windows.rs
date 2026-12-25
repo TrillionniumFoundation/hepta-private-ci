@@ -599,6 +599,9 @@ impl Drop for CurrentUser {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
+    use std::io::Read;
+    use std::io::Write;
     use windows_sys::Win32::Security::ACL_REVISION;
     use windows_sys::Win32::Security::AddAccessAllowedAceEx;
     use windows_sys::Win32::Security::CreateWellKnownSid;
@@ -777,6 +780,74 @@ mod tests {
         std::fs::rename(&root, &moved_root).expect("root released after drop");
         std::fs::rename(&ancestor, temporary.path().join("moved-ancestor"))
             .expect("ancestor released after drop");
+    }
+
+    #[test]
+    fn replacement_reopens_exact_bytes_and_preserves_predecessor_on_failure() -> io::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().join("private");
+        let directory = open_private_state_directory(&root)?;
+        let mut next =
+            open_private_state_child(&directory, "state.next", PrivateFileAccess::Create)?;
+        next.write_all(b"first durable generation")?;
+        next.sync_all()?;
+        replace_private_state_child(&directory, "state.next", "state.json")?;
+        directory.sync_all()?;
+        drop(next);
+        assert!(!private_state_child_exists(&directory, "state.next")?);
+        assert!(private_state_child_exists(&directory, "state.json")?);
+        let before = std::fs::read(root.join("state.json"))?;
+        assert!(replace_private_state_child(&directory, "absent.next", "state.json").is_err());
+        assert_eq!(std::fs::read(root.join("state.json"))?, before);
+
+        let mut next =
+            open_private_state_child(&directory, "state.next", PrivateFileAccess::Create)?;
+        next.write_all(b"second")?;
+        next.sync_all()?;
+        replace_private_state_child(&directory, "state.next", "state.json")?;
+        directory.sync_all()?;
+        drop(next);
+        drop(directory);
+        let reopened = open_private_state_directory(&root)?;
+        let mut state = open_private_state_child(&reopened, "state.json", PrivateFileAccess::Read)?;
+        let mut bytes = Vec::new();
+        state.read_to_end(&mut bytes)?;
+        assert_eq!(bytes, b"second");
+        Ok(())
+    }
+
+    #[test]
+    fn exclusive_owner_lock_contends_and_releases() -> io::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let directory = open_private_state_directory(&temp.path().join("private"))?;
+        let first = open_private_state_child(&directory, "owner.lock", PrivateFileAccess::Create)?;
+        let second = open_private_state_child(&directory, "owner.lock", PrivateFileAccess::Create)?;
+        first.try_lock().map_err(io::Error::from)?;
+        assert!(second.try_lock().is_err());
+        drop(first);
+        second.try_lock().map_err(io::Error::from)?;
+        Ok(())
+    }
+
+    #[test]
+    fn hard_links_are_rejected_without_truncating_the_external_name() -> io::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().join("private");
+        let directory = open_private_state_directory(&root)?;
+        let mut state =
+            open_private_state_child(&directory, "state.next", PrivateFileAccess::Create)?;
+        state.write_all(b"must remain unchanged")?;
+        state.sync_all()?;
+        drop(state);
+        let external = temp.path().join("external");
+        std::fs::hard_link(root.join("state.next"), &external)?;
+        assert!(
+            open_private_state_child(&directory, "state.next", PrivateFileAccess::Create).is_err()
+        );
+        assert!(private_state_child_exists(&directory, "state.next").is_err());
+        assert!(replace_private_state_child(&directory, "state.next", "state.json").is_err());
+        assert_eq!(std::fs::read(external)?, b"must remain unchanged");
+        Ok(())
     }
 }
 
