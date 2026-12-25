@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Source-only r3 AUTH contract; Root must supply a current finite known-H inventory and normal source publication. Actual observation concerns only the declared 60 names; external_writer_exclusion remains null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "key",
+    "source_freeze",
+    "source_publication",
+    "root_only_known_dispatcher",
+    "known_H_inventory_complete",
+    "known_H_statuses",
+    "shared_inode_effect_ack",
+    "external_writer_exclusion"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ndu.worker-cache-isolation.authority.v3"
+    },
+    "key": {
+      "const": "ndu-worker-v9-cache-isolation-282018167c22-v3"
+    },
+    "source_freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source_publication": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "root_only_known_dispatcher": {
+      "const": true
+    },
+    "known_H_inventory_complete": {
+      "const": true
+    },
+    "known_H_statuses": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id",
+          "request_digest",
+          "exit_code",
+          "terminal_confirmed",
+          "complete",
+          "durable",
+          "stdout_eof",
+          "stderr_eof"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-z-]{1,96}$"
+          },
+          "request_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "terminal_confirmed": {
+            "const": true
+          },
+          "complete": {
+            "const": true
+          },
+          "durable": {
+            "const": true
+          },
+          "stdout_eof": {
+            "const": true
+          },
+          "stderr_eof": {
+            "const": true
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "request_digest",
+              "exit_code"
+            ],
+            "properties": {
+              "job_id": {
+                "const": "1a2adadcc24-d253-27436"
+              },
+              "request_digest": {
+                "const": "ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f"
+              },
+              "exit_code": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "request_digest",
+              "exit_code"
+            ],
+            "properties": {
+              "job_id": {
+                "const": "1a2add19e00-d253-27838"
+              },
+              "request_digest": {
+                "const": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914"
+              },
+              "exit_code": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "request_digest",
+              "exit_code"
+            ],
+            "properties": {
+              "job_id": {
+                "const": "1a2add65f7e-d253-278b6"
+              },
+              "request_digest": {
+                "const": "d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008"
+              },
+              "exit_code": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shared_inode_effect_ack": {
+      "const": true
+    },
+    "external_writer_exclusion": {
+      "type": "null"
+    }
+  }
+}

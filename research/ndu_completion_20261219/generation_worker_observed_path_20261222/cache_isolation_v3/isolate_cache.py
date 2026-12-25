@@ -8,12 +8,12 @@ import stat
 import sys
 import time
 ROOT = Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1")
-SOURCE, OUTPUT = ROOT / "source_v2", ROOT / "repair_v2"
-AUTH = ROOT / "AUTH_v2.json"
-PLAN_PIN = {"bytes":3935,"sha256":"df8c44acec4b9802f4a5c87f820fd0cd1f0b3706f17f8917463fabbb48f7cd12"}
-B = 30241817
-DIGEST = "e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab"
-CAPS = {"h_seconds":120,"work_seconds":90,"final_seconds":110,"rss_bytes":268435456,"cpu_percent":100,"chunk_bytes":1048576,"read_bytes":402653184,"write_requested_bytes":134217728,"read_calls":512,"write_calls":512,"opens":512,"metadata_calls":4096,"namespace_mutations":64,"fsync_calls":128,"journal_bytes":1048576,"result_bytes":1048576,"manifest_bytes":65536,"new_payload_bytes":90725451,"peak_extra_payload_bytes_by_name":211692719,"work_read_bytes":369098752,"work_write_requested_bytes":100663296,"work_read_calls":448,"work_write_calls":448,"work_opens":448,"work_metadata_calls":3584,"work_namespace_mutations":48,"work_fsync_calls":112}
+SOURCE, OUTPUT = ROOT / "source_v3", ROOT / "repair_v3"
+AUTH = ROOT / "AUTH_v3.json"
+PLAN_PIN = {"bytes":5957,"sha256":"c72f2957f2b6b36843834f3f1f54e387fa875f28c5a99caa35ede5d5b86cbfb7"}
+B = 41746216
+DIGEST = "e984cecea946c99e347e59f5d105bdf6d9ba1de23e67e97560fdc427ca676558"
+CAPS = {"h_seconds":120,"work_seconds":90,"final_seconds":110,"rss_bytes":268435456,"cpu_percent":100,"chunk_bytes":1048576,"read_bytes":536870912,"write_requested_bytes":167772160,"read_calls":640,"write_calls":512,"opens":512,"metadata_calls":4096,"namespace_mutations":64,"fsync_calls":128,"journal_bytes":1048576,"result_bytes":1048576,"manifest_bytes":65536,"new_payload_bytes":125238648,"peak_extra_payload_bytes_by_name":292223512,"work_read_bytes":503316480,"work_write_requested_bytes":134217728,"work_read_calls":576,"work_write_calls":448,"work_opens":448,"work_metadata_calls":3584,"work_namespace_mutations":48,"work_fsync_calls":112}
 FDS, ERRORS = set(), []
 OLD = None
 START = time.monotonic()
@@ -32,7 +32,7 @@ def clock():
 def charge(key, amount, cap):
     clock()
     body = {"read_requested":CAPS["work_read_bytes"], "write_requested":CAPS["work_write_requested_bytes"],
-            "read_calls":448, "write_calls":448, "opens":448, "metadata_calls":3584,
+            "read_calls":576, "write_calls":448, "opens":448, "metadata_calls":3584,
             "namespace_mutations":48, "fsync_calls":112}
     if not CLOSING:
         cap = min(cap, body.get(key, cap))
@@ -81,8 +81,8 @@ def directory(path):
         closed(fd)
         raise
 def read_at(fd, offset, count):
-    charge("read_calls", 1, 512)
-    charge("read_requested", count, 384 * 1024**2)
+    charge("read_calls", 1, 640)
+    charge("read_requested", count, 512 * 1024**2)
     data = os.pread(fd, count, offset)
     WORK["read_returned"] += len(data)
     need(len(data) <= count, "read_return_bound")
@@ -92,7 +92,7 @@ def write_all(fd, data):
     while offset < len(data):
         chunk = data[offset:]
         charge("write_calls", 1, 512)
-        charge("write_requested", len(chunk), 128 * 1024**2)
+        charge("write_requested", len(chunk), 160 * 1024**2)
         n = os.write(fd, chunk)
         need(0 < n <= len(chunk), "positive_bounded_write")
         WORK["write_returned"] += n
@@ -211,14 +211,14 @@ def admission(auth_sha):
     authority = parse(raw)
     need(set(authority) == {"schema", "key", "source_freeze", "source_publication", "root_only_known_dispatcher",
          "known_H_inventory_complete", "known_H_statuses", "shared_inode_effect_ack", "external_writer_exclusion"}, "authority_fields")
-    need(authority["schema"] == "ndu.worker-cache-isolation.authority.v2" and authority["key"] == "ndu-worker-v9-cache-isolation-282018167c22-v2" and
+    need(authority["schema"] == "ndu.worker-cache-isolation.authority.v3" and authority["key"] == "ndu-worker-v9-cache-isolation-282018167c22-v3" and
          re.fullmatch("[0-9a-f]{40}", authority["source_publication"]) and
          all(authority[k] is True for k in ("root_only_known_dispatcher",
          "known_H_inventory_complete", "shared_inode_effect_ack")) and
          authority["external_writer_exclusion"] is None, "explicit_known_scope_authority")
     jobs = authority["known_H_statuses"]
     fields = {"job_id","request_digest","exit_code","terminal_confirmed","complete","durable","stdout_eof","stderr_eof"}
-    need(type(jobs) is list and 1 <= len(jobs) <= 32, "finite_known_H_inventory")
+    need(type(jobs) is list and 3 <= len(jobs) <= 32, "finite_known_H_inventory")
     for row in jobs:
         need(set(row) == fields and type(row["job_id"]) is str and
              re.fullmatch("[0-9a-z-]{1,96}", row["job_id"]) and
@@ -226,8 +226,7 @@ def admission(auth_sha):
              type(row["exit_code"]) is int and all(row[k] is True for k in
              ("terminal_confirmed","complete","durable","stdout_eof","stderr_eof")),
              "known_H_terminal_receipt")
-    need(len({row["job_id"] for row in jobs}) == len(jobs) and
-         any(row["job_id"] == "1a2ad708b9a-d253-26c75" and row["exit_code"] == 1 for row in jobs), "distinct_receipts_include_v9")
+    need(len({row["job_id"] for row in jobs}) == len(jobs), "distinct_known_H_receipts")
     STATE["known_H_statuses"] = jobs
     STATE["external_writer_exclusion"] = None
     freeze = parse(fixed_input(SOURCE / "SOURCE_FREEZE.json", 65536,
@@ -242,23 +241,79 @@ def admission(auth_sha):
          plan["source_root"] == str(SOURCE) and plan["authority"] == str(AUTH), "fixed_locations_caps")
     p = plan["python"]
     fixed_input(p["path"], p["bytes"], {k:p[k] for k in ("bytes", "sha256")})
-    p = plan["original_result"]
-    previous = parse(fixed_input(p["path"], p["bytes"],
-                                {k:p[k] for k in ("bytes", "sha256")}, True))
-    need(previous["passed"] is False and previous["first_error"] ==
-         {"type":"RuntimeError", "message":"actual_expected_exit"} and
-         [x["message"] for x in previous["cleanup_errors"]] ==
-         ["exact_two_owned_names_same_regular_inode", "single_new_cache_file",
-          "only_fixed_old_pack_alias", "retained_failed_root_unchanged"] and
-         previous["source_before"] == previous["source_after"], "v9_failure_preserved")
-    need([x["name"] for x in previous["commands"]] == ["six_explicit_profile_tests","compile_real_worker_host"] and
-         [x["receipt"]["returncode"] for x in previous["commands"]] == [0, 101], "v9_two_known_owned_commands")
-    for row in previous["commands"]:
-        c = row["receipt"]
-        need(all(c[k] is True for k in ("wait_returned","waitpid_ECHILD","process_group_absent")) and
-             c["eof"] == {"stdout":True,"stderr":True} and c["cleanup_error"] is None, "v9_known_owned_child_closed")
-    STATE["v9_closed_commands"] = [{"name":x["name"], "returncode":x["receipt"]["returncode"]} for x in previous["commands"]]
-    STATE["v9_process_observations"] = previous["current_old_process_observations"]
+    need(all(any(all(row[k] == v for k, v in required.items()) for row in jobs)
+             for required in plan["required_known_H"]), "three_actual_known_H_receipts")
+    history = {}
+    for key in ("original_result", "original_manifest", "prior_repair_result",
+                "all_pair_observation", "payload_sha_info"):
+        p = plan[key]
+        history[key] = parse(fixed_input(p["path"], p["bytes"],
+                                        {k:p[k] for k in ("bytes", "sha256")}, True))
+    previous = history["original_result"]
+    need(history["original_manifest"] == {"files":{"RESULT.json":
+         {k:plan["original_result"][k] for k in ("bytes", "sha256")}}}, "v10_manifest_exact_join")
+    need(previous["passed"] is False and previous["passed_cases"] == 0 and previous["commands"] == [] and
+         previous["first_error"] == {"type":"RuntimeError", "message":"exact_two_owned_names_same_regular_inode"} and
+         previous["cleanup_errors"] == [{"phase":"old_cache", "type":"RuntimeError",
+         "message":"cache_first_pass_must_be_complete"}] and previous["python_cleanup"] == [] and
+         len(previous["source_before"]) == 121 and previous["source_before"] == previous["source_after"],
+         "v10_failure_preserved")
+    old_cache = previous["old_cache_checks"][0]
+    need(old_cache["complete"] is False and len(old_cache["owned_pairs"]) == 5 and
+         old_cache["active_relative"] == plan["primary_relative"] and
+         previous["inputs"]["cache_repair_epoch"]["admitted"] is True and
+         previous["inputs"]["cache_repair_epoch"]["after_complete"] is True, "v10_failed_sixth_pair_only")
+    prior = history["prior_repair_result"]
+    need(prior["passed"] is True and prior["cleanup_errors"] == [] and
+         prior["state"]["phase"] == "complete" and prior["state"]["first_error"] is None and
+         (prior["state"]["copies"], prior["state"]["installed_groups"], prior["state"]["old_removed"]) ==
+         (3, 3, 6), "prior_crossterm_repair_retained")
+    observation = history["all_pair_observation"]
+    need(observation["schema"] == "ndu.fixed.cache30-pair.actual-metadata.v1" and
+         observation["complete"] is True and observation["names"] == 60 and observation["pairs"] == 30 and
+         observation["cache_payload_bytes_read"] == observation["cache_writes"] == 0 and
+         observation["unknown_aliases_followed"] is False and observation["global_writer_exclusion"] is None,
+         "bounded_metadata_observation_scope")
+    rows = observation["observations"]
+    by_key = {(r["role"], r["pair"], r["field"]):r for r in rows}
+    need(len(rows) == 60 and set(by_key) ==
+         {(r, i, f) for r in "ABC" for i in range(10) for f in ("primary", "alias")},
+         "complete_sixty_known_names")
+    for row in rows:
+        need(row["error"] is None and row["first"] == row["last"] and
+             len(row["first"]) == 9 and all(type(v) is int for v in row["first"]), "saved_metadata_exact")
+    checks = observation["checks"]
+    need(len(checks) == 30 and {(x["role"], x["pair"]) for x in checks} ==
+         {(r, i) for r in "ABC" for i in range(10)}, "complete_thirty_pair_checks")
+    expected = [int(v) for v in plan["current_observation"]["stamp"]]
+    for role, group in zip("ABC", plan["groups"]):
+        for i in range(10):
+            a, b = by_key[(role, i, "primary")], by_key[(role, i, "alias")]
+            s = a["first"]
+            need(s == b["first"] and s[2:5] == [33152, 1000, 1000] and
+                 s[5] == (17 if i == 5 else 2) and s[6] > 0, "only_three_shared_rules_pairs")
+            if i == 5:
+                need(s == expected and a["path"] == str(Path(group["root"]) / plan["primary_relative"]) and
+                     b["path"] == str(Path(group["root"]) / plan["alias_relative"]), "same_fixed_six_rules_names")
+    need(all(x["fixed_pair_metadata_gate"] is (x["pair"] != 5) for x in checks),
+         "saved_pair_decisions_recomputed")
+    by_path = {r["path"]:r for r in rows}
+    need(len(by_path) == 60 and len(prior["state"]["after"]) == 6 and
+         all(r["metadata"] == [str(v) for v in by_path[r["path"]]["first"]]
+             for r in prior["state"]["after"]), "crossterm_observation_matches_prior_repair")
+    info = history["payload_sha_info"]
+    need(info["size"] == B and info["sha256"] == DIGEST and info["path"] ==
+         str(Path(plan["groups"][0]["root"]) / plan["primary_relative"]) and
+         info["version"] == plan["current_observation"]["version"] and info["mode"] == 0o600 and
+         info["metadata"] == {"acl_sha256":plan["current_observation"]["acl_sha256"],
+         "gid":1000, "link_count":17, "metadata_platform":"linux", "mode":0o600, "uid":1000,
+         "xattr_names":[], "xattr_sha256":{}}, "full_primary_payload_observation")
+    STATE["v10_failure"] = dict(first_error=previous["first_error"], passed_cases=0, commands=[])
+    STATE["prior_crossterm_repair"] = dict(passed=True, repeated=False,
+        pin=INPUTS[plan["prior_repair_result"]["path"]]["pin"])
+    STATE["saved_pair_observation"] = dict(names=60, pairs=30, metadata_passes=27,
+        current_six_rules_stamp=plan["current_observation"]["stamp"],
+        pin=INPUTS[plan["all_pair_observation"]["path"]]["pin"], live_all_pairs_rechecked=False)
     STATE.update(authority_pin=INPUTS[str(AUTH)]["pin"], source_publication=authority["source_publication"])
     return plan
 def prepare_groups(plan):
