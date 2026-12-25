@@ -75,12 +75,15 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_output.rs"]
+mod native_output;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use native_output::AgentMessageOutput;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -972,10 +975,14 @@ impl AppServerModelDriver {
                 binding.intent.deadline_ms,
                 monotonic_deadline.saturating_duration_since(now),
             );
+        let mut messages = AgentMessageOutput::default();
         let result = self
             .observe(
                 &mut client,
-                &mut output,
+                NativeOutputObservation {
+                    output: &mut output,
+                    messages: &mut messages,
+                },
                 deadline,
                 cancellation,
                 Some(&owner),
@@ -1014,7 +1021,10 @@ impl AppServerModelDriver {
             let _ = self
                 .observe(
                     &mut client,
-                    &mut output,
+                    NativeOutputObservation {
+                        output: &mut output,
+                        messages: &mut messages,
+                    },
                     Instant::now() + INTERRUPT_GRACE,
                     &grace,
                     /*owner*/ None,
@@ -1083,12 +1093,13 @@ impl AppServerModelDriver {
     async fn observe(
         &self,
         client: &mut RemoteAppServerClient,
-        output: &mut NativeRunOutput,
+        observation: NativeOutputObservation<'_>,
         deadline: Instant,
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+        let NativeOutputObservation { output, messages } = observation;
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1105,7 +1116,7 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
-                    if observe_event(output, &event, binding)? {
+                    if observe_event(output, messages, &event, binding)? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
@@ -1517,23 +1528,22 @@ async fn interrupt(client: &mut RemoteAppServerClient, output: &NativeRunOutput)
     .await;
 }
 
+struct NativeOutputObservation<'a> {
+    output: &'a mut NativeRunOutput,
+    messages: &'a mut AgentMessageOutput,
+}
+
 fn observe_event(
     output: &mut NativeRunOutput,
+    messages: &mut AgentMessageOutput,
     observed: &RemoteAppServerObservedEvent,
     binding: &CodexTurnBinding,
 ) -> std::result::Result<bool, String> {
     let AppServerEvent::ServerNotification(notification) = observed.event() else {
         return Ok(false);
     };
+    messages.observe(notification, output)?;
     match notification.as_ref() {
-        ServerNotification::AgentMessageDelta(delta)
-            if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
-        {
-            if delta.delta.len() > MAX_OUTPUT_BYTES.saturating_sub(output.output.len()) {
-                return Err("output byte limit exceeded".to_string());
-            }
-            output.output.push_str(&delta.delta);
-        }
         ServerNotification::ThreadTokenUsageUpdated(usage)
             if usage.thread_id == output.thread_id && usage.turn_id == output.turn_id =>
         {
@@ -1553,30 +1563,27 @@ fn observe_event(
             let receipt = adapt_observed_event(&binding.intent, &binding.turn_id, observed)
                 .map_err(|error| format!("invalid App Server terminal witness: {error}"))?
                 .ok_or_else(|| "turn/completed did not produce terminal receipt".to_string())?;
-            let physical_boundary = match receipt.status {
+            let (status, physical_boundary) = match receipt.status {
                 AdapterStatus::Succeeded => {
-                    output.status = NativeRunStatus::Completed;
-                    NativeBoundaryStatus::Succeeded
+                    (NativeRunStatus::Completed, NativeBoundaryStatus::Succeeded)
                 }
-                AdapterStatus::Failed => {
-                    output.status = NativeRunStatus::Failed;
-                    NativeBoundaryStatus::Failed
-                }
-                AdapterStatus::Interrupted => {
-                    output.status = NativeRunStatus::Interrupted;
-                    NativeBoundaryStatus::Interrupted
-                }
+                AdapterStatus::Failed => (NativeRunStatus::Failed, NativeBoundaryStatus::Failed),
+                AdapterStatus::Interrupted => (
+                    NativeRunStatus::Interrupted,
+                    NativeBoundaryStatus::Interrupted,
+                ),
                 _ => return Err("nonterminal adapter status for turn/completed".to_string()),
             };
+            let correlation_digest = receipt
+                .correlation_digest
+                .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
+                .to_string();
+            messages.complete_turn(&completed.turn.items, output)?;
+            output.status = status;
             if output.boundary_status == NativeBoundaryStatus::Indeterminate {
                 output.boundary_status = physical_boundary;
             }
-            output.codex_terminal_correlation_digest = Some(
-                receipt
-                    .correlation_digest
-                    .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
-                    .to_string(),
-            );
+            output.codex_terminal_correlation_digest = Some(correlation_digest);
             if let Some(error) = &completed.turn.error {
                 output.stop_reason = Some(error.message.chars().take(1024).collect());
             }
