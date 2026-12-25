@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.saved-at-token-halves.mixture-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "manifest": {
+    "relative": "mixture_v1/SOURCE_MANIFEST.json",
+    "blob_sha": "267dc0ef432fcc91e944a44baeef19f9e1a92408",
+    "bytes": 4435,
+    "sha256": "e61065577d937a2d6c4ebcb46aec47cdf0ba06c3edb2dd763c998cbb2af99676",
+    "lines": 124,
+    "full_readback": "full_equal"
+  },
+  "files": [
+    {
+      "relative": "mixture_v1/build_mean_reference_lp.js",
+      "blob_sha": "cd62ab152a501c5bd3ac54825205f83c2beb63c2",
+      "bytes": 4714,
+      "sha256": "bbaf43eae97c2cdd6b6674d48b8831be4c941f642248927d5ed8362f79a726fc"
+    },
+    {
+      "relative": "mixture_v1/solve_four_dimensional_lp.js",
+      "blob_sha": "e7f53590c6f7940f1109a4aaa755a8635833fb39",
+      "bytes": 6851,
+      "sha256": "e26e0bc3a9d606f7ddc989efcca757e09c66477d8788a732f4bd36bfc7e2f20f"
+    },
+    {
+      "relative": "mixture_v1/LP_INPUT.json",
+      "blob_sha": "353ae5483f53726a435714149530d2bc0b66ee52",
+      "bytes": 37394,
+      "sha256": "3a465d1f8ba7507a7fbca94894589d20f87e530343f82640b265a30e9b6f2c58"
+    },
+    {
+      "relative": "mixture_v1/LP_RESULT.json",
+      "blob_sha": "4d837ab37d646ebbbbb04501a8ad6eaab61b5325",
+      "bytes": 38268,
+      "sha256": "b74e96619617c68adcfc38c3fc494a4a2de394c244c8c320540d456d2496e8ab"
+    },
+    {
+      "relative": "mixture_v1/verify_objective_box.js",
+      "blob_sha": "d97ed45f313fcf438ab7bd60c57533e097d3b05c",
+      "bytes": 3667,
+      "sha256": "677b4cd7dd0f258d1ccba965ea5502da15dfe19dab7e6d8a45d10f77c8268c93"
+    },
+    {
+      "relative": "mixture_v1/OBJECTIVE_BOX_CERTIFICATE.json",
+      "blob_sha": "13f591be3e6b6dcb53a8850f8409f50d9b3bd0b8",
+      "bytes": 38851,
+      "sha256": "6a2ca58dca5d2ff61014b6f3b83bd941f675178b85e86aadeb0f6c555a69741f"
+    },
+    {
+      "relative": "mixture_v1/verifier_attempt_01/verify_mixture_leaf.js",
+      "blob_sha": "08405a2eaf00981a6178d8b53b4ea13464928bcc",
+      "bytes": 7442,
+      "sha256": "b5d02d2686e63c643c0e4419c8744ef5acba5b3dfbc279cd05b6c8a67e447d09"
+    },
+    {
+      "relative": "mixture_v1/verifier_attempt_01/ERROR.json",
+      "blob_sha": "465e599a645738a8b04b30d7bc30da595acf9aa9",
+      "bytes": 1408,
+      "sha256": "eb8c178df84a3385bbad85a9d40da9d375b7da2d20890581985bedc2ffadb9e1"
+    },
+    {
+      "relative": "mixture_v1/VERIFY_LEAF_REVISION_02.patch",
+      "blob_sha": "b1258d236321ff26e2caca8576641cb90741cc4f",
+      "bytes": 1574,
+      "sha256": "9b587486f59f43c2cd0d78f63c9b923b3b211128d9c325e54a84e5af914eb968"
+    },
+    {
+      "relative": "mixture_v1/verify_mixture_leaf.js",
+      "blob_sha": "4325b310e9a569490cc79aa3c984ba6002665454",
+      "bytes": 7820,
+      "sha256": "b85e3ead5820dd47786e90e844592243a590bfdf8e1abad926ace6afbe26984b"
+    },
+    {
+      "relative": "mixture_v1/COMPLETE_LAW_VERIFICATION.json",
+      "blob_sha": "f7859b0fb99d91844ca8f8036d76285216a4a3fe",
+      "bytes": 103195,
+      "sha256": "c7ca7684deae315c34e885d46fb3457c458d644e865e429083373e6680f3b138"
+    },
+    {
+      "relative": "mixture_v1/PROOF_AND_RESULTS_ZH.md",
+      "blob_sha": "c6f2d9a61ff32461a6c6da266aab6dde749c9133",
+      "bytes": 7992,
+      "sha256": "c34567142169418b8dedd4b4ed19e0b6b0a41dbe11284154819edf1910595d8b"
+    },
+    {
+      "relative": "mixture_v1/RUN_PLAN_AND_WORK.json",
+      "blob_sha": "938d0bfd432e4df28aaba299e4c2709502ea18cd",
+      "bytes": 4693,
+      "sha256": "e2553d97c33da6350f648295cc042be9fe4ab8cb1190dd121b50dd81b2b99a01"
+    }
+  ],
+  "result": {
+    "two_bound_LPs_passed": true,
+    "all_basis_counts": [
+      1820,
+      1820
+    ],
+    "objective_box16_dual_passed": true,
+    "full_leaf_laws_verified": 2,
+    "mean_four_hard_rows_passed": true,
+    "raw_MAC_passed": true,
+    "strict_same_mu_gain": true,
+    "globally_unique_in_fixed_counterfactual_catalog": true,
+    "model_exp_log_H_host_ref": 0,
+    "physical_cost_and_dispatch_verified": false,
+    "physical_q52_quantization": null
+  },
+  "preserved_verifier_parse_failure": true
+}
