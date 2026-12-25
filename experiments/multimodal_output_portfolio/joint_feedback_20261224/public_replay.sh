@@ -130,4 +130,5 @@ python3 test_innovation_fee.py
 python3 verify_innovation.py
 python3 verify_heads.py
 python3 verify_qvi.py
+python3 verify_qvi_bias.py
 echo "Public replay passed"
