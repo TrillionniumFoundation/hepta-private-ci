@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.golden-rust2.root-source-review.v1",
+  "user_date": "2026-12-22",
+  "delivery_index": {
+    "blob": "b42a82010a885dd8ff6b722c673367234025ec4a",
+    "bytes": 5634,
+    "sha256": "c2900d267ad19ec28ad6f606b8bfc4b4d216f781c1a249c5b32c0de3d1d19792"
+  },
+  "fully_received_payloads": 16,
+  "payload_bytes": 423693,
+  "full_semantic_review": [
+    "run_golden_rust2.py",
+    "golden_prepare.py",
+    "golden_checks.py",
+    "joint_native_full_tests.rs",
+    "PROTOCOL_ZH.md",
+    "BUDGET.json",
+    "AUTH.template.json",
+    "REQUEST.json"
+  ],
+  "joins": {
+    "runtime_entry_delta": {
+      "hunks": 3,
+      "additions": 10,
+      "deletions": 1,
+      "forward_and_reverse_exact": true
+    },
+    "original_tests_delta": {
+      "hunks": 1,
+      "additions": 156,
+      "deletions": 0,
+      "forward_and_reverse_exact": true,
+      "original_pin": {
+        "bytes": 1837,
+        "sha256": "0b074542e50c19d246bd26712ab8ff982048eac824f566e53733252b9c9c82a0"
+      }
+    },
+    "source_files_before_and_after": 91,
+    "changed_workspace_paths": [
+      "codex-rs/digital-joint-native/src/tests.rs"
+    ],
+    "original_compressed_archive_full_decode_pin": {
+      "bytes": 159110,
+      "sha256": "945b02c564591df1baba49748247825b6dffc0f3d81735e28cd6f4d4841bfbc1"
+    },
+    "plan_freeze_map_equal": true,
+    "locked_archives": 24,
+    "external_inputs": 35,
+    "native_files": 7,
+    "native_bytes": 334048
+  },
+  "execution": {
+    "new_Rust_predict_calls_planned": 14,
+    "scalar_comparisons_planned": 700,
+    "absolute_tolerance_strict": 5e-12,
+    "original_dt100_negative_preserved": true,
+    "Cargo_commands_planned": 1,
+    "total_original_owner_commands_planned": 4,
+    "old_three_family_method_list_only": true,
+    "new_NumPy_AD_training_downloads": 0,
+    "isolated_workspace_vendor_target": true,
+    "old_v6_writes_requested": false
+  },
+  "actual": null,
+  "limitations": [
+    "Original archive decoded to compressed bytes and its pin checked by Root; complete tar member validation will be repeated by bounded preparation before compilation.",
+    "Normal source and fixed inputs will be checked before and after actual execution; this source review does not mark Rust tests passed.",
+    "New-root disk is sampled, not a measurement of all machine disk or transient peaks."
+  ]
+}
