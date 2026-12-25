@@ -1,0 +1,168 @@
+{
+  "schema": "ndu.same-mu.penalty-policy.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_prefix": "research/ndu_completion_20261219/same_mu_fixed_training_20261222/penalty_mixture_finite_lp_v1",
+  "files": [
+    {
+      "name": "PENALTY_MIXTURE_AND_FINITE_POLICY_LP_ZH.md",
+      "group": 1,
+      "bytes": 34671,
+      "sha256": "6c10d6af735df46e95daf13339da9699126b3a469ff7a242c7fbe8df7a0b34d3",
+      "lines": 335,
+      "blob": "b5d1480fb482d1b9969828a8af5ece053fb36884",
+      "full_readback": true
+    },
+    {
+      "name": "FIXED_HAND_CHECKS.js",
+      "group": 2,
+      "bytes": 6218,
+      "sha256": "2f2c0d5cebd76b0236fa34344f9ac666440334d34b724aca4c89d11ab109b09c",
+      "lines": 103,
+      "blob": "45378f78bf1c57179ce64a171a47fd1a03fb4a46",
+      "full_readback": true
+    },
+    {
+      "name": "HAND_CHECK_RESULTS.json",
+      "group": 2,
+      "bytes": 3477,
+      "sha256": "5a586976b01840be6899419ec46cebfbd5377892af88fc7a22ed68340c51c8e2",
+      "lines": 1,
+      "blob": "f71315f0073d3ab0e22602a98d67545fbd0d424f",
+      "full_readback": true
+    },
+    {
+      "name": "SAVED_POINT_PENALTY_REPLAY.js",
+      "group": 2,
+      "bytes": 5164,
+      "sha256": "f3740b31da96c771244aa362ec41e229069d88919479df39aabfe3000a28d252",
+      "lines": 40,
+      "blob": "c3892bc3a2d05749152c9b5049bb5505ddd56ea7",
+      "full_readback": true
+    },
+    {
+      "name": "SAVED_POINT_PENALTY_REPLAY.json",
+      "group": 2,
+      "bytes": 1510,
+      "sha256": "5581fb445f8e5539e7c1887c774c3bbbb0f828b5d5486352bdd2145786419b8f",
+      "lines": 1,
+      "blob": "e367e2c317bcfeda44090b545017b83840b81ae3",
+      "full_readback": true
+    },
+    {
+      "name": "FINITE_CATALOG_SPEC.json",
+      "group": 3,
+      "bytes": 4070,
+      "sha256": "ca4e0a5e227ac72d8dd6d45c1b525906b7bd3c2c73202e7303492984728cb0d3",
+      "lines": 134,
+      "blob": "58158b36fe51b07fd57b8b519c394ef514a1972c",
+      "full_readback": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "group": 3,
+      "bytes": 9214,
+      "sha256": "8ec52c1c5051115ffa38728209de9283d30b8f182ff9d6a29e30a99afb1dd21b",
+      "lines": 226,
+      "blob": "4700815cf9614311ac9d0eac681a1864f5c57576",
+      "full_readback": true
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "group": 4,
+      "blob": "bc78fddb950408e63fc84cd98427a2cf21aec9b9",
+      "bytes": 2367,
+      "sha256": "da6413d5d8012125a33319bd76e7d308e00d8ab951a8073b4290a1d502264297",
+      "lines": 69,
+      "full_readback": true
+    }
+  ],
+  "publication_groups": [
+    {
+      "group": 1,
+      "files": [
+        "PENALTY_MIXTURE_AND_FINITE_POLICY_LP_ZH.md"
+      ],
+      "actual_lines": 335
+    },
+    {
+      "group": 2,
+      "files": [
+        "FIXED_HAND_CHECKS.js",
+        "HAND_CHECK_RESULTS.json",
+        "SAVED_POINT_PENALTY_REPLAY.js",
+        "SAVED_POINT_PENALTY_REPLAY.json"
+      ],
+      "actual_lines": 145
+    },
+    {
+      "group": 3,
+      "files": [
+        "FINITE_CATALOG_SPEC.json",
+        "SOURCE_BINDINGS.json"
+      ],
+      "actual_lines": 360
+    },
+    {
+      "group": 4,
+      "files": [
+        "SOURCE_MANIFEST.json",
+        "BLOB_INDEX.json"
+      ],
+      "line_cap_exclusive": 500
+    }
+  ],
+  "primary_actual": {
+    "ref": "6b4a55ebeecf0f040a9ed581f4c45ac210dba96b",
+    "file": "ENDPOINTS.json",
+    "blob": "9883c001ef61455efe43939ba73bc3cf156f5985",
+    "bytes": 364947,
+    "sha256": "6af89554d0b5b4ef92509cfb9096683513726ab2253b8ffa451c14a5c0f05662"
+  },
+  "replay": {
+    "fixed_examples_completed": 16,
+    "source": "FIXED_HAND_CHECKS.js",
+    "saved_point_source": "SAVED_POINT_PENALTY_REPLAY.js",
+    "actual_in_session_JS": true,
+    "source_history": "Portable saved-point replay was reconstructed after the first one-off calculation, then executed and compared equal on four derived rationals.",
+    "saved_point_scope": "Six fields from a whole-SHA-authenticated saved document; no repeat 512-vertex computation",
+    "Gamma": "1",
+    "penalty_change_fraction": [
+      "-10514544679816605131155",
+      "1272677767133369385091072"
+    ],
+    "two_point_tie_fraction": [
+      "13570794586377778479104",
+      "3056249906561173347949"
+    ],
+    "two_point_tie_is_not": [
+      "lambda-star bound",
+      "global exact-penalty threshold",
+      "training hyperparameter recommendation"
+    ]
+  },
+  "source_readback": {
+    "files": 15,
+    "bytes": 470230,
+    "all_first_last_full_bytes_equal": true
+  },
+  "new_candidate": {
+    "status": "design_only",
+    "physical_dispatcher_cost": null,
+    "source_implementation": null,
+    "H_request": null,
+    "ref_publication": null
+  },
+  "forbidden_actions_performed": {
+    "host_execution": 0,
+    "H": 0,
+    "model": 0,
+    "AD": 0,
+    "exp": 0,
+    "log": 0,
+    "LP": 0,
+    "training": 0,
+    "Git_tree": 0,
+    "Git_commit": 0,
+    "Git_ref": 0
+  }
+}
