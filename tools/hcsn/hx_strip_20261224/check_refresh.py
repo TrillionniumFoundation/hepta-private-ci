@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import refresh
 
-SNAPSHOTS = "refresh second third fourth fifth sixth seventh eighth".split()
+SNAPSHOTS = "refresh second third fourth fifth sixth seventh eighth ninth".split()
 
 
 def apply(old, delta):

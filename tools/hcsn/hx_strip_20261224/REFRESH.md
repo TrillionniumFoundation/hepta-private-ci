@@ -97,3 +97,9 @@ python check_refresh.py
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_eighth.json"))["delta"])' > "$out/branch_eighth.json"
 cmp "$out/branch_eighth.json" branch_eighth.json
 ```
+
+## 第九次复查
+
+2026-12-25 04:34:09 UTC 的[第九份清单](branch_ninth.json)为 5,911 个引用、5,886 个不同尖端。主分支仍为 `c85ff8b89`，当时研究分支为 `c206a0fee`，比主树多 307 个提交。相对同一基准，17 项差分对应 2,826 份不同的匹配源码、21,505,004 字节，经对象指纹复核。和上一次清单的差分集合相比多五项、少四项。
+
+[cb74699d 的两阶段定价](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cb74699ddac3e2946851f7c0debe2c08f9f8100f/tools/hcsn/erlang_flow_20261224/THEORY.md)是重要的独立扩展，相对主树 54 个变动路径全部命中，30 份匹配源码新增。该模型以两个指数阶段替代确定到期，校准回收值使新债损失本身在停止边界平滑。与本目录的期限组合相比，改变了债权到期机制，也直接约束了可用回收率。两条路径都把普通首达概率与零斜率通道分开。[群体计算](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cb74699ddac3e2946851f7c0debe2c08f9f8100f/tools/hcsn/erlang_flow_20261224/population.py)穷举了第一步再取第二步条件期望。原[通信推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cb74699ddac3e2946851f7c0debe2c08f9f8100f/tools/hcsn/erlang_flow_20261224/SIGNAL.md)保留了一般时长的梯度收敛问题。这里按固定提交写出[继续检验的约定](RENEWAL_PLAN.md)，原分支没有改动。
