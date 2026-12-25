@@ -10,6 +10,8 @@
 | `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
 | `risk_control_eta1/` | 显式 η=1 + 一字 READ；四臂及 32 行 native 资格 | 同源八行续行；根 K 与新控制合同独立 |
 | `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
+| `eta1_scalar_bp/` | 同一 READ 标量：解析与 margin64 均 8/8；CE 固定步数均 7/8 | 已曝光八状态；保留全部 16 项表示资格与 128 backward 成本 |
+| `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自 stop 的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
