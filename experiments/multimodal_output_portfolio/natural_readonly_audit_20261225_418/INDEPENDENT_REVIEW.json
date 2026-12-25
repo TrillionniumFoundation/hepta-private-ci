@@ -1,0 +1,260 @@
+{
+  "schema": "natural-sealed-stage-independent-review-v1",
+  "status": "completed-read-only-no-new-science",
+  "identity": {
+    "core_source_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+    "anchor_words_sha256": "adf4fb14a59682863da9f2c594b85972fbc59e0ebea61eca83fbfa66b5325afe",
+    "prepare_manifest": {
+      "bytes": 5116,
+      "sha256": "364f447e3163b0b9aa36856f77067af8e7b01e7fbdf7c2d217d8184ce622514b"
+    },
+    "train_manifest": {
+      "bytes": 884942,
+      "sha256": "61db9bf962faafb793d244f785e2cd31b359fd57a2d53bc4e425d61cc1db4db4"
+    },
+    "train_complete_sha256": "42d0f5361bfc9bc84617d0305f6bb020ddf2fbf024c82a89b56f0bec4741c5a7",
+    "train_selection_sha256": "30bc9512734537b87e898c759e877f0d614f7983847d2ee929d0737f089869e3",
+    "eval_complete_summary_sha256": "26688dda29fae5f6cd5ced8eb616326188a1a1abdc19b193a46a6a74dd392ea7"
+  },
+  "scope": {
+    "models_executed": 0,
+    "training_or_gradient_calculations": 0,
+    "media_payload_files_read": 0,
+    "target_files_read": 0,
+    "eval_tree_files_read": 0,
+    "eval_complete_summaries_read": 1,
+    "script_originals_verified": 134,
+    "actual_train_trees_inspected": 56,
+    "actual_count16_nodes_recomputed": 504,
+    "leaf_fees_reintegrated": 4088,
+    "old_source_or_results_modified": false,
+    "new_profile_executed": false
+  },
+  "execution": {
+    "readonly_script": "readonly_originals.py",
+    "rog_job_id": "1a2adf3e071-d253-27c57",
+    "stdout_bytes": 62594,
+    "stdout_eof": true,
+    "stderr_bytes": 0,
+    "all_script_assertions_reached_final_json": true
+  },
+  "source_bindings": [
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/stateful_phase_media.py",
+      "bytes": 13022,
+      "sha256": "d51fc56bf1a751773903d93e705996236e54276707ea9c4bfc6c43e784fbf4c8"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/neural_media_model.py",
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/neural_media_tree.py",
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/carry_reference.py",
+      "bytes": 9043,
+      "sha256": "8948d3294a034f49d8318d510031e447b2818a1ea7b4f98c894ba47c52ce23d3"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/carry_torch.py",
+      "bytes": 4046,
+      "sha256": "85325d3354a99bcf9b7e97c4fb0d41dccc319b6acde61d9d2ea8bbee1fe0c95b"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_memory_prepare_v1/upstream/neural_media_codecs.py",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    }
+  ],
+  "gradient_findings": {
+    "full_blocks": 22,
+    "full_coordinates": 827196,
+    "active_blocks": 18,
+    "active_coordinates": 825228,
+    "actually_changed_blocks_per_proposal": 17,
+    "unused_preserved_blocks": [
+      "base.flow1_w",
+      "base.flow1_b",
+      "base.flow2_w",
+      "base.flow2_b"
+    ],
+    "active_zero_gradient_block": "phase.U_0",
+    "zero_anchor_blocks": [
+      "base.policy_w",
+      "base.policy_b",
+      "projection.weight",
+      "projection.bias"
+    ],
+    "pooled_l2": 0.06778683438322444,
+    "conditional_l2": 0.06765588363671166,
+    "projection_weight_nonzero_gradient": 41,
+    "projection_feedback_nonzero_gradient": 16,
+    "projection_feedback_coordinates": 16,
+    "anchor_child_state_unique_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "each_proposal_child_state_unique_counts": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "updates_per_proposal": 1,
+    "proposals_share_same_anchor": true
+  },
+  "quantization_findings": {
+    "anchor_counts": [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "all_proposal_counts": [
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "each_candidate_node_count": 72,
+    "leaf_fees_identical_to_anchor": true,
+    "expected_fee_reduction_fraction": [
+      "5369973",
+      "1073741824"
+    ],
+    "expected_fee_reduction": 0.00500117707997561,
+    "direct_mechanism": "zero actor tie -> largest remainder extra count moves from text refinement to STOP",
+    "not_established": "causal decomposition of total CE changes among head/body/actor/projection"
+  },
+  "selection_findings": {
+    "selected_name": "memory_anchor",
+    "all_six_gradient_candidates_rejected": true,
+    "rejection": "all_modal_means_nondecreasing fails relative to memory_anchor",
+    "copy_only_not_in_eight_candidate_gate": true,
+    "train": {
+      "legacy": {
+        "expected_fee": 0.2012786865234375,
+        "mean_conditional_ce": 0.27781643937856954,
+        "mean_conditional_ce_decimal": "0.277816439378569530211675121936946775924943713937572182852607789059210575354",
+        "modal_quality": [
+          0.2046814865906663,
+          0.9377148728002176,
+          0.9997589254782169,
+          0.9357640898947256
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.2754760300710006,
+        "pooled_ce_decimal": "0.275476030071000569918724713338121653939610137515110665633026595287000852992",
+        "valid_four_output_probability": 1
+      },
+      "memory": {
+        "expected_fee": 0.20356954832095653,
+        "mean_conditional_ce": 0.6342470293893019,
+        "mean_conditional_ce_decimal": "0.634247029389301883197440158818478330322771382398372305568013360773609529268",
+        "modal_quality": [
+          0.7625168993333056,
+          0.9824959611898811,
+          0.9998336989074711,
+          0.9684088454169523
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.6307441016333563,
+        "pooled_ce_decimal": "0.630744101633356232709213255829765100732273082605392396935417093243239862364",
+        "valid_four_output_probability": 1
+      },
+      "copy_only": {
+        "expected_fee": 0.007734678685665131,
+        "mean_conditional_ce": 0.7373609368308275,
+        "mean_conditional_ce_decimal": "0.73736093683082747599128672559546428089212278846890583453367055202768973205",
+        "modal_quality": [
+          0.6020874958374959,
+          0.9823569554328063,
+          0.9998344941099969,
+          0.9681359954016584
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.7363926190494483,
+        "pooled_ce_decimal": "0.736392619049448290233557535717216897953436494718520614992189965457319405722",
+        "valid_four_output_probability": 1
+      }
+    },
+    "eval_summary": {
+      "legacy": {
+        "expected_fee": 0.2012786865234375,
+        "mean_conditional_ce": 0.23725233216521097,
+        "mean_conditional_ce_decimal": "0.237252332165210968686629973874129844765304572407241386156749398144206863331",
+        "modal_quality": [
+          0.14357567115124137,
+          0.9173454244922372,
+          0.999592791216742,
+          0.9171395010421417
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.23580952111818765,
+        "pooled_ce_decimal": "0.235809521118187652705270319016541373634629230497520223604432955028759472591",
+        "valid_four_output_probability": 1
+      },
+      "memory": {
+        "expected_fee": 0.2035696457605809,
+        "mean_conditional_ce": 0.556734271289264,
+        "mean_conditional_ce_decimal": "0.556734271289264057436579822835561304929485201404895680173634313547778882842",
+        "modal_quality": [
+          0.636964073561887,
+          0.9780363924448634,
+          0.9997378239997915,
+          0.9583937631801628
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.5551398880502403,
+        "pooled_ce_decimal": "0.555139888050240280803493703578135380983403889116183884723200448408765910301",
+        "valid_four_output_probability": 1
+      },
+      "copy_only": {
+        "expected_fee": 0.007734797894954681,
+        "mean_conditional_ce": 0.7308479604474613,
+        "mean_conditional_ce_decimal": "0.730847960447461229516072530942199635637760921143035378798141850453093063245",
+        "modal_quality": [
+          0.5946151387956728,
+          0.977842366317442,
+          0.9997385263109297,
+          0.9580054801325912
+        ],
+        "nonempty_text_probability": 1,
+        "pooled_ce": 0.7302111243804502,
+        "pooled_ce_decimal": "0.730211124380450189928161119596489283069457817937899334553294091652619313031",
+        "valid_four_output_probability": 1
+      }
+    },
+    "both_splits_development": true
+  },
+  "scientific_limits": {
+    "objective": "entropic joint terminal/path net reward; pooled across fixed development contexts",
+    "general_nonentropic_recursive_NDU_executed_here": false,
+    "actual_codec_derivative": false,
+    "trained_foundation_encoder": false,
+    "accepted_observation_dependent_policy_demonstrated": false,
+    "static_next_profile": "natural-static-root-memory-subsets.legacy-bundle-reserve.v1"
+  },
+  "artifacts": {
+    "full_array_and_tree_audit": "SEALED_ORIGINALS_AUDIT.json",
+    "source_and_stage_readbacks": "SEALED_STAGE_SUMMARIES.json",
+    "explanation": "INDEPENDENT_AUDIT_ZH.md",
+    "next_static_profile_design": "STATIC_ROOT_PROFILE_DESIGN_ZH.md"
+  }
+}
