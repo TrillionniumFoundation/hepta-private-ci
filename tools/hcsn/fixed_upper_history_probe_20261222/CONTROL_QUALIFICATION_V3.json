@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.hcsn.history-v3-control-qualification.v1",
+  "helper_sha256": "ce88cf75e405cb44168ce07dcf81fd83e54f848aa49b515e8caeb6441782e7d3",
+  "manifest_sha256": "05b5e905361d69adbada7d121e75c7aa80359e9d9d8621a786c3144f9fbc9b2d",
+  "package_review": {
+    "schema": "hepta.hcsn.history-v3-rog-package-review.v1",
+    "manifest_path": "/REDACTED_LOCAL_PATH",
+    "manifest_sha256": "05b5e905361d69adbada7d121e75c7aa80359e9d9d8621a786c3144f9fbc9b2d",
+    "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+    "file_count": 12,
+    "source_count": 10,
+    "unchanged_algorithm_count": 9,
+    "unchanged_data_count": 2,
+    "exact_scientific_projection_equal_to_v2": true,
+    "seed11_preserved_not_rerun": true,
+    "runnable_seeds": [
+      29,
+      47,
+      71,
+      101
+    ],
+    "entrypoints": [
+      {
+        "seed": 29,
+        "runner_command_expression": "[sys.executable, str(root / 'tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py'), '--seed', str(SEED), '--data', str(root / 'data'), '--out', str(root / 'result'), '--protocol-sha256', '1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6', '--frozen-commit', '103a342e116a3747f85b7d304c82658d2f49520e']"
+      },
+      {
+        "seed": 47,
+        "runner_command_expression": "[sys.executable, str(root / 'tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py'), '--seed', str(SEED), '--data', str(root / 'data'), '--out', str(root / 'result'), '--protocol-sha256', '1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6', '--frozen-commit', '103a342e116a3747f85b7d304c82658d2f49520e']"
+      },
+      {
+        "seed": 71,
+        "runner_command_expression": "[sys.executable, str(root / 'tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py'), '--seed', str(SEED), '--data', str(root / 'data'), '--out', str(root / 'result'), '--protocol-sha256', '1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6', '--frozen-commit', '103a342e116a3747f85b7d304c82658d2f49520e']"
+      },
+      {
+        "seed": 101,
+        "runner_command_expression": "[sys.executable, str(root / 'tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py'), '--seed', str(SEED), '--data', str(root / 'data'), '--out', str(root / 'result'), '--protocol-sha256', '1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6', '--frozen-commit', '103a342e116a3747f85b7d304c82658d2f49520e']"
+      }
+    ],
+    "phase_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+    "compile_only_all_four_wrappers": true,
+    "real_fitting_performed": false,
+    "git_invoked": false
+  },
+  "actual_formatting": {
+    "host": "desktop",
+    "job_id": "1a2a11ad499-d253-f61e",
+    "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+    "source_directory": "/REDACTED_LOCAL_PATH",
+    "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+    "command": [
+      "/REDACTED_LOCAL_PATH",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.5599878369830549,
+    "stdout": "",
+    "stderr": "",
+    "files_checked": 24,
+    "before_matches": true,
+    "after_unchanged": true,
+    "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+  },
+  "scientific_fitting_performed": false,
+  "phase_terminal_gate_verified": true,
+  "source_algorithms_unchanged": true
+}

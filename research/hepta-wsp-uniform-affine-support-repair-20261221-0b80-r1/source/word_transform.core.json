@@ -1,0 +1,503 @@
+{
+  "schema": "hepta.hia.program.v8",
+  "module": "wsp_uniform_floor_word_v1",
+  "exports": [
+    "wsp_uniform_floor_word_v1"
+  ],
+  "functions": [
+    {
+      "name": "wsp_uniform_floor_word_v1",
+      "params": [
+        {
+          "name": "m",
+          "type": "u32"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "m",
+              "type": "u32"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "limit",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 8388608
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "m",
+                "limit"
+              ],
+              "out": [
+                {
+                  "name": "valid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "m"
+              ],
+              "out": [
+                {
+                  "name": "m64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "m64",
+                "m64"
+              ],
+              "out": [
+                {
+                  "name": "d01",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d01",
+                "d01"
+              ],
+              "out": [
+                {
+                  "name": "d02",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d02",
+                "d02"
+              ],
+              "out": [
+                {
+                  "name": "d03",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d03",
+                "d03"
+              ],
+              "out": [
+                {
+                  "name": "d04",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d04",
+                "d04"
+              ],
+              "out": [
+                {
+                  "name": "d05",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d05",
+                "d05"
+              ],
+              "out": [
+                {
+                  "name": "d06",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d06",
+                "d06"
+              ],
+              "out": [
+                {
+                  "name": "d07",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d07",
+                "d07"
+              ],
+              "out": [
+                {
+                  "name": "d08",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d08",
+                "d08"
+              ],
+              "out": [
+                {
+                  "name": "d09",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d09",
+                "d09"
+              ],
+              "out": [
+                {
+                  "name": "d10",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d10",
+                "d10"
+              ],
+              "out": [
+                {
+                  "name": "d11",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d11",
+                "d11"
+              ],
+              "out": [
+                {
+                  "name": "d12",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d12",
+                "d12"
+              ],
+              "out": [
+                {
+                  "name": "d13",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d13",
+                "d13"
+              ],
+              "out": [
+                {
+                  "name": "d14",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d14",
+                "d14"
+              ],
+              "out": [
+                {
+                  "name": "d15",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d15",
+                "d15"
+              ],
+              "out": [
+                {
+                  "name": "d16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d16",
+                "d16"
+              ],
+              "out": [
+                {
+                  "name": "d17",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d17",
+                "d17"
+              ],
+              "out": [
+                {
+                  "name": "d18",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d18",
+                "d18"
+              ],
+              "out": [
+                {
+                  "name": "d19",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d19",
+                "d19"
+              ],
+              "out": [
+                {
+                  "name": "d20",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d20",
+                "d20"
+              ],
+              "out": [
+                {
+                  "name": "d21",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d21",
+                "d21"
+              ],
+              "out": [
+                {
+                  "name": "d22",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "d22",
+                "d22"
+              ],
+              "out": [
+                {
+                  "name": "d23",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "d23",
+                "d02"
+              ],
+              "out": [
+                {
+                  "name": "minus4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "minus4",
+                "d01"
+              ],
+              "out": [
+                {
+                  "name": "minus6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "minus6",
+                "m64"
+              ],
+              "out": [
+                {
+                  "name": "minus7",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "offset",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 8388608
+              }
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "minus7",
+                "offset"
+              ],
+              "out": [
+                {
+                  "name": "numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "sentinel",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 70368744177664
+              }
+            },
+            {
+              "op": "select",
+              "args": [
+                "valid",
+                "numerator",
+                "sentinel"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

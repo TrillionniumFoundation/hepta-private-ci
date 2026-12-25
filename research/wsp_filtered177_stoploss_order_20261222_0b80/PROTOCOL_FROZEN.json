@@ -1,0 +1,154 @@
+{
+  "I_O_scope": {
+    "aggregate_output_write_precharged": true,
+    "failure_finalization_has_one_MiB_reserved": true,
+    "manifest_and_terminal_counted": true,
+    "normal_interpreter_teardown_requires_external_durable_exit": true,
+    "raw_certificate_serialization_cap_checked_after_serialization": true,
+    "source_bootstrap_counted": true,
+    "source_loading": "six verified byte strings, isolated no-site stdlib"
+  },
+  "event": "wsp0b80-filter177-all-parent-stoploss-once-v1",
+  "execution_authorized": true,
+  "fixed_inputs": {
+    "bytes": 80234,
+    "path": "/home/qian-qi/wsp0b80-filter177-stoploss-order-v1/FIXED_INPUTS.json",
+    "sha256": "8800babcd82436fd77fdb1161e2a6ebaa5c977451a59e29219b56f4c8a150328"
+  },
+  "guarantees": {
+    "conditional_on_each_world_PASS": [
+      "all real stop-loss thresholds",
+      "all beta in (0,1] loss CVaR",
+      "nonincreasing mean loss",
+      "arbitrary identical mixture of these 177 worlds",
+      "whole-episode random mixture of separately qualified controllers"
+    ],
+    "excluded": [
+      "new law",
+      "unseen worlds",
+      "64 or 1024 cohorts",
+      "arbitrary per-step switching",
+      "calls or completion or external price or global NDU acceptance"
+    ]
+  },
+  "input_contract": {
+    "all_seven_arms_frozen": true,
+    "canonical_exact_Fraction": true,
+    "loss_is_negative_total_payoff": true,
+    "maximum_PMF_file_bytes": 137600,
+    "no_renormalization": true,
+    "old_unfiltered_roles_not_numerically_used": true,
+    "original_PMF_bytes": 6922514,
+    "original_durable_H_required": true,
+    "original_metadata_bytes": 1144232,
+    "parent_thresholds_only": true,
+    "pooled_interval_records_not_used": true,
+    "positive_unique_ascending_loss": true,
+    "probability_sum_exactly_one": true,
+    "zero_or_duplicate_atoms": "REJECT current producer format"
+  },
+  "outcomes": {
+    "PASS": "all parent thresholds completed; every exact difference <= 0",
+    "UNKNOWN": "unvisited or unsupported exact scalar or incomplete checks",
+    "VIOLATION": "at least one retained exact positive difference witness",
+    "complete_analysis_requires": "177 iterations plus post-fsync resources plus original durable H exit0",
+    "full_distribution_equality": "canonical atom-wise exact equality, never rounded summaries",
+    "global_error": "preserve partial counts/witnesses; exit1; no retry or relaxed limits"
+  },
+  "remote_root": "/home/qian-qi/wsp0b80-filter177-stoploss-order-v1",
+  "resources": {
+    "AS_bytes": 536870912,
+    "CPU_hard": 55,
+    "CPU_soft": 50,
+    "H_CPU_percent": 100,
+    "H_memory_bytes": 536870912,
+    "H_wall": 90,
+    "NOFILE": 64,
+    "alarm_wall": 70,
+    "arithmetic_operations": 4000000,
+    "file_bytes": 8388608,
+    "input_bytes": 12582912,
+    "nice": 15,
+    "output_bytes": 33554432,
+    "preoperation_bits": 32770,
+    "raw_certificate_total": 134217728,
+    "scalar_bits": 16384,
+    "terminal_reserve": 1048576,
+    "work_CPU": 40,
+    "work_wall": 60
+  },
+  "reviews": [
+    {
+      "bytes": 479,
+      "name": "PARENT_APPROVAL_MESSAGE.json",
+      "sha256": "31152c50dcd51712fde9fb631f9c0d5bf1092f7eb88fe976ae93f30a2d8ea5f7"
+    }
+  ],
+  "route": {
+    "final_route_review_pending": false,
+    "planned": "rog isolated single CPU operator; approved one existing-saved-PMF event",
+    "previous_fee_UNKNOWN_not_reused": true,
+    "reason": "Current-turn formal Colab keyring/Kaggle HTTP_ERROR plans had zero allocation; ROOT approved fixed 8MB ROG assets and 90s CPU analysis without repeating authentication or using old fee UNKNOWN."
+  },
+  "schema": "hepta.saved-stoploss.protocol.v1",
+  "scientific_execution_performed_during_preparation": false,
+  "sources": {
+    "bindings.py": {
+      "bytes": 5790,
+      "sha256": "acce480e7e34ee143b3dae5fe23d73b0de788c01219c5cd01f357eb4a600ad0d"
+    },
+    "exact_math.py": {
+      "bytes": 3281,
+      "sha256": "7cfb97e00d4cd84a0ed0ff9c7eef3fe332ad11fd22b6879b055899ad08f149cb"
+    },
+    "qualify_tiny.py": {
+      "bytes": 4329,
+      "sha256": "b9a95f250a0777c2f23bc54e0300ab0acae75aa96964ece0385edc9ea9a33099"
+    },
+    "run_once.py": {
+      "bytes": 14279,
+      "sha256": "46349997222ba9211763b61aceef6aad3f090753e035ff886b462b7cf4c34369"
+    },
+    "saved_io.py": {
+      "bytes": 4499,
+      "sha256": "29e8ae310a8173fb0a1c3d41feccd77041ac96e39ddb0e7d0fd1c7a5d01a3bea"
+    },
+    "stop_loss_core.py": {
+      "bytes": 7981,
+      "sha256": "6cc42d82c22347b55a7a3e4c369f3cfa8fc89544cde9faf08ac7082df9edc118"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_REVIEWED_SAVED_PMF_EVENT",
+  "theory": {
+    "bytes": 6701,
+    "sha256": "23456c7e126fb1df27a43a47e51d2147e4dee9eb15ad1887e40c507edd8c31e7"
+  },
+  "work": {
+    "DP": 0,
+    "PMF_generation": 0,
+    "actual_arithmetic_operation_cap": 4000000,
+    "fit": 0,
+    "maximum_atoms_per_distribution": 54,
+    "maximum_candidate_threshold_checks": 66906,
+    "maximum_decoded_atoms": 76464,
+    "model": 0,
+    "new_worlds": 0,
+    "read_only_original_PMF_files": 177,
+    "roles": [
+      "E6_BASELINE",
+      "filtered_direct_q147",
+      "filtered_direct_belief49",
+      "filtered_direct_joint196",
+      "filtered_pgd20",
+      "filtered_pgd100",
+      "filtered_pgd500",
+      "filtered_pgd2000"
+    ],
+    "states_source_identity_only": 76984,
+    "tiny_CPU_reserve": 5,
+    "tiny_arithmetic_operation_cap": 20000,
+    "tiny_qualification_cases": 12,
+    "tiny_wall_reserve": 8,
+    "worlds": 177
+  }
+}

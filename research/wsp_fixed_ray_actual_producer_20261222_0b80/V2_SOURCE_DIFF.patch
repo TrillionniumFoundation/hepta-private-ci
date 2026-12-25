@@ -1,0 +1,61 @@
+--- v1/METHOD_ZH.md
++++ v2/METHOD_ZH.md
+@@ -29,3 +29,7 @@
+ ## 结论边界
+ 
+ 通过联合门只足以推出原177等权混合下的均值弱不降、全局CVaR弱不增，以及对应非负风险厌恶系数的NDU弱不降。它不保证逐世界CVaR、独立律、未见世界或市场收益改善。如果所有动作与父一致，则本177状态图中的完整策略相同；参数变化本身不构成能力提升。如果真实浮点门失败，则这个代理候选不能被准入，仍保留父参数。无论结果如何都不操作Pocket4模型、服务、交易或生产权重。
++
++## v2数值环境读取修订
++
++原v1 H `1a29d2dca81-d253-9538` durable exit1，0科学文件读取、0头部调用。单次 `/proc/self/maps` 读取可合法短读，原后续1字节EOF检查因此触发拒绝。v2只改为循环读取至EOF、累计总量仍不得超过1MiB；候选、数值库身份、模型与数据顺序及资源不变。原v1完整保留，本次使用独立v2根与事件身份。没有对原失败事件重派发。
+--- v1/numeric_profile.py
++++ v2/numeric_profile.py
+@@ -47,8 +47,15 @@
+     need(all(os.environ.get(k) == '1' for k in THREADS), 'all numerical threads fixed1')
+     fd = os.open('/proc/self/maps', os.O_RDONLY | os.O_CLOEXEC)
+     try:
+-        raw = os.read(fd, (1 << 20) + 1)
+-        need(len(raw) <= 1 << 20 and not os.read(fd, 1), 'bounded complete process maps')
++        chunks, total = [], 0
++        while True:
++            part = os.read(fd, min(65536, (1 << 20) + 1 - total))
++            if not part:
++                break
++            total += len(part)
++            need(total <= 1 << 20, 'bounded complete process maps')
++            chunks.append(part)
++        raw = b''.join(chunks)
+     finally:
+         os.close(fd)
+     libraries = sorted({line.split()[-1] for line in raw.decode().splitlines()
+--- v1/prepare_protocol.py
++++ v2/prepare_protocol.py
+@@ -5,7 +5,7 @@
+ 
+ HERE=Path(__file__).resolve().parent
+ WORK=HERE.parent
+-REMOTE='/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v1'
++REMOTE='/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v2'
+ 
+ 
+ def pin(raw):
+@@ -43,7 +43,7 @@
+     total=old['inputs']['total_pinned_input_bytes']+sum(metadata[k]['bytes'] for k in (
+         'producer_schema','proposal_result','proposal_manifest','proposal_H_status','proposal_H_log'))+candidate['bytes']
+     protocol=dict(schema='hepta.original177-fixed-ray-actual-producer.v1',status='DRAFT',
+-        event='wsp0b80-development177-safe-ray-actual-producer-once-v1',remote_root=REMOTE,
++        event='wsp0b80-development177-safe-ray-actual-producer-once-v2',remote_root=REMOTE,
+         reward_root=old['reward_root'],gate_root=old['gate_root'],sources=sources,
+         metadata_inputs=metadata,candidate=candidate,original_receipt_bytes=original_receipts,
+         inputs=dict(metadata_files=19,science_file_reads=888,file_reads=907,total_pinned_input_bytes=total,
+--- v1/run_once.py
++++ v2/run_once.py
+@@ -10,7 +10,7 @@
+ import time
+ 
+ ROOT=Path(__file__).resolve().parent
+-EVENT='wsp0b80-development177-safe-ray-actual-producer-once-v1'
++EVENT='wsp0b80-development177-safe-ray-actual-producer-once-v2'
+ CAP=32<<20
+ RESERVE=1<<20
+ 
