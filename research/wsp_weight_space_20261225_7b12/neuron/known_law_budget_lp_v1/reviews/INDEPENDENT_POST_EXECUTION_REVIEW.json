@@ -1,0 +1,131 @@
+{
+  "decision": "NO_IDENTIFIED_CERTIFICATE_OR_EXECUTION_CONTRACT_BLOCKER",
+  "evidence_findings": [
+    {
+      "detail": "All 276 coarse rows are persisted before LP suggestions; each new call stores a row intent and unknown [0,1] range before suggest. Unreturned proposal or certificate work remains bounded unknown, never reported as zero.",
+      "id": "before-call-intent",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "Each complete 396+3 F64 marginal vector is appended and fsynced before exact checking. Per-row atomic replacement precedes in-memory row promotion. Failure keeps the prior valid upper or stops incomplete.",
+      "id": "raw-before-certificate",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "The outer acceptance needs process exit zero, all twenty files, byte-identical RESULT and SUMMARY, completed true and all 276 rows handled. Missing final fsync/summary or hard kill cannot establish completion.",
+      "id": "complete-evidence-gate",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "540/550 process CPU, 570 alarm, 600 outer wall, one inherited CPU, existing numeric dependencies only. CPU reserve stops new eta work at 515. Cleanup can still be cut off by the hard limit and missing evidence remains unknown.",
+      "id": "resource-scope",
+      "result": "PASS_SOURCE"
+    }
+  ],
+  "frozen_files_verified": 23,
+  "mathematical_findings": [
+    {
+      "detail": "Each terminal column has +1 at its state; continuation subtracts the full exact probability row at successor states. Tick increases, potential 7-tick has every column at least one, so total inclusive occupation and call count are at most seven. Terminal reward already includes the complete accumulated physical fee; decision cost is charged once per occupation variable.",
+      "id": "flow-and-inclusive-cost",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "At eta, the three inequalities are -mean<=-M, calls<=N, hinge<=(C-eta)/20. Objective is mean-5*hinge-calls/100-eta/4. Every finite terminal distribution attains CVaR at one of the complete saved loss knots, so the maximum of all fixed-eta LP upper bounds covers the known-law hard-budget optimum. eta>C is impossible since G_eta>=eta.",
+      "id": "all-loss-knots-and-fixed-eta",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "The marginal words are proposals only. Exact y and clipped nonnegative u are checked against all 1453 original rational columns. Epsilon=max(0,max residual) gives upper nu*y+b*u-eta/4+7*epsilon; equivalently y+epsilon*(7-tick) repairs every flow column. The proof holds for any finite proposed dual, independent of numerical solver success, sign convention, precision or stopping status.",
+      "id": "arbitrary-dual-validity",
+      "result": "PASS_SOURCE"
+    },
+    {
+      "detail": "The predeclared safe root immediate-submit distribution is matched to the original terminal probabilities and all three parent budgets. Pruning old U_eta<=safe J preserves the known maximum bound. min(old U_eta,new exact corrected upper) cannot weaken validity. No solver primal is consumed or converted to a policy.",
+      "id": "preserved-lower-and-old-upper",
+      "result": "PASS_SOURCE"
+    }
+  ],
+  "observed_saved_receipts": {
+    "RESULT_equals_SUMMARY": true,
+    "numerical_certificates_recomputed_by_this_review": false,
+    "reported_completed": true,
+    "reported_eta_counts": {
+      "CERTIFIED_RESIDUAL_CORRECTED_UPPER": 8,
+      "ETA_ABOVE_RISK_CAP": 84,
+      "PRUNED_BY_FIXED_SAFE_LOWER": 184
+    },
+    "reported_exact_certificates": 8,
+    "reported_solver_returns": 8,
+    "result": {
+      "bytes": 46877,
+      "sha256": "09cd8a565a0b8cd66529a0236dfa95063ff16f9ff996ae444130d89dacf5f948"
+    }
+  },
+  "old_dense_function_exact_source_equal": true,
+  "remaining_scope": [
+    "Validity is for the pinned finite known primary-law graph, under its state-sufficiency and exact stored conditional-probability contract.",
+    "The reused coarse upper remains evidence of the original exact DAG execution; this review did not independently rerun Bellman pricing.",
+    "No newly feasible primal, neural decoder realization, 177-world benefit, fresh-confirmation benefit, recursive nonlinear NDU optimum, unknown-law common-policy optimum or production adoption is proved.",
+    "The final reported positive gap is retained; a valid tightened upper alone is not an achieved policy value."
+  ],
+  "review_counts": {
+    "new_DP_calls": 0,
+    "new_LP_calls": 0,
+    "new_gradients": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "new_policy_probability_replays": 0,
+    "new_qualification_runs": 0,
+    "new_worlds": 0
+  },
+  "reviewed_at_utc": "2026-12-25T19:41:48.181278+00:00",
+  "schema": "hepta.known-law-budget-lp-independent-source-review.v1",
+  "source_freeze": {
+    "bytes": 3873,
+    "sha256": "1550d2b0f6bd8dbbe6c852a245898a468ed4ec57208ffe0e2855872e8f146fe3"
+  },
+  "source_pins": {
+    "PROTOCOL.json": {
+      "bytes": 3860,
+      "sha256": "bda286cc2c89b32d96cca09a411e689073481db9d8db602095126551c5d1654d"
+    },
+    "SOURCE.py": {
+      "bytes": 7402,
+      "sha256": "742e8b39700fe2cc4cab5d7fada8f5abbed48b38200117838b42a31089f9deee"
+    },
+    "driver.py": {
+      "bytes": 12592,
+      "sha256": "79aaacd2b137977b36d531324a740e4d673185cb680f936d42d7bbd1ab13c627"
+    },
+    "evidence.py": {
+      "bytes": 4582,
+      "sha256": "141817d8ddde992ed382f76ee79e12ff8313b9b9415c3cc92ba6279ffc2f0176"
+    },
+    "input_adapter.py": {
+      "bytes": 6327,
+      "sha256": "e4c3efbd7e4962cf6e150bc0e6d64287ea159dfd7689c81fbe9a4f89134c4289"
+    },
+    "lp_core.py": {
+      "bytes": 6427,
+      "sha256": "f77fcec2f1ca84170556744f11088b0fce2fa2a380cb87d6318048eca0c02c71"
+    },
+    "proposal.py": {
+      "bytes": 3853,
+      "sha256": "9dcaf6e8a95527b6ab0ae6e57b54f30c9d713ec4f3f38991e008512d9b8e12b5"
+    },
+    "qualification.py": {
+      "bytes": 2359,
+      "sha256": "f5fde7196be2796b855a88066cf17b6877b33a589414e2a1d930f5f23f86a887"
+    },
+    "reference_dual.py": {
+      "bytes": 871,
+      "sha256": "be55f661baf8fa4db598c195fbbd7fd506bcb6b1bc73c51ea7ef8e26f400d82e"
+    },
+    "run_once.py": {
+      "bytes": 4818,
+      "sha256": "4f69a8d69b8f755710b04f94284c5ef68c98cf2059d6046762e6a6935a4a97a6"
+    }
+  },
+  "timing": "post_execution_source_review; original authorized run had already completed before this audit finished",
+  "two_reused_decoders_byte_equal": true
+}
