@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v8 rank_guard
+exports(rank_guard)
+fn rank_guard(lower:u64,upper:u64,winner:u64,rival:u64) -> (u64) effects(trap) entry(entry)
+block entry(lower:u64,upper:u64,winner:u64,rival:u64)
+  seven:u64 = const() {"value":7}
+  classes:u64 = const() {"value":64}
+  a:bool = compare.le(lower,seven)
+  b:bool = compare.le(upper,seven)
+  c:bool = compare.lt(winner,classes)
+  d:bool = compare.lt(rival,classes)
+  e:bool = compare.lt(winner,rival)
+  f:bool = compare.gt(winner,rival)
+  diff:bool = bool.or(e,f)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ids:bool = bool.and(cd,diff)
+  valid:bool = bool.and(ab,ids)
+  branch valid compare(lower,upper,winner,rival) reject()
+block compare(n:u64,m:u64,x:u64,y:u64)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  better:bool = compare.gt(n,m)
+  same:bool = compare.eq(n,m)
+  first:bool = compare.lt(x,y)
+  resolved:bool = bool.and(same,first)
+  safe:bool = bool.or(better,resolved)
+  answer:u64 = select(safe,yes,no)
+  ret(answer)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
