@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.generation.owner.normal-ref-integration.current-parent-join.v1",
+  "fixed_audit_ref": "e167b8595493fa045abe03a34f76531b1cc6248b",
+  "later_observed_ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+  "observation": "Root branch advanced during handoff. All three later immutable parent files were fetched in full by normal ref and equal the frozen e167 parents; candidate contents unchanged.",
+  "parents": [
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+      "blob": "de6033ea8bd5657f6c096d510e48839d5ffdfb74",
+      "full_bytes_equal_e167": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+      "blob": "85a057b1a06f9f99438b13c6886cce242e3fb90f",
+      "full_bytes_equal_e167": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+      "blob": "79242407640a04beaff241d27a1c08f796cf5259",
+      "full_bytes_equal_e167": true
+    }
+  ],
+  "new_file_absence_scope": "e167 complete codex tree; Root must recheck both absent paths at publication head.",
+  "all_new_source_and_patch_pins_unchanged": true,
+  "normal_ref_compile_performed": false,
+  "artifact_index_blob": "083263e94f7fbc100ee93fda5179a66020514214",
+  "publication_addendum": {
+    "group": 4,
+    "maximum_actual_added": 40,
+    "deleted": 0
+  }
+}

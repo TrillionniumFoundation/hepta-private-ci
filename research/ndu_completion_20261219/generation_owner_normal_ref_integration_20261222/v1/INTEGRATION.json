@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.generation.owner.normal-ref-integration.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "normal_ref": "refs/heads/research/ndu-completion-control-20261219-ec2b",
+  "observed_head": "e167b8595493fa045abe03a34f76531b1cc6248b",
+  "root_tree": "fcb55ec6f8d49995fba3c10de4e90205224c87de",
+  "codex_tree": "23bd63ea90e6bbb6c5ae10f7a2c0ae887efa15cb",
+  "normal_ref_observed": true,
+  "old_worker": {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+    "git_blob": "a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4",
+    "bytes": 10142,
+    "sha256": "30294900d659f88cd4f7bc1735ae53698a7ca26ea153c342e37ffac6e185ed68",
+    "unchanged": true
+  },
+  "defect": {
+    "kind": "unresolved_production_dependency",
+    "caller": "GenerationWorkerSessionV1::observed_path",
+    "missing_export": "codex_hepta_ndu::GenerationOwnerObservedPathV1",
+    "missing_method": "GenerationExecutionSessionV1::observed_path",
+    "missing_modules": [
+      "generation_execution_evidence.rs",
+      "generation_execution_evidence_tests.rs"
+    ],
+    "scope": "source-level deterministic mismatch; no compile was run for e167"
+  },
+  "changed": [
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "parent": {
+        "commit": "e167b8595493fa045abe03a34f76531b1cc6248b",
+        "git_blob": "de6033ea8bd5657f6c096d510e48839d5ffdfb74",
+        "bytes": 9604,
+        "sha256": "300f5996a4beec4f937ac99805075dd41d081cf2186b594f548270ff27003fea"
+      },
+      "candidate": {
+        "name": "codex-rs/hepta-ndu/src/generation_execution.rs",
+        "bytes": 11080,
+        "sha256": "68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc",
+        "blob_sha": "0317e270189f838bb8fc942becbc9a78c4b65cca",
+        "lines": 330,
+        "full_readback_equal": true
+      },
+      "delta": {
+        "hunks": 8,
+        "added": 44,
+        "deleted": 1,
+        "exact_reconstruction": true
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "parent": {
+        "commit": "e167b8595493fa045abe03a34f76531b1cc6248b",
+        "git_blob": "85a057b1a06f9f99438b13c6886cce242e3fb90f",
+        "bytes": 8464,
+        "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842"
+      },
+      "candidate": {
+        "name": "codex-rs/hepta-ndu/src/generation_completion.rs",
+        "bytes": 8757,
+        "sha256": "c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f",
+        "blob_sha": "1046258e8c2beb9de15554bda516b65133033b02",
+        "lines": 229,
+        "full_readback_equal": true
+      },
+      "delta": {
+        "hunks": 1,
+        "added": 8,
+        "deleted": 0,
+        "exact_reconstruction": true
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "parent": {
+        "commit": "e167b8595493fa045abe03a34f76531b1cc6248b",
+        "git_blob": "79242407640a04beaff241d27a1c08f796cf5259",
+        "bytes": 10506,
+        "sha256": "fcb4a4cd3c6fbcb004e3836d29cdb979b8559f2c02d33c3d5a453b3c21a39dd2"
+      },
+      "candidate": {
+        "name": "codex-rs/hepta-ndu/src/lib.rs",
+        "bytes": 10740,
+        "sha256": "d08e436c97d4a8b344b3c90ad3951710493a593d6699c9c25013b118937947db",
+        "blob_sha": "a011dc42c7b278d89dc134d28ad18be0a60b943b",
+        "lines": 241,
+        "full_readback_equal": true
+      },
+      "delta": {
+        "hunks": 1,
+        "added": 4,
+        "deleted": 0,
+        "exact_reconstruction": true
+      }
+    }
+  ],
+  "new_files": [
+    {
+      "name": "codex-rs/hepta-ndu/src/generation_execution_evidence.rs",
+      "bytes": 8613,
+      "sha256": "d4bdf870588d36c0dafbefa5bf42446ebd6148c77d32c25e101c66c85a31776a",
+      "blob_sha": "930fede60066127dd6326726323a81dcadde0a5b",
+      "lines": 244,
+      "full_readback_equal": true,
+      "parent_must_be_absent": true,
+      "tree_absence_checked": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs",
+      "bytes": 10133,
+      "sha256": "ec009f87da6441645ce34729cf1e988907c7ab4e8c3998204fc577e2ee793dab",
+      "blob_sha": "b27b497e1488d6848923e18444ad884ff591d742",
+      "lines": 235,
+      "full_readback_equal": true,
+      "parent_must_be_absent": true,
+      "tree_absence_checked": true
+    }
+  ],
+  "v5_exact_source_join": [
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "v5_source": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/generation_execution.rs",
+      "bytes": 11080,
+      "sha256": "68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc",
+      "git_blob": "0317e270189f838bb8fc942becbc9a78c4b65cca",
+      "exact_v5_same": true
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "v5_source": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/generation_completion.rs",
+      "bytes": 8757,
+      "sha256": "c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f",
+      "git_blob": "1046258e8c2beb9de15554bda516b65133033b02",
+      "exact_v5_same": true
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/lib.rs",
+      "v5_source": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/materialized_v1/codex-rs/hepta-ndu/src/lib.rs",
+      "bytes": 10740,
+      "sha256": "d08e436c97d4a8b344b3c90ad3951710493a593d6699c9c25013b118937947db",
+      "git_blob": "a011dc42c7b278d89dc134d28ad18be0a60b943b",
+      "exact_v5_same": true
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_execution_evidence.rs",
+      "v5_source": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/source/generation_execution_evidence.rs",
+      "bytes": 8613,
+      "sha256": "d4bdf870588d36c0dafbefa5bf42446ebd6148c77d32c25e101c66c85a31776a",
+      "git_blob": "930fede60066127dd6326726323a81dcadde0a5b",
+      "exact_v5_same": true
+    },
+    {
+      "target": "codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs",
+      "v5_source": "/home/qian-qi/.cache/ndu-generation-owner-observed-path-source-282018167c22-v1/candidate_v1/source/generation_execution_evidence_tests.rs",
+      "bytes": 10133,
+      "sha256": "ec009f87da6441645ce34729cf1e988907c7ab4e8c3998204fc577e2ee793dab",
+      "git_blob": "b27b497e1488d6848923e18444ad884ff591d742",
+      "exact_v5_same": true
+    }
+  ],
+  "prior_actual": {
+    "job_id": "1a2ab434c79-d253-22c60",
+    "request_digest": "ccbbf550a53d80f37e98cfbd5a25e827558280c76c0bba555414cba78f2150fd",
+    "full_result_ref": "16e09e53ce079916997a5bb29e9bf5956d61961f",
+    "result_bytes": 6025693,
+    "result_sha256": "fd2e634383493b093d08a1d05bd1315740102445738d65adc7763eb1db2e2bdd",
+    "isolated_checkout_parent": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+    "source_freeze": {
+      "path": "research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/source/SOURCE_FREEZE.json",
+      "git_blob": "155cccd2a81cda7d80fe9172b206bd09e1c2a0a4",
+      "bytes": 13573,
+      "sha256": "0bae7132e5494e1765054fc3c7e1945721c1695b4beb8b19dfa317e3ce2c8bc1"
+    },
+    "compile_receipt": {
+      "path": "research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/actual_success/commands/compile_real_crate.receipt.json",
+      "git_blob": "d05f57b3c390ddf38dcd65702506f69ebcd871c6",
+      "bytes": 2258,
+      "sha256": "bed5688b63c29002c191f1af9bfbe1d8f2469f121f3555aeb4a0b44c5d631403"
+    },
+    "tests_receipt": {
+      "path": "research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/actual_success/commands/eight_owner_tests.receipt.json",
+      "git_blob": "0e20f89a33b4bde8c6d95c564ce8de7708071865",
+      "bytes": 2287,
+      "sha256": "9566e5153e595213c0a1589e4e0e0c46d90b803106e60d91a23ee6c6da5d5050"
+    },
+    "tests_stdout": {
+      "path": "research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v5/actual_success/commands/eight_owner_tests.stdout.bin",
+      "git_blob": "d238fc77790bfa3cce376720f99cce93b645f5d6",
+      "bytes": 1101,
+      "sha256": "33c1dd0d5798d0426fd9400d3b357d892cb8554ed55243d2f438b4aca83a63af"
+    },
+    "tests": [
+      "readonly_plan_does_not_fabricate_an_event",
+      "begin_records_the_returned_decision_and_actual_post_state",
+      "completed_handshake_retains_all_transitions_but_not_decoder_authority",
+      "rejected_api_calls_do_not_become_success_events_or_erase_spending",
+      "indeterminate_stop_preserves_begun_charge_and_has_no_completion",
+      "admitted_model_projection_preserves_float_words_and_separates_context",
+      "maximum_admitted_horizon_has_exactly_66_successful_transitions",
+      "one_realized_branch_never_becomes_counterfactual_support"
+    ],
+    "actual_passed": 8,
+    "actual_filtered_not_run": 179,
+    "scope": "Same five implementation bytes were compiled/tested in the original isolated checkout; this is not a successful build of e167 or a future normal-ref commit."
+  },
+  "application": [
+    "Require exact e167/current head and every changed parent full bytes/SHA/blob; require both new paths absent.",
+    "Add the two full source modules exactly, then apply the three-parent patch without fuzz/offset; all five result pins must match.",
+    "Do not alter worker source, Cargo, Cargo.lock, BUILD, HIA, Final Native, old evidence, or any science gate.",
+    "Root alone creates tree/commit/ref and normal-ref reads all five whole files.",
+    "A future normal-ref compile and the worker observed-path integration/borrow checks are distinct actual gates; no result is prefilled."
+  ],
+  "production_groups": [
+    {
+      "group": 0,
+      "paths": [
+        "codex-rs/hepta-ndu/src/generation_execution_evidence.rs",
+        "codex-rs/hepta-ndu/src/generation_execution_evidence_tests.rs"
+      ],
+      "added": 479,
+      "deleted": 0,
+      "total_changed": 479
+    },
+    {
+      "group": 1,
+      "paths": [
+        "codex-rs/hepta-ndu/src/generation_execution.rs",
+        "codex-rs/hepta-ndu/src/generation_completion.rs",
+        "codex-rs/hepta-ndu/src/lib.rs"
+      ],
+      "added": 56,
+      "deleted": 1,
+      "total_changed": 57
+    }
+  ],
+  "preserved_semantics": [
+    "One original solver call; original begin/observe/stop outcomes and costs unchanged.",
+    "Only successful owner transitions are appended; invalid calls and plan append no event.",
+    "At most 66 records at horizon<=32; modeled units never relabeled physical MAC.",
+    "Sealed caller handshake still retains all eight complete-policy evidence gaps.",
+    "Borrowed observed-path view neither grants mutable owner access nor fabricates decoder or counterfactual evidence."
+  ],
+  "this_handoff": {
+    "source_only": true,
+    "new_tests": 0,
+    "H": 0,
+    "host_write": 0,
+    "Cargo": 0,
+    "AST": 0,
+    "model": 0,
+    "git_tree_commit_ref_write": 0,
+    "immutable_blob_create_and_full_readback": true
+  }
+}
