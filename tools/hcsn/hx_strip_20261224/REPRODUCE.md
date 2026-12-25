@@ -811,3 +811,12 @@ if ! test -e "$out/pg1342.txt";then ln -s "$AUSTEN" "$out/pg1342.txt";fi
 python check_restart_online.py --root "$out"
 (cd "$out" && for k in tiny austen;do python "$src/restart_online.py" "$out" "$k";done)
 ```
+
+在同样的文本上重放 HIA。使用上述 Hepta 源码路径。最后一步在输出目录重建结果，要求在线实验已在该目录生成两份记录。
+
+```bash
+PYTHONPATH="$HEPTA_SOURCE:$PYTHONPATH" python -c 'from hepta.cli import hia_main;raise SystemExit(hia_main())' \
+  build "$src/online_cdf.hepta" -o "$out/online_cdf.o"
+python check_cdf.py --object "$out/online_cdf.o"
+(cd "$out" && python "$src/cdf_validation.py" "$out/online_cdf.o" "$out")
+```
