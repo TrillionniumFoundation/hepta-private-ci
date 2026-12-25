@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.quantized-utility-bound.v1",
+  "source_sha256": "9ad37b44ec01cb0fe90005e5ab36223abf49fc4aed67bed8199b9db8836550cc",
+  "exact_arithmetic": {
+    "quantizer_points": 767,
+    "ties_checked": 255,
+    "visible_levels": 17,
+    "maximum_pixel_error": "1/510",
+    "maximum_squared_error_change_observed": "1019/260100"
+  },
+  "proved_constants": {
+    "payoff_lower": "-1/1020",
+    "payoff_upper": "1019/1040400",
+    "absolute_ce_bound": "1/1020",
+    "ranking_bound": "2039/1040400",
+    "ranking_bound_float": 0.001959823144944252
+  },
+  "synthetic_checks": {
+    "ce_comparisons": 1536,
+    "maximum_abs_ce_change": 0.00013446970971314753,
+    "maximum_abs_ranking_change": 0.00020077450841354816,
+    "eta_values": [
+      0.0,
+      0.01,
+      1.0,
+      4.0,
+      40.0,
+      400.0
+    ]
+  },
+  "dataset_rows_read": 0,
+  "trained_effect_claim": null,
+  "passed": true,
+  "qualification_scope": "Finite exact boundary checks and synthetic-law comparisons; the accompanying algebraic proof establishes the uniform bound."
+}
