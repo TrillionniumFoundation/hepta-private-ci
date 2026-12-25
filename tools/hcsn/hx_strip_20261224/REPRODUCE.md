@@ -777,3 +777,10 @@ python restart_pair_package.py "$out/pair_job.py"
 (cd "$out" && python -c 'import pair_job as a; a.run_char("shakespeare_bytes.txt")')
 (cd "$out" && python pair_job.py)
 ```
+
+高斯权重和均值观测的总体风险。默认重新核对区间、积分估计与抽样界。完整模式以四个固定种子重放全部价格及其 VJP。
+
+```bash
+python check_restart_information.py --full
+(cd "$out" && for i in {0..3}; do python "$src/restart_information.py" "$i"; done)
+```
