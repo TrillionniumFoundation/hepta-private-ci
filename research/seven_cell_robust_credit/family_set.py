@@ -101,8 +101,11 @@ def programs(root,api,out):
 
 
 def probe(folder,replay,root):
-    api=Joined(folder)
-    measured=original.check_roles(folder,replay,read(LOCK),api)
+    return exercise(folder,replay,root,Joined(folder),read(LOCK))
+
+
+def exercise(folder,replay,root,api,manifest):
+    measured=original.check_roles(folder,replay,manifest,api)
     prev=read("expanded_runs.json")["per_worker"]
     for k in ("calls","cdf_valid","cdf_invalid","same_b_and_delete_one","separate_deletion_checks",
               "selections_orders_reads"):
