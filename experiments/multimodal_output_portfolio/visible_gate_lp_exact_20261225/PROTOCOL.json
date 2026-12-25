@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.visible-gate.exact-qualification.v1",
+  "status_before_first_run": "source-only; no solver, qualification, model or data execution",
+  "object": "One fixed gate over two complete-action exact moment tables, grouped only by declared visible exact features",
+  "input_semantics": {
+    "moments": "strictly positive exact rational A=exp(-eta_U*V) and E=E[exp(-eta_C*R)] supplied numerically; no exp/log in implementation",
+    "budget": "strictly positive exact rational external moment cap; its baseline/margin/model provenance is not inferred",
+    "rationals": "JSON [integer numerator,positive integer denominator], no float or bool integers",
+    "context_weights": "strictly positive and sum exactly to one",
+    "visible_policy": "same canonical exact feature tuple implies same query probability",
+    "group_ordinal": "first occurrence in the fixed input context order; exact ratio ties use lower group ordinal",
+    "actions": "nonempty per-row declared subset of stop/query; remove max_work>cap, then intersect legal actions within each visible group",
+    "fixed_actions": "retain forced A_fixed and E_fixed constants; missing actions have no fabricated moments",
+    "gate_box": "closed [0,1] table policy; no claim that a restricted shared sigmoid realizes all endpoints",
+    "cost": "complete-action costs are already inside both moments; max_work is a declared whole-path possible-support bound",
+    "input_identities": [
+      "generator",
+      "law",
+      "fees",
+      "preference_clock",
+      "visible_features",
+      "budget_contract"
+    ],
+    "input_sha256": "SHA256 of compact sorted-key ASCII JSON without a trailing newline; not the hash of a pretty-printed evidence file."
+  },
+  "limits": {
+    "contexts": 128,
+    "visible_groups": 128,
+    "feature_width": 15,
+    "input_json_bytes": 262144,
+    "input_integer_bits": 256,
+    "normalized_arithmetic_result_bits": 4096,
+    "admitted_arithmetic_operations_per_instance": 100000,
+    "maximum_arithmetic_instances_in_qualification": 43,
+    "hard_path_cap_maximum": 40,
+    "declared_action_work_maximum": 1000000,
+    "small_vertex_oracle_free_dimension_cap": 6,
+    "evidence_total_bytes": 16777216,
+    "evidence_single_file_bytes": 2097152,
+    "transport_archive_bytes": 33554432
+  },
+  "small_matrix": [
+    "forced_only_feasible",
+    "forced_only_infeasible",
+    "positive_b_fraction",
+    "negative_b_fraction",
+    "all_b_zero",
+    "equal_ratio_tie",
+    "mixed_signs_zero_and_forced",
+    "at_external_minimum",
+    "inactive_budget",
+    "same_visible_tuple_pooled",
+    "exact_cumulative_boundary",
+    "rare_positive_gate_keeps_work_support",
+    "same_feature_incompatible_forced_actions",
+    "hard_cap_removes_all_actions"
+  ],
+  "small_oracle": "Independent raw-row grouping and direct Fraction evaluation of every box corner and each box edge/budget-plane intersection. Does not call production admission, reduction, sort, arithmetic wrapper or solver.",
+  "large_matrix": {
+    "cases": 1,
+    "contexts_and_free_groups": 128,
+    "uniform_weight": [
+      1,
+      128
+    ],
+    "A_stop": [
+      4,
+      1
+    ],
+    "E_stop": [
+      3,
+      1
+    ],
+    "unweighted_b": "plus one on even index,minus one on odd index",
+    "fixed_q": "zero for i<43,one third for i=43,one for i>43",
+    "fixed_lambda": [
+      2,
+      1
+    ],
+    "unweighted_a": "r_i-2*b_i where r_i is plus one,zero,minus one in those three regions",
+    "budget": "exact row sum at the fixed declared q; no solver used to construct it",
+    "comparison": "independent complete-row objective/risk/support, exact primal-dual equality, all reduced-cost signs and the unique declared q",
+    "exponential_vertex_enumeration": false,
+    "independent_hand_derived_budget": [
+      1151,
+      384
+    ],
+    "independent_hand_derived_minimum_A": [
+      643,
+      192
+    ]
+  },
+  "admission_refusals": [
+    "schema",
+    "unknown_top_key",
+    "missing_identity",
+    "empty_identity",
+    "empty_contexts",
+    "context_count_limit",
+    "duplicate_id",
+    "invalid_id",
+    "feature_width_limit",
+    "feature_width_mismatch",
+    "float_rational",
+    "bool_rational",
+    "zero_denominator",
+    "negative_denominator",
+    "input_bits",
+    "zero_weight",
+    "weight_sum",
+    "zero_ndu",
+    "negative_external",
+    "unknown_action",
+    "empty_actions",
+    "negative_work",
+    "nonpositive_budget",
+    "cap_limit"
+  ],
+  "resource_refusals": {
+    "operation_cap": "tighten the allowed API operation budget to one; refusal before its second operation",
+    "intermediate_bits": "multiply the exact 1/2^255 factor seventeen times; seventeenth result has 4336 denominator bits and is retained then refused under the unchanged 4096-bit result cap",
+    "expired_deadline": "fixed fake clock2 and deadline1; zero arithmetic operations entered",
+    "input_bytes": "fixed oversized ASCII law identity; refuse raw JSON byte cap before any arithmetic"
+  },
+  "acceptance": {
+    "small_cases": 14,
+    "large_cases": 1,
+    "admission_refusals": 24,
+    "resource_refusals": 4,
+    "arithmetic_instances": 43,
+    "numeric_tolerance": "none; all compared mathematical quantities are exact Fraction/integer",
+    "optimal": "exact feasible complete-row primal equals independently reconstructed dual, complementary slackness and reduced-cost signs hold, at most one fractional visible class",
+    "infeasible": "exact risk minimum exceeds the cap, independently matched by all vertices",
+    "no_common_action": "the visible-group intersection of complete legal actions is empty",
+    "resource_or_implementation_failure": "retain original prefix and fail; never relabel as mathematical infeasibility"
+  },
+  "execution": {
+    "profile": "hepta-runtime-rog-standard-library-single-process-v1",
+    "workers": 1,
+    "automatic_retries": 0,
+    "outer_launch_and_wait_accounting_seconds": 120,
+    "child_wait_seconds": 110,
+    "child_cooperative_seconds": 100,
+    "cpu_soft_hard_seconds": [
+      100,
+      105
+    ],
+    "address_space_bytes": 536870912,
+    "os_single_file_bytes": 4194304,
+    "open_files": 64,
+    "terminate_and_kill_grace_seconds": [
+      2,
+      2
+    ],
+    "archive_and_parent_IO_scope": "additional to launch/wait accounting; no hard real-time total-wall guarantee",
+    "admission": "whole expected science manifest and every member SHA before LP imports; whole expected executor manifest before launch",
+    "preservation": "all inputs, complete returned solutions, raw vertex tables, checks before assertions, exact resource failures, arithmetic prefixes, stdout/stderr/source and original ZIP",
+    "new_cloud_resources_or_auth_probes": 0,
+    "configured_host": "rog",
+    "host_name": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "python": "/usr/bin/python3.14",
+    "python_version": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "outer_runtime_timeout_seconds": 180,
+    "outer_runtime_timeout_scope": "A future actual h process ceiling; no science is launched during static preparation."
+  },
+  "new_model_calls": 0,
+  "new_data_or_holdout_reads": 0,
+  "new_training_or_parameter_updates": 0,
+  "interval_solver": "not implemented in this minimum profile",
+  "limitations": [
+    "Exact supplied numeric LP is not an enclosure of an original F64/libm/neural model.",
+    "Fixed table optimum is not a shared neural gate or all-generator global optimum.",
+    "A baseline in a separate candidate union does not make this charged gate class feasible.",
+    "No population or full multimodal utility improvement is asserted.",
+    "Declared complete-action work/law/visibility identities require external provenance.",
+    "Evidence and memory limits do not guarantee successful I/O under arbitrary OS failure."
+  ],
+  "small_matrix_details": {
+    "same_visible_tuple_pooled": "Equal-feature rows are noncontiguous; output row records must retain original input order.",
+    "same_feature_incompatible_forced_actions": "Literal feature pairs [0,1] and [0,7] are exactly equal and must share the same impossible action intersection."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "changes": [
+      "Sort exported policy rows by their explicit original row index; exact sums and grouping are unchanged.",
+      "Interleave the already planned shared-feature fixture rows, without changing their weights/actions/budget or case count.",
+      "Use a distinct literal denominator for exact zero in the already planned incompatible-forced-actions fixture."
+    ],
+    "local_application": "not attempted while offline",
+    "preserved_original": "visible_gate_lp_offline_files_v0_20261225",
+    "reason": "evaluate_rows iterates groups; noncontiguous equal-feature contexts would return a grouped order while the independent whole-row checker expects original input order.",
+    "revision": "v0_to_v1_source_review_only",
+    "scientific_execution": 0
+  },
+  {
+    "changes": [
+      "Expected large-case exact budget1151/384 and minimumA643/192 added before any execution.",
+      "Protocol records the same constants, interleaved/canonical-zero fixture semantics and canonical-input hash convention."
+    ],
+    "local_application": "not attempted while offline",
+    "preserved_original": "visible_gate_lp_offline_files_v1_20261225",
+    "proof": "Among i<43 there are 21 negative-b rows; among i>43 there are 42 positive-b and42 negative-b rows. At q43=1/3: E=3-1/384=1151/384; A=4+1/192-21/32=643/192.",
+    "reason": "Make the fixed large-case construction independently checkable against hand-derived exact values, not only its own loop-generated budget.",
+    "revision": "v1_to_v2_pure_algebra",
+    "scientific_execution": 0
+  }
+]
