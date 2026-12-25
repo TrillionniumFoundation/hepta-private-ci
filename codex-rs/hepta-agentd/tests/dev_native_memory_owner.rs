@@ -4,7 +4,7 @@
 // observation or prove external-user permission, teacher truth, Replay or cost.
 #[path = "support/dev_memory_failure_observation.rs"]
 mod failure_observation;
-#[path = "support/dev_memory_owner_fixture.rs"]
+#[path = "support/dev_native_memory_owner_fixture.rs"]
 mod owner_fixture;
 #[path = "../src/dev_memory_owner_protocol.rs"]
 mod protocol;

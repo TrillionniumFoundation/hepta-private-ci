@@ -66,15 +66,6 @@ pub(super) struct Head {
     pub last_ack: Option<AckReceipt>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub(super) struct State {
-    pub config_sha256: Sha256Digest,
-    // Owner-private material. Never derive Debug or include it in receipts/logs.
-    pub token: String,
-    pub head: Head,
-}
-
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Signed<T> {

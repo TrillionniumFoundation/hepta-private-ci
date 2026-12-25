@@ -153,6 +153,7 @@ impl DurableInferenceControl {
             self.native.required_headroom_bytes()?,
             next.pending_receipt_bytes(),
             self.local_candidate.pending_commit_bytes(),
+            self.native_candidate.pending_commit_bytes(),
         )?;
         self.neuron = next;
         Ok(())

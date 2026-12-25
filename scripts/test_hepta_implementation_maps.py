@@ -173,6 +173,42 @@ class SourceIdentityTests(unittest.TestCase):
         self.rows["alpha"]["closedWorldPublicFunctions"] = True
         self.change_maps()
 
+
+    def checkpointed_public_inventory(self, symbols):
+        source = "src/alpha/src/checkpointed.rs"
+        self.write(source, "pub fn calculate() {}\npub fn validated() {}\n")
+        for symbol in symbols:
+            self.rows["alpha"]["operations"].append(
+                {
+                    "operation": symbol.replace("::", "_"),
+                    "nativeSymbol": symbol,
+                    "sourcePath": source,
+                    "tests": [],
+                    "delegatedCallees": [],
+                }
+            )
+        self.closed_public_inventory(
+            "pub fn calculate() {}\npub mod checkpointed;\n"
+        )
+
+    def test_closed_inventory_accepts_exact_complete_public_namespace(self):
+        self.checkpointed_public_inventory(
+            ["checkpointed::calculate", "checkpointed::validated"]
+        )
+        self.verify()
+
+    def test_closed_inventory_rejects_unqualified_namespaced_symbol(self):
+        self.checkpointed_public_inventory(
+            ["checkpointed::calculate", "validated"]
+        )
+        with self.assertRaisesRegex(SystemExit, "checkpointed::validated"):
+            self.verify()
+
+    def test_closed_inventory_rejects_missing_same_leaf_namespace_function(self):
+        self.checkpointed_public_inventory(["checkpointed::validated"])
+        with self.assertRaisesRegex(SystemExit, "checkpointed::calculate"):
+            self.verify()
+
     def test_strong_navigation_migration_without_observation_survives_commit(self):
         self.rows["alpha"]["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
         self.change_maps()
@@ -1301,6 +1337,81 @@ class PublicReexportInventoryTests(unittest.TestCase):
         self.write("first.rs", "pub fn run() {}\n")
         self.write("second.rs", "pub fn run() {}\n")
         with self.assertRaisesRegex(ValueError, "ambiguous Rust module path"):
+            maps.public_rust_functions("owner-crate")
+
+
+    def test_public_namespace_keeps_default_and_checkpointed_names_distinct(self):
+        self.write(
+            "lib.rs",
+            "pub fn publish() {}\npub mod checkpointed;\n",
+        )
+        self.write(
+            "checkpointed.rs",
+            "pub fn publish() {}\npub fn publish_validated() {}\n",
+        )
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"publish", "checkpointed::publish", "checkpointed::publish_validated"},
+        )
+
+    def test_nested_public_file_modules_keep_full_paths(self):
+        self.write("lib.rs", "pub mod first;\npub mod second;\n")
+        self.write("first.rs", "pub mod child;\n")
+        self.write("first/child.rs", "pub fn run() {}\n")
+        self.write("second.rs", "pub fn run() {}\n")
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"first::child::run", "second::run"},
+        )
+
+    def test_private_and_restricted_modules_do_not_become_public_namespaces(self):
+        self.write(
+            "lib.rs",
+            "mod private;\npub(crate) mod restricted;\npub(super) mod parent;\n"
+            "pub use private::run as permitted;\n",
+        )
+        self.write("private.rs", "pub fn run() {}\n")
+        self.write("restricted.rs", "pub fn hidden() {}\n")
+        self.write("parent.rs", "pub fn hidden() {}\n")
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"permitted"})
+
+    def test_public_namespace_path_and_reexport_alias_keep_public_name(self):
+        self.write(
+            "lib.rs",
+            '#[path = "actual.rs"]\npub mod facade;\n'
+            "pub use facade::execute as root_execute;\n",
+        )
+        self.write(
+            "actual.rs",
+            '#[path = "implementation.rs"]\nmod inner;\n'
+            "pub use inner::run as execute;\n",
+        )
+        self.write("implementation.rs", "pub fn run() {}\n")
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"facade::execute", "root_execute"},
+        )
+
+    def test_missing_public_namespace_file_is_rejected(self):
+        self.write("lib.rs", "pub mod missing;\n")
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous Rust module"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_public_namespace_cycle_is_rejected(self):
+        self.write("lib.rs", '#[path = "lib.rs"]\npub mod looped;\n')
+        with self.assertRaisesRegex(ValueError, "cyclic local Rust re-export"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_unsupported_public_inline_namespace_is_not_silently_omitted(self):
+        self.write("lib.rs", "pub mod nested { pub fn run() {} }\n")
+        with self.assertRaisesRegex(ValueError, "unsupported public inline Rust module"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_unsupported_inline_reexport_is_not_mistaken_for_external_crate(self):
+        self.write(
+            "lib.rs", "mod nested { pub fn run() {} }\npub use nested::run;\n"
+        )
+        with self.assertRaisesRegex(ValueError, "unsupported re-exported inline"):
             maps.public_rust_functions("owner-crate")
 
 

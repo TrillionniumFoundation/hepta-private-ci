@@ -260,8 +260,3 @@ fn invalid(message: &str) -> AgentdError {
 #[path = "evidence_image_preparation_tests.rs"]
 mod tests;
 
-#[cfg(all(test, unix))]
-use crate as recovery_api;
-#[cfg(all(test, unix))]
-#[path = "../tests/support/recovery.rs"]
-pub(crate) mod recovery_test_support;

@@ -102,6 +102,7 @@ async fn main() -> Result<()> {
         observed_turn_output: _,
         capture_record_path: _,
         remember_dev_owner: _,
+        output_generation: _,
         intelligence,
         timeout_ms,
     } = options;
@@ -262,6 +263,12 @@ fn parse_native_arguments(
         && (options.capture_record_path.is_some() || options.remember_dev_owner)
     {
         return Err("signed execution does not support native record persistence".into());
+    }
+    // A single verified execution plan does not authorize a generation session.
+    if let native_cli::Invocation::Run(options) = &invocation
+        && options.output_generation.is_some()
+    {
+        return Err("signed execution does not support output generation".into());
     }
     Ok(invocation)
 }

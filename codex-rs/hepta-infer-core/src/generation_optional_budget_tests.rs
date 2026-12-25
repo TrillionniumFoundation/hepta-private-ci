@@ -10,6 +10,7 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
 
     let path = path("generation-material-capture-capacity");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 6).unwrap();
+    control.append(&"\n".repeat(/*n*/ 16 * 1024)).unwrap();
     let (input, _permit) = material_input_with_slots(&mut control, /*maximum_in_flight*/ 4);
     control
         .begin_native_turn_material("r1", input, /*teacher_profile_digest*/ None)
@@ -61,8 +62,34 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
         control.journal_capacity_status().reserved_headroom_bytes,
         response_space + material_space + generation_space + native_space,
     );
+    let original = owned_journal_bytes(&mut control.file).unwrap();
+    let dependency_prefix = crate::durable_control::material::JOURNAL_PREFIX;
+    let offset = original
+        .windows(dependency_prefix.len())
+        .position(|bytes| bytes == dependency_prefix.as_bytes())
+        .expect("original material dependency");
+    let receipt = control.compact_journal().unwrap();
+    assert!(receipt.after_bytes < receipt.before_bytes);
+    assert_eq!(
+        receipt.reserved_headroom_bytes,
+        response_space + material_space + generation_space + native_space,
+    );
+    assert!(
+        owned_journal_bytes(&mut control.file)
+            .unwrap()
+            .ends_with(&original[offset..])
+    );
+    assert_eq!(control.capture.pending_response_bytes(), response_space);
+    assert_eq!(control.material.pending_completion_bytes(), material_space);
+    assert_eq!(
+        control.generation.reserved_bytes().unwrap(),
+        generation_space
+    );
+    assert_eq!(
+        control.native.required_headroom_bytes().unwrap(),
+        native_space
+    );
     let before = control.file.metadata().unwrap().len();
-    assert_eq!(control.compact_journal(), Err(Error::InvalidTransition));
     assert_eq!(
         control.compact_native_journal(),
         Err(Error::InvalidTransition)

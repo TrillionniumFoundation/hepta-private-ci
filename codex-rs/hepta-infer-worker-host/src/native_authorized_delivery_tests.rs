@@ -133,3 +133,34 @@ fn signed_entry_rejects_observed_turn_export_before_authority_documents_or_stdin
     }
     Ok(())
 }
+
+#[test]
+fn signed_entry_rejects_generation_before_authority_documents_or_stdin() -> Result<()> {
+    let (journal, profile) = if cfg!(windows) {
+        (r"C:\journal", r"C:\generation-profile.json")
+    } else {
+        ("/journal", "/generation-profile.json")
+    };
+    let arguments: Vec<String> = [
+        "--profile", "native-app-server",
+        "--agentd-socket", "/agent.sock",
+        "--agent-id", "agent-1",
+        "--generation", "7",
+        "--model", "model-1",
+        "--journal", journal,
+        "--request-id", "request-1",
+        "--maximum-in-flight", "2",
+        "--final-use-authority-config", "/never-opened-authority.json",
+        "--output-generation-profile", profile,
+        "--output-generation-session-id", "9",
+    ].into_iter().map(str::to_string).collect();
+    let native_cli::Invocation::Run(options) = native_cli::parse(arguments.clone())? else {
+        return Err("native parser did not accept the generation group".into());
+    };
+    assert_eq!(options.output_generation.as_ref().map(|generation| generation.session_id), Some(9));
+    assert_eq!(
+        parse_native_arguments(arguments).unwrap_err().to_string(),
+        "signed execution does not support output generation"
+    );
+    Ok(())
+}

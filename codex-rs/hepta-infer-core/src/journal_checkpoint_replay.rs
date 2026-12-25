@@ -1,0 +1,183 @@
+//! The current bounded journal reader, shared by cold open and prefix validation.
+//! It neither locks nor syncs a descriptor and never installs a live owner.
+use super::*;
+
+pub(super) struct DependencyCut {
+    pub(super) suffix_offset: u64,
+    pub(super) prefix: Vec<u8>,
+    pub(super) native: native::NativeJournal,
+}
+
+pub(super) struct ReplayState {
+    pub(super) records: BTreeMap<String, RequestRecord>,
+    pub(super) native: native::NativeJournal,
+    pub(super) generation: generation::GenerationJournal,
+    pub(super) capture: capture::NativeCaptureJournal,
+    pub(super) neuron: neuron::NeuronFeatureJournal,
+    pub(super) material: material::NativeTurnMaterialJournal,
+    pub(super) local_candidate: local_candidate::LocalCandidateJournalV1,
+    pub(super) native_candidate: native_candidate::NativeCandidateJournalV1,
+    pub(super) journal_bytes: u64,
+    pub(super) dependency_cut: Option<DependencyCut>,
+}
+
+pub(super) fn read(
+    input: impl Read,
+    capacity: usize,
+    capture_dependency_cut: bool,
+) -> Result<ReplayState, Error> {
+    if capacity == 0 || capacity > MAX_RECORDS {
+        return Err(Error::CapacityExceeded);
+    }
+    let mut records = BTreeMap::new();
+    let mut native = native::NativeJournal::default();
+    let mut generation = generation::GenerationJournal::default();
+    let mut capture = capture::NativeCaptureJournal::default();
+    let mut neuron = neuron::NeuronFeatureJournal::default();
+    let mut material = material::NativeTurnMaterialJournal::default();
+    let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
+    let mut native_candidate = native_candidate::NativeCandidateJournalV1::default();
+    let mut reader = BufReader::new(input);
+    let mut journal_bytes = 0_u64;
+    let mut line = Vec::new();
+    let mut checkpoint_frame = checkpoint_frame::CheckpointFrame::default();
+    let mut dependency_cut = None;
+    loop {
+        line.clear();
+        // Bound actual reads and allocation, including files whose metadata
+        // races with open. One extra byte distinguishes EOF from overflow.
+        let remaining = MAX_JOURNAL_BYTES.saturating_sub(journal_bytes) + 1;
+        let limit = remaining.min(MAX_JOURNAL_LINE_BYTES as u64 + 1);
+        let count = (&mut reader).take(limit).read_until(b'\n', &mut line)?;
+        if count == 0 {
+            break;
+        }
+        journal_bytes += count as u64;
+        if count > MAX_JOURNAL_LINE_BYTES || journal_bytes > MAX_JOURNAL_BYTES {
+            return Err(Error::CapacityExceeded);
+        }
+        if line.pop() != Some(b'\n') {
+            return Err(Error::CorruptJournal("incomplete line"));
+        }
+        if line.last() == Some(&b'\r') {
+            line.pop();
+        }
+        let line = std::str::from_utf8(&line).map_err(|_| Error::CorruptJournal("utf8"))?;
+        if line.is_empty() {
+            continue;
+        }
+        if checkpoint_frame.observe(line, capacity)? {
+            continue;
+        }
+        if capture_dependency_cut
+            && dependency_cut.is_none()
+            && (line.starts_with(capture::JOURNAL_PREFIX)
+                || line.starts_with(material::JOURNAL_PREFIX)
+                || line.starts_with(neuron::JOURNAL_PREFIX)
+                || line.starts_with(local_candidate::JOURNAL_PREFIX)
+                || line.starts_with(native_candidate::JOURNAL_PREFIX))
+        {
+            dependency_cut = Some(DependencyCut {
+                suffix_offset: journal_bytes - count as u64,
+                prefix: generation_maintenance::checkpoint_state_image(
+                    &records,
+                    &generation,
+                    &local_candidate,
+                )?,
+                native: native.clone(),
+            });
+        }
+        if let Some(json) = line.strip_prefix(local_candidate::SOURCE_CHECKPOINT_PREFIX) {
+            local_candidate.replay_source_checkpoint(&mut records, json)?;
+        } else if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
+            replay_legacy_checkpoint(&mut records, json)?;
+        } else if let Some(json) = line.strip_prefix(generation::CHECKPOINT_PREFIX) {
+            generation.replay_checkpoint(json)?;
+        } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
+            generation.replay(json)?;
+        } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
+            native.replay(json)?;
+        } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
+            capture.replay(json, &native.records)?;
+        } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
+            neuron.replay(json, &records)?;
+        } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
+            material.replay(json, &native.records)?;
+        } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
+            local_candidate.replay(json, &records)?;
+        } else if let Some(json) = line.strip_prefix(native_candidate::JOURNAL_PREFIX) {
+            native_candidate.replay(json, &native.records)?;
+        } else {
+            let event = decode_event(line)?;
+            apply_event(&mut records, &event, /*replay*/ true)?;
+            local_candidate.observe_source(&event);
+        }
+        if records.len() + native.records.len() + generation.records.len() > capacity
+            || capture.records.len() > capacity
+            || neuron.records.len() > capacity
+            || material.records.len() > capacity
+            || local_candidate.records.len() > capacity
+            || native_candidate.records.len() > capacity
+        {
+            return Err(Error::CapacityExceeded);
+        }
+        let generation_reserved = generation.reserved_bytes()?;
+        let reserved = capture
+            .pending_response_bytes()
+            .checked_add(material.pending_completion_bytes())
+            .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if journal_bytes
+            .checked_add(reserved)
+            .ok_or(Error::ArithmeticOverflow)?
+            > MAX_JOURNAL_BYTES
+        {
+            return Err(Error::CapacityExceeded);
+        }
+    }
+    checkpoint_frame.finish()?;
+    // Request IDs are retained throughout replay, including checkpoint
+    // imports. One complete namespace check therefore detects every
+    // cross-family collision without rescanning the history after each line.
+    if records
+        .keys()
+        .any(|id| native.records.contains_key(id) || generation.records.contains_key(id))
+        || native
+            .records
+            .keys()
+            .any(|id| generation.records.contains_key(id))
+    {
+        return Err(Error::CapacityExceeded);
+    }
+    let generation_reserved = generation.reserved_bytes()?;
+    let reserved = capture
+        .pending_response_bytes()
+        .checked_add(material.pending_completion_bytes())
+        .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+        .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
+        .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
+        .and_then(|bytes| bytes.checked_add(generation_reserved))
+        .ok_or(Error::ArithmeticOverflow)?;
+    if journal_bytes
+        .checked_add(reserved)
+        .ok_or(Error::ArithmeticOverflow)?
+        > MAX_JOURNAL_BYTES
+    {
+        return Err(Error::CapacityExceeded);
+    }
+    Ok(ReplayState {
+        records,
+        native,
+        generation,
+        capture,
+        neuron,
+        material,
+        local_candidate,
+        native_candidate,
+        journal_bytes,
+        dependency_cut,
+    })
+}

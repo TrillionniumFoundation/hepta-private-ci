@@ -69,6 +69,50 @@ impl AgentdNotesThreadToolRuntime {
         loop {
             let event = tokio::select! {
                 _ = cancellation.cancelled() => return connection.client.shutdown().await.map_err(AgentdError::from),
+                pending = async {
+                    match self.paired_turns.as_mut() {
+                        Some(receiver) => receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_turns = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    pending.verify_on_owner(&cancellation,
+                        connection.verify_paired_turn(&state, &self.adapter, request),
+                    ).await;
+                    continue;
+                }
+                pending = async {
+                    match self.paired_preparation.as_mut() {
+                        Some(lane) => lane.receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_preparation = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    let preparing = Arc::clone(&pending.preparing);
+                    let journal = &self.paired_preparation.as_ref()
+                        .ok_or_else(|| invalid("original paired preparation owner absent"))?.journal;
+                    pending.complete_on_owner(&cancellation, async {
+                        if let Some(retained) = journal.retained(&request).await? {
+                            return Ok(crate::PairedPreparationResponse::RetainedReadOnly(retained));
+                        }
+                        let verified = connection.verify_paired_turn(
+                            &state, &self.adapter, request.original.clone(),
+                        ).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        let result = journal.prepare_verified(&request, &verified, &preparing).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        Ok(result)
+                    }).await;
+                    continue;
+                }
                 event = connection.client.next_observed_event() => event.ok_or_else(|| invalid("original Notes thread disconnected; retained operations cannot resend"))?,
             };
             if event.connection_id() != connection.client.connection_id() {

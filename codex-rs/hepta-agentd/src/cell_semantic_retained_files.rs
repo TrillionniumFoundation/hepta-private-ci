@@ -38,6 +38,22 @@ impl Identity {
             mode: meta.mode(),
         }
     }
+
+    fn from_stat_values(
+        device: impl Into<i128>,
+        inode: impl Into<i128>,
+        owner: u32,
+        mode: impl Into<i128>,
+    ) -> Self {
+        // libc uses both signed and unsigned widths across Unix targets.
+        // Widen losslessly before preserving the original wrapping casts.
+        Self {
+            device: device.into() as u64,
+            inode: inode.into() as u64,
+            owner,
+            mode: mode.into() as u32,
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -510,12 +526,12 @@ fn require_named(
     }
     // SAFETY: a successful fstatat initialized the complete stat object.
     let stat = unsafe { stat.assume_init() };
-    if stat.st_dev as u64 != identity.device
-        || stat.st_ino as u64 != identity.inode
-        || stat.st_uid != identity.owner
-        || stat.st_mode as u32 != identity.mode
-    {
+    if Identity::from_stat_values(stat.st_dev, stat.st_ino, stat.st_uid, stat.st_mode) != *identity {
         return Err("named entry differs from its retained descriptor".into());
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "cell_semantic_retained_identity_tests.rs"]
+mod identity_conversion_tests;

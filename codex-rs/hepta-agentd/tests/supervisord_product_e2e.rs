@@ -19,6 +19,7 @@ use anyhow::Result;
 use anyhow::bail;
 use anyhow::ensure;
 use app_test_support::MockResponsesConfig;
+use codex_hepta_agentd as recovery_api;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
@@ -50,7 +51,8 @@ fn observe_supervisord_phase(started: Instant, phase: &'static str) {
         started.elapsed().as_micros()
     );
 }
-mod support;
+#[path = "support/recovery.rs"]
+mod recovery;
 
 const AGENT_IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
@@ -468,7 +470,7 @@ fn register_agents(
                 ResourceBudget::local_default(),
             )?)?;
             let (recovery_frontier_file, recovery_frontier_trust_file) =
-                support::recovery::stage_initial(
+                recovery::stage_initial(
                     root,
                     fleet_root.as_path(),
                     &agent_id,

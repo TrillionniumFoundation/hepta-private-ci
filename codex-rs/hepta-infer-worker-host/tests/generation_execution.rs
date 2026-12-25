@@ -527,3 +527,6 @@ mod local_candidate_tests;
 
 #[path = "generation_execution/observed_path_tests.rs"]
 mod observed_path_tests;
+
+#[path = "generation_execution/encoder_completion_tests.rs"]
+mod encoder_completion_tests;

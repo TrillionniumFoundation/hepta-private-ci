@@ -1228,9 +1228,12 @@ def top_level_rust_source(text: str) -> str:
 
 
 def public_rust_functions(root: str) -> set[str]:
-    """Root free functions, following explicit local single-name re-exports.
+    """Public free functions, retaining explicit file-module namespaces.
 
-    Resolve file modules transitively, including literal path attributes.
+    Follow local single-name re-exports and unrestricted public file modules,
+    including literal path attributes. Namespace-qualified functions stay
+    distinct from same-named crate-root exports. Reject unsupported public
+    inline modules rather than silently claim a complete inventory.
     A source split must not hide an existing public function.
     Associated methods, private helpers and type re-exports remain excluded.
     This bounded source inventory does not replace compiler qualification.
@@ -1242,7 +1245,7 @@ def public_rust_functions(root: str) -> set[str]:
     declaration = r"\bpub\s+(?:(?:async|const|unsafe)\s+)*(?:extern\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\b"
     module_declaration = re.compile(
         r"(?P<attributes>(?:#\s*\[[^\]]*\]\s*)*)"
-        r"(?:pub(?:\s*\([^)]*\))?\s+)?mod\s+"
+        r"(?P<visibility>pub(?:\s*\([^)]*\))?\s+)?mod\s+"
         r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*;"
     )
     reexport = re.compile(
@@ -1266,9 +1269,30 @@ def public_rust_functions(root: str) -> set[str]:
         modules = {
             match.group("name"): match for match in module_declaration.finditer(text)
         }
-        for module, name, alias in reexport.findall(text):
+        public_modules = set(
+            re.findall(r"\bpub\s+mod\s+([A-Za-z_][A-Za-z0-9_]*)\b", text)
+        )
+        unsupported = public_modules - modules.keys()
+        if unsupported:
+            raise ValueError(
+                f"unsupported public inline Rust module: {relative}::{sorted(unsupported)}"
+            )
+        local_modules = set(
+            re.findall(r"\bmod\s+([A-Za-z_][A-Za-z0-9_]*)\b", text)
+        )
+        routes = list(reexport.findall(text))
+        routes.extend(
+            (name, None, None)
+            for name, binding in modules.items()
+            if (binding.group("visibility") or "").strip() == "pub"
+        )
+        for module, name, alias in routes:
             binding = modules.get(module)
             if binding is None:
+                if module in local_modules:
+                    raise ValueError(
+                        f"unsupported re-exported inline Rust module: {relative}::{module}"
+                    )
                 # External crate exports are outside this local source inventory.
                 continue
             path_attributes = []
@@ -1309,7 +1333,9 @@ def public_rust_functions(root: str) -> set[str]:
                 raise ValueError(
                     f"missing or ambiguous Rust module: {relative}::{module}"
                 )
-            if name in exported(found[0]):
+            if name is None:
+                functions.update(f"{module}::{item}" for item in exported(found[0]))
+            elif name in exported(found[0]):
                 functions.add(alias or name)
         visiting.remove(source)
         cache[source] = functions

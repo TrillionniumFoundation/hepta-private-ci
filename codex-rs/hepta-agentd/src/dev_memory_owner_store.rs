@@ -16,6 +16,7 @@ use rustix::fs::Mode;
 use rustix::fs::OFlags;
 
 use super::dev_memory_owner_protocol::*;
+use super::dev_memory_owner_state::State;
 
 pub(super) struct Store {
     pub root: File,

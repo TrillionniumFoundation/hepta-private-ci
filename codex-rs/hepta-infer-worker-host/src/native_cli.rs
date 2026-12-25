@@ -30,6 +30,7 @@ pub(super) struct NativeCliOptions {
     pub capture_record_path: Option<PathBuf>,
     pub remember_dev_owner: bool,
     pub intelligence: Option<IntelligenceCliOptions>,
+    pub output_generation: Option<OutputGenerationCliOptions>,
     pub timeout_ms: u64,
 }
 
@@ -39,6 +40,12 @@ pub(super) struct IntelligenceCliOptions {
     pub expected_revision: u64,
     pub context_digest: String,
     pub envelope_digest: String,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct OutputGenerationCliOptions {
+    pub profile: PathBuf,
+    pub session_id: u64,
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
@@ -59,6 +66,8 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
     let mut intelligence_envelope_digest = None;
+    let mut output_generation_profile = None;
+    let mut output_generation_session_id = None;
     let mut native_profile_selected = false;
     let mut timeout_ms = 120_000_u64;
     let mut args = arguments.into_iter();
@@ -108,6 +117,18 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
             "--intelligence-envelope-digest" => intelligence_envelope_digest = Some(value),
+            "--output-generation-profile" => {
+                if output_generation_profile.is_some() {
+                    return Err("duplicate --output-generation-profile".into());
+                }
+                output_generation_profile = Some(PathBuf::from(value));
+            }
+            "--output-generation-session-id" => {
+                if output_generation_session_id.is_some() {
+                    return Err("duplicate --output-generation-session-id".into());
+                }
+                output_generation_session_id = Some(value.parse::<u64>()?);
+            }
             "--timeout-ms" => timeout_ms = value.parse()?,
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
@@ -158,6 +179,38 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         context_query.as_deref(),
         intelligence.is_some(),
     )?;
+    let output_generation = match (output_generation_profile, output_generation_session_id) {
+        (None, None) => None,
+        (Some(profile), Some(session_id)) if profile.is_absolute() && session_id != 0 => {
+            if intelligence.is_some() || context_query.is_some() {
+                return Err(
+                    "output generation requires separate per-step intelligence/context bindings"
+                        .into(),
+                );
+            }
+            if observed_turn_output.is_some() || capture_record_path.is_some() || remember_dev_owner {
+                return Err(
+                    "output generation requires separate per-step observation/capture ownership"
+                        .into(),
+                );
+            }
+            Some(OutputGenerationCliOptions {
+                profile,
+                session_id,
+            })
+        }
+        (Some(_), Some(_)) => {
+            return Err(
+                "output generation requires an absolute profile path and nonzero session ID".into(),
+            );
+        }
+        _ => {
+            return Err(
+                "both --output-generation-profile and --output-generation-session-id are required"
+                    .into(),
+            );
+        }
+    };
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -178,6 +231,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         observed_turn_output,
         capture_record_path,
         remember_dev_owner,
+        output_generation,
         timeout_ms,
     })))
 }

@@ -377,11 +377,12 @@ impl DurableInferenceControl {
                 "descriptor-only journal has no compaction path",
             ));
         }
-        // Capture and turn material authenticate native state at earlier
+        // Capture, turn material and native candidates bind earlier native
         // journal cuts. A native-only checkpoint cannot preserve those cuts.
         // Refuse before opening or creating any maintenance artifact.
         if !self.capture.records.is_empty()
             || !self.material.records.is_empty()
+            || !self.native_candidate.records.is_empty()
             || (scope == NativeCompactionScope::NativeOnly
                 && !self.local_candidate.records.is_empty())
         {

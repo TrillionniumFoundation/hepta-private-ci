@@ -1387,3 +1387,49 @@ mod root_writer_handoff;
 #[cfg(target_os = "linux")]
 #[path = "config_previous_recovery.rs"]
 mod previous_recovery;
+
+impl AgentdConfig {
+    /// Add a read-only paired verifier to the same required original owner.
+    /// This does not modify its sealed catalog, enable legacy intake, or grant
+    /// authority to train, dispatch a consumer, or settle a payment.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_paired_turn_verifier(
+        mut self,
+    ) -> Result<(Self, crate::AgentdPairedTurnVerifier), AgentdError> {
+        let verifier = self
+            .notes_thread_tools
+            .as_mut()
+            .ok_or_else(|| {
+                AgentdError::Invalid("original protected owner is not installed".into())
+            })?
+            .install_paired_verifier()?;
+        Ok((self, verifier))
+    }
+
+    /// Install preparation on the already attached original turn/writer owner.
+    /// Frozen metadata is not material custody or a Root permission. This stage
+    /// must have no material dispatcher, and never enables the Python intake.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_paired_preparation(
+        mut self,
+        registration: crate::PairedPreparationRegistration,
+    ) -> Result<(Self, crate::AgentdPairedPreparation), AgentdError> {
+        let host = self
+            .production_writer_host()
+            .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?;
+        if host.has_registered_destination(crate::paired_preparation::DESTINATION) {
+            return Err(AgentdError::Invalid(
+                "paired preparation cannot attach to an effect destination".into(),
+            ));
+        }
+        let preparation = self
+            .notes_thread_tools
+            .as_mut()
+            .ok_or_else(|| {
+                AgentdError::Invalid("original protected owner is not installed".into())
+            })?
+            .install_paired_preparation(registration)?;
+        Ok((self, preparation))
+    }
+
+}

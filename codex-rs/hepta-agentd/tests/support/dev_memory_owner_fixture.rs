@@ -1,5 +1,5 @@
-//! Explicit privileged fixture: actual root owner, ordinary runner client.
-//! Only this helper's newly created root is ever modified by its root process.
+// Explicit privileged fixture: actual root owner, ordinary runner client.
+// Only this helper's newly created root is ever modified by its root process.
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
@@ -220,6 +220,12 @@ impl OwnerFixture {
             config.owner_uid == 0 && config.client_uid == uid,
             "actual owner/client identity differs"
         );
+        anyhow::ensure!(
+            config.domain == DOMAIN
+                && config.socket_gid == rustix::process::getgid().as_raw()
+                && config.initial_cut == *cut,
+            "actual owner domain, endpoint group or initial cut differs"
+        );
         Ok(Self {
             child: starting.0.take(),
             input: Some(input),
@@ -263,16 +269,6 @@ impl OwnerFixture {
         Ok(reply.body.head)
     }
 
-    pub(crate) async fn start_incomplete_request(&self) -> anyhow::Result<tokio::net::UnixStream> {
-        let mut stream = tokio::net::UnixStream::connect(&self.config.socket).await?;
-        anyhow::ensure!(
-            stream.peer_cred()?.uid() == self.config.owner_uid,
-            "dev owner server peer UID differs"
-        );
-        stream.write_u32(1).await?;
-        Ok(stream)
-    }
-
     pub(crate) async fn current(&self) -> anyhow::Result<Head> {
         let request = self.request(/*expected*/ None, Action::Current)?;
         let raw = serde_json::to_vec(&request)?;
@@ -292,21 +288,6 @@ impl OwnerFixture {
         })
         .await??;
         self.verify(&request, reply, self.config.client_uid)
-    }
-
-    pub(crate) fn revoke(&mut self, head: Head) -> anyhow::Result<Head> {
-        let request = self.request(Some(head), Action::Revoke)?;
-        let mut frame = serde_json::to_vec(&json!({"action":"revoke","request":&request}))?;
-        frame.push(b'\n');
-        let input = self.input.as_mut().context("fixture input closed")?;
-        input.write_all(&frame)?;
-        input.flush()?;
-        let response = line(&mut self.output)?;
-        self.verify(
-            &request,
-            serde_json::from_value(response["reply"].clone())?,
-            /*uid*/ 0,
-        )
     }
 
     pub(crate) fn stop(&mut self) -> anyhow::Result<()> {

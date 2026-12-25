@@ -139,7 +139,7 @@ pub struct CheckpointedObjectiveRunAdmission {
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CheckpointedObjectiveStartOutcome {
     Admitted {
-        receipt: CheckpointedObjectiveRunAdmission,
+        receipt: Box<CheckpointedObjectiveRunAdmission>,
     },
     Conflict {
         run_id: String,

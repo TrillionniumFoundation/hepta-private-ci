@@ -402,3 +402,59 @@ fn covariance_is_rounded_after_canceling_signed_cross_terms() {
         Ok(covariance_unit)
     );
 }
+
+#[test]
+fn fractional_portfolio_counts_the_no_change_residual_against_max_selected() {
+    let mut fractional = candidate(
+        "fractional",
+        /*utility*/ 70,
+        /*risk_value*/ 0,
+        /*is_no_change*/ false,
+    );
+    fractional.weight_cap = q(/*percent*/ 40);
+    let candidates = [
+        candidate(
+            "baseline", /*utility*/ 0, /*risk_value*/ 0, /*is_no_change*/ true,
+        ),
+        fractional,
+    ];
+
+    let one_slot = select_output_portfolio_v1(
+        &context(/*count*/ 2),
+        &budget(/*max_selected*/ 1),
+        &candidates,
+    )
+    .expect("a single slot cannot represent a fractional direction and the baseline");
+    assert_eq!(one_slot.disposition, OutputPortfolioDispositionV1::NoChange);
+    assert_eq!(one_slot.allocations.len(), 1);
+    assert_eq!(one_slot.allocations[0].weight, FixedQ32::ONE);
+
+    let two_slots = select_output_portfolio_v1(
+        &context(/*count*/ 2),
+        &budget(/*max_selected*/ 2),
+        &candidates,
+    )
+    .expect("bounded two-asset advisory allocation");
+    assert_eq!(
+        two_slots.disposition,
+        OutputPortfolioDispositionV1::AdvisorySelection
+    );
+    assert_eq!(two_slots.allocations.len(), 2);
+    // Q32 percentages truncate independently: q(40) + q(60) = ONE - 1
+    // least-significant unit. The NoChange allocation is the exact residual.
+    let exact_no_change_residual = FixedQ32::ONE
+        .checked_sub(q(/*percent*/ 40))
+        .expect("Q32 complement must be representable");
+    assert_eq!(
+        q(/*percent*/ 40)
+            .checked_add(exact_no_change_residual)
+            .expect("bounded weights"),
+        FixedQ32::ONE
+    );
+    assert!(two_slots.allocations.iter().any(|item| {
+        item.candidate_id == id("fractional") && item.weight == q(/*percent*/ 40)
+    }));
+    assert!(two_slots.allocations.iter().any(|item| {
+        item.candidate_id == id("baseline") && item.weight == exact_no_change_residual
+    }));
+}

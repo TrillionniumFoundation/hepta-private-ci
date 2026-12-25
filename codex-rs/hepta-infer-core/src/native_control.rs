@@ -14,6 +14,7 @@ include!("native_control_v2_host.rs");
 include!("native_control_v2_recovery.rs");
 include!("native_control_v2_journal.rs");
 include!("native_control_v2_helpers.rs");
+include!("native_prefix_checkpoint.rs");
 
 #[cfg(test)]
 #[path = "native_control_v2_tests.rs"]

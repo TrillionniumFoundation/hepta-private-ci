@@ -19,6 +19,8 @@ use serde::Serialize;
 
 #[path = "journal_checkpoint_frame.rs"]
 mod checkpoint_frame;
+#[path = "journal_checkpoint_replay.rs"]
+mod checkpoint_replay;
 #[path = "generation_control.rs"]
 pub mod generation;
 #[path = "generation_journal_maintenance.rs"]
@@ -29,6 +31,8 @@ mod observation;
 #[cfg(target_os = "linux")]
 #[path = "durable_control_file.rs"]
 mod owned_file;
+#[path = "journal_prefix_compaction.rs"]
+mod prefix_compaction;
 use generation_maintenance::push_image_line;
 use generation_maintenance::replay_legacy_checkpoint;
 
@@ -47,6 +51,9 @@ pub mod local_candidate;
 pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+
+#[path = "native_candidate_completion.rs"]
+pub mod native_candidate;
 #[path = "neuron_feature_journal.rs"]
 mod neuron;
 pub use neuron::NeuronFeatureJournalRecordV1;
@@ -242,6 +249,7 @@ pub struct DurableInferenceControl {
     neuron: neuron::NeuronFeatureJournal,
     material: material::NativeTurnMaterialJournal,
     local_candidate: local_candidate::LocalCandidateJournalV1,
+    native_candidate: native_candidate::NativeCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -316,120 +324,22 @@ impl DurableInferenceControl {
             std::fs::TryLockError::Error(error) => Error::from(error),
         })?;
         file.rewind()?;
-        let mut records = BTreeMap::new();
-        let mut native = native::NativeJournal::default();
-        let mut generation = generation::GenerationJournal::default();
-        let mut capture = capture::NativeCaptureJournal::default();
-        let mut neuron = neuron::NeuronFeatureJournal::default();
-        let mut material = material::NativeTurnMaterialJournal::default();
-        let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
-        let mut reader = BufReader::new(file.try_clone()?);
-        let mut journal_bytes = 0_u64;
-        let mut line = Vec::new();
-        let mut checkpoint_frame = checkpoint_frame::CheckpointFrame::default();
-        loop {
-            line.clear();
-            // Bound actual reads and allocation, including files whose metadata
-            // races with open. One extra byte distinguishes EOF from overflow.
-            let remaining = MAX_JOURNAL_BYTES.saturating_sub(journal_bytes) + 1;
-            let limit = remaining.min(MAX_JOURNAL_LINE_BYTES as u64 + 1);
-            let count = (&mut reader).take(limit).read_until(b'\n', &mut line)?;
-            if count == 0 {
-                break;
-            }
-            journal_bytes += count as u64;
-            if count > MAX_JOURNAL_LINE_BYTES || journal_bytes > MAX_JOURNAL_BYTES {
-                return Err(Error::CapacityExceeded);
-            }
-            if line.pop() != Some(b'\n') {
-                return Err(Error::CorruptJournal("incomplete line"));
-            }
-            if line.last() == Some(&b'\r') {
-                line.pop();
-            }
-            let line = std::str::from_utf8(&line).map_err(|_| Error::CorruptJournal("utf8"))?;
-            if line.is_empty() {
-                continue;
-            }
-            if checkpoint_frame.observe(line, capacity)? {
-                continue;
-            }
-            if let Some(json) = line.strip_prefix(local_candidate::SOURCE_CHECKPOINT_PREFIX) {
-                local_candidate.replay_source_checkpoint(&mut records, json)?;
-            } else if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
-                replay_legacy_checkpoint(&mut records, json)?;
-            } else if let Some(json) = line.strip_prefix(generation::CHECKPOINT_PREFIX) {
-                generation.replay_checkpoint(json)?;
-            } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
-                generation.replay(json)?;
-            } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-                native.replay(json)?;
-            } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
-                capture.replay(json, &native.records)?;
-            } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
-                neuron.replay(json, &records)?;
-            } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
-                material.replay(json, &native.records)?;
-            } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
-                local_candidate.replay(json, &records)?;
-            } else {
-                let event = decode_event(line)?;
-                apply_event(&mut records, &event, /*replay*/ true)?;
-                local_candidate.observe_source(&event);
-            }
-            if records.len() + native.records.len() + generation.records.len() > capacity
-                || capture.records.len() > capacity
-                || neuron.records.len() > capacity
-                || material.records.len() > capacity
-                || local_candidate.records.len() > capacity
-            {
-                return Err(Error::CapacityExceeded);
-            }
-            let generation_reserved = generation.reserved_bytes()?;
-            let reserved = capture
-                .pending_response_bytes()
-                .checked_add(material.pending_completion_bytes())
-                .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
-                .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
-                .and_then(|bytes| bytes.checked_add(generation_reserved))
-                .ok_or(Error::ArithmeticOverflow)?;
-            if journal_bytes
-                .checked_add(reserved)
-                .ok_or(Error::ArithmeticOverflow)?
-                > MAX_JOURNAL_BYTES
-            {
-                return Err(Error::CapacityExceeded);
-            }
-        }
-        checkpoint_frame.finish()?;
-        // Request IDs are retained throughout replay, including checkpoint
-        // imports. One complete namespace check therefore detects every
-        // cross-family collision without rescanning the history after each line.
-        if records
-            .keys()
-            .any(|id| native.records.contains_key(id) || generation.records.contains_key(id))
-            || native
-                .records
-                .keys()
-                .any(|id| generation.records.contains_key(id))
-        {
-            return Err(Error::CapacityExceeded);
-        }
-        let generation_reserved = generation.reserved_bytes()?;
-        let reserved = capture
-            .pending_response_bytes()
-            .checked_add(material.pending_completion_bytes())
-            .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
-            .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
-            .and_then(|bytes| bytes.checked_add(generation_reserved))
-            .ok_or(Error::ArithmeticOverflow)?;
-        if journal_bytes
-            .checked_add(reserved)
-            .ok_or(Error::ArithmeticOverflow)?
-            > MAX_JOURNAL_BYTES
-        {
-            return Err(Error::CapacityExceeded);
-        }
+        let checkpoint_replay::ReplayState {
+            records,
+            native,
+            generation,
+            capture,
+            neuron,
+            material,
+            local_candidate,
+            native_candidate,
+            journal_bytes,
+            dependency_cut: _,
+        } = checkpoint_replay::read(
+            file.try_clone()?,
+            capacity,
+            /*capture_dependency_cut*/ false,
+        )?;
         // A complete visible tail can follow a write whose sync failed. Only
         // this same locked File can confirm durability before a healthy owner.
         sync_journal_file(&file)?;
@@ -444,6 +354,7 @@ impl DurableInferenceControl {
             neuron,
             material,
             local_candidate,
+            native_candidate,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -686,6 +597,7 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(native_reserved))
             .ok_or(Error::ArithmeticOverflow)
@@ -776,6 +688,7 @@ impl DurableInferenceControl {
             native_reserved,
             self.neuron.pending_receipt_bytes(),
             self.local_candidate.pending_commit_bytes(),
+            self.native_candidate.pending_commit_bytes(),
         )
     }
 
@@ -789,6 +702,7 @@ impl DurableInferenceControl {
         native_reserved: u64,
         pending_neuron_bytes: u64,
         pending_local_candidate_bytes: u64,
+        pending_native_candidate_bytes: u64,
     ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -805,6 +719,7 @@ impl DurableInferenceControl {
             native_reserved,
             pending_neuron_bytes,
             pending_local_candidate_bytes,
+            pending_native_candidate_bytes,
         )? {
             return Err(Error::CapacityExceeded);
         }
@@ -1324,3 +1239,7 @@ mod metrics_tests;
 #[cfg(test)]
 #[path = "durable_metrics_panic_tests.rs"]
 mod metrics_panic_tests;
+
+#[cfg(test)]
+#[path = "journal_reservation_merge_tests.rs"]
+mod reservation_merge_tests;

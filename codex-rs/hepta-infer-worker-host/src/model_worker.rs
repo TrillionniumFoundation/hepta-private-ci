@@ -1059,6 +1059,9 @@ pub use stem_final_use::validate_stem_final_use_entry_evidence_v1;
 
 #[path = "model_worker_generation.rs"]
 mod generation;
+pub use generation::GenerationEncoderBindingV1;
+pub use generation::GenerationEncoderErrorV1;
+pub use generation::GenerationEncoderStepReceiptV1;
 pub use generation::GenerationOutputValidatorV1;
 pub use generation::GenerationWorkerErrorV1;
 pub use generation::GenerationWorkerEvidenceV1;

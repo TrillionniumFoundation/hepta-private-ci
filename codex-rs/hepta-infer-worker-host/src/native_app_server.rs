@@ -97,6 +97,8 @@ pub use context::NativeContextDelivery;
 use context::NativeContextRequest;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_generation.rs"]
+mod generation;
 #[path = "native_control_backend.rs"]
 mod control_backend;
 #[cfg(all(test, unix))]
@@ -143,6 +145,16 @@ pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+pub use generation::NativeGenerationActionV1;
+pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationCompletionModeV2;
+pub use generation::NativeGenerationProfileV1;
+pub use generation::NativeGenerationProfileV2;
+pub use generation::NativeGenerationRunOutputV1;
+pub use generation::NativeGenerationRunOutputV2;
+pub use generation::NativeGenerationStatusV1;
+pub use generation::NativeGenerationStepV1;
+pub use generation::NativeGenerationStepV2;
 #[path = "native_run_monitor.rs"]
 mod run_monitor;
 pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;

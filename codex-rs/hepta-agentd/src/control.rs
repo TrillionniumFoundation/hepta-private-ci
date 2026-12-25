@@ -83,7 +83,11 @@ impl ControlProfile for FullControlProfile {
         method: crate::AgentdMethod,
         execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
-        if matches!(&method, crate::AgentdMethod::CognitiveContext { .. }) {
+        if matches!(
+            &method,
+            crate::AgentdMethod::CognitiveContext { .. }
+                | crate::AgentdMethod::CognitiveContextWithExecutionV1 { .. }
+        ) {
             state
                 .response_with_execution(request_id, spawn_generation, method, execution)
                 .await

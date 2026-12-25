@@ -14,6 +14,9 @@ use std::sync::atomic::Ordering;
 
 #[path = "support/cell_head_source_set_model_update.rs"]
 mod support;
+#[path = "support/cell_head_source_set_authorization.rs"]
+mod authorization;
+use authorization::authorization;
 use support::*;
 
 #[test]

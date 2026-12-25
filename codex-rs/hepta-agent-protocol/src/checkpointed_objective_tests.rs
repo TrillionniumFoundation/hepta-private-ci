@@ -42,7 +42,7 @@ fn signed_objective_control_request_round_trips_inside_frame_bound() {
 #[test]
 fn objective_start_outcomes_are_strict_wire_types() {
     let outcome = CheckpointedObjectiveStartOutcome::Admitted {
-        receipt: CheckpointedObjectiveRunAdmission {
+        receipt: Box::new(CheckpointedObjectiveRunAdmission {
             admission: ObjectiveRunAdmission {
                 run_id: "run.objective.1".to_string(),
                 objective_digest: digest('1'),
@@ -63,7 +63,7 @@ fn objective_start_outcomes_are_strict_wire_types() {
                 fence_digest: digest('8'),
                 deadline_ms: 9_999_000,
             }),
-        },
+        }),
     };
     let bytes = serde_json::to_vec(&outcome).expect("serialize");
     assert_eq!(
@@ -75,7 +75,7 @@ fn objective_start_outcomes_are_strict_wire_types() {
 #[test]
 fn objective_execution_binding_is_additive_and_strict() {
     let outcome = CheckpointedObjectiveStartOutcome::Admitted {
-        receipt: CheckpointedObjectiveRunAdmission {
+        receipt: Box::new(CheckpointedObjectiveRunAdmission {
             admission: ObjectiveRunAdmission {
                 run_id: "run.objective.compat".to_string(),
                 objective_digest: digest('1'),
@@ -87,7 +87,7 @@ fn objective_execution_binding_is_additive_and_strict() {
                 frozen_credit_preview_v1: None,
             },
             execution: None,
-        },
+        }),
     };
     let bytes = serde_json::to_vec(&outcome).expect("serialize without binding");
     assert!(!String::from_utf8_lossy(&bytes).contains("execution"));

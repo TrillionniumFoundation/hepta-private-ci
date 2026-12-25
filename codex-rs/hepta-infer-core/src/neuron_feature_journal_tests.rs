@@ -366,11 +366,12 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
 }
 
 #[test]
-fn inline_compaction_refuses_full_feature_facts_before_creating_artifacts() {
+fn prefix_compaction_preserves_full_feature_facts_without_extra_artifacts() {
     for terminal in [false, true] {
         let fixture = Fixture::new();
         let req = request("inline-retained");
         let mut control = fixture.open();
+        checked(control.append(&"\n".repeat(/*n*/ 16 * 1024)));
         checked(assign(&mut control, &req));
         checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
         if terminal {
@@ -378,8 +379,15 @@ fn inline_compaction_refuses_full_feature_facts_before_creating_artifacts() {
         }
         let retained = checked(control.neuron_feature_record(&req)).cloned();
         let original = owned_journal_bytes(&mut control);
-        assert_eq!(control.compact_journal(), Err(Error::InvalidTransition));
-        assert_eq!(owned_journal_bytes(&mut control), original);
+        let offset = original
+            .windows(JOURNAL_PREFIX.len())
+            .position(|bytes| bytes == JOURNAL_PREFIX.as_bytes())
+            .expect("original feature dependency");
+        let reserved = control.journal_capacity_status().reserved_headroom_bytes;
+        let receipt = checked(control.compact_journal());
+        assert!(receipt.after_bytes < receipt.before_bytes);
+        assert_eq!(receipt.reserved_headroom_bytes, reserved);
+        assert!(owned_journal_bytes(&mut control).ends_with(&original[offset..]));
         assert_eq!(
             checked(fs::read_dir(fixture.0.parent().expect("fixture parent"))).count(),
             1

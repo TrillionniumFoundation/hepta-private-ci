@@ -291,7 +291,7 @@ pub struct NativeRunRecord {
     pub retirement: Option<NativeRetirementAudit>,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub(super) struct NativeJournal {
     maximum_in_flight: Option<usize>,
     // Exact derived totals. They are rebuilt from validated checkpoint records,

@@ -37,10 +37,12 @@ codex_rust_crate(
     integration_test_dependency_replacements = {
         "hepta-infer-worker-host-generation_execution-test": _OWNED_FILE_READ_TEST_DEPENDENCIES,
         "hepta-infer-worker-host-native_capture_cli-test": _OWNED_FILE_READ_TEST_DEPENDENCIES,
+        "hepta-infer-worker-host-native_generation_cli-test": _OWNED_FILE_READ_TEST_DEPENDENCIES,
     },
     integration_test_library_targets = {
         "hepta-infer-worker-host-generation_execution-test": ":hepta-infer-worker-host-owned-file-read-test-lib",
         "hepta-infer-worker-host-native_capture_cli-test": ":hepta-infer-worker-host-owned-file-read-test-lib",
+        "hepta-infer-worker-host-native_generation_cli-test": ":hepta-infer-worker-host-owned-file-read-test-lib",
     },
     # Keep the existing retained-file InferCore variant and its Agentd/Neuron
     # consumers on one test-only crate identity, as in the owned-file-read graph below.

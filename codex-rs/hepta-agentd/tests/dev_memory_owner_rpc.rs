@@ -4,6 +4,10 @@
 // remain ignored by normal package runs and are explicitly qualified separately.
 #[path = "../src/dev_memory_owner_protocol.rs"]
 mod protocol;
+use protocol as dev_memory_owner_protocol;
+#[path = "../src/dev_memory_owner_state.rs"]
+mod owner_state;
+use owner_state::State;
 
 use pretty_assertions::assert_eq;
 use std::fs::File;
@@ -106,6 +110,14 @@ impl Fixture {
             "initialize: {}",
             String::from_utf8_lossy(&initialized.stderr)
         );
+        let parsed_config: Config = serde_json::from_slice(&raw_config)?;
+        let initialized_status: serde_json::Value = serde_json::from_slice(&initialized.stdout)?;
+        anyhow::ensure!(
+            initialized_status["domain"] == parsed_config.domain
+                && initialized_status["client_uid"] == parsed_config.client_uid
+                && initialized_status["head"]["cut"] == serde_json::to_value(&parsed_config.initial_cut)?,
+            "actual initialized owner binding differs from the supplied fixture config"
+        );
         let stdout = File::create(directory.path().join("owner.stdout"))?;
         let stderr = File::create(directory.path().join("owner.stderr"))?;
         let child = Command::new(binary)
@@ -117,7 +129,7 @@ impl Fixture {
         let mut fixture = Self {
             _directory: directory,
             root,
-            config: serde_json::from_slice(&raw_config)?,
+            config: parsed_config,
             raw_config,
             child: Some(child),
         };

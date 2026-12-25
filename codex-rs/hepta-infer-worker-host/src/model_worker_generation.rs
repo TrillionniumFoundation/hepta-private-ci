@@ -26,6 +26,12 @@ use super::ModelDriver;
 use super::ModelManifest;
 use super::WorkerRequest;
 
+#[path = "model_worker_encoder_completion.rs"]
+mod encoder_completion;
+pub use encoder_completion::GenerationEncoderBindingV1;
+pub use encoder_completion::GenerationEncoderErrorV1;
+pub use encoder_completion::GenerationEncoderStepReceiptV1;
+
 #[path = "model_worker_local_candidate.rs"]
 mod local_candidate;
 pub use local_candidate::LocalCandidateCompletionErrorV1;

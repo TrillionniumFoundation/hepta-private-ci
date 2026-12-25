@@ -31,7 +31,7 @@ use super::dev_memory_owner_store::random_nonce;
 
 enum LocalState {
     Idle,
-    Pending(Head),
+    Pending(Box<Head>),
     Unknown,
 }
 
@@ -327,7 +327,7 @@ impl DevMemoryOwnerClientV1 {
             self.pin.lease.expires_at_unix_seconds,
             ProductionAuthorityToken::from_verified_bytes(grant.token.into_bytes())?,
         )?;
-        *local = LocalState::Pending(reply.head.clone());
+        *local = LocalState::Pending(Box::new(reply.head.clone()));
         Ok(Arc::new(DevMemoryOwnerTicketV1 {
             client: Arc::clone(self),
             head: reply.head,
@@ -368,7 +368,7 @@ impl DevMemoryOwnerTicketV1 {
             .lock()
             .map_err(|_| anyhow::anyhow!("dev owner client state poisoned"))?;
         anyhow::ensure!(
-            matches!(&*local, LocalState::Pending(head) if head == &self.head),
+            matches!(&*local, LocalState::Pending(head) if head.as_ref() == &self.head),
             "dev owner pending client state differs"
         );
         *local = LocalState::Unknown;
@@ -424,7 +424,7 @@ impl ProductionAuthorityVerifier for DevMemoryOwnerTicketV1 {
                 .lock()
                 .map_err(|_| anyhow::anyhow!("dev owner client state poisoned"))?;
             anyhow::ensure!(
-                matches!(&*local, LocalState::Pending(head) if head == &self.head),
+                matches!(&*local, LocalState::Pending(head) if head.as_ref() == &self.head),
                 "dev owner retained operation is not active"
             );
             let reply = self.client.exchange(

@@ -200,6 +200,31 @@ impl OriginalConnection {
         Ok(human)
     }
 
+    pub(super) async fn verify_paired_turn(
+        &mut self,
+        state: &crate::AgentdState,
+        adapter: &AgentdNotesLiteralAdapter,
+        request: crate::PairedTurnRequest,
+    ) -> Result<crate::VerifiedPairedTurn, AgentdError> {
+        let human = self
+            .verify_human_turn(state, adapter, &request.turn_id)
+            .await?;
+        request.match_original(
+            human.delivery_id(),
+            &human.ingress().body.text,
+            human.owner(),
+        )?;
+        let host = crate::authbus_ingress::attached(state)?;
+        host.sync_replay_checkpoint().await?;
+        crate::authbus_ingress::require_ready(state)?;
+        let current = adapter
+            .verify_original_human_text(human.ingress(), human.route())
+            .await?;
+        crate::authbus_ingress::require_ready(state)?;
+        adapter.check_available()?;
+        crate::VerifiedPairedTurn::from_original(request, &human, current)
+    }
+
     async fn find_original_item(
         &mut self,
         original_turn_id: &str,

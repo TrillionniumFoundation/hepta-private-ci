@@ -192,7 +192,8 @@ fn calibrated_cell_identity_and_teacher_labels_never_enter_coordinates() -> Test
 fn calibrated_cell_refuses_unsupported_actions_policies_and_assignment() -> TestResult {
     use CalibratedCellActivationErrorV1 as E;
     let profile = profile()?;
-    let mutations: [(fn(&mut CalibratedDecisionRequestV1) -> TestResult, E); 9] = [
+    type RequestMutation = fn(&mut CalibratedDecisionRequestV1) -> TestResult;
+    let mutations: [(RequestMutation, E); 9] = [
         (
             |r| {
                 r.candidates.swap(0, 1);

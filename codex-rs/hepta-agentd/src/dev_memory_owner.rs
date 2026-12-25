@@ -18,6 +18,8 @@ pub(crate) use client::DevMemoryOwnerTicketV1;
 mod dev_memory_owner_protocol;
 #[path = "dev_memory_owner_server.rs"]
 mod dev_memory_owner_server;
+#[path = "dev_memory_owner_state.rs"]
+mod dev_memory_owner_state;
 #[path = "dev_memory_owner_store.rs"]
 mod dev_memory_owner_store;
 #[path = "dev_memory_owner_transition.rs"]

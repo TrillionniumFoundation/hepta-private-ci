@@ -452,6 +452,7 @@ pub use codex_hepta_agent_protocol::OrdinaryMemoryResultV1;
 mod checkpointed_objective_host;
 mod cognitive_bootstrap;
 mod cognitive_context;
+mod cognitive_execution;
 mod cognitive_neural_bootstrap;
 mod cognitive_process_bootstrap;
 mod cognitive_process_current;
@@ -593,6 +594,10 @@ mod objective_input_replay;
 #[cfg(any(unix, test))]
 mod objective_publication_validation;
 mod objective_runtime;
+#[cfg(target_os = "linux")]
+mod paired_original_turn;
+#[cfg(target_os = "linux")]
+mod paired_preparation;
 mod plasticity_anchor_journal;
 mod plasticity_host;
 mod plasticity_learning_producer;
@@ -756,13 +761,17 @@ pub use codex_hepta_agent_protocol::AutomationEffectObservation;
 pub use codex_hepta_agent_protocol::AutomationEffectReconcileSnapshot;
 pub use codex_hepta_agent_protocol::AutomationEffectReconcileState;
 pub use codex_hepta_agent_protocol::AutomationEffectSnapshot;
+pub use codex_hepta_agent_protocol::COGNITIVE_CONTEXT_EXECUTION_CAPABILITY_V1;
 pub use codex_hepta_agent_protocol::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
 pub use codex_hepta_agent_protocol::CheckpointedObjectiveRunAdmission;
 pub use codex_hepta_agent_protocol::CheckpointedObjectiveStartOutcome;
+pub use codex_hepta_agent_protocol::CognitiveContextExecutionV1;
 pub use codex_hepta_agent_protocol::CognitiveContextItem;
 pub use codex_hepta_agent_protocol::CognitiveContextPlan;
 pub use codex_hepta_agent_protocol::CognitiveContextRevalidation;
 pub use codex_hepta_agent_protocol::CognitiveContextSnapshot;
+pub use codex_hepta_agent_protocol::CognitiveNeuralExecutionV1;
+pub use codex_hepta_agent_protocol::CognitiveNeuralSourceV1;
 pub use codex_hepta_agent_protocol::EpisodicSnapshotImportResult;
 pub use codex_hepta_agent_protocol::EventBatch;
 pub use codex_hepta_agent_protocol::HealthSnapshot;
@@ -1273,6 +1282,8 @@ mod grant_provider_worker;
 #[cfg(target_os = "linux")]
 mod hos2_device;
 #[cfg(target_os = "linux")]
+mod human_learning_consent;
+#[cfg(target_os = "linux")]
 mod notes_bootstrap;
 #[cfg(unix)]
 mod notes_channel;
@@ -1324,6 +1335,8 @@ pub use hos2_device::AgentdHos2Device;
 pub use hos2_device::AgentdHos2HistoryDevice;
 #[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Usage;
+#[cfg(target_os = "linux")]
+pub use human_learning_consent::PairedLearningDataUse;
 #[cfg(unix)]
 pub use notes_channel::AgentdNotesChannel;
 #[cfg(unix)]
@@ -1463,6 +1476,10 @@ pub use deployment_issuer::DeploymentFinalUseIssuer;
 pub use deployment_issuer::DeploymentGrantPolicy;
 #[cfg(target_os = "linux")]
 pub use deployment_issuer::DeploymentIssuerObserver;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::HostAuthorityPairedRegistration;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::PairedRootObservation;
 #[cfg(target_os = "linux")]
 pub use deployment_issuer::RootDesktopPolicy;
 #[cfg(target_os = "linux")]
@@ -1647,6 +1664,22 @@ pub use notes_thread_tool::AgentdNotesThreadToolRuntime;
 #[cfg(target_os = "linux")]
 pub use notes_thread_tool::original_notes_thread_tools;
 pub use objective_runtime::authbus_objective_claims;
+#[cfg(target_os = "linux")]
+pub use paired_original_turn::AgentdPairedTurnVerifier;
+#[cfg(target_os = "linux")]
+pub use paired_original_turn::PairedTurnRequest;
+#[cfg(target_os = "linux")]
+pub use paired_original_turn::VerifiedPairedTurn;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::AgentdPairedPreparation;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedPreparationObservation;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedPreparationRegistration;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedPreparationRequest;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedPreparationResponse;
 pub use state::AgentdCircuitTaskInvocationProviderV1;
 pub use state::AgentdDesktopObjectiveConfig;
 pub use state::AgentdNotesObjectiveConfig;
@@ -2414,6 +2447,10 @@ mod circuit_q24_task_profile;
 
 mod circuit_task;
 
+mod circuit_task_data;
+
+mod circuit_task_input_archive;
+
 mod circuit_task_learning;
 
 #[cfg(target_os = "linux")]
@@ -2920,6 +2957,16 @@ pub use circuit_task::HistoricalCircuitTaskSourceObservationV1;
 pub use circuit_task::HistoricalCircuitTaskSourceV1;
 
 pub use circuit_task::circuit_task_channel_v1;
+
+pub use circuit_task_data::CircuitTaskDataSourceV1;
+
+pub use circuit_task_data::CircuitTaskNodeSourceV1;
+
+pub use circuit_task_data::CircuitTaskRunSourceV1;
+
+pub use circuit_task_data::RetainedCircuitTaskDataV1;
+
+pub use circuit_task_input_archive::CircuitTaskInputArchiveV1;
 
 pub use neuron_cell_learning_evaluation::CellLearningEvaluationErrorV1;
 

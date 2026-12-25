@@ -10,6 +10,7 @@ impl DurableInferenceControl {
             .saturating_add(self.material.pending_completion_bytes())
             .saturating_add(self.neuron.pending_receipt_bytes())
             .saturating_add(self.local_candidate.pending_commit_bytes())
+            .saturating_add(self.native_candidate.pending_commit_bytes())
             .saturating_add(self.generation.reserved_bytes().unwrap_or(u64::MAX))
             .saturating_add(self.native.required_headroom_bytes().unwrap_or(u64::MAX));
         JournalCapacityStatus {
@@ -37,15 +38,15 @@ impl DurableInferenceControl {
                 "descriptor-only journal has no compaction path",
             ));
         }
-        // These records authenticate earlier native cuts; preserve the current
-        // refusal before creating either kind of maintenance artifact.
-        // Feature records retain full facts but have no inline checkpoint form.
-        // Keep their original stream before creating maintenance artifacts.
+        // Whole-owner maintenance can preserve these earlier cuts only by
+        // validating and retaining the complete ordered dependent suffix.
+        // Native-only maintenance keeps its existing refusal.
         if !self.capture.records.is_empty()
             || !self.material.records.is_empty()
             || !self.neuron.records.is_empty()
+            || !self.native_candidate.records.is_empty()
         {
-            return Err(Error::InvalidTransition);
+            return self.compact_dependent_journal();
         }
         let before_bytes = self.journal_bytes;
         let mut image = self.generation_checkpoint_image()?;
@@ -114,22 +115,7 @@ impl DurableInferenceControl {
     }
 
     fn generation_checkpoint_image(&self) -> Result<Vec<u8>, Error> {
-        let count = self.records.len() + self.generation.records.len();
-        let mut image = format!("{}{count}\n", checkpoint_frame::HEADER).into_bytes();
-        for record in self.records.values() {
-            validate_legacy_checkpoint(record)?;
-            if self
-                .local_candidate
-                .append_source_checkpoint(&mut image, record)?
-            {
-                continue;
-            }
-            let json = serde_json::to_string(record)
-                .map_err(|_| Error::CorruptJournal("legacy checkpoint encode"))?;
-            push_image_line(&mut image, LEGACY_CHECKPOINT_PREFIX, &json)?;
-        }
-        self.generation.append_checkpoint_lines(&mut image)?;
-        Ok(image)
+        checkpoint_state_image(&self.records, &self.generation, &self.local_candidate)
     }
 
     fn validate_generation_path_owner(&self) -> Result<(), Error> {
@@ -148,7 +134,7 @@ impl DurableInferenceControl {
         Ok(())
     }
 
-    fn generation_maintenance_bytes(&mut self) -> Result<Vec<u8>, Error> {
+    pub(super) fn generation_maintenance_bytes(&mut self) -> Result<Vec<u8>, Error> {
         self.validate_generation_path_owner()?;
         let bytes = native::read_native_private_handle(&mut self.file, MAX_JOURNAL_BYTES)?;
         if bytes.len() as u64 != self.journal_bytes {
@@ -163,6 +149,24 @@ impl DurableInferenceControl {
                 > MAX_JOURNAL_BYTES
         {
             return Err(Error::CapacityExceeded);
+        }
+        self.publish_generation_checkpoint(image, None)
+    }
+
+    // Callers validate the complete image and its liability predicate before
+    // entering this common locked replacement sequence.
+    pub(super) fn publish_generation_checkpoint(
+        &mut self,
+        image: &[u8],
+        native_after: Option<native::NativeJournal>,
+    ) -> Result<(), Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if !self.owns_path {
+            return Err(Error::InvalidIdentity(
+                "descriptor-only journal has no compaction path",
+            ));
         }
         self.validate_generation_path_owner()?;
         let mut name = self.path.as_os_str().to_os_string();
@@ -197,6 +201,11 @@ impl DurableInferenceControl {
         // persistence: an uncertain result must retain the actual named owner.
         self.file = replacement;
         self.journal_bytes = image.len() as u64;
+        if let Some(native_after) = native_after {
+            // This is a clone of the live state with only planned checkpoint
+            // lineage changed, never a temporary replay owner's state.
+            self.native = native_after;
+        }
         #[cfg(unix)]
         {
             let parent = self
@@ -208,6 +217,26 @@ impl DurableInferenceControl {
         }
         Ok(())
     }
+}
+
+pub(super) fn checkpoint_state_image(
+    records: &BTreeMap<String, RequestRecord>,
+    generation: &generation::GenerationJournal,
+    local_candidate: &local_candidate::LocalCandidateJournalV1,
+) -> Result<Vec<u8>, Error> {
+    let count = records.len() + generation.records.len();
+    let mut image = format!("{}{count}\n", checkpoint_frame::HEADER).into_bytes();
+    for record in records.values() {
+        validate_legacy_checkpoint(record)?;
+        if local_candidate.append_source_checkpoint(&mut image, record)? {
+            continue;
+        }
+        let json = serde_json::to_string(record)
+            .map_err(|_| Error::CorruptJournal("legacy checkpoint encode"))?;
+        push_image_line(&mut image, LEGACY_CHECKPOINT_PREFIX, &json)?;
+    }
+    generation.append_checkpoint_lines(&mut image)?;
+    Ok(image)
 }
 
 pub(super) fn push_image_line(image: &mut Vec<u8>, prefix: &str, json: &str) -> Result<(), Error> {
