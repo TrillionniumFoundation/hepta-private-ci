@@ -24,6 +24,7 @@ mod durable_registry;
 pub mod generator_source16d_v3;
 mod generator_v3;
 mod legacy;
+mod live_registry_integrity;
 mod memory_budget;
 mod parameter_mutation_policy_v1;
 mod parameter_v2;
@@ -288,3 +289,7 @@ mod differentiation_test_support;
 
 #[cfg(test)]
 mod generator_source_profile_tests;
+
+#[cfg(test)]
+#[path = "live_registry_integrity_tests.rs"]
+mod live_registry_integrity_tests;
