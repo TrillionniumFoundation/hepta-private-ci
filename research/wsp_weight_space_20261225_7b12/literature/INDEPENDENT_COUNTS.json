@@ -1,0 +1,1104 @@
+{
+  "inputs": {
+    "rotation.csv": "55964cd40cc33f93389e4fef21d5a7045e194b962bd3ccbd0d3052531bb3754a",
+    "transfer.csv": "f5957e2f2d3b694c99336b5c8b961896e7ace9fe644a893ef66a8f538c491083"
+  },
+  "rotation": {
+    "clean": {
+      "angle_matched": {
+        "edited_successes": 209,
+        "gained": 11,
+        "lost": 7,
+        "n": 240,
+        "net_percentage_points": 1.6666666666666667,
+        "original_successes": 205,
+        "retained": 198
+      },
+      "matched": {
+        "edited_successes": 217,
+        "gained": 20,
+        "lost": 8,
+        "n": 240,
+        "net_percentage_points": 5.0,
+        "original_successes": 205,
+        "retained": 197
+      },
+      "modified": {
+        "edited_successes": 213,
+        "gained": 19,
+        "lost": 11,
+        "n": 240,
+        "net_percentage_points": 3.3333333333333335,
+        "original_successes": 205,
+        "retained": 194
+      },
+      "source": {
+        "edited_successes": 193,
+        "gained": 8,
+        "lost": 20,
+        "n": 240,
+        "net_percentage_points": -5.0,
+        "original_successes": 205,
+        "retained": 185
+      }
+    },
+    "rotated": {
+      "angle_matched": {
+        "edited_successes": 527,
+        "gained": 107,
+        "lost": 152,
+        "n": 960,
+        "net_percentage_points": -4.6875,
+        "original_successes": 572,
+        "retained": 420
+      },
+      "matched": {
+        "edited_successes": 746,
+        "gained": 232,
+        "lost": 58,
+        "n": 960,
+        "net_percentage_points": 18.125,
+        "original_successes": 572,
+        "retained": 514
+      },
+      "modified": {
+        "edited_successes": 755,
+        "gained": 238,
+        "lost": 55,
+        "n": 960,
+        "net_percentage_points": 19.0625,
+        "original_successes": 572,
+        "retained": 517
+      },
+      "source": {
+        "edited_successes": 557,
+        "gained": 125,
+        "lost": 140,
+        "n": 960,
+        "net_percentage_points": -1.5625,
+        "original_successes": 572,
+        "retained": 432
+      }
+    }
+  },
+  "schema": "wsp4vla-independent-released-outcome-analysis-v1",
+  "scope": {
+    "bootstrap_unit": "task, retaining all paired starts for a condition",
+    "gate_is_posthoc_descriptive_not_preregistered": true,
+    "new_model_inference": 0,
+    "new_robot_rollouts": 0,
+    "new_weight_edits": 0,
+    "panels_share_tasks_do_not_treat_as_independent_replicates": true,
+    "posthoc_author_data_reanalysis": true,
+    "uncertainty_excluded": [
+      "LLM session variability",
+      "calibration reruns",
+      "unobserved tasks"
+    ]
+  },
+  "source_commit": "d3696207de5e49d9a8e63f15f443beb96e433306",
+  "source_repository": "https://github.com/DSBA-Lab/WSP4VLA",
+  "transfer": {
+    "panels": [
+      {
+        "condition": "blur",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 3,
+              "gained": 1,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 3,
+              "retained": 2
+            },
+            "changed": {
+              "edited_successes": 6,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 5,
+              "retained": 4,
+              "task_cluster_percentile95_pp": [
+                -6.25,
+                12.5
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 13,
+                "up": 2
+              }
+            },
+            "clean": {
+              "edited_successes": 11,
+              "gained": 2,
+              "lost": 2,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 11,
+              "retained": 9
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 5,
+              "gained": 3,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 3,
+              "retained": 2
+            },
+            "changed": {
+              "edited_successes": 10,
+              "gained": 7,
+              "lost": 2,
+              "n": 32,
+              "net_percentage_points": 15.625,
+              "original_successes": 5,
+              "retained": 3,
+              "task_cluster_percentile95_pp": [
+                -3.125,
+                37.5
+              ],
+              "task_counts": {
+                "down": 2,
+                "tied": 9,
+                "up": 5
+              }
+            },
+            "clean": {
+              "edited_successes": 10,
+              "gained": 2,
+              "lost": 3,
+              "n": 32,
+              "net_percentage_points": -3.125,
+              "original_successes": 11,
+              "retained": 8
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 0,
+              "gained": 0,
+              "lost": 3,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 3,
+              "retained": 0
+            },
+            "changed": {
+              "edited_successes": 2,
+              "gained": 1,
+              "lost": 4,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 5,
+              "retained": 1,
+              "task_cluster_percentile95_pp": [
+                -21.875,
+                3.125
+              ],
+              "task_counts": {
+                "down": 4,
+                "tied": 11,
+                "up": 1
+              }
+            },
+            "clean": {
+              "edited_successes": 4,
+              "gained": 2,
+              "lost": 9,
+              "n": 32,
+              "net_percentage_points": -21.875,
+              "original_successes": 11,
+              "retained": 2
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "smol-libero90",
+        "tasks": 16
+      },
+      {
+        "condition": "shadow",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 4,
+              "gained": 1,
+              "lost": 4,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 7,
+              "retained": 3
+            },
+            "changed": {
+              "edited_successes": 6,
+              "gained": 1,
+              "lost": 2,
+              "n": 32,
+              "net_percentage_points": -3.125,
+              "original_successes": 7,
+              "retained": 5,
+              "task_cluster_percentile95_pp": [
+                -18.75,
+                9.375
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 14,
+                "up": 1
+              }
+            },
+            "clean": {
+              "edited_successes": 6,
+              "gained": 3,
+              "lost": 8,
+              "n": 32,
+              "net_percentage_points": -15.625,
+              "original_successes": 11,
+              "retained": 3
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 6,
+              "gained": 1,
+              "lost": 2,
+              "n": 32,
+              "net_percentage_points": -3.125,
+              "original_successes": 7,
+              "retained": 5
+            },
+            "changed": {
+              "edited_successes": 9,
+              "gained": 4,
+              "lost": 2,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 7,
+              "retained": 5,
+              "task_cluster_percentile95_pp": [
+                -6.25,
+                18.75
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 12,
+                "up": 3
+              }
+            },
+            "clean": {
+              "edited_successes": 9,
+              "gained": 1,
+              "lost": 3,
+              "n": 32,
+              "net_percentage_points": -6.25,
+              "original_successes": 11,
+              "retained": 8
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 4,
+              "gained": 3,
+              "lost": 6,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 7,
+              "retained": 1
+            },
+            "changed": {
+              "edited_successes": 9,
+              "gained": 7,
+              "lost": 5,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 7,
+              "retained": 2,
+              "task_cluster_percentile95_pp": [
+                -18.75,
+                31.25
+              ],
+              "task_counts": {
+                "down": 3,
+                "tied": 9,
+                "up": 4
+              }
+            },
+            "clean": {
+              "edited_successes": 5,
+              "gained": 3,
+              "lost": 9,
+              "n": 32,
+              "net_percentage_points": -18.75,
+              "original_successes": 11,
+              "retained": 2
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "smol-libero90",
+        "tasks": 16
+      },
+      {
+        "condition": "translation",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 1,
+              "gained": 0,
+              "lost": 6,
+              "n": 32,
+              "net_percentage_points": -18.75,
+              "original_successes": 7,
+              "retained": 1
+            },
+            "changed": {
+              "edited_successes": 8,
+              "gained": 2,
+              "lost": 8,
+              "n": 32,
+              "net_percentage_points": -18.75,
+              "original_successes": 14,
+              "retained": 6,
+              "task_cluster_percentile95_pp": [
+                -34.375,
+                -3.125
+              ],
+              "task_counts": {
+                "down": 7,
+                "tied": 8,
+                "up": 1
+              }
+            },
+            "clean": {
+              "edited_successes": 8,
+              "gained": 2,
+              "lost": 5,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 11,
+              "retained": 6
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 4,
+              "gained": 0,
+              "lost": 3,
+              "n": 32,
+              "net_percentage_points": -9.375,
+              "original_successes": 7,
+              "retained": 4
+            },
+            "changed": {
+              "edited_successes": 8,
+              "gained": 1,
+              "lost": 7,
+              "n": 32,
+              "net_percentage_points": -18.75,
+              "original_successes": 14,
+              "retained": 7,
+              "task_cluster_percentile95_pp": [
+                -31.25,
+                -3.125
+              ],
+              "task_counts": {
+                "down": 7,
+                "tied": 8,
+                "up": 1
+              }
+            },
+            "clean": {
+              "edited_successes": 11,
+              "gained": 1,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 11,
+              "retained": 10
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 2,
+              "gained": 2,
+              "lost": 7,
+              "n": 32,
+              "net_percentage_points": -15.625,
+              "original_successes": 7,
+              "retained": 0
+            },
+            "changed": {
+              "edited_successes": 9,
+              "gained": 5,
+              "lost": 10,
+              "n": 32,
+              "net_percentage_points": -15.625,
+              "original_successes": 14,
+              "retained": 4,
+              "task_cluster_percentile95_pp": [
+                -37.5,
+                6.25
+              ],
+              "task_counts": {
+                "down": 8,
+                "tied": 4,
+                "up": 4
+              }
+            },
+            "clean": {
+              "edited_successes": 6,
+              "gained": 2,
+              "lost": 7,
+              "n": 32,
+              "net_percentage_points": -15.625,
+              "original_successes": 11,
+              "retained": 4
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "smol-libero90",
+        "tasks": 16
+      },
+      {
+        "condition": "occlusion",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 8,
+              "gained": 3,
+              "lost": 1,
+              "n": 52,
+              "net_percentage_points": 3.8461538461538463,
+              "original_successes": 6,
+              "retained": 5
+            },
+            "changed": {
+              "edited_successes": 10,
+              "gained": 3,
+              "lost": 2,
+              "n": 52,
+              "net_percentage_points": 1.9230769230769231,
+              "original_successes": 9,
+              "retained": 7,
+              "task_cluster_percentile95_pp": [
+                -5.769230769230769,
+                9.615384615384617
+              ],
+              "task_counts": {
+                "down": 2,
+                "tied": 21,
+                "up": 3
+              }
+            },
+            "clean": {
+              "edited_successes": 23,
+              "gained": 4,
+              "lost": 5,
+              "n": 52,
+              "net_percentage_points": -1.9230769230769231,
+              "original_successes": 24,
+              "retained": 19
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 11,
+              "gained": 6,
+              "lost": 1,
+              "n": 52,
+              "net_percentage_points": 9.615384615384617,
+              "original_successes": 6,
+              "retained": 5
+            },
+            "changed": {
+              "edited_successes": 15,
+              "gained": 10,
+              "lost": 4,
+              "n": 52,
+              "net_percentage_points": 11.538461538461538,
+              "original_successes": 9,
+              "retained": 5,
+              "task_cluster_percentile95_pp": [
+                -1.9230769230769231,
+                26.923076923076923
+              ],
+              "task_counts": {
+                "down": 3,
+                "tied": 16,
+                "up": 7
+              }
+            },
+            "clean": {
+              "edited_successes": 21,
+              "gained": 2,
+              "lost": 5,
+              "n": 52,
+              "net_percentage_points": -5.769230769230769,
+              "original_successes": 24,
+              "retained": 19
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 9,
+              "gained": 5,
+              "lost": 2,
+              "n": 52,
+              "net_percentage_points": 5.769230769230769,
+              "original_successes": 6,
+              "retained": 4
+            },
+            "changed": {
+              "edited_successes": 13,
+              "gained": 9,
+              "lost": 5,
+              "n": 52,
+              "net_percentage_points": 7.6923076923076925,
+              "original_successes": 9,
+              "retained": 4,
+              "task_cluster_percentile95_pp": [
+                -5.769230769230769,
+                23.076923076923077
+              ],
+              "task_counts": {
+                "down": 4,
+                "tied": 16,
+                "up": 6
+              }
+            },
+            "clean": {
+              "edited_successes": 17,
+              "gained": 4,
+              "lost": 11,
+              "n": 52,
+              "net_percentage_points": -13.461538461538462,
+              "original_successes": 24,
+              "retained": 13
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "smol-metaworld",
+        "tasks": 26
+      },
+      {
+        "condition": "shadow",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 11,
+              "gained": 6,
+              "lost": 1,
+              "n": 52,
+              "net_percentage_points": 9.615384615384617,
+              "original_successes": 6,
+              "retained": 5
+            },
+            "changed": {
+              "edited_successes": 15,
+              "gained": 9,
+              "lost": 2,
+              "n": 52,
+              "net_percentage_points": 13.461538461538462,
+              "original_successes": 8,
+              "retained": 6,
+              "task_cluster_percentile95_pp": [
+                0.0,
+                26.923076923076923
+              ],
+              "task_counts": {
+                "down": 2,
+                "tied": 17,
+                "up": 7
+              }
+            },
+            "clean": {
+              "edited_successes": 19,
+              "gained": 3,
+              "lost": 8,
+              "n": 52,
+              "net_percentage_points": -9.615384615384617,
+              "original_successes": 24,
+              "retained": 16
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 13,
+              "gained": 8,
+              "lost": 1,
+              "n": 52,
+              "net_percentage_points": 13.461538461538462,
+              "original_successes": 6,
+              "retained": 5
+            },
+            "changed": {
+              "edited_successes": 14,
+              "gained": 8,
+              "lost": 2,
+              "n": 52,
+              "net_percentage_points": 11.538461538461538,
+              "original_successes": 8,
+              "retained": 6,
+              "task_cluster_percentile95_pp": [
+                -1.9230769230769231,
+                25.0
+              ],
+              "task_counts": {
+                "down": 2,
+                "tied": 18,
+                "up": 6
+              }
+            },
+            "clean": {
+              "edited_successes": 24,
+              "gained": 6,
+              "lost": 6,
+              "n": 52,
+              "net_percentage_points": 0.0,
+              "original_successes": 24,
+              "retained": 18
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 6,
+              "gained": 3,
+              "lost": 3,
+              "n": 52,
+              "net_percentage_points": 0.0,
+              "original_successes": 6,
+              "retained": 3
+            },
+            "changed": {
+              "edited_successes": 12,
+              "gained": 7,
+              "lost": 3,
+              "n": 52,
+              "net_percentage_points": 7.6923076923076925,
+              "original_successes": 8,
+              "retained": 5,
+              "task_cluster_percentile95_pp": [
+                -5.769230769230769,
+                21.153846153846153
+              ],
+              "task_counts": {
+                "down": 3,
+                "tied": 18,
+                "up": 5
+              }
+            },
+            "clean": {
+              "edited_successes": 10,
+              "gained": 1,
+              "lost": 15,
+              "n": 52,
+              "net_percentage_points": -26.923076923076923,
+              "original_successes": 24,
+              "retained": 9
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "smol-metaworld",
+        "tasks": 26
+      },
+      {
+        "condition": "blur",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 0,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 0,
+              "retained": 0
+            },
+            "changed": {
+              "edited_successes": 0,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 0,
+              "retained": 0,
+              "task_cluster_percentile95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 16,
+                "up": 0
+              }
+            },
+            "clean": {
+              "edited_successes": 32,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 32,
+              "retained": 32
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 21,
+              "gained": 21,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 65.625,
+              "original_successes": 0,
+              "retained": 0
+            },
+            "changed": {
+              "edited_successes": 21,
+              "gained": 21,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 65.625,
+              "original_successes": 0,
+              "retained": 0,
+              "task_cluster_percentile95_pp": [
+                46.875,
+                84.375
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 3,
+                "up": 13
+              }
+            },
+            "clean": {
+              "edited_successes": 32,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 32,
+              "retained": 32
+            },
+            "posthoc_sample_preservation_gate": true
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 16,
+              "gained": 16,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 50.0,
+              "original_successes": 0,
+              "retained": 0
+            },
+            "changed": {
+              "edited_successes": 18,
+              "gained": 18,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 56.25,
+              "original_successes": 0,
+              "retained": 0,
+              "task_cluster_percentile95_pp": [
+                37.5,
+                75.0
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 4,
+                "up": 12
+              }
+            },
+            "clean": {
+              "edited_successes": 28,
+              "gained": 0,
+              "lost": 4,
+              "n": 32,
+              "net_percentage_points": -12.5,
+              "original_successes": 32,
+              "retained": 28
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "xvla-libero90",
+        "tasks": 16
+      },
+      {
+        "condition": "shadow",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 31,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 30,
+              "retained": 29
+            },
+            "changed": {
+              "edited_successes": 32,
+              "gained": 2,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 30,
+              "retained": 30,
+              "task_cluster_percentile95_pp": [
+                0.0,
+                15.625
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 14,
+                "up": 2
+              }
+            },
+            "clean": {
+              "edited_successes": 31,
+              "gained": 0,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": -3.125,
+              "original_successes": 32,
+              "retained": 31
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 31,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 30,
+              "retained": 29
+            },
+            "changed": {
+              "edited_successes": 31,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 30,
+              "retained": 29,
+              "task_cluster_percentile95_pp": [
+                -6.25,
+                12.5
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 13,
+                "up": 2
+              }
+            },
+            "clean": {
+              "edited_successes": 32,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 32,
+              "retained": 32
+            },
+            "posthoc_sample_preservation_gate": true
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 31,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 30,
+              "retained": 29
+            },
+            "changed": {
+              "edited_successes": 31,
+              "gained": 2,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 3.125,
+              "original_successes": 30,
+              "retained": 29,
+              "task_cluster_percentile95_pp": [
+                -6.25,
+                12.5
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 13,
+                "up": 2
+              }
+            },
+            "clean": {
+              "edited_successes": 32,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 32,
+              "retained": 32
+            },
+            "posthoc_sample_preservation_gate": true
+          }
+        },
+        "model": "xvla-libero90",
+        "tasks": 16
+      },
+      {
+        "condition": "translation",
+        "methods": {
+          "pixel": {
+            "both_inputs": {
+              "edited_successes": 6,
+              "gained": 5,
+              "lost": 12,
+              "n": 32,
+              "net_percentage_points": -21.875,
+              "original_successes": 13,
+              "retained": 1
+            },
+            "changed": {
+              "edited_successes": 30,
+              "gained": 17,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 53.125,
+              "original_successes": 13,
+              "retained": 13,
+              "task_cluster_percentile95_pp": [
+                31.25,
+                75.0
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 6,
+                "up": 10
+              }
+            },
+            "clean": {
+              "edited_successes": 6,
+              "gained": 0,
+              "lost": 26,
+              "n": 32,
+              "net_percentage_points": -81.25,
+              "original_successes": 32,
+              "retained": 6
+            },
+            "posthoc_sample_preservation_gate": false
+          },
+          "protected": {
+            "both_inputs": {
+              "edited_successes": 15,
+              "gained": 3,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 13,
+              "retained": 12
+            },
+            "changed": {
+              "edited_successes": 15,
+              "gained": 3,
+              "lost": 1,
+              "n": 32,
+              "net_percentage_points": 6.25,
+              "original_successes": 13,
+              "retained": 12,
+              "task_cluster_percentile95_pp": [
+                -6.25,
+                18.75
+              ],
+              "task_counts": {
+                "down": 1,
+                "tied": 12,
+                "up": 3
+              }
+            },
+            "clean": {
+              "edited_successes": 32,
+              "gained": 0,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 0.0,
+              "original_successes": 32,
+              "retained": 32
+            },
+            "posthoc_sample_preservation_gate": true
+          },
+          "unprotected": {
+            "both_inputs": {
+              "edited_successes": 9,
+              "gained": 5,
+              "lost": 9,
+              "n": 32,
+              "net_percentage_points": -12.5,
+              "original_successes": 13,
+              "retained": 4
+            },
+            "changed": {
+              "edited_successes": 29,
+              "gained": 16,
+              "lost": 0,
+              "n": 32,
+              "net_percentage_points": 50.0,
+              "original_successes": 13,
+              "retained": 13,
+              "task_cluster_percentile95_pp": [
+                28.125,
+                71.875
+              ],
+              "task_counts": {
+                "down": 0,
+                "tied": 6,
+                "up": 10
+              }
+            },
+            "clean": {
+              "edited_successes": 10,
+              "gained": 0,
+              "lost": 22,
+              "n": 32,
+              "net_percentage_points": -68.75,
+              "original_successes": 32,
+              "retained": 10
+            },
+            "posthoc_sample_preservation_gate": false
+          }
+        },
+        "model": "xvla-libero90",
+        "tasks": 16
+      }
+    ],
+    "protected_summary": {
+      "at_least_one_original_clean_success_lost": 5,
+      "net_changed_improvement": 7,
+      "net_clean_decline": 3,
+      "panels": 8,
+      "positive_changed_gain_and_zero_original_clean_losses": 3
+    }
+  }
+}

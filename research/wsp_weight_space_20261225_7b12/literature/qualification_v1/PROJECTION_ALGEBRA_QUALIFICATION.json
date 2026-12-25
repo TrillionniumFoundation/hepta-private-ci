@@ -1,0 +1,73 @@
+{
+  "schema": "hepta-paired-projection-algebra-qualification-v1",
+  "completed": true,
+  "seed": 12252026,
+  "scope": "synthetic algebra; no robot rollout or model-quality reproduction",
+  "implementation_source": "independent NumPy implementation of the cited objective",
+  "primary_paper": "https://arxiv.org/html/2612.41035v1",
+  "upstream_inspected_commit": "d3696207de5e49d9a8e63f15f443beb96e433306",
+  "upstream_code_imports": 0,
+  "actual_model_forward_calls": 0,
+  "gradient_training_steps": 0,
+  "new_Hepta_worlds": 0,
+  "cases": [
+    {
+      "d": 7,
+      "outputs": 3,
+      "paired_rows": 18,
+      "copies": 1,
+      "augmented_lstsq_max_error": 1.8041124150158794e-16,
+      "duplication_max_error": 5.724587470723463e-17,
+      "soft_objective": 4.826332208043381,
+      "hard_protected_error": 6.166005614652248e-32,
+      "radius": 0.13241503921902847,
+      "actual_edit_norm": 0.13241503921902845,
+      "radius_multiplier": 26.952128861292923,
+      "normal_residual": 3.579669040600631e-15
+    },
+    {
+      "d": 19,
+      "outputs": 5,
+      "paired_rows": 30,
+      "copies": 3,
+      "augmented_lstsq_max_error": 2.7755575615628914e-16,
+      "duplication_max_error": 1.5265566588595902e-16,
+      "soft_objective": 2.5797448806713765,
+      "hard_protected_error": 1.4175628797243183e-31,
+      "radius": 0.17159524371880555,
+      "actual_edit_norm": 0.17159524371880552,
+      "radius_multiplier": 11.709280429337975,
+      "normal_residual": 9.837413537476995e-15
+    },
+    {
+      "d": 64,
+      "outputs": 11,
+      "paired_rows": 96,
+      "copies": 2,
+      "augmented_lstsq_max_error": 4.163336342344337e-16,
+      "duplication_max_error": 2.2898349882893854e-16,
+      "soft_objective": 30.207432405711316,
+      "hard_protected_error": 3.553997286811708e-30,
+      "radius": 0.3263805672207268,
+      "actual_edit_norm": 0.3263805672207268,
+      "radius_multiplier": 43.02104359974015,
+      "normal_residual": 7.36843206077345e-14
+    }
+  ],
+  "full_rank_protection_forces_zero": true,
+  "paired_vs_permuted_target_edit_distance": 1.1726867956063451,
+  "invalid_inputs_rejected": [
+    "ridge",
+    "protection",
+    "copies",
+    "radius",
+    "nullspace_rtol"
+  ],
+  "CPU_seconds": 0.029902425000000066,
+  "wall_seconds": 0.032033759000114514,
+  "peak_rss_kib": 28736,
+  "source_pins": {
+    "paired_projection.py": "56f7a8e834ee8a62f08da87bf4dcffede3f07a9fbf7bea3d54af871fbf5ff35d",
+    "qualify_projection.py": "2162de37bd7c789213d74ea58408ccd52a097f123d402a6a67a1ae8ac1025f20"
+  }
+}
