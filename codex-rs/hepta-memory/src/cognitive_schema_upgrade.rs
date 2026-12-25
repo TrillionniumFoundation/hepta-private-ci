@@ -246,6 +246,7 @@ impl PreparedCognitiveSchemaUpgradeV1 {
                 &self.root,
                 &path,
                 indeterminate(error),
+                /*publication_attempted*/ true,
             ));
         }
         Ok(CognitiveStore {
