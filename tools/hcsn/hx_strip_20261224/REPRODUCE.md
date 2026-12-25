@@ -624,10 +624,29 @@ for split in official fold; do
     python "$src/nominal_edit.py" "$shd" "$out" "$split" "$i"
     python "$src/nominal_pilot.py" "$shd" "$out" "$split" "$i"
     python "$src/nominal_shift.py" "$shd" "$out" "$split" "$i"
+    python "$src/nominal_cov.py" "$shd" "$out" "$split" "$i"
   done
 done
 python "$src/check_nominal_edit.py"
 python "$src/check_nominal_pilot.py"
 python "$src/check_nominal_shift.py"
+python "$src/check_nominal_cov.py"
+)
+```
+
+沿用上述校准和前文固定的 HIA 宿主版本。此处编译的是实际编辑所需的整数乘加。
+
+```bash
+(
+cd "$out"
+python -c 'from hepta.cli import hia_main;raise SystemExit(hia_main())' \
+  build "$src/pilot_dot.hepta" -o "$out/pilot_dot.o"
+python "$src/pilot_dot.py" "$out/pilot_dot.o" "$shd" "$out" stress
+for split in official fold; do
+  for i in {0..4}; do
+    python "$src/pilot_dot.py" "$out/pilot_dot.o" "$shd" "$out" "$split" "$i"
+  done
+done
+python "$src/check_pilot_dot.py" --object "$out/pilot_dot.o"
 )
 ```
