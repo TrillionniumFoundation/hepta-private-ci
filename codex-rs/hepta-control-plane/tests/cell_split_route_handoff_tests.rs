@@ -185,7 +185,10 @@ fn host(
             .collect(),
         dependency_edges: initialization,
         fallback_edges: graph.fallback.clone(),
-        topological_order: graph.validate()?.initialization_order,
+        topological_order: graph
+            .validate()
+            .map_err(|error| format!("{error:?}"))?
+            .initialization_order,
         snapshot_digest: digest("snapshot"),
     };
     let bindings: Vec<_> = names
