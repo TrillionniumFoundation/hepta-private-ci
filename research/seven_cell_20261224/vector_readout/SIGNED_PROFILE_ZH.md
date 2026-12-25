@@ -68,3 +68,16 @@ python -B research/seven_cell_20261224/vector_readout/test_signed.py \
 本 profile 没有再次拟合、预测或评分 Tetouan/SITE final。
 后续残差实验必须区分增加信息、改变正则化中心和去除最终裁剪三种干预。
 若原模型已完整保留当前值，在线性空间中学习持久值残差不自动扩大函数类。
+
+## 普通任务接口的兼容条件
+
+[集成核对](INTEGRATION_GAP_ZH.md)确认旧来源允许±8Q，而本 profile 输入要求±Q；
+旧 ordinary observation 的 drive/prediction 又限制在±8Q。
+因此完整 signed 合法域不能直接装入旧回执。保守首片可要求每个 head 满足
+`abs(bias)+sum(abs(weight))≤8Q`，对实际输入逐坐标检查±Q，保留旧回执范围。
+该L1条件保证所有合法输入的仿射值及最近偶数舍入都在±8Q内；它是充分条件，会排除部分
+在特定输入上恰好不超界的参数，不能把它称为必要条件或全域兼容。
+
+超出这项保守子域时，需要明确版本化的输出单位、receipt与状态契约。
+归一化、head顺序、HIA映像/导出及原owner参数身份都须进入新composition，不能静默改值或沿用旧scalar身份。
+当前64维和最多16头是此数值profile的上限，不是stem维数或谱系数量。

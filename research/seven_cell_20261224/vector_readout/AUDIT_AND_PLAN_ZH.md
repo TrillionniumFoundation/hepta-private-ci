@@ -49,8 +49,22 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
   上述均为新增核读的上游记录，不是本轮重新执行的 Rust gate 或实验。
 - 新 NDU 分支的[自然四模态接口审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/93e79359785803ff055f9bd7e1b972f1cf2ba1dd/experiments/multimodal_output_portfolio/natural_four_modality_audit_20261225/README_ZH.md)
   定位了旧 16 个 context 的 64 次真实 encoder forward、四路 768 维冻结表征及 head8 anchor。
-  旧一次 stateful 更新的 proxy 增益与实际 codec 退化方向相反；该分支本次只恢复接口/原件身份，未重新训练。
+  旧一次 stateful 更新的 proxy 增益与实际 codec 退化方向相反；`93e7935` 快照侧重恢复接口/原件身份，未新增自然训练。
   因而不能称全仓没有真实多模态前向；默认产品接线、新 profile 迁移与未见数据的品质仍需分别验证。
+  后续只定点核到 `2da76ba2706f226b9183ca3a16e3c7d138e5cf9d`：[1,024 例原生复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2da76ba2706f226b9183ca3a16e3c7d138e5cf9d/experiments/multimodal_output_portfolio/hepta_all_boundary_control_20261225/native_validation_replay_v1/RESULTS_ZH.md)
+  真实覆盖旧 validation 的 59 条 depth-2 路径、128 次 refinement，原生与 NumPy 最大绝对差约 `1.15e-14`；不增加独立 holdout。
+  [策略准入及采样修复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2da76ba2706f226b9183ca3a16e3c7d138e5cf9d/experiments/multimodal_output_portfolio/hepta_initial_state_20261225/INPUT_CONTRACT_REPAIR_ZH.md)
+  统一冻结 NPZ 元数据/child identity 检查，修复精确 CDF 及零概率尾隙；保存的 Rust gate 为 352 passed，本轮未重跑。
+  [真实 Colab 验证](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2da76ba2706f226b9183ca3a16e3c7d138e5cf9d/experiments/multimodal_output_portfolio/control_qualification_20261225_418/README_ZH.md)
+  复验有限可见反馈及指数矩校准；另有[一般递归偏好参考](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2da76ba2706f226b9183ca3a16e3c7d138e5cf9d/experiments/multimodal_output_portfolio/recursive_observable_feedback_20261225/THEORY_ZH.md)
+  的本地 162 配置/2,484 完整策略对照。这些已超出单纯接口恢复，但仍不是新增自然训练或普遍收敛证明。
+  [最新旧结果核账](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2da76ba2706f226b9183ca3a16e3c7d138e5cf9d/experiments/multimodal_output_portfolio/audit_20261225_418/LATEST_RESULTS_REVIEW.json)
+  中两 seed 的 all8 仍选静态路线，continuous 所选路线均零 allocator 调用，独立 confirmation 为 0；不能把校验通过当动态分配优于直接基线。
+
+**分支边界：上述实现不是一个累积产品版本。** 定点树核对确认 `546cc151` 不含 `77db76ad`
+的 parameter Reader、next-use、ordinary SequenceCell stage 与 canonical V3 文件；它有自己的普通学习入口和 CJ06。
+所以两边成功记录不能相加为一条已闭合运行链。须先在同一组合 commit 验证，具体符号、调用次序和
+数值范围约束见 [INTEGRATION_GAP_ZH.md](INTEGRATION_GAP_ZH.md)。
 
 ## 二、如何选择“干细胞”
 
@@ -78,7 +92,8 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
 ## 三、七类的实际进度与具体下一步
 
 下表基于[已有逐角色源码映射](../ARCHITECTURE_ZH.md#3-七个职责的实际进度和下一次实验)
-和上述两个未合并增量。每一行均须沿普通任务起点追踪到下一任务消费。
+和上述各个未合并增量。表内同一行可以包含不同 commit 的成果，不表示它们已共同运行；
+七个 head 也不等于七个已绑定 owner。每一行均须在同一组合版本沿普通任务起点追踪到下一任务消费。
 
 | 谱系 | 已有研究/工程实现 | 主要剩余缺口 | 下一项 HIA/集成工作与验收 |
 |---|---|---|---|
@@ -181,8 +196,9 @@ clip 为1-Lipschitz。输入、参数各一次最近舍入，加最终一次舍�
 
 1. **本轮完成的数值切片：** 真正HIA向量多头、完整预校验、精确oracle、可复现构建、
    scalar/batch/NumPy成本。本轮结果以README中的实际运行记录为准。
-2. **统一生产执行：** 复用typed-owner、next-use及robust-credit已接通的CJ06和可选Agentd学习入口。
-   将显式role→kernel/state/model ABI/update objective映射接入默认安装与真实Worker；在同包同代验证
+2. **统一生产执行：** 先组合typed-owner、next-use及robust-credit各自已验证的接口，禁止把分支成果直接相加。
+   新affine参数须建立真实CAS布局与runtime身份；signed的±520Q合法域不能直接进入旧±8Q receipt。
+   再将显式role→kernel/state/model ABI/update objective映射接入默认安装与真实Worker；在同包同代验证
    外部任务、独立评价、实际下一次消费及跨服务恢复，不重复实现已有受控普通任务和冷读路径。
 3. **多时间尺度：** 动态核明确dt单位、事件时与可用时；MEM保持依赖至迟到反馈结清；
    兼容原Temporal的宽整数中间值，不能静默缩窄时间范围。
