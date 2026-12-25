@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.root.finite-recursive-ndu.once-intent.v2",
+  "execution_key": "GENERAL_NDU_V2_125",
+  "source_commit": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+  "independent_review_commit": "d72cb2f3aa7defa0a2482febbf6e5647463d099e",
+  "source_files": {
+    "ndu_exact_arithmetic_v1.js": {
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    },
+    "finite_ndu_control_v1.js": {
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa"
+    },
+    "finite_ndu_checks_v1.js": {
+      "bytes": 9646,
+      "sha256": "04a79143029135a5709ab75be94fb0b52cd484e7131ac63871c3fcbbfc441683"
+    }
+  },
+  "load_order": [
+    "ndu_exact_arithmetic_v1.js",
+    "finite_ndu_control_v1.js",
+    "finite_ndu_checks_v1.js"
+  ],
+  "entry": "runFiniteNduChecksV1(makeFiniteNduControlV1, makeNduRationalV1)",
+  "expected_vector": {
+    "requests": 22,
+    "complete": 14,
+    "rejected": 8,
+    "actions": 44,
+    "atoms": 56,
+    "states": 33,
+    "policies": 10,
+    "q32_products": 6,
+    "neural_units": 2
+  },
+  "scope": "One fixed20-case pure JavaScript call; all22 API observations persisted; no model, H, host IO, old qualification or LP replay.",
+  "first_execution_of_this_candidate": true,
+  "automatic_retry": false,
+  "prior_original_v1_executed": false,
+  "actual": null
+}
