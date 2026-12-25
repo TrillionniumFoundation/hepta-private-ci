@@ -1,0 +1,172 @@
+{
+  "schema": "ndu.worker.current-root-successor.core.v12",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
+  "parent_index": "6ac638af075bd257058439597e68113a5c69d2e3",
+  "parent_source_publication": "89bab5b51138f6c9e6309de051c9960741b77326",
+  "actual_v11": {
+    "publication": "c1fc160ab0e8ae2b49674f26cf2574190edb02bc",
+    "H": {
+      "job_id": "1a2ae1653c2-d253-28017",
+      "request_digest": "40b7f526992cc50ee97e04ff08a9189c89a53457c54b3903b58129ecb240fb99",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    "files": {
+      "RESULT.json": {
+        "bytes": 1232451,
+        "sha256": "08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50"
+      },
+      "OUTPUT_MANIFEST.json": {
+        "bytes": 120,
+        "sha256": "8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"
+      }
+    },
+    "all121_sources_same": true,
+    "commands": 0,
+    "cases": 0,
+    "warm_macro_not_reached_by_this_program": true
+  },
+  "files": [
+    {
+      "name": "source_v1/byte_inputs.py",
+      "bytes": 9535,
+      "sha256": "1939da78339afcf995fe66173a3a952a9e346296f0b68a6a29c5f1c111c32e4a",
+      "blob": "02bdcb0b7c3c2518785dabc4daddf01db2875c64",
+      "lines": 245
+    },
+    {
+      "name": "source_v1/worker_inputs.py",
+      "bytes": 41033,
+      "sha256": "dde2a2b815e17ca332bd5ade35235373a7f1d5b342a7837563ff5d5c4e99209a",
+      "blob": "a6bcea9ef9979201291f0ef101cff50b2e242ff2",
+      "lines": 646
+    },
+    {
+      "name": "source_v1/run_stage.py",
+      "bytes": 4098,
+      "sha256": "0293456f8f8f4e79aabb03544d29700807c54502854001642ef008b3277d1e87",
+      "blob": "3518d059f1e879a9a70d02d30a0f813544eacc18",
+      "lines": 95
+    },
+    {
+      "name": "source_v1/worker_build.py",
+      "bytes": 20753,
+      "sha256": "8e3eee4477e7cc6ab5391a59c18a8c439ad0f0b757fe05edcfc4087bd7f47ce0",
+      "blob": "e3f3e7eab27c06096230c9812b5f7864f31167d3",
+      "lines": 334
+    },
+    {
+      "name": "source_v1/worker_disk.py",
+      "bytes": 13065,
+      "sha256": "028a630c6fb6c4d326786da526b999e681695a7aa99c284d0877b5edec98a68d",
+      "blob": "da4953fa62dd457eac447cb17f0853ea3e1dedf5",
+      "lines": 232
+    },
+    {
+      "name": "source_v1/worker_proc_observation.py",
+      "bytes": 8966,
+      "sha256": "81b8824e7cfa2b9239d28c4b48c006cf8032509c9fa1dfb0f93aa710bf00ed45",
+      "blob": "f6fe5cb57fdce67d30a1bb3e1aa4e776445a5adb",
+      "lines": 179
+    },
+    {
+      "name": "source_v1/HOST_RUNTIME_EPOCH.json",
+      "bytes": 5056,
+      "sha256": "dc2d160620127226fc35e51c82412307465b49c8a2a4402f4ae98fdbbf74b7e5",
+      "blob": "a6b60bc6877e3cb34e908d63b19a650a662d581b",
+      "lines": 132
+    },
+    {
+      "name": "CURRENT_ROOT_SUCCESSOR.patch",
+      "bytes": 16291,
+      "sha256": "9269e85ff2f5c0994e01f9ab2dbf2117c4274ab27321a70844cf2f447f38a5d7",
+      "blob": "1d6fe7d911dc46ee3696b69f495fa79baf8b1fce"
+    },
+    {
+      "name": "CORE_SCOPE_ZH.md",
+      "bytes": 2318,
+      "sha256": "d2d0fa824f18ab7619ea466acf553c0cecf4baff7a5f014490c5714e5a5cb125",
+      "blob": "adec0ddf6f8441bfd40f69d5a30b741cf530e591"
+    }
+  ],
+  "patch_targets": [
+    {
+      "name": "byte_inputs.py",
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "old_lines": 245,
+      "new_lines": 245
+    },
+    {
+      "name": "worker_inputs.py",
+      "hunks": 2,
+      "added": 67,
+      "deleted": 1,
+      "old_lines": 580,
+      "new_lines": 646
+    },
+    {
+      "name": "run_stage.py",
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "old_lines": 95,
+      "new_lines": 95
+    },
+    {
+      "name": "worker_build.py",
+      "hunks": 3,
+      "added": 20,
+      "deleted": 2,
+      "old_lines": 316,
+      "new_lines": 334
+    },
+    {
+      "name": "worker_disk.py",
+      "hunks": 6,
+      "added": 10,
+      "deleted": 9,
+      "old_lines": 231,
+      "new_lines": 232
+    },
+    {
+      "name": "worker_proc_observation.py",
+      "hunks": 2,
+      "added": 3,
+      "deleted": 1,
+      "old_lines": 177,
+      "new_lines": 179
+    },
+    {
+      "name": "HOST_RUNTIME_EPOCH.json",
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "old_lines": 132,
+      "new_lines": 132
+    }
+  ],
+  "scope": {
+    "same40": true,
+    "same10commands": true,
+    "same_numeric_limits": true,
+    "new_root14": true,
+    "old_epoch_six_and97_unchanged": true,
+    "authority_metadata_final_pending": true
+  },
+  "author_execution": {
+    "H": 0,
+    "host": 0,
+    "refs": 0,
+    "candidate": 0
+  }
+}
