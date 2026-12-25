@@ -1,0 +1,187 @@
+{
+  "build": {
+    "pin": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "source": "3d3bf602c07b096987f9574eb87e519e49f262d3eae69c97a459a862c7e24275",
+    "object_sha256": "68b36f6ecf66fcf883fa3e0e281028ce4c698a573c41d7c21edc8ad0b56822ce",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "code_bytes": 36842,
+    "size": 37680,
+    "core": "c43ba859b08db96d6d6fe22b289112a6d089d98a346914bb5dc8d844f587239c",
+    "assembler_identity": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "shared": "7fb60cff5167895c19ca56941e570e500c237b8e2ff8733d4fafca6714d15df0"
+  },
+  "records": [
+    {
+      "method": "transfer",
+      "model": "output",
+      "packet_bytes": 430048,
+      "model_digest": "0b4bf14a3d6c88113a53bf585a3bf60528952d2cc5ad8bc804a77abe38a26b46",
+      "words": 6100290,
+      "quotes": 2263296,
+      "guards": 6,
+      "execution": "073901e2190e30009e82d389cc486dce55bffd6b82bd9239a4446cee5f7b5061",
+      "output_class_digest": "b1bbe16ea87a3640f3617a867cc066b63e3fe147f6262850e789c6e27a8243c0",
+      "activation_error": [
+        {
+          "barrier_max": 1.7069124158552995e-07,
+          "barrier_mean": 7.068043249228662e-09,
+          "decoded_max": 4.936697221444297e-06
+        },
+        {
+          "barrier_max": 9.068929986977281e-07,
+          "barrier_mean": 1.8269896014156806e-08,
+          "decoded_max": 2.6228974054076648e-05
+        }
+      ],
+      "exact_correct": 2641,
+      "min_margin": 0.0012000324324901168,
+      "training": {
+        "correct": 2641,
+        "max_logit_error": 2.5477883669466905e-06,
+        "mean_max_error": 5.588151646040836e-07,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      },
+      "hia": {
+        "correct": 2641,
+        "max_logit_error": 4.119056910056873e-06,
+        "mean_max_error": 1.1549624304232167e-06,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      }
+    },
+    {
+      "method": "write",
+      "model": "output",
+      "packet_bytes": 430048,
+      "model_digest": "3fbc20f49f7627b0ac737db28008d66c8d00314a78c32e153fbb471cc4721b7b",
+      "words": 6100290,
+      "quotes": 2263296,
+      "guards": 6,
+      "execution": "53401c19e83703b3e499e7eb5874c771e1112d3c9b4c2a59c0e995a5df3a048f",
+      "output_class_digest": "7b7b48ddde7cc3e8004695eddf3a2edbf9a88ff1b53816ba0545e315c726bed3",
+      "activation_error": [
+        {
+          "barrier_max": 1.7069124158552995e-07,
+          "barrier_mean": 6.923064748418717e-09,
+          "decoded_max": 4.936697221444297e-06
+        },
+        {
+          "barrier_max": 1.10430159860897e-06,
+          "barrier_mean": 1.8345906952609083e-08,
+          "decoded_max": 3.193838525541309e-05
+        }
+      ],
+      "exact_correct": 2642,
+      "min_margin": 0.000494994967032536,
+      "training": {
+        "correct": 2642,
+        "max_logit_error": 2.301509984425909e-06,
+        "mean_max_error": 5.462641324700154e-07,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      },
+      "hia": {
+        "correct": 2642,
+        "max_logit_error": 8.34228816359861e-06,
+        "mean_max_error": 1.7087761940629581e-06,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      }
+    },
+    {
+      "method": "transfer",
+      "model": "feedback",
+      "packet_bytes": 430048,
+      "model_digest": "f763071f6012bae4f604d8e26a5e6a75e196db997e246bdd3a64ed66fc2e3253",
+      "words": 6100290,
+      "quotes": 2263296,
+      "guards": 6,
+      "execution": "b629675078a80edfd00ae594a635017d0c7fbab0c5006de598d54b3b80b88114",
+      "output_class_digest": "0c658b8df0e35b347b3d0ff8d5c4d65afbe0329ed7725211ea33676261aabee1",
+      "activation_error": [
+        {
+          "barrier_max": 2.596351558192822e-07,
+          "barrier_mean": 7.213952744932966e-09,
+          "decoded_max": 7.509114940074113e-06
+        },
+        {
+          "barrier_max": 1.7059370556182785e-06,
+          "barrier_mean": 1.9479670560471458e-08,
+          "decoded_max": 4.93387630448594e-05
+        }
+      ],
+      "exact_correct": 2401,
+      "min_margin": 1.9472183092283935e-05,
+      "training": {
+        "correct": 2401,
+        "max_logit_error": 2.7614381807872235e-06,
+        "mean_max_error": 5.962492912021711e-07,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      },
+      "hia": {
+        "correct": 2401,
+        "max_logit_error": 6.848093535877231e-06,
+        "mean_max_error": 1.6991249380857113e-06,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      }
+    },
+    {
+      "method": "write",
+      "model": "feedback",
+      "packet_bytes": 430048,
+      "model_digest": "8303d0785f169a72d4ac7bb88e85f5d1ffde0fab0f4e23670ed281bd3bd51f9f",
+      "words": 6100290,
+      "quotes": 2263296,
+      "guards": 6,
+      "execution": "5cde492061f79ed335b0078b536f86f03cd98599e46a59e85fb58405d23b8774",
+      "output_class_digest": "6a6f292fb7e60123ffd4f915bdb91e03235598a1b44001a0e2ce19b914a5a5e2",
+      "activation_error": [
+        {
+          "barrier_max": 1.7967157894815955e-07,
+          "barrier_mean": 8.064687480438348e-09,
+          "decoded_max": 5.196424704201341e-06
+        },
+        {
+          "barrier_max": 9.634836874994335e-07,
+          "barrier_mean": 1.4344940216027365e-08,
+          "decoded_max": 2.7865678395633253e-05
+        }
+      ],
+      "exact_correct": 2564,
+      "min_margin": 0.00019278001041866943,
+      "training": {
+        "correct": 2564,
+        "max_logit_error": 2.619244148238664e-06,
+        "mean_max_error": 5.161614318120081e-07,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      },
+      "hia": {
+        "correct": 2564,
+        "max_logit_error": 5.384141941844334e-06,
+        "mean_max_error": 1.6191460987519908e-06,
+        "changed": 0,
+        "changed_rows": [],
+        "margin_checked": 2947,
+        "all_with_global_gap": 2947
+      }
+    }
+  ]
+}
