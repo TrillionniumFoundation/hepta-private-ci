@@ -1,0 +1,373 @@
+{
+  "schema": "ndu.worker.joint-forty-fixed-plan.v6",
+  "actual": null,
+  "profile": [
+    {
+      "id": "P01",
+      "name": "evaluator::tests::explicit_profile_invalid_weights_reject_in_every_candidate_branch",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    },
+    {
+      "id": "P02",
+      "name": "evaluator::tests::explicit_profile_valid_weights_preserve_single_candidate_recommendations",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    },
+    {
+      "id": "P03",
+      "name": "evaluator::tests::explicit_profile_scalarization_allows_a_nondominated_tradeoff",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    },
+    {
+      "id": "P04",
+      "name": "evaluator::tests::explicit_profile_root_objective_uses_an_absolute_resource_ceiling",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    },
+    {
+      "id": "P05",
+      "name": "owner::tests::explicit_profile_owner_rejects_invalid_weights_before_store_creation",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    },
+    {
+      "id": "P06",
+      "name": "owner::tests::explicit_profile_owner_accepts_valid_single_axis_weights",
+      "target": "codex-hepta-ndu --lib",
+      "expected": "ok"
+    }
+  ],
+  "borrow": [
+    {
+      "id": "C01",
+      "source": "borrow_ok.rs",
+      "expected_exit": 0,
+      "expected_code": null,
+      "source_pin": {
+        "bytes": 643,
+        "sha256": "22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0"
+      },
+      "real_worker_ndu_rlibs": true,
+      "primary_operation_line": 6
+    },
+    {
+      "id": "C02",
+      "source": "borrow_mutation_rejected.rs",
+      "expected_exit": 1,
+      "expected_code": "E0502",
+      "source_pin": {
+        "bytes": 302,
+        "sha256": "af0b1497ddf5db869b8ed1904b6000fd1fef5a5719b10dc5a663ec4ce18b4064"
+      },
+      "real_worker_ndu_rlibs": true,
+      "primary_operation_line": 6
+    },
+    {
+      "id": "C03",
+      "source": "borrow_escape_rejected.rs",
+      "expected_exit": 1,
+      "expected_code": "E0515",
+      "source_pin": {
+        "bytes": 270,
+        "sha256": "5e87a6e98d7c9c55dbe8a63ebdb617d91947af60258e1726a72234b870754439"
+      },
+      "real_worker_ndu_rlibs": true,
+      "primary_operation_line": 6
+    },
+    {
+      "id": "C04",
+      "source": "event_write_rejected.rs",
+      "expected_exit": 1,
+      "expected_code": "E0594",
+      "source_pin": {
+        "bytes": 234,
+        "sha256": "eacde52bfa7eea172905e71c07be5acbc9e0d08d1031ce40a936231267560692"
+      },
+      "real_worker_ndu_rlibs": true,
+      "primary_operation_line": 6
+    }
+  ],
+  "worker_paths": [
+    {
+      "id": "W01",
+      "name": "observed_path_tests::observed_path_borrows_successful_events_and_keeps_all_gaps",
+      "artifact": "generation_execution",
+      "expected": "ok"
+    },
+    {
+      "id": "W02",
+      "name": "observed_path_tests::observed_path_does_not_log_pre_begin_rejections",
+      "artifact": "generation_execution",
+      "expected": "ok"
+    },
+    {
+      "id": "W03",
+      "name": "observed_path_tests::observed_path_retains_validator_failure_and_modeled_charge",
+      "artifact": "generation_execution",
+      "expected": "ok"
+    },
+    {
+      "id": "W04",
+      "name": "observed_path_tests::observed_path_keeps_unknown_terminal_and_does_not_retry",
+      "artifact": "generation_execution",
+      "expected": "ok"
+    }
+  ],
+  "memory": [
+    {
+      "id": "M01",
+      "name": "model_worker::tests::ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "artifact": "codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "M02",
+      "name": "model_worker::tests::ordinary_failed_run_total_memory_overrun_fences_the_worker",
+      "artifact": "codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "M03",
+      "name": "model_worker::tests::ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency",
+      "artifact": "codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    }
+  ],
+  "memory_inner_cases": [
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 512,
+      "expected": "Succeeded; returned selected memory 1024; driver calls 1"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 3072,
+      "expected": "Succeeded at aggregate 4096; returned selected memory 3072"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 3073,
+      "expected": "ModelCapacity; poisoned; next run/unload IndeterminateLifecycle; driver calls remain 1"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": "u64::MAX",
+      "expected": "checked sum overflow -> ModelCapacity and poison; not wrapped pass"
+    },
+    {
+      "test": "ordinary_failed_run_total_memory_overrun_fences_the_worker",
+      "driver_terminal": true,
+      "driver_succeeded": false,
+      "reported": 3073,
+      "expected": "ModelCapacity retained; failed terminal cannot bypass memory fence"
+    },
+    {
+      "test": "ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency",
+      "cancelled": true,
+      "expected": "Cancelled; no driver call; returned resident 1024; zero tokens; not poisoned"
+    }
+  ],
+  "total_qualification_cases": 40,
+  "total_owned_commands": 10,
+  "partial_memory_result_unknown_until_complete_command": true,
+  "scope": "real crate APIs with finite test drivers; no physical model/MAC/decoder/law claim",
+  "historical_original_plan": {
+    "name": "ORIGINAL_VALIDATION_PLAN.json",
+    "bytes": 7017,
+    "sha256": "5e651e4d4bc1cd7b52ff7114fd5990079f227f5bf338ea87d1287ad1aa0b1c72",
+    "blob": "21162baf4b9aa29a27a6717185c3e53cbe0598f6",
+    "provenance": "unchanged_frozen_v2",
+    "source_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/source_v1/ORIGINAL_VALIDATION_PLAN.json",
+    "scope": "Historical eight-case source plan only; current fixed selectors are the explicit 17 cases above."
+  },
+  "audio": [
+    {
+      "id": "A01",
+      "name": "audio_text_completion::tests::audio_report_completion_keeps_payload_identity_and_partial_work",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A02",
+      "name": "audio_text_completion::tests::audio_report_rejects_foreign_request_and_decision_bindings",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A03",
+      "name": "audio_text_completion::tests::audio_report_rejects_incomplete_decoder_media_and_cleanup",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A04",
+      "name": "audio_text_completion::tests::audio_report_rejects_changed_input_checkpoint_and_cost_rows",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A05",
+      "name": "audio_text_completion::tests::audio_report_rejects_stale_whole_artifact_digest",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A06",
+      "name": "audio_text_completion::tests::audio_report_reader_rejects_link_oversize_and_duplicate_known_field",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A07",
+      "name": "audio_text_completion::tests::audio_report_contract_rejects_refine_cancelled_and_foreign_payload",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A08",
+      "name": "audio_text_completion::tests::audio_report_existing_session_seals_or_stops_without_refunding_modeled_units",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A09",
+      "name": "audio_text_completion::tests::audio_report_zero_prefix_is_not_prompt_token_identity",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A10",
+      "name": "audio_text_completion::tests::audio_report_rejects_prompt_tokens_substituted_for_zero_prefix",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A11",
+      "name": "audio_text_completion::tests::audio_report_rejects_history_not_final_canvas_and_earlier_prefix_change",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A12",
+      "name": "audio_text_completion::tests::audio_report_rejects_linear_frontend_gap_with_valid_row_lengths",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A13",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_exact_memory_is_unsupported_without_attach",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A14",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_resource_grant_is_checked_before_attach",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A15",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_observation_never_claims_future_enforcement",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A16",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_cancel_consumes_one_create_only_attempt",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A17",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_partial_attach_is_never_replayed",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A18",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_exit_zero_without_echild_stays_indeterminate",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A19",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_ready_bytes_are_rechecked_before_attach",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A20",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_control_json_is_canonical_and_bound_to_source",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A21",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_terminal_invalidates_one_shot_residency",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A22",
+      "name": "audio_text_completion::owner_driver::tests::audio_owner_reaped_peak_is_cumulative_and_may_grow",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    },
+    {
+      "id": "A23",
+      "name": "audio_text_completion::owner_driver::io::audio_owner_io_reserves_remaining_before_payload_read",
+      "artifact": "same codex_hepta_infer_worker_host lib profile.test=true",
+      "expected": "ok"
+    }
+  ],
+  "original17_semantics_and_names_unchanged": true,
+  "audio_scope": "Linux real codex-hepta-infer-worker-host --lib test artifact, synthetic typed observations and real bounded files. No actual model/decoder/memory-profile qualification.",
+  "audio_commands": [
+    {
+      "name": "audio_23_list",
+      "args": [
+        "<artifacts.lib_test.path>",
+        "audio_text_completion::",
+        "--list",
+        "--color",
+        "never"
+      ],
+      "seconds": 10,
+      "stdout_cap": 1048576,
+      "stderr_cap": 1048576,
+      "expected_exit": 0
+    },
+    {
+      "name": "audio_23_run",
+      "args": [
+        "<same artifacts.lib_test.path>",
+        "audio_text_completion::",
+        "--test-threads=1",
+        "--color",
+        "never",
+        "--format",
+        "pretty"
+      ],
+      "seconds": 30,
+      "stdout_cap": 1048576,
+      "stderr_cap": 1048576,
+      "expected_exit": 0
+    }
+  ],
+  "audio_complete_added_owner_files": 10,
+  "audio_upstream_six_files_scope": "receipts and streams only"
+}

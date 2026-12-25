@@ -1,0 +1,116 @@
+--- a/source_v1/worker_disk.py
++++ b/source_v1/worker_disk.py
+@@ -1,22 +1,24 @@
+-"""Account original Cargo assets, retained failed v1/v2/v3/v4, and a distinct owned v5."""
++"""Seven complete roots; explicit v6 limits and completion-clock sample custody."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+ import os
+ import stat
++import time
+ from byte_inputs import require, check_time, stamp, read_file
+ from cargo_disk import CargoDisk
+ from worker_inputs import RUN_ROOT
+ 
+ GIB = 1024 ** 3
+-AGGREGATE_LIMIT = 8 * GIB
+-NEW_ROOT_LIMIT = 6 * GIB
+-MINIMUM_FREE = 8 * GIB
++AGGREGATE_LIMIT = 20 * GIB
++NEW_ROOT_LIMIT = 12 * GIB
++MINIMUM_FREE = 12 * GIB
+ RETAINED_ROOTS = {
+     "retained_failed_v1": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1"),
+     "retained_failed_v2": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+     "retained_failed_v3": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+     "retained_failed_v4": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
++    "retained_failed_v5": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
+ }
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+@@ -40,6 +42,8 @@
+         self.retained_metadata = {}
+         self.last = None
+         self.peak = 0
++        self.samples_attempted = self.samples_completed = self.sample_wall_ns = 0
++        self.last_completed_ns = self.last_completed_source = None
+ 
+     def license_link(self, path, relative, root, label, st, deadline):
+         require(relative in (COPY_LINK, NEW_LINK), "no_other_owned_symlink")
+@@ -128,11 +132,11 @@
+                             require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                     add_identity(relative, st)
+                     row["bytes"] += st.st_size
+-                    if label == "new_v5":
+-                        require(row["bytes"] <= NEW_ROOT_LIMIT, "new_owned_root_6GiB")
++                    if label == "new_v6":
++                        require(row["bytes"] <= NEW_ROOT_LIMIT, "new_owned_root_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_six_roots_8GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_seven_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -153,31 +157,55 @@
+ 
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
++        require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
++                "same_seven_root_meter_sample_cap")
++        self.samples_attempted += 1
++        started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+-                     "aggregate_bytes": None, "first_error": None}
++                     "aggregate_bytes": None, "first_error": None,
++                     "sample": self.samples_attempted, "started_ns": started,
++                     "completed_ns": None, "finished_ns": None, "wall_ns": None,
++                     "deadline": deadline}
+         try:
+             old = self.base.sample(root, deadline, strict)
+             self.last["old_assets_bytes"] = old
+             total = old
+             for label, retained in RETAINED_ROOTS.items():
+                 total += self.scan(retained, label, deadline, True, total)
+-            new = self.scan(RUN_ROOT, "new_v5", deadline, strict, total)
+-            self.last.update(aggregate_bytes=total + new, complete=True)
++            new = self.scan(RUN_ROOT, "new_v6", deadline, strict, total)
++            check_time(deadline)
++            completed = time.monotonic_ns()
++            self.last.update(aggregate_bytes=total + new, complete=True, completed_ns=completed)
++            self.samples_completed += 1
++            self.last_completed_ns = completed
++            self.last_completed_source = {"root": str(root), "complete": True,
++                "sample": self.samples_attempted, "started_ns": started,
++                "completed_ns": completed, "aggregate_bytes": total + new,
++                "old_assets_bytes": old, "seven_roots": [str(root),
++                    *(str(v) for v in RETAINED_ROOTS.values()), str(RUN_ROOT)],
++                "scope": "complete seven-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+             raise
++        finally:
++            self.last["finished_ns"] = time.monotonic_ns()
++            self.last["wall_ns"] = self.last["finished_ns"] - started
++            self.sample_wall_ns += self.last["wall_ns"]
+ 
+     def __call__(self, root):
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v5", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v6", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                 "new_root_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "new_root": str(RUN_ROOT), "retained_metadata": self.retained_metadata,
+                 "peak_sum_bytes": self.peak, "last": self.last,
+-                "new_license_identity": self.license_identities.get("new_v5"),
++                "samples_attempted": self.samples_attempted, "samples_completed": self.samples_completed,
++                "sample_wall_ns": self.sample_wall_ns, "last_completed_ns": self.last_completed_ns,
++                "last_completed_source": self.last_completed_source,
++                "new_license_identity": self.license_identities.get("new_v6"),
+                 "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
