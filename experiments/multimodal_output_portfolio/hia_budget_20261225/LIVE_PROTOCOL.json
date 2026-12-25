@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.hia-budget.live-inference.protocol.v1",
+  "elf_sha256": "eb552ed77389de7c7258df948f460a843e450d350b4b0e9b7e35deeb9f2d1a6f",
+  "source_sha256": {
+    "infer_qvi_policy.py": "a16e08f292e37e8df534a6cfe8a79846ff3cd24c70b7209c06417efc51de95b8",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "moment_profile.py": "c5f9639ee13e90fcc82270f0c7777b3ecabc72b944937e809bcc83573754fec7",
+    "visible_state.py": "d74961e7095338467bef4d82d53fd97d501d39724a7782da730b9eecaf2043eb",
+    "visible_moment_critic.py": "22a1b6433def7dd0baf741b7c358aed6fa21ecc0aa10b2ef79b20a6e0640b3e7"
+  },
+  "runs": {
+    "fixed_eta4_seed17": {
+      "arm": "fixed",
+      "checkpoint_sha256": "091c59e7cee30d6dab7bc386d9adc4eb52e471e73ee0126af1255b7e12231dbe",
+      "validation_sha256": "d6c7013a73cc5ac8f613ef465175e5d4985b16c378260f485cced7cb388ab068",
+      "policies": {
+        "policy_ridge_0p1.npz": "f669deee973fa0fed4a23af719afdeab78e76df4e4b3bfb1311d34d0ea387f2f",
+        "policy_ridge_1.npz": "a9b4a381afcc1d54ae4720375d309a8a73c3aeadb123efada1c9063e7347dce3",
+        "policy_ridge_10.npz": "9d69200d3cff1321effae26862257ee64e93cef20db5c16c44eded48e85fdf0c"
+      }
+    },
+    "conditioned_eta4_seed17": {
+      "arm": "conditioned",
+      "checkpoint_sha256": "cce107c934a3b4155b23526a887cd1ae164547e07b3626d0364b002a6e7abd7d",
+      "validation_sha256": "edbf50122f278232c42d3dae6f7b820b81d2df86bd352dc28952a873488d256e",
+      "policies": {
+        "policy_ridge_0p1.npz": "e2aa61bfbe4197ba38f4859576c9fb56078abeff064b2a09357a7127f0e23014",
+        "policy_ridge_1.npz": "1e1a9f6415b20325e6ae92b5d54b6827153871ca955c5e28b8d8bd64763b5677",
+        "policy_ridge_10.npz": "9ff6d1e90a071917152d3b4b305a2184ca83cda63293087b7674e7c228bfba8d"
+      }
+    },
+    "fixed_eta4_seed71": {
+      "arm": "fixed",
+      "checkpoint_sha256": "c4ecd08cb74680e80bade00ee8634cbca03d15fdf1a5abc3e9e1bd25192b4945",
+      "validation_sha256": "55ff2115424cf070a1912886dc218d646541fdc9c97395a259e2f6d4f23318f4",
+      "policies": {
+        "policy_ridge_0p1.npz": "8a865fa2f1228048ff44e7fafd223808552f5f377db7eb804d70be90d7e9ce01",
+        "policy_ridge_1.npz": "80bb66970d03012d9baa1a0c0694bc40835317ce32611ec3b1f5f73bfccd40e9",
+        "policy_ridge_10.npz": "ce92f097bef8c410a335e9c4dbe194df6080c2804e4788e053854f4a676811f1"
+      }
+    },
+    "conditioned_eta4_seed71": {
+      "arm": "conditioned",
+      "checkpoint_sha256": "bfbae3642444a94489af301d59878a9cd74872efe364bf143cca8da86e0b8e9d",
+      "validation_sha256": "3c93fe9cf5d8758724b1f89f6e232ca95e7e84adcaad306a6f6a75eb2097a40d",
+      "policies": {
+        "policy_ridge_0p1.npz": "66fe483f3a938a8a9fcc9aa239d69500f0ab12bcc55f142ccbcb130fe88b4c3d",
+        "policy_ridge_1.npz": "3fceb218bae615e8f22ae38ca58c25e73e20724a05bdc8c6661da569a163fd16",
+        "policy_ridge_10.npz": "f154f24af0f9f403af64f84bb48f3ecc81a64f580b1ce2e7acb61ed0ba0ded59"
+      }
+    }
+  },
+  "rows_per_run": 256,
+  "reference": "unchanged target-free lazy Python inference",
+  "equality": "all raw output bits, exit depths, charged work, controller calls and tick counts",
+  "native_image": "exact SHA then sealed memfd; Linux x86_64 SysV research execution",
+  "native_calls": "each legal-menu query invokes the actual machine function, never a table or cache",
+  "confirmation_read": false,
+  "labels_or_targets_parsed": false,
+  "model_or_policy_training": false,
+  "production_adopt": false,
+  "speedup_claim": false
+}
