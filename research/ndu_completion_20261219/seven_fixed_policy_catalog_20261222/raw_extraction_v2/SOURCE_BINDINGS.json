@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.seven-policy.raw-extraction.source-bindings.v2",
+  "source_only": true,
+  "parent": {
+    "source": "38f94a493af0a76f40ab94616b791fdcb5249acf",
+    "bytes": 23060,
+    "sha256": "fab25e6cbab8243f4186d2c5d5da49421f5869b0b832e56ec2a5d5f6707ae915",
+    "executed": false,
+    "status": "Retained unexecuted producer-v3-bound extractor; its producer failed before scoring."
+  },
+  "producer": {
+    "source_root": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/source_v4",
+    "output": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/run_v4",
+    "schema": "hepta.seven-fixed-endpoint-rescore.result.v1",
+    "source_revision": 4,
+    "runtime_payloads": 23,
+    "source_freeze": {
+      "blob": "3167da49d6781826072c131ee4a04b017026114d",
+      "bytes": 3017,
+      "sha256": "50d329aa44215632f9321b1ee744994e4cb4dc977b4dc7d64d87ea55c6c2fe41"
+    },
+    "source_manifest": {
+      "blob": "ba82b2eea09c4ed77ea2189e0a1bc04ebd768338",
+      "bytes": 8379,
+      "sha256": "1b88240efe6d752cb028fa3ea5a919ae4ec4c104d1745a50a1f9eff7f6faf4c9"
+    },
+    "delivery_index": {
+      "blob": "e49d0e394d50b7d401a699035e309436c95536aa",
+      "bytes": 17990,
+      "sha256": "68df546b8d32067f6c89d2344a6cdf1a6f72bb5619cdea9234503ee92646bcd7"
+    },
+    "actual_H": null,
+    "actual_RESULT": null,
+    "actual_tables": null
+  },
+  "LP": {
+    "delivery_index": {
+      "blob": "15d8b131e71db200e602f20b8da1009384a28bdb",
+      "bytes": 6555,
+      "sha256": "a0d007193a450b4406a462e6954907dd325178c3fe4f2eb4dcbc4610beca45f4"
+    },
+    "identity_blob": "a28baa9411c53f7a4a5640387483711a0e9ee051",
+    "packet_blob": "fa1e6e6fbc800d3c9e918a3fb81f74ac715e8a34",
+    "catalog_blob": "b1b2a2877da82d3ccc88a55632439e06fdcb395f",
+    "qualification_scope": "Existing twelve LP cases do not qualify this extractor or its raw-output adapter."
+  },
+  "revision": {
+    "Python_hunks": 7,
+    "added_lines": 12,
+    "deleted_lines": 11,
+    "changes": "v2 source/output roots; fixed producer-v4 root/revision/freeze; RESULT6MiB and shared40MiB; explicit version fields. ZIP/math/IDs/CRC/remaining caps unchanged."
+  }
+}

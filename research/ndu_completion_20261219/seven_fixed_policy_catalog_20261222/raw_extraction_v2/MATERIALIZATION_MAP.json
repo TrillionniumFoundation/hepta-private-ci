@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.seven-policy.raw-extraction.materialization-map.v2",
+  "Root_only": true,
+  "create_only": true,
+  "source_root": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2",
+  "required_directories": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2",
+      "purpose": "Root ordinary source materialization from this package's immutable blobs",
+      "must_be_canonical": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-result-282018167c22-v2",
+      "purpose": "Root ordinary create-only preparation of the output parent; no extraction result is fabricated",
+      "must_be_canonical": true
+    }
+  ],
+  "script": {
+    "path": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2/extract_catalog.py",
+    "blob": "c25f9a7d2858dcdf40d30572fc766526a8520c5b",
+    "bytes": 23118,
+    "sha256": "b05780d22fafb55cf0d30f964c92325de162c1762001f275a9fb2ffd2b5358c5"
+  },
+  "actual_plan": {
+    "path": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-source-282018167c22-v2/ACTUAL_PLAN.json",
+    "actual_pin": null,
+    "created_only_after_closed_producer": true
+  },
+  "result_root": {
+    "path": "/home/qian-qi/.cache/ndu-seven-policy-lp-extract-result-282018167c22-v2/result_v1",
+    "must_be_absent_before_dispatch": true,
+    "created_by": "extract_catalog.py OUTPUT.mkdir(exist_ok=False)"
+  },
+  "directory_receipts": null,
+  "source_materialization_receipt": null,
+  "H": null
+}
