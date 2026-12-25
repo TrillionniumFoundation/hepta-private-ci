@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.cell-colab-vector-readout.v1",
+  "observed_at": "2026-12-25T13:37:51.781074+00:00",
+  "compiler_reference_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "compiler_subset_sha256": "1a73d59b27e0b9b95a635d468f4e93759eca71d9616938a83abfb6386c4e7f68",
+  "python_version": "3.13.18",
+  "machine": "x86_64",
+  "compiled_on_cloud": true,
+  "compile_ns": 291925964,
+  "test_exit_code": 0,
+  "test_subprocess_ns": 989170762,
+  "tests_observed": 11,
+  "source_manifest": [
+    {
+      "path": "readout.hepta",
+      "bytes": 7189,
+      "sha256": "15793b1c52bef6d0e3549762d77f84870635c170da4fc0b58f4e237eddea3f17"
+    },
+    {
+      "path": "adapter.py",
+      "bytes": 5465,
+      "sha256": "9a4c2cec11317df9245d1211aa2d8493fac965ba78abe02c73918795217d219e"
+    },
+    {
+      "path": "test_adapter.py",
+      "bytes": 7818,
+      "sha256": "748e0050c6d0c5812b4b8945413c4727953a94570773dc050a96b640cbe4c3b2"
+    }
+  ],
+  "native_sha256": "d6d24a02e2f84a716118dcbdc07dbf6d4b71755f5e231e97bc060cd3f3b2b2ab",
+  "build_claims": {
+    "standalone_core_reverified": true,
+    "direct_machine_code": true,
+    "llvm_ir_used": false,
+    "llvm_codegen_used": false,
+    "assembler_used": false,
+    "source_ast_required": false,
+    "rust_reference_required": false,
+    "rust_codegen_used": false,
+    "c_codegen_used": false,
+    "fallback_used": false,
+    "external_linker_used": true,
+    "native_execution_qualified": false,
+    "backend_refinement_proved": false,
+    "whole_language_soundness_proved": false,
+    "self_hosted": false,
+    "foreign_buffer_entrypoints_exposed": true
+  },
+  "scope": "actual source compilation and finite native tests; no general RSI or universal refinement claim",
+  "benchmarks": [
+    {
+      "rows": 128,
+      "features": 24,
+      "heads": 6,
+      "repetitions": 30,
+      "elapsed_ns": 105857464,
+      "ns_per_call": 3528582.1333333333,
+      "includes": "packing, allocation, source and guard checks, FFI, native kernel, decoding, equality assertion",
+      "excludes": "compilation and process startup"
+    },
+    {
+      "rows": 1024,
+      "features": 64,
+      "heads": 16,
+      "repetitions": 5,
+      "elapsed_ns": 476908825,
+      "ns_per_call": 95381765.0,
+      "includes": "packing, allocation, source and guard checks, FFI, native kernel, decoding, equality assertion",
+      "excludes": "compilation and process startup"
+    }
+  ]
+}

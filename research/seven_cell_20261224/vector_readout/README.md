@@ -1,0 +1,97 @@
+# HIA 批量多头读出：真实向量、完整预校验与成本对照
+
+2026-12-25。整体七谱系判断、近期研究、数学条件和产品接入计划见
+[AUDIT_AND_PLAN_ZH.md](AUDIT_AND_PLAN_ZH.md)。本目录是该计划中已执行的数值切片。
+
+## 实际改变
+
+旧 SITE 研究已证明原49参数头的范围与投影会限制可达到的预测误差。
+本实现提供最多1024行、64特征、16头的一次HIA调用，输入向量在各头间共享，
+系数及bias范围扩大到[-8,8]，最终输出裁剪到[0,1]。它没有增加新的观察信息。
+训练仍是独立Python参考过程；当前代码没有接入默认Agentd，也不替代实际stem编码器。
+
+[readout.hepta](readout.hepta) 经 Hepta
+`62649f3b05e84ef1309837de52958ca6df8fb923` 的宿主编译器直接生成x86机器码，
+外部工具只负责ELF链接。编译器仍由Python宿主运行，本轮没有证明编译器自举或通用正确性。
+[adapter.py](adapter.py)负责真实缓冲区分配、数值域检查、guards和结果解码。
+
+### ABI
+
+`readout(rows:usize, features:usize, heads:usize, weights:readbuf, inputs:readbuf, outputs:mutbuf) -> u32`
+
+每个buffer在C边界展开为(pointer,byte_length)，C返回值必须用`uint64`接收：
+高32位为foreign wrapper状态，低32位为HIA Core状态，二者不能混淆。
+Q=2^24；输入按`x_q24+Q`、系数按`w_q24+8Q`编码为u64 little-endian。
+每个head的bias是该行最后一项。输入范围[-1,1]，输出按row×head排列。
+
+| Core状态 | 含义 |
+|---|---|
+| 0 | 成功 |
+| 1 | shape或source精确长度错误 |
+| 2 | 输出容量不足 |
+| 3 | 任一weight/bias超界 |
+| 4 | 任一feature超界 |
+
+foreign wrapper另外检查extent、null、地址范围与mutable alias。
+shape、长度和所有数值先验通过后才写第一个输出。包括最后坐标非法、rows=0但weights非法，
+均保持全部输出字节；成功时保留未用的尾部。
+输入必须在调用期间稳定，外部调用者仍负责提供真实、有效、无并发修改的存储。
+
+点积只在最后一次除Q时取nearest ties-to-even。整个合法域的累加界为
+`520Q² < 2^58`，signed i64足够。形状验证在任何尺寸乘法之前，避免先溢出后检查。
+
+## 本轮实际验证
+
+- 本地Python3.12/x86：11/11测试，96组随机矩阵分别等于Fraction与Python整数oracle；
+  最大1024×64×16形状、舍入、极值、最后坐标消费、失败原子性和真实ABI拒绝均执行。
+- 专用Colab CPU/Python3.13/x86：重新从同字节HIA源码编译，原版11项测试全部通过。
+  云编译约0.292秒；两地ELF摘要不同，分别记录，未声称二进制逐位可重现。
+- [REVIEW.md](REVIEW.md)记录作者关系、数值界、源码摘要和验证边界。
+  [local_tests.txt](results/local_tests.txt)、[colab_tests.txt](results/colab_tests.txt)
+  为实际测试输出；[colab_core.json](results/colab_core.json)为云构建/调用记录。
+
+### 相同矩阵的调用成本
+
+[benchmark.py](benchmark.py)固定256行×12特征×7头，1792个输出逐位一致。
+7次计时样本的中位数见[原始计时](results/local_benchmark.json)。
+
+| 路径 | 批量一次 | 逐行逐头1792次 | 逐标量/批量 |
+|---|---:|---:|---:|
+| 预先打包的原生FFI | 0.5731 ms | 3.9780 ms | 6.94 |
+| 完整Python adapter | 1.6354 ms | 37.4513 ms | 22.90 |
+
+同输入NumPy float64矩阵基线为0.01588 ms。当前HIA批量路径依然明显更慢，
+收益来自减少小调用和重复宿主工作，不能解释成胜过BLAS或端到端Agentd加速。
+完整adapter计入打包、分配、来源/guards核对、FFI与解码；不含编码器、训练、网络和持久I/O。
+云侧另外测得128×24×6完整调用平均3.529ms，最大形状平均95.382ms；
+它们是不同硬件与形状，不能直接与本地表作加速比。
+
+## 复现入口
+
+在固定Hepta提交的完整干净源码检出上构建，需Python和Linux x86-64系统链接器：
+
+```bash
+python -B research/seven_cell_20261224/vector_readout/build.py \
+  --compiler /path/to/Hepta \
+  --out /tmp/hepta-vector/readout.so \
+  --receipt /tmp/hepta-vector/build.json
+python -B research/seven_cell_20261224/vector_readout/test_adapter.py \
+  /tmp/hepta-vector/readout.so -v
+python -B research/seven_cell_20261224/vector_readout/benchmark.py \
+  /tmp/hepta-vector/readout.so /tmp/hepta-vector/benchmark.json
+```
+
+`build.py`核对compiler HEAD与tracked文件。源码检出应保留真实`pyproject.toml`、
+`hepta/`、`docs/`和所需`examples/hia_bootstrap/`；安装包则使用原包的`hepta/_data/`布局。
+不得通过伪造marker跳过资源身份。基准另需NumPy。
+
+本目录只有research Python/HIA/Markdown变更；仓库formatter入口检查返回无适用格式化组。
+没有运行Rust workspace gate，不能把上述数值测试替代产品测试。
+
+## 任务数据实验
+
+采用[预先冻结协议](PROTOCOL.md)：SITE只是曝光开发重放；UCI849 Tetouan采用因果窗口、
+40/20/40时间切分、至少22行purge、训练侧归一化、固定lambda=1和未来预测先冻结后一次评分。
+协议本地下载前冻结为`6e0f890608abac7a74484a0598f0bc5306e9438e`，
+GitHub发布为`7f74a2db29ad5fd7f20ca4c68ca95c89afcf74fa`，文件SHA一致。
+实验结果只在真实执行后加入记录；任何脚本或传输失败都不计作通过。

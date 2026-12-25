@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.vector-readout.benchmark.v1",
+  "shape": [
+    256,
+    12,
+    7
+  ],
+  "seed": 20261225,
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "native_sha256": "0cd05109aa5f86e6d9f06eafa7787146c69262e6b2dd3965b29274a434e0d202",
+  "native_equal_outputs": 1792,
+  "scalar_calls": 1792,
+  "batch_calls": 1,
+  "cached_batch": {
+    "median_ms": 0.57309354,
+    "min_ms": 0.56922495,
+    "samples_ms": [
+      0.56922495,
+      0.5727353199999999,
+      0.581488,
+      0.57229436,
+      0.57309354,
+      0.61618485,
+      0.59081963
+    ],
+    "repeats_per_sample": 100
+  },
+  "cached_scalar": {
+    "median_ms": 3.9779763333333333,
+    "min_ms": 3.821616,
+    "samples_ms": [
+      4.789968,
+      5.153436,
+      3.9779763333333333,
+      3.821616,
+      3.8823323333333333,
+      3.9050423333333333,
+      4.059489666666667
+    ],
+    "repeats_per_sample": 3
+  },
+  "host_batch": {
+    "median_ms": 1.6353703,
+    "min_ms": 1.5603878999999998,
+    "samples_ms": [
+      1.5798305,
+      1.5603878999999998,
+      1.6284711,
+      1.7078018000000001,
+      1.7094042,
+      1.6951502,
+      1.6353703
+    ],
+    "repeats_per_sample": 10
+  },
+  "host_scalar": {
+    "median_ms": 37.451306,
+    "min_ms": 32.537931,
+    "samples_ms": [
+      32.813772,
+      32.537931,
+      87.599138,
+      35.35467,
+      37.451306,
+      37.461311,
+      38.280836
+    ],
+    "repeats_per_sample": 1
+  },
+  "numpy": {
+    "version": "2.3.5",
+    "median_ms": 0.01587646,
+    "min_ms": 0.014748899999999999,
+    "samples_ms": [
+      0.014748899999999999,
+      0.014960610000000001,
+      0.01587646,
+      0.01644179,
+      0.01620355,
+      0.015419190000000001,
+      0.01600545
+    ],
+    "repeats_per_sample": 100,
+    "max_probability_difference": 2.9796893841194105e-08
+  },
+  "cached_scalar_over_batch": 6.9412339446948454,
+  "host_scalar_over_batch": 22.900810905028667,
+  "scope": "One CPU microbenchmark, identical frozen matrices. Cached excludes packing; host includes validation/copies/guards/output conversion. NumPy is a strong floating baseline, not an exact tie oracle. No stem, learner, IO or product latency."
+}
