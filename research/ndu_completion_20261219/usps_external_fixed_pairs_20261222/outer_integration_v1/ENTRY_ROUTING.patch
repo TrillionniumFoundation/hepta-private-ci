@@ -1,0 +1,41 @@
+--- original/execution/run_once.py
++++ external/execution/run_once.py
+@@ -90,6 +90,7 @@
+         sys.path[:] = [str(a.root / "source"), str(a.root / "source/references"), *original_paths,
+                        str(sys.modules["runtime_extra"].SITE)]
+         path_added = True
++        boot.load("e96_saved_roles", a.root / "execution/e96_saved_roles.py")
+         module = phase("scientific_import", lambda: __import__(sys.modules["contract"].ENTRY[a.phase]))
+         evidence = phase("evidence_import", lambda: __import__("bridge_io"))
+         np, torch = sys.modules["numpy"], sys.modules["torch"]
+@@ -127,9 +128,7 @@
+         driver["worker_failure"] = result["failure"]
+         boot.need(result["passed"] is True and result["work_plan_validated"] is True
+                   and library.fegetround() == 0, "worker_completed_with_rounding_mode")
++        driver["external_comparisons"] = result["external_comparisons"]
+-        driver["proposal_acceptance"] = ({k: v["accepted_for_retained_training_domain"]
+-                                         for k, v in result["endpoint_summaries"].items()}
+-                                        if a.phase == "science" else {})
+         driver["passed"] = True
+     except BaseException:
+         failure()
+--- original/execution/collect_once.py
++++ external/execution/collect_once.py
+@@ -122,7 +122,7 @@
+             after, _, f = gate.snapshot(a.root, a.freeze_sha256, a.publication, a.receipt, a.receipt_sha256, a.cache, a.phase)
+             record["identity_after"] = after
+             boot.need(before == after, "outer_source_runtime_input_identity")
++            closed = boot.load("external_saved_outputs", a.root / "execution/external_saved_outputs.py")
+-            closed = boot.load("robust_saved_outputs", a.root / "execution/robust_saved_outputs.py")
+             def saved_checkpoint():
+                 boot.need(time.monotonic()<started+LIMITS["final_return_seconds"],"saved_refold_deadline")
+                 disk=os.statvfs(a.output)
+@@ -181,7 +181,7 @@
+             boot.need(actual_bytes <= LIMITS["output_limit_bytes"]
+                       and time.monotonic() < started + LIMITS["final_return_seconds"], "closed_output_size_and_deadline")
+         print(json.dumps({k: record[k] for k in ("passed", "actual_child_exit", "timed_out", "output_complete", "first_error")}
++                         | {"closed_artifacts": closed, "external_comparisons": record.get("science", {}).get("external_comparisons"),
+-                         | {"closed_artifacts": closed, "proposal_acceptance": record.get("science", {}).get("acceptance"),
+                             "actual_registered_work": record.get("science", {}).get("folded_work")}), flush=True)
+     return 0 if record["passed"] else 1
+ 
