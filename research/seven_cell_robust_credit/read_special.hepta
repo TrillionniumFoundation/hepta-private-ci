@@ -1,0 +1,184 @@
+hia-asm.v1 hepta.hia.program.v8 read_batch
+exports(read_batch)
+fn read_batch(policy:u64,frame:u64,width:u64,remaining:u64) -> (u64) effects(trap) entry(entry)
+block entry(policy:u64,frame:u64,width:u64,remaining:u64)
+  word:u64 = const() {"value":4294967295}
+  length:u64 = const() {"value":60}
+  bits:u64 = const() {"value":1152921504606846975}
+  maximum:u64 = const() {"value":12}
+  nil:u64 = const() {"value":0}
+  initial:u64 = const() {"value":1}
+  max_width:u64 = const() {"value":64}
+  max_bytes:u64 = const() {"value":131072}
+  n:u64 = int.shr.checked(frame,length)
+  groups:u64 = bit.and(frame,bits)
+  a:bool = compare.le(policy,word)
+  b:bool = compare.gt(n,nil)
+  c:bool = compare.le(n,maximum)
+  d:bool = compare.gt(width,nil)
+  e:bool = compare.le(width,max_width)
+  f:bool = compare.le(remaining,max_bytes)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  branch valid dispatch(policy,groups,width,remaining,n,initial,nil) reject()
+block dispatch(pol0:u64,list0:u64,cost0:u64,budget0:u64,len0:u64,bit0:u64,acc0:u64)
+  allrows:u64 = const() {"value":12}
+  wide:bool = compare.eq(len0,allrows)
+  branch wide bulk(pol0,list0,cost0,budget0) scan(pol0,list0,cost0,budget0,len0,bit0,acc0)
+block bulk(rule:u64,keys:u64,unit0:u64,funds:u64)
+  lsb:u64 = const() {"value":1}
+  step5:u64 = const() {"value":5}
+  low4:u64 = const() {"value":4}
+  low5:u64 = const() {"value":31}
+  len12:u64 = const() {"value":12}
+  low12:u64 = const() {"value":4095}
+  coeff0:u64 = const() {"value":4097}
+  key0:u64 = bit.and(keys,low5)
+  ok0:bool = compare.ge(key0,low4)
+  rule0:u64 = int.shr.checked(rule,key0)
+  ask0:u64 = bit.and(rule0,lsb)
+  weight0:u64 = int.mul.checked(ask0,coeff0)
+  tail0:u64 = int.shr.checked(keys,step5)
+  coeff1:u64 = const() {"value":4098}
+  key1:u64 = bit.and(tail0,low5)
+  ok1:bool = compare.ge(key1,low4)
+  rule1:u64 = int.shr.checked(rule,key1)
+  ask1:u64 = bit.and(rule1,lsb)
+  weight1:u64 = int.mul.checked(ask1,coeff1)
+  tail1:u64 = int.shr.checked(tail0,step5)
+  coeff2:u64 = const() {"value":4100}
+  key2:u64 = bit.and(tail1,low5)
+  ok2:bool = compare.ge(key2,low4)
+  rule2:u64 = int.shr.checked(rule,key2)
+  ask2:u64 = bit.and(rule2,lsb)
+  weight2:u64 = int.mul.checked(ask2,coeff2)
+  tail2:u64 = int.shr.checked(tail1,step5)
+  coeff3:u64 = const() {"value":4104}
+  key3:u64 = bit.and(tail2,low5)
+  ok3:bool = compare.ge(key3,low4)
+  rule3:u64 = int.shr.checked(rule,key3)
+  ask3:u64 = bit.and(rule3,lsb)
+  weight3:u64 = int.mul.checked(ask3,coeff3)
+  tail3:u64 = int.shr.checked(tail2,step5)
+  coeff4:u64 = const() {"value":4112}
+  key4:u64 = bit.and(tail3,low5)
+  ok4:bool = compare.ge(key4,low4)
+  rule4:u64 = int.shr.checked(rule,key4)
+  ask4:u64 = bit.and(rule4,lsb)
+  weight4:u64 = int.mul.checked(ask4,coeff4)
+  tail4:u64 = int.shr.checked(tail3,step5)
+  coeff5:u64 = const() {"value":4128}
+  key5:u64 = bit.and(tail4,low5)
+  ok5:bool = compare.ge(key5,low4)
+  rule5:u64 = int.shr.checked(rule,key5)
+  ask5:u64 = bit.and(rule5,lsb)
+  weight5:u64 = int.mul.checked(ask5,coeff5)
+  tail5:u64 = int.shr.checked(tail4,step5)
+  coeff6:u64 = const() {"value":4160}
+  key6:u64 = bit.and(tail5,low5)
+  ok6:bool = compare.ge(key6,low4)
+  rule6:u64 = int.shr.checked(rule,key6)
+  ask6:u64 = bit.and(rule6,lsb)
+  weight6:u64 = int.mul.checked(ask6,coeff6)
+  tail6:u64 = int.shr.checked(tail5,step5)
+  coeff7:u64 = const() {"value":4224}
+  key7:u64 = bit.and(tail6,low5)
+  ok7:bool = compare.ge(key7,low4)
+  rule7:u64 = int.shr.checked(rule,key7)
+  ask7:u64 = bit.and(rule7,lsb)
+  weight7:u64 = int.mul.checked(ask7,coeff7)
+  tail7:u64 = int.shr.checked(tail6,step5)
+  coeff8:u64 = const() {"value":4352}
+  key8:u64 = bit.and(tail7,low5)
+  ok8:bool = compare.ge(key8,low4)
+  rule8:u64 = int.shr.checked(rule,key8)
+  ask8:u64 = bit.and(rule8,lsb)
+  weight8:u64 = int.mul.checked(ask8,coeff8)
+  tail8:u64 = int.shr.checked(tail7,step5)
+  coeff9:u64 = const() {"value":4608}
+  key9:u64 = bit.and(tail8,low5)
+  ok9:bool = compare.ge(key9,low4)
+  rule9:u64 = int.shr.checked(rule,key9)
+  ask9:u64 = bit.and(rule9,lsb)
+  weight9:u64 = int.mul.checked(ask9,coeff9)
+  tail9:u64 = int.shr.checked(tail8,step5)
+  coeff10:u64 = const() {"value":5120}
+  key10:u64 = bit.and(tail9,low5)
+  ok10:bool = compare.ge(key10,low4)
+  rule10:u64 = int.shr.checked(rule,key10)
+  ask10:u64 = bit.and(rule10,lsb)
+  weight10:u64 = int.mul.checked(ask10,coeff10)
+  tail10:u64 = int.shr.checked(tail9,step5)
+  coeff11:u64 = const() {"value":6144}
+  key11:u64 = bit.and(tail10,low5)
+  ok11:bool = compare.ge(key11,low4)
+  rule11:u64 = int.shr.checked(rule,key11)
+  ask11:u64 = bit.and(rule11,lsb)
+  weight11:u64 = int.mul.checked(ask11,coeff11)
+  weight12:u64 = int.add.checked(weight0,weight1)
+  ok12:bool = bool.and(ok0,ok1)
+  weight13:u64 = int.add.checked(weight2,weight3)
+  ok13:bool = bool.and(ok2,ok3)
+  weight14:u64 = int.add.checked(weight4,weight5)
+  ok14:bool = bool.and(ok4,ok5)
+  weight15:u64 = int.add.checked(weight6,weight7)
+  ok15:bool = bool.and(ok6,ok7)
+  weight16:u64 = int.add.checked(weight8,weight9)
+  ok16:bool = bool.and(ok8,ok9)
+  weight17:u64 = int.add.checked(weight10,weight11)
+  ok17:bool = bool.and(ok10,ok11)
+  weight18:u64 = int.add.checked(weight12,weight13)
+  ok18:bool = bool.and(ok12,ok13)
+  weight19:u64 = int.add.checked(weight14,weight15)
+  ok19:bool = bool.and(ok14,ok15)
+  weight20:u64 = int.add.checked(weight16,weight17)
+  ok20:bool = bool.and(ok16,ok17)
+  weight21:u64 = int.add.checked(weight18,weight19)
+  ok21:bool = bool.and(ok18,ok19)
+  weight22:u64 = int.add.checked(weight21,weight20)
+  ok22:bool = bool.and(ok21,ok20)
+  purchases:u64 = int.shr.checked(weight22,len12)
+  chosen:u64 = bit.and(weight22,low12)
+  bill:u64 = int.mul.checked(purchases,unit0)
+  allowed:bool = compare.le(bill,funds)
+  accept:bool = bool.and(ok22,allowed)
+  branch accept done(chosen) reject()
+block scan(p:u64,list:u64,bytes:u64,budget:u64,count:u64,bit:u64,acc:u64)
+  last:u64 = const() {"value":31}
+  low:u64 = const() {"value":4}
+  g:u64 = bit.and(list,last)
+  legal:bool = compare.ge(g,low)
+  branch legal consume(p,list,bytes,budget,count,bit,acc,g) reject()
+block consume(mask:u64,tail:u64,cost:u64,left:u64,items:u64,flag:u64,total:u64,group:u64)
+  one:u64 = const() {"value":1}
+  skip:u64 = const() {"value":5}
+  zero:u64 = const() {"value":0}
+  suffix:u64 = int.shr.checked(mask,group)
+  take:u64 = bit.and(suffix,one)
+  wants:bool = compare.eq(take,one)
+  charge:u64 = select(wants,cost,zero)
+  delta:u64 = select(wants,flag,zero)
+  fits:bool = compare.le(charge,left)
+  available:u64 = select(fits,left,charge)
+  after:u64 = int.sub.checked(available,charge)
+  answer:u64 = int.add.checked(total,delta)
+  rest:u64 = int.shr.checked(tail,skip)
+  next:u64 = int.add.checked(flag,flag)
+  size:u64 = int.sub.checked(items,one)
+  more:bool = compare.gt(size,zero)
+  branch fits advance(mask,rest,cost,after,size,next,answer,more) reject()
+block advance(pol:u64,payload:u64,unit:u64,credit:u64,rows:u64,step:u64,out:u64,again:bool)
+  branch again scan(pol,payload,unit,credit,rows,step,out) check(payload,out)
+block check(padding:u64,result:u64)
+  empty:u64 = const() {"value":0}
+  ok:bool = compare.eq(padding,empty)
+  branch ok done(result) reject()
+block done(value:u64)
+  ret(value)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

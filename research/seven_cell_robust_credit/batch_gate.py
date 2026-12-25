@@ -94,12 +94,18 @@ def project(replay):
     return requests, (np.array(headers, np.uint64), np.array(keys, np.uint8), np.array(frames, np.uint64))
 
 
-def run(compiler, replay, work):
+def run(compiler, replay, work, specialized=False):
     compiler, replay, work = compiler.resolve(), replay.resolve(), work.resolve()
     same(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=compiler,
                                  text=True).strip(), COMPILER, "compiler")
     work.mkdir(mode=0o700)
-    batch = build(compiler, work, "read_batch.hepta", "read_batch", PIN)
+    if specialized:
+        from batch_specialize import render
+        same(render(), (HERE/"read_special.hepta").read_text(), "specialization")
+        batch = build(compiler, work, "read_special.hepta", "read_batch",
+                      "2413b6a88b7de0083ff12797d750b5258569adc9d100e0c8745aa140ee4567f1")
+    else:
+        batch = build(compiler, work, "read_batch.hepta", "read_batch", PIN)
     scalar = replay/"read.so"
     same(digest(scalar), read("circuit.json")["libraries"]["read"], "scalar")
     bf = CDLL(str(batch)).read_batch
@@ -147,7 +153,7 @@ def run(compiler, replay, work):
     matched = dict(order=digest(order), delivered=digest(delivery), prediction=digest(result))
     same(matched, read("circuit.json")["matched"], "end-to-end replay")
     record = dict(checks=checks, tasks=len(jobs), scalar_calls=len(keys), block_calls=len(frames),
-                  purchased=int(out.sum()), charged=delivery.stat().st_size, matched=matched, batch=PIN,
+                  purchased=int(out.sum()), charged=delivery.stat().st_size, matched=matched, batch=digest(batch),
                   driver=digest(HERE/"gate_host.c"), machine=platform.machine(), flags=flags,
                   cc=subprocess.check_output(["cc","--version"], text=True).splitlines()[0],
                   ns_median_p95=latency, rounds=101, times_ns=samples)
@@ -156,4 +162,6 @@ def run(compiler, replay, work):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    if len(sys.argv) not in (4, 5) or (len(sys.argv) == 5 and sys.argv[-1] != "--specialized"):
+        raise SystemExit("compiler replay work [--specialized]")
+    run(*map(Path, sys.argv[1:4]), specialized=len(sys.argv) == 5)
