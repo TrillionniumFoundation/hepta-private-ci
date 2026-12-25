@@ -9,7 +9,7 @@
 | [实验冻结时](inventory.json) fd736034 | 18,340 | 17,656 | 17,862 | 478 | 313,551,852 |
 | [复核时](current-inventory.json) c85ff8b8 | 18,326 | 17,640 | 17,861 | 465 | 311,899,662 |
 
-[audit.py](audit.py) 读取完整树，对每条路径读取对象内容、核验对象标识、计算内容摘要和整树次序摘要，并核对文本、行数、扩展名、软链接与指定源码符号。后一次共有 4,446,618 行文本，含 6,970 个 Rust 文件、1,748 个 Python 文件。目录计数包括 codex-rs 10,423、research 4,943、tools 1,193、qualification 683、docs 244、experiments 89。主干两版差异为 66 件修改、14 件删除，涉及隐私清理。本研究分支已经合入后一次主干，相关 Rust 文件和调用点计数不变。
+[audit.py](audit.py) 读取完整树，对每条路径读取对象内容、核验对象标识、计算内容摘要和整树次序摘要，并核对文本、行数、扩展名、软链接与指定源码符号。后一次共有 4,446,618 行文本，含 6,970 个 Rust 文件、1,748 个 Python 文件。目录计数包括 codex-rs 10,423、research 4,943、tools 1,193、qualification 683、docs 244、experiments 89。主干两版差异为 66 件修改、14 件删除，涉及隐私清理。本研究分支已纳入后一次主干，相关 Rust 文件和调用点计数不变。本目录尚未合并回主干。
 
 初查有 5,896 个实际分支头，507 个名称含 ndu 或 portfolio。逐对象统计覆盖以上两份主干快照。按调用关系、模型来源和训练记录深入读了与本目标有关的实现及十个研究分支快照。未对每个远端分支、历史提交或全部压缩包内部内容做语义审计。代码字面命中能定位调用和缺口，无法排除所有动态注册路径。未全量执行产品 CI。
 
@@ -142,3 +142,25 @@
 - [完成控制的第一次可行点复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fb3fac11d788573a81a4dc669ab58d8f65df659c/research/ndu_completion_20261219/e96_robust_first_feasible_20261222/science_actual_v2/independent_review/REVIEW_ZH.md)保存了真实候选的结果。7103/k4、8207/k6、9301/k4 通过五项原条件与四项固定扰动条件，复核范围为 37 件、7,517,224 字节。审阅人对已有证据重新核算，没有发起新的模型调用。这更新了上次只有合成资格的状态。[Rust 构建 v4](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fb3fac11d788573a81a4dc669ab58d8f65df659c/research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_only_v4/actual_failure/README_ZH.md)在原归档缺失时终止，五个构建阶段和八项测试仍没有完成。
 - [因果字符比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f5a705f177cb0280ede73a11d03720afb58830c6/tools/hcsn/hx_strip_20261224/RESTART_TEXT.md)给出的连续边界时移模型每字符 2.894 位，GRU 为 2.794 位且较快。[两路投影](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f5a705f177cb0280ede73a11d03720afb58830c6/tools/hcsn/hx_strip_20261224/RESTART_PAIR.md)在新种子上仍由验证集选择 GRU。完整价格反馈的贡献需要相同历史窗口、相同目标和相同参数起点的干预，不能把历史访问本身的效果归给价格。
 - [七类 Cell 时间核计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ffbe0237d2654fcf6c385380c2630744acbe59c/research/seven_cell_robust_credit/TIME_PLAN.md)明确两次读取试验未通过初定确认条件。新一轮拟比较多个新来源的更新规则。与本文直接相关的是把获取信息的代价、执行时钟和延后的收益分开。不能将标签公开后才计算的事后读取价值当作可部署策略。
+
+
+## 第十二次和第十三次增量核对
+
+本轮盘点先为 5,910 个远端分支头，随后为 5,911 个，主干仍是 c85ff8b89a7111f5deb37e0c42434ab78dac2026。相对该主干，
+本目录从 4c12fd08 的 1,086 项增加至 f3299bdd 的 1,115 项，再到
+9dee56fb 的 1,123 项，三次差异空白检查均通过。分支头清点和两份主干快照的逐文件清点不等于逐行证明每个历史分支正确。
+
+在 f3299bdd 的独立解包中发现，整数账本验证依赖由 hia_source.py 写出的两个文件。
+早先的本地工作目录有它们，远端清单忽略了它们。用隔离目录重新生成并逐字节核对，
+补入 [cost.json](cost.json) 和 [objective.json](objective.json)。重新取回
+[9dee56fb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9dee56fbbd8e306f885b9957e56069037ae7c6b5) 后，
+在新的解包目录中从头检查公开计算、原生记录、全模型、主动退出和按需读取。
+用固定版本的外部依赖重跑用例。两个整数区间复算文件均与存档逐字节相同。
+此复算范围不包括重新取得带许可的原始录制，也没有重新编译每一个 HIA 构建物。
+
+以下变化来自并行研究分支留下的记录。新结果只更新有对应证据的部分。
+
+- [完成控制的 V34 状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/859c3c9b4a901b44839d93d26aa4b801f0ac7e6e/research/ndu_completion_20261219/CURRENT_RESEARCH_STATUS_ZH.md)已将早先的真实构建失败推进至 v5 通过，选中的 Rust owner 测试 8 项通过，179 项未选。这里更正前次核对时的状态。该分支还取得 USPS 原始文件，未将下载本身视作验证。当前输出组合的解码与实际服务集成需要另行通过。
+- [重启时窗的观测设计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bb9c50f00e42f9c2a7a1bef8592a2f89c2048d23/tools/hcsn/hx_strip_20261224/RESTART_ROTATION.md)给出的最小奇异值均值约 .24398、.23540 和 .24091，说明同一条序列的可恢复性会随读法变化。[连续边界读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ec367b3966485a2a7722616cbb62895f6dcf16b4/tools/hcsn/hx_strip_20261224/RESTART_COMPILE_PLAN.md)要求完整离散分布复现和连续输入检验。适合借鉴到组合表与连续控制的等价性检查。
+- [Erlang 双阶段通道](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8d364cdd1865b2e1f7c4804a4f1f73b102606193/tools/hcsn/erlang_flow_20261224/THEORY.md)给出了冻结系数下连续步的闭式解、收缩条件及反馈变化时的中点近似。连续物理时长的导数验证与分类所用离散递推是两项工作。将它接入输出组合时需要以实际付费时钟检验记忆与资源价格。
+- [七类细胞因子比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d08ef29fad95c586fc9ab02669833d43759e0140/research/seven_cell_robust_credit/FACTORIAL.md)给出 17,088 项任务，净分 237,986 对按需父代 238,455。少读 443 次，少成功 57 次，读价需达到 912/443 才抵消该项差额。[后续证据量核对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/28c701f5f9b6faf34d1f589ba30e3ee530263a7d/research/seven_cell_robust_credit/EVIDENCE.md)关注有限可改变观测是否足够改变实际采用。对输出组合，仍应以相同用户和记录上的净效用、独立评价和实际费用为准。
