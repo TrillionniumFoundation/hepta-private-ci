@@ -447,3 +447,260 @@
 +
 +v8 H 1a2ad3eda56-d253-266e8 / 98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db 真实exit1，完整终态和两流EOF；6/40，原worker编译未通过，其余34未运行。其compile return101、child_exit_nonzero、wait/ECHILD/group_absent=true；不是超时，其他历史group_absent=false保持。
 +完整RESULT 4581793 B / 819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd；MF 1506 B / a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3。12原件共6268201 B，唯一编译诊断是module_catalog.rs第15行的include_str原资源缺失。v8的115源码首末、当前完整profile首末已核相同，并不使失败变为成功。
++retained_v8_failure在本轮准入和关闭各读完整11个manifest成员及MF，严格核原6项完成/其余未运行、源首末、receipt101和完整epoch；外层另读RESULT/MF两遍。新增历史证据读费为RESULT/MF四遍18333196 B的精确值由SOURCE_BINDINGS逐项给出，其他10成员两遍3369804 B，全部进入原8 GiB/200000读帽；不加总预算。
++原实际SOURCE_SELECTION只选择commit 3681dd297fe6b30b1bd27ca13b20e4d78c5ab655 的.cargo/codex-rs，10451文件110200544 B，未含根docs。该原件769 B / 7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4与actual_parent.source_before逐字段相接。
++compile_resources唯一资源为同commit的docs/modules/MODULES.json，60117 B / be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5，Git blob e4a5965a06b0af917130bd929158e714684a91bc。保留原module_catalog.rs 14778 B / 1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd及全部Rust逻辑/default features/Cargo.lock。
++顺序严格为原warm完整准入 → 核selection/原10460表/caller原pin → 核资源完整SHA及Git blob → 要求整个checkout/docs缺省 → create-only两个目录及该文件 → 原write_new/fsync/chmod0644/完整读回 → 10461完整后继表 → 原10命令/40项 → 末端整表及资源独立SHA。没有覆盖旧文件，也不接受已存在docs作自动重试。失败后真实已创建目录/字节/费用保留，原first_error与cleanup区分，不删除原件或重新派发。
++新增helper的完整STATE随inputs保存，包含started/write/readback/after完成标志、目录创建、字节与两段IO。原全树扫描还会拒绝未声明额外文件；整目录读取错误沿已修onerror传播。当前模型/编译器实际仍未执行，不能将静态追加称为已通过40项。
++来源审计已完整读取同commit267份源码5987729 B，164个literal include发生点/134目标；根外唯一资源为本件，TUI concat模板另按360个原frame核原树存在。该有限源读闭包不宣称整个proc-macro/OUT_DIR/任意生成代码完备；实际默认Cargo构建仍是必须门，任何下一真实错误仍保存。
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,11 +1,11 @@
+ {
++  "schema": "ndu.worker.warm-forty-resource-one-request.v9",
+-  "schema": "ndu.worker.warm-forty-one-request.v8",
+   "source_only": true,
+   "executed": false,
+   "request_template": {
+     "host": "rog",
+     "executable": "/usr/bin/python3.14",
++    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
+-    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
+     "timeout_seconds": 1800,
+     "memory_max_bytes": 4294967296,
+     "cpu_quota_percent": 200,
+@@ -13,35 +13,35 @@
+       "-I",
+       "-S",
+       "-B",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1/run_stage.py",
++      "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1/run_stage.py",
+-      "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3",
+       "build",
++      "ROOT_ACTUAL_V9_BUILD_AUTH_SHA256"
+-      "ROOT_ACTUAL_V8_BUILD_AUTH_SHA256"
+     ],
++    "idempotency_key": "ndu-worker-warm-same-commit-resource-original17-audio23-282018167c22-v9"
+-    "idempotency_key": "ndu-worker-warm-new-host-epoch-original17-audio23-282018167c22-v8"
+   },
++  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/transport_v1/BUILD_AUTH.json",
+-  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/transport_v1/BUILD_AUTH.json",
+   "authority_template": {
++    "bytes": 7329,
++    "sha256": "0ae0efe390fd44a87d75464800bc0e4d0044f4d9b049239c58a2ce489403c46d",
++    "blob": "69112d093815cf40aee8e29597525ecabf0bb96d"
+-    "bytes": 6485,
+-    "sha256": "1c0f1f810650d1797e0e71c3cf443b58a81f10b581a7a3a5900dc0ddb99b3d7f",
+-    "blob": "30310fcd5ea3da88886947507610d3eaeba468ac"
+   },
+   "authority_fill_fields": [
+     "source_freeze_sha256"
+   ],
+   "source_freeze": {
++    "bytes": 26561,
++    "sha256": "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
++    "blob": "215b762d22652db680646bed6c6cda97ef6111a8"
+-    "bytes": 24559,
+-    "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3",
+-    "blob": "110a62ca6ec261ecf9431dc99bf77571a6f1436a"
+   },
+   "materialization_map": {
++    "bytes": 31679,
++    "sha256": "a271e59af13a06517c06bfbb2e3ecfa8cd9501441314b1b297757bf0392f3921",
++    "blob": "061c8018eab5ae7c4130024f050861e448d4fb41"
+-    "bytes": 24751,
+-    "sha256": "8eb14c431e69bb654c6915c4fcf8c0b0359bb46ad7ee44b0d1e95b97215b15c7",
+-    "blob": "82d0ae57d0662b660ac29804d4ad874903f8ded7"
+   },
++  "materialization_files": 62,
++  "materialization_bytes": 1894932,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
+-  "materialization_files": 59,
+-  "materialization_bytes": 1812421,
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
+   "canonical_checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+   "canonical_cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+   "canonical_target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+@@ -74,19 +74,20 @@
+   "no_guessed_cgroup_path": true,
+   "source_protected_inventory_errors_rethrow": true,
+   "stage_order": [
++    "complete current source/authority plus all retained failures including complete v8 original manifest; original diagnostic epoch admission and save strict current before",
++    "current exact-unit/cwd observation including all eight bound failed roots/units through v8",
++    "complete ten-root initial meter and unchanged 20/12 GiB/free-space checks",
++    "unchanged full v6 warm result/manifest/source/readonly evidence and exact 10460 checkout plus2268 cache admission",
++    "bind original SOURCE_SELECTION, require root docs absent, create-only same-commit MODULES.json, complete resource readback and10461 expected tree",
++    "current observation including same canonical warm root before any owned command",
+-    "complete source/authority/historical failures/cadence, actual diagnostic six files and exact new whole-profile admission; save current before",
+-    "current bound-unit/cwd observation including v6 and v7",
+-    "full nine-root initial sample and unchanged finite capacity checks",
+-    "full v6 saved result/manifest/source/readonly evidence plus exact current tree/cache admission",
+-    "current observation including same warm root before any owned command",
+     "six real NDU profile cases",
++    "one real shared worker-host integration+lib compile with default features and original locked offline arguments",
+-    "one real shared worker-host integration+lib compile",
+     "four real rustc borrow cases",
+     "four worker runtime cases",
+     "three worker memory cases",
++    "same actual lib-test audio23 exact list/run",
++    "all original close checks plus full10461 tree/resource, strict saved current after profile, complete original v8 failure and all retained source/evidence identities",
++    "create-only v9 RESULT and complete v9 output inventory"
+-    "same actual lib-test audio23 list/run",
+-    "all original close checks plus strict saved current after profile and protected v6/v7/diagnostic first-last identities",
+-    "create-only new RESULT and complete new output inventory"
+   ],
+   "expected_owned_commands": 10,
+   "expected_cases": 40,
+@@ -121,7 +122,7 @@
+   "all_commands_use_current_remaining_deadline": true,
+   "aggregate_disk_bytes": 21474836480,
+   "minimum_free_bytes": 12884901888,
++  "disk_roots": 10,
+-  "disk_roots": 9,
+   "retained_failed_v1_through_v5_included": true,
+   "completion_clock_interval_ns": 10000000000,
+   "complete_scans_not_atomic_quota": true,
+@@ -132,35 +133,36 @@
+   "metadata_cap_bytes": 8388608,
+   "output_cap_bytes": 1073741824,
+   "output_file_cap": 256,
++  "bootstrap_files": 63,
++  "bootstrap_returned_bytes": 1902655,
+-  "bootstrap_files": 60,
+-  "bootstrap_returned_bytes": 1820144,
+   "bootstrap_cap_bytes": 4194304,
+   "bootstrap_cap_calls": 64,
+   "no_retry_or_automatic_second_H": true,
+   "actual": null,
+   "root_only_actions": [
++    "verify complete normal-ref sources including 49 reused files/resource",
++    "create-only materialize62 source files and v9 authority; leave original generated/evidence trees in place",
++    "fill only v9 source_freeze_sha256 in authority and bind exact actual transport bytes",
++    "one v9 H; declared runtime create-only docs resource addition follows original full warm admission",
++    "complete streams/results/terminal collection; preserve all previous failed runs"
+-    "full normal-ref fixed source verification",
+-    "create-only materialize59 source files only; no v6/v7 tree/cache/evidence modification",
+-    "fill v8 freeze SHA into new authority and bind exact authority bytes",
+-    "one actual H under explicit new epoch; preserve all retained roots",
+-    "complete streams/results/terminal receipt collection"
+   ],
+   "evidence_required": [
+     "integer exit0 plus complete/durable/terminal_confirmed and dual EOF",
+     "40 actual current named cases and ten complete original command receipts",
++    "no historical six counted as current; v8 retained compile failure remains exit101/6of40",
+-    "no historic six counted as current",
+     "warm before_complete/after_complete/protected_after_equal true",
++    "compile_resource write_completed/readback_completed/after_completed true with exact original commit resource",
++    "whole10460 existing checkout members unchanged plus exactly one same-commit resource; complete10461 final tree",
++    "complete source/compiler/cache/failure/cadence before-after pins and original44 diagnostic difference reconstruction",
++    "all ten roots measured under original20/12GiB and finite scan caps",
++    "same actual lib-test artifact for memory/audio, final whole executable pins",
++    "full current epoch before/after saved and equal expected76838ac4 profile; historical original c4e9afcc remains separate",
++    "all12 original v8 failure files unchanged; no future H or success filled",
++    "complete new output manifest and no FINALIZATION_FAILED"
+-    "complete source/tree/compiler/cache/failure/cadence before-after pins",
+-    "all nine roots recorded under same budgets",
+-    "same actual lib-test artifact for memory/audio, final full executable hashes",
+-    "complete final output manifest and no FINALIZATION_FAILED",
+-    "host_runtime_epoch.admitted true, full before and after profile returned and strictly equal the fixed current epoch; original historical profile remains separate",
+-    "v7 original failed RESULT/MF and all six diagnostic originals unchanged; original44 difference reconstruction complete"
+   ],
+   "no_reexecution_of_proc6_finish5_copy3_receipt8_cadence6": true,
+   "physical_model_or_decoder_success_claim": false,
+   "historical_process_group_absent_false_preserved": true,
+-  "active_v6_plus_new_v8_limit_bytes": 12884901888,
+   "retained_failed_v7_included": true,
+   "retained_v7_failure": {
+     "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+@@ -243,5 +245,89 @@
+     "old_environment_reproduction": false,
+     "current_whole_profile_equality_required_before_after": true,
+     "system_library_modifications_authorized": false
++  },
++  "active_v6_plus_new_v9_limit_bytes": 12884901888,
++  "retained_failed_v8_included": true,
++  "retained_v8_failure": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
++    "publication": "9c3625197c5f4e8416c0ebce23d71728c22d161a",
++    "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/revision_08/actual_v1/",
++    "H": {
++      "job_id": "1a2ad3eda56-d253-266e8",
++      "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "result": {
++      "bytes": 4581793,
++      "sha256": "819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"
++    },
++    "manifest": {
++      "bytes": 1506,
++      "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"
++    },
++    "source_freeze": {
++      "bytes": 24559,
++      "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3"
++    },
++    "framework_passed_cases": 6,
++    "remaining_34_not_run": true,
++    "first_error": {
++      "type": "RuntimeError",
++      "message": "actual_expected_exit"
++    },
++    "compile_returncode": 101,
++    "compiler_error": "codex-hepta-fleet: missing same-commit docs/modules/MODULES.json",
++    "owned_wait_ECHILD_and_group_absent": true,
++    "other_historical_group_absent_false_unchanged": true,
++    "complete_originals": 12,
++    "complete_original_bytes": 6268201,
++    "current_epoch_before_after_equal": true,
++    "current_epoch_first_error": null,
++    "source_before_after_equal": true,
++    "source_identity_count": 115,
++    "cleanup_errors": [],
++    "python_cleanup": []
++  },
++  "same_commit_resource": {
++    "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
++    "path": "docs/modules/MODULES.json",
++    "pin": {
++      "bytes": 60117,
++      "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
++      "blob": "e4a5965a06b0af917130bd929158e714684a91bc"
++    },
++    "original_selection_pin": {
++      "bytes": 769,
++      "sha256": "7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4",
++      "blob": "902b593c80b8ef1af2df7946adce9b16caa6ef63"
++    },
++    "create_only_dirs": 2,
++    "create_only_files": 1,
++    "new_resource_bytes": 60117,
++    "original_tree_before": {
++      "files": 10460,
++      "bytes": 110331776
++    },
++    "final_tree": {
++      "files": 10461,
++      "bytes": 110391893
++    },
++    "no_automatic_retry_or_existing_docs_admission": true
++  },
++  "extra_retained_failure_IO": {
++    "result_manifest_passes": 4,
++    "result_manifest_bytes": 18333196,
++    "other_original_member_passes": 2,
++    "other_original_member_bytes": 3369804,
++    "all_within_unchanged_global_limits": true
++  },
++  "thin_caller_four_tests_included": false,
++  "future_successful_parent_for_thin_caller": null
+-  }
+ }
