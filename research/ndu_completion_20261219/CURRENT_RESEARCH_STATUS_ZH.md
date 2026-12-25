@@ -1,6 +1,22 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V33 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V34 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+
+## V34 增量：真实 Rust 八例通过、PSD 射线定理与原始外部数据恢复
+
+Rust v5 实际 H `1a2ab434c79-d253-22c60` 正常退出0、完整持久终态、双EOF；五个命令回执均为0，固定真实 crate 的8项 owner测试全部通过，179项未选中。完整命令回执和测试输出已发表。[已核实际结果](generation_owner_real_rust_20261222/build_only_v5/actual_success/)。当前完整6025693 B RESULT已直接收齐前8片4194304 B，其余仍在收取；新增无损gzip传输H `1a2ab66e172-d253-22f4d` 已实际0，压缩包1399311 B已核原生全SHA，尚待接收解码与完整原SHA复核。没有重跑Cargo或测试；不把这8例扩大成全187例或decoder/物理MAC集成通过。此前v2/v3/v4失败原件均保留。
+
+[PSD 对角上界](e96_pixel_psd_majorizer_20261222/proof_v1/PSD_MAJORANT_ZH.md) 已发表。[射线可行区间与有限字回写证明](e96_pixel_psd_majorizer_20261222/RAY_FEASIBILITY_ZH.md) 已经独立数学复核：在指定凸名义子问题内，沿固定方向的正可行缩放上界可精确求出；零斜率加正曲率明确导致该方向没有正可行步。量化后的每槽还须核本槽的 t_k r 半径、全部线性与二次约束；未知delta/B继续未知。
+
+[T系数构造核心与完整入口](e96_pixel_psd_majorizer_20261222/T_producer_v1/) 的19源已全部读取、核SHA、分组发表并正常ref全文回读。核心使用非负对角的精确ceil，保留512个相同权重顶点。入口固定16个新oracle后处理三seed×512原baseline，64原件105735223 B、15模块、原158运行库、300/240/280秒与2GiB/CPU100。当前仍是已发表源码；独立入口审阅和ROG完整物化未全部结束，没有实际T数值，也没有新模型/AD/方向或九门结果。
+
+USPS raw在ROG的一次获取因60秒工作门失败，partial与真实失败均保留。相同源码/URL/预算在ai395的一次独立获取 H `1a2ab4fcc47-d253-22dc2` 已实际0、完整持久双EOF，6579383 B完整原文件、历史MD5与SHA256 `3771e9dd6ba685185f89867b6e249233dd74652389f263963b3b741e994b034f` 核同。源码中的重定向清理F1和CE区间字符串解析F2已经分别修复、发表。[ai395实际获取](usps_external_fixed_pairs_20261222/raw_acquisition_ai395_v1/actual_success/ROOT_REVIEW.json)，[F2源码修订](usps_external_fixed_pairs_20261222/predicate_decimal_v3/ROOT_SOURCE_REVIEW.json)。新数据尚未解码或进入模型，不能称真实留出成功。
+
+旧外部完整归档已经从原Library版本恢复到ai395。官方helper实际H `1a2ab66393c-d253-22f3d` 退出0、双EOF156/0，整档216375056 B/SHA256 `535cbc3f9bac359bdd58c9c144cfb2fcbfdf1c83b82a5087dc1e587c7d5c0583` 与历史一致，Library文件身份/版本属性保留。[恢复回执](continuation_97/LIBRARY_ARCHIVE_RECOVERY.json)。两份外部原NPZ及五份digits原NPZ仍须精确提取与完整曝光索引；不重新采样历史噪声。固定三个候选7103/k4、8207/k6、9301/k4的外部八指标评估继续接线，Armijo明确not_evaluated，不重新选槽。
+
+HIA affine固定复制窗口的第二份独立数学审阅已全文核收并发表。[第二独审](affine_publish_copy_20261222/v1/second_math_review/)。whole-f0、caller/ISA、原子发布、完整四模态训练推理及共享encoder训练优势继续开放。Git全仓结构库存与少量深度语义审阅分开记录；没有声称18326个blob逐个语义审完或所有blocker闭合。
+
+以下V33及更早章节保留各自时点状态；当前进度以上述V34为准。
 
 ## V33 增量：九门实际接受、输出平方项归因与新的构建阻断
 
