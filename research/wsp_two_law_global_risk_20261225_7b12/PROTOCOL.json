@@ -1,0 +1,71 @@
+{
+  "schema": "hepta-two-law-finite-catalog-risk-protocol-v1",
+  "request_key": "wsp-two-law-risk-20261225-7b12-v1",
+  "scope": "fixed-joint-PMF-mathematics-and-degenerate-development-catalog-audit",
+  "quality_or_production_authority": false,
+  "observed_before_freeze": "Both actual three-controller catalogues were already reported to have identical per-law joint PMFs. This audit cannot discover actual mixing gains.",
+  "risk_parameters": {"alpha": "19/20", "gamma": "1/4", "cost": "1/100", "global_gap_tolerance": "1/1000000000000000000"},
+  "synthetic_qualification": {
+    "analytical_groups": 6,
+    "invalid_input_refusals": 3,
+    "fixtures": "QUALIFICATION_DERIVATIONS.md",
+    "includes_interior_common_eta": true,
+    "includes_irrational_joint_global_optimum": true,
+    "Q48_profiles": 2,
+    "random_inputs": 0
+  },
+  "actual_catalog": {
+    "path_relative_to_task_root": "math/joint_law_history_v2/ROOT_POLICY_CATALOG.private.json",
+    "bytes": 86547,
+    "sha256": "aa879bf5344e8b3c3847bdd270c1aa1b23ff8dec98432589808d184559e4c38a",
+    "profile_nodes": [0, 66],
+    "controller_priors": ["0", "1/2", "1"],
+    "law_order": ["learned_exact", "archived_independent"],
+    "root0_prefix_calls": 0,
+    "root66_prefix_calls": 4,
+    "profiles_must_remain_separate": true,
+    "exact_distribution_equality_required_before_solve": true,
+    "nondegenerate_actual_catalog_action": "fail-without-running-q-search",
+    "fixed_policy_worst_prior_solves": 2,
+    "actual_controller_mixture_searches": 0
+  },
+  "frozen_algorithm_limits": {
+    "controllers": 8,
+    "component_atoms": 128,
+    "global_loss_knots": 128,
+    "input_rational_bits": 65536,
+    "root_interval_bits": [64, 128, 256, 512, 1024, 2048],
+    "candidates_per_solve": 20000,
+    "unresolved_root_action": "fail-and-retain-original-evidence"
+  },
+  "execution_limits": {
+    "CPU_soft_seconds": 30,
+    "CPU_hard_seconds": 35,
+    "wall_alarm_seconds": 40,
+    "outer_wall_seconds": 50,
+    "address_space_bytes": 2147483648,
+    "CPU_affinity_count": 1,
+    "maximum_json_output_bytes": 2097152,
+    "maximum_jsonl_bytes": 1048576,
+    "terminal_reserve_bytes": 131072
+  },
+  "resource_choice": "Bounded standard-library rational arithmetic and source qualification use one local CPU. The latest recorded Colab/Kaggle availability is unavailable; no remote model or GPU allocation is needed.",
+  "new_scientific_effects": {
+    "model_forward_calls": 0,
+    "encoder_calls": 0,
+    "graph_DP_calls": 0,
+    "gradient_calls": 0,
+    "parameter_edits": 0,
+    "native_calls": 0,
+    "random_draws": 0,
+    "new_worlds": 0
+  },
+  "completion_rules": [
+    "All sources, protocol and original catalogue must match the frozen hashes before mathematical imports.",
+    "Six analytical fixture groups and three negative input controls must pass before reading actual probability strings as rationals.",
+    "Actual catalogs remain separate; require equality of all three complete component PMF pairs, then solve only their single-distribution worst prior.",
+    "Missing terminal result leaves recorded phase effects unknown. Never infer zero work or automatically rerun the same request.",
+    "Report whole child cost separately from phase subtotals; preterminal recorded CPU excludes the final terminal file fsync.",
+    "Preserve every qualification, exact result, failure and source. No grid tuning or observed-result candidate addition."
+  ]
+}

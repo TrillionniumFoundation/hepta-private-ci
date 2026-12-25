@@ -1,0 +1,464 @@
+{
+  "analytical_groups": [
+    {
+      "answer": {
+        "support": [
+          0,
+          1
+        ],
+        "value": "1/2",
+        "weights": [
+          "1/2",
+          "1/2",
+          "0"
+        ]
+      },
+      "name": "weighted_hull_vs_pure_minimax",
+      "stats": {
+        "fixed_eta_LPs": 1
+      },
+      "status": "passed"
+    },
+    {
+      "answer": {
+        "distribution_degeneracy_proved": true,
+        "gap": "0",
+        "lower": "-13/50",
+        "root_lottery_search_skipped": true,
+        "stats": {
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "upper": "-13/50",
+        "weights": [
+          "1",
+          "0",
+          "0"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "-13/50",
+            "-13/50"
+          ],
+          "dual_loss_knot_inequalities": 2,
+          "eta": "1",
+          "metrics": {
+            "CVaR": "1",
+            "J": "-13/50",
+            "calls": "1",
+            "mean": "0"
+          },
+          "theta": "1/2",
+          "theta_interval": [
+            "0",
+            "1"
+          ],
+          "value": "-13/50"
+        }
+      },
+      "name": "identical_three_controller_catalog",
+      "status": "passed"
+    },
+    {
+      "answer": {
+        "distribution_degeneracy_proved": true,
+        "gap": "0",
+        "lower": "-8/25",
+        "root_lottery_search_skipped": true,
+        "stats": {
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "upper": "-8/25",
+        "weights": [
+          "1"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "-8/25",
+            "-8/25"
+          ],
+          "dual_loss_knot_inequalities": 1,
+          "eta": "1/5",
+          "metrics": {
+            "CVaR": "1/5",
+            "J": "-8/25",
+            "calls": "7",
+            "mean": "-1/5"
+          },
+          "theta": "1/2",
+          "theta_interval": [
+            "0",
+            "1"
+          ],
+          "value": "-8/25"
+        }
+      },
+      "name": "constant_loss_with_inclusive_call_cost",
+      "status": "passed"
+    },
+    {
+      "answer": {
+        "distribution_degeneracy_proved": true,
+        "gap": "0",
+        "lower": "-23/20",
+        "root_lottery_search_skipped": true,
+        "stats": {
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "upper": "-23/20",
+        "weights": [
+          "1"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "-23/20",
+            "-23/20"
+          ],
+          "dual_loss_knot_inequalities": 3,
+          "eta": "43/5",
+          "metrics": {
+            "CVaR": "10",
+            "J": "-23/20",
+            "calls": "0",
+            "mean": "27/20"
+          },
+          "theta": "1/2",
+          "theta_interval": [
+            "1/2",
+            "1/2"
+          ],
+          "value": "-23/20"
+        }
+      },
+      "name": "interior_worst_prior_and_common_eta",
+      "status": "passed"
+    },
+    {
+      "Q48": {
+        "new_native_calls": 0,
+        "new_random_draws": 0,
+        "probability_error": "0",
+        "probability_word": 140737488355328,
+        "risk_receipt_reused": false,
+        "stats": {
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "uniform_J_error_bound": "0",
+        "weights": [
+          "1/2",
+          "1/2"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "1/2",
+            "1/2"
+          ],
+          "dual_loss_knot_inequalities": 2,
+          "eta": "-1",
+          "metrics": {
+            "CVaR": "0",
+            "J": "1/2",
+            "calls": "0",
+            "mean": "1/2"
+          },
+          "theta": "1/2",
+          "theta_interval": [
+            "0",
+            "1"
+          ],
+          "value": "1/2"
+        }
+      },
+      "answer": {
+        "candidates": [
+          {
+            "eta": "-1",
+            "kind": "rational",
+            "lower": "1/2",
+            "upper": "1/2",
+            "weights": [
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "eta": "0",
+            "kind": "rational",
+            "lower": "1/2",
+            "upper": "1/2",
+            "weights": [
+              "1/2",
+              "1/2"
+            ]
+          }
+        ],
+        "distribution_degeneracy_proved": false,
+        "gap": "0",
+        "loss_knots": [
+          "-1",
+          "0"
+        ],
+        "lower": "1/2",
+        "root_lottery_search_skipped": false,
+        "stats": {
+          "admissible_mixed_cells": 1,
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_eta_LPs": 2,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "upper": "1/2",
+        "weights": [
+          "1/2",
+          "1/2"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "1/2",
+            "1/2"
+          ],
+          "dual_loss_knot_inequalities": 2,
+          "eta": "-1",
+          "metrics": {
+            "CVaR": "0",
+            "J": "1/2",
+            "calls": "0",
+            "mean": "1/2"
+          },
+          "theta": "1/2",
+          "theta_interval": [
+            "0",
+            "1"
+          ],
+          "value": "1/2"
+        }
+      },
+      "name": "nondegenerate_exact_root_lottery",
+      "status": "passed"
+    },
+    {
+      "Q48": {
+        "new_native_calls": 0,
+        "new_random_draws": 0,
+        "probability_error": "22405291540236986071/29372066548828675725769389631340544",
+        "probability_word": 116590752822205,
+        "risk_receipt_reused": false,
+        "stats": {
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_policy_worst_prior_solves": 1
+        },
+        "uniform_J_error_bound": "22405291540236986071/611918053100597410953528950652928",
+        "weights": [
+          "116590752822205/281474976710656",
+          "164884223888451/281474976710656"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "-92821566157912840765885012361/112045541949572340273240866816",
+            "-92821566157912840765885012361/112045541949572340273240866816"
+          ],
+          "dual_loss_knot_inequalities": 4,
+          "eta": "233181505644410/398065729532861",
+          "metrics": {
+            "CVaR": "2",
+            "J": "-92821566157912840765885012361/112045541949572340273240866816",
+            "calls": "0",
+            "mean": "131269517741231839780596721271/112045541949572340273240866816"
+          },
+          "theta": "164884223888451/398065729532861",
+          "theta_interval": [
+            "164884223888451/398065729532861",
+            "164884223888451/398065729532861"
+          ],
+          "value": "-92821566157912840765885012361/112045541949572340273240866816"
+        }
+      },
+      "answer": {
+        "candidates": [
+          {
+            "eta": "-14",
+            "kind": "rational",
+            "lower": "-11",
+            "upper": "-11",
+            "weights": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "eta": "-4",
+            "kind": "rational",
+            "lower": "-11/5",
+            "upper": "-11/5",
+            "weights": [
+              "2/5",
+              "3/5"
+            ]
+          },
+          {
+            "eta": "0",
+            "kind": "rational",
+            "lower": "-1",
+            "upper": "-1",
+            "weights": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "eta": "2",
+            "kind": "rational",
+            "lower": "-1",
+            "upper": "-1",
+            "weights": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "eta": "-8",
+            "kind": "rational",
+            "lower": "-5",
+            "upper": "-5",
+            "weights": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "eta": "-1",
+            "kind": "rational",
+            "lower": "-1",
+            "upper": "-1",
+            "weights": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "eta": "1",
+            "kind": "rational",
+            "lower": "-1",
+            "upper": "-1",
+            "weights": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "bits": 64,
+            "branch": [
+              0,
+              1
+            ],
+            "eta": "43223409987014155229/73786976294838206464",
+            "kind": "quadratic_root",
+            "lower": "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336",
+            "root": {
+              "A": 1,
+              "B": -4,
+              "D": 8,
+              "sign": -1
+            },
+            "root_interval": [
+              "10805852496753538807/18446744073709551616",
+              "21611704993507077615/36893488147419103232"
+            ],
+            "upper": "-797331182023471615329834288130814999449/962463876672018046191234731476621721600",
+            "weights": [
+              "43223409987014155229/104350542602662257699",
+              "61127132615648102470/104350542602662257699"
+            ]
+          }
+        ],
+        "distribution_degeneracy_proved": false,
+        "gap": "5444517870735015415450695137818782449723/200867255532373784445453348269780656308191947953680469196800",
+        "loss_knots": [
+          "-14",
+          "-4",
+          "0",
+          "2"
+        ],
+        "lower": "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336",
+        "root_lottery_search_skipped": false,
+        "stats": {
+          "admissible_mixed_cells": 3,
+          "exact_tail_CVaR_evaluations": 1,
+          "fixed_eta_LPs": 8,
+          "fixed_policy_worst_prior_solves": 1,
+          "stationary_roots_considered": 4
+        },
+        "upper": "-797331182023471615329834288130814999449/962463876672018046191234731476621721600",
+        "weights": [
+          "43223409987014155229/104350542602662257699",
+          "61127132615648102470/104350542602662257699"
+        ],
+        "worst_prior": {
+          "complete_PMF_risk_identity": true,
+          "component_values": [
+            "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336",
+            "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336"
+          ],
+          "dual_loss_knot_inequalities": 4,
+          "eta": "43223409987014155229/73786976294838206464",
+          "metrics": {
+            "CVaR": "2",
+            "J": "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336",
+            "calls": "0",
+            "mean": "9020772570564515816125933493400074724151/7699711013376144369456090875518135566336"
+          },
+          "theta": "30563566307824051235/73786976294838206464",
+          "theta_interval": [
+            "30563566307824051235/73786976294838206464",
+            "30563566307824051235/73786976294838206464"
+          ],
+          "value": "-6378649456187772922786248257636196408521/7699711013376144369456090875518135566336"
+        }
+      },
+      "independent_V_interval": [
+        "-1300030335596427032421280880094696705971443324727424952397/1569275433846670190958947355801916604025588861116008628224",
+        "-2600060671192854064842561760189393411942886649454849904793/3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "independent_eta_interval": [
+        "1838520532096913349496613831509136502079734397504592304051/3138550867693340381917894711603833208051177722232017256448",
+        "3677041064193826698993227663018273004159468795009184608103/6277101735386680763835789423207666416102355444464034512896"
+      ],
+      "independent_q_interval": [
+        "2600060671192854064842561760189393411942886649454849904793/6277101735386680763835789423207666416102355444464034512896",
+        "1300030335596427032421280880094696705971443324727424952397/3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "name": "irrational_joint_global_optimum",
+      "status": "passed"
+    }
+  ],
+  "gradient_calls": 0,
+  "graph_DP_calls": 0,
+  "invalid_inputs": [
+    {
+      "name": "missing_component",
+      "reason": "exactly two component laws",
+      "status": "refused"
+    },
+    {
+      "name": "negative_probability",
+      "reason": "PMF atom domain",
+      "status": "refused"
+    },
+    {
+      "name": "incomplete_mass",
+      "reason": "complete unit probability",
+      "status": "refused"
+    }
+  ],
+  "model_calls": 0,
+  "new_native_calls": 0,
+  "new_random_draws": 0
+}
