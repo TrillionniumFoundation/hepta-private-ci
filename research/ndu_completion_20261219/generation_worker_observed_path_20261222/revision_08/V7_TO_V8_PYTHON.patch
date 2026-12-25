@@ -1,0 +1,248 @@
+--- a/worker_inputs.py
++++ b/worker_inputs.py
+@@ -1,4 +1,4 @@
++"""Fixed original inputs; v8 reads the canonical v6 checkout/cache without copying."""
+-"""Fixed original inputs; v7 reads the canonical v6 checkout/cache without copying."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8")
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7")
+ WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ TREE = WARM_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+@@ -476,3 +476,37 @@
+     INPUTS["copy_progress"].update(complete=True, active=None, files=len(observed),
+                                   bytes=sum(r["bytes"] for r in observed.values()))
+     return observed
++
++
++RETAINED_V7 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7")
++V7_RESULT = {"bytes": 1186251, "sha256": "da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da"}
++V7_MANIFEST = {"bytes": 120, "sha256": "d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c"}
++V7_H = {"job_id": "1a2ad0c387d-d253-262d4",
++    "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
++    "exit_code": 1, "complete": True, "durable": True, "terminal_confirmed": True,
++    "stdout_eof": True, "stderr_eof": True, "timed_out": False, "cancelled": False}
++
++
++def retained_v7_failure(authority, deadline):
++    require(authority["retained_v7_H"] == V7_H and
++            authority["retained_v7_result"] == V7_RESULT and
++            authority["retained_v7_manifest"] == V7_MANIFEST, "exact_closed_v7_failure_authority")
++    output = RETAINED_V7 / "validation_run_v1"
++    manifest = pinned_json(output / "OUTPUT_MANIFEST.json", V7_MANIFEST, deadline)
++    require(manifest == {"files": {"RESULT.json": V7_RESULT}}, "complete_original_v7_manifest")
++    failure = pinned_json(output / "RESULT.json", V7_RESULT, deadline)
++    require(failure["schema"] == "ndu.worker.joint-original17-audio23.warm.v7" and
++            failure["passed"] is False and failure["passed_cases"] == 0 and
++            failure["commands"] == [] and failure["current_old_process_observations"] == [] and
++            failure["source_freeze_sha256"] == "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f" and
++            failure["source_before"] == failure["source_after"] and
++            len(failure["source_before"]) == 104 and
++            failure["phases"] == dict(admission="incomplete", warm="not_run", profile="not_run",
++                compile="not_run", borrow="not_run", runtime="not_run", memory="not_run", audio="not_run") and
++            failure["first_error"] == {"type": "RuntimeError", "message": "original_installed_compiler_profile"} and
++            failure["cleanup_errors"] == [{"phase": "compiler", "type": "RuntimeError", "message": "compiler_after"}] and
++            failure["python_cleanup"] == [], "original_v7_epoch_failure_no_commands_preserved")
++    return {"root": str(RETAINED_V7), "result": V7_RESULT, "manifest": V7_MANIFEST,
++            "actual_H": V7_H, "framework_completed_cases": 0, "Cargo_commands": 0,
++            "historical_profile_gate_passed": False, "failed_current_snapshots_saved": False,
++            "historical_v1_v5_v6_process_group_absent": False}
+--- a/worker_build.py
++++ b/worker_build.py
+@@ -1,4 +1,4 @@
++"""Warm canonical v6 build: original17 plus audio23; separate v8 epoch evidence and unchanged test sources."""
+-"""Warm canonical v6 build: original17 plus audio23; separate v7 evidence and unchanged sources."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,7 +10,7 @@
+ import byte_inputs as bio
+ from byte_inputs import (ROOT, SOURCE, PYTHON, require, check_time, file_identity,
+     pinned_json, raw_file, source_identities, tree_identities, IO, CLEANUP)
++import compiler_epoch
+-import build_profile
+ import owned_cache
+ import worker_checks as checks
+ import audio_qualification
+@@ -87,7 +87,7 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 1680, start + 1760
+     inputs.OUTPUT.mkdir(mode=0o700)
++    result = {"schema": "ndu.worker.joint-original17-audio23.warm-epoch.v8", "passed": False,
+-    result = {"schema": "ndu.worker.joint-original17-audio23.warm.v7", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"], "passed_cases": 0,
+         "phases": {k: "not_run" for k in ("admission", "warm", "profile", "compile", "borrow", "runtime", "memory", "audio")},
+@@ -107,15 +107,17 @@
+         auth_pin = file_identity(authority_path, deadline, 1024 ** 2)
+         require(auth_pin["sha256"] == auth_sha, "actual_authority_bytes")
+         authority = pinned_json(authority_path, auth_pin, deadline)
++        require(authority["schema"] == "ndu.worker.build.authorization.v8" and
+-        require(authority["schema"] == "ndu.worker.build.authorization.v7" and
+                 authority["source_freeze_sha256"] == freeze_sha, "current_source_authority")
+         inputs.INPUTS["retained_v2_failure_before"] = inputs.retained_v2_failure(authority, deadline)
+         inputs.INPUTS["retained_v3_failure_before"] = inputs.retained_v3_failure(authority, deadline)
+         inputs.INPUTS["retained_v4_failure_before"] = inputs.retained_v4_failure(authority, deadline)
+         inputs.INPUTS["retained_v5_failure_before"] = inputs.retained_v5_failure(authority, deadline)
++        inputs.INPUTS["retained_v7_failure_before"] = inputs.retained_v7_failure(authority, deadline)
+         inputs.INPUTS["cadence_qualification_before"] = inputs.cadence_qualification(authority, deadline)
++        prior, historical_compiler, old_cache = inputs.actual_parent(deadline)
++        compiler = compiler_epoch.admit(historical_compiler, authority, deadline)
++        compiler_epoch.check_current("before", compiler, deadline)
+-        prior, compiler, old_cache = inputs.actual_parent(deadline)
+-        require(build_profile.snapshot(deadline) == compiler, "original_installed_compiler_profile")
+         owned_cache.check_owned_snapshot(old_cache, deadline)
+         old_auth = json.loads(raw_file(SOURCE / "ORIGINAL_BUILD_AUTH.json", deadline))
+         link = json.loads(old_auth["inspection_stdout_utf8"])["links"][0]["metadata_before"]
+@@ -231,6 +233,12 @@
+             inputs.INPUTS["retained_v5_failure_after"] = after
+             require(after == inputs.INPUTS["retained_v5_failure_before"], "v5_failure_before_after")
+         close_check("retained_v5_failure", v5_failure_after)
++    if "retained_v7_failure_before" in inputs.INPUTS:
++        def v7_failure_after():
++            after = inputs.retained_v7_failure(authority, final_deadline)
++            inputs.INPUTS["retained_v7_failure_after"] = after
++            require(after == inputs.INPUTS["retained_v7_failure_before"], "v7_failure_before_after")
++        close_check("retained_v7_failure", v7_failure_after)
+     if "cadence_qualification_before" in inputs.INPUTS:
+         def cadence_after():
+             after = inputs.cadence_qualification(authority, final_deadline)
+@@ -243,7 +251,7 @@
+     if expected is not None:
+         close_check("patched_tree", lambda: tree_identities(inputs.TREE, expected, final_deadline))
+     if compiler is not None:
++        close_check("compiler", lambda: compiler_epoch.check_current("after", compiler, final_deadline))
+-        close_check("compiler", lambda: require(build_profile.snapshot(final_deadline) == compiler, "compiler_after"))
+     if old_cache is not None:
+         close_check("old_cache", lambda: owned_cache.check_owned_snapshot(old_cache, final_deadline))
+     if cache is not None:
+@@ -277,6 +285,7 @@
+     result["passed_cases"] = original_count + audio_count
+     result["current_old_process_observations"] = list(worker_proc_observation.OBSERVATIONS)
+     result.update(source_before=before, inputs=inputs.INPUTS, commands=checks.OBSERVED,
++        host_runtime_epoch=compiler_epoch.STATE,
+         old_cache_checks=owned_cache.CHECKS, new_cache_checks=inputs.CACHE_PASSES,
+         disk_accounting=None if meter is None else meter.report(), python_cleanup=list(CLEANUP),
+         wall_ns_before_result=int((time.monotonic() - start) * 1000000000))
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -83,7 +83,7 @@
+         raise RuntimeError("original_owned_command_pin")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
++    for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs", "compiler_epoch",
+-    for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs",
+                  "worker_disk", "worker_checks", "audio_qualification", "worker_cache_reuse",
+                  "worker_proc_observation", "warm_state", "worker_build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+--- a/worker_proc_observation.py
++++ b/worker_proc_observation.py
+@@ -14,12 +14,14 @@
+          "hepta-runtime-job-1a2ac571375-d253-24c04.service",
+          "hepta-runtime-job-1a2ac7d69b3-d253-25131.service",
+          "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
++         "hepta-runtime-job-1a2acd38444-d253-25d05.service",
++         "hepta-runtime-job-1a2ad0c387d-d253-262d4.service")
+-         "hepta-runtime-job-1a2acd38444-d253-25d05.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"))
+-         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192
+--- a/worker_disk.py
++++ b/worker_disk.py
+@@ -1,4 +1,4 @@
++"""Nine complete roots; canonical v6 generated state plus new v8 evidence share 12 GiB."""
+-"""Eight complete roots; canonical v6 generated state plus new v7 evidence share 12 GiB."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -19,8 +19,9 @@
+     "retained_failed_v3": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+     "retained_failed_v4": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+     "retained_failed_v5": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
++    "retained_failed_v7": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"),
+ }
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v8": RUN_ROOT}
+-ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v7": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -135,10 +136,10 @@
+                     row["bytes"] += st.st_size
+                     if label in ACTIVE_ROOTS:
+                         require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
++                                "warm_v6_plus_new_v8_12GiB")
+-                                "warm_v6_plus_new_v7_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
++                    require(total <= AGGREGATE_LIMIT, "all_nine_roots_20GiB")
+-                    require(total <= AGGREGATE_LIMIT, "all_eight_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -166,7 +167,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
++                "same_nine_root_meter_sample_cap")
+-                "same_eight_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -194,10 +195,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
++                "old_assets_bytes": old, "nine_roots": [str(root),
+-                "old_assets_bytes": old, "eight_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
++                "scope": "complete nine-root observation, sampled not atomic"}
+-                "scope": "complete eight-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -211,9 +212,9 @@
+         return self.sample(root)
+ 
+     def report(self):
++        return {"schema": "ndu.worker.aggregate-disk-meter.v8", "sampled_not_atomic": True,
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v7", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
++                "active_v6_plus_new_v8_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+-                "active_v6_plus_new_v7_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},

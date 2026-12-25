@@ -162,3 +162,7 @@ def observe(label, deadline):
     except BaseException as exc:
         row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
         raise
+    finally:
+        row["elapsed_ns"] = time.monotonic_ns() - row["started_ns"]
+        row["IO_delta"] = {k: IO[k] - before_io[k] for k in before_io}
+    return row
