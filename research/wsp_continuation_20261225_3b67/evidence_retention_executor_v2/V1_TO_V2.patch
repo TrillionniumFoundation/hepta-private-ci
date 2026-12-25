@@ -1,0 +1,86 @@
+--- executor_v1/execute_once.py
++++ executor_v2/execute_once.py
+@@ -1,4 +1,4 @@
+-"""One fixed synthetic retention qualification, with an absolute process-group deadline."""
++"""Retention execution with admission/wait deadline accounting, not hard real time."""
+ import argparse
+ import hashlib
+ import json
+@@ -51,6 +51,17 @@
+     resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
++
++
++def launch_before_deadline(deadline, clock, launch):
++    """Reject a stale admission immediately before invoking the supplied launcher.
++
++    No I/O occurs between the observed clock check and the launcher call here.
++    Scheduling and the launcher itself are not an atomic hard-real-time boundary.
++    """
++    if deadline - clock() <= 0:
++        raise TimeoutError("Outer deadline reached immediately before child launch")
++    return launch()
+ 
+ 
+ def main():
+@@ -113,8 +124,10 @@
+         save(output / "CHILD_INTENT.json", {"argv": argv, "new_process_group": True,
+              "remaining_outer_seconds": remaining, "limits": plan["child_limits"]})
+         with (output / "stdout.txt").open("xb") as stdout, (output / "stderr.txt").open("xb") as stderr:
+-            process = subprocess.Popen(argv, cwd=output, env=env, stdout=stdout, stderr=stderr,
+-                                       start_new_session=True, preexec_fn=child_limits)
++            process = launch_before_deadline(
++                ENTERED + 30.0, time.monotonic,
++                lambda: subprocess.Popen(argv, cwd=output, env=env, stdout=stdout, stderr=stderr,
++                                         start_new_session=True, preexec_fn=child_limits))
+             receipt.update(child_started=True, pid=process.pid, state="running")
+             save(output / "CHILD_STARTED.json", {"pid": process.pid, "process_group": process.pid})
+             try:
+--- executor_v1/PLAN_FIXED.json
++++ executor_v2/PLAN_FIXED.json
+@@ -31,7 +31,8 @@
+     "<absent output directory>"
+   ],
+   "complete_archive_postcheck_cap_bytes": 33554432,
+-  "deadline_origin": "ENTERED after stdlib imports; includes subsequent admission and snapshot",
++  "deadline_contract": "Admission and wait deadline accounting; parent I/O and OS scheduling are not asynchronously interrupted or hard real time. There is no atomic guarantee between the last observed clock and OS process creation.",
++  "deadline_origin": "ENTERED after stdlib imports; admission and materialization consume the same monotonic deadline, with a new observed-time gate immediately before Popen",
+   "expected_cases": {
+     "controlled_process": 4,
+     "failed_exec_attempts": 1,
+@@ -46,7 +47,7 @@
+     "implementation": "CPython",
+     "version": "3.12.16"
+   },
+-  "schema": "hepta.evidence-retention-maintenance.executor.v1",
++  "schema": "hepta.evidence-retention-maintenance.executor.v2",
+   "science": {
+     "ACT_head_calls": 0,
+     "WSP_record_replays": 0,
+@@ -55,6 +56,7 @@
+     "private_input_reads": 0
+   },
+   "source_manifest_sha256": "91d25a2273adb3b32f7fc8ca3e89866413b92359559343daa335863c0a3da34e",
++  "this_revision_authorizes_legacy_10_plus_4_rerun": false,
+   "thread_environment": {
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1",
+--- executor_v1/REPRODUCE.md
++++ executor_v2/REPRODUCE.md
+@@ -1,11 +1,13 @@
+-# Fixed first invocation
++# Version 2 admission gate; no repeat of the first qualification
+ 
+ Publish this entire executor together with the complete maintenance source before running it. Use the resolved CPython executable in PLAN_FIXED.json, the full publication commit, and an absent output directory outside both source trees. Supply the exact EXECUTOR_MANIFEST.json SHA256 to --executor-manifest-sha256.
+ 
+-The executor validates its complete file set, the plan, interpreter and complete source file set; it snapshots both trees before launching one child. It starts a new process group and waits against ENTERED + 30 seconds, so admission and materialization consume the same deadline. Child Python is -I -S -B, with a separate 20-second alarm and the exact per-process resource limits in the plan. The helper's controlled children inherit this group. There are no retries.
++The executor validates its complete file set, the plan, interpreter and complete source file set; it snapshots both trees before launching one child. It accounts admission and materialization against ENTERED + 30 seconds, and checks the current monotonic clock again immediately before invoking Popen, after CHILD_INTENT and output-file creation. This is admission and wait deadline accounting: parent I/O and scheduling are not asynchronously interrupted, and the clock check and OS process creation are not atomic. No universal 30-second wall-time claim is made. It starts a new process group and waits against the remaining deadline. Child Python is -I -S -B, with a separate 20-second alarm and the exact per-process resource limits in the plan. The helper's controlled children inherit this group. There are no retries.
+ 
+ After any failed child result, the executor attempts to kill the whole owned group, including surviving group members after the leader exits. It records only the observed leader termination; it does not claim to govern hostile descendants that detach. Cleanup wait and final archive construction are outside the 30-second work deadline.
+ 
+ Always retain EXECUTION.json, full stdout/stderr, all partial qualification files, both source snapshots, FILE_MANIFEST.json, the complete original ZIP and its separate TRANSPORT.json. If post-archive size exceeds 32 MiB, preserve the large archive and return failure. If storage fails before a receipt can be written, report the actual surviving prefix; do not reconstruct missing values.
+ 
+ This plan runs only synthetic byte callbacks and fixed stdlib children. It neither calls a real ACT head nor replays WSP records.
++
++This revision does not authorize running the original ten virtual-head and four controlled-process cases again. The original successful first run remains bound to executor v1 and its original source. Only the three fake-clock cases and the separate narrow supervisor in LAUNCH_GATE_PLAN.json are proposed for one new qualification after complete publication.
