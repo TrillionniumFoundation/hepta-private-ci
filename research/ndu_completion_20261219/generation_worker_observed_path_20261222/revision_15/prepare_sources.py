@@ -117,3 +117,7 @@ if __name__ == "__main__":
         raw = (json.dumps(failure, sort_keys=True) + "\n").encode()
         try:
             write(TRANS / "PREPARATION_FAILED.json", raw)
+        except BaseException as later:
+            failure["record_error"] = {"type": type(later).__name__, "message": str(later)}
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        raise
