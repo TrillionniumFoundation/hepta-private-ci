@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.encoder-state-bounds.fixed-plan.v1",
+  "stage": "source_frozen_before_replay",
+  "scope": "Twelve fixed synthetic rational checks; not a model or a universal theorem checker",
+  "source": {
+    "bytes": 8949,
+    "sha256": "ce0af9e1d47eab0720837a1a3bb8930057b26e6353b4db651f5aefe7f32c480f",
+    "lines": 121
+  },
+  "entry": "encoderStateBoundsFiles()",
+  "input_arguments": [],
+  "actual": null,
+  "caps": {
+    "rational_operations": 20000,
+    "integer_checks": 100000,
+    "gcd_steps": 100000,
+    "integer_bits": 4096,
+    "comparisons": 256,
+    "explicit_literal_vector_cells": 512,
+    "output_bytes": 65536,
+    "cases": 12
+  },
+  "accounting": "Parent add/mul/div and checked integer primitives reused; new cmp counted. Fixed literal vector cells counted. Array/string/control operations are bounded by the fixed no-input source; counters are not hardware instruction counts.",
+  "parent": {
+    "blob": "08f23152a081ec30749efd416b77d8f1bc71f0d0",
+    "bytes": 7687,
+    "sha256": "1f9ab99b96d0215f19df28ff09a6fcee143a6b8cea9c899599557192aa758a51",
+    "prefix_bytes": 2011,
+    "change": "Only containing function name in arithmetic prefix; no original H01-H10 call"
+  },
+  "cases": [
+    {
+      "name": "E01_sharp_TV_ratio",
+      "expected": {
+        "TV": "1/4",
+        "moments": [
+          "1/1",
+          "7/4"
+        ],
+        "ratio": "7/4",
+        "bound": "7/4"
+      }
+    },
+    {
+      "name": "E02_same_positive_support",
+      "expected": {
+        "TV": "1/2",
+        "ratio": "13/7",
+        "bound": "5/2"
+      }
+    },
+    {
+      "name": "E03_zero_span_zero_TV_and_unit_TV",
+      "expected": {
+        "zero_TV_ratio_bound": "1/1",
+        "constant_payoff_ratio": "1/1",
+        "unit_TV_ratio_bound": "4/1"
+      }
+    },
+    {
+      "name": "E04_cash_translation_ratio",
+      "expected": {
+        "moments": [
+          "5/3",
+          "15/8"
+        ],
+        "exp_eta_supnorm_factor": "9/8",
+        "ratio": "9/8"
+      }
+    },
+    {
+      "name": "E05_positive_tilt_amplification",
+      "expected": {
+        "original_TV": "1/100",
+        "tilted_TV": "5000/29651",
+        "tilted_p": [
+          "100/199",
+          "99/199"
+        ],
+        "tilted_q": [
+          "100/149",
+          "49/149"
+        ],
+        "M_over_m": "100/1",
+        "bound": "1/1"
+      }
+    },
+    {
+      "name": "E06_same_pi_different_sigma",
+      "expected": {
+        "physical_TV": "0/1",
+        "same_d": "5/8",
+        "tilted_TV": "3/5",
+        "full_history_moment": "3/8",
+        "erased_moment": "15/32",
+        "gap": "3/32"
+      }
+    },
+    {
+      "name": "E07_wrong_phi_first_tilt",
+      "expected": {
+        "first_moment": "131/160",
+        "second_moment": "859/640",
+        "B_minus_A_low": "-13/2560",
+        "B_minus_A_high": "167/10240"
+      }
+    },
+    {
+      "name": "E08_joint_correlation_not_marginals",
+      "expected": {
+        "same_reward_marginal": true,
+        "same_continuation_marginal": true,
+        "correlated_moment": "5/8",
+        "opposite_moment": "1/2",
+        "ratio": "5/4"
+      }
+    },
+    {
+      "name": "E09_rare_observation",
+      "expected": {
+        "joint_TV": "1/1000",
+        "observation_probability": "1/1000",
+        "conditional_TV": "1/1"
+      }
+    },
+    {
+      "name": "E10_hard_path_budget",
+      "expected": {
+        "TV": "1/1024",
+        "physical_expected_cost": "1/512",
+        "path_cap": "1/1",
+        "violating_path_cost": "2/1",
+        "violating_probability": "1/1024"
+      }
+    },
+    {
+      "name": "E11_horizon_bound_bookkeeping",
+      "expected": {
+        "exp_eta_stage_error": [
+          "7/4",
+          "5/2",
+          "9/8"
+        ],
+        "exp_eta_value_error": "315/64",
+        "exp_eta_twoE_regret": "99225/4096",
+        "meaning": "bound algebra; not a new model solve"
+      }
+    },
+    {
+      "name": "E12_exact_quotient",
+      "expected": {
+        "complete_history_moments": [
+          [
+            "5/8",
+            "7/16"
+          ],
+          [
+            "5/8",
+            "7/16"
+          ]
+        ],
+        "abstract_moments": [
+          "5/8",
+          "7/16"
+        ],
+        "best_action": 1,
+        "best_moment": "7/16"
+      }
+    }
+  ],
+  "failure": "First error retains phase, completed cases and partial work; no parameter change, rerun or success substitution.",
+  "nonclaims": [
+    "Actual encoder sufficiency",
+    "Conditional12 or Q32 rerun",
+    "Numerical exp/log",
+    "Physical dispatcher cost coverage",
+    "General recursive NDU Lipschitz constant"
+  ],
+  "no_H": true,
+  "no_host": true,
+  "no_ref": true,
+  "no_model": true,
+  "no_RNG": true
+}
