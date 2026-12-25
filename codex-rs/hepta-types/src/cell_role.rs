@@ -155,6 +155,9 @@ pub struct CellCapabilityProfileV1 {
     pub persistence_class: CellPersistenceClassV1,
     pub update_mode: CellUpdateModeV1,
     pub fallback_role: Option<CellRoleV1>,
+    /// Objective reference committed by this capability record.
+    /// Structural validation requires a nonzero reference; it does not establish
+    /// compatibility with a containing definition, metric profile, or step input.
     pub objective_digest: Digest32,
     pub resource_budget_digest: Digest32,
     pub evaluation_profile_digest: Digest32,
@@ -263,6 +266,10 @@ pub struct CellDefinitionV2 {
     pub state_schema_digest: Digest32,
     pub port_abi_digest: Digest32,
     pub owner_module: StableId,
+    /// Objective reference committed directly by this definition.
+    /// The historical V2 structural contract permits a different capability
+    /// objective. Execution admission must apply an explicitly defined binding
+    /// policy; a valid description alone does not establish that compatibility.
     pub objective_digest: Digest32,
     pub fallback_role: Option<CellRoleV1>,
     pub evidence_owner: StableId,
@@ -270,6 +277,9 @@ pub struct CellDefinitionV2 {
 }
 
 impl CellDefinitionV2 {
+    /// Validate the historical V2 structural contract and repeated identity fields.
+    /// The two objective references are checked separately for nonzero values.
+    /// This does not resolve their business relationship or admit execution.
     pub fn validate(&self) -> Result<(), CellRoleContractErrorV1> {
         require_id(&self.cell_id, "cell")?;
         require_digest(self.scope_digest, "scope")?;
@@ -302,6 +312,7 @@ impl CellDefinitionV2 {
         Ok(())
     }
 
+    /// Validate and hash the capability profile, without validating the full definition.
     pub fn capability_digest(&self) -> Result<Digest32, CellRoleContractErrorV1> {
         self.capability_profile.content_digest()
     }

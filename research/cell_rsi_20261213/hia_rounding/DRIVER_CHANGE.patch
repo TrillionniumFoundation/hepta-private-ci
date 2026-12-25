@@ -1,0 +1,119 @@
+--- hia_performance/investigate.py
++++ hia_rounding/investigate.py
+@@ -1,4 +1,4 @@
+-"""Native attribution for one loop-unrolling candidate; no serving mutation."""
++"""Frozen constant-rounding candidate: retained qualification and native timing."""
+ import argparse
+ import ctypes
+ import gzip
+@@ -8,6 +8,7 @@
+ import os
+ from pathlib import Path
+ import platform
++import re
+ import runpy
+ import statistics
+ import struct
+@@ -18,7 +19,7 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ COMPILER = "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f"
+-BASELINE = "66d08c9b88ae467187dd409b9c6c7e87722721fdbe3aaed089ee765a4f4fe2c1"
++BASELINE = "22d9961785d2065f71bf177cca455c5e94c180e68ecdfa92922a414178c3fd98"
+ SUBJECT = "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e"
+ CORPUS = "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464"
+ Q = 1 << 24
+@@ -39,18 +40,30 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     for name in ["baseline-dir", "compiler", "rustc", "rust-subject", "output"]:
+         parser.add_argument("--" + name, type=Path, required=True)
++    parser.add_argument("--freeze-commit", required=True, help="parent-pushed frozen commit; recorded as invoker attestation")
+     args = parser.parse_args()
++    require(re.fullmatch(r"[0-9a-f]{40}", args.freeze_commit), "40-character frozen commit required")
+     require(platform.system() == "Linux" and platform.machine() == "x86_64", "Linux x86-64 only")
+     base, out = args.baseline_dir.resolve(), args.output.resolve()
++    build_root = Path("/dev/shm/hepta-rounding-0a0996").resolve()
++    require(out.is_relative_to(build_root) and out != build_root, "output must be a new child of the dedicated /dev/shm build root")
+     out.mkdir(parents=True, exist_ok=False)
++    (out / "tmp").mkdir()
++    child_env = dict(os.environ, TMPDIR=str(out / "tmp"))
+     baseline_manifest = json.loads((base / "MANIFEST.json").read_text())
+     paths = [base / name for name in baseline_manifest["files"]]
+-    paths += [base / "MANIFEST.json", args.compiler, args.rust_subject, HERE / "generate_candidate.py", HERE / "clock_loop.c", HERE / "investigate.py"]
++    frozen = json.loads((HERE / "FROZEN_MANIFEST.json").read_text())
++    paths += [base / "MANIFEST.json", args.compiler, args.rust_subject, HERE / "FROZEN_MANIFEST.json"]
++    paths += [HERE / name for name in frozen["files"]]
+     bound = {p.resolve(): p.read_bytes() for p in paths}
+     for name, entry in baseline_manifest["files"].items():
+         require(sha(bound[(base / name).resolve()]) == entry["sha256"], "baseline package drift: " + name)
++    for name, entry in frozen["files"].items():
++        require(sha(bound[(HERE / name).resolve()]) == entry["sha256"], "frozen package drift: " + name)
++    pins = json.loads((HERE / "SOURCE_PINS.json").read_text())
++    require(sha(bound[(base / "MANIFEST.json").resolve()]) == pins["original_hia_manifest_sha256"], "original HIA package identity")
+     require(sha(bound[args.compiler.resolve()]) == COMPILER, "compiler hash")
+-    require(sha(bound[(base / "plasticity_q24.hepta").resolve()]) == BASELINE, "baseline source hash")
++    require(sha(bound[(HERE / "baseline.hepta").resolve()]) == BASELINE, "qualified word/put baseline source hash")
+     require(sha(bound[args.rust_subject.resolve()]) == SUBJECT, "original Rust hash")
+     manifest = json.loads((base / "corpus/MANIFEST.json").read_text())
+     zipped = b"".join((base / "corpus" / p["name"]).read_bytes() for p in manifest["parts"])
+@@ -60,15 +73,10 @@
+     cases = [json.loads(line) for line in corpus.splitlines()]
+     oracle_api = runpy.run_path(str(base / "qualify.py"))
+     exact, frame = oracle_api["exact"], oracle_api["frame"]
+-    protocol = {"candidate": "unroll word/put fixed eight-byte loops only", "groups": [1, 7, 64, 256],
+-                "main_paths": ["unscaled", "scaled"], "main_calls_per_block": 256,
+-                "main_orders": list(itertools.permutations(["baseline", "candidate", "rust"])) * 2,
+-                "helper_calls_per_block": 8192, "helper_orders": [["baseline", "candidate"], ["candidate", "baseline"]] * 6,
+-                "helpers": ["word", "put", "raw_delta", "rounded", "clip", "probe_noop"],
+-                "warmup_calls_each_block": 32, "affinity": "first allowed logical CPU; process only",
+-                "clock_scope": "native indirect-call loop; wall and thread CPU clocks; no Python loop per native call"}
+-    (out / "PROTOCOL.json").write_text(json.dumps(protocol, indent=2) + "\n")
+-    report = {"schema": "hepta.cell.q24-plasticity-performance.v1", "status": "BUILDING",
++    protocol = json.loads((HERE / "PROTOCOL.json").read_text())
++    (out / "PROTOCOL.json").write_bytes((HERE / "PROTOCOL.json").read_bytes())
++    report = {"schema": "hepta.cell.q24-rounded-performance.v1", "status": "BUILDING",
++              "freeze_commit_attested_by_invoker": args.freeze_commit,
+               "protocol_sha256": sha((out / "PROTOCOL.json").read_bytes()), "commands": [],
+               "inputs": {str(p): {"bytes": len(data), "sha256": sha(data)} for p, data in bound.items()},
+               "claims": {"production_dispatch_changed": False, "compiler_changed": False, "RSI": False}}
+@@ -76,7 +84,7 @@
+         (out / "RESULT.json").write_text(json.dumps(report, indent=2) + "\n")
+     def run(argv, label, data=None):
+         start = time.perf_counter()
+-        p = subprocess.run(argv, input=data, capture_output=True, timeout=60)
++        p = subprocess.run(argv, input=data, capture_output=True, timeout=60, env=child_env)
+         (out / (label + ".stdout")).write_bytes(p.stdout)
+         (out / (label + ".stderr")).write_bytes(p.stderr)
+         report["commands"].append({"label": label, "exit": p.returncode, "wall_seconds": time.perf_counter() - start,
+@@ -103,9 +111,11 @@
+         return result[0], buf.raw[:len(raw)]
+     try:
+         report["rustc_version"] = run([str(args.rustc), "--version"], "rustc-version").decode().strip()
++        require(report["rustc_version"] == pins["expected_rustc_version"], "Rust version drift")
+         report["cc_version"] = run(["cc", "--version"], "cc-version").decode().splitlines()[0]
+-        originals = (base / "plasticity_q24.hepta").read_text()
+-        candidate = candidate_source(base)
++        originals = (HERE / "baseline.hepta").read_text()
++        candidate = candidate_source(HERE / "baseline.hepta")
++        require(candidate.encode() == bound[(HERE / "candidate.hepta").resolve()], "frozen candidate does not match exact transformation")
+         report["candidate_source_sha256"] = sha(candidate.encode())
+         libs = {"baseline": compile_hia(originals, "baseline"), "candidate": compile_hia(candidate, "candidate")}
+         original_rust = args.rust_subject.read_text()
+@@ -123,6 +133,8 @@
+             raw, expected = bytes.fromhex(row["input"]), bytes.fromhex(row["output"])
+             if row["status"] == 0:
+                 require(exact(raw) == expected, "independent rational corpus disagreement")
++            else:
++                require(expected == raw, "invalid frozen frame must be unchanged")
+             for name, fn in funcs.items():
+                 require(invoke(fn, raw) == (row["status"], expected), "corpus mismatch: " + name + ":" + row["category"])
+             counts["valid" if row["status"] == 0 else "invalid"] += 1
+@@ -202,7 +214,7 @@
+                            "wall_over_cpu_max": max(r["wall_ns"] / r["cpu_ns"] for r in rows)}
+         report["sources_unchanged"] = all(p.read_bytes() == data for p, data in bound.items())
+         require(report["sources_unchanged"], "bound source changed during experiment")
+-        report["artifacts"] = {p.name: {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())} for p in out.iterdir() if p.name != "RESULT.json"}
++        report["artifacts"] = {p.name: {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())} for p in out.iterdir() if p.is_file() and p.name != "RESULT.json"}
+         report["status"] = "PASS_FINITE_PARITY_AND_FIXED_BENCHMARK"
+         save()
+         print(json.dumps({"status": report["status"], "qualification": report["qualification"], "timing_blocks": len(rows), "noise": report["noise"]}))

@@ -1,0 +1,12 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:93:    shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:218:            shared_terminal_bootstrap: None,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:476:    pub fn with_shared_terminal_runtime(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:478:        bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:487:        if self.shared_terminal_bootstrap.is_some() {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:492:        self.shared_terminal_bootstrap = Some(bootstrap);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:496:    pub(crate) fn take_shared_terminal_runtime(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:498:    ) -> Option<crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:499:        self.shared_terminal_bootstrap
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:501:            .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/runtime.rs:44:    let shared_terminal_runtime = config.take_shared_terminal_runtime();
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/runtime.rs:302:        if let Some(owner) = shared_terminal_runtime {

@@ -1,0 +1,97 @@
+{
+  "corpus_manifest_sha256": "4c4691d4a8310df9342a0a054213b60ef4a79290b7fa918327dc321bb139dc84",
+  "native_mutants_executed": false,
+  "schema": "hepta.cell-head.semantic-controls.v1",
+  "scope": "Exact Python formulas on predetermined frozen corpus cases; not additional native qualification",
+  "script_sha256": "f0ed8aca9d3f78566a724ce2d26f88da82a796c92737ba415321fdd92c1d890e",
+  "witnesses": [
+    {
+      "case": "maximum-same-sign-1",
+      "correct_value": 2,
+      "distinguished": true,
+      "first_row_numerator": 73786976294838206464,
+      "input_sha256": "51a60a5e1d6722177b8a13b79d23ab7d337f8d8ede4584ff6d1da320bdebb3e5",
+      "reason": "All identical same-sign rows wrap to zero; wrong implementation accepts all rows.",
+      "true_status": 2,
+      "wrapped_numerator": 0,
+      "wrong_formula": "wrap i64 accumulator after every addition, then truncate",
+      "wrong_score": 0,
+      "wrong_value": 0
+    },
+    {
+      "case": "nearest-vs-truncation-s1",
+      "correct_value": 0,
+      "distinguished": true,
+      "first_row_numerator": 8388609,
+      "input_sha256": "259f91a3ce58ad4facaa91c483e5b7a0064cc46e2b1396b480fd1cde958751dc",
+      "true_status": 0,
+      "wrong_formula": "nearest_ties_even(complete_numerator/Q)",
+      "wrong_value": 1
+    },
+    {
+      "case": "output-boundary-s1-n1",
+      "correct_value": 0,
+      "distinguished": true,
+      "first_row_numerator": 2251799813685249,
+      "input_sha256": "d62886c7025bbf6b59c3adcb1a2397017190840af3ef6f82425dc77c18495973",
+      "true_status": 0,
+      "truncated_score": 134217728,
+      "wrong_formula": "reject abs(complete_numerator) > MAX*Q before truncation",
+      "wrong_value": 2
+    },
+    {
+      "case": "per-product-truncation-s1",
+      "correct_value": 1,
+      "distinguished": true,
+      "first_row_numerator": 33554430,
+      "input_sha256": "e3eda8a4864c787bf7e477bc5ceaaf3d6902b0bd8070ecf2d4e0fb5525d9ccf1",
+      "true_status": 0,
+      "wrong_formula": "bias + sum(trunc(product/Q))",
+      "wrong_value": 0
+    },
+    {
+      "absolute_prefix_peak": 36893488147419103232,
+      "case": "prefix-cancel-d4096-k16-s1",
+      "correct_value": "success",
+      "distinguished": true,
+      "first_overflow_zero_based_index": 511,
+      "first_row_numerator": 0,
+      "input_sha256": "aefe650f3d617fe28b2b4933d108e96d9eecb2932d110ccdc9a9ec5b092a4248",
+      "true_status": 0,
+      "wrong_formula": "checked i64 complete-numerator accumulation",
+      "wrong_value": "intermediate overflow"
+    },
+    {
+      "case": "signed-final-b0-n-1",
+      "correct_value": 0,
+      "distinguished": true,
+      "first_row_numerator": -1,
+      "input_sha256": "2605aaef15d099b5aa499096831377e1c06616e04e69414f14dd6daa6cdef90e",
+      "true_status": 0,
+      "wrong_formula": "floor(complete_numerator/Q)",
+      "wrong_value": -1
+    },
+    {
+      "case": "threshold-t16777216-delta0",
+      "correct_value": 0,
+      "distinguished": true,
+      "first_row_numerator": 0,
+      "input_sha256": "5bca5302868883819a4b2bc75f46c8d28fba39e2e13195f7784eef4773ed95b1",
+      "true_status": 0,
+      "wrong_formula": "uncertainty >= threshold",
+      "wrong_value": 1
+    },
+    {
+      "case": "uncertainty-t0-n-1",
+      "correct_value": 0,
+      "distinguished": true,
+      "first_row_numerator": 0,
+      "input_sha256": "0103f7b308707326c0fe16146cbf72274b54a1f569945eaf28a87c3e5dec2969",
+      "true_status": 0,
+      "uncertainty_numerator": -1,
+      "uncertainty_score": 0,
+      "wrong_formula": "reject negative uncertainty numerator before truncation",
+      "wrong_value": 2
+    }
+  ]
+}

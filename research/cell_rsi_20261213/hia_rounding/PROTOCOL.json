@@ -1,0 +1,154 @@
+{
+  "candidate": "rounded constant division/remainder to shift/mask only; baseline is the qualified word/put unrolling candidate",
+  "groups": [
+    1,
+    7,
+    64,
+    256
+  ],
+  "main_paths": [
+    "unscaled",
+    "scaled"
+  ],
+  "main_calls_per_block": 256,
+  "main_orders": [
+    [
+      "baseline",
+      "candidate",
+      "rust"
+    ],
+    [
+      "baseline",
+      "rust",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline",
+      "rust"
+    ],
+    [
+      "candidate",
+      "rust",
+      "baseline"
+    ],
+    [
+      "rust",
+      "baseline",
+      "candidate"
+    ],
+    [
+      "rust",
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate",
+      "rust"
+    ],
+    [
+      "baseline",
+      "rust",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline",
+      "rust"
+    ],
+    [
+      "candidate",
+      "rust",
+      "baseline"
+    ],
+    [
+      "rust",
+      "baseline",
+      "candidate"
+    ],
+    [
+      "rust",
+      "candidate",
+      "baseline"
+    ]
+  ],
+  "helper_calls_per_block": 8192,
+  "helper_orders": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ],
+  "helpers": [
+    "word",
+    "put",
+    "raw_delta",
+    "rounded",
+    "clip",
+    "probe_noop"
+  ],
+  "warmup_calls_each_block": 32,
+  "affinity": "first allowed logical CPU; process only",
+  "clock_scope": "native indirect-call loop; wall and thread CPU clocks; no Python loop per native call",
+  "schema": "hepta.cell.q24-rounded-performance-protocol.v1",
+  "unchanged_measurement_fields": "groups, paths, calls, warmups, all order/repeat lists, all six helper probes, affinity and C timer are identical to the preceding protocol",
+  "main_blocks": 288,
+  "helper_blocks": 144,
+  "total_blocks": 432,
+  "qualification": {
+    "valid": 2235,
+    "invalid": 39,
+    "corpus_jsonl_sha256": "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464",
+    "all_three_native_variants_must_match": true,
+    "invalid_frames_must_remain_byte_identical": true,
+    "fresh_case_generation": false
+  },
+  "freeze_rule": "Final qualification and benchmark run only after the parent has pushed the frozen package; record that commit as an invocation attestation. Pre-freeze compile/link diagnostics may not invoke native candidates.",
+  "temporary_root": "/dev/shm/hepta-rounding-0a0996",
+  "interpretation": "Finite single-host descriptive comparison. Do not claim Rust parity in speed, task improvement, production admission, or RSI. No extra timing rounds in response to results."
+}

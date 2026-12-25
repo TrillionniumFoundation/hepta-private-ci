@@ -1,0 +1,55 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:20:pub struct CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:28:pub struct CellCircuitRoutePolicyV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:30:    branches: Vec<CellCircuitBranchV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:39:pub struct CellCircuitDecisionV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:52:pub enum CellCircuitRouteErrorV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:62:impl fmt::Display for CellCircuitRouteErrorV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:68:impl Error for CellCircuitRouteErrorV1 {}
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:70:impl CellCircuitRoutePolicyV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:73:        branches: Vec<CellCircuitBranchV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:78:    ) -> Result<Self, CellCircuitRouteErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:80:            return Err(CellCircuitRouteErrorV1::InvalidMargin);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:98:        branches: Vec<CellCircuitBranchV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:102:    ) -> Result<Self, CellCircuitRouteErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:115:        branches: Vec<CellCircuitBranchV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:120:    ) -> Result<Self, CellCircuitRouteErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:122:            return Err(CellCircuitRouteErrorV1::EmptySchema);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:125:            return Err(CellCircuitRouteErrorV1::BranchCount);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:128:            return Err(CellCircuitRouteErrorV1::InvalidMargin);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:136:                return Err(CellCircuitRouteErrorV1::DuplicateIdentity);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:143:                return Err(CellCircuitRouteErrorV1::IncompatibleChild);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:191:    ) -> Result<CellCircuitDecisionV1, CellCircuitRouteErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:195:            .map_err(CellCircuitRouteErrorV1::Head)?;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:202:            .ok_or(CellCircuitRouteErrorV1::BranchCount)?;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:220:        Ok(CellCircuitDecisionV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:238:        decision: &CellCircuitDecisionV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:240:    ) -> Result<Option<CellHeadOutputV1>, CellCircuitRouteErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:249:            return Err(CellCircuitRouteErrorV1::DecisionBinding);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:257:                    .map_err(CellCircuitRouteErrorV1::Head)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/cell_circuit_route.rs:263:impl CellCircuitDecisionV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/lib.rs:56:pub use cell_circuit_route::CellCircuitBranchV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/lib.rs:57:pub use cell_circuit_route::CellCircuitDecisionV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/lib.rs:58:pub use cell_circuit_route::CellCircuitRouteErrorV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/lib.rs:59:pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:6:use codex_hepta_intelligence::CellCircuitBranchV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:7:use codex_hepta_intelligence::CellCircuitRouteErrorV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:8:use codex_hepta_intelligence::CellCircuitRoutePolicyV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:101:        Err(CellCircuitRouteErrorV1::DecisionBinding)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:139:fn policy(router: CellHeadV1, child_b: CellHeadV1) -> CellCircuitRoutePolicyV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:140:    CellCircuitRoutePolicyV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:143:            CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:147:            CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:196:            Err(CellCircuitRouteErrorV1::DecisionBinding)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:201:            Err(CellCircuitRouteErrorV1::DecisionBinding)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:224:        let route = CellCircuitRoutePolicyV1::greedy(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:227:                CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:231:                CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:270:        Err(CellCircuitRouteErrorV1::DecisionBinding)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:275:        Err(CellCircuitRouteErrorV1::Head(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:287:        CellCircuitRoutePolicyV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:296:    let branch = |edge: &str, head| CellCircuitBranchV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:306:        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:314:        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:325:        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:333:        Some(CellCircuitRouteErrorV1::InvalidMargin)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:363:        Some(CellCircuitRouteErrorV1::IncompatibleChild)

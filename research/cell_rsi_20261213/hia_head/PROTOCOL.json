@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.cell-head.numeric-qualification.v1",
+  "registered_utc": "2026-12-14T04:14:28.767935+00:00",
+  "source_freeze": "The Git commit containing this complete protocol and inputs, before the first native evaluation",
+  "baseline_main": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "source_manifest_sha256": "c2e6b43b0b0a88507de8319cda00ab92685e0a52d6317561c8c0b0d59a0c06e3",
+  "corpus_manifest_sha256": "4c4691d4a8310df9342a0a054213b60ef4a79290b7fa918327dc321bb139dc84",
+  "corpus_module_sha256": "e7ce822f51967a728af358e7ac631a628420a52d837fdf0b04fe68002c63f085",
+  "corpus_compressed_sha256": "01cc5f5996836407b1278c9a6c53192d7a0e5ec39ff780705ddf4985fe4026b0",
+  "case_count": 558,
+  "expected_status_counts": {
+    "0": 454,
+    "1": 80,
+    "2": 24
+  },
+  "families": {
+    "aggregate_fractional_carry": 2,
+    "historical_trained_64d_head": 128,
+    "ignored_initial_outputs": 3,
+    "large_prefix_cancellation": 16,
+    "late_output_rejection": 10,
+    "malformed_header": 20,
+    "malformed_length": 22,
+    "maximum_semantic_rejection": 2,
+    "nearest_is_not_truncation": 2,
+    "output_check_after_truncation": 18,
+    "parameter_domain": 36,
+    "seeded_dense_bounded": 96,
+    "seeded_exact_cancellation": 24,
+    "shape_dense_fractional": 48,
+    "shape_zero": 48,
+    "signed_final_truncation": 27,
+    "strict_threshold": 9,
+    "uncertainty_after_truncation": 27,
+    "validation_precedes_arithmetic": 2,
+    "wide_final_residue": 18
+  },
+  "reference": "Unchanged original Rust i128 numeric excerpt plus independent Python arbitrary-integer complete numerator",
+  "schedule": "Build from the source freeze; one complete ordered pass through every frozen case for HIA and Rust; compare full frame/status with independently recomputed Python reference",
+  "required_checks": [
+    "Exact source/corpus and build-receipt/binary linkage before native loading",
+    "All 558 cases, including all intended normal rejections",
+    "Entire frame byte equality, adjacent canaries and argument-slot preservation",
+    "Actual output word bytes and full-frame SHA retained; status1/2 frame unchanged",
+    "The result second slot is unspecified and is not compared"
+  ],
+  "failure_policy": "Any mismatch, unexpected native trap, process crash or incomplete case count is a failed/incomplete run; retain it. No case deletion or post-hoc expected-output changes. Corrections require a new source freeze and an explicit later run.",
+  "development_before_freeze": {
+    "source_emission": true,
+    "compilation": true,
+    "native_head_evaluation": false
+  },
+  "semantic_controls": {
+    "count": 8,
+    "report_sha256": "2d6b108f54b4c43cb99f47782c80045d8b5c3adef49dc31215f5fc929525c12a",
+    "scope": "Exact wrong Python formulas distinguished on frozen cases; no native mutants executed"
+  },
+  "historical_inputs": {
+    "heads": 2,
+    "shared_training_rows": 64,
+    "head_row_pairs": 128,
+    "new_independent_scientific_samples": 0,
+    "manifest_sha256": "a698fa7a023e5172e588e8cea2b1aacd0ea5f8fd9141fbafd43d7f9c01ec7d66"
+  },
+  "out_of_scope": [
+    "Owner, model identity, generation, encoder/head/action digests",
+    "Production dispatch or adoption",
+    "Training, held-out task accuracy, utility or RSI",
+    "Throughput or speedup; qualification wall time is descriptive only",
+    "Invalid foreign pointers, aliased storage or concurrent writers"
+  ],
+  "caller_preconditions": "Valid exclusive live frame storage and disjoint descriptor/result allocations; x86-64 little-endian native slot ABI"
+}

@@ -1,0 +1,89 @@
+{
+  "action_1_cost": 0.03,
+  "actions": 2,
+  "actor": {
+    "l2": 0.001,
+    "learning_rate": 0.05,
+    "steps": 200
+  },
+  "adaptive_holdout_reuse": false,
+  "baseline": "uniform stochastic policy",
+  "behavior": [
+    0.5,
+    0.5
+  ],
+  "common": "0.5 + 0.1*sin(pi*latent[:, 2])",
+  "decision_credit_sha256": "ebc40b0d0ca877f0b23fb22261c84752707f153eb3fdc31c91f6d05d03eda944",
+  "equal_compute_comparison": false,
+  "evaluation": {
+    "alpha": 0.05,
+    "assumption": "iid_frozen",
+    "comparisons": 72,
+    "fixed_cost_delta": 0.0,
+    "minimum_gain": 0.0
+  },
+  "features": {
+    "dimensions": 6,
+    "ordinary": "intercept + latent[:, :5]",
+    "unobserved_gap": "intercept + latent[:, 1:6]; latent[:, 0] hidden"
+  },
+  "formal_comparisons": "36 cases times 2 trained policies versus uniform",
+  "full_compute_cost_in_utility": false,
+  "gap": {
+    "linear_gap": "0.3*tanh(2*latent[:, 0] + latent[:, 1])",
+    "unobserved_gap": "0.3*sign(latent[:, 0])",
+    "xor_gap": "0.3*sign(latent[:, 0]*latent[:, 1])"
+  },
+  "ips_greater_than_ridge_count": "descriptive query normalized expected utility",
+  "latent": {
+    "dimensions": 6,
+    "distribution": "independent Uniform[-1,1]"
+  },
+  "production_adoption": false,
+  "propensity_floor": 0.5,
+  "query": "analytic expected utility only; no training, selection or adoption",
+  "raw_outcome_means": "[common-gap, common+gap]",
+  "real_task": false,
+  "regimes": [
+    "linear_gap",
+    "xor_gap",
+    "unobserved_gap"
+  ],
+  "reward": "(Bernoulli(chosen_action_mean) - 0.03*action + 0.03)/1.03",
+  "reward_bounds": [
+    0.0,
+    1.0
+  ],
+  "ridge": {
+    "lambda": 0.1,
+    "penalize_intercept": true,
+    "policy_scale": 20.0
+  },
+  "rows": {
+    "eval": 8192,
+    "query": 4096,
+    "train": 1024
+  },
+  "rsi": false,
+  "seed_sequence": "SeedSequence([seed, regime_index, split_id])",
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    907,
+    1009,
+    1103,
+    1201
+  ],
+  "split_ids": {
+    "eval": 1,
+    "query": 2,
+    "train": 0
+  },
+  "version": "decision-objective-v1"
+}

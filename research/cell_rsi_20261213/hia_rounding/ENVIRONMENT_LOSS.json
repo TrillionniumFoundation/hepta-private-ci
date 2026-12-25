@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.cell.rounded-environment-loss.v1",
+  "reason": "Execution host replacement; prior workspace and /dev/shm were lost before this rounded-only package was published.",
+  "prior_package_published": false,
+  "complete_prior_package_recovered": false,
+  "prior_package_manifest_sha256_reported_in_conversation": "2d165f77002379870379f172e4e11d75fe7be54bfc1d86f29ce72a9149315059",
+  "exact_core_hashes_reconstructed": {
+    "candidate.hepta": "abd9df8f10d3275a89fa25721cedddc40f1779901bd7398a73bd1129e85cbab1",
+    "PROTOCOL.json": "6f220bb1dbb36d0b5ccb7a442b14545c1039f935476316861a762d901f068a98",
+    "investigate.py": "82989ac798bd6b0f48ff76db49771c06819a03f6da7a0e66d99795d6931cf76d"
+  },
+  "tool_store_strings_available": [
+    "generate_candidate.py",
+    "original README text",
+    "HIA_PRIMITIVE_FOLLOWUP.md"
+  ],
+  "reconstructed_from_published_sources": [
+    "baseline.hepta",
+    "clock_loop.c",
+    "SOURCE_CHANGE.patch",
+    "DRIVER_CHANGE.patch",
+    "analyze.py",
+    "SOURCE_PINS.json"
+  ],
+  "lost_and_not_fabricated": [
+    "DEVELOPMENT_EVENT.json",
+    "baseline-rounded.asm",
+    "candidate-rounded.asm",
+    "native objects/shared libraries",
+    "command stdout/stderr",
+    "complete old FROZEN_MANIFEST.json bytes"
+  ],
+  "historical_conversation_only": {
+    "stage": "compile/link/static disassembly only; no native candidate invocation",
+    "baseline_rounded_idiv_sites": 3,
+    "candidate_rounded_idiv_sites": 0,
+    "baseline_static_instructions": 226,
+    "candidate_static_instructions": 201,
+    "baseline_frame_bytes": 1072,
+    "candidate_frame_bytes": 1104,
+    "surviving_raw_diagnostic_evidence": false,
+    "evidence_status": "reported historical observations; not fresh verification and not recreated raw evidence"
+  },
+  "reconstruction_native_compiles": 0,
+  "reconstruction_native_candidate_invocations": 0,
+  "qualification_run": false,
+  "benchmark_run": false,
+  "requirement": "New manifest and new parent-pushed freeze before any native run; retain all original qualification and timing requirements."
+}

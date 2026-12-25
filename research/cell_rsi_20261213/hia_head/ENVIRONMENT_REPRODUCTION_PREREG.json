@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.cell-head.environment-loss-reproduction-prereg.v1",
+  "created_utc": "2026-12-14T04:25:35.809319+00:00",
+  "source_and_corpus_freeze": "d4669b4ef9ba93457e02ec4d6b6d5f608e4066b9",
+  "source_tree": "3d284327f6a445b8d1ffc6f7722dae51d2a6d1ce",
+  "original_run": {
+    "observed_process_exit": 0,
+    "observed_cases": 558,
+    "observed_status_counts": {
+      "success": 454,
+      "input_reject": 80,
+      "output_reject": 24
+    },
+    "observed_result": "All cases matched HIA, Rust numeric reference and independent Python big integers; status and full frame, guards and argument slots passed. This observation survives in tool transcript; raw-case evidence is not presently retained.",
+    "lost_case_jsonl_sha256": "0bf542ebcb7023d382c4ab7cab0c8439ddca1a9793d430460d3d7a29d175e84d",
+    "lost_case_gzip_sha256": "6b780c2e46af267febe023c1c822a1c704850d4d7720526180ecf1561e76936f",
+    "lost_build_receipt_sha256": "03798fe21338fdcc715c29b99f85a1d976787168ba335c7b320469122ee983b4",
+    "failure_reason_for_retention": "Execution environment replaced during reconnect; former workspace and /dev/shm absent on replacement host. Files saved in former workspace were not a remote publication.",
+    "native_failures_observed": 0
+  },
+  "reproduction": {
+    "purpose": "Restore reviewable raw evidence after environment loss, not add new scientific samples or tune source",
+    "authorization": "One fresh build and one qualification after this preregistration is published; freeze_commit argument stays original source/corpus commit. Record this preregistration commit separately in invocation.",
+    "same_source_corpus_and_driver": true,
+    "compiler_sha256_required": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+    "rustc_version_required": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "native_execution_before_prereg_publication": false,
+    "source_changes_allowed": false,
+    "result_handling": "Preserve all outputs including failure. Reconstructing transcript JSON must be labeled reconstructed and must not claim byte identity unless independently verified. Publish exact raw reproduction bytes immediately.",
+    "separate_run_id": "environment-reproduction-01",
+    "performance_measurement": false,
+    "production_adoption": false,
+    "independent_scientific_samples": false
+  }
+}

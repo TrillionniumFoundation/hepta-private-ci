@@ -1,0 +1,27 @@
+--- baseline.hepta
++++ candidate.hepta
+@@ -145,8 +145,10 @@
+ block start(v0:i64)
+   v1:i64 = call(v0) {"function":"abs64"}
+   v2:i64 = const() {"value":16777216}
+-  v3:i64 = int.div.checked(v1,v2)
+-  v4:i64 = int.rem.checked(v1,v2)
++  v30:i64 = const() {"value":24}
++  v3:i64 = int.shr.checked(v1,v30)
++  v31:i64 = const() {"value":16777215}
++  v4:i64 = bit.and(v1,v31)
+   v5:i64 = const() {"value":2}
+   v6:i64 = int.mul.checked(v4,v5)
+   v7:bool = compare.gt(v6,v2)
+@@ -155,9 +157,9 @@
+   v12:bool = compare.eq(v10,v11)
+   branch v12 parity(v8,v9) sign(v8,v9)
+ block parity(v13:i64,v14:i64)
+-  v15:i64 = const() {"value":2}
++  v15:i64 = const() {"value":1}
+   v16:i64 = const() {"value":0}
+-  v17:i64 = int.rem.checked(v14,v15)
++  v17:i64 = bit.and(v14,v15)
+   v18:bool = compare.ne(v17,v16)
+   branch v18 up(v13,v14) sign(v13,v14)
+ block up(v19:i64,v20:i64)

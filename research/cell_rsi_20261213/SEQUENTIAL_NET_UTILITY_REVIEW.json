@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.final-static-review.v1",
+  "review_mode": "Read-only source/document/receipt inspection; no tests, native execution, fitting or new evaluation data",
+  "reviewed_sha256": {
+    "SEQUENTIAL_NET_UTILITY_PROOF.zh-CN.md": "ccf00aa0adef5feb3d454a1dc8b4baf3d297f930cff99826633c3fabb6f8b64d",
+    "hia_head/qualify.py": "141b353cc6c2ccb7321e4a3d5dc1a5b424662a22ff8f3000ca649950ae01a395",
+    "hia_head/build.py": "e122bf238b5ca9b1244e4892b8d68131e8d37584accb1514380903bc714dd871",
+    "hia_head/ABI_AND_PROOF.md": "95643ab2655897e9066b71310fa3a1a6ea6d78202753b4769a40a67b8cfcaacd",
+    "hia_head/SOURCE_MANIFEST.json": "c2e6b43b0b0a88507de8319cda00ab92685e0a52d6317561c8c0b0d59a0c06e3",
+    "hia_head/PROTOCOL.json": "85a6dbf5bbc32a58caf4f53f524346d68231abc6a9cbaecd5c18bb6b67d23cdf",
+    "hia_head/results/environment-reproduction-01/RESULTS.json": "cd260a200264185a3eb6600a11303c5c291e7c6065d24d3bf86f00c6be696e94",
+    "hia_head/results/environment-reproduction-01/build-BUILD.json": "2142d0b3f6f5439f332e21693e4f7975a1ac25d34aeee34ad12a37a206f0d110",
+    "hia_head/results/environment-reproduction-01/ARCHIVE.json": "cef979280144dd9600c1e0266d62276cc31a5d50ffbd9ad39ee6fbfdb65d839f"
+  },
+  "sequential_net_utility": {
+    "decision": "The three requested corrections are addressed; core conditional Hoeffding/union-bound and finite-window derivation accepted under stated assumptions",
+    "corrected_items": [
+      {
+        "id": "predictable_adaptive_budget",
+        "status": "resolved",
+        "basis": "Adaptive delta_g is now predictable before new data and sum_g delta_g <= delta almost surely is explicit. The fixed telescoping allocation remains valid."
+      },
+      {
+        "id": "selection_conditioned_future_mean",
+        "status": "resolved",
+        "basis": "G_g includes evaluation and selection; the same future conditional mean is required and the deployment bound is now E[Delta J | G_g]. G_g is understood to retain previously available frozen history."
+      },
+      {
+        "id": "nonpositive_lcb_cost_sign",
+        "status": "resolved",
+        "basis": "The LCB<=0 rejection statement now requires C_upper>=0, while negative-cost cases retain the general finite-window inequality."
+      }
+    ],
+    "nonblocking_clarifications": [
+      {
+        "id": "discount_ceiling_sign",
+        "detail": "For the paragraph using L/(1-gamma) as an attainable-benefit ceiling, explicitly state L>0 (and 0<gamma<1). With L<0 and negative costs, finite windows and the infinite-window limit differ: L=-1, gamma=0.5, C=-1.75 passes at H=1, although the limit -2 does not pass. The existing general A_H*L>C condition is correct."
+      },
+      {
+        "id": "standard_scalar_domains",
+        "detail": "For a fully formal statement, state 0<delta<1, positive executed-round delta_g, n_g>=1 and B_g>0; B_g=0 is a separate trivial zero-score case."
+      }
+    ],
+    "new_empirical_or_rsi_claims": false
+  },
+  "head_abi_driver": {
+    "decision": "No new numeric or ABI inconsistency found in static inspection; existing native result is not rerun or expanded by this review",
+    "consistent_points": [
+      "The descriptor is one valid 16-byte mutbuf argument and one 16-byte result allocation; only result[0] is compared.",
+      "The frozen layout, score offset, maximum size, status meanings, unchanged rejected frames and ignored initial outputs agree with the driver.",
+      "Actual status/full-frame comparisons use ordinary boolean evaluation; successful readback bytes, frame hashes, canaries and argument-slot checks are retained.",
+      "Before native loading, the driver connects source pins, corpus pins, compiler identity, BUILD input hashes and the two actual library hashes/sizes.",
+      "The reproduction receipt, invocation and ARCHIVE retain the separate run identity and preregistration; original transcript material is separately labeled."
+    ],
+    "metadata_caveats": [
+      {
+        "id": "assertion_preflight",
+        "severity": "future_reproducibility_hardening",
+        "detail": "Preflight and corpus-integrity checks use Python assert. The frozen receipts do not explicitly record sys.flags.optimize. Future independently versioned drivers should use explicit exceptions or record/enforce assertions-enabled mode. Do not retroactively claim that flag was recorded; ordinary parity comparisons are unaffected by this observation."
+      },
+      {
+        "id": "external_release_anchor",
+        "severity": "provenance_boundary",
+        "detail": "freeze_commit is checked for 40-hex formatting, not fetched/verified against Git by the driver. Rust version is recorded by the builder but not independently constrained by qualify.py. The published source freeze and external review of the actual 1.95.0 receipt supply those links for this run; the driver is not a cryptographic build attestation."
+      },
+      {
+        "id": "standalone_result_identity",
+        "severity": "packaging",
+        "detail": "RESULTS.json records source freeze but not environment run_id/prereg. Keep it bundled with qualification.invocation.json, ARCHIVE.json and the build receipt; do not publish it alone as though it distinguishes original and reproduction runs."
+      },
+      {
+        "id": "status_count_label",
+        "severity": "metadata_clarity",
+        "detail": "The top-level status_counts counter is populated from the Python oracle. All_passed implies native statuses agree here; on a failed run it should be read as expected counts, not a native observed-status histogram."
+      },
+      {
+        "id": "guard_scope",
+        "severity": "claim_boundary",
+        "detail": "Finite canaries detect local write corruption; they do not prove absence of out-of-range reads, general foreign-pointer safety, crash atomicity, concurrent-writer safety or production owner validation. The frozen ABI already excludes these broader claims."
+      },
+      {
+        "id": "frozen_document_status",
+        "severity": "documentation",
+        "detail": "ABI_AND_PROOF.md retains its pre-execution draft/status wording as a frozen historical artifact. The post-run report/index should explicitly identify that temporal context and link the later results, rather than silently rewriting the frozen document."
+      }
+    ],
+    "source_or_result_changes_made": false,
+    "additional_native_runs": 0
+  }
+}

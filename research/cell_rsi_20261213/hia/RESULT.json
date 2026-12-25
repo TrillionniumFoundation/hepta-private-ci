@@ -1,0 +1,290 @@
+{
+  "schema": "hepta.cell.q24-plasticity-native.v1",
+  "status": "PASS_FINITE_NUMERIC_PARITY",
+  "subject_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "original_rust_sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e",
+  "compiler_sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+  "commands": [
+    {
+      "label": "rustc-version",
+      "exit": 0,
+      "wall_seconds": 0.02930210199974681,
+      "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "hia-compile",
+      "exit": 0,
+      "wall_seconds": 0.018499601999792503,
+      "stdout_sha256": "26261b37352329b6e88cf6bd1e4a4f2d6906dfc8d47e340607306ff65e1d436d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "hia-probe-link",
+      "exit": 0,
+      "wall_seconds": 0.007186911000189866,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "rust-oracle-build",
+      "exit": 0,
+      "wall_seconds": 0.7911528340000586,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "claims": {
+    "native_numeric_execution": true,
+    "whole_owner_equivalence": false,
+    "production_adoption": false,
+    "training_speedup": false,
+    "RSI": false
+  },
+  "inputs": {
+    "native-module-compiler": {
+      "bytes": 729088,
+      "sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f"
+    },
+    "original_plasticity.rs": {
+      "bytes": 15268,
+      "sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e"
+    },
+    "plasticity_q24.hepta": {
+      "bytes": 10946,
+      "sha256": "66d08c9b88ae467187dd409b9c6c7e87722721fdbe3aaed089ee765a4f4fe2c1"
+    },
+    "oracle_wrapper.rs": {
+      "bytes": 2200,
+      "sha256": "63253d5a29edd072c1b048d25167ce1b5eb26cf03baa537150e534e9a2b688dd"
+    },
+    "qualify.py": {
+      "bytes": 10936,
+      "sha256": "cdb678b1e2f69895ebf5eb8cfd114bae917907f4501283bde75b8a793a59e689"
+    }
+  },
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "semantic_discrimination_controls": [
+    {
+      "name": "two_rounds_differ_from_fused_rounding",
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "rejected_alternative": [
+        1
+      ]
+    },
+    {
+      "name": "signed_ties_even_differs_from_truncation",
+      "expected": [
+        0,
+        2,
+        0,
+        -2
+      ],
+      "observed": [
+        0,
+        2,
+        0,
+        -2
+      ],
+      "rejected_alternative": [
+        0,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "global_truncation_differs_from_floor",
+      "expected": [
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0
+      ],
+      "rejected_alternative": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "valid_cases": 2235,
+  "invalid_cases": 39,
+  "categories": {
+    "scalar_edges_and_rounding": 847,
+    "seeded_batches": 1250,
+    "batch_extremes": 135,
+    "nonfused_ties_and_signed_rescale": 3,
+    "short_or_mismatched_length": 8,
+    "trailing_byte": 1,
+    "invalid_header": 14,
+    "invalid_projected_value": 16
+  },
+  "qualification_wall_seconds": 1.292126824999741,
+  "case_records_sha256": "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464",
+  "timings": [
+    {
+      "groups": 1,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 1153950
+    },
+    {
+      "groups": 1,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 225476
+    },
+    {
+      "groups": 1,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 239539
+    },
+    {
+      "groups": 1,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 1120611
+    },
+    {
+      "groups": 7,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 2927617
+    },
+    {
+      "groups": 7,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 295477
+    },
+    {
+      "groups": 7,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 254502
+    },
+    {
+      "groups": 7,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 2544283
+    },
+    {
+      "groups": 64,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 23422169
+    },
+    {
+      "groups": 64,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 811716
+    },
+    {
+      "groups": 64,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 807166
+    },
+    {
+      "groups": 64,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 19677182
+    },
+    {
+      "groups": 256,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 71302212
+    },
+    {
+      "groups": 256,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 3152561
+    },
+    {
+      "groups": 256,
+      "implementation": "rust",
+      "calls": 256,
+      "call_loop_ns": 2654570
+    },
+    {
+      "groups": 256,
+      "implementation": "hia",
+      "calls": 256,
+      "call_loop_ns": 140969202
+    }
+  ],
+  "ffi_scope": "same two-pointer slot ABI; timings include Python ctypes loop and per-call Rust Vec allocation, exclude build and byte-buffer creation",
+  "source_files_unchanged": true,
+  "artifacts": {
+    "CASES.jsonl.gz": {
+      "bytes": 1475974,
+      "sha256": "0aa9747d2d577e46b8cf7a1e984fd9170e895eaa7ef95744368b4261c132626b"
+    },
+    "rust-oracle-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-oracle-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust.so": {
+      "bytes": 4293424,
+      "sha256": "fd13224a651ebf64e405a7a9f9cfdb013937e5d5089019262a55644697475604"
+    },
+    "hia-probe-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia-probe-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia.so": {
+      "bytes": 22360,
+      "sha256": "14faef74f85f43626aa327bc23a9ef060795603c6a3f84833b893a16ff814c7f"
+    },
+    "plasticity.o": {
+      "bytes": 13752,
+      "sha256": "26261b37352329b6e88cf6bd1e4a4f2d6906dfc8d47e340607306ff65e1d436d"
+    },
+    "hia-compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia-compile.stdout": {
+      "bytes": 13752,
+      "sha256": "26261b37352329b6e88cf6bd1e4a4f2d6906dfc8d47e340607306ff65e1d436d"
+    },
+    "rustc-version.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rustc-version.stdout": {
+      "bytes": 36,
+      "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+    },
+    "oracle.rs": {
+      "bytes": 3169,
+      "sha256": "f849b78a7d2ed72f884aaa23a9001d6552cd220b8e1b2a6b11ec64f75686e76d"
+    }
+  }
+}

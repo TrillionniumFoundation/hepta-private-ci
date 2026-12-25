@@ -1,0 +1,87 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/0a09960735c7/hia-tool-recovery/stack-module-compiler"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e2f8de8dc8ab0968b8a05866e92aabd9637259a92560283dac5df7d284cde833"
+    },
+    {
+      "argv": [
+        "ld",
+        "-shared",
+        "-z",
+        "noexecstack",
+        "-Bsymbolic",
+        "-o",
+        "/dev/shm/hepta-cell-head-0a0996/environment-reproduction-01-build/cell_head.so",
+        "/dev/shm/hepta-cell-head-0a0996/environment-reproduction-01-build/cell_head.o"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/hepta-web-continuation/rust-toolchain/bin/rustc",
+        "--edition=2021",
+        "--crate-type=cdylib",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "/workspace/scratch/0a09960735c7/hepta-audit/research/cell_rsi_20261213/hia_head/reference.rs",
+        "-o",
+        "/dev/shm/hepta-cell-head-0a0996/environment-reproduction-01-build/reference.so"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/hepta-web-continuation/rust-toolchain/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+    }
+  ],
+  "execution": "build only; no native head evaluation",
+  "hia_compiler_sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+  "inputs": {
+    "cell_head.hepta": "05fd1c7cba91459b6f9e83e30d9463f488702d420e0602ac183cc61a68650742",
+    "reference.rs": "c96bd5528e653da06005a0a7b56a012557ef230bdbc7b9c8aa59a1553bcb69fa"
+  },
+  "linker_version": "GNU ld (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+  "outputs": {
+    "cell_head.o": {
+      "bytes": 15024,
+      "sha256": "e2f8de8dc8ab0968b8a05866e92aabd9637259a92560283dac5df7d284cde833"
+    },
+    "cell_head.so": {
+      "bytes": 26456,
+      "sha256": "38e0657f00803a8b6c270d3d4e30822dc608d9b7c1a70018348b93f47a1911a7"
+    },
+    "reference.so": {
+      "bytes": 4292504,
+      "sha256": "d32033fff29725781f0225bb308bdb762d323392953bad0b91236b5d3a85d1e5"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rustc_sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n"
+}

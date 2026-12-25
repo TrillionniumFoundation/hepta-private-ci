@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.cell.performance-development-event.v1",
+  "numeric_candidate_changed_between_runs": false,
+  "candidate_source_sha256": "22d9961785d2065f71bf177cca455c5e94c180e68ecdfa92922a414178c3fd98",
+  "initial_run_status": "FAILED",
+  "initial_error": "ValueError('command failed: baseline-probe-compile')",
+  "initial_qualification": {
+    "valid": 2235,
+    "invalid": 39,
+    "all_three_native_variants_byte_equal": true,
+    "rational_reference_checked": true,
+    "corpus_jsonl_sha256": "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464"
+  },
+  "initial_probe_compile": {
+    "label": "baseline-probe-compile",
+    "exit": 2,
+    "wall_seconds": 0.005455765000078827,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "formatting_diagnostic": [
+    {
+      "label": "exports_only",
+      "exit": 0,
+      "output_bytes": 14040,
+      "stderr": ""
+    },
+    {
+      "label": "noop_only",
+      "exit": 0,
+      "output_bytes": 13888,
+      "stderr": ""
+    },
+    {
+      "label": "full_without_blank",
+      "exit": 0,
+      "output_bytes": 15616,
+      "stderr": ""
+    }
+  ],
+  "resolution": "Removed only the extra newline preceding research probe_noop definition; same numeric candidate and fixed schedule. Failed run not counted as successful benchmark."
+}

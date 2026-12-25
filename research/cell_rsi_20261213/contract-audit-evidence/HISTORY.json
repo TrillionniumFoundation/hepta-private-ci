@@ -1,0 +1,40 @@
+{
+  "pinned_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "file_history": [
+    {
+      "sha": "1731c85578812bc996823762b7b01bd2ab2a948c",
+      "message": "Restore authority-free Cell role contract types\n\nPreserve the original V1/V2 schema, stable role tags and identity bindings without adding an execution hook. Fix exact historical digest vectors in the restored regression.",
+      "committer_date": "2026-12-13T17:05:21Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1731c85578812bc996823762b7b01bd2ab2a948c"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 8541,
+      "title": "Restore authority-free Cell role contract types",
+      "body": "## What changed\n- Restore the ordinary Cell role capability profile, definition and step-receipt types in the existing shared types crate. An archived ordinary branch family relies on these types; this change does not restore the old runtime.\n- Retain the original V1/V2 canonical framing, role tags, owner and generation bindings, and deny-all authority posture. Cross-check the original profile and definition digests against independently calculated values.\n- No execution or writer is installed, no dependency changes, and no protected HIA history or paths are imported.\n\n## Verification\n- Native repository test recipe, locked `codex-hepta-types` library suite: 59 passed, including all four restored contract tests.\n- Bazel `//codex-rs/hepta-types:hepta-types-unit-tests`; source and merge tree independently checked.\n",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8541",
+      "merged": true,
+      "head": "1731c85578812bc996823762b7b01bd2ab2a948c",
+      "base": "d3e47d39fd1590186c4ea88e888b5694efdb2c41"
+    },
+    {
+      "number": 8542,
+      "title": "Restore read-only Cell role acceptance contracts",
+      "body": "## What changed\n- Restore the ordinary branch family's read-only Cell role transition and metric evidence contracts. A cross-role change must be explicit, and a copy transform cannot change schemas.\n- Bind metric roles, units, uncertainty ranges, the baseline and evaluation window, and reject proposer/evaluator identity reuse. These are structural records only: they do not authenticate the supplied evidence, authorize promotion, install a runtime or write state.\n- Preserve the original field and digest formats. The first parent carries the already-reviewed Cell role types from #8541. No HIA-specific source or history is imported.\n\n## Verification\n- Repository test recipe, locked `codex-hepta-types` library suite: 64 passed.\n- Bazel `//codex-rs/hepta-types:hepta-types-unit-tests`: passed.\n",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8542",
+      "merged": true,
+      "head": "a435d0f828e02606791bf78540de2143efe2886d",
+      "base": "d3e47d39fd1590186c4ea88e888b5694efdb2c41"
+    }
+  ],
+  "associated_split_restore": [
+    {
+      "number": 8543,
+      "title": "Restore read-only Cell split admission replay contracts",
+      "body": "## Scope\n\nPreserve the ordinary Cell split topology reviewed in #8514 and the role and metric contract history from #8541 and #8542. Restore the legacy Plasticity receipt and role-generic metric binding as read-only validators. Replays require a complete evaluation, the matching split, and metrics for the same Cell, generation and owners. Existing digest encodings are preserved; this does not install a migration or execution path, publish anything, or grant authority.\n\nThe source contains no HIA-only ancestor from the protected reference census and does not modify a HIA branch or HIA-specific file.\n\n## Verification\n\n- Exact prepared merge tree: 442 locked Cargo unit tests passed across the Types, Neuron and Plasticity crates.\n- Bazel ran and passed the Types unit test target.\n- Both normal required GitHub checks remain in place for this PR.\n",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8543"
+    }
+  ],
+  "inspection": "read_only_no_tests_or_scientific_diagnostic_executed"
+}

@@ -1,0 +1,111 @@
+{
+  "all_positive_lcb_counts_equal": true,
+  "artifacts": {
+    "kaggle": {
+      "container_bytes": 431918,
+      "container_sha256": "510dcd433c2baeaed7b6596fdc734fa81e9ae369cc0a081ae62c21aa0e446e2a",
+      "result_bytes": 431918,
+      "result_sha256": "510dcd433c2baeaed7b6596fdc734fa81e9ae369cc0a081ae62c21aa0e446e2a"
+    },
+    "local": {
+      "container_bytes": 58941,
+      "container_sha256": "2a9b3ba5cf3445fd0c71f838aeaf1fe3cd220a4a09bdab8abd5ef3d24c3dc69c",
+      "result_bytes": 431982,
+      "result_sha256": "e78cf6291eb74364ce9bf55d94caf400d8b25eeffd8c1ff1c6b3a8f7301bf5a1"
+    }
+  },
+  "comparison_scope": "Read retained artifacts only; no data generation, fitting, candidate selection, or numerical tolerance-based acceptance.",
+  "data_digest_matches_out_of_36": {
+    "eval_raw": 36,
+    "eval_shared_bank": 36,
+    "query_report_only": 36,
+    "train_bank": 36,
+    "train_raw": 36
+  },
+  "executions_compared": 2,
+  "formal_comparison_family": 108,
+  "formal_decision_and_reason_matches_out_of_108": 108,
+  "frozen_policy_digest_matches_out_of_36": {
+    "interaction": 0,
+    "raw": 0,
+    "sham": 0,
+    "uniform": 36
+  },
+  "identical_source_and_protocol": true,
+  "independent_scientific_confirmation": false,
+  "maximum_absolute_formal_metric_difference": {
+    "lower_bound": 5.551115123125783e-17,
+    "mean_gain": 5.551115123125783e-17,
+    "radius": 0.0
+  },
+  "maximum_absolute_query_metric_difference": 6.661338147750939e-16,
+  "maximum_absolute_weight_difference": {
+    "interaction": 7.105427357601002e-15,
+    "raw": 3.552713678800501e-15,
+    "sham": 3.552713678800501e-15,
+    "uniform": 0.0
+  },
+  "positive_lcb_counts": {
+    "kaggle": {
+      "linear_gap": {
+        "interaction_vs_raw": 0,
+        "raw_vs_uniform": 12,
+        "sham_vs_raw": 0
+      },
+      "unobserved_gap": {
+        "interaction_vs_raw": 0,
+        "raw_vs_uniform": 0,
+        "sham_vs_raw": 0
+      },
+      "xor_gap": {
+        "interaction_vs_raw": 12,
+        "raw_vs_uniform": 0,
+        "sham_vs_raw": 0
+      }
+    },
+    "local": {
+      "linear_gap": {
+        "interaction_vs_raw": 0,
+        "raw_vs_uniform": 12,
+        "sham_vs_raw": 0
+      },
+      "unobserved_gap": {
+        "interaction_vs_raw": 0,
+        "raw_vs_uniform": 0,
+        "sham_vs_raw": 0
+      },
+      "xor_gap": {
+        "interaction_vs_raw": 12,
+        "raw_vs_uniform": 0,
+        "sham_vs_raw": 0
+      }
+    }
+  },
+  "protocol_sha256": "4255ee0464f6b2c9011253a0df7f316082c1a5778f0abcae1fe539bf518a9ba0",
+  "runtime": {
+    "kaggle": {
+      "cpu_count": 4,
+      "numpy": "2.1.3",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    "local": {
+      "cpu_count": 9,
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  },
+  "schema": "hepta.cell.stem-r2.cross-host-comparison.v1",
+  "unique_scientific_case_family": 36
+}

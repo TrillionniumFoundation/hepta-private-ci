@@ -1,0 +1,138 @@
+{
+  "candidate": "unroll word/put fixed eight-byte loops only",
+  "groups": [
+    1,
+    7,
+    64,
+    256
+  ],
+  "main_paths": [
+    "unscaled",
+    "scaled"
+  ],
+  "main_calls_per_block": 256,
+  "main_orders": [
+    [
+      "baseline",
+      "candidate",
+      "rust"
+    ],
+    [
+      "baseline",
+      "rust",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline",
+      "rust"
+    ],
+    [
+      "candidate",
+      "rust",
+      "baseline"
+    ],
+    [
+      "rust",
+      "baseline",
+      "candidate"
+    ],
+    [
+      "rust",
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate",
+      "rust"
+    ],
+    [
+      "baseline",
+      "rust",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline",
+      "rust"
+    ],
+    [
+      "candidate",
+      "rust",
+      "baseline"
+    ],
+    [
+      "rust",
+      "baseline",
+      "candidate"
+    ],
+    [
+      "rust",
+      "candidate",
+      "baseline"
+    ]
+  ],
+  "helper_calls_per_block": 8192,
+  "helper_orders": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ],
+  "helpers": [
+    "word",
+    "put",
+    "raw_delta",
+    "rounded",
+    "clip",
+    "probe_noop"
+  ],
+  "warmup_calls_each_block": 32,
+  "affinity": "first allowed logical CPU; process only",
+  "clock_scope": "native indirect-call loop; wall and thread CPU clocks; no Python loop per native call"
+}
