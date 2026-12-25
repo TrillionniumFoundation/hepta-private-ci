@@ -6,9 +6,7 @@ use std::sync::Arc;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
-use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerWriter;
-use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_types::Digest32;
@@ -23,6 +21,15 @@ use crate::CanonicalProviderOutputFactsV1;
 use crate::NativeTerminalDecisionV1;
 use crate::SignedNativeTerminalOutcomeV1;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
+
+#[path = "canonical_provider_output_recovery.rs"]
+mod durable;
+#[path = "canonical_provider_output_recovery_protocol.rs"]
+mod recovery_protocol;
+#[path = "canonical_provider_output_recovery_verify.rs"]
+mod verify;
+pub use recovery_protocol::CanonicalProviderOutputPendingIntentV1;
+pub use recovery_protocol::CanonicalProviderOutputRecoveryV1;
 
 #[path = "canonical_provider_output_capture_protocol.rs"]
 mod protocol;
@@ -94,72 +101,112 @@ impl SharedTerminalRuntimeOwnerV1 {
             .require_current(state)
             .await
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?;
-        let append = self
+        let prompt = state.prompt_pipeline_owner().runtime_owner();
+        let (append, retained) = self
             .learning
-            .with_writer(|writer| -> Result<AppendReceipt, Error> {
-                let admission = (|| -> Result<u64, Error> {
-                    Self::require_admission(state, cancellation)?;
-                    let observed_now = prepared.observed.require_current_without_io(state)?;
-                    let (event, ledger_binding_digest) = require_original_decision(
-                        writer,
-                        prepared.observed.facts(),
-                        &prepared.decision,
-                    )?;
-                    if ledger_binding_digest != prepared.ledger_binding_digest {
-                        return Err(Error::Binding("canonical capture original Ledger changed"));
-                    }
-                    let current = bind_current_source(
-                        &source,
-                        prepared.observed.facts().clone(),
-                        &prepared.decision,
-                        event,
-                    )?;
-                    if current != prepared.binding {
-                        return Err(Error::Binding("canonical capture original source changed"));
-                    }
-                    let relation = canonical_provider_output_outcome_relation_payload_v1(
-                        &current,
-                        &signed.outcome,
-                    )?;
-                    let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
-                    if now < observed_now || now >= current.output.deadline_unix_ms {
-                        return Err(Error::Binding("canonical capture commit clock"));
-                    }
-                    let verifier = writer.verifier();
-                    let observer = verifier
-                        .verify(
-                            LearningEvidenceRoleV1::Observer,
-                            &signed.outcome_evidence,
-                            &outcome_signing_payload_v2(&signed.outcome),
-                            now,
-                        )
-                        .map_err(codex_hepta_learning_ledger::ProductionLedgerError::from)?;
-                    let relation_observer = verifier
-                        .verify(
-                            LearningEvidenceRoleV1::Observer,
-                            &signed.relation_evidence,
-                            &relation,
-                            now,
-                        )
-                        .map_err(codex_hepta_learning_ledger::ProductionLedgerError::from)?;
-                    if observer.principal() != relation_observer.principal()
-                        || observer.controller_id() != relation_observer.controller_id()
-                    {
-                        return Err(Error::Binding(
-                            "canonical output original independent Observer",
-                        ));
-                    }
-                    Ok(now)
-                })();
-                let now = admission.map_err(|error| Error::CaptureRefused(Box::new(error)))?;
-                Ok(writer.append_outcome(
+            .with_writer(|writer| -> Result<_, Error> {
+                let now = durable::admit_prepared(
+                    &prepared,
+                    &signed,
+                    state,
+                    cancellation,
+                    &source,
+                    writer,
+                )
+                .map_err(|error| Error::CaptureRefused(Box::new(error)))?;
+                let intent = crate::prompt_runtime::StoredCanonicalLearningIntent::from_verified(
+                    &prepared.binding,
+                    &prepared.decision,
                     prepared.predecessor,
-                    signed.outcome,
-                    &signed.outcome_evidence,
+                    prepared.ledger_binding_digest,
+                    &signed,
                     now,
-                )?)
+                )
+                .map_err(durable::prompt_error)?;
+                let retained = prompt
+                    .persist_canonical_learning_intent(intent)
+                    .map_err(durable::prompt_error)?;
+                // The actual Prompt fsync precedes this CAS. No old verification
+                // time is reused to extend current authorization after that I/O.
+                let now = durable::admit_prepared(
+                    &prepared,
+                    &signed,
+                    state,
+                    cancellation,
+                    &source,
+                    writer,
+                )
+                .map_err(|error| Error::CaptureRefused(Box::new(error)))?;
+                let existing = writer.historical_outcome_receipt(
+                    prepared.predecessor,
+                    &signed.outcome,
+                    &signed.outcome_evidence,
+                )?;
+                let append = if let Some(existing) = existing {
+                    if existing.ledger_binding_digest != prepared.ledger_binding_digest {
+                        return Err(Error::Binding("original completed Ledger changed"));
+                    }
+                    if existing.state != HistoricalAppendStateV1::WitnessAcknowledged {
+                        return Err(Error::AdmissionChanged {
+                            recovery: Some(Box::new(
+                                SharedTerminalRuntimeRecoveryV1::HistoricalAppend(existing),
+                            )),
+                        });
+                    }
+                    if retained
+                        .acknowledgement()
+                        .map_err(durable::prompt_error)?
+                        .is_some_and(|ack| {
+                            ack.sequence != existing.append.sequence
+                                || ack.event_digest != existing.append.event_digest
+                                || ack.chain_digest != existing.append.chain_digest
+                        })
+                    {
+                        return Err(Error::Binding("retained original Outcome ACK changed"));
+                    }
+                    existing.append
+                } else {
+                    if retained
+                        .acknowledgement()
+                        .map_err(durable::prompt_error)?
+                        .is_some()
+                    {
+                        return Err(Error::Binding("retained original Outcome ACK is missing"));
+                    }
+                    writer.append_outcome(
+                        prepared.predecessor,
+                        signed.outcome,
+                        &signed.outcome_evidence,
+                        now,
+                    )?
+                };
+                Ok((append, retained))
             })
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))??;
+        #[cfg(test)]
+        {
+            // Reuse the existing post-append fault seam. It cannot enable a
+            // disabled producer and occurs after the real writer's actual CAS.
+            let pause = self
+                .retrieval_post_append_pause
+                .lock()
+                .expect("test pause lock")
+                .take();
+            if let Some(pause) = pause {
+                pause.entered.notify_one();
+                pause.release.notified().await;
+            }
+        }
+        if prompt
+            .acknowledge_canonical_learning_intent(&retained, &append)
+            .is_err()
+        {
+            return Err(Error::AdmissionChanged {
+                recovery: Some(Box::new(
+                    SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(append),
+                )),
+            });
+        }
 
         // Independent domains are checked again. Failure retains the actual append;
         // a caller must reconcile that receipt, never repeat the external request.

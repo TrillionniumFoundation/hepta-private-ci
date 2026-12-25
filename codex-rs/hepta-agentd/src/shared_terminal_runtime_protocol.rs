@@ -51,6 +51,21 @@ pub enum SharedTerminalRuntimeRequestV1 {
         prepared: Box<super::PreparedCanonicalProviderOutputCaptureV1>,
         signed: Box<super::SignedCanonicalProviderOutputOutcomeV1>,
     },
+    /// Fsync the original two-signature intent, without a Ledger append.
+    PersistCanonicalProviderOutput {
+        prepared: Box<super::PreparedCanonicalProviderOutputCaptureV1>,
+        signed: Box<super::SignedCanonicalProviderOutputOutcomeV1>,
+    },
+    /// Historical joins only; MissingIntent remains explicitly incomplete.
+    ReconcileCanonicalProviderOutput {
+        run_id: StableId,
+        host_attempt_id: String,
+    },
+    /// Use the exact durable intent, with new current admission before any CAS.
+    ResumeCanonicalProviderOutput {
+        run_id: StableId,
+        host_attempt_id: String,
+    },
     PrepareNativeRetrievalTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -167,6 +182,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 
 pub enum SharedTerminalRuntimeReplyV1 {
     CanonicalProviderOutputPrepared(Box<super::PreparedCanonicalProviderOutputCaptureV1>),
+    CanonicalProviderOutputRecovery(Box<super::CanonicalProviderOutputRecoveryV1>),
     NativeRetrievalTerminalPrepared(Box<super::PreparedNativeRetrievalTerminalCaptureV2>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
@@ -289,6 +305,21 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "canonical output request bounds",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::ReconcileCanonicalProviderOutput {
+            host_attempt_id,
+            ..
+        }
+        | SharedTerminalRuntimeRequestV1::ResumeCanonicalProviderOutput {
+            host_attempt_id, ..
+        } = &request
+            && (host_attempt_id.trim().is_empty()
+                || host_attempt_id.len() > 256
+                || host_attempt_id.as_bytes().contains(&0))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "canonical recovery attempt bounds",
             ));
         }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {

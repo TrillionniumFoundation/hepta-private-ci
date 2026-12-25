@@ -74,8 +74,10 @@ impl PreparedCanonicalProviderOutputCaptureV1 {
     }
 }
 
-/// Retain this exact append intent before enqueueing Commit. An unknown reply
-/// is reconciled through the original HistoricalOutcome request, never a resend.
+/// Exact public append facts. Commit persists both original signatures through
+/// the Prompt writer before its Ledger CAS; Persist exposes the same durable
+/// boundary without appending. Reconcile reads the original intent and ACK,
+/// while Resume separately rechecks current authority. Neither repeats Core.
 pub type CanonicalProviderOutputAppendIntentV1 = crate::NativeTerminalAppendIntentV1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

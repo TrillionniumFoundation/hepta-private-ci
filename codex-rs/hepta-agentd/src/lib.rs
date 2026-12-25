@@ -104,6 +104,8 @@ pub use shared_terminal_runtime::CanonicalProviderOutputCaptureAcknowledgementV1
 pub use shared_terminal_runtime::CanonicalProviderOutputCaptureAttemptV1;
 pub use shared_terminal_runtime::CanonicalProviderOutputCaptureBindingV1;
 pub use shared_terminal_runtime::CanonicalProviderOutputDecisionV1;
+pub use shared_terminal_runtime::CanonicalProviderOutputPendingIntentV1;
+pub use shared_terminal_runtime::CanonicalProviderOutputRecoveryV1;
 pub use shared_terminal_runtime::NativeRetrievalTerminalCaptureBindingV2;
 pub use shared_terminal_runtime::NativeRetrievalTerminalInputV1;
 pub use shared_terminal_runtime::NativeRetrievalTerminalUseV1;

@@ -198,23 +198,34 @@ impl SharedTerminalRuntimeOwnerV1 {
                 return Ok(());
             };
             self.prune_models();
-            let result = match state.automation_admission_ready() {
-                Ok(true) if !cancellation.is_cancelled() => {
-                    self.execute(command.request, &state, &cancellation).await
-                }
-                Ok(_) => {
-                    self.models.clear();
-                    Err(SharedTerminalRuntimeErrorV1::NotReady)
-                }
-                Err(error) => {
-                    self.models.clear();
-                    Err(error.into())
+            // This new message only reconciles immutable original owners.
+            // Every existing message and Resume keep the original admission gate.
+            let historical_only = matches!(
+                &command.request,
+                SharedTerminalRuntimeRequestV1::ReconcileCanonicalProviderOutput { .. },
+            );
+            let result = if historical_only {
+                self.execute(command.request, &state, &cancellation).await
+            } else {
+                match state.automation_admission_ready() {
+                    Ok(true) if !cancellation.is_cancelled() => {
+                        self.execute(command.request, &state, &cancellation).await
+                    }
+                    Ok(_) => {
+                        self.models.clear();
+                        Err(SharedTerminalRuntimeErrorV1::NotReady)
+                    }
+                    Err(error) => {
+                        self.models.clear();
+                        Err(error.into())
+                    }
                 }
             };
             let result = match result {
                 Ok(reply) => {
-                    if matches!(state.automation_admission_ready(), Ok(true))
-                        && !cancellation.is_cancelled()
+                    if historical_only
+                        || (matches!(state.automation_admission_ready(), Ok(true))
+                            && !cancellation.is_cancelled())
                     {
                         Ok(reply)
                     } else {
@@ -233,6 +244,16 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
+                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(
+                                value,
+                            ) => match *value {
+                                CanonicalProviderOutputRecoveryV1::Historical {
+                                    receipt, ..
+                                } => Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(
+                                    *receipt,
+                                )),
+                                _ => None,
+                            },
                             SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
                             | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
@@ -306,6 +327,26 @@ impl SharedTerminalRuntimeOwnerV1 {
             )),
             Request::CommitCanonicalProviderOutput { prepared, signed } => Reply::Append(Box::new(
                 self.commit_canonical_provider_output(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
+            Request::PersistCanonicalProviderOutput { prepared, signed } => {
+                Reply::CanonicalProviderOutputPrepared(Box::new(
+                    self.persist_canonical_provider_output(*prepared, *signed, state, cancellation)
+                        .await?,
+                ))
+            }
+            Request::ReconcileCanonicalProviderOutput {
+                run_id,
+                host_attempt_id,
+            } => Reply::CanonicalProviderOutputRecovery(Box::new(
+                self.reconcile_canonical_provider_output(run_id, host_attempt_id, state)
+                    .await?,
+            )),
+            Request::ResumeCanonicalProviderOutput {
+                run_id,
+                host_attempt_id,
+            } => Reply::Append(Box::new(
+                self.resume_canonical_provider_output(run_id, host_attempt_id, state, cancellation)
                     .await?,
             )),
             Request::PrepareNativeRetrievalTerminal {
