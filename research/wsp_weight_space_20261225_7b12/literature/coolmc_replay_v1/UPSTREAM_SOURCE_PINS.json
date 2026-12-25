@@ -1,0 +1,1286 @@
+{
+  "schema": "hepta-coolmc-upstream-text-inputs-v1",
+  "repository": "LAVA-LAB/COOL-MC",
+  "commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 28124,
+      "sha256": "c3e3402015775dfe3a41327698e9e360bd3d2614a690a601c9d02c53ff61b24c",
+      "git_blob": "73af084f9a352c28fb587d25474261aefb6c9c9e"
+    },
+    {
+      "path": "common/agents/agent.py",
+      "bytes": 4047,
+      "sha256": "30d79c08f30de49f5dc89099d7e0ef82695cf6b49c416367117f633502a0303e",
+      "git_blob": "125a7b79f5e9218b0e4a938b86eb352584196584"
+    },
+    {
+      "path": "common/agents/bc_nn_agent.py",
+      "bytes": 13324,
+      "sha256": "98bc614d190be5ebec682f3055172ee9aa254ff9543fe7f68d399ff34073fc5f",
+      "git_blob": "5624b7e98f273ac2abdca48205edb080ae3468e9"
+    },
+    {
+      "path": "common/agents/weight_space_programming_agent.py",
+      "bytes": 46477,
+      "sha256": "8a993f3cd5c1bb77250ef0bfb1f09be6ebf4b5fd5613763b991da184705beca5",
+      "git_blob": "e16bba201e3aa64db7f215ba28ae0dbdc8ceca4a"
+    },
+    {
+      "path": "common/behavioral_cloning_dataset/all_optimal_dataset.py",
+      "bytes": 8254,
+      "sha256": "39e90177dc3d6e7706635dd9260bda7178c62b7ed6f679143851b0d5fab54c1d",
+      "git_blob": "de993d8b988833eb500b8730dc84daa2b7fd35a9"
+    },
+    {
+      "path": "common/safe_gym/action_mapper.py",
+      "bytes": 4961,
+      "sha256": "1b241431d4809658fb3b248f5abbc41893b9d48ee09be006e587b74ad30111d9",
+      "git_blob": "5f59c8772a625700a1a7667f253e3fa8cb2234e5"
+    },
+    {
+      "path": "common/safe_gym/model_checker.py",
+      "bytes": 24138,
+      "sha256": "3ad17fa1c3d2f39df71ad8f87e8d27ec7b84a72e82bf8d2459cfeb21f317b934",
+      "git_blob": "a3334c9c0f08b2b5703048a7a8b2e4914270926e"
+    },
+    {
+      "path": "common/safe_gym/safe_gym.py",
+      "bytes": 3548,
+      "sha256": "d10ba2bb2df12748882d5c115207512f3c6818ad3d3f5525e41a1a2387432756",
+      "git_blob": "f99b8ec94cdf843dc86951358787e100f871e87d"
+    },
+    {
+      "path": "common/safe_gym/state_mapper.py",
+      "bytes": 10948,
+      "sha256": "b3438f620d5a670b5de80a90ff2f712dd203d679530769639fd4d1a390a82529",
+      "git_blob": "edc0c0de304b131eaceb8ac3cd5d3abbb28c24d8"
+    },
+    {
+      "path": "common/safe_gym/storm_bridge.py",
+      "bytes": 7898,
+      "sha256": "6bb3d5c62ea02589adb869c08b1fd0afa2c861896e80a1b4a3d13d205bb1b3ea",
+      "git_blob": "47d6727ef000d72a0eccfa5cf9b5d75fc7dd4c0a"
+    },
+    {
+      "path": "examples/weight_space_programming_experiments.sh",
+      "bytes": 10412,
+      "sha256": "ce42ec25b86f6b28bde58865f7210e15fa70136309bd9ad550bc1aaf6ed0356f",
+      "git_blob": "6332808b55ef3b6d77d623869778a3e09fe0b417"
+    },
+    {
+      "path": "examples/wsp_evaluate.py",
+      "bytes": 28565,
+      "sha256": "a7920166763156d40acfdf755fe9a30359e72c5e1e1e1d0c149a2e59083e0425",
+      "git_blob": "289296b22152afb4f7679e1899b037f857636eb7"
+    },
+    {
+      "path": "prism_files/frozen_lake.prism",
+      "bytes": 9804,
+      "sha256": "a97f5696c37902719da16570576ba9b1eee6ca8394a960eb008614817d2d556a",
+      "git_blob": "52ad4872760e5e1d9669ed24b5780e551c72c691"
+    },
+    {
+      "path": "prism_files/frozen_lake_wsp.md",
+      "bytes": 775,
+      "sha256": "82e05358803230dc709d11fd83c320b8a6089d408ca62e3e5c23fb5af9d1ca7f",
+      "git_blob": "252155d3a9bbe6bab2435a8b6327a499d9760ea4"
+    },
+    {
+      "path": "prism_files/stock_market.prism",
+      "bytes": 1781,
+      "sha256": "553f9fb31657c7010aa17286319d465775ace8ace60fe426efdc7fc03a0e1e46",
+      "git_blob": "ea84c90b6f31f1ee1ebeeade2c90d10cec75aa03"
+    },
+    {
+      "path": "prism_files/stock_market_wsp.md",
+      "bytes": 1652,
+      "sha256": "ccf36695a682d56703da9196fbb0bb22a5f9a32b9c77348d9886ec7dfef7f766",
+      "git_blob": "821b632af31e4129507371c9d77abd9dcdebf135"
+    },
+    {
+      "path": "prism_files/transporter.prism",
+      "bytes": 11431,
+      "sha256": "ae8b52ba2929b5d0f5498f65d01e86c9d8740b49f7205f44f2e81a7de00827c6",
+      "git_blob": "21f8882083bb03b5ea74f92333527cc65560b3b4"
+    },
+    {
+      "path": "prism_files/transporter_wsp.md",
+      "bytes": 1670,
+      "sha256": "0252b3035c881589e323a2d4c44bb287143ca91863f6f3964de1e36ee0bd1677",
+      "git_blob": "b39ccd90c991fb782db79068fbd809490d25e04a"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 512,
+      "sha256": "384ed3696b5ce1094e85875f5ab93f44ad814d509a0248eeb631c23072a13ff4",
+      "git_blob": "87f2c0456f64a7b9762e3cc8c55ca2188e1edd63"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/DONE",
+      "bytes": 4,
+      "sha256": "aaeeefc8f66b433fc4079c06b096c2d63fb9e012d5038eeb8d35cbb9d2110d84",
+      "git_blob": "bc3d5444fcf89f2ceefa8ff0433a672fec6966c8"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/run.json",
+      "bytes": 433,
+      "sha256": "e8e9361e72ad186ab09ad7158a0ed4ae60fe4d3f180c258995e095424570136d",
+      "git_blob": "f5f49793ed97ea4cef73b24b75128b8ce4e7d968"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_best.json",
+      "bytes": 1889,
+      "sha256": "47cd40e4b313e8cbe56272f23c8cbab06247fcd596e7732f49b58567ecd9c8db",
+      "git_blob": "e1beb265810fb31081bf6a7ed55bfccd950a8bc1"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "4c3c20949ed49eb878122f0836da61cd5078361ddd2a6d5e57ea8456e39b5729",
+      "git_blob": "1882ff908bdebfc8190236852e67103caf37a6ca"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_history.json",
+      "bytes": 292,
+      "sha256": "f3abd46db85368df496cbe1dbfb092ae533705567275292edb3ed8774e94f1d9",
+      "git_blob": "47a73ab596b860748b886588df033186daa38862"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_step1.json",
+      "bytes": 1899,
+      "sha256": "2e3ca3d512c8a941225b033eaffc60a76ce8db2c029b978aea6c1b7b81e74acb",
+      "git_blob": "8b749aa9c3e28753d04a425be8dda9b773b15a19"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_step2.json",
+      "bytes": 1878,
+      "sha256": "d69d4c35c8eb8c7471560c0dd719f07c6e972839d322ce2b3bfd85ca08ce263f",
+      "git_blob": "f2c99bf8c8b9b02dccab322289f2cc782810c015"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "1760ab2e03a46c09a9b2a13cb1e3c192339767ee7d707370ba61293fd222c3f2",
+      "git_blob": "0d389107a348aa189d7b862d7834120e53f2e3a5"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/run.json",
+      "bytes": 433,
+      "sha256": "f54da7a2773483d9d518ef691b1f6fdc2787f2c4927cb666204abb72e7f2f5e9",
+      "git_blob": "6757d4c6916661e11ec1648b6321cde9d9915cf9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_best.json",
+      "bytes": 1815,
+      "sha256": "558e1848c92f552e04eec0cc21719c1ae8b566f4ce4daad5c081249fb12bfe0e",
+      "git_blob": "7a6d6fbc944a10b407f727d7d319e46516f97868"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "71c6e3bb5b12e1f0d462b00ea13b33a4e1638f6cdeee97f91f1ad24635e5b86f",
+      "git_blob": "f796962e05a9dc5c15c69788f63a4ea7741965d4"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_history.json",
+      "bytes": 292,
+      "sha256": "012a319688cce4d2e3028ae274c880013f22fb71875c76ee8c5b41a54fbb558d",
+      "git_blob": "45308756e2047e13e7cfb46a0bee46faa6a4375f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_step1.json",
+      "bytes": 1825,
+      "sha256": "bd00b0dff4b5618ee565ff3e09616faaceba841910b19661143fa9da03fcf130",
+      "git_blob": "2c4e53832ecff58840c47e75decf4e750cbb5389"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s2/wsp_step2.json",
+      "bytes": 1804,
+      "sha256": "843963b7309795549b76629253f554b7ca71ba5bd6d3d2b99725ded8ba01e19e",
+      "git_blob": "4c8891cae736a91511f9696c84e7caec2d0c6c9a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/DONE",
+      "bytes": 4,
+      "sha256": "07384138e2db8aa6ce4821e3b972b3295aa7ea85154db4a4b3f6e37abe083800",
+      "git_blob": "db2cef56da67c5ff769e73376d947970e50f3713"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/run.json",
+      "bytes": 433,
+      "sha256": "ba4e84a07793642b3bd6fa6252f61066b250e337241d1b894c5728d174474e2d",
+      "git_blob": "bfdf8083d28c9e3f69eedbf9d9adcdc47befa73a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_best.json",
+      "bytes": 1822,
+      "sha256": "a5ed6567ce4ccb3d914ecc49d13db5f5b88163ba6a7e7a05c434c454133f7916",
+      "git_blob": "2f59199939ea54e1adb924ffa43b7d4621b5cce9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_calls.json",
+      "bytes": 153,
+      "sha256": "8800266bf627d7e818d5f3906b536d2e83763d76f31325cbde498117e6ed09f2",
+      "git_blob": "f4a6fc965d89543e069b4cc145e5577e1f0aab65"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_history.json",
+      "bytes": 292,
+      "sha256": "06c1f53bd405f1cbdd9e91af55fbaa7e29a92204ce8de0b7e9fe2dbf2876399c",
+      "git_blob": "899fe326eb5165c5a5b1dc9744852547dce238f7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_step1.json",
+      "bytes": 1832,
+      "sha256": "fd901a96fa792fda40a96e1bdb171e53e1600b64f579f1b93db18d1ea036264d",
+      "git_blob": "8d3fee5a43d5013263f2962b7f3598303a7ab066"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s3/wsp_step2.json",
+      "bytes": 1811,
+      "sha256": "3a050321722153fa46d60bb2cbaf011f6f8f10bb5b2191d48f623737ef6e3017",
+      "git_blob": "3671fc9bdfd81204c74a4d1414a26acd116b9728"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/DONE",
+      "bytes": 4,
+      "sha256": "4ec48e2794d2e37223e0a3c11bd2937020e6274071fc5035f659de78608b61b8",
+      "git_blob": "761fcd3ac2102706b66c0443712c3c4af9f42d9d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/run.json",
+      "bytes": 431,
+      "sha256": "2003effe46d1373a5c8713edd9834b2e83b7a80d766198fb842b47e2daa0ffb4",
+      "git_blob": "8a66139dfc3c3d16c3a61fd14297d3a38b3d9590"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_best.json",
+      "bytes": 1692,
+      "sha256": "4ca8ee7bd40bc10c311049a2dc7c9a90ce4bb08e5d8d91e6076711432780cf39",
+      "git_blob": "102e826a5eb78259c074899af320357f5b750cf7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_calls.json",
+      "bytes": 305,
+      "sha256": "5502adccb752fc42f33a5d7fd6f298eebc18e637e2593a57dbe5900d84dca717",
+      "git_blob": "6fbf18f9939f4571e45205e7b4327ae4ba8d02a7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_history.json",
+      "bytes": 413,
+      "sha256": "eec780b6abbae3e7b581c434c2a3ad1c32d46a387d8cc1d09c8c2e5e6e0acdae",
+      "git_blob": "6fbdcab932637ba1266c107484c10c6ee1b3f1d8"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_step1.json",
+      "bytes": 1938,
+      "sha256": "44b8e61e75f227c2a03c4884196b2b884c8068503046ec8fd511c2dadef63b4a",
+      "git_blob": "257d7606592e045de76e97c60e14d3bcb961a3c6"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s1/wsp_step2.json",
+      "bytes": 1681,
+      "sha256": "c54f800568ad9ee7b9cce931e37ca4be9cdb14d855efaf1cbb72ca87e78190ee",
+      "git_blob": "b8300161ac03fa731f00fd7935dbb7ffa315ab5e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "c5baa2977d74c91e4549e1b0f0be331761c8b4eb910feb9dfb6f91bbc53fa174",
+      "git_blob": "4970e693e1b7bf966c4e4c03ba8443b6bfcf7fbc"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/run.json",
+      "bytes": 431,
+      "sha256": "f1de5ffbf3e60db14f0b361dc8e39d4017368cf25cb86f572fc1eeaba8a8fd9e",
+      "git_blob": "706d99e38c73a5f1a292e007c9a60361d0b9163a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_best.json",
+      "bytes": 1877,
+      "sha256": "ff2a34ade3f432d73f2f417bc99124235a84019ff8ac51fb10bd5d66dc3cbf89",
+      "git_blob": "50a8409101a0f089e78cb965252c9ead04e00859"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "cc140a9991feefd39214901033150e806af84068d0bec92b758ed550b5d09c7b",
+      "git_blob": "9c56554dfe0499b03a1c804278d7c33e9fdc1a51"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_history.json",
+      "bytes": 292,
+      "sha256": "012a319688cce4d2e3028ae274c880013f22fb71875c76ee8c5b41a54fbb558d",
+      "git_blob": "45308756e2047e13e7cfb46a0bee46faa6a4375f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_step1.json",
+      "bytes": 1887,
+      "sha256": "36c465bfc6f20b1cfa20aaaab17d608350446e5fd54b645a00384c5e331d1055",
+      "git_blob": "19ce1636a16b413c8a8bd6cc4bc6f61baef53a55"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s2/wsp_step2.json",
+      "bytes": 1866,
+      "sha256": "fa124e5c70d228a1708c9ce6d3d15363b676e1ecb631b1a36b1b75fa6d15a9d2",
+      "git_blob": "6602ace7ccba00ea4820c0c32239a7afbd01e14e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/DONE",
+      "bytes": 4,
+      "sha256": "70b9970cb7ab022394d608d071525b6d92d1de802b4425dd5935acf804943496",
+      "git_blob": "f27d46f4017a7c343fb118658a23bae472271431"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/run.json",
+      "bytes": 431,
+      "sha256": "71a27c47c1a75a44694e36b85ed41212006c755bb2fc0646dd0deab29f0a189d",
+      "git_blob": "959332b388c766556288c45d4e0656d004fe3bad"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_best.json",
+      "bytes": 1878,
+      "sha256": "c8aedb4d855d20aa6929efe123f6ac6145209e6b8ce59145080efc4ea79795da",
+      "git_blob": "a63336876d0879e89d41162b1831be9d0d222984"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "f345a89219dd6dc689dfe3fb9759f26c8e25585466878e0d8c47f59a33e88f19",
+      "git_blob": "34a578265b197bbe19907a88c61e484eb5c74940"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_history.json",
+      "bytes": 292,
+      "sha256": "012a319688cce4d2e3028ae274c880013f22fb71875c76ee8c5b41a54fbb558d",
+      "git_blob": "45308756e2047e13e7cfb46a0bee46faa6a4375f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_mc.json",
+      "bytes": 73,
+      "sha256": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "git_blob": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_step1.json",
+      "bytes": 1888,
+      "sha256": "3c36abe42aae8aa0fa24f11e5cf2bebf2515ef581a0152efc9d86a305aeb802c",
+      "git_blob": "8b2a26518b6dab151ba0a01fb4118f2c3a1ab894"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_kimi-k3.1-pro_s3/wsp_step2.json",
+      "bytes": 1867,
+      "sha256": "9564ab70a8a2c445a7ff1820ddafe8871a3bf11b110866e7e8302b8e0db4df7b",
+      "git_blob": "beb9c24f650371d9195ab2fab1df0e46b932140d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/DONE",
+      "bytes": 4,
+      "sha256": "2fa7660fa51eaa80d3212ae92ef3e870b6d246404eb81efabda68d5319c7d07b",
+      "git_blob": "0ddd619ce324e5504d2b8485e18bded06360cc35"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/run.json",
+      "bytes": 389,
+      "sha256": "84c6e9034609fca7a42fe24ab30fefff53e40942cbbdd0845a52188f94e2e1ca",
+      "git_blob": "201f6ef32bf2bb50763da055671a639bd0e830e6"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_best.json",
+      "bytes": 14857,
+      "sha256": "950da8ff94ae07ff7ae773c1d1e28207306d279036237a8be401c2b93288c781",
+      "git_blob": "ae3d5870e76ee99b93a847213bf195acb9186448"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_calls.json",
+      "bytes": 321,
+      "sha256": "4c08eaf871f47fa897f30432d986844b846cf8b9263f3e65c4eccab43a222a7c",
+      "git_blob": "762cb0c084c3e2c1aaf8a3dd907bcf3cf854c328"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_history.json",
+      "bytes": 290,
+      "sha256": "ff59b61940b444c8c2f8a0730f462abcfc9749d572d33a36ebb70e45d8ba6a6f",
+      "git_blob": "4a6adafce0756762f0b86be2e8248c4723f58368"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_step1.json",
+      "bytes": 14882,
+      "sha256": "ed1c1e2823d56cac7385543f7db1ae7107045b9bf4cd0611469f22aadadd7cb0",
+      "git_blob": "f0a247e03e17917259ab2796fb35b908e82aab87"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s1/wsp_step2.json",
+      "bytes": 14861,
+      "sha256": "99ea37aff88e226177f32b0d18db7034eca0d833fca86f108d15e826d05e7868",
+      "git_blob": "3e7214e91e9266118e2a9d24f96ad40078abd14d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "git_blob": "fc902f4f956b349ac5763a01f37a53ee607614d5"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/run.json",
+      "bytes": 389,
+      "sha256": "e506b68a469775a6eb083001f3d8ea6f20bbbd1e3efe65e8d590a24676758569",
+      "git_blob": "5a9ca86951d96b7742d1a3b626dc51e414439a49"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_best.json",
+      "bytes": 14606,
+      "sha256": "b6ac86049e9355a211f1347bf5e5ded0ff2441fd57850d37d9af2f0413a0a937",
+      "git_blob": "4ff0dc0e6b0e961e69000097b13afc68565885de"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_calls.json",
+      "bytes": 153,
+      "sha256": "7aa5c1901edb8dbacadb2a8bcb54c10b15ee42ac285e006c2f4c42ef78b547f2",
+      "git_blob": "fd018891082f0d0d10318f4305fac7471b5391a5"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_history.json",
+      "bytes": 290,
+      "sha256": "ff59b61940b444c8c2f8a0730f462abcfc9749d572d33a36ebb70e45d8ba6a6f",
+      "git_blob": "4a6adafce0756762f0b86be2e8248c4723f58368"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_step1.json",
+      "bytes": 14631,
+      "sha256": "81d8439ec0bfb5972a9a4170f9e90d4090ea93639b9d856036cfd04da5403758",
+      "git_blob": "c1f4100e3b11fa9b53d32e7c14c974ece495f647"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s2/wsp_step2.json",
+      "bytes": 14610,
+      "sha256": "dd6d8226f0902cc660e03f8aaec3fb10908cea700f32400df5aa021d711fa050",
+      "git_blob": "f80d9564622b8cf33356d93e648d7d2d9bd163cc"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/DONE",
+      "bytes": 4,
+      "sha256": "e4150f95f4c8ee60d27c7e7fbf59f1f3eebe130e1262cb9ea4788a1a20c109e6",
+      "git_blob": "1cf253f92c0552df0e9f313031cc72c94bd0ba79"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/run.json",
+      "bytes": 389,
+      "sha256": "391a07f921bd681214aad21927252c6c43428c2b664986526782ed80870fbe32",
+      "git_blob": "fc39740db2e4bfa7c144cdeec6eac63b34df72d9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_best.json",
+      "bytes": 14738,
+      "sha256": "b6227f7321957a2ccbfa94c74caf130b4157ef117cdd57b5b0531b74a8eac185",
+      "git_blob": "c6b2b2c2ebd49de7a2132fc0eef7f2a56de3e1e2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_calls.json",
+      "bytes": 318,
+      "sha256": "7d2c71979d5684f599baa4c7564d913882efb4b5266b7cb1ce2d376a5ae82015",
+      "git_blob": "e5f7fe3e78190197991701bc4e3667f102e22a67"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_history.json",
+      "bytes": 288,
+      "sha256": "03b52ae6e1d1b920f06af5e142312c3e4a492bc5548c7587eb04d5b9d2574b9f",
+      "git_blob": "9c44bf28ca15cf616d672aa822aba1e9f4c57b92"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_step1.json",
+      "bytes": 14761,
+      "sha256": "dae681409ea1ba736ac4162ce50957eaddb064fd356e08cbd113d4e710147548",
+      "git_blob": "03ed75ee072738220ba3f6858ec0e22bca7cd8dd"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_deepseek-v4-pro_s3/wsp_step2.json",
+      "bytes": 14742,
+      "sha256": "efa8fd9340b01548eeda4f4e636fd67ea2b6044b6bdb1414154ff7f76cdb1349",
+      "git_blob": "95f235eb4a1647f42b608ad18ab1b8f536ad7e31"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/DONE",
+      "bytes": 4,
+      "sha256": "21bbc7d059f7f9f228c4e6382772bd603ff65755827c2ecc0c6020554fed694c",
+      "git_blob": "f4146713e25d00d72eae114f1e68ace5f1d4291f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/run.json",
+      "bytes": 387,
+      "sha256": "9c19c273be2404f31e5757804ed9c1c3fedb4a7687bd14aec3208003aa754fff",
+      "git_blob": "7b17e37122dfeb515c063e86da22e46d79a2f35b"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_best.json",
+      "bytes": 14948,
+      "sha256": "f5d1292b9fb7096517d9d8b57b4ec8b2a123e30b94267b489bc3ab3be44d5baf",
+      "git_blob": "eff0fdcd8878c6daec5f262574bad3990d88d69b"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "1f9c4962d82310a96271cebf7f4d583c4e47004eaa7dd41d12b6c8348b21be28",
+      "git_blob": "1560286340b2bbe9f14229d62160961fa26c3805"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_history.json",
+      "bytes": 290,
+      "sha256": "7bc69f233620546542947ffecb8d0e4a3017d96bf87be50d213e9ab986ede282",
+      "git_blob": "6c80384d820f5bc0535618c2146ebbd5a0994fce"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_step1.json",
+      "bytes": 14973,
+      "sha256": "20f2e90210e7f1165b238bc6dea58d64a0f594857a0aec3355a5befbdcfaeab4",
+      "git_blob": "30e10687475e972db3b1bb539d455872fde6f516"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s1/wsp_step2.json",
+      "bytes": 14952,
+      "sha256": "3b0150bd1f0cf0601062366f580cfbadfa4fbbee4d3635c54b6613c5f0bf9e23",
+      "git_blob": "10300d27c9e0fc321bf03959d59371d2c641ec17"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "29e4967913b0cd86c82ee3c187e5aec668f94518e50b1c4891488f016e161724",
+      "git_blob": "4fc233b7abc7e73aab2d968759841218fde09dfb"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/run.json",
+      "bytes": 387,
+      "sha256": "d6010fb84338fa86bfed0ec2ed6f1fd04a540d7137b4fe0b210165599c3ba81d",
+      "git_blob": "5172b932b7ad18c81c10923432219e16fcaff7a0"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_best.json",
+      "bytes": 15026,
+      "sha256": "41680bbe534abd0fb97495a7c62f1afdfff389c87578d6f312d87710d03f880a",
+      "git_blob": "879dbcb528891737736c3599fba967af9b2fdee7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_calls.json",
+      "bytes": 153,
+      "sha256": "1da17e0002b933b8460d5701035bd87314e3eed677f8e6cb092bf4100b288d93",
+      "git_blob": "34e9e6cb4323867029933d9ca4e3d520dd236d95"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_history.json",
+      "bytes": 290,
+      "sha256": "147e51d25271d912c9e1200f248d6d149acce39c7a429d27d8fe041571969c53",
+      "git_blob": "4d56fa16f77624654225207738ade7a9f84c28ee"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_step1.json",
+      "bytes": 15051,
+      "sha256": "2d8d78549e7df879b8a27805767ab5e1dd6fa77522c73755554fe4ee117349f2",
+      "git_blob": "c5bde431e59eff3b419743015f7b14626e74a43b"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s2/wsp_step2.json",
+      "bytes": 15030,
+      "sha256": "779dd5a0437211c1a3851007cb78f28ef686cdff663bfe7ee100d741962c5e6a",
+      "git_blob": "0ad23dcb5add56213242c2c7531adc63e9716676"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/DONE",
+      "bytes": 4,
+      "sha256": "d11a628c403b4dcd9fc5395b7f5b0a4f2f97428d98311217332f873266da9cee",
+      "git_blob": "7c022aedd2727a0a82f74d783431c9cd293a295f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/run.json",
+      "bytes": 387,
+      "sha256": "def90975c8c4354e94d0adc31fcff59f4ec55a2d8cb3dceabc5f3156363b2db2",
+      "git_blob": "8e53da46542a532efe0da0c35b4dba015993460f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_best.json",
+      "bytes": 14902,
+      "sha256": "dc02e6bd55f6a9a442e6a9af7788e72c8e564371b666a4d913e34019021312ad",
+      "git_blob": "164da5e6b2d608f1c54672d0cf49c8ddb1f8ca57"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_calls.json",
+      "bytes": 154,
+      "sha256": "7a4c8b9bca7c6dc0f5314671e72972383fb4bfe28eb370925d4ef11b61f1d621",
+      "git_blob": "0b7245c884f5e9648899af5981fa527bd3a68e92"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_history.json",
+      "bytes": 290,
+      "sha256": "f9914e7e62c6f07bc8ea4a5dd7ef2238e1b45ac778e2497011d0f51c647c2083",
+      "git_blob": "1c9866912bfefa4ebc8ad1d56da0c199962d19d9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "abb2da6fb0fa04ebbe23bd8a8c27afd2002703ebe71404e932d83c62596c135d",
+      "git_blob": "a2a9e8353b8a5a4b01bc03cd594331539444a5d2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_step1.json",
+      "bytes": 14927,
+      "sha256": "bd8e4f5ede67e99727fda03f3c1486c061b91ab115f2bd8e69418501c0b320fa",
+      "git_blob": "f36ffc5a7034136cfdfb9a78326540e0c4446060"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_stock_market_kimi-k3.1-pro_s3/wsp_step2.json",
+      "bytes": 14906,
+      "sha256": "a15d40c17c06ec1ae5650504ad0db8cc76b0ff06e669595834d721e500a02d49",
+      "git_blob": "e5f134d5e080f4bd636eca90d1521ee83618e3d6"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/DONE",
+      "bytes": 5,
+      "sha256": "d0e56b63b479c60047594a107ae14413020401ef6bb2cd2b490cf181517e565a",
+      "git_blob": "7a0f242358d20cb540c6e1d30db6730246b4674e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/run.json",
+      "bytes": 406,
+      "sha256": "340d5e84a63804d400a5b61dbf581d865ab9e61f37b6c70bd64ec25bfa2a6353",
+      "git_blob": "fa4c5e9a7a627f2c2695ca7ad5c1a92134691e44"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_best.json",
+      "bytes": 17422,
+      "sha256": "433b20d7c0c9eedcb49af0012bdc5f25f9dcfc2fc80454f291b2de362a148da9",
+      "git_blob": "28f47be0384b491710fc359d4f8bf58609edbf49"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_calls.json",
+      "bytes": 1620,
+      "sha256": "f05d2ce2969b15e242c41fa584029103de62e6f224afa4849281de99b292f977",
+      "git_blob": "4b496a922350998baf0b2d9f76553304fb0565ea"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_history.json",
+      "bytes": 529,
+      "sha256": "76402840327dddf1a0665900907a4ef2c363bae2876d62dcc0b85be448e0cbb1",
+      "git_blob": "ffec61fa6a08c9c04114f31dd840394c9f21cd75"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_step1.json",
+      "bytes": 17666,
+      "sha256": "e682c1027dced3a1db290149eab08f147878f0e93a0088bee60a387f136535e6",
+      "git_blob": "3d381df8e7838a91d7be44c2eca191d1fcadb133"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s1/wsp_step2.json",
+      "bytes": 17437,
+      "sha256": "5604f272ccc206e2300cb003d7628305c3984afdaec38bc1e2c7b6aefba0f17f",
+      "git_blob": "588799b523817bf863ecf96ea2d0b5a9ed492ea0"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "2edbee9b729ca56a6d6d116736ecf148d725afb6cde9d57c82434b777b652ed2",
+      "git_blob": "2986e5b80b1c84b9bb0da65a968a8f170234a72f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/run.json",
+      "bytes": 406,
+      "sha256": "f836a2e82d374a2ea96d7cfb3e762fd76a4da994219584bb97b8945d39111405",
+      "git_blob": "64b09e409adadeb066d371615aaf5d5fb1e6ef48"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_best.json",
+      "bytes": 17493,
+      "sha256": "731fa5468b0413d1c84b6f6394be733dea46eff4b7547509b9b16b712d03d754",
+      "git_blob": "d9f50c17a02aa30dc8f56a00b4fb1066b98f18dc"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_calls.json",
+      "bytes": 636,
+      "sha256": "aeac63aefff464e6d5a8d250fbff70ecb33863dc6bddd6ea4c210e2c6e4684a2",
+      "git_blob": "78cb538a72637f4ef71e2705e79ee8a954fcb7f0"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_history.json",
+      "bytes": 289,
+      "sha256": "fc725dbb3e192648c39bc5ee847cbd73b29e9d9201533dbe42e82a9dced23e0c",
+      "git_blob": "4e9d071c17b453366756d544bc27a0361cb520b3"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_step1.json",
+      "bytes": 17518,
+      "sha256": "9f8c25cb147c1f5f1df66bed704923d62293cc22ca9f7f1896ac1563b3c63e61",
+      "git_blob": "1b6b687b9afa257b0de0ac011c8e8600ad45b37c"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s2/wsp_step2.json",
+      "bytes": 17510,
+      "sha256": "e24cfd99f884c896ae4abf3b75ccca14ae25d1dd46b436fb86c47af7b4cd0a68",
+      "git_blob": "3601aef3313776942d4bcf37a1c5dfbb2c12eb36"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/DONE",
+      "bytes": 5,
+      "sha256": "c00fa9b6ceac4f2bcdd8fb3e4a18a712296b45492677a28996785cd6e80528e5",
+      "git_blob": "30161eb2aec89848323372c57f421a31a9004a08"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/run.json",
+      "bytes": 406,
+      "sha256": "ba670ec753d7c3e758ebe49a2842c49655a61b136fe30c9b1dc4056c96e33c5d",
+      "git_blob": "e18932734bdff2d39bab2c3b221d688175a412c1"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_best.json",
+      "bytes": 17524,
+      "sha256": "cf39eafcaa1d3de7bcdf9e8ae81be7ac258ecba30579b50a56d4fea67f219ca1",
+      "git_blob": "d744f80697bea49829139d528881afb9fe40b387"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_calls.json",
+      "bytes": 1621,
+      "sha256": "6c8872c36a9c737f85a4f387aaf715b6e1e1d24553245ebad579509434d6622a",
+      "git_blob": "2c323c076f411e79be51bc20675a50fca76327ed"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_history.json",
+      "bytes": 652,
+      "sha256": "1e90e15cf5041dd6947ab4b29084cbcb3f19d82f51b2bae253a3ac891af507b7",
+      "git_blob": "88b6760ce9f4c1a11b214f9d927a2b6f3a8c3990"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_step1.json",
+      "bytes": 17652,
+      "sha256": "572e2d42ff022d4a328ff30db18337673202e252cb435862475721c01493a000",
+      "git_blob": "6dcdd45e0e8f60c7aac3d7d438cc4da932aa8fde"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_deepseek-v4-pro_s3/wsp_step2.json",
+      "bytes": 17540,
+      "sha256": "bec177ab015860b34e9c93038bbc9982becbfff540303d0e01288f216d451a03",
+      "git_blob": "372b913598dabfea55adaa81bd05766844824869"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/DONE",
+      "bytes": 5,
+      "sha256": "d3d0b63f2823808838282343ec0d8ae274cf0b8095a7a3a6d9dce4a6158d2b76",
+      "git_blob": "ff0ba09899ac459082ce861b06221f2b3d2041f3"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/run.json",
+      "bytes": 404,
+      "sha256": "dcbc7c142bc80060858bf48a7ec599313ed1505b8cfdba219266538bea931cd7",
+      "git_blob": "e0694829f835c552807ab949b4747bd4c536d913"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_best.json",
+      "bytes": 17595,
+      "sha256": "7f81ca2a542be61ce39a63723239784a814d95cf764403907b06666968fa4e73",
+      "git_blob": "40620742165f3da5f9cd16692cb093a674549c1f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_calls.json",
+      "bytes": 644,
+      "sha256": "4b8e7a18f39fa769c7a4933532d5342c814f3db59a16027f1c55804c60559d9c",
+      "git_blob": "603de3c0269bdf38d6bbd78136d938cda101dbcf"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_history.json",
+      "bytes": 411,
+      "sha256": "a4f05f37ca60ce6adbacfd3d589f3321eb44bd5e384bbb3f8fff7840ef610fa4",
+      "git_blob": "bf8e7903e35d5dc75b31587bae8dc696f746644e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_step1.json",
+      "bytes": 17583,
+      "sha256": "3f0871cc4cc25e84498fc8e8a5b5fc1bb51eb8a3681ddccca693a281993a88c1",
+      "git_blob": "9b5feec4a34ae59787e248a01545a15e65772283"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s1/wsp_step2.json",
+      "bytes": 17599,
+      "sha256": "44f1fa493bc1a7c84f0a5c854fafdbc187da4b467637212acbdc9dbab48d80a0",
+      "git_blob": "75e302bcba84429fe29a587b53ce46f1afbed858"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "46676a700ded30a5bb4df24064aac15afb254ed35e7063c344b3261e1467df84",
+      "git_blob": "6943e4dbe733d070b96942bde280bc3efd898e3b"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/run.json",
+      "bytes": 404,
+      "sha256": "bee56ba736e9682606979b6665eb8a8cbdbab9761fd1eb632cca35fca01a4829",
+      "git_blob": "06e16d874bee1496afca194fda532aa9d3dfa167"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_best.json",
+      "bytes": 17470,
+      "sha256": "07538057891e355bad6d9064872443b6777fd078245081a01db933cffda8860d",
+      "git_blob": "9f397d9d52012b64195491fd869b3f548b230e8a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_calls.json",
+      "bytes": 475,
+      "sha256": "b5588b14b70bbb1329490775c72842c1dadad54f9f9e57f486433e0c45579178",
+      "git_blob": "3c4693a16663d535141fa386327caefd762948d9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_history.json",
+      "bytes": 411,
+      "sha256": "66357abdc8a96efe759411e927c0e702881f108eecd36f934ddacf8c3b8211e2",
+      "git_blob": "855e73fcd33c7a11d703248a7793b7f8f0a9093c"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_step1.json",
+      "bytes": 17681,
+      "sha256": "feed3110689434a73b2ddc83361bced2a141f14569241de1aef075dcf4324f01",
+      "git_blob": "4587e7ff284ad681bb596ca65d0cb7a5b6509080"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s2/wsp_step2.json",
+      "bytes": 17474,
+      "sha256": "146ed6448e2fae31935b4ace02f4212c78ae7f328d4bfe02a43a6d21454358f7",
+      "git_blob": "adebe722b12b61a684932369b4caec7a5320f2b6"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/DONE",
+      "bytes": 5,
+      "sha256": "2822cee5eda9439d535acfe4a63d8957f9ce9df8d54ede5bc031f8b4ac13278c",
+      "git_blob": "c092de8ce7cf124d70e9081e1bb5dccae939475e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/run.json",
+      "bytes": 404,
+      "sha256": "a94cc33106fb735e516eeebf8bdeca6f8ed1d1a256ca59c54c9cf653812e4aa9",
+      "git_blob": "e973a6010415a316f1fc85f8c462af170265e283"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_best.json",
+      "bytes": 17666,
+      "sha256": "3283d4eb87c9479caa71840f3e081c88c5331619aa8119e563761b2be93333d9",
+      "git_blob": "05e6d5fbdcb88a7c60a619e6ae11c9e9bed4ea73"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_calls.json",
+      "bytes": 942,
+      "sha256": "0574a5d0d50b5e716be9696c63447894b866d97e26789de8aa22dd0bb71bc9b3",
+      "git_blob": "e798c55a317ec6b2b323bfb5beab9545429e6f31"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_history.json",
+      "bytes": 532,
+      "sha256": "49bfcaacb06ac73d794cb3a3cb9b852c665087410fc13125a9016a82cd5d398b",
+      "git_blob": "6d1141bd1279be366f75ae8a5231a5662f6290dc"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_mc.json",
+      "bytes": 63,
+      "sha256": "88fe322bf52fedc1e30ce3abc2f7814d61aa3d2df23d80fb05795f479f7f1dfe",
+      "git_blob": "6c8e916a0dbe1a407583746ff53a85dae0afa006"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_step1.json",
+      "bytes": 17552,
+      "sha256": "9364317f255a0ca9c8df72fc2eb97c4a4473600fa7019a2ba2bdffa41af37fac",
+      "git_blob": "a02e6f07f46e393aa7fe1d87a675b4343c3f7179"
+    },
+    {
+      "path": "wsp_experiments/runs/rq1_transporter_kimi-k3.1-pro_s3/wsp_step2.json",
+      "bytes": 17670,
+      "sha256": "37cf051f74014643ac2d8c53ba53b693152d984c5819dd93063ccc886ea87ec7",
+      "git_blob": "879cc23d2bda8b25647e2814bdedf2b01cf6a75d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/DONE",
+      "bytes": 5,
+      "sha256": "b60b2b1fa2d6ae59fe9bbfec6eb7ed47f793fa614d7a96e288e706ed78939730",
+      "git_blob": "5fcff9ffbf46d9a0d20b7df0031462d9cacf2754"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/run.json",
+      "bytes": 444,
+      "sha256": "3ea6cca94c058286d9ed51e105553d8175bd684af021f77207300a0f1a77c878",
+      "git_blob": "d862a678fe45d4bc6e4d9ebda5cbc8b5f6400b2d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_best.json",
+      "bytes": 17487,
+      "sha256": "d5f315d68df38626d8c874b04bd930ecf84f0f84deef520e6475cf814a767d25",
+      "git_blob": "8f2603123063f82632d0980ae88ebbf2726844dd"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_calls.json",
+      "bytes": 980,
+      "sha256": "f29427aac1056f4280743d1b45ed28a98d05591874ff73938d73329880ab0ede",
+      "git_blob": "2d6075dd780fc3bade816ec22b7978a38927e71f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_history.json",
+      "bytes": 432,
+      "sha256": "d787672f0974909b09e04197f2eb2804e62cdc33fe6d322f0e21aa0380b3ead9",
+      "git_blob": "ca0fcb20d61169376ea5e37334573d82e45ca7f7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_mc.json",
+      "bytes": 85,
+      "sha256": "e893f54042cfbc8b2bf8082b6948998efd97a5a4e7ccac1bc850e39c3a44837b",
+      "git_blob": "506b66dc0655d60c78f0840fb45083391d8601db"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_step1.json",
+      "bytes": 17675,
+      "sha256": "169af56824bd47fadf0d902a6b1ffe7f623ea23544a0dfbde7e75565f2d65f3a",
+      "git_blob": "bb8192821309920cf8d3c92acb1c3eadf18eb183"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s1/wsp_step2.json",
+      "bytes": 17503,
+      "sha256": "b96927f45aed6520bd2b7872a71f98df4db94cd77712e8f3143d868a994871e5",
+      "git_blob": "61da6a4767d5d3c79b70955c4e78d43ee8c3865a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/DONE",
+      "bytes": 5,
+      "sha256": "19e56aefe5e8839ff09f261219500cf415a7d0308cd478cda76d76be6e38a59e",
+      "git_blob": "24ffb9a9214509b2aa2b6dd25eb0006120a75477"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/run.json",
+      "bytes": 444,
+      "sha256": "de6fc0fcc3071a56fdb367a328ebaff5dbb449d943e63ef28a06dc88401396c0",
+      "git_blob": "2307519635a0f0f670564651153c848fdfd7a437"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_best.json",
+      "bytes": 17547,
+      "sha256": "dc2f9f2797c292043adb21925737ef805d2f90c7da836e4a30e1f17f5c73d4d7",
+      "git_blob": "595ad094c814eba5d883fbded44cb00b9cae443a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_calls.json",
+      "bytes": 2896,
+      "sha256": "7d24a1299c384c9b8c24a120043a1bfa2512aa9f7f592b98ac2be8b1b3330a87",
+      "git_blob": "34b44dc4024930a6bf8eefda0755f624097acad8"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_history.json",
+      "bytes": 1129,
+      "sha256": "958d56058195fd550b3d1949e3684e010bae1dcfa46438719c1f18a218c9e9e8",
+      "git_blob": "6c312529a4d2585b71b0aba36613bbe1ef944a47"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_mc.json",
+      "bytes": 92,
+      "sha256": "330d40942b367d8cae9292f61d9f218a2e6a6dae15a6c4dea0982a744c2577e7",
+      "git_blob": "1e3e1e5c4315b9d6d6b9381c0292f16c7405c3a2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step1.json",
+      "bytes": 17566,
+      "sha256": "faa6b15e16cf814e1939d25b38af25aea6137e7c2434913444db0f74114b92ea",
+      "git_blob": "4d8ffde3f36670806f60e58fe1723aa2cea7b665"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step2.json",
+      "bytes": 17521,
+      "sha256": "f0a5e0e9a923ae60011d69f1849bdd933b8638ff8cad1ce7e45f5322dea1eedd",
+      "git_blob": "0213443d736fa3e25e482b98690cc07d1bf34633"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/DONE",
+      "bytes": 5,
+      "sha256": "6a96d75c10dcec2a344d9b77d436c63f3b112da39797efd1a3d62ad8960dba6d",
+      "git_blob": "0d8ec34b425369362c8ee5f8959b78708f2dd295"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/run.json",
+      "bytes": 444,
+      "sha256": "8201d5c903531a8029c83d066a1ec4ce8c583873cac6805835610c16353ba33d",
+      "git_blob": "66a83da43fd7ae6f122427dadaaf8e6b810cc4ed"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_best.json",
+      "bytes": 17508,
+      "sha256": "f403eaa7c4b04c2ccbcb95da7b932de0cab671eba8e3087c95856e11b318bcc0",
+      "git_blob": "3ac5ce82e3d9cae41da1c28ab3a2df997bb1253c"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_calls.json",
+      "bytes": 2294,
+      "sha256": "a0a8181acfedb26b977b4bca05bb546eb7e7843f27cc08132a67fc1fde4aa769",
+      "git_blob": "bbe914f74fe29a57c5637ea39ffc0bbf61feb14c"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_history.json",
+      "bytes": 550,
+      "sha256": "49260a8153eb7aafc775dc918eba56d20320f56afde88a47521cd1206ed593cc",
+      "git_blob": "9d3028a8cc5bf7529207beb13ea0597d6f3a1dfc"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_mc.json",
+      "bytes": 85,
+      "sha256": "e893f54042cfbc8b2bf8082b6948998efd97a5a4e7ccac1bc850e39c3a44837b",
+      "git_blob": "506b66dc0655d60c78f0840fb45083391d8601db"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_step1.json",
+      "bytes": 17788,
+      "sha256": "bf5cbc6a8c0072d075145bd820e59cfddc295af4fa37d1327b7ada0e7c71d3be",
+      "git_blob": "079da670f85b912b7800cc31c800359c612e478e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s3/wsp_step2.json",
+      "bytes": 17523,
+      "sha256": "d6ee87aaddaa337498e1d553a5930871f47630aaf9f36d446ebafc69d0925579",
+      "git_blob": "35e4aa286692d1d1f4241833ead88260fefff155"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/DONE",
+      "bytes": 5,
+      "sha256": "afd03f6a4095ef50d155cbc4e12b0f02152e0f76597903900ba89dba557ad488",
+      "git_blob": "ac0040ecbdeabbac8ea3be0aed4de3e9cda5069e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/run.json",
+      "bytes": 442,
+      "sha256": "cd38aa73f4d81e1c17b8b507924416b219b8f4c493346a1ea34b7903081602e5",
+      "git_blob": "c2070c668b0650a2f7b2423be12f6cb85b3dd327"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_best.json",
+      "bytes": 17711,
+      "sha256": "7cc692392db0c967204b71a6d696ce147e2e568a50c5e8073beb32783c321e55",
+      "git_blob": "d30a5229bab6a43ac7e0f08ea05c46caa5533477"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_calls.json",
+      "bytes": 644,
+      "sha256": "d1aa7d95f91b6d3cde52f995c5691412bfb529509fb92deec50bee045238dcaa",
+      "git_blob": "08bd23fd247dc32e1b9f2c0b2f70dd63f0e80f65"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_history.json",
+      "bytes": 433,
+      "sha256": "27b016cf2e4ae518eb40417aa3d9691bf457e60560599ae8fab96271039ffaa4",
+      "git_blob": "f5b98d07c68ba130ba8fa1ab08cf684e8d347c9d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_mc.json",
+      "bytes": 85,
+      "sha256": "e893f54042cfbc8b2bf8082b6948998efd97a5a4e7ccac1bc850e39c3a44837b",
+      "git_blob": "506b66dc0655d60c78f0840fb45083391d8601db"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_step1.json",
+      "bytes": 17618,
+      "sha256": "704858dd827f389d17a01ee85e9db6e1f0852b255239c9678654f526bdee6c6e",
+      "git_blob": "774e37a90fc32d3a2f68c026a27ef240c3a8601f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s1/wsp_step2.json",
+      "bytes": 17715,
+      "sha256": "d3c3679114d0b921bda2962de3ef14944c7f0a226b7e4de71c92cff24e6af55d",
+      "git_blob": "4793f56ee0e197614ef52e8e78f5893302a3bcfa"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/DONE",
+      "bytes": 4,
+      "sha256": "c76619cecc534d68a47299c4e8f51e3533fa0a7d3c613587938587b7eaf4d7b6",
+      "git_blob": "7c890ad891a2f84d471697f6743bbc63f8bcdbc3"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/run.json",
+      "bytes": 442,
+      "sha256": "e8643d38b4622583616313ca00b0126ec6dd85552fa16d6f84d7591385b8ce31",
+      "git_blob": "8d7de6d3dc5ade90eb644be6d39f4fffec6607f2"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_best.json",
+      "bytes": 17740,
+      "sha256": "856ca3e5c1f8b4a64b14ce7edf35913859379ba04d6c4000894a765a7417dd1c",
+      "git_blob": "c4463a161f06260aef863af68a75f592afc5571e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_calls.json",
+      "bytes": 306,
+      "sha256": "723af64becc1d5df0223b970bfed9a68fb33c76f4cdf2e1a7197be96b72d797f",
+      "git_blob": "ef25738994b6109d28f4558bfa95efea8038951d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_history.json",
+      "bytes": 433,
+      "sha256": "9d3c52336070c422727370e165a70bc440330c9243ceeea9b0d7187d544b5b43",
+      "git_blob": "c4f0c25a464ae98b8ba90ac45a858188dcac34c7"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_mc.json",
+      "bytes": 85,
+      "sha256": "e893f54042cfbc8b2bf8082b6948998efd97a5a4e7ccac1bc850e39c3a44837b",
+      "git_blob": "506b66dc0655d60c78f0840fb45083391d8601db"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_step1.json",
+      "bytes": 17670,
+      "sha256": "08320a1e0402b618145d8a4ead4c3737e45a4a3f50d9e44abf8b46443557180f",
+      "git_blob": "39f9febe5d9f0745acd619343a10c6eeca21eaaf"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s2/wsp_step2.json",
+      "bytes": 17744,
+      "sha256": "415035ad9606b1ca4fb02a3d0007e3a17bf6d1fc235adbc43a5e04466511e46f",
+      "git_blob": "6c6d12776625d4726fd29bc33b65426058783752"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/DONE",
+      "bytes": 5,
+      "sha256": "2e1ca3d9fcb0efbaf5f4bcc0261af2c21fea722bf9ccdfe6ef4edb783baf9dff",
+      "git_blob": "b2efa5e4dc59bf0e00fac8e0c996314210c6fd23"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/run.json",
+      "bytes": 442,
+      "sha256": "6a0a40a9bbd02000b7ddd4295ee3ffabf6ec70da059989f3e29f1d257da1da3d",
+      "git_blob": "7600e2256593d4ea5a751454a9c0766a5c975e5f"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_best.json",
+      "bytes": 17787,
+      "sha256": "7b0a4e46ba4a52dcc874e25c5ef6ab5b08e9bf930f59e023632a3788315f8c17",
+      "git_blob": "d7a8fd078aa5a257e1b5506cb006cd84cb14ac6e"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_calls.json",
+      "bytes": 644,
+      "sha256": "4db67503c4d6bf4fc1bad095a129820baa024beef595f4d76a57425fdff8730f",
+      "git_blob": "e56f9d7ff56f01b323631e3ce39710166fa45ab9"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_history.json",
+      "bytes": 433,
+      "sha256": "3063f295ff3df1899537c48e345a12b32002b67f8eee9209af9ddda2fdefe53d",
+      "git_blob": "737c59d8a03b54c377db91757574f30c2e6d0c2a"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_mc.json",
+      "bytes": 85,
+      "sha256": "e893f54042cfbc8b2bf8082b6948998efd97a5a4e7ccac1bc850e39c3a44837b",
+      "git_blob": "506b66dc0655d60c78f0840fb45083391d8601db"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_step1.json",
+      "bytes": 17721,
+      "sha256": "65fbae0598f61ac22fd4faf44d593bb2f93d67382199ab8cf027ac3b62e762cc",
+      "git_blob": "b48fa9a29a74860b118b5f08dcd9ebead6d95b0d"
+    },
+    {
+      "path": "wsp_experiments/runs/rq3_transporter_safety_kimi-k3.1-pro_s3/wsp_step2.json",
+      "bytes": 17791,
+      "sha256": "e0cf80a400dec16a284c0d6a10600dab4d2e26e2d38c2304c5e3edb02e67629d",
+      "git_blob": "374e796dc867934eee6c2e17a0ddfe68e6e389fa"
+    },
+    {
+      "path": "wsp_results.txt",
+      "bytes": 21277,
+      "sha256": "7e71af5a57f2342f56b131dde63f128c9bc58e749c2522733029f0bf3358508e",
+      "git_blob": "d6e85dcce2ce06c2092376a8f4ddd9abe1a44b7d"
+    },
+    {
+      "path": "wsp_tables.tex",
+      "bytes": 4980,
+      "sha256": "67fe325e888e10ac2734a0decf5388e1d070c7c83570d38818d42dd0ad58c851",
+      "git_blob": "4767e0f8fd295fc2eb3eb8ecad50a5c335234951"
+    }
+  ],
+  "raw_user_data": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-coolmc-frozenlake-precision-protocol-v1",
+  "reason": "six exported probability mismatches at1e-7, despite matching rounded author results",
+  "frozen_stages": 18,
+  "unique_raw_action_streams": 5,
+  "original_network_forwards": 0,
+  "new_LLM_calls": 0,
+  "parameter_mutations": 0,
+  "fixed_PRISM_constants": "control=0.33,start_position=0",
+  "property": "Pmax=? [ F pos=15 ]",
+  "model": "original pinned FrozenLake PRISM",
+  "state_binding": "exact original float32 state hash and all selected row indices; exact model joined by actual pos value",
+  "queries": "two MDP checks; for all5 unique raw policies default float, elimination float, exact Storm; independent Fraction PRISM and raw binary64 linear-system solves",
+  "planned_Storm_model_checks": 17,
+  "planned_independent_fraction_solves": 10,
+  "default_replay_tolerance": 1e-12,
+  "exact_comparison": "rational equality; all Bellman inequalities checked and violations retained",
+  "raw_float_word_system": "linear-system reference, not asserted exact stochastic law",
+  "dependency": "same3 hash-pinned task-local wheels as replay v2",
+  "provider_priority": "Colab sunfo after current alpha task releases; no binding or rotation to unknown runtimes",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "source_sha256": "726dac737609b5feaec6c625608de069c1383f096af30c6a679605b31851a9f6",
+  "input_manifest_sha256": "dcee5b6f8e99928bca6f139e1799ed593cb5d5843ed306b48df6b9b5193cfa36",
+  "artifacts": [
+    "PRECISION_EVIDENCE.zip",
+    "SUMMARY.json"
+  ]
+}

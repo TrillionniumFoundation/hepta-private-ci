@@ -1,0 +1,48 @@
+{
+  "schema": "hepta-coolmc-retained-network-replay-protocol-v1",
+  "upstream_commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "input_manifest_sha256": "9cbb41ddb917184e14b046917a941068ac142dec4ef73b36adf92ca0ba4bac9a",
+  "all_author_completed_runs": 24,
+  "stage_checks": 72,
+  "additional_property_checks": 18,
+  "stage_names": [
+    "step1",
+    "step2",
+    "best"
+  ],
+  "new_LLM_calls": 0,
+  "new_training_or_gradient_steps": 0,
+  "public_only_inputs": true,
+  "excluded": [
+    "private Hepta weights",
+    "future Hepta evaluation worlds",
+    "Pocket4 held-out labels"
+  ],
+  "native_dependency": "stormpy==1.12.0",
+  "numpy_torch_versions": "record actual existing cloud environment",
+  "immutable_upstream_methods": [
+    "BCNetwork.forward",
+    "WeightSpaceProgrammingAgent._forward_np",
+    "WeightSpaceProgrammingAgent._group_labels",
+    "WeightSpaceProgrammingAgent._accuracy"
+  ],
+  "driver": "independent all-states row restriction and Storm DTMC checking, same sorted disabled-action fallback",
+  "floating_acceptance": {
+    "reported_q_rounding_tolerance": 5.01e-05,
+    "reported_accuracy_rounding_tolerance": 0.00501,
+    "author_export_q_tolerance": 1e-07,
+    "author_export_accuracy_tolerance": 1e-09
+  },
+  "numerical_comparison": "fixed first128 full-MDP states original NumPy vs original Torch; all model checks use Torch",
+  "independent_graph_check": "finite positive edges; target precedence for until; exact zero/one reachability classes",
+  "preferred_provider": "colab",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "private_profile_not_used": "all upstream inputs public; dependency wheel exceeds private 4MiB work-file profile",
+  "one_CPU_affinity": true,
+  "dependency_install_scope": "task directory; hash-pinned1.12 wheel, no dependency resolver upgrades",
+  "expected_output_files": [
+    "REPLAY_EVIDENCE.zip",
+    "SUMMARY.json"
+  ],
+  "preexecution_source_sha256": "cf3d295185f7feb9cd95d7ed9fd7f99ee2afdac19c7b4e6deb17fbe44ac40156"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-coolmc-input-preparation-qualification-v1",
+  "source_sha256": "17f564f2969eb87bf0514bc981a17e3729d93fb41edab3274169e036f7906d33",
+  "started_at_utc": "2026-12-25T11:26:15.276790+00:00",
+  "wall_seconds": 0.3471311399989645,
+  "child_CPU_seconds": 0.951634,
+  "executions": [
+    {
+      "command": [
+        "python",
+        "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/root/publication/coolmc_v1/prepare_inputs.py",
+        "upstream",
+        "--checkout",
+        "/tmp/wsp-coolmc-7b12/upstream",
+        "--output",
+        "/tmp/wsp-coolmc-prepare-qualification-v1/input"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"files\": 213, \"bytes\": 1216495, \"input_manifest_sha256\": \"9cbb41ddb917184e14b046917a941068ac142dec4ef73b36adf92ca0ba4bac9a\", \"network_calls\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/root/publication/coolmc_v1/prepare_inputs.py",
+        "precision",
+        "--checkout",
+        "/tmp/wsp-coolmc-7b12/upstream",
+        "--archive",
+        "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/root/coolmc_replay_v2/cloud_v2/REPLAY_EVIDENCE.zip",
+        "--output",
+        "/tmp/wsp-coolmc-prepare-qualification-v1/precision"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stages\": 18, \"input_manifest_sha256\": \"dcee5b6f8e99928bca6f139e1799ed593cb5d5843ed306b48df6b9b5193cfa36\", \"network_forwards\": 0, \"source\": \"retained replay artifact or separately identified new replay\"}\n",
+      "stderr": ""
+    }
+  ],
+  "precision_manifest_identical": true,
+  "precision_manifest_sha256": "dcee5b6f8e99928bca6f139e1799ed593cb5d5843ed306b48df6b9b5193cfa36",
+  "new_network_forwards": 0,
+  "new_model_checks": 0
+}

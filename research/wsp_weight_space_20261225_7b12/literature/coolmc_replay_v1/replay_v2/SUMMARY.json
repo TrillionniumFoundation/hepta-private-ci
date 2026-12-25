@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-coolmc-author-network-replay-v1",
+  "completed": true,
+  "upstream_commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "scope": "retained author weights; original forward AST; independent Storm verification driver",
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "stormpy": "1.12.0",
+    "CPU_affinity": [
+      0
+    ],
+    "CUDA_used": false
+  },
+  "counts": {
+    "full_MDP_builds": 6,
+    "full_MDP_model_checks": 6,
+    "original_Torch_single_state_forwards": 412913,
+    "original_NumPy_single_state_forwards": 6263,
+    "induced_DTMCS_built": 90,
+    "induced_DTMCS_model_checked": 90,
+    "original_Torch_accuracy_batches": 72,
+    "original_Torch_accuracy_rows": 527256,
+    "exact_tensor_and_state_cache_reuses": 35
+  },
+  "CPU_seconds": 216.604024927,
+  "wall_seconds": 222.49197349200017,
+  "dependency_children_CPU_seconds": 1.4963030000000002,
+  "peak_RSS_KiB": 504460,
+  "mismatches": {
+    "rounded_q": 0,
+    "rounded_accuracy": 0,
+    "exact_export_q": 6,
+    "export_accuracy": 0
+  },
+  "fresh_LLM_calls": 0,
+  "gradient_steps": 0,
+  "retained_runs": 24,
+  "retained_stage_checks": 72,
+  "additional_property_checks": 18,
+  "result_sha256": "b94bf0f54e465ae5d11c415eb7c088b11c2e8c72a67f8da2d03a43b93d448cca"
+}
