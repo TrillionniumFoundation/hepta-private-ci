@@ -1,0 +1,102 @@
+--- a/worker_checks.py
++++ b/worker_checks.py
+@@ -1,4 +1,4 @@
+-"""Seven owned commands: six NDU profile tests, real worker build, and four-plus-four checks."""
++"""Eight owned commands: six NDU, four borrow, four worker paths, three worker lib tests."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -13,6 +13,13 @@
+ BORROW_OBSERVED = []
+ RUNTIME_OBSERVED = {"passed": False, "actual_names": [], "passed_expected_names": []}
+ PROFILE_OBSERVED = {"passed": False, "actual_names": [], "passed_expected_names": []}
++MEMORY_OBSERVED = {"passed": False, "status": "not_run", "actual_names": [],
++                   "passed_expected_names": [], "test_result_observed": False, "first_error": None}
++MEMORY_NAMES = (
++    "model_worker::tests::ordinary_run_total_memory_boundary_includes_other_loaded_models",
++    "model_worker::tests::ordinary_failed_run_total_memory_overrun_fences_the_worker",
++    "model_worker::tests::ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency",
++)
+ PROFILE_NAMES = (
+     "evaluator::tests::explicit_profile_invalid_weights_reject_in_every_candidate_branch",
+     "evaluator::tests::explicit_profile_valid_weights_preserve_single_candidate_recommendations",
+@@ -36,7 +43,7 @@
+ 
+ 
+ def command(argv, cwd, env, logs, name, deadline, seconds, cap, meter, expected_exit=0):
+-    require(len(RESERVATIONS) < 7, "seven_target_commands")
++    require(len(RESERVATIONS) < 8, "eight_target_commands")
+     require(IO["read_bytes"] + cap <= bio.READ_CAP, "owner_read_reservation")
+     bio.READ_CAP -= cap
+     reservation = {"command": name, "unmetered_owner_stdout_read_upper_bytes": cap,
+@@ -103,7 +110,7 @@
+ 
+ 
+ def select_artifacts(stdout, tree, target, deadline):
+-    finished, executable, libraries = [], [], {}
++    finished, executable, lib_tests, libraries = [], [], [], {}
+     crates = {
+         "codex_hepta_infer_worker_host": "hepta-infer-worker-host",
+         "codex_hepta_ndu": "hepta-ndu",
+@@ -123,6 +130,13 @@
+                     entry["src_path"] == str(tree / "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs") and
+                     row.get("executable") is not None, "real_worker_host_test_identity")
+             executable.append(row)
++        if name == "codex_hepta_infer_worker_host" and entry["kind"] == ["lib"] and row["profile"]["test"] is True:
++            crate = tree / "codex-rs/hepta-infer-worker-host"
++            require(row["manifest_path"] == str(crate / "Cargo.toml") and
++                    entry["src_path"] == str(crate / "src/lib.rs") and
++                    type(row.get("executable")) is str and bool(row["executable"]),
++                    "real_worker_host_lib_test_identity")
++            lib_tests.append(row)
+         if name in crates and entry["kind"] == ["lib"] and row["profile"]["test"] is False:
+             crate = tree / "codex-rs" / crates[name]
+             require(row["manifest_path"] == str(crate / "Cargo.toml") and
+@@ -131,11 +145,15 @@
+             require(len(paths) == 1 and name not in libraries, "unique_real_rlib")
+             libraries[name] = {"path": paths[0], "pin": artifact_pin(paths[0], target, deadline),
+                                "compiler_artifact": row}
+-    require(len(finished) == len(executable) == 1 and finished[0]["success"] is True and
+-            set(libraries) == set(crates), "successful_build_with_three_exact_artifacts")
++    require(len(finished) == len(executable) == len(lib_tests) == 1 and finished[0]["success"] is True and
++            set(libraries) == set(crates), "successful_build_with_four_exact_artifacts")
+     exe = executable[0]["executable"]
+     result = {"test": {"path": exe, "pin": artifact_pin(exe, target, deadline),
+-                       "compiler_artifact": executable[0]}, "libraries": libraries}
++                       "compiler_artifact": executable[0]}, "libraries": libraries,
++              "lib_test": {"path": lib_tests[0]["executable"],
++                  "pin": artifact_pin(lib_tests[0]["executable"], target, deadline),
++                  "compiler_artifact": lib_tests[0]}}
++    require(result["test"]["path"] != result["lib_test"]["path"], "distinct_lib_and_integration_artifacts")
+     parents = {str(Path(row["path"]).parent) for row in libraries.values()}
+     require(len(parents) == 1, "same_dependency_directory")
+     result["dependency_directory"] = parents.pop()
+@@ -222,3 +240,28 @@
+                            flags=re.MULTILINE)) == 1, "six_actual_not_zero_tests")
+     PROFILE_OBSERVED["passed"] = True
+     return dict(PROFILE_OBSERVED)
++
++
++def memory_tests(artifacts, tree, output, env, deadline, meter):
++    MEMORY_OBSERVED["status"] = "started"
++    try:
++        argv = [artifacts["lib_test"]["path"], "model_worker::tests::ordinary_",
++                "--test-threads=1", "--color", "never", "--format", "pretty"]
++        streams, receipt = command(argv, tree / "codex-rs/hepta-infer-worker-host", env,
++            output / "commands", "three_worker_memory_tests", deadline, 30, 1024 ** 2, meter)
++        text = streams["stdout"].decode("utf-8", "strict")
++        actual = re.findall(r"^test (\S+) \.\.\. ok$", text, flags=re.MULTILINE)
++        MEMORY_OBSERVED.update(actual_names=actual, owner_receipt=receipt,
++            test_result_observed=True,
++            passed_expected_names=[n for n in MEMORY_NAMES if actual.count(n) == 1])
++        require(len(actual) == 3 and sorted(actual) == sorted(MEMORY_NAMES), "three_exact_memory_names")
++        require(len(re.findall(r"^running 3 tests$", text, flags=re.MULTILINE)) == 1 and
++                len(re.findall(r"^test result: ok\. 3 passed; 0 failed; 0 ignored; 0 measured; "
++                               r"[0-9]+ filtered out; finished in [0-9.]+s$", text,
++                               flags=re.MULTILINE)) == 1, "three_actual_not_zero_lib_tests")
++        MEMORY_OBSERVED.update(passed=True, status="completed")
++        return dict(MEMORY_OBSERVED)
++    except BaseException as exc:
++        MEMORY_OBSERVED.update(status="incomplete",
++            first_error={"type": type(exc).__name__, "message": str(exc)})
++        raise
