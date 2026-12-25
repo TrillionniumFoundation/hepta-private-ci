@@ -1,0 +1,1206 @@
+{
+  "schema": "heptatrader.wsp.matched.summary.v2",
+  "scope": "already exposed official tests; no new independent generalization",
+  "source_training_updates": 0,
+  "new_LLM_calls": 0,
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "family": "full_direct",
+      "selected": "full_direct",
+      "accepted": true,
+      "R": 0.018536309135928266,
+      "physical_cap": 0.022060868468949925,
+      "stored_norm": 0.018536306531895433,
+      "source_J": 2.673634675840523,
+      "continuous_J": 2.5365826025071727,
+      "continuous_gap": 1.0149804062729273e-13,
+      "stored_J": 2.5365826181878255,
+      "pair_envelope_relative": 1.1854282989033957e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.0049356270000000535,
+        "fit_wall": 0.0064001920000009704,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.3159166399999993,
+        "verification_wall": 0.3159023270000034,
+        "save_CPU": 0.0021201170000004765,
+        "save_wall": 0.00669044800008578,
+        "repair_CPU": 0.0009994700000000023,
+        "repair_wall": 0.0015529660000765944,
+        "validation_CPU": 0.008997890999999925,
+        "validation_wall": 0.009179595000091467,
+        "exposed_test_repeat_CPU": 0.014999947999999819,
+        "exposed_test_repeat_wall": 0.014761929999963286,
+        "fit_CPU_minus_measured_callback": 0.0049356270000000535,
+        "fit_wall_minus_measured_callback": 0.0064001920000009704,
+        "attributed_CPU": 0.3479696929999996,
+        "attributed_wall": 0.3544874580002215
+      },
+      "repair": {
+        "raw_gain_pp": 0.5000000000000115,
+        "selected_gain_pp": 0.5000000000000115,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.3052732260379831,
+        "selected_gain_pp": 0.3052732260379831,
+        "raw_paired": {
+          "source_correct_lost": 1,
+          "source_wrong_gained": 20,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 1,
+          "source_wrong_gained": 20,
+          "zero_source_correct_loss": false
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.3522795545844115,
+        "selected_gain_pp": 0.3522795545844115,
+        "raw_paired": {
+          "source_correct_lost": 3,
+          "source_wrong_gained": 39,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 3,
+          "source_wrong_gained": 39,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "full_Adam",
+      "selected": "full_Adam",
+      "accepted": true,
+      "R": 0.018536309135928266,
+      "physical_cap": 0.022060868468949925,
+      "stored_norm": 0.018536316401096976,
+      "source_J": 2.673634675840523,
+      "continuous_J": 2.609586008559769,
+      "continuous_gap": 0.07300340605269755,
+      "stored_J": 2.609586003454795,
+      "pair_envelope_relative": 1.1854282989033957e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.8576929800000013,
+        "fit_wall": 19.878540594000015,
+        "durable_CPU_in_fit": 1.887832064000028,
+        "durable_wall_in_fit": 18.450860909003495,
+        "verification_CPU": 0.458691902,
+        "verification_wall": 0.4714102710000816,
+        "save_CPU": 0.00208677399999857,
+        "save_wall": 0.005948368999952436,
+        "repair_CPU": 0.0010326279999972598,
+        "repair_wall": 0.001368623000075786,
+        "validation_CPU": 0.00900204299999885,
+        "validation_wall": 0.009192518999952881,
+        "exposed_test_repeat_CPU": 0.015018862999998106,
+        "exposed_test_repeat_wall": 0.014712838000036754,
+        "fit_CPU_minus_measured_callback": 0.9698609159999734,
+        "fit_wall_minus_measured_callback": 1.4276796849965194,
+        "attributed_CPU": 3.343525189999994,
+        "attributed_wall": 20.381173214000114
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.05203778929191438,
+        "selected_gain_pp": 0.05203778929191438,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 3,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 3,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": -0.00924886297526406,
+        "selected_gain_pp": -0.00924886297526406,
+        "raw_paired": {
+          "source_correct_lost": 4,
+          "source_wrong_gained": 3,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 4,
+          "source_wrong_gained": 3,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "row_direct",
+      "selected": "row_direct",
+      "accepted": true,
+      "R": 0.018536309135928266,
+      "physical_cap": 0.022060868468949925,
+      "stored_norm": 0.01853631182269121,
+      "source_J": 2.673634675840523,
+      "continuous_J": 2.5442645197375935,
+      "continuous_gap": 9.514808342846798e-14,
+      "stored_J": 2.54426450457307,
+      "pair_envelope_relative": 3.324336993522844e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.003364629000000008,
+        "fit_wall": 0.006049385999972401,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.048592172999999406,
+        "verification_wall": 0.048677764999979445,
+        "save_CPU": 0.0015578319999995927,
+        "save_wall": 0.009288699999956407,
+        "repair_CPU": 0.0019911770000007323,
+        "repair_wall": 0.001462578999962716,
+        "validation_CPU": 0.009002490000000307,
+        "validation_wall": 0.00905045499996504,
+        "exposed_test_repeat_CPU": 0.0150189239999996,
+        "exposed_test_repeat_wall": 0.015009649000035097,
+        "fit_CPU_minus_measured_callback": 0.003364629000000008,
+        "fit_wall_minus_measured_callback": 0.006049385999972401,
+        "attributed_CPU": 0.07952722499999965,
+        "attributed_wall": 0.0895385339998711
+      },
+      "repair": {
+        "raw_gain_pp": 0.5000000000000115,
+        "selected_gain_pp": 0.5000000000000115,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.3525641025641013,
+        "selected_gain_pp": 0.3525641025641013,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 22,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 22,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.3891050583657574,
+        "selected_gain_pp": 0.3891050583657574,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 40,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 40,
+          "zero_source_correct_loss": true
+        }
+      }
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "row_Adam",
+      "selected": "row_Adam",
+      "accepted": true,
+      "R": 0.018536309135928266,
+      "physical_cap": 0.022060868468949925,
+      "stored_norm": 0.01853630145642313,
+      "source_J": 2.673634675840523,
+      "continuous_J": 2.568599330888385,
+      "continuous_gap": 0.024334811150886485,
+      "stored_J": 2.5685993731036403,
+      "pair_envelope_relative": 3.324336993522844e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.7980586590000005,
+        "fit_wall": 19.194911995000098,
+        "durable_CPU_in_fit": 1.9025664520000145,
+        "durable_wall_in_fit": 17.82132922599874,
+        "verification_CPU": 0.03728030799999971,
+        "verification_wall": 0.037269851000019116,
+        "save_CPU": 0.001065631999999539,
+        "save_wall": 0.005707714999971358,
+        "repair_CPU": 0.001967427000000299,
+        "repair_wall": 0.001264515000002575,
+        "validation_CPU": 0.009985306000000804,
+        "validation_wall": 0.010011943999984396,
+        "exposed_test_repeat_CPU": 0.015018160000000336,
+        "exposed_test_repeat_wall": 0.014445737000073677,
+        "fit_CPU_minus_measured_callback": 0.895492206999986,
+        "fit_wall_minus_measured_callback": 1.3735827690013593,
+        "attributed_CPU": 2.863375492000001,
+        "attributed_wall": 19.26361175700015
+      },
+      "repair": {
+        "raw_gain_pp": 0.5000000000000115,
+        "selected_gain_pp": 0.5000000000000115,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.28846153846154854,
+        "selected_gain_pp": 0.28846153846154854,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 18,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 18,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.30155642023347307,
+        "selected_gain_pp": 0.30155642023347307,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 31,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 31,
+          "zero_source_correct_loss": true
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "full_direct",
+      "selected": "full_direct",
+      "accepted": true,
+      "R": 0.012776222811264858,
+      "physical_cap": 0.018607751378369734,
+      "stored_norm": 0.012776219808165762,
+      "source_J": 3.1969062644540864,
+      "continuous_J": 2.998289399538016,
+      "continuous_gap": 1.561326700067716e-13,
+      "stored_J": 2.998289439896858,
+      "pair_envelope_relative": 1.5007820817746717e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.004650771999997971,
+        "fit_wall": 0.0053145940000831615,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.2778874249999994,
+        "verification_wall": 0.27804378300004373,
+        "save_CPU": 0.0019641339999978413,
+        "save_wall": 0.006788207999989027,
+        "repair_CPU": 0.0020439590000016494,
+        "repair_wall": 0.002100099000017508,
+        "validation_CPU": 0.00897901800000156,
+        "validation_wall": 0.008840823000014097,
+        "exposed_test_repeat_CPU": 0.014998265999999205,
+        "exposed_test_repeat_wall": 0.014505051000014646,
+        "fit_CPU_minus_measured_callback": 0.004650771999997971,
+        "fit_wall_minus_measured_callback": 0.0053145940000831615,
+        "attributed_CPU": 0.31052357399999764,
+        "attributed_wall": 0.31559255800016217
+      },
+      "repair": {
+        "raw_gain_pp": 0.49999999999998934,
+        "selected_gain_pp": 0.49999999999998934,
+        "raw_paired": {
+          "source_correct_lost": 1,
+          "source_wrong_gained": 2,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 1,
+          "source_wrong_gained": 2,
+          "zero_source_correct_loss": false
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.5852842809364489,
+        "selected_gain_pp": 0.5852842809364489,
+        "raw_paired": {
+          "source_correct_lost": 8,
+          "source_wrong_gained": 43,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 8,
+          "source_wrong_gained": 43,
+          "zero_source_correct_loss": false
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.28999999999999027,
+        "selected_gain_pp": 0.28999999999999027,
+        "raw_paired": {
+          "source_correct_lost": 17,
+          "source_wrong_gained": 46,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 17,
+          "source_wrong_gained": 46,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "full_Adam",
+      "selected": "full_Adam",
+      "accepted": true,
+      "R": 0.012776222811264858,
+      "physical_cap": 0.018607751378369734,
+      "stored_norm": 0.012776228507724769,
+      "source_J": 3.1969062644540864,
+      "continuous_J": 3.089105255256179,
+      "continuous_gap": 0.09081585571831852,
+      "stored_J": 3.0891053156668096,
+      "pair_envelope_relative": 1.5007820817746717e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.894383060999999,
+        "fit_wall": 19.511078115000032,
+        "durable_CPU_in_fit": 1.8999379309999078,
+        "durable_wall_in_fit": 18.054769401001295,
+        "verification_CPU": 0.27818404399999963,
+        "verification_wall": 0.27857236199997715,
+        "save_CPU": 0.0013131780000001925,
+        "save_wall": 0.0064552740000181075,
+        "repair_CPU": 0.0019973859999993238,
+        "repair_wall": 0.0019819289999531975,
+        "validation_CPU": 0.0089987409999992,
+        "validation_wall": 0.008803425999985848,
+        "exposed_test_repeat_CPU": 0.01400234399999789,
+        "exposed_test_repeat_wall": 0.014548504999993384,
+        "fit_CPU_minus_measured_callback": 0.9944451300000914,
+        "fit_wall_minus_measured_callback": 1.4563087139987374,
+        "attributed_CPU": 3.1988787539999954,
+        "attributed_wall": 19.82143961099996
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.06688963210701449,
+        "selected_gain_pp": 0.06688963210701449,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 4,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 4,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.019999999999997797,
+        "selected_gain_pp": 0.019999999999997797,
+        "raw_paired": {
+          "source_correct_lost": 3,
+          "source_wrong_gained": 5,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 3,
+          "source_wrong_gained": 5,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "row_direct",
+      "selected": "row_direct",
+      "accepted": true,
+      "R": 0.012776222811264858,
+      "physical_cap": 0.018607751378369734,
+      "stored_norm": 0.012776221215972433,
+      "source_J": 3.1969062644540864,
+      "continuous_J": 3.0444985300727088,
+      "continuous_gap": 1.2123349475107052e-13,
+      "stored_J": 3.0444985467211994,
+      "pair_envelope_relative": 3.054321762910245e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.002734064000001979,
+        "fit_wall": 0.0029305200000635523,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.0279966629999997,
+        "verification_wall": 0.027954973999953836,
+        "save_CPU": 0.0019170119999998292,
+        "save_wall": 0.005854364000015266,
+        "repair_CPU": 0.0020044870000006654,
+        "repair_wall": 0.0016621600000235048,
+        "validation_CPU": 0.009003346000000079,
+        "validation_wall": 0.009272717999920133,
+        "exposed_test_repeat_CPU": 0.015004539999999622,
+        "exposed_test_repeat_wall": 0.014970296999990751,
+        "fit_CPU_minus_measured_callback": 0.002734064000001979,
+        "fit_wall_minus_measured_callback": 0.0029305200000635523,
+        "attributed_CPU": 0.058660112000001874,
+        "attributed_wall": 0.06264503299996704
+      },
+      "repair": {
+        "raw_gain_pp": 0.9999999999999898,
+        "selected_gain_pp": 0.9999999999999898,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 2,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 2,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.5518394648829417,
+        "selected_gain_pp": 0.5518394648829417,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 33,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 33,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.32999999999999696,
+        "selected_gain_pp": 0.32999999999999696,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 33,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 33,
+          "zero_source_correct_loss": true
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "row_Adam",
+      "selected": "row_Adam",
+      "accepted": true,
+      "R": 0.012776222811264858,
+      "physical_cap": 0.018607751378369734,
+      "stored_norm": 0.012776220571284283,
+      "source_J": 3.1969062644540864,
+      "continuous_J": 3.081641643704456,
+      "continuous_gap": 0.03714311363186814,
+      "stored_J": 3.0816416181656083,
+      "pair_envelope_relative": 3.054321762910245e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.838730794,
+        "fit_wall": 19.645867339000006,
+        "durable_CPU_in_fit": 1.9134886799999151,
+        "durable_wall_in_fit": 18.267615597996155,
+        "verification_CPU": 0.028357053000000576,
+        "verification_wall": 0.028768258000013702,
+        "save_CPU": 0.0018407509999995852,
+        "save_wall": 0.005905147000021316,
+        "repair_CPU": 0.0016640350000010073,
+        "repair_wall": 0.0018585599999596525,
+        "validation_CPU": 0.009003761999998972,
+        "validation_wall": 0.008982306000007156,
+        "exposed_test_repeat_CPU": 0.014940942999999152,
+        "exposed_test_repeat_wall": 0.015302926000003936,
+        "fit_CPU_minus_measured_callback": 0.9252421140000848,
+        "fit_wall_minus_measured_callback": 1.3782517410038508,
+        "attributed_CPU": 2.8945373379999992,
+        "attributed_wall": 19.70668453600001
+      },
+      "repair": {
+        "raw_gain_pp": 0.49999999999998934,
+        "selected_gain_pp": 0.49999999999998934,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 1,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.43478260869564966,
+        "selected_gain_pp": 0.43478260869564966,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 26,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 26,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.22999999999999687,
+        "selected_gain_pp": 0.22999999999999687,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 23,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 23,
+          "zero_source_correct_loss": true
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "full_direct",
+      "selected": "full_direct",
+      "accepted": true,
+      "R": 0.01898250999609946,
+      "physical_cap": 0.018984455462434064,
+      "stored_norm": 0.018982508706356566,
+      "source_J": 4.625117343715185,
+      "continuous_J": 4.240940283315636,
+      "continuous_gap": 2.707334886828316e-13,
+      "stored_J": 4.240940303546343,
+      "pair_envelope_relative": 1.0253246136610161e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.008314859999998703,
+        "fit_wall": 0.008736294999948768,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.41441196999999974,
+        "verification_wall": 0.428515440999945,
+        "save_CPU": 0.0017714509999997574,
+        "save_wall": 0.006104950999997527,
+        "repair_CPU": 0.002011327000001728,
+        "repair_wall": 0.0019065559999944526,
+        "validation_CPU": 0.013920366999997213,
+        "validation_wall": 0.01499563900006251,
+        "exposed_test_repeat_CPU": 0.014980984000004582,
+        "exposed_test_repeat_wall": 0.014577633000044443,
+        "fit_CPU_minus_measured_callback": 0.008314859999998703,
+        "fit_wall_minus_measured_callback": 0.008736294999948768,
+        "attributed_CPU": 0.4554109590000017,
+        "attributed_wall": 0.4748365149999927
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.050167224080266415,
+        "selected_gain_pp": 0.050167224080266415,
+        "raw_paired": {
+          "source_correct_lost": 15,
+          "source_wrong_gained": 18,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 15,
+          "source_wrong_gained": 18,
+          "zero_source_correct_loss": false
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.08999999999999009,
+        "selected_gain_pp": 0.08999999999999009,
+        "raw_paired": {
+          "source_correct_lost": 12,
+          "source_wrong_gained": 21,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 12,
+          "source_wrong_gained": 21,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "full_Adam",
+      "selected": "full_Adam",
+      "accepted": true,
+      "R": 0.01898250999609946,
+      "physical_cap": 0.018984455462434064,
+      "stored_norm": 0.018982503955303282,
+      "source_J": 4.625117343715185,
+      "continuous_J": 4.4535654051670965,
+      "continuous_gap": 0.21262512185173174,
+      "stored_J": 4.453565478249475,
+      "pair_envelope_relative": 1.0253246136610161e-05,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.8430775120000007,
+        "fit_wall": 18.65048054700003,
+        "durable_CPU_in_fit": 1.841587452000006,
+        "durable_wall_in_fit": 17.21110720299953,
+        "verification_CPU": 0.2824744869999982,
+        "verification_wall": 0.2829345300000341,
+        "save_CPU": 0.001716530999999577,
+        "save_wall": 0.006091371000024992,
+        "repair_CPU": 0.001993095000003109,
+        "repair_wall": 0.0018528099999457481,
+        "validation_CPU": 0.015008867999998898,
+        "validation_wall": 0.01476368300006925,
+        "exposed_test_repeat_CPU": 0.014001250000006848,
+        "exposed_test_repeat_wall": 0.01446120000002793,
+        "fit_CPU_minus_measured_callback": 1.0014900599999947,
+        "fit_wall_minus_measured_callback": 1.4393733440005008,
+        "attributed_CPU": 3.1582717430000073,
+        "attributed_wall": 18.97058414100013
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.050167224080266415,
+        "selected_gain_pp": 0.050167224080266415,
+        "raw_paired": {
+          "source_correct_lost": 4,
+          "source_wrong_gained": 7,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 4,
+          "source_wrong_gained": 7,
+          "zero_source_correct_loss": false
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.019999999999997797,
+        "selected_gain_pp": 0.019999999999997797,
+        "raw_paired": {
+          "source_correct_lost": 5,
+          "source_wrong_gained": 7,
+          "zero_source_correct_loss": false
+        },
+        "selected_paired": {
+          "source_correct_lost": 5,
+          "source_wrong_gained": 7,
+          "zero_source_correct_loss": false
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "row_direct",
+      "selected": "source",
+      "accepted": false,
+      "R": 0.01898250999609946,
+      "physical_cap": 0.018984455462434064,
+      "stored_norm": 0.01898251182183277,
+      "source_J": 4.625117343715185,
+      "continuous_J": 4.280409582607188,
+      "continuous_gap": 2.358318989517085e-13,
+      "stored_J": 4.280409557666074,
+      "pair_envelope_relative": 2.4506796590868854e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 0.0019626929999994047,
+        "fit_wall": 0.0028354840000019976,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.0299971620000008,
+        "verification_wall": 0.030055727999979354,
+        "save_CPU": 0.0020969320000006064,
+        "save_wall": 0.005742470000086541,
+        "repair_CPU": 0.001999113000000108,
+        "repair_wall": 0.0018501150000247435,
+        "validation_CPU": 0.015687373999998755,
+        "validation_wall": 0.015750343000036082,
+        "exposed_test_repeat_CPU": 0.015003347999993366,
+        "exposed_test_repeat_wall": 0.014510993000044436,
+        "fit_CPU_minus_measured_callback": 0.0019626929999994047,
+        "fit_wall_minus_measured_callback": 0.0028354840000019976,
+        "attributed_CPU": 0.06674662199999304,
+        "attributed_wall": 0.07074513300017315
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "row_Adam",
+      "selected": "source",
+      "accepted": false,
+      "R": 0.01898250999609946,
+      "physical_cap": 0.018984455462434064,
+      "stored_norm": 0.018982508681794526,
+      "source_J": 4.625117343715185,
+      "continuous_J": 4.349908598433778,
+      "continuous_gap": 0.06949901582682667,
+      "stored_J": 4.349908675717481,
+      "pair_envelope_relative": 2.4506796590868854e-06,
+      "pair_exact_stored_norm_equal": false,
+      "cost": {
+        "fit_CPU": 2.849049494999999,
+        "fit_wall": 19.151104445999977,
+        "durable_CPU_in_fit": 1.9224763950000323,
+        "durable_wall_in_fit": 17.763776791999476,
+        "verification_CPU": 0.03993098700000175,
+        "verification_wall": 0.0410741959999541,
+        "save_CPU": 0.0018537209999998083,
+        "save_wall": 0.007071369999948729,
+        "repair_CPU": 0.0019999919999982296,
+        "repair_wall": 0.00184035600000243,
+        "validation_CPU": 0.015002137999999832,
+        "validation_wall": 0.01520034600002873,
+        "exposed_test_repeat_CPU": 0.015010535000001823,
+        "exposed_test_repeat_wall": 0.014622503999930814,
+        "fit_CPU_minus_measured_callback": 0.9265730999999668,
+        "fit_wall_minus_measured_callback": 1.3873276540005008,
+        "attributed_CPU": 2.9228468680000006,
+        "attributed_wall": 19.23091321799984
+      },
+      "repair": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "validation": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      },
+      "exposed_test_repeat": {
+        "raw_gain_pp": 0.0,
+        "selected_gain_pp": 0.0,
+        "raw_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        },
+        "selected_paired": {
+          "source_correct_lost": 0,
+          "source_wrong_gained": 0,
+          "zero_source_correct_loss": true
+        }
+      }
+    }
+  ],
+  "families": [
+    {
+      "family": "full_direct",
+      "accepted": 3,
+      "mean_selected_validation_gain_pp": 0.31357491035156615,
+      "mean_selected_exposed_test_gain_pp": 0.24409318486146395,
+      "selected_exposed_test_lost": 32,
+      "selected_exposed_test_gained": 106,
+      "cost_sums": {
+        "fit_CPU": 0.017901258999996728,
+        "fit_wall": 0.0204510810000329,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 1.0082160349999985,
+        "verification_wall": 1.0224615509999921,
+        "save_CPU": 0.005855701999998075,
+        "save_wall": 0.019583607000072334,
+        "repair_CPU": 0.00505475600000338,
+        "repair_wall": 0.005559621000088555,
+        "validation_CPU": 0.0318972759999987,
+        "validation_wall": 0.033016057000168075,
+        "exposed_test_repeat_CPU": 0.044979198000003606,
+        "exposed_test_repeat_wall": 0.043844614000022375,
+        "fit_CPU_minus_measured_callback": 0.017901258999996728,
+        "fit_wall_minus_measured_callback": 0.0204510810000329,
+        "attributed_CPU": 1.113904225999999,
+        "attributed_wall": 1.1449165310003764
+      },
+      "partial_standalone_CPU_account": 4.2444454469999915,
+      "partial_common_over_four_CPU_account": 1.896539531249997
+    },
+    {
+      "family": "full_Adam",
+      "accepted": 3,
+      "mean_selected_validation_gain_pp": 0.05636488182639843,
+      "mean_selected_exposed_test_gain_pp": 0.010250379008243845,
+      "selected_exposed_test_lost": 12,
+      "selected_exposed_test_gained": 15,
+      "cost_sums": {
+        "fit_CPU": 8.595153553000001,
+        "fit_wall": 58.040099256000076,
+        "durable_CPU_in_fit": 5.629357446999942,
+        "durable_wall_in_fit": 53.71673751300432,
+        "verification_CPU": 1.0193504329999978,
+        "verification_wall": 1.0329171630000928,
+        "save_CPU": 0.00511648299999834,
+        "save_wall": 0.018495013999995535,
+        "repair_CPU": 0.0050231089999996925,
+        "repair_wall": 0.005203361999974732,
+        "validation_CPU": 0.03300965199999695,
+        "validation_wall": 0.03275962800000798,
+        "exposed_test_repeat_CPU": 0.043022457000002845,
+        "exposed_test_repeat_wall": 0.04372254300005807,
+        "fit_CPU_minus_measured_callback": 2.9657961060000595,
+        "fit_wall_minus_measured_callback": 4.323361742995758,
+        "attributed_CPU": 9.700675686999997,
+        "attributed_wall": 59.173196966000205
+      },
+      "partial_standalone_CPU_account": 12.83121690799999,
+      "partial_common_over_four_CPU_account": 10.483310992249995
+    },
+    {
+      "family": "row_direct",
+      "accepted": 2,
+      "mean_selected_validation_gain_pp": 0.301467855815681,
+      "mean_selected_exposed_test_gain_pp": 0.2397016861219181,
+      "selected_exposed_test_lost": 0,
+      "selected_exposed_test_gained": 73,
+      "cost_sums": {
+        "fit_CPU": 0.008061386000001391,
+        "fit_wall": 0.01181539000003795,
+        "durable_CPU_in_fit": 0.0,
+        "durable_wall_in_fit": 0.0,
+        "verification_CPU": 0.1065859979999999,
+        "verification_wall": 0.10668846699991263,
+        "save_CPU": 0.005571776000000028,
+        "save_wall": 0.020885534000058215,
+        "repair_CPU": 0.0059947770000015055,
+        "repair_wall": 0.004974854000010964,
+        "validation_CPU": 0.03369320999999914,
+        "validation_wall": 0.034073515999921256,
+        "exposed_test_repeat_CPU": 0.04502681199999259,
+        "exposed_test_repeat_wall": 0.044490939000070284,
+        "fit_CPU_minus_measured_callback": 0.008061386000001391,
+        "fit_wall_minus_measured_callback": 0.01181539000003795,
+        "attributed_CPU": 0.20493395899999456,
+        "attributed_wall": 0.2229287000000113
+      },
+      "partial_standalone_CPU_account": 3.335475179999987,
+      "partial_common_over_four_CPU_account": 0.9875692642499927
+    },
+    {
+      "family": "row_Adam",
+      "accepted": 2,
+      "mean_selected_validation_gain_pp": 0.24108138238573273,
+      "mean_selected_exposed_test_gain_pp": 0.17718547341115665,
+      "selected_exposed_test_lost": 0,
+      "selected_exposed_test_gained": 54,
+      "cost_sums": {
+        "fit_CPU": 8.485838948,
+        "fit_wall": 57.99188378000008,
+        "durable_CPU_in_fit": 5.738531526999962,
+        "durable_wall_in_fit": 53.85272161599437,
+        "verification_CPU": 0.10556834800000203,
+        "verification_wall": 0.10711230499998692,
+        "save_CPU": 0.0047601039999989325,
+        "save_wall": 0.018684231999941403,
+        "repair_CPU": 0.005631453999999536,
+        "repair_wall": 0.0049634309999646575,
+        "validation_CPU": 0.03399120599999961,
+        "validation_wall": 0.03419459600002028,
+        "exposed_test_repeat_CPU": 0.04496963800000131,
+        "exposed_test_repeat_wall": 0.04437116700000843,
+        "fit_CPU_minus_measured_callback": 2.7473074210000377,
+        "fit_wall_minus_measured_callback": 4.139162164005711,
+        "attributed_CPU": 8.680759698000001,
+        "attributed_wall": 58.201209511
+      },
+      "partial_standalone_CPU_account": 11.811300918999994,
+      "partial_common_over_four_CPU_account": 9.46339500325
+    }
+  ],
+  "cost_accounting": {
+    "joint_science_CPU": 32.088525161999996,
+    "joint_science_wall": 137.59214417400005,
+    "named_common_CPU": 3.1305412209999925,
+    "named_common_wall_without_statistics": 5.931321518000004,
+    "attributed_method_CPU": 19.70027356999999,
+    "attributed_method_wall": 118.7422517080006,
+    "unattributed_science_CPU": 9.257710371000012,
+    "unattributed_science_wall": 12.918570947999456,
+    "unattributed_includes": [
+      "imports",
+      "test download and materialization",
+      "shared radius calculation",
+      "direct exact lower-bound construction before verification timer",
+      "unmeasured bookkeeping"
+    ],
+    "standalone_measured": false,
+    "accounting_rule": "common + own is an attributable lower account, not a measured standalone run; dividing common by four is only accounting, and unattributed costs remain separate."
+  },
+  "Adam_diagnostics": [
+    {
+      "case": "MNIST_7_1001",
+      "domain": "full",
+      "init_loss_reconstructed_F64": 2.539667895005875,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 2.5408353762878857,
+        "norm": 0.018536309135911408
+      },
+      "minimum_retained_trace": {
+        "step": 1,
+        "loss": 2.5408353762878857,
+        "norm": 0.018536309135911408
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 2.609586008559769,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 6.927596817029428,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "domain": "row",
+      "init_loss_reconstructed_F64": 2.5475892754411387,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 2.5474680680900748,
+        "norm": 0.018536309135911408
+      },
+      "minimum_retained_trace": {
+        "step": 2,
+        "loss": 2.5474618595001433,
+        "norm": 0.018536309135911408
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 2.568599330888385,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 3.7465032018473092,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "full",
+      "init_loss_reconstructed_F64": 3.0011238648202405,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 3.0033787553036033,
+        "norm": 0.012776222811253238
+      },
+      "minimum_retained_trace": {
+        "step": 1,
+        "loss": 3.0033787553036033,
+        "norm": 0.012776222811253238
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 3.089105255256179,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 13.12801543776557,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "row",
+      "init_loss_reconstructed_F64": 3.0484923928540386,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 3.0486317259240274,
+        "norm": 0.012776222811253238
+      },
+      "minimum_retained_trace": {
+        "step": 1,
+        "loss": 3.0486317259240274,
+        "norm": 0.012776222811253238
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 3.081641643704456,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 7.3666913802119005,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "full",
+      "init_loss_reconstructed_F64": 4.243305523526526,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 4.246754233717397,
+        "norm": 0.018982509996082197
+      },
+      "minimum_retained_trace": {
+        "step": 1,
+        "loss": 4.246754233717397,
+        "norm": 0.018982509996082197
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 4.4535654051670965,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 19.71674819276314,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "row",
+      "init_loss_reconstructed_F64": 4.283140387638488,
+      "first_retained_step": {
+        "step": 1,
+        "loss": 4.282751429357806,
+        "norm": 0.018982509996082197
+      },
+      "minimum_retained_trace": {
+        "step": 2,
+        "loss": 4.282695580127476,
+        "norm": 0.018982509996082194
+      },
+      "all_step_training_minimum_known": false,
+      "reason": "Only power-of-two trace and final were retained; no best-of-1024 claim.",
+      "final_loss": 4.349908598433778,
+      "final_worse_than_init": true,
+      "Euclidean_tangent_gradient_norm": 10.455288211932883,
+      "diagnostic_only_no_selection_or_new_fitting": true
+    }
+  ],
+  "model_calls_for_analysis": 0,
+  "optimizer_updates_for_analysis": 0,
+  "input_RESULT_SHA256": "b793958ae5adfc1c4b31784f7a386db7d740db64c568c50898453281999722b9",
+  "analysis_CPU_seconds": 0.030306080999999985,
+  "analysis_wall_seconds": 0.020572996000055355
+}

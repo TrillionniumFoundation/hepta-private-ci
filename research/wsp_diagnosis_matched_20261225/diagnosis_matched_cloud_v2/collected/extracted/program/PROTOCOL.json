@@ -1,0 +1,146 @@
+{
+  "schema": "heptatrader.wsp.diagnosis.matched.recovery_protocol.v2",
+  "at_utc": "2026-12-25T13:40:35.182769+00:00",
+  "parent_lost_protocol_SHA256": "8ba431420e2b73b46739b01ba168b929e01d6ecc7afcb893a7e407a94ac3cfcb",
+  "recreated_old_bytes_claimed": false,
+  "reason": "workspace loss before any matched cloud submission or real update",
+  "author_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "case_order": [
+    "MNIST_7_1001",
+    "FashionMNIST_9_1001",
+    "FashionMNIST_2_1001"
+  ],
+  "common_features": {
+    "repair_count": 200,
+    "width": 32,
+    "outputs": 10,
+    "F32_capture_threads": 1,
+    "capture_batch": 200,
+    "F32_full_head_noop_required": true,
+    "targets": "T[i,y]=max(0,max_other(source_F32_logits promoted F64)+3-source_logit_y); other columns0",
+    "encoder_and_bias_frozen": true,
+    "diagnosed_row": "minimum repair recall, minimum-index tie"
+  },
+  "objective": "J(D)=||H D^T-T||\u00b2/(2n), shared exact rational G,N,C once-rounded to shared F64 proposals; row domain retains full C",
+  "domains": {
+    "full": 320,
+    "row": 32
+  },
+  "same_continuous_radius_all_four": {
+    "physical_cap2": "||W0_F32||\u00b2/40000 exactly",
+    "q_i": "2^-23(|w_i|+Rb_lower)+2^-149 for |D_i|<=R<=Rb_lower",
+    "q2": "sum over full head, also covers row",
+    "R": "downward sqrt(min((Rb_lower-4*q_upper)^2,min(||N_all||\u00b2,||N_row||\u00b2)/(4||G||F\u00b2)))",
+    "uses_test_or_validation": false,
+    "degenerate": "physical cap0 or either N0 -> all four source no-op; nonpositive quantization-safe radius -> fail before real updates",
+    "comparison_domain": "sphere; equivalent convex ball optimum proved active by R bound",
+    "radial_inward": 9.094947017729282e-13,
+    "relative_norm_deficit_limit": "2^-34 exactly",
+    "F32_pair_relative_rounding_envelope_limit": "2^-12 exactly",
+    "actual_F32_exact_same_norm_claimed": false,
+    "failure_policy": "reject matching, retain artifacts, do not change radius/tolerance"
+  },
+  "direct": {
+    "mu_bisection_max": 96,
+    "midpoint_collapse_stop": true,
+    "bracket": "||N||/R-||G||F to ||N||/R, outward endpoints",
+    "no_model_BP": true,
+    "exact_gap_max": "2^-32 max(1,C)",
+    "LB": "L(Q,mu)-||QG-N+muQ||\u00b2/(2mu), exact Fraction Gram and radius\u00b2",
+    "stored_gap_radius": "exact physical cap\u00b2, not rounded sqrt"
+  },
+  "Adam": {
+    "steps": 1024,
+    "lr": ".01 R",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "foreach": false,
+    "fused": false,
+    "dtype": "F64",
+    "gradient": "Torch autograd of same quadratic, only D",
+    "initialization": "common N direction on sphere",
+    "projection": "every step, preserve moments, zero direction uses prior",
+    "trace": "powers of two plus final, never selectable",
+    "real_updates_ceiling": 6144
+  },
+  "validation": {
+    "family_order": [
+      "full_direct",
+      "full_Adam",
+      "row_direct",
+      "row_Adam"
+    ],
+    "menu": [
+      "source",
+      "final"
+    ],
+    "logical_slots": 24,
+    "physical_states_max_per_case": 5,
+    "cache": "identical serialized head bytes, source shared",
+    "split": "same author validation indices; MNIST5979, Fashion5980",
+    "batch": 256,
+    "F32_original_full_model": true,
+    "gate": "exact confusion-derived BA gain>0 and every recall loss<=1/50 plus paired numerical eligibility",
+    "tie": "source",
+    "mid-epoch_or_radius_selection": false
+  },
+  "exposed_test_repeat": {
+    "independent_fresh_holdout": false,
+    "official_test_previously_exposed": true,
+    "only_after_all_12_choices_seal": true,
+    "further_fitting_after_seal": false,
+    "menu": "source and four frozen finals; selected names reference identical bytes",
+    "fixed_not_adaptive": true
+  },
+  "execution": {
+    "source_private_inputs": false,
+    "new_paid_LLM_calls": 0,
+    "source_training_updates": 0,
+    "production_changes": false,
+    "one_CPU_affinity": true,
+    "Torch_threads": 1,
+    "BLAS_threads": 1,
+    "versions": "runtime bound immutable receipt before any update; no environment install/retry on qualification failure",
+    "synthetic_Torch_qualification_updates": 32,
+    "synthetic_NumPy_reference_updates": 32,
+    "gradient_tolerance": "2^-38 scale",
+    "Adam_reference_tolerance": "2^-30 R",
+    "CPU_soft_hard": [
+      500,
+      550
+    ],
+    "science_alarm_seconds": 540,
+    "wrapper_child_deadline_seconds": 565,
+    "cloud_profile_seconds": 600,
+    "outer_H_execute_seconds": 1800
+  },
+  "recovery_rounding_clarification": "v2 computes R*(1-2^-34) and pair 2R2^-34 as exact rational expressions. This implements the written original bound without an extra F64 product rounding; it does not loosen the domain.",
+  "costs": {
+    "shared": [
+      "qualification",
+      "public input/source binding",
+      "common feature capture",
+      "exact statistics",
+      "source validation"
+    ],
+    "per_method": [
+      "linear solves or actual Adam updates",
+      "actual serialization",
+      "exact gap and norm verification",
+      "candidate validation",
+      "durable IO callback included and separated"
+    ],
+    "views": [
+      "joint total",
+      "standalone shared+own",
+      "amortized shared/4+own"
+    ],
+    "past_lost_qualification": "reported640 NumPy updates/.258312559 CPU seconds; raw receipts lost, not reconstructed",
+    "new_recovery_qualification": "ANALYTIC_QUALIFICATION.json, separate measured cost"
+  }
+}

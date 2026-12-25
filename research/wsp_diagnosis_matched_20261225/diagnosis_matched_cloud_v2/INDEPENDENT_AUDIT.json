@@ -1,0 +1,115 @@
+{
+  "qualified": true,
+  "model_calls": 0,
+  "optimizer_updates": 0,
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "candidates": {
+        "full_direct": {
+          "continuous_J": 2.5365826025071727,
+          "raw_integer_objective_equal": true,
+          "stored_J": 2.5365826181878255,
+          "continuous_gap": 1.0149804062729273e-13,
+          "stored_norm2": 0.00034359465984438927
+        },
+        "full_Adam": {
+          "continuous_J": 2.609586008559769,
+          "raw_integer_objective_equal": true,
+          "stored_J": 2.609586003454795,
+          "continuous_gap": 0.07300340605269755,
+          "stored_norm2": 0.0003435950257215767
+        },
+        "row_direct": {
+          "continuous_J": 2.5442645197375935,
+          "raw_integer_objective_equal": true,
+          "stored_J": 2.54426450457307,
+          "continuous_gap": 9.514808342846798e-14,
+          "stored_norm2": 0.00034359485598804197
+        },
+        "row_Adam": {
+          "continuous_J": 2.568599330888385,
+          "raw_integer_objective_equal": true,
+          "stored_J": 2.5685993731036403,
+          "continuous_gap": 0.024334811150886485,
+          "stored_norm2": 0.00034359447168339424
+        }
+      },
+      "paired_norm_and_raw_objective_verified": true,
+      "all_confusion_and_selection_counts_verified": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "candidates": {
+        "full_direct": {
+          "continuous_J": 2.998289399538016,
+          "raw_integer_objective_equal": true,
+          "stored_J": 2.998289439896858,
+          "continuous_gap": 1.561326700067716e-13,
+          "stored_norm2": 0.00016323179258656716
+        },
+        "full_Adam": {
+          "continuous_J": 3.089105255256179,
+          "raw_integer_objective_equal": true,
+          "stored_J": 3.0891053156668096,
+          "continuous_gap": 0.09081585571831852,
+          "stored_norm2": 0.0001632320148815991
+        },
+        "row_direct": {
+          "continuous_J": 3.0444985300727088,
+          "raw_integer_objective_equal": true,
+          "stored_J": 3.0444985467211994,
+          "continuous_gap": 1.2123349475107052e-13,
+          "stored_norm2": 0.00016323182855946413
+        },
+        "row_Adam": {
+          "continuous_J": 3.081641643704456,
+          "raw_integer_objective_equal": true,
+          "stored_J": 3.0816416181656083,
+          "continuous_gap": 0.03714311363186814,
+          "stored_norm2": 0.00016323181208610768
+        }
+      },
+      "paired_norm_and_raw_objective_verified": true,
+      "all_confusion_and_selection_counts_verified": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "candidates": {
+        "full_direct": {
+          "continuous_J": 4.240940283315636,
+          "raw_integer_objective_equal": true,
+          "stored_J": 4.240940303546343,
+          "continuous_gap": 2.707334886828316e-13,
+          "stored_norm2": 0.0003603356367869028
+        },
+        "full_Adam": {
+          "continuous_J": 4.4535654051670965,
+          "raw_integer_objective_equal": true,
+          "stored_J": 4.453565478249475,
+          "continuous_gap": 0.21262512185173174,
+          "stored_norm2": 0.0003603354564131047
+        },
+        "row_direct": {
+          "continuous_J": 4.280409582607188,
+          "raw_integer_objective_equal": true,
+          "stored_J": 4.280409557666074,
+          "continuous_gap": 2.358318989517085e-13,
+          "stored_norm2": 0.0003603357550660208
+        },
+        "row_Adam": {
+          "continuous_J": 4.349908598433778,
+          "raw_integer_objective_equal": true,
+          "stored_J": 4.349908675717481,
+          "continuous_gap": 0.06949901582682667,
+          "stored_norm2": 0.00036033563585440454
+        }
+      },
+      "paired_norm_and_raw_objective_verified": true,
+      "all_confusion_and_selection_counts_verified": true
+    }
+  ],
+  "actual_saved_Adam_updates": 6144,
+  "CPU_seconds": 0.9102579670000002,
+  "wall_seconds": 0.7117913059998955
+}

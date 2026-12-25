@@ -1,0 +1,7192 @@
+{
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "source_tensor_identity": "13efd1250e5b81910f25c4d8287ccffbe93419fe036cce283fcba0f42dc3d3d7",
+      "radius": {
+        "radius": 0.018536309135928266,
+        "physical_cap2_exact": {
+          "numerator": "22982903755133147605601",
+          "denominator": "47223664828696452136960000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "2552974853092672114261555571267959307899352598103140589281842945490681856005",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 5.664269410177261e-07,
+        "physical_cap_lower_float": 0.02206086846894992,
+        "row": 7,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "pairs": {
+        "full": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.018536309135928266,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "544036652582335284151",
+            "denominator": "2475880078570760549798248448"
+          },
+          "relative_envelope_float": 1.1854282989033957e-05,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        },
+        "row": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.018536309135928266,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "152566053272461804471",
+            "denominator": "2475880078570760549798248448"
+          },
+          "relative_envelope_float": 3.324336993522844e-06,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        }
+      },
+      "choices": {
+        "full_direct": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "40151",
+            "denominator": "13152480"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "1",
+            "denominator": "611"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_direct",
+          "selected_weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb"
+        },
+        "full_Adam": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "1000973",
+            "denominator": "1923550200"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_Adam",
+          "selected_weight_SHA256": "ae826f751a6c383d0bf947c762fe9dc8ab4333644f254ae36dffe2b45b364a6d"
+        },
+        "row_direct": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "11",
+            "denominator": "3120"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "row_direct",
+          "selected_weight_SHA256": "9aa816e88aac713c5ee45a72905926b6034877ebd89ae6fbb747dec56c614803"
+        },
+        "row_Adam": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "3",
+            "denominator": "1040"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "row_Adam",
+          "selected_weight_SHA256": "88e68988531e487d455175f3c5edd5a6f275a1e84dc39f8437d0269bad452095"
+        }
+      },
+      "repair": {
+        "split": "repair",
+        "examples": 200,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "bcf57c48f097e5f9f35594e252280eed306d16b874c3dfb719f599bdd8af00c7",
+            "confusion": [
+              [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                17,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0,
+                1,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.85,
+            "recall": [
+              0.95,
+              1.0,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.05,
+              0.9,
+              0.95
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.001982636000001037,
+              "wall_seconds": 0.00355427099998451,
+              "forward_calls": 1
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb",
+            "confusion": [
+              [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                17,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0,
+                2,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.8550000000000001,
+            "recall": [
+              0.95,
+              1.0,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.1,
+              0.9,
+              0.95
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.0009994700000000023,
+              "wall_seconds": 0.0015529660000765944,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 1,
+              "zero_source_correct_loss": true
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "ae826f751a6c383d0bf947c762fe9dc8ab4333644f254ae36dffe2b45b364a6d",
+            "confusion": [
+              [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                17,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0,
+                1,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.85,
+            "recall": [
+              0.95,
+              1.0,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.05,
+              0.9,
+              0.95
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.0010326279999972598,
+              "wall_seconds": 0.001368623000075786,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "9aa816e88aac713c5ee45a72905926b6034877ebd89ae6fbb747dec56c614803",
+            "confusion": [
+              [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                17,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0,
+                2,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.8550000000000001,
+            "recall": [
+              0.95,
+              1.0,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.1,
+              0.9,
+              0.95
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.0019911770000007323,
+              "wall_seconds": 0.001462578999962716,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 1,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "88e68988531e487d455175f3c5edd5a6f275a1e84dc39f8437d0269bad452095",
+            "confusion": [
+              [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                17,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0,
+                2,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.8550000000000001,
+            "recall": [
+              0.95,
+              1.0,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.1,
+              0.9,
+              0.95
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.001967427000000299,
+              "wall_seconds": 0.001264515000002575,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 1,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 5,
+        "original_full_model": true,
+        "predictions_file": "repair_predictions.npz",
+        "predictions_SHA256": "fde62bfb17defe226e7fc67b7e763e114bc5b6191dec6a922ec255f23382ac68",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "validation": {
+        "split": "validation",
+        "examples": 5979,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "bcf57c48f097e5f9f35594e252280eed306d16b874c3dfb719f599bdd8af00c7",
+            "confusion": [
+              [
+                573,
+                0,
+                3,
+                1,
+                2,
+                2,
+                1,
+                0,
+                7,
+                1
+              ],
+              [
+                0,
+                656,
+                3,
+                5,
+                1,
+                2,
+                0,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                2,
+                535,
+                24,
+                7,
+                2,
+                8,
+                0,
+                11,
+                3
+              ],
+              [
+                2,
+                3,
+                8,
+                578,
+                0,
+                9,
+                0,
+                0,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                1,
+                1,
+                542,
+                0,
+                12,
+                0,
+                1,
+                18
+              ],
+              [
+                2,
+                2,
+                2,
+                13,
+                4,
+                502,
+                4,
+                0,
+                8,
+                3
+              ],
+              [
+                1,
+                3,
+                1,
+                1,
+                4,
+                4,
+                575,
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                10,
+                20,
+                135,
+                13,
+                2,
+                0,
+                79,
+                13,
+                347
+              ],
+              [
+                5,
+                11,
+                1,
+                9,
+                0,
+                6,
+                2,
+                0,
+                546,
+                3
+              ],
+              [
+                1,
+                6,
+                2,
+                4,
+                16,
+                6,
+                0,
+                0,
+                8,
+                550
+              ]
+            ],
+            "BA": 0.8620142955551892,
+            "recall": [
+              0.9711864406779661,
+              0.9761904761904762,
+              0.9006734006734006,
+              0.9459901800327333,
+              0.9312714776632303,
+              0.9296296296296296,
+              0.9745762711864406,
+              0.1266025641025641,
+              0.9365351629502573,
+              0.927487352445194
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.009001679000000706,
+              "wall_seconds": 0.008982913000068038,
+              "forward_calls": 24
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb",
+            "confusion": [
+              [
+                573,
+                0,
+                3,
+                1,
+                2,
+                2,
+                1,
+                0,
+                7,
+                1
+              ],
+              [
+                0,
+                656,
+                3,
+                5,
+                1,
+                2,
+                0,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                2,
+                535,
+                24,
+                7,
+                2,
+                8,
+                0,
+                11,
+                3
+              ],
+              [
+                2,
+                3,
+                8,
+                577,
+                0,
+                9,
+                0,
+                0,
+                7,
+                5
+              ],
+              [
+                1,
+                6,
+                1,
+                1,
+                542,
+                0,
+                12,
+                0,
+                1,
+                18
+              ],
+              [
+                2,
+                2,
+                2,
+                13,
+                4,
+                502,
+                4,
+                0,
+                8,
+                3
+              ],
+              [
+                1,
+                3,
+                1,
+                1,
+                4,
+                4,
+                575,
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                10,
+                20,
+                129,
+                13,
+                2,
+                0,
+                98,
+                13,
+                334
+              ],
+              [
+                5,
+                10,
+                1,
+                9,
+                0,
+                6,
+                2,
+                0,
+                547,
+                3
+              ],
+              [
+                1,
+                6,
+                2,
+                4,
+                16,
+                6,
+                0,
+                0,
+                8,
+                550
+              ]
+            ],
+            "BA": 0.865067027815569,
+            "recall": [
+              0.9711864406779661,
+              0.9761904761904762,
+              0.9006734006734006,
+              0.9443535188216039,
+              0.9312714776632303,
+              0.9296296296296296,
+              0.9745762711864406,
+              0.15705128205128205,
+              0.9382504288164666,
+              0.927487352445194
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.008997890999999925,
+              "wall_seconds": 0.009179595000091467,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 1,
+              "source_wrong_gained": 20,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "ae826f751a6c383d0bf947c762fe9dc8ab4333644f254ae36dffe2b45b364a6d",
+            "confusion": [
+              [
+                573,
+                0,
+                3,
+                1,
+                2,
+                2,
+                1,
+                0,
+                7,
+                1
+              ],
+              [
+                0,
+                656,
+                3,
+                5,
+                1,
+                2,
+                0,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                2,
+                535,
+                24,
+                7,
+                2,
+                8,
+                0,
+                11,
+                3
+              ],
+              [
+                2,
+                3,
+                8,
+                579,
+                0,
+                9,
+                0,
+                0,
+                5,
+                5
+              ],
+              [
+                1,
+                6,
+                1,
+                1,
+                542,
+                0,
+                12,
+                0,
+                1,
+                18
+              ],
+              [
+                2,
+                2,
+                2,
+                13,
+                4,
+                503,
+                4,
+                0,
+                8,
+                2
+              ],
+              [
+                1,
+                3,
+                1,
+                1,
+                4,
+                4,
+                575,
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                10,
+                19,
+                138,
+                13,
+                2,
+                0,
+                79,
+                13,
+                345
+              ],
+              [
+                5,
+                10,
+                1,
+                9,
+                0,
+                6,
+                2,
+                0,
+                547,
+                3
+              ],
+              [
+                1,
+                6,
+                2,
+                4,
+                16,
+                6,
+                0,
+                0,
+                8,
+                550
+              ]
+            ],
+            "BA": 0.8625346734481083,
+            "recall": [
+              0.9711864406779661,
+              0.9761904761904762,
+              0.9006734006734006,
+              0.9476268412438625,
+              0.9312714776632303,
+              0.9314814814814815,
+              0.9745762711864406,
+              0.1266025641025641,
+              0.9382504288164666,
+              0.927487352445194
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.00900204299999885,
+              "wall_seconds": 0.009192518999952881,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 3,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "9aa816e88aac713c5ee45a72905926b6034877ebd89ae6fbb747dec56c614803",
+            "confusion": [
+              [
+                573,
+                0,
+                3,
+                1,
+                2,
+                2,
+                1,
+                0,
+                7,
+                1
+              ],
+              [
+                0,
+                656,
+                3,
+                5,
+                1,
+                2,
+                0,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                2,
+                535,
+                24,
+                7,
+                2,
+                8,
+                0,
+                11,
+                3
+              ],
+              [
+                2,
+                3,
+                8,
+                578,
+                0,
+                9,
+                0,
+                0,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                1,
+                1,
+                542,
+                0,
+                12,
+                0,
+                1,
+                18
+              ],
+              [
+                2,
+                2,
+                2,
+                13,
+                4,
+                502,
+                4,
+                0,
+                8,
+                3
+              ],
+              [
+                1,
+                3,
+                1,
+                1,
+                4,
+                4,
+                575,
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                10,
+                20,
+                126,
+                13,
+                2,
+                0,
+                101,
+                13,
+                334
+              ],
+              [
+                5,
+                11,
+                1,
+                9,
+                0,
+                6,
+                2,
+                0,
+                546,
+                3
+              ],
+              [
+                1,
+                6,
+                2,
+                4,
+                16,
+                6,
+                0,
+                0,
+                8,
+                550
+              ]
+            ],
+            "BA": 0.8655399365808302,
+            "recall": [
+              0.9711864406779661,
+              0.9761904761904762,
+              0.9006734006734006,
+              0.9459901800327333,
+              0.9312714776632303,
+              0.9296296296296296,
+              0.9745762711864406,
+              0.16185897435897437,
+              0.9365351629502573,
+              0.927487352445194
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.009002490000000307,
+              "wall_seconds": 0.00905045499996504,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 22,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "88e68988531e487d455175f3c5edd5a6f275a1e84dc39f8437d0269bad452095",
+            "confusion": [
+              [
+                573,
+                0,
+                3,
+                1,
+                2,
+                2,
+                1,
+                0,
+                7,
+                1
+              ],
+              [
+                0,
+                656,
+                3,
+                5,
+                1,
+                2,
+                0,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                2,
+                535,
+                24,
+                7,
+                2,
+                8,
+                0,
+                11,
+                3
+              ],
+              [
+                2,
+                3,
+                8,
+                578,
+                0,
+                9,
+                0,
+                0,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                1,
+                1,
+                542,
+                0,
+                12,
+                0,
+                1,
+                18
+              ],
+              [
+                2,
+                2,
+                2,
+                13,
+                4,
+                502,
+                4,
+                0,
+                8,
+                3
+              ],
+              [
+                1,
+                3,
+                1,
+                1,
+                4,
+                4,
+                575,
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                10,
+                20,
+                128,
+                13,
+                2,
+                0,
+                97,
+                13,
+                336
+              ],
+              [
+                5,
+                11,
+                1,
+                9,
+                0,
+                6,
+                2,
+                0,
+                546,
+                3
+              ],
+              [
+                1,
+                6,
+                2,
+                4,
+                16,
+                6,
+                0,
+                0,
+                8,
+                550
+              ]
+            ],
+            "BA": 0.8648989109398046,
+            "recall": [
+              0.9711864406779661,
+              0.9761904761904762,
+              0.9006734006734006,
+              0.9459901800327333,
+              0.9312714776632303,
+              0.9296296296296296,
+              0.9745762711864406,
+              0.15544871794871795,
+              0.9365351629502573,
+              0.927487352445194
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.009985306000000804,
+              "wall_seconds": 0.010011943999984396,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 18,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 120,
+        "original_full_model": true,
+        "predictions_file": "validation_predictions.npz",
+        "predictions_SHA256": "f7e9ac3eef1805d5afdc4a586e668598d462ee1fe336ecd29d05c76d26daf4f1",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "fit_result": "FIT_RESULT.json",
+      "exposed_test_repeat": {
+        "split": "exposed_test_repeat",
+        "examples": 10000,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "bcf57c48f097e5f9f35594e252280eed306d16b874c3dfb719f599bdd8af00c7",
+            "confusion": [
+              [
+                965,
+                0,
+                1,
+                1,
+                0,
+                5,
+                5,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1118,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                7,
+                1
+              ],
+              [
+                7,
+                6,
+                941,
+                32,
+                5,
+                4,
+                11,
+                0,
+                24,
+                2
+              ],
+              [
+                1,
+                0,
+                9,
+                964,
+                1,
+                9,
+                0,
+                0,
+                17,
+                9
+              ],
+              [
+                1,
+                2,
+                4,
+                2,
+                916,
+                0,
+                15,
+                0,
+                8,
+                34
+              ],
+              [
+                7,
+                3,
+                0,
+                19,
+                4,
+                819,
+                12,
+                0,
+                21,
+                7
+              ],
+              [
+                10,
+                3,
+                2,
+                1,
+                6,
+                11,
+                922,
+                0,
+                3,
+                0
+              ],
+              [
+                5,
+                17,
+                46,
+                235,
+                23,
+                3,
+                0,
+                113,
+                12,
+                574
+              ],
+              [
+                4,
+                3,
+                2,
+                27,
+                5,
+                12,
+                10,
+                0,
+                907,
+                4
+              ],
+              [
+                9,
+                9,
+                1,
+                15,
+                14,
+                3,
+                0,
+                0,
+                5,
+                953
+              ]
+            ],
+            "BA": 0.8634999608285099,
+            "recall": [
+              0.9846938775510204,
+              0.9850220264317181,
+              0.9118217054263565,
+              0.9544554455445544,
+              0.9327902240325866,
+              0.9181614349775785,
+              0.9624217118997912,
+              0.10992217898832685,
+              0.9312114989733059,
+              0.9444995044598612
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.01595070200000137,
+              "wall_seconds": 0.015419297999983428,
+              "forward_calls": 40
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb",
+            "confusion": [
+              [
+                965,
+                0,
+                1,
+                1,
+                0,
+                5,
+                5,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1117,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                8,
+                1
+              ],
+              [
+                7,
+                6,
+                941,
+                32,
+                5,
+                4,
+                11,
+                0,
+                24,
+                2
+              ],
+              [
+                1,
+                0,
+                9,
+                964,
+                1,
+                9,
+                0,
+                0,
+                17,
+                9
+              ],
+              [
+                1,
+                2,
+                3,
+                2,
+                917,
+                0,
+                15,
+                0,
+                8,
+                34
+              ],
+              [
+                7,
+                3,
+                0,
+                19,
+                4,
+                819,
+                12,
+                0,
+                21,
+                7
+              ],
+              [
+                10,
+                3,
+                2,
+                1,
+                6,
+                11,
+                922,
+                0,
+                3,
+                0
+              ],
+              [
+                5,
+                17,
+                46,
+                217,
+                23,
+                3,
+                0,
+                149,
+                12,
+                556
+              ],
+              [
+                4,
+                3,
+                2,
+                25,
+                5,
+                12,
+                10,
+                0,
+                909,
+                4
+              ],
+              [
+                9,
+                9,
+                1,
+                15,
+                16,
+                3,
+                0,
+                0,
+                5,
+                951
+              ]
+            ],
+            "BA": 0.867022756374354,
+            "recall": [
+              0.9846938775510204,
+              0.9841409691629956,
+              0.9118217054263565,
+              0.9544554455445544,
+              0.9338085539714868,
+              0.9181614349775785,
+              0.9624217118997912,
+              0.14494163424124515,
+              0.9332648870636551,
+              0.9425173439048563
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.014999947999999819,
+              "wall_seconds": 0.014761929999963286,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 3,
+              "source_wrong_gained": 39,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "ae826f751a6c383d0bf947c762fe9dc8ab4333644f254ae36dffe2b45b364a6d",
+            "confusion": [
+              [
+                965,
+                0,
+                1,
+                1,
+                0,
+                5,
+                5,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1117,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                8,
+                1
+              ],
+              [
+                7,
+                6,
+                941,
+                32,
+                5,
+                4,
+                11,
+                0,
+                24,
+                2
+              ],
+              [
+                1,
+                0,
+                9,
+                964,
+                1,
+                9,
+                0,
+                0,
+                17,
+                9
+              ],
+              [
+                1,
+                2,
+                3,
+                2,
+                917,
+                0,
+                15,
+                0,
+                8,
+                34
+              ],
+              [
+                6,
+                3,
+                0,
+                19,
+                5,
+                819,
+                12,
+                0,
+                21,
+                7
+              ],
+              [
+                10,
+                3,
+                2,
+                1,
+                7,
+                11,
+                921,
+                0,
+                3,
+                0
+              ],
+              [
+                5,
+                17,
+                46,
+                236,
+                23,
+                3,
+                0,
+                114,
+                12,
+                572
+              ],
+              [
+                4,
+                3,
+                2,
+                27,
+                5,
+                13,
+                9,
+                0,
+                907,
+                4
+              ],
+              [
+                9,
+                9,
+                1,
+                15,
+                15,
+                3,
+                0,
+                0,
+                5,
+                952
+              ]
+            ],
+            "BA": 0.8634074721987572,
+            "recall": [
+              0.9846938775510204,
+              0.9841409691629956,
+              0.9118217054263565,
+              0.9544554455445544,
+              0.9338085539714868,
+              0.9181614349775785,
+              0.9613778705636743,
+              0.11089494163424124,
+              0.9312114989733059,
+              0.9435084241823588
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.015018862999998106,
+              "wall_seconds": 0.014712838000036754,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 4,
+              "source_wrong_gained": 3,
+              "zero_source_correct_loss": false
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "9aa816e88aac713c5ee45a72905926b6034877ebd89ae6fbb747dec56c614803",
+            "confusion": [
+              [
+                965,
+                0,
+                1,
+                1,
+                0,
+                5,
+                5,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1118,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                7,
+                1
+              ],
+              [
+                7,
+                6,
+                941,
+                32,
+                5,
+                4,
+                11,
+                0,
+                24,
+                2
+              ],
+              [
+                1,
+                0,
+                9,
+                964,
+                1,
+                9,
+                0,
+                0,
+                17,
+                9
+              ],
+              [
+                1,
+                2,
+                4,
+                2,
+                916,
+                0,
+                15,
+                0,
+                8,
+                34
+              ],
+              [
+                7,
+                3,
+                0,
+                19,
+                4,
+                819,
+                12,
+                0,
+                21,
+                7
+              ],
+              [
+                10,
+                3,
+                2,
+                1,
+                6,
+                11,
+                922,
+                0,
+                3,
+                0
+              ],
+              [
+                5,
+                17,
+                46,
+                215,
+                23,
+                3,
+                0,
+                153,
+                12,
+                554
+              ],
+              [
+                4,
+                3,
+                2,
+                27,
+                5,
+                12,
+                10,
+                0,
+                907,
+                4
+              ],
+              [
+                9,
+                9,
+                1,
+                15,
+                14,
+                3,
+                0,
+                0,
+                5,
+                953
+              ]
+            ],
+            "BA": 0.8673910114121675,
+            "recall": [
+              0.9846938775510204,
+              0.9850220264317181,
+              0.9118217054263565,
+              0.9544554455445544,
+              0.9327902240325866,
+              0.9181614349775785,
+              0.9624217118997912,
+              0.14883268482490272,
+              0.9312114989733059,
+              0.9444995044598612
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.0150189239999996,
+              "wall_seconds": 0.015009649000035097,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 40,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "88e68988531e487d455175f3c5edd5a6f275a1e84dc39f8437d0269bad452095",
+            "confusion": [
+              [
+                965,
+                0,
+                1,
+                1,
+                0,
+                5,
+                5,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                1118,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                7,
+                1
+              ],
+              [
+                7,
+                6,
+                941,
+                32,
+                5,
+                4,
+                11,
+                0,
+                24,
+                2
+              ],
+              [
+                1,
+                0,
+                9,
+                964,
+                1,
+                9,
+                0,
+                0,
+                17,
+                9
+              ],
+              [
+                1,
+                2,
+                4,
+                2,
+                916,
+                0,
+                15,
+                0,
+                8,
+                34
+              ],
+              [
+                7,
+                3,
+                0,
+                19,
+                4,
+                819,
+                12,
+                0,
+                21,
+                7
+              ],
+              [
+                10,
+                3,
+                2,
+                1,
+                6,
+                11,
+                922,
+                0,
+                3,
+                0
+              ],
+              [
+                5,
+                17,
+                46,
+                218,
+                23,
+                3,
+                0,
+                144,
+                12,
+                560
+              ],
+              [
+                4,
+                3,
+                2,
+                27,
+                5,
+                12,
+                10,
+                0,
+                907,
+                4
+              ],
+              [
+                9,
+                9,
+                1,
+                15,
+                14,
+                3,
+                0,
+                0,
+                5,
+                953
+              ]
+            ],
+            "BA": 0.8665155250308446,
+            "recall": [
+              0.9846938775510204,
+              0.9850220264317181,
+              0.9118217054263565,
+              0.9544554455445544,
+              0.9327902240325866,
+              0.9181614349775785,
+              0.9624217118997912,
+              0.14007782101167315,
+              0.9312114989733059,
+              0.9444995044598612
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.015018160000000336,
+              "wall_seconds": 0.014445737000073677,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 31,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 200,
+        "original_full_model": true,
+        "predictions_file": "exposed_test_repeat_predictions.npz",
+        "predictions_SHA256": "2032e5b71d3f0736c7b282f11c7bd48ecd63fc9dee65e84794b368a99f016032",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": true
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "source_tensor_identity": "0e2d026cfa51f689a22cc5a7b2e053b8215930caa0dc4e310a9ef360fff9d94b",
+      "radius": {
+        "radius": 0.012776222811264858,
+        "physical_cap2_exact": {
+          "numerator": "1021944932843528440493",
+          "denominator": "2951479051793528258560000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1803933085105426794995066301100049695368866271309886867947029314138886111237",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.7613580906091355e-07,
+        "physical_cap_lower_float": 0.018607751378369734,
+        "row": 9,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "pairs": {
+        "full": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.012776222811264858,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "237366662133636404699",
+            "denominator": "1237940039285380274899124224"
+          },
+          "relative_envelope_float": 1.5007820817746717e-05,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        },
+        "row": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.012776222811264858,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "48307757052031485403",
+            "denominator": "1237940039285380274899124224"
+          },
+          "relative_envelope_float": 3.054321762910245e-06,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        }
+      },
+      "choices": {
+        "full_direct": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "7",
+            "denominator": "1196"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "3",
+            "denominator": "299"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_direct",
+          "selected_weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7"
+        },
+        "full_Adam": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "1",
+            "denominator": "1495"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_Adam",
+          "selected_weight_SHA256": "26f90e21651bd7ef87d49b775bc066f42f9aad7d44f7e4e289ec565e1377713a"
+        },
+        "row_direct": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "33",
+            "denominator": "5980"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "row_direct",
+          "selected_weight_SHA256": "1db59c487dd612ee47b6dc0ce8af9eb7746e21bd9ae0b64707b5146aab8e1027"
+        },
+        "row_Adam": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "1",
+            "denominator": "230"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "row_Adam",
+          "selected_weight_SHA256": "d5411cd957ff23784f1ecd98182d8414c71f52a2fa698f9fc9e4c770ab289302"
+        }
+      },
+      "repair": {
+        "split": "repair",
+        "examples": 200,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "e6dc8db4dd0d2f1b17ba9be2e5d82ab324ac2fc9138d9e69d2297a250f704518",
+            "confusion": [
+              [
+                16,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                4,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                8,
+                0,
+                9,
+                1,
+                2
+              ]
+            ],
+            "BA": 0.8150000000000001,
+            "recall": [
+              0.8,
+              1.0,
+              0.9,
+              0.9,
+              0.9,
+              1.0,
+              0.65,
+              0.95,
+              0.95,
+              0.1
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.002985114999997762,
+              "wall_seconds": 0.002629804999969565,
+              "forward_calls": 1
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7",
+            "confusion": [
+              [
+                16,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                17,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                4,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                7,
+                0,
+                8,
+                1,
+                4
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.8,
+              1.0,
+              0.9,
+              0.9,
+              0.85,
+              1.0,
+              0.65,
+              0.95,
+              0.95,
+              0.2
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.0020439590000016494,
+              "wall_seconds": 0.002100099000017508,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 1,
+              "source_wrong_gained": 2,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "26f90e21651bd7ef87d49b775bc066f42f9aad7d44f7e4e289ec565e1377713a",
+            "confusion": [
+              [
+                16,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                4,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                8,
+                0,
+                9,
+                1,
+                2
+              ]
+            ],
+            "BA": 0.8150000000000001,
+            "recall": [
+              0.8,
+              1.0,
+              0.9,
+              0.9,
+              0.9,
+              1.0,
+              0.65,
+              0.95,
+              0.95,
+              0.1
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.0019973859999993238,
+              "wall_seconds": 0.0019819289999531975,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "1db59c487dd612ee47b6dc0ce8af9eb7746e21bd9ae0b64707b5146aab8e1027",
+            "confusion": [
+              [
+                16,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                4,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                7,
+                0,
+                8,
+                1,
+                4
+              ]
+            ],
+            "BA": 0.825,
+            "recall": [
+              0.8,
+              1.0,
+              0.9,
+              0.9,
+              0.9,
+              1.0,
+              0.65,
+              0.95,
+              0.95,
+              0.2
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.0020044870000006654,
+              "wall_seconds": 0.0016621600000235048,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 2,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "d5411cd957ff23784f1ecd98182d8414c71f52a2fa698f9fc9e4c770ab289302",
+            "confusion": [
+              [
+                16,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                4,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                8,
+                0,
+                8,
+                1,
+                3
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.8,
+              1.0,
+              0.9,
+              0.9,
+              0.9,
+              1.0,
+              0.65,
+              0.95,
+              0.95,
+              0.15
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.0016640350000010073,
+              "wall_seconds": 0.0018585599999596525,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 1,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 5,
+        "original_full_model": true,
+        "predictions_file": "repair_predictions.npz",
+        "predictions_SHA256": "4b8f4531b491476fa0209562c1dd4e2dc7d9f01e13e66f4d24b6126fdddbf53a",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "validation": {
+        "split": "validation",
+        "examples": 5980,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "e6dc8db4dd0d2f1b17ba9be2e5d82ab324ac2fc9138d9e69d2297a250f704518",
+            "confusion": [
+              [
+                481,
+                0,
+                8,
+                35,
+                4,
+                1,
+                55,
+                0,
+                14,
+                0
+              ],
+              [
+                3,
+                574,
+                4,
+                14,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                10,
+                1,
+                424,
+                6,
+                119,
+                1,
+                33,
+                0,
+                4,
+                0
+              ],
+              [
+                16,
+                7,
+                3,
+                529,
+                25,
+                0,
+                15,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                41,
+                15,
+                497,
+                0,
+                38,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                571,
+                0,
+                20,
+                4,
+                0
+              ],
+              [
+                82,
+                2,
+                71,
+                20,
+                72,
+                0,
+                337,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                576,
+                2,
+                0
+              ],
+              [
+                1,
+                1,
+                3,
+                6,
+                1,
+                3,
+                4,
+                4,
+                575,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                256,
+                0,
+                275,
+                5,
+                60
+              ]
+            ],
+            "BA": 0.7732441471571907,
+            "recall": [
+              0.8043478260869565,
+              0.959866220735786,
+              0.7090301003344481,
+              0.8846153846153846,
+              0.8311036789297659,
+              0.9548494983277592,
+              0.5635451505016722,
+              0.9632107023411371,
+              0.9615384615384616,
+              0.10033444816053512
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.009018607999998096,
+              "wall_seconds": 0.00911554200001774,
+              "forward_calls": 24
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7",
+            "confusion": [
+              [
+                475,
+                0,
+                7,
+                35,
+                4,
+                1,
+                62,
+                0,
+                14,
+                0
+              ],
+              [
+                3,
+                574,
+                4,
+                14,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                10,
+                1,
+                424,
+                6,
+                119,
+                1,
+                33,
+                0,
+                4,
+                0
+              ],
+              [
+                16,
+                5,
+                3,
+                531,
+                25,
+                0,
+                15,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                37,
+                15,
+                495,
+                0,
+                45,
+                0,
+                4,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                571,
+                0,
+                20,
+                4,
+                0
+              ],
+              [
+                77,
+                2,
+                69,
+                19,
+                67,
+                0,
+                350,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                576,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                3,
+                5,
+                1,
+                3,
+                5,
+                4,
+                575,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                237,
+                0,
+                266,
+                5,
+                88
+              ]
+            ],
+            "BA": 0.7790969899665552,
+            "recall": [
+              0.794314381270903,
+              0.959866220735786,
+              0.7090301003344481,
+              0.8879598662207357,
+              0.8277591973244147,
+              0.9548494983277592,
+              0.5852842809364549,
+              0.9632107023411371,
+              0.9615384615384616,
+              0.14715719063545152
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.00897901800000156,
+              "wall_seconds": 0.008840823000014097,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 8,
+              "source_wrong_gained": 43,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "26f90e21651bd7ef87d49b775bc066f42f9aad7d44f7e4e289ec565e1377713a",
+            "confusion": [
+              [
+                481,
+                0,
+                8,
+                35,
+                4,
+                1,
+                55,
+                0,
+                14,
+                0
+              ],
+              [
+                3,
+                574,
+                4,
+                14,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                10,
+                1,
+                424,
+                6,
+                119,
+                1,
+                33,
+                0,
+                4,
+                0
+              ],
+              [
+                16,
+                5,
+                3,
+                531,
+                25,
+                0,
+                15,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                41,
+                15,
+                497,
+                0,
+                39,
+                0,
+                4,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                571,
+                0,
+                20,
+                4,
+                0
+              ],
+              [
+                82,
+                2,
+                70,
+                20,
+                72,
+                0,
+                338,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                576,
+                2,
+                0
+              ],
+              [
+                1,
+                1,
+                3,
+                6,
+                1,
+                3,
+                4,
+                4,
+                575,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                254,
+                0,
+                276,
+                5,
+                61
+              ]
+            ],
+            "BA": 0.7739130434782608,
+            "recall": [
+              0.8043478260869565,
+              0.959866220735786,
+              0.7090301003344481,
+              0.8879598662207357,
+              0.8311036789297659,
+              0.9548494983277592,
+              0.5652173913043478,
+              0.9632107023411371,
+              0.9615384615384616,
+              0.1020066889632107
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.0089987409999992,
+              "wall_seconds": 0.008803425999985848,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 4,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "1db59c487dd612ee47b6dc0ce8af9eb7746e21bd9ae0b64707b5146aab8e1027",
+            "confusion": [
+              [
+                481,
+                0,
+                8,
+                35,
+                4,
+                1,
+                55,
+                0,
+                14,
+                0
+              ],
+              [
+                3,
+                574,
+                4,
+                14,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                10,
+                1,
+                424,
+                6,
+                119,
+                1,
+                33,
+                0,
+                4,
+                0
+              ],
+              [
+                16,
+                7,
+                3,
+                529,
+                25,
+                0,
+                15,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                41,
+                15,
+                497,
+                0,
+                38,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                571,
+                0,
+                20,
+                4,
+                0
+              ],
+              [
+                82,
+                2,
+                71,
+                20,
+                72,
+                0,
+                337,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                576,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                3,
+                6,
+                1,
+                3,
+                4,
+                4,
+                575,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                235,
+                0,
+                264,
+                4,
+                93
+              ]
+            ],
+            "BA": 0.7787625418060201,
+            "recall": [
+              0.8043478260869565,
+              0.959866220735786,
+              0.7090301003344481,
+              0.8846153846153846,
+              0.8311036789297659,
+              0.9548494983277592,
+              0.5635451505016722,
+              0.9632107023411371,
+              0.9615384615384616,
+              0.15551839464882944
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.009003346000000079,
+              "wall_seconds": 0.009272717999920133,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 33,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "d5411cd957ff23784f1ecd98182d8414c71f52a2fa698f9fc9e4c770ab289302",
+            "confusion": [
+              [
+                481,
+                0,
+                8,
+                35,
+                4,
+                1,
+                55,
+                0,
+                14,
+                0
+              ],
+              [
+                3,
+                574,
+                4,
+                14,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                10,
+                1,
+                424,
+                6,
+                119,
+                1,
+                33,
+                0,
+                4,
+                0
+              ],
+              [
+                16,
+                7,
+                3,
+                529,
+                25,
+                0,
+                15,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                41,
+                15,
+                497,
+                0,
+                38,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                571,
+                0,
+                20,
+                4,
+                0
+              ],
+              [
+                82,
+                2,
+                71,
+                20,
+                72,
+                0,
+                337,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                576,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                3,
+                6,
+                1,
+                3,
+                4,
+                4,
+                575,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                240,
+                0,
+                265,
+                5,
+                86
+              ]
+            ],
+            "BA": 0.7775919732441472,
+            "recall": [
+              0.8043478260869565,
+              0.959866220735786,
+              0.7090301003344481,
+              0.8846153846153846,
+              0.8311036789297659,
+              0.9548494983277592,
+              0.5635451505016722,
+              0.9632107023411371,
+              0.9615384615384616,
+              0.14381270903010032
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.009003761999998972,
+              "wall_seconds": 0.008982306000007156,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 26,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 120,
+        "original_full_model": true,
+        "predictions_file": "validation_predictions.npz",
+        "predictions_SHA256": "021599ab0f70c1864b6d5d6e69615e1ece0b30a9e729d285b7fc592a37ec11f4",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "fit_result": "FIT_RESULT.json",
+      "exposed_test_repeat": {
+        "split": "exposed_test_repeat",
+        "examples": 10000,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "e6dc8db4dd0d2f1b17ba9be2e5d82ab324ac2fc9138d9e69d2297a250f704518",
+            "confusion": [
+              [
+                800,
+                2,
+                13,
+                57,
+                5,
+                0,
+                104,
+                0,
+                19,
+                0
+              ],
+              [
+                2,
+                959,
+                4,
+                25,
+                6,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                18,
+                4,
+                715,
+                13,
+                192,
+                1,
+                50,
+                0,
+                7,
+                0
+              ],
+              [
+                22,
+                9,
+                15,
+                879,
+                40,
+                0,
+                30,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                1,
+                80,
+                34,
+                830,
+                0,
+                47,
+                0,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                959,
+                0,
+                34,
+                4,
+                1
+              ],
+              [
+                135,
+                2,
+                119,
+                51,
+                152,
+                0,
+                513,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                36,
+                0,
+                963,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                12,
+                8,
+                6,
+                2,
+                8,
+                4,
+                956,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                418,
+                2,
+                444,
+                8,
+                125
+              ]
+            ],
+            "BA": 0.7699,
+            "recall": [
+              0.8,
+              0.959,
+              0.715,
+              0.879,
+              0.83,
+              0.959,
+              0.513,
+              0.963,
+              0.956,
+              0.125
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.015009991999999528,
+              "wall_seconds": 0.014977079999994203,
+              "forward_calls": 40
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7",
+            "confusion": [
+              [
+                795,
+                2,
+                13,
+                57,
+                5,
+                0,
+                109,
+                0,
+                19,
+                0
+              ],
+              [
+                2,
+                958,
+                4,
+                26,
+                6,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                19,
+                4,
+                708,
+                12,
+                191,
+                1,
+                58,
+                0,
+                7,
+                0
+              ],
+              [
+                22,
+                9,
+                15,
+                877,
+                41,
+                0,
+                31,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                1,
+                77,
+                33,
+                832,
+                0,
+                49,
+                0,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                958,
+                0,
+                35,
+                4,
+                1
+              ],
+              [
+                133,
+                2,
+                113,
+                50,
+                143,
+                0,
+                532,
+                0,
+                27,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                36,
+                0,
+                963,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                12,
+                8,
+                5,
+                2,
+                9,
+                4,
+                956,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                400,
+                2,
+                439,
+                7,
+                149
+              ]
+            ],
+            "BA": 0.7727999999999999,
+            "recall": [
+              0.795,
+              0.958,
+              0.708,
+              0.877,
+              0.832,
+              0.958,
+              0.532,
+              0.963,
+              0.956,
+              0.149
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.014998265999999205,
+              "wall_seconds": 0.014505051000014646,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 17,
+              "source_wrong_gained": 46,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "26f90e21651bd7ef87d49b775bc066f42f9aad7d44f7e4e289ec565e1377713a",
+            "confusion": [
+              [
+                800,
+                2,
+                13,
+                57,
+                5,
+                0,
+                104,
+                0,
+                19,
+                0
+              ],
+              [
+                2,
+                958,
+                4,
+                26,
+                6,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                19,
+                4,
+                715,
+                12,
+                192,
+                1,
+                50,
+                0,
+                7,
+                0
+              ],
+              [
+                22,
+                9,
+                15,
+                878,
+                41,
+                0,
+                30,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                1,
+                79,
+                33,
+                832,
+                0,
+                47,
+                0,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                958,
+                0,
+                35,
+                4,
+                1
+              ],
+              [
+                135,
+                2,
+                119,
+                51,
+                152,
+                0,
+                513,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                36,
+                0,
+                963,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                12,
+                8,
+                6,
+                2,
+                8,
+                4,
+                956,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                413,
+                2,
+                447,
+                7,
+                128
+              ]
+            ],
+            "BA": 0.7701,
+            "recall": [
+              0.8,
+              0.958,
+              0.715,
+              0.878,
+              0.832,
+              0.958,
+              0.513,
+              0.963,
+              0.956,
+              0.128
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.01400234399999789,
+              "wall_seconds": 0.014548504999993384,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 3,
+              "source_wrong_gained": 5,
+              "zero_source_correct_loss": false
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "1db59c487dd612ee47b6dc0ce8af9eb7746e21bd9ae0b64707b5146aab8e1027",
+            "confusion": [
+              [
+                800,
+                2,
+                13,
+                57,
+                5,
+                0,
+                104,
+                0,
+                19,
+                0
+              ],
+              [
+                2,
+                959,
+                4,
+                25,
+                6,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                18,
+                4,
+                715,
+                13,
+                192,
+                1,
+                50,
+                0,
+                7,
+                0
+              ],
+              [
+                22,
+                9,
+                15,
+                879,
+                40,
+                0,
+                30,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                1,
+                80,
+                34,
+                830,
+                0,
+                47,
+                0,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                959,
+                0,
+                34,
+                4,
+                1
+              ],
+              [
+                135,
+                2,
+                119,
+                51,
+                152,
+                0,
+                513,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                36,
+                0,
+                963,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                12,
+                8,
+                6,
+                2,
+                8,
+                4,
+                956,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                396,
+                2,
+                433,
+                8,
+                158
+              ]
+            ],
+            "BA": 0.7732,
+            "recall": [
+              0.8,
+              0.959,
+              0.715,
+              0.879,
+              0.83,
+              0.959,
+              0.513,
+              0.963,
+              0.956,
+              0.158
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.015004539999999622,
+              "wall_seconds": 0.014970296999990751,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 33,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "d5411cd957ff23784f1ecd98182d8414c71f52a2fa698f9fc9e4c770ab289302",
+            "confusion": [
+              [
+                800,
+                2,
+                13,
+                57,
+                5,
+                0,
+                104,
+                0,
+                19,
+                0
+              ],
+              [
+                2,
+                959,
+                4,
+                25,
+                6,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                18,
+                4,
+                715,
+                13,
+                192,
+                1,
+                50,
+                0,
+                7,
+                0
+              ],
+              [
+                22,
+                9,
+                15,
+                879,
+                40,
+                0,
+                30,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                1,
+                80,
+                34,
+                830,
+                0,
+                47,
+                0,
+                8,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                959,
+                0,
+                34,
+                4,
+                1
+              ],
+              [
+                135,
+                2,
+                119,
+                51,
+                152,
+                0,
+                513,
+                0,
+                28,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                36,
+                0,
+                963,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                12,
+                8,
+                6,
+                2,
+                8,
+                4,
+                956,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                404,
+                2,
+                435,
+                8,
+                148
+              ]
+            ],
+            "BA": 0.7722,
+            "recall": [
+              0.8,
+              0.959,
+              0.715,
+              0.879,
+              0.83,
+              0.959,
+              0.513,
+              0.963,
+              0.956,
+              0.148
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.014940942999999152,
+              "wall_seconds": 0.015302926000003936,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 23,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 200,
+        "original_full_model": true,
+        "predictions_file": "exposed_test_repeat_predictions.npz",
+        "predictions_SHA256": "759fc6529babffe53c13bce80bbef928cccbd442afbcb0b2492cbe470c3352ca",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": true
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "source_tensor_identity": "729f867d47f0e3808cd4435cdcd5e8b8d1cc4137822900c33fad77628f5f9bd4",
+      "radius": {
+        "radius": 0.01898250999609946,
+        "physical_cap2_exact": {
+          "numerator": "4254964938181307964367",
+          "denominator": "11805916207174113034240000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1882288509599998275337377624292371252548677169618762591930605782379836473349",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.863665836490293e-07,
+        "physical_cap_lower_float": 0.01898445546243406,
+        "row": 2,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "pairs": {
+        "full": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.01898250999609946,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "30117896954854884729",
+            "denominator": "154742504910672534362390528"
+          },
+          "relative_envelope_float": 1.0253246136610161e-05,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        },
+        "row": {
+          "qualified": true,
+          "zero_radius": false,
+          "same_continuous_target_radius": 0.01898250999609946,
+          "paired_stored_norm_gap_upper_exact": {
+            "numerator": "7198629239787265401",
+            "denominator": "154742504910672534362390528"
+          },
+          "relative_envelope_float": 2.4506796590868854e-06,
+          "maximum_relative_envelope": 0.000244140625,
+          "exact_stored_norm_equal": false,
+          "claim": "Common continuous R plus verified rounding envelope; not exact stored norm equality"
+        }
+      },
+      "choices": {
+        "full_direct": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "3",
+            "denominator": "5980"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "7",
+            "denominator": "598"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_direct",
+          "selected_weight_SHA256": "e4ac09014cefe7510bc77f691fd4f5ab71f82a524a321d4b0bc6c62438dede4e"
+        },
+        "full_Adam": {
+          "selected": "final",
+          "accepted": true,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "3",
+            "denominator": "5980"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "1",
+            "denominator": "598"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "full_Adam",
+          "selected_weight_SHA256": "4d9150b683761f18fa4ac590dc9aa576abe3c461361c307d4031c711fd4e976b"
+        },
+        "row_direct": {
+          "selected": "source",
+          "accepted": false,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "source",
+          "selected_weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9"
+        },
+        "row_Adam": {
+          "selected": "source",
+          "accepted": false,
+          "numerically_eligible": true,
+          "BA_gain_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "worst_recall_loss_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "logical_validation_budget": 2,
+          "logical_menu": [
+            "source",
+            "final"
+          ],
+          "test_used": false,
+          "selected_state": "source",
+          "selected_weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9"
+        }
+      },
+      "repair": {
+        "split": "repair",
+        "examples": 200,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9",
+            "confusion": [
+              [
+                17,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                12,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                3,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.85,
+              1.0,
+              0.0,
+              0.95,
+              0.9,
+              1.0,
+              0.6,
+              1.0,
+              0.95,
+              0.95
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.002048870000002978,
+              "wall_seconds": 0.002820465000013428,
+              "forward_calls": 1
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "e4ac09014cefe7510bc77f691fd4f5ab71f82a524a321d4b0bc6c62438dede4e",
+            "confusion": [
+              [
+                17,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                5,
+                0,
+                13,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                3,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.85,
+              1.0,
+              0.0,
+              0.95,
+              0.9,
+              1.0,
+              0.6,
+              1.0,
+              0.95,
+              0.95
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.002011327000001728,
+              "wall_seconds": 0.0019065559999944526,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "4d9150b683761f18fa4ac590dc9aa576abe3c461361c307d4031c711fd4e976b",
+            "confusion": [
+              [
+                17,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                12,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                3,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.85,
+              1.0,
+              0.0,
+              0.95,
+              0.9,
+              1.0,
+              0.6,
+              1.0,
+              0.95,
+              0.95
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.001993095000003109,
+              "wall_seconds": 0.0018528099999457481,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3",
+            "confusion": [
+              [
+                17,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                12,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                3,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.85,
+              1.0,
+              0.0,
+              0.95,
+              0.9,
+              1.0,
+              0.6,
+              1.0,
+              0.95,
+              0.95
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.001999113000000108,
+              "wall_seconds": 0.0018501150000247435,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "a99cc4c80d7ed52fc60f80dd66000c72e99e1e570a7c22e881cdd035c4c3a365",
+            "confusion": [
+              [
+                17,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                12,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                19,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                3,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                19
+              ]
+            ],
+            "BA": 0.82,
+            "recall": [
+              0.85,
+              1.0,
+              0.0,
+              0.95,
+              0.9,
+              1.0,
+              0.6,
+              1.0,
+              0.95,
+              0.95
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.0019999919999982296,
+              "wall_seconds": 0.00184035600000243,
+              "forward_calls": 1
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 5,
+        "original_full_model": true,
+        "predictions_file": "repair_predictions.npz",
+        "predictions_SHA256": "ff8585bb43d7c71af30ab46f127ada7e923d7cac187bf30c2a3e58b25db77557",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "validation": {
+        "split": "validation",
+        "examples": 5980,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9",
+            "confusion": [
+              [
+                507,
+                1,
+                0,
+                37,
+                3,
+                0,
+                41,
+                0,
+                8,
+                1
+              ],
+              [
+                3,
+                578,
+                0,
+                13,
+                1,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                38,
+                3,
+                0,
+                10,
+                294,
+                2,
+                246,
+                0,
+                5,
+                0
+              ],
+              [
+                18,
+                4,
+                0,
+                544,
+                17,
+                0,
+                13,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                24,
+                511,
+                0,
+                54,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                534,
+                0,
+                42,
+                3,
+                16
+              ],
+              [
+                108,
+                2,
+                0,
+                23,
+                79,
+                0,
+                372,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                572,
+                0,
+                15
+              ],
+              [
+                3,
+                1,
+                0,
+                6,
+                2,
+                2,
+                8,
+                5,
+                571,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                25,
+                0,
+                571
+              ]
+            ],
+            "BA": 0.7959866220735786,
+            "recall": [
+              0.8478260869565217,
+              0.9665551839464883,
+              0.0,
+              0.9096989966555183,
+              0.8545150501672241,
+              0.8929765886287625,
+              0.6220735785953178,
+              0.9565217391304348,
+              0.9548494983277592,
+              0.9548494983277592
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.013630975000001655,
+              "wall_seconds": 0.016162771999916004,
+              "forward_calls": 24
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "e4ac09014cefe7510bc77f691fd4f5ab71f82a524a321d4b0bc6c62438dede4e",
+            "confusion": [
+              [
+                504,
+                1,
+                0,
+                37,
+                3,
+                0,
+                44,
+                0,
+                8,
+                1
+              ],
+              [
+                3,
+                576,
+                0,
+                14,
+                1,
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                35,
+                3,
+                0,
+                10,
+                284,
+                2,
+                259,
+                0,
+                5,
+                0
+              ],
+              [
+                18,
+                4,
+                0,
+                544,
+                17,
+                0,
+                13,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                23,
+                504,
+                0,
+                62,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                534,
+                0,
+                42,
+                3,
+                16
+              ],
+              [
+                103,
+                2,
+                0,
+                22,
+                70,
+                0,
+                389,
+                0,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                572,
+                0,
+                15
+              ],
+              [
+                3,
+                1,
+                0,
+                5,
+                2,
+                2,
+                10,
+                5,
+                570,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                26,
+                0,
+                570
+              ]
+            ],
+            "BA": 0.7964882943143813,
+            "recall": [
+              0.842809364548495,
+              0.9632107023411371,
+              0.0,
+              0.9096989966555183,
+              0.842809364548495,
+              0.8929765886287625,
+              0.6505016722408027,
+              0.9565217391304348,
+              0.9531772575250836,
+              0.9531772575250836
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.013920366999997213,
+              "wall_seconds": 0.01499563900006251,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 15,
+              "source_wrong_gained": 18,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "4d9150b683761f18fa4ac590dc9aa576abe3c461361c307d4031c711fd4e976b",
+            "confusion": [
+              [
+                506,
+                1,
+                0,
+                37,
+                3,
+                0,
+                42,
+                0,
+                8,
+                1
+              ],
+              [
+                3,
+                577,
+                0,
+                14,
+                1,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                38,
+                3,
+                0,
+                10,
+                294,
+                2,
+                246,
+                0,
+                5,
+                0
+              ],
+              [
+                18,
+                4,
+                0,
+                544,
+                17,
+                0,
+                13,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                23,
+                512,
+                0,
+                55,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                535,
+                0,
+                42,
+                3,
+                15
+              ],
+              [
+                108,
+                2,
+                0,
+                22,
+                77,
+                0,
+                376,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                572,
+                0,
+                15
+              ],
+              [
+                3,
+                1,
+                0,
+                6,
+                2,
+                2,
+                8,
+                5,
+                571,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                26,
+                0,
+                570
+              ]
+            ],
+            "BA": 0.7964882943143813,
+            "recall": [
+              0.8461538461538461,
+              0.9648829431438127,
+              0.0,
+              0.9096989966555183,
+              0.8561872909698997,
+              0.8946488294314381,
+              0.6287625418060201,
+              0.9565217391304348,
+              0.9548494983277592,
+              0.9531772575250836
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.015008867999998898,
+              "wall_seconds": 0.01476368300006925,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 4,
+              "source_wrong_gained": 7,
+              "zero_source_correct_loss": false
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3",
+            "confusion": [
+              [
+                507,
+                1,
+                0,
+                37,
+                3,
+                0,
+                41,
+                0,
+                8,
+                1
+              ],
+              [
+                3,
+                578,
+                0,
+                13,
+                1,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                38,
+                3,
+                0,
+                10,
+                294,
+                2,
+                246,
+                0,
+                5,
+                0
+              ],
+              [
+                18,
+                4,
+                0,
+                544,
+                17,
+                0,
+                13,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                24,
+                511,
+                0,
+                54,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                534,
+                0,
+                42,
+                3,
+                16
+              ],
+              [
+                108,
+                2,
+                0,
+                23,
+                79,
+                0,
+                372,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                572,
+                0,
+                15
+              ],
+              [
+                3,
+                1,
+                0,
+                6,
+                2,
+                2,
+                8,
+                5,
+                571,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                25,
+                0,
+                571
+              ]
+            ],
+            "BA": 0.7959866220735786,
+            "recall": [
+              0.8478260869565217,
+              0.9665551839464883,
+              0.0,
+              0.9096989966555183,
+              0.8545150501672241,
+              0.8929765886287625,
+              0.6220735785953178,
+              0.9565217391304348,
+              0.9548494983277592,
+              0.9548494983277592
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.015687373999998755,
+              "wall_seconds": 0.015750343000036082,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "a99cc4c80d7ed52fc60f80dd66000c72e99e1e570a7c22e881cdd035c4c3a365",
+            "confusion": [
+              [
+                507,
+                1,
+                0,
+                37,
+                3,
+                0,
+                41,
+                0,
+                8,
+                1
+              ],
+              [
+                3,
+                578,
+                0,
+                13,
+                1,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              [
+                38,
+                3,
+                0,
+                10,
+                294,
+                2,
+                246,
+                0,
+                5,
+                0
+              ],
+              [
+                18,
+                4,
+                0,
+                544,
+                17,
+                0,
+                13,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                24,
+                511,
+                0,
+                54,
+                0,
+                5,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                0,
+                534,
+                0,
+                42,
+                3,
+                16
+              ],
+              [
+                108,
+                2,
+                0,
+                23,
+                79,
+                0,
+                372,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                572,
+                0,
+                15
+              ],
+              [
+                3,
+                1,
+                0,
+                6,
+                2,
+                2,
+                8,
+                5,
+                571,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                25,
+                0,
+                571
+              ]
+            ],
+            "BA": 0.7959866220735786,
+            "recall": [
+              0.8478260869565217,
+              0.9665551839464883,
+              0.0,
+              0.9096989966555183,
+              0.8545150501672241,
+              0.8929765886287625,
+              0.6220735785953178,
+              0.9565217391304348,
+              0.9548494983277592,
+              0.9548494983277592
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.015002137999999832,
+              "wall_seconds": 0.01520034600002873,
+              "forward_calls": 24
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 120,
+        "original_full_model": true,
+        "predictions_file": "validation_predictions.npz",
+        "predictions_SHA256": "8edb09c1643cf23f99495fb1f48a988a8ef8afd1c29bc7012bec8b6f42167063",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": false
+      },
+      "fit_result": "FIT_RESULT.json",
+      "exposed_test_repeat": {
+        "split": "exposed_test_repeat",
+        "examples": 10000,
+        "metrics": {
+          "source": {
+            "weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9",
+            "confusion": [
+              [
+                843,
+                3,
+                0,
+                58,
+                6,
+                1,
+                74,
+                0,
+                14,
+                1
+              ],
+              [
+                2,
+                960,
+                0,
+                27,
+                4,
+                0,
+                5,
+                0,
+                2,
+                0
+              ],
+              [
+                58,
+                7,
+                0,
+                23,
+                454,
+                1,
+                447,
+                0,
+                10,
+                0
+              ],
+              [
+                25,
+                11,
+                0,
+                898,
+                27,
+                0,
+                33,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                54,
+                866,
+                0,
+                71,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                898,
+                0,
+                60,
+                3,
+                37
+              ],
+              [
+                173,
+                2,
+                0,
+                48,
+                159,
+                0,
+                596,
+                0,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                23,
+                0,
+                942,
+                0,
+                35
+              ],
+              [
+                6,
+                1,
+                0,
+                8,
+                4,
+                3,
+                20,
+                6,
+                952,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                5,
+                1,
+                45,
+                0,
+                947
+              ]
+            ],
+            "BA": 0.7902,
+            "recall": [
+              0.843,
+              0.96,
+              0.0,
+              0.898,
+              0.866,
+              0.898,
+              0.596,
+              0.942,
+              0.952,
+              0.947
+            ],
+            "cached_from": "source",
+            "physical_cost": {
+              "CPU_seconds": 0.015025314999995487,
+              "wall_seconds": 0.014771593000091343,
+              "forward_calls": 40
+            }
+          },
+          "full_direct": {
+            "weight_SHA256": "e4ac09014cefe7510bc77f691fd4f5ab71f82a524a321d4b0bc6c62438dede4e",
+            "confusion": [
+              [
+                840,
+                3,
+                0,
+                57,
+                6,
+                1,
+                78,
+                0,
+                14,
+                1
+              ],
+              [
+                2,
+                958,
+                0,
+                27,
+                5,
+                0,
+                7,
+                0,
+                1,
+                0
+              ],
+              [
+                57,
+                7,
+                0,
+                21,
+                444,
+                1,
+                460,
+                0,
+                10,
+                0
+              ],
+              [
+                26,
+                11,
+                0,
+                895,
+                27,
+                0,
+                35,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                52,
+                864,
+                0,
+                76,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                898,
+                0,
+                60,
+                3,
+                37
+              ],
+              [
+                165,
+                2,
+                0,
+                44,
+                152,
+                0,
+                615,
+                0,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                23,
+                0,
+                942,
+                0,
+                35
+              ],
+              [
+                6,
+                1,
+                0,
+                7,
+                5,
+                3,
+                20,
+                6,
+                952,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                5,
+                1,
+                45,
+                0,
+                947
+              ]
+            ],
+            "BA": 0.7910999999999999,
+            "recall": [
+              0.84,
+              0.958,
+              0.0,
+              0.895,
+              0.864,
+              0.898,
+              0.615,
+              0.942,
+              0.952,
+              0.947
+            ],
+            "cached_from": "full_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.014980984000004582,
+              "wall_seconds": 0.014577633000044443,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 12,
+              "source_wrong_gained": 21,
+              "zero_source_correct_loss": false
+            }
+          },
+          "full_Adam": {
+            "weight_SHA256": "4d9150b683761f18fa4ac590dc9aa576abe3c461361c307d4031c711fd4e976b",
+            "confusion": [
+              [
+                842,
+                3,
+                0,
+                59,
+                6,
+                1,
+                75,
+                0,
+                13,
+                1
+              ],
+              [
+                2,
+                958,
+                0,
+                27,
+                5,
+                0,
+                6,
+                0,
+                2,
+                0
+              ],
+              [
+                57,
+                7,
+                0,
+                22,
+                453,
+                1,
+                450,
+                0,
+                10,
+                0
+              ],
+              [
+                26,
+                11,
+                0,
+                896,
+                28,
+                0,
+                33,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                52,
+                868,
+                0,
+                72,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                898,
+                0,
+                60,
+                3,
+                37
+              ],
+              [
+                172,
+                2,
+                0,
+                47,
+                158,
+                0,
+                599,
+                0,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                23,
+                0,
+                944,
+                0,
+                33
+              ],
+              [
+                6,
+                1,
+                0,
+                7,
+                5,
+                3,
+                20,
+                6,
+                952,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                5,
+                1,
+                45,
+                0,
+                947
+              ]
+            ],
+            "BA": 0.7904,
+            "recall": [
+              0.842,
+              0.958,
+              0.0,
+              0.896,
+              0.868,
+              0.898,
+              0.599,
+              0.944,
+              0.952,
+              0.947
+            ],
+            "cached_from": "full_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.014001250000006848,
+              "wall_seconds": 0.01446120000002793,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 5,
+              "source_wrong_gained": 7,
+              "zero_source_correct_loss": false
+            }
+          },
+          "row_direct": {
+            "weight_SHA256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3",
+            "confusion": [
+              [
+                843,
+                3,
+                0,
+                58,
+                6,
+                1,
+                74,
+                0,
+                14,
+                1
+              ],
+              [
+                2,
+                960,
+                0,
+                27,
+                4,
+                0,
+                5,
+                0,
+                2,
+                0
+              ],
+              [
+                58,
+                7,
+                0,
+                23,
+                454,
+                1,
+                447,
+                0,
+                10,
+                0
+              ],
+              [
+                25,
+                11,
+                0,
+                898,
+                27,
+                0,
+                33,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                54,
+                866,
+                0,
+                71,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                898,
+                0,
+                60,
+                3,
+                37
+              ],
+              [
+                173,
+                2,
+                0,
+                48,
+                159,
+                0,
+                596,
+                0,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                23,
+                0,
+                942,
+                0,
+                35
+              ],
+              [
+                6,
+                1,
+                0,
+                8,
+                4,
+                3,
+                20,
+                6,
+                952,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                5,
+                1,
+                45,
+                0,
+                947
+              ]
+            ],
+            "BA": 0.7902,
+            "recall": [
+              0.843,
+              0.96,
+              0.0,
+              0.898,
+              0.866,
+              0.898,
+              0.596,
+              0.942,
+              0.952,
+              0.947
+            ],
+            "cached_from": "row_direct",
+            "physical_cost": {
+              "CPU_seconds": 0.015003347999993366,
+              "wall_seconds": 0.014510993000044436,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          },
+          "row_Adam": {
+            "weight_SHA256": "a99cc4c80d7ed52fc60f80dd66000c72e99e1e570a7c22e881cdd035c4c3a365",
+            "confusion": [
+              [
+                843,
+                3,
+                0,
+                58,
+                6,
+                1,
+                74,
+                0,
+                14,
+                1
+              ],
+              [
+                2,
+                960,
+                0,
+                27,
+                4,
+                0,
+                5,
+                0,
+                2,
+                0
+              ],
+              [
+                58,
+                7,
+                0,
+                23,
+                454,
+                1,
+                447,
+                0,
+                10,
+                0
+              ],
+              [
+                25,
+                11,
+                0,
+                898,
+                27,
+                0,
+                33,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                54,
+                866,
+                0,
+                71,
+                0,
+                6,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                898,
+                0,
+                60,
+                3,
+                37
+              ],
+              [
+                173,
+                2,
+                0,
+                48,
+                159,
+                0,
+                596,
+                0,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                23,
+                0,
+                942,
+                0,
+                35
+              ],
+              [
+                6,
+                1,
+                0,
+                8,
+                4,
+                3,
+                20,
+                6,
+                952,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                5,
+                1,
+                45,
+                0,
+                947
+              ]
+            ],
+            "BA": 0.7902,
+            "recall": [
+              0.843,
+              0.96,
+              0.0,
+              0.898,
+              0.866,
+              0.898,
+              0.596,
+              0.942,
+              0.952,
+              0.947
+            ],
+            "cached_from": "row_Adam",
+            "physical_cost": {
+              "CPU_seconds": 0.015010535000001823,
+              "wall_seconds": 0.014622503999930814,
+              "forward_calls": 40
+            },
+            "paired": {
+              "source_correct_lost": 0,
+              "source_wrong_gained": 0,
+              "zero_source_correct_loss": true
+            }
+          }
+        },
+        "distinct_serialized_states": 5,
+        "physical_full_model_forward_calls": 200,
+        "original_full_model": true,
+        "predictions_file": "exposed_test_repeat_predictions.npz",
+        "predictions_SHA256": "d757b7d274f1d4994082f190e3ac0ec558eb1f9f7c750d10cf51e861a3841300",
+        "source_unchanged": true,
+        "test_is_previously_exposed_repeat": true
+      }
+    }
+  ],
+  "quality_scope": "already exposed official tests; no new independent generalization",
+  "source_training_updates": 0,
+  "new_LLM_calls": 0,
+  "actual_Adam_updates": 6144,
+  "synthetic_Torch_updates": 32,
+  "selection_seal_SHA256": "dc22fe0fa22c129855fa4485c2294849d1ed30e4860ec3156bbb23560799c020"
+}

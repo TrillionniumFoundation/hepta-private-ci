@@ -1,0 +1,72 @@
+{
+  "actual_work_to_record": [
+    "512 old PMFs decoded",
+    "0..512 analytic immediate-terminal PMFs",
+    "0..3072 saved chain edge reads",
+    "six pooled comparisons",
+    "zero new Actor/gradient/transition matvec/policy DP/world"
+  ],
+  "adoption": "none; preserve all failed certificate/gate checks; never filter frozen roots using evaluation outcomes",
+  "fixed_archive": {
+    "IID": 128,
+    "OOD": 128,
+    "cases": 256,
+    "evaluation_manifest_sha256": "59a5097c2eff9e6a676d6dffc09f3a23dc473f6871b491107adcedf4df32fff1",
+    "exposure": "all previously used and exposed; no fresh confirmation",
+    "graph_manifest_sha256": "dc913ee196ad39dad18bc695d642f8ccf92cebc8e2596e4b25643ab721149d34",
+    "original_family_sha256": "d6d1f029847f8c1c2e2cf1f10d3730b32920d2a864d14e5ded927a55f312d57b"
+  },
+  "metrics": {
+    "alpha": "19/20",
+    "four_gates": [
+      "mean>=E6",
+      "CVaR<=E6",
+      "calls<=E6",
+      "J>E6"
+    ],
+    "gamma": "1/4",
+    "inclusive_call_cost": "1/100",
+    "per_world_laws": [
+      "learned",
+      "independent"
+    ],
+    "physical_compute_price": "unknown",
+    "pool_weights": "uniform worlds within each split; risk is CVaR of pooled PMF, not average world CVaR",
+    "pooled_splits": [
+      "iid",
+      "ood",
+      "all"
+    ]
+  },
+  "numeric_information_order": "all256 root edits durably frozen before using any posterior or saved payoff; secondary remains old exposed evaluation information",
+  "parent": "only original E6 saved actions, not target012/Adam/r3",
+  "policy_class": "context-specific structural program rewrites, no Q147/159 ball feasibility or production implementation claim",
+  "reference": "old exact saved root PMFs; candidate terminal PMFs use exact rational interpretation of the same saved F64 posterior and charges words",
+  "resources": {
+    "AS_bytes": 2147483648,
+    "CPU_hard": 45,
+    "CPU_soft": 40,
+    "backend": "local bounded saved-archive certificate audit",
+    "single_file_limit": 4194304,
+    "wall_alarm": 60
+  },
+  "root_rule": {
+    "actions_before_terminal": "WAIT1 only",
+    "branch_topology": "one saved learned-law child per WAIT",
+    "fees": "nonnegative exact binary64 edge words",
+    "maximum_nodes": 7,
+    "not_eligible": "identity parent, no substitute target",
+    "observations": "all visited history empty",
+    "only_root_zero": true,
+    "outstanding_requests": "all visited pending/submitted absent",
+    "root_terminal": "same final action already legal at root",
+    "terminal_actions": [
+      0,
+      4,
+      5
+    ]
+  },
+  "schema": "hepta-uniform-root-wait-archive-protocol-v1",
+  "source_sha256": "8192d5c194bdbcf5106d47cb2f691718783284b9d93bf4bb4b82685843dfeb76",
+  "status_at_freeze": "zero 256-root scan executions; only schema inspection and prior one-world mechanism audit"
+}
