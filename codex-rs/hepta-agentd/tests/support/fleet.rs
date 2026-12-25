@@ -52,6 +52,10 @@ pub(crate) struct FleetHarness {
 
 impl FleetHarness {
     pub(crate) fn new() -> Result<Self> {
+        Self::with_supervisor_config(SupervisorConfig::local_default())
+    }
+
+    pub(crate) fn with_supervisor_config(mut config: SupervisorConfig) -> Result<Self> {
         // Keep macOS socket paths below SUN_LEN without shortening agent identities.
         #[cfg(target_os = "macos")]
         let temp = tempfile::tempdir_in(Path::new("/tmp").canonicalize()?)?;
@@ -60,7 +64,6 @@ impl FleetHarness {
         let root = temp.path().canonicalize()?;
         let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
         let registry = FleetRegistry::initialize(fleet_root.clone())?;
-        let mut config = SupervisorConfig::local_default();
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);

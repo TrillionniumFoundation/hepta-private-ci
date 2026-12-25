@@ -274,9 +274,14 @@ impl Fixture {
             h7.verifier(),
         )
         .context("pinned verifiers")?;
+        let runtime_modules = crate::DurableRuntimeModuleSupervisorV1::open(
+            registry.layout().runtime_module_supervisor_state(),
+        )
+        .context("durable runtime-module owner")?;
         let state = Arc::new(DaemonState {
             registry,
             supervisor: Mutex::new(supervisor),
+            runtime_modules: Mutex::new(runtime_modules),
             supervisor_epoch: SupervisorEpoch::parse(EPOCH)
                 .map_err(|error| anyhow::anyhow!("daemon epoch: {error}"))?,
             production_grant_verifier: Some(verifier),

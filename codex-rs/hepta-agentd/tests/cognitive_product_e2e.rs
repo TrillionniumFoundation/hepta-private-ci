@@ -70,6 +70,9 @@ mod kg_scope_tests;
 
 mod support;
 
+#[path = "support/automation_evolution.rs"]
+mod automation_evolution;
+
 #[path = "support/automation_listing_product.rs"]
 mod automation_listing_product;
 

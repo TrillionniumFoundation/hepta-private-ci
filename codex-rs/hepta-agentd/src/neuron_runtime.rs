@@ -50,6 +50,17 @@ where
         self.runtime.tick_with_inference_control(&mut model, input)
     }
 
+    /// Query a complete historical result from an explicitly terminal-enabled
+    /// owner. This invokes no model or witness CAS and provides no fresh
+    /// final-use, Memory-admission or delivery authority.
+    pub fn query_terminal_result(
+        &mut self,
+        tick_id: &codex_hepta_types::StableId,
+        input_digest: codex_hepta_types::Digest32,
+    ) -> Result<Option<NeuronRuntimeOutputV1>, NeuronRuntimeError> {
+        self.runtime.query_terminal_result(tick_id, input_digest)
+    }
+
     /// Read the actual bound Neuron owner's current diagnostic checkpoint.
     /// This read grants no route, model-loading or final-use authority.
     pub fn read_local_checkpoint_binding_v1(

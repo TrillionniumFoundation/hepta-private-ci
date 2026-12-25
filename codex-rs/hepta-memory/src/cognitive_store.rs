@@ -79,6 +79,8 @@ mod gate_tests;
 mod legacy_lineage;
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+#[path = "cognitive_existing.rs"]
+mod existing;
 #[cfg(windows)]
 #[path = "cognitive_store_windows.rs"]
 mod windows;

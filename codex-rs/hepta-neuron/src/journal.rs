@@ -23,6 +23,8 @@ use crate::sparse_tick;
 
 #[path = "journal_bootstrap.rs"]
 pub(crate) mod bootstrap;
+#[path = "journal_terminal.rs"]
+pub(crate) mod terminal;
 
 #[path = "journal_chain.rs"]
 mod chain;
@@ -54,12 +56,15 @@ enum RecoveryPolicy {
     Require(JournalAnchor),
     SealedPrefix,
     RequireExact(JournalAnchor),
+    InspectAnchored(JournalAnchor),
 }
 
 impl RecoveryPolicy {
     fn anchor(self) -> Option<JournalAnchor> {
         match self {
-            Self::Require(anchor) | Self::RequireExact(anchor) => Some(anchor),
+            Self::Require(anchor) | Self::RequireExact(anchor) | Self::InspectAnchored(anchor) => {
+                Some(anchor)
+            }
             Self::Unanchored | Self::SealedPrefix => None,
         }
     }
@@ -408,7 +413,10 @@ impl SparseJournal {
         )?;
         // Existing strict prefix recovery remains read-only. The separate
         // source chain API defers all permitted repairs until the final cut.
-        if !matches!(policy, RecoveryPolicy::SealedPrefix) {
+        if !matches!(
+            policy,
+            RecoveryPolicy::SealedPrefix | RecoveryPolicy::InspectAnchored(_)
+        ) {
             repair_recovered_file(&journal.file, repair_to)?;
         }
         Ok(journal)

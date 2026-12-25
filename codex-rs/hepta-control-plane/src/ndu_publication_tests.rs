@@ -2159,9 +2159,9 @@ fn hash_valid_begin_commit_with_mismatched_successors_fails_recovery() {
         .open(&path)
         .expect("WAL append");
     for event in [begin, commit] {
-        write!(
+        writeln!(
             writer,
-            "N1|{}|{}|{}|{}|{}|{}|{}|{}|{}\n",
+            "N1|{}|{}|{}|{}|{}|{}|{}|{}|{}",
             event.sequence,
             event.previous,
             event.head,
