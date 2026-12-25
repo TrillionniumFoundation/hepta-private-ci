@@ -1,0 +1,60 @@
+{
+  "schema": "hepta-hcsnc001-native-execution-v1",
+  "published_tested_source_commit": "aa89e977b3d6d5a5bba407cf7b32e350c504aa16",
+  "base_commit": "9950816b2ef1347def2a6a9fb2987d7fdca7dc3a",
+  "tests": {
+    "passed": 339,
+    "failed": 0,
+    "skipped": 0,
+    "new_tests": 6
+  },
+  "native_cases": 40,
+  "actual_trained_model_policy_cases": 24,
+  "explicit_untrained_constant_policy_fixture_cases": 16,
+  "scientific_dataset_or_confirmation_read": false,
+  "compiled_binary_sha256": "76e31c6b881648fc0856408d2d429adf2196e382c6a60d5c948efa2e7e709a74",
+  "binary_included": false,
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "just": "1.58.0",
+    "nextest": "0.9.154"
+  },
+  "test_build_fix_passed": true,
+  "final_scoped_fmt_passed": true,
+  "tests_or_probes_repeated_after_fix_fmt": false,
+  "new_final_source_files": 7,
+  "inherited_static_source_files": 2,
+  "locks_and_dependency_files_unchanged": true,
+  "initial_compile_failure": "Three exact tracked baseline files were absent in isolated checkout; restored exact Git blobs before successful339 tests. No algorithm repair was made.",
+  "initial_formatter_failure": "Incomplete worktree and unavailable baseline blobs produced an unrelated Python SDK scope; exact four base blobs restored, ordinary sparse-checkout recorded the already-materialized baseline and entire affected crate. No changed source excluded.",
+  "log_privacy_redactions": [
+    {
+      "path": "execution/logs/scoped_fix.stderr",
+      "original_bytes": 1796,
+      "original_sha256": "58761bf01c66bf015abc6ef6f6e979b5627ca588ba096664603327a428aacbdd",
+      "replacement": "private operator home and workdir placeholders only"
+    },
+    {
+      "path": "execution/logs/probe_build.stderr",
+      "original_bytes": 557,
+      "original_sha256": "6177dcc315a061c4738058a11571265242b36949d0ef8b5e1c86cfc52c50fc7b",
+      "replacement": "private operator home and workdir placeholders only"
+    },
+    {
+      "path": "execution/logs/native_tests_initial_compile.stderr",
+      "original_bytes": 2087,
+      "original_sha256": "d45d338e2c7b1b7cd60b9e37807aad5feaab427ba30df0a7fa451ccf3b965d7d",
+      "replacement": "private operator home and workdir placeholders only"
+    },
+    {
+      "path": "execution/logs/native_tests.stderr",
+      "original_bytes": 48011,
+      "original_sha256": "154304190fd11c2626902bb2b02736c0c1add4ba5af41a58e53783daff424063",
+      "replacement": "private operator home and workdir placeholders only"
+    }
+  ],
+  "raw_probe_inputs_outputs_unchanged": true,
+  "raw_build_logs_retained_privately": true,
+  "production_adoption": false
+}

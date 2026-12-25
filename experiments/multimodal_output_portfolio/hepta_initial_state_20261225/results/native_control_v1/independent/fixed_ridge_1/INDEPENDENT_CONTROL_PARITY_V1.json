@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.hcsn.qvi.control-native-parity.v1",
+  "status": "pass",
+  "arm": "fixed",
+  "model_sha256": "58315c106dded871ebd4894cc623c94e977bfa27ab102b94e5e74ffb2aab22d3",
+  "policy_sha256": "ec4866e7b307290a2fa973eab360128f8dc2da436fe9dff05a4c5049886be1f3",
+  "model_checkpoint_sha256": "091c59e7cee30d6dab7bc386d9adc4eb52e471e73ee0126af1255b7e12231dbe",
+  "policy_checkpoint_sha256": "a9b4a381afcc1d54ae4720375d309a8a73c3aeadb123efada1c9063e7347dce3",
+  "numbers_compared": 7360,
+  "maximum_absolute_error": 3.552713678800501e-15,
+  "maximum_scaled_error": 1.0724251135174042e-15,
+  "tolerance": 2e-11,
+  "all_model_policy_f64_words_exact": true,
+  "records": [
+    {
+      "request": "case00.hcsni",
+      "request_sha256": "87972aac9c6df0003296cb64998c8855dca8546f01580f789ab1841078c7f0ac",
+      "native_output_sha256": "a56b524c2a420b973048954ec533e3695d15c6557ac5342afe1b2a647672547a",
+      "previous_static_output_sha256": "71a3ff1714ec8c0b346e53ec719429902b60f74701449ea005c3c0cb2c7d3f6a",
+      "exit_depth": 32,
+      "controller_calls": 3,
+      "charged_units": 38,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 32,
+        "qvi_tick_rows": 32,
+        "critic_choose_calls": 3,
+        "head_matmul_invocations": 3,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Continue",
+        "Continue",
+        "Emit"
+      ]
+    },
+    {
+      "request": "case01.hcsni",
+      "request_sha256": "55ffa043b9658fa30d80e3f1a1c947d0c2c15b45b57ae5cf17688f10d3c70efa",
+      "native_output_sha256": "1deefad38dbfd817434683e3322b2df2a8b884809e5afb5073c3f411af128216",
+      "previous_static_output_sha256": "20a318ebceed1f79218e5510938a5c4c9241c4d2b832d7880043b009cc0e01f5",
+      "exit_depth": 32,
+      "controller_calls": 3,
+      "charged_units": 38,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 32,
+        "qvi_tick_rows": 32,
+        "critic_choose_calls": 3,
+        "head_matmul_invocations": 3,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Continue",
+        "Continue",
+        "Emit"
+      ]
+    },
+    {
+      "request": "case02.hcsni",
+      "request_sha256": "3469c72ea10902f0f67db4f2ace0c29700411f17bcab5d2d257770391097bf75",
+      "native_output_sha256": "d44acd3f2ea7bc1b77e1968797b5b411ff8e72669105e2f28775f78d1d9695b6",
+      "previous_static_output_sha256": "e2f02345431a0f2d7ab8c9e92fba4285d3cf0e6dfcd5cbbc23082ad6d96b00ae",
+      "exit_depth": 32,
+      "controller_calls": 3,
+      "charged_units": 38,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 32,
+        "qvi_tick_rows": 32,
+        "critic_choose_calls": 3,
+        "head_matmul_invocations": 3,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Continue",
+        "Continue",
+        "Emit"
+      ]
+    },
+    {
+      "request": "case03.hcsni",
+      "request_sha256": "2da9f3e5215b3f1e6fdc2bc144ebe38086156468f77200c53b7148cc6db3fcaf",
+      "native_output_sha256": "741972bb7839698b7d76c330d284509b4a06440e848dafaac2243e0fff9a7de5",
+      "previous_static_output_sha256": "928a9c5cbf067e5cfe94d667561a87fbcb39fc126fff1367fd875099ea086df8",
+      "exit_depth": 32,
+      "controller_calls": 3,
+      "charged_units": 38,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 32,
+        "qvi_tick_rows": 32,
+        "critic_choose_calls": 3,
+        "head_matmul_invocations": 3,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Continue",
+        "Continue",
+        "Emit"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "verify_native_moment_control.py": "4974ac3fb33ddcf7be39ad61d6397d727bb821d0fe9d88890000c38320812273",
+    "infer_qvi_policy.py": "a16e08f292e37e8df534a6cfe8a79846ff3cd24c70b7209c06417efc51de95b8",
+    "visible_state.py": "d74961e7095338467bef4d82d53fd97d501d39724a7782da730b9eecaf2043eb",
+    "visible_moment_critic.py": "22a1b6433def7dd0baf741b7c358aed6fa21ecc0aa10b2ef79b20a6e0640b3e7",
+    "moment_profile.py": "c5f9639ee13e90fcc82270f0c7777b3ecabc72b944937e809bcc83573754fec7",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+  },
+  "qualification_inputs": "synthetic observed-only; no dataset targets",
+  "scientific_effect_claim": null
+}
