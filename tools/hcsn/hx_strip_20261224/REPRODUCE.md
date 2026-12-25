@@ -687,3 +687,10 @@ python "$src/restart_fit.py" --save
 python "$src/restart_fit.py" --full
 )
 ```
+
+双通道核需要 C++17。默认复核整数结点、插值误差与已归档的结果，附加选项重新编译和对照。
+
+```bash
+python check_restart_native.py --native
+(cd "$out" && python "$src/restart_table.py" --save && python "$src/check_restart_native.py" --save)
+```
