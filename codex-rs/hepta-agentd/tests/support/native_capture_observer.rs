@@ -1,4 +1,4 @@
-//! Independent Observer fixture; physical completion remains censored usefulness.
+//! Observer fixture. Only an explicit task key can supply a scored label.
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -22,6 +22,7 @@ use crate::owners::{self};
 pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
+    ExactMatch(&'static str),
 }
 
 pub(super) struct Observer {
@@ -83,7 +84,7 @@ impl NativeTerminalObserverV1 for Observer {
                 std::future::pending::<()>().await;
             }
             let now = owners::now_ms().map_err(|error| error.to_string())?;
-            let outcome = AuthenticatedOutcomeV1 {
+            let mut outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
                     .map_err(|error| error.to_string())?,
                 outcome_id: id(&format!("{}.outcome", binding.observation.run_id))
@@ -108,6 +109,15 @@ impl NativeTerminalObserverV1 for Observer {
                     finalized_at: Some(now),
                 },
             };
+            if let ObserverMode::ExactMatch(expected) = self.mode {
+                let correct = output.output.trim() == expected;
+                outcome.observed_at = Some(now);
+                outcome.value = Some(codex_hepta_types::FixedQ32::from_raw(
+                    i64::from(correct) << 32,
+                ));
+                outcome.watermark.terminality = OutcomeTerminalityV1::Terminal;
+                outcome.watermark.censoring_reason = None;
+            }
             let evidence = self
                 .signing
                 .sign_until(

@@ -46,6 +46,23 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_configured(
+            base_url,
+            /*expected_turns*/ 2,
+            |config, _, _| Ok(config),
+        )
+        .await
+    }
+
+    pub async fn start_configured(
+        base_url: &str,
+        expected_turns: u8,
+        configure: impl FnOnce(
+            AgentdConfig,
+            &SharedTerminalRuntimeHandleV1,
+            &Signing,
+        ) -> TestResult<AgentdConfig>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -186,6 +203,7 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(policy_host)?
             .with_shared_terminal_runtime(bootstrap)?;
+        let config = configure(config, &handle, &signing)?;
         let policy = seed_replay(&source, &consumer).await?;
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
@@ -242,8 +260,12 @@ impl DriverHost {
             }
         })
         .await??;
-        let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            expected_turns,
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
@@ -252,8 +274,15 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (original, intelligence) = admit(
+            &handle,
+            &signing,
+            &identity,
+            &registry,
+            "capture-first",
+            "read",
+        )
+        .await?;
         Ok(Self {
             root,
             identity,
@@ -270,12 +299,17 @@ impl DriverHost {
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {
+        self.admit_action("capture-recovery", "read").await
+    }
+
+    pub async fn admit_action(&mut self, name: &str, action: &str) -> TestResult<()> {
         let (original, intelligence) = admit(
             &self.handle,
             &self.signing,
             &self.identity,
             &self.registry,
-            "capture-recovery",
+            name,
+            action,
         )
         .await?;
         self.original = original;
@@ -334,6 +368,7 @@ async fn admit(
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
+    action: &str,
 ) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
@@ -341,7 +376,8 @@ async fn admit(
     else {
         return Err("Snapshot reply".into());
     };
-    let decision = owners::decision(name)?;
+    let mut decision = owners::decision(name)?;
+    decision.selected_candidate_id = owners::id(action)?;
     let evidence = signing.sign(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
