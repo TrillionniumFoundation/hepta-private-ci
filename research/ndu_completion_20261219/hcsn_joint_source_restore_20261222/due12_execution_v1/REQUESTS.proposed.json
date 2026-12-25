@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.joint-due-time.execution-request.v1",
+  "dispatchable": false,
+  "blocking_actual_values": [
+    "Root complete source review/publication and host full-byte materialization",
+    "Root creates AUTH_due12_v2.json with true source_review_complete and actual source_publication, and computes its full SHA",
+    "The same H checks current runtime before any case; no external preflight true is claimed"
+  ],
+  "request": {
+    "host": "rog",
+    "argv": [
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/qualification_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/execution_source_v1/run_due12.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/AUTH_due12_v2.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "timeout_seconds": 60,
+    "memory_MiB": 512,
+    "cpu_percent": 100,
+    "idempotency_key": "ndu-joint-due12-qualified-runtime-282018167c22-v1"
+  },
+  "source_map_blob": "f4f73c25a1751a983ee8d8f66046a33ea860082a",
+  "source_freeze": {
+    "bytes": 5751,
+    "sha256": "5891f906eda1ef197d20fef08ae0b3522b757b660383dd06693ada826664be58"
+  },
+  "source_manifest": {
+    "bytes": 7685,
+    "sha256": "7dc81b36822c9ea84dc9892ca7e25d836a70dd07a6d2c6df22450bb57337370f"
+  },
+  "expected_names": [
+    "test_01_request_does_not_complete_or_reveal",
+    "test_02_due_observation_uses_due_reliability",
+    "test_03_request_time_completion_is_rejected",
+    "test_04_premature_completion_is_rejected",
+    "test_05_missing_due_completion_is_rejected",
+    "test_06_failure_keeps_cost_and_requires_repair",
+    "test_07_terminal_cancel_keeps_paid_prefix",
+    "test_08_evaluator_only_accepts_terminal_state",
+    "test_09_history_features_use_observation_boundary",
+    "test_10_deadline_feasibility_uses_completion_time",
+    "test_11_owner_reads_only_due_member",
+    "test_12_owner_missing_due_is_charged_failure"
+  ],
+  "normal_outputs": [
+    "cases/actual_due_member/packet_0.json",
+    "cases/actual_due_member/packet_1.json",
+    "cases/actual_due_member/public.json",
+    "cases/actual_missing_due/public.json",
+    "CASES.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "optional_failure_output": "FINALIZATION_FAILED.json",
+  "normal_original_artifacts": "Root retains full argv, stdout, stderr, terminal receipt and complete files; late nonzero cannot be reclassified by an earlier RESULT passed value.",
+  "old_request": "Original unexecuted source-only direct module request is preserved; this outer supersedes runtime/output packaging only.",
+  "actual_H": null,
+  "actual_output_manifest": null
+}
