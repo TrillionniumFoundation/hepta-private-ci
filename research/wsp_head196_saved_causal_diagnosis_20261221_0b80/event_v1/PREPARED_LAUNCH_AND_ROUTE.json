@@ -1,0 +1,51 @@
+{
+  "schema": "head196-saved-causal-route-v1",
+  "protocol_sha256": "bb7611e82976b0f53705375f5628efe6c4f66dfb6dbda1175810d35272e185bc",
+  "formal_discovery": {
+    "job_id": "1a29b1584d4-d253-6a0d",
+    "colab_stdout_sha256": "c126a05abd984db93e862f706e61e053886ac5463477d2b98a9b5b4710dbce28",
+    "kaggle_stdout_sha256": "1fcd32a8477b874f7dbeca0fda406b1b26411cbe3e836fedc57151e5cedc334c",
+    "colab_cpu_ready_accounts": 3,
+    "active_count_each": 0,
+    "kaggle_blocker": "HTTP_ERROR"
+  },
+  "private_profile": {
+    "source_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "file_bytes": 4194304,
+    "total_bytes": 8388608,
+    "cpu_soft": 45,
+    "cpu_hard": 46,
+    "wall": 60
+  },
+  "frozen_payload": {
+    "archive_bytes": 152472944,
+    "manifest_bytes": 6079018
+  },
+  "reason": "Frozen complete archive and manifest exceed formal Colab private-input limits; fixed diagnosis resource budget also differs. No profile expansion or data splitting.",
+  "chosen": "rog isolated CPU",
+  "new_cloud_plan_or_execute": 0,
+  "old_UNKNOWN_untouched": true,
+  "launch": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v1/diagnose.py",
+      "--protocol",
+      "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v1/PROTOCOL_DRAFT.json",
+      "--protocol-sha256",
+      "bb7611e82976b0f53705375f5628efe6c4f66dfb6dbda1175810d35272e185bc",
+      "--archive",
+      "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+      "--output",
+      "/home/qian-qi/wsp0b80-head196-saved-causal-diagnosis-v1/output",
+      "--execute-reviewed-once"
+    ],
+    "cwd": "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v1",
+    "idempotency_key": "wsp0b80-head196-saved-causal-diagnosis-reviewed-once-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 400
+  }
+}

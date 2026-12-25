@@ -1,0 +1,381 @@
+{
+  "schema": "hepta.hcsn.repository-review.v1",
+  "observed_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "baseline_commit": "f3f73e2a24371ddea2d72e50733649bb4c50d298",
+  "baseline_tree": "c815337cc5bd7f234b145acf101044563babafc5",
+  "scope": {
+    "complete_main_path_blob_mode_inventory": true,
+    "complete_remote_head_name_tip_inventory": true,
+    "all_files_semantically_reviewed": false,
+    "all_branches_executed": false,
+    "all_workspace_tests_run": false,
+    "semantic_focus": [
+      "HCSN",
+      "neuron",
+      "training",
+      "relevant product consumption"
+    ]
+  },
+  "inventory": {
+    "tracked_blob_paths": 17829,
+    "unique_blob_ids": 17174,
+    "remote_heads": 5863,
+    "branch_filter": "hcsn|rrsnn|rollover|continuous[-_]?spik",
+    "broad_filter_matches": 246,
+    "literal_hcsn_names": 244,
+    "hcsn_path_matches": 746,
+    "rust_files": 6961,
+    "python_files": 1654,
+    "markdown_files": 1243,
+    "hia_extension_files": 13,
+    "hia_extension_paths_scope": "WSP research; does not enumerate the complete HIA implementation"
+  },
+  "inventory_artifacts": {
+    "REPOSITORY_INVENTORY.json": {
+      "sha256": "a97ef6a1dcedf9a82aebed39a8936f1a4f43c7da1d346123b63ae381c593f8fe"
+    },
+    "main_tree.json.gz": {
+      "sha256": "d18d03201736ef21c6332cf07657d46aee0ee00b935927ff42c4665a70a1ed49"
+    },
+    "remote_heads.tsv.gz": {
+      "sha256": "ed5026d818388cb9a9ff583f34e795e89801e5e9a5039a07e6138fc1ef4fd558"
+    }
+  },
+  "implementation_evidence": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "state": "research-only CPU inference; no selection/admission/publication/activation or HCSNPD01 compatibility"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+      "git_blob": "bfcfb952621d4603b6853455ffb329663b501336",
+      "state": "PEN HCSNPD01 artifact-owner/Replay consumer; not proof of QVI/reflected dispatch"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/network.rs",
+      "state": "distinct reflected research profile; native reverse and retained training evidence"
+    }
+  ],
+  "link_audit": {
+    "scopes": [
+      "research/hcsn_audit_20261221/*.md",
+      "tools/hcsn/reflected_network_20261221/*.md",
+      "tools/hcsn/reflected_comparison_20261221/*.md"
+    ],
+    "relative_link_occurrences": 155,
+    "presence_counts": {
+      "present_both": 152,
+      "missing_both": 3
+    },
+    "target_kind_counts": {
+      "file": 149,
+      "directory": 3,
+      "missing": 3
+    },
+    "anchor_only_count": 0,
+    "fragment_count": 0,
+    "ignored_external_count": 49,
+    "parser_warnings": [],
+    "git_only_links": [],
+    "worktree_only_links": [],
+    "observation": "Baseline and initial sparse worktree, before subsequent navigation edits",
+    "source_file_count": 35,
+    "missing_links": [
+      {
+        "source": "research/hcsn_audit_20261221/RESEARCH_REPORT_ZH.md",
+        "line": 303,
+        "syntax": "inline",
+        "target": "../../tools/hcsn/reflected_normalized_bp_20261221/README.md",
+        "resolved_path": "tools/hcsn/reflected_normalized_bp_20261221/README.md",
+        "anchor_only": false,
+        "fragment": null,
+        "fragment_status": "not_applicable",
+        "main_kind": "missing",
+        "worktree_kind": "missing",
+        "presence": "missing_both",
+        "source_git_blob": "48ba045ae173dcc84ffdfa9609315e03ed6ae101",
+        "source_worktree_sha256": "e0e7240054bf43cfaaf5c32061a108a434d18c659b8d69ecf6fc660db47a2cd9"
+      },
+      {
+        "source": "tools/hcsn/reflected_comparison_20261221/README.md",
+        "line": 29,
+        "syntax": "inline",
+        "target": "../reflected_normalized_bp_20261221/",
+        "resolved_path": "tools/hcsn/reflected_normalized_bp_20261221",
+        "anchor_only": false,
+        "fragment": null,
+        "fragment_status": "not_applicable",
+        "main_kind": "missing",
+        "worktree_kind": "missing",
+        "presence": "missing_both",
+        "source_git_blob": "abe71795aa464dff6a7ec5d68b4a39687170437f",
+        "source_worktree_sha256": "7f297bcfbe2547adfdbcb7cd80a69d9b22e859c8c1a8f82f7501c01a5ea0df16"
+      },
+      {
+        "source": "tools/hcsn/reflected_comparison_20261221/RESULTS_REVIEW_ZH.md",
+        "line": 124,
+        "syntax": "inline",
+        "target": "../reflected_normalized_bp_20261221/",
+        "resolved_path": "tools/hcsn/reflected_normalized_bp_20261221",
+        "anchor_only": false,
+        "fragment": null,
+        "fragment_status": "not_applicable",
+        "main_kind": "missing",
+        "worktree_kind": "missing",
+        "presence": "missing_both",
+        "source_git_blob": "cf826371f399d1479ee3d13924ae4509b2b3069a",
+        "source_worktree_sha256": "60fdd1f8a8c0fabc8d07ac07cd07b9222acd256ec84512f98960052d13f568a1"
+      }
+    ]
+  },
+  "normalized_static_review": {
+    "reviewed_new_sources": {
+      "run.py": "91d9c3323a807495969abf2e2a5492d42d7bbd95941b441eebeec32c281bff33",
+      "normalized.rs": "98cbd14c22ecb25f0495c64f9a5eace488d8007e1bd3a19fe7d31b852deb34d9",
+      "batch.rs": "11347910a1e5040b689b0382486c15418cdc50fda9d3d9a5eacebe165970aed4",
+      "normalization_tests.rs": "e8bed6a056ca31258dd4170eecc16f8f0329844268a3c1d36d41d92ef2dd4823",
+      "README.md": "cb72cf7ec1c48eb61e5b61e34c4c8e1bd8929fce2e175aef6e05913654d313ef",
+      "SOURCES.json": "8e0164cf9120018affef72e9f8694a1bbdddb25b36626abe81eaa3975d597c69"
+    },
+    "conclusion": {
+      "blocker_in_documented_run_py_route": false,
+      "statement": "No blocking defect found in the documented run.py controlled route. This is bounded static review, not a proof of correctness or scientific result.",
+      "inherited_dependency_hashes_checked": 19,
+      "inherited_dependency_hashes_matched": 19
+    },
+    "sample_semantics": {
+      "fit_fixture_rows": 5999,
+      "rounds": 24,
+      "batch_size": 32,
+      "training_occurrences": 768,
+      "training_distinct_rows": 768,
+      "training_index_formula": "(37 * (32 * round + j) + 17) % 1000",
+      "training_min_index": 0,
+      "training_max_index": 999,
+      "fit_panel_rows": 256,
+      "fit_panel_subset_of_training": true,
+      "development_rows": 1495,
+      "development_previously_exposed": true,
+      "observations_per_sample": 8,
+      "numerical_repeats_per_observation": 10,
+      "numerical_steps_per_sample": 80,
+      "warm_start": true,
+      "independent_test": false,
+      "warning": "5999 fit fixture rows are available; the actual 24-round schedule trains on 768 distinct rows among the first 1000. 80 solver steps are not 80 independently observed temporal frames."
+    },
+    "findings": [
+      {
+        "id": "RAW_BINARY_OWNER_CHECKS",
+        "severity": "conditional",
+        "blocking_in_documented_route": false,
+        "statement": "The raw normalized binary pins initializer bytes via include_bytes, but inherited FIT/DEV validation only checks structural/label conditions, not their SHA256. Inherited records::require_preflight verifies PASSED marker, initializer bytes and SUMMARY existence, not parsed complete/passed/work fields.",
+        "implication": "A custom remote owner that bypasses run.py must independently retain the input/source identity and preflight completion/no-in-flight checks. The hardcoded parent commit is not sufficient evidence.",
+        "recommendation": "Keep these checks in the new owner/wrapper; do not rewrite frozen historical driver solely for this follow-up."
+      },
+      {
+        "id": "TIMING_SCOPE",
+        "severity": "scientific_claim_limit",
+        "blocking_in_documented_route": false,
+        "statement": "run.py defaults to the normalized arm. Historical original three-arm timings are from another Colab CPU run.",
+        "implication": "A timing comparison requires same-host repeated original arms with exact bound inputs/source/binary and actual stage accounting."
+      },
+      {
+        "id": "SAMPLE_SCOPE",
+        "severity": "scientific_claim_limit",
+        "blocking_in_documented_route": false,
+        "statement": "Single warm start, fixed 768 distinct train rows, overlapping 256 fit selection panel and previously exposed 1495 development rows do not establish independent generalization or a from-scratch training advantage.",
+        "recommendation": "Use exact sample/observation semantics in result reports."
+      }
+    ],
+    "actions_performed": {
+      "repository_mutations": false,
+      "source_hash_checks": true,
+      "deterministic_training_index_arithmetic": true,
+      "tests_executed": false,
+      "mathematical_sweeps_executed": false,
+      "training_executed": false
+    },
+    "source_directory": "tools/hcsn/reflected_normalized_bp_20261222",
+    "direction_rule": "D=-0.01*(g/maxabs(g)); zero remains zero; nonfinite rejected",
+    "fixed_direction_norm": "infinity, not Euclidean"
+  },
+  "branch_operations": {
+    "merged": false,
+    "deleted": false
+  },
+  "recommendations": [
+    "Repair current README navigation while retaining frozen historical report text.",
+    "Treat the 20261222 normalized source as an independently identified continuation, not recovered 20261221 source.",
+    "Bind source/input/binary/execution/completion evidence in the owner wrapper.",
+    "Validate QVI/reflected product consumption separately from PEN and separate numerical qualification from task quality and scale claims."
+  ],
+  "three_new_commit_review": {
+    "scope": "Exact parent-relative path and source-patch review for the three named commits. Six added source/document blobs reconstructed and matched to their Git trees. Tests were not rerun and binary qualification archives were not unpacked.",
+    "commits": [
+      {
+        "commit": "8f02921ee7593313dc5dadc42171668924626543",
+        "parent": "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b",
+        "changed_files": [
+          "codex-rs/hepta-neuron/HCSN_PEN_FILE.md",
+          "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+          "qualification/hcsn-pen-file-20261221-518996/native-functional-gate.json"
+        ],
+        "reconstructed_source_checks": [
+          {
+            "path": "codex-rs/hepta-neuron/HCSN_PEN_FILE.md",
+            "git_blob": "592f0364928e394c53213c4b6860c64876512bbe",
+            "complete_patch_matches_git_blob": true
+          }
+        ]
+      },
+      {
+        "commit": "8220f2c4b3744d0b38f415c1068c4b1d0224f9e6",
+        "parent": "8f02921ee7593313dc5dadc42171668924626543",
+        "changed_files": [
+          "codex-rs/hepta-neuron/HCSN_PARAMETER_PARTITION.md",
+          "codex-rs/hepta-neuron/src/hcsn_pen_partition.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/tests/hcsn_pen_partition.rs",
+          "qualification/hcsn_parameter_partition_native_20261222_518996/native-gate-v1.tar.gz",
+          "qualification/hcsn_parameter_partition_native_20261222_518996/runtime-projection-v1.json"
+        ],
+        "reconstructed_source_checks": [
+          {
+            "path": "codex-rs/hepta-neuron/HCSN_PARAMETER_PARTITION.md",
+            "git_blob": "5efae49f7d8ac800fffc8f1fd02c8fd75fa3276d",
+            "complete_patch_matches_git_blob": true
+          },
+          {
+            "path": "codex-rs/hepta-neuron/src/hcsn_pen_partition.rs",
+            "git_blob": "a2660bcbe533bd7a09064a82436fa3591691fd79",
+            "complete_patch_matches_git_blob": true
+          },
+          {
+            "path": "codex-rs/hepta-neuron/tests/hcsn_pen_partition.rs",
+            "git_blob": "cb3503aebc0f57fd093d3e400e26c4b6154c9b83",
+            "complete_patch_matches_git_blob": true
+          }
+        ]
+      },
+      {
+        "commit": "1f15243283b0e26380b466642b73bb41bd0153e0",
+        "parent": "8f02921ee7593313dc5dadc42171668924626543",
+        "changed_files": [
+          "qualification/hcsn_parameter_partition_20261222_518996/HCSN_PARAMETER_PARTITION_PROOF_V1.md",
+          "qualification/hcsn_parameter_partition_20261222_518996/README.md",
+          "qualification/hcsn_parameter_partition_20261222_518996/entrypoint.py",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/cloud-authentication-observations.json",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/cloud-prospective-preregistration-v2.json",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/hcsn_partition_execution.json",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/hcsn_partition_outcome.json",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/hcsn_partition_progress.jsonl",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/local60-complete-evidence-v1.tar.gz",
+          "qualification/hcsn_parameter_partition_20261222_518996/evidence/runtime-projection.json",
+          "qualification/hcsn_parameter_partition_20261222_518996/finite_partition_experiment.py",
+          "qualification/hcsn_parameter_partition_20261222_518996/hcsn_parameter_partition.py",
+          "qualification/hcsn_parameter_partition_20261222_518996/local60-controller-v1.py"
+        ],
+        "reconstructed_source_checks": [
+          {
+            "path": "qualification/hcsn_parameter_partition_20261222_518996/HCSN_PARAMETER_PARTITION_PROOF_V1.md",
+            "git_blob": "4d53aa5c61554a8e740c38801f9fba585b5c01ae",
+            "complete_patch_matches_git_blob": true
+          },
+          {
+            "path": "qualification/hcsn_parameter_partition_20261222_518996/hcsn_parameter_partition.py",
+            "git_blob": "8d5a88671d3a3f3ac060b13a85d74386f38face3",
+            "complete_patch_matches_git_blob": true
+          }
+        ]
+      }
+    ],
+    "unchanged_vs_pinned_main": {
+      "codex-rs/hepta-neuron/src/hcsn_qvi.rs": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "codex-rs/hepta-agentd/src/hcsn_pen_model.rs": "bfcfb952621d4603b6853455ffb329663b501336"
+    },
+    "reflected_paths_absent_at_all_three_tips": [
+      "tools/hcsn/reflected_network_20261221/network.rs",
+      "tools/hcsn/reflected_comparison_20261221/training.rs"
+    ],
+    "retained_qualification_metadata": [
+      {
+        "commit": "8f02921ee7593313dc5dadc42171668924626543",
+        "path": "qualification/hcsn-pen-file-20261221-518996/native-functional-gate.json",
+        "reported_state": "succeeded",
+        "exit_code": 0,
+        "native_tests_total": 11,
+        "native_tests_passed": 11
+      },
+      {
+        "commit": "8220f2c4b3744d0b38f415c1068c4b1d0224f9e6",
+        "path": "qualification/hcsn_parameter_partition_native_20261222_518996/runtime-projection-v1.json",
+        "reported_state": "succeeded",
+        "exit_code": 0,
+        "native_test_invocations": 1,
+        "native_tests_passed": 19,
+        "original_model_predictor_changed": false,
+        "python_science_rerun": false,
+        "network_probe_run": false,
+        "model_owner_opened": false,
+        "performance_qualification": false
+      },
+      {
+        "commit": "1f15243283b0e26380b466642b73bb41bd0153e0",
+        "path": "qualification/hcsn_parameter_partition_20261222_518996/evidence/hcsn_partition_outcome.json",
+        "reported_status": "PASS_FIXED_FORMAT_AND_EXACT_PARTITION",
+        "cases_checked": 241,
+        "all_byte_positions_checked": 10664,
+        "exact_original_reassembly": true,
+        "native_inference_executed": false,
+        "network_availability_measured": false,
+        "owner_or_model_adoption": false,
+        "float64_diagnostic_scope": "descriptive only; four logit deviations above 0.003 retained; no native-f32 equivalence claim"
+      }
+    ],
+    "fixed_model_partition": {
+      "profile": "HCSNPD01",
+      "cells": 24,
+      "classes": 10,
+      "observation_points": 8,
+      "model_bytes": 10664,
+      "shared_bytes": 8264,
+      "cell_bytes": 100,
+      "manifest_limit_bytes": 8192
+    },
+    "conclusion": "PEN file-loading and exact parameter partition/reassembly adapters exist on these branches. The inspected QVI research module and PEN product consumer are unchanged versus pinned main; no QVI/reflected product dispatch or training-speed claim follows.",
+    "branches_merged": false,
+    "branches_deleted": false,
+    "native_tests_executed_in_this_review": false
+  },
+  "ndu_spot_review": {
+    "commit": "f3f73e2a24371ddea2d72e50733649bb4c50d298",
+    "sources": [
+      {
+        "path": "codex-rs/hepta-ndu/RECURSIVE_UTILITY.md",
+        "git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+        "coverage": "complete document"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/lib.rs",
+        "git_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+        "coverage": "complete source"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+        "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+        "coverage": "complete source"
+      },
+      {
+        "path": "docs/learning/NDU_FBSDE_SPEC.md",
+        "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+        "coverage": "lines 1 through 220; later sections not read in this spot review"
+      }
+    ],
+    "finding": "Native deterministic finite-horizon recursive utility, supplied-utility modality portfolio control and declared joint action/parameter optimization are relevant integration interfaces. This read does not establish a trained HCSN-NDU closed loop, a full stochastic solver, or differentiability through Q32 rounding.",
+    "tests_rerun": false
+  }
+}

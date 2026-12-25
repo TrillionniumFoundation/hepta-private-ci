@@ -1,0 +1,170 @@
+{
+  "schema": "hcsn.qvi.reachable-inverse-editing.protocol.v3",
+  "status": "v3 specified before execution; adaptive continuation after observing v2 fit-target infeasibility; v2 source and results unchanged",
+  "data": {
+    "fit_examples": 5999,
+    "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "development_examples": 1495,
+    "development_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "fit_panel_size": 256,
+    "fit_panel_index": "(37 * position + 17) % 1000; position in 0..256",
+    "development_policy": "evaluate the final selected model once; never use development to choose scales, rounds, solver settings or acceptance",
+    "official_test": "unopened",
+    "development_is_independent": false
+  },
+  "model": {
+    "initial": "trained_raw.hcsnq",
+    "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+    "mutable_raw_indices": "24..28, 36..44, 48..68 (zero-based half-open); exactly 32",
+    "frozen": "all lower-cell parameters, all 8 initial-boundary parameters, and the 90-parameter raw readout",
+    "upper_effective_coefficient_order": [
+      "bias",
+      "self",
+      "lower0",
+      "lower1",
+      "lower2",
+      "lower3",
+      "positive_Call_gain",
+      "positive_Risk_gain"
+    ],
+    "row_order": [
+      "1",
+      "self_normalized_boundary",
+      "lower0_normalized_boundary",
+      "lower1_normalized_boundary",
+      "lower2_normalized_boundary",
+      "lower3_normalized_boundary",
+      "negative_Call",
+      "Risk"
+    ]
+  },
+  "feature_target": {
+    "lambda_f": 1.0,
+    "raw_head_matrix": "W = raw_parameters[76:156].reshape(8,10); unchanged and not separately centered",
+    "logit_residual": "r=e_y-softmax(current logits); subtract row mean only to remove floating point centering error",
+    "ridge": "delta_f = solve(W W^T + lambda_f I8, W r)",
+    "per_example_infinity_cap": 0.02,
+    "cap_operation": "multiply the entire 8-vector by min(1,cap/max(abs(delta_f))); no coordinatewise clipping",
+    "head_solve_relative_residual_limit": 1e-09,
+    "derivative_scope": "analytic output cross-entropy error; no body BP or JVP; not a globally derivative-free algorithm",
+    "fixed_head_guarantee": "A=W W^T; d=(A+lambda_f I)^-1 W r; for alpha in (0,1], CE(f+alpha*d)-CE(f) <= -alpha*((1-alpha/4)*d^T A d+lambda_f*||d||^2) <= 0 in exact arithmetic",
+    "numerical_diagnostics": "preserve original uncapped d and per-example cap; after reachability use alpha=cap*beta*scale in the original descent bound and alpha*e^T*d correction; recompute actual fixed-head CE using the adjusted target vector; record direction roundoff; all are floating point diagnostics, not rigorous interval bounds or fitted-body guarantees",
+    "body_limit": "no descent guarantee for fitted autonomous body; fresh original free-rollout acceptance remains required"
+  },
+  "forced_trajectory": {
+    "steps": 80,
+    "u": "n/80, n=1..80; initial perturbation explicitly zero",
+    "phi": "u*(1-u)/mean(u*(1-u))",
+    "psi": "u-mean(u)*phi",
+    "delta_normalized_boundary": "scale*beta*(delta_mean*phi + delta_final*psi); native collocation receives the already beta-adjusted delta vector",
+    "physical_target": "baseline_free_boundary + SPAN/2*delta_normalized_boundary",
+    "upper_velocity": "(desired_next_boundary - current_forced_boundary)/DT",
+    "lower_velocity": "the unchanged corresponding baseline-free-trajectory lower-cell velocity",
+    "drive_inverse": "logit((current_forced_b + velocity/RELAXATION - LOW)/SPAN)",
+    "phase_features": "original phase_observations of the current forced pre-step law; never baseline phase values",
+    "feasibility": [
+      "all target values finite",
+      "desired b lies in original closed [LOW,HIGH] interval",
+      "abs(velocity)<=RELAXATION*SPAN=0.6",
+      "inverse sigmoid argument strictly between 0 and 1",
+      "original law_step validates probability and boundary state"
+    ],
+    "lower_state_max_error_limit": 1e-12,
+    "target_feature_max_error_limit": 1e-12,
+    "invalid_target_policy": "reject and log the candidate at its first infeasible row; no boundary, velocity or sigmoid clipping",
+    "scale_location": "scales act only on target trajectories before collocation; no independent parameter-step interpolation"
+  },
+  "drive_regression": {
+    "lambda_drive": 1.0,
+    "anchor": "original raw effective coefficients, fixed across all rounds",
+    "row_normalization": "divide squared residual sum by rows per upper cell",
+    "column_normalization": "positive RMS s_j=max(sqrt(mean(X_j^2)),1e-8), no centering; s_intercept=1",
+    "coefficient_coordinate": "beta_j=s_j*c_j; beta_anchor=s_j*c_raw_j",
+    "objective": "mean((X/s @ beta - target_drive)^2) + lambda_drive*||beta-beta_anchor||^2",
+    "ridge_metric": "standardized coefficient metric; not an unscaled physical-coefficient ridge",
+    "effective_gain_lower_bound": 1e-08,
+    "solver": "NumPy float64; enumerate all 4 active sets of the two gain lower bounds; solve the free SPD system, enforce primal bounds and KKT, select minimum objective",
+    "kkt_relative_tolerance": 1e-08,
+    "kkt_scale": "1+max(abs(rhs_of_normal_equations))",
+    "inverse_softplus": "stable exact evaluation on strictly positive fitted gains; no fitted-gain clipping",
+    "failure_policy": "reject candidate if no finite primal/KKT-valid solution"
+  },
+  "selection": {
+    "target_scales": [
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ],
+    "maximum_rounds": 3,
+    "evaluate": "every feasible fitted candidate uses a fresh original free forward on the fixed 256-example fit panel",
+    "acceptance": "candidate mean CE < current mean CE - 1e-10 and candidate correct >= current correct",
+    "minimum_ce_decrease": 1e-10,
+    "chosen_candidate": "minimum CE among passing candidates; fixed scale order breaks exact ties",
+    "stop": "stop after the first round with no acceptable candidate, or after 3 accepted rounds",
+    "rejected_candidates": "retain all feasibility, regression and true-forward rejection records and costs"
+  },
+  "baseline_reverse": {
+    "initial": "same raw checkpoint",
+    "mutable_parameters": "same 32 raw indices; head/lower/all initial boundaries frozen",
+    "optimizer": "SGD on raw coordinates, no clipping/momentum/weight decay/candidate selection",
+    "learning_rate": 0.01,
+    "steps": 24,
+    "batch_size": 32,
+    "panel_position": "(step*32+position)%256; fixed fit panel gives three complete passes",
+    "gradient": "one original primal trace and CE logits VJP per training example; take only 32 mutable coordinates",
+    "evaluation": "initial and final fixed fit panel; final full1495 development exactly once",
+    "interpretation": "fixed 768-example gradient-query reference, not an assertion of matched wall time or identical parameter geometry",
+    "execution": "reuse the already completed v2 same-32-raw SGD reference; do not rerun an unchanged baseline",
+    "results_archive_sha256": "fb59a7aa13244c79c9b1281063090a52ff76f00eeae32cf9681a122eaca5d113",
+    "reference_path": "v2 RESULTS.zip: baseline_output/BASELINE_RESULTS.json (archive member prefix recorded by executor)",
+    "comparison_limit": "reference is not matched elapsed time, target geometry or query budget; v3 adds reachability work and may take substantially longer"
+  },
+  "timing": {
+    "include": "all process startup after timer initialization, input verification/loading, original feature/trace forwards, forced law and phase calls, all solves, all rejected candidates, acceptance evaluations, final development evaluation and artifact writing; the additional reachability retained traces, boundary arithmetic, beta-adjusted head diagnostics and all additional receipts",
+    "separate": "compiler/transfer/orchestration costs are executor receipt fields; worker-native timings and owner wall time are both retained",
+    "no_unmeasured_speedup_claim": true
+  },
+  "interpretation_limits": [
+    "structured inverse-force regression editing with analytic output CE error, not general weight-space programming or a fully derivative-free algorithm",
+    "the fixed head supplies global target information; this does not eliminate global credit assignment",
+    "the collocation residual is not a task-quality metric; only a fresh unforced rollout enters acceptance",
+    "rank and parameter count are small; no from-scratch or multimodal foundation-model conclusion",
+    "retain v2 negative result and all v3 failures; v3 is explicitly an adaptive continuation after v2 fit evidence, with the new protocol fixed before v3 execution",
+    "feasible target trajectories do not imply that 32 shared effective coefficients can realize them",
+    "the reachability half-slack is relative to the original sigmoid slack, not an absolute conditioning bound or a positive update-size guarantee",
+    "no speedup claim from zero or tiny accepted updates, early rejection, or unmatched budgets"
+  ],
+  "production_activation": false,
+  "history": "HISTORY.md",
+  "continuation": {
+    "parent_protocol_sha256": "ab052311814c8dadefea996b0bf5af6b47ea78e908f9b49ad4371375615f4925",
+    "parent_results_archive_sha256": "fb59a7aa13244c79c9b1281063090a52ff76f00eeae32cf9681a122eaca5d113",
+    "observed_reason": "All four v2 fit trajectory scales were unreachable before regression; v2 performed zero parameter edits.",
+    "independence": "adaptive fit-driven continuation, not an original independent preregistered experiment",
+    "changed": "one analytic per-example common reachability factor beta before the same four trajectory scales",
+    "unchanged": "lambda_f, infinity cap, fixed head, mutable32 support, raw effective anchor, lambda_drive, gains, fit panel, candidate scales, 3-round maximum, free-fit acceptance, final development once"
+  },
+  "reachability": {
+    "native_worker": "reachability.rs; original forward retained once per panel example per round; no body BP/JVP, no law-step or phase replay in this stage",
+    "scope": "upper cells 4..7 only, all 80 steps; lower dynamics remain unchanged",
+    "delta_b": "SPAN/2*(delta_mean*phi + delta_final*psi); delta_b_initial=0; delta_feature is already directionally infinity-capped",
+    "q0": "(original_b_old + original_velocity/RELAXATION - LOW)/SPAN",
+    "delta_q": "(delta_b_old + (delta_b_next-delta_b_old)/(RELAXATION*DT))/SPAN",
+    "original_requirement": "all q0 finite and strictly 0<q0<1; reject the round with a complete partial-work receipt otherwise; no clipping or replacement",
+    "signed_bound": "B=min((1-q0)/delta_q if delta_q>0, -q0/delta_q if delta_q<0) over all 320 rows; zero delta_q contributes no bound",
+    "beta": "min(1, 0.5*B); if no finite limiting bound beta=1; no positive beta floor; record underflow-to-zero explicitly",
+    "apply": "the same beta multiplies the entire 8-vector for that example; the same resulting vector is used by all four registered scales",
+    "exact_arithmetic_margin": "q_new>=q0/2 and 1-q_new>=(1-q0)/2 at every row for every scale in (0,1]",
+    "numeric_verification": "before writing adjusted targets, replay only upper boundary arithmetic for all four scales using the exact v2 collocation expression and record actual q minima/maxima/margins, maximum affine-q discrepancy and failures; original collocation still performs its independent full-law feasibility checks",
+    "diagnostics": "per example beta, B or null for unbounded, tightest sample/cell/time/q0/delta_q/constraint; per-scale actual q margins; count all successful and attempted retained forwards and scanned constraint/replay rows",
+    "failure_policy": "stop the round before regression if original q0 invalid or adjusted arithmetic still violates any strict q/domain/velocity constraint; retain partial receipts; do not silently retry a smaller beta"
+  },
+  "v2_sources": {
+    "tools/hcsn/inverse_force_20261221/inverse_force.rs": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422",
+    "tools/hcsn/inverse_force_20261221/force_collocation.rs": "ca2a0402c0bc5b0e457e611b00ff07ee885d062a7fd971c9b2888f3f6ab0aa8b",
+    "tools/hcsn/inverse_force_20261221/force_solver.py": "cb1d6ba33ebe6a10fb88ed4a991d3b4b7612faa98a4525a8d41d69d7045cae29",
+    "tools/hcsn/qvi_sensitivity_20261221/training_common.rs": "701577d4b2c9bed77c6112132d1ddfbe99dfe38ed78d47bf601230af495671d8",
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+  }
+}

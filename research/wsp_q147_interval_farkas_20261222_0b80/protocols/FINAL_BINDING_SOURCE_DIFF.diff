@@ -1,0 +1,65 @@
+--- previous/saved_inputs.py
++++ current/saved_inputs.py
+@@ -16,7 +16,7 @@
+         index['source_worlds']==177 and index['rows']==4569 and index['columns']==147 and
+         index['nonzeros']==202321,'the one prior actual matrix axis')
+     controls=index['controls'];arrays=index['arrays']
+-    need(set(controls)==CONTROL_NAMES and tuple(arrays)==ARRAYS,'closed original control and array roles')
++    need(set(controls)==CONTROL_NAMES and set(arrays)==set(ARRAYS),'closed original control and array roles')
+     refs=list(controls.values())+list(arrays.values())
+     need(len({r['path'] for r in refs})==len(refs),'unique fixed input objects')
+     reader.scope.reads.update(r['path'] for r in controls.values())
+--- previous/run_once.py
++++ current/run_once.py
+@@ -50,7 +50,7 @@
+     import dual_proposal
+     import qualification
+     import saved_inputs
+-    from predecessor_checks import durable_receipt
++    from predecessor_checks import durable_receipt,unwrap
+     mandatory=unique(raw_file(ROOT/'SCIPY_STATIC_SOURCE_PINS.json',cap=1<<20,
+         expected=protocol['static_solver_source_pins']))['files']
+     reads=loaded_python_paths()|{str(ROOT/n) for n in protocol['source_files']}|{'/proc/self/maps'}
+@@ -69,9 +69,26 @@
+         if actual:
+             q=protocol['synthetic_qualification']
+             need(type(q) is dict,'one completed new qualification must be frozen')
+-            for ref in (q['status'],q['logs'],q['result'],q['profile']):scope.reads.add(ref['path'])
+-            durable_receipt(unique(reader.read(q['status'])),unique(reader.read(q['logs'])),q['job_id'])
+-            qualified=unique(reader.read(q['result']));expected=unique(reader.read(q['profile']))
++            names=('start','status','logs','result','profile','protocol','end')
++            for name in names:scope.reads.add(q[name]['path'])
++            records={name:unique(reader.read(q[name])) for name in names}
++            durable_receipt(records['status'],records['logs'],q['job_id'])
++            start=unwrap(records['start']);qualified=records['result'];expected=records['profile']
++            previous=records['protocol'];end=records['end']
++            need(previous['status']=='FROZEN_REVIEWED_ONCE' and previous['phase']=='synthetic' and
++                previous['remote_root']==str(ROOT) and previous['source_files']==protocol['source_files'],
++                'same exact qualified source closure and isolated execution root')
++            need(start['job']['id']==q['job_id'] and start['job']['request_digest']==q['request_digest'] and
++                start['job']['idempotency_key']==previous['event'] and
++                start['job']['args'][-1]==q['protocol']['sha256'],
++                'original uniquely submitted synthetic request and frozen protocol')
++            outer=unique(unwrap(records['logs'])['stdout']['text'].encode())
++            need(outer['event']==previous['event'] and outer['phase']=='synthetic' and
++                outer['complete'] is True and outer['result']==q['result'] and
++                end['complete'] is True and end['result']==q['result'] and
++                end['protocol_sha256']==q['protocol']['sha256'] and
++                qualified['qualified_solver_profile']==q['profile'],
++                'full durable qualification logs bind the saved result and solver profile')
+             need(qualified['complete'] is True and qualified['synthetic_configurations']==6561 and
+                 qualified['independent_vertex_evaluations']==26244 and qualified['rejections']==12 and
+                 qualified['F64_words']==12 and qualified['one_dual_LP']['solver_calls']==1 and
+@@ -116,8 +133,10 @@
+                 new_dual_calls=1,weight_candidates=0,new_head=0,new_DP=0,new_BFS=0,new_worlds=0,
+                 input_reads=reader.log,scope='fixed original strengthened affine coordinate box only')
+         else:
+-            work=ExactBudget(operations=8000000,cpu_seconds=cpu_limit-4-(time.process_time()-cpu0),
+-                wall_seconds=wall_limit-4-(time.monotonic()-wall0))
++            remaining_cpu=cpu_limit-4-(time.process_time()-cpu0)
++            remaining_wall=wall_limit-4-(time.monotonic()-wall0)
++            need(remaining_cpu>0 and remaining_wall>0,'no qualification after elapsed budget exhausted')
++            work=ExactBudget(operations=8000000,cpu_seconds=remaining_cpu,wall_seconds=remaining_wall)
+             result=qualification.run(work,ledger)
+         profile_cpu,profile_wall=time.process_time(),time.monotonic()
+         after=solver_profile.capture(scope,budget,mandatory,before)

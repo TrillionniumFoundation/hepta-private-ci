@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v8 wsp_f64_word_gate_v1
+exports(wsp_f64_word_gate_v1)
+fn wsp_f64_word_gate_v1(expected_lo:u32,expected_hi:u32,observed_lo:u32,observed_hi:u32,replacement_lo:u32,replacement_hi:u32) -> (u32) effects() entry(entry)
+block entry(expected_lo:u32,expected_hi:u32,observed_lo:u32,observed_hi:u32,replacement_lo:u32,replacement_hi:u32)
+  v0:bool = compare.ne(expected_lo,observed_lo)
+  v1:bool = compare.ne(expected_hi,observed_hi)
+  v2:bool = bool.or(v0,v1)
+  v3:u32 = const() {"value":2146435072}
+  v4:u32 = bit.and(expected_hi,v3)
+  v5:u32 = bit.and(replacement_hi,v3)
+  v6:bool = compare.eq(v4,v3)
+  v7:bool = compare.eq(v5,v3)
+  v8:u32 = const() {"value":0}
+  v9:u32 = const() {"value":1}
+  v10:u32 = select(v2,v9,v8)
+  v11:u32 = const() {"value":2}
+  v12:u32 = select(v6,v11,v8)
+  v13:u32 = const() {"value":4}
+  v14:u32 = select(v7,v13,v8)
+  v15:u32 = bit.or(v10,v12)
+  v16:u32 = bit.or(v15,v14)
+  ret(v16)
+end

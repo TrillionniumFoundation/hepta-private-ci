@@ -1,0 +1,31 @@
+{
+  "schema": "synthetic-joint-control-v1",
+  "experiment": "one_stage_symmetric_four_atom_control",
+  "eta": 1.0,
+  "stop_value": -0.2,
+  "q_grid_denominator": 40,
+  "sample_sizes": [
+    8,
+    32,
+    128,
+    512
+  ],
+  "replications": 2,
+  "master_seed": 20261223,
+  "replicate_seed_stride": 104729,
+  "dataset_seed_stride": 10000,
+  "numerical_seed": 1247993,
+  "decimal_precision": 100,
+  "initial_context_distribution": "uniform_on_frozen_41_point_q_grid",
+  "tie_break": "STOP",
+  "selection_inputs": [
+    "training_counts",
+    "known_atom_support",
+    "eta",
+    "stop_value"
+  ],
+  "evaluation": "exact_true_distribution_after_policy_selection",
+  "dependencies": "Python standard library only",
+  "is_real_multimodal_training": false,
+  "smoke_run": true
+}

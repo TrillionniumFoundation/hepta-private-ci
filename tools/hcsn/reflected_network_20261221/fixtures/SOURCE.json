@@ -1,0 +1,28 @@
+{
+  "schema": "hcsn.reflected.initializer-source.v1",
+  "meaning": "166 explicit numeric starting values from an already trained absorbing-profile model; not a new compatible checkpoint and not from-scratch training",
+  "source_inspect_sha256": "2ecd6fddf74f1231e322ebc93a9899cccfe10a201d4213dadd25218abccba00d",
+  "source_parent_v3_archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+  "source_inspect_member": "inverse_output/raw_parameters.json",
+  "initializer_bytes": 1328,
+  "initializer_sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9",
+  "encoding": "exactly166 little-endian binary64 numbers, no model-format header",
+  "input_files": {
+    "original_raw": {
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    "original_fit": {
+      "bytes": 965859,
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"
+    },
+    "development": {
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    }
+  },
+  "dataset": "original PenDigits 5999 fit/1495 development; eight5-feature points each repeated10 times",
+  "development_status": "already exposed by parent experiments; not independent test",
+  "official_test_opened": false,
+  "derivation": "Python json.loads of saved17-digit f64 inspect then struct.pack(<166d), no forward or inference"
+}

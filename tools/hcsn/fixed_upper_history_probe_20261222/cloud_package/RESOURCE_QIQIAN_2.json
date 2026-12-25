@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-resource-observation.v1",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "evaluate",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 11.474952718010172,
+  "raw_stdout_sha256": "cd4625acf696c9b626613f3f08945c4881f6272afa25a7a0e77129e7bb1571f5",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "read_only": true,
+  "result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-23T03:36:54.713395+00:00",
+          "observed_at": "2026-12-23T03:36:43.358981+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 11.355,
+      "observed_at": "2026-12-23T03:36:54.713595+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  }
+}
