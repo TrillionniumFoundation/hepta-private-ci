@@ -51,7 +51,7 @@ python3 -B "$lab/replay.py" "$work/Hepta" "$work/Datasets" "$work/complete" \
   --population "$CARGO_TARGET_DIR/debug/hepta-cell-population"
 ```
 
-实测在两台 Linux 主机之间按摘要交接。CPU 侧生成 `bridge.py project` 的投影和廉价查询，ROG 侧执行 `population.py run`，再将 85,908 字节输出交回 CPU 侧，用 `bridge.py serve`、`paid.py provide`、`paid.py predict`、`paid.py score` 顺序核验。完整命令把这几步放在一台主机。两机的链条已逐步实跑，单机带可选参数的封装未另外计为一次实跑。仅投影摘要、总体统计和程序入库。
+实测在两台 Linux 主机之间按摘要交接。CPU 侧生成 `bridge.py project` 的投影和廉价查询，ROG 侧执行 `population.py run`，再将 85,908 字节输出交回 CPU 侧，用 `bridge.py serve`、`paid.py provide`、`paid.py predict`、`paid.py score` 顺序核验。完整命令把这几步放在一台主机。随后使用 [联合候选](qualified.json) 的相同 Rust 可执行文件完成[单机带参数的完整复跑](combined.json)。进程段 131.572327 秒，24,644 次调用，2,879 个分组，256 项任务。16 项测试通过，步骤输出、订单、真实交付和预测摘要与先前交接相同。此处复用已构建的 CLI，未重新运行 Rust 测试套件。最早的 [handoff.json](handoff.json) 使用另一版本的 CLI，两版的输入和结果摘要相同，程序摘要有区别。复算脚本核对非计时的输出并打印实际程序摘要，复核原二进制身份时需另与 combined.json 对照。仅投影摘要、总体统计和程序入库。
 
 ### 运行记录
 
