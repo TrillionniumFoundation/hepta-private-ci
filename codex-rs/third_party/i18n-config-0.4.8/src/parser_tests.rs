@@ -234,7 +234,7 @@ fn malformed_configuration_preserves_source_path_in_error() {
 }
 
 #[test]
-fn reads_crate_and_fluent_configuration_from_files() {
+fn reads_crate_and_fluent_configuration_from_files_retained_fixture() {
     let directory = tempdir().expect("create crate directory");
     std::fs::write(
         directory.path().join("Cargo.toml"),
@@ -275,7 +275,7 @@ fn reads_crate_and_fluent_configuration_from_files() {
 }
 
 #[test]
-fn reads_gettext_options_and_default_output_paths() {
+fn reads_gettext_options_and_default_output_paths_retained_fixture() {
     let directory = tempdir().expect("create configuration directory");
     let path = directory.path().join("i18n.toml");
     std::fs::write(
@@ -310,7 +310,7 @@ fn reads_gettext_options_and_default_output_paths() {
 }
 
 #[test]
-fn malformed_configuration_preserves_source_path_in_error() {
+fn malformed_configuration_preserves_source_path_in_error_retained_fixture() {
     let directory = tempdir().expect("create configuration directory");
     let path = directory.path().join("i18n.toml");
     for contents in [
