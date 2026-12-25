@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.shared-TI.Root-actual-review.v1",
+  "status": "failed_before_first_qualification_case",
+  "H": "1a2af4068ae-d253-29e21",
+  "request_digest": "66b7e47e2cefc5045cf113a8cadd06f31d497b6c2c39db6e6c467a3a6200554e",
+  "exit_code": 1,
+  "complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "stdout_bytes": 411,
+  "stderr_bytes": 0,
+  "both_EOF": true,
+  "elapsed_before_RESULT": 6.8018183840904385,
+  "wall_before_stdout": 6.836394815938547,
+  "whole_RESULT": {
+    "bytes": 3676176,
+    "sha256": "e3ebea6837962735a99c703cbe1510763af530aca388d7625e2cf773beafddac"
+  },
+  "root_full_RESULT_received": true,
+  "root_full_manifest_received": true,
+  "first_error": "Traceback (most recent call last):\n  File \"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_source_v1/run_shared_ti.py\", line 247, in main\n    need(record[\"checks\"][\"passed\"] is True and [r[\"name\"] for r in record[\"checks\"][\"cases\"]] == plan[\"new_cases\"],\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         \"nine_new_shared_cases_before_actual_models\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_source_v1/run_shared_ti.py\", line 31, in need\n    if not ok: raise ValueError(why)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: nine_new_shared_cases_before_actual_models\n",
+  "underlying_error": {
+    "message": "cannot access local variable 'key' where it is not associated with a value",
+    "type": "UnboundLocalError"
+  },
+  "qualification_case_statuses": [
+    {
+      "name": "S01_all_nine_visible_token_tables",
+      "status": "not_run"
+    },
+    {
+      "name": "S02_same_mean_cache_keeps_original_output",
+      "status": "not_run"
+    },
+    {
+      "name": "S03_two_original_refiners_share_one_actual_prefix",
+      "status": "not_run"
+    },
+    {
+      "name": "S04_duplicate_suffix_rejected_before_forward",
+      "status": "not_run"
+    },
+    {
+      "name": "S05_changed_shared_cache_rejected_before_forward",
+      "status": "not_run"
+    },
+    {
+      "name": "S06_zeroed_prefix_budget_rejected_before_forward",
+      "status": "not_run"
+    },
+    {
+      "name": "S07_effective_path_budget_is_not_reset",
+      "status": "not_run"
+    },
+    {
+      "name": "S08_different_root_policy_rejected_before_forward",
+      "status": "not_run"
+    },
+    {
+      "name": "S09_unreached_TI_gate_preserves_STOP",
+      "status": "not_run"
+    }
+  ],
+  "fixture_models_created": 3,
+  "deterministic_bias_adds": 0,
+  "model_forward_calls": 0,
+  "returned_linear_MAC": 0,
+  "actual_study_started": false,
+  "source_before_after_equal": true,
+  "input_before_after_equal": true,
+  "current_numeric_epoch_complete_and_before_after_closed": true,
+  "cleanup_errors": [],
+  "changed_sources_or_inputs_during_run": false,
+  "diagnosis": "The finally loop binds the local name key throughout run_cases, hiding imported model.key before the fixture bias access. Rename only this aggregation field variable.",
+  "next_revision": "New v2 source/output/AUTH locations; retain v1 failed run without modification.",
+  "scientific_candidate_findings": null
+}
