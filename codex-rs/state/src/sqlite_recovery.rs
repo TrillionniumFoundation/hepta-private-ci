@@ -130,6 +130,25 @@ impl SqliteConfig {
         ExistingSqliteRecoveryGuard::bind(path)
     }
 
+    /// Retain a Windows source set while denying write and delete sharing.
+    ///
+    /// The explicit writable-recovery owner selects this after acquiring its
+    /// exclusive store fence. Existing writers cause refusal. Guard clones keep
+    /// the original frozen handles until the last clone drops. Parent, identity,
+    /// content, bounds and current-cut requirements remain unchanged; this is
+    /// neither a current witness nor permission to reopen source paths in SQLite.
+    /// The ordinary observed binding and cold-image admission remain available.
+    #[cfg(windows)]
+    pub fn bind_existing_frozen_recovery_database(
+        &self,
+        path: &Path,
+    ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
+        if !self.has_recovery_parent(path) {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
+        windows::bind(path, windows::SourceSharing::Frozen)
+    }
+
     // Match only the local drive namespace spellings accepted by the retained
     // Windows backend. This is a path precondition, never a file-identity proof.
     fn has_recovery_parent(&self, path: &Path) -> bool {
@@ -255,7 +274,7 @@ impl ExistingSqliteRecoveryGuard {
 
     #[cfg(windows)]
     fn bind(database_path: &Path) -> Result<Self, SqliteRecoveryError> {
-        windows::bind(database_path)
+        windows::bind(database_path, windows::SourceSharing::Observed)
     }
 
     #[cfg(not(any(unix, windows)))]

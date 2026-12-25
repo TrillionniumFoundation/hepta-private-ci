@@ -233,7 +233,7 @@ class PrivateWorkerClient {
   #nextOutgoingSequence = 1;
   #lastIncomingSequence = 0;
   #pending = new Map();
-  #abandoned = new Set();
+  #abandoned = new Map();
   #closed = false;
   #onFailure;
 
@@ -268,7 +268,7 @@ class PrivateWorkerClient {
     });
   }
 
-  request(kind, semanticId, payload, { signal, onDispatched } = {}) {
+  request(kind, semanticId, payload, { signal, onAdmission } = {}) {
     if (this.#closed)
       return Promise.reject(new Error("browser worker channel is closed"));
     if (signal?.aborted) return Promise.reject(abortError());
@@ -290,24 +290,21 @@ class PrivateWorkerClient {
     const encoded = encodeWorkerFrame(frame);
     return new Promise((resolve, reject) => {
       let writeStarted = false;
-      let dispatched = false;
-      const markDispatched = () => {
-        if (dispatched) return;
-        dispatched = true;
-        onDispatched?.();
+      const entry = {
+        resolve,
+        reject,
+        cleanup: null,
+        requestKind: kind,
+        requestPayloadDigest: frame.payloadDigest,
+        requestSequence: sequence,
+        admissionObserved: false,
+        onAdmission,
       };
-      const entry = { resolve, reject, cleanup: null, markDispatched };
       const abort = () => {
         if (!this.#pending.delete(id)) return;
         entry.cleanup?.();
         if (writeStarted) {
-          if (this.#abandoned.size >= MAX_ABANDONED_RESPONSES) {
-            this.#failChannel(
-              new Error("browser worker abandoned-response capacity exhausted"),
-            );
-          } else {
-            this.#abandoned.add(id);
-          }
+          this.#retainAbandoned(id, entry);
         }
         reject(abortError());
       };
@@ -329,27 +326,12 @@ class PrivateWorkerClient {
               // A failed completion does not prove that no bytes entered the
               // channel. Keep the same bounded late-response identity used
               // by cancellation; reconciliation, not retry, observes outcome.
-              if (this.#abandoned.size >= MAX_ABANDONED_RESPONSES) {
-                this.#failChannel(
-                  new Error(
-                    "browser worker abandoned-response capacity exhausted",
-                  ),
-                );
-              } else {
-                this.#abandoned.add(id);
-              }
+              this.#retainAbandoned(id, entry);
               reject(error);
             }
             return;
           }
-          try {
-            markDispatched();
-          } catch (callbackError) {
-            if (this.#pending.delete(id)) {
-              entry.cleanup?.();
-              reject(callbackError);
-            }
-          }
+          // A local write completion does not establish worker admission.
         });
       } catch (error) {
         this.#failChannel(error);
@@ -367,6 +349,23 @@ class PrivateWorkerClient {
     }
     this.#failAll(new Error("browser worker channel closed"));
     this.#abandoned.clear();
+  }
+
+  #retainAbandoned(id, entry) {
+    if (this.#abandoned.size >= MAX_ABANDONED_RESPONSES) {
+      this.#failChannel(
+        new Error("browser worker abandoned-response capacity exhausted"),
+      );
+      return;
+    }
+    // Retain only immutable request bindings and acknowledgement state.
+    // Late frames must not capture a new caller or authorize a redispatch.
+    this.#abandoned.set(id, {
+      requestKind: entry.requestKind,
+      requestPayloadDigest: entry.requestPayloadDigest,
+      requestSequence: entry.requestSequence,
+      admissionObserved: entry.admissionObserved,
+    });
   }
 
   #onBytes(chunk) {
@@ -396,30 +395,69 @@ class PrivateWorkerClient {
         return;
       }
       this.#lastIncomingSequence = frame.sequence;
-      if (frame.kind !== "response") {
+      if (frame.kind !== "response" && frame.kind !== "dispatch_boundary") {
         this.#failChannel(
-          new TypeError(
-            "browser worker emitted an unexpected non-response frame",
-          ),
+          new TypeError("browser worker emitted an unexpected frame kind"),
         );
         return;
       }
       const pending = this.#pending.get(frame.requestId);
-      if (!pending) {
-        if (this.#abandoned.delete(frame.requestId)) continue;
+      const retained = pending ?? this.#abandoned.get(frame.requestId);
+      if (!retained) {
         this.#failChannel(
           new TypeError("browser worker response has no pending request"),
         );
         return;
       }
+      let payload;
+      try {
+        payload = requireRecord(frame.payload, "worker response payload");
+        if (frame.kind === "dispatch_boundary") {
+          const expectedKeys = [
+            "localDispatchCrossed",
+            "requestKind",
+            "requestPayloadDigest",
+            "requestSequence",
+          ];
+          const keys = Object.keys(payload).sort();
+          if (
+            retained.requestKind !== "dispatch" ||
+            retained.admissionObserved ||
+            payload.localDispatchCrossed !== true ||
+            payload.requestKind !== retained.requestKind ||
+            payload.requestPayloadDigest !== retained.requestPayloadDigest ||
+            payload.requestSequence !== retained.requestSequence ||
+            keys.length !== expectedKeys.length ||
+            keys.some((key, index) => key !== expectedKeys[index])
+          ) {
+            throw new TypeError(
+              "browser worker dispatch admission did not bind the exact request",
+            );
+          }
+          retained.admissionObserved = true;
+          pending?.onAdmission?.();
+          continue;
+        }
+        if (
+          retained.requestKind === "dispatch" &&
+          !retained.admissionObserved &&
+          !(payload.ok === false && typeof payload.error === "string")
+        ) {
+          throw new TypeError(
+            "browser worker returned dispatch result before admission boundary",
+          );
+        }
+      } catch (error) {
+        this.#failChannel(error);
+        return;
+      }
+      if (!pending) {
+        this.#abandoned.delete(frame.requestId);
+        continue;
+      }
       this.#pending.delete(frame.requestId);
       pending.cleanup?.();
       try {
-        // A complete response bound to this pending request proves that its
-        // bytes crossed the channel even when the write callback is later.
-        // A rejected or malformed observation is still post-dispatch.
-        pending.markDispatched();
-        const payload = requireRecord(frame.payload, "worker response payload");
         if (payload.ok === true) {
           pending.resolve(
             requireRecord(payload.observation, "worker observation"),
@@ -607,7 +645,7 @@ export class SubprocessBrowserDriver {
     const response = this.#client
       .request("dispatch", input.operationId, input, {
         signal,
-        onDispatched: () => {
+        onAdmission: () => {
           if (crossed) return;
           crossed = true;
           resolveBoundary();
@@ -627,12 +665,8 @@ export class SubprocessBrowserDriver {
       settled,
     ]);
     if (first === "rejected" && !crossed) throw earlyError;
-    // A complete response necessarily proves the request bytes crossed the
-    // local worker channel even if a stream implementation delivered the
-    // response before invoking the write callback.
-    if (first === "resolved" && !crossed) {
-      crossed = true;
-      resolveBoundary();
+    if (!crossed) {
+      throw new TypeError("browser worker dispatch settled without admission");
     }
     // Keep the private response handler alive so a late worker reply cannot
     // become an unhandled rejection or poison the framed channel. External

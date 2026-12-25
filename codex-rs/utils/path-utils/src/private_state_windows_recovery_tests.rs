@@ -1,9 +1,23 @@
+use super::super::CurrentUser;
 use super::*;
 use crate::PrivateFileAccess;
 use crate::open_private_state_child;
 use crate::open_private_state_directory;
 use pretty_assertions::assert_eq;
 use std::io::Write;
+use windows_sys::Win32::Foundation::ERROR_SUCCESS;
+use windows_sys::Win32::Security::ACCESS_ALLOWED_ACE;
+use windows_sys::Win32::Security::ACL;
+use windows_sys::Win32::Security::ACL_REVISION;
+use windows_sys::Win32::Security::AddAccessAllowedAceEx;
+use windows_sys::Win32::Security::Authorization::SetSecurityInfo;
+use windows_sys::Win32::Security::GetLengthSid;
+use windows_sys::Win32::Security::InitializeAcl;
+use windows_sys::Win32::Security::PROTECTED_DACL_SECURITY_INFORMATION;
+use windows_sys::Win32::Storage::FileSystem::FILE_ALL_ACCESS;
+use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
+use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
+use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 
 #[test]
 fn existing_only_directory_does_not_create_or_repair_a_missing_source() -> io::Result<()> {
@@ -146,5 +160,59 @@ fn bounded_private_child_read_rejects_oversize_aliases_and_links_without_repair(
     drop(retained);
     std::fs::hard_link(root.join("source"), root.join("linked"))?;
     assert!(read_private_state_child(&directory, "source", 14).is_err());
+    Ok(())
+}
+
+#[test]
+fn a_changed_but_still_private_dacl_changes_the_snapshot() -> io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("source");
+    let directory = open_private_state_directory(&root)?;
+    drop(open_private_state_child(
+        &directory,
+        "data",
+        PrivateFileAccess::Create,
+    )?);
+    let file = open_frozen_private_state_child(&directory, "data")?;
+    let before = private_state_file_snapshot(&file)?;
+    let user = CurrentUser::read()?;
+    let sid_length = unsafe { GetLengthSid(user.sid()) } as usize;
+    let ace_bytes = size_of::<ACCESS_ALLOWED_ACE>() - size_of::<u32>() + sid_length;
+    let size = size_of::<ACL>() + 2 * ace_bytes;
+    let mut words = vec![0_u32; size.div_ceil(size_of::<u32>())];
+    let dacl = words.as_mut_ptr().cast::<ACL>();
+    if unsafe { InitializeAcl(dacl, size as u32, ACL_REVISION) } == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    let ace_flags = 0;
+    for mask in [FILE_ALL_ACCESS, FILE_GENERIC_READ] {
+        if unsafe { AddAccessAllowedAceEx(dacl, ACL_REVISION, ace_flags, mask, user.sid()) } == 0 {
+            return Err(io::Error::last_os_error());
+        }
+    }
+    // The same trusted user retains all access. A redundant read ACE makes
+    // an actual valid ACL change; merely rechecking policy would miss it.
+    let control = std::fs::OpenOptions::new()
+        .access_mode(READ_CONTROL | WRITE_DAC)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(root.join("data"))?;
+    let file_object = 1; // SE_FILE_OBJECT.
+    let status = unsafe {
+        SetSecurityInfo(
+            control.as_raw_handle() as HANDLE,
+            file_object,
+            DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+            ptr::null_mut(),
+            ptr::null_mut(),
+            dacl,
+            ptr::null_mut(),
+        )
+    };
+    if status != ERROR_SUCCESS {
+        return Err(io::Error::from_raw_os_error(status as i32));
+    }
+    let after = private_state_file_snapshot(&file)?;
+    assert_ne!(before.descriptor, after.descriptor);
+    assert_ne!(before, after);
     Ok(())
 }

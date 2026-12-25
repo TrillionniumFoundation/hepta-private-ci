@@ -96,6 +96,53 @@ async function fixture(t, options = {}) {
                 observation = null;
               }
             }
+            let admission = null;
+            if (
+              request.kind === "dispatch" &&
+              !options.omitAdmission &&
+              !options.rejectBeforeAdmission
+            ) {
+              const payload = {
+                localDispatchCrossed: true,
+                requestKind: request.kind,
+                requestPayloadDigest: request.payloadDigest,
+                requestSequence: request.sequence,
+              };
+              const fields = {
+                sessionId: request.sessionId,
+                generation: request.generation,
+                sequence: sequence++,
+                kind: "dispatch_boundary",
+                requestId: request.requestId,
+                payload: options.admissionPayload?.(payload) ?? payload,
+              };
+              admission = encodeWorkerFrame(
+                buildWorkerFrame(options.admissionFrame?.(fields) ?? fields),
+              );
+              if (options.duplicateAdmission) {
+                admission = Buffer.concat([
+                  admission,
+                  encodeWorkerFrame(
+                    buildWorkerFrame({ ...fields, sequence: sequence++ }),
+                  ),
+                ]);
+              }
+            }
+            const sendAdmission = () => {
+              if (admission === null) return;
+              const bytes = admission;
+              admission = null;
+              child.stdout.write(bytes);
+            };
+            if (request.kind === "dispatch") {
+              controls.releaseAdmission = sendAdmission;
+              if (
+                !options.holdAdmission &&
+                (!options.failDispatchCompletion ||
+                  options.ackBeforeFailedCompletion)
+              )
+                sendAdmission();
+            }
             const response = encodeWorkerFrame(
               buildWorkerFrame({
                 sessionId: request.sessionId,
@@ -103,10 +150,14 @@ async function fixture(t, options = {}) {
                 sequence: sequence++,
                 kind: "response",
                 requestId: request.requestId,
-                payload: { ok: true, observation },
+                payload:
+                  request.kind === "dispatch" && options.rejectBeforeAdmission
+                    ? { ok: false, error: "controlled worker admission rejection" }
+                    : { ok: true, observation },
               }),
             );
             const reply = () => {
+              if (request.kind === "dispatch") sendAdmission();
               if (
                 request.kind === "reconcile" &&
                 options.exitBeforeReconcileReply
@@ -262,7 +313,7 @@ test("receipt identity is captured before awaiting the response", async (t) => {
   assert.equal(receipt.terminalObserved, true);
 });
 
-test("a malformed matching response before write acknowledgement is still post-dispatch", async (t) => {
+test("a malformed matching response after admission and before write acknowledgement is still post-dispatch", async (t) => {
   const { driver, controls, start } = await fixture(t, {
     malformedDispatch: true,
   });
@@ -417,4 +468,167 @@ test("lease stop acknowledgement retains the exact child profile until matching 
   await assert.rejects(readFile(join(profileDir, ".verified-worker")), {
     code: "ENOENT",
   });
+});
+
+test("pipe completion alone cannot release the worker admission boundary", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    holdAdmission: true,
+    holdDispatch: true,
+  });
+  await start();
+  let result = null;
+  const pending = driver.dispatch(operation()).then((value) => {
+    result = value;
+    return value;
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(result, null);
+  assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+  controls.releaseAdmission();
+  assert.deepEqual(await pending, { terminalObserved: false });
+  controls.release();
+  await new Promise((resolve) => setImmediate(resolve));
+  const receipt = await driver.reconcile(operation());
+  assert.equal(receipt.terminalObserved, true);
+  assert.equal(controls.kinds.filter((kind) => kind === "dispatch").length, 1);
+});
+
+test("admission rejects crossed identities, altered bindings, and unknown fields", async (t) => {
+  const variants = [
+    { admissionPayload: (value) => ({ ...value, localDispatchCrossed: false }) },
+    { admissionPayload: (value) => ({ ...value, requestKind: "reconcile" }) },
+    { admissionPayload: (value) => ({ ...value, requestPayloadDigest: "2".repeat(64) }) },
+    { admissionPayload: (value) => ({ ...value, requestSequence: value.requestSequence + 1 }) },
+    { admissionPayload: (value) => ({ ...value, unexpected: true }) },
+    { admissionPayload: ({ requestSequence: _sequence, ...value }) => value },
+    { admissionFrame: (value) => ({ ...value, requestId: "request.crossed" }) },
+    { admissionFrame: (value) => ({ ...value, generation: value.generation + 1 }) },
+    { admissionFrame: (value) => ({ ...value, sessionId: "session.crossed" }) },
+    { admissionFrame: (value) => ({ ...value, sequence: value.sequence + 1 }) },
+  ];
+  for (const options of variants) {
+    const { driver, controls, start } = await fixture(t, options);
+    await start();
+    const child = controls.child;
+    await assert.rejects(
+      driver.dispatch(operation()),
+      /admission|session|sequence|pending|generation/,
+    );
+    assert.strictEqual(controls.child, child);
+    assert.equal(child.exitCode, null);
+    await assert.rejects(start(), /owner is retained/);
+    assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+  }
+});
+
+test("a successful response cannot manufacture a missing admission acknowledgement", async (t) => {
+  const { driver, controls, start } = await fixture(t, { omitAdmission: true });
+  await start();
+  await assert.rejects(
+    driver.dispatch(operation()),
+    /before admission boundary/,
+  );
+  await assert.rejects(start(), /owner is retained/);
+  assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+});
+
+test("a worker rejection before acknowledgement does not release admission", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    rejectBeforeAdmission: true,
+  });
+  await start();
+  await assert.rejects(
+    driver.dispatch(operation()),
+    /controlled worker admission rejection/,
+  );
+  assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+  assert.equal(controls.child.exitCode, null);
+});
+
+test("cancel before acknowledgement retains both late acknowledgement and original response", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    holdAdmission: true,
+    holdDispatch: true,
+  });
+  await start();
+  const child = controls.child;
+  const controller = new AbortController();
+  const pending = driver.dispatch(operation(), { signal: controller.signal });
+  controller.abort();
+  await assert.rejects(pending, { name: "AbortError" });
+  controls.release();
+  await new Promise((resolve) => setImmediate(resolve));
+  const receipt = await driver.reconcile(operation());
+  assert.equal(receipt.operationId, operation().operationId);
+  assert.equal(receipt.operationPayloadDigest, workerPayloadDigest(operation()));
+  assert.equal(receipt.terminalObserved, true);
+  assert.strictEqual(controls.child, child);
+  assert.deepEqual(controls.kinds, ["start", "dispatch", "reconcile"]);
+});
+
+test("late admission still verifies the abandoned request bindings", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    holdAdmission: true,
+    holdDispatch: true,
+    admissionPayload: (value) => ({
+      ...value,
+      requestPayloadDigest: "2".repeat(64),
+    }),
+  });
+  await start();
+  const controller = new AbortController();
+  const pending = driver.dispatch(operation(), { signal: controller.signal });
+  controller.abort();
+  await assert.rejects(pending, { name: "AbortError" });
+  controls.release();
+  await new Promise((resolve) => setImmediate(resolve));
+  await assert.rejects(driver.reconcile(operation()), /not started|fenced/);
+  await assert.rejects(start(), /owner is retained/);
+  assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+});
+
+test("acknowledged admission remains post-admission after a local write completion error", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    holdDispatch: true,
+    failDispatchCompletion: true,
+    ackBeforeFailedCompletion: true,
+  });
+  await start();
+  assert.deepEqual(await driver.dispatch(operation()), { terminalObserved: false });
+  controls.release();
+  await new Promise((resolve) => setImmediate(resolve));
+  const receipt = await driver.reconcile(operation());
+  assert.equal(receipt.terminalObserved, true);
+  assert.deepEqual(controls.kinds, ["start", "dispatch", "reconcile"]);
+});
+
+test("duplicate acknowledgement fences the channel without erasing an observed admission", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    duplicateAdmission: true,
+  });
+  await start();
+  assert.deepEqual(await driver.dispatch(operation()), { terminalObserved: false });
+  await assert.rejects(driver.reconcile(operation()), /not started|fenced/);
+  await assert.rejects(start(), /owner is retained/);
+  assert.deepEqual(controls.kinds, ["start", "dispatch"]);
+});
+
+test("admission bindings are captured before mutable caller input can change", async (t) => {
+  const { driver, controls, start } = await fixture(t, {
+    holdAdmission: true,
+    holdDispatch: true,
+  });
+  await start();
+  const input = operation();
+  const pending = driver.dispatch(input);
+  input.operationId = "operation.changed-after-send";
+  input.typedAction.selector = "#changed-after-send";
+  controls.releaseAdmission();
+  assert.deepEqual(await pending, { terminalObserved: false });
+  controls.release();
+  await new Promise((resolve) => setImmediate(resolve));
+  const receipt = await driver.reconcile(operation());
+  assert.equal(receipt.operationId, operation().operationId);
+  assert.equal(receipt.operationPayloadDigest, workerPayloadDigest(operation()));
+  assert.deepEqual(controls.kinds, ["start", "dispatch", "reconcile"]);
 });

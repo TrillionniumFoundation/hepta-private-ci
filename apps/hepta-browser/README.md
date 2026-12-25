@@ -72,3 +72,40 @@ The worker receipt tests exercise the real framed JavaScript consumer. A separat
 Service cleanup regressions additionally run the actual channel, service, host and subprocess-driver code with controlled child events. They separate acknowledgement, exit and matching close, retain the original pending journal record, and exercise EOF during preparation and during a durable write. These controlled events do not claim an operating-system failure or a native Servo run.
 
 For the module completion boundary and remaining Servo artifact gates, see `docs/modules/browser.servo/TECHNICAL.md`, `docs/modules/browser.servo/SERVO_WORKER.md` and `qualification/module-execution-dossiers/detail/browser.servo.md`.
+
+## Signed observation of a persisted operation
+
+The existing `reconcile_persisted_operation` route has an explicit
+`recoveryMode: "signed_observer_receipt_v2"` option. This is observation
+of a dispatch already present in the V1 journal. It requires profile, principal,
+generation and operation identities; optional request, semantic and expected
+document digests must match that record. Raw typed actions and secret text are
+not accepted in this mode. Requests without the option retain the original
+full typed replay contract.
+
+The service enables the mode's observer only when
+`HEPTA_BROWSER_RECONCILIATION_ROOT` is configured, together with
+`HEPTA_BROWSER_RECONCILIATION_OBSERVER_ID`,
+`HEPTA_BROWSER_RECONCILIATION_VERIFYING_KEY`,
+`HEPTA_BROWSER_RECONCILIATION_MIN_OBSERVER_GENERATION`,
+`HEPTA_BROWSER_RECONCILIATION_MIN_OBSERVED_AT_UNIX_MS`, and
+`HEPTA_BROWSER_RECONCILIATION_CURRENT_FRONTIER_DIGEST`.
+`HEPTA_BROWSER_RECONCILIATION_MAX_FUTURE_SKEW_MS` is optional (60,000 ms).
+The verifying key is a raw Ed25519 public key in lowercase hex.
+The root and receipt must be private, canonical local paths. Receipt reads
+are bounded and compare opened-file and path identities before returning.
+Verification uses the fixed
+`hepta.browser.persisted-effect-observation.v2` signing domain.
+
+This path neither starts nor dispatches a browser and refuses to replace a
+retained live profile. Missing, invalid, stale or timed-out proof leaves the
+journal unchanged. A valid observation may terminalize the exact existing
+intent, preserving every immutable V1 extension and all durability barriers.
+A conflicting terminal result is rejected.
+
+The signed proof remains in its original receipt file. The explicit response
+includes its evidence digest and observer metadata; ordinary V1 replay does not
+claim to retain that proof. The journal schema, its four mutable observation
+fields, incomplete-tail rejection and complete-history policy remain unchanged.
+Cross-process journal ownership, generation retirement and compaction are
+separate requirements and are not established by signed observation.

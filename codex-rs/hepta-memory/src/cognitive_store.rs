@@ -1856,6 +1856,8 @@ fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError>
 }
 
 fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
+    #[cfg(windows)]
+    windows::verify_database_file(_path)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

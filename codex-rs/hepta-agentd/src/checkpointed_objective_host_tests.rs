@@ -130,6 +130,8 @@ fn state_with(record: RunStartRecordV1) -> (TempDir, ObjectiveHostState) {
         ObjectiveHostState {
             journal,
             replay_frontier,
+            canonical: None,
+            canonical_sealed: false,
         },
     )
 }
@@ -236,6 +238,8 @@ fn consumed_message_frontier_survives_compaction_and_owner_recovery() {
     let state = ObjectiveHostState {
         replay_frontier: replay_frontier(&journal).expect("recover replay frontier"),
         journal,
+        canonical: None,
+        canonical_sealed: false,
     };
     let mut reused = record(
         "run.message.reused",

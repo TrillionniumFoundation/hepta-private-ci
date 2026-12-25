@@ -155,7 +155,7 @@ async fn mixed_historical_proofs_recover_current_runs_without_profile_migration(
             "key_epoch": 1,
             "public_key_hex": public_key_hex,
             "revoked": false,
-            "thread_ids": []
+            "thread_ids": ["checkpointed-recovery-test"]
         }))
         .expect("trust JSON"),
     )
@@ -201,7 +201,7 @@ async fn mixed_historical_proofs_recover_current_runs_without_profile_migration(
     assert!(agentd.authbus.set(Arc::new(ingress)).is_ok());
 
     let profile =
-        ValidatedAdmissionProfileV1::new(crate::intelligence_product::tests::objective_profile())
+        ValidatedAdmissionProfileV1::new(crate::intelligence_product::test_objective_profile())
             .expect("frozen current profile");
     let key = profile.reuse_key();
     let now_ms = authbus_ingress::now_ms().expect("clock");
@@ -302,6 +302,8 @@ async fn mixed_historical_proofs_recover_current_runs_without_profile_migration(
             replay_frontier: replay_frontier(&journal)
                 .expect("recover authenticated replay frontier"),
             journal,
+            canonical: None,
+            canonical_sealed: false,
         }),
     };
     host.reconcile(&agentd, generation, now_ms)

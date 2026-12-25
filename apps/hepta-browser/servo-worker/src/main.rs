@@ -1,7 +1,9 @@
+mod dispatch_admission;
 mod operation_receipt;
 mod operation_registry;
 mod semantic_observation;
 
+use dispatch_admission::write_dispatch_boundary;
 use operation_receipt::PendingScript;
 use operation_receipt::TerminalReceipt;
 use operation_receipt::advance_page_generation;
@@ -351,12 +353,17 @@ impl Browser {
         self.observations.admit(document, observation, budget)
     }
 
-    fn dispatch(&mut self, frame: &Frame) -> Result<Value, String> {
+    fn dispatch(
+        &mut self,
+        frame: &Frame,
+        admitted: impl FnOnce() -> Result<(), String>,
+    ) -> Result<Value, String> {
         let operation_id = string_field(&frame.payload, "operationId")?;
         if let Some(prior) = self
             .operations
             .replay(operation_id, &frame.payload_digest)?
         {
+            admitted()?;
             return Ok(operation_receipt(
                 operation_id,
                 prior,
@@ -379,6 +386,7 @@ impl Browser {
             .reserve(operation_id, &frame.payload_digest)?;
         // Unsupported typed capabilities retain their existing explicit failure.
         if matches!(kind, "credential" | "upload" | "download") {
+            admitted()?;
             return self.finish_operation_observation(
                 operation_id,
                 &failed(kind, "capability_not_connected"),
@@ -386,6 +394,9 @@ impl Browser {
         }
         let (physical_payload, snapshot) =
             self.prepare_observed_source(&frame.payload, action, kind)?;
+        // The original identity is retained before acknowledging admission.
+        // A failed acknowledgement cannot enter a new WebView effect.
+        admitted()?;
         let guarded_script = |script: String| {
             snapshot
                 .as_ref()
@@ -857,7 +868,9 @@ fn run() -> Result<(), String> {
                     "dispatch" => browser
                         .as_mut()
                         .ok_or_else(|| "worker is not started".to_string())?
-                        .dispatch(&frame),
+                        .dispatch(&frame, || {
+                            write_dispatch_boundary(&mut output, &frame, &mut response_sequence)
+                        }),
                     "reconcile" => browser
                         .as_mut()
                         .ok_or_else(|| "worker is not started".to_string())?
@@ -994,13 +1007,23 @@ fn write_response(
     sequence: u64,
     payload: Value,
 ) -> Result<(), String> {
+    write_worker_frame(output, request, sequence, "response", payload)
+}
+
+fn write_worker_frame(
+    output: &mut impl Write,
+    request: &Frame,
+    sequence: u64,
+    kind: &str,
+    payload: Value,
+) -> Result<(), String> {
     let frame = json!({
         "schema": SCHEMA,
         "protocolVersion": PROTOCOL_VERSION,
         "sessionId": request.session_id,
         "generation": request.generation,
         "sequence": sequence,
-        "kind": "response",
+        "kind": kind,
         "requestId": request.request_id,
         "payloadDigest": sha256_hex(canonical_json(&payload).as_bytes()),
         "payload": payload,

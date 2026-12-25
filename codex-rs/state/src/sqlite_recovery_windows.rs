@@ -38,6 +38,14 @@ pub(super) mod descriptor_io;
 mod image;
 pub(super) use image::materialize;
 
+/// Source sharing is selected by the owner; both modes retain the same
+/// complete identity and content checks.
+#[derive(Clone, Copy)]
+pub(super) enum SourceSharing {
+    Observed,
+    Frozen,
+}
+
 #[derive(Clone, Copy)]
 enum Kind {
     Directory,
@@ -59,7 +67,10 @@ pub(super) enum RetainedOptionalObject {
     Present(RetainedObject),
 }
 
-pub(super) fn bind(path: &Path) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
+pub(super) fn bind(
+    path: &Path,
+    sharing: SourceSharing,
+) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
     let home = path.parent().ok_or(SqliteRecoveryError::Indeterminate)?;
     let (ancestors, directory) = open_home(home)?;
     let parent = RetainedObject {
@@ -71,11 +82,11 @@ pub(super) fn bind(path: &Path) -> Result<ExistingSqliteRecoveryGuard, SqliteRec
     };
     #[cfg(test)]
     tests::after_home_snapshot().map_err(super::indeterminate)?;
-    let mut database = required(&parent.descriptor, file_name(path)?)?;
+    let mut database = required(&parent.descriptor, file_name(path)?, sharing)?;
     let sidecars = ["-wal", "-shm", "-journal"].map(|suffix| {
         let sidecar = super::sqlite_sidecar_path(path, suffix);
         let name = file_name(&sidecar)?;
-        match relative(&parent.descriptor, name, Kind::File)? {
+        match relative_with_sharing(&parent.descriptor, name, Kind::File, sharing)? {
             Some(file) => retained(file, name).map(RetainedOptionalObject::Present),
             None => Ok(RetainedOptionalObject::Absent(name.to_owned())),
         }
@@ -176,9 +187,14 @@ impl RetainedObject {
     }
 }
 
-fn required(directory: &File, name: &OsStr) -> Result<RetainedObject, SqliteRecoveryError> {
+fn required(
+    directory: &File,
+    name: &OsStr,
+    sharing: SourceSharing,
+) -> Result<RetainedObject, SqliteRecoveryError> {
     retained(
-        relative(directory, name, Kind::File)?.ok_or(SqliteRecoveryError::Indeterminate)?,
+        relative_with_sharing(directory, name, Kind::File, sharing)?
+            .ok_or(SqliteRecoveryError::Indeterminate)?,
         name,
     )
 }
@@ -218,6 +234,15 @@ fn validate_name(name: &OsStr) -> Result<Vec<u16>, SqliteRecoveryError> {
 }
 
 fn relative(parent: &File, name: &OsStr, kind: Kind) -> Result<Option<File>, SqliteRecoveryError> {
+    relative_with_sharing(parent, name, kind, SourceSharing::Observed)
+}
+
+fn relative_with_sharing(
+    parent: &File,
+    name: &OsStr,
+    kind: Kind,
+    sharing: SourceSharing,
+) -> Result<Option<File>, SqliteRecoveryError> {
     let mut units = validate_name(name)?;
     let mut name = UNICODE_STRING {
         Length: (units.len() * 2) as u16,
@@ -238,6 +263,10 @@ fn relative(parent: &File, name: &OsStr, kind: Kind) -> Result<Option<File>, Sql
         Kind::Directory => (FILE_TRAVERSE, FILE_DIRECTORY_FILE),
         Kind::File => (FILE_READ_DATA, FILE_NON_DIRECTORY_FILE),
     };
+    let share = match sharing {
+        SourceSharing::Observed => FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        SourceSharing::Frozen => FILE_SHARE_READ,
+    };
     // SAFETY: all buffers live across the synchronous call; the retained parent
     // handle is borrowed. FILE_OPEN never creates, truncates or writes an object.
     let status = unsafe {
@@ -248,7 +277,7 @@ fn relative(parent: &File, name: &OsStr, kind: Kind) -> Result<Option<File>, Sql
             &mut status_block,
             std::ptr::null(),
             0,
-            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+            share,
             FILE_OPEN,
             FILE_OPEN_REPARSE_POINT | FILE_SYNCHRONOUS_IO_NONALERT | object_type,
             std::ptr::null(),
@@ -331,6 +360,10 @@ fn open_home(home: &Path) -> Result<(Vec<File>, File), SqliteRecoveryError> {
 #[cfg(test)]
 #[path = "sqlite_recovery_windows_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "sqlite_recovery_windows_frozen_tests.rs"]
+mod frozen_tests;
 
 // Newly created recovery material remains subject to the same private-owner
 // checks. These helpers do not publish it or supply a Current witness.

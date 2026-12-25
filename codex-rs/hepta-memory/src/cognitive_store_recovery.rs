@@ -222,8 +222,16 @@ impl CognitiveStore {
         let sqlite_home = AbsolutePathBuf::try_from(canonical_root.clone())
             .map_err(|error| CognitiveRecoveryError::Invalid(error.to_string()))?;
         let config = SqliteConfig::from_sqlite_home(sqlite_home);
+        #[cfg(not(windows))]
         let source_guard = config
             .bind_existing_recovery_database(&source_path)
+            .map_err(recovery_error)?;
+        // This explicit writable-recovery path has already fenced store owners.
+        // Retain Windows source bytes against external write/delete handles too;
+        // the observed and read-only recovery APIs keep their existing policy.
+        #[cfg(windows)]
+        let source_guard = config
+            .bind_existing_frozen_recovery_database(&source_path)
             .map_err(recovery_error)?;
 
         let candidate = canonical_root.join(recovered_database_filename(expected, &writer_fence));

@@ -14,6 +14,7 @@ const KINDS = new Set([
   "reconcile",
   "stop",
   "response",
+  "dispatch_boundary",
   "event",
 ]);
 

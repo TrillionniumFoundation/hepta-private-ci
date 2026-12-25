@@ -1,0 +1,26 @@
+[
+  {
+    "lane": "shared-source",
+    "production_path": "codex-rs/state/src/sqlite_recovery_windows.rs",
+    "source_sha256": "515ac937304f0b155f42f7e5d79cd28488611d9509da283d02e6f89d8da264d3",
+    "mutated_sha256": "fb72a8a650f8d8c0439850c9f26e613c48eeec00148250dc66da0384c8fa1d93",
+    "additional_sources": [],
+    "patch": "shared-source.patch",
+    "patch_sha256": "8e223a22524124d73e8a9de7f688553658aeb83d75ec10acf9d2e4efc4567189"
+  },
+  {
+    "lane": "skip-snapshot",
+    "production_path": "codex-rs/state/src/sqlite_recovery_windows.rs",
+    "source_sha256": "515ac937304f0b155f42f7e5d79cd28488611d9509da283d02e6f89d8da264d3",
+    "mutated_sha256": "679f1a8cb20a0a33c5151e3f80f5f90bd790857117487a9a673cb1a6de48ea76",
+    "additional_sources": [
+      {
+        "production_path": "codex-rs/state/src/sqlite_recovery_windows_content.rs",
+        "source_sha256": "af32a98368cb3135149708ad6fa97ace2b3421b25272a9f4c4737c47c16fb907",
+        "mutated_sha256": "0650c7fd0e0921e7bca7910b538b347366e08e5744c8061cda59a4f21f26766d"
+      }
+    ],
+    "patch": "skip-snapshot.patch",
+    "patch_sha256": "9a2935c45e9203bf0445b93d5e86de13008c7110ccc1ca94caa548fec18f75cf"
+  }
+]

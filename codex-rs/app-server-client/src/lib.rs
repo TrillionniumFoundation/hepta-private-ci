@@ -1852,6 +1852,15 @@ mod tests {
                         .is_none(),
                     "no later valid terminal may cross the malformed lifecycle gap"
                 );
+                assert!(
+                    client
+                        .request(ClientRequest::ThreadStart {
+                            request_id: RequestId::String("after-malformed-lifecycle".to_string()),
+                            params: ThreadStartParams::default(),
+                        })
+                        .await
+                        .is_err()
+                );
                 client
                     .shutdown()
                     .await
@@ -2281,7 +2290,7 @@ mod tests {
 
     #[tokio::test]
     async fn next_event_surfaces_lagged_markers() {
-        let (command_tx, _command_rx) = mpsc::channel(1);
+        let (command_tx, _) = mpsc::channel(1);
         let (event_tx, event_rx) = mpsc::unbounded_channel();
         let worker_handle = tokio::spawn(async {});
         event_tx

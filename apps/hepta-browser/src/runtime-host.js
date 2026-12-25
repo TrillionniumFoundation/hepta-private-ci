@@ -19,11 +19,15 @@ import {
 } from "./runtime-contract.js";
 import { callWithDeadline, exclusive } from "./runtime-boundary.js";
 import { normalizePageObservation } from "./semantic-observation.js";
+import { FilePersistedEffectReconciler } from "./persisted-reconciler.js";
+
+const SIGNED_PERSISTED_RECOVERY = "signed_observer_receipt_v2";
 
 export class BrowserProfileHost {
   #driver;
   #authority;
   #journal;
+  #persistedReconciler;
   #clock;
   #setTimer;
   #clearTimer;
@@ -37,6 +41,7 @@ export class BrowserProfileHost {
     driver,
     authority,
     journal,
+    persistedReconciler = null,
     clock = () => Date.now(),
     setTimer = (callback, delayMs) => {
       const handle = setTimeout(callback, delayMs);
@@ -73,6 +78,10 @@ export class BrowserProfileHost {
         throw new TypeError(`journal.${method} must be a function`);
       }
     }
+    if (persistedReconciler !== null &&
+        !(persistedReconciler instanceof FilePersistedEffectReconciler)) {
+      throw new TypeError("persistedReconciler must be a configured file observer");
+    }
     if (typeof clock !== "function")
       throw new TypeError("clock must be a function");
     if (typeof setTimer !== "function" || typeof clearTimer !== "function") {
@@ -84,6 +93,7 @@ export class BrowserProfileHost {
     this.#driver = driver;
     this.#authority = authority;
     this.#journal = journal;
+    this.#persistedReconciler = persistedReconciler;
     this.#clock = clock;
     this.#setTimer = setTimer;
     this.#clearTimer = clearTimer;
@@ -551,6 +561,12 @@ export class BrowserProfileHost {
 
   async reconcilePersistedOperation(input) {
     requireRecord(input, "input");
+    if (input.recoveryMode !== undefined) {
+      if (input.recoveryMode !== SIGNED_PERSISTED_RECOVERY) {
+        throw new TypeError("persisted recovery mode is not registered");
+      }
+      return this.#reconcileSignedPersistedOperation(input);
+    }
     const profileId = stableId(input.profileId, "profileId");
     const generation = positiveInteger(input.generation, "generation");
     const operationId = stableId(input.operationId, "operationId");
@@ -640,6 +656,131 @@ export class BrowserProfileHost {
         }),
       });
       return receipt;
+    });
+  }
+
+  async #reconcileSignedPersistedOperation(input) {
+    const allowed = new Set([
+      "recoveryMode", "profileId", "principalId", "generation", "operationId",
+      "requestDigest", "semanticDigest", "expectedDocumentDigest",
+    ]);
+    if (Object.keys(input).some((name) => !allowed.has(name))) {
+      throw new TypeError("signed persisted recovery contains unknown fields");
+    }
+    const recovery = {
+      profileId: stableId(input.profileId, "profileId"),
+      principalId: stableId(input.principalId, "principalId"),
+      generation: positiveInteger(input.generation, "generation"),
+      operationId: stableId(input.operationId, "operationId"),
+    };
+    for (const name of ["requestDigest", "semanticDigest", "expectedDocumentDigest"]) {
+      if (input[name] !== undefined) recovery[name] = digest(input[name], name);
+    }
+    Object.freeze(recovery);
+    return exclusive(this.#locks, recovery.profileId, async () => {
+      // This is an explicit post-host-loss observation path. A retained live
+      // profile must continue through its original owner and reply route.
+      if (this.#profiles.has(recovery.profileId) ||
+          this.#openingProfiles.has(recovery.profileId)) {
+        throw new TypeError("signed persisted recovery cannot replace a retained profile");
+      }
+      const durable = await this.#journal.getOperation(
+        recovery.profileId, recovery.generation, recovery.operationId,
+      );
+      if (!durable) throw new TypeError("persisted operation does not exist");
+      if (durable.profileId !== recovery.profileId ||
+          durable.generation !== recovery.generation ||
+          durable.operationId !== recovery.operationId ||
+          durable.principalId !== recovery.principalId) {
+        throw new TypeError("principal or operation does not match persisted identity");
+      }
+      const identity = Object.freeze({
+        profileId: recovery.profileId,
+        profileGeneration: recovery.generation,
+        operationId: recovery.operationId,
+        requestDigest: digest(durable.requestDigest, "durable requestDigest"),
+        semanticDigest: digest(durable.semanticDigest, "durable semanticDigest"),
+        finalPayloadDigest: digest(durable.finalPayloadDigest, "durable finalPayloadDigest"),
+      });
+      for (const [name, value] of [
+        ["requestDigest", identity.requestDigest],
+        ["semanticDigest", identity.semanticDigest],
+        ["expectedDocumentDigest", durable.documentDigest],
+      ]) {
+        if (recovery[name] !== undefined && recovery[name] !== value) {
+          throw new TypeError("signed persisted recovery changed immutable identity");
+        }
+      }
+      const unavailable = (reason) => indeterminateReceipt(
+        recovery.profileId, recovery.operationId, identity.semanticDigest, reason,
+      );
+      if (this.#persistedReconciler === null) {
+        return unavailable("authenticated_persisted_receipt_unavailable");
+      }
+      let observed;
+      try {
+        observed = await callWithDeadline({
+          call: (value, context) =>
+            FilePersistedEffectReconciler.prototype.observe.call(
+              this.#persistedReconciler, value, context,
+            ),
+          payload: identity,
+          now: this.#clock,
+          deadlineMs: this.#clock() + this.#driverCallTimeoutMs,
+          timeoutCapMs: this.#driverCallTimeoutMs,
+          abortable: true,
+          timeoutName: "persisted observer",
+        });
+      } catch (error) {
+        // Invalid or unavailable external proof never rewrites durable state.
+        return unavailable(
+          (error?.name === "BrowserDriverTimeoutError" ||
+           error?.name === "BrowserAuthorityTimeoutError")
+            ? "persisted_reconcile_timeout"
+            : "persisted_reconcile_error",
+        );
+      }
+      if (observed.terminalObserved !== true) {
+        return unavailable("authenticated_persisted_receipt_unavailable");
+      }
+      if (observed.operationId !== identity.operationId ||
+          observed.requestDigest !== identity.requestDigest ||
+          observed.semanticDigest !== identity.semanticDigest) {
+        throw new TypeError("signed observer returned a different operation");
+      }
+      if (durable.terminalObserved === true &&
+          (durable.status !== observed.status ||
+           durable.outcomeDigest !== observed.outcomeDigest)) {
+        throw new TypeError("signed observer conflicts with the retained terminal result");
+      }
+      const receipt = this.#effectReceipt(
+        recovery.profileId, recovery.operationId, identity.semanticDigest, observed,
+      );
+      // Preserve all V1 immutable extensions. The signed proof stays in its
+      // original receipt file; it is not a new mutable journal field.
+      const record = Object.fromEntries(
+        Object.entries(durable).filter(([name]) => ![
+          "kind", "networkAuthority", "filesystemAuthority", "credentialExportAuthority",
+        ].includes(name)),
+      );
+      if (durable.terminalObserved !== true) {
+        record.status = receipt.status;
+        record.outcomeDigest = receipt.outcomeDigest;
+        record.terminalObserved = receipt.terminalObserved;
+        record.observationReason = receipt.observationReason;
+      }
+      // For an existing terminal this is an exact idempotent observation.
+      // The journal rechecks the complete identity and terminal monotonicity.
+      await this.#journal.recordObservation(record);
+      return freezeResult({
+        ...this.#receiptFromDurable(record),
+        recoveryMode: SIGNED_PERSISTED_RECOVERY,
+        terminalEvidenceDigest: observed.evidenceDigest,
+        observerId: observed.observerId,
+        observerGeneration: observed.observerGeneration,
+        observedAtUnixMs: observed.observedAtUnixMs,
+        frontierDigest: observed.frontierDigest,
+      });
     });
   }
 

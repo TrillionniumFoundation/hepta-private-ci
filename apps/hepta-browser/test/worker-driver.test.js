@@ -92,6 +92,25 @@ function fakeLauncher({
             default:
               throw new Error(`unexpected fake worker request ${request.kind}`);
           }
+          if (request.kind === "dispatch") {
+            child.stdout.write(
+              encodeWorkerFrame(
+                buildWorkerFrame({
+                  sessionId: request.sessionId,
+                  generation: request.generation,
+                  sequence: sequence++,
+                  kind: "dispatch_boundary",
+                  requestId: request.requestId,
+                  payload: {
+                    localDispatchCrossed: true,
+                    requestKind: request.kind,
+                    requestPayloadDigest: request.payloadDigest,
+                    requestSequence: request.sequence,
+                  },
+                }),
+              ),
+            );
+          }
           const encoded = encodeWorkerFrame(
             buildWorkerFrame({
               sessionId: request.sessionId,
@@ -177,7 +196,7 @@ test("artifact-bound subprocess driver uses only the private framed channel", as
   assert.equal(stopped.stopped, true);
 });
 
-test("dispatch returns at local pipe write without waiting for worker execution response", async () => {
+test("dispatch returns at worker admission without waiting for worker execution response", async () => {
   const held = {};
   const { driver, started } = await preparedDriver({
     launcher: fakeLauncher({ holdDispatchResponse: held }),
@@ -196,7 +215,7 @@ test("dispatch returns at local pipe write without waiting for worker execution 
   assert.equal(dispatched.terminalObserved, false);
   assert.equal(typeof held.release, "function");
 
-  // Only after the authority/local-dispatch boundary has returned do we allow
+  // Only after the worker admission boundary has returned do we allow
   // the worker's execution response to arrive. Reconciliation then observes
   // terminality through a distinct request.
   held.release();

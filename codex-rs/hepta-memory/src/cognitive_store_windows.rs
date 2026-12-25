@@ -254,6 +254,22 @@ pub(super) fn publish_active_database(
     result
 }
 
+// Validate the existing database after SQLite work without creating objects or
+// changing their owner, ACL, or bytes.
+pub(super) fn verify_database_file(path: &Path) -> Result<(), CognitiveStoreError> {
+    let root = path
+        .parent()
+        .ok_or_else(|| unavailable("cognitive database has no parent"))?;
+    let name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| unavailable("cognitive database has no normal UTF-8 filename"))?;
+    let directory = open_existing_private_state_directory(root).map_err(unavailable)?;
+    let _file =
+        open_private_state_child(&directory, name, PrivateFileAccess::Read).map_err(unavailable)?;
+    Ok(())
+}
+
 #[cfg(test)]
 #[path = "cognitive_store_windows_tests.rs"]
 mod tests;

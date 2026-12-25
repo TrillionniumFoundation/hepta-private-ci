@@ -378,6 +378,8 @@ mod automation_effect_payload;
 #[cfg(all(test, unix))]
 mod automation_predispatch_export;
 mod automation_recovery;
+#[cfg(any(unix, windows))]
+mod browser_revocation_feed;
 mod browser_servo;
 #[cfg(all(unix, feature = "cell-split-operator-bridge"))]
 mod cell_split_execution;
@@ -634,6 +636,10 @@ pub use android_runtime::AgentdAndroidTextDevice;
 pub use android_runtime::AndroidRuntimeAttempt;
 pub use android_runtime::prepare_android_runtime_target;
 pub use authbus_ingress::authbus_text_claims;
+#[cfg(any(unix, windows))]
+pub use browser_revocation_feed::BrowserRevocationFeed;
+#[cfg(any(unix, windows))]
+pub use browser_revocation_feed::BrowserRevocationFeedError;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
 pub use browser_servo::BrowserServoError;

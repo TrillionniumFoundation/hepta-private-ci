@@ -72,6 +72,38 @@ function latch() {
   return { promise, resolve };
 }
 
+function beforeCompletion(progress, completion, message) {
+  return Promise.race([
+    progress,
+    completion.then(() => {
+      throw new Error(message);
+    }),
+  ]);
+}
+
+function controlledOwnerDeadline(t) {
+  // This suite observes ownership, not filesystem latency. Keep the real
+  // artifact read, private copy and sync, but advance the existing 200 ms
+  // deadline only after the fixture has observed the actual stop request.
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  return async (running) => {
+    let settled = false;
+    const settlement = running.then(
+      () => {
+        settled = true;
+      },
+      () => {
+        settled = true;
+      },
+    );
+    t.mock.timers.tick(199);
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(settled, false, "same-owner cleanup must retain its deadline");
+    t.mock.timers.tick(1);
+    await settlement;
+  };
+}
+
 function serviceOwner(
   t,
   driver,
@@ -339,17 +371,23 @@ for (const closure of ["EOF", "error"]) {
     `actual service ${closure} retains the same child and profile after ACK until exit and matching close`,
     { timeout: 3000 },
     async (t) => {
+      const expireCleanup = controlledOwnerDeadline(t);
       const { driver, controls, bytes } = await worker(t);
       const f = serviceOwner(t, driver);
       await f.read("open_profile", OPEN);
       const originalError = new Error("controlled Agentd channel failure");
       if (closure === "EOF") f.end();
       else f.fail(originalError);
-      await controls.ack.promise;
+      await beforeCompletion(
+        controls.ack.promise,
+        f.running,
+        "service completed before the same worker acknowledged stop",
+      );
       assert.deepEqual(
         await readFile(join(controls.profileDir, ".verified-worker")),
         bytes,
       );
+      await expireCleanup(f.running);
       await assert.rejects(f.running, (error) => {
         if (closure === "error") {
           assert(error instanceof AggregateError);
@@ -395,16 +433,26 @@ test(
   "EOF cleanup reaches the preparing owner before a successful start can enter the host Map",
   { timeout: 3000 },
   async (t) => {
+    const expireCleanup = controlledOwnerDeadline(t);
     const { driver, controls, bytes, finish } = await worker(t, {
       holdStart: true,
     });
     const f = serviceOwner(t, driver);
-    await f.request("open_profile", OPEN);
-    await controls.start.promise;
+    const opening = f.read("open_profile", OPEN);
+    await beforeCompletion(
+      controls.start.promise,
+      opening,
+      "held worker start completed before the fixture observed its request",
+    );
     const pendingAdmission = f.host.navigateOrAct(OPERATION);
     pendingAdmission.catch(() => {});
     f.end();
-    await controls.ack.promise;
+    await beforeCompletion(
+      controls.ack.promise,
+      f.running,
+      "service completed before the preparing worker acknowledged stop",
+    );
+    await expireCleanup(f.running);
     await assert.rejects(f.running, AggregateError);
     await assert.rejects(pendingAdmission, /not open/);
     assert.deepEqual(

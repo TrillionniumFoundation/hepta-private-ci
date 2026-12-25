@@ -13,7 +13,7 @@ pub(super) struct HostFixture {
     pub(super) state: Arc<AgentdState>,
     pub(super) host: Arc<ObjectiveRuntimeHost>,
     pub(super) registry: FleetRegistry,
-    pub(super) authority: tempfile::TempDir,
+    pub(super) authority: crate::intelligence_authority_test_support::AuthorityDirectory,
     pub(super) owner: tempfile::TempDir,
     key: SigningKey,
     trust_file: PathBuf,

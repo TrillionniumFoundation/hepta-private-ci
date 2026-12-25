@@ -45,6 +45,10 @@ mod bootstrap_crash;
 #[path = "cognitive_store_recovery_windows_fixture.rs"]
 mod windows_fixture;
 
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_frozen_tests.rs"]
+mod frozen_sources;
+
 struct RecoveryVerifier;
 
 impl crate::ProductionAuthorityVerifier for RecoveryVerifier {
