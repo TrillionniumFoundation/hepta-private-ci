@@ -1,0 +1,99 @@
+--- a/run_owner_fields.py
++++ b/run_owner_fields.py
+@@ -1,4 +1,4 @@
+-"""Nine frozen stdlib file/control tests; no Owner, neural backend or model dispatch."""
++"""Original nine plus one remaining-budget file test; no Owner or model dispatch."""
+ import time
+ START = time.monotonic()
+ START_NS = time.monotonic_ns()
+@@ -13,7 +13,7 @@
+ import tempfile
+ import unittest
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-audio-owner-lifecycle-fixture-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-audio-owner-lifecycle-fixture-282018167c22-v2")
+ SOURCE, OUTPUT = ROOT / "source_v1", ROOT / "result_v1"
+ PYTHON = {"bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+ SOURCES = {
+@@ -22,8 +22,8 @@
+         "sha256": "59a70fcd20fb23923f1e06c76361ffc70aefe26ffb13253c30220e0537a5e0a7"
+     },
+     "audio_mailbox.py": {
+-        "bytes": 5370,
+-        "sha256": "22392693a77e77e09e5497b0e7146527169240e130398de47c6eeb4f257f5658"
++        "bytes": 5648,
++        "sha256": "08eba37db9a04370ef6d197abf13c607134958d00d04967f0cdf2c6b1a66db4e"
+     },
+     "audio_memory.py": {
+         "bytes": 6038,
+@@ -38,12 +38,16 @@
+         "sha256": "54fe8199a9eaec73e2cb3c9489d412e4e9a2c0e32e5e6de571a704c4f49aa8f3"
+     },
+     "test_audio_owner_control.py": {
+-        "bytes": 7547,
+-        "sha256": "cd4b24978238af4fc79a831d6052a3402dda35dbc4a0b8d3563e1db1ba8ed12c"
++        "bytes": 8326,
++        "sha256": "ab970c81f451d58e9164682d95b8f512c380d280d98c85e04f99feeb7e4b8a1e"
+     },
+     "CANDIDATE_MANIFEST.json": {
+         "bytes": 8968,
+         "sha256": "abfb1c781fabb7322c9395d677e2aa5e4b3fdce476e60bf8d40f34184159a5ea"
++    },
++    "REVISION_MANIFEST.json": {
++        "bytes": 2152,
++        "sha256": "defbc21c1f474270244f79e0997ec0473240991c6633cc252e83f368a1182646"
+     }
+ }
+ NAMES = [
+@@ -55,7 +59,8 @@
+     "test_complete_wait_is_not_model_success",
+     "test_real_file_symlink_is_rejected",
+     "test_reaped_cumulative_peak_requires_original_wait",
+-    "test_manifest_weights_digest_uses_the_same_checkpoint_projection"
++    "test_manifest_weights_digest_uses_the_same_checkpoint_projection",
++    "test_remaining_budget_is_reserved_before_payload_read"
+ ]
+ READ = {"calls":0,"returned_bytes":0,"file_attempts":0}
+ CLEANUP, OBSERVED, FIRST_TEST_ERROR = [], [], []
+@@ -214,7 +219,7 @@
+     OUTPUT.mkdir(mode=0o700)
+     deadline, final = START + 20, START + 27
+     text = BoundedText()
+-    result = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.v1","passed":False,"first_error":None,
++    result = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.v2","passed":False,"first_error":None,
+               "cases":CASES,"cleanup_errors":CLEANUP,"source_observations":OBSERVED,
+               "source_reads":READ,"source_before":{},"source_after":{},
+               "backend_or_model_or_decoder_calls":0,"rust_compilation":False}
+@@ -245,19 +250,20 @@
+         tempfile.tempdir = str(temporary_parent)
+         result["fixture_directory"] = str(temporary_parent)
+         result["candidate_manifest_pin"] = SOURCES["CANDIDATE_MANIFEST.json"]
++        result["revision_manifest_pin"] = SOURCES["REVISION_MANIFEST.json"]
+         suite = unittest.TestSuite(module.AudioOwnerControlCases(name) for name in NAMES)
+-        need(suite.countTestCases() == 9, "exact_nine_tests")
++        need(suite.countTestCases() == 10, "exact_ten_tests")
+         actual = unittest.TextTestRunner(stream=text,verbosity=2,failfast=True,
+                                         resultclass=Recorded).run(suite)
+         for case in CASES:
+             if case["status"] == "started":
+                 case["status"] = "incomplete"
+         result["tests_run"] = actual.testsRun
+-        result["passed"] = actual.wasSuccessful() and actual.testsRun == 9 and all(
++        result["passed"] = actual.wasSuccessful() and actual.testsRun == 10 and all(
+             c["status"] == "passed" for c in CASES)
+         if not result["passed"]:
+             result["first_error"] = FIRST_TEST_ERROR[0] if FIRST_TEST_ERROR else {
+-                "type":"TestFailure","message":"frozen nine cases incomplete or failed"}
++                "type":"TestFailure","message":"frozen nine plus one cases incomplete or failed"}
+         result["modules_after_tests"] = module_origins()
+         need(time.monotonic() < deadline, "work_completion_deadline")
+     except BaseException as error:
+@@ -306,7 +312,7 @@
+         need(time.monotonic() < final, "post_stdout_deadline")
+         return 0 if result["passed"] else 1
+     except BaseException as error:
+-        late = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.finalization-failed.v1",
++        late = {"schema":"ndu.audio-owner.lifecycle-file-fixtures.finalization-failed.v2",
+                 "passed":False,"first_error":result.get("first_error") or
+                     {"type":type(error).__name__,"message":str(error)},
+                 "late_error":{"type":type(error).__name__,"message":str(error)},
