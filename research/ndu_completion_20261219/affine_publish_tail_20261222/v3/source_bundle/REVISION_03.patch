@@ -1,0 +1,186 @@
+--- a/source/hia_affine_publish_tail_projection.py
++++ b/source/hia_affine_publish_tail_projection.py
+@@ -1,26 +1,28 @@
++"""Finite word-ledger reduction of complete external-byte and return goals.
+-"""Finite word-ledger reduction of the complete external-byte tail goal.
+ 
++No solver is called here.  Both reduced queries check every spatial guard;
+-No solver is called here.  The reduced query checks every spatial guard;
+ the five initial word equalities are the unchanged final five of model.h.
+ """
+ from .hia_safe_core import require
+ from .hia_affine_publish_tail_binding import TEMPLATE
+ 
++METHOD = "exact-word-ledger-byte-and-epilogue-projection.v2"
++RETURN_COMPONENTS = ("rax","rdx","rsp","rbp","return_pc","rbx","r12","r13","r14","r15")
+-METHOD = "exact-word-ledger-private-stack-projection.v1"
+ INITIAL_OFFSETS = (-2416, -2408, -8, 0, 8)
+ FRAME_OFFSETS = (-3384, -3376, -3368, -3360, -3344, -2864, -2544,
+                  -2528, -2512, -2496, -2416, -2408, -8, 0, 8)
+ LIMITS = {"events":25, "loads":13, "stores":12, "private_stores":10,
+           "external_stores":2, "rewrites":64, "structural_byte_terms":256,
++          "observation_selects":2, "guards":17, "return_values":10, "display_bytes":8192}
+-          "observation_selects":2, "guards":17, "display_bytes":8192}
+ 
+ 
++def reduce_tail_goals(model, row, original_wrong_return):
+-def reduce_external_goal(model, row):
+     z, b, f = model.z, model.bv, model.frame
+     counts = {name:0 for name in LIMITS}
+     state = {"method":METHOD, "complete":False, "phase":"initial",
+              "first_error":None, "counts":counts, "events":[], "rewrite_returns":0,
++             "original_formula_submitted":False, "original_return_formula_submitted":False,
++             "original_return_goal_checked":False, "return_components":[],
+-             "original_formula_submitted":False,
+              "uses_original_caller_assumptions":28,
+              "new_solver_checks":0,
+              "whole_external_address_domain_retained":True}
+@@ -146,18 +148,39 @@
+         outside = z.Not(model.inside(model.address,1,model.stack_lo,model.stack_hi))
+         mismatch = z.And(outside,z.Select(projected,model.address) !=
+                                  z.Select(model.spec,model.address))
++        state["phase"] = "complete_return_projection"
++        r = row["registers"]
++        require(tuple(model.initial_saved) == RETURN_COMPONENTS[5:],
++                "tail projection unchanged five preserved registers")
++        actual = (r["rax"],r["rdx"],r["rsp"],r["rbp"],row["return_pc"],
++                  *(r[name] for name in RETURN_COMPONENTS[5:]))
++        expected = (b(256),model.result,f+b(16),model.saved_rbp,model.return_pc,
++                    *(model.initial_saved[name] for name in RETURN_COMPONENTS[5:]))
++        require(type(original_wrong_return) is list and len(original_wrong_return) == 10
++                and z.Or(*(a != e for a,e in zip(actual,expected))).eq(
++                    z.Or(*original_wrong_return)),
++                "tail projection complete original return goal identity")
++        state["original_return_goal_checked"] = True
++        return_mismatch = []
++        for name,a,e in zip(RETURN_COMPONENTS,actual,expected):
++            tick("return_values")
++            return_mismatch.append(normal(a) != e)
++            state["return_components"].append(name)
++        require(state["rewrite_returns"] == 64 and counts == {"events":25,"loads":13,"stores":12,"private_stores":10,
++                "external_stores":2,"rewrites":64,"structural_byte_terms":256,
++                "observation_selects":2,"guards":17,"return_values":10,
++                "display_bytes":counts["display_bytes"]},
+-        require(state["rewrite_returns"] == 54 and counts == {"events":25,"loads":13,"stores":12,"private_stores":10,
+-                "external_stores":2,"rewrites":54,"structural_byte_terms":256,
+-                "observation_selects":2,"guards":17,"display_bytes":counts["display_bytes"]},
+                 "tail projection complete finite work")
++        guard_failure = z.Not(z.And(*guards))
++        goals = (z.Or(guard_failure,mismatch), z.Or(guard_failure,z.Or(*return_mismatch)))
+-        goal = z.Or(z.Not(z.And(*guards)),mismatch)
+         state.update(complete=True,phase="complete",guards_are_query_goals_not_assumptions=True,
+                      initial_word_equalities=5,canonical_frame_words=15,
+                      full_original_memory_chain_checked=True,ordered_external_writes=2,
+                      private_callee_projection_requires_original_query_3=True,
++                     complete_return_ABI_retained=True,
++                     semantic_rule="each original mismatch implies guard failure or its projected mismatch")
+-                     semantic_rule="original mismatch implies guard failure or projected mismatch")
+         model.checkpoint()
++        return goals
+-        return goal
+     except BaseException as exc:
+         state["complete"] = False
+         state["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+--- a/source/hia_affine_publish_tail_goals.py
++++ b/source/hia_affine_publish_tail_goals.py
+@@ -1,6 +1,6 @@
+ """Fixed main goals plus three countermodels; no extra solver checks."""
+ from .hia_safe_core import require
++from .hia_affine_publish_tail_projection import reduce_tail_goals
+-from .hia_affine_publish_tail_projection import reduce_external_goal
+ 
+ QUERIES = (
+     ("tail_contract_nonvacuous", "sat"),
+@@ -39,9 +39,10 @@
+                     r["rsp"] != f+b(16), r["rbp"] != model.saved_rbp,
+                     normal["return_pc"] != model.return_pc]
+     wrong_return.extend(r[name] != value for name, value in model.initial_saved.items())
++    external_goal, return_goal = reduce_tail_goals(model, normal, wrong_return)
+     goals = [
+         model.true, z.Or(*normal["faults"], *wrong_call),
++        callee_bad, readback, external_goal, return_goal,
+-        callee_bad, readback, reduce_external_goal(model, normal), z.Or(*wrong_return),
+     ]
+     for mutation in ("offset_8", "completion_0", "return_255"):
+         changed = model.run(code, mutation)
+--- a/source/hia_affine_publish_tail_proof.py
++++ b/source/hia_affine_publish_tail_proof.py
+@@ -13,7 +13,8 @@
+ from .hia_affine_publish_tail_binding import PROFILE, bind_publication_tail
+ from .hia_affine_publish_tail_model import TailModel, MODEL_LIMITS
+ from .hia_affine_publish_tail_goals import QUERIES, obligations
++from .hia_affine_publish_tail_projection import (METHOD as PROJECTION_METHOD,
++    LIMITS as PROJECTION_LIMITS, RETURN_COMPONENTS)
+-from .hia_affine_publish_tail_projection import METHOD as PROJECTION_METHOD, LIMITS as PROJECTION_LIMITS
+ from .hia_affine_publish_tail_evidence import consume_buffer_evidence
+ 
+ SCHEMA = "hepta.hia.affine-publish-tail-validation.v1"
+@@ -114,6 +115,7 @@
+             "projection_certificate":getattr(model,"projection_certificate",None),
+             "memory_ledger_events":getattr(model,"memory_ledger_events",None),
+             "original_external_byte_formula_direct_solver_result":None,
++            "original_return_slot_formula_direct_solver_result":None,
+             "model_initialization_complete":model_initialized,
+             "complete_model_runs":getattr(model,"complete_runs",None),
+             "caller_assumptions_count":None if not hasattr(model,"h") else len(model.h),
+@@ -149,8 +151,9 @@
+             row = dict(index=i,name=name,expected=expected,
+                 query_file="tail-"+str(i).zfill(2)+"-"+name+".smt2",
+                 started=False,returned=False,result=None,negative_control=i>=6)
++            if i in (4,5):
+-            if i == 4:
+                 row["formula_reduction"] = dict(method=PROJECTION_METHOD,
++                    target=("external_byte" if i == 4 else "return_slot_and_epilogue"),
+                     complete=model.projection_certificate["complete"],
+                     same_28_assumptions=True,guards_added_to_assumptions=False,
+                     original_formula_submitted=False,requires_complete_nine_obligations=True)
+--- a/source/hia_affine_publish_tail_receipt.py
++++ b/source/hia_affine_publish_tail_receipt.py
+@@ -8,7 +8,8 @@
+ from .hia_affine_publish_tail_binding import PROFILE, TEXT_SHA256, CALLEE_SHA256
+ from .hia_affine_publish_tail_evidence import PLAN_SHA256
+ from .hia_affine_publish_tail_proof import (SCHEMA, STATUS, LIMITS, ASSUMPTIONS,
++    NEW_NAMES, QUERIES, LEAF_RETAINED, EXTRA_RETAINED, PROJECTION_METHOD, PROJECTION_LIMITS,
++    RETURN_COMPONENTS)
+-    NEW_NAMES, QUERIES, LEAF_RETAINED, EXTRA_RETAINED, PROJECTION_METHOD, PROJECTION_LIMITS)
+ 
+ FALSE_CLAIMS = ("whole_f0_lowering_refinement", "whole_affine_lowering_refinement",
+     "caller_reachability_proved", "machine_checked_hardware_ISA_refinement",
+@@ -52,9 +53,14 @@
+             and proof["projection_limits"] == PROJECTION_LIMITS
+             and proof["memory_ledger_events"] == 100
+             and proof["original_external_byte_formula_direct_solver_result"] is None
++            and proof["original_return_slot_formula_direct_solver_result"] is None
+             and certificate["complete"] is True and certificate["first_error"] is None
+             and certificate["method"] == PROJECTION_METHOD and certificate["phase"] == "complete"
++            and certificate["rewrite_returns"] == 64
++            and certificate["original_return_formula_submitted"] is False
++            and certificate["original_return_goal_checked"] is True
++            and certificate["return_components"] == list(RETURN_COMPONENTS)
++            and certificate["complete_return_ABI_retained"] is True
+-            and certificate["rewrite_returns"] == 54
+             and certificate["original_formula_submitted"] is False
+             and certificate["guards_are_query_goals_not_assumptions"] is True
+             and certificate["whole_external_address_domain_retained"] is True
+@@ -63,8 +69,8 @@
+             and len(certificate["events"]) == 25,
+             "tail complete word-ledger projection certificate")
+     expected_projection = dict(events=25,loads=13,stores=12,private_stores=10,
++        external_stores=2,rewrites=64,structural_byte_terms=256,
++        observation_selects=2,guards=17,return_values=10)
+-        external_stores=2,rewrites=54,structural_byte_terms=256,
+-        observation_selects=2,guards=17)
+     require(set(certificate["counts"]) == set(PROJECTION_LIMITS)
+             and all(certificate["counts"][k] == v for k,v in expected_projection.items())
+             and type(certificate["counts"]["display_bytes"]) is int
+@@ -107,8 +113,9 @@
+                 and type(row["timeout_ms_requested"]) is int
+                 and 1 <= row["timeout_ms_requested"] <= 20000
+                 and row["assertion_count"] == 29, "tail actual query outcome:"+name)
++        if i in (4,5):
+-        if i == 4:
+             require(row["formula_reduction"] == dict(method=PROJECTION_METHOD,complete=True,
++                    target=("external_byte" if i == 4 else "return_slot_and_epilogue"),
+                     same_28_assumptions=True,guards_added_to_assumptions=False,
+                     original_formula_submitted=False,requires_complete_nine_obligations=True),
+                     "tail reduced query cannot impersonate original direct solver result")
