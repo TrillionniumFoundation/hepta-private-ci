@@ -1,0 +1,193 @@
+{
+  "additional_storage_only_cases": 3,
+  "changes": [
+    {
+      "new": {
+        "bytes": 5913,
+        "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
+      },
+      "old": {
+        "bytes": 4779,
+        "sha256": "68536a58591ce93d400bc28649c9e7246de3d60b4ed71c64de785073954d3522"
+      },
+      "path": "PROTOCOL.json"
+    },
+    {
+      "new": {
+        "bytes": 5810,
+        "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
+      },
+      "old": {
+        "bytes": 4488,
+        "sha256": "97ea0924f2dc806ecabced2ad3539242c4d5f2ed66f51158a4528fff3e3b3530"
+      },
+      "path": "REPRODUCE.md"
+    },
+    {
+      "new": {
+        "bytes": 3567,
+        "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+      },
+      "old": {
+        "bytes": 3407,
+        "sha256": "8cb3c336a1792860b5c07185b22c429ca26f1ac9196309684b44b6f79a401c91"
+      },
+      "path": "SOURCE_MANIFEST.json"
+    },
+    {
+      "new": {
+        "bytes": 2218,
+        "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
+      },
+      "old": {
+        "bytes": 1765,
+        "sha256": "354829aa203edc3b4048094aea2e51675b6ac5fc3edb084b0a916933cc951f04"
+      },
+      "path": "SOURCE_PROVENANCE.json"
+    },
+    {
+      "new": {
+        "bytes": 10231,
+        "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
+      },
+      "old": {
+        "bytes": 9448,
+        "sha256": "061e1744d126d12f523b21f7f2abaafeeb4747669480a3d52dce34034540ca90"
+      },
+      "path": "THEORY_ZH.md"
+    },
+    {
+      "new": {
+        "bytes": 480,
+        "sha256": "eaad3347487e699a9ac699d07c8b071751431e8a42f47f379331a595ee06d7ee"
+      },
+      "old": {
+        "bytes": 480,
+        "sha256": "5f5b2a88819ca32d7fb63701eaa0d4767c38bb2612ec2403162469d5fb1c9b82"
+      },
+      "path": "execution/EXECUTOR_MANIFEST.json"
+    },
+    {
+      "new": {
+        "bytes": 1775,
+        "sha256": "73c9d44ef9d0f0db24e81f1018813dd1c6f3100d28ad4c793201b7f8482fa3aa"
+      },
+      "old": {
+        "bytes": 1605,
+        "sha256": "7dbe5de2fe72e164d3120f96182794e9754370f70071d5faeaed90298e423d8e"
+      },
+      "path": "execution/PLAN_FIXED.json"
+    },
+    {
+      "new": {
+        "bytes": 2075,
+        "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
+      },
+      "old": {
+        "bytes": 1566,
+        "sha256": "68505bfcb6b5ed896a07755afb30f0441e22350fbaae1e9cbaac040dc79f29a2"
+      },
+      "path": "observation_ledger.py"
+    },
+    {
+      "new": {
+        "bytes": 3829,
+        "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
+      },
+      "old": null,
+      "path": "observation_retention_qualification.py"
+    },
+    {
+      "new": {
+        "bytes": 7283,
+        "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
+      },
+      "old": {
+        "bytes": 2744,
+        "sha256": "a370d4516dc37f223c274ac1f9eaa10aebef565c7a042cbcbb8048cb05788d47"
+      },
+      "path": "observation_store.py"
+    },
+    {
+      "new": {
+        "bytes": 5429,
+        "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
+      },
+      "old": {
+        "bytes": 5074,
+        "sha256": "36502f20bd358e5e68ec660455c6952c8bb776589bb0a0726a46c36e882106c0"
+      },
+      "path": "run_observation_qualification.py"
+    }
+  ],
+  "complete_return_bounds": {
+    "codec_array_bytes_max": 32768,
+    "codec_arrays_max": 64,
+    "intent_reserve_bytes": 4096,
+    "registered_array_bytes_max": 8288,
+    "return_event_reserve_bytes": 4096,
+    "return_reserve_bytes": 131072
+  },
+  "diff": {
+    "bytes": 24737,
+    "sha256": "556ab1a30d3485cd3f7be9184a954d9d7bc37ff8f4230c0318cf07c427bfbc06"
+  },
+  "limits": "reservation is a bounded registered-layout contract, not OS allocation or durable-storage guarantee; serialization/disk/fsync/native limits can still fail and are explicitly reported; later derived diagnostics are not conflated with registered returns",
+  "new_execution_count": 0,
+  "new_executor_manifest": {
+    "bytes": 480,
+    "sha256": "eaad3347487e699a9ac699d07c8b071751431e8a42f47f379331a595ee06d7ee"
+  },
+  "new_source_manifest": {
+    "bytes": 3567,
+    "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+  },
+  "not_executed": [
+    "candidate imports",
+    "NumPy import",
+    "storage-only cases",
+    "model or numerical qualification",
+    "old experiments",
+    "selection/evaluation",
+    "native/HIA"
+  ],
+  "old_source_manifest": {
+    "bytes": 3407,
+    "sha256": "8cb3c336a1792860b5c07185b22c429ca26f1ac9196309684b44b6f79a401c91"
+  },
+  "original_execution_count": 0,
+  "original_source_byte_identity_verified": true,
+  "peer_initial_review_sha256": "9306801bd17363589715a9afb0828e9354298cda1fd5062fb904b2cc81ce54ad",
+  "return_contract": "pre-call bounded reservation; increment entry only immediately before call; save complete returned object and verify fsync/readback before cooperative quota event; count completed computation separately from retained bytes",
+  "schema": "hepta.observation400.preexecution-retention-repair.v2",
+  "scientific_matrix_unchanged": {
+    "fd_scalar_comparisons": 36,
+    "forward_graphs": 37,
+    "omissions": 5,
+    "physical_tick_examples": 3552,
+    "refusals": 16,
+    "reverse_tick_examples": 672
+  },
+  "static_checks": {
+    "json_parsed": 5,
+    "python_ast_compile_without_import": 21
+  },
+  "storage_only_case_physical_calls": 0,
+  "unchanged_copied_dependencies": 4,
+  "unchanged_scientific_files": [
+    "observation_adjoint.py",
+    "observation_bayes.py",
+    "observation_contracts.py",
+    "observation_dependencies.py",
+    "observation_graph.py",
+    "observation_identity.py",
+    "observation_objective.py",
+    "observation_qualification_contracts.py",
+    "observation_qualification_math.py",
+    "observation_qualification_semantics.py",
+    "observation_terminal.py",
+    "qualification_fixture.py",
+    "execution/execute_once.py",
+    "execution/SUPERVISOR_SCOPE.md"
+  ]
+}
