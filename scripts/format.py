@@ -60,7 +60,9 @@ def is_starlark_file(path: str | Path) -> bool:
     return (
         name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
         or (name.startswith(("BUILD.", "WORKSPACE.")) and name.endswith(".bazel"))
-        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+        or name.endswith(
+            (".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky", ".bzl.in", ".sky.in")
+        )
     )
 
 
