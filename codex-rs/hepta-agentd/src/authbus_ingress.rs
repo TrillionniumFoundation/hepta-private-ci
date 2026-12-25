@@ -178,9 +178,10 @@ pub(crate) async fn submit(
         signature: hex_bytes::<64>(&request.signature_hex)?.into(),
     };
     let body = payload(&request.body)?;
+    let issuer = trust.issuer()?;
     let result = host
         .evidence
-        .enqueue_authbus_message(&trust.issuer()?, &message, &host.subject, host.scope, &body)
+        .enqueue_authbus_message(&issuer, &message, &host.subject, host.scope, &body)
         .await
         .map_err(|error| invalid(&error.to_string()))?;
     // Replay advancement and message insertion commit together. Before returning
