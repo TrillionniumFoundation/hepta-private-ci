@@ -573,6 +573,7 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
     assert!(revalidation < durable_stop);
     assert!(durable_stop < final_use_entry);
     assert!(final_use_entry < turn_start);
+    assert_eq!(source.matches("ClientRequest::TurnStart").count(), 1);
 }
 
 #[cfg(unix)]
