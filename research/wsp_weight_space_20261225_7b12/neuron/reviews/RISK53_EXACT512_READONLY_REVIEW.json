@@ -1,0 +1,24 @@
+{
+  "schema": "hepta-risk53-exact512-readonly-review-v1",
+  "completed": true,
+  "blocking_defect_found": false,
+  "source": {
+    "path": "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/runtime/risk53_exact_v1/generate_exact_hia.py",
+    "bytes": 12703,
+    "sha256": "d28d06ae591275a92aaffa582baaee411eb502b89d87e5968d5caf97ad588010"
+  },
+  "new_native_calls": 0,
+  "new_models": 0,
+  "checks": [
+    "Whole-row validation occurs before any apply write: sign in {0,1}, every input limb <=2^32-1, denominator nonzero, negative zero rejected, STOP numerator zero.",
+    "For radix B=2^32, product+old+carry <=(B-1)^2+2(B-1)=B^2-1; both sequential u64 additions also stay within this bound. Carry remains <=B-1.",
+    "At outer iteration i, previous iterations wrote at most index i+15. The final carry cell i+16 is previously untouched; assignment does not discard an existing digit.",
+    "Two 16-limb magnitudes multiply into exactly 32 limbs. Comparison starts at the most significant limb and strict greater returns false for equality.",
+    "Cross products use left numerator/right denominator and right numerator/left denominator, with strictly positive denominators. Same negative signs reverse comparison; differing signs use canonical zero handling.",
+    "Main starts best at validated STOP zero, scans action indices ascending and updates only for strict greater. Thus lowest-index ties match the teacher contract and current best is nonnegative."
+  ],
+  "scope": [
+    "Review establishes arithmetic structure for validated inputs; no native calls were rerun.",
+    "Negative/negative helper branch is mathematically correct on inspection but not claimed newly executed or covered through the STOP-zero public argmax path."
+  ]
+}
