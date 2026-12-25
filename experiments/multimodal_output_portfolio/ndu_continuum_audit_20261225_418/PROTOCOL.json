@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.ndu.continuous-local-consistency.audit.v1",
+  "execution_identity": "continuum_first_v1_418b8fb2f8fc",
+  "scientific_execution_started_when_frozen": false,
+  "purpose": "Audit the continuous-time interpretation of the frozen h=1 weighted recursive kernel without changing it",
+  "original_weighted_source_sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+  "decimal_precisions": [
+    100,
+    140
+  ],
+  "bisection_iterations": "4*precision+16 with representable endpoint stop",
+  "parameters": {
+    "y0": "2/5",
+    "mu": "7/100",
+    "r": "1/10",
+    "k": "1/25",
+    "a": "1/5",
+    "fee_rate": "3/100"
+  },
+  "probabilities": [
+    "1/5",
+    "1/2",
+    "4/5"
+  ],
+  "diffusive_Z": [
+    "0",
+    "3/10",
+    "7/10"
+  ],
+  "step_exponents": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "families": [
+    "A_quadratic_limit",
+    "B_bounded_tanh_limit",
+    "C_risk_disappears"
+  ],
+  "expected_local_configurations_per_precision": 567,
+  "local_generator_error_limit": "h",
+  "first_error_coefficient_error_limit": "h",
+  "cross_precision_absolute_tolerance": "1e-75",
+  "precision_identity_tolerance": "10**(-precision+15)",
+  "fixed_constant": "2/5",
+  "fixed_iteration_counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "rare_probability": "p=h",
+  "stop_and_fee_step_exponents": [
+    4,
+    6,
+    8,
+    10
+  ],
+  "stop_floor": "1/16",
+  "fixed_fee": "1/100",
+  "original_h1_comparison_tolerance": 2e-14,
+  "new_physical_generator_execution": false,
+  "training_or_policy_optimization": false,
+  "old_profile_admission_changed": false,
+  "global_BSDE_or_control_convergence_claimed": false,
+  "outward_rounded_machine_coverage_claimed": false,
+  "failure_policy": "Retain all records and failures; do not retune or rerun this identity"
+}
+
