@@ -1,0 +1,277 @@
+{
+  "schema": "hepta.canonical-reward.execution-budget.v1",
+  "source_only": true,
+  "inherited_IO_parent_blob": "95b64da29dfe387fca6602700b066cf0073200bd",
+  "source": {
+    "payloads": 23,
+    "payload_bytes": 297177,
+    "native_files": 25,
+    "native_bytes": 304907,
+    "full_before_after": true
+  },
+  "limits": {
+    "H_seconds": 300,
+    "work_seconds": 240,
+    "final_seconds": 280,
+    "memory_bytes": 2147483648,
+    "cpu_pct": 200,
+    "named_reads": 192,
+    "named_reserved_bytes": 201326592,
+    "output_write_bytes": 33554432,
+    "readback_bytes": 33554448,
+    "REWARD_RESULT_cap": 16777216,
+    "RESULT_cap": 6291456,
+    "metadata_cap": 65536
+  },
+  "named_IO": {
+    "account": "unchanged checked()",
+    "per_read_reservation": "expected bytes + 1 EOF sentinel before open/read",
+    "authorization_each_upper": 65536,
+    "qualification": {
+      "formula_reads": "2*(25 native source files +1 AUTH)",
+      "normal_reads": 52,
+      "formula_reserved_bytes": "2*(304907 +65536 +26)",
+      "normal_reserved_bytes_upper": 740938,
+      "actual_data_inputs": 0
+    },
+    "fold": {
+      "known_inputs": 10,
+      "known_input_bytes": 11357356,
+      "future_qualification_result_cap": 6291456,
+      "future_qualification_manifest_cap": 65536,
+      "all_inputs": 12,
+      "input_bytes_once_upper": 17714348,
+      "formula_reads": "2*(25 native source files +1 AUTH +12 inputs)",
+      "normal_reads": 76,
+      "formula_reserved_bytes": "2*(304907 +65536 +17714348 +38)",
+      "normal_reserved_bytes_upper": 36169658
+    },
+    "failed_reads": "Reservation is retained on short/failed reads; close errors and partial observations persist.",
+    "source_named_vs_runtime": "Named IO is separate from the unchanged Epoch 2GiB runtime ledger, output readbacks and in-memory NPZ decoding."
+  },
+  "runtime": {
+    "implementation_blob": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+    "unchanged": true,
+    "hard_preflight": "original14 critical + current libc/libm objects before import; full current module/maps files before and after numeric stage",
+    "file_cap": 2048,
+    "module_cap": 4096,
+    "open_cap": 4100,
+    "read_call_cap": 16384,
+    "bytes_cap": 2147483648,
+    "Reader_instances_max": 8,
+    "Reader_open_boundary": 512,
+    "root_scope": "same fixed physical venv, no substituted system interpreter"
+  },
+  "output": {
+    "names": {
+      "qualification": [
+        "RESULT.json",
+        "MANIFEST.json"
+      ],
+      "fold": [
+        "REWARD_RESULT.json",
+        "RESULT.json",
+        "MANIFEST.json"
+      ],
+      "late_failure": "FINALIZATION_FAILED.json",
+      "write_total_cap": 33554432,
+      "normal_write_reserves_65536_for_failure": true,
+      "complete_readback": true,
+      "fold_outputs_include_all_320_slots": true,
+      "scientific_favorable_sign_required": false
+    },
+    "qualification_normal_files": 2,
+    "fold_normal_files": 3,
+    "qualification_max_reserved_bytes": 6356992,
+    "qualification_with_late_failure_max": 6422528,
+    "fold_max_reserved_bytes": 23134208,
+    "fold_with_late_failure_max": 23199744,
+    "file_write_attempt_cap": 16,
+    "normal_reserve_for_emergency": 65536,
+    "readback_max_files": 16,
+    "readback_bytes_cap": 33554448,
+    "qualification_readback_upper": 6356994,
+    "fold_readback_upper": 23134211,
+    "late_failure_extra_readback_upper": 65537,
+    "serialization": "The per-file and whole-write caps are checked before write. Failure to serialize/write/read back is failure, not successful partial science. RESULT captures IO before its own write; terminal output includes later report IO."
+  },
+  "numeric": {
+    "qualification": {
+      "expected_cases": 12,
+      "returns": 7,
+      "expected_rejections": 5,
+      "case_table": [
+        {
+          "name": "R01_uniform_quarter_and_fee",
+          "outcome": "return",
+          "reward_exp": 1,
+          "error": null
+        },
+        {
+          "name": "R02_target_weight_normalizer",
+          "outcome": "return",
+          "reward_exp": 1,
+          "error": null
+        },
+        {
+          "name": "R03_wrong_token",
+          "outcome": "return",
+          "reward_exp": 1,
+          "error": null
+        },
+        {
+          "name": "R04_TI_cost_and_token",
+          "outcome": "return",
+          "reward_exp": 1,
+          "error": null
+        },
+        {
+          "name": "R05_two_leaf_physical_expectation",
+          "outcome": "return",
+          "reward_exp": 2,
+          "error": null
+        },
+        {
+          "name": "R06_same_input_comparison",
+          "outcome": "return",
+          "reward_exp": 0,
+          "error": null
+        },
+        {
+          "name": "R07_shared_mu_vertex_counterexample",
+          "outcome": "return",
+          "reward_exp": 0,
+          "error": null
+        },
+        {
+          "name": "R08_wrong_mass",
+          "outcome": "expected_rejection",
+          "reward_exp": 0,
+          "error": "reward_leaf_mass"
+        },
+        {
+          "name": "R09_zero_support_image",
+          "outcome": "expected_rejection",
+          "reward_exp": 0,
+          "error": "zero_mass_has_no_output"
+        },
+        {
+          "name": "R10_unbound_route_cost",
+          "outcome": "expected_rejection",
+          "reward_exp": 0,
+          "error": "observed_path_operation_counts"
+        },
+        {
+          "name": "R11_wrong_label_binding",
+          "outcome": "expected_rejection",
+          "reward_exp": 0,
+          "error": "reward_target_label_words"
+        },
+        {
+          "name": "R12_preoperation_budget",
+          "outcome": "expected_rejection",
+          "reward_exp": 0,
+          "error": "reward_work_cap"
+        }
+      ],
+      "score_calls": 9,
+      "normal_score_calls": 5,
+      "failed_score_calls": 4,
+      "comparison_calls": 2,
+      "budget_only_refusals": 1,
+      "reward_exp": 6,
+      "score_expression_reservations": 2145792,
+      "comparison_expression_reservations": 45056,
+      "total_expression_reservations": 2190848,
+      "word_decodes_reserved": 960,
+      "pixel_terms_reserved": 384,
+      "input_hash_bytes_reserved": 4680,
+      "fixture_overhead": {
+        "groups": 9,
+        "leaf_slots": 2880,
+        "prefix_nodes": 21,
+        "synthetic_call_records": 10,
+        "json_hashes": 9,
+        "target_hashes": 9,
+        "label_hashes": 9,
+        "deep_context_copies": 4,
+        "fixture_json_bytes_each_upper": 262144,
+        "copy_source_bytes_each_upper": 1048576,
+        "source": "bounded predeclared fixtures, not actual model calls or self-authenticating law proof"
+      },
+      "actual_H": null,
+      "actual_result": null
+    },
+    "actual_fold": {
+      "groups": 6,
+      "positive_leaves": 1920,
+      "reward_moment_exp": 1920,
+      "interval_counts": {
+        "ratio_calls": 1920,
+        "exp_interval_calls": 1920,
+        "integer_divide_calls": 94080,
+        "interval_multiply_calls": 111360,
+        "interval_add_calls": 94080,
+        "exp_nonconstant_terms": 92160,
+        "exp_squarings": 19200
+      },
+      "score_integer_expression_reservations": 23470080,
+      "comparison_calls": 2,
+      "comparison_context_pairs": 4,
+      "comparison_vertices": 4,
+      "comparison_integer_expression_reservations": 57344,
+      "all_integer_expression_reservations": 23527424,
+      "target_f64_copy_bytes": 3072,
+      "target_row_hash_bytes": 3616,
+      "target_hex_exports": 128,
+      "data_archive_hash_bytes": 312165,
+      "decoded_archives": 2,
+      "decoded_members": 8,
+      "decoded_numeric_payload_bytes": 1246560,
+      "decoded_NPY_bytes_source_upper": 1326656,
+      "new_network_forwards": 0,
+      "new_reverse_calls": 0,
+      "new_training_updates": 0,
+      "new_log": 0,
+      "new_LP": 0,
+      "new_RNG": 0
+    },
+    "counter_scope": "Integer expression units are precharged conservative blocks from frozen core, not counts of CPU instructions. interval_math counters include every entered exp on failed calls.",
+    "integer_bit_caps": {
+      "score": 8192,
+      "exact_output_ratio": 3584
+    },
+    "source_bounded_preparation": {
+      "archives": 2,
+      "members": 8,
+      "NPY_header_max": 10000,
+      "NPY_numeric_payload_bytes": 1246560,
+      "NPY_read_upper": 1326656,
+      "unchanged_decoder_cap_bytes": 16777216,
+      "unchanged_decoder_member_cap": 256,
+      "full_P_ids": 1078,
+      "full_C_ids": 512,
+      "full_C_fields_compared": 4,
+      "F32_to_F64_copy_bytes": 3072,
+      "target_row_hash_bytes": 3616,
+      "target_hex_exports": 128,
+      "decode_payload_hash_bytes": 1246560,
+      "data_gate_ID_hash_bytes": 12720,
+      "data_gate_four_field_tobytes_comparison_bytes": 1605632,
+      "archive_binding_hash_bytes": 312165,
+      "scope": "These are source-derived finite array/copy/hash bounds, distinct from network MAC and individual scalar counters; no header or label value was guessed."
+    }
+  },
+  "no_new_work": [
+    "model construction or forward",
+    "training update",
+    "reverse AD",
+    "LP",
+    "RNG draws",
+    "CE log",
+    "host exp/log"
+  ],
+  "deadline": "Both stages have independent work240/final280/H300 finite caps. No automatic retry or continuation after failure.",
+  "actual_qualification": null,
+  "actual_fold": null
+}
