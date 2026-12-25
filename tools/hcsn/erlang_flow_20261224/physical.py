@@ -23,7 +23,7 @@ class Physical(nn.Module):
             raise ValueError("positive widths and at least one layer required")
         self.clock = nn.Parameter(torch.full((len(self.layers),), -0.8))
 
-    def send(self, i, b, margin):
+    def send(self, i, b, margin, drive, h):
         return 6 * (b - 0.375)
 
     def observe(self, input_frame, state):
@@ -34,7 +34,8 @@ class Physical(nn.Module):
         u = input_frame
         for i, (layer, z) in enumerate(zip(self.layers, state, strict=True)):
             b, a, h = z.unbind(0)
-            margin = 0.36 - layer(u) - 3 * (b - h)
+            drive = layer(u)
+            margin = 0.36 - drive - 3 * (b - h)
             c, p, f = channels(margin)
             j = a * f
             rate = 0.05 + 0.6 * torch.sigmoid(self.clock[i])
@@ -47,7 +48,7 @@ class Physical(nn.Module):
                     )
                 )
             )
-            u = self.send(i, b, margin)
+            u = self.send(i, b, margin, drive, h)
         return out
 
     def forward(self, x, dt, state=None, steps=4):

@@ -13,30 +13,44 @@ from study import ridge
 MODES = ("boundary", "margin", "corrected")
 
 
-def channels_out(b, x):
+CONTROL = ("margin", "drive", "state")
+
+
+def channels_out(b, x, drive, h, control):
+    if control:
+        return torch.stack((0.36 - x, drive, 3 * (b - h)), dim=-1)
     return torch.stack((6 * (b - 0.375), 0.36 - x, (0.36 - x) + (b - 0.5)), dim=-1)
 
 
 class Paths(Physical):
-    def __init__(self, source=None):
+    def __init__(self, source=None, control=False, reset=False):
         super().__init__([70, 24] if source is None else [70, 24, 24])
         self.choice = source
+        self.control = control
+        self.reset = reset
 
-    def send(self, i, b, margin):
+    def send(self, i, b, margin, drive, h):
         if i == 0 and self.choice is not None:
-            return channels_out(b, margin)[..., self.choice]
+            return channels_out(b, margin, drive, h, self.control)[..., self.choice]
 
     def observe(self, input_frame, state):
         u = input_frame
         for i, (layer, z) in enumerate(zip(self.layers, state, strict=True)):
             b, a, h = z.unbind()
-            x = 0.36 - layer(u) - 3 * (b - h)
+            drive = layer(u)
+            x = 0.36 - drive - 3 * (b - h)
             if i + 1 == len(state):
-                return channels_out(b, x)
-            u = self.send(i, b, x)
+                return channels_out(b, x, drive, h, self.control)
+            u = self.send(i, b, x, drive, h)
 
 
 def trace(net, x, steps=1):
+    if net.reset:
+        rows = [
+            net(b[None], x.new_full((1,), 0.2), steps=steps)[0][0]
+            for b in x.flatten(0, 1).split(512)
+        ]
+        return torch.cat(rows).unflatten(0, (len(x), 16)).transpose(0, 1).contiguous()
     dt = x.new_full((16,), 0.2)
     return torch.cat(
         [net(b.transpose(0, 1), dt, steps=steps)[0] for b in x.split(512)], dim=1
@@ -48,7 +62,8 @@ def pool(z):
 
 
 @torch.no_grad()
-def run(path):
+def run(path, control=False):
+    modes = CONTROL if control else MODES
     torch.manual_seed(701)
     torch.set_num_threads(1)
     ((x, y), (v, label), (q, gold)), people, _ = data(path)
@@ -59,23 +74,31 @@ def run(path):
     code = (
         basis[:, None, :, None] * (target - target.mean(0))[None, :, None, :]
     ).reshape(-1, 60)
-    prefix = Paths()
+    prefix = Paths(control=control)
     drive(prefix.layers[0], x.transpose(0, 1), code)
     signals = trace(prefix, x)
     candidates = {}
     models = {}
-    for choice in (None, 0, 1, 2):
-        name = "one" if choice is None else MODES[choice]
+    for choice in [0, 1, 2, 3] if control else [None, 0, 1, 2]:
+        reset = choice == 3
+        if reset:
+            name = "reset"
+            choice = 0
+        else:
+            name = "one" if choice is None else modes[choice]
         if choice is None:
             net, features = prefix, signals
         else:
-            net = Paths(choice)
+            net = Paths(choice, control, reset)
             net.layers[0].load_state_dict(prefix.layers[0].state_dict())
+            if reset:
+                prefix.reset = True
+                signals = trace(prefix, x)
             drive(net.layers[1], signals[..., choice], code)
             features = trace(net, x)
         train, valid = pool(features), pool(trace(net, v))
         models[name] = net
-        for j, read in enumerate(MODES):
+        for j, read in enumerate(modes[:1] if name == "reset" else modes):
             z = train[..., j].contiguous()
             sd = z.std(0, correction=0).clamp_min(0.05)
             w, b = ridge(z / sd, target, 0.1)
@@ -88,15 +111,16 @@ def run(path):
     )
     results = []
     cache = {}
-    for name in ("boundary", "margin", "corrected", "one"):
+    for name in (*modes, "reset" if control else "one"):
         cache[name] = [pool(trace(models[name], q, s)) for s in (1, 2)]
-        for j, read in enumerate(MODES):
+        for j, read in enumerate(modes[:1] if name == "reset" else modes):
             rank, weight, b = candidates[name, read]
             a, f = [F.linear(h[..., j], weight, b).argmax(1) for h in cache[name]]
             hit = a == gold
-            if (name, read) == ("boundary", "boundary"):
+            if (name, read) == (modes[0], modes[0]):
                 ref = hit
-                assert int(hit.sum()) == 1232 and int(hit[new].sum()) == 949
+                if not control:
+                    assert int(hit.sum()) == 1232 and int(hit[new].sum()) == 949
             results.append(
                 dict(
                     source=name,
@@ -116,4 +140,6 @@ def run(path):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(sys.argv[1]), indent=2, allow_nan=False))
+    print(
+        json.dumps(run(sys.argv[1], "--ablate" in sys.argv), indent=2, allow_nan=False)
+    )
