@@ -38,6 +38,10 @@ mod issuer;
 #[path = "sequence_agentd/support.rs"]
 mod reader;
 
+#[cfg(target_os = "linux")]
+#[path = "sequence_agentd/parameter_next_use.rs"]
+mod parameter_next_use;
+
 fn original_bytes(path: &std::path::Path) -> Vec<Vec<u8>> {
     ["journal", "witness", "control", "metrics", "attempt"]
         .into_iter()
