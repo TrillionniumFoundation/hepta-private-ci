@@ -74,6 +74,54 @@ jobs:
           fi
           python3 scripts/hepta_ci_scope.py "${args[@]}"
 
+      - name: Verify learning.plasticity grammar and status contracts
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --timeout-seconds 120 \
+            --output "$RUNNER_TEMP/learning-plasticity-contract.json" \
+            --minimum-tests 24 -- \
+            python3 -m unittest -v scripts.test_learning_plasticity_contract \
+              scripts.test_learning_plasticity_status
+      - name: Record expiring learning.plasticity contract observation
+        if: always()
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Missing or non-applicable records remain not_observed in the artifact.
+          # This observation never replaces the original command or fan-in results.
+          status=0
+          python3 scripts/hepta-learning-plasticity-status.py \
+            --output "$RUNNER_TEMP/learning-plasticity-scope-status.json" \
+            --ttl-hours 336 \
+            --receipt contract="$RUNNER_TEMP/learning-plasticity-contract.json" || status=$?
+          case "$status" in
+            0|1) ;;
+            *) exit "$status" ;;
+          esac
+      - name: Retain learning.plasticity contract observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: learning-plasticity-contract-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/learning-plasticity-contract.json*
+            ${{ runner.temp }}/learning-plasticity-scope-status.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Regression-test scoped fan-in policy
         shell: bash
         run: |
@@ -260,6 +308,30 @@ jobs:
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --action clippy --record-output "$RUNNER_TEMP/impact-clippy.json"
 
+      - name: Record expiring learning.plasticity command observations
+        if: always()
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Missing or non-applicable records remain not_observed in the artifact.
+          # This observation never replaces the original command or fan-in results.
+          status=0
+          python3 scripts/hepta-learning-plasticity-status.py \
+            --output "$RUNNER_TEMP/learning-plasticity-shard-status.json" \
+            --ttl-hours 336 \
+            --receipt test="$RUNNER_TEMP/impact-test.json" \
+            --receipt format="$RUNNER_TEMP/impact-fmt.json" \
+            --receipt clippy="$RUNNER_TEMP/impact-clippy.json" || status=$?
+          case "$status" in
+            0|1) ;;
+            *) exit "$status" ;;
+          esac
       - name: Record disk and target usage after native checks
         if: always()
         run: >-
@@ -276,6 +348,7 @@ jobs:
             ${{ runner.temp }}/impact-test.json*
             ${{ runner.temp }}/impact-fmt.json*
             ${{ runner.temp }}/impact-clippy.json*
+            ${{ runner.temp }}/learning-plasticity-shard-status.json
             ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
           retention-days: 14

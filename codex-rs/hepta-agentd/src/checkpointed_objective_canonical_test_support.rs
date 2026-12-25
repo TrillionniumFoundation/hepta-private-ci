@@ -29,8 +29,13 @@ impl HostFixture {
         let identity = previous.identity().clone();
         drop(previous);
         let state = Arc::new(
-            AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)
-                .expect("fresh owner"),
+            AgentdState::new_with_intuition_profile(
+                identity,
+                registry.clone(),
+                /*event_capacity*/ 16,
+                crate::intuition_policy_serving::ServingProfile::Test,
+            )
+            .expect("fresh owner"),
         );
         state.refresh_generation().expect("Running generation");
         std::fs::set_permissions(

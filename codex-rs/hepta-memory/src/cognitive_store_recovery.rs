@@ -239,6 +239,7 @@ impl CognitiveStore {
             .materialize_identity_bound_recovery_copy(&source_guard, &candidate)
             .map_err(recovery_error)?;
 
+        let mut publication_attempted = false;
         let result = async {
             let pool = config
                 .open_durable_evidence_pool(&candidate)
@@ -344,6 +345,7 @@ impl CognitiveStore {
                 return Err(error);
             }
 
+            publication_attempted = true;
             if let Err(error) =
                 publication.publish(&canonical_root, &candidate, expected, authority, verifier)
             {
@@ -374,6 +376,7 @@ impl CognitiveStore {
                 &canonical_root,
                 &candidate,
                 error,
+                publication_attempted,
             )),
         }
     }
@@ -383,7 +386,22 @@ fn reconcile_failed_recovery_candidate(
     root: &std::path::Path,
     candidate: &std::path::Path,
     error: CognitiveRecoveryError,
+    publication_attempted: bool,
 ) -> CognitiveRecoveryError {
+    // Before publication is invoked, this operation owns an unpublished copy
+    // under the exclusive recovery fence. A missing first-generation pointer
+    // must not make that copy look like an abandoned published generation.
+    // Any existing (including invalid or redirected) pointer still takes the
+    // original fail-closed reconciliation path below.
+    if !publication_attempted
+        && matches!(
+            std::fs::symlink_metadata(root.join(super::COGNITIVE_ACTIVE_DB_POINTER)),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound
+        )
+    {
+        cleanup_recovery_candidate(candidate);
+        return error;
+    }
     // A pointer rename can succeed while the following directory fsync reports
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active

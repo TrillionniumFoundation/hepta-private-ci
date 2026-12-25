@@ -98,7 +98,7 @@ async fn attach_test_trust(state: &AgentdState, key: &SigningKey) -> Result<(), 
         &trust_file,
         serde_json::to_vec(
             &json!({"schema_version":1,"agent_id":state.identity().agent_id.as_str(),
-        "issuer_id":"notes-objective-test-issuer","key_epoch":1,"public_key_hex":public_key_hex,"revoked":false,"thread_ids":[]}),
+        "issuer_id":"notes-objective-test-issuer","key_epoch":1,"public_key_hex":public_key_hex,"revoked":false,"thread_ids":["notes-objective-test-route"]}),
         )?,
     )?;
     fs::set_permissions(&trust_file, fs::Permissions::from_mode(/*mode*/ 0o600))?;

@@ -84,6 +84,13 @@ impl SchedulerFixture {
         })
     }
 }
+
+pub(super) fn readiness_owner()
+-> TestResult<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1, TempDir)> {
+    let fixture = SchedulerFixture::new()?;
+    Ok((fixture.handle, fixture.owner, fixture.root))
+}
+
 #[tokio::test]
 async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
     let mut fixture = SchedulerFixture::new()?;

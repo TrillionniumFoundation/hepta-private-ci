@@ -88,7 +88,7 @@ async fn expired_learning_readback_allows_multiple_bounded_original_owner_reads(
         /*capacity*/ 1,
     ));
     let cancellation = CancellationToken::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     tokio::time::pause();
     let worker = tokio::spawn(owner.run(state, cancellation.clone()));
     let started = tokio::time::Instant::now();
@@ -129,7 +129,7 @@ async fn stalled_learning_readback_exhausts_its_budget_without_repeating_or_writ
         /*capacity*/ 1,
     ));
     let cancellation = CancellationToken::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     tokio::time::pause();
     let worker = tokio::spawn(owner.run(state, cancellation.clone()));
     let result = tokio::time::timeout(
@@ -176,7 +176,7 @@ async fn learning_submit_keeps_its_work_deadline_while_restoring_a_checkpoint() 
         /*capacity*/ 1,
     ));
     let cancellation = CancellationToken::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     tokio::time::pause();
     let worker = tokio::spawn(owner.run(state, cancellation.clone()));
     let result = tokio::time::timeout(

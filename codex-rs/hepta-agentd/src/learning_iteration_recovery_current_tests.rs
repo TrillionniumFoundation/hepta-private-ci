@@ -106,7 +106,7 @@ async fn recovery_reads_each_historical_signature_against_original_current() -> 
                 observed: Mutex::default(),
             });
             let recovered = ok(current_runtime(&daemon, &ports)
-                .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(60))
+                .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
                 .await);
             assert_eq!(recovered, snapshot);
             let observed = ok(ports.observed.lock());
@@ -149,7 +149,7 @@ async fn trainer_no_update_recovery_keeps_frozen_scope_and_original_current() {
         scope,
     ));
     let recovered = ok(runtime
-        .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(60))
+        .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
         .await);
     assert_eq!(recovered, snapshot);
     let observed = ok(ports.observed.lock());
@@ -188,7 +188,7 @@ async fn completed_resume_uses_original_current_for_updated_and_retained_bundles
             observed: Mutex::default(),
         });
         let recovered = ok(current_runtime(&daemon, &ports)
-            .process(&daemon.state(), snapshot.request.clone(), || Ok(60))
+            .process(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
             .await);
         assert_eq!(recovered, snapshot);
         let observed = ok(ports.observed.lock());
@@ -221,7 +221,7 @@ async fn recovery_refuses_a_checkpoint_behind_the_original_evidence_owner() -> a
     });
     assert!(matches!(
         current_runtime(&daemon, &ports)
-            .process_readback(&daemon.state(), stale.request.clone(), || Ok(60))
+            .process_readback(&daemon.ready_state(), stale.request.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::CommitUncertain)
     ));

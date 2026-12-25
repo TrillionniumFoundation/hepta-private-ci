@@ -83,6 +83,9 @@ async fn execute(
     times: Times,
     lifetime: RuntimeExecutionLifetimeV1,
 ) -> TestResult<Result<(), PlasticityRuntimeCallErrorV1>> {
+    fixture
+        .state
+        .attach_plasticity_runtime(fixture.handle.clone())?;
     let permits = fixture
         .handle
         .acquire_budgets(/*bytes*/ 1, /*work*/ 1, times.deadline)

@@ -456,7 +456,7 @@ async fn coordinator_uses_native_proposal_owner_and_reconciles_lost_ack() {
 #[tokio::test]
 async fn invalid_signature_prevents_dataset_training_and_checkpoint_progress() {
     let daemon = AgentdFixture::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     let ports = Arc::new(IterationPorts::new(
         None,
         LearningEvaluationDispositionV1::NoUpdate,
@@ -493,7 +493,7 @@ async fn invalid_signature_prevents_dataset_training_and_checkpoint_progress() {
 #[tokio::test]
 async fn evaluated_no_update_waits_for_selection_and_cannot_resume_after_expiry() {
     let daemon = AgentdFixture::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     let ports = Arc::new(IterationPorts::new(
         None,
         LearningEvaluationDispositionV1::NoUpdate,
@@ -564,7 +564,7 @@ async fn scope_and_generation_readiness_refuse_before_owner_work() {
         ports.verifier.clone(),
         2,
     ));
-    let state = daemon.state();
+    let state = daemon.ready_state();
     let mut wrong = iteration_request(&daemon);
     wrong.agent_id = id("agent:other");
     assert!(matches!(
@@ -590,7 +590,7 @@ async fn scope_and_generation_readiness_refuse_before_owner_work() {
 #[tokio::test]
 async fn separate_keys_under_one_controller_cannot_self_evaluate() {
     let daemon = AgentdFixture::new();
-    let state = daemon.state();
+    let state = daemon.ready_state();
     let mut ports = IterationPorts::new(None, LearningEvaluationDispositionV1::NoUpdate);
     ports.verifier = ok(LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
         scope_digest: digest("plasticity-scope"),
@@ -730,7 +730,7 @@ async fn no_update_next_use_checks_actual_selection_stage_and_controller() {
             },
         };
         let verified = crate::learning_iteration_auth::authenticate_iteration_receipt_v1(
-            &daemon.state(),
+            &daemon.ready_state(),
             &ports,
             &ports.verifier,
             &coordinator,

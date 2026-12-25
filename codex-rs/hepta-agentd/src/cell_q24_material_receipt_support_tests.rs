@@ -189,7 +189,9 @@ impl Fixture {
             },
             distribution,
             None,
-            at,
+            // Historical completion fixtures activate the original trust before
+            // the retained receipts; current-work fixtures keep their current clock.
+            if expired_work { at - 40 } else { at },
         )?;
         let ledger = DurableLedger::create(
             opened(&root, "ledger", true)?,

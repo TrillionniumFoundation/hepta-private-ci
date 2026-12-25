@@ -63,7 +63,7 @@ async fn data_only_learning_profiles_do_not_acquire_original_model_admission() {
 async fn signed_training_profile_drift_stops_before_evaluation_in_both_scope_profiles() {
     for update_scope in [None, Some(LearningUpdateScopeV2::Cell)] {
         let daemon = AgentdFixture::new();
-        let state = daemon.state();
+        let state = daemon.ready_state();
         let mut request = iteration_request(&daemon);
         request.evaluation_profile = digest("owner-preregistered-evaluation");
         let mut ports = IterationPorts::new(

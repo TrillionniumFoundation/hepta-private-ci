@@ -354,7 +354,7 @@ async fn signed_ingress_for_run(
         (
             &trust,
             json!({"schema_version":1,"agent_id":identity.agent_id.as_str(),"issuer_id":ISSUER,
-            "key_epoch":1,"public_key_hex":public_key_hex,"revoked":false,"thread_ids":[]}),
+            "key_epoch":1,"public_key_hex":public_key_hex,"revoked":false,"thread_ids":["circuit-objective-test-route"]}),
         ),
         (
             &checkpoint,

@@ -596,7 +596,7 @@ async fn configure_objective_files(
             "key_epoch": 1,
             "public_key_hex": hex(key.verifying_key().as_bytes()),
             "revoked": false,
-            "thread_ids": []
+            "thread_ids": ["objective-product-test-route"]
         }),
     )?;
 

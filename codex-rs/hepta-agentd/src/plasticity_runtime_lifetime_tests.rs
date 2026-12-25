@@ -200,6 +200,7 @@ fn ledger_decision(objective_digest: Digest32) -> LedgerEvent {
 }
 
 struct AgentdFixture {
+    readiness_owners: Mutex<Vec<(crate::plasticity_runtime::PlasticityRuntimeOwnerV1, TempDir)>>,
     _temp: TempDir,
     registry: FleetRegistry,
     identity: AgentdIdentity,
@@ -249,6 +250,7 @@ impl AgentdFixture {
             app_server_socket: record.layout.app_server_socket().to_path_buf(),
         };
         Self {
+            readiness_owners: Mutex::new(Vec::new()),
             _temp: temp,
             registry,
             identity,
@@ -265,6 +267,25 @@ impl AgentdFixture {
         state.refresh_generation().expect("refresh running");
         state.mark_app_server_ready().expect("app ready");
         Arc::new(state)
+    }
+
+    fn ready_state(&self) -> Arc<AgentdState> {
+        let state = self.state();
+        let (handle, owner, root) =
+            scheduler_tests::readiness_owner().expect("actual readiness owner");
+        state
+            .attach_plasticity_runtime(handle)
+            .expect("attach the retained readiness owner");
+        self.readiness_owners
+            .lock()
+            .expect("readiness owner retention")
+            .push((owner, root));
+        assert!(
+            state
+                .plasticity_admission_ready()
+                .expect("retained owner readiness")
+        );
+        state
     }
 }
 

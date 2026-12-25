@@ -78,7 +78,7 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
         &trust_file,
         &agent.agent_id,
         &key,
-        &[],
+        &["authbus-bootstrap-test-route".to_string()],
         /*revoked*/ false,
     )?;
     let checkpoint_root = tempfile::tempdir()?;

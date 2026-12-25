@@ -255,11 +255,7 @@ async fn admitted_state(
     Arc<AgentdState>,
     codex_hepta_cognitive_store::DurableCognitiveStore,
 ) {
-    let state = Arc::new(ok(AgentdState::new(
-        daemon.identity.clone(),
-        daemon.registry.clone(),
-        /*event_capacity*/ 16,
-    )));
+    let state = daemon.ready_state();
     ok(state.refresh_generation());
     let cognitive =
         ok(codex_hepta_cognitive_store::DurableCognitiveStore::open(&daemon.identity.layout).await);
@@ -520,7 +516,7 @@ async fn ordinary_delivery_claimed_missing_or_partial_state_only_reads_back() ->
         if partial {
             install_checkpoint(&ports.inner, &initial);
         }
-        let state = daemon.state();
+        let state = daemon.ready_state();
         assert!(ok(state.plasticity_admission_ready()));
         assert!(!ok(state.automation_admission_ready()));
         let services = Services::start(&daemon, state, &store, request, &ports)?;
@@ -570,7 +566,7 @@ async fn ordinary_delivery_app_ready_with_closed_admission_never_claims() -> any
     let (store, request) = completed_circuit(&daemon).await?;
     let pending = ok(store.pending_circuit_learning(/*limit*/ 1).await);
     let ports = CurrentEvidencePorts::new()?;
-    let state = daemon.state();
+    let state = daemon.ready_state();
     assert!(ok(state.plasticity_admission_ready()));
     assert!(!ok(state.automation_admission_ready()));
     let services = Services::start(&daemon, state, &store, request, &ports)?;
