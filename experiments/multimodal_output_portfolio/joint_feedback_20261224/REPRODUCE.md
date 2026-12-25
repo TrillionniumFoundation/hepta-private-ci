@@ -826,3 +826,19 @@ python3 verify_switching.py
 ~~~
 
 只读复核需要标准库的 verify_exchange.py、verify_vintage.py 和 verify_switching.py。另可用 python3 vintage.py 重算整数表。全部以本实验目录为当前目录。原始模型及逐条记录均未提交。
+
+## 40　重启边界价格
+
+按第 39 节完成原始交换，保留相同的 GRID_ROOT、两个已核验动态库和 PYTHONPATH。按 [boundary_model.py](boundary_model.py) 中 COMMIT 固定的仓库版本，在 tools/hcsn/hx_strip_20261224 下取出 CONTRACT 所列七件到一个新目录 RESTARTSRC。其余同名依赖保持原值。需要可编译 C++ 的本机工具链。复用已下载的录制，不要将它们或模型上传到代码库。
+
+~~~bash
+export PYTHONPATH="$RESTARTSRC:$PYTHONPATH"
+python3 test_boundary.py
+python3 boundary_fit.py
+python3 boundary_live.py dev "$DEBIT" "$CIRCULATE"
+python3 boundary_eval.py dev
+python3 boundary_precision.py
+python3 verify_boundary.py
+~~~
+
+固定批次和权重的对照需要相同的原版价格表、包版本和单线程环境。时长独立计量。verify_boundary.py 的汇总复核只需标准库。
