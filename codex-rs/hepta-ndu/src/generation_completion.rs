@@ -17,6 +17,14 @@ use crate::generation_control::continuation_value_v1;
 #[path = "generation_execution.rs"]
 mod execution;
 
+#[path = "generation_execution_evidence.rs"]
+mod execution_evidence;
+
+pub use execution_evidence::GenerationOwnerEventKindV1;
+pub use execution_evidence::GenerationOwnerEventV1;
+pub use execution_evidence::GenerationOwnerObservedPathV1;
+pub use execution_evidence::GenerationOwnerTraceGapV1;
+
 pub use execution::GenerationCompletionEvidenceV1;
 pub use execution::GenerationExecutionConfigV1;
 pub use execution::GenerationExecutionDecisionV1;

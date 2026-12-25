@@ -10,6 +10,10 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 
+use super::execution_evidence::GenerationOwnerEventKindV1;
+use super::execution_evidence::GenerationOwnerEventLogV1;
+use super::execution_evidence::GenerationOwnerObservedPathV1;
+
 use crate::GenerationActionV1;
 use crate::GenerationCompletionModelV1;
 use crate::GenerationCompletionSolutionV1;
@@ -109,6 +113,7 @@ pub struct GenerationExecutionSessionV1 {
     phase: GenerationExecutionPhaseV1,
     pending: Option<GenerationExecutionDecisionV1>,
     completion: Option<GenerationCompletionEvidenceV1>,
+    observed: GenerationOwnerEventLogV1,
 }
 
 impl GenerationExecutionSessionV1 {
@@ -131,13 +136,16 @@ impl GenerationExecutionSessionV1 {
             remaining_units: model.budget_units,
             observation_digest: config.initial_observation_digest,
         };
+        let solution = solve_generation_completion_v1(model)?;
+        let observed = GenerationOwnerEventLogV1::new(config, &solution.model, snapshot);
         let owner = Self {
             config,
-            solution: solve_generation_completion_v1(model)?,
+            solution,
             snapshot,
             phase: GenerationExecutionPhaseV1::Ready,
             pending: None,
             completion: None,
+            observed,
         };
         owner.plan(snapshot)?;
         Ok(owner)
@@ -153,6 +161,11 @@ impl GenerationExecutionSessionV1 {
 
     pub fn completion(&self) -> Option<GenerationCompletionEvidenceV1> {
         self.completion
+    }
+
+    /// Passive facts from this owner only; not physical execution or full support.
+    pub fn observed_path(&self) -> GenerationOwnerObservedPathV1<'_> {
+        self.observed.view(self.snapshot, self.phase, self.completion)
     }
 
     /// Read-only planning permits request preparation before modeled spending.
@@ -208,6 +221,12 @@ impl GenerationExecutionSessionV1 {
             }
         };
         self.pending = Some(decision);
+        self.observed.record(
+            decision.before,
+            self.snapshot,
+            self.phase,
+            GenerationOwnerEventKindV1::Begun(decision),
+        );
         Ok(decision)
     }
 
@@ -236,10 +255,20 @@ impl GenerationExecutionSessionV1 {
         {
             return Err(GenerationExecutionError::UnsupportedSuccessor);
         }
+        let before = self.snapshot;
         self.snapshot.state = next_state;
         self.snapshot.observation_digest = observation_digest;
         self.pending = None;
         self.phase = GenerationExecutionPhaseV1::Ready;
+        self.observed.record(
+            before,
+            self.snapshot,
+            self.phase,
+            GenerationOwnerEventKindV1::RefinementObserved {
+                next_state,
+                observation_digest,
+            },
+        );
         Ok(())
     }
 
@@ -262,9 +291,16 @@ impl GenerationExecutionSessionV1 {
         {
             return Err(GenerationExecutionError::InvalidObservation);
         }
+        let before = self.snapshot;
         self.completion = Some(evidence);
         self.pending = None;
         self.phase = GenerationExecutionPhaseV1::Sealed;
+        self.observed.record(
+            before,
+            self.snapshot,
+            self.phase,
+            GenerationOwnerEventKindV1::EmissionObserved(evidence),
+        );
         Ok(())
     }
 
@@ -280,8 +316,15 @@ impl GenerationExecutionSessionV1 {
         if pending.version != version {
             return Err(GenerationExecutionError::SnapshotMismatch);
         }
+        let before = self.snapshot;
         self.pending = None;
         self.phase = GenerationExecutionPhaseV1::Stopped(reason);
+        self.observed.record(
+            before,
+            self.snapshot,
+            self.phase,
+            GenerationOwnerEventKindV1::Stopped(reason),
+        );
         Ok(())
     }
 }
