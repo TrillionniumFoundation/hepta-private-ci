@@ -657,3 +657,6 @@ fn fractionally_admits_a_direction_to_honor_resource_and_latency_budgets() {
 
 #[path = "output_portfolio_v2_boundary_tests.rs"]
 mod boundary_tests;
+
+#[path = "output_portfolio_v2_regression_tests.rs"]
+mod regression_tests;

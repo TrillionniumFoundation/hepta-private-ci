@@ -1,0 +1,937 @@
+{
+  "algorithm": "Decode retained binary U11, validate all columns and RHS. Bind original terminal coefficients. Transform only secondary hinge coefficients and RHS, add exact uniform mass-row residual repair, check every nonnegative/free column, save each point durably. Three fixed endpoint envelopes reuse those point slacks. No source imports of joint/common/legacy or optimizer packages.",
+  "classification": {
+    "comparison": "Exact Fraction only; display numbers never used",
+    "covered_by_existing_U11_upper": "0 < point min upper <= original fixed (1,1) upper",
+    "excluded_no_strict_common_gain": "point min upper <= 0",
+    "global": "only after all 192 passes: max(0,max point min); feasible lower 0; no exact-zero claim unless exact upper==0",
+    "point_min": "min(new verified dual RHS, inherited primary eta1 gain upper); do not clip negative points",
+    "retained_above_existing_U11_upper": "point min upper > original fixed (1,1) upper; open"
+  },
+  "counts": {
+    "input_identities_after": 10,
+    "input_identities_before": 10,
+    "interval_certificates": 3,
+    "local_coefficient_columns": 280429,
+    "native_calls": 0,
+    "new_DPs": 0,
+    "new_LPs": 0,
+    "new_candidates": 0,
+    "new_model_calls": 0,
+    "new_policy_PMFS": 0,
+    "new_rng_calls": 0,
+    "new_worlds": 0,
+    "original_eta_source_bindings": 276,
+    "original_secondary_coefficient_bindings": 5872,
+    "point_certificates": 192,
+    "retained_dual_column_checks": 1469,
+    "retained_matrix_decodes": 1,
+    "transformed_free_tau_checks": 195,
+    "transformed_nonnegative_column_checks": 286260
+  },
+  "external_validity": "One exposed source world; same common public-state/fee Markov contract. No checkpoint quality, fresh-law, cross-world, 159 realizability, or physical-trading-gain claim.",
+  "failure": "One process only. Preserve protocol, partial point files, failures and counts. No altered dual, replacement eta, optimization, imputed partial global bound, or automatic retry. Inputs are read-only; output must be new.",
+  "freeze_revision": 2,
+  "frozen_before_new_transformation": true,
+  "identity_control": "eta1 additional repair must be 0 and own dual RHS exactly equals retained dual RHS; original matrix and every reference bound identity checked",
+  "input_identity_postcheck": "After every point/interval certificate, re-read all ten original input files and require full pin equality before forming any complete all-eta bound. Preserve partial after-check pins on failure; never label unchanged until this check passes.",
+  "inputs": {
+    "ALL_ETA_ROOT_AUDIT.json": {
+      "bytes": 1862,
+      "sha256": "ac38386ab14371302c379e23a9d9323fcd2cc9ea8a29d32343dba174aec585b0"
+    },
+    "ALL_ETA_SCREEN.json": {
+      "bytes": 2176306,
+      "sha256": "8ffcce3c4aa4568c394e237c01e41e49e437dc3f31ab1200c0ce1c4dce9b9ad6"
+    },
+    "ETA_RESULTS.json": {
+      "bytes": 211708,
+      "sha256": "6e9afe587a976495c70c8731d7e5e3f6fb0266d1110f60c5153abdacb18ee026"
+    },
+    "POTENTIAL_Q1.private.zip": {
+      "bytes": 558420,
+      "sha256": "1f1047404d620443fcb48187a2b91805dfbc7738c6092e2c426aaded19ff8f4a"
+    },
+    "Q1_FRACTIONS.private.json": {
+      "bytes": 74807,
+      "sha256": "acaaff57743ba9f4f22be33d4fe4c8914dc5ac2b225ebb2ae0c0c9fcf9407929"
+    },
+    "Q1_RESULT.json": {
+      "bytes": 88569,
+      "sha256": "ba504d9cecdab5afe5c868b91042d51630d2ed16b78e6a40263443484b716c77"
+    },
+    "Q1_ROOT_AUDIT.private.json": {
+      "bytes": 35517,
+      "sha256": "e29e3cec0cb3ce5897bb7121edf26256fa6b0d6e82e05ce0ad9d442d71b83724"
+    },
+    "SUPPORT_INPUT.private.zip": {
+      "bytes": 727420,
+      "sha256": "fc1072463d66ab1a85eddde2353db431b0dc0f5c6756c58c92caec577cd31a94"
+    },
+    "U11_EXACT_DUAL.json": {
+      "bytes": 63601,
+      "sha256": "4cd45a3df19baa96e2dfe36bb1af9a09b509e7eda7681f9077027e26dcc9e2bc"
+    },
+    "U11_MATRIX.private.bin": {
+      "bytes": 15213363,
+      "sha256": "65b8f754f5da7d1ddacfedd9cec092e4fb38d254011e2deca2924469220865a0"
+    }
+  },
+  "intervals": [
+    {
+      "hi_ordinal": 183,
+      "label": "below_one",
+      "lo_ordinal": 0
+    },
+    {
+      "hi_ordinal": 184,
+      "label": "at_one",
+      "lo_ordinal": 184
+    },
+    {
+      "hi_ordinal": 191,
+      "label": "above_one",
+      "lo_ordinal": 185
+    }
+  ],
+  "logical_dependencies": {
+    "fixed_eta_theory": {
+      "bytes": 8507,
+      "sha256": "68abae85a8ff75436cbe61f73d3ec93a83a70c1d902d187c413cf3f3ae996dfb"
+    },
+    "peer_design_review": {
+      "bytes": 3201,
+      "sha256": "dc6e2987bdfa8f706689b24d4d648441e1a1002b096daeb77408c595bf0ce0f1"
+    },
+    "screen_and_next_design": {
+      "bytes": 8244,
+      "sha256": "eb00a5127152e89a08776cc021806a3c7d07928afc4bd44b9d32b059e40ee43a"
+    },
+    "terminal_defect_design": {
+      "bytes": 10719,
+      "sha256": "5932538412a37a4e9f8ca01d246f54b615ec24e2c791ba674eac9e64eb27faca"
+    }
+  },
+  "potential_members": {
+    "FRACTIONS.private.json": {
+      "bytes": 799934,
+      "sha256": "fe048d7b238c89f2394a90fc69cd07d4b7e815a710c92c276371949d28353812"
+    },
+    "PRECHECK.json": {
+      "bytes": 1271,
+      "sha256": "584876310b9b9de9933e68257304e3ee87e6e1066403a07923b406dd697a17ec"
+    },
+    "RESULT.json": {
+      "bytes": 1599351,
+      "sha256": "850a5f7ed41b4406a67891c965b33e55e0d00c9128689e7dbf3ab0bacdca64bb"
+    }
+  },
+  "previous_unexecuted_protocol": {
+    "bytes": 22442,
+    "sha256": "cb3f9d08c5efce73228a0ac7625fec03a6f46db832ca87a95b009775ae64e117"
+  },
+  "production_adoption": false,
+  "proof": {
+    "bytes": 4418,
+    "sha256": "b898e861c9e4a5bba79ccecf74b584ff4d24bd45c601284b6e2f4ca77671f00b"
+  },
+  "publication_projection": {
+    "not_the_original_execution_protocol_bytes": true,
+    "private_paths_replaced": true,
+    "private_protocol_sha256": "b261c46af7d9a7d56ad086e03aa486d5917b361b2c07f09af911b4a09cc2ce5d"
+  },
+  "resources": {
+    "CPU_hard_seconds": 65,
+    "CPU_soft_seconds": 60,
+    "address_space_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "memory_max_request_bytes": 536870912,
+    "nice": 19,
+    "outer_timeout_seconds": 95,
+    "per_file_bytes": 8388608,
+    "rational_bit_limit": 65536,
+    "total_output_bytes": 67108864,
+    "wall_seconds": 90
+  },
+  "schema": "hepta-secondary-eta-retained-dual-protocol-v1",
+  "scientific_executions_before_revision": 0,
+  "secondary_grid": [
+    {
+      "eta": "-1",
+      "ordinal": 0
+    },
+    {
+      "eta": "-572857872601527091/576460752303423488",
+      "ordinal": 1
+    },
+    {
+      "eta": "-284627496449815347/288230376151711744",
+      "ordinal": 2
+    },
+    {
+      "eta": "-140512308373959475/144115188075855872",
+      "ordinal": 3
+    },
+    {
+      "eta": "-34677717130752819/36028797018963968",
+      "ordinal": 4
+    },
+    {
+      "eta": "-551961170330527991/576460752303423488",
+      "ordinal": 5
+    },
+    {
+      "eta": "-137810148597537177/144115188075855872",
+      "ordinal": 6
+    },
+    {
+      "eta": "-68454714336031539/72057594037927936",
+      "ordinal": 7
+    },
+    {
+      "eta": "-544755410926735199/576460752303423488",
+      "ordinal": 8
+    },
+    {
+      "eta": "-537549651522942407/576460752303423488",
+      "ordinal": 9
+    },
+    {
+      "eta": "-533946771821046007/576460752303423488",
+      "ordinal": 10
+    },
+    {
+      "eta": "-530343892119149607/576460752303423488",
+      "ordinal": 11
+    },
+    {
+      "eta": "-527461588357632495/576460752303423488",
+      "ordinal": 12
+    },
+    {
+      "eta": "-520255828953839703/576460752303423488",
+      "ordinal": 13
+    },
+    {
+      "eta": "-516652949251943303/576460752303423488",
+      "ordinal": 14
+    },
+    {
+      "eta": "-513050069550046903/576460752303423488",
+      "ordinal": 15
+    },
+    {
+      "eta": "-31480161395319767/36028797018963968",
+      "ordinal": 16
+    },
+    {
+      "eta": "-15627490706975621/18014398509481984",
+      "ordinal": 17
+    },
+    {
+      "eta": "-246436971609713539/288230376151711744",
+      "ordinal": 18
+    },
+    {
+      "eta": "-1925288840700887/2251799813685248",
+      "ordinal": 19
+    },
+    {
+      "eta": "-121417045953908571/144115188075855872",
+      "ordinal": 20
+    },
+    {
+      "eta": "-242834091907817139/288230376151711744",
+      "ordinal": 21
+    },
+    {
+      "eta": "-15177130744238571/18014398509481984",
+      "ordinal": 22
+    },
+    {
+      "eta": "-15064540753554309/18014398509481984",
+      "ordinal": 23
+    },
+    {
+      "eta": "-120516326028434471/144115188075855872",
+      "ordinal": 24
+    },
+    {
+      "eta": "-241032652056868939/288230376151711744",
+      "ordinal": 25
+    },
+    {
+      "eta": "-30129081507108617/36028797018963968",
+      "ordinal": 26
+    },
+    {
+      "eta": "-119615606102960373/144115188075855872",
+      "ordinal": 27
+    },
+    {
+      "eta": "-29903901525740093/36028797018963968",
+      "ordinal": 28
+    },
+    {
+      "eta": "-119615606102960371/144115188075855872",
+      "ordinal": 29
+    },
+    {
+      "eta": "-239231212205920739/288230376151711744",
+      "ordinal": 30
+    },
+    {
+      "eta": "-7475975381435023/9007199254740992",
+      "ordinal": 31
+    },
+    {
+      "eta": "-475580120650324375/576460752303423488",
+      "ordinal": 32
+    },
+    {
+      "eta": "-29723757540645273/36028797018963968",
+      "ordinal": 33
+    },
+    {
+      "eta": "-468374361246531583/576460752303423488",
+      "ordinal": 34
+    },
+    {
+      "eta": "-468374361246531575/576460752303423488",
+      "ordinal": 35
+    },
+    {
+      "eta": "-29273397577908223/36028797018963968",
+      "ordinal": 36
+    },
+    {
+      "eta": "-464771481544635183/576460752303423488",
+      "ordinal": 37
+    },
+    {
+      "eta": "-116192870386158795/144115188075855872",
+      "ordinal": 38
+    },
+    {
+      "eta": "-464771481544635175/576460752303423488",
+      "ordinal": 39
+    },
+    {
+      "eta": "-232385740772317587/288230376151711744",
+      "ordinal": 40
+    },
+    {
+      "eta": "-14524108798269849/18014398509481984",
+      "ordinal": 41
+    },
+    {
+      "eta": "-461168601842738807/576460752303423488",
+      "ordinal": 42
+    },
+    {
+      "eta": "-461168601842738783/576460752303423488",
+      "ordinal": 43
+    },
+    {
+      "eta": "-115292150460684695/144115188075855872",
+      "ordinal": 44
+    },
+    {
+      "eta": "-461168601842738775/576460752303423488",
+      "ordinal": 45
+    },
+    {
+      "eta": "-230584300921369387/288230376151711744",
+      "ordinal": 46
+    },
+    {
+      "eta": "-28823037615171173/36028797018963968",
+      "ordinal": 47
+    },
+    {
+      "eta": "-451080538677428879/576460752303423488",
+      "ordinal": 48
+    },
+    {
+      "eta": "-447477658975532503/576460752303423488",
+      "ordinal": 49
+    },
+    {
+      "eta": "-447477658975532479/576460752303423488",
+      "ordinal": 50
+    },
+    {
+      "eta": "-447477658975532471/576460752303423488",
+      "ordinal": 51
+    },
+    {
+      "eta": "-443874779273636103/576460752303423488",
+      "ordinal": 52
+    },
+    {
+      "eta": "-443874779273636079/576460752303423488",
+      "ordinal": 53
+    },
+    {
+      "eta": "-443874779273636071/576460752303423488",
+      "ordinal": 54
+    },
+    {
+      "eta": "-430183836406429791/576460752303423488",
+      "ordinal": 55
+    },
+    {
+      "eta": "-426580956704533407/576460752303423488",
+      "ordinal": 56
+    },
+    {
+      "eta": "-426580956704533375/576460752303423488",
+      "ordinal": 57
+    },
+    {
+      "eta": "-6620291452234629/9007199254740992",
+      "ordinal": 58
+    },
+    {
+      "eta": "-13015402923100733/18014398509481984",
+      "ordinal": 59
+    },
+    {
+      "eta": "-103222503459331775/144115188075855872",
+      "ordinal": 60
+    },
+    {
+      "eta": "-206445006918663539/288230376151711744",
+      "ordinal": 61
+    },
+    {
+      "eta": "-12902812932416471/18014398509481984",
+      "ordinal": 62
+    },
+    {
+      "eta": "-102321783533857679/144115188075855872",
+      "ordinal": 63
+    },
+    {
+      "eta": "-204643567067715347/288230376151711744",
+      "ordinal": 64
+    },
+    {
+      "eta": "-12790222941732209/18014398509481984",
+      "ordinal": 65
+    },
+    {
+      "eta": "-102321783533857671/144115188075855872",
+      "ordinal": 66
+    },
+    {
+      "eta": "-204643567067715331/288230376151711744",
+      "ordinal": 67
+    },
+    {
+      "eta": "-799388933858263/1125899906842624",
+      "ordinal": 68
+    },
+    {
+      "eta": "-12474970967816273/18014398509481984",
+      "ordinal": 69
+    },
+    {
+      "eta": "-3090595244283003/4503599627370496",
+      "ordinal": 70
+    },
+    {
+      "eta": "-395596191268224383/576460752303423488",
+      "ordinal": 71
+    },
+    {
+      "eta": "-395596191268224375/576460752303423488",
+      "ordinal": 72
+    },
+    {
+      "eta": "-12362380977132011/18014398509481984",
+      "ordinal": 73
+    },
+    {
+      "eta": "-6124895493223875/9007199254740992",
+      "ordinal": 74
+    },
+    {
+      "eta": "-391993311566327999/576460752303423488",
+      "ordinal": 75
+    },
+    {
+      "eta": "-97998327891581999/144115188075855872",
+      "ordinal": 76
+    },
+    {
+      "eta": "-391993311566327991/576460752303423488",
+      "ordinal": 77
+    },
+    {
+      "eta": "-195996655783163987/288230376151711744",
+      "ordinal": 78
+    },
+    {
+      "eta": "-12249790986447749/18014398509481984",
+      "ordinal": 79
+    },
+    {
+      "eta": "-21/32",
+      "ordinal": 80
+    },
+    {
+      "eta": "-378302368699121663/576460752303423488",
+      "ordinal": 81
+    },
+    {
+      "eta": "-5854679515581645/9007199254740992",
+      "ordinal": 82
+    },
+    {
+      "eta": "-374699488997225279/576460752303423488",
+      "ordinal": 83
+    },
+    {
+      "eta": "-374699488997225271/576460752303423488",
+      "ordinal": 84
+    },
+    {
+      "eta": "-357405666428122591/576460752303423488",
+      "ordinal": 85
+    },
+    {
+      "eta": "-10741085111278633/18014398509481984",
+      "ordinal": 86
+    },
+    {
+      "eta": "-10628495120594371/18014398509481984",
+      "ordinal": 87
+    },
+    {
+      "eta": "-10200653155994173/18014398509481984",
+      "ordinal": 88
+    },
+    {
+      "eta": "-1261007895663739/2251799813685248",
+      "ordinal": 89
+    },
+    {
+      "eta": "-10088063165309911/18014398509481984",
+      "ordinal": 90
+    },
+    {
+      "eta": "-2386907802506363/4503599627370496",
+      "ordinal": 91
+    },
+    {
+      "eta": "0",
+      "ordinal": 92
+    },
+    {
+      "eta": "3602879701896397/576460752303423488",
+      "ordinal": 93
+    },
+    {
+      "eta": "3602879701896397/288230376151711744",
+      "ordinal": 94
+    },
+    {
+      "eta": "3602879701896397/144115188075855872",
+      "ordinal": 95
+    },
+    {
+      "eta": "1351079888211149/36028797018963968",
+      "ordinal": 96
+    },
+    {
+      "eta": "24499581972895497/576460752303423488",
+      "ordinal": 97
+    },
+    {
+      "eta": "6305039478318695/144115188075855872",
+      "ordinal": 98
+    },
+    {
+      "eta": "3602879701896397/72057594037927936",
+      "ordinal": 99
+    },
+    {
+      "eta": "31705341376688289/576460752303423488",
+      "ordinal": 100
+    },
+    {
+      "eta": "38911100780481081/576460752303423488",
+      "ordinal": 101
+    },
+    {
+      "eta": "42513980482377481/576460752303423488",
+      "ordinal": 102
+    },
+    {
+      "eta": "46116860184273881/576460752303423488",
+      "ordinal": 103
+    },
+    {
+      "eta": "48999163945790993/576460752303423488",
+      "ordinal": 104
+    },
+    {
+      "eta": "56204923349583785/576460752303423488",
+      "ordinal": 105
+    },
+    {
+      "eta": "59807803051480185/576460752303423488",
+      "ordinal": 106
+    },
+    {
+      "eta": "63410682753376585/576460752303423488",
+      "ordinal": 107
+    },
+    {
+      "eta": "4548635623644201/36028797018963968",
+      "ordinal": 108
+    },
+    {
+      "eta": "2386907802506363/18014398509481984",
+      "ordinal": 109
+    },
+    {
+      "eta": "41793404541998205/288230376151711744",
+      "ordinal": 110
+    },
+    {
+      "eta": "326510972984361/2251799813685248",
+      "ordinal": 111
+    },
+    {
+      "eta": "22698142121947301/144115188075855872",
+      "ordinal": 112
+    },
+    {
+      "eta": "45396284243894605/288230376151711744",
+      "ordinal": 113
+    },
+    {
+      "eta": "2837267765243413/18014398509481984",
+      "ordinal": 114
+    },
+    {
+      "eta": "2949857755927675/18014398509481984",
+      "ordinal": 115
+    },
+    {
+      "eta": "23598862047421401/144115188075855872",
+      "ordinal": 116
+    },
+    {
+      "eta": "47197724094842805/288230376151711744",
+      "ordinal": 117
+    },
+    {
+      "eta": "5899715511855351/36028797018963968",
+      "ordinal": 118
+    },
+    {
+      "eta": "24499581972895499/144115188075855872",
+      "ordinal": 119
+    },
+    {
+      "eta": "6124895493223875/36028797018963968",
+      "ordinal": 120
+    },
+    {
+      "eta": "24499581972895501/144115188075855872",
+      "ordinal": 121
+    },
+    {
+      "eta": "48999163945791005/288230376151711744",
+      "ordinal": 122
+    },
+    {
+      "eta": "1531223873305969/9007199254740992",
+      "ordinal": 123
+    },
+    {
+      "eta": "100880631653099113/576460752303423488",
+      "ordinal": 124
+    },
+    {
+      "eta": "6305039478318695/36028797018963968",
+      "ordinal": 125
+    },
+    {
+      "eta": "108086391056891905/576460752303423488",
+      "ordinal": 126
+    },
+    {
+      "eta": "108086391056891913/576460752303423488",
+      "ordinal": 127
+    },
+    {
+      "eta": "6755399441055745/36028797018963968",
+      "ordinal": 128
+    },
+    {
+      "eta": "111689270758788305/576460752303423488",
+      "ordinal": 129
+    },
+    {
+      "eta": "27922317689697077/144115188075855872",
+      "ordinal": 130
+    },
+    {
+      "eta": "111689270758788313/576460752303423488",
+      "ordinal": 131
+    },
+    {
+      "eta": "55844635379394157/288230376151711744",
+      "ordinal": 132
+    },
+    {
+      "eta": "3490289711212135/18014398509481984",
+      "ordinal": 133
+    },
+    {
+      "eta": "115292150460684681/576460752303423488",
+      "ordinal": 134
+    },
+    {
+      "eta": "115292150460684705/576460752303423488",
+      "ordinal": 135
+    },
+    {
+      "eta": "28823037615171177/144115188075855872",
+      "ordinal": 136
+    },
+    {
+      "eta": "115292150460684713/576460752303423488",
+      "ordinal": 137
+    },
+    {
+      "eta": "57646075230342357/288230376151711744",
+      "ordinal": 138
+    },
+    {
+      "eta": "7205759403792795/36028797018963968",
+      "ordinal": 139
+    },
+    {
+      "eta": "125380213625994609/576460752303423488",
+      "ordinal": 140
+    },
+    {
+      "eta": "128983093327890985/576460752303423488",
+      "ordinal": 141
+    },
+    {
+      "eta": "128983093327891009/576460752303423488",
+      "ordinal": 142
+    },
+    {
+      "eta": "128983093327891017/576460752303423488",
+      "ordinal": 143
+    },
+    {
+      "eta": "132585973029787385/576460752303423488",
+      "ordinal": 144
+    },
+    {
+      "eta": "132585973029787409/576460752303423488",
+      "ordinal": 145
+    },
+    {
+      "eta": "132585973029787417/576460752303423488",
+      "ordinal": 146
+    },
+    {
+      "eta": "146276915896993697/576460752303423488",
+      "ordinal": 147
+    },
+    {
+      "eta": "149879795598890081/576460752303423488",
+      "ordinal": 148
+    },
+    {
+      "eta": "149879795598890113/576460752303423488",
+      "ordinal": 149
+    },
+    {
+      "eta": "2386907802506363/9007199254740992",
+      "ordinal": 150
+    },
+    {
+      "eta": "4998995586381251/18014398509481984",
+      "ordinal": 151
+    },
+    {
+      "eta": "40892684616524097/144115188075855872",
+      "ordinal": 152
+    },
+    {
+      "eta": "81785369233048205/288230376151711744",
+      "ordinal": 153
+    },
+    {
+      "eta": "5111585577065513/18014398509481984",
+      "ordinal": 154
+    },
+    {
+      "eta": "41793404541998193/144115188075855872",
+      "ordinal": 155
+    },
+    {
+      "eta": "83586809083996397/288230376151711744",
+      "ordinal": 156
+    },
+    {
+      "eta": "5224175567749775/18014398509481984",
+      "ordinal": 157
+    },
+    {
+      "eta": "41793404541998201/144115188075855872",
+      "ordinal": 158
+    },
+    {
+      "eta": "83586809083996413/288230376151711744",
+      "ordinal": 159
+    },
+    {
+      "eta": "326510972984361/1125899906842624",
+      "ordinal": 160
+    },
+    {
+      "eta": "5539427541665711/18014398509481984",
+      "ordinal": 161
+    },
+    {
+      "eta": "1413004383087493/4503599627370496",
+      "ordinal": 162
+    },
+    {
+      "eta": "180864561035199105/576460752303423488",
+      "ordinal": 163
+    },
+    {
+      "eta": "180864561035199113/576460752303423488",
+      "ordinal": 164
+    },
+    {
+      "eta": "5652017532349973/18014398509481984",
+      "ordinal": 165
+    },
+    {
+      "eta": "2882303761517117/9007199254740992",
+      "ordinal": 166
+    },
+    {
+      "eta": "184467440737095489/576460752303423488",
+      "ordinal": 167
+    },
+    {
+      "eta": "46116860184273873/144115188075855872",
+      "ordinal": 168
+    },
+    {
+      "eta": "184467440737095497/576460752303423488",
+      "ordinal": 169
+    },
+    {
+      "eta": "92233720368547757/288230376151711744",
+      "ordinal": 170
+    },
+    {
+      "eta": "5764607523034235/18014398509481984",
+      "ordinal": 171
+    },
+    {
+      "eta": "11/32",
+      "ordinal": 172
+    },
+    {
+      "eta": "198158383604301825/576460752303423488",
+      "ordinal": 173
+    },
+    {
+      "eta": "3152519739159347/9007199254740992",
+      "ordinal": 174
+    },
+    {
+      "eta": "201761263306198209/576460752303423488",
+      "ordinal": 175
+    },
+    {
+      "eta": "201761263306198217/576460752303423488",
+      "ordinal": 176
+    },
+    {
+      "eta": "219055085875300897/576460752303423488",
+      "ordinal": 177
+    },
+    {
+      "eta": "7273313398203351/18014398509481984",
+      "ordinal": 178
+    },
+    {
+      "eta": "7385903388887613/18014398509481984",
+      "ordinal": 179
+    },
+    {
+      "eta": "7813745353487811/18014398509481984",
+      "ordinal": 180
+    },
+    {
+      "eta": "990791918021509/2251799813685248",
+      "ordinal": 181
+    },
+    {
+      "eta": "7926335344172073/18014398509481984",
+      "ordinal": 182
+    },
+    {
+      "eta": "2116691824864133/4503599627370496",
+      "ordinal": 183
+    },
+    {
+      "eta": "1",
+      "ordinal": 184
+    },
+    {
+      "eta": "580063632005319885/576460752303423488",
+      "ordinal": 185
+    },
+    {
+      "eta": "291833255853608141/288230376151711744",
+      "ordinal": 186
+    },
+    {
+      "eta": "147718067777752269/144115188075855872",
+      "ordinal": 187
+    },
+    {
+      "eta": "37379876907175117/36028797018963968",
+      "ordinal": 188
+    },
+    {
+      "eta": "600960334276318985/576460752303423488",
+      "ordinal": 189
+    },
+    {
+      "eta": "150420227554174567/144115188075855872",
+      "ordinal": 190
+    },
+    {
+      "eta": "75660473739824333/72057594037927936",
+      "ordinal": 191
+    }
+  ],
+  "source": {
+    "bytes": 30396,
+    "sha256": "1284a5422e081d6ee76ca18f571241316f1ee30bbdc5fac3f6e0947d8c13be27"
+  },
+  "support_manifest": {
+    "bytes": 3387,
+    "sha256": "f3c5d98e15e487ca3a4c2dd668b08f24d505e9142296e1fbc23dd4c551d37ff5"
+  },
+  "tail_branch_scope": "VaR tail cuts are only a previously reviewed future design; this executable does not add, solve, or evaluate any tail branch."
+}

@@ -6,6 +6,8 @@
 mod digest;
 #[path = "output_portfolio_v2_math.rs"]
 mod math;
+#[path = "output_portfolio_v2_objective.rs"]
+mod objective;
 #[path = "output_portfolio_v2_types.rs"]
 mod types;
 #[path = "output_portfolio_v2_validation.rs"]
@@ -30,6 +32,11 @@ use validation::canonical_covariance;
 use validation::ensure_no_change_covariance;
 use validation::validate_budget;
 use validation::validate_covariance;
+
+pub use objective::OutputPortfolioObjectiveCandidateV2;
+pub use objective::output_objective_bound_efficient_frontier_v2;
+pub use objective::select_objective_bound_portfolio_v2;
+pub use objective::verify_objective_bound_portfolio_receipt_v2;
 
 pub use types::OutputPortfolioAllocationV2;
 pub use types::OutputPortfolioBudgetV2;
@@ -101,6 +108,27 @@ pub fn select_output_portfolio_v2(
         // already admitted direction with negative semantic covariance. Let
         // covariance_positive_gain_weight decide the actual marginal gain;
         // an isolated negative-score direction still returns zero weight.
+        // A hard-zero risk budget must admit only genuinely zero-risk
+        // directions. Q32 ties-to-even rounding can otherwise truncate a
+        // positive linear or quadratic loss to zero at a fractional weight,
+        // allowing a risk-bearing Cell while claiming zero total risk.
+        // Be conservative even when two directions might hedge each other:
+        // this advisory selector has no authenticated hedge proof.
+        if budget.risk_budget == FixedQ32::ZERO
+            && (risks[index] > FixedQ32::ZERO || covariance[index * count + index] > FixedQ32::ZERO)
+        {
+            continue;
+        }
+        // Hard-zero resource/latency budgets also require exact zero cost.
+        // Multiplication by a fractional Q32 weight can round one positive
+        // least-significant cost unit to zero, despite real resource use.
+        if (budget.resource_budget == FixedQ32::ZERO
+            && candidates[index].resource_cost > FixedQ32::ZERO)
+            || (budget.latency_budget == FixedQ32::ZERO
+                && candidates[index].latency_cost > FixedQ32::ZERO)
+        {
+            continue;
+        }
         if selected_protocol.is_some_and(|protocol| protocol != candidates[index].protocol)
             || selected_domain
                 .is_some_and(|domain| domain != candidates[index].composition_domain_digest)
@@ -167,6 +195,7 @@ pub fn select_output_portfolio_v2(
             &scores,
             &covariance,
             budget.risk_aversion,
+            budget.switch_penalty,
             candidates[index].protocol.requires_whole_candidate(),
         )?;
         weights[index] = weight;

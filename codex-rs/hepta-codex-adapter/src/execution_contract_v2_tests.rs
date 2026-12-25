@@ -273,6 +273,14 @@ fn fence_requires_old_writer_and_route_cutover() {
         Err(ExecutionContractErrorV2::NonSuccessorGeneration)
     );
 
+    let mut invented_initial_handoff = base.clone();
+    invented_initial_handoff.generation = generation(/*value*/ 1);
+    invented_initial_handoff.predecessor_generation = None;
+    assert_eq!(
+        invented_initial_handoff.validate_v2(),
+        Err(ExecutionContractErrorV2::NonSuccessorGeneration)
+    );
+
     let mut skipped = base.clone();
     skipped.generation = generation(/*value*/ 5);
     assert_eq!(

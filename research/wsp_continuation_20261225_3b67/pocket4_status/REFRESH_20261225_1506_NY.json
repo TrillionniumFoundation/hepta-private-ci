@@ -1,0 +1,109 @@
+{
+  "active_prediction_workers": 0,
+  "atomic_cross_file_snapshot": false,
+  "automatic_trading": false,
+  "available_memory_bytes": 9307467776,
+  "broker_orders_sent": 0,
+  "calendar_is_not_quote_or_trade_authority": true,
+  "capture_state": "CAPTURE_UNAVAILABLE",
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "current_segment_counts": {
+    "FAILURE": 183,
+    "QUOTE": 0
+  },
+  "evaluation_counts": {
+    "REJECTED": 71
+  },
+  "failure_reasons": {
+    "SOCKET_CONNECT_FAILED": 183
+  },
+  "full_memory_psi": {
+    "avg10": 0.0,
+    "avg60": 0.12
+  },
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "live_services_modified": false,
+  "new_training_model_or_broker_calls": 0,
+  "observation_correction": "Initial heptatrader-tool-gateway.service lookup returned not-found; previously observed exact heptatrader-gateway.service was subsequently read. No service was changed.",
+  "observed_at_new_york": "2026-12-25T15:06:37.989000-05:00",
+  "quote_fresh_now": false,
+  "raw_file_pins": {
+    "REFRESH_2006_STATUS_FILES.private.json": {
+      "bytes": 24771,
+      "sha256": "18d284a926f00e503a0aac563bac3133c0358cb95d515bcfc76012af77796afd"
+    },
+    "REFRESH_2008_SERVICES.private.json": {
+      "bytes": 9141,
+      "sha256": "524c18faf0cbdee2aad48269e7a8abf8ac659ce73f2d42c1bc1c0ef20d0fdf6b"
+    },
+    "REFRESH_2010_GATEWAY.private.json": {
+      "bytes": 1876,
+      "sha256": "b4425ae0c71ed26082784203ed3f14db638ccc7d08700b9a5e5fdb6baf9adbcc"
+    }
+  },
+  "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+  "remaining_declared_regular_window_ms_after_lead": 6682260,
+  "required_training_forward_window_ms": 36365000,
+  "schema": "hepta.wsp.pocket4-readonly-refresh.v2",
+  "services": [
+    {
+      "name": "heptatrader-laya-trainer.service",
+      "properties": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "SubState": "running"
+      },
+      "scope": "user"
+    },
+    {
+      "name": "heptatrader-laya-feed.service",
+      "properties": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "SubState": "running"
+      },
+      "scope": "user"
+    },
+    {
+      "name": "heptatrader-laya-evaluator.service",
+      "properties": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "SubState": "running"
+      },
+      "scope": "user"
+    },
+    {
+      "name": "heptatrader-execution.service",
+      "properties": {
+        "ActiveState": "activating",
+        "ExecMainStatus": "6",
+        "Result": "exit-code",
+        "SubState": "auto-restart"
+      },
+      "scope": "user"
+    },
+    {
+      "name": "heptatrader-gateway.service",
+      "properties": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "SubState": "running"
+      },
+      "scope": "user"
+    }
+  ],
+  "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW"
+}

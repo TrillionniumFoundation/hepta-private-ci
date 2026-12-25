@@ -1,0 +1,55 @@
+{
+  "P_Q64": [
+    9692127817851866,
+    9692127817851867
+  ],
+  "activity": "Exact comparison of previously saved rational fields; no source rerun or dual conversion.",
+  "deduction": "For fixed family U(t)=min(P,B(t)) on any original eta domain containing -1, max U=P. This does not assert the true optimal policy gain equals P.",
+  "exact_checks": {
+    "B_minus_one_greater_equal_P": true,
+    "P_positive": true,
+    "U_minus_one_equals_P": true,
+    "U_minus_one_equals_min_P_B": true,
+    "eta_equals_minus_one": true,
+    "ordinal_equals_zero": true,
+    "original_partial_run_still_completed_false": true
+  },
+  "field_binding": {
+    "B_minus_one": "first_point.certified_parametric_dual_upper",
+    "P": "bounds.primary_upper",
+    "U_minus_one": "first_point.joint_fixed_eta_upper",
+    "eta": "first_point.eta_exact"
+  },
+  "inputs": {
+    "bounds": {
+      "bytes": 22627,
+      "path": "<private input path>/BOUND_INPUTS.json",
+      "sha256": "46aea6171d832d04d62bf031e25fa8e64a12abfde1f419ecf98e34f965b6bbd9"
+    },
+    "first_point": {
+      "bytes": 35320,
+      "path": "<private input path>/ETA_0000.json",
+      "sha256": "8c0673f5eceef3fd3f194aac2597da1ff0c2942dbb4c6ba9723f0bf8bf7e2441"
+    },
+    "partial_result": {
+      "bytes": 40566,
+      "path": "<private input path>/RESULT.json",
+      "sha256": "1f8a9ca546b0e18c9d16384f5c974309abedf6884d5b789fea38f1fc3808aaff"
+    }
+  },
+  "new_scientific_calls": {
+    "DP": 0,
+    "LP": 0,
+    "PMF": 0,
+    "dual_transformations": 0,
+    "model_or_decoder": 0
+  },
+  "original_private_record_sha256": "cd18b9f25c1d6b17875e59a25aefbf74e3cb604041869d62e1a9b920a5c551ab",
+  "original_run_not_reclassified": true,
+  "record_shas": {
+    "B_minus_one": "73eb26455dd40f0498a2bf2cc87924b637594de9b02395b48b1bfc77dea3125e",
+    "P": "d75da9bd0bf54cb4127edae8aa24ebf24d76f90b13ed447b4209a147fdc5017c",
+    "U_minus_one": "d75da9bd0bf54cb4127edae8aa24ebf24d76f90b13ed447b4209a147fdc5017c"
+  },
+  "schema": "hepta.readonly.saved_transport_bound_family_binding.v1"
+}
