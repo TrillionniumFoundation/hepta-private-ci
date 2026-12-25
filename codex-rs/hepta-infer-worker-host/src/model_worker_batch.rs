@@ -228,9 +228,16 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
             }
-            let status = if !observed.terminal_observed {
-                ExecutionStatus::Indeterminate
-            } else if observed.succeeded {
+            if !observed.terminal_observed {
+                // A missing terminal seals the entire physical batch. Earlier
+                // successful rows must not escape while another row is unknown.
+                self.poisoned = true;
+                if !observed.drive_q24.is_empty() || !observed.prediction_q24.is_empty() {
+                    return Err(Error::FeatureOutputMismatch);
+                }
+                return Err(Error::IndeterminateLifecycle);
+            }
+            let status = if observed.succeeded {
                 if let Err(error) = validate_neuron_feature_output(request, &observed) {
                     self.poisoned = true;
                     return Err(error);
@@ -245,9 +252,6 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
-            }
-            if status == ExecutionStatus::Indeterminate {
-                self.poisoned = true;
             }
             result.push(NeuronFeatureExecutionObservation {
                 request_id: request.authorization.request_id.clone(),

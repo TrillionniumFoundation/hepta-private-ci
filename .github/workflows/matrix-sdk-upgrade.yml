@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/hepta-infer-core/**"
+      - "codex-rs/hepta-infer-worker-host/**"
       - "codex-rs/third_party/**"
       - "codex-rs/hepta-fleet/src/**"
       # These components participate in the joined Neuron/Matrix/YAML security
@@ -700,10 +702,20 @@ jobs:
       - name: Verify tested source tree remains unchanged
         env:
           TESTED_SHA: ${{ steps.candidate.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
           test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_MERGE_TREE"
+          # Preserve the original post-test freshness check for the actual
+          # named PR target, including main-targeted and stacked PRs.
+          live_pr="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+          test "$(jq -er '.head.sha' <<<"$live_pr")" = "$SOURCE_SHA"
+          test "$(jq -er '.base.ref' <<<"$live_pr")" = "$BASE_REF"
+          encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
+          test "$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')" = "$BASE_SHA"
           git diff --check
           test -z "$(git status --porcelain --untracked-files=no)"

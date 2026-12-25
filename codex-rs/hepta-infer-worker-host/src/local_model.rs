@@ -43,6 +43,7 @@ use tokio_util::sync::CancellationToken;
 const MAX_INPUT_BYTES: usize = 32 * 1024 * 1024;
 const MAX_TOKENS: u32 = 1_000_000;
 const MAX_ID_BYTES: usize = 128;
+const MAX_REQUEST_DEADLINE_HORIZON_MS: u64 = 24 * 60 * 60 * 1_000;
 const RESOURCE_GRANT_DOMAIN: &[u8] = b"hepta.local-model-resource-grant.v1";
 const MODEL_MANIFEST_DOMAIN: &[u8] = b"hepta.local-model-manifest.v1";
 const LOCAL_REQUEST_DOMAIN: &[u8] = b"hepta.local-model-request.v1";
@@ -550,12 +551,19 @@ impl TrustedDeadline {
     ) -> Result<Self, LocalModelError> {
         let now_ms = clock.now_ms()?;
         grant.validate_current(now_ms)?;
-        if deadline_ms <= now_ms || deadline_ms > grant.claims().expires_at_ms {
+        let remaining_ms = deadline_ms
+            .checked_sub(now_ms)
+            .filter(|remaining| *remaining > 0 && *remaining <= MAX_REQUEST_DEADLINE_HORIZON_MS)
+            .ok_or(LocalModelError::InvalidDeadline)?;
+        if deadline_ms > grant.claims().expires_at_ms {
             return Err(LocalModelError::InvalidDeadline);
         }
+        let instant = Instant::now()
+            .checked_add(Duration::from_millis(remaining_ms))
+            .ok_or(LocalModelError::InvalidDeadline)?;
         Ok(Self {
             deadline_ms,
-            instant: Instant::now() + Duration::from_millis(deadline_ms - now_ms),
+            instant,
         })
     }
 
@@ -2137,6 +2145,12 @@ fn push_string(bytes: &mut Vec<u8>, value: &str) {
 fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
+
+#[path = "local_model_recovery.rs"]
+mod recovery;
+
+#[path = "local_model_measurement.rs"]
+pub mod measurement;
 
 #[cfg(test)]
 #[path = "local_model_tests.rs"]

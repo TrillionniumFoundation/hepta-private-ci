@@ -138,6 +138,19 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --test-threads 1
+      - name: Run the explicit experimental local worker profile
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --features experimental-local-model --test-threads 1
+      - name: Check the explicit experimental local worker profile
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker-check.json" -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-worker-host --all-targets --features experimental-local-model
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker-clippy.json" -- just clippy --locked -p codex-hepta-infer-worker-host --all-targets --features experimental-local-model -- -D warnings
       - name: Check control and worker strict lints
         if: steps.execution.outputs.run_native == 'true'
         shell: bash

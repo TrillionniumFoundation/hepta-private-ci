@@ -16,6 +16,7 @@ pub mod controlled_funding;
 pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
+pub mod native_observability;
 /// Production native WAL and its independently durable metrics journal.
 pub mod production_metrics;
 
@@ -44,6 +45,7 @@ pub use ordinary_cpu_registration::OrdinaryCpuRegistration;
 pub use ordinary_cpu_registration::TOPIC as ORDINARY_CPU_TOPIC_V1;
 pub use ordinary_cpu_target::OrdinaryCpuTarget;
 pub mod profiles;
+pub mod provider_receipt;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;

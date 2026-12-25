@@ -101,6 +101,8 @@ mod control;
 mod generation;
 #[path = "native_control_backend.rs"]
 mod control_backend;
+#[path = "native_recovery.rs"]
+mod recovery;
 #[cfg(all(test, unix))]
 #[path = "native_test_process.rs"]
 mod test_process;

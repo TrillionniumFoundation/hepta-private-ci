@@ -1211,3 +1211,9 @@ async fn actual_input_must_fit_transient_reservation_before_journal_or_driver_en
     assert!(!settled.fenced);
     Ok(())
 }
+
+#[path = "local_model_remediation_tests.rs"]
+mod remediation;
+
+#[path = "local_model_measurement_tests.rs"]
+mod measurement_contract;

@@ -502,9 +502,16 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
             }
-            let status = if !features.terminal_observed {
-                ExecutionStatus::Indeterminate
-            } else if features.succeeded {
+            if !features.terminal_observed {
+                // Keep the reference path all-or-error: an unknown row cannot
+                // be published alongside earlier successful Cells.
+                self.poisoned = true;
+                if !features.drive_q24.is_empty() || !features.prediction_q24.is_empty() {
+                    return Err(Error::FeatureOutputMismatch);
+                }
+                return Err(Error::IndeterminateLifecycle);
+            }
+            let status = if features.succeeded {
                 ExecutionStatus::Succeeded
             } else {
                 ExecutionStatus::Failed
@@ -525,16 +532,10 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
             }
-            if status == ExecutionStatus::Indeterminate {
-                // Preserve the nonterminal observation but disallow another
-                // physical dispatch until a new generation/owner reconciles.
+            let identity_digest = request.snapshot.identity.digest().map_err(|_| {
                 self.poisoned = true;
-            }
-            let identity_digest = request
-                .snapshot
-                .identity
-                .digest()
-                .map_err(|_| Error::FeatureContract)?;
+                Error::FeatureContract
+            })?;
             features.observed_memory_bytes =
                 loaded_selected_bytes.max(features.observed_memory_bytes);
             let observation_digest =
