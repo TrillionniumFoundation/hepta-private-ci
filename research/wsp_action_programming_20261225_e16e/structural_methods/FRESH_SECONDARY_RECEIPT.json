@@ -1,0 +1,89 @@
+{
+  "schema": "fresh512-secondary-execution-receipt-v1",
+  "date": "2026-12-25",
+  "analysis_label": "Secondary post-analysis; not preregistered",
+  "primary_completed_receipt_verified": true,
+  "method_fixed_before_reading_fresh_pmf_or_comparison_outcomes": true,
+  "execution_attempts": 1,
+  "successful_data_analysis_runs": 1,
+  "analysis_process_CPU_seconds": 0.600731857,
+  "CPU_soft_hard_seconds": [
+    18,
+    19
+  ],
+  "verification": {
+    "source_parsed": true,
+    "descriptive_identifiers": true,
+    "no_single_letter_variables": true,
+    "no_inline_comments": true,
+    "no_future_import": true,
+    "no_private_workspace_paths_in_source": true,
+    "primary_unchanged_after_artifact_writes": true,
+    "saved_pmf_member_pins_verified": 512,
+    "exact_positive_series_check": true,
+    "finite_arithmetic_cases": 3
+  },
+  "lineage": {
+    "plan": {
+      "file": "FRESH_SECONDARY_PLAN.json",
+      "bytes": 2045,
+      "sha256": "e25781a1af4619929198c4aaa229c89123162c83bf6e8b9713b030fc73177666"
+    },
+    "source": {
+      "file": "fresh_secondary_bounds.py",
+      "bytes": 16350,
+      "sha256": "ae2a550199d8f863b8d1edd3975c6600276f144de9d5d943f7d97ae3d027a1aa"
+    },
+    "stdout_result": {
+      "file": "FRESH_SECONDARY_RESULT.json",
+      "bytes": 169741,
+      "sha256": "4432cc5283e43740b20a74297cfbf515fdb34fff0f9102098d58a6c667c3bb98"
+    },
+    "derivation": {
+      "file": "FRESH_SECONDARY_DERIVATION.zh.md",
+      "bytes": 6153,
+      "sha256": "c0e1ac8a345c1897c20ad65c87bc352d3e0f5c12c739142f8b3640a9cb5bcee1"
+    },
+    "report": {
+      "file": "FRESH_SECONDARY_REPORT.zh.md",
+      "bytes": 4709,
+      "sha256": "d1ce9ffed581e02da8c210494e781681b70781a057dac6773aeff12a8c1bc5c0"
+    }
+  },
+  "preserved_primary_statistics": {
+    "bytes": 275558,
+    "sha256": "289ce6fed1b5d4841a77cdde5e27d4a5bd0401bc8769b56016d647b7b6e7d04e"
+  },
+  "counts": {
+    "fixed_worlds": 512,
+    "scalar_one_sided_comparisons": 96,
+    "strictly_tighter": 96,
+    "secondary_positive_mean": 0,
+    "secondary_positive_calls": 8,
+    "primary_positive_mean": 0,
+    "primary_positive_calls": 8,
+    "new_positive_comparisons": 0
+  },
+  "execution_scope": {
+    "new_entropy_calls": 0,
+    "new_worlds": 0,
+    "new_actor_calls": 0,
+    "new_teacher_calls": 0,
+    "new_fits": 0,
+    "pmf_recomputations": 0,
+    "bootstrap_recomputations": 0,
+    "candidate_reselections": 0,
+    "root_file_modifications": 0,
+    "git_operations": 0,
+    "library_operations": 0
+  },
+  "coverage": {
+    "secondary_family_at_least": "19/20",
+    "target": "Pooled equal IID/OOD mixture under the fixed declared generator and historical exclusion",
+    "same_distribution_required": false,
+    "between_domain_variation_included": true,
+    "population_CVaR_or_J_claim": false,
+    "joint_primary_secondary_95_percent_claim": false
+  },
+  "publication_scope": "Independent source, derivation, metadata and aggregate comparisons only. Original worlds, PMFs, entropy, parameter arrays, private checkpoint and device paths are excluded."
+}

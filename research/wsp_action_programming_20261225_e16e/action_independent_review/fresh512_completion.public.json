@@ -1,0 +1,80 @@
+{
+  "schema": "fresh512-independent-review-completion-receipt-v1",
+  "date": "2026-12-25",
+  "completed": true,
+  "all_checks_passed": true,
+  "file_identities": {
+    "fresh512_exact.py": {
+      "bytes": 5734,
+      "sha256": "6f470ed38994d33c2f059f36ea737665b8ee14ac8d0ebe109629f3fa25389cfd"
+    },
+    "fresh512_lineage.py": {
+      "bytes": 16674,
+      "sha256": "4faaa242dcbf634e1a4285696e001bc8eb4fba2b3b9b7bd065f835599d8bde75"
+    },
+    "fresh512_plan.json": {
+      "bytes": 9064,
+      "sha256": "97a07f382de535c4adbb8e2ef49e497764731ca781e9c9c30fd134fb92ba19ef"
+    },
+    "fresh512_preparation.public.md": {
+      "bytes": 4829,
+      "sha256": "13f2f3c997dbd1d4671347251603bc4091c69ddce3143bd6cfaeeca029cf4d8f"
+    },
+    "fresh512_review.public.json": {
+      "bytes": 471424,
+      "sha256": "10b98d92c6b25960599e0ac939a187c292ca13029767b45f0fa0129b60b93478"
+    },
+    "fresh512_verify.py": {
+      "bytes": 22872,
+      "sha256": "8b011440c36319f54c7c863d02ca746217fbb5d90267dc0bdef90b2c1c3b77d6"
+    }
+  },
+  "original_completed_result": {
+    "bytes": 1486,
+    "sha256": "c3742cc298c26e6f03703746c5acfe78b07e03b4df72052b4dc6a4aaf4e409d9"
+  },
+  "original_statistics_result": {
+    "bytes": 275558,
+    "sha256": "289ce6fed1b5d4841a77cdde5e27d4a5bd0401bc8769b56016d647b7b6e7d04e"
+  },
+  "counts": {
+    "all_PMF_file_pins_verified": true,
+    "augmented_states": 238473,
+    "cohorts": 3,
+    "computed_domain_budget_booleans": 480,
+    "exact_metric_hash_matches": 540,
+    "groups": 90,
+    "labels": 15,
+    "laws": 2,
+    "ordered_PMF_bytes_digest_sha256": "77538e7c5c2af9af65df8ab7521b28ccf211715c1c79f8422c207915ecee8a96",
+    "parameter_vectors_matched_to_development": 12,
+    "physical_states": 227656,
+    "pooled_mass_one_checks": 90,
+    "recorded_deduplicated_policy_PMFS": 13966,
+    "recorded_single_state_residual_forwards": 3100149,
+    "reported_pooled_budget_boolean_matches": 240,
+    "saved_local_PMF_records": 15360,
+    "worlds": 512
+  },
+  "paired_inference": {
+    "bootstrap_draws_identity_verified": true,
+    "bootstrap_percentile_max_one_ULP_allowance_used": 0,
+    "bootstrap_resamples_generated": 0,
+    "bootstrap_saved_percentile_endpoints_checked": 192,
+    "bootstrap_scope": "saved F64 draw matrix and percentile calculation only; pairing/strata algorithm source checked, weights not replayed",
+    "bootstrap_weight_or_pairing_replay_performed": false,
+    "formal_population_target": "pooled equal IID/OOD mixture mean and calls only; domain metrics are descriptive",
+    "hoeffding_component_exact_hash_matches": 192,
+    "paired_empirical_exact_hash_matches": 96,
+    "population_CVaR_claim": "not established",
+    "simultaneous_flags_matched": 96,
+    "simultaneously_positive_count": 8
+  },
+  "resources": {
+    "CPU_hard_limit_seconds": 25,
+    "CPU_seconds": 10.659357271000001,
+    "peak_rss_kib": 51488
+  },
+  "selection_performed": false,
+  "scope": "Review of frozen saved evidence only; no new Actor calls, fits, worlds or resampling. No private operational paths or per-world input rows."
+}
