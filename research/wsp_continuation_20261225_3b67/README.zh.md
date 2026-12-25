@@ -16,6 +16,7 @@
 | `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自 stop 的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
 | `base170_numeric_audit/` | 实际底座 170 张量、321,908,998 数值全部有限；完整逐张量统计 | 同一643.8MB顺序流统计及SHA；无模型调用，无质量改善结论 |
 | [Hepta 原生 F32 补丁](https://github.com/TrillionniumFoundation/Hepta/tree/efc25976cddc127aca6ec763aea404a723adc7e1/examples/hia_f32_patch) | 29 合成 + 4 实际 adapter 隔离副本 owned 调用；9988B完整逆补丁恢复、0活动租约 | 两阶段全部检查后写入；公开合成输入，实际原字仅私有；无模型收益或生产采用 |
+| `act_rank1_machine_bound/` | 合并 F32 范数到未合并 rank-one 动作间隔的条件界；68 案例 × 4 算序全部覆盖 | 精确有理算术与独立 binary32 参考；实际后端、激活和预算合同需另行绑定 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
@@ -37,3 +38,4 @@
 - [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
 
 三篇最新论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
+
