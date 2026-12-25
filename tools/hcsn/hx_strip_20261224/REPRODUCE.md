@@ -803,3 +803,11 @@ python restart_rotation_package.py "$out/rotation_job.py"
 (cd "$out" && python -c 'import rotation_job as a; a.sensitivity(a.create(True))')
 (cd "$out" && python rotation_job.py)
 ```
+
+在线字节写入和九策略混合。输出目录使用前述 `shakespeare_bytes.txt` 和 `pg1342.txt` 的同样版本。第二条还逐项比较原始元组计数与所有外测损失。
+
+```bash
+if ! test -e "$out/pg1342.txt";then ln -s "$AUSTEN" "$out/pg1342.txt";fi
+python check_restart_online.py --root "$out"
+(cd "$out" && for k in tiny austen;do python "$src/restart_online.py" "$out" "$k";done)
+```
