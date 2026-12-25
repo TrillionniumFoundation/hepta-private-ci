@@ -1,0 +1,131 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.assets.v1",
+  "repository": "FabSchmeiss/FromDiagnosisToRepair",
+  "commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "sources": [
+    {
+      "path": "review_followup/methods.py",
+      "Git_blob_sha1": "85c801d49fd163d897b760eb4ae174754a8432a2",
+      "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2",
+      "bytes": 7732
+    },
+    {
+      "path": "LICENSE",
+      "Git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "confirmatory/baselines.py",
+      "Git_blob_sha1": "9c42a7058abaeb55339fb737561eadd7c1af5eee",
+      "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866",
+      "bytes": 5055
+    },
+    {
+      "path": "review_followup/manifest.json",
+      "Git_blob_sha1": "a6341b047a05b0aca8cd7b1c8905d475f115ef28",
+      "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739",
+      "bytes": 8062
+    },
+    {
+      "path": "train_small_models.py",
+      "Git_blob_sha1": "9940e1f03d41703cadfb9f7af0782439cd683ee4",
+      "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb",
+      "bytes": 13207
+    },
+    {
+      "path": "submission_analysis/numerics.py",
+      "Git_blob_sha1": "465627b7211e7fe8007cfc0aff0cd971130b1f37",
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27",
+      "bytes": 16115
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "confirmatory/checkpoints/1001/US1/model.pt",
+      "Git_blob_sha1": "32e2fa406682b97591c2cd00d3ec90436c93e37b",
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "bytes": 103945
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_9/model.pt",
+      "Git_blob_sha1": "54aae013d9189654ef775314951d5958ed33740a",
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "bytes": 103552
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_2/model.pt",
+      "Git_blob_sha1": "874f0077999c157af7a5778434361610ad2d3b87",
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "bytes": 103552
+    }
+  ],
+  "cases": [
+    {
+      "path": "confirmatory/checkpoints/1001/US1/model.pt",
+      "Git_blob_sha1": "32e2fa406682b97591c2cd00d3ec90436c93e37b",
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "bytes": 103945,
+      "id": "MNIST_7_1001",
+      "dataset": "MNIST"
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_9/model.pt",
+      "Git_blob_sha1": "54aae013d9189654ef775314951d5958ed33740a",
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "bytes": 103552,
+      "id": "FashionMNIST_9_1001",
+      "dataset": "Fashion-MNIST"
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_2/model.pt",
+      "Git_blob_sha1": "874f0077999c157af7a5778434361610ad2d3b87",
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "bytes": 103552,
+      "id": "FashionMNIST_2_1001",
+      "dataset": "Fashion-MNIST"
+    }
+  ],
+  "split_files": {
+    "MNIST": "mnist_split_projection.json",
+    "Fashion-MNIST": "fashion_split_projection.json"
+  },
+  "data": {
+    "MNIST": {
+      "train-images-idx3-ubyte": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+        "sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db"
+      },
+      "train-labels-idx1-ubyte": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+        "sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5"
+      },
+      "t10k-images-idx3-ubyte": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-images-idx3-ubyte.gz",
+        "sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7"
+      },
+      "t10k-labels-idx1-ubyte": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz",
+        "sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      }
+    },
+    "Fashion-MNIST": {
+      "train-images-idx3-ubyte": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-images-idx3-ubyte.gz",
+        "sha256": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888"
+      },
+      "train-labels-idx1-ubyte": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-labels-idx1-ubyte.gz",
+        "sha256": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9"
+      },
+      "t10k-images-idx3-ubyte": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/t10k-images-idx3-ubyte.gz",
+        "sha256": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b"
+      },
+      "t10k-labels-idx1-ubyte": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/t10k-labels-idx1-ubyte.gz",
+        "sha256": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+      }
+    }
+  }
+}

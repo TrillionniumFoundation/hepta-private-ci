@@ -1,0 +1,93 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.execution_freeze.v2",
+  "at_utc": "2026-12-25T12:07:12.523096+00:00",
+  "files_sha256": {
+    "binding.py": "d2aff2b857d0690a8750fd99b0c0d3411d65d6b93c20033e7859fb95c9bee791",
+    "experiment.py": "62ed5c15fbb3f37233400e8172593875fb8163b6b24cfb313fe6cde806538f94",
+    "run_frozen.py": "2e9f2e7001c0935e042d11f8e50e471ff7d3625631156cf0dfa8865d4a50b95c",
+    "ASSET_SPEC.json": "5ab1d80d1e180cc7592323a6f79e55369ece93b22a676ef1e98cb4ddd66a6583",
+    "PREPARATION_PROTOCOL.json": "ee8b569511487c368b161a51ad24daf374ed5458dcbd8baa16f22ec04ccabf33",
+    "mnist_split_projection.json": "fe94dc614013d5462bd957a09e40beac494b73bfacc94b4651108e07ccaff205",
+    "fashion_split_projection.json": "c8fc4eab867a3c8d00d6364e8af9ecec16082516472e993be8b7527f23aca319",
+    "DATA_DISTRIBUTOR_PROVENANCE.json": "2d771f4abd4fee80e27f10b1ec125f02021c08d2c028fc49d5dff7c8e0ebd3ec",
+    "AUTHOR_SOURCE_IDENTITIES.json": "4d63ecb5be3ae12a7769162cf3327739e783adb3da8b96d82cee3eb2e708a5ef",
+    "AUTHOR_CHECKPOINT_IDENTITIES.json": "fdd7cf06c77ff3dbbf5c3769291f367b5d47a1b96614dd93d351dc8c1c8c764e",
+    "STATIC_QUALIFICATION.json": "e117b019da4149fec79726856325cb38a5837bc40a9e8ef4630c8dd7a6701e66",
+    "PRE_EXECUTION_REVIEW.md": "6a576d208cd25e3fb3bc2b144a4894d4d3d67bc4b226ae8a4f79b615a5023434",
+    "qualify_loader.py": "f3b371e3c448136115b500e023d839279a1fadb3bdb957d3244a4e3f435a12c1",
+    "LOADER_QUALIFICATION.json": "4420460b600930a16ada5fbc46004c4b0fc227ea1dc77e06955c80008f291324"
+  },
+  "scientific_cases": 3,
+  "method_families": 8,
+  "planned_source_Adam_updates": 24000,
+  "full_source_model_calls_before_freeze": 0,
+  "source_parameter_updates_before_freeze": 0,
+  "new_LLM_calls": 0,
+  "versions": "Runtime bound before model work; independent qualification required",
+  "wall_alarm_seconds": 540,
+  "outer_task_wall_seconds": 600,
+  "data_images_in_package": false,
+  "execution_revision": {
+    "kind": "transport-only execution revision before any science",
+    "parent_execution_freeze_sha256": "3319a69bc16a14839797cd08eeedd928bd6df7453d0294c98309a33d2a641b2b",
+    "parent_full_package_sha256": "ca7c052a1e8bc773f50d9826b5afdca6857a290e27fd7e4a49e6aca6863de3f2",
+    "reason": "Formal public-ml-600s-work1g-art32m-v1 source cap262144 bytes; original tar367898 bytes. Concurrent GitHub GETs in independent root task observed HTTP503.",
+    "source_upload": "Omit only three public author .pt files; original get_author_files loads them sequentially from pinned commit and requires original bytes/SHA256/Gitblob.",
+    "core_member_paths": [
+      "binding.py",
+      "experiment.py",
+      "run_frozen.py",
+      "ASSET_SPEC.json",
+      "PREPARATION_PROTOCOL.json",
+      "mnist_split_projection.json",
+      "fashion_split_projection.json",
+      "DATA_DISTRIBUTOR_PROVENANCE.json",
+      "AUTHOR_SOURCE_IDENTITIES.json",
+      "AUTHOR_CHECKPOINT_IDENTITIES.json",
+      "STATIC_QUALIFICATION.json",
+      "PRE_EXECUTION_REVIEW.md",
+      "EXECUTION_FREEZE.json",
+      "original/review_followup/methods.py",
+      "original/LICENSE",
+      "original/confirmatory/baselines.py",
+      "original/review_followup/manifest.json",
+      "original/train_small_models.py",
+      "original/submission_analysis/numerics.py",
+      "original/confirmatory/checkpoints/1001/US1/model.pt",
+      "original/fashion_panel/checkpoints/1001/US1_9/model.pt",
+      "original/fashion_panel/checkpoints/1001/US1_2/model.pt",
+      "SOURCE_PACKAGE_MANIFEST.json"
+    ],
+    "same_core23_member_closure": true,
+    "only_changed_binding_function": "download",
+    "scientific_experiment_and_runner_byte_identical": true,
+    "retry_policy": {
+      "serial": true,
+      "maximum_attempts_per_asset": 3,
+      "retry_codes": [
+        429,
+        502,
+        503,
+        504
+      ],
+      "default_delays_seconds": [
+        1,
+        2
+      ],
+      "honor_Retry_After": true,
+      "maximum_single_backoff_seconds": 30,
+      "total_transport_wall_budget_seconds": 150,
+      "no_retry": "permanent HTTP errors, oversized responses, malformed data, hash mismatch, nonHTTP errors"
+    },
+    "adapted_policy_source": {
+      "path": "root/icl_replay_v2/prepare.py",
+      "sha256": "bfb275f5e614bafa9e0bb4b11ffd9d384c7c4eaea65073f0b939237c7e6e1152"
+    },
+    "mock_qualification_sha256": "4420460b600930a16ada5fbc46004c4b0fc227ea1dc77e06955c80008f291324",
+    "actual_network_calls_in_qualification": 0,
+    "model_calls_before_revision": 0,
+    "optimizer_updates_before_revision": 0,
+    "public_only_profile_required": true,
+    "durable_download_journal": "PUBLIC_DOWNLOAD_RECEIPTS.json beside binding.py; collect it in finally together with output directory"
+  }
+}

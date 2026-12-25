@@ -1,0 +1,21 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.cli_revision.v1",
+  "reason": "The shared --internet flag is explicitly Kaggle-only. Colab validation rejects it before request_lock/store creation.",
+  "prior_job": "1a2ad1c4ff6-d253-2645e",
+  "prior_exit_code": 2,
+  "prior_error": "COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED",
+  "source_sha256": "c172baa866cc1417ae18d6717762723a559883f8e27f0b1ea32e6a4ad26284b6",
+  "same_request_id": "wsp25-7b12-diagnosis-public-v2",
+  "change": "Remove --internet; use public-ml-600s-work1g-art32m-v1 and Colab provider_default network.",
+  "source_changed": false,
+  "science_changed": false,
+  "scientific_execute_calls_before_revision": 0,
+  "private_input_protocol": false,
+  "source_evidence": [
+    "runtime/cloud_bootstrap_v1/hepta_compute_base.py:validate_provider_intent",
+    "runtime/cloud_bootstrap_v1/hepta_compute_base.py:Router.plan validates before request_lock",
+    "runtime/cloud_bootstrap_v1/hepta_compute_base.py:execution_configuration network provider_default",
+    "runtime/cloud_bootstrap_v1/hepta_compute_base.py:parser --internet help Explicit Kaggle internet access"
+  ],
+  "request_record_or_runtime_mutation": false
+}

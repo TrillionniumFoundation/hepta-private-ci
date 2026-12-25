@@ -1,0 +1,18 @@
+{
+  "schema": "heptatrader.wsp.diagnosis.presentation_scope.v1",
+  "at_utc": "2026-12-25T12:54:58.660845+00:00",
+  "role": "Post-execution presentation of the pre-frozen independent analysis; no new candidates or model calls",
+  "required_input": "qualified INDEPENDENT_AUDIT.json from diagnosis_repair_analysis_v1/verify_results.py",
+  "panels": [
+    "3 fixed checkpoints x8 methods test balanced-accuracy gain in percentage points",
+    "same24 rows originally-correct test examples lost"
+  ],
+  "show_all_method_families": true,
+  "no_best_arm_filter": true,
+  "counts": "Each checkpoint evaluated on10000 examples;3 checkpoint-example sets=30000 but only20000 distinct dataset-index references because two Fashion checkpoints share the same test set. No repeated-template independence assumption.",
+  "same_loss_claim": false,
+  "same_validation_budget_claim": false,
+  "new_scientific_protocol": false,
+  "model_calls": 0,
+  "optimizer_updates": 0
+}

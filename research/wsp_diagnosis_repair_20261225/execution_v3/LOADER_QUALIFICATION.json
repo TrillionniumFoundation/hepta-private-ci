@@ -1,0 +1,85 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.loader_qualification.v2",
+  "at_utc": "2026-12-25T12:06:26.780517+00:00",
+  "qualified": true,
+  "binding_sha256": "d2aff2b857d0690a8750fd99b0c0d3411d65d6b93c20033e7859fb95c9bee791",
+  "qualification_source_sha256": "f3b371e3c448136115b500e023d839279a1fadb3bdb957d3244a4e3f435a12c1",
+  "cases": [
+    {
+      "case": "success",
+      "qualified": true,
+      "mock_attempts": 1,
+      "mock_sleep_seconds": [],
+      "observed_error": null,
+      "receipt_count": 1
+    },
+    {
+      "case": "503_then_success",
+      "qualified": true,
+      "mock_attempts": 2,
+      "mock_sleep_seconds": [
+        1.0
+      ],
+      "observed_error": null,
+      "receipt_count": 2
+    },
+    {
+      "case": "429_retry_after_seconds",
+      "qualified": true,
+      "mock_attempts": 2,
+      "mock_sleep_seconds": [
+        7.0
+      ],
+      "observed_error": null,
+      "receipt_count": 2
+    },
+    {
+      "case": "excess_retry_after",
+      "qualified": true,
+      "mock_attempts": 1,
+      "mock_sleep_seconds": [],
+      "observed_error": "RuntimeError",
+      "receipt_count": 1
+    },
+    {
+      "case": "permanent_404",
+      "qualified": true,
+      "mock_attempts": 1,
+      "mock_sleep_seconds": [],
+      "observed_error": "HTTPError",
+      "receipt_count": 1
+    },
+    {
+      "case": "response_size_limit",
+      "qualified": true,
+      "mock_attempts": 1,
+      "mock_sleep_seconds": [],
+      "observed_error": "RuntimeError",
+      "receipt_count": 1
+    },
+    {
+      "case": "third_temporary_failure_stops",
+      "qualified": true,
+      "mock_attempts": 3,
+      "mock_sleep_seconds": [
+        1.0,
+        2.0
+      ],
+      "observed_error": "HTTPError",
+      "receipt_count": 3
+    },
+    {
+      "case": "http_date_retry_after",
+      "qualified": true,
+      "mock_attempts": 2,
+      "mock_sleep_seconds": [
+        9.219918966293335
+      ],
+      "observed_error": null,
+      "receipt_count": 2
+    }
+  ],
+  "actual_network_requests": 0,
+  "model_calls": 0,
+  "optimizer_updates": 0
+}

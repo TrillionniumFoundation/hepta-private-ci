@@ -1,0 +1,146 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.preparation_protocol.v1",
+  "at_utc": "2026-12-25T11:52:49.917039+00:00",
+  "author_repository": "FabSchmeiss/FromDiagnosisToRepair",
+  "author_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "paper": "https://arxiv.org/html/2612.14947v1",
+  "case_selection": "First published seed 1001 in each of the three original severe-undersampling dataset/target groups; selected from source manifest before any local image/model forward or result reading. Not a replay of all nine checkpoints.",
+  "cases": [
+    {
+      "path": "confirmatory/checkpoints/1001/US1/model.pt",
+      "Git_blob_sha1": "32e2fa406682b97591c2cd00d3ec90436c93e37b",
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "bytes": 103945
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_9/model.pt",
+      "Git_blob_sha1": "54aae013d9189654ef775314951d5958ed33740a",
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "bytes": 103552
+    },
+    {
+      "path": "fashion_panel/checkpoints/1001/US1_2/model.pt",
+      "Git_blob_sha1": "874f0077999c157af7a5778434361610ad2d3b87",
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "bytes": 103552
+    }
+  ],
+  "repair_images_per_dataset": 200,
+  "validation_counts": {
+    "MNIST": 5979,
+    "Fashion-MNIST": 5980
+  },
+  "test_counts": {
+    "MNIST": 10000,
+    "Fashion-MNIST": 10000
+  },
+  "data": "Official raw image files with published decompressed SHA256; source frozen repair/validation indices; images float32 /255, no normalization. No source retraining.",
+  "target_selection": "Lowest repair-set source recall; lowest index tie. Deficiency metadata not passed to numerical methods.",
+  "editable": "Output weights only. All biases and feature extractor bytes fixed. Compare all320 weights with one32-weight row.",
+  "methods": [
+    "analytical_all_full",
+    "analytical_row_full",
+    "analytical_all_damped",
+    "analytical_row_damped",
+    "adam_all_capped",
+    "adam_row_capped",
+    "qp_full",
+    "qp_damped"
+  ],
+  "analytical": {
+    "margin": 3.0,
+    "ridge_factor": 1.0,
+    "pinv_rtol": 1e-05,
+    "directions": [
+      "ridge",
+      "pinv"
+    ],
+    "damping": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "precision": "float32; full directions must byte-match original baseline function"
+  },
+  "adam": {
+    "learning_rate": 0.001,
+    "epochs": 1000,
+    "batch_size": 50,
+    "batch_seed": 20261118,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "candidate_epochs": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      300,
+      1000
+    ],
+    "trajectories_per_case": 2,
+    "updates_per_case": 8000,
+    "total_updates": 24000,
+    "validation_feedback_to_optimizer": false
+  },
+  "qp": {
+    "margin": 3.0,
+    "lambda_floor": 1e-08,
+    "lambda_scale": 0.01,
+    "epsilon_max": 0.0001,
+    "solver": "SLSQP float64 explicit gradient",
+    "ftol": 1e-10,
+    "maxiter": 750,
+    "solver_violation_tolerance": 1e-08,
+    "serialized_violation_tolerance": 1e-05,
+    "protect": "All initially correct non-target repair examples; verify inequality and actual predictions after float32 cast.",
+    "full_and_damped_share_one_solution": true
+  },
+  "selection": {
+    "gate": "Strictly positive validation balanced-accuracy gain and no class recall loss >0.02, rounding comparisons to14 fractional decimals",
+    "ranking": "Highest admissible balanced accuracy, smaller float64 update norm, earlier fixed order",
+    "fallback": "Unchanged source if none qualify",
+    "validation_evaluations_per_family_including_source": [
+      3,
+      3,
+      9,
+      9,
+      10,
+      10,
+      2,
+      5
+    ],
+    "test_access": "No test labels or image forward until all24 method choices are persisted and hash-sealed; test source and unique selected candidates once.",
+    "repair_only_selection": "Not run in this finite reproduction"
+  },
+  "serialization": "Save actual selected float32 state; reload with weights_only=True; byte-check immutable tensors/other rows and compare real full model with cached forward in identical fixed batches.",
+  "implementation_binding": "Execute unmodified AST bodies from pinned original MLP32, baseline and numerical method sources, without importing unrelated training/editor/torchvision entry points; record exact AST hashes and namespace. Thread count may be set by original baseline to2 but process affinity is one CPU; restore1 after qualification.",
+  "qualification_before_updates": [
+    "original model/cache no-op and serialization",
+    "original baseline versus directions equality",
+    "independent synthetic CE gradient and optimizer configuration",
+    "selection-gate boundary checks"
+  ],
+  "resource": "Prefer formal Colab/Kaggle. Current finite readiness completed unavailable; no plan/allocate/submit. Local existingTorch CPU fallback only after environment/data/source qualification, no production environment mutation.",
+  "budgets": {
+    "CPU_affinity_count": 1,
+    "CPU_soft_seconds": 500,
+    "CPU_hard_seconds": 550,
+    "wall_seconds": 600,
+    "memory_bytes": 8589934592,
+    "new_LLM_calls": 0,
+    "source_training_updates": 0
+  },
+  "durability": "Save each candidate/epoch receipt and in-flight counter before and after work. Never redo unknown scientific dispatch.",
+  "exposure": "Paper aggregate outcomes and official method/protocol read. No per-case archived candidate/results files read; this is a subset reproducibility study, not independent hidden-data method discovery.",
+  "model_forward_calls_before_freeze": 0,
+  "optimizer_updates_before_freeze": 0,
+  "remaining_preparation": "Bind execution/source/input bytes before any fitting; environment versions runtime-recorded, not predeclared."
+}

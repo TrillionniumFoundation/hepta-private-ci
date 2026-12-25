@@ -1,0 +1,21 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.test_count_scope.v1",
+  "case_test_scoring_rows": 30000,
+  "distinct_dataset_index_references": 20000,
+  "groups": [
+    {
+      "dataset": "MNIST",
+      "test_index_rows": 10000,
+      "source_checkpoints": 1
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "test_index_rows": 10000,
+      "source_checkpoints": 2
+    }
+  ],
+  "interpretation": "Two Fashion checkpoints reuse the same10000 inputs. Summed paired gains/losses count model-example pairs, not30000 independently sampled images. No population confidence interval or independence claim.",
+  "actual_test_access_before_note": false,
+  "selection_changed": false,
+  "new_model_calls": 0
+}
