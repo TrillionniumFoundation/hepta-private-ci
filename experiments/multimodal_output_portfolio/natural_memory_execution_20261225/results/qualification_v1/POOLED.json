@@ -1,0 +1,166 @@
+{
+  "central_comparisons": 12,
+  "complete_environment_and_source_bound_by_admission": true,
+  "complete_gradient": {
+    "comparisons": [
+      {
+        "analytic": -0.008317232545853924,
+        "direction": 0,
+        "h": 2e-05,
+        "numeric": -0.00831723254574035,
+        "scaled_error": 1.1171574896926697e-13
+      },
+      {
+        "analytic": -0.008317232545853924,
+        "direction": 0,
+        "h": 1e-05,
+        "numeric": -0.00831723254435257,
+        "scaled_error": 1.4767872947765031e-12
+      },
+      {
+        "analytic": -0.051302054238296105,
+        "direction": 1,
+        "h": 2e-05,
+        "numeric": -0.051302054236701526,
+        "scaled_error": 1.4461932651466726e-12
+      },
+      {
+        "analytic": -0.051302054238296105,
+        "direction": 1,
+        "h": 1e-05,
+        "numeric": -0.051302054238089305,
+        "scaled_error": 1.875558538448673e-13
+      },
+      {
+        "analytic": 0.01590041610248783,
+        "direction": 2,
+        "h": 2e-05,
+        "numeric": 0.015900416099057235,
+        "scaled_error": 3.3248626846576608e-12
+      },
+      {
+        "analytic": 0.01590041610248783,
+        "direction": 2,
+        "h": 1e-05,
+        "numeric": 0.015900416097669456,
+        "scaled_error": 4.669869140823076e-12
+      },
+      {
+        "analytic": -0.009095267041145653,
+        "direction": 3,
+        "h": 2e-05,
+        "numeric": -0.00909526703951613,
+        "scaled_error": 1.600410582260017e-12
+      },
+      {
+        "analytic": -0.009095267041145653,
+        "direction": 3,
+        "h": 1e-05,
+        "numeric": -0.00909526703951613,
+        "scaled_error": 1.600410582260017e-12
+      },
+      {
+        "analytic": -0.18399602756372874,
+        "direction": 4,
+        "h": 2e-05,
+        "numeric": -0.1839960275445973,
+        "scaled_error": 1.3985056678967772e-11
+      },
+      {
+        "analytic": -0.18399602756372874,
+        "direction": 4,
+        "h": 1e-05,
+        "numeric": -0.1839960275640262,
+        "scaled_error": 2.1744022763707937e-13
+      },
+      {
+        "analytic": 0.0046202884751127115,
+        "direction": 5,
+        "h": 2e-05,
+        "numeric": 0.0046202884712576164,
+        "scaled_error": 3.8197979259670104e-12
+      },
+      {
+        "analytic": 0.0046202884751127115,
+        "direction": 5,
+        "h": 1e-05,
+        "numeric": 0.0046202884712576164,
+        "scaled_error": 3.8197979259670104e-12
+      }
+    ],
+    "complete_gradient": [
+      -0.008317232545853924,
+      -0.051302054238296105,
+      0.01590041610248783,
+      -0.009095267041145653,
+      -0.18399602756372874
+    ],
+    "conditional_ce": [
+      0.15699697623697068,
+      0.3467487247782081,
+      0.586407845716814
+    ],
+    "context_risk_weights": [
+      0.6069361861883404,
+      0.2841256760357037,
+      0.10893813777595597
+    ],
+    "flat18_atom_gradient_max_error": 5.551115123125783e-17,
+    "mean_conditional_ce": 0.363384515577331,
+    "omission_negatives": [
+      {
+        "gradient_error_norm": 0.010954674476872253,
+        "omission": "omit_policy"
+      },
+      {
+        "gradient_error_norm": 0.1916348954559629,
+        "omission": "omit_payoff"
+      }
+    ],
+    "payoff_component": [
+      0.0,
+      -0.05775490300379233,
+      0.017789954851858907,
+      -0.009150404723410652,
+      -0.1816262424188943
+    ],
+    "policy_component": [
+      -0.008317232545853913,
+      0.006452848765496243,
+      -0.0018895387493710824,
+      5.513768226501892e-05,
+      -0.0023697851448344176
+    ],
+    "pooled_ce": 0.3068171425822089,
+    "returned_weights_differentiable": true
+  },
+  "contexts": 3,
+  "joint_atoms": 18,
+  "mean_counterexample": {
+    "deterministic_rewards": [
+      "theta",
+      "1-2*theta"
+    ],
+    "jensen_equality_when_contexts_equal": true,
+    "mean_conditional_ce": 0.5,
+    "mean_conditional_loss_gradient": 0.5,
+    "opposite_improvement_directions": true,
+    "pooled_ce": 0.16874931316053388,
+    "pooled_loss_gradient": -0.9460413701137254,
+    "theta": 0.0
+  },
+  "model_training_updates": 0,
+  "private_media_read": false,
+  "rejections": [
+    "empty",
+    "list_instead_of_tuple",
+    "float32",
+    "vector",
+    "nonfinite",
+    "zero_eta",
+    "learned_eta",
+    "context_weight_underflow"
+  ],
+  "seconds": 0.37943919800000003,
+  "status": "passed"
+}
