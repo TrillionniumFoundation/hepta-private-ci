@@ -1,0 +1,59 @@
+--- a/source_v1/worker_inputs.py
++++ b/source_v1/worker_inputs.py
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15")
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16")
+ WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ TREE = WARM_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+@@ -972,3 +972,111 @@
+     except BaseException as exc:
+         row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+         raise
++
++
++RETAINED_V15 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15")
++V15_H = {"job_id":"1a2aed8650a-d253-29549","request_digest":"6f1dba61d2fef0b42e3c3660aec298175a087cc819e26d93d3c27f941183d6af","exit_code":-15,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":True}
++V15_CAUSE = {"publication":"0dd5f6a946e04bcb8c2742ed9db13a82039739cb","unit":"hepta-runtime-job-1a2aed8650a-d253-29549.service","invocation":"a6e6ac47d0384cca8cb1471f5e93cac7","unit_result":"oom-kill","memory_peak_bytes":4294967296,"memory_swap_peak_bytes":0,"journal":{"blob":"f7d590964486fa6876003e4378e7390c29d197dd","bytes":7562,"sha256":"c078256d4de82473d1e093813972d8983bcffd120e4f1cf8028b65c52c1aacd8","records":5},"precise_killed_crate":None,"all_compiler_process_groups_absent":None}
++V15_FILES = {
++    "PATCHED_TREE_MANIFEST.json":{"bytes":1782434,"sha256":"9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"},
++    "commands/compile_real_worker_host.argv.json":{"bytes":550,"sha256":"c2e4a5eec6d99398e67f3697581998b8ad1335056eb9cde9f4784d3a859ba22a"},
++    "commands/compile_real_worker_host.stderr.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
++    "commands/compile_real_worker_host.stdin.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
++    "commands/compile_real_worker_host.stdout.bin":{"bytes":1566811,"sha256":"d526fa02405683765c5f7bcc2e849c7ef9e4c0f992b054f202d1659a26aa414c"},
++    "commands/six_explicit_profile_tests.argv.json":{"bytes":551,"sha256":"530e2ab1e1cd0968c683bc01cd0c47940eb6021d6e061d6a73f2634a806d6508"},
++    "commands/six_explicit_profile_tests.receipt.json":{"bytes":19049,"sha256":"95f48b1e1f9532f9920bc74bb43fb26542cf82b30e8508b25ac8eb91438d500e"},
++    "commands/six_explicit_profile_tests.stderr.bin":{"bytes":796,"sha256":"3fbc82d7f68dbd237a77dc4ab09a7a4a1cf89417769ea10f01396b008eb5ba1d"},
++    "commands/six_explicit_profile_tests.stdin.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
++    "commands/six_explicit_profile_tests.stdout.bin":{"bytes":680,"sha256":"c0d27bda2ccb190b292de6c751dd387ffb1094deb8858bb1083e5050ebc19a2f"},
++}
++V15_ABSENT = ("RESULT.json","OUTPUT_MANIFEST.json","commands/compile_real_worker_host.receipt.json")
++
++
++def retained_v15_oom(authority, deadline):
++    slot = ("retained_v15_oom_after" if "retained_v15_oom_before" in INPUTS
++            else "retained_v15_oom_before")
++    require(slot not in INPUTS, "two_v15_oom_observation_passes")
++    output = RETAINED_V15/"validation_run_v1"
++    row = {"root":str(RETAINED_V15),"actual_H":V15_H,"complete":False,
++           "observations":{},"absent":{},"facts":None,"active":None,"first_error":None}
++    INPUTS[slot] = row
++    try:
++        require(authority["retained_v15_H"] == V15_H and
++                type(authority["retained_v15_H"]["exit_code"]) is int and
++                authority["retained_v15_outputs"] == V15_FILES and
++                authority["retained_v15_absent"] == list(V15_ABSENT) and
++                authority["retained_v15_published_cause"] == V15_CAUSE,
++                "exact_oom_v15_root_status_and_observed_files")
++        require(INPUTS["retained_v14_oom_before"]["complete"] and
++                V15_FILES["PATCHED_TREE_MANIFEST.json"] == V14_FILES["PATCHED_TREE_MANIFEST.json"],
++                "same_v15_manifest_as_verified_v14_tree")
++        if slot.endswith("_after"):
++            require(INPUTS["retained_v15_oom_before"]["complete"], "complete_v15_oom_before")
++        data = {}
++        for name, wanted in V15_FILES.items():
++            row["active"] = name
++            path = output/name
