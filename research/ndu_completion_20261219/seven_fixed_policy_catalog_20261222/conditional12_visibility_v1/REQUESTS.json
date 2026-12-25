@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.visibility-bit.requests.v1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "source_freeze": {
+    "bytes": 659,
+    "sha256": "1f892e72200f576b017b62428bea31fe390ccc0a1248235b5aa4f7c5d09aeb88"
+  },
+  "executable": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "requests": [
+    {
+      "key": "ndu-visibility-bit-qualification-282018167c22-v1",
+      "mode": "qualification",
+      "executable": "/usr/bin/python3.14",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-source-282018167c22-v1/frozen_v1/run_visibility_feature.py",
+        "qualification",
+        "659",
+        "1f892e72200f576b017b62428bea31fe390ccc0a1248235b5aa4f7c5d09aeb88"
+      ],
+      "cwd": "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-source-282018167c22-v1/frozen_v1",
+      "timeout_seconds": 30,
+      "memory_bytes": 268435456,
+      "cpu_percent": 100,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576,
+      "owned_output": "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-result-282018167c22-v1/qualification_v1",
+      "prerequisite": "Root source/materialization review",
+      "actual_H": null
+    },
+    {
+      "key": "ndu-visibility-bit-actual-282018167c22-v1",
+      "mode": "actual",
+      "executable": "/usr/bin/python3.14",
+      "argv": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-source-282018167c22-v1/frozen_v1/run_visibility_feature.py",
+        "actual",
+        "659",
+        "1f892e72200f576b017b62428bea31fe390ccc0a1248235b5aa4f7c5d09aeb88"
+      ],
+      "cwd": "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-source-282018167c22-v1/frozen_v1",
+      "timeout_seconds": 30,
+      "memory_bytes": 268435456,
+      "cpu_percent": 100,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576,
+      "owned_output": "/home/qian-qi/.cache/ndu-visibility-bit-conditional12-result-282018167c22-v1/feature_actual_v1",
+      "prerequisite": "Root actual 8/8 same-source byte qualification and complete source/input pin checks",
+      "actual_H": null
+    }
+  ],
+  "new_Owner": false,
+  "expected_data_models_AD_RNG": 0,
+  "no_automatic_retry_or_cap_raise": true,
+  "identity_scope": "listed source/interpreter/input current bytes, not a claimed full 703-library epoch",
+  "after_actual": "Root reads all FEATURE/RESULT/MANIFEST, fills separately authenticated FEATURE_ACTUAL_BINDING; no future pin is supplied"
+}
