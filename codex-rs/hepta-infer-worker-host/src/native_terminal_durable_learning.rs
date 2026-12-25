@@ -36,6 +36,10 @@ use super::observer_wire::NativeObserverPayloadV1;
 use super::observer_wire::NativeObserverResponseStateV1;
 use super::observer_wire::NativeObserverResponseV1;
 
+#[path = "native_terminal_capture_recovery.rs"]
+mod recovery;
+pub use recovery::NativeDurableCaptureRecoveryV1;
+
 /// Existing trusted runtime/source/Decision plus a concrete protected Observer
 /// endpoint. No configuration field supplies a private key or new trust root.
 #[path = "native_terminal_capture_endpoint.rs"]
