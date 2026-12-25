@@ -1,6 +1,30 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V41 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V42 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V42 当前增量：同 μ 训练已执行，完整硬门与联合运行继续推进
+
+同 μ Tensor合同16项实际全部通过；固定梯度、真实ID映射、抽样前dual和四指标接口有对应原例。[16项实际](root_moment_eta5_training_20261222/same_mu_tensor_contract_tests_v1/actual_v1/ROOT_REVIEW.json)，发表b40f83ea。
+
+新同μ arm沿原1103初值、原600×64 context序列、固定leaf seed与原优化器，实际完成600 backward、Adam、next_dual及602 shape门。H 1a2ace61f47-d253-25ef5退出0、完整持久终态、131744/0双EOF。Root全文核外RESULT618135 B、fit256211 B及清单；18初值同原控制，14critical及两份baseline首末相等。[完整实际](same_mu_fixed_training_20261222/actual_v1/ROOT_REVIEW.json)，发表f0a3647c。
+
+| P1078完整训练域 | 初始 | 同μ600最终 |
+| --- | ---: | ---: |
+| root moment eta5 | 0.1802862628785541 | 0.16962308093506404 |
+| CE-of-saved-mean（普通F64） | 0.34264186840658706 | 0.3548352948929571 |
+| quality | 0.8180171960075455 | 0.8263008472168403 |
+| pixel | 0.05197252082028729 | 0.05240169401851035 |
+| expected path MAC | 7238.706693099558 | 7279.253814588996 |
+
+原一叶CE为0.353028912387994、CV一叶0.3573726575013799、完整树0.39015382583671376。新arm forward线性MAC2651998592与原一叶/CV一叶同计数范围，另登记对偶计算与写盘。单次fit15.860255491秒不建立稳定速度优势。新arm根moment和quality改善，P1078平均pixel/MAC同时增加。有限dual cap不能替代硬可行性；冻结caller保持hard_gate=not_evaluated，独立保存值消费者正在核C512全部顶点、最大同μmoment比值及raw MAC与F64归一化差。
+
+扫描节律六例已实际通过，覆盖真实子进程、pipe排空、截止传播和跨命令完整采样。[六例](generation_worker_observed_path_20261222/disk_cadence_v1/actual_v1/ROOT_REVIEW.json)，发表facd942d。联合v6六项profile也真实通过，worker编译随后因retained_failed_root_unchanged被终止；其余34项未运行。旧v1观测净少144项/238420420 B，摘要不能恢复具体变化路径或写入者。sample13完整累计12737513394 B低于20GiB；原process_group_absent=false保持。100 source首末相等；old cache1278项两遍完整核，new cache2268项内容pins相等而10项metadata不同；v2–v5原失败记录保持。[v6完整RESULT与首错](generation_worker_observed_path_20261222/revision_06_actual_v1/ROOT_REVIEW.json)，发表ad4b3079。后继正审原canonical v6生成域的有限复用合同与当前进程观察。
+
+音频identity上界四项真实文件测试全部通过，[四项原件](omni_audio_owner_completion_bridge_20261222/identity_fixture_execution_v1/actual_v1/ROOT_REVIEW.json)，发表dfe0fa4d；原Python十项保持。AudioOwnerDriver接原GenerationWorker的薄caller已形成源码，Rust23与真实模型正路仍待实际闭合。
+
+HIA v2在相同28假设、全外部地址域和原预算下，第五word-ledger归约目标实际0.936712353秒UNSAT。随后第六完整返回槽/epilogue目标20.026153763秒UNKNOWN，整轮H1：5项通过、7项未运行；六查询与15原件234722 B已全部全文核收。[v2完整部分结果](affine_publish_tail_20261222/v2/actual_v1/ROOT_REVIEW.json)，发表148240d5。source/compiler/input/inherited首末相等，inner retained_after仍null。v3正针对十项完整ABI返回分量作等价归约，原20/60/160/180秒和64 rewrite帽保持；未预填新求解结果。
+
+当前继续完整512顶点验收、可行恢复推导、worker有限复用、真实音频调用和HIA第六目标。共同encoder/decoder、动态NDU整体闭环、同预算优势及剩余全仓语义审计继续开放。以下V41及更早章节保留各自时点历史，当前以本V42及原件为准。
 
 ## V41 当前增量：控制变量训练已完成，执行瓶颈进入联合修复
 
