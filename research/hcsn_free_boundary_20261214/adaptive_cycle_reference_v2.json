@@ -1,0 +1,106 @@
+{
+  "schema": "hcsn-adaptive-cycle-finite-diagnostic-v1",
+  "status": "fail",
+  "protocol": {
+    "scope": "Finite single-cell adaptive-boundary periodic-orbit diagnostic using FP64 quadrature, numerical event roots and variational equations; not a rigorous interval certificate or network training result.",
+    "amplitudes": [
+      0.0,
+      0.0004
+    ],
+    "adaptation_rate": 0.7,
+    "adaptation_gain": 2.0,
+    "initial_margin": 0.1,
+    "initial_adaptation": 0.2,
+    "initial_recovery": "1.62*R(.05) at center liquidity .035",
+    "coordinates": "absolute a=log(V/B0), recovery h, adaptation z; x=a-log(B(.035+amp*tanh(z))/B0)",
+    "dynamics": "a_dot=-(1+.25*A/(1+A))*(x-.05)-1.62*R+h; h_dot=.03*(1.62*R-h); z_dot=.7*(2*x-z)",
+    "channel_reference": "same 16-point Gauss-Legendre nodes and Green formula as frozen tensor_kernel.py, with closed-form boundary; no degree16 Taylor channel outside its domain",
+    "margin_guard": [
+      -0.1,
+      0.3
+    ],
+    "duration_model_units": 650.0,
+    "solver": {
+      "method": "DOP853",
+      "rtol": 1e-11,
+      "atol": 1e-13,
+      "max_step": 0.5
+    },
+    "event": "x=.05 with positive crossing; discard initial roots at t<=1e-4",
+    "last_period_count": 3,
+    "phase_samples": 2049,
+    "local_jacobian": "complex-step 1e-28 on the real selected C1 branch in absolute coordinates",
+    "section_coordinates": [
+      "h",
+      "z"
+    ],
+    "section_tangent": "columns (0,1,0) and (b_z,0,1), with a=.05+b(z)",
+    "event_projection": "I-f*n^T/(n^T*f), n=(1,0,-b_z), applied before extracting h,z rows",
+    "return_map_fd_step": 1e-05,
+    "budgets": {
+      "minimum_returns": 8,
+      "last_period_spread": 2e-05,
+      "last_section_state_spread": 2e-07,
+      "variational_endpoint_residual": 5e-07,
+      "return_jacobian_atol": 2e-05,
+      "return_spectral_radius_max": 0.05,
+      "adaptive_log_boundary_range_min": 1e-05,
+      "control_log_boundary_range_max": 1e-12,
+      "cycle_margin_min_upper": -0.05,
+      "cycle_margin_max_lower": 0.12,
+      "positive_transversality_min": 0.001
+    },
+    "predeclared_acceptance": "Retain failure without changing initial values, amplitude, time or budgets. Model time is unrelated to wall-clock study duration; stop when finite computations complete.",
+    "excluded": [
+      "exact orbit existence at amplitude .0004",
+      "all initial states",
+      "all parameter amplitudes",
+      "noise robustness",
+      "quantitative persistence radius",
+      "whole-network spiking",
+      "training or energy advantage"
+    ],
+    "amendment": {
+      "stage": "new protocol declared after v1 domain rejection",
+      "prior_result": "adaptive_cycle_reference_v1.json",
+      "rationale": "The old exact high-write interval is j in [.05,.09], but its entire transient is not certified inside the native margin profile. Test its lower endpoint j=.05 without relaxing the guard. This narrows the starting condition and does not repair or supersede the failed j=.07 run.",
+      "unchanged": "amplitudes, all numerical methods, time, checks and error budgets"
+    }
+  },
+  "sources": {
+    "research/hcsn_free_boundary_20261214/adaptive_cycle_reference.py": "08f1ca26e0bd3a3519e4d76a17d6727512fbce841246488ea2ff1a89f907e1d7",
+    "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v2.json": "18aedd597461b415a2f6e6eae5a083f065bbe6dcb09bee1152f64af20db39709",
+    "research/hcsn_free_boundary_20261214/numpy_contact_reference.py": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "checks": {
+    "all_frozen_amplitudes_executed": false
+  },
+  "failures": [
+    {
+      "amplitude": 0.0,
+      "error_type": "ValueError",
+      "message": "quadrature margin profile"
+    },
+    {
+      "amplitude": 0.0004,
+      "error_type": "ValueError",
+      "message": "quadrature margin profile"
+    }
+  ],
+  "rows": [],
+  "runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch_used": false
+  },
+  "elapsed_seconds": 1.0553849930001888,
+  "interpretation": "Numerical periodicity and return-map derivatives only. An eigenvalue near numerical zero is not a resolved exact multiplier or an interval proof.",
+  "driver_identity": {
+    "path": "adaptive_cycle_restricted_initial.py",
+    "sha256": "9dcb415665371a0c49a80100332104e73945fce3663d7a649e83db64e16273af",
+    "mechanism": "Replace only the protocol object/path before calling unchanged reference.main; all original failed results retained.",
+    "prior_protocol_sha256": "2cca40da88adefa5b8020ca512dc6409e47851adb0a7e8cb56ea7c973e290df1",
+    "prior_result_sha256": "d1665767322e7eaae5c170cf26e7ec3e8f02ac81e5bc5ea75f259de1dbe5f8e4"
+  }
+}

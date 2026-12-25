@@ -1,0 +1,516 @@
+{
+  "schema": "hepta.hcsn.integration-source-audit.v1",
+  "observed_at_utc": "2026-12-14T02:32:43.423612+00:00",
+  "user_date_label": "2026-12-13",
+  "method": "Complete tracked-path inventories plus exact Git blob reads and selected positive call-chain inspection; no builds, scientific runs, or CI dispatch",
+  "sources": {
+    "main": {
+      "commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+      "tree": "7ecfd2d62f36f8d3427bf72b3a8a125069b993b1",
+      "tracked_paths": 12548,
+      "path_list_sha256": "3cbe94294b31b574ad0cef516e489af88d62d756d08c7bd7572764596277c248",
+      "path_list_encoding": "git ls-tree -r --name-only; UTF-8; LF including trailing LF",
+      "top_level_counts": {
+        ".bazelignore": 1,
+        ".bazelrc": 1,
+        ".bazelversion": 1,
+        ".cargo": 1,
+        ".codespellignore": 1,
+        ".codespellrc": 1,
+        ".codex": 18,
+        ".devcontainer": 11,
+        ".g1": 6,
+        ".gitattributes": 1,
+        ".github": 159,
+        ".gitignore": 1,
+        ".markdownlint-cli2.yaml": 1,
+        ".npmrc": 1,
+        ".prettierignore": 1,
+        ".prettierrc.toml": 1,
+        ".vscode": 3,
+        ".worktreeinclude": 1,
+        "AGENTS.md": 1,
+        "BUILD.bazel": 1,
+        "CALLERS.toml": 1,
+        "CHANGELOG.md": 1,
+        "LICENSE": 1,
+        "MODULE.bazel": 1,
+        "MODULE.bazel.lock": 1,
+        "NOTICE": 1,
+        "README.md": 1,
+        "SECURITY.md": 1,
+        "announcement_tip.toml": 1,
+        "apps": 93,
+        "bazel": 18,
+        "codex-cli": 7,
+        "codex-rs": 10329,
+        "defs.bzl": 1,
+        "docs": 244,
+        "evidence": 18,
+        "experiments": 37,
+        "external": 2,
+        "flake.lock": 1,
+        "flake.nix": 1,
+        "justfile": 1,
+        "package.json": 1,
+        "patches": 28,
+        "pnpm-lock.yaml": 1,
+        "pnpm-workspace.yaml": 1,
+        "qa": 31,
+        "qualification": 689,
+        "rbe.bzl": 1,
+        "research": 8,
+        "scratch": 1,
+        "scripts": 190,
+        "sdk": 118,
+        "third_party": 15,
+        "tools": 489,
+        "workspace_root_test_launcher.bat.tpl": 1,
+        "workspace_root_test_launcher.sh.tpl": 1
+      }
+    },
+    "latest_research": {
+      "commit": "1936e7e39c4f7ad82e2cb064086b5a04b290747d",
+      "tree": "d27ce57f72962403126aad261ebdc4f487347a4e",
+      "tracked_paths": 13348,
+      "path_list_sha256": "88155bd3d53567a4a36be4cfec0f096ff3d4315b1c432f06bb671d024668fbdc",
+      "path_list_encoding": "git ls-tree -r --name-only; UTF-8; LF including trailing LF",
+      "top_level_counts": {
+        ".bazelignore": 1,
+        ".bazelrc": 1,
+        ".bazelversion": 1,
+        ".cargo": 1,
+        ".codespellignore": 1,
+        ".codespellrc": 1,
+        ".codex": 18,
+        ".devcontainer": 11,
+        ".g1": 6,
+        ".gitattributes": 1,
+        ".github": 159,
+        ".gitignore": 1,
+        ".markdownlint-cli2.yaml": 1,
+        ".npmrc": 1,
+        ".prettierignore": 1,
+        ".prettierrc.toml": 1,
+        ".vscode": 3,
+        ".worktreeinclude": 1,
+        "AGENTS.md": 1,
+        "BUILD.bazel": 1,
+        "CALLERS.toml": 1,
+        "CHANGELOG.md": 1,
+        "LICENSE": 1,
+        "MODULE.bazel": 1,
+        "MODULE.bazel.lock": 1,
+        "NOTICE": 1,
+        "README.md": 1,
+        "SECURITY.md": 1,
+        "announcement_tip.toml": 1,
+        "apps": 93,
+        "bazel": 18,
+        "codex-cli": 7,
+        "codex-rs": 10320,
+        "defs.bzl": 1,
+        "docs": 244,
+        "evidence": 18,
+        "experiments": 846,
+        "external": 2,
+        "flake.lock": 1,
+        "flake.nix": 1,
+        "justfile": 1,
+        "package.json": 1,
+        "patches": 28,
+        "pnpm-lock.yaml": 1,
+        "pnpm-workspace.yaml": 1,
+        "qa": 31,
+        "qualification": 689,
+        "rbe.bzl": 1,
+        "research": 8,
+        "scratch": 1,
+        "scripts": 190,
+        "sdk": 118,
+        "third_party": 15,
+        "tools": 489,
+        "workspace_root_test_launcher.bat.tpl": 1,
+        "workspace_root_test_launcher.sh.tpl": 1
+      }
+    },
+    "session_reference": {
+      "commit": "a5967415f7ed2a08f9cbaffa9750a9f372bf5180",
+      "tree": "edaf228955eca666f003b724ff181ea428c47723"
+    }
+  },
+  "source_files": {
+    "main": [
+      {
+        "path": "README.md",
+        "git_blob": "55aa156e954222c27203ada1261e994c6258aca8",
+        "sha256": "200b0466a086c8515cc0af5c2d33fbcd7ea664244921e35fe596e79f2e65f06e",
+        "lines": 7
+      },
+      {
+        "path": "justfile",
+        "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "lines": 214
+      },
+      {
+        "path": "package.json",
+        "git_blob": "094648fa0f7dbd6727bc98b5e5da77b705f2a3bb",
+        "sha256": "b9b88d105dc2908f45850b6515edf23987eea630945329aa00e9da806cec0f85",
+        "lines": 69
+      },
+      {
+        "path": "codex-rs/Cargo.toml",
+        "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "lines": 714
+      },
+      {
+        "path": "codex-rs/hepta-agentd/Cargo.toml",
+        "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+        "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+        "lines": 126
+      },
+      {
+        "path": "codex-rs/cli/src/main_impl.rs",
+        "git_blob": "1bd3eb0bfb183f6a436ba56220906f91b49f0679",
+        "sha256": "097ca019533619d964fa67f018e0a140645779f17a0e9a17212ad5398636a513",
+        "lines": 4983
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/main.rs",
+        "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+        "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+        "lines": 203
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/config.rs",
+        "git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+        "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+        "lines": 643
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/runtime.rs",
+        "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+        "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+        "lines": 574
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "git_blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+        "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+        "lines": 492
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+        "git_blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+        "sha256": "b9afe18aa4c2cbf4551c14a40003d4a1ac2e8cf824b13bf51abe8b5b29cdb59a",
+        "lines": 103
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+        "git_blob": "bfcfb952621d4603b6853455ffb329663b501336",
+        "sha256": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041",
+        "lines": 269
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+        "git_blob": "3ee6ca0bf3a6a0aaab17df5418ca8b902476c532",
+        "sha256": "832ec788e39e2ba83cd09043b53b4506900c7299bdfae68aedfc08321442862b",
+        "lines": 271
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "git_blob": "0b4df010fa65f21e10de5fbb02380ea527be4f55",
+        "sha256": "98ab872852cb50b85d77150c339d81c12641d77ec2c97e9d52846ff03319c343",
+        "lines": 1474
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/hcsn_taskflow.rs",
+        "git_blob": "715208b03a41d42b8e917fbd7519365a9cba34e1",
+        "sha256": "a96f973abc299bead00670662383ff2feaa75afde3127757acd77b2889b6eb65",
+        "lines": 203
+      },
+      {
+        "path": "codex-rs/hepta-automation/tests/hcsn_taskflow.rs",
+        "git_blob": "58f75495c1da11fa99c0a703c24beb00d601af55",
+        "sha256": "75d9ccc433491ed01d96b7a3f26c15a1a42990e0f7f186f81aa490ac5a762139",
+        "lines": 471
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+        "git_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+        "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+        "lines": 237
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "git_blob": "ecd691d622a7fd3f9dc5f76076382ffc20d7250b",
+        "sha256": "65da66b20cdd26a10e3ae12b7d71acd2cf5dee5a354df442b8f02f94df441a38",
+        "lines": 448
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+        "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+        "lines": 219
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+        "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+        "lines": 541
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+        "git_blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+        "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6",
+        "lines": 372
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+        "git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+        "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+        "lines": 492
+      },
+      {
+        "path": "codex-rs/hepta-neuron/BUILD.bazel",
+        "git_blob": "e5b7ff6d815513163cfddf0b7b5df86e68260f0e",
+        "sha256": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25",
+        "lines": 24
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "git_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+        "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+        "lines": 297
+      },
+      {
+        "path": ".github/workflows/hepta-converged-learning.yml",
+        "git_blob": "612b8821d7ff64fb547017845dbed540f838f868",
+        "sha256": "036a29631f8ed4a508085deed537ebd105ce6f2487b429760efd1ccce2c9c88f",
+        "lines": 222
+      },
+      {
+        "path": ".github/workflows/automation-taskflow-focused.yml",
+        "git_blob": "43269479125e8e8b660cee1ad80666fe017205b8",
+        "sha256": "d3f1a50e4e3d9e7f665092e236382f64f50d766d989be796f2d6dae167662e93",
+        "lines": 48
+      },
+      {
+        "path": "scripts/hepta_ci_scope.py",
+        "git_blob": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+        "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449",
+        "lines": 360
+      },
+      {
+        "path": "scripts/hepta_ci_dependencies.py",
+        "git_blob": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+        "sha256": "6bd043a3c3c1cb2bca1a5800e0fcac5204e949b568f211e7900b1a63591420ab",
+        "lines": 853
+      },
+      {
+        "path": "scripts/run-nextest.py",
+        "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+        "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "lines": 276
+      },
+      {
+        "path": "tools/hcsn/unified_cell_r12_20261031/run_fits.py",
+        "git_blob": "7e96a7fbcfa4b0102fddaa3d923d58eaae1608b7",
+        "sha256": "f811596ebc51891a70e71a5eb7628e3ab3a86ccdac40f1d6a458be5a06cbb191",
+        "lines": 84
+      },
+      {
+        "path": "tools/hcsn/unified_cell_r12_20261031/training.py",
+        "git_blob": "5efca6f99da3ebc9890d04bee82094af44c36f6a",
+        "sha256": "52bc30ad4fec0c7ea0c7566bbe37acc1e6053d803cbc3207450d770e765759e3",
+        "lines": 135
+      }
+    ],
+    "latest_research": [
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "git_blob": "50d8330b7d67a1430399e30fbd9bc1f2c9da0b53",
+        "sha256": "ea0d4c9cf8be2e1e6d456e67d8136fab02166fb8e444b9633bf56df1bd7a4312",
+        "lines": 439
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_rollover.rs",
+        "git_blob": "9032a11fa86bb9038a26f9c234c7f2c820a6e39e",
+        "sha256": "4adc61746e1f5b5bd09cfeb2c8af2d1bf3dca8742d5d73f0725ea2ab5f120ad6",
+        "lines": 314
+      },
+      {
+        "path": "codex-rs/hepta-neuron/examples/hcsn_rollover.rs",
+        "git_blob": "c71403346ed5c8e9d3506b0d504750e7c424c6bf",
+        "sha256": "a692092e38fb37c58531049e38de7e1e7780c29deb5a23b3ae22b850a54b2215",
+        "lines": 239
+      },
+      {
+        "path": "experiments/hcsn_rollover_flow/runtime/README.md",
+        "git_blob": "41569f6f85d82007293f75b0ddba905ba6641f77",
+        "sha256": "15d17967b58ad52f83b161a787f6145aa0816c13db10b0f664b6626217a038df",
+        "lines": 77
+      },
+      {
+        "path": "experiments/hcsn_rollover_flow/bench/run.py",
+        "git_blob": "2f318a88cda829f4978d83237507347d6bbf5c16",
+        "sha256": "0597b5f46ffc0a7cfa8ef8323f8febc738e1252cd6a257018256da117b3e2851",
+        "lines": 121
+      }
+    ],
+    "session_reference": [
+      {
+        "path": "tools/hcsn/native_contact_20261213/README.md",
+        "git_blob": "b07f9a24e8d6f33176ceb74342371336ac2e94b7",
+        "sha256": "3a92a1daebdb48240c14cd2d6f7bfed33e8a535d4ab0ab6d8bc9ee068e5f0656",
+        "lines": 58
+      },
+      {
+        "path": "tools/hcsn/native_contact_20261213/torch_bridge.py",
+        "git_blob": "af66f55e0d4806d46b06056bc62692a1de6a12d9",
+        "sha256": "e19d272ee331cf293e214ea8f10b271ec31eb81aded26edee8cc207a17039e61",
+        "lines": 85
+      },
+      {
+        "path": "tools/hcsn/native_contact_20261213/tensor_kernel.py",
+        "git_blob": "6b2d3957780b2788fb5f8cdd0b35cbf192aaafb6",
+        "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+        "lines": 129
+      }
+    ]
+  },
+  "identical_main_latest_entry_files": [
+    "README.md",
+    "justfile",
+    "package.json",
+    "codex-rs/Cargo.toml",
+    "codex-rs/cli/src/main_impl.rs",
+    "codex-rs/hepta-agentd/src/main.rs",
+    "codex-rs/hepta-agentd/src/config.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+    "codex-rs/hepta-automation/src/hcsn_taskflow.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+    ".github/workflows/blocking-ci.yml",
+    ".github/workflows/hepta-consolidated-source.yml",
+    ".github/workflows/hepta-converged-learning.yml"
+  ],
+  "chains": [
+    {
+      "id": "CLI_DEFAULT",
+      "edges": [
+        "justfile:codex -> cargo run --bin codex",
+        "cli/main.rs + hepta.rs -> main_impl.rs",
+        "main_impl.rs:1165-1215 -> run_interactive_tui",
+        "main_impl.rs:1217-1231 -> codex_exec::run_main"
+      ],
+      "boundary": "CLI selection observed; no claim that every transitive product feature was traced"
+    },
+    {
+      "id": "AGENTD_OPTIONAL_PEN",
+      "edges": [
+        "AgentdConfig constructor:218 -> shared_terminal_bootstrap=None",
+        "with_shared_terminal_runtime:476-493 -> explicit bootstrap attachment",
+        "runtime.rs:44,302-306 -> conditional owner spawn",
+        "shared_terminal_runtime.rs:470-488 -> LoadPenPhase / PredictPenPhase",
+        "shared_terminal_pen_runtime.rs:75,97 -> replay load / predict",
+        "hcsn_pen_model.rs:220,256-258 -> HcsnPenPhaseV1::load / model.predict",
+        "hcsn_pen_phase.rs:140-217 -> actual fixed 24-cell numeric inference"
+      ],
+      "boundary": "Source-level optional runtime integration; default binary main does not attach this bootstrap"
+    },
+    {
+      "id": "TASKFLOW_TRAINING",
+      "edges": [
+        "HcsnTaskFlowDriver<S>:45-58 -> requires caller-supplied HcsnSupervisor",
+        "hcsn_taskflow.rs:156-183 -> supervisor.exchange",
+        "tests/hcsn_taskflow.rs:236-269 -> FixtureSupervisor test double",
+        "hcsn_candidate.rs:95-169 -> separate TaskLossBackpropagation handoff validation",
+        "Agentd automation_effect_host.rs:503-548 -> generic HttpAuthorizedEffectDriver"
+      ],
+      "boundary": "No default assembled HCSN training-worker/publication loop established by inspected production path; external HTTP service deployment not inspected"
+    },
+    {
+      "id": "DEFAULT_CI",
+      "edges": [
+        "blocking-ci.yml:3-6 -> pull_request and main push",
+        "blocking-ci.yml:189-200 -> hepta_ci_dependencies.py --run",
+        "hepta_ci_dependencies.py:716-730 -> just test --locked [-p owners | --workspace]",
+        "justfile:test -> scripts/run-nextest.py",
+        "run-nextest.py:223 -> cargo nextest run --no-fail-fast"
+      ],
+      "boundary": "Configured source/test path only; no workflow run outcome queried"
+    },
+    {
+      "id": "LATEST_ROLLOVER",
+      "edges": [
+        "latest hepta-neuron/src/lib.rs:35 -> pub mod hcsn_rollover",
+        "hcsn_rollover.rs:185 -> impl SharedEncoderDriver for RolloverEncoder",
+        "examples/hcsn_rollover.rs:72-89 -> load pinned encoder/head and explicit owner/stem construction",
+        "examples/hcsn_rollover.rs:121-144 -> stem.project -> owner.encode_for_cells -> classifier.predict"
+      ],
+      "boundary": "Optional Rust driver and explicit example; inspected default entrypoints remain blob-identical to main"
+    },
+    {
+      "id": "RESEARCH_TRAINING",
+      "edges": [
+        "run_fits.py:25-29 -> separate training.py process",
+        "training.py:52-55 -> make_model + torch.optim.Adam",
+        "training.py:65-73 -> task loss.backward + optimizer.step",
+        "latest bench/run.py:36-60 -> independent NumPy encoder gradients and Adam updates"
+      ],
+      "boundary": "Explicit research runners, not proof of default production registration"
+    }
+  ],
+  "conclusions": {
+    "hcsn_workspace_source_integration": true,
+    "pen_numeric_actor_interface_exists": true,
+    "default_agentd_shared_terminal_bootstrap": null,
+    "default_hcsn_training_loop_proven": false,
+    "latest_rollover_is_optional_driver": true,
+    "new_contact_kernel_default_product_registration_proven": false,
+    "runtime_deployment_observed": false,
+    "ci_execution_observed": false,
+    "scientific_execution_performed": false,
+    "negative_text_search_is_complete_callgraph": false
+  },
+  "limits": [
+    "Sparse worktree was not treated as complete inventory; git objects were used.",
+    "Every tracked path was inventoried, not every source line audited.",
+    "External supervisor implementations, installed host configurations and deployment-selected models are outside this source-only check.",
+    "Compiled source, optional callable interface, CI configuration, actual CI success, default activation and scientific efficacy are distinct claims."
+  ],
+  "candidate_contract_followup": {
+    "observed_at_utc": "2026-12-14T02:51:50.463091+00:00",
+    "source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+    "source_files": [
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+        "git_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+        "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+        "lines": 237
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate_tests.rs",
+        "git_blob": "ff9d82996e14c9938f33d37516bd0af8392d4ab2",
+        "sha256": "48ec2e584da41e43d1ed2fa3e92465caa61bed5532f36b535485626a0ef7848e",
+        "lines": 408
+      }
+    ],
+    "method": "read actual candidate conditions and existing coverage-rejection test; no new test executed",
+    "rule_required": "TaskLossBackpropagation",
+    "parameter_count_required": "gradient_parameters == expected.trainable_parameters",
+    "parameter_classification": "caller pre-binds a count; this interface does not enumerate graph tensors or classify an analytic head",
+    "conditional_example": {
+      "admitted_upstream_parameters": 11,
+      "admitted_head_parameters": 6,
+      "actual_gradient_parameters": 11,
+      "result_if_both_sets_admitted": "IncompleteBackpropagation"
+    },
+    "current_variable_projection_handoff_produced": false,
+    "recommendation": "version a hybrid-learning contract with explicit parameter roles, ridge objective and stationarity, actual upstream gradient coverage, and source/solver identities; keep current gate unchanged"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "dtype": "float64",
+      "jacobian_max_abs_error": 6.821210263296962e-13,
+      "jacobian_max_scaled_error": 1.4901949749316783e-14,
+      "jacobian_scaled_tolerance": 5e-09,
+      "jacobian_shape": [
+        2560,
+        4,
+        9
+      ],
+      "name": "full_box_cpu_cuda_values_and_all_9_coordinate_derivatives",
+      "passed": true,
+      "per_output_derivative_max_abs_error": [
+        6.821210263296962e-13,
+        1.7763568394002505e-14,
+        8.659739592076221e-15,
+        1.5529244556944377e-14
+      ],
+      "per_output_value_max_abs_error": [
+        3.552713678800501e-14,
+        8.881784197001252e-16,
+        2.498001805406602e-16,
+        7.771561172376096e-16
+      ],
+      "points": 2560,
+      "values_max_abs_error": 3.552713678800501e-14,
+      "values_max_scaled_error": 7.717938400600703e-16,
+      "values_scaled_tolerance": 2e-10
+    },
+    {
+      "derivative_max_abs_error": 6.821210263296962e-13,
+      "derivative_max_scaled_error": 1.2318914192722953e-14,
+      "derivative_scaled_tolerance": 5e-09,
+      "name": "fixed_asset_endogenous_boundary_full_chain_rule",
+      "passed": true,
+      "points": 24,
+      "values_max_abs_error": 2.1316282072803006e-14,
+      "values_max_scaled_error": 3.619031012734107e-16,
+      "values_scaled_tolerance": 2e-10
+    },
+    {
+      "excludes_join_for_two_sided_finite_difference": true,
+      "max_abs_error": 2.205343407890581e-09,
+      "max_scaled_error": 1.881906058237875e-09,
+      "name": "all_9_coordinate_cuda_gradients_vs_independent_central_difference",
+      "normalized_step": 1e-05,
+      "passed": true,
+      "per_coordinate_max_abs_error": [
+        1.1165723762252e-09,
+        1.6702521032918582e-09,
+        8.005727192283985e-10,
+        1.0907659359071786e-09,
+        1.2674941096690873e-09,
+        2.205343407890581e-09,
+        1.3573675516909134e-09,
+        1.7535326315987199e-09,
+        2.069747151445256e-11
+      ],
+      "points": 12,
+      "scaled_tolerance": 3e-06
+    },
+    {
+      "absolute_tolerance": 2e-12,
+      "max_abs_errors": {
+        "A_value": 0.0,
+        "A_x_derivative": 0.0,
+        "R_x_matches_R_minus_1": 1.1102230246251565e-16,
+        "alpha_x_derivative": 0.0,
+        "boundary_x_derivative": 0.0
+      },
+      "name": "exact_contact_values_and_first_derivative_identities",
+      "passed": true,
+      "points": 320
+    },
+    {
+      "does_not_claim_Hessian_at_contact": true,
+      "history": [
+        {
+          "epsilon": 0.0001,
+          "sides": {
+            "left": {
+              "jacobian_max_abs_difference": 8.872777003587906e-05,
+              "jacobian_max_scaled_difference": 4.701252196543858e-05,
+              "value_max_abs_difference": 8.872777003587906e-05,
+              "value_max_scaled_difference": 7.97425447594038e-05
+            },
+            "right": {
+              "jacobian_max_abs_difference": 0.0007239381539395138,
+              "jacobian_max_scaled_difference": 0.0007239381539395138,
+              "value_max_abs_difference": 8.87029606910783e-05,
+              "value_max_scaled_difference": 7.972024779096398e-05
+            }
+          }
+        },
+        {
+          "epsilon": 1e-05,
+          "sides": {
+            "left": {
+              "jacobian_max_abs_difference": 8.873176283841211e-06,
+              "jacobian_max_scaled_difference": 4.701463755694632e-06,
+              "value_max_abs_difference": 8.873176283841211e-06,
+              "value_max_scaled_difference": 7.974613322144425e-06
+            },
+            "right": {
+              "jacobian_max_abs_difference": 7.240713368984671e-05,
+              "jacobian_max_scaled_difference": 7.240713368984671e-05,
+              "value_max_abs_difference": 8.87292814721885e-06,
+              "value_max_scaled_difference": 7.974390313657825e-06
+            }
+          }
+        },
+        {
+          "epsilon": 1e-06,
+          "sides": {
+            "left": {
+              "jacobian_max_abs_difference": 8.873216212901269e-07,
+              "jacobian_max_scaled_difference": 4.7014849121579614e-07,
+              "value_max_abs_difference": 8.873216212901269e-07,
+              "value_max_scaled_difference": 7.974649207694772e-07
+            },
+            "right": {
+              "jacobian_max_abs_difference": 7.24084656551125e-06,
+              "jacobian_max_scaled_difference": 7.24084656551125e-06,
+              "value_max_abs_difference": 8.873191399416669e-07,
+              "value_max_scaled_difference": 7.974626907005759e-07
+            }
+          }
+        },
+        {
+          "epsilon": 1e-07,
+          "sides": {
+            "left": {
+              "jacobian_max_abs_difference": 8.87322020304282e-08,
+              "jacobian_max_scaled_difference": 4.701487026339544e-08,
+              "value_max_abs_difference": 8.87322020304282e-08,
+              "value_max_scaled_difference": 7.974652793765302e-08
+            },
+            "right": {
+              "jacobian_max_abs_difference": 7.240859885299581e-07,
+              "jacobian_max_scaled_difference": 7.240859885299581e-07,
+              "value_max_abs_difference": 8.873217716143245e-08,
+              "value_max_scaled_difference": 7.974650558707431e-08
+            }
+          }
+        }
+      ],
+      "name": "one_sided_first_derivative_limits_at_contact",
+      "passed": true,
+      "points_per_side": 320,
+      "terminal_jacobian_scaled_tolerance": 0.0001,
+      "terminal_value_scaled_tolerance": 1e-05
+    }
+  ],
+  "cuda_runtime": "13.0",
+  "device": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "multiprocessor_count": 40,
+    "name": "Tesla T4",
+    "total_memory_bytes": 15637086208
+  },
+  "elapsed_seconds": 12.124621644000001,
+  "fp32_qualified": false,
+  "global_parameter_domain_qualified": false,
+  "harness_sha256": "242585d6e2c94042412045f1df39504619a95e089f56b2e2c4fddb451cec4a14",
+  "input_coordinates": {
+    "coordinate_order": [
+      "r",
+      "delta",
+      "tax",
+      "coupon",
+      "principal",
+      "sigma",
+      "liquidity",
+      "maturity",
+      "x"
+    ],
+    "interior_points": 64,
+    "output_order": [
+      "boundary",
+      "alpha",
+      "A_equity_over_boundary",
+      "R_one_minus_debt_over_infinity"
+    ],
+    "physical_corners": 256,
+    "shape": [
+      2560,
+      9
+    ],
+    "state_margins": [
+      -0.099,
+      -0.03,
+      -1e-07,
+      0.0,
+      1e-07,
+      0.03,
+      0.15,
+      0.299
+    ]
+  },
+  "kernel_path": "tools/hcsn/native_contact_20261213/tensor_kernel.py",
+  "kernel_sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+  "mathematical_proof_claim": false,
+  "model_quality_claim": false,
+  "passed": true,
+  "peak_cuda_allocated_bytes": 41847808,
+  "purpose": "actual bounded FP64 contact values, physical/state derivatives, and C1 contact qualification on CUDA",
+  "python": "3.13.18",
+  "qualification_scope": "pinned eager FP64 tensor implementation in the declared bounded physical box; finite empirical qualification",
+  "request_id": "hcsn-contact-tensor-gpu-20261214-v1",
+  "schema": "hcsn-contact-tensor-cuda-qualification-v1",
+  "source_commit": "2227fe33e952be8f7e84c045aeab1e7879823edc",
+  "torch_version": "2.14.1+cu130",
+  "training_speedup_claim": false
+}

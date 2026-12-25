@@ -1,0 +1,197 @@
+{
+  "schema": "hcsn-liquidity-field-protocol-v1",
+  "scope": "Candidate one-dimensional liquidity-conditioned binary64 operator; seven other physical parameters frozen. Finite CPU qualification precedes any GPU experiment.",
+  "physical_order": [
+    "r",
+    "delta",
+    "tax",
+    "coupon",
+    "principal",
+    "sigma",
+    "liquidity",
+    "maturity"
+  ],
+  "fixed_center_binary64": [
+    0.08,
+    0.02,
+    0.27,
+    6.390000000000001,
+    61.68,
+    0.23,
+    0.035,
+    1
+  ],
+  "variable_physical_coordinate": 6,
+  "liquidity_bounds": [
+    0.0345,
+    0.0355
+  ],
+  "margin_bounds": [
+    -1,
+    0.3
+  ],
+  "liquidity_degree": 6,
+  "liquidity_nodes": 7,
+  "node_rule": "Gauss-Chebyshev cos((2k+1)*pi/14); map to binary64 ell, then use its actual normalized coordinate in the interpolation matrix",
+  "normalization": "mid=(lo+hi)/2; half=max(mid-lo,hi-mid); t=(ell-mid)/half; JSON and hex recorded.",
+  "state_degree": 32,
+  "state_scale": 0.3,
+  "table_shape": [
+    7,
+    64
+  ],
+  "table_columns": {
+    "b": [
+      0,
+      1
+    ],
+    "rho": [
+      1,
+      2
+    ],
+    "P": [
+      2,
+      33
+    ],
+    "Q": [
+      33,
+      64
+    ]
+  },
+  "coefficient_meaning": "b=log(B/B0), rho=s/M_inf, P_k=a_(k+2)*.3^k, Q_k=-m_(k+2)/M_inf*.3^k for k=0..30; a_n is normalized E/B coefficient, m_n debt M coefficient.",
+  "channels": "u=x_+/.3; A=x_+^2*P. R(x>0)=1-rho-rho*x+x^2*Q; R(x<=0)=1-rho*exp(x). Shared rho forces joint C1 in ell,x.",
+  "output_order": [
+    "b",
+    "A",
+    "R"
+  ],
+  "reference": "Independent per-query closed_model and original 16-point Green quadrature, exact liquidation formula for x<=0. No table/state-series coefficients used by reference.",
+  "qualification": {
+    "seed": 2026121462,
+    "liquidity_grid_count": 41,
+    "margins": [
+      -1,
+      -0.8,
+      -0.5,
+      -0.35,
+      -0.2,
+      -0.100001,
+      -0.1,
+      -0.08,
+      -0.02,
+      -0.0001,
+      -1e-8,
+      -1e-12,
+      0,
+      1e-14,
+      1e-12,
+      1e-10,
+      1e-8,
+      0.000001,
+      0.0001,
+      0.001,
+      0.01,
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "random_points": 257,
+    "complex_step": 1e-28,
+    "finite_difference_liquidity_step": 1e-8,
+    "finite_difference_margin_step": 0.000001,
+    "finite_difference_liquidity_count": 17,
+    "finite_difference_margins": [
+      -0.2,
+      0.04
+    ],
+    "c1_epsilon": 1e-9
+  },
+  "short_dynamics": {
+    "theta": [
+      0.2,
+      0.7,
+      0.0004
+    ],
+    "theta_order": [
+      "coupling_weight",
+      "adaptation_rate",
+      "liquidity_amplitude"
+    ],
+    "relative_initial": [
+      0.018,
+      0,
+      0.3,
+      -0.012,
+      0,
+      -0.2
+    ],
+    "initial_policies": [
+      "fixed_a",
+      "fixed_x"
+    ],
+    "profiles": [
+      {
+        "name": "original_short",
+        "duration": 0.2,
+        "steps": 64
+      },
+      {
+        "name": "planned_dynamic_workload",
+        "duration": 0.24,
+        "steps": 12
+      }
+    ],
+    "terminal_target": [
+      0.01,
+      0.003,
+      0.25,
+      -0.02,
+      0.004,
+      -0.15
+    ],
+    "terminal_weights": [
+      1,
+      2,
+      0.05,
+      2,
+      2,
+      0.05
+    ],
+    "parameter_gradient": "Complex-step complete discrete RK4 in w,eta,amp including initial policy; no optimizer/reverse-BP claim."
+  },
+  "budgets": {
+    "node_fit_scaled": 1e-12,
+    "value_scaled": 1e-11,
+    "margin_jacobian_scaled": 5e-10,
+    "liquidity_jacobian_scaled": 2e-8,
+    "near_call_relative": 2e-9,
+    "finite_difference_scaled": 3e-7,
+    "c1_near_value_scaled": 1e-8,
+    "c1_near_jacobian_scaled": 2e-7,
+    "short_trajectory_state_atol": 5e-10,
+    "short_parameter_gradient_scaled": 2e-7,
+    "old_short_reference_atol": 5e-10
+  },
+  "acceptance": "Freeze source/table/protocol; preserve first failure without changing degree, nodes, points, tolerances or trajectories to manufacture pass.",
+  "excluded": [
+    "uniform approximation error proof",
+    "full pricing or eight-physical-parameter gradient qualification",
+    "adaptive cycle proof",
+    "whole-path domain guarantee",
+    "FP32",
+    "native HIA",
+    "training",
+    "speed or energy advantage"
+  ],
+  "approximation_layers": [
+    "degree6 liquidity interpolation",
+    "degree32 positive-state truncation",
+    "binary64 table generation/evaluation",
+    "financial-reference arithmetic"
+  ]
+}

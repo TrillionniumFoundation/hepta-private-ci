@@ -1,0 +1,125 @@
+{
+  "schema": "hcsn-zero-contact-oscillator-exact-signs-v1",
+  "status": "pass",
+  "protocol_sha256": "5dccb70b6293ed487df047ad1ea960f4656b534b1246825cea04d0bb15ba6c10",
+  "source_identities": {
+    "model.py": true,
+    "proof.py": true,
+    "validate.py": true,
+    "../oscillator/model.py": true,
+    "../oscillator/protocol.json": true,
+    "../oscillator/centre_coefficients.json": true,
+    "../oscillator/proof.py": true,
+    "../oscillator/proof.json": true,
+    "../oscillator/build_cache.py": true,
+    "../oscillator/validate.py": true,
+    "../oscillator/test_model.py": true,
+    "../liquidity_field.py": true,
+    "../liquidity_field_table_v1.json": true
+  },
+  "inherited_source_identities": {
+    "../liquidity_field_table_v1.json": true,
+    "../liquidity_field.py": true,
+    "build_cache.py": true,
+    "centre_coefficients.json": true,
+    "model.py": true,
+    "proof.py": true,
+    "validate.py": true,
+    "test_model.py": true
+  },
+  "checks": {
+    "all_source_hashes_match": true,
+    "parent_proof_bound_to_protocol": true,
+    "parent_field_bounds_pass": true,
+    "cache_rho_matches_inherited_proof": true,
+    "inherited_positive_call_and_strict_risk_bounds": true,
+    "zero_contact_section": true,
+    "contact_strictly_inside_inactive_guard_region": true,
+    "same_domain_guard_and_recovery_as_parent": true,
+    "nonoverlapping_collars_and_positive_clock": true,
+    "strict_guard_dominance": true,
+    "positive_gain_and_recovery": true,
+    "hyperbolic_repeller": true,
+    "repelling_node": true,
+    "initial_in_rectangle": true
+  },
+  "exact": {
+    "rho": {
+      "numerator": "7978234795998839",
+      "denominator": "9007199254740992",
+      "approximate_display_only": 0.88576199663835
+    },
+    "equilibrium_x": {
+      "numerator": "0",
+      "denominator": "1",
+      "approximate_display_only": 0.0
+    },
+    "equilibrium_h": {
+      "numerator": "8341279115343560046742406440629",
+      "denominator": "40564819207303340847894502572032",
+      "approximate_display_only": 0.20562840605097005
+    },
+    "restoring_at_contact": {
+      "numerator": "1",
+      "denominator": "1",
+      "approximate_display_only": 1.0
+    },
+    "risk_derivative_at_contact": {
+      "numerator": "-7978234795998839",
+      "denominator": "9007199254740992",
+      "approximate_display_only": -0.88576199663835
+    },
+    "clock_at_contact": {
+      "numerator": "1",
+      "denominator": "1",
+      "approximate_display_only": 1.0
+    },
+    "critical_gain": {
+      "numerator": "37109660929532887",
+      "denominator": "31912939183995356",
+      "approximate_display_only": 1.1628405868721656
+    },
+    "trace": {
+      "numerator": "22893631674280014252612207761739",
+      "denominator": "40564819207303340847894502572032",
+      "approximate_display_only": 0.56437159394903
+    },
+    "determinant": {
+      "numerator": "1080863910568919",
+      "denominator": "36028797018963968",
+      "approximate_display_only": 0.03
+    },
+    "discriminant": {
+      "numerator": "326657824359052410850538846435731735163986538657374990870133753",
+      "denominator": "1645504557321206042154969182557350504982735865633579863348609024",
+      "approximate_display_only": 0.1985152960565688
+    },
+    "raw_force_abs_bound": {
+      "numerator": "10921229096373453",
+      "denominator": "2251799813685248",
+      "approximate_display_only": 4.85
+    },
+    "guard_dominance_gap": {
+      "numerator": "7093169413108531",
+      "denominator": "2251799813685248",
+      "approximate_display_only": 3.15
+    },
+    "q_uniform_lower_bound": {
+      "numerator": "324518553658426741194674828161843",
+      "denominator": "1557689057560448230913073668423680",
+      "approximate_display_only": 0.20833333333333334
+    },
+    "inner_low": {
+      "numerator": "-68454714336031539",
+      "denominator": "72057594037927936",
+      "approximate_display_only": -0.95
+    },
+    "inner_high": {
+      "numerator": "18014398509481983",
+      "denominator": "72057594037927936",
+      "approximate_display_only": 0.25
+    }
+  },
+  "argument": "C1 strictly trapping rectangle and unique hyperbolic repelling equilibrium imply a nonconstant periodic orbit by Poincare-Bendixson. The period integral of d(x+h/epsilon)/dt=q*(-kappa*x+guard) forces both signs of x. At x=0 zero xdot would be the equilibrium, so crossings are transverse.",
+  "scope": "Real saved-cache autonomous isolated field, fixed parameters, admitted initial rectangle. No C2 requirement, unique-cycle, stability-rate, coupled-network, biological, learning, hardware, or floating-trajectory guarantee."
+}

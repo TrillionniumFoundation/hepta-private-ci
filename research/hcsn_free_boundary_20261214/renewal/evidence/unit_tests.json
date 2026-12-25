@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "hepta-private-ci/research/hcsn_free_boundary_20261214/renewal",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_angle_amplification (test_edit_geometry.EditGeometryTests.test_angle_amplification) ... ok\ntest_bad_inputs_rejected (test_edit_geometry.EditGeometryTests.test_bad_inputs_rejected) ... ok\ntest_dependent_edit_tiny_conflict (test_edit_geometry.EditGeometryTests.test_dependent_edit_tiny_conflict) ... ok\ntest_every_nonzero_full_span_conflicts (test_edit_geometry.EditGeometryTests.test_every_nonzero_full_span_conflicts) ... ok\ntest_experiment_retention_scope (test_edit_geometry.EditGeometryTests.test_experiment_retention_scope) ... ok\ntest_minimum_norm_known_batch (test_edit_geometry.EditGeometryTests.test_minimum_norm_known_batch) ... ok\ntest_near_rank_loss_is_feasible_but_unresolved (test_edit_geometry.EditGeometryTests.test_near_rank_loss_is_feasible_but_unresolved) ... ok\ntest_no_protected_keys (test_edit_geometry.EditGeometryTests.test_no_protected_keys) ... ok\ntest_nonduplicate_protected_combination_conflicts (test_edit_geometry.EditGeometryTests.test_nonduplicate_protected_combination_conflicts) ... ok\ntest_representable_norms_survive_extreme_scaling (test_edit_geometry.EditGeometryTests.test_representable_norms_survive_extreme_scaling) ... ok\ntest_ridge_known_scalar_optimum (test_edit_geometry.EditGeometryTests.test_ridge_known_scalar_optimum) ... ok\ntest_tiny_attainable_change_is_not_erased (test_edit_geometry.EditGeometryTests.test_tiny_attainable_change_is_not_erased) ... ok\ntest_unrepresentable_ridge_objective_is_explicit (test_edit_geometry.EditGeometryTests.test_unrepresentable_ridge_objective_is_explicit) ... ok\ntest_zero_full_span_is_feasible (test_edit_geometry.EditGeometryTests.test_zero_full_span_is_feasible) ... ok\ntest_all_four_coordinates (test_first_passage.FirstPassageTests.test_all_four_coordinates) ... ok\ntest_complex_values_are_not_silently_discarded (test_first_passage.FirstPassageTests.test_complex_values_are_not_silently_discarded) ... ok\ntest_discount_recovers_deterministic_limit (test_first_passage.FirstPassageTests.test_discount_recovers_deterministic_limit) ... ok\ntest_discounted_integral_and_q_zero (test_first_passage.FirstPassageTests.test_discounted_integral_and_q_zero) ... ok\ntest_independent_density_quadrature (test_first_passage.FirstPassageTests.test_independent_density_quadrature) ... ok\ntest_invalid_domain (test_first_passage.FirstPassageTests.test_invalid_domain) ... ok\ntest_positive_drift_defective_limit (test_first_passage.FirstPassageTests.test_positive_drift_defective_limit) ... ok\ntest_rare_log_tail_survives_value_underflow (test_first_passage.FirstPassageTests.test_rare_log_tail_survives_value_underflow) ... ok\ntest_small_noise_deterministic_contact_is_resolved (test_first_passage.FirstPassageTests.test_small_noise_deterministic_contact_is_resolved) ... ok\ntest_value_derivative_survives_probability_underflow (test_first_passage.FirstPassageTests.test_value_derivative_survives_probability_underflow) ... ok\ntest_zero_drift_and_broadcast (test_first_passage.FirstPassageTests.test_zero_drift_and_broadcast) ... ok\ntest_all_seven_coordinates_and_moving_frame (test_first_passage.RenewalTests.test_all_seven_coordinates_and_moving_frame) ... ok\ntest_budget_and_invalid_inputs (test_first_passage.RenewalTests.test_budget_and_invalid_inputs) ... ok\ntest_moments_intensity_and_monotonicity (test_first_passage.RenewalTests.test_moments_intensity_and_monotonicity) ... ok\ntest_second_arrival_independent_convolution (test_first_passage.RenewalTests.test_second_arrival_independent_convolution) ... ok\n\n----------------------------------------------------------------------\nRan 29 tests in 0.505s\n\nOK\n",
+  "source_sha256": {
+    "first_passage.py": "8a4299f462d5b85cc5cd0ce4c04e9d3726428d8b17d598f49a68d1619a6aff91",
+    "edit_geometry.py": "1adb084344bdf9e0fbb0c4942df0d146c6e7c6911b2cf9b3b630021acba82f48",
+    "test_first_passage.py": "a6cc90db1d7dc6b562e79af6dac32be365c48d2f727d1686c49e68de93d8e92f",
+    "test_edit_geometry.py": "29a719b984ef657accaacc5012ba96a1441502153e57b64c9b6155e5fa991e9a"
+  }
+}

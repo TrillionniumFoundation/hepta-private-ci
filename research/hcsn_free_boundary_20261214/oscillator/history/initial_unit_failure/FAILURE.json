@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "b05dbb2a0488cd9fb6b5cac423ab413debbcfa0af2ac5b1c6f9223a0fe18338c",
+  "model_sha256": "e4cca5479fd1cc85611e5b343bca8de95b88966a7acc934b6e9ccf5aa3a73e37",
+  "command": "python -m unittest test_model.py",
+  "tests_run": 5,
+  "failures": 1,
+  "failure_test": "test_analytic_state_and_parameter_jacobians",
+  "assertion": "assert_array_equal(field, rhs(...))",
+  "max_absolute_difference": 8.673617379884035e-19,
+  "max_relative_difference": 1.22960388e-16,
+  "diagnosis": "Different multiplication parenthesization in recovery field return, q*(epsilon*delta) versus(q*epsilon)*delta. No tolerance is relaxed.",
+  "exact_sign_proof_passed": true,
+  "main_trajectory_executed": false,
+  "snapshot_scope": "Historical source and failed unit observation; relative dependencies are not rebased for execution."
+}

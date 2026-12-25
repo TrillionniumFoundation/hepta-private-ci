@@ -1,0 +1,98 @@
+{
+  "schema": "hcsn-guarded-clock-protocol-v1",
+  "study_label": "2026-12-14",
+  "frozen_before_execution": true,
+  "scope": "A fixed inward C1 feedback changes the absolute force before the existing common clock. Finite two-cell diagnostics plus conditional exact inequalities; no trained task.",
+  "source_sha256": {
+    "../bounded_clock.py": "e3a021a15716d88179da1687f0c0e9c0c4bfa04bc29ed40b08a696b055fed833",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "../bounded_clock_protocol_v1.json": "ab148cad7d430636e0af8f370c4e15c988bf796814b2831801d389780b9223b0",
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "../bounded_clock_invariance_v1.json": "4dc2ed2f9cd286aa3364870ba834eebcaeed15f90ef0f4b2882dd63680227e71",
+    "guarded_clock.py": "990ca8691de51dc651e76b7b7e204d9de896da8e23596ac06c1f95350187f946",
+    "proof.py": "51e7cf72808fb3227dd31729ddf324d684a164af20d64d90b9f62961294f426e",
+    "validate.py": "1146b4b714395f26654c4e63572a9eb19a7c3b1086d5e2f6e1ca3ce0da37c5ef",
+    "test_guarded_clock.py": "90261e14342dea9cec7c047399639cd386a49b60891821e525ad811d549ec03a"
+  },
+  "theta": [
+    0.2,
+    0.7,
+    0.0004
+  ],
+  "guard": {
+    "margin": 0.05,
+    "strength": 8.0,
+    "low": -1.0,
+    "high": 0.3,
+    "formula": "u=K*(S((L+2m-x)/m)-S((x-(U-2m))/m)); S=0 below0, 3t^2-2t^3 between0and1, 1 above1",
+    "placement": "Add to original absolute fa BEFORE common clock; in xi coordinates add coordinate_factor*u. h,z formulas unchanged.",
+    "inactive_region": "[L+2m,U-2m] in real arithmetic",
+    "not_state_clipping": true
+  },
+  "runs": [
+    {
+      "model": "original",
+      "duration": 20.0
+    },
+    {
+      "model": "guarded",
+      "duration": 20.0
+    },
+    {
+      "model": "guarded",
+      "duration": 100.0
+    },
+    {
+      "model": "original",
+      "duration": 100.0
+    }
+  ],
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.05,
+    "max_rhs_calls": 100000
+  },
+  "output_step": 0.05,
+  "crossing_sections": [
+    0.0,
+    0.05
+  ],
+  "crossing_policy": "Both directions per cell, root locations returned by DOP853 events. Report event velocities; no claim of a validated complete event count.",
+  "short_rk4": {
+    "duration": 0.24,
+    "steps": 12,
+    "state_absolute_budget": 2e-05
+  },
+  "complex_step": 1e-28,
+  "gradient_fd_steps": [
+    1e-05,
+    1e-05,
+    1e-07
+  ],
+  "gradient_budget": {
+    "absolute": 1e-05,
+    "relative": 2e-05
+  },
+  "state_fd_step": 1e-06,
+  "active_guard_relative_probe": [
+    -0.925,
+    0.3,
+    -0.2,
+    0.225,
+    0.5,
+    0.2
+  ],
+  "acceptance": "Parent linked identities and exact rational dominance pass; all main solves finish; sampled guarded margins and q meet the inner interval and lower bound; short RK4 and derivative comparisons meet fixed budgets. No outcome is required for crossings, loss, or speed.",
+  "resource_scope": "Local CPU deterministic solves, at most100000 RHS calls per integration. No timed long job padding, no GPU/energy measurement. Timings are accounting, not a hardware or learning comparison.",
+  "limits": [
+    "The parent certificate bounds the fixed approximate field; upstream Chebyshev proof is inherited and not rederived here.",
+    "The invariant interval and clock floor are real-arithmetic statements under the parent parameter and initial-state assumptions.",
+    "A C1 guard changes the dynamics and can create or shift equilibria and cycles.",
+    "A positive clock does not imply nonzero physical velocity, recurring spikes, a useful learned representation, or nonvanishing long-horizon gradients.",
+    "Finite-grid extrema and DOP853 event counts are numerical observations, not validated continuous-trajectory enclosures.",
+    "Short gradients concern the discrete RK4 terminal loss and the active collar local field; no trained task or long-horizon gradient test is performed.",
+    "No task, baseline-training speed, Transformer/SNN superiority, GPU, or energy advantage is measured."
+  ]
+}

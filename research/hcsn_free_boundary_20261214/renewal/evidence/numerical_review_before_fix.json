@@ -1,0 +1,27 @@
+[
+  {
+    "case": "norm",
+    "target": 1e-300,
+    "reported": "0.0",
+    "status": "candidate"
+  },
+  {
+    "case": "norm",
+    "target": 5e-324,
+    "reported": "0.0",
+    "status": "candidate"
+  },
+  {
+    "case": "norm",
+    "target": 1e+300,
+    "reported": "inf",
+    "status": "candidate"
+  },
+  {
+    "case": "complex_input",
+    "accepted": true,
+    "warnings": [
+      "Casting complex values to real discards the imaginary part"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "status": "accepted_read_only_math_and_implementation_review",
+  "reviewer": "/root/free_boundary_math",
+  "mode": "No rerun or source changes.",
+  "receipt_sha256": "266e3088c7ab6f96434cefbf8fc6331906efb8a9d3accd4c3851de56b14617a7",
+  "sources": {
+    "adaptive_boundary_reference.py": "888a7088f9deb8a4b7148b2f7eaffff8df32cc230aac2f1a2ede01ee9f1afd16",
+    "adaptive_boundary_protocol_v1.json": "36aa99beabd06f7f1555ca9ab7cdd924cd953e10bc608f97b881bb48c14b4ab5",
+    "numpy_contact_reference.py": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149",
+    "fixed_point_contact_v1.json": "c629acf9ab89fe659cb934ffeadacb8441a049b83a69ea4b68bd035005983ca2"
+  },
+  "theory_sha256": "4a915e2416943d95dc2312956182c720eec842ab85bea96fb70a3fd7d49404ef",
+  "findings": [
+    "Shape-dependent B and independent z differ from common currency scaling.",
+    "Triangular coordinate determinant and transport sign are correct.",
+    "Diagonal tail limit and local analytic branches are correct.",
+    "Absolute-state complex-step avoids nested differentiation of B_ell probes.",
+    "Both initial policies and discrete RK4 adjoint chains are consistent.",
+    "All eleven frozen checks pass with matching source identities."
+  ],
+  "remaining": "Five-point derivatives do not certify interval positivity or feasibility; no full-path, cycle, task or performance theorem."
+}

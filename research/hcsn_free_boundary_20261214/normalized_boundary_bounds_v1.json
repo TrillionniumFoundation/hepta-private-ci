@@ -1,0 +1,82 @@
+{
+  "schema": "hcsn-normalized-boundary-response-exact-bounds-v1",
+  "status": "pass",
+  "checks": {
+    "normalized_domain_within_minus_one_one": true,
+    "strict_monotone_approximate_boundary": true,
+    "nonzero_reference_amplitude_inside_full_axis": true,
+    "center_derivative_inside_certified_interval": true,
+    "center_second_derivative_inside_certified_bound": true
+  },
+  "sources": {
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "normalized_boundary_bounds.py": "9854b9215207c9437878e5fc4c80cc6ca130fb10dd658362be553c8d6afe4eb1"
+  },
+  "bounds": {
+    "beta_ell_lower": {
+      "numerator": "173824663456766248879162366235",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.570217585265139
+    },
+    "beta_ell_upper": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.653375898600112
+    },
+    "abs_beta_ell_ell_upper": {
+      "numerator": "6785211435862420081745979944",
+      "denominator": "81129638414606825810977081",
+      "approximate_display_only": 83.63418805328719
+    },
+    "center_beta_ell": {
+      "numerator": "1364586177945252488004764773",
+      "denominator": "158456325028528815924576256",
+      "approximate_display_only": 8.611749500687774
+    },
+    "center_beta_ell_ell": {
+      "numerator": "-6723467931594209516648616744",
+      "denominator": "81129638414606825810977081",
+      "approximate_display_only": -82.87314060534129
+    },
+    "amplitude": {
+      "numerator": "7378697629483821",
+      "denominator": "18446744073709551616",
+      "approximate_display_only": 0.0004
+    },
+    "uniform_all_z_admissible_amplitude": {
+      "numerator": "72057594037927",
+      "denominator": "144115188075855872",
+      "approximate_display_only": 0.0004999999999999935
+    },
+    "absolute_response_minus_scaled_tanh_upper": {
+      "numerator": "6258252942168069051186430042430596817310753",
+      "denominator": "374144419156711811674141209633600052840628224",
+      "approximate_display_only": 0.01672683761065744
+    },
+    "relative_response_minus_scaled_tanh_upper": {
+      "numerator": "6258252942168069051186430042430596817310753",
+      "denominator": "3222038014857929771097939851456704686009352192",
+      "approximate_display_only": 0.0019423274689215658
+    },
+    "abs_M_amplitude_derivative_upper": {
+      "numerator": "3392605717931210040872989972",
+      "denominator": "81129638414606825810977081",
+      "approximate_display_only": 41.817094026643595
+    }
+  },
+  "identities": {
+    "M": "tanh(z)*integral_0^1 beta_ell(ell0+s*e*tanh(z)) ds",
+    "M_z": "beta_ell(ell0+e*tanh(z))*sech(z)^2",
+    "M_e": "tanh(z)^2*integral_0^1 s*beta_ell_ell(ell0+s*e*tanh(z)) ds",
+    "general_error_bound": "abs(M-beta_ell(ell0)*tanh(z)) <= abs(e)*sup_abs_beta_ell_ell*tanh(z)^2/2"
+  },
+  "scope": {
+    "exact_real_function_defined_by_frozen_binary64_table": true,
+    "uniform_true_financial_function_error": false,
+    "floating_point_runtime_or_observation_noise_bound": false,
+    "trajectory_stability_or_network_performance": false,
+    "physical_boundary_contains_information_at_zero_amplitude": false
+  },
+  "arithmetic": "Python integers/Fraction; float conversions are display only",
+  "python": "3.12.16"
+}

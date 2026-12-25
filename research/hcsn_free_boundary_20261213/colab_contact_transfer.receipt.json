@@ -1,0 +1,278 @@
+{
+  "schema": "hcsn-colab-contact-transfer-receipt-v1",
+  "durable_job_id": "1a272380079-10ced-15a07",
+  "request_digest": "0a0bb71590cd1b622e98962561d572101f16b5ebaa26404f49c97ab49e05d21d",
+  "stdout_sha256": "1db6340fd59d62ae2040bcb5b45161f08ebe7af922a98e3a9ce506a27c554a35",
+  "stdout_bytes": 9105,
+  "stderr_sha256": "2edabfc8076c5f8726bbbc780d0f61b978ccd62df2fee6662f7e21d250412f8e",
+  "stderr_bytes": 442,
+  "stdout_steps": [
+    {
+      "schema": "hcsn-owned-colab-contact-execution-v1",
+      "at": "2026-12-14T01:43:24.270041+00:00",
+      "original_request": "hcsn-colab-gpu-smoke-20261213-v1"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifacts": {
+          "stderr": {
+            "remote_path": "/content/hepta_jobs/6fe57bb6-10d7-4885-85a4-b07232a7d8b5/stderr.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "stdout": {
+            "remote_path": "/content/hepta_jobs/6fe57bb6-10d7-4885-85a4-b07232a7d8b5/stdout.bin",
+            "sha256": "c8ff3a661ac585d50db151b42ae3c17fed2fecaf4324a8781f59ee8a9ceba65b",
+            "size": 297
+          },
+          "upload_receipt.json": {
+            "remote_path": "/content/hepta_jobs/6fe57bb6-10d7-4885-85a4-b07232a7d8b5/work/upload_receipt.json",
+            "sha256": "ea6cb66ff5b12d66a11132fc047d5d1c28955f2ea583d246d4b87516a266ffca",
+            "size": 311
+          }
+        },
+        "cancel_requested_at": null,
+        "cloud_execution_stopped": true,
+        "cloud_observation": "fresh",
+        "cloud_receipt": {
+          "artifact_manifest_sha256": "0354f1f2a73e675ca5f25073c5b4f2911ad55fdf1a03443569e9e0e67c85da11",
+          "artifact_manifest_size": 877,
+          "cloud_execution_stopped": true,
+          "cloud_pid": 3851,
+          "cloud_process_group": 3851,
+          "cloud_process_group_alive": false,
+          "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+          "execution_started": true,
+          "exit_code": 0,
+          "finished_at": 1797212613.0799801,
+          "job_id": "6fe57bb6-10d7-4885-85a4-b07232a7d8b5",
+          "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+          "payload_sha256": "14424e990699183bbd0e72e3b60b4483bd251f1d731f24f11e75546ee79d7475",
+          "reason": null,
+          "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+          "started_at": 1797212612.9632428,
+          "state": "succeeded"
+        },
+        "code_sha256": "637e7703ceb81faa3491b8c99108a1926e7aa7ec887da0da211c7fc7fb3a5a00",
+        "created_at": 1797212566.017218,
+        "dispatched_at": 1797212607.7983935,
+        "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+        "error_code": null,
+        "job_id": "6fe57bb6-10d7-4885-85a4-b07232a7d8b5",
+        "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+        "local_only_cancel": false,
+        "payload_sha256": "14424e990699183bbd0e72e3b60b4483bd251f1d731f24f11e75546ee79d7475",
+        "refresh_error": null,
+        "remote_dir": "/content/hepta_jobs/6fe57bb6-10d7-4885-85a4-b07232a7d8b5",
+        "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1797212617.0512407,
+        "worker_pid": 2254280,
+        "worker_start_ticks": "73932548"
+      },
+      "stderr": "",
+      "stdout_bytes": 2032,
+      "stdout_sha256": "ef91f075d0bbf20316d41340e8f36f5f61b40fd230dfba38c03c1f0e9f568b51",
+      "step": "contact-part1-run"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifact": "upload_receipt.json",
+        "job_id": "6fe57bb6-10d7-4885-85a4-b07232a7d8b5",
+        "path": "<worker-home>/.local/state/hepta-hcsn-20261213/contact-part1-upload_receipt.json",
+        "sha256": "ea6cb66ff5b12d66a11132fc047d5d1c28955f2ea583d246d4b87516a266ffca",
+        "size": 311,
+        "source": "retained_verified_artifact",
+        "verified": true
+      },
+      "stderr": "",
+      "stdout_bytes": 314,
+      "stdout_sha256": "1f16592dd938fa720e306166e383ccf22f8657562bf84e136d5575756226516f",
+      "step": "contact-part1-fetch-upload_receipt.json"
+    },
+    {
+      "artifact_bytes": 311,
+      "artifact_sha256": "ea6cb66ff5b12d66a11132fc047d5d1c28955f2ea583d246d4b87516a266ffca",
+      "result": {
+        "chunk_bytes": 170088,
+        "chunk_index": 0,
+        "chunk_sha256": "bf45489c60bde8cfd4a0d8f041286e67f9de0e893831e8b371cc4d717d8dd6c8",
+        "request_id": "hcsn-contact-refpart-01-20261213-v1",
+        "schema": "hcsn-input-chunk-v1",
+        "source_sha256": "637e7703ceb81faa3491b8c99108a1926e7aa7ec887da0da211c7fc7fb3a5a00"
+      },
+      "step": "contact-part1-artifact-upload_receipt.json"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifacts": {},
+        "cancel_requested_at": null,
+        "cloud_execution_stopped": false,
+        "cloud_receipt": null,
+        "code_sha256": "c9991976283f070a3e53ba5873b2dc1e6c22268cfab17ae35511d40d6e53aaac",
+        "created_at": 1797212632.7640138,
+        "dispatched_at": null,
+        "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+        "error_code": null,
+        "job_id": "892948c1-0c4e-44b7-91be-f7533aac40ee",
+        "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+        "local_only_cancel": false,
+        "payload_sha256": "d439ff45d01eaecc14f4cbfc0256a32d6905733b6cd178cf3606e9586564ddda",
+        "remote_dir": "/content/hepta_jobs/892948c1-0c4e-44b7-91be-f7533aac40ee",
+        "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1797212632.7640138,
+        "worker_pid": null,
+        "worker_start_ticks": null
+      },
+      "stderr": "",
+      "stdout_bytes": 741,
+      "stdout_sha256": "0c2571edcfd5de3be6db4053a4f87b32abce28cb59726f17bd3542d8a6772d5e",
+      "step": "contact-part2-submit"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifacts": {
+          "stderr": {
+            "remote_path": "/content/hepta_jobs/892948c1-0c4e-44b7-91be-f7533aac40ee/stderr.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "stdout": {
+            "remote_path": "/content/hepta_jobs/892948c1-0c4e-44b7-91be-f7533aac40ee/stdout.bin",
+            "sha256": "7c861b61e97f0473db4d3fac76ad39b899584c1799405dfea46a1ed854048269",
+            "size": 489
+          },
+          "upload_receipt.json": {
+            "remote_path": "/content/hepta_jobs/892948c1-0c4e-44b7-91be-f7533aac40ee/work/upload_receipt.json",
+            "sha256": "9283caa96a38a5029b00f4ba9a449013d0178ecbb4320788139ec215e308e743",
+            "size": 509
+          }
+        },
+        "cancel_requested_at": null,
+        "cloud_execution_stopped": true,
+        "cloud_observation": "fresh",
+        "cloud_receipt": {
+          "artifact_manifest_sha256": "b9745d94cb58ce4827ca99c062acb5ee525361d78d654a498524d70b373ca75e",
+          "artifact_manifest_size": 877,
+          "cloud_execution_stopped": true,
+          "cloud_pid": 3969,
+          "cloud_process_group": 3969,
+          "cloud_process_group_alive": false,
+          "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+          "execution_started": true,
+          "exit_code": 0,
+          "finished_at": 1797212640.8909245,
+          "job_id": "892948c1-0c4e-44b7-91be-f7533aac40ee",
+          "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+          "payload_sha256": "d439ff45d01eaecc14f4cbfc0256a32d6905733b6cd178cf3606e9586564ddda",
+          "reason": null,
+          "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+          "started_at": 1797212640.7663689,
+          "state": "succeeded"
+        },
+        "code_sha256": "c9991976283f070a3e53ba5873b2dc1e6c22268cfab17ae35511d40d6e53aaac",
+        "created_at": 1797212632.7640138,
+        "dispatched_at": 1797212636.8097885,
+        "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+        "error_code": null,
+        "job_id": "892948c1-0c4e-44b7-91be-f7533aac40ee",
+        "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+        "local_only_cancel": false,
+        "payload_sha256": "d439ff45d01eaecc14f4cbfc0256a32d6905733b6cd178cf3606e9586564ddda",
+        "refresh_error": null,
+        "remote_dir": "/content/hepta_jobs/892948c1-0c4e-44b7-91be-f7533aac40ee",
+        "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1797212645.924287,
+        "worker_pid": 2262375,
+        "worker_start_ticks": "73935403"
+      },
+      "stderr": "",
+      "stdout_bytes": 2032,
+      "stdout_sha256": "5c690c6baa1b31ec372283ec3117eab8d97b3ac4bfd34487e309fe9182cf566c",
+      "step": "contact-part2-run"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifact": "upload_receipt.json",
+        "job_id": "892948c1-0c4e-44b7-91be-f7533aac40ee",
+        "path": "<worker-home>/.local/state/hepta-hcsn-20261213/contact-part2-upload_receipt.json",
+        "sha256": "9283caa96a38a5029b00f4ba9a449013d0178ecbb4320788139ec215e308e743",
+        "size": 509,
+        "source": "retained_verified_artifact",
+        "verified": true
+      },
+      "stderr": "",
+      "stdout_bytes": 314,
+      "stdout_sha256": "af17951249dc5506d30ab268b1ba62d5ec26eeec15bb00778be093a61f9f32eb",
+      "step": "contact-part2-fetch-upload_receipt.json"
+    },
+    {
+      "artifact_bytes": 509,
+      "artifact_sha256": "9283caa96a38a5029b00f4ba9a449013d0178ecbb4320788139ec215e308e743",
+      "result": {
+        "chunk_bytes": 170087,
+        "chunk_index": 1,
+        "chunk_sha256": "4ea6730cdf2e6d562e6a53d881ac406a229731da9efc8a3e5ecf6fde2f776b61",
+        "reference_bytes": 340175,
+        "reference_path": "/tmp/hepta_hcsn_contact_20261213_1ec36174/reference.npz",
+        "reference_sha256": "f88200bce744a3506a8e7ed96ee1f48ebff9606e57002bfd79fa094c70fafce5",
+        "request_id": "hcsn-contact-refpart-02-20261213-v1",
+        "schema": "hcsn-input-chunk-v1",
+        "source_sha256": "c9991976283f070a3e53ba5873b2dc1e6c22268cfab17ae35511d40d6e53aaac"
+      },
+      "step": "contact-part2-artifact-upload_receipt.json"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "artifacts": {},
+        "cancel_requested_at": null,
+        "cloud_execution_stopped": false,
+        "cloud_receipt": null,
+        "code_sha256": "414b13850998e3dc717397abf5f4e73c627b25f3b32d78b801e9eacbf95f92bb",
+        "created_at": 1797212651.7902198,
+        "dispatched_at": null,
+        "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+        "error_code": null,
+        "job_id": "38e9de9d-f755-4554-8b27-ab9f88649d34",
+        "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+        "local_only_cancel": false,
+        "payload_sha256": "b1d86c33c55e017ed078738b39d737d79f2ca504f9a74afd87ca47c6eb8bcb95",
+        "remote_dir": "/content/hepta_jobs/38e9de9d-f755-4554-8b27-ab9f88649d34",
+        "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1797212651.7902198,
+        "worker_pid": null,
+        "worker_start_ticks": null
+      },
+      "stderr": "",
+      "stdout_bytes": 741,
+      "stdout_sha256": "eb9f18fdbb2e63763c11027bc23608453614243dd5b2c2010ae4c0873420c345",
+      "step": "contact-check-submit"
+    },
+    {
+      "exit_code": 2,
+      "result": {
+        "code": "AUTH_KEYRING_LOCKED",
+        "error": "AuthRequired"
+      },
+      "stderr": "",
+      "stdout_bytes": 54,
+      "stdout_sha256": "7c17f52cec0f0661e381e057bd3ce28516ada92b674836cc4bbe7c1ea62da174",
+      "step": "contact-check-run"
+    }
+  ],
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 58, in <module>\n    last=run_job(label,v,s)\n  File \"<string>\", line 31, in run_job\n    v=invoke(label+\"-run\",[\"run\",\"--job-id\",job],s[\"wall_seconds\"]+75)\n  File \"<string>\", line 22, in invoke\n    if r.returncode!=0:raise RuntimeError(label+\" exit \"+str(r.returncode))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: contact-check-run exit 2\n",
+  "status": "controller_stopped_on_AUTH_KEYRING_LOCKED_before_contact_run"
+}

@@ -1,0 +1,41 @@
+{
+  "Q": 2147483648,
+  "degree": 16,
+  "files": {
+    "contact_q31.core.json": {
+      "bytes": 20617,
+      "sha256": "ea8f18aad03236b9b7cc19aeb6330743218de1e2ffc10e8f9581399666db05ae"
+    },
+    "contact_q31.hia": {
+      "bytes": 9805,
+      "sha256": "7c157cd2cce3639467bcb759f1e045a2317d25bb6c05737253c2caa0b390188b"
+    },
+    "cost_policy.json": {
+      "bytes": 226,
+      "sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef"
+    },
+    "objective.json": {
+      "bytes": 239,
+      "sha256": "e7ccbe15797b409a7da43c732b8cf48bd5048347b6b037551521fd07f8b181d5"
+    },
+    "workload.json": {
+      "bytes": 26564,
+      "sha256": "f1ef832464909409102391b1cceddb3958b14ba5c07bcf438b47acfbbcabaa53"
+    }
+  },
+  "generator_sha256": "9fadc1bd1ae2c5d1a6fc1d3fd6c307765890987a712814350c08aa1cbb6b5084",
+  "guard_trap_cases": 8,
+  "nonclaims": [
+    "No HIA admission by this script",
+    "No machine execution by this script",
+    "No full-input machine refinement",
+    "No differentiable Q31 BP",
+    "No task-quality, training-speed or adoption claim"
+  ],
+  "normal_cases": 128,
+  "reference_sha256": "c629acf9ab89fe659cb934ffeadacb8441a049b83a69ea4b68bd035005983ca2",
+  "schema": "hepta.hcsn.hia-q31-preparation.v1",
+  "seed": 202612140731,
+  "source_semantics": "Exact original frozen Q31 coefficients; signed nearest-away integer Horner; |tq|<=Q, x=(2/25)*tq/Q.",
+  "status": "prepared_not_admitted"
+}

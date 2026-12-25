@@ -1,0 +1,24 @@
+{
+  "original_sha256": "56e457bb7d538d74de85be462b120f9e58401a5dbe6928cb1c800470afaa22d6",
+  "new_sha256": "80977c6d9692a9898855d60f84711e9f8fa2a29a8bd6127780f073d240693ca0",
+  "exact_replacements": [
+    [
+      "negative_extension_protocol_v1.json",
+      "negative_extension_protocol_v2.json"
+    ],
+    [
+      "assert -Q(1, 4) <= x <= 0",
+      "assert -Q(1) <= x <= 0"
+    ],
+    [
+      "\"margin_guard\": [-.2, .3]",
+      "\"margin_guard\": [-1., .3]"
+    ],
+    [
+      "HERE/\"negative_extension_v1.json\"",
+      "HERE/\"negative_extension_v2.json\""
+    ]
+  ],
+  "original_preserved": true,
+  "unchanged_error_budgets": true
+}

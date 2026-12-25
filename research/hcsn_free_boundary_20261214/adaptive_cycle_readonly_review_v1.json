@@ -1,0 +1,453 @@
+{
+  "schema": "hcsn-adaptive-cycle-readonly-review-v1",
+  "review_type": "Independent source, protocol, recorded-result and identity review; no scientific re-execution.",
+  "status": "source_review_accepted_scientific_cycles_failed",
+  "scientific_result_status": {
+    "v1": "fail",
+    "v2": "fail",
+    "negative_extension_v1": "pass_with_finite_fixed_intermediate_scope",
+    "v3": "fail"
+  },
+  "source_review_findings": [
+    {
+      "id": "gauss_green_kernel",
+      "status": "source_equivalence",
+      "source": "adaptive_cycle_reference.py:quadrature_channels",
+      "finding": "Imports original positive-node constants via AST, constructs both halves and weights in the same order. Bond, flow, Green kernels, equity normalization and negative debt branch match tensor_kernel._channels. gap=x*(1-node) versus x-x*node is algebraically equivalent, not bit-identical."
+    },
+    {
+      "id": "closed_boundary_tail",
+      "status": "mathematical_equivalence",
+      "source": "numpy_contact_reference.py:closed_model",
+      "finding": "The closed boundary uses the exact antiderivative of the original model-tail integrand. If F(u)=Phi(s*u)-Phi(-s*root)*exp((root^2-u^2)*s^2/2), F(-root)=0 and F'(u) equals that integrand; the equal root=y branch evaluates its continuous limit. Thus the same model is evaluated with different boundary arithmetic, not identical FP64 quadrature."
+    },
+    {
+      "id": "absolute_coordinates",
+      "status": "correct_for_declared_field",
+      "source": "adaptive_cycle_reference.py:boundary,observations,field",
+      "finding": "State is a=log(V/B0), h, z; x=a-b(z). The declared field is for a, so no -db/dt belongs in a_dot. If recast as an x equation it must subtract b_z*z_dot. The endogenous boundary and normalized channel-shape dependence on liquidity remain in field and its Jacobian."
+    },
+    {
+      "id": "complex_step",
+      "status": "locally_valid_with_scope",
+      "source": "adaptive_cycle_reference.py:state_jacobian; numpy_contact_reference.py:closed_model,physical",
+      "finding": "Each Jacobian column perturbs one absolute-state coordinate with i*1e-28. Physical, contact-inequality and x-sign decisions use the real base point; output arithmetic retains the imaginary perturbation. This differentiates the selected analytic branch locally. The matching value and first derivative permit the common first derivative at x=0; this is not holomorphic behavior across the piecewise boundary, nor a Hessian qualification."
+    },
+    {
+      "id": "event_projection",
+      "status": "correct",
+      "source": "adaptive_cycle_reference.py:run",
+      "finding": "For g(a,h,z)=a-b(z)-.05, n=(1,0,-b_z). The autonomous event-time correction is I-f*n^T/(n^T*f). The code evaluates terminal n and f, applies projection before extracting h,z rows, and separately gates positive transversality."
+    },
+    {
+      "id": "section_tangent",
+      "status": "correct",
+      "source": "adaptive_cycle_reference.py:run,next_return",
+      "finding": "The section embedding i(h,z)=(.05+b(z),h,z) has tangent columns (0,1,0) and (b_z,0,1). The code uses b_z at the starting state and reconstructs a on the same section for every finite-difference perturbation."
+    },
+    {
+      "id": "finite_difference_event_time",
+      "status": "correct_with_finite_scope",
+      "source": "adaptive_cycle_reference.py:next_return,run",
+      "finding": "Both signs of each h,z perturbation are fully re-integrated to their own first positive-direction root after t>1e-4. The returned h,z values and distinct return times are preserved. The finite difference is of the return map, not a fixed-time flow. One finite-difference step and the same ODE backend provide a finite consistency check, not a rigorous variational/event error bound."
+    },
+    {
+      "id": "monodromy_endpoint",
+      "status": "finite_approximation",
+      "source": "adaptive_cycle_reference.py:run",
+      "finding": "The augmented solve integrates for the period estimated from the separate trajectory rather than terminating at a fresh event. Its endpoint is checked against the last root; event projection is evaluated at this endpoint. The independent event-root finite difference diagnoses resulting finite error but does not turn it into an interval certificate."
+    },
+    {
+      "id": "negative_result_preservation",
+      "status": "consistent",
+      "finding": "Both v1 and v2 result files have status fail, no successful rows, and two quadrature-margin-profile failures. The v1 localization receipt labels its recorded rejected RK stages as not certified true trajectory points."
+    },
+    {
+      "id": "protocol_v2_changes",
+      "status": "consistent",
+      "finding": "Compared with v1, only initial_margin .12->.10, initial_adaptation .24->.20, and the explicit amendment object differ. Domains, algorithms, budgets, amplitudes and duration are unchanged."
+    },
+    {
+      "id": "continuous_contact_crossing",
+      "status": "correct_scope",
+      "source": "adaptive_cycle_reference.py:quadrature_channels,state_jacobian",
+      "finding": "This state ODE has no resets. The contact channels match value and first derivative at x=0, so no discrete reset/saltation Jacobian is required there for the declared C1 flow. Event-time projection belongs to the observation/Poincare section x=.05 and is treated separately."
+    },
+    {
+      "id": "negative_extension_reference",
+      "status": "correct_with_explicit_limits",
+      "source": "verify_negative_extension.py:exp_bracket,main",
+      "finding": "For each sampled exact binary64 x in [-.2,0], the rational alternating series S32-|x|^33/33! <= exp(x) <= S32 is valid. Multiplying by the exact rational ratio of stored FP64 recovery/infinity provides an independent exp evaluation bracket for risk and its x derivative. It does not enclose the error in the financial-model intermediates themselves."
+    },
+    {
+      "id": "negative_extension_physical_derivatives",
+      "status": "consistency_only",
+      "source": "verify_negative_extension.py:main",
+      "finding": "All physical-coordinate derivatives are compared with the same implementation at anchor x=-.1 using the exact negative-side semigroup. This can detect an inconsistent extension but not a common physical-derivative bias. Protocol and receipt explicitly exclude a full pricing/physical-gradient proof."
+    },
+    {
+      "id": "v3_admission_and_scope",
+      "status": "consistent",
+      "source": "adaptive_cycle_extended_domain.py:main; adaptive_cycle_protocol_v3.json",
+      "finding": "The wrapper verifies the qualification file digest, PASS checks and four direct qualification-source digests before invoking the unchanged cycle program with a separate protocol. Original initial conditions .12/.24 and all numerical and periodicity budgets are retained; only the research negative guard changes from -.1 to -.2, with the positive bound .3 unchanged. The original production tensor source is unchanged."
+    },
+    {
+      "id": "v3_observed_outcome",
+      "status": "scientific_fail",
+      "source": "adaptive_cycle_reference_v3.json",
+      "finding": "Both frozen amplitudes record ValueError: quadrature margin profile; there are no successful cycle rows. The v3 receipt does not record the rejected state or side, so this review cannot infer whether the lower or upper guard caused the failure."
+    }
+  ],
+  "limits": [
+    "Source-review acceptance is not scientific-cycle PASS.",
+    "Sampled recurrence, sampled extrema and numerical return eigenvalues are finite diagnostics; no exact orbit existence, attraction basin or uniform path certificate follows.",
+    "The domain diagnostic retains source hash and stage observations but no standalone diagnostic runner identity; the localization record is not a complete independently replayable script.",
+    "No Torch/GPU/HIA execution, optimizer updates, network-level spiking, training-quality, speed, energy, or all-parameter claims are reviewed here.",
+    "The return-map Jacobian is with respect to section coordinates (h,z), not a qualification of gradients with respect to amplitude, all physical parameters, or training weights.",
+    "No cycle trajectory, period, event Jacobian or attraction metric was successfully recorded in any of v1/v2/v3. Source review validates formula structure only."
+  ],
+  "conclusion_zh": "源码的 Green 求积、absolute 坐标、局部一阶 complex-step 与 Poincare 返回映射导数结构相容；未发现阻断性公式错误。v1、v2、v3 的两幅度均在域 guard 处失败且 rows 为空，没有周期、返回 Jacobian 或吸引性的成功验收。新增负侧有限样本验收通过，不将其升级为周期通过，也不覆盖此前失败。",
+  "reviewed_at_utc": "2026-12-14T07:31:01.880731+00:00",
+  "checkout_commit": "f7629c16df01f82b593981ecb5a6a5807185170a",
+  "identities": [
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference.py",
+      "bytes": 10692,
+      "sha256": "08f1ca26e0bd3a3519e4d76a17d6727512fbce841246488ea2ff1a89f907e1d7"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/numpy_contact_reference.py",
+      "bytes": 5385,
+      "sha256": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v1.json",
+      "bytes": 2237,
+      "sha256": "2cca40da88adefa5b8020ca512dc6409e47851adb0a7e8cb56ea7c973e290df1"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v2.json",
+      "bytes": 2871,
+      "sha256": "18aedd597461b415a2f6e6eae5a083f065bbe6dcb09bee1152f64af20db39709"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v3.json",
+      "bytes": 3070,
+      "sha256": "bf630f887594d78f9937df7451244a7121df460ed8629eab9618e870d81bf3fb"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference_v1.json",
+      "bytes": 3761,
+      "sha256": "d1665767322e7eaae5c170cf26e7ec3e8f02ac81e5bc5ea75f259de1dbe5f8e4"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference_v2.json",
+      "bytes": 4785,
+      "sha256": "f17f8a9989e828359fe6c3998320a4346b8bf0e14fc5a6aff356603f55fd2b8d"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference_v3.json",
+      "bytes": 4913,
+      "sha256": "e0b358c3605882336263464121f26b0c671b21b06a398cf4f4f0956b4c923a81"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_domain_diagnostic_v1.json",
+      "bytes": 972,
+      "sha256": "258c96462cb08c8e69e4bc52cdbdc452effbe8bb333f0fc3afb2d8b0098c3f82"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_restricted_initial.py",
+      "bytes": 1339,
+      "sha256": "9dcb415665371a0c49a80100332104e73945fce3663d7a649e83db64e16273af"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_extended_domain.py",
+      "bytes": 1660,
+      "sha256": "83689c88e46bef8d142ccd2a1a2128399ab8a495da86bef8c836a1b629a64886"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/verify_negative_extension.py",
+      "bytes": 4690,
+      "sha256": "56e457bb7d538d74de85be462b120f9e58401a5dbe6928cb1c800470afaa22d6"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/negative_extension_protocol_v1.json",
+      "bytes": 1276,
+      "sha256": "1ba8e59d9b1d6a4554338741d8484693fd7c7a28140ce90abbcba8da95dea09b"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/negative_extension_v1.json",
+      "bytes": 5037,
+      "sha256": "3f5c3f96e41281aea05f9851a5009b8b1966251c86b266f1396baba2691cf15f"
+    },
+    {
+      "path": "tools/hcsn/native_contact_20261213/tensor_kernel.py",
+      "bytes": 6472,
+      "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+    }
+  ],
+  "review_execution": {
+    "scientific_programs_executed": false,
+    "cloud_jobs_created": 0,
+    "frozen_sources_modified": false,
+    "checks": "Read all relevant frozen source/protocol/results, derive formula relations, use stdlib for AST, JSON, identity and protocol-difference verification only."
+  },
+  "integrity_checks": {
+    "v1_embedded_protocol_matches_file": true,
+    "v1_all_direct_source_hashes_match": true,
+    "v1_failure_state_is_consistent": true,
+    "v2_embedded_protocol_matches_file": true,
+    "v2_all_direct_source_hashes_match": true,
+    "v2_failure_state_is_consistent": true,
+    "v2_driver_hash_matches": true,
+    "v3_embedded_protocol_matches_file": true,
+    "v3_all_direct_source_hashes_match": true,
+    "v3_failure_state_is_consistent": true,
+    "v3_driver_hash_matches": true,
+    "negative_extension_source_hashes_match": true,
+    "negative_extension_embedded_protocol_matches": true,
+    "negative_extension_status_checks_consistent": true,
+    "v3_qualification_hash_matches": true,
+    "production_tensor_bytes_unchanged": true,
+    "v2_only_initial_and_amendment_changes": true,
+    "v3_only_guard_and_amendment_changes_from_v1": true,
+    "all_frozen_amplitude_solver_and_acceptance_budgets_equal": true,
+    "v1_localization_binds_source_and_disclaims_true_trajectory": true
+  },
+  "protocol_changes": {
+    "v1_to_v2": [
+      "amendment",
+      "initial_adaptation",
+      "initial_margin"
+    ],
+    "v1_to_v3": [
+      "amendment",
+      "margin_guard"
+    ]
+  },
+  "recorded_cycle_outcomes": [
+    {
+      "protocol_version": 1,
+      "status": "fail",
+      "initial_margin": 0.12,
+      "initial_adaptation": 0.24,
+      "margin_guard": [
+        -0.1,
+        0.3
+      ],
+      "successful_cycle_rows": 0,
+      "failures": [
+        {
+          "amplitude": 0.0,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        },
+        {
+          "amplitude": 0.0004,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        }
+      ],
+      "elapsed_seconds": 0.32170078700073645,
+      "runtime": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "torch_used": false
+      }
+    },
+    {
+      "protocol_version": 2,
+      "status": "fail",
+      "initial_margin": 0.1,
+      "initial_adaptation": 0.2,
+      "margin_guard": [
+        -0.1,
+        0.3
+      ],
+      "successful_cycle_rows": 0,
+      "failures": [
+        {
+          "amplitude": 0.0,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        },
+        {
+          "amplitude": 0.0004,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        }
+      ],
+      "elapsed_seconds": 1.0553849930001888,
+      "runtime": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "torch_used": false
+      }
+    },
+    {
+      "protocol_version": 3,
+      "status": "fail",
+      "initial_margin": 0.12,
+      "initial_adaptation": 0.24,
+      "margin_guard": [
+        -0.2,
+        0.3
+      ],
+      "successful_cycle_rows": 0,
+      "failures": [
+        {
+          "amplitude": 0.0,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        },
+        {
+          "amplitude": 0.0004,
+          "error_type": "ValueError",
+          "message": "quadrature margin profile"
+        }
+      ],
+      "elapsed_seconds": 0.59528898499957,
+      "runtime": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "torch_used": false
+      }
+    }
+  ],
+  "negative_extension_recorded_metrics": {
+    "status": "pass",
+    "points": 2016,
+    "physical_points": 288,
+    "jacobian_entries": 72576,
+    "risk_value_error_display": 1.5438528264667993e-16,
+    "risk_state_derivative_error_display": 4.681010680130859e-16,
+    "semigroup_value_max_error": 2.220446049250313e-16,
+    "semigroup_jacobian_max_scaled_error": 1.2879222863508132e-16,
+    "numpy": "2.3.5",
+    "old_public_api_modified": false,
+    "uniform_float_error_proved": false,
+    "exact_enclosure_source": "Original rational upper-error fractions are preserved in negative_extension_v1.json; displayed decimals here are only summaries."
+  },
+  "source_locations": {
+    "adaptive_cycle_reference.py": [
+      {
+        "function": "quadrature_channels",
+        "first_line": 32,
+        "last_line": 52
+      },
+      {
+        "function": "boundary",
+        "first_line": 55,
+        "last_line": 56
+      },
+      {
+        "function": "observations",
+        "first_line": 59,
+        "last_line": 65
+      },
+      {
+        "function": "field",
+        "first_line": 68,
+        "last_line": 72
+      },
+      {
+        "function": "state_jacobian",
+        "first_line": 75,
+        "last_line": 76
+      },
+      {
+        "function": "section_event",
+        "first_line": 79,
+        "last_line": 83
+      },
+      {
+        "function": "solve",
+        "first_line": 86,
+        "last_line": 96
+      },
+      {
+        "function": "next_return",
+        "first_line": 99,
+        "last_line": 106
+      },
+      {
+        "function": "run",
+        "first_line": 109,
+        "last_line": 165
+      },
+      {
+        "function": "main",
+        "first_line": 168,
+        "last_line": 202
+      }
+    ],
+    "adaptive_cycle_restricted_initial.py": [
+      {
+        "function": "main",
+        "first_line": 10,
+        "last_line": 30
+      }
+    ],
+    "adaptive_cycle_extended_domain.py": [
+      {
+        "function": "main",
+        "first_line": 10,
+        "last_line": 35
+      }
+    ],
+    "verify_negative_extension.py": [
+      {
+        "function": "values",
+        "first_line": 20,
+        "last_line": 23
+      },
+      {
+        "function": "jacobian",
+        "first_line": 26,
+        "last_line": 32
+      },
+      {
+        "function": "exp_bracket",
+        "first_line": 35,
+        "last_line": 39
+      },
+      {
+        "function": "main",
+        "first_line": 42,
+        "last_line": 91
+      }
+    ],
+    "numpy_contact_reference.py": [
+      {
+        "function": "cdf",
+        "first_line": 17,
+        "last_line": 18
+      },
+      {
+        "function": "closed_model",
+        "first_line": 21,
+        "last_line": 59
+      },
+      {
+        "function": "prepare",
+        "first_line": 62,
+        "last_line": 95
+      },
+      {
+        "function": "horner",
+        "first_line": 98,
+        "last_line": 102
+      },
+      {
+        "function": "channels",
+        "first_line": 105,
+        "last_line": 114
+      },
+      {
+        "function": "physical",
+        "first_line": 117,
+        "last_line": 121
+      }
+    ]
+  }
+}

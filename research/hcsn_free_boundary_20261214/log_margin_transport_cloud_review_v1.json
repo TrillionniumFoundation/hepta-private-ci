@@ -1,0 +1,25 @@
+{
+  "status": "accepted_read_only_cloud_receipt_review",
+  "reviewer": "/root/free_boundary_math",
+  "receipt_sha256": "7bf179241578b38857605a00afdd33da7d2665835e10dc1989da1185b368e9cb",
+  "receipt_bytes": 4601,
+  "sources": {
+    "log_margin_transport.py": "cf1a2563d3ccfa6970cf3d3d3fbfe1d3ba3eec104fb40adba6a56e387b3516aa",
+    "verify_log_margin_transport.py": "6fd113dc6893ab8be13d79612b26b26cfe4647afeba96ee294817f514ab573a1",
+    "LOG_MARGIN_PROTOCOL_ZH.md": "b71545f1b616abfb093ea3a99c05273f9cfdaa6881b799bdfc0decda509b973a"
+  },
+  "kernel_sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "torch": "2.14.1+cu130"
+  },
+  "checks": [
+    "Frozen sources match.",
+    "Stdout exactly equals receipt; stderr is empty.",
+    "Quadratic toys exactly equal previous local receipt.",
+    "Full CPU contact checks pass."
+  ],
+  "scope": "Actual Colab CPU execution, despite the CUDA suffix of installed Torch. No rerun, CUDA qualification or global HCSN trajectory/event certificate."
+}

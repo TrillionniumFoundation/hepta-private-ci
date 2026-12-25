@@ -1,0 +1,158 @@
+{
+  "schema": "hcsn-adaptive-field-kaggle-dispatch-v1",
+  "state": "controller_launched_terminal_not_yet_observed",
+  "request_id": "hcsn-adaptive-field-gpu-20261214-v1",
+  "provider": "kaggle",
+  "account_alias": "qiqian",
+  "digest": "e32b807d59dd907bba4263172cafee5b82b6fd6c2e7d1f78e7fa2162bba737d5",
+  "provision_key": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+  "source_sha256": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe",
+  "source_bytes": 80030,
+  "accelerator": "T4",
+  "scientific_timeout_seconds": 300,
+  "visibility_confirmed_from_official_plan": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "kaggle_private": true,
+  "immutable_plan": {
+    "account": "qiqian",
+    "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+    "created_at": "2026-12-14T08:33:14.687603+00:00",
+    "digest": "e32b807d59dd907bba4263172cafee5b82b6fd6c2e7d1f78e7fa2162bba737d5",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-14T08:33:14.682123+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-14T08:33:08.279217+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligible": true,
+            "remaining_seconds": 103795.57
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        }
+      ],
+      "elapsed_seconds": 6.404,
+      "observed_at": "2026-12-14T08:33:14.682786+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-14T08:33:14.687611+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "disabled",
+      "visibility": "private_notebook"
+    },
+    "execution_source": {
+      "manifest_name": "hepta-execution-manifest.json",
+      "original_sha256": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe",
+      "path": "<worker-home>/.local/state/hepta-compute/jobs/3ee3be2c7f55d49edf674314b8a9a7d98e52758e3d0c10c6ac67e622167af62a/execution.py",
+      "protocol": "kaggle-execution-manifest-v1",
+      "sha256": "03a36aaeefec9c22c29690edc3c45f7c8255f32e1331ba88ad659feed253fd45"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "adaptive_field_cloud_bundle.zip"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "qiqian",
+      "requested_provider": "kaggle",
+      "source_sha256": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe",
+      "timeout": 300
+    },
+    "lease_until": 1797238094.6876104,
+    "provider": "kaggle",
+    "provider_request_id": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+    "provision_key": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+    "receipts": {},
+    "request_id": "hcsn-adaptive-field-gpu-20261214-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "<worker-home>/.local/state/hepta-compute/jobs/3ee3be2c7f55d49edf674314b8a9a7d98e52758e3d0c10c6ac67e622167af62a/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-14T08:33:14.687608+00:00"
+  },
+  "controllers": [
+    {
+      "role": "colab_readiness",
+      "host": "rog",
+      "job_id": "1a273a9ab24-10ced-1775e",
+      "idempotency_key": "hcsn-adaptive-field-pool-eval-20261214-v1",
+      "request_digest": "46b7052df45d9cb1a3d4b8431eaf3d950cac2fd127171f422ac8bbd85ee9ef52",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "compute_contract",
+      "host": "rog",
+      "job_id": "1a273ac3b99-10ced-17794",
+      "idempotency_key": "hcsn-adaptive-field-compute-contract-read-20261214-v1",
+      "request_digest": "493a58f97f25dc0125cc5673de7b6c2c1955a59c315b3bb3ff909c92693c0c72",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "kaggle_readiness",
+      "host": "rog",
+      "job_id": "1a273ad7cf6-10ced-1779c",
+      "idempotency_key": "hcsn-adaptive-field-kaggle-pool-eval-20261214-v1",
+      "request_digest": "7d0637d98718fac5162d93b02fc380a2583f374a4fbcc791135af73b8b86474e",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "plan_contract",
+      "host": "rog",
+      "job_id": "1a273ae4994-10ced-177b7",
+      "idempotency_key": "hcsn-adaptive-field-plan-contract-read-20261214-v1",
+      "request_digest": "2fd90cda38a47a9c496577c102d77047bb40a936b5ee66876c8da73bb313dcb9",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "stage_plan",
+      "host": "rog",
+      "job_id": "1a273af1fc3-10ced-177cb",
+      "idempotency_key": "hcsn-adaptive-field-kaggle-stage-plan-20261214-v1",
+      "request_digest": "e6a6632f614215623b9f96e5e48012cf95caff26c77bd3e680b1ad9f411ed817",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "execute_collect",
+      "host": "rog",
+      "job_id": "1a273b178ce-10ced-17802",
+      "idempotency_key": "hcsn-adaptive-field-kaggle-execute-collect-20261214-v1",
+      "request_digest": "144064ab8f80da66908682044ae17167b20effad21fd37790c35a8b1c1955e4e",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    }
+  ],
+  "scientific_result_available": false,
+  "release_confirmed": null,
+  "approved_provider_fallback": "Colab current accounts blocked by AUTH_KEYRING_LOCKED; official Kaggle T4 targetless new private kernel selected before any science execution.",
+  "observations_must_use_original_request_only": true
+}

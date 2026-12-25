@@ -1,0 +1,436 @@
+{
+  "schema": "hcsn-autonomous-oscillator-finite-diagnostics-v1",
+  "passed": true,
+  "protocol_sha256": "ca4a99dcb30590fe3146712176791389f3aa37ca4c836df9fde2f67d4f70f22f",
+  "source_unchanged": true,
+  "source_sha256": {
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "build_cache.py": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf",
+    "centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "model.py": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb",
+    "proof.py": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f",
+    "validate.py": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba",
+    "test_model.py": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+  },
+  "theorem_status": "pass",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "local CPU",
+    "total_wall_seconds": 6.005626082000163
+  },
+  "runs": [
+    {
+      "gain": 1.62,
+      "solver_success": true,
+      "message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 2.581805457999508,
+        "process_seconds": 2.5689021189999997,
+        "rhs_calls": 108713,
+        "solver_nfev": 108713
+      },
+      "sample_count": 4001,
+      "x_min": -0.7731551504796366,
+      "x_max": 0.20340155829085482,
+      "h_min": 0.0,
+      "h_max": 0.30419996345808004,
+      "q_min": 0.387489050937512,
+      "q_max": 1.4082245826417419,
+      "guard_active_fraction": 0.11572106973256686,
+      "guard_abs_max": 0.1060399160521292,
+      "sampled_inner_rectangle_and_q_floor": true,
+      "equilibrium": [
+        0.05,
+        0.12401448333381818
+      ],
+      "final_state": [
+        0.13893927293193706,
+        0.1419263115436705
+      ],
+      "final_velocity": [
+        -0.003163019584906411,
+        -0.0015586694353877048
+      ],
+      "tail_x_min": -0.09455055587037811,
+      "tail_x_max": 0.17402149017038657,
+      "tail_x_amplitude": 0.2685720460407647,
+      "events": [
+        {
+          "time": 16.89329309307467,
+          "state": [
+            0.05000000000000024,
+            0.3019524146303796
+          ],
+          "x_velocity": 0.15569568988449115,
+          "direction": 1
+        },
+        {
+          "time": 114.57115296790701,
+          "state": [
+            0.04999999999999998,
+            0.1197891649466612
+          ],
+          "x_velocity": -0.003697153588762357,
+          "direction": -1
+        },
+        {
+          "time": 143.7747827012177,
+          "state": [
+            0.04999999999999979,
+            0.18427192933960176
+          ],
+          "x_velocity": 0.05272526525506068,
+          "direction": 1
+        },
+        {
+          "time": 192.36642873500958,
+          "state": [
+            0.05000000000000003,
+            0.11978942387395596
+          ],
+          "x_velocity": -0.0036969270273794308,
+          "direction": -1
+        },
+        {
+          "time": 221.56807427336784,
+          "state": [
+            0.05000000000000013,
+            0.18420947898684242
+          ],
+          "x_velocity": 0.0526706211963962,
+          "direction": 1
+        },
+        {
+          "time": 270.12868116127987,
+          "state": [
+            0.049999999999999954,
+            0.11978942642227146
+          ],
+          "x_velocity": -0.003696924797603391,
+          "direction": -1
+        },
+        {
+          "time": 299.3303070991836,
+          "state": [
+            0.04999999999999979,
+            0.1842088640959541
+          ],
+          "x_velocity": 0.052670083166868976,
+          "direction": 1
+        },
+        {
+          "time": 347.8906084006471,
+          "state": [
+            0.05000000000000024,
+            0.11978942644748265
+          ],
+          "x_velocity": -0.0036969247755435685,
+          "direction": -1
+        },
+        {
+          "time": 377.092234145917,
+          "state": [
+            0.050000000000000634,
+            0.1842088580522588
+          ],
+          "x_velocity": 0.05267007787863547,
+          "direction": 1
+        }
+      ],
+      "upward_crossing_count": 5,
+      "upward_times": [
+        16.89329309307467,
+        143.7747827012177,
+        221.56807427336784,
+        299.3303070991836,
+        377.092234145917
+      ],
+      "upward_return_h": [
+        0.3019524146303796,
+        0.18427192933960176,
+        0.18420947898684242,
+        0.1842088640959541,
+        0.1842088580522588
+      ],
+      "successive_return_h_differences": [
+        -0.11768048529077782,
+        -6.245035275934119e-05,
+        -6.148908883174542e-07,
+        -6.043695294222218e-09
+      ],
+      "upward_return_periods": [
+        126.88148960814303,
+        77.79329157215014,
+        77.76223282581574,
+        77.76192704673343
+      ],
+      "sampled_cycles": [
+        {
+          "start": 16.89329309307467,
+          "end": 143.7747827012177,
+          "sampled_x_min": -0.09469771690118085,
+          "sampled_x_max": 0.20340155829085482,
+          "sampled_x_amplitude": 0.29809927519203566
+        },
+        {
+          "start": 143.7747827012177,
+          "end": 221.56807427336784,
+          "sampled_x_min": -0.0945470477871797,
+          "sampled_x_max": 0.17410471295971183,
+          "sampled_x_amplitude": 0.26865176074689157
+        },
+        {
+          "start": 221.56807427336784,
+          "end": 299.3303070991836,
+          "sampled_x_min": -0.09455110650258891,
+          "sampled_x_max": 0.17402208136350023,
+          "sampled_x_amplitude": 0.26857318786608914
+        },
+        {
+          "start": 299.3303070991836,
+          "end": 377.092234145917,
+          "sampled_x_min": -0.09455055587037811,
+          "sampled_x_max": 0.17402076494234905,
+          "sampled_x_amplitude": 0.26857132081272717
+        }
+      ],
+      "last_three_period_relative_spread": 0.00040328563366130764,
+      "at_least_five_upward_crossings_observed": true,
+      "scope": "Finite event roots and sampled extrema, not a validated orbit enclosure or proof of uniqueness/stability rate."
+    },
+    {
+      "gain": 1.8,
+      "solver_success": true,
+      "message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 2.6650525000004563,
+        "process_seconds": 2.663001608,
+        "rhs_calls": 109313,
+        "solver_nfev": 109313
+      },
+      "sample_count": 4001,
+      "x_min": -0.9032900787810504,
+      "x_max": 0.20462765654285525,
+      "h_min": 0.0,
+      "h_max": 0.3952140243062698,
+      "q_min": 0.38296054199260193,
+      "q_max": 1.4083247311196254,
+      "guard_active_fraction": 0.5343664083979005,
+      "guard_abs_max": 0.19290088537582378,
+      "sampled_inner_rectangle_and_q_floor": true,
+      "equilibrium": [
+        0.05,
+        0.1377938703709091
+      ],
+      "final_state": [
+        0.06739459218058597,
+        0.12999701793651167
+      ],
+      "final_velocity": [
+        -0.005473054933526201,
+        -0.0002692539321258882
+      ],
+      "tail_x_min": 0.06739459218058597,
+      "tail_x_max": 0.20410580845599058,
+      "tail_x_amplitude": 0.1367112162754046,
+      "events": [
+        {
+          "time": 27.085936697934077,
+          "state": [
+            0.05000000000000005,
+            0.3922397115607474
+          ],
+          "x_velocity": 0.2226401110411085,
+          "direction": 1
+        },
+        {
+          "time": 141.87358587185682,
+          "state": [
+            0.04999999999999996,
+            0.12986484958903058
+          ],
+          "x_velocity": -0.006937893184143677,
+          "direction": -1
+        },
+        {
+          "time": 161.72953318217665,
+          "state": [
+            0.04999999999999925,
+            0.37559729660936114
+          ],
+          "x_velocity": 0.20807799795864593,
+          "direction": 1
+        },
+        {
+          "time": 272.3628898692042,
+          "state": [
+            0.05000000000000008,
+            0.12986484958903088
+          ],
+          "x_velocity": -0.006937893184143431,
+          "direction": -1
+        },
+        {
+          "time": 292.21883717987487,
+          "state": [
+            0.05000000000000075,
+            0.37559729660901936
+          ],
+          "x_velocity": 0.2080779979583461,
+          "direction": 1
+        }
+      ],
+      "upward_crossing_count": 3,
+      "upward_times": [
+        27.085936697934077,
+        161.72953318217665,
+        292.21883717987487
+      ],
+      "upward_return_h": [
+        0.3922397115607474,
+        0.37559729660936114,
+        0.37559729660901936
+      ],
+      "successive_return_h_differences": [
+        -0.016642414951386242,
+        -3.4178215813085444e-13
+      ],
+      "upward_return_periods": [
+        134.64359648424258,
+        130.48930399769822
+      ],
+      "sampled_cycles": [
+        {
+          "start": 27.085936697934077,
+          "end": 161.72953318217665,
+          "sampled_x_min": -0.636426341282248,
+          "sampled_x_max": 0.20462765654285525,
+          "sampled_x_amplitude": 0.8410539978251033
+        },
+        {
+          "start": 161.72953318217665,
+          "end": 292.21883717987487,
+          "sampled_x_min": -0.6364248245694746,
+          "sampled_x_max": 0.20441612175887458,
+          "sampled_x_amplitude": 0.8408409463283492
+        }
+      ],
+      "last_three_period_relative_spread": null,
+      "at_least_five_upward_crossings_observed": false,
+      "scope": "Finite event roots and sampled extrema, not a validated orbit enclosure or proof of uniqueness/stability rate."
+    }
+  ],
+  "failures": [],
+  "finite_bp": [
+    {
+      "gain": 1.62,
+      "variables": [
+        "initial_x",
+        "initial_h",
+        "gain",
+        "epsilon"
+      ],
+      "backpropagation_gradient": [
+        -0.9614249845582062,
+        -1.4610468536198002,
+        0.3292450935348108,
+        -0.5476452889505656
+      ],
+      "whole_trajectory_complex_gradient": [
+        -0.9614249845582072,
+        -1.4610468536198022,
+        0.32924509353481146,
+        -0.5476452889505657
+      ],
+      "central_difference_gradient": [
+        -0.9614249845552036,
+        -1.4610468534875798,
+        0.3292450935707403,
+        -0.5476452892561046
+      ],
+      "complex_absolute_error": [
+        9.992007221626409e-16,
+        1.9984014443252818e-15,
+        6.661338147750939e-16,
+        1.1102230246251565e-16
+      ],
+      "finite_absolute_error": [
+        3.002598170098736e-12,
+        1.3222045680549854e-10,
+        3.5929481612129166e-11,
+        3.055389274919662e-10
+      ],
+      "absolute_state_error_vs_DOP853": 3.6118330548617905e-12,
+      "wall_seconds": 0.31630185100038943,
+      "passed": true,
+      "scope": "Reverse-mode differentiation of a finite discrete RK4 trajectory and a fixed scalar readout loss. No task training, event-time gradient, or long-horizon conditioning claim."
+    },
+    {
+      "gain": 1.8,
+      "variables": [
+        "initial_x",
+        "initial_h",
+        "gain",
+        "epsilon"
+      ],
+      "backpropagation_gradient": [
+        -1.3665871826312652,
+        -1.8253062294780122,
+        0.46585747863271326,
+        -0.814730409482764
+      ],
+      "whole_trajectory_complex_gradient": [
+        -1.3665871826312672,
+        -1.8253062294780158,
+        0.4658574786327137,
+        -0.8147304094827643
+      ],
+      "central_difference_gradient": [
+        -1.3665871826940013,
+        -1.82530622930277,
+        0.46585747862093463,
+        -0.8147304059180627
+      ],
+      "complex_absolute_error": [
+        1.9984014443252818e-15,
+        3.552713678800501e-15,
+        4.440892098500626e-16,
+        3.3306690738754696e-16
+      ],
+      "finite_absolute_error": [
+        6.27360385863085e-11,
+        1.7524226514353813e-10,
+        1.1778633624004442e-11,
+        3.564701311908891e-09
+      ],
+      "absolute_state_error_vs_DOP853": 1.1787459897050212e-10,
+      "wall_seconds": 0.3491050480006379,
+      "passed": true,
+      "scope": "Reverse-mode differentiation of a finite discrete RK4 trajectory and a fixed scalar readout loss. No task training, event-time gradient, or long-horizon conditioning claim."
+    }
+  ],
+  "claims": {
+    "selected_approximate_field_periodic_orbit_existence": true,
+    "unique_cycle": false,
+    "global_unique_attractor": false,
+    "stability_rate": false,
+    "nondegenerate_Hopf": false,
+    "coupled_network_periodicity": false,
+    "boundary_only_variable_message_at_zero_amplitude": false,
+    "task_training_advantage": false,
+    "hardware_advantage": false
+  },
+  "limits": [
+    "The theorem is for one autonomous 2D approximate cached field and fixed gain/epsilon, not a coupled network or the exact financial model.",
+    "At gain1.62 local stability of the equilibrium does not exclude other periodic orbits.",
+    "The positive trace threshold is not a nondegenerate Hopf proof.",
+    "Poincare-Bendixson gives existence of a nonconstant periodic orbit, not uniqueness, a globally unique cycle, or a stability/convergence rate.",
+    "The real-arithmetic certificate does not enclose binary64 solver trajectories.",
+    "At zero liquidity amplitude the default boundary b is constant; only a continuous margin or channel output varies and can serve as a future message.",
+    "Finite discrete-BP checks do not prove event-time derivative quality, persistent long-horizon gradients, task accuracy, training-speed or hardware-energy advantage."
+  ]
+}

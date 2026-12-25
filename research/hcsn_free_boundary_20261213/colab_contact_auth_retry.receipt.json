@@ -1,0 +1,59 @@
+{
+  "schema": "hcsn-colab-original-job-retry-receipt-v1",
+  "host": "rog",
+  "durable_job_id": "1a2723ad275-10ced-15a47",
+  "request_digest": "1aa2dca76f875846275b6224aae72a83b684557b396142d569fca2262b94563d",
+  "original_stdout_sha256": "9e893f47ed97225747e8e05c382b6ec27e6b810356f2da3171b8270c37ce0ac1",
+  "original_stdout_bytes": 1475,
+  "steps": [
+    {
+      "exit_code": 0,
+      "result": {
+        "artifacts": {},
+        "cancel_requested_at": null,
+        "cloud_execution_stopped": false,
+        "cloud_receipt": null,
+        "code_sha256": "414b13850998e3dc717397abf5f4e73c627b25f3b32d78b801e9eacbf95f92bb",
+        "created_at": 1797212651.7902198,
+        "dispatched_at": null,
+        "endpoint": "gpu-t4-s-ft-usw4a3-1zue0a1mxnbzq",
+        "error_code": null,
+        "job_id": "38e9de9d-f755-4554-8b27-ab9f88649d34",
+        "kernel_id": "9b7a3a82-0a0c-4aa7-9acd-e98fb46efc22",
+        "local_only_cancel": false,
+        "payload_sha256": "b1d86c33c55e017ed078738b39d737d79f2ca504f9a74afd87ca47c6eb8bcb95",
+        "remote_dir": "/content/hepta_jobs/38e9de9d-f755-4554-8b27-ab9f88649d34",
+        "session_id": "d9bb0b4c-e377-4db4-812b-6f8d6c13c256",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1797212651.7902198,
+        "worker_pid": null,
+        "worker_start_ticks": null
+      },
+      "stderr": "",
+      "stdout_sha256": "eb9f18fdbb2e63763c11027bc23608453614243dd5b2c2010ae4c0873420c345",
+      "step": "contact-retry-original-status"
+    },
+    {
+      "exit_code": 2,
+      "result": {
+        "code": "AUTH_KEYRING_LOCKED",
+        "error": "AuthRequired"
+      },
+      "stderr": "",
+      "stdout_sha256": "7c17f52cec0f0661e381e057bd3ce28516ada92b674836cc4bbe7c1ea62da174",
+      "step": "contact-retry-original-run"
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "text": "usage: hepta_colab.py cancel [-h] --job-id JOB_ID\n\noptions:\n  -h, --help       show this help message and exit\n  --job-id JOB_ID\n"
+      },
+      "stderr": "",
+      "stdout_sha256": "8c5bd21b9b1d8455463d7d633ddb4bdeb3597eadca2f3e025084c61d2c6044ae",
+      "step": "contact-cancel-help"
+    }
+  ],
+  "contact_execution_started": false,
+  "duplicate_cloud_submit": false
+}

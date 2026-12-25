@@ -1,0 +1,643 @@
+{
+  "schema": "hcsn-renewal-cloud-and-format-evidence-v1",
+  "date_timezone": "America/New_York",
+  "scope": "Current official cloud readiness and an actual isolated just fmt invocation; no new cloud scientific execution and no Python-formatting or full-repository-CI claim.",
+  "cloud": {
+    "host_alias": "rog",
+    "observed_at_utc": "2026-12-15T04:47:58.256208+00:00",
+    "command": [
+      "hepta-compute",
+      "evaluate",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "120",
+      "--json"
+    ],
+    "installed_launcher_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "historical_launcher_sha256_matches": true,
+    "historical_router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "historical_ref": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9",
+    "historical_receipts": [
+      {
+        "path": "../colab_tensor_gpu_20261214.receipt.json",
+        "git_blob_sha1": "2e2c91a08067d75cb5c58b62b0d463ed57e080f0"
+      },
+      {
+        "path": "../colab_vectorized_gpu_20261214.receipt.json",
+        "git_blob_sha1": "4b683f348cfb9ed59fa4583dbaefe43abfc7f94d"
+      }
+    ],
+    "controller": {
+      "job_id": "1a278074a94-10ced-1c6ac",
+      "idempotency_key": "repo-audit-cloud-readiness-rog-cpu-20261214-b1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-15T04:47:57.305380+00:00",
+          "observed_at": "2026-12-15T04:47:55.915460+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "authenticated": false,
+          "blockers": [
+            "AUTH_INVALID"
+          ],
+          "completed_at": "2026-12-15T04:47:57.806474+00:00",
+          "observed_at": "2026-12-15T04:47:55.915769+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "authenticated": false,
+          "blockers": [
+            "AUTH_INVALID"
+          ],
+          "completed_at": "2026-12-15T04:47:58.255715+00:00",
+          "observed_at": "2026-12-15T04:47:55.915911+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "authenticated": false,
+          "blockers": [
+            "AUTH_KEYRING_UNAVAILABLE"
+          ],
+          "completed_at": "2026-12-15T04:47:57.753604+00:00",
+          "observed_at": "2026-12-15T04:47:55.916068+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "authenticated": false,
+          "blockers": [
+            "AUTH_KEYRING_UNAVAILABLE"
+          ],
+          "completed_at": "2026-12-15T04:47:57.751840+00:00",
+          "observed_at": "2026-12-15T04:47:55.916281+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "authenticated": false,
+          "blockers": [
+            "AUTH_KEYRING_UNAVAILABLE"
+          ],
+          "completed_at": "2026-12-15T04:47:57.753567+00:00",
+          "observed_at": "2026-12-15T04:47:55.916488+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.341,
+      "observed_at": "2026-12-15T04:47:58.256208+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "account_aliases_omitted": true,
+    "scientific_jobs_submitted": 0,
+    "auth_or_subscription_changes": false,
+    "owner_guard_bypass": false,
+    "keyring_contents_read": false,
+    "conclusion": "All six configured candidates reported ready=false; historical successful runs do not establish current availability."
+  },
+  "format": {
+    "host_alias": "desktop",
+    "primary_job_id": "1a2780d9100-10ced-1c710",
+    "primary_idempotency_key": "repo-audit-isolated-renewal-just-fmt-20261214-c3",
+    "terminal": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "stdout_bytes": 13009,
+      "stderr_bytes": 0
+    },
+    "driver_sha256": "c1137b50a31f2de569759bf6252ea655dff1ef80e071870a0ab5440523015875",
+    "raw_controller_stdout_sha256": "06710bb18807f551a4da5ae6bc4572bf317daa147693a0c0455b7c1018a64073",
+    "recipe_reference": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9",
+    "recipe_match_scope": [
+      "justfile",
+      "scripts/format.py"
+    ],
+    "reference_is_not_checkout_base": true,
+    "network_fetch_performed": false,
+    "shared_local_object_store": true,
+    "source_file_snapshot_count": 15,
+    "post_capture_local_comparison": {
+      "python_files_matching_snapshot": 8,
+      "changed_after_capture": [
+        "research/hcsn_free_boundary_20261214/renewal/README.md"
+      ],
+      "scope": "Delivery-time hash comparison; the later README revision is outside the recorded 15-file snapshot. No later scientific source change was observed."
+    },
+    "record": {
+      "changed_paths": [
+        "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+        "research/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md",
+        "research/hcsn_free_boundary_20261214/renewal/README.md",
+        "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+        "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+        "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_contact.json",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json",
+        "research/hcsn_free_boundary_20261214/renewal/render_results.py",
+        "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+        "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+        "research/hcsn_free_boundary_20261214/renewal/validate.py",
+        "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py"
+      ],
+      "checkout_base": "96d83e44e3336090e0fd050609bc7080cecb50c0",
+      "cloud_submission": false,
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "clone",
+            "--shared",
+            "--no-checkout",
+            "--local",
+            "<existing-local-repository>",
+            "<owned-temporary-root>/checkout"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "正克隆到 '<owned-temporary-root>/checkout'...\n完成。\n",
+          "stdin": null,
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "<owned-temporary-root>/checkout",
+            "sparse-checkout",
+            "set",
+            "--no-cone",
+            "--stdin"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": "/AGENTS.md\n/justfile\n/scripts/format.py\n/scripts/just-shell.py\n/codex-rs/rust-toolchain.toml\n/codex-rs/rustfmt.toml\n/research/hcsn_free_boundary_20261214/renewal/\n",
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "<owned-temporary-root>/checkout",
+            "checkout",
+            "--detach",
+            "96d83e44e3336090e0fd050609bc7080cecb50c0"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "HEAD 目前位于 96d83e4 Pinned f36a857 source closure before consumer integration\n",
+          "stdin": null,
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "<owned-temporary-root>/checkout",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": null,
+          "stdout": "96d83e44e3336090e0fd050609bc7080cecb50c0\n"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "<owned-temporary-root>/checkout",
+            "add",
+            "--",
+            "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+            "research/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md",
+            "research/hcsn_free_boundary_20261214/renewal/README.md",
+            "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+            "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+            "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+            "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+            "research/hcsn_free_boundary_20261214/renewal/precision_review_contact.json",
+            "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+            "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json",
+            "research/hcsn_free_boundary_20261214/renewal/render_results.py",
+            "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+            "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+            "research/hcsn_free_boundary_20261214/renewal/validate.py",
+            "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": null,
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "just",
+            "--version"
+          ],
+          "cwd": "<owned-temporary-root>/checkout/codex-rs",
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": null,
+          "stdout": "just 1.51.0\n"
+        },
+        {
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "<owned-temporary-root>/checkout/codex-rs",
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": null,
+          "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "<owned-temporary-root>/checkout",
+            "diff",
+            "--name-only",
+            "HEAD",
+            "--"
+          ],
+          "cwd": null,
+          "exit_code": 0,
+          "stderr": "",
+          "stdin": null,
+          "stdout": "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md\nresearch/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md\nresearch/hcsn_free_boundary_20261214/renewal/README.md\nresearch/hcsn_free_boundary_20261214/renewal/THEORY.md\nresearch/hcsn_free_boundary_20261214/renewal/edit_geometry.py\nresearch/hcsn_free_boundary_20261214/renewal/first_passage.py\nresearch/hcsn_free_boundary_20261214/renewal/precision_review.py\nresearch/hcsn_free_boundary_20261214/renewal/precision_review_contact.json\nresearch/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json\nresearch/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json\nresearch/hcsn_free_boundary_20261214/renewal/render_results.py\nresearch/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py\nresearch/hcsn_free_boundary_20261214/renewal/test_first_passage.py\nresearch/hcsn_free_boundary_20261214/renewal/validate.py\nresearch/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py\n"
+        }
+      ],
+      "finished_at_utc": "2026-12-15T04:54:47.150979+00:00",
+      "format_command_succeeded": true,
+      "input_bytes_unchanged": true,
+      "input_files": [
+        {
+          "bytes": 9188,
+          "path": "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+          "sha256": "7e79d023d249636cdd1b0d44fbb5daaa7246fd7585490c13f56d267100868882"
+        },
+        {
+          "bytes": 8920,
+          "path": "research/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md",
+          "sha256": "272b2245ecfd6b4f6dbf6b7c56cfd31e03dfc63a8384017b8c87d00a151cad29"
+        },
+        {
+          "bytes": 1667,
+          "path": "research/hcsn_free_boundary_20261214/renewal/README.md",
+          "sha256": "6f220efdca6a92732c0dbb1eaffe69878b5045a9b3d623f988eef383d941af6d"
+        },
+        {
+          "bytes": 9677,
+          "path": "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+          "sha256": "3858221e00e9325c08b2143b03d7bc19a24dfba90b38274805d0cc75a5f78774"
+        },
+        {
+          "bytes": 10018,
+          "path": "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+          "sha256": "1adb084344bdf9e0fbb0c4942df0d146c6e7c6911b2cf9b3b630021acba82f48"
+        },
+        {
+          "bytes": 8907,
+          "path": "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+          "sha256": "8a4299f462d5b85cc5cd0ce4c04e9d3726428d8b17d598f49a68d1619a6aff91"
+        },
+        {
+          "bytes": 8143,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+          "sha256": "3aa0a44303e4accd0c87d4ad5cd46f7f4323aa1360d8e1d63637bd8a225f8137"
+        },
+        {
+          "bytes": 1742,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_contact.json",
+          "sha256": "831967fe1b5b3630987b0304021c6e2f82ac05c3ce88a16e4333ca9edaab0149"
+        },
+        {
+          "bytes": 31613,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+          "sha256": "6c825fc18fff7261d6f4647189805d31a1fc77e058c054f37d99dd54ddf72be4"
+        },
+        {
+          "bytes": 31485,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json",
+          "sha256": "9f430de2c93e6523f4ad89bf6729d84867ff162b8469ccc5de9bb07dc9cb5240"
+        },
+        {
+          "bytes": 3532,
+          "path": "research/hcsn_free_boundary_20261214/renewal/render_results.py",
+          "sha256": "3ffc806a3c86edeb9d94224e7cfdeda2299404c3a4bfd3d5b34a433737534e6f"
+        },
+        {
+          "bytes": 4814,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+          "sha256": "29a719b984ef657accaacc5012ba96a1441502153e57b64c9b6155e5fa991e9a"
+        },
+        {
+          "bytes": 10011,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+          "sha256": "a6cc90db1d7dc6b562e79af6dac32be365c48d2f727d1686c49e68de93d8e92f"
+        },
+        {
+          "bytes": 18397,
+          "path": "research/hcsn_free_boundary_20261214/renewal/validate.py",
+          "sha256": "b85c16cf871d80a33221c24e971a5c420063bf08f8469317020dd59bf6ace4f9"
+        },
+        {
+          "bytes": 4009,
+          "path": "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py",
+          "sha256": "92650db83013a5ed4482eac62f4d3c78c0e8e642a17f3103efaa49cefe28d478"
+        }
+      ],
+      "just_executable": "<worker-home>/.cargo/bin/just",
+      "just_fmt": {
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "cwd": "<owned-temporary-root>/checkout/codex-rs",
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+      },
+      "just_version": "just 1.51.0",
+      "owned_temporary_root": "<owned-temporary-root>",
+      "owned_temporary_root_removed": true,
+      "post_diff_names": [
+        "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+        "research/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md",
+        "research/hcsn_free_boundary_20261214/renewal/README.md",
+        "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+        "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+        "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_contact.json",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+        "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json",
+        "research/hcsn_free_boundary_20261214/renewal/render_results.py",
+        "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+        "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+        "research/hcsn_free_boundary_20261214/renewal/validate.py",
+        "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py"
+      ],
+      "post_files": [
+        {
+          "bytes": 9188,
+          "path": "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+          "sha256": "7e79d023d249636cdd1b0d44fbb5daaa7246fd7585490c13f56d267100868882"
+        },
+        {
+          "bytes": 8920,
+          "path": "research/hcsn_free_boundary_20261214/renewal/NUMERICAL_REVIEW.md",
+          "sha256": "272b2245ecfd6b4f6dbf6b7c56cfd31e03dfc63a8384017b8c87d00a151cad29"
+        },
+        {
+          "bytes": 1667,
+          "path": "research/hcsn_free_boundary_20261214/renewal/README.md",
+          "sha256": "6f220efdca6a92732c0dbb1eaffe69878b5045a9b3d623f988eef383d941af6d"
+        },
+        {
+          "bytes": 9677,
+          "path": "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+          "sha256": "3858221e00e9325c08b2143b03d7bc19a24dfba90b38274805d0cc75a5f78774"
+        },
+        {
+          "bytes": 10018,
+          "path": "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+          "sha256": "1adb084344bdf9e0fbb0c4942df0d146c6e7c6911b2cf9b3b630021acba82f48"
+        },
+        {
+          "bytes": 8907,
+          "path": "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+          "sha256": "8a4299f462d5b85cc5cd0ce4c04e9d3726428d8b17d598f49a68d1619a6aff91"
+        },
+        {
+          "bytes": 8143,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+          "sha256": "3aa0a44303e4accd0c87d4ad5cd46f7f4323aa1360d8e1d63637bd8a225f8137"
+        },
+        {
+          "bytes": 1742,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_contact.json",
+          "sha256": "831967fe1b5b3630987b0304021c6e2f82ac05c3ce88a16e4333ca9edaab0149"
+        },
+        {
+          "bytes": 31613,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+          "sha256": "6c825fc18fff7261d6f4647189805d31a1fc77e058c054f37d99dd54ddf72be4"
+        },
+        {
+          "bytes": 31485,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence_v2.json",
+          "sha256": "9f430de2c93e6523f4ad89bf6729d84867ff162b8469ccc5de9bb07dc9cb5240"
+        },
+        {
+          "bytes": 3532,
+          "path": "research/hcsn_free_boundary_20261214/renewal/render_results.py",
+          "sha256": "3ffc806a3c86edeb9d94224e7cfdeda2299404c3a4bfd3d5b34a433737534e6f"
+        },
+        {
+          "bytes": 4814,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+          "sha256": "29a719b984ef657accaacc5012ba96a1441502153e57b64c9b6155e5fa991e9a"
+        },
+        {
+          "bytes": 10011,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+          "sha256": "a6cc90db1d7dc6b562e79af6dac32be365c48d2f727d1686c49e68de93d8e92f"
+        },
+        {
+          "bytes": 18397,
+          "path": "research/hcsn_free_boundary_20261214/renewal/validate.py",
+          "sha256": "b85c16cf871d80a33221c24e971a5c420063bf08f8469317020dd59bf6ace4f9"
+        },
+        {
+          "bytes": 4009,
+          "path": "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py",
+          "sha256": "92650db83013a5ed4482eac62f4d3c78c0e8e642a17f3103efaa49cefe28d478"
+        }
+      ],
+      "recipe_identities": {
+        "justfile": {
+          "bytes": 7838,
+          "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+          "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+        },
+        "scripts/format.py": {
+          "bytes": 18117,
+          "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+          "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+        },
+        "scripts/just-shell.py": {
+          "bytes": 2030,
+          "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+          "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+        }
+      },
+      "research_python_selected": false,
+      "schema": "hcsn-isolated-just-fmt-v1",
+      "selected_formatter_commands": [],
+      "selected_formatter_groups": [],
+      "source_repository": "<existing-local-repository>",
+      "source_worktree_mutated": false,
+      "sparse_patterns": [
+        "/AGENTS.md",
+        "/justfile",
+        "/scripts/format.py",
+        "/scripts/just-shell.py",
+        "/codex-rs/rust-toolchain.toml",
+        "/codex-rs/rustfmt.toml",
+        "/research/hcsn_free_boundary_20261214/renewal/"
+      ],
+      "started_at_utc": "2026-12-15T04:54:46.686418+00:00",
+      "target_research_reference": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9"
+    },
+    "initial_preparation_failure": {
+      "job_id": "1a2780b765e-10ced-1c6f0",
+      "exit_code": 1,
+      "just_fmt_invoked": false,
+      "cause": "The diagnostic import generated scripts/__pycache__/format.cpython-312.pyc. The exact changed-path assertion rejected this extra untracked input before just fmt.",
+      "correction": "Use the Python -B flag and sys.dont_write_bytecode=True in the diagnostic driver. The repository formatter and configuration were unchanged.",
+      "temporary_root_removed": true,
+      "driver_sha256": "baece206f80430e1f6c9bec2dde4e8580c520543fce60c9022246e01e2b01a93",
+      "raw_controller_stdout_sha256": "d1f71d27f307179fef87fd67463eb9b435639556ef72d9857c511d5cfd470815"
+    },
+    "prior_snapshot_run": {
+      "job_id": "1a2780c0c90-10ced-1c6fb",
+      "exit_code": 0,
+      "just_fmt": {
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "cwd": "<owned-temporary-root>/checkout/codex-rs",
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+      },
+      "input_file_count": 11,
+      "input_files": [
+        {
+          "bytes": 9188,
+          "path": "research/hcsn_free_boundary_20261214/renewal/EDIT_REVIEW.md",
+          "sha256": "7e79d023d249636cdd1b0d44fbb5daaa7246fd7585490c13f56d267100868882"
+        },
+        {
+          "bytes": 1667,
+          "path": "research/hcsn_free_boundary_20261214/renewal/README.md",
+          "sha256": "6f220efdca6a92732c0dbb1eaffe69878b5045a9b3d623f988eef383d941af6d"
+        },
+        {
+          "bytes": 9389,
+          "path": "research/hcsn_free_boundary_20261214/renewal/THEORY.md",
+          "sha256": "b5a0cfd616178d15350a415fbd06916c0c07694f3be8a6f0b6ae4afc480f60e4"
+        },
+        {
+          "bytes": 10018,
+          "path": "research/hcsn_free_boundary_20261214/renewal/edit_geometry.py",
+          "sha256": "1adb084344bdf9e0fbb0c4942df0d146c6e7c6911b2cf9b3b630021acba82f48"
+        },
+        {
+          "bytes": 8206,
+          "path": "research/hcsn_free_boundary_20261214/renewal/first_passage.py",
+          "sha256": "05394aa920ea268757c25782da2374d420706613997320ae0e0a2a322445bd53"
+        },
+        {
+          "bytes": 8143,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review.py",
+          "sha256": "3aa0a44303e4accd0c87d4ad5cd46f7f4323aa1360d8e1d63637bd8a225f8137"
+        },
+        {
+          "bytes": 31613,
+          "path": "research/hcsn_free_boundary_20261214/renewal/precision_review_evidence.json",
+          "sha256": "6c825fc18fff7261d6f4647189805d31a1fc77e058c054f37d99dd54ddf72be4"
+        },
+        {
+          "bytes": 4814,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_edit_geometry.py",
+          "sha256": "29a719b984ef657accaacc5012ba96a1441502153e57b64c9b6155e5fa991e9a"
+        },
+        {
+          "bytes": 9677,
+          "path": "research/hcsn_free_boundary_20261214/renewal/test_first_passage.py",
+          "sha256": "fbd877c5e290680b5520151d459e3bf106dd3549eab7ce4162920b6866672e2c"
+        },
+        {
+          "bytes": 18397,
+          "path": "research/hcsn_free_boundary_20261214/renewal/validate.py",
+          "sha256": "b85c16cf871d80a33221c24e971a5c420063bf08f8469317020dd59bf6ace4f9"
+        },
+        {
+          "bytes": 4009,
+          "path": "research/hcsn_free_boundary_20261214/renewal/verify_edit_exact.py",
+          "sha256": "92650db83013a5ed4482eac62f4d3c78c0e8e642a17f3103efaa49cefe28d478"
+        }
+      ],
+      "selected_formatter_groups": [],
+      "input_bytes_unchanged": true,
+      "temporary_root_removed": true,
+      "raw_controller_stdout_sha256": "ff61e45fcd90782e5103d2455a796f67fb993aa9c01e3aaf0dfeb6cdd965351b",
+      "reason_for_new_snapshot": "Concurrent research edits changed the kernel, tests and theory and added new research files; a new isolated run covered the later 15-file snapshot.",
+      "log_read_recovery": "One read-only log retrieval failed at the transport layer. The same original job ID was read successfully afterward; that formatting execution was not replayed."
+    },
+    "claim_limits": {
+      "required_just_fmt_executed": true,
+      "research_python_formatter_selected": false,
+      "full_tree_format_check": false,
+      "full_repository_ci": false,
+      "new_scientific_numerical_test": false,
+      "report_and_this_evidence_written_after_snapshot": true
+    }
+  },
+  "sanitization": {
+    "operator_home": "<worker-home>",
+    "existing_checkout": "<existing-local-repository>",
+    "owned_temp_root": "<owned-temporary-root>",
+    "connection_destinations": "omitted",
+    "credentials": "never read or retained",
+    "account_aliases": "omitted",
+    "command_arguments": "preserved except explicit filesystem-path placeholders",
+    "stdout": "complete command stdout/stderr retained with the same path substitutions; raw controller stdout digests refer to the original bytes"
+  }
+}

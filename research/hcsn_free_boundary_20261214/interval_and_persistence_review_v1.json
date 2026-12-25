@@ -1,0 +1,27 @@
+{
+  "status": "accepted_read_only_review",
+  "reviewer": "/root/repo_audit",
+  "mode": "Mathematical/source/receipt review; reviewer did not rerun or edit numerical source.",
+  "files_sha256": {
+    "INTERVAL_BOUNDARY_PROOF_ZH.md": "71be9edbdd779002260a43dd2f32dbc42166cb2be1de944f97d848e95f1dcf16",
+    "HYPERBOLIC_ADAPTIVE_PERSISTENCE_ZH.md": "3ac31766427bf8435782cf8a42269e4823d94c235d7e13d39f1893d00bfb9bf0",
+    "interval_boundary_certificate.py": "f51635141745c39ef0a9a491b0ddf6c83703871bfb5a6e13c4aece23213bc2ff",
+    "interval_boundary_v1.json": "479b3fbd1d5921fa43309c88cd82824aa7ba3ff0a198a6b878d3b5ccf938a416",
+    "interval_boundary_exact_anchor.py": "d52fb4b6562fa74aac80a367fab3c218005f72d21520948000cc450cf47b9ffd",
+    "interval_boundary_exact_anchor_v1.json": "2a8e4115156941c2a97d25b622d2a126ae2cacfed937c00d6e2dfc1adbc44bcb",
+    "verify_interval_boundary_arithmetic.py": "29a2e25381a35d306325bb4f20c354e7de9db21653d8d03d8e28113a46519880",
+    "interval_boundary_arithmetic_v1.json": "13b544518a21025c0ccc589546354e4b81420559a01fc85e847239ed598088bf"
+  },
+  "findings": [
+    "Directed rounding, Machin, exp/CDF remainders, sqrt bounds and interval Jet chain rules are valid.",
+    "Diagonal tail identity differentiates the common root correctly.",
+    "The 128 exact consecutive intervals cover the declared binary64 liquidity endpoints.",
+    "All boundary-derivative and seven contact lower endpoints are positive.",
+    "Exact-decimal anchor identity is separated from the binary64-center interval.",
+    "Triangular periodic extension, stable multipliers, C1 Poincare/IFT and sign-changing crossings justify the local persistence theorem.",
+    "Boundary nonconstancy follows for sufficiently small nonzero amplitude using the strict exact-decimal anchor.",
+    "Unknown perturbation radius, transients, floating implementations and multi-cell stability are not overstated."
+  ],
+  "review_correction": "At v=0 the exp remainder is zero: the documentation was corrected from strict positive to nonnegative; numerical code and receipts were unchanged. A trusted-integer-runtime scope sentence was added.",
+  "remaining": "No quantitative current-amplitude cycle proof or theorem transfer to a rounded runtime is claimed."
+}
