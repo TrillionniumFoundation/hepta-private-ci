@@ -1,0 +1,80 @@
+--- v1/envelope.py
++++ v2/envelope.py
+@@ -52,13 +52,23 @@
+     emit_upper = fraction(sum((r['emit3_moment_interval'].hi for r in rows), F(0))/count)
+     threshold_factor = engine.exp_point(-ETA*MARGIN)
+     threshold = fraction(threshold_factor.hi*emit_upper)
+-    ce_upper = engine.div(engine.neg(engine.log_point(dynamic)), point(ETA))
+-    emit_ce_lower = engine.div(engine.neg(engine.log_point(emit_upper)), point(ETA))
++    engine.journal('cohort_moments_returned', dynamic_moment_lower=dynamic,
++                   emit3_moment_lower=emit_lower, emit3_moment_upper=emit_upper,
++                   threshold_factor=threshold_factor, strict_threshold_upper=threshold,
++                   strict_gap=fraction(dynamic-threshold))
++    # Display-only projection bounds denominator growth in the log series.
++    # All strict moment comparisons below retain their original exact Fractions.
++    dynamic_display = engine.rounded(dynamic, dynamic)
++    emit_display = engine.rounded(emit_upper, emit_upper)
++    ce_upper = engine.div(engine.neg(engine.log(dynamic_display)), point(ETA))
++    emit_ce_lower = engine.div(engine.neg(engine.log(emit_display)), point(ETA))
+     result = {'profile': PROFILE, 'status': 'excluded_real_profile' if dynamic > threshold
+               else 'not_excluded', 'contexts': count, 'margin': MARGIN,
+               'dynamic_moment_lower': dynamic, 'emit3_moment_lower': emit_lower,
+               'emit3_moment_upper': emit_upper, 'threshold_factor': threshold_factor,
+               'strict_threshold_upper': threshold, 'strict_gap': fraction(dynamic-threshold),
++              'dynamic_moment_display_box': dynamic_display,
++              'emit3_moment_display_box': emit_display,
+               'dynamic_ce_upper_enclosure': ce_upper,
+               'emit3_ce_lower_enclosure': emit_ce_lower,
+               'machine_enclosure': 'not_established',
+--- v1/supervise.py
++++ v2/supervise.py
+@@ -61,13 +61,30 @@
+     return manifest
+ 
+ 
+-def qualified_original(directory, expected, current_environment):
++def qualified_original(directory, expected, current_environment, current_manifest_raw):
+     receipt = json.loads((directory/'ARCHIVE_RECEIPT.json').read_text())
+     raw = (directory/'real_envelope.original.zip').read_bytes()
+     if len(raw) != receipt['bytes'] or sha(raw) != receipt['sha256'] or not receipt['within_transport_cap']:
+         raise ValueError('Original qualification archive identity or transport gate failed')
+     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
++        archive_names = archive.namelist()
++        if len(archive_names) != len(set(archive_names)):
++            raise ValueError('Qualification archive has duplicate member names')
+         manifest = json.loads(archive.read('MANIFEST.json'))
++        source_raw = archive.read('source/SOURCE_MANIFEST.json')
++        if sha(source_raw) != expected or source_raw != current_manifest_raw:
++            raise ValueError('Qualification archived source manifest differs')
++        current_members = json.loads(current_manifest_raw)['files']
++        expected_names = {'source/'+name for name in current_members} | {'source/SOURCE_MANIFEST.json'}
++        if {name for name in archive_names if name.startswith('source/')} != expected_names:
++            raise ValueError('Qualification archived source closure differs')
++        for name in sorted(expected_names):
++            data = archive.read(name)
++            record = {'bytes': len(data), 'sha256': sha(data)}
++            if manifest[name] != record:
++                raise ValueError('Qualification source original-manifest mismatch')
++            if name != 'source/SOURCE_MANIFEST.json' and current_members[name.removeprefix('source/')] != record:
++                raise ValueError('Qualification source member differs from current frozen source')
+         names = ('EXECUTION.json', 'work/RESULT.json', 'work/ENVIRONMENT.json')
+         values = {}
+         for name in names:
+@@ -85,6 +102,7 @@
+     if values['work/ENVIRONMENT.json'] != current_environment:
+         raise ValueError('Qualification and evaluation must use the same actual environment')
+     return {'archive_sha256': receipt['sha256'], 'qualified_source_manifest_sha256': expected,
++            'source_member_count': len(current_members), 'archived_source_closure_verified': True,
+             'arithmetic': result['arithmetic'], 'semantics': result['semantics'], 'refusals': result['refusals']}
+ 
+ 
+@@ -148,7 +166,8 @@
+         command = [sys.executable, str(root/'source/run_envelope.py'), '--mode', args.mode,
+                    '--output', str(root/'work'), '--source-manifest-sha', args.expected_manifest_sha]
+         if args.mode == 'evaluate_fit':
+-            prior = qualified_original(Path(args.qualification), args.expected_manifest_sha, record['environment'])
++            prior = qualified_original(Path(args.qualification), args.expected_manifest_sha,
++                                       record['environment'], (root/'source/SOURCE_MANIFEST.json').read_bytes())
+             save(root/'QUALIFICATION_ADMISSION.json', prior)
+             binding = json.loads((root/'source/INPUT_BINDING.json').read_text())
+             original = Path(args.input_archive)
