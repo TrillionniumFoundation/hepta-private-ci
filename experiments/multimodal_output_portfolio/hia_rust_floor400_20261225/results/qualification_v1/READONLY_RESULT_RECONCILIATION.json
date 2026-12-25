@@ -1,0 +1,156 @@
+{
+  "aggregate_actual_native_returns": 352,
+  "aggregate_work": 3884,
+  "binary_sha256": "c0f588d456dd8c4b438b37406af6cd468235e35efd5d8a35c8d9a5d73222de92",
+  "checked": {
+    "actual_qvi_ticks": 2832,
+    "compared_primary_coordinates": 146424,
+    "maximum_scaled_error": 1.3877787807814457e-16,
+    "minimum_innovation_cdf_margin": 0.22098810790461998,
+    "negative_cases": 8,
+    "negative_native_calls": 4,
+    "negative_work": 28,
+    "positive_cases": 172,
+    "positive_native_calls": 348,
+    "positive_work": 3856
+  },
+  "contexts": [
+    {
+      "context": 0,
+      "depth_counts": {
+        "0": 14,
+        "1": 56,
+        "2": 16
+      },
+      "exact_sum_minus_one": "-1/4611686018427387904",
+      "exact_sum_of_saved_f64_mass": "4611686018427387903/4611686018427387904",
+      "exact_weighted_sum_of_saved_f64": "3765009288481734651/576460752303423488",
+      "fsum_mass": 1.0,
+      "fsum_weighted_work": 6.53125,
+      "maximum_work": 40,
+      "minimum_work": 4,
+      "rows": 86
+    },
+    {
+      "context": 1,
+      "depth_counts": {
+        "0": 14,
+        "1": 56,
+        "2": 16
+      },
+      "exact_sum_minus_one": "-1/4611686018427387904",
+      "exact_sum_of_saved_f64_mass": "4611686018427387903/4611686018427387904",
+      "exact_weighted_sum_of_saved_f64": "3765009288481734651/576460752303423488",
+      "fsum_mass": 1.0,
+      "fsum_weighted_work": 6.53125,
+      "maximum_work": 40,
+      "minimum_work": 4,
+      "rows": 86
+    }
+  ],
+  "git_commit": "ff2a3a1c5882a8f931863ec4c6b67c8b066b6f0b",
+  "negative_saved_ledgers": [
+    {
+      "actual_native_calls": 0,
+      "committed_ticks": 0,
+      "name": "negative_cap38",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 0
+    },
+    {
+      "actual_native_calls": 0,
+      "committed_ticks": 0,
+      "name": "negative_uniform_nan",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 0
+    },
+    {
+      "actual_native_calls": 0,
+      "committed_ticks": 0,
+      "name": "negative_cross_model",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 0
+    },
+    {
+      "actual_native_calls": 0,
+      "committed_ticks": 0,
+      "name": "negative_unknown_context",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 2
+    },
+    {
+      "actual_native_calls": 1,
+      "committed_ticks": 0,
+      "name": "negative_invalid_return",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 2
+    },
+    {
+      "actual_native_calls": 2,
+      "committed_ticks": 16,
+      "name": "negative_stale_reply",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 20
+    },
+    {
+      "actual_native_calls": 0,
+      "committed_ticks": 0,
+      "name": "negative_transport_eof",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 2
+    },
+    {
+      "actual_native_calls": 1,
+      "committed_ticks": 0,
+      "name": "negative_wrong_artifact",
+      "native_execution_failure_claim": false,
+      "passed": true,
+      "work": 2
+    }
+  ],
+  "new_ELF_calls": 0,
+  "new_model_calls": 0,
+  "new_science_runs": 0,
+  "passed_within_scope": true,
+  "profile": "hepta.hcsn.qvi.floor400.v1.rust-carry.ipc-hia-u8-u32.innovation.cap40",
+  "schema": "hepta.floor400.readonly-saved-result-reconciliation.v1",
+  "scope": "stdlib readback of three already retained artifacts; all 172 positive and 8 negative summary rows, all 352 saved return records, and test log read. No model, native, ELF, source import, rerun or coordinate recomparison. Full native result arrays, all case journals, workspace manifest, original binary and all raw HIA records not yet locally read in this review. The 176 session count and declared source identities are retained summary claims, not independently reconstructed from unavailable case journals. Context mass uses saved binary64 values; exact rational rounding residual is reported separately. Maximum error is recomputed over saved case summaries, not original arrays.",
+  "source_inputs": {
+    "BINARY_RECEIPT.json": {
+      "bytes": 2735,
+      "sha256": "6709d0f0fc0cf23480c1dd16d8b5aba7b55bd041f13679ef86b81cd41e83fad5"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 119158,
+      "sha256": "019a7f5ea0b84a197a86a85e20d9f68bde8496bff936f9d14fa0ed2839862c59"
+    },
+    "gate/new_tests.stderr": {
+      "bytes": 3207,
+      "sha256": "c01f2d6327be97d76db2fcbfc59943c1b460ebe2cb69da6d81a2f6593a9bf683"
+    }
+  },
+  "source_manifest_sha256": "e02e89a99278e0b4a48a7dea3dcc88108180f62791adb291222507312ab3f274",
+  "test_log_verified": {
+    "names": [
+      "hcsn_qvi_floor400::tests::floor400_cross_owner_and_bad_variates_reject_before_physics",
+      "hcsn_qvi_floor400::tests::floor400_bad_quote_retains_current_return_without_refinement",
+      "hcsn_qvi_floor400::tests::floor400_emit_uses_one_real_initialization_and_head",
+      "hcsn_qvi_floor400::tests::floor400_prior_reply_cannot_advance_a_later_generation",
+      "hcsn_qvi_floor400::tests::floor400_rollback_keeps_entered_tick_cost_and_last_committed_state",
+      "hcsn_qvi_floor400::tests::floor400_same_bytes_different_owners_reject_reply_reuse",
+      "hcsn_qvi_floor400::tests::floor400_transport_failure_consumes_pending_budget_without_work_replay",
+      "hcsn_qvi_floor400::tests::floor400_two_refinements_keep_one_carry_and_force_paid_terminal",
+      "hcsn_qvi_floor400::tests::floor400_unknown_observation_is_paid_before_native_issue"
+    ],
+    "nonselected_filtered_not_run": 365,
+    "passed": 9
+  },
+  "uniform_context_weighted_mean_work": 6.53125
+}

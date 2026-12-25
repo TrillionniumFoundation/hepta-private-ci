@@ -84,8 +84,11 @@ impl HcsnQviFloor400RequestV1 {
         };
         let innovations = [float_word(&bytes[632..640]), float_word(&bytes[640..648])];
         let token_uniform = float_word(&bytes[648..656]);
-        if bytes[624] > 15 || bytes[625] > 15
-            || innovations.iter().chain(std::iter::once(&token_uniform))
+        if bytes[624] > 15
+            || bytes[625] > 15
+            || innovations
+                .iter()
+                .chain(std::iter::once(&token_uniform))
                 .any(|u| !u.is_finite() || !(0.0..1.0).contains(u))
         {
             return Err(HcsnQviFloor400ErrorV1::RandomVariate);
@@ -101,7 +104,9 @@ impl HcsnQviFloor400RequestV1 {
         })
     }
 
-    pub fn digest(&self) -> Digest32 { self.digest }
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
 }
 
 /// Exact response bytes from the frozen bridge. Identity checks do not by
@@ -117,14 +122,19 @@ pub struct HcsnQviFloor400ReplyV1 {
 impl HcsnQviFloor400ReplyV1 {
     pub fn decode(bytes: &[u8]) -> Result<Self, HcsnQviFloor400ErrorV1> {
         if bytes.len() != HCSN_QVI_FLOOR400_REPLY_BYTES_V1
-            || &bytes[..8] != b"HCSNFR01" || bytes[41..44] != [0; 3]
+            || &bytes[..8] != b"HCSNFR01"
+            || bytes[41..44] != [0; 3]
         {
             return Err(HcsnQviFloor400ErrorV1::Envelope);
         }
         let mut word = [0; 4];
         word.copy_from_slice(&bytes[44..48]);
-        Ok(Self { challenge: digest_word(&bytes[8..40]), code: bytes[40],
-            word: u32::from_le_bytes(word), artifact: digest_word(&bytes[48..80]) })
+        Ok(Self {
+            challenge: digest_word(&bytes[8..40]),
+            code: bytes[40],
+            word: u32::from_le_bytes(word),
+            artifact: digest_word(&bytes[48..80]),
+        })
     }
 }
 
@@ -133,10 +143,21 @@ pub(crate) fn quoted_word(code: u8) -> Option<u32> {
     let bucket = u32::from(code % 16);
     let horizon = u32::from((code / 16) % 4);
     let reserve = code / 64;
-    if reserve == 0 || horizon > 2 { return None; }
+    if reserve == 0 || horizon > 2 {
+        return None;
+    }
     let budget = [3, 21, 39][usize::from(reserve - 1)];
-    if budget < 3 + 18 * horizon { return None; }
-    let action = if horizon == 0 || bucket < 14 { 0 } else { bucket - 13 };
-    if action == 0 { Some(16 * (budget - 3) + 1024) }
-    else { Some(action + 4 * (horizon - 1) + 16 * (budget - 18)) }
+    if budget < 3 + 18 * horizon {
+        return None;
+    }
+    let action = if horizon == 0 || bucket < 14 {
+        0
+    } else {
+        bucket - 13
+    };
+    if action == 0 {
+        Some(16 * (budget - 3) + 1024)
+    } else {
+        Some(action + 4 * (horizon - 1) + 16 * (budget - 18))
+    }
 }

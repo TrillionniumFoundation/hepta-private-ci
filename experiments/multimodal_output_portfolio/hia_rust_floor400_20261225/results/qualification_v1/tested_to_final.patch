@@ -1,0 +1,1179 @@
+--- tested/codex-rs/hepta-neuron/examples/hcsn_qvi_floor400_probe.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_qvi_floor400_probe.rs
+@@ -2,23 +2,36 @@
+ //! A resident Rust state owner. Only a bound scalar reply crosses stdin.
+ use codex_hepta_neuron::*;
+ use codex_hepta_types::Digest32;
+-use serde_json::{Value, json};
+-use std::io::{Read, Write};
++use serde_json::Value;
++use serde_json::json;
++use std::io::Read;
++use std::io::Write;
+ 
+ fn bounded(path: &std::ffi::OsStr, limit: usize) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+     let mut bytes = Vec::new();
+-    std::fs::File::open(path)?.take(limit as u64 + 1).read_to_end(&mut bytes)?;
+-    if bytes.len() != limit { return Err("exact artifact byte length differs".into()); }
++    std::fs::File::open(path)?
++        .take(limit as u64 + 1)
++        .read_to_end(&mut bytes)?;
++    if bytes.len() != limit {
++        return Err("exact artifact byte length differs".into());
++    }
+     Ok(bytes)
+ }
+ 
+ fn state_words(state: &hcsn_qvi::State) -> Vec<u64> {
+-    state.boundary.iter().chain(state.active.iter().flatten()).chain(state.age.iter().flatten())
+-        .chain(&state.escape).map(|v| v.to_bits()).collect()
++    state
++        .boundary
++        .iter()
++        .chain(state.active.iter().flatten())
++        .chain(state.age.iter().flatten())
++        .chain(&state.escape)
++        .map(|v| v.to_bits())
++        .collect()
+ }
+ 
+ fn counts(calls: HcsnQviFloor400CallLedgerV1) -> Value {
+-    let pair = |c: HcsnQviTree400CallCountV1| json!({"attempted": c.attempted, "completed": c.completed});
++    let pair =
++        |c: HcsnQviTree400CallCountV1| json!({"attempted": c.attempted, "completed": c.completed});
+     json!({"initialization": pair(calls.initialization()), "ticks": pair(calls.ticks()),
+         "paired_head": pair(calls.paired_head()), "controller_reply": pair(calls.controller()),
+         "innovation": pair(calls.innovation()), "attempted_units": calls.attempted_units(),
+@@ -49,48 +62,72 @@
+ }
+ 
+ fn failed(error: HcsnQviFloor400FailureV1) -> Result<(), Box<dyn std::error::Error>> {
+-    write_record(&json!({"kind": "failure", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
++    write_record(
++        &json!({"kind": "failure", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
+         "reason": format!("{:?}", error.reason), "calls": counts(error.calls),
+         "committed_ticks": error.committed_ticks,
+         "last_committed_state_words": error.last_committed_state.as_ref().map(state_words),
+-        "visits": visits(&error.visits), "authority": "deny_all"}))?;
++        "visits": visits(&error.visits), "authority": "deny_all"}),
++    )?;
+     Err(error.into())
+ }
+ 
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let args: Vec<_> = std::env::args_os().skip(/*n*/ 1).collect();
+-    if args.len() != 3 { return Err("expected HCSNO002, HCSNF001 and HCSNFQ01 paths".into()); }
++    if args.len() != 3 {
++        return Err("expected HCSNO002, HCSNF001 and HCSNFQ01 paths".into());
++    }
+     let output_bytes = bounded(&args[0], HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2)?;
+     let floor_bytes = bounded(&args[1], HCSN_QVI_FLOOR400_MODEL_BYTES_V1)?;
+     let request_bytes = bounded(&args[2], HCSN_QVI_FLOOR400_REQUEST_BYTES_V1)?;
+-    let model = HcsnQviFloor400ModelV1::decode(HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?, &floor_bytes)?;
++    let model = HcsnQviFloor400ModelV1::decode(
++        HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?,
++        &floor_bytes,
++    )?;
+     let request = HcsnQviFloor400RequestV1::decode(&request_bytes)?;
+     let request_digest = request.digest();
+-    write_record(&json!({"kind": "admitted", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
++    write_record(
++        &json!({"kind": "admitted", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
+         "request_digest": request_digest.to_string(), "floor_digest": model.digest().to_string(),
+         "output_digest": model.output_digest().to_string(), "native_digest": model.native_digest().to_string(),
+         "request_bytes": request_bytes.len(), "physical_backend": "rust-full400",
+-        "controller_backend": "external-retained-hia-elf-u8-u32", "actual_elf_calls_counted_by_bridge": true}))?;
+-    let mut ready = match model.start(request) { Ok(value) => value, Err(error) => return failed(error) };
++        "controller_backend": "external-retained-hia-elf-u8-u32", "actual_elf_calls_counted_by_bridge": true}),
++    )?;
++    let mut ready = match model.start(request) {
++        Ok(value) => value,
++        Err(error) => return failed(error),
++    };
+     loop {
+-        let pending = match ready.issue() { Ok(value) => value, Err(error) => return failed(error) };
+-        write_record(&json!({"kind": "challenge", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
+-            "value": challenge(pending.challenge())}))?;
++        let pending = match ready.issue() {
++            Ok(value) => value,
++            Err(error) => return failed(error),
++        };
++        write_record(
++            &json!({"kind": "challenge", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
++            "value": challenge(pending.challenge())}),
++        )?;
+         let mut reply = Vec::new();
+-        let read = std::io::stdin().lock().take(HCSN_QVI_FLOOR400_REPLY_BYTES_V1 as u64).read_to_end(&mut reply);
++        let read = std::io::stdin()
++            .lock()
++            .take(HCSN_QVI_FLOOR400_REPLY_BYTES_V1 as u64)
++            .read_to_end(&mut reply);
+         write_record(&json!({"kind": "reply_bytes", "bytes": reply.len(),
+             "sha256": Digest32::of_bytes(&reply).to_string(),
+             "hex": reply.iter().map(|b| format!("{b:02x}")).collect::<String>()}))?;
+-        if read.is_err() { return failed(pending.reject_transport()); }
++        if read.is_err() {
++            return failed(pending.reject_transport());
++        }
+         let response = match HcsnQviFloor400ReplyV1::decode(&reply) {
+-            Ok(value) => value, Err(_) => return failed(pending.reject_transport()),
++            Ok(value) => value,
++            Err(_) => return failed(pending.reject_transport()),
+         };
+         match pending.accept(response) {
+             Err(error) => return failed(error),
+             Ok(HcsnQviFloor400TransitionV1::Continue(value)) => ready = *value,
+             Ok(HcsnQviFloor400TransitionV1::Complete(result)) => {
+                 let output = &result.output;
+-                write_record(&json!({"kind": "complete", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
++                write_record(
++                    &json!({"kind": "complete", "profile": HCSN_QVI_FLOOR400_PROFILE_V1,
+                     "request_digest": result.request_digest.to_string(), "floor_digest": result.floor_digest.to_string(),
+                     "output_digest": output.model_digest.to_string(), "source_digest": output.source_digest.to_string(),
+                     "input_digest": output.input_digest.to_string(), "initial_state_words": state_words(&result.initial_state),
+@@ -101,7 +138,8 @@
+                     "visits": visits(&result.visits), "calls": counts(result.calls), "committed_ticks": output.executed_ticks,
+                     "charged_units": result.charged_units, "remaining_units": result.remaining_units,
+                     "inner_base_units": output.charged_units, "legacy_actor_calls": 0, "learned_policy": false,
+-                    "target_law_consumed": false, "authority": "deny_all"}))?;
++                    "target_law_consumed": false, "authority": "deny_all"}),
++                )?;
+                 return Ok(());
+             }
+         }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400.rs
+@@ -46,7 +46,12 @@
+ 
+ impl std::fmt::Display for HcsnQviFloor400FailureV1 {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        write!(f, "Floor400 failed: {:?}; charged={}", self.reason, self.calls.attempted_units())
++        write!(
++            f,
++            "Floor400 failed: {:?}; charged={}",
++            self.reason,
++            self.calls.attempted_units()
++        )
+     }
+ }
+ impl std::error::Error for HcsnQviFloor400FailureV1 {}
+@@ -90,39 +95,74 @@
+ }
+ 
+ fn state_bytes(state: &hcsn_qvi::State) -> Vec<u8> {
+-    state.boundary.iter().chain(state.active.iter().flatten())
+-        .chain(state.age.iter().flatten()).chain(&state.escape)
+-        .flat_map(|x| x.to_le_bytes()).collect()
++    state
++        .boundary
++        .iter()
++        .chain(state.active.iter().flatten())
++        .chain(state.age.iter().flatten())
++        .chain(&state.escape)
++        .flat_map(|x| x.to_le_bytes())
++        .collect()
+ }
+ 
+ impl HcsnQviFloor400ModelV1 {
+-    pub fn start(&self, request: HcsnQviFloor400RequestV1)
+-        -> Result<HcsnQviFloor400V1<'_>, HcsnQviFloor400FailureV1>
+-    {
++    pub fn start(
++        &self,
++        request: HcsnQviFloor400RequestV1,
++    ) -> Result<HcsnQviFloor400V1<'_>, HcsnQviFloor400FailureV1> {
+         let mut calls = HcsnQviFloor400CallLedgerV1::default();
+-        if request.expected_output != self.output.digest() || request.expected_floor != self.digest {
+-            return Err(HcsnQviFloor400FailureV1 { reason: HcsnQviFloor400ErrorV1::Binding,
+-                calls, committed_ticks: 0, last_committed_state: None, visits: Vec::new() });
+-        }
+-        let session_identity = crate::hcsn_qvi_floor400_session::fresh_session_identity()
+-            .map_err(|reason| HcsnQviFloor400FailureV1 { reason, calls, committed_ticks: 0,
+-                last_committed_state: None, visits: Vec::new() })?;
+-        let cursor = self.output.start_cursor_accounted(&request.input, &mut calls.physical)
++        if request.expected_output != self.output.digest() || request.expected_floor != self.digest
++        {
++            return Err(HcsnQviFloor400FailureV1 {
++                reason: HcsnQviFloor400ErrorV1::Binding,
++                calls,
++                committed_ticks: 0,
++                last_committed_state: None,
++                visits: Vec::new(),
++            });
++        }
++        let session_identity =
++            crate::hcsn_qvi_floor400_session::fresh_session_identity().map_err(|reason| {
++                HcsnQviFloor400FailureV1 {
++                    reason,
++                    calls,
++                    committed_ticks: 0,
++                    last_committed_state: None,
++                    visits: Vec::new(),
++                }
++            })?;
++        let cursor = self
++            .output
++            .start_cursor_accounted(&request.input, &mut calls.physical)
+             .map_err(|error| HcsnQviFloor400FailureV1 {
+-                reason: HcsnQviFloor400ErrorV1::Output(error), calls, committed_ticks: 0,
+-                last_committed_state: None, visits: Vec::new(),
++                reason: HcsnQviFloor400ErrorV1::Output(error),
++                calls,
++                committed_ticks: 0,
++                last_committed_state: None,
++                visits: Vec::new(),
+             })?;
+         let initial_state = cursor.state().clone();
+-        Ok(HcsnQviFloor400V1 { owner: self, cursor, request, session_identity, initial_state,
+-            calls, visits: Vec::new() })
++        Ok(HcsnQviFloor400V1 {
++            owner: self,
++            cursor,
++            request,
++            session_identity,
++            initial_state,
++            calls,
++            visits: Vec::new(),
++        })
+     }
+ }
+ 
+ impl<'model> HcsnQviFloor400V1<'model> {
+     fn failure(self, reason: HcsnQviFloor400ErrorV1) -> HcsnQviFloor400FailureV1 {
+-        HcsnQviFloor400FailureV1 { reason, calls: self.calls,
+-            committed_ticks: self.cursor.depth(), last_committed_state: Some(self.cursor.state().clone()),
+-            visits: self.visits }
++        HcsnQviFloor400FailureV1 {
++            reason,
++            calls: self.calls,
++            committed_ticks: self.cursor.depth(),
++            last_committed_state: Some(self.cursor.state().clone()),
++            visits: self.visits,
++        }
+     }
+ 
+     pub fn issue(mut self) -> Result<HcsnQviFloor400PendingV1<'model>, HcsnQviFloor400FailureV1> {
+@@ -133,79 +173,158 @@
+         let remaining = 40 - self.calls.attempted_units();
+         self.calls.controller.attempted += 1;
+         // Public admission costs the controller unit even when no ELF is called.
+-        if !self.owner.observed.iter().any(|row| row.iter().zip(self.request.input.pixels)
+-            .all(|(a, b)| a.to_bits() == b.to_bits()))
+-        { return Err(self.failure(HcsnQviFloor400ErrorV1::UnknownContext)); }
++        if !self.owner.observed.iter().any(|row| {
++            row.iter()
++                .zip(self.request.input.pixels)
++                .all(|(a, b)| a.to_bits() == b.to_bits())
++        }) {
++            return Err(self.failure(HcsnQviFloor400ErrorV1::UnknownContext));
++        }
+         if self.cursor.state().validate().is_err() || self.cursor.depth() != 16 * generation {
+             return Err(self.failure(HcsnQviFloor400ErrorV1::Numerical));
+         }
+-        let bucket = if generation == 2 { 0 } else { self.request.buckets[generation] };
++        let bucket = if generation == 2 {
++            0
++        } else {
++            self.request.buckets[generation]
++        };
+         let code = bucket + 16 * (2 - generation as u8) + 64 * (3 - generation as u8);
+         let state = self.cursor.state().clone();
+         let state_words = state_bytes(&state);
+         let mut public = b"hepta.rust-floor400.observable.v1".to_vec();
+-        for x in self.request.input.pixels { public.extend_from_slice(&x.to_le_bytes()); }
++        for x in self.request.input.pixels {
++            public.extend_from_slice(&x.to_le_bytes());
++        }
+         public.extend_from_slice(&(generation as u32).to_le_bytes());
+         public.extend_from_slice(&(remaining as u32).to_le_bytes());
+         public.extend_from_slice(&state_words);
+         let observation_digest = Digest32::of_bytes(&public);
+-        let digest = Digest32::of_parts(&[b"hepta.rust-floor400.challenge.v1",
++        let digest = Digest32::of_parts(&[
++            b"hepta.rust-floor400.challenge.v1",
+             self.session_identity.as_array(),
+-            self.owner.digest.as_array(), self.request.digest.as_array(),
+-            observation_digest.as_array(), &[code]]);
+-        let challenge = HcsnQviFloor400ChallengeV1 { digest, session_identity: self.session_identity,
++            self.owner.digest.as_array(),
++            self.request.digest.as_array(),
++            observation_digest.as_array(),
++            &[code],
++        ]);
++        let challenge = HcsnQviFloor400ChallengeV1 {
++            digest,
++            session_identity: self.session_identity,
+             request_digest: self.request.digest,
+-            output_digest: self.owner.output.digest(), floor_digest: self.owner.digest,
+-            observation_digest, state_digest: Digest32::of_bytes(&state_words), generation,
+-            pre_controller_remaining: remaining, input_code: code, state, calls: self.calls };
+-        Ok(HcsnQviFloor400PendingV1 { session: self, challenge })
++            output_digest: self.owner.output.digest(),
++            floor_digest: self.owner.digest,
++            observation_digest,
++            state_digest: Digest32::of_bytes(&state_words),
++            generation,
++            pre_controller_remaining: remaining,
++            input_code: code,
++            state,
++            calls: self.calls,
++        };
++        Ok(HcsnQviFloor400PendingV1 {
++            session: self,
++            challenge,
++        })
+     }
+ }
+ 
+ impl<'model> HcsnQviFloor400PendingV1<'model> {
+-    pub fn challenge(&self) -> &HcsnQviFloor400ChallengeV1 { &self.challenge }
++    pub fn challenge(&self) -> &HcsnQviFloor400ChallengeV1 {
++        &self.challenge
++    }
+ 
+     /// A transport failure consumes the same pending owner; paid work remains.
+     pub fn reject_transport(self) -> HcsnQviFloor400FailureV1 {
+         self.session.failure(HcsnQviFloor400ErrorV1::Transport)
+     }
+ 
+-    pub fn accept(self, reply: HcsnQviFloor400ReplyV1)
+-        -> Result<HcsnQviFloor400TransitionV1<'model>, HcsnQviFloor400FailureV1>
+-    {
+-        let Self { mut session, challenge } = self;
++    pub fn accept(
++        self,
++        reply: HcsnQviFloor400ReplyV1,
++    ) -> Result<HcsnQviFloor400TransitionV1<'model>, HcsnQviFloor400FailureV1> {
++        let Self {
++            mut session,
++            challenge,
++        } = self;
+         let generation = challenge.generation;
+         let action = (reply.word % 4) as u8;
+-        let valid = reply.challenge == challenge.digest && reply.code == challenge.input_code
+-            && reply.artifact == session.owner.native && quoted_word(reply.code) == Some(reply.word);
+-        session.visits.push(HcsnQviFloor400VisitV1 { challenge, returned_word: reply.word,
+-            reply_accepted: valid, action, probability_plus: None, sign: None, quote_reconciled: false });
+-        if !valid { return Err(session.failure(HcsnQviFloor400ErrorV1::Reply)); }
++        let valid = reply.challenge == challenge.digest
++            && reply.code == challenge.input_code
++            && reply.artifact == session.owner.native
++            && quoted_word(reply.code) == Some(reply.word);
++        session.visits.push(HcsnQviFloor400VisitV1 {
++            challenge,
++            returned_word: reply.word,
++            reply_accepted: valid,
++            action,
++            probability_plus: None,
++            sign: None,
++            quote_reconciled: false,
++        });
++        if !valid {
++            return Err(session.failure(HcsnQviFloor400ErrorV1::Reply));
++        }
+         session.calls.controller.completed += 1;
+         let quoted_remaining = ((reply.word / 16) % 64) as usize;
+         if action == 0 {
+-            let HcsnQviFloor400V1 { owner, cursor, request, initial_state, mut calls, mut visits, .. } = session;
++            let HcsnQviFloor400V1 {
++                owner,
++                cursor,
++                request,
++                initial_state,
++                mut calls,
++                mut visits,
++                ..
++            } = session;
+             let committed_ticks = cursor.depth();
+             let last_state = cursor.state().clone();
+-            let output = cursor.finish_accounted(&mut calls.physical).map_err(|error|
+-                HcsnQviFloor400FailureV1 { reason: HcsnQviFloor400ErrorV1::Output(error), calls,
+-                    committed_ticks, last_committed_state: Some(last_state), visits: visits.clone() })?;
+-            let token = output.sample_token(request.token_uniform).map_err(|error|
+-                HcsnQviFloor400FailureV1 { reason: HcsnQviFloor400ErrorV1::Output(error), calls,
+-                    committed_ticks, last_committed_state: Some(output.state.clone()), visits: visits.clone() })?;
++            let output = cursor
++                .finish_accounted(&mut calls.physical)
++                .map_err(|error| HcsnQviFloor400FailureV1 {
++                    reason: HcsnQviFloor400ErrorV1::Output(error),
++                    calls,
++                    committed_ticks,
++                    last_committed_state: Some(last_state),
++                    visits: visits.clone(),
++                })?;
++            let token = output
++                .sample_token(request.token_uniform)
++                .map_err(|error| HcsnQviFloor400FailureV1 {
++                    reason: HcsnQviFloor400ErrorV1::Output(error),
++                    calls,
++                    committed_ticks,
++                    last_committed_state: Some(output.state.clone()),
++                    visits: visits.clone(),
++                })?;
+             let charged_units = calls.attempted_units();
+-            if charged_units != 4 + 18 * generation || charged_units != calls.completed_units()
+-                || charged_units > 40 || 40 - charged_units != quoted_remaining
++            if charged_units != 4 + 18 * generation
++                || charged_units != calls.completed_units()
++                || charged_units > 40
++                || 40 - charged_units != quoted_remaining
+             {
+-                return Err(HcsnQviFloor400FailureV1 { reason: HcsnQviFloor400ErrorV1::Invariant,
+-                    calls, committed_ticks, last_committed_state: Some(output.state.clone()), visits });
++                return Err(HcsnQviFloor400FailureV1 {
++                    reason: HcsnQviFloor400ErrorV1::Invariant,
++                    calls,
++                    committed_ticks,
++                    last_committed_state: Some(output.state),
++                    visits,
++                });
+             }
+             visits[generation].quote_reconciled = true;
+-            return Ok(HcsnQviFloor400TransitionV1::Complete(Box::new(HcsnQviFloor400ExecutionV1 {
+-                request_digest: request.digest, floor_digest: owner.digest, initial_state, output,
+-                visits, calls, token, charged_units, remaining_units: 40 - charged_units,
+-                authority: AuthorityPosture::DENY_ALL,
+-            })));
++            return Ok(HcsnQviFloor400TransitionV1::Complete(Box::new(
++                HcsnQviFloor400ExecutionV1 {
++                    request_digest: request.digest,
++                    floor_digest: owner.digest,
++                    initial_state,
++                    output,
++                    visits,
++                    calls,
++                    token,
++                    charged_units,
++                    remaining_units: 40 - charged_units,
++                    authority: AuthorityPosture::DENY_ALL,
++                },
++            )));
+         }
+         if generation >= 2 || !matches!(action, 1 | 2) {
+             return Err(session.failure(HcsnQviFloor400ErrorV1::Invariant));
+@@ -217,28 +336,53 @@
+         features[13] = generation as f64 / 2.0;
+         features[14] = (39 - 18 * generation) as f64 / 40.0;
+         let column = usize::from(action - 1);
+-        let raw = features.iter().enumerate().map(|(i, x)| x * session.owner.signal_weight[i][column])
+-            .sum::<f64>() + session.owner.signal_bias[column];
++        let raw = features
++            .iter()
++            .enumerate()
++            .map(|(i, x)| x * session.owner.signal_weight[i][column])
++            .sum::<f64>()
++            + session.owner.signal_bias[column];
+         let e = (-raw.abs()).exp();
+-        let probability = 1.0 / 16.0 + (14.0 / 16.0) * if raw >= 0.0 { 1.0 / (1.0 + e) } else { e / (1.0 + e) };
+-        if !raw.is_finite() || !probability.is_finite() || !(1.0/16.0..=15.0/16.0).contains(&probability) {
++        let probability = 1.0 / 16.0
++            + (14.0 / 16.0)
++                * if raw >= 0.0 {
++                    1.0 / (1.0 + e)
++                } else {
++                    e / (1.0 + e)
++                };
++        if !raw.is_finite()
++            || !probability.is_finite()
++            || !(1.0 / 16.0..=15.0 / 16.0).contains(&probability)
++        {
+             return Err(session.failure(HcsnQviFloor400ErrorV1::Numerical));
+         }
+-        let sign: i8 = if session.request.innovations[generation] < 1.0 - probability { -1 } else { 1 };
++        let sign: i8 = if session.request.innovations[generation] < 1.0 - probability {
++            -1
++        } else {
++            1
++        };
+         session.visits[generation].probability_plus = Some(probability);
+         session.visits[generation].sign = Some(sign);
+         session.calls.innovation.completed += 1;
+         let encoded = session.cursor.encoded();
+         let delta = [0.30, -0.20, 0.15, -0.25, 0.35];
+-        let held = std::array::from_fn(|i| encoded[i]
+-            + 0.25 * (session.owner.driver[column][i] + f64::from(sign) * delta[i]).tanh());
+-        if let Err(error) = session.cursor.advance_accounted(16 * (generation + 1), held, &mut session.calls.physical) {
++        let held = std::array::from_fn(|i| {
++            encoded[i]
++                + 0.25 * (session.owner.driver[column][i] + f64::from(sign) * delta[i]).tanh()
++        });
++        if let Err(error) = session.cursor.advance_accounted(
++            16 * (generation + 1),
++            held,
++            &mut session.calls.physical,
++        ) {
+             return Err(session.failure(HcsnQviFloor400ErrorV1::Output(error)));
+         }
+         if session.calls.attempted_units() != 1 + 18 * (generation + 1)
+             || session.calls.attempted_units() != session.calls.completed_units()
+             || 40 - session.calls.attempted_units() != quoted_remaining
+-        { return Err(session.failure(HcsnQviFloor400ErrorV1::Invariant)); }
++        {
++            return Err(session.failure(HcsnQviFloor400ErrorV1::Invariant));
++        }
+         session.visits[generation].quote_reconciled = true;
+         Ok(HcsnQviFloor400TransitionV1::Continue(Box::new(session)))
+     }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_contract.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_contract.rs
+@@ -84,8 +84,11 @@
+         };
+         let innovations = [float_word(&bytes[632..640]), float_word(&bytes[640..648])];
+         let token_uniform = float_word(&bytes[648..656]);
+-        if bytes[624] > 15 || bytes[625] > 15
+-            || innovations.iter().chain(std::iter::once(&token_uniform))
++        if bytes[624] > 15
++            || bytes[625] > 15
++            || innovations
++                .iter()
++                .chain(std::iter::once(&token_uniform))
+                 .any(|u| !u.is_finite() || !(0.0..1.0).contains(u))
+         {
+             return Err(HcsnQviFloor400ErrorV1::RandomVariate);
+@@ -101,7 +104,9 @@
+         })
+     }
+ 
+-    pub fn digest(&self) -> Digest32 { self.digest }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
+ }
+ 
+ /// Exact response bytes from the frozen bridge. Identity checks do not by
+@@ -117,14 +122,19 @@
+ impl HcsnQviFloor400ReplyV1 {
+     pub fn decode(bytes: &[u8]) -> Result<Self, HcsnQviFloor400ErrorV1> {
+         if bytes.len() != HCSN_QVI_FLOOR400_REPLY_BYTES_V1
+-            || &bytes[..8] != b"HCSNFR01" || bytes[41..44] != [0; 3]
++            || &bytes[..8] != b"HCSNFR01"
++            || bytes[41..44] != [0; 3]
+         {
+             return Err(HcsnQviFloor400ErrorV1::Envelope);
+         }
+         let mut word = [0; 4];
+         word.copy_from_slice(&bytes[44..48]);
+-        Ok(Self { challenge: digest_word(&bytes[8..40]), code: bytes[40],
+-            word: u32::from_le_bytes(word), artifact: digest_word(&bytes[48..80]) })
++        Ok(Self {
++            challenge: digest_word(&bytes[8..40]),
++            code: bytes[40],
++            word: u32::from_le_bytes(word),
++            artifact: digest_word(&bytes[48..80]),
++        })
+     }
+ }
+ 
+@@ -133,10 +143,21 @@
+     let bucket = u32::from(code % 16);
+     let horizon = u32::from((code / 16) % 4);
+     let reserve = code / 64;
+-    if reserve == 0 || horizon > 2 { return None; }
++    if reserve == 0 || horizon > 2 {
++        return None;
++    }
+     let budget = [3, 21, 39][usize::from(reserve - 1)];
+-    if budget < 3 + 18 * horizon { return None; }
+-    let action = if horizon == 0 || bucket < 14 { 0 } else { bucket - 13 };
+-    if action == 0 { Some(16 * (budget - 3) + 1024) }
+-    else { Some(action + 4 * (horizon - 1) + 16 * (budget - 18)) }
++    if budget < 3 + 18 * horizon {
++        return None;
++    }
++    let action = if horizon == 0 || bucket < 14 {
++        0
++    } else {
++        bucket - 13
++    };
++    if action == 0 {
++        Some(16 * (budget - 3) + 1024)
++    } else {
++        Some(action + 4 * (horizon - 1) + 16 * (budget - 18))
++    }
+ }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_ledger.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_ledger.rs
+@@ -10,13 +10,23 @@
+ }
+ 
+ impl HcsnQviFloor400CallLedgerV1 {
+-    pub fn initialization(&self) -> HcsnQviTree400CallCountV1 { self.physical.initialization() }
+-    pub fn ticks(&self) -> HcsnQviTree400CallCountV1 { self.physical.ticks() }
+-    pub fn paired_head(&self) -> HcsnQviTree400CallCountV1 { self.physical.paired_head() }
++    pub fn initialization(&self) -> HcsnQviTree400CallCountV1 {
++        self.physical.initialization()
++    }
++    pub fn ticks(&self) -> HcsnQviTree400CallCountV1 {
++        self.physical.ticks()
++    }
++    pub fn paired_head(&self) -> HcsnQviTree400CallCountV1 {
++        self.physical.paired_head()
++    }
+     /// Completed means the bound reply was accepted. Actual ELF entry/return
+     /// counts belong to the independent bridge journal, not this IPC receipt.
+-    pub fn controller(&self) -> HcsnQviTree400CallCountV1 { self.controller }
+-    pub fn innovation(&self) -> HcsnQviTree400CallCountV1 { self.innovation }
++    pub fn controller(&self) -> HcsnQviTree400CallCountV1 {
++        self.controller
++    }
++    pub fn innovation(&self) -> HcsnQviTree400CallCountV1 {
++        self.innovation
++    }
+     pub fn attempted_units(&self) -> usize {
+         self.physical.attempted_units() + self.controller.attempted + self.innovation.attempted
+     }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_model.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_model.rs
+@@ -16,37 +16,55 @@
+ }
+ 
+ fn extend_words<'a>(bytes: &mut Vec<u8>, values: impl Iterator<Item = &'a f64>) {
+-    for value in values { bytes.extend_from_slice(&value.to_le_bytes()); }
++    for value in values {
++        bytes.extend_from_slice(&value.to_le_bytes());
++    }
+ }
+ 
+ impl HcsnQviFloor400ModelV1 {
+-    pub fn decode(output: HcsnQviBoundaryOutputModelV2, bytes: &[u8])
+-        -> Result<Self, HcsnQviFloor400ErrorV1>
+-    {
++    pub fn decode(
++        output: HcsnQviBoundaryOutputModelV2,
++        bytes: &[u8],
++    ) -> Result<Self, HcsnQviFloor400ErrorV1> {
+         if bytes.len() != HCSN_QVI_FLOOR400_MODEL_BYTES_V1
+-            || &bytes[..8] != b"HCSNF001" || bytes[8..12] != 1_u32.to_be_bytes()
++            || &bytes[..8] != b"HCSNF001"
++            || bytes[8..12] != 1_u32.to_be_bytes()
+             || bytes[12..16] != 40_u32.to_be_bytes()
+-        { return Err(HcsnQviFloor400ErrorV1::Envelope); }
+-        let ids: [Digest32; 6] = std::array::from_fn(|i| digest_word(&bytes[16+32*i..48+32*i]));
+-        if ids[0] != output.digest() || ids[1].to_string() != ORIGINAL_ARRAYS
+-            || ids[2].to_string() != SELECTED_MODEL || ids[3].to_string() != SELECTED_POLICY
++        {
++            return Err(HcsnQviFloor400ErrorV1::Envelope);
++        }
++        let ids: [Digest32; 6] =
++            std::array::from_fn(|i| digest_word(&bytes[16 + 32 * i..48 + 32 * i]));
++        if ids[0] != output.digest()
++            || ids[1].to_string() != ORIGINAL_ARRAYS
++            || ids[2].to_string() != SELECTED_MODEL
++            || ids[3].to_string() != SELECTED_POLICY
+             || ids[5].to_string() != HCSN_QVI_FLOOR400_NATIVE_SHA256_V1
+             || output.parameters().checkpoint_digest != ids[1]
+             || output.parameters().source_checkpoint_digest != ids[1]
+-        { return Err(HcsnQviFloor400ErrorV1::Binding); }
++        {
++            return Err(HcsnQviFloor400ErrorV1::Binding);
++        }
+         let mut offset = 208;
+         let mut next = || {
+-            let value = float_word(&bytes[offset..offset+8]); offset += 8; value
++            let value = float_word(&bytes[offset..offset + 8]);
++            offset += 8;
++            value
+         };
+         let driver: [[f64; 5]; 2] = std::array::from_fn(|_| std::array::from_fn(|_| next()));
+-        let signal_weight: [[f64; 2]; 15] = std::array::from_fn(|_| std::array::from_fn(|_| next()));
++        let signal_weight: [[f64; 2]; 15] =
++            std::array::from_fn(|_| std::array::from_fn(|_| next()));
+         let signal_bias: [f64; 2] = std::array::from_fn(|_| next());
+         let actor_weight: [[f64; 3]; 15] = std::array::from_fn(|_| std::array::from_fn(|_| next()));
+         let actor_bias: [f64; 3] = std::array::from_fn(|_| next());
+         let observed: [[f64; 64]; 2] = std::array::from_fn(|_| std::array::from_fn(|_| next()));
+-        if bytes[208..].chunks_exact(/*chunk_size*/ 8)
+-            .map(float_word).any(|x| !x.is_finite() || x.abs() > 16.0)
+-        { return Err(HcsnQviFloor400ErrorV1::Numerical); }
++        if bytes[208..]
++            .chunks_exact(/*chunk_size*/ 8)
++            .map(float_word)
++            .any(|x| !x.is_finite() || x.abs() > 16.0)
++        {
++            return Err(HcsnQviFloor400ErrorV1::Numerical);
++        }
+         let mut observed_bytes = Vec::new();
+         extend_words(&mut observed_bytes, observed.iter().flatten());
+         if Digest32::of_bytes(&observed_bytes).to_string() != OBSERVED_WORDS {
+@@ -61,27 +79,52 @@
+         let p = output.parameters();
+         let mut model = b"hepta.fixed-runtime-model.v1".to_vec();
+         for (key, values) in [
+-            ("encoder_w", p.encoder_weights.iter().flatten().copied().collect::<Vec<_>>()),
+-            ("encoder_b", p.encoder_bias.to_vec()), ("body", p.body.to_vec()),
+-            ("adapter", p.initial_boundary.iter().flatten().copied().collect()),
++            (
++                "encoder_w",
++                p.encoder_weights
++                    .iter()
++                    .flatten()
++                    .copied()
++                    .collect::<Vec<_>>(),
++            ),
++            ("encoder_b", p.encoder_bias.to_vec()),
++            ("body", p.body.to_vec()),
++            (
++                "adapter",
++                p.initial_boundary.iter().flatten().copied().collect(),
++            ),
+             ("driver_raw", driver.iter().flatten().copied().collect()),
+             ("actor_w", actor_weight.iter().flatten().copied().collect()),
+             ("actor_b", actor_bias.to_vec()),
+             ("head_w", p.head_weights.iter().flatten().copied().collect()),
+             ("head_b", p.head_bias.to_vec()),
+         ] {
+-            model.extend_from_slice(key.as_bytes()); extend_words(&mut model, values.iter());
++            model.extend_from_slice(key.as_bytes());
++            extend_words(&mut model, values.iter());
+         }
+         extend_words(&mut model, p.observed_fit_mean.iter());
+         model.extend_from_slice(ids[4].to_string().as_bytes());
+         if Digest32::of_bytes(&model) != ids[2] {
+             return Err(HcsnQviFloor400ErrorV1::Binding);
+         }
+-        Ok(Self { output, digest: Digest32::of_bytes(bytes), native: ids[5], driver,
+-            signal_weight, signal_bias, observed })
++        Ok(Self {
++            output,
++            digest: Digest32::of_bytes(bytes),
++            native: ids[5],
++            driver,
++            signal_weight,
++            signal_bias,
++            observed,
++        })
+     }
+ 
+-    pub fn digest(&self) -> Digest32 { self.digest }
+-    pub fn output_digest(&self) -> Digest32 { self.output.digest() }
+-    pub fn native_digest(&self) -> Digest32 { self.native }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn output_digest(&self) -> Digest32 {
++        self.output.digest()
++    }
++    pub fn native_digest(&self) -> Digest32 {
++        self.native
++    }
+ }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_session.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_session.rs
+@@ -6,17 +6,31 @@
+ pub(crate) fn fresh_session_identity() -> Result<Digest32, HcsnQviFloor400ErrorV1> {
+     use std::io::Read;
+     use std::sync::OnceLock;
+-    use std::sync::atomic::{AtomicU64, Ordering};
++    use std::sync::atomic::AtomicU64;
++    use std::sync::atomic::Ordering;
+     static NAMESPACE: OnceLock<Option<[u8; 32]>> = OnceLock::new();
+     static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
+-    let namespace = NAMESPACE.get_or_init(|| {
+-        let mut bytes = [0; 32];
+-        std::fs::File::open("/dev/urandom").ok()?.read_exact(&mut bytes).ok()?;
+-        (bytes != [0; 32]).then_some(bytes)
+-    }).as_ref().ok_or(HcsnQviFloor400ErrorV1::SessionIdentity)?;
+-    let counter = NEXT.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(/*rhs*/ 1))
++    let namespace = NAMESPACE
++        .get_or_init(|| {
++            let mut bytes = [0; 32];
++            std::fs::File::open("/dev/urandom")
++                .ok()?
++                .read_exact(&mut bytes)
++                .ok()?;
++            (bytes != [0; 32]).then_some(bytes)
++        })
++        .as_ref()
++        .ok_or(HcsnQviFloor400ErrorV1::SessionIdentity)?;
++    let counter = NEXT
++        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
++            value.checked_add(/*rhs*/ 1)
++        })
+         .map_err(|_| HcsnQviFloor400ErrorV1::SessionIdentity)?;
+-    Ok(Digest32::of_parts(&[b"hepta.floor400.session.v1", namespace, &counter.to_le_bytes()]))
++    Ok(Digest32::of_parts(&[
++        b"hepta.floor400.session.v1",
++        namespace,
++        &counter.to_le_bytes(),
++    ]))
+ }
+ 
+ #[cfg(not(target_os = "linux"))]
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_tests.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_floor400_tests.rs
+@@ -8,9 +8,13 @@
+     let mut p = HcsnQviBoundaryOutputParametersV2 {
+         checkpoint_digest: Digest32::of_bytes(b"floor unit checkpoint"),
+         source_checkpoint_digest: Digest32::of_bytes(b"floor unit source"),
+-        observed_fit_mean: [0.0; 64], encoder_weights: [[0.0; 5]; 64],
+-        encoder_bias: [0.0; 5], body: [0.0; 76], initial_boundary: [[0.0; 6]; 8],
+-        head_weights: [[0.0; 42]; 8], head_bias: [0.0; 42],
++        observed_fit_mean: [0.0; 64],
++        encoder_weights: [[0.0; 5]; 64],
++        encoder_bias: [0.0; 5],
++        body: [0.0; 76],
++        initial_boundary: [[0.0; 6]; 8],
++        head_weights: [[0.0; 42]; 8],
++        head_bias: [0.0; 42],
+     };
+     p.encoder_weights[0][0] = 0.3;
+     p.body[0] = 0.8;
+@@ -18,15 +22,24 @@
+     p.body[44] = 0.2;
+     p.initial_boundary[0][0] = 0.2;
+     p.head_weights[0][0] = 0.1;
+-    let observed = std::array::from_fn(|row| std::array::from_fn(|i|
+-        if (i / 8 + i % 8).is_multiple_of(/*rhs*/ 2) { 0.25 + 0.25 * row as f64 } else { 0.0 }));
++    let observed = std::array::from_fn(|row| {
++        std::array::from_fn(|i| {
++            if (i / 8 + i % 8).is_multiple_of(/*rhs*/ 2) {
++                0.25 + 0.25 * row as f64
++            } else {
++                0.0
++            }
++        })
++    });
+     // This private test fixture cannot bypass the public pinned decode method.
+     HcsnQviFloor400ModelV1 {
+         output: HcsnQviBoundaryOutputModelV2::from_parameters(p).unwrap(),
+         digest: Digest32::of_bytes(b"floor unit configuration"),
+         native: HCSN_QVI_FLOOR400_NATIVE_SHA256_V1.parse().unwrap(),
+-        driver: [[0.1; 5], [-0.1; 5]], signal_weight: [[0.03; 2]; 15],
+-        signal_bias: [0.1, -0.1], observed,
++        driver: [[0.1; 5], [-0.1; 5]],
++        signal_weight: [[0.03; 2]; 15],
++        signal_bias: [0.1, -0.1],
++        observed,
+     }
+ }
+ 
+@@ -37,17 +50,25 @@
+     b.extend_from_slice(Digest32::of_bytes(b"floor unit observed source").as_array());
+     b.extend_from_slice(model.output_digest().as_array());
+     b.extend_from_slice(model.digest().as_array());
+-    for x in model.observed[0] { b.extend_from_slice(&x.to_le_bytes()); }
++    for x in model.observed[0] {
++        b.extend_from_slice(&x.to_le_bytes());
++    }
+     b.extend_from_slice(&buckets);
+     b.extend_from_slice(&[0; 6]);
+-    for u in [0.0_f64, 0.999, 0.375] { b.extend_from_slice(&u.to_le_bytes()); }
++    for u in [0.0_f64, 0.999, 0.375] {
++        b.extend_from_slice(&u.to_le_bytes());
++    }
+     b
+ }
+ 
+ fn reply(pending: &HcsnQviFloor400PendingV1<'_>) -> HcsnQviFloor400ReplyV1 {
+     let c = pending.challenge();
+-    HcsnQviFloor400ReplyV1 { challenge: c.digest, code: c.input_code,
+-        word: quoted_word(c.input_code).unwrap(), artifact: pending.session.owner.native }
++    HcsnQviFloor400ReplyV1 {
++        challenge: c.digest,
++        code: c.input_code,
++        word: quoted_word(c.input_code).unwrap(),
++        artifact: pending.session.owner.native,
++    }
+ }
+ 
+ fn complete(model: &HcsnQviFloor400ModelV1, buckets: [u8; 2]) -> HcsnQviFloor400ExecutionV1 {
+@@ -69,9 +90,24 @@
+     crate::hcsn_qvi_execution_spy::take();
+     let result = complete(&model, [0, 15]);
+     assert_eq!(crate::hcsn_qvi_execution_spy::take(), [1, 0, 1, 0]);
+-    assert_eq!((result.charged_units, result.remaining_units, result.visits.len()), (4, 36, 1));
+-    assert_eq!(result.calls.attempted_units(), result.calls.completed_units());
+-    assert!(result.visits.iter().all(|v| v.reply_accepted && v.quote_reconciled));
++    assert_eq!(
++        (
++            result.charged_units,
++            result.remaining_units,
++            result.visits.len()
++        ),
++        (4, 36, 1)
++    );
++    assert_eq!(
++        result.calls.attempted_units(),
++        result.calls.completed_units()
++    );
++    assert!(
++        result
++            .visits
++            .iter()
++            .all(|v| v.reply_accepted && v.quote_reconciled)
++    );
+ }
+ 
+ #[test]
+@@ -81,11 +117,29 @@
+     let result = complete(&model, [14, 15]);
+     assert_eq!(crate::hcsn_qvi_execution_spy::take(), [1, 32, 1, 0]);
+     assert_eq!((result.charged_units, result.remaining_units), (40, 0));
+-    assert_eq!(result.visits.iter().map(|v| (v.action, v.sign)).collect::<Vec<_>>(),
+-        vec![(1, Some(-1)), (2, Some(1)), (0, None)]);
+-    assert_eq!(result.visits.iter().map(|v| v.challenge.pre_controller_remaining).collect::<Vec<_>>(),
+-        vec![39, 21, 3]);
+-    assert_eq!(result.calls.innovation(), crate::HcsnQviTree400CallCountV1 { attempted: 2, completed: 2 });
++    assert_eq!(
++        result
++            .visits
++            .iter()
++            .map(|v| (v.action, v.sign))
++            .collect::<Vec<_>>(),
++        vec![(1, Some(-1)), (2, Some(1)), (0, None)]
++    );
++    assert_eq!(
++        result
++            .visits
++            .iter()
++            .map(|v| v.challenge.pre_controller_remaining)
++            .collect::<Vec<_>>(),
++        vec![39, 21, 3]
++    );
++    assert_eq!(
++        result.calls.innovation(),
++        crate::HcsnQviTree400CallCountV1 {
++            attempted: 2,
++            completed: 2
++        }
++    );
+ }
+ 
+ #[test]
+@@ -94,11 +148,23 @@
+     let mut bytes = request_bytes(&model, [0, 0]);
+     bytes[112..120].copy_from_slice(&0.3_f64.to_le_bytes());
+     crate::hcsn_qvi_execution_spy::take();
+-    let started = model.start(HcsnQviFloor400RequestV1::decode(&bytes).unwrap()).unwrap();
+-    let error = match started.issue() { Err(error) => error, Ok(_) => panic!("unknown observation accepted") };
++    let started = model
++        .start(HcsnQviFloor400RequestV1::decode(&bytes).unwrap())
++        .unwrap();
++    let error = match started.issue() {
++        Err(error) => error,
++        Ok(_) => panic!("unknown observation accepted"),
++    };
+     assert_eq!(error.reason, HcsnQviFloor400ErrorV1::UnknownContext);
+     assert_eq!(crate::hcsn_qvi_execution_spy::take(), [1, 0, 0, 0]);
+-    assert_eq!((error.calls.attempted_units(), error.calls.controller().completed, error.visits.len()), (2, 0, 0));
++    assert_eq!(
++        (
++            error.calls.attempted_units(),
++            error.calls.controller().completed,
++            error.visits.len()
++        ),
++        (2, 0, 0)
++    );
+     assert!(error.last_committed_state.is_some());
+ }
+ 
+@@ -109,41 +175,83 @@
+     bytes[80] ^= 1;
+     crate::hcsn_qvi_execution_spy::take();
+     let error = match model.start(HcsnQviFloor400RequestV1::decode(&bytes).unwrap()) {
+-        Err(error) => error, Ok(_) => panic!("cross-owner request accepted"),
+-    };
+-    assert_eq!((error.reason, error.calls.attempted_units()), (HcsnQviFloor400ErrorV1::Binding, 0));
++        Err(error) => error,
++        Ok(_) => panic!("cross-owner request accepted"),
++    };
++    assert_eq!(
++        (error.reason, error.calls.attempted_units()),
++        (HcsnQviFloor400ErrorV1::Binding, 0)
++    );
+     bytes = request_bytes(&model, [16, 0]);
+-    assert!(matches!(HcsnQviFloor400RequestV1::decode(&bytes), Err(HcsnQviFloor400ErrorV1::RandomVariate)));
++    assert!(matches!(
++        HcsnQviFloor400RequestV1::decode(&bytes),
++        Err(HcsnQviFloor400ErrorV1::RandomVariate)
++    ));
+     bytes = request_bytes(&model, [0, 0]);
+     bytes[632..640].copy_from_slice(&f64::NAN.to_le_bytes());
+-    assert!(matches!(HcsnQviFloor400RequestV1::decode(&bytes), Err(HcsnQviFloor400ErrorV1::RandomVariate)));
++    assert!(matches!(
++        HcsnQviFloor400RequestV1::decode(&bytes),
++        Err(HcsnQviFloor400ErrorV1::RandomVariate)
++    ));
+     assert_eq!(crate::hcsn_qvi_execution_spy::take(), [0; 4]);
+ }
+ 
+ #[test]
+ fn floor400_bad_quote_retains_current_return_without_refinement() {
+     let model = fixture();
+-    let pending = model.start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
+-        .unwrap().issue().unwrap();
++    let pending = model
++        .start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
++        .unwrap()
++        .issue()
++        .unwrap();
+     let mut response = reply(&pending);
+     response.word = u32::MAX;
+-    let error = match pending.accept(response) { Err(error) => error, Ok(_) => panic!("sentinel accepted") };
+-    assert_eq!((error.reason, error.calls.attempted_units(), error.committed_ticks), (HcsnQviFloor400ErrorV1::Reply, 2, 0));
+-    assert_eq!((error.visits[0].returned_word, error.visits[0].reply_accepted), (u32::MAX, false));
++    let error = match pending.accept(response) {
++        Err(error) => error,
++        Ok(_) => panic!("sentinel accepted"),
++    };
++    assert_eq!(
++        (
++            error.reason,
++            error.calls.attempted_units(),
++            error.committed_ticks
++        ),
++        (HcsnQviFloor400ErrorV1::Reply, 2, 0)
++    );
++    assert_eq!(
++        (
++            error.visits[0].returned_word,
++            error.visits[0].reply_accepted
++        ),
++        (u32::MAX, false)
++    );
+ }
+ 
+ #[test]
+ fn floor400_prior_reply_cannot_advance_a_later_generation() {
+     let model = fixture();
+-    let pending = model.start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 14])).unwrap())
+-        .unwrap().issue().unwrap();
++    let pending = model
++        .start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 14])).unwrap())
++        .unwrap()
++        .issue()
++        .unwrap();
+     let old = reply(&pending);
+     let next = match pending.accept(old).unwrap() {
+         HcsnQviFloor400TransitionV1::Continue(next) => next,
+         HcsnQviFloor400TransitionV1::Complete(_) => panic!("premature Emit"),
+     };
+-    let error = match (*next).issue().unwrap().accept(old) { Err(error) => error, Ok(_) => panic!("replay accepted") };
+-    assert_eq!((error.reason, error.committed_ticks, error.calls.attempted_units()), (HcsnQviFloor400ErrorV1::Reply, 16, 20));
++    let error = match (*next).issue().unwrap().accept(old) {
++        Err(error) => error,
++        Ok(_) => panic!("replay accepted"),
++    };
++    assert_eq!(
++        (
++            error.reason,
++            error.committed_ticks,
++            error.calls.attempted_units()
++        ),
++        (HcsnQviFloor400ErrorV1::Reply, 16, 20)
++    );
+     assert_eq!(error.calls.innovation().attempted, 1);
+ }
+ 
+@@ -154,13 +262,20 @@
+     crate::hcsn_qvi_execution_spy::take();
+     let first = model.start(request.clone()).unwrap().issue().unwrap();
+     let second = model.start(request).unwrap().issue().unwrap();
+-    assert_ne!(first.challenge().session_identity, second.challenge().session_identity);
++    assert_ne!(
++        first.challenge().session_identity,
++        second.challenge().session_identity
++    );
+     assert_ne!(first.challenge().digest, second.challenge().digest);
+     let response = reply(&first);
+     let failure = match second.accept(response) {
+-        Err(error) => error, Ok(_) => panic!("same-content cross-session reply accepted"),
+-    };
+-    assert_eq!((failure.reason, failure.calls.attempted_units()), (HcsnQviFloor400ErrorV1::Reply, 2));
++        Err(error) => error,
++        Ok(_) => panic!("same-content cross-session reply accepted"),
++    };
++    assert_eq!(
++        (failure.reason, failure.calls.attempted_units()),
++        (HcsnQviFloor400ErrorV1::Reply, 2)
++    );
+     assert_eq!(first.reject_transport().calls.attempted_units(), 2);
+     assert_eq!(crate::hcsn_qvi_execution_spy::take(), [2, 0, 0, 0]);
+ }
+@@ -168,25 +283,50 @@
+ #[test]
+ fn floor400_transport_failure_consumes_pending_budget_without_work_replay() {
+     let model = fixture();
+-    let pending = model.start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
+-        .unwrap().issue().unwrap();
++    let pending = model
++        .start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
++        .unwrap()
++        .issue()
++        .unwrap();
+     let error = pending.reject_transport();
+-    assert_eq!((error.reason, error.calls.attempted_units(), error.calls.controller().completed),
+-        (HcsnQviFloor400ErrorV1::Transport, 2, 0));
++    assert_eq!(
++        (
++            error.reason,
++            error.calls.attempted_units(),
++            error.calls.controller().completed
++        ),
++        (HcsnQviFloor400ErrorV1::Transport, 2, 0)
++    );
+     assert_eq!(error.calls.ticks().attempted, 0);
+ }
+ 
+ #[test]
+ fn floor400_rollback_keeps_entered_tick_cost_and_last_committed_state() {
+     let model = fixture();
+-    let mut pending = model.start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
+-        .unwrap().issue().unwrap();
++    let mut pending = model
++        .start(HcsnQviFloor400RequestV1::decode(&request_bytes(&model, [14, 0])).unwrap())
++        .unwrap()
++        .issue()
++        .unwrap();
+     let initial = state_bytes(&pending.challenge.state);
+     pending.session.calls.physical.injected_error_after_ticks = Some(3);
+     let response = reply(&pending);
+-    let error = match pending.accept(response) { Err(error) => error, Ok(_) => panic!("injected error ignored") };
+-    assert_eq!((error.committed_ticks, error.calls.ticks().attempted, error.calls.ticks().completed,
+-        error.calls.attempted_units()), (0, 3, 3, 6));
+-    assert_eq!(state_bytes(error.last_committed_state.as_ref().unwrap()), initial);
++    let error = match pending.accept(response) {
++        Err(error) => error,
++        Ok(_) => panic!("injected error ignored"),
++    };
++    assert_eq!(
++        (
++            error.committed_ticks,
++            error.calls.ticks().attempted,
++            error.calls.ticks().completed,
++            error.calls.attempted_units()
++        ),
++        (0, 3, 3, 6)
++    );
++    assert_eq!(
++        state_bytes(error.last_committed_state.as_ref().unwrap()),
++        initial
++    );
+     assert_eq!(error.calls.paired_head().attempted, 0);
+ }
+--- tested/codex-rs/hepta-neuron/src/lib.rs
++++ final/codex-rs/hepta-neuron/src/lib.rs
+@@ -37,6 +37,11 @@
+ mod hcsn_qvi_boundary_output;
+ #[cfg(test)]
+ mod hcsn_qvi_execution_spy;
++mod hcsn_qvi_floor400;
++mod hcsn_qvi_floor400_contract;
++mod hcsn_qvi_floor400_ledger;
++mod hcsn_qvi_floor400_model;
++mod hcsn_qvi_floor400_session;
+ mod hcsn_qvi_initial_state;
+ mod hcsn_qvi_moment_policy;
+ mod hcsn_qvi_output_model;
+@@ -44,11 +49,6 @@
+ mod hcsn_qvi_root15_tree;
+ mod hcsn_qvi_tree400;
+ mod hcsn_qvi_tree400_ledger;
+-mod hcsn_qvi_floor400;
+-mod hcsn_qvi_floor400_contract;
+-mod hcsn_qvi_floor400_ledger;
+-mod hcsn_qvi_floor400_model;
+-mod hcsn_qvi_floor400_session;
+ #[cfg(test)]
+ mod hcsn_qvi_tree400_test_support;
+ pub mod hcsn_shadow_readout;

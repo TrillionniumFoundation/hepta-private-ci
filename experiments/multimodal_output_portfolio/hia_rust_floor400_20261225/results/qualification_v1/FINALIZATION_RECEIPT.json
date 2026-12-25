@@ -1,0 +1,68 @@
+{
+  "binary_unchanged": {
+    "bytes": 3594848,
+    "sha256": "c0f588d456dd8c4b438b37406af6cd468235e35efd5d8a35c8d9a5d73222de92"
+  },
+  "complete": true,
+  "final_source_retested": false,
+  "locks_unchanged": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    }
+  },
+  "original_qualification_archive": {
+    "bytes": 136200114,
+    "sha256": "d029734fc32b212e5eda1e8f6d623f90fdef120d0e35d78f94bebe843f4d764f"
+  },
+  "schema": "hepta.floor400.finalization.v1",
+  "science_calls": 0,
+  "steps": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T18:36:15.210763+00:00",
+      "stage": "scoped_fix",
+      "started_utc": "2026-12-25T18:36:03.100036+00:00",
+      "stderr": {
+        "bytes": 9402,
+        "sha256": "833784d3e5fb2d78b7608df6bd4481d52702497117b2cb77a1d284a6a05333fa"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 12.110754997003824
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T18:36:15.436755+00:00",
+      "stage": "scoped_fmt",
+      "started_utc": "2026-12-25T18:36:15.268663+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.16811665915884078
+    }
+  ],
+  "tests_rerun": 0,
+  "unrelated_changes_restored": []
+}

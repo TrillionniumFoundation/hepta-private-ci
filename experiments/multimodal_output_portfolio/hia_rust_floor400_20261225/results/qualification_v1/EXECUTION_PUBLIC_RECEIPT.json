@@ -1,0 +1,109 @@
+{
+  "confirmation_rows": 0,
+  "context_mass_caveat": "math.fsum rounds saved binary64 masses to 1.0 in each context; their exact rational sum is 1 - 2^-62. See independent read-only reconciliation.",
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "byteorder": "little",
+    "logical_cpu_count": 32,
+    "machine": "x86_64",
+    "numpy_imported": false,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "public_cloud_execution_claim": false,
+    "python": "3.14.4"
+  },
+  "final_source_retested": false,
+  "full_original_archive": {
+    "all_member_sha_crc_verified": true,
+    "bytes": 136200114,
+    "filename": "floor400_first_qualification_v1.original.private.zip",
+    "git_publish_raw_archive": false,
+    "manifest_entries": 1488,
+    "payload_files": 1488,
+    "private_host_paths_may_be_present": true,
+    "scientific_execution": false,
+    "sha256": "d029734fc32b212e5eda1e8f6d623f90fdef120d0e35d78f94bebe843f4d764f",
+    "zip_members": 1489
+  },
+  "hardware_acceleration_claim": false,
+  "learned_policy": false,
+  "native_float_executed_inside_hia": false,
+  "native_hia_binding": {
+    "bytes": 13720,
+    "fallback_used": false,
+    "linux_uapi_seal_constants": {
+      "F_ADD_SEALS": 1033,
+      "F_GET_SEALS": 1034,
+      "F_SEAL_GROW": 4,
+      "F_SEAL_SEAL": 1,
+      "F_SEAL_SHRINK": 2,
+      "F_SEAL_WRITE": 8
+    },
+    "native_calls_completed": 352,
+    "native_calls_started": 352,
+    "sealed_memfd": true,
+    "seals": 15,
+    "sha256": "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68",
+    "signature": "ctypes.c_uint8 -> ctypes.c_uint32",
+    "symbol": "floor_actor"
+  },
+  "new_contexts": 0,
+  "old_matrices_repeated": 0,
+  "outer_execution": {
+    "automatic_retry": false,
+    "child_spawned": true,
+    "child_wall_limit_seconds": 570,
+    "command_scope": "Frozen run_floor400_bridge.py, exact binary/package/source SHA, private absolute arguments retained in original archive",
+    "execution_stopped": true,
+    "exit_code": 0,
+    "new_cloud_allocation": false,
+    "schema": "hepta.rust-floor400.outer-execution.v1",
+    "single_affinity": 0,
+    "started_utc": "2026-12-25T18:23:20.473577+00:00",
+    "stderr.txt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.txt_sha256": "e391ac619fc6a2dcb31b04f32d81131fd434b2fa47b4c379fb55489cfbd4acf5",
+    "wall_seconds": 3.0724905820097774
+  },
+  "passed": true,
+  "profile": "hepta.hcsn.qvi.floor400.v1.rust-carry.ipc-hia-u8-u32.innovation.cap40",
+  "published_commit": "ff2a3a1c5882a8f931863ec4c6b67c8b066b6f0b",
+  "qualification_wall_seconds": 2.96684961207211,
+  "schema": "hepta.floor400.public-first-execution.v1",
+  "source_manifest_sha256": "e02e89a99278e0b4a48a7dea3dcc88108180f62791adb291222507312ab3f274",
+  "tested_binary": {
+    "bytes": 3594848,
+    "sha256": "c0f588d456dd8c4b438b37406af6cd468235e35efd5d8a35c8d9a5d73222de92"
+  },
+  "tests": {
+    "original_stderr": {
+      "bytes": 3207,
+      "sha256": "c01f2d6327be97d76db2fcbfc59943c1b460ebe2cb69da6d81a2f6593a9bf683"
+    },
+    "other_tests_filtered_out": 365,
+    "passed": 9,
+    "selected_ignored": 0,
+    "selector": "test(floor400_)"
+  },
+  "total_actual_elf_calls": 352,
+  "total_work": 3884,
+  "totals": {
+    "actual_qvi_ticks": 2832,
+    "compared_primary_coordinates": 146424,
+    "context_mass": [
+      1.0,
+      1.0
+    ],
+    "distinct_challenged_session_identities": 176,
+    "maximum_scaled_error": 1.3877787807814457e-16,
+    "mean_work": 6.53125,
+    "minimum_innovation_cdf_margin": 0.22098810790461998,
+    "negative_cases": 8,
+    "negative_native_calls": 4,
+    "negative_work": 28,
+    "positive_cases": 172,
+    "positive_native_calls": 348,
+    "positive_work": 3856
+  },
+  "training_updates": 0
+}
