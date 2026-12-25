@@ -1,0 +1,18 @@
+{
+  "qvi": {
+    "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/qvi_batch.py",
+    "blob_sha": "740f0f1cb1ce7e3231e62ab99c062a9fcda50e8a",
+    "code": "def sigmoid(x):\n    x = np.asarray(x, dtype=np.float64)\n    e = np.exp(-np.abs(x))\n    return np.where(x >= 0, 1 / (1 + e), e / (1 + e))\n\ndef sigmoid_derivative(x):\n    \"\"\"Match the retained native tangent even when sigmoid rounds to one.\"\"\"\n    e = np.exp(-np.abs(np.asarray(x, dtype=np.float64)))\n    return e / (1+e)**2\n"
+  },
+  "controlled_qvi": {
+    "path": "experiments/multimodal_output_portfolio/hepta_controlled_training_20261225/controlled_qvi.py",
+    "blob_sha": "df6aa785c4f14135ee46108f8dcd638b41baa36d",
+    "code": "def tanh_derivative(raw):\n    return 4*q.sigmoid_derivative(2*np.asarray(raw))\n"
+  },
+  "innovation_driver": {
+    "sha": "85a7ef46a0bb1e24f5753a4d8eefbaa7c3ee5f23",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/887c7e8139cacac1f154e58485311b3a47608164/experiments/multimodal_output_portfolio/hepta_innovation_ndu_20261225/innovation_driver.py"
+  },
+  "commit": "887c7e8139cacac1f154e58485311b3a47608164",
+  "note": "Verbatim named pure mathematical function excerpts; these are not a claim to execute the full frozen physical dependency closure."
+}
