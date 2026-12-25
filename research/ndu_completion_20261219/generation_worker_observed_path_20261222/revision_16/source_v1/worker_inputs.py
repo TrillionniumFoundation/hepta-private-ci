@@ -958,3 +958,125 @@ def retained_v14_oom(authority, deadline):
                 require(value["message"]["level"] == "warning", "v14_saved_diagnostic_not_error")
         require(counts == {"compiler-artifact":1174,"build-script-executed":104,"compiler-message":102},
                 "same_v14_partial_cargo_observation")
+        row["facts"] = {"observed_profile_passed":6,"new_forty_credit":0,
+            "compile_records":counts,"compile_build_finished":False,"compile_success":False,
+            "compile_receipt_present":False,"compile_process_group_absent":None,
+            "compile_wait_or_pipe_EOF_proved":False,"producer_RESULT_or_manifest_present":False,
+            "historical_source_before_after_available":False,"tree_files":10461,"tree_bytes":110392201,
+            "current_tree_still_requires_full_read":True,"published_cause":V14_CAUSE,
+            "global_writer_absence_proved":False,"past_six_not_counted_as_current":True}
+        require(len(json.dumps(row,sort_keys=True,separators=(",",":")).encode()) <= 16384,
+                "compact_v14_observation_not_embedded_raw_files")
+        row["complete"] = True
+        return row
+    except BaseException as exc:
+        row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+        raise
+
+
+RETAINED_V15 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15")
+V15_H = {"job_id":"1a2aed8650a-d253-29549","request_digest":"6f1dba61d2fef0b42e3c3660aec298175a087cc819e26d93d3c27f941183d6af","exit_code":-15,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":True}
+V15_CAUSE = {"publication":"0dd5f6a946e04bcb8c2742ed9db13a82039739cb","unit":"hepta-runtime-job-1a2aed8650a-d253-29549.service","invocation":"a6e6ac47d0384cca8cb1471f5e93cac7","unit_result":"oom-kill","memory_peak_bytes":4294967296,"memory_swap_peak_bytes":0,"journal":{"blob":"f7d590964486fa6876003e4378e7390c29d197dd","bytes":7562,"sha256":"c078256d4de82473d1e093813972d8983bcffd120e4f1cf8028b65c52c1aacd8","records":5},"precise_killed_crate":None,"all_compiler_process_groups_absent":None}
+V15_FILES = {
+    "PATCHED_TREE_MANIFEST.json":{"bytes":1782434,"sha256":"9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"},
+    "commands/compile_real_worker_host.argv.json":{"bytes":550,"sha256":"c2e4a5eec6d99398e67f3697581998b8ad1335056eb9cde9f4784d3a859ba22a"},
+    "commands/compile_real_worker_host.stderr.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "commands/compile_real_worker_host.stdin.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "commands/compile_real_worker_host.stdout.bin":{"bytes":1566811,"sha256":"d526fa02405683765c5f7bcc2e849c7ef9e4c0f992b054f202d1659a26aa414c"},
+    "commands/six_explicit_profile_tests.argv.json":{"bytes":551,"sha256":"530e2ab1e1cd0968c683bc01cd0c47940eb6021d6e061d6a73f2634a806d6508"},
+    "commands/six_explicit_profile_tests.receipt.json":{"bytes":19049,"sha256":"95f48b1e1f9532f9920bc74bb43fb26542cf82b30e8508b25ac8eb91438d500e"},
+    "commands/six_explicit_profile_tests.stderr.bin":{"bytes":796,"sha256":"3fbc82d7f68dbd237a77dc4ab09a7a4a1cf89417769ea10f01396b008eb5ba1d"},
+    "commands/six_explicit_profile_tests.stdin.bin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "commands/six_explicit_profile_tests.stdout.bin":{"bytes":680,"sha256":"c0d27bda2ccb190b292de6c751dd387ffb1094deb8858bb1083e5050ebc19a2f"},
+}
+V15_ABSENT = ("RESULT.json","OUTPUT_MANIFEST.json","commands/compile_real_worker_host.receipt.json")
+
+
+def retained_v15_oom(authority, deadline):
+    slot = ("retained_v15_oom_after" if "retained_v15_oom_before" in INPUTS
+            else "retained_v15_oom_before")
+    require(slot not in INPUTS, "two_v15_oom_observation_passes")
+    output = RETAINED_V15/"validation_run_v1"
+    row = {"root":str(RETAINED_V15),"actual_H":V15_H,"complete":False,
+           "observations":{},"absent":{},"facts":None,"active":None,"first_error":None}
+    INPUTS[slot] = row
+    try:
+        require(authority["retained_v15_H"] == V15_H and
+                type(authority["retained_v15_H"]["exit_code"]) is int and
+                authority["retained_v15_outputs"] == V15_FILES and
+                authority["retained_v15_absent"] == list(V15_ABSENT) and
+                authority["retained_v15_published_cause"] == V15_CAUSE,
+                "exact_oom_v15_root_status_and_observed_files")
+        require(INPUTS["retained_v14_oom_before"]["complete"] and
+                V15_FILES["PATCHED_TREE_MANIFEST.json"] == V14_FILES["PATCHED_TREE_MANIFEST.json"],
+                "same_v15_manifest_as_verified_v14_tree")
+        if slot.endswith("_after"):
+            require(INPUTS["retained_v15_oom_before"]["complete"], "complete_v15_oom_before")
+        data = {}
+        for name, wanted in V15_FILES.items():
+            row["active"] = name
+            path = output/name
+            found, raw, observed = read_file(path,deadline,wanted["bytes"],keep=True)
+            row["observations"][str(path)] = {"pin":found,"metadata":observed}
+            require(found == wanted, "same_observed_oom_file:"+name)
+            data[name] = raw
+        row["active"] = None
+        for name in V15_ABSENT:
+            row["absent"][name] = not os.path.lexists(output/name)
+            require(row["absent"][name], "v15_producer_or_compile_receipt_still_absent:"+name)
+        profile = json.loads(data["commands/six_explicit_profile_tests.receipt.json"])
+        profile_argv = json.loads(data["commands/six_explicit_profile_tests.argv.json"])
+        compile_argv = json.loads(data["commands/compile_real_worker_host.argv.json"])
+        require(profile["returncode"] == 0 and type(profile["returncode"]) is int and
+                all(profile[k] is True for k in
+                    ("started","passed","wait_returned","waitpid_ECHILD","process_group_absent")) and
+                profile["first_error"] is None and profile["cleanup_error"] is None and
+                profile["eof"] == {"stdout":True,"stderr":True} and
+                profile["argv"] == profile_argv["argv"] and
+                profile["original_owner_sha256"] ==
+                    "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+                "v15_only_six_profile_command_has_actual_closed_receipt")
+        for stream in ("stdout","stderr"):
+            pin = V15_FILES["commands/six_explicit_profile_tests."+stream+".bin"]
+            require(profile["observed_bytes"][stream] == profile["retained_log_bytes"][stream] == pin["bytes"] and
+                    profile["observed_sha256"][stream] == pin["sha256"], "v15_profile_streams_match_receipt")
+        from worker_checks import PROFILE_NAMES
+        lines = data["commands/six_explicit_profile_tests.stdout.bin"].decode("utf-8","strict").splitlines()
+        names = [line[5:-7] for line in lines if line.startswith("test ") and line.endswith(" ... ok")]
+        require(len(names) == 6 and sorted(names) == sorted(PROFILE_NAMES) and
+                "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.04s" in lines,
+                "original_v15_six_names_not_new_forty")
+        require(profile_argv["cwd"] == compile_argv["cwd"] == str(TREE/"codex-rs") and
+                profile_argv["stdin_bytes"] == compile_argv["stdin_bytes"] == 0 and
+                compile_argv["argv"] == [
+                    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+                    "test","--locked","--offline","-p","codex-hepta-infer-worker-host",
+                    "--test","generation_execution","--lib","--no-run","--profile","ci-test",
+                    "--target","x86_64-unknown-linux-gnu","-j","1","--message-format=json"],
+                "v15_historical_serial_argv_is_not_rewritten")
+        counts = {"compiler-artifact":0,"build-script-executed":0,"compiler-message":0}
+        rows = data["commands/compile_real_worker_host.stdout.bin"].decode("utf-8","strict").splitlines()
+        require(len(rows) == 1380, "v15_saved_partial_compile_record_count")
+        for encoded in rows:
+            check_time(deadline)
+            value = json.loads(encoded)
+            require(value["reason"] in counts, "v15_no_build_finished_or_other_record")
+            counts[value["reason"]] += 1
+            if value["reason"] == "compiler-message":
+                require(value["message"]["level"] == "warning", "v15_saved_diagnostic_not_error")
+        require(counts == {"compiler-artifact":1174,"build-script-executed":104,"compiler-message":102},
+                "same_v15_partial_cargo_observation")
+        row["facts"] = {"observed_profile_passed":6,"new_forty_credit":0,
+            "compile_records":counts,"compile_build_finished":False,"compile_success":None,
+            "compile_receipt_present":False,"compile_process_group_absent":None,
+            "compile_wait_or_pipe_EOF_proved":False,"producer_RESULT_or_manifest_present":False,
+            "historical_source_before_after_available":False,"tree_files":10461,"tree_bytes":110392201,
+            "current_tree_still_requires_full_read":True,"published_cause":V15_CAUSE,
+            "global_writer_absence_proved":False,"past_six_not_counted_as_current":True}
+        require(len(json.dumps(row,sort_keys=True,separators=(",",":")).encode()) <= 16384,
+                "compact_v15_observation_not_embedded_raw_files")
+        row["complete"] = True
+        return row
+    except BaseException as exc:
+        row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+        raise
