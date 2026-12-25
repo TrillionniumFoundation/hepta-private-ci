@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.prepared400.first-qualification-summary.v1",
+  "status": "passed",
+  "source_commit": "c777c1633d113741199349c795f5165fac7de94b",
+  "source_manifest_sha256": "da5cf32e601e1fdeeac229607d5699ff1eb65cdf627ff67972167d3ca32e65c2",
+  "first_attempt_only": true,
+  "synthetic_observations_per_model": 4,
+  "trained_models": [
+    "cold_joint_seed17_step240",
+    "warm_joint_seed17_step240"
+  ],
+  "routes_per_observation": 7,
+  "new_tests": {
+    "run": 6,
+    "passed": 6,
+    "old_tests_filtered_out": 350,
+    "rerun_after_fix_fmt": false
+  },
+  "native": {
+    "cases": 56,
+    "all_exit_zero": true,
+    "binary": {
+      "bytes": 16757576,
+      "sha256": "aefd23a4f14494b543ea545895b27704e1047ee4d06f14eaf3c01b4fd6be5cdc"
+    },
+    "runner_wall_seconds": 0.6099019469693303,
+    "native_run_receipt": {
+      "bytes": 29425,
+      "sha256": "d971fab99c1c7fef8ec849df569ab28a7eee6fc10806d5bdab1eccb3a8c2a390"
+    },
+    "test_build_steps": [
+      {
+        "command": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-neuron",
+          "-E",
+          "test(prepared400_)"
+        ],
+        "elapsed_seconds": 12.783899066969752,
+        "exit_code": 0,
+        "finished_unix": 1798211882.4369237,
+        "started_unix": 1798211869.6530223,
+        "stderr": {
+          "bytes": 2875,
+          "sha256": "c8f478218ee321c9f1d86c66458e0f7278333fb2a247d249193d242cbed48781"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "step": "new_tests"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "hcsn_qvi_prepared400_probe"
+        ],
+        "elapsed_seconds": 0.3539038929156959,
+        "exit_code": 0,
+        "finished_unix": 1798211882.7911525,
+        "started_unix": 1798211882.4372454,
+        "stderr": {
+          "bytes": 556,
+          "sha256": "26c10bad495a078245ef4e39594adf524fec7e0681bca8724b27346829842321"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "step": "new_probe_build"
+      }
+    ]
+  },
+  "numpy": {
+    "completed_cases": 56,
+    "compared_continuous_coordinates": 53368,
+    "fixed_scaled_tolerance": 1e-10,
+    "maximum_scaled_error": 3.798476924587045e-15,
+    "environment": {
+      "numpy": "2.3.5",
+      "pillow": "13.0.0",
+      "python": "3.12.16"
+    },
+    "wall_seconds": 1.1406151569999565,
+    "reference_forward_calls": 56,
+    "dataset_rows_read": 0,
+    "optimizer_updates": 0,
+    "caller_declared_test_count_attested": false,
+    "universal_bitwise_equivalence_claimed": false
+  },
+  "route_case_counts": {
+    "0": 8,
+    "1": 8,
+    "2": 8,
+    "3": 8,
+    "4": 8,
+    "5": 8,
+    "6": 8
+  },
+  "cap39_cases": 6,
+  "minimum_reference_token_cdf_margin": 0.048089105317166425,
+  "maximum_token_cdf_difference": 1.1102230246251565e-15,
+  "exact_matches": [
+    "u8 pixels",
+    "sampled token",
+    "route",
+    "model/input bindings",
+    "integer tariff and remaining budget"
+  ],
+  "field_maximum_scaled_errors": {
+    "boundary_features": 8.881784197001252e-16,
+    "encoded": 8.881784197001252e-16,
+    "event_count": 4.440892098500626e-16,
+    "image": 4.440892098500626e-16,
+    "initial_state": 2.0539125955565396e-15,
+    "logits": 3.798476924587045e-15,
+    "maximum_mass_error": 5.551115123125783e-16,
+    "root_features": 8.881784197001252e-16,
+    "state": 2.0539125955565396e-15,
+    "token_probabilities": 9.992007221626409e-16
+  },
+  "limits": [
+    "Four previously specified synthetic inputs; no dataset validation or utility improvement claim.",
+    "One prepared carry; caller-declared external test counts are not attested.",
+    "Native emits u8; Python encodes and checks the retained PNGs.",
+    "Old 350 tests, 72-probe matrix and 1024 replay not rerun.",
+    "Final fix/fmt bytes are separate and not retested."
+  ],
+  "source_replay_requirement": "Materialize this slice and Python reference from c777c163 or its retained closure. The native whole-crate baseline is separately bound by TESTED_SOURCE_MANIFEST and the prior 350 qualification originals. Publishing final Rust changes causes the old source_identity to reject a mixed HEAD by design. Do not change the frozen manifest to claim final bytes were tested. New execution of final bytes requires a distinct identity and the normal gate."
+}
