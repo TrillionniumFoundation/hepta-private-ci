@@ -317,7 +317,7 @@ print(json.dumps(report))
         self.assertNotEqual(env["RUSTC"], str(self.rustup_shim))
         self.assertNotIn("RUSTC_WORKSPACE_WRAPPER", env)
         trace = [json.loads(line) for line in Path(env["NATIVE_POLICY_TRACE"]).read_text().splitlines()]
-        self.assertEqual([row["stage"] for row in trace], ["configure", "verify"])
+        self.assertEqual([row["stage"] for row in trace], ["configure", "refresh", "build", "verify"])
         built = next(row for row in run.summary["stages"] if row["name"] == "native-agentd-codex-build")
         self.assertEqual(built["command"], codex_cli_command(True))
         self.assertEqual(trace[-1]["cargo_log"], built["stdout"])
@@ -326,10 +326,41 @@ print(json.dumps(report))
         self.assertTrue(admit_codex_cli(stage["result"], True)["unchanged"])
         self.assertEqual(run.finish(), 0)
 
+    def test_native_cli_rebuilds_cached_defining_crate_before_owner_compile(self):
+        run, environment, _ = self.worker_runner()
+        target = Path(run.summary["cargo_targets"]["native"])
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "libsimilar_fixture.rlib").write_bytes(b"previous owner policy artifact")
+        environment["CARGO_TARGET_DIR"] = str(target)
+        env, stage = prepare_codex_cli(run, self.repo, True, environment, ())
+        self.assertEqual(stage["status"], "passed", run.summary)
+        refreshed = next(row for row in run.summary["stages"]
+                         if row["name"] == "native-agentd-codex-policy-defining-crate-refresh")
+        self.assertEqual(refreshed["command"],
+                         ["cargo", "clean", "--locked", "-p", "similar", "--target-dir", str(target)])
+        self.assertTrue(admit_codex_cli(stage["result"], True)["unchanged"])
+        trace = [json.loads(line) for line in Path(env["NATIVE_POLICY_TRACE"]).read_text().splitlines()]
+        self.assertEqual([row["stage"] for row in trace], ["configure", "refresh", "build", "verify"])
+        self.assertEqual(run.finish(), 0)
+
+    def test_failed_native_defining_refresh_blocks_cli_and_preserves_independent_owner(self):
+        run, _, env, stage = self.native_cli({"FAIL_NATIVE_REFRESH": "1"})
+        refreshed = next(row for row in run.summary["stages"]
+                         if row["name"] == "native-agentd-codex-policy-defining-crate-refresh")
+        self.assertEqual((refreshed["status"], refreshed["returncode"]), ("failed", 68))
+        self.assertEqual(stage["status"], "blocked")
+        self.assertNotIn(CLI_ENVIRONMENT, env)
+        self.assertFalse((run.output / "agentd-codex/native/codex").exists())
+        trace = [json.loads(line) for line in Path(env["NATIVE_POLICY_TRACE"]).read_text().splitlines()]
+        self.assertEqual([row["stage"] for row in trace], ["configure", "refresh"])
+        independent = run.stage("independent-owner", [sys.executable, "-c", "pass"], cwd=self.repo)
+        self.assertEqual(independent["status"], "passed")
+        self.assertEqual(run.finish(), 1)
+
     def test_native_configuration_failure_blocks_build_and_real_consumers(self):
         run, _, env, stage = self.native_cli({"FAIL_NATIVE_CONFIG": "1"})
         self.assertEqual([row["status"] for row in run.summary["stages"]],
-                         ["passed", "failed", "blocked", "blocked"])
+                         ["passed", "failed", "blocked", "blocked", "blocked"])
         self.assertNotIn(CLI_ENVIRONMENT, env)
         consumer = run.stage("worker-tests", [sys.executable, "-c", "raise SystemExit(99)"],
                              cwd=self.repo, depends=(stage,))
@@ -394,20 +425,41 @@ print(json.dumps(report))
 import json, os, sys
 from pathlib import Path
 assert "HEPTA_COGNITIVE_TEST_CODEX_EXE" not in os.environ
+target = Path(os.environ["CARGO_TARGET_DIR"])
+target.mkdir(parents=True, exist_ok=True)
+def trace(stage):
+    with Path(os.environ["NATIVE_POLICY_TRACE"]).open("a") as output:
+        output.write(json.dumps({"stage": stage, "target": str(target)}) + "\n")
+if sys.argv[1:2] == ["clean"]:
+    assert sys.argv[1:] == ["clean", "--locked", "-p", "similar", "--target-dir", str(target)]
+    trace("refresh")
+    if os.environ.get("FAIL_NATIVE_REFRESH") == "1":
+        raise SystemExit(68)
+    (target / "libsimilar_fixture.rlib").unlink(missing_ok=True)
+    raise SystemExit(0)
 if os.environ.get("FAIL_CLI_BUILD") == "1":
     raise SystemExit(27)
 native = "--features" in sys.argv
-target = Path(os.environ["CARGO_TARGET_DIR"])
-target.mkdir(parents=True, exist_ok=True)
+if native:
+    config = Path(os.environ["CODEX_HIA_SIMILAR_POLICY_CONFIG"])
+    policy = json.loads(config.read_text())
+    assert policy["rustc"] == os.environ["RUSTC"]
+    assert Path(os.environ["RUSTC_WRAPPER"]).name == "similar_policy.py"
+    defining = target / "libsimilar_fixture.rlib"
+    receipt = Path(policy["receipt_root"]) / "defining-fixture.json"
+    trace("build")
+    # Model Cargo reusing a real dependency while a new policy root is empty.
+    if defining.exists() and not receipt.exists():
+        print("missing defining-crate policy receipt", file=sys.stderr)
+        raise SystemExit(74)
+    defining.write_bytes(b"actual fixture defining artifact")
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    receipt.write_text(json.dumps({"artifact": str(defining), "config": str(config)}))
 binary = target / "codex"
 binary.write_text("#!" + sys.executable + "\nprint(" + repr("native" if native else "default") + ")\n")
 binary.chmod(0o755)
 if native:
-    config = Path(os.environ["CODEX_HIA_SIMILAR_POLICY_CONFIG"])
-    assert json.loads(config.read_text())["rustc"] == os.environ["RUSTC"]
-    assert Path(os.environ["RUSTC_WRAPPER"]).name == "similar_policy.py"
     (target / "libcodex_apply_patch_fixture.rlib").write_bytes(b"actual fixture native consumer")
-    (target / "libsimilar_fixture.rlib").write_bytes(b"actual fixture defining artifact")
 artifact = {"reason": "compiler-artifact", "manifest_path": str(Path.cwd() / "cli/Cargo.toml"),
             "target": {"name": "codex", "kind": ["bin"]}, "profile": {"test": False},
             "features": ["hia-native"] if native else [], "fresh": False,

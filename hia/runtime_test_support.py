@@ -228,6 +228,15 @@ def prepare_codex_cli(run, repo, native, environment, dependencies, *, consumer=
         if configured["status"] == "passed":
             env.update(configured["result"]["environment"])
         dependencies = (*dependencies, configured)
+        # This configuration has its own receipt root. A cached similar from a
+        # previous owner cannot supply this root's defining-compiler evidence.
+        # Rebuild only the original defining crate in the selected native target;
+        # its wrapper must publish a fresh receipt before compiling the CLI.
+        refreshed = run.stage(prefix + "-policy-defining-crate-refresh",
+            ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
+             env["CARGO_TARGET_DIR"]], cwd=repo / "codex-rs", env=env,
+            depends=dependencies)
+        dependencies = (*dependencies, refreshed)
     built = run.stage(prefix + "-build", codex_cli_command(native),
                       cwd=repo / "codex-rs", env=env, depends=dependencies,
                       check=lambda item: bind_codex_cli(repo, Path(item["stdout"]),
