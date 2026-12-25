@@ -259,7 +259,8 @@ fn decode_inputs(
         profile_bytes: Digest32::of_bytes(&profile_bytes).to_string(),
         trust_bytes: Digest32::of_bytes(&trust_bytes).to_string(),
         profile,
-        trust: TextTrust::from_original_bytes(&trust_bytes, identity).map_err(io::Error::other)?,
+        trust: TextTrust::from_original_file(trust, &trust_bytes, identity, uid, gid)
+            .map_err(io::Error::other)?,
     })
 }
 

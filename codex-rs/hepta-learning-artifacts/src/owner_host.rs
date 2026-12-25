@@ -110,6 +110,8 @@ mod owner_current_store;
 mod owner_observation;
 #[path = "owner_revocation_host.rs"]
 mod revocation;
+#[path = "owner_revocation_current.rs"]
+mod revocation_current;
 #[path = "owner_revocation_persistence.rs"]
 mod revocation_persistence;
 use checkpoint_codec::decode_checkpoint;
@@ -582,6 +584,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
             || withdrawal_registry.scope_digest()
@@ -610,6 +613,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryAppendReceipt, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         let admission = &transaction.intent().admission;
         let v2 = &admission.validated_manifest.manifest;
         if v2.producer_id != writer.producer_id {
@@ -671,6 +675,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         self.require_original_publication_checkpoint(
             transaction,
             ArtifactPublicationPhaseV1::Prepared,
@@ -736,6 +741,7 @@ impl LearningArtifactOwnerHost {
         binding: Digest32,
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.ensure_registry_durable_inner(transaction, registry, withdrawal_registry, binding, now)
     }
@@ -749,6 +755,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         self.require_original_publication_checkpoint(
             transaction,
             ArtifactPublicationPhaseV1::PayloadDurable,
@@ -795,6 +802,7 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.ensure_witness_durable_inner(transaction, signed, withdrawal_registry, now)
     }
@@ -807,6 +815,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         self.require_original_publication_checkpoint(
             transaction,
             ArtifactPublicationPhaseV1::RegistryDurable,
@@ -906,6 +915,7 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.acknowledge_inner(transaction, withdrawal_registry, now)
     }
@@ -917,6 +927,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         self.require_original_publication_checkpoint(
             transaction,
             ArtifactPublicationPhaseV1::WitnessDurable,
@@ -1096,6 +1107,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_settled_revocations()?;
         let recovery = self
             .recover_publication(&snapshot.intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;

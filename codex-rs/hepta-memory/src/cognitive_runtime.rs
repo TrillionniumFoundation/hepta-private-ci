@@ -1,5 +1,6 @@
 use std::collections::BTreeSet;
 use std::fmt;
+use std::path::Path;
 use std::str::FromStr;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -761,6 +762,7 @@ async fn retrieve_federated_product(
                 owner_layout: &owner_layout,
                 consumer_agent_id,
                 expected_capability: reader.capability(),
+                expected_owner_database_path: reader.owner_database_path(),
                 logical_start_ms,
                 started_at,
             };
@@ -870,7 +872,7 @@ async fn retrieve_federated_product(
     ))
 }
 
-async fn collect_discovery_outcomes<S, T>(
+pub(super) async fn collect_discovery_outcomes<S, T>(
     discovery: S,
     expected_outcomes: usize,
     deadline: tokio::time::Instant,
@@ -1214,6 +1216,7 @@ struct ProductReaderAuthority<'a> {
     owner_layout: &'a HeptaAgentLayout,
     consumer_agent_id: &'a AgentId,
     expected_capability: &'a FederationCapability,
+    expected_owner_database_path: &'a Path,
     logical_start_ms: u64,
     started_at: Instant,
 }
@@ -1248,7 +1251,10 @@ impl FederationAuthorityV2 for ProductReaderAuthority<'_> {
                 .find(|reader| reader.capability().id() == self.expected_capability.id());
             let state = match current {
                 None => FederationAuthorityStateV2::Revoked,
-                Some(reader) if reader.capability() == self.expected_capability => {
+                Some(reader)
+                    if reader.capability() == self.expected_capability
+                        && reader.owner_database_path() == self.expected_owner_database_path =>
+                {
                     FederationAuthorityStateV2::Current
                 }
                 Some(_) => FederationAuthorityStateV2::StaleGeneration,
@@ -1309,12 +1315,22 @@ fn build_product_query_and_lease(
     let scope_digest =
         domain_digest32(b"hepta.memory-federation.product-scope.v2", &[&scope_bytes]);
     let purpose_digest = Digest32::of_bytes(PRODUCT_FEDERATION_PURPOSE);
+    let owner_database_generation = reader
+        .owner_database_path()
+        .file_name()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| {
+            CognitiveStoreError::Corrupt(
+                "memory federation owner generation has no canonical UTF-8 filename".to_string(),
+            )
+        })?;
     let generation_vector_digest = domain_digest32(
         b"hepta.memory-federation.product-generation.v2",
         &[
             capability.id().as_str().as_bytes(),
             &capability.generation().to_be_bytes(),
             &capability.revision().to_be_bytes(),
+            owner_database_generation.as_bytes(),
         ],
     );
     let query_digest = Digest32::of_bytes(request.query().as_bytes());

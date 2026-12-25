@@ -58,6 +58,9 @@ const MAX_QUEUED_MUTATIONS: usize = 64;
 #[path = "owner_maintenance.rs"]
 mod maintenance;
 
+#[path = "owner_health.rs"]
+mod health;
+
 type AuthorityCommand = Box<dyn FnOnce() -> Pin<Box<dyn Future<Output = ()> + Send>> + Send>;
 
 struct AuthorityState {

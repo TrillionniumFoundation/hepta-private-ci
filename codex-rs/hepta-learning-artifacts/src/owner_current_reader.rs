@@ -376,3 +376,50 @@ impl ArtifactOwnerStoreReader<'_> {
         Ok(())
     }
 }
+
+impl ArtifactOwnerCurrentReaderV1 {
+    /// Read CURRENT only after checking the real parent snapshots and complete
+    /// V2 revocation phase chains under the existing observation fence.
+    /// This explicit profile creates no files and fails while any operation is
+    /// pending. Historical receipts are verified at acknowledgement time; the
+    /// latest head still requires current authority at the supplied time.
+    pub fn current_registry_view_with_revocation_proof(
+        &self,
+        now: u64,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let opened = if self.observation_fence.is_none() {
+            Some(super::owner_observation::open_existing(&self.root)?)
+        } else {
+            None
+        };
+        let pinned = self
+            .observation_fence
+            .as_ref()
+            .or(opened.as_ref())
+            .ok_or(ArtifactOwnerHostError::CurrentObservationFence)?;
+        let deadline =
+            std::time::Instant::now() + std::time::Duration::from_millis(/*millis*/ 250);
+        let _guard = loop {
+            match super::owner_observation::acquire_exclusive(&self.root, pinned) {
+                Ok(guard) => break guard,
+                Err(ArtifactOwnerHostError::CurrentObservationBusy)
+                    if std::time::Instant::now() < deadline =>
+                {
+                    std::thread::sleep(std::time::Duration::from_millis(/*millis*/ 2));
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        let store = ArtifactOwnerStoreReader {
+            maximum_directory_entries: MAX_HEAD_RECORDS * 5,
+            ..self.store_reader()
+        };
+        let checked = super::revocation_current::validate_reader_store(&store, now)?;
+        let (view, current) = store.current_registry_view(now)?;
+        if current.signed != checked {
+            return Err(ArtifactOwnerHostError::CurrentHeadConflict);
+        }
+        super::owner_observation::validate_pinned(&self.root, pinned)?;
+        Ok(view)
+    }
+}

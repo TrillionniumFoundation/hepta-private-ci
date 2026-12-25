@@ -192,7 +192,7 @@ pub(crate) async fn submit(
     require_ready(state)?;
     let current = host.trust(state)?;
     message
-        .authenticate(
+        .authenticate_verified(
             &current.issuer()?,
             host.scope,
             Digest32::of_bytes(&body),

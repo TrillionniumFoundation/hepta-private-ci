@@ -776,7 +776,7 @@ pub(crate) fn authentication_is_current(
         },
         signature: auth.signature.into(),
     };
-    match message.authenticate(
+    match message.authenticate_verified(
         &issuer,
         objective_scope(identity),
         auth.signed_body_digest,

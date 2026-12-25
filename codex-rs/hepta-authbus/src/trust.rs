@@ -29,6 +29,9 @@ pub struct IssuerSpec {
     pub verifying_key: AuthBusVerifyingKey,
 }
 
+/// Read model for the durable registry. Production mutations resolve their
+/// current issuer in the owner store; this value cannot construct a
+/// VerifiedIssuerHandle through the public API.
 #[derive(Clone, Debug)]
 pub struct IssuerRecord {
     pub issuer_id: StableId,
@@ -37,6 +40,32 @@ pub struct IssuerRecord {
     pub verifying_key: AuthBusVerifyingKey,
     pub state: IssuerLifecycleState,
     pub revision: u64,
+}
+
+impl IssuerRecord {
+    pub fn issuer_id(&self) -> &StableId {
+        &self.issuer_id
+    }
+
+    pub fn purpose(&self) -> IssuerPurpose {
+        self.purpose
+    }
+
+    pub fn key_epoch(&self) -> Generation {
+        self.key_epoch
+    }
+
+    pub fn state(&self) -> IssuerLifecycleState {
+        self.state
+    }
+
+    pub fn revision(&self) -> u64 {
+        self.revision
+    }
+
+    pub fn signing_identity_digest(&self) -> Digest32 {
+        Digest32::of_bytes(&self.verifying_key.to_bytes())
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

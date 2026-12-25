@@ -14,6 +14,7 @@ use crate::push_id;
 
 /// Registration obtained from the host's trusted identity/policy store, never
 /// from the message being admitted. Revocation must be refreshed for each call.
+#[derive(Clone, Debug)]
 pub struct IssuerRegistration {
     pub issuer_id: StableId,
     pub key_epoch: Generation,
@@ -89,6 +90,21 @@ impl SignedMessage {
                 expires_at_ms: self.claims.expires_at_ms,
             },
         )
+    }
+
+    /// Authenticate against an immutable snapshot from the retained owner or
+    /// private file registry. Callers refresh the snapshot at each admission.
+    pub fn authenticate_verified(
+        &self,
+        issuer: &crate::VerifiedIssuerHandle,
+        expected_scope: Digest32,
+        expected_payload: Digest32,
+        now_ms: u64,
+    ) -> Result<AuthenticatedMessage, Error> {
+        if issuer.purpose() != crate::IssuerPurpose::Message {
+            return Err(Error::IssuerMismatch);
+        }
+        self.authenticate(issuer, expected_scope, expected_payload, now_ms)
     }
 
     pub fn authenticate(

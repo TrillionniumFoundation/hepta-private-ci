@@ -138,6 +138,7 @@ pub use procedure_evidence::ProcedureTraceStepV1;
 pub use production::CurrentAuthenticatedOutcomeV1;
 pub use production::CurrentOutcomeHostClockV1;
 pub use production::DatasetFreezePlanV2;
+pub use production::DatasetHistoryReplayBoundsV1;
 pub use production::FeedbackProjectionError;
 pub use production::FeedbackReplayProfileV1;
 pub use production::FreshAcknowledgedInputReservationV1;

@@ -87,6 +87,12 @@ jobs:
           python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/model-input.json" --minimum-tests 1
           -- just test --locked -p codex-hepta-memory-extension --lib -E 'test(cognitive::federation)' --retries 0
 
+      - name: Test physical HTTP final-use guard
+        working-directory: codex-rs
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/physical-final-use.json" --minimum-tests 1
+          -- cargo test --locked -p codex-core --test all final_use_guard_runs_after_policy_admission_and_before_http_dispatch
+
       - name: Check Agentd and App Server composition
         working-directory: codex-rs
         run: >-
@@ -217,6 +223,12 @@ jobs:
         run: >-
           python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/model-input.json" --minimum-tests 1
           -- just test --locked -p codex-hepta-memory-extension --lib -E 'test(cognitive::federation)' --retries 0
+
+      - name: Test physical HTTP final-use guard on merge candidate
+        working-directory: codex-rs
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/physical-final-use.json" --minimum-tests 1
+          -- cargo test --locked -p codex-core --test all final_use_guard_runs_after_policy_admission_and_before_http_dispatch
 
       - name: Check Agentd and App Server composition on merge candidate
         working-directory: codex-rs

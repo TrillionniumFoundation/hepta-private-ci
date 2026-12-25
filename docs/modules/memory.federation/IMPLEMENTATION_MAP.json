@@ -29,7 +29,10 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "execute_once",
@@ -37,7 +40,12 @@
       "delegatedCallees": [
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
-        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/hepta-memory/src/cognitive_federation.rs",
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_windows.rs",
+        "codex-rs/app-server/src/lib.rs"
       ],
       "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     },
@@ -58,7 +66,7 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Qualify the exact final composed source and merge candidate. The recorded 825 native and 16 wire cases are separate frozen observations, not a final-tree pass.",
+    "Refresh the explicit source observation through the existing map migration after normal candidate publication, then qualify the exact final source and merge candidate, including the original physical HTTP final-use regression. The recorded 825 native and 16 wire cases and the original convergence local record are separate frozen observations, not a final-tree pass.",
     "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
   ],
   "externalEvidenceGates": [
@@ -116,13 +124,20 @@
       "bounded_concurrent_peer_fanout_one_global_horizon",
       "peer_truncation_and_owner_candidate_omission_visibility",
       "typed_failure_coverage_bound_to_result_and_attachment",
-      "dispatch_contract_aligned_final_use_revocation_semantics"
+      "dispatch_contract_aligned_final_use_revocation_semantics",
+      "active_owner_database_generation_binding",
+      "recovered_owner_predecessor_reader_fencing",
+      "missing_active_pointer_no_legacy_fallback",
+      "recovered_owner_revoke_correction_forget_regressions",
+      "bounded_incremental_discovery_completion",
+      "healthy_owner_result_retention_beside_bad_or_stalled_owner"
     ],
     "productCallsites": [
       "codex-rs/hepta-agentd/src/runtime.rs",
       "codex-rs/hepta-memory/src/cognitive_runtime.rs",
       "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
-      "codex-rs/app-server/src/lib.rs"
+      "codex-rs/app-server/src/lib.rs",
+      "codex-rs/hepta-memory/src/cognitive_federation.rs"
     ],
     "evidencePaths": [
       ".github/workflows/memory-federation-v2-final-verify.yml",
@@ -140,9 +155,13 @@
       "docs/modules/MODULE_DOCS.json",
       "qualification/module-execution-dossiers/DETAILS.json",
       "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
-      "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
+      "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs",
+      "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "codex-rs/hepta-memory/src/cognitive_store_windows.rs",
+      "qualification/memory-federation/LOCAL_QUALIFICATION.md"
     ],
-    "note": "Frozen execution observations are separate. Product cancellation safety uses host future-drop propagation; explicit receipt attribution remains open. No cross-host transport, productExecutionProved, acceptance, activation or release is claimed.",
+    "note": "Frozen execution observations are separate. Product cancellation safety uses host future-drop propagation; explicit receipt attribution remains open. No cross-host transport, productExecutionProved, acceptance, activation or release is claimed. The candidate source restoration follows the owner's validated active database generation and fences predecessor readers after recovery, including revoke/correct/forget and missing-pointer cases. The current host-profile budget and bounded concurrency are retained. The candidateHead, candidateTree and observedAtHead fields remain frozen historical provenance; they are not a claim that this restored content has already been published or executed.",
     "metadataOnlyPaths": [
       "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
       "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
@@ -154,6 +173,21 @@
       "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
       "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
       "meaning": "historical unqualified candidate; not current main and not renewed execution evidence"
+    },
+    "sourceRestoration": {
+      "historicalSource": {
+        "commit": "2f2d84401369f2223bf20716e09719ed6ccd6ab3",
+        "tree": "b69e5249f363497051e27654d555f9780e78d589",
+        "parent": "9d7147f7d745a8edad99fb892751da536ef1e009"
+      },
+      "currentBasis": {
+        "commit": "ec0844968cb3c1bc9b8e5ee970cb8b13ee413e4d",
+        "tree": "d638b2d2a940d4a8fd2260e1b6b2d4c16420b737"
+      },
+      "status": "source_candidate_pending_published_observation_and_exact_execution",
+      "historicalRecord": "qualification/memory-federation/LOCAL_QUALIFICATION.md",
+      "currentHostProfile": "Existing validated MemoryFederationHostProfile retained; default two seconds total, one second discovery, architecture maximum 30 seconds total.",
+      "publicationBoundary": "sourceObjects bind candidate content only; use the existing explicit map migration against the real published commit to refresh observedAtHead before qualification. No commit or execution result is invented."
     }
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
@@ -162,16 +196,23 @@
     "tree": "45cee3bfbb68d0c824e516149fc5f33a57cddd44"
   },
   "observedSourcePaths": [
+    ".github/workflows/memory-federation-v2-final-verify.yml",
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
+    "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs",
     "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
     "codex-rs/hepta-agentd/src/runtime.rs",
     "codex-rs/hepta-memory-federation",
     "codex-rs/hepta-memory-federation-wire",
     "codex-rs/hepta-memory-federation/src/v2.rs",
     "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_federation.rs",
+    "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_runtime.rs",
     "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_store.rs",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+    "codex-rs/hepta-memory/src/cognitive_store_windows.rs",
     "docs/modules/memory.federation/TECHNICAL.md"
   ],
   "productCallers": [
@@ -184,16 +225,43 @@
       "sourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
       "nativeSymbol": "CombinedCognitiveEphemeralContributor",
       "state": "final_use_revalidated_local_owner_federation"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+      "nativeSymbol": "retrieve_product_federated",
+      "state": "active_owner_generation_bound_bounded_product_retrieval"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+      "nativeSymbol": "revalidate_product_federated_batch",
+      "state": "active_owner_generation_bound_batch_final_use_revalidation"
+    },
+    {
+      "sourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "nativeSymbol": "FederatedFinalUseGuard",
+      "state": "physical_send_currentness_guard"
     }
   ],
   "sourceObjects": [
+    {
+      "path": ".github/workflows/memory-federation-v2-final-verify.yml",
+      "object": "22cfda719832d48087da5253027ca50f7a169090"
+    },
+    {
+      "path": "codex-rs/app-server/src/lib.rs",
+      "object": "9fb4a77b86a82128f4cab807fe78164dbc03c9a9"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs",
+      "object": "d34e4c243d3bd4f09b8fffd18a7121f11ee9abf9"
+    },
     {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
       "object": "2ed355e9dc28e39454f41495ab60f8c6386d8b81"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "5682c18ac973e6a20b897ed7378b7d6303d1574c"
+      "object": "8734ecec9a8d6bd3c987fe44607ad24cb555d68a"
     },
     {
       "path": "codex-rs/hepta-memory-federation",
@@ -212,16 +280,44 @@
       "object": "bd5e2dc1a9c343e40140a153c1723bd746ad10e8"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "object": "b88a133794cdab2d3c15828a158230bac6dfbcfb"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
+      "object": "25f4deff3fe3dae862147adba693b0834d3d24e8"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
-      "object": "58536180be5b384014877c431abae3eb8267fb15"
+      "object": "176c57c36632812282078c27b741468568e98a49"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
-      "object": "cebd00d0fdde9809e7ed2375678df2d65def5322"
+      "object": "c78c7ae212621ffd388a4d17347502594b2a6a81"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "object": "6809ea797d3e14cbb0056de4263429b827763bf1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "object": "b1e8c7adfffff64b39e0124d531f7c1cec601b68"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_windows.rs",
+      "object": "ce20025978db17fc8ce2835694f4ad246a3b21ea"
     },
     {
       "path": "docs/modules/memory.federation/TECHNICAL.md",
-      "object": "d8480148c59d6bd05cb9836e25eb413df3805f51"
+      "object": "8214c29b6ae461b5697a0c431e8273b187e899a4"
+    },
+    {
+      "path": "docs/modules/memory.federation/V2_HARDENING.md",
+      "object": "c259c11ba78845ab3a383e04acd538dc2a4c64c2"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/detail/memory.federation.md",
+      "object": "c3b7d999b0cc6736903bf9af4567b1e980f1c048"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob",

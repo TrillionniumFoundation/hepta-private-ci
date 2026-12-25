@@ -508,6 +508,7 @@ impl LearningArtifactOwnerService {
         payload: &PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
+        self.host.require_settled_revocations()?;
         payload.validate_bytes(request)?;
 
         let checkpoint = self.host.recover_publication(&request.operation_id)?;
@@ -694,6 +695,7 @@ impl LearningArtifactOwnerService {
         payload: PublicationPayloadV1<'_>,
     ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
+        self.host.require_settled_revocations()?;
         payload.validate_descriptor(request)?;
         let Some(recovery) = self.host.recover_publication(&request.operation_id)? else {
             return Ok(None);

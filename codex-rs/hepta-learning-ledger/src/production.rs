@@ -59,6 +59,10 @@ use crate::verify_dataset_snapshot_receipt_v3;
 #[path = "production_active_trust.rs"]
 mod active_trust;
 
+#[path = "production_history.rs"]
+mod history;
+pub use history::DatasetHistoryReplayBoundsV1;
+
 #[path = "historical_append.rs"]
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;

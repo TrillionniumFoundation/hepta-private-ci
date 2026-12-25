@@ -55,6 +55,12 @@ mod checkpoint_reader;
 #[path = "host_maintenance.rs"]
 mod maintenance;
 
+#[path = "health_store.rs"]
+mod health;
+
+#[path = "host_expiry_recovery.rs"]
+mod expiry_recovery;
+
 pub(crate) struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
     checkpoint: AuthorityCheckpointFile,
@@ -123,6 +129,11 @@ impl AuthBusAuthorityHost {
             }
         }
         while !store.reconcile_after_restart(RECOVERY_BATCH).await? {}
+        // Legacy expiry recovery uses the durable trusted-time floor.
+        // The PQ profile retains its fresh signed-maintenance path.
+        if algorithm == AuthBusAlgorithm::Ed25519V1 {
+            expiry_recovery::recover_legacy_expired_reservations(&store, &lease).await?;
+        }
         let host = Self {
             store,
             checkpoint,

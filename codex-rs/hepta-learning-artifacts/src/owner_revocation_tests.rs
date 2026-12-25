@@ -479,3 +479,6 @@ fn acknowledged_revocation_does_not_supply_a_publication_receipt() {
     ));
     assert!(service.recovery_required().is_none());
 }
+
+#[path = "owner_revocation_current_tests.rs"]
+mod current_tests;

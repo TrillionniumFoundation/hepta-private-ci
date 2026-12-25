@@ -25,6 +25,7 @@ use super::COGNITIVE_RECOVERED_DB_PREFIX;
 use super::CognitiveStoreError;
 use super::Read;
 use super::Write;
+use super::legacy_database_path_if_no_recovered_generation;
 use super::unavailable;
 use super::valid_recovered_database_filename;
 use crate::cognitive_path::canonical_path_without_redirection;
@@ -165,7 +166,7 @@ pub(super) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
     ) {
         Ok(file) => file,
         Err(error) if error.kind() == io::ErrorKind::NotFound => {
-            return Ok(root.join(COGNITIVE_DB_FILENAME));
+            return legacy_database_path_if_no_recovered_generation(root);
         }
         Err(error) => return Err(unavailable(error)),
     };

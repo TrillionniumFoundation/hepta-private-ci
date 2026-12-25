@@ -32,6 +32,24 @@ impl LearningArtifactOwnerService {
         &mut self,
         request: LearningArtifactRevokeRequestV1,
     ) -> Result<ArtifactRevocationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.revoke_with_authority_policy(request, /*require_current*/ false)
+    }
+
+    /// Recheck current head authority and the complete V2 derivation on every
+    /// attempt, including an acknowledged retry. A later valid CURRENT is
+    /// retained; this method never rewinds it to the historical denial.
+    pub fn revoke_current(
+        &mut self,
+        request: LearningArtifactRevokeRequestV1,
+    ) -> Result<ArtifactRevocationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.revoke_with_authority_policy(request, /*require_current*/ true)
+    }
+
+    fn revoke_with_authority_policy(
+        &mut self,
+        request: LearningArtifactRevokeRequestV1,
+        require_current: bool,
+    ) -> Result<ArtifactRevocationReceiptV1, LearningArtifactOwnerServiceError> {
         self.require_settled_withdrawals()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
@@ -60,7 +78,14 @@ impl LearningArtifactOwnerService {
         self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();
         let fenced_retry = self.recovery_required.as_ref() == Some(&operation_id);
-        let result = self.revoke_inner(&request);
+        let result = if require_current {
+            self.host
+                .validate_current_revocation(&request)
+                .map_err(LearningArtifactOwnerServiceError::from)
+                .and_then(|()| self.revoke_inner(&request))
+        } else {
+            self.revoke_inner(&request)
+        };
         let result = match result {
             Ok(receipt) => {
                 self.recovery_required = None;

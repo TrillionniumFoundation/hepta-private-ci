@@ -183,6 +183,8 @@ pub enum AuthBusAuthorityError {
     InvalidSettlementSignature,
     #[error("observed settlement cost exceeds the held reservation")]
     ObservedCostExceedsReservation,
+    #[error("AuthBus issuer registry is unsafe, malformed or not owner-controlled")]
+    InvalidIssuerRegistry,
     #[error("AuthBus issuer registration is missing")]
     IssuerMissing,
     #[error("AuthBus issuer key epoch did not advance monotonically")]
