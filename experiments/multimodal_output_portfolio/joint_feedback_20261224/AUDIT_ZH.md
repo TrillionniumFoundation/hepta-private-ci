@@ -119,3 +119,10 @@
 
 - [HCSN 重启边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11b49aabaa83779224511b6913b6d95f76c47fe8/tools/hcsn/hx_strip_20261224/RESTART_WIRE.md)把最优停止边界作为每帧唯一输出，给出有界驱动下不依赖序列长度的稳定性界。权重重建例要求已知每层目标边界轨迹，目标有扰动时共享方程可能拒绝。它为前向输出过程提供了一种可反解的内部状态，不能直接解决仅有最终输出时中间轨迹的可识别性。这里只读了该分支的报告，本目录的双侧模型继续用原来绑定的再发行表。
 - [完成控制的 Rust 物化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/818497e5ae5f5ee9d5f3ad11ecafb18d330bdeaf/research/ndu_completion_20261219/generation_owner_real_rust_20261222/materialization_v2/README.md)已生成 10,453 件候选树，尚未执行 Rust 八例及解码器测试。[133 件装配映射](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/818497e5ae5f5ee9d5f3ad11ecafb18d330bdeaf/research/ndu_completion_20261219/e96_robust_first_feasible_20261222/assembly_review_v1/PROTOCOL_ZH.md)要求实际新装配、32 例资格和后续模型调用，不能以既有资格代替。本目录对真实 GRID 信号的约束优化和实际扣费也没有完成该分支的这些门槛。
+
+## 第九次增量核对
+
+本次仍有 5,905 个远端分支头，主干 c85ff8b8、七类 Cell 68d5180b。研究分支 429bd4f6 相对主干仅新增本实验的 956 件文件，空白检查通过。独立解包重跑公开汇总、含依赖的合成对照与两种整数区间计算，两份区间文件字节匹配。后续提交另行核对。以下是读取并行分支报告的结论，没有将其计作本实验的运行。
+
+- [HCSN 的听觉编码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8a3083e094e259708655f904976b17ca18d6b80/tools/hcsn/hx_strip_20261224/RESTART_SPEECH.md)中，完整对数 BP 和静息切线的官方正确率为 84.78% 与 84.75%，按人等权为 66.76% 与 66.73%。对数直接写入官方 84.16%，相同种子的训练时间比中位数 9.53。效果未匹配，不能据此宣称达到同一精度时直接写入有该加速。[整句投影](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8a3083e094e259708655f904976b17ca18d6b80/tools/hcsn/hx_strip_20261224/RESTART_POOL.md)给出消除逐帧监督后的秩和收缩条件。输出组合中可观测的是到期交付，故评估不同持仓需要保留提案批次和到期时间。仅有终值时不能无条件恢复内部驱动。
+- [完成控制的新版装配](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d31285c47e6ebc0e79f0e28b1421083e25a28fba/research/ndu_completion_20261219/e96_robust_first_feasible_20261222/setup_actual_v2/README.md)已完成 133 个源文件和元数据，形成 135 件规范文件。报告明确没有调用模型。[真实 Cargo 构建记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d31285c47e6ebc0e79f0e28b1421083e25a28fba/research/ndu_completion_20261219/generation_owner_real_rust_20261222/build_failure_v2/README.md)表明运行方识别内部链接后终止了编译，后置检查也拒绝，八项测试未执行。该记录不能说明算法本身能否通过验证。
