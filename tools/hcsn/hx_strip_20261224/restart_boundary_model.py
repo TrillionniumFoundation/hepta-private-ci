@@ -83,18 +83,22 @@ class BoundaryLM(nn.Module):
         out = self.bias.expand(len(g), -1)
         return torch.index_add(out, 1, self.columns, g.index_select(1, self.rows) * self.values)
 
-    def step(self, u, state):
+    def match(self, u, state):
         history = torch.cat([u[:, None, :], state.history], dim=1)
         # Sentinel lane 0 always matches an unused delay, padding before a run is all zero.
         full = torch.cat([u.new_ones((len(u), 4, 1)), history], dim=2)
         score = 0.5
         for j in range(4):
             score = score - (1.0 - full[:, j].index_select(1, self.lookup[:, j]))
+        return score, history[:, :3]
+
+    def step(self, u, state):
+        score, prefix = self.match(u, state)
         up, down = messages(4 * score + state.drive)
         call, put = wire.channels(up)
         recovery = 0.875 * state.recovery + 0.125 * call
         h = self.gains[0] * put - self.gains[1] * recovery
-        return self.project(read(up, down)), State(history[:, :3], h, recovery)
+        return self.project(read(up, down)), State(prefix, h, recovery)
 
     def forward(self, x, state=None):
         if x.ndim != 3 or x.shape[-1] != 65 or min(x.shape) < 1 or x.dtype != torch.double:
