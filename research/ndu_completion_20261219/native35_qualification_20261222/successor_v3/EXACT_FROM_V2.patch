@@ -1,0 +1,43 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -10,14 +10,14 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v2")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v3")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+-UNIT_OUTPUT = ROOT / "unit29_v2"
+-CLI_OUTPUT = ROOT / "cli6_v2"
++UNIT_OUTPUT = ROOT / "unit29_v3"
++CLI_OUTPUT = ROOT / "cli6_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+ REMAINING_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/run_v1")
+@@ -97,7 +97,7 @@
+ WORK = START + (1680 if STAGE == "unit29" else 540)
+ FINAL = START + (1760 if STAGE == "unit29" else 580)
+ OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_v2" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_v3" / ("AUTH." + STAGE + ".json")
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+--- a/native35_install.py
++++ b/native35_install.py
+@@ -53,8 +53,9 @@
+         for row in rows:
+             relative = Path(row["path"])
+             require(not relative.is_absolute() and ".." not in relative.parts and
+-                    row["path"].startswith("codex-rs/") and relative.suffix == ".rs",
+-                    "fixed_Rust_target_only")
++                    row["path"].startswith("codex-rs/") and (relative.suffix == ".rs" or
++                    row["path"] == "codex-rs/hepta-infer-worker-host/BUILD.bazel"),
++                    "fixed_Rust_or_exact_Bazel_target")
+             raw = bundle["files"][row["path"]].encode("utf-8", "strict")
+             require(_pin(raw) == {k: row["candidate"][k] for k in ("bytes", "sha256")} and
+                     expected.get(row["path"]) == row["expected_warm_before"],

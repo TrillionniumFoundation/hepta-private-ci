@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.root.native35-v3-review.v1",
+  "parent_source": "b35adaa5c418c355c456e8f94de7254c0a62d2ec",
+  "failed_attempt_commit": "dc74f3eaa362d21e539ce6ad8587eb4b774d2bf8",
+  "cause": "The immutable source map already included one exact BUILD.bazel target, while the installer allowed only .rs.",
+  "source_delta": {
+    "run": {
+      "hunks": 2,
+      "additions": 4,
+      "deletions": 4
+    },
+    "install": {
+      "hunks": 1,
+      "additions": 3,
+      "deletions": 2
+    }
+  },
+  "exact_forward_and_reverse_patch": true,
+  "admitted_non_rs_path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+  "all_65_source_candidates_unchanged": true,
+  "expected_writes": 54,
+  "expected_write_bytes": 719819,
+  "expected_after_files": 10494,
+  "expected_after_bytes": 110737394,
+  "source_target_map_unchanged_sha256": "edcdd795a01b8e134d069b864c8e08d1b07bc74e54b80af57a6b46bff6b24749",
+  "candidate_bundle_unchanged_sha256": "3ed832e2f5cd39872d14d3616012ddabc266d0bbf54f95d31fb78725a2feb6e4",
+  "tests_compiler_Owner_resource_and_disk_limits_unchanged": true,
+  "old_v2_job_closed_exit1_no_Cargo_no_Owner_no_workspace_writes": true,
+  "independent_mapping_review": "runtime_hia confirmed exactly 64 .rs entries plus the fixed Bazel entry and all existing create parents.",
+  "native_v3_success": null
+}
