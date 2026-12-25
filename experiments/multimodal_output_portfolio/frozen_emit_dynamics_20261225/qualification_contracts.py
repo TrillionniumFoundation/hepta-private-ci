@@ -47,10 +47,10 @@ def run(store,evaluator,base):
         cases.append((name,anchor,p,raw))
     p={k:v.copy() for k,v in anchor.parameters.items()};p["driver_raw"]=p["driver_raw"].astype(np.float32)
     cases.append(("non_f64_block",anchor,p,raw))
-    for name,index,value in (("hidden_pixel",int(reference.core.MISSING[0]),.3),("nonfinite_input",int(reference.core.VISIBLE[0]),float("nan"))):
+    for name,index,value in (("hidden_pixel",int(np.flatnonzero(reference.core.MISSING)[0]),.3),("nonfinite_input",int(np.flatnonzero(reference.core.VISIBLE)[0]),float("nan"))):
         observed=raw.copy();observed[0,index]=value
         cases.append((name,anchor,anchor.parameters,observed))
-    mean=anchor.mean.copy();mean[reference.core.VISIBLE[0]]+=.01
+    mean=anchor.mean.copy();mean[int(np.flatnonzero(reference.core.VISIBLE)[0])]+=.01
     cases.append(("changed_frozen_mean",replace(anchor,mean=mean),anchor.parameters,raw))
     changed_signal=reference.signal.FrozenVisibleKernel(anchor.signal.weight,anchor.signal.bias+.01)
     cases.append(("changed_visible_kernel",replace(anchor,signal=changed_signal),anchor.parameters,raw))

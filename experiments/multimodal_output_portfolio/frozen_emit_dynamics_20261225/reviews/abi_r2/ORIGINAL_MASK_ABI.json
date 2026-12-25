@@ -1,0 +1,122 @@
+{
+  "source_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+  "source_read_only_no_import": true,
+  "evidence": [
+    {
+      "path": "weighted_root_control_20261225/weighted_control_core.py",
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf",
+      "lines": [
+        {
+          "line": 2,
+          "text": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 3,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 4,
+          "text": "from weighted_control_dependencies import dep, physical, model, q"
+        },
+        {
+          "line": 5,
+          "text": "from weighted_visible_kernel import FrozenVisibleKernel"
+        },
+        {
+          "line": 17,
+          "text": "SHAPES, VISIBLE, MISSING = model.SHAPES, model.VISIBLE, model.MISSING"
+        }
+      ]
+    },
+    {
+      "path": "weighted_hcsn_integration_20261225/physical_chain.py",
+      "sha256": "b6eaec229b65d401d5ebe84f740537827ca608d7856d370ceadc90fac932f798",
+      "lines": [
+        {
+          "line": 7,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 11,
+          "text": "VISIBLE = ((np.indices((8, 8)).sum(axis=0) % 2) == 0).ravel()"
+        },
+        {
+          "line": 12,
+          "text": "MISSING = ~VISIBLE"
+        },
+        {
+          "line": 34,
+          "text": "    observed[:, MISSING], mean[MISSING] = 0., 0."
+        },
+        {
+          "line": 41,
+          "text": "    weight[MISSING] = 0."
+        },
+        {
+          "line": 66,
+          "text": "    if observed.shape != (2, 64) or np.any(observed[:, MISSING] != 0):"
+        },
+        {
+          "line": 149,
+          "text": "    observed_bar[:, MISSING] = 0."
+        }
+      ]
+    },
+    {
+      "path": "weighted_hcsn_integration_20261225/upstream/hepta_all_boundary_control_20261225/all_boundary_core.py",
+      "sha256": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+      "lines": [
+        {
+          "line": 2,
+          "text": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 3,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 5,
+          "text": "from base_dependencies import model, objective, q"
+        },
+        {
+          "line": 9,
+          "text": "SHAPES, VISIBLE, MISSING = model.SHAPES, model.VISIBLE, model.MISSING"
+        },
+        {
+          "line": 52,
+          "text": "            or np.any(observed[:, MISSING] != 0) or np.any(mean[MISSING] != 0)):"
+        }
+      ]
+    },
+    {
+      "path": "weighted_hcsn_integration_20261225/upstream/hepta_controlled_training_20261225/controlled_qvi.py",
+      "sha256": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+      "lines": [
+        {
+          "line": 2,
+          "text": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 3,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 4,
+          "text": "from physics import q"
+        },
+        {
+          "line": 7,
+          "text": "VISIBLE = ((np.indices((8, 8)).sum(axis=0) % 2) == 0).ravel()"
+        },
+        {
+          "line": 8,
+          "text": "MISSING = ~VISIBLE"
+        },
+        {
+          "line": 95,
+          "text": "            or np.any(observed[:, MISSING] != 0) or np.any(mean[MISSING] != 0)):"
+        }
+      ]
+    }
+  ]
+}

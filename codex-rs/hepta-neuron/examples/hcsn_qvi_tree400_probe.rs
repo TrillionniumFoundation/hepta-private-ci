@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 //! Exact observed-only input and an admitted immutable threshold-tree artifact.
 use codex_hepta_neuron::HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2;
 use codex_hepta_neuron::HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2;
