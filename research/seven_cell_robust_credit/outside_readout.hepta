@@ -1,0 +1,43 @@
+hia-asm.v1 hepta.hia.program.v8 outside_readout
+exports(outside_readout)
+fn outside_readout(x:u64,z:u64,b:u64,c:u64,rate:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,z:u64,b:u64,c:u64,rate:u64)
+  ceiling:u64 = const() {"value":33554432}
+  steps:u64 = const() {"value":4096}
+  ax:bool = compare.le(x,ceiling)
+  az:bool = compare.le(z,ceiling)
+  ab:bool = compare.le(b,ceiling)
+  ac:bool = compare.le(c,ceiling)
+  ar:bool = compare.le(rate,steps)
+  features:bool = bool.and(ax,az)
+  weights:bool = bool.and(ab,ac)
+  four:bool = bool.and(features,weights)
+  valid:bool = bool.and(four,ar)
+  branch valid score(x,z,b,c,rate) invalid()
+block score(m:u64,t:u64,p:u64,q:u64,s:u64)
+  unit:u64 = const() {"value":16777216}
+  base:u64 = const() {"value":562949953421312}
+  origin:u64 = const() {"value":536870912}
+  shift:u64 = const() {"value":32}
+  first:u64 = int.mul.checked(m,p)
+  second:u64 = int.mul.checked(t,q)
+  sum:u64 = int.add.checked(first,second)
+  plus:u64 = int.add.checked(sum,base)
+  data:u64 = int.add.checked(m,t)
+  coefficients:u64 = int.add.checked(p,q)
+  aggregate:u64 = int.add.checked(data,coefficients)
+  minus:u64 = int.mul.checked(unit,aggregate)
+  up:bool = compare.ge(plus,minus)
+  high:u64 = select(up,plus,minus)
+  low:u64 = select(up,minus,plus)
+  distance:u64 = int.sub.checked(high,low)
+  scaled:u64 = int.mul.checked(distance,s)
+  magnitude:u64 = int.shr.checked(scaled,shift)
+  upper:u64 = int.add.checked(origin,magnitude)
+  lower:u64 = int.sub.checked(origin,magnitude)
+  answer:u64 = select(up,upper,lower)
+  ret(answer)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
