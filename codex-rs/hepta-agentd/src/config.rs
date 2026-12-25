@@ -89,6 +89,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_mode: CognitiveRetrievalMode,
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
+    learning_runtime: Option<crate::AgentdLearningRuntimeV1>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
@@ -214,6 +215,7 @@ impl AgentdConfig {
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
+            learning_runtime: None,
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
             intuition_policy_host: None,
@@ -446,6 +448,25 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>> {
         self.cognitive_retrieval_learning.clone()
+    }
+
+    /// Arm one lane for a subsequently captured, frozen operation.
+    /// There is no default operation, effect adapter or deployment permission.
+    pub fn with_learning_runtime(
+        mut self,
+        runtime: crate::AgentdLearningRuntimeV1,
+    ) -> Result<Self, AgentdError> {
+        if self.learning_runtime.is_some() {
+            return Err(AgentdError::Invalid(
+                "learning runtime already configured".to_string(),
+            ));
+        }
+        self.learning_runtime = Some(runtime);
+        Ok(self)
+    }
+
+    pub(crate) fn take_learning_runtime(&mut self) -> Option<crate::AgentdLearningRuntimeV1> {
+        self.learning_runtime.take()
     }
 
     /// Attach one explicitly constructed governed plasticity bootstrap envelope.

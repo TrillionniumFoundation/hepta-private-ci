@@ -612,15 +612,21 @@ impl AgentdState {
     }
 
     pub(crate) fn automation_admission_ready(&self) -> Result<bool, AgentdError> {
+        Ok(self.admitted_generation()?.is_some())
+    }
+
+    /// Sample readiness and its matching generation under one lock.
+    pub(crate) fn admitted_generation(&self) -> Result<Option<u64>, AgentdError> {
         self.refresh_generation()?;
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
-        Ok(runtime.lifecycle == AgentLifecycle::Running
+        Ok((runtime.lifecycle == AgentLifecycle::Running
             && runtime.app_server_ready
             && runtime.critical_stores_ready
             && runtime.revocation_ready
             && runtime.required_ports_ready
             && runtime.admission_open
             && !runtime.fenced)
+            .then_some(runtime.current_generation))
     }
 
     /// Plasticity proposal admission is available only on the live Running

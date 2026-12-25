@@ -40,6 +40,7 @@ pub async fn run(
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
+    let learning_runtime = config.take_learning_runtime();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
@@ -293,6 +294,12 @@ pub async fn run(
             "authbus-relay",
             crate::authbus_dispatch::run(Arc::clone(&state), cancellation.clone()),
         )?;
+        if let Some(owner) = learning_runtime {
+            tasks.spawn_required(
+                "learning-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         if let Some(owner) = plasticity_runtime {
             tasks.spawn_required(
                 "plasticity-owner",

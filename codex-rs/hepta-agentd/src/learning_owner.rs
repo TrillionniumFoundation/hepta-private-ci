@@ -219,6 +219,11 @@ impl AgentdLearningOwnerV1 {
         Ok(())
     }
 
+    pub(crate) fn needs_first_dispatch(&self) -> Result<bool, Error> {
+        self.snapshot()?;
+        Ok(!self.anchor.sequence.is_multiple_of(2) && self.state.next_stage().is_some())
+    }
+
     /// A pending reservation remains readable even after expiry. A fresh one
     /// cannot be issued at or past the request deadline.
     pub fn reserve(&mut self, now: u64) -> Result<Action, Error> {
