@@ -1,0 +1,396 @@
+--- a/a/source_v1/cache_repair_epoch.py
++++ b/b/source_v1/cache_repair_epoch.py
+@@ -16,8 +16,9 @@
+ REPAIR_SPEC = {"root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1", "H": {"job_id": "1a2adadcc24-d253-27436", "request_digest": "ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f", "exit_code": 0, "complete": True, "durable": True, "terminal_confirmed": True, "stdout_bytes": 426, "stderr_bytes": 0, "stdout_eof": True, "stderr_eof": True}, "result": {"bytes": 38830, "sha256": "c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2"}, "manifest": {"bytes": 273, "sha256": "381f951c88582e60a1369ae788174161ee7c92771ede996c22b414c4c9456f64"}, "authority": {"bytes": 657, "sha256": "4f6949c3d457e0529fbe0b8fed9b544771c8ec39f1a89cc55a698a3771ece1a8"}, "source_freeze": {"bytes": 281, "sha256": "f24f2eacbfa9cbcf6fe1b4f48334a7ee45bef623c81a61302b525b7c2e76d7b7"}, "source_publication": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"}
+ ISOLATION_SOURCES = {"isolate_cache.py": {"bytes": 26214, "sha256": "cda62d8c45fc6d835643795794f11cbd90182003aed9efd660c8ac0e900267b1"}, "PLAN.json": {"bytes": 3935, "sha256": "df8c44acec4b9802f4a5c87f820fd0cd1f0b3706f17f8917463fabbb48f7cd12"}}
+ PAYLOAD = {"bytes":30241817,"sha256":"e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab"}
++STATE = {"schema":"ndu.worker.cache-repair-epoch.v11","v9_passes":[],"repair_passes":[],
+-STATE = {"schema":"ndu.worker.cache-repair-epoch.v10","v9_passes":[],"repair_passes":[],
+     "first_error":None,"admitted":False,"after_complete":False,
++    "v10_passes":[],"rules_passes":[],"rules_admitted":False,"rules_after_complete":False,
+     "historical_v9_passed":False,"new_retained_baseline_policy":"first complete current-run sample",
+     "external_writer_exclusion":None,"IO":[]}
+ V9 = None
+@@ -92,7 +93,7 @@
+         STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
+ 
+ 
++def current_six(expected, deadline, row, payload=PAYLOAD):
+-def current_six(expected, deadline, row):
+     errors = []
+     for path, record in expected.items():
+         observation = {"metadata":None,"xattrs":None,"error":None}
+@@ -107,7 +108,7 @@
+             require(observation["metadata"] == [int(x) for x in record["metadata"]] and
+                     observation["xattrs"] == [] and stat.S_ISREG(st.st_mode) and
+                     stat.S_IMODE(st.st_mode) == 0o600 and st.st_uid == st.st_gid == 1000 and
++                    st.st_nlink == 2 and st.st_size == payload["bytes"],
+-                    st.st_nlink == 2 and st.st_size == PAYLOAD["bytes"],
+                     "repaired_current_exact_metadata_and_two_links")
+         except BaseException as exc:
+             observation["error"] = {"type":type(exc).__name__,"message":str(exc)}
+@@ -205,3 +206,177 @@
+         raise
+     finally:
+         STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
++
++
++V10_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10")
++V10_H = {"job_id":"1a2add19e00-d253-27838","request_digest":"a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914","exit_code":1,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":False}
++V10_FILES = {"RESULT.json":{"bytes":252508,"sha256":"9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91"},"OUTPUT_MANIFEST.json":{"bytes":119,"sha256":"0e7099a2f5d7d0770ea37572d694fc2fa4d094cb9c8fdcb6c20363b15d6f9921"}}
++OBSERVATION_SPEC = {"publication":"4cc060db831df4997b40011fc9c896f05f95623c","H":{"job_id":"1a2add65f7e-d253-278b6","request_digest":"d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008","exit_code":0,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_bytes":31505,"stderr_bytes":0,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":False},"files":{"OBSERVATION.json":{"bytes":31505,"sha256":"f728d0536cd12b011dc466f04b184a30ff0e2fb63f7c0b842636cf655ba77e4a"},"RULES_PACK_FULL_SHA_INFO.json":{"bytes":670,"sha256":"8aa82e66a8397251fd73706cbd7322d176d52f103994bba9c875a2c53e1d9942"}}}
++RULES_SOURCE, RULES_OUTPUT = REPAIR / "source_v3", REPAIR / "repair_v3"
++RULES_AUTH = REPAIR / "AUTH_v3.json"
++RULES_SOURCES = {"isolate_cache.py":{"bytes":30034,"sha256":"9ad31851e10eda3f61b9f096e1fec36c8b36adf91868e8f76ab073b150998311"},"PLAN.json":{"bytes":5957,"sha256":"c72f2957f2b6b36843834f3f1f54e387fa875f28c5a99caa35ede5d5b86cbfb7"}}
++RULES_SPEC = {"root":"/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1","H":{"job_id":"1a2adec04af-d253-27b47","request_digest":"fae9a065696ca5871a1e61e19608dff1588a26e7cd2b302ac538533f5e281eee","exit_code":0,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_bytes":427,"stderr_bytes":0,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":False},"result":{"bytes":37547,"sha256":"5af196c77fd9ac57a819fd5d3a6499c84bd8ed9bc610a5b3060ea1c27c01cf83"},"manifest":{"bytes":273,"sha256":"570ef593a8a079a01c27f942b6f7a91ea9243e215a63f33176f0b506e9cea39e"},"journal":{"bytes":35300,"sha256":"a712eb90c6be2d781308ae3941aacab64e5e311d038903978da932272a21c03e"},"authority":{"bytes":1338,"sha256":"d645183b2df7ab0f78408fc32387412cf435f682d102cf63d899def0093d7a9e"},"source_freeze":{"bytes":281,"sha256":"eb61b1f132e698a26702b87cfbd06d3979291a23d4b715072ca224280311d617"},"source_publication":"6fb484173dd9c149f4b3ee0ac120551622605b51"}
++RULES_PAYLOAD = {"bytes":41746216,"sha256":"e984cecea946c99e347e59f5d105bdf6d9ba1de23e67e97560fdc427ca676558"}
++
++
++def retained_v10(authority, deadline):
++    before_io = dict(bio.IO)
++    row = {"complete":False,"active":None,"observations":{}}
++    require(len(STATE["v10_passes"]) < 2, "two_v10_failure_observation_passes")
++    STATE["v10_passes"].append(row)
++    inputs.INPUTS["cache_repair_epoch"] = STATE
++    try:
++        require(authority["retained_v10_H"] == V10_H and
++                type(authority["retained_v10_H"]["exit_code"]) is int and
++                authority["retained_v10_result"] == V10_FILES["RESULT.json"] and
++                authority["retained_v10_manifest"] == V10_FILES["OUTPUT_MANIFEST.json"] and
++                authority["rules_observation"] == OBSERVATION_SPEC,
++                "exact_v10_failure_and_sixty_name_observation")
++        data = {n:json.loads(read_fixed(V10_ROOT/"validation_run_v1"/n,p,deadline,row,True))
++                for n,p in V10_FILES.items()}
++        observed = {n:json.loads(read_fixed(REPAIR/"evidence_v3"/n,p,deadline,row,True))
++                    for n,p in OBSERVATION_SPEC["files"].items()}
++        failed = data["RESULT.json"]
++        require(data["OUTPUT_MANIFEST.json"] == {"files":{"RESULT.json":V10_FILES["RESULT.json"]}} and
++                failed["schema"] == "ndu.worker.joint-original17-audio23.repaired-cache-macro.v10" and
++                failed["source_freeze_sha256"] == "ea27793e722cb94ca9de8e99e0b28c35846adbd9619dc58337b0e7e955d7c19d" and
++                failed["passed"] is False and failed["passed_cases"] == 0 and failed["commands"] == [] and
++                failed["first_error"] == {"type":"RuntimeError","message":"exact_two_owned_names_same_regular_inode"} and
++                failed["cleanup_errors"] == [{"phase":"old_cache","type":"RuntimeError","message":"cache_first_pass_must_be_complete"}] and
++                failed["python_cleanup"] == [] and len(failed["source_before"]) == 121 and
++                failed["source_before"] == failed["source_after"] and
++                failed["phases"] == dict(admission="incomplete",warm="not_run",profile="not_run",
++                    compile="not_run",borrow="not_run",runtime="not_run",memory="not_run",audio="not_run"),
++                "v10_failure_zero_commands_macro_not_applied")
++        old = failed["old_cache_checks"][0]
++        require(old["complete"] is False and len(old["owned_pairs"]) == 5 and
++                old["active_relative"] == "git/db/rules_rust-7226a686fb7656c8/objects/pack/pack-731c0e9ba3ffb28fc68a6a7eb741e3c837885b07.pack" and
++                failed["inputs"]["cache_repair_epoch"]["admitted"] is True and
++                failed["inputs"]["cache_repair_epoch"]["after_complete"] is True,
++                "v10_r2_passed_rules_sixth_pair_failed")
++        obs = observed["OBSERVATION.json"]
++        require(obs["complete"] is True and obs["names"] == 60 and obs["pairs"] == 30 and
++                len(obs["observations"]) == 60 and len(obs["checks"]) == 30 and
++                all(x["error"] is None and x["first"] == x["last"] for x in obs["observations"]) and
++                sum(x["fixed_pair_metadata_gate"] is True for x in obs["checks"]) == 27 and
++                obs["cache_payload_bytes_read"] == obs["cache_writes"] == 0 and
++                obs["global_writer_exclusion"] is None, "saved_sixty_name_scope_not_new_live_proof")
++        if len(STATE["v10_passes"]) == 2:
++            require(STATE["v10_passes"][0]["complete"] and
++                    row["observations"] == STATE["v10_passes"][0]["observations"],
++                    "v10_and_saved_observation_first_last")
++        row.update(complete=True,active=None,actual_H=V10_H,observation_H=OBSERVATION_SPEC["H"],
++                   passed_cases=0,commands=0,macro_native_applied=False)
++    except BaseException as exc:
++        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__,"message":str(exc)}
++        raise
++    finally:
++        STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
++
++
++def rules_repair(authority, deadline):
++    before_io = dict(bio.IO)
++    row = {"complete":False,"active":None,"observations":{},"current_six":{}}
++    require(len(STATE["rules_passes"]) < 2, "two_rules_evidence_passes")
++    STATE["rules_passes"].append(row)
++    inputs.INPUTS["cache_repair_epoch"] = STATE
++    try:
++        require(authority["rules_cache_isolation"] == RULES_SPEC and
++                type(authority["rules_cache_isolation"]["H"]["exit_code"]) is int,
++                "exact_actual_rules_cache_isolation_epoch")
++        require(STATE["admitted"] and STATE["v10_passes"][-1]["complete"],
++                "r2_and_v10_current_evidence_before_r3")
++        spec = RULES_SPEC
++        manifest = json.loads(read_fixed(RULES_OUTPUT/"MANIFEST.json",spec["manifest"],deadline,row,True))
++        require(manifest["schema"] == "ndu.worker-cache-isolation.files.v1" and
++                set(manifest["files"]) == {"RESULT.json","JOURNAL.jsonl"} and
++                manifest["files"]["RESULT.json"] == spec["result"], "complete_repair_three_outputs")
++        result = json.loads(read_fixed(RULES_OUTPUT/"RESULT.json",spec["result"],deadline,row,True))
++        journal_pin = RULES_SPEC["journal"]
++        require(manifest["files"]["JOURNAL.jsonl"] == journal_pin, "fixed_actual_repair_journal")
++        journal = read_fixed(RULES_OUTPUT/"JOURNAL.jsonl",journal_pin,deadline,row,True)
++        auth = json.loads(read_fixed(RULES_AUTH,spec["authority"],deadline,row,True))
++        freeze = json.loads(read_fixed(RULES_SOURCE/"SOURCE_FREEZE.json",spec["source_freeze"],deadline,row,True))
++        require(freeze == {"schema":"ndu.worker-cache-isolation.source-freeze.v1","files":RULES_SOURCES},
++                "exact_isolation_r3_source_freeze")
++        raw_sources = {name:read_fixed(RULES_SOURCE/name,p,deadline,row,True)
++                       for name,p in RULES_SOURCES.items()}
++        plan = json.loads(raw_sources["PLAN.json"])
++        s = result["state"]
++        require(auth["schema"] == "ndu.worker-cache-isolation.authority.v3" and
++                auth["key"] == plan["key"] == "ndu-worker-v9-cache-isolation-282018167c22-v3" and
++                auth["source_freeze"] == spec["source_freeze"] and
++                auth["source_publication"] == s["source_publication"] == spec["source_publication"] and
++                auth["external_writer_exclusion"] is None and s["external_writer_exclusion"] is None and
++                auth["known_H_statuses"] == s["known_H_statuses"] and
++                s["authority_pin"] == spec["authority"], "same_actual_repair_authority_scope")
++        require(result["schema"] == "ndu.worker-cache-isolation.result.v1" and result["passed"] is True and
++                result["cleanup_errors"] == [] and s["first_error"] is None and s["phase"] == "complete" and
++                s["copies"] == s["installed_groups"] == 3 and s["old_removed"] == 6 and
++                result["old_payload_write_calls"] == 0 and result["unknown_names_addressed"] is False and
++                result["old_failure_rewritten"] is False and result["new_retained_epoch_established"] is False and
++                result["namespace_exclusion_verified_by_script"] is False, "completed_repair_not_global_writer_proof")
++        require(len(s["steps"]) == 30 and all(x["syscall_returned"] is True and
++                x["directory_sync_complete"] is True for x in s["steps"]), "all_thirty_repair_steps_saved")
++        lines = journal.splitlines()
++        require(journal.endswith(b"\n") and len(lines) == 62 and result["journal"]["pin"] == journal_pin and
++                result["journal"]["complete_records_written"] == result["journal"]["complete_records_fsynced"] == 62,
++                "complete_repair_journal_bytes")
++        events = [json.loads(x) for x in lines]
++        require([e["sequence"] for e in events] == list(range(62)) and
++                events[0]["event"] == "admitted" and events[-1]["event"] == "verified_complete",
++                "ordered_repair_journal")
++        for i,step in enumerate(s["steps"]):
++            require(events[1+2*i]["event"] == "intent" and events[2+2*i] ==
++                    {"sequence":2+2*i,"event":"done","detail":step}, "repair_done_matches_saved_step")
++        require(s["v10_failure"] == {"first_error":{"type":"RuntimeError","message":"exact_two_owned_names_same_regular_inode"},
++                "passed_cases":0,"commands":[]} and
++                s["prior_crossterm_repair"] == {"passed":True,"repeated":False,"pin":REPAIR_SPEC["result"]} and
++                s["saved_pair_observation"] == {"names":60,"pairs":30,"metadata_passes":27,
++                    "current_six_rules_stamp":plan["current_observation"]["stamp"],
++                    "pin":OBSERVATION_SPEC["files"]["OBSERVATION.json"],"live_all_pairs_rechecked":False},
++                "actual_r3_v10_r2_sixty_name_joins")
++        before = result["source_before"]
++        expected_sources = {str(RULES_AUTH):spec["authority"],
++            str(RULES_SOURCE/"SOURCE_FREEZE.json"):spec["source_freeze"],
++            **{str(RULES_SOURCE/n):p for n,p in RULES_SOURCES.items()}}
++        for key in ("python","original_result","original_manifest","prior_repair_result",
++                    "all_pair_observation","payload_sha_info"):
++            p = plan[key]
++            expected_sources[p["path"]] = {k:p[k] for k in ("bytes","sha256")}
++        require(len(expected_sources) == 10 and set(before) == set(expected_sources) and
++                all(before[p]["pin"] == value for p,value in expected_sources.items()),
++                "all_ten_fixed_r3_source_inputs")
++        require(s["source_after"] == {k:{"pin":v["pin"],"metadata":v["metadata"]} for k,v in before.items()} and
++                before[str(RULES_AUTH)]["pin"] == spec["authority"] and
++                before[str(RULES_SOURCE/"SOURCE_FREEZE.json")]["pin"] == spec["source_freeze"] and
++                all(before[str(RULES_SOURCE/n)]["pin"] == p for n,p in RULES_SOURCES.items()),
++                "complete_isolation_source_first_last")
++        require(s["old_before"]["pin"] == s["old_after"]["pin"] == RULES_PAYLOAD and
++                s["old_before"]["metadata"] == plan["current_observation"]["stamp"] and
++                int(s["old_after"]["metadata"][5]) == 11,
++                "old_inode_payload_preserved_declared_link_change")
++        paths = [str(Path(g["root"])/plan[role+"_relative"]) for g in plan["groups"]
++                 for role in ("primary","alias")]
++        require(len(s["after"]) == 6 and [x["path"] for x in s["after"]] == paths and
++                all(x["pin"] == RULES_PAYLOAD and len(x["metadata"]) == 9 for x in s["after"]),
++                "six_fixed_repair_endpoints")
++        expected = {x["path"]:x for x in s["after"]}
++        for i in range(0,6,2):
++            require(s["after"][i]["metadata"] == s["after"][i+1]["metadata"], "repaired_pair_exact_metadata")
++        require(all(x["metadata"][:2] != s["old_after"]["metadata"][:2] for x in s["after"]),
++                "new_inodes_are_not_old_inode")
++        current_six(expected,deadline,row,RULES_PAYLOAD)
++        if len(STATE["rules_passes"]) == 2:
++            first = STATE["rules_passes"][0]
++            require(first["complete"] and row["observations"] == first["observations"] and
++                    row["current_six"] == first["current_six"], "repair_evidence_and_six_names_first_last")
++            STATE["rules_after_complete"] = True
++        row.update(complete=True,active=None,actual_H=spec["H"],source_publication=spec["source_publication"],
++                   producer_work_before_outputs=result["work_before_outputs"])
++        STATE["rules_admitted"] = True
++    except BaseException as exc:
++        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__,"message":str(exc)}
++        raise
++    finally:
++        STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
+--- a/a/source_v1/compile_resources.py
++++ b/b/source_v1/compile_resources.py
+@@ -21,7 +21,7 @@
+ MACRO_BLOB = "10b599e67c64c214c29041564e020f4e038c1759"
+ MARKER = b"use codex_hepta_ndu::GenerationOwnerTraceGapV1 as Gap;\n"
+ INSERT = b"use pretty_assertions::assert_eq;\n"
++STATE = {"schema":"ndu.worker.existing-resource-macro-overlay.v11",
+-STATE = {"schema":"ndu.worker.existing-resource-macro-overlay.v10",
+     "commit":COMMIT,"resource_path":RELATIVE,"resource_pin":PIN,
+     "started":False,"readback_completed":False,"after_completed":False,
+     "resource_write_calls":0,"cache_write_calls":0,"directories_created":[],
+@@ -35,7 +35,8 @@
+     inputs.INPUTS["compile_resource"] = STATE
+     before_io = dict(bio.IO)
+     try:
++        require(not STATE["started"] and cache_repair_epoch.STATE["admitted"] and
++                cache_repair_epoch.STATE["rules_admitted"],
+-        require(not STATE["started"] and cache_repair_epoch.STATE["admitted"],
+                 "one_existing_resource_after_repair_admission")
+         STATE["started"] = True
+         selection_pin, raw, _ = read_file(bio.SOURCE/"SOURCE_SELECTION.json",
+@@ -77,7 +78,7 @@
+ def apply_macro(expected, deadline):
+     before_io = dict(bio.IO)
+     target = inputs.TREE/MACRO_RELATIVE
++    temporary = target.with_name(".ndu_v11_observed_path_tests.tmp")
+-    temporary = target.with_name(".ndu_v10_observed_path_tests.tmp")
+     backup = inputs.OUTPUT/"MACRO_BEFORE.rs"
+     STATE.update(target=str(target),temporary=str(temporary),backup=str(backup))
+     try:
+--- a/a/source_v1/worker_build.py
++++ b/b/source_v1/worker_build.py
+@@ -89,7 +89,7 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 1680, start + 1760
+     inputs.OUTPUT.mkdir(mode=0o700)
++    result = {"schema": "ndu.worker.joint-original17-audio23.repaired-cache-macro.v11", "passed": False,
+-    result = {"schema": "ndu.worker.joint-original17-audio23.repaired-cache-macro.v10", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"], "passed_cases": 0,
+         "phases": {k: "not_run" for k in ("admission", "warm", "profile", "compile", "borrow", "runtime", "memory", "audio")},
+@@ -109,10 +109,12 @@
+         auth_pin = file_identity(authority_path, deadline, 1024 ** 2)
+         require(auth_pin["sha256"] == auth_sha, "actual_authority_bytes")
+         authority = pinned_json(authority_path, auth_pin, deadline)
++        require(authority["schema"] == "ndu.worker.build.authorization.v11" and
+-        require(authority["schema"] == "ndu.worker.build.authorization.v10" and
+                 authority["source_freeze_sha256"] == freeze_sha, "current_source_authority")
+         cache_repair_epoch.retained_v9(authority, deadline)
+         cache_repair_epoch.repair(authority, deadline)
++        cache_repair_epoch.retained_v10(authority, deadline)
++        cache_repair_epoch.rules_repair(authority, deadline)
+         inputs.INPUTS["retained_v2_failure_before"] = inputs.retained_v2_failure(authority, deadline)
+         inputs.INPUTS["retained_v3_failure_before"] = inputs.retained_v3_failure(authority, deadline)
+         inputs.INPUTS["retained_v4_failure_before"] = inputs.retained_v4_failure(authority, deadline)
+@@ -219,6 +221,10 @@
+         close_check("retained_v9_failure", lambda: cache_repair_epoch.retained_v9(authority, final_deadline))
+     if cache_repair_epoch.STATE["repair_passes"]:
+         close_check("actual_repair_and_current_six", lambda: cache_repair_epoch.repair(authority, final_deadline))
++    if cache_repair_epoch.STATE["v10_passes"]:
++        close_check("retained_v10_failure_and_observation", lambda: cache_repair_epoch.retained_v10(authority, final_deadline))
++    if cache_repair_epoch.STATE["rules_passes"]:
++        close_check("actual_rules_repair_and_current_six", lambda: cache_repair_epoch.rules_repair(authority, final_deadline))
+     if "retained_v2_failure_before" in inputs.INPUTS:
+         def failure_after():
+             after = inputs.retained_v2_failure(authority, final_deadline)
+--- a/a/source_v1/byte_inputs.py
++++ b/b/source_v1/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/a/source_v1/worker_inputs.py
++++ b/b/source_v1/worker_inputs.py
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11")
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10")
+ WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ TREE = WARM_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+--- a/a/source_v1/run_stage.py
++++ b/b/source_v1/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+--- a/a/source_v1/worker_disk.py
++++ b/b/source_v1/worker_disk.py
+@@ -1,4 +1,4 @@
++"""Thirteen complete roots; repaired current baselines, same active and aggregate byte caps."""
+-"""Twelve complete roots; repaired current baselines, same active and aggregate byte caps."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -22,9 +22,10 @@
+     "retained_failed_v7": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"),
+     "retained_failed_v8": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"),
+     "retained_failed_v9": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9"),
++    "retained_failed_v10": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10"),
+     "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
+ }
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v11": RUN_ROOT}
+-ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v10": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -139,10 +140,10 @@
+                     row["bytes"] += st.st_size
+                     if label in ACTIVE_ROOTS:
+                         require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
++                                "warm_v6_plus_new_v11_12GiB")
+-                                "warm_v6_plus_new_v10_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
++                    require(total <= AGGREGATE_LIMIT, "all_thirteen_roots_20GiB")
+-                    require(total <= AGGREGATE_LIMIT, "all_twelve_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -170,7 +171,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
++                "same_thirteen_root_meter_sample_cap")
+-                "same_twelve_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -198,10 +199,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
++                "old_assets_bytes": old, "thirteen_roots": [str(root),
+-                "old_assets_bytes": old, "twelve_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
++                "scope": "complete thirteen-root observation, sampled not atomic"}
+-                "scope": "complete twelve-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -215,9 +216,9 @@
+         return self.sample(root)
+ 
+     def report(self):
++        return {"schema": "ndu.worker.aggregate-disk-meter.v11", "sampled_not_atomic": True,
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v10", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
++                "active_v6_plus_new_v11_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+-                "active_v6_plus_new_v10_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+--- a/a/source_v1/worker_proc_observation.py
++++ b/b/source_v1/worker_proc_observation.py
+@@ -18,7 +18,9 @@
+          "hepta-runtime-job-1a2ad0c387d-d253-262d4.service",
+          "hepta-runtime-job-1a2ad3eda56-d253-266e8.service",
+          "hepta-runtime-job-1a2ad708b9a-d253-26c75.service",
++         "hepta-runtime-job-1a2adadcc24-d253-27436.service",
++         "hepta-runtime-job-1a2add19e00-d253-27838.service",
++         "hepta-runtime-job-1a2adec04af-d253-27b47.service")
+-         "hepta-runtime-job-1a2adadcc24-d253-27436.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+@@ -27,6 +29,7 @@
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10"),
+          Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
