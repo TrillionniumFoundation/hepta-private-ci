@@ -1,0 +1,85 @@
+{
+  "archiver_first_attempt_failed": "1a2aed7770a-d253-29531 asserted service costs zero incorrectly; original DB and science unchanged; original stderr preserved",
+  "cost_rows": [
+    {
+      "status": "completed",
+      "tool": "hia_describe",
+      "wall_ns": "31720922"
+    },
+    {
+      "status": "completed",
+      "tool": "hia_read",
+      "wall_ns": "26813793"
+    },
+    {
+      "status": "completed",
+      "tool": "hia_artifact",
+      "wall_ns": "31935811"
+    }
+  ],
+  "database": {
+    "bytes": 106496,
+    "sha256": "6803b8a01a6d9d58e717c33ac213413099aef9246af9716c3b4f35fcae3d5d0f"
+  },
+  "error_markers": {
+    "71691": "32_dot64_rne\",\"max_buffer_bytes\":1024}],\"repetitions\":1,\"schema\":\"hepta.hia.agent.workload.v2\",\"warmup_iterations\":0}'} is not valid under any of the given schemas\n\nFailed validating 'oneOf' in schema['properties']['source']:\n    {'oneOf': [{'additionalProperties': False,\n                'properties': {'kind': {'const': 'utf8'},\n                               'text': {'maxLength': 65536,\n                                        'type': 'string'}},\n                'required': ['kind', 'text'],\n                'type': 'object'},\n               {'additionalProperties': False,\n                'properties': {'expected_sha256': {'anyOf': [{'pattern': '^[0-9a-f]{64}$',\n                                                              'type': 'string'},\n                                                             {'type':",
+    "71736": "titions\":1,\"schema\":\"hepta.hia.agent.workload.v2\",\"warmup_iterations\":0}'} is not valid under any of the given schemas\n\nFailed validating 'oneOf' in schema['properties']['source']:\n    {'oneOf': [{'additionalProperties': False,\n                'properties': {'kind': {'const': 'utf8'},\n                               'text': {'maxLength': 65536,\n                                        'type': 'string'}},\n                'required': ['kind', 'text'],\n                'type': 'object'},\n               {'additionalProperties': False,\n                'properties': {'expected_sha256': {'anyOf': [{'pattern': '^[0-9a-f]{64}$',\n                                                              'type': 'string'},\n                                                             {'type': 'null'}]},\n                               'k",
+    "71943": "lProperties': False,\n                'properties': {'kind': {'const': 'utf8'},\n                               'text': {'maxLength': 65536,\n                                        'type': 'string'}},\n                'required': ['kind', 'text'],\n                'type': 'object'},\n               {'additionalProperties': False,\n                'properties': {'expected_sha256': {'anyOf': [{'pattern': '^[0-9a-f]{64}$',\n                                                              'type': 'string'},\n                                                             {'type': 'null'}]},\n                               'kind': {'const': 'path'},\n                               'max_bytes': {'maximum': 8388608,\n                                             'minimum': 1,\n                                             'type': 'inte"
+  },
+  "exception_type": "ValidationError",
+  "journal": {
+    "bytes": 23212,
+    "sha256": "5585f3a615a3604c16de9cccc048e86d97fa7e5672593f9560763d57ec7138da"
+  },
+  "kind": "official_utf8_artifact_65536_character_limit",
+  "last_completed_tools": [
+    "hia_describe",
+    "hia_read",
+    "hia_artifact"
+  ],
+  "new_Core_cases": 0,
+  "new_build_or_zero_workload_probes": 0,
+  "new_model_calls": 0,
+  "new_native_entry_calls": 0,
+  "no_retry": true,
+  "official_catalog_limit": 65536,
+  "oracle_accounting": {
+    "case_generator_invocations": 1,
+    "direct_add_cases": 234,
+    "direct_mul_cases": 234,
+    "dot_add_words_invocations": 513,
+    "dot_cases_including_extent_refusal": 13,
+    "dot_mul_words_invocations": 514,
+    "expected_invocations": 481,
+    "independent_rational_reference_only": true
+  },
+  "raw_failure_preserved": true,
+  "request_rows": [
+    {
+      "state": "completed",
+      "tool": "hia_artifact"
+    }
+  ],
+  "result": {
+    "bytes": 321584,
+    "sha256": "8b703b8412b535b958a4e21f8818328834e370809c002d806d5e9530ca023dbd"
+  },
+  "schema": "hepta.rn-f32-q1-transport-failure.v1",
+  "sql_integrity": "ok",
+  "sqlite_counts": {
+    "contexts": 0,
+    "costs": 3,
+    "execution_budgets": 0,
+    "leases": 0,
+    "requests": 1,
+    "slots": 0
+  },
+  "unchanged_original_db": true,
+  "workload": {
+    "bytes": 125523,
+    "sha256": "91fc6417e288ad16a5d9e91da6dae893112053615c056e55fabf96c7a6c07c60"
+  },
+  "workload_canonical_utf8_bytes": 71662,
+  "workload_canonical_utf8_characters": 71662,
+  "zero_execution_basis": "client-side hia_artifact input validation before context/candidate/verify/emit/evaluate; complete original journal only describe/read/cost artifact and persisted contexts/execution/slots/leases all zero; service discovery/artifact costs retained separately"
+}
