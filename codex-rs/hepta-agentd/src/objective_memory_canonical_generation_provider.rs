@@ -304,3 +304,6 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
         Ok(invocation)
     }
 }
+
+#[path = "objective_memory_canonical_learning_tests.rs"]
+mod learning;
