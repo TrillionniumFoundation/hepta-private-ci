@@ -36,7 +36,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: matrix-live-target-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 permissions:
   contents: read
@@ -600,6 +600,8 @@ jobs:
 
   current-main:
     name: Matrix exact live-target merge regression
+    outputs:
+      tested-base-sha: ${{ steps.target-identity.outputs.base-sha }}
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -620,6 +622,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Authenticate GitHub prospective merge tree against live PR target
+        id: target-identity
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -669,6 +672,7 @@ jobs:
           # webhook base or arbitrary main SHA for a stacked candidate.
           printf 'BASE_SHA=%s\n' "$BASE_SHA" >> "$GITHUB_ENV"
           printf 'EXPECTED_MERGE_TREE=%s\n' "$expected_tree" >> "$GITHUB_ENV"
+          printf 'base-sha=%s\n' "$BASE_SHA" >> "$GITHUB_OUTPUT"
       - name: Construct locally verified exact prospective merge
         id: candidate
         uses: ./.github/actions/hepta-synthetic-merge
@@ -717,5 +721,114 @@ jobs:
           test "$(jq -er '.base.ref' <<<"$live_pr")" = "$BASE_REF"
           encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
           test "$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')" = "$BASE_SHA"
+          git diff --check
+          test -z "$(git status --porcelain --untracked-files=no)"
+
+  current-live-main:
+    name: Matrix exact live-main merge for stacked PR
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref != 'main'
+    needs: current-main
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      PR_TARGET_SHA: ${{ needs.current-main.outputs.tested-base-sha }}
+    steps:
+      - name: Checkout the same exact source for independent main qualification
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate live main and the already qualified PR target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE_SHA" && test -n "$PR_NUMBER" && test -n "$BASE_REF"
+          test "$BASE_REF" != main
+          [[ "$PR_TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          live_pr="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+          test "$(jq -er '.head.sha' <<<"$live_pr")" = "$SOURCE_SHA"
+          test "$(jq -er '.base.ref' <<<"$live_pr")" = "$BASE_REF"
+          test "$(jq -er '.base.sha' <<<"$live_pr")" = "$PR_TARGET_SHA"
+          encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
+          test "$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')" = "$PR_TARGET_SHA"
+          current_main="$(gh api "repos/$REPO/branches/main" --jq '.commit.sha')"
+          [[ "$current_main" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$current_main^{commit}" 2>/dev/null; then
+            origin_url="$(git remote get-url origin)"
+            case "$origin_url" in
+              "https://github.com/$REPO"|"https://github.com/$REPO.git") ;;
+              *) echo "::error::Unexpected repository origin"; exit 1 ;;
+            esac
+            git -c credential.helper= \
+              -c 'credential.helper=!gh auth git-credential' \
+              fetch --no-tags origin "$current_main"
+          fi
+          git cat-file -e "$current_main^{commit}"
+          expected_tree="$(git merge-tree --write-tree "$current_main" "$SOURCE_SHA")"
+          [[ "$expected_tree" =~ ^[0-9a-f]{40}$ ]]
+          printf 'MAIN_BASE_SHA=%s\n' "$current_main" >> "$GITHUB_ENV"
+          printf 'MAIN_EXPECTED_MERGE_TREE=%s\n' "$expected_tree" >> "$GITHUB_ENV"
+      - name: Construct independently verified exact live-main merge
+        id: main-candidate
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.MAIN_BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta Matrix CI
+          author-email: hepta-matrix-ci@users.noreply.github.com
+          message: Matrix prospective live-main merge
+      - name: Bind the second regression to exact main and source parents
+        env:
+          TESTED_SHA: ${{ steps.main-candidate.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$MAIN_EXPECTED_MERGE_TREE"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$TESTED_SHA $MAIN_BASE_SHA $SOURCE_SHA"
+          git diff --check
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Run the same real locked Matrix regressions on live main
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just test --locked -p codex-hepta-matrix-protocol -p codex-hepta-matrix-sdk -p codex-hepta-matrix-store -p codex-hepta-matrixd
+      - name: Require both live bases and the original source after main tests
+        env:
+          TESTED_SHA: ${{ steps.main-candidate.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$MAIN_EXPECTED_MERGE_TREE"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$TESTED_SHA $MAIN_BASE_SHA $SOURCE_SHA"
+          live_pr="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+          test "$(jq -er '.head.sha' <<<"$live_pr")" = "$SOURCE_SHA"
+          test "$(jq -er '.base.ref' <<<"$live_pr")" = "$BASE_REF"
+          test "$(jq -er '.base.sha' <<<"$live_pr")" = "$PR_TARGET_SHA"
+          encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
+          test "$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')" = "$PR_TARGET_SHA"
+          test "$(gh api "repos/$REPO/branches/main" --jq '.commit.sha')" = "$MAIN_BASE_SHA"
           git diff --check
           test -z "$(git status --porcelain --untracked-files=no)"
