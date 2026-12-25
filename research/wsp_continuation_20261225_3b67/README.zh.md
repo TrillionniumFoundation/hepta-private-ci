@@ -19,6 +19,12 @@
 | [Hepta 原生 F32 补丁](https://github.com/TrillionniumFoundation/Hepta/tree/efc25976cddc127aca6ec763aea404a723adc7e1/examples/hia_f32_patch) | 29 合成 + 4 实际 adapter 隔离副本 owned 调用；9988B完整逆补丁恢复、0活动租约 | 两阶段全部检查后写入；公开合成输入，实际原字仅私有；无模型收益或生产采用 |
 | `act_rank1_machine_bound/` | 合并 F32 范数到未合并 rank-one 动作间隔的条件界；68 案例 × 4 算序全部覆盖 | 精确有理算术与独立 binary32 参考；实际后端、激活和预算合同需另行绑定 |
 | `f32_norm_gate_bound/` | F64 norm gate 的条件外包围与逐候选精确预算；16 案例、1,488 组合 | pow 误差须另有后端合同；1,030 个条件接受组合全部覆盖，0 模型调用 |
+| `joint_source_bundle/` | 根 K、η、159 参数与质量同包切换/整包回滚；53 owned、八个 SIGKILL 窗口 | 主44 complete/0 lease；独立UNKNOWN保留1 pending+1 root lease；0新模型，secondary退化保留 |
+| `law_mixture_robustness/` | 整回合隐藏law混合的共同η证明、临界secondary占比23.50855%、价格/比例矩形最坏增益 | 固定原续行；35/140/50/50精确代数，0新PMF/模型/策略选择 |
+| `act_head_real_noop/` | 原环境72行真实ACT缓存逐字节重现；40行ACT仍20/40，推荐全部升级处理 | 0 encoder/BP/编辑；原温度与5/6阈值固定，七数组独立字节审计，无交易收益结论 |
+
+| `wsp4vla_record_replay/` | 固定官方表格全重算；592条记录独立配对审计，发现平均保持可掩盖个体损失 | 0模型/机器人/Agent新实验；保留全部8设置，不分发上游源码或CSV |
+| `f32_mcp_independent_audit/` | 原42f MCP F32档案独立核对：261文件、5产物、8分页、2次调用与9988B逆补丁恢复 | 只读原日志和数据库副本；0新增native/模型，不覆盖新源码或质量 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
@@ -37,9 +43,7 @@
 - [Looped Weight-Space Programming，2026-12-24](https://arxiv.org/abs/2612.41432)
 - [Weight-Space Programming as Knowledge Editing，2026-12-22](https://arxiv.org/abs/2612.36214)
 - [Exploring Weight-Space Programming，2026-11-06](https://arxiv.org/abs/2611.09382)
+- [WSP4VLA，2026-12-24](https://arxiv.org/abs/2612.41035)
 - [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
 
-三篇最新论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
-
-
-
+上述四篇论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
