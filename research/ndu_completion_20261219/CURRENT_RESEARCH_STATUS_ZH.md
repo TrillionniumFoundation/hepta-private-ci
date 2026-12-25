@@ -1,6 +1,30 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V44 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V45 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V45 当前增量：有限历史实验、七列精确 LP 与实际 worker 编译阻断
+
+公共历史实验已完成固定两阶段有限模型的全部 1024 个完整策略处方、8192 条物理路径；64 个实际行为树的未访问历史扩展被单独保留。完整历史穷举、正确的 π/σ 信息状态 Bellman 和规范化 π/ρ/ξ Bellman 三者逐项一致。Root 另以整数路径枚举独立重算全部 1024×5 个保存列。原件与独立核验发表于 d446ff58。[实际实验](continuous_output_portfolio_20261222/dynamic_information_finite_v1/ROOT_REVIEW.json)。
+
+| 固定配置 | 完整信息最小 M+λC | 抹去早期观测后最小值 | 差距 |
+| --- | ---: | ---: | ---: |
+| λ=0，路径预算7 | 11/32 | 15/32 | 1/8 |
+| λ=1/4，路径预算7 | 9/8 | 39/32 | 3/32 |
+| λ=0，路径预算4 | 3/8 | 15/32 | 3/32 |
+
+36 个过滤事件核对 d′=d·r/ℓ、ξ′=ξ·ℓ/r；实际成本按物理 π 计算。第二个效用变换的固定反例需要第二个倾斜矩，不能以此声称一般非熵效用不满足塔式性质。该实验验证所声明有限核的信息状态，不认证实际全模态 encoder 充分性、连续 HJB 或共享神经参数的全局最优。
+
+七列有限目录的 LP 源码已发表 c9b7ca3c，合同 a8ec6781；固定合成资格及 Root 全字节重放发表于 2afc9692。12/12 符合预期，其中7个正常返回、5个指定拒绝。浮点阶段只提出六条基索引，精确 BigInt 阶段复核2048个同μ硬约束、7个权重边界、所有原七列 reduced costs 与零 primal–dual gap；512个原始 MAC 顶点另核。[完整数学和接口](seven_fixed_policy_catalog_20261222/lp_v1/SEVEN_COLUMN_LP_ZH.md)，[Root重放](seven_fixed_policy_catalog_20261222/lp_v1/ROOT_REPLAY.json)。
+
+固定资格包含“均值 pixel 改善但鲁棒顶点失败”，以及“归一化 MAC 相同而原始 MAC 增加 2⁻³⁹”的反例。保存表最优与实际 dispatcher 可行性分别报告。真实七列生产器尚未执行完成，实际输入、实际组合解及物理调度结论保持空值。
+
+七列重评分源在执行前发现并修复了两项运行时阻断：Torch 的 classes/ops 是具有相对 __file__ 哨兵的固定虚拟模块；完整已加载文件数也超过初版900上限。source_v3精确绑定两类/单例/静态属性及真实定义源码，旧Reader本身不改，以512-open分片和统一2 GiB总读取预算覆盖两端完整观测。最终入口/来源冻结/实际执行仍在核收，未派发初版或v2，也未据源码资格宣告评分通过。
+
+worker v8 已真实执行完毕：H 1a2ad3eda56-d253-266e8 返回1，完整持久终态，391/0双EOF；本次6项 explicit_profile 通过，随后 Cargo 编译返回101，其余34项未运行。12份原件6268201 B全部全文核收；115份固定来源首末相等，新编译器97路径profile在两端均精确等于预声明当前profile。[完整实际及全部原件](generation_worker_observed_path_20261222/revision_08/actual_v1/ROOT_REVIEW.json)，发表9c362519。
+
+完整1434条Cargo JSONL只有一条 compiler error：hepta-fleet/src/module_catalog.rs 通过 include_str! 需要根 docs/modules/MODULES.json，但最初仅物化 .cargo 与 codex-rs。错误发生在真实默认功能编译中；没有超时、disk cap或Owner清理错误。下一版从原冻结commit 3681dd297fe6b30b1bd27ca13b20e4d78c5ab655补齐真实资源，并审计相关编译期依赖；原v8失败、历史group_absent=false及不完整cwd观察保留。
+
+薄AudioOwnerDriver新增四项的源码接线已冻结，但它依赖完整40项成功父结果；v8失败不能作为成功父输入。真实权重/模型调用、Colab AUTH_KEYRING_LOCKED、Kaggle未知提交、同预算端到端优势和剩余全仓语义审计仍未闭合。当前继续实际资源补齐、七列同epoch评分和有限目录可行恢复；以下V44及更早章节保留各自历史时点，本节及对应原件优先。
 
 ## V44 当前增量：末次对偶、动态信息状态与统一新运行库
 
