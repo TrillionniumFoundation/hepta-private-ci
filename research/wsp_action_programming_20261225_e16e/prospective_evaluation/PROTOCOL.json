@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.wsp.prospective-four-policy-qualification.v1",
+  "status": "Qualification and benchmark on already exposed fixed512 worlds only; no population inference",
+  "labels": ["e6", "zero159", "teacher_occupancy_direct__budget_bias", "teacher_occupancy_adam__budget_bias"],
+  "laws": ["learned", "independent"],
+  "world_count": 512,
+  "per_domain": 256,
+  "candidate_pins": {
+    "teacher_occupancy_direct__budget_bias": {"bytes": 1272, "sha256": "cb3a6044e66ebe014aae7c3714bf1991d392c84a815dba68c7dcd19e01694d57"},
+    "teacher_occupancy_adam__budget_bias": {"bytes": 1272, "sha256": "0020bf0da32de09d2fb4960dd169c97fffcf56d108b6721213895485299e025e"}
+  },
+  "model": {"bytes": 172222, "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"},
+  "interface": {"bytes": 8569, "sha256": "baa1448886666163e534eaf88c0a460ddd2740b47a0b5f9087fb48c168b30ffd"},
+  "source_identity": {"bytes": 3318, "sha256": "513a41c9cf3066b22eefa288cb7a5c787d9f8e5fa7f8aa63e7c343c7dbc0f643"},
+  "reference_pins": {
+    "PROTOCOL.json": {"bytes": 5311, "sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe"},
+    "risk_graph.py": {"bytes": 6474, "sha256": "0e0fb02c2a300b6e661f01e42efd78ce8ec0f85b4f1b521d7c1e280f66aa4c4a"},
+    "policy.py": {"bytes": 990, "sha256": "5d457ed876993a595328294c9015e6442bf3ffd408323f613a746655e2f1fe93"},
+    "prepare_teacher.py": {"bytes": 11276, "sha256": "6920bd48553ed0652bdd3324ab11ce9371d8e8823ac2372bd6a2c7e89ed78eae"}
+  },
+  "value_core": {"bytes": 14774, "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"},
+  "original_worlds_source": {"bytes": 9905, "sha256": "db230a3ad99864a02073eb68b2902dae344953fe4a19e98d540d84fb5817a73f"},
+  "saved_manifests": {
+    "ALL_GRAPHS_BEFORE_EDITED_POLICY.json": {"bytes": 306948, "sha256": "8ef72d89d745e99f07ee7129b419aa82fab6c1b26f439fb53b471d8520db5791"},
+    "ALL_ACTIONS_BEFORE_INDEPENDENT_PMFS.json": {"bytes": 388405, "sha256": "266030cb8bb2ac80c8b3327141f86ecbd26ba494c0f099cc4de6324dc6a5389c"},
+    "ALL_PMFS.json": {"bytes": 63277, "sha256": "442013d6c12bf203ef40e22ef9fd634a7e85e517e1ff49837e7a12f2d03f24a4"},
+    "FAMILY_BEFORE_ENTROPY.json": {"bytes": 2830, "sha256": "0e630002121046c17aab5fce09e480f0dd70a07737581305744ff4d8376dde99"},
+    "RESULT.json": {"bytes": 2003, "sha256": "110c7f53449eb05108736968d6718601af572fd6ad448b4193718729110e43f3"}
+  },
+  "graph_contract": "Rebuild the same512 public worlds with original enumerate_states, OwnTableLaw, Oracle and law_graph; require exact canonical world bytes against saved graphs",
+  "Actor_contract": "Call complete unmodified original Actor.predict once per physical state. Recover its returned mass/bank words and call original public_features to form the original single-state head expressions. Compare continuation and logit words, plus saved hidden49 and parent-output hashes. No batched or approximated F64 arithmetic",
+  "action_contract": "Use original feature_rows and policy.action definitions. Four whole action vectors must byte-match saved original files, preserving legal masks and first-index ties. Freeze per-world action bytes before PMF execution",
+  "PMF_optimization": "Exact Fraction occupancy over the same augmented fee keys, binding only selected positive-occupancy edges on demand. Preserve edge order, original fee words, terminal rewards and all five returned fields. Whole-action-vector equality deduplication only, separately per law and world",
+  "PMF_comparison": "For every512*2*4=4096 label/law/world query compare exact payoff keys and mass, mean, calls, fees and completion; also validate exact unit mass. Report unique computations and aliases separately",
+  "streaming": "One world in memory; one create-only compressed stream with actions before PMFs, unique action vectors and unique distributions plus label aliases. No duplicate graph files or unrelated labels",
+  "cost_scope": "Include rebuilt graphs, full Actor/features, four-policy decoding, exact laws/PMFs and compact output. Separate historical-reference reads/comparisons and qualification overhead. Projection is observed512-world average, not future runtime guarantee; future sampling and tail-moment inference are outside this evaluator",
+  "CPU_limit_seconds": 600,
+  "wall_limit_seconds": 900,
+  "maximum_output_bytes": 16777216,
+  "new_scientific_worlds": 0,
+  "new_entropy": 0,
+  "new_training_steps": 0,
+  "new_cloud_dispatches": 0,
+  "current_population_qualification": false,
+  "public_scope": "Sources, identities and aggregate counts/costs only; exact per-world action/PMF stream and input locations remain private evidence"
+}

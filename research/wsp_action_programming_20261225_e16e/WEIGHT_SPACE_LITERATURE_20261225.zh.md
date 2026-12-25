@@ -9,15 +9,17 @@
 | [LoopedWSP，12月24日v1](https://arxiv.org/abs/2612.41432v1) | LLM把单步算法写进权重，循环Transformer反复执行 | 将已知解析更新或控制步骤编译为可检查电路，减少重新学习已知结构 | 重放作者两个实际模型、四个小输入，含no-op、破坏、恢复；未重新用GPT生成权重或复现整个规模基准 |
 | [Knowledge Editing探索，12月22日v1](https://arxiv.org/abs/2612.36214v1) | Agent读取模型、寻找并修改存储知识的机制 | 要保留完整策略轨迹、修改范围及旁路损伤，不把成功案例外推到任意模型 | 阅读原文；未执行其知识编辑benchmark |
 | [NeuroCRISPR，12月22日v2](https://arxiv.org/html/2612.29914v2) | 用广义Schur补吸收冗余贡献，再写条件行为和跨层信号 | 同时补偿共享读出消费者、计算腾空误差与可写秩 | 八项独立合成检查，以及真实E6的48个单通道吸收计划和32世界原Actor压力检验 |
+| [Tool Use and Reasoning，12月16日v1](https://arxiv.org/abs/2612.27474v1) | 对14个30B—550B开放权重模型比较网络理解、修复和写入；作者强调外部工具与推理预算 | 将精确计算、行为验证和失败定位放入工具接口，Agent负责可审阅的假设和编辑计划 | 读取作者原文；未重复14模型评测，不把开放模型或GPT统称为普遍胜任全部任务 |
 | [Standard Library，12月14日v1](https://arxiv.org/html/2612.22773v1) | 形状、预算、保护方向、patch构造的工具化 | 将Agent计划交给有明确输入／输出范围的原生算子，避免任意大范围张量修改 | 阅读论文和作者接口表，部分实现入口不可读；不声称逐行审计作者全部库 |
 | [Sim-to-real WSP，12月11日v1](https://arxiv.org/html/2612.17806v1) | 结合部署日志和语义定位输入／输出偏移 | 优先寻找尺度、单位、符号、输入映射错误，再决定是否改模型 | 论文、项目页和日志目录可读；单轮代码／日志不完整，未复现完整流程 |
 | [WeightCode，11月26日v2](https://arxiv.org/html/2611.25476v2) | 冻结LLM生成可重执行的权重程序，写入新能力 | 保存能在新checkpoint重算的程序，而非只移植一份固定delta；用条件gate保护原功能 | 协议及作者工程示例审阅；未复现ImageNet或完整LLM搜索 |
+| [ICL-inspired WSP，11月23日v2](https://arxiv.org/abs/2611.26841v2) | 把示例引起的残差流任务向量写入条件MLP单元 | 明确定位触发格式与写入值的共同作用，并保留措辞变化、保护任务和真实撤销 | 同分支T4执行作者保留的七项编辑、66条件和9,612条生成；本工作读取固定提交与独立记分核验，没有重跑新编辑器或完整224-run研究 |
 | [WEBench，11月30日v2](https://arxiv.org/abs/2611.37841v2) | 区分只读权重、给定结构及未知数据等读取／诊断／编辑任务 | 区分构造网络和训练网络，核对失败是否进入分母 | 读取论文；同分支固定作者数据审计重算11张表，未重新运行模型或编辑器 |
 | [WeightBench，11月13日v1](https://arxiv.org/abs/2611.18553v1) | 42任务、五类能力，包括识别不可行编辑 | “不可行／不确定”必须是planner的合法输出；小网络读写不等于大模型普遍可修 | 阅读registry与论文范围。42任务和某模型只跑38任务的分数不能直接混排 |
 | [COOL-MC策略编程，11月8日v1](https://arxiv.org/abs/2611.11604v1) | 写权重后构造策略诱导链，以概率模型检查任务性质反馈修复 | 检查完整闭环策略的终止、费用和风险，而不仅是动作模仿准确率 | 同研究分支并行成果已在Colab重放作者24个run、72阶段、18附加性质；本工作读取其固定提交和结果，未将并行执行冒称为自己的新GPT搜索 |
 | [Sparks作者报告，11月2日](https://rikiyat.github.io/blog/weight-space-programming/) | 展示LLM读写小网络及定位特定推理循环缺陷 | 先以结构解释定位狭窄故障，再用原网络验证修改 | 作者报告Qwen3.5-0.8B少量权重修复特定循环，MATH-500显著改善；不是任意checkpoint无训练普遍提升的定理，本轮未重跑该大模型例子 |
 
-补充阅读包括 [SELFWRITE](https://arxiv.org/abs/2611.29513)、[TowerBridge](https://arxiv.org/abs/2611.31233)、[WSPScope](https://arxiv.org/abs/2611.09382) 和 [ICL-inspired weight writing](https://arxiv.org/html/2611.26841v2)。这些作者结果没有计入Hepta实验数量，也没有拿尚未拿到的实现声称完成复现。
+补充阅读包括 [SELFWRITE](https://arxiv.org/abs/2611.29513)、[TowerBridge](https://arxiv.org/abs/2611.31233) 和 [WSPScope](https://arxiv.org/abs/2611.09382)。这些作者结果没有计入Hepta实验数量，也没有拿尚未拿到的实现声称完成复现。
 
 ## 2. “无梯度”要按实际程序区分
 
@@ -61,7 +63,7 @@ Hepta的系统应以数学合同作为中间表示：模型和数据来源、可
 
 同分支[两步33维belief alpha-value编译](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/635d94a26f248075e8c0a20566f339b39c0b9d68/research/wsp_weight_space_20261225_7b12/neuron/alpha_value_v2)已在Colab完成1029个alpha向量、105个belief检查、490个合法动作精确Bayes匹配，并把巨大有理系数转换为Q48外向区间。这提供另一种可编译的解析价值表示；它只覆盖固定两步，不等于完整时域多预算全局最优。因该并行Colab执行成功，本轮早先某次staging失败也不能被泛化成“Colab不可用”。
 
-随后读取的[全六步 factored-value v2 结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d37d0b7e951a25f829c64b7424774a11b970ee68/research/wsp_weight_space_20261225_7b12/neuron/factored_value_v2/RESULTS.zh.md)必须保留失败状态：原12个检查只完成2个，第三个在规范化Bayes的有理数运算中超出预算。已完成两例的十个值与独立路径完全相同，但498.883535556 CPU秒不能计为12例通过。图含396个费用扩展节点、437条边，保存15,841个Q48外向区间标量；精确中间量达到13,624 bits。该结果定位的是有理数计算开销，不能把未完成的域判为已验证。采集后的Colab租约已释放，后续共同分母整数化是独立版本工作，本文未冒称已完成它。
+随后读取的[全六步 factored-value v2 结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d37d0b7e951a25f829c64b7424774a11b970ee68/research/wsp_weight_space_20261225_7b12/neuron/factored_value_v2/RESULTS.zh.md)保留了498.883535556 CPU秒的预算失败：原12例只完成2例。后续[v3固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0bb818703c5bd35ab7575f0eb205a852adb374b1/research/wsp_weight_space_20261225_7b12/neuron/factored_value_v3)把规范化递归改为共同分母整数内核，在相同12例完成56个合法动作值的精确Bayes比较，同时通过旧两步56值与已完成六步10值回归。396节点、437边、15,841系数及253,472字节Q48参数不变。Colab科学阶段实际259.574038892 CPU秒，采集后正式释放。Q48参考区间严格决定9例，3例平分／区间未定保持abstain。它闭合这12例的计算预算问题；完整六步HIA执行、全177世界及未来样本质量仍需另外的结果。
 
 ## 6. 当前采用准则
 
@@ -74,3 +76,17 @@ Hepta的系统应以数学合同作为中间表示：模型和数据来源、可
 同分支[WEBench固定数据审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d37d0b7e951a25f829c64b7424774a11b970ee68/research/wsp_weight_space_20261225_7b12/literature/webench_v1/README.zh.md)核对作者commit `93c7c9ec800ac1bccdef7553af533ec3d713a519`，作者脚本与独立SQLite重算的11张表一致。作者已计分范围为1,218/1,461，约83.37%；已构造网络为478/478，phototrained网络为593/819。Repair为84/138，Edit为38/58。若把158个未计分失败一并纳入相应失败分母，则为1,218/1,619，约75.23%；这属于明确改变纳入规则后的敏感性分析，不能冒称作者原主分数。
 
 这里没有重跑任何GPT、神经网络或权重编辑。记分核验仅用0.11477 CPU秒。构造网络上的满分与训练网络上的结果差异，支持Hepta首先利用已知解析结构和限定可写子空间；它不证明读取任意大模型权重即可无训练修复。底层作者数据采用CC BY-SA 4.0，代码MIT，作者为Ali Sharifi-Zarchi与Amir Bahmani；本报告只给来源与少量汇总，不复制完整数据表。
+
+## 8. ICL权重写入的实际T4重放与机制消融
+
+同分支[固定提交36ec9389](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/36ec9389ad82b625629cc347622b601d9e71bcfe/research/wsp_icl_retained_seven_20261225)在实际约494M参数模型上执行作者保留的七项编辑。作者源码固定到`82a218c340b4ba32b5f224d552100090cd70a69e`，原模型权重SHA256为`88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342`。本工作已读执行协议、结果、全部条件摘要和独立记分审阅；这里归属该并行T4执行，不计为本线程重新生成参数。
+
+66个固定条件共9,612条生成，2,307次forward，包含完整编辑、格式变化及key/value部分删除。训练原措辞下七项严格分数依次为90.526%、87.719%、92.742%、92.742%、83.721%、96.503%、100%。21个措辞变化条件只有6个在严格规则下取得相对对应baseline的净正确数增加，其余15个为零；不能将编辑后本来已有的正确答案算成新修复。严格规则取归一化首行、忽略后续行，因此也不能把这个规则叫作完整原始文本exact match。
+
+Capital QA的一项作者宽松记分为82/114，严格规则为26/114。两套记分均保留，没有选高者报告。Antonym完整编辑为172/190，key-only为4/190，value-only为0/190：触发条件与写入内容必须共同工作。这里的key/value是MLP门控与读出术语，不是把attention的K/V权重混入同一层；该消融涉及34,944个坐标。
+
+九次回滚均核对修改坐标原字节，最终全参数hash恢复。4,514,038次累计写入事件、99次tensor写入不是4,514,038个不同参数。21项作者accuracy重放一致；14项perplexity中两项有3.814697e−6差异，在预冻0.01容差内，不能写成全部浮点字相等。
+
+科学阶段192.117 CPU秒、198.959墙钟秒，整个云过程约240.576墙钟秒，独立文本审阅另约0.237 CPU秒。T4采用F32并关闭TF32；原始环境及依赖版本写入执行回执。前一版下载准备的HTTP503与零科学执行保留；成功请求已采集、释放。没有重新调用GPT编辑器、模型反传或复现论文全部224次搜索。
+
+对Hepta的具体含义是把状态／格式触发和目标读出作为同一个编辑合同审查，并把措辞、状态表达及保护分布变化纳入消融。保留参数在原格式下有效，仍不足以证明Agent对任意新模型可稳定发现同一机制。其推理和工具调用成本也应计入完整编辑成本；已有参数的一次回放成本不能替代发现成本。

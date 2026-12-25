@@ -1,0 +1,685 @@
+{
+  "alpha": "1/20",
+  "counts": {
+    "iid": 256,
+    "ood": 256,
+    "pooled": 512
+  },
+  "current_population_qualification": false,
+  "design_binding": [
+    {
+      "bytes": 1669,
+      "file": "PROTOCOL.json",
+      "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+    },
+    {
+      "bytes": 55356,
+      "file": "run1/RESULT.public.json",
+      "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+    },
+    {
+      "bytes": 61524,
+      "file": "run1/SOURCE_GRIDS.public.json",
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    }
+  ],
+  "design_source_bound": true,
+  "evidence_scope": "exposed-pilot-qualification",
+  "external_sampling_and_provenance_gate": "not_performed_by_this_numerical_component",
+  "family_size": 12120,
+  "independent_sampling_and_source_provenance_verified_by_this_module": false,
+  "module_scope": "Numerical lower bounds only; no sample ownership, prospective dispatch, policy selection or production admission authority",
+  "numerical_method": "Outward binary64 functional intervals, exact Q32/uint128 moments, Fraction variance bound and upward80-bit rational square root",
+  "primary_family_96_unchanged": true,
+  "production_adoption": false,
+  "summaries": [
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9134963217024926,
+          "exact": "-40308749064163423875482099367/44125792415933964876775424000"
+        },
+        "calls": {
+          "display": -0.6626370100762834,
+          "exact": "-292393831537412229894902307/441257924159339648767754240"
+        },
+        "mean": {
+          "display": -0.3655901646593414,
+          "exact": "-161319557150652175073118331/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.1651191477695537,
+          "exact": "-597109987939019853456884099/275786202599587280479846400"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9310918708494685,
+          "exact": "-20542583306633623705803473781/22062896207966982438387712000"
+        },
+        "calls": {
+          "display": -0.47589595707477494,
+          "exact": "-3281138470853709353815793/6894655064989682011996160"
+        },
+        "mean": {
+          "display": -0.37722577276353325,
+          "exact": "-166453861429039447607204151/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.19642855406075,
+          "exact": "-2422978760822866525224232171/1103144810398349121919385600"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -0.913962683444048,
+          "exact": "-60493991468343038109473421143/66188688623900947315163136000"
+        },
+        "calls": {
+          "display": -0.6552922616946881,
+          "exact": "-144576451556538418960932001/220628962079669824383877120"
+        },
+        "mean": {
+          "display": -0.36549549628518774,
+          "exact": "-161277783980389584146171321/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.167657058167653,
+          "exact": "-3586859451661498523066492699/1654717215597523682879078400"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14929306320921/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9315011124772912,
+          "exact": "-41103224724384505192121579867/44125792415933964876775424000"
+        },
+        "calls": {
+          "display": -0.46945779640051155,
+          "exact": "-103575986360053821769300341/220628962079669824383877120"
+        },
+        "mean": {
+          "display": -0.37721165471189844,
+          "exact": "-166447631726881894421308121/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.19837951920555,
+          "exact": "-4850261915795241621290433417/2206289620796698243838771200"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9121232789083719,
+          "exact": "-40248162462851855035948124567/44125792415933964876775424000"
+        },
+        "calls": {
+          "display": -0.6624295433728914,
+          "exact": "-146151142605270657286459441/220628962079669824383877120"
+        },
+        "mean": {
+          "display": -0.36350507561388606,
+          "exact": "-160399495086767156742499961/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.1679756314430274,
+          "exact": "-4783182133792919609425041917/2206289620796698243838771200"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9317999201743773,
+          "exact": "-61674614776197619506229079983/66188688623900947315163136000"
+        },
+        "calls": {
+          "display": -0.4755836319946838,
+          "exact": "-209855046218133485612080087/441257924159339648767754240"
+        },
+        "mean": {
+          "display": -0.37725893982418435,
+          "exact": "-166468496657372820803788611/441257924159339648767754240"
+        },
+        "risk": {
+          "display": -2.1991405761209846,
+          "exact": "-14555823083305798462897067281/6618868862390094731516313600"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14757507629081/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -0.913442279454029,
+          "exact": "-10076591101781506136238390763/11031448103983491219193856000"
+        },
+        "calls": {
+          "display": -0.6551025790351304,
+          "exact": "-289069204136471359023691867/441257924159339648767754240"
+        },
+        "mean": {
+          "display": -0.3636254965458486,
+          "exact": "-80226315888615136378690413/220628962079669824383877120"
+        },
+        "risk": {
+          "display": -2.1730630284713164,
+          "exact": "-4794406405053305182038357717/2206289620796698243838771200"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "pooled",
+      "count": 512,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -0.9329956130540955,
+          "exact": "-123507512239806206533341763091/132377377247801894630326272000"
+        },
+        "calls": {
+          "display": -0.4691341292826895,
+          "exact": "-207009152039578833872397087/441257924159339648767754240"
+        },
+        "mean": {
+          "display": -0.3774303079878857,
+          "exact": "-83272057108777328635712293/220628962079669824383877120"
+        },
+        "risk": {
+          "display": -2.2034958550935317,
+          "exact": "-7292325051842107285029719603/3309434431195047365758156800"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14757507629081/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.0974085416240904,
+          "exact": "-63432151455360856175444972339/57801765750324457415639040000"
+        },
+        "calls": {
+          "display": -1.399030898019437,
+          "exact": "-1078219416597140930646654017/770690210004326098875187200"
+        },
+        "mean": {
+          "display": -0.6253149563626343,
+          "exact": "-80320685839660778975023547/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -1.8324131051250465,
+          "exact": "-21183342612052519950959508541/11560353150064891483127808000"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.0991204842494413,
+          "exact": "-254124419047877530329522537281/231207063001297829662556160000"
+        },
+        "calls": {
+          "display": -1.2851130726170203,
+          "exact": "-1980848127629032434071421859/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.6266630520710752,
+          "exact": "-321975386135072588292145963/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -1.838425205808783,
+          "exact": "-42505689238260526778779888457/23120706300129782966255616000"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.0995264570621188,
+          "exact": "-169478855219703388527851689829/154138042000865219775037440000"
+        },
+        "calls": {
+          "display": -1.4102999855293263,
+          "exact": "-2173808784033389263841007709/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.6245992204317972,
+          "exact": "-80228750727186681006465047/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -1.8432969471001135,
+          "exact": "-1775763639076149551406315643/963362762505407623593984000"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.1014236653057243,
+          "exact": "-84885643591820329067642218027/77069021000432609887518720000"
+        },
+        "calls": {
+          "display": -1.2922445723077607,
+          "exact": "-1991840481617637174628989559/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.6261322108174413,
+          "exact": "-321702643363577897694632663/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -1.8494760350608217,
+          "exact": "-14253730738589930330453129519/7706902100043260988751872000"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.0989151507453363,
+          "exact": "-508153888982915312548365166987/462414126002595659325112320000"
+        },
+        "calls": {
+          "display": -1.398806765536565,
+          "exact": "-1078046679886847507410898417/770690210004326098875187200"
+        },
+        "mean": {
+          "display": -0.626112044968371,
+          "exact": "-80423070570485327700068347/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -1.835260152486398,
+          "exact": "-42432510969969409556730745457/23120706300129782966255616000"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.099699676499914,
+          "exact": "-254258332387022471155554670781/231207063001297829662556160000"
+        },
+        "calls": {
+          "display": -1.2847267205811814,
+          "exact": "-990126306082879917974787617/770690210004326098875187200"
+        },
+        "mean": {
+          "display": -0.6265251262094753,
+          "exact": "-321904520727578286267323963/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -1.8413091323385078,
+          "exact": "-5321545957068180129066726229/2890088287516222870781952000"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.1011506847961037,
+          "exact": "-42432302625595833116237582051/38534510500216304943759360000"
+        },
+        "calls": {
+          "display": -1.4101188723191498,
+          "exact": "-2173529619677418189886379209/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.6255107050291685,
+          "exact": "-321383317745922644750608613/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -1.8461551641749747,
+          "exact": "-14228137111785824169976273019/7706902100043260988751872000"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "iid",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.102175024052291,
+          "exact": "-42471775037419167081727128401/38534510500216304943759360000"
+        },
+        "calls": {
+          "display": -1.2918465999601147,
+          "exact": "-1991227054833270845454848359/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.6261591341898931,
+          "exact": "-321716476416623832437170563/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -1.852389695451187,
+          "exact": "-14276186033971249550060499269/7706902100043260988751872000"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "14843406975001/13743895347200"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.9957235948373906,
+          "exact": "-461425390924745148517322133401/231207063001297829662556160000"
+        },
+        "calls": {
+          "display": -1.6704421940471033,
+          "exact": "-2574786890660498618086326109/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.7359288512471098,
+          "exact": "-94528860152646252738694881/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -4.972361286599239,
+          "exact": "-919716039404771666113733947/184965650401038263730044928"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -2.0255412896966085,
+          "exact": "-117079863144653464633137258419/57801765750324457415639040000"
+        },
+        "calls": {
+          "display": -1.3879553266796256,
+          "exact": "-534841791097671827263864021/385345105002163049437593600"
+        },
+        "mean": {
+          "display": -0.7553136468729168,
+          "exact": "-194037611042540544718744737/256896736668108699625062400"
+        },
+        "risk": {
+          "display": -5.025392358227583,
+          "exact": "-232381241514993069857676469/46241412600259565932511232"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -1.993469218302673,
+          "exact": "-460904163147254067506208869951/231207063001297829662556160000"
+        },
+        "calls": {
+          "display": -1.650833153193764,
+          "exact": "-2544561899034011341484011309/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.7357564612383659,
+          "exact": "-189013433874612019268143537/256896736668108699625062400"
+        },
+        "risk": {
+          "display": -4.964817702129478,
+          "exact": "-918320735396967146088491743/184965650401038263730044928"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "lower_bounds": {
+        "J": {
+          "display": -2.027287569243476,
+          "exact": "-468723204743824365074416762751/231207063001297829662556160000"
+        },
+        "calls": {
+          "display": -1.3762955048190542,
+          "exact": "-1060697471637006875369131067/770690210004326098875187200"
+        },
+        "mean": {
+          "display": -0.7556893485197136,
+          "exact": "-194134127569563469965559987/256896736668108699625062400"
+        },
+        "risk": {
+          "display": -5.031341062702289,
+          "exact": "-232656318013044977183444305/46241412600259565932511232"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.9969787802136068,
+          "exact": "-38476299887425190517606153523/19267255250108152471879680000"
+        },
+        "calls": {
+          "display": -1.6702441646924788,
+          "exact": "-2574481652090693482992297859/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.7312511003540639,
+          "exact": "-93928010682961344323798081/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -4.9961009528504725,
+          "exact": "-308035687404411547950878773/61655216800346087910014976"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -2.0320643582946314,
+          "exact": "-156609210703639572996589719067/77069021000432609887518720000"
+        },
+        "calls": {
+          "display": -1.3877133659395688,
+          "exact": "-2138994210843553202485360309/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.7555148692006299,
+          "exact": "-97044652200937413975290831/128448368334054349812531200"
+        },
+        "risk": {
+          "display": -5.050689421738423,
+          "exact": "-311401351288497113632552129/61655216800346087910014976"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -1.9891331038812152,
+          "exact": "-919803245734062437529792167527/462414126002595659325112320000"
+        },
+        "calls": {
+          "display": -1.6506390223081464,
+          "exact": "-2544262669488001763965480309/1541380420008652197750374400"
+        },
+        "mean": {
+          "display": -0.7312041790414234,
+          "exact": "-375687934867650327148606449/513793473336217399250124800"
+        },
+        "risk": {
+          "display": -4.965690138466841,
+          "exact": "-229620526537885255121659969/46241412600259565932511232"
+        }
+      },
+      "parent": "e6",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    },
+    {
+      "cohort": "ood",
+      "count": 256,
+      "finite_sample_inequalities_pass": false,
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "lower_bounds": {
+        "J": {
+          "display": -2.0278045655219574,
+          "exact": "-117210684483738654812720777669/57801765750324457415639040000"
+        },
+        "calls": {
+          "display": -1.3760247068642963,
+          "exact": "-1060488770304385889989623917/770690210004326098875187200"
+        },
+        "mean": {
+          "display": -0.7560484184039541,
+          "exact": "-48556592862765162417056103/64224184167027174906265600"
+        },
+        "risk": {
+          "display": -5.031983600197442,
+          "exact": "-465372059708939003007219629/92482825200519131865022464"
+        }
+      },
+      "parent": "zero159",
+      "risk_bottleneck_eta": "549755813889/549755813888"
+    }
+  ]
+}
