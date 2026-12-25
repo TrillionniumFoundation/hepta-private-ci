@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.saved-at-token-halves.work.v1",
+  "source_revision": "02",
+  "original_scope": "9 complete token-half control tables x 2 fixed observed contexts",
+  "attempt_01": {
+    "passed": false,
+    "phase": "column/8",
+    "first_error": {
+      "type": "Error",
+      "message": "work_cap:gcd_steps"
+    },
+    "work": {
+      "node_records": 282,
+      "original_leaf_rows": 1280,
+      "word_decodes": 41088,
+      "pixel_terms": 40960,
+      "candidate_node_records": 2538,
+      "candidate_leaf_rows": 5760,
+      "comparisons": 18,
+      "vertices": 35,
+      "rational_operations": 2630,
+      "gcd_steps": 300000,
+      "integer_checks": 221160
+    },
+    "caps": {
+      "node_records": 282,
+      "original_leaf_rows": 1280,
+      "word_decodes": 41088,
+      "pixel_terms": 40960,
+      "candidate_node_records": 2538,
+      "candidate_leaf_rows": 5760,
+      "comparisons": 18,
+      "vertices": 36,
+      "rational_operations": 30000,
+      "gcd_steps": 300000,
+      "integer_checks": 300000
+    },
+    "source": {
+      "relative": "attempt_01/evaluate_at_catalog.js",
+      "blob_sha": "4cd8e8b0bea36b28ef3ce624aab5a007f5658513",
+      "bytes": 18962,
+      "sha256": "b95858c367a2769beea43120ad7a21a13e93dcbb557e7fc0f5084da82156b849",
+      "lines": 206,
+      "full_readback": "full_equal"
+    },
+    "result": {
+      "relative": "attempt_01/RESULT.json",
+      "blob_sha": "e0affca108fd8a53caef29876014a4529dc1e9da",
+      "bytes": 703400,
+      "sha256": "77c088e88a0b1f21c63d5307209c3145cdec52c8e47a14ef68abedf72ec5873f",
+      "lines": 1,
+      "full_readback": "full_equal"
+    }
+  },
+  "attempt_02": {
+    "passed": true,
+    "phase": "complete",
+    "first_error": null,
+    "work": {
+      "node_records": 282,
+      "original_leaf_rows": 1280,
+      "word_decodes": 41088,
+      "pixel_terms": 40960,
+      "candidate_node_records": 2538,
+      "candidate_leaf_rows": 5760,
+      "comparisons": 18,
+      "vertices": 36,
+      "rational_operations": 2710,
+      "gcd_steps": 309084,
+      "integer_checks": 221472
+    },
+    "caps": {
+      "node_records": 282,
+      "original_leaf_rows": 1280,
+      "word_decodes": 41088,
+      "pixel_terms": 40960,
+      "candidate_node_records": 2538,
+      "candidate_leaf_rows": 5760,
+      "comparisons": 18,
+      "vertices": 36,
+      "rational_operations": 30000,
+      "gcd_steps": 400000,
+      "integer_checks": 300000
+    },
+    "source": {
+      "relative": "evaluate_at_catalog.js",
+      "blob_sha": "c0fa7f4836183aa5473d7f0e119b8f419932ecfc",
+      "bytes": 18962,
+      "sha256": "7bc04422bc6072183a65e6b255af67c83e4c86835985ee74973c0fc9b30c447f",
+      "lines": 206,
+      "full_readback": "full_equal"
+    }
+  },
+  "both_attempts_registered_work": {
+    "node_records": 564,
+    "original_leaf_rows": 2560,
+    "word_decodes": 82176,
+    "pixel_terms": 81920,
+    "candidate_node_records": 5076,
+    "candidate_leaf_rows": 11520,
+    "comparisons": 36,
+    "vertices": 71,
+    "rational_operations": 5340,
+    "gcd_steps": 609084,
+    "integer_checks": 442632
+  },
+  "rejected_reservation_count": 1,
+  "comparison_prefix": {
+    "catalog": true,
+    "laws": true,
+    "completed_comparisons": true
+  },
+  "finite_cap_change": "Only gcd_steps 300000 -> 400000; integer_bits<=16384 and every other cap unchanged. Previous prefix results agree exactly.",
+  "independent_check": {
+    "rows": 18,
+    "all_leaf_checks": 5760,
+    "pair_checks": 1800,
+    "unchanged_checks": 2160,
+    "cost_identities": 18,
+    "ordering_checks": 8
+  },
+  "resources": {
+    "parsed_original_payload_bytes": 6756400,
+    "host_runtime_execution": false,
+    "wall_time_benchmark": null,
+    "process_peak_memory_observation": null,
+    "source_model_calls": 0,
+    "source_exp_calls": 0,
+    "source_log_calls": 0,
+    "source_RNG_calls": 0
+  },
+  "discarded_patch_draft": {
+    "blob_sha": "d9e3aaa1e6544b84d2e64d6dfe4a4b29a2b70743",
+    "reason": "wrong hunk line header 11; not in final patch chain; EXACT.patch uses line13 and reconstructs byte-for-byte"
+  },
+  "costs": {
+    "linear_MAC": {
+      "unit": "multiply-accumulate count of original saved linear operators",
+      "common": 6080,
+      "STOP": 6080,
+      "T": 9568,
+      "TI": 14496,
+      "I": 11296,
+      "IT": 14496,
+      "T_to_TI_delta": 4928,
+      "at_forward_not_removed": true
+    },
+    "selector": null,
+    "root_coin": null,
+    "load_residency": null,
+    "decoder": null,
+    "total_physical": null
+  },
+  "future_work": {
+    "actual_single_path_check_only_by_Root": true,
+    "new_training": false,
+    "new_data_selection": false,
+    "mixture_followup_separate": true
+  }
+}
