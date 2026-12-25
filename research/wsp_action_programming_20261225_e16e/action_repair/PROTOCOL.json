@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.wsp.action-installation.e16e.v1",
+  "date": "2026-12-25",
+  "frozen_before_new_action_fit": true,
+  "reference": "risk159 scientific protocol d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe",
+  "dataset": "previously exposed development177; no confirmation256 use",
+  "feature_order": ["H48", "bias", "exact_fee_to_F64", "remaining_tick/6", "rho/A", "A"],
+  "radius": "708199901541993/1125899906842624",
+  "candidate_scopes": ["root", "teacher_support", "teacher_support_no_extra_features"],
+  "support": "all formally possible successors of the fixed teacher action, including zero-learned-probability branches",
+  "objective": "world-balanced squared hinge over every adjustable teacher-versus-legal-competitor score difference",
+  "fit_margin": "1/1048576",
+  "direct": {"maximum_iterations": 96, "method": "active weighted least-squares trust-region with complete objective line search", "model_backward_calls": 0},
+  "adam": {"steps": 4096, "learning_rate": 0.01, "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8},
+  "controls": ["zero159", "negative_teacher_support_direct", "prior_direct_MSE159", "prior_Adam_MSE159"],
+  "success": "original residual forward; exact full root PMFs under both laws; mean>=E6, pooled_CVaR95<=E6, calls<=E6, NDU strictly higher",
+  "scope_of_optimality": "only the compiled convex surrogate, not optimal NDU or future-world performance",
+  "failure": "retain all candidates and failures; no radius expansion or test-set-driven candidate changes",
+  "cloud_preference": "HeptaRuntime Colab; no automatic account rotation",
+  "production_adoption": false
+}

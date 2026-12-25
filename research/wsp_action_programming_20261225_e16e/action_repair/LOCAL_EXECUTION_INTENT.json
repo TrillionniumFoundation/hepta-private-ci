@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.wsp.action-local-fallback.e16e.v1",
+  "date": "2026-12-25",
+  "scientific_protocol_unchanged": true,
+  "source_sha256": "d7ee65b71d279d0d23b4dbae859f8948da1a609a6ed7f5a2719d260930445767",
+  "input_sha256": "e35535731d396b11608fb14944655caf8bb1dbcb711aef035793d62b022c0c2a",
+  "provider_preference_attempted": "HeptaRuntime Colab, private CPU profile",
+  "cloud_observation": {
+    "scientific_dispatch_record_observed": false,
+    "scientific_result_retrieved": false,
+    "original_endpoint_matches_at_reconciliation": 0,
+    "original_worker_pid_exists_at_reconciliation": false,
+    "competing_jobs_on_original_endpoint": 0,
+    "official_continuation_error": "STAGE_CONTINUATION_PRIVATE_PROFILE_REQUIRED",
+    "official_release_error": "BOOTSTRAP_OPERATION_FAILED",
+    "successful_cloud_release_claimed": false,
+    "cloud_adapter_terminal_state": "unknown"
+  },
+  "execution": {
+    "provider": "local CPU fallback",
+    "blas_threads": 1,
+    "CPU_soft_seconds": 540,
+    "CPU_hard_seconds": 560,
+    "wall_seconds": 570,
+    "candidate_count": 6,
+    "candidate_selection_from_independent_law": false,
+    "live_model_mutation": false,
+    "new_training_worlds": 0
+  },
+  "known_metadata_qualification": "The frozen direct solver records projected_gradient_fallbacks separately. Its optimizer_gradient_steps field is hardcoded zero and must not override that count. The algorithm uses explicit surrogate derivatives; only model_backward_calls is zero by construction.",
+  "failure_retention": "Keep original cloud records and every local arm, including unsuccessful candidates. Do not expand the radius."
+}
