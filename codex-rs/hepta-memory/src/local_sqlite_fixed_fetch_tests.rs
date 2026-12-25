@@ -229,9 +229,15 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
             .await
             .expect("schema");
         if let Some(values) = values {
-            sqlx::query(&format!(
-                "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', {values})"
-            )).execute(&mut reference).await.expect("fixed fixture values");
+            let mut insert = sqlx::QueryBuilder::<sqlx::Sqlite>::new(
+                "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', ",
+            );
+            insert.push(values).push(")");
+            insert
+                .build()
+                .execute(&mut reference)
+                .await
+                .expect("fixed fixture values");
         }
         let expected_sequence = original(
             sqlx::query_scalar::<_, Option<i64>>(SQL8)
@@ -312,9 +318,15 @@ async fn actual_scalar_columns_match_original_numeric_named_and_missing_errors()
             .execute(&mut reference)
             .await
             .expect("schema");
-        sqlx::query(&format!(
-            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', {values})"
-        )).execute(&mut reference).await.expect("fixed values");
+        let mut insert = sqlx::QueryBuilder::<sqlx::Sqlite>::new(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', ",
+        );
+        insert.push(values).push(")");
+        insert
+            .build()
+            .execute(&mut reference)
+            .await
+            .expect("fixed values");
         let originals = [
             sqlx::query(SQL8)
                 .bind("lease")

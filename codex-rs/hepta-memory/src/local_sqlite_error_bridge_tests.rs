@@ -356,12 +356,15 @@ async fn actual_detached_rows_match_original_type_utf8_null_and_i64_decoding() {
         let path = file.path().canonicalize().expect("absolute fixture path");
         let mut reference = connect(&path).await;
         sqlx::query("CREATE TABLE cognitive_local_leases (lease_id, lease_sequence, owner_agent_id, generation, fencing_token, state, authority_epoch, owner_epoch, lease_expires_at_unix_seconds, previous_sha256, lease_sha256)").execute(&mut reference).await.expect("untyped fixture columns preserve storage classes");
-        sqlx::query(&format!(
-            "INSERT INTO cognitive_local_leases VALUES ('lease', {expression})"
-        ))
-        .execute(&mut reference)
-        .await
-        .expect("fixed fixture values");
+        let mut insert = sqlx::QueryBuilder::<sqlx::Sqlite>::new(
+            "INSERT INTO cognitive_local_leases VALUES ('lease', ",
+        );
+        insert.push(expression).push(")");
+        insert
+            .build()
+            .execute(&mut reference)
+            .await
+            .expect("fixed fixture values");
         // Original complete fetch precedes all typed/business row decoding.
         let originals = sqlx::query(LEASE_QUERY)
             .bind("lease")
