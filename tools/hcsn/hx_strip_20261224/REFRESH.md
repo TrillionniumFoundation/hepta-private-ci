@@ -71,3 +71,12 @@ cmp "$out/branch_fifth.json" branch_fifth.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_sixth.json"))["delta"])' > "$out/branch_sixth.json"
 cmp "$out/branch_sixth.json" branch_sixth.json
 ```
+
+## 第七次复查
+
+2026-12-25 02:45 UTC 全部分支引用重查。主分支为 `c85ff8b89`，研究分支 `c96cca966` 对应 266 个提交差。[第七份清单](branch_seventh.json)含 5,907 个分支、5,882 个不同尖端。与第六次的差分按原始索引和对应目标集合逐项比较，新增六个差异项，消失三个。由于插入导致排序变化，未采用单纯的同位置计数。相对同一基准的 13 项比较去重后，核查 573 份匹配源码，共 2,566,710 字节。其中本分支贡献 561 份，`9c9603ea3` 贡献 12 份。`a4169f150` 的 87 个命中全部是相对基线减少的路径。另有若干分支的命中更新集中于 JSON 记录。所有比较保留原有分支。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_seventh.json"))["delta"])' > "$out/branch_seventh.json"
+cmp "$out/branch_seventh.json" branch_seventh.json
+```

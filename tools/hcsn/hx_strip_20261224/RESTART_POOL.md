@@ -19,7 +19,7 @@ $$\|V-V_*\|_F\le\frac{\alpha\|G^{-1}Q^\top M E\|_F}{1-rC_\beta}.$$
 误差由实际迭代的下一次改变量给出。由固定点的同一比较，更改目标 $\delta Y$ 引起的驱动变化至多为 $\alpha C_\beta\|\delta Y\|/(1-rC_\beta)$。
 
 对 $0<\beta<1$，单个分式的平方在 $\lambda=\beta/(1+\beta)$ 取最大值。故
-$$C_\beta\le \frac{1+\beta}{2\sqrt\beta},\qquad 
+$$C_\beta\le \frac{1+\beta}{2\sqrt\beta},\qquad
 \beta>\tau^2:=\frac{1-\sqrt{1-r^2}}{1+\sqrt{1-r^2}}=.09790894\ldots$$
 足以保证任意设计收敛。$\beta=.1$ 仍有 .991375 以下的收缩率。若仅知原始扇形界，此处的常数不可普遍改进。取一维设计向量 $v$ 使 $\|Pv\|^2/\|v\|^2=\beta/(1+\beta)$，取 $\Pi_\beta$ 的右奇异向量 $a$，令 $I-\alpha F$ 是把单位 $v$ 映到 $r a$ 的秩一线性算子，恰达到该范数。这个最坏算子无需满足重启递推，所以上界超过 1 时不能断言实际迭代发散。
 

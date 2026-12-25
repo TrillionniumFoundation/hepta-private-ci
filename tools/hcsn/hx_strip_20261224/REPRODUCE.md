@@ -739,3 +739,12 @@ cd "$out"
 python "$src/check_restart_modal.py" --replay "$out"
 )
 ```
+
+只给时间均值，在相同读出下复核新的割线更新。
+
+```bash
+python check_restart_solve.py
+python restart_solve_package.py "$out/solve_job.py"
+(cd "$out" && python -c 'import solve_job as a; a.case(a.create(True),137,128,2048,2)')
+(cd "$out" && python solve_job.py)
+```
