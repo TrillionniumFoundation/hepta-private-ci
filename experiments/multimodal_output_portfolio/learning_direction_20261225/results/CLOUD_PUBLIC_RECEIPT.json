@@ -1,0 +1,225 @@
+{
+  "schema": "hepta-colab-public-learning-receipt-v1",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_publication_commit": "d27f255158a5e4d99733b7a32fb51c7ef6886b54",
+  "source_payload_sha256": "1670dacc83d7aafc116f48e2113ccd6c51979b380cc70abd910a65b39814c189",
+  "source_payload_bytes": 93456,
+  "execution_envelope_sha256": "267f143e4cd015baaa74c91a3dae708f9cfeb047a470fa48c226708a55120ed1",
+  "source_files": [
+    {
+      "path": "recursive_training_20261224/risk_kernel.py",
+      "bytes": 9322,
+      "sha256": "ca8bf68bbe87941f6e93cfeb463a2f6a8dbfbaf389bd0baf36e35c65c8113d39",
+      "git_blob": "36590bc1f6ce4398a3c33ea712f193898ed1f564"
+    },
+    {
+      "path": "recursive_training_20261224/restricted_actor.py",
+      "bytes": 7998,
+      "sha256": "6d43e7679ba8315323437151c36f817f92471461f9177b63091038d9e0ead83c",
+      "git_blob": "0a5d1607eb863e8d48eec9011eda2e0ce29271af"
+    },
+    {
+      "path": "recursive_training_20261224/verify_restricted_actor.py",
+      "bytes": 11884,
+      "sha256": "4eb2e04ea4aabe4a9fea56928256cbc0dfd89e7a4caa372741d06f0e58ce23d3",
+      "git_blob": "2f2665b54733754ee9e597b4ed124d76bfb46b7d"
+    },
+    {
+      "path": "learning_direction_20261225/direction_bounds.py",
+      "bytes": 5278,
+      "sha256": "d0515d7b508623ff9bfc9ef17da5da24228a677adbef289939344702abb46ace",
+      "git_blob": "ac695721285abcd961e8df937d71fb42a83da428"
+    },
+    {
+      "path": "learning_direction_20261225/verify_direction_bounds.py",
+      "bytes": 6828,
+      "sha256": "ee74f6abbfd668077016d6d697f7968a44559ed6312af7f7c7a08c98ad42c3c8",
+      "git_blob": "3cee9a74050e057242ea1bec628d55524ae27ad1"
+    },
+    {
+      "path": "learning_direction_20261225/shared_learning_study.py",
+      "bytes": 17252,
+      "sha256": "5dae3a68023fff85e89dcf29b6f629cd2316776c9e19402311e48a98526abe0a",
+      "git_blob": "6d05047dd2d281ddc0b5a76c1e975505cf215038"
+    },
+    {
+      "path": "learning_direction_20261225/SHARED_STUDY_PROTOCOL_ZH.md",
+      "bytes": 4935,
+      "sha256": "efd9f0cd67da3614cea31f2dce1669a46cb8f1150a175a6d913978667aa2a3cb",
+      "git_blob": "8711b3736001ad5afc265e3df8a7cb4d060c7662"
+    }
+  ],
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "bound_profile_hash": "b5774c354fe921bdd0dafc6f22a9d8f69de9919707916c20c3e74fe450d7d3db",
+  "provider": "Colab",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "disposition": "failed before allocation or science submission after a preexisting unowned assignment vanished",
+      "phase_retained_in_original_record": "runtime_ready",
+      "owned_runtime": false,
+      "owned_kernel": false,
+      "runtime_submit_attempts": 0,
+      "kernel_submit_attempts": 0,
+      "science_submit_attempts": 0,
+      "bind_error": "FIXED_RUNTIME_NOT_FOUND",
+      "reconcile_error": "FIXED_RUNTIME_NOT_FOUND",
+      "subsequent_inventory_runtime_count": 0,
+      "subsequent_consumption_assignment_count": 0,
+      "inventory_observed_at": "2026-12-25T06:54:14.146552+00:00",
+      "cleanup": "no task-owned provider resource existed; original request retained unchanged"
+    },
+    {
+      "attempt": 2,
+      "disposition": "explicitly authorized new resource request after zero-effects evidence",
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "science_submit_attempts": 1,
+      "created_at": "2026-12-25T06:59:03.350455+00:00",
+      "bound_at": "2026-12-25T06:59:51.578711+00:00"
+    }
+  ],
+  "scientific_job": {
+    "job_id": "b9d95a67-899c-45da-a1f5-7a556fe2d0bf",
+    "state": "succeeded",
+    "exit_code": 0,
+    "cloud_execution_stopped": true,
+    "requested_wall_seconds": 600,
+    "private_inputs": null,
+    "cloud_receipt": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "reason": null,
+      "execution_started": true,
+      "cloud_execution_stopped": true,
+      "cloud_process_group_alive": false,
+      "started_at": 1798182154.3347976,
+      "finished_at": 1798182231.7298086,
+      "payload_sha256": "267f143e4cd015baaa74c91a3dae708f9cfeb047a470fa48c226708a55120ed1",
+      "artifact_manifest_sha256": "2722b2d9186dfe882a2b8d6d4e71b35895f0c2de64387f3af67aefb7471983cb",
+      "artifact_manifest_size": 1197
+    },
+    "workload": {
+      "scope": "Finite-law verification and six bounded shared-parameter learning runs on synthetic two-channel data; no natural-media or production claim.",
+      "provider": "Colab",
+      "requested_wall_seconds": 600,
+      "passed": true,
+      "runs": [
+        {
+          "name": "restricted_actor",
+          "source": "recursive_training_20261224/verify_restricted_actor.py",
+          "command": [
+            "python",
+            "-B",
+            "verify_restricted_actor.py",
+            "--output",
+            "../../results/restricted_actor.json"
+          ],
+          "exit_code": 0,
+          "result_present": true,
+          "elapsed_seconds": 3.316431462999958
+        },
+        {
+          "name": "direction_bounds",
+          "source": "learning_direction_20261225/verify_direction_bounds.py",
+          "command": [
+            "python",
+            "-B",
+            "verify_direction_bounds.py",
+            "--output",
+            "../../results/direction_bounds.json"
+          ],
+          "exit_code": 0,
+          "result_present": true,
+          "elapsed_seconds": 0.47611168199989606
+        },
+        {
+          "name": "shared_learning",
+          "source": "learning_direction_20261225/shared_learning_study.py",
+          "command": [
+            "python",
+            "-B",
+            "shared_learning_study.py",
+            "--output-dir",
+            "../../results/shared_learning"
+          ],
+          "exit_code": 0,
+          "result_present": true,
+          "completed_training_runs": 6,
+          "weights_files": 6,
+          "complete_training_artifacts": true,
+          "elapsed_seconds": 73.28101447199992
+        }
+      ],
+      "elapsed_seconds": 77.20537914599993,
+      "payload_sha256": "1670dacc83d7aafc116f48e2113ccd6c51979b380cc70abd910a65b39814c189"
+    },
+    "environment": {
+      "python": "3.13.18",
+      "implementation": "CPython",
+      "system": "Linux",
+      "machine": "x86_64",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "cpu_count": 2,
+      "source_payload_sha256": "1670dacc83d7aafc116f48e2113ccd6c51979b380cc70abd910a65b39814c189",
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "affinity_cpus": 2,
+      "numpy": "2.4.6"
+    }
+  },
+  "artifacts": {
+    "qualification_training_bundle.zip": {
+      "sha256": "dec32c32fbe66c7fe960dd6ea125622a1244f51b5ae4e8b0592f1441c730e450",
+      "size": 96439
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "ca3a18e0699934c047091c8c30eb36b1a4bc8b22f13b5d85c5421cd810449e6b",
+      "size": 358
+    }
+  },
+  "complete_original_zip": {
+    "filename": "qualification_training_bundle.original.zip",
+    "sha256": "dec32c32fbe66c7fe960dd6ea125622a1244f51b5ae4e8b0592f1441c730e450",
+    "bytes": 96439,
+    "file_count": 35,
+    "repackaged": false
+  },
+  "owned_release": {
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "updated_at": "2026-12-25T07:06:42.735448+00:00",
+    "bound_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+    "profile_hash": "b5774c354fe921bdd0dafc6f22a9d8f69de9919707916c20c3e74fe450d7d3db"
+  },
+  "scope": "bounded synthetic two-channel shared-parameter learning and finite-law checks; no natural-media, full-modal model, or production-adoption claim"
+}

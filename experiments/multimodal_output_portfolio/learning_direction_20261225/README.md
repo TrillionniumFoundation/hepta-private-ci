@@ -66,3 +66,11 @@ These source documents already establish score/pathwise derivatives, root versus
 mean-conditional objectives, stopping semantics, and the biased finite-sample
 ratio issue. The present addition is its explicit error and update-bound layer,
 not a claim that those preceding formulas are new.
+
+## Actual execution and retained results
+
+- [All six Colab learning results and negative comparisons](SHARED_STUDY_RESULTS_ZH.md).
+- [Full original results JSON](results/colab_results.json).
+- [Original cloud artifact with frozen sources, logs and six checkpoints](results/original_cloud_bundle.zip).
+- [Cloud completion, ownership and release receipt](results/CLOUD_PUBLIC_RECEIPT.json).
+- [Native joint adapter validation](../native_joint_20261223/results/mp1_20261225/NATIVE_FINAL_RECEIPT.json).
