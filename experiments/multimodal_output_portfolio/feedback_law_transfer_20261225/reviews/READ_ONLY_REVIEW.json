@@ -1,0 +1,38 @@
+{
+  "schema": "feedback-law-transfer-independent-readonly-review-v1",
+  "status": "PASS_READ_ONLY_NO_BLOCKING_FINDING",
+  "files": {
+    "THEORY_ZH.md": {
+      "bytes": 5651,
+      "sha256": "eb274543f8199e81c85b85bb9075a125f782affceecf62a79501c1ace7a2f400"
+    },
+    "law_transfer.py": {
+      "bytes": 4785,
+      "sha256": "87383a8a0f5c8899a1a06ee18afaf1277dfb61d080a6868e8a82dbabaaebab5c"
+    },
+    "verify_transfer.py": {
+      "bytes": 7919,
+      "sha256": "14e67dd9ec63de008e9366ca232d15659b6f373b86e6c8d4246645d480ed0cfc"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1337,
+      "sha256": "d16c5d1ddeb7d778f4d099729889554cb50e2fdef13f655ab12e146acf9323a8"
+    }
+  },
+  "science_executions": 0,
+  "private_media_read": false,
+  "checks": [
+    "Exact identity follows by substituting q*exp(-eta R)*exp(log(p/q)-eta(S-R)); the difference sign and eta factor in code agree.",
+    "Pointwise and tilted Hoeffding/Jensen interval signs are correct. The TV interval uses the reference reward range for the cross-law term and actual-law pointwise reward changes for the other term.",
+    "State trajectories need not coincide; common complete action/innovation/stopping labels and positive paired support suffice. Root context prior must be part of the combined law, as in the 219-atom fixture.",
+    "The anchored law/payoff decomposition is algebraic, not unique causal attribution. Both pieces sum to the actual minus reference CE.",
+    "All six fixtures and four positive eta values are fixed prospectively. The law-only counterexample has zero pointwise terminal reward change yet a genuine negative CE change. No media or benchmark is loaded.",
+    "The implementation calls the source-bound original risk kernel; positive mass and tilted support underflow are rejected."
+  ],
+  "limits": [
+    "F64 bound evaluations are not outward-rounded certified enclosures; possible last-ulp interval intersection effects remain within the stated numerical scope.",
+    "No state closeness, codec differentiability, surrogate-to-actual gradient theorem, population guarantee or policy improvement is inferred.",
+    "Matching support is a caller-established semantic condition. Changed budgets, stopping menus or absent events require a new explicit common event space; the vector API cannot certify this by itself."
+  ],
+  "blocking_findings": []
+}
