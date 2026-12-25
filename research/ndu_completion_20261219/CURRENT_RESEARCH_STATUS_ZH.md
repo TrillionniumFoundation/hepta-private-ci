@@ -1,8 +1,39 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V36 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V37 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V36 增量：外部155源、24项实际资格及三候选科学运行
+## V37 增量：外部三候选实际失败、全部T原件与两曲率射线运行
+
+[外部实际结果](usps_external_fixed_pairs_20261222/science_actual_v1/README_ZH.md)已完整取得终态并发表13bb50f89fd8971ae53488c4816d8ef6f5faecb2。H 1a2aba86cc6-d253-235a1实际exit0、complete/durable/terminal confirmed、双EOF4769/0；三个固定7103/k4、8207/k6、9301/k4均完成。程序成功不等于候选通过：三组均匀/鲁棒quality与pixel非退化均失败，均匀/鲁棒MAC门通过。按原廉价门规则，CE没有计算，保留null/not_evaluated，不能据此报告全局NDU下降或八门已全求值。
+
+| 固定seed/k | 均匀quality差 | 均匀pixel差 | 均匀reward差 | 鲁棒pixel差support |
+| --- | ---: | ---: | ---: | ---: |
+| 7103/4 | −1.683700066e−8 | +1.473861080e−7 | −1.683271142e−8 | +1.521163225e−7 |
+| 8207/6 | −7.164684312e−9 | +8.655623184e−8 | −7.162869801e−9 | +8.863451287e−8 |
+| 9301/4 | −2.314632726e−8 | +2.816847692e−7 | −2.314557159e−8 | +2.894180371e−7 |
+
+上表仅近似显示，精确Fraction保留三份SUMMARY。Root完整接收802027 B外层RESULT、18282 B清单、8件parent结果及3份SUMMARY，24项均值/support交叉乘积检查通过。完整145件368278004 B保留原生输出目录；没有将这些摘要接收称为Root重读全部数组/轨迹。新增3102次前向、1986174720注册Linear MAC、0新reverse；历史9216 reverse与未知reverse MAC单列。1536 fresh baseline、0缓存命中，实际wall约260.637秒，不等于20小时持续研究。原训练接受事实保留；同一外部数据现在已被观察，后续改方法不能再称它是未见留出。
+
+[T producer全部17原件](e96_pixel_psd_majorizer_20261222/T_producer_actual_v1/ROOT_COMPLETE_ORIGINALS.json)已由Root完整接收并核SHA，7588420 B；六gzip6941241 B拆18无损base64片，与11份JSON一起发表724eade40449c8af0b1fc923eba857444cbeaccd。Root接收/原MANIFEST核同与独立重算T是不同步骤；本次未另解压重算。计数采用实际158个runtime成员，旧报告5个顶层字段误计已在13bb50f修正，原实验RESULT不变。
+
+[射线实际资格](e96_pixel_psd_majorizer_20261222/ray_qualification_actual_v1/README_ZH.md)发表4255e44991d2a82a7bb501dde637b74446d2e41f。新37源与24依赖共61件514286 B已实际装配；H 1a2abb6d3ed-d253-23766实际0、完整持久终态、双EOF3600/0。全部8原件478564 B已全文接收核SHA；26项=15返回+11预期拒绝，61源与158 runtime前后相同。没有把合成资格当作实际512×96循环或物理端点通过。
+
+真实保存数据的old与sharp_quarter已分别单次派发：old H 1a2abbb50ee-d253-2380a/request 2f6173587758ad6718bd4d7cbf54d944e8ca92d8561b248643d1b91329c5e0eb；sharp H 1a2abbb85d9-d253-23810/request 2c987e1405bd95936666bb1d5ee5e54314de5cf47f0edcc43f7e71a26e827ebc。共同原方向、三seed、r=1/16、eta=5、epsilon=1/512、八槽、20bit alpha及原预算不变；只消费保存数据，不新运行model/AD/LP/exp-log。此版本尚待真实终态与原件，不写入正步长或physical success。
+
+### 当前下一步
+
+| 方向 | 当前已闭合 | 仍需取得 |
+| --- | --- | --- |
+| 固定外部迁移评估 | 三固定候选全部执行、parent复核、明确负结果 | 同固定点的损失分解、独立后验CE及新域训练方法；不改原门判定 |
+| 曲率控制 | 原T全部原件、四倍紧界、26项真实资格 | old/sharp真实射线与字值结果，实际端点验收 |
+| 数值误差桥 | 理想梯度/区间激活/配对增量源码与推导已交付 | 独立审阅、有界资格、真实同点δ和B；future B保持未知 |
+| Rust运行 | 原真实crate八例、wrapper最小修改及四路径源码 | 默认worker-host依赖闭包、四路径与三借用拒例真实执行 |
+| 原全模态目标 | 连续NDU、根目标、有限HIA实际算子 | 共享encoder外层训练、真实codec与完成依据、完整HIA后端、同预算优势 |
+| 全仓审计 | 结构库存及指定模块深审 | 剩余全文和跨模块行为，尚非全部18326 blob语义闭合 |
+
+本轮继续并行推导、实现和取真实结果；没有建立续研定时任务。以下V36及更早内容保留历史时点，当前状态以本节及后续实际回执为准。
+
+## 历史 V36 增量：外部155源、24项实际资格及三候选科学运行
 
 [实际装配](usps_external_fixed_pairs_20261222/actual_assembly/H_AND_ROOT_REVIEW.json)与metadata已完整核收并发表299d9f582db9bf34c5848a9cf9af9d2fab353b2b。装配H 1a2ab9af632-d253-23440实际0：153件1202099 B，467次Book读取3786618 B，完整RESULT224723 B。metadata H 1a2ab9effb9-d253-234a3实际0：14关键文件、703附加来源、17248安装项及上游首末同，新增freeze后155件1519945 B。0模型/数组解码/科学导入。
 
