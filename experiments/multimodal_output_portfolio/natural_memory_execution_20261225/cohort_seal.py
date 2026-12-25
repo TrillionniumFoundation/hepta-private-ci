@@ -151,7 +151,11 @@ def admit_training_seal(path, digest, preparation_sha256, prepared, admission):
             or seal["collector_verified_every_original_file"] is not True):
         raise ValueError("Complete source-bound training seal required before eval observations")
     same_bindings(seal["admission_bindings"], admission)
-    if seal["decision"] != select(seal["panels"]):
+    # JSON object order is not the scientific candidate order. The collector
+    # writes sorted keys, while the unchanged selector intentionally requires
+    # the frozen NAMES order. The complete key set was checked above.
+    ordered_panels = {name: seal["panels"][name] for name in NAMES}
+    if seal["decision"] != select(ordered_panels):
         raise ValueError("Frozen training decision differs from its complete original panel aggregates")
     return seal
 

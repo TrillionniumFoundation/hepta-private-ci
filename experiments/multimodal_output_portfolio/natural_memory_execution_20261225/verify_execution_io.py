@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from execution_binding import BINDINGS, NAMES, identity
 from checkpoint_slice import admit, export
-from cohort_seal import collect
+from cohort_seal import admit_training_seal, collect, training_seal
 import runtime_entry
 
 
@@ -107,8 +107,65 @@ def run_checks():
             runtime_entry.install_bank = original
         if calls:
             raise AssertionError("Incomplete-seal refusal accessed the eval bank")
+        # The real collector uses sorted JSON keys. Re-admission must restore
+        # NAMES before calling the unchanged order-sensitive science selector.
+        # The equal best proposals also exercise its frozen candidate tie rule.
+        panels = {name: {"pooled_ce_decimal": str(score), "modal_quality": [.5]*4,
+            "nonempty_text_probability": 1., "valid_four_output_probability": 1.,
+            "expected_fee": .1}
+            for name, score in zip(NAMES, (.1, .2, .3, .3, .3, .25, .25, .25))}
+        seal = training_seal({"split": "train", "preparation_manifest_sha256": manifest_sha,
+            "all_candidate_parameters": parameters, "bank_manifest_sha256": prepared["bank_manifest_sha256"],
+            "admission_bindings": admission, "panels": panels,
+            "records": {name: {"synthetic_only": True} for name in NAMES}})
+        if seal["decision"]["selected_name"] != "pooled_step_1_8":
+            raise AssertionError("The complete synthetic tie used a different frozen candidate order")
+        order_checks = []
+        for label, order in (("sorted", tuple(sorted(NAMES))),
+                             ("frozen", NAMES), ("reversed", tuple(reversed(NAMES)))):
+            reordered = {**seal, "panels": {name: seal["panels"][name] for name in order}}
+            raw = encoded(reordered) if label == "sorted" else json.dumps(reordered).encode()
+            path = root/(label+"_seal.json")
+            path.write_bytes(raw)
+            returned = admit_training_seal(path, identity(raw)["sha256"], manifest_sha, prepared, admission)
+            if returned != seal:
+                raise AssertionError("Serialized dictionary order changed the frozen scientific decision")
+            order_checks.append(label)
+        for label, altered in (
+                ("missing_candidate_panel", {**seal, "panels": {name: panels[name] for name in NAMES[:-1]}}),
+                ("extra_candidate_panel", {**seal, "panels": {**panels, "undeclared": panels[NAMES[0]]}}),
+                ("changed_frozen_decision", {**seal, "decision": {**seal["decision"], "selected_name": NAMES[0]}})):
+            raw = encoded(altered)
+            path = root/(label+".json")
+            path.write_bytes(raw)
+            rejected(label, lambda: admit_training_seal(path, identity(raw)["sha256"],
+                                                       manifest_sha, prepared, admission))
+        # Follow the public eval input path after the valid seal. The spy only
+        # records the handoff; it neither extracts nor decodes a bank/model.
+        good_raw = encoded(seal)
+        (inputs/"seal.json").write_bytes(good_raw)
+        good_config = {**config, "training_seal_sha256": identity(good_raw)["sha256"],
+            "inputs": {**config["inputs"], "seal.json": identity(good_raw)}}
+        valid_root = root/"valid_eval_entry"
+        valid_root.mkdir()
+        bank_handoffs = []
+
+        def record_bank(raw, destination):
+            bank_handoffs.append((raw, destination))
+            return destination
+
+        runtime_entry.install_bank = record_bank
+        try:
+            view = runtime_entry.input_view(good_config, inputs, valid_root, admission)
+        finally:
+            runtime_entry.install_bank = original
+        if len(bank_handoffs) != 1 or view["training_seal_sha256"] != identity(good_raw)["sha256"]:
+            raise AssertionError("A complete seal did not reach exactly one eval bank handoff")
         return {"passed": True, "synthetic_only": True, "checkpoint_bytes_preserved": len(words),
             "complete_parent_verified_before_slice_export": True, "refusals": rejects,
             "eval_bank_extraction_calls_before_refusal": 0,
+            "complete_seal_dictionary_orders_admitted": order_checks,
+            "frozen_tie_selection_preserved": True,
+            "complete_seal_eval_bank_handoffs": len(bank_handoffs),
             "model_constructions": 0, "media_decodes": 0,
             "genuine_private_input_manifests_fabricated_or_submitted": 0}
