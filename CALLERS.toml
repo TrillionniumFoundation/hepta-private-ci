@@ -2663,3 +2663,13 @@ forbidden = ["permit_all", "AllowVerifier"]
 path = "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs"
 required = ["AuthorityLeaseVerifier", ".verify_use(", "self.check_owner", ".with_verified_use(token, &binding", "binding"]
 forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "source.replay.check_current", "canonical_policy_profile_digest_v1"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"
+required = ["self.activation.verifier.verify_use(", "self.activation.verifier.with_verified_use(", "current_registry_view", "activation_postcheck"]
+forbidden = ["permit_all", "AllowVerifier"]
