@@ -153,10 +153,14 @@ impl NativeCellHost {
         Ok(Self { host,specs,latest:None,committed:0 })
     }
     async fn observe(&mut self, query: &NativeGenerationStepQueryV1) -> issuer::Result<()> {
+        let base = native_source(query.principal_id(),query.encoder_input_digest(),self.host.context.deadline_unix_ms);
+        self.observe_source(query, base).await
+    }
+    async fn observe_source(&mut self, query: &NativeGenerationStepQueryV1,
+        base: SequenceReaderProviderV1) -> issuer::Result<()> {
         // Drop the prior shared readback before the SAME original journal writer
         // advances. No fresh journal is substituted for a later Cell state.
         self.latest = None;
-        let base = native_source(query.principal_id(),query.encoder_input_digest(),self.host.context.deadline_unix_ms);
         let reader = CellSequenceReaderV1::bind(&base,CellSequenceReadoutV1::new(5,0)?,d("source-frontier"))?;
         let mut input = input(&reader,&self.specs);
         let offset = query.decision().version * 1000;
@@ -254,3 +258,6 @@ impl NativeGenerationStepProviderV1 for TestProvider {
         })
     }
 }
+
+#[path = "native_generation_projection_tests.rs"]
+mod projection_cases;

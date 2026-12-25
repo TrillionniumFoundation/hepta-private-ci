@@ -62,6 +62,16 @@ async fn native_step_real_loop_refreshes_state_and_evaluates_again_at_final_use(
     for step in &output.steps {
         let record = durable.native_record(&step.request_id).ok_or("missing native record")?;
         assert!(record.observation.as_ref().is_some_and(NativeRunOutput::succeeded));
+        let numeric = durable.native_ndu_final_use(&step.request_id)?
+            .ok_or("fresh numerical evidence was not durably saved before this actual send")?;
+        let body:serde_json::Value=serde_json::from_str(&numeric.evidence_json)?;
+        assert_eq!(body["native_request_id"],json!(step.request_id));
+        assert_eq!(body["schema"],json!("hepta.native-generation.ndu-final-use.v1"));
+        let contributions=body["contribution_set"]["contributions"].as_array().unwrap();
+        assert_eq!(body["evaluation"]["evaluated_candidates"].as_array().unwrap().len(),
+            contributions.len());
+        assert!(contributions.iter().all(|row|row["utility"][0]["raw_q32"].is_string()));
+        assert_eq!(body["physical_generation_cost"],serde_json::Value::Null);
         assert!(record.dispatch.as_ref().is_some_and(|value|
             value.codex_authority_epoch.is_some() && value.codex_authority_witness_sha256.is_some()));
     }
