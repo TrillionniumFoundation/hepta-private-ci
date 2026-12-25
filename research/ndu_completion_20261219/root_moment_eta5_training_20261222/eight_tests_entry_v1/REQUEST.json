@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.root-moment-eta5.eight-tests.request.v1",
+  "source_only": true,
+  "executed": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1/source_v1/run_tests.py",
+      "641e022b1fe7c330411df67ceffe57245d72713ab9162b8462b2c135b9e54f03"
+    ],
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-root-moment-eta5-eight-tests-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-root-moment-eta5-tests-282018167c22-v1/run_v1",
+  "source_freeze": {
+    "bytes": 1586,
+    "sha256": "641e022b1fe7c330411df67ceffe57245d72713ab9162b8462b2c135b9e54f03",
+    "blob": "dafc6135deb33407f19300c371de783976d664a7"
+  },
+  "actual_H": null,
+  "work_seconds": 150,
+  "final_post_stdout_seconds": 170,
+  "expected_test_names": [
+    "test_default_model_values_and_gradients_match_parent",
+    "test_explicit_mode_and_moment_admission",
+    "test_fixed_cost_contributes_through_probability_gradient",
+    "test_probability_parameter_gradient_and_difference",
+    "test_reward_parameter_gradient_and_difference",
+    "test_root_mode_one_tree_and_independent_leaf_oracle",
+    "test_sample_count_weighted_batches_equal_full_moment",
+    "test_two_leaf_mean_increases_root_ce_decreases"
+  ],
+  "expected_testsRun": 8,
+  "expected_failures": 0,
+  "expected_errors": 0,
+  "expected_skipped": 0,
+  "expected_expectedFailures": 0,
+  "expected_unexpectedSuccesses": 0,
+  "result_byte_cap": 4194304,
+  "manifest_fixed_construction_max_bytes": 512,
+  "output_files": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "stdout_stderr": "Complete original H streams, including unittest output on stderr; no subprocess or custom stream truncation.",
+  "prohibited": [
+    "checkpoint/training dataset reads",
+    "optimizer update",
+    "old common.runtime()",
+    "703-file or installed-tree requalification",
+    "automatic retry"
+  ],
+  "acceptance": [
+    "integer exit_code 0",
+    "complete/durable/terminal_confirmed true",
+    "both complete EOF streams and no timeout/cancel",
+    "RESULT passed and eight named tests, all failure/error/skip categories empty",
+    "source and 14 critical identities checked before/after",
+    "complete two output files with actual SHA and original streams"
+  ],
+  "bounds_note": "150/170 checks are cooperative between operations. SIGALRM interrupts Python work; native calls that do not return to Python remain subject to the H180 hard limit. A post-RESULT failure is an overall H failure."
+}
