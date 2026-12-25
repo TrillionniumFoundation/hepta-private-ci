@@ -694,3 +694,21 @@ python "$src/restart_fit.py" --full
 python check_restart_native.py --native
 (cd "$out" && python "$src/restart_table.py" --save && python "$src/check_restart_native.py" --save)
 ```
+
+按帧价格拟合和双层模型。重用 SHD 原始划分、五折及已有的历史基线记录。含 220 份权重的 NPZ 生成在外部目录，仓内存档仅保留验证摘要、耗时和学习曲线。
+
+```bash
+(
+cd "$src"
+for i in -1 {0..4}; do python restart_trial.py "$shd" "$out" "$i"; done
+for split in official fold; do
+  for i in {0..4}; do python restart_audio.py "$shd" "$out" "$split" "$i"; done
+done
+cd "$out"
+for f in "$src"/nominal_audio_{official,fold}_*.json "$src"/{progress_clock,shd_counts,speech_folds}.json; do
+  test -e "$(basename "$f")" || ln -s "$f" .
+done
+python "$src/check_restart_trial.py"
+python "$src/check_restart_audio.py" --replay "$shd" "$out"
+)
+```
