@@ -1008,3 +1008,19 @@ python3 dispatch_cost.py "$SENSE" "$DISPATCH"
 ~~~
 
 第一次单行运行的微小差异和缺失行的批量误差都必须保留。dispatch_run.py 是原始的正常命中检验，四组记录中没有请求缺失的备用行。主动移除一行后的修正入口在 dispatch_cost.py 中。对只读归档可用 python3 verify_dispatch.py 核验分支计数和整数端点，不需要原始数据。
+
+## 47　同样提供付费缓存的对照
+
+在第 46 节同一暂存环境依次运行下列命令。补表仅使用训练粗历史和两位符号的有限集合。实际核对时重新读取批准的测量值。
+
+~~~bash
+python3 dispatch_memo.py "$SENSE" "$DISPATCH"
+python3 dispatch_index.py "$SENSE" "$DISPATCH"
+python3 dispatch_closure.py "$SENSE" "$DISPATCH"
+python3 verify_dispatch_cost.py
+python3 verify_memo.py
+python3 verify_index.py
+python3 verify_closure.py
+~~~
+
+[公开复算入口](public_replay.sh)在临时副本编译 Python、运行归档检查和小例，最后重建两个信号文件做字节比较。以 bash public_replay.sh 启动。AV_CACHE 下需有本机的 cpu、hx、rollsrc 和 restartsrc 依赖目录，参见上文。可只准备这些依赖，无需把音视频和真实权重加入归档。临时目录单独建立，检查结束自动清理。该流程不提交计算任务，也不修改任何线上服务。
