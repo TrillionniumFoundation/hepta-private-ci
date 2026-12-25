@@ -67,6 +67,45 @@ class FilterMetadataStrategyTests(unittest.TestCase):
             ["test(actual_test)", "deps(opaque)"],
         )
 
+    def test_planned_inventory_rejects_nonplanner_arguments_before_building(self):
+        for args in (
+            [],
+            ["--workspace"],
+            ["--locked"],
+            ["--locked", "-p", "name", "--features", "extra"],
+            ["--locked", "-p", "name", "-p", "name"],
+            ["--locked", "-p", "*"],
+        ):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                RUNNER.planned_inventory("must-not-be-written.json", args)
+
+    def test_planned_inventory_accepts_only_the_existing_selected_v8_feature(self):
+        with tempfile.TemporaryDirectory() as directory:
+            allowed = (
+                ["--locked", "-p", "codex-v8-poc", "--features", "codex-v8-poc/sandbox"],
+                ["--locked", "-p", "consumer", "-p", "codex-v8-poc", "--features", "codex-v8-poc/sandbox"],
+                ["--locked", "--workspace", "--features", "codex-v8-poc/sandbox"],
+            )
+            for index, args in enumerate(allowed):
+                with self.subTest(args=args), patch.object(RUNNER, "invoke", return_value=0) as invoke:
+                    self.assertEqual(RUNNER.planned_inventory(Path(directory) / str(index), args), 0)
+                    self.assertEqual(invoke.call_args.args[0], args)
+                    self.assertEqual(
+                        invoke.call_args.args[1],
+                        ["list", "--list-type", "binaries-only", "--message-format", "json"],
+                    )
+            rejected = (
+                ["--locked", "-p", "consumer", "--features", "codex-v8-poc/sandbox"],
+                ["--locked", "-p", "codex-v8-poc", "--features", "sandbox"],
+                ["--locked", "-p", "codex-v8-poc", "--features", "codex-v8-poc/sandbox,other"],
+                ["--locked", "--workspace", "--all-features"],
+                ["--locked", "-p", "codex-v8-poc", "--features", "codex-v8-poc/sandbox", "--lib"],
+            )
+            for args in rejected:
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    RUNNER.planned_inventory(Path(directory) / "rejected", args)
+            self.assertFalse((Path(directory) / "rejected").exists())
+
 
 @unittest.skipUnless(
     shutil.which("cargo") and shutil.which("cargo-nextest"),
@@ -349,6 +388,22 @@ class ScopedNextestTests(unittest.TestCase):
                 RUNNER.run(["-p", "hepta-nextest-fixture", "--offline"]), 0
             )
         self.assertNotIn("--cargo-metadata", self.commands[-1])
+
+    def test_planned_list_uses_the_same_native_metadata_strategy(self):
+        self.assertEqual(
+            RUNNER.run(["-p", "hepta-nextest-fixture", "--offline", "--lib"]), 0
+        )
+        for full in ("0", "1"):
+            output = self.root / f"inventory-{full}.json"
+            with patch.dict(os.environ, {"HEPTA_NEXTTEST_FULL_METADATA": full}):
+                self.assertEqual(
+                    RUNNER.planned_inventory(
+                        output, ["--locked", "-p", "hepta-nextest-fixture"]
+                    ),
+                    0,
+                )
+            self.assertEqual("--cargo-metadata" in self.commands[-1], full == "0")
+            self.assertIn('"rust-binaries"', output.read_text())
 
 
 if __name__ == "__main__":

@@ -654,6 +654,7 @@ class RuntimeBinaryTests(unittest.TestCase):
                     path = self.root / "outside" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"unit-test compiler output: " + name.encode())
+                path.chmod(0o755)
                 artifact = {
                     "reason": "compiler-artifact",
                     "package_id": package["id"],
@@ -672,6 +673,20 @@ class RuntimeBinaryTests(unittest.TestCase):
             return subprocess.CompletedProcess(
                 command, self.build_code, "\n".join(output) + "\n"
             )
+        if command[:2] == ["just", "test-planned-binaries"]:
+            harness = self.target / "debug" / "fixture-test"
+            harness.parent.mkdir(parents=True, exist_ok=True)
+            harness.write_bytes(b"#!/bin/sh\nexit 0\n")
+            harness.chmod(0o755)
+            inventory = {
+                "rust-build-meta": {
+                    "target-directory": str(self.target),
+                    "non-test-binaries": {},
+                },
+                "rust-binaries": {"fixture-test": {"binary-path": str(harness)}},
+            }
+            Path(command[2]).write_text(json.dumps(inventory))
+            return subprocess.CompletedProcess(command, 0, "")
         if command[:2] == ["just", "test"]:
             self.test_environment = kwargs["env"]
         return subprocess.CompletedProcess(command, 0, "")

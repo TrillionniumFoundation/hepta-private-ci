@@ -867,6 +867,7 @@ def main() -> None:
     command = execution_command({**selected, "packages": shard["packages"]}, action)
     if command is not None:
         environment = None
+        artifacts = []
         if binary_plan:
             preparation_failed = False
             try:
@@ -917,6 +918,25 @@ def main() -> None:
             environment = runtime.test_environment(
                 artifacts, shard["packages"], os.environ
             )
+        if action == "test":
+            spec = importlib.util.spec_from_file_location(
+                "hepta_ci_native_binaries",
+                Path(__file__).with_name("hepta_ci_native_binaries.py"),
+            )
+            native = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(native)
+            code = native.run_planned_tests(
+                args.root,
+                command,
+                args.tested,
+                args.output,
+                args.record_output,
+                runtime_artifacts=artifacts,
+                runtime_plan=binary_plan,
+                environment=environment,
+            )
+            git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            raise SystemExit(code)
         if args.record_output:
             command = [
                 sys.executable,

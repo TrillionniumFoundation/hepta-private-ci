@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection scripts.test_hepta_ci_history scripts.tests.test_hepta_ci_trees
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_native_binaries scripts.tests.test_hepta_ci_v8_selection scripts.test_hepta_ci_history scripts.tests.test_hepta_ci_trees
           python3 -m unittest -v scripts.test_hepta_ndu_portfolio_ci
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 scripts/hepta-ndu-source-policy.py
@@ -444,7 +444,7 @@ jobs:
         with:
           name: hepta-cargo-impact-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
           path: |
-            ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/cargo-impact.json*
             ${{ runner.temp }}/impact-test.json*
             ${{ runner.temp }}/impact-ndu-*.json*
             ${{ runner.temp }}/scoped-disk-*.json

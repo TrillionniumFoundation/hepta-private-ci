@@ -251,6 +251,10 @@ class NativeFeedbackExecutionTests(unittest.TestCase):
             ROOT / "scripts/hepta_ci_runtime_binaries.py",
             self.repo / "scripts/hepta_ci_runtime_binaries.py",
         )
+        shutil.copyfile(
+            ROOT / "scripts/hepta_ci_native_binaries.py",
+            self.repo / "scripts/hepta_ci_native_binaries.py",
+        )
         (self.repo / "scripts/hepta-gap-closure.py").write_text(
             'import os\nprint("document diagnostic sentinel")\nraise SystemExit(int(os.environ.get("DOC_RC", "0")))\n'
         )
@@ -272,6 +276,14 @@ name = pathlib.Path(sys.argv[0]).name
 phase = sys.argv[1] if name == "cargo" else name
 with open(os.environ["TOOL_CALLS"], "a") as output:
     output.write(json.dumps([name, *sys.argv[1:]]) + "\\n")
+if name == "just" and sys.argv[1:2] == ["test-planned-binaries"]:
+    binary = pathlib.Path(sys.argv[0]).resolve()
+    inventory = {
+        "rust-build-meta": {"target-directory": str(binary.parent), "non-test-binaries": {}},
+        "rust-binaries": {"fixture-test": {"binary-path": str(binary)}},
+    }
+    pathlib.Path(sys.argv[2]).write_text(json.dumps(inventory))
+    raise SystemExit(0)
 print("native stand-in diagnostic: " + phase, flush=True)
 raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
 """
@@ -373,7 +385,7 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                     # boundary instead of preparing unrelated Rust dependencies.
                     self.assertTrue(scope["derived"])
                     continue
-                output = self.root / "build-input-impact.json"
+                output = self.root / f"build-input-{path.replace(chr(47), chr(95))}.json"
                 previous_calls = len(self.calls())
                 result = subprocess.run(
                     [
@@ -401,7 +413,10 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                 )
                 self.assertEqual(
                     self.calls()[previous_calls:],
-                    [["just", "test", "--locked", "--workspace"]],
+                    [
+                        ["just", "test-planned-binaries", str(output) + ".native.json", "--locked", "--workspace"],
+                        ["just", "test", "--locked", "--workspace"],
+                    ],
                 )
 
     def invoke(self, name, **extra):
@@ -537,6 +552,11 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
         self.assertEqual(
             self.calls(),
             [
+                [
+                    "just", "test-planned-binaries",
+                    str(Path(self.env["RUNNER_TEMP"]) / "hepta-command-records" / "owner-test.json.native.json"),
+                    "--locked", "-p", "owner-a", "-p", "owner-b",
+                ],
                 ["just", "test", "--locked", "-p", "owner-a", "-p", "owner-b"],
                 [
                     "cargo",
@@ -611,6 +631,11 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
             self.calls(),
             [
                 ["cargo", "fmt", "-p", "owner-a", "-p", "owner-b", "--", "--check"],
+                [
+                    "just", "test-planned-binaries",
+                    str(Path(self.env["RUNNER_TEMP"]) / "hepta-command-records" / "owner-test.json.native.json"),
+                    "--locked", "-p", "owner-a", "-p", "owner-b",
+                ],
                 ["just", "test", "--locked", "-p", "owner-a", "-p", "owner-b"],
                 [
                     "cargo",
@@ -633,14 +658,34 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
             "Compile and test actual imported packages", FULL_QUALIFICATION="true"
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.calls(), [["just", "test", "--locked", "--workspace"]])
+        self.assertEqual(
+            self.calls(),
+            [
+                [
+                    "just", "test-planned-binaries",
+                    str(Path(self.env["RUNNER_TEMP"]) / "hepta-command-records" / "owner-test.json.native.json"),
+                    "--locked", "--workspace",
+                ],
+                ["just", "test", "--locked", "--workspace"],
+            ],
+        )
 
     def test_missing_base_executes_workspace(self):
         result = self.invoke(
             "Compile and test actual imported packages", BASE_SHA="f" * 40
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.calls(), [["just", "test", "--locked", "--workspace"]])
+        self.assertEqual(
+            self.calls(),
+            [
+                [
+                    "just", "test-planned-binaries",
+                    str(Path(self.env["RUNNER_TEMP"]) / "hepta-command-records" / "owner-test.json.native.json"),
+                    "--locked", "--workspace",
+                ],
+                ["just", "test", "--locked", "--workspace"],
+            ],
+        )
 
     def test_empty_diff_never_invokes_native_commands(self):
         for name in (
