@@ -1,0 +1,21 @@
+--- a/codex-rs/hepta-ndu/src/owner_tests.rs
++++ b/codex-rs/hepta-ndu/src/owner_tests.rs
+@@ -332,13 +332,17 @@
+ fn explicit_profile_owner_accepts_valid_single_axis_weights() {
+     let fixture = fixture();
+     let parent = must(tempfile::tempdir());
++    must(std::fs::set_permissions(
++        parent.path(),
++        std::fs::Permissions::from_mode(0o700),
++    ));
+     let mut supplied = policy();
+     supplied.scalarization = Some(crate::ScalarizationProfile {
+         profile_id: id("valid-owner-weights-v1"),
+         weights: vec![AxisValue { axis: id("success"), value: FixedQ32::ONE }],
+     });
+     let owner = must(NduAuthenticatedOwnerV1::open(
+-        parent.path().join("valid"), fixture.authority.clone(),
++        parent.path(), fixture.authority.clone(),
+         fixture.owner.context().clone(), supplied,
+     ));
+     let receipt = must(owner.evaluate(contributions()));

@@ -1,0 +1,46 @@
+--- a/PROFILE_OVERLAY.json
++++ b/PROFILE_OVERLAY.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.worker.explicit-profile-overlay.v1",
+-  "published_commit": "f10639a7423c185d277c39a9b71375f44852fcbe",
++  "published_commit": "101d10a568823fd34f3cff3fba8caf175883d632",
+   "original_parent": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+   "source_patch": {
+     "blob": "93d745be37f3a693e79a268c6cc360aa395e8aee",
+@@ -68,10 +68,31 @@
+         "sha256": "6e927dc3bdb58a6c543ce62e64b8d41879a690ccd3501f3f9fd3541ac73ed1b7"
+       },
+       "candidate": {
+-        "bytes": 11894,
+-        "sha256": "a15a5ce54bf4bc0916763c3c6faecee09ea2ff44dd0bd6f33b2834451c9e93ff"
++        "bytes": 11994,
++        "sha256": "f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09"
+       },
+-      "patch": "--- a/codex-rs/hepta-ndu/src/owner_tests.rs\n+++ b/codex-rs/hepta-ndu/src/owner_tests.rs\n@@ -296,3 +296,52 @@\n         ))\n     ));\n }\n+\n+#[test]\n+fn explicit_profile_owner_rejects_invalid_weights_before_store_creation() {\n+    let fixture = fixture();\n+    let parent = must(tempfile::tempdir());\n+    let cases = [\n+        (vec![], crate::NduError::IncompleteScalarization),\n+        (vec![AxisValue { axis: id(\"foreign\"), value: FixedQ32::ONE }],\n+            crate::NduError::IncompleteScalarization),\n+        (vec![AxisValue { axis: id(\"success\"), value: FixedQ32::from_raw(-1) }],\n+            crate::NduError::InvalidWeight(\"success\".to_owned())),\n+        (vec![AxisValue { axis: id(\"success\"), value: FixedQ32::ZERO }],\n+            crate::NduError::IncompleteScalarization),\n+    ];\n+    for (index, (weights, expected)) in cases.into_iter().enumerate() {\n+        let root = parent.path().join(format!(\"invalid-{index}\"));\n+        let mut supplied = policy();\n+        supplied.scalarization = Some(crate::ScalarizationProfile {\n+            profile_id: id(\"invalid-owner-weights-v1\"), weights,\n+        });\n+        let result = NduAuthenticatedOwnerV1::open(\n+            &root, fixture.authority.clone(), fixture.owner.context().clone(), supplied,\n+        );\n+        match result {\n+            Err(NduOwnerError::Ndu(actual)) => assert_eq!(actual, expected),\n+            Err(error) => panic!(\"wrong admission error: {error:?}\"),\n+            Ok(_) => panic!(\"invalid scalarization admitted\"),\n+        }\n+        assert!(!root.exists());\n+    }\n+}\n+\n+#[test]\n+fn explicit_profile_owner_accepts_valid_single_axis_weights() {\n+    let fixture = fixture();\n+    let parent = must(tempfile::tempdir());\n+    let mut supplied = policy();\n+    supplied.scalarization = Some(crate::ScalarizationProfile {\n+        profile_id: id(\"valid-owner-weights-v1\"),\n+        weights: vec![AxisValue { axis: id(\"success\"), value: FixedQ32::ONE }],\n+    });\n+    let owner = must(NduAuthenticatedOwnerV1::open(\n+        parent.path().join(\"valid\"), fixture.authority.clone(),\n+        fixture.owner.context().clone(), supplied,\n+    ));\n+    let receipt = must(owner.evaluate(contributions()));\n+    assert_eq!(receipt.base.advisory_recommendation, Some(id(\"work\")));\n+    assert!(receipt.base.scalarization_profile_digest.is_some());\n+}\n"
++      "patch": "--- a/codex-rs/hepta-ndu/src/owner_tests.rs\n+++ b/codex-rs/hepta-ndu/src/owner_tests.rs\n@@ -296,3 +296,56 @@\n         ))\n     ));\n }\n+\n+#[test]\n+fn explicit_profile_owner_rejects_invalid_weights_before_store_creation() {\n+    let fixture = fixture();\n+    let parent = must(tempfile::tempdir());\n+    let cases = [\n+        (vec![], crate::NduError::IncompleteScalarization),\n+        (vec![AxisValue { axis: id(\"foreign\"), value: FixedQ32::ONE }],\n+            crate::NduError::IncompleteScalarization),\n+        (vec![AxisValue { axis: id(\"success\"), value: FixedQ32::from_raw(-1) }],\n+            crate::NduError::InvalidWeight(\"success\".to_owned())),\n+        (vec![AxisValue { axis: id(\"success\"), value: FixedQ32::ZERO }],\n+            crate::NduError::IncompleteScalarization),\n+    ];\n+    for (index, (weights, expected)) in cases.into_iter().enumerate() {\n+        let root = parent.path().join(format!(\"invalid-{index}\"));\n+        let mut supplied = policy();\n+        supplied.scalarization = Some(crate::ScalarizationProfile {\n+            profile_id: id(\"invalid-owner-weights-v1\"), weights,\n+        });\n+        let result = NduAuthenticatedOwnerV1::open(\n+            &root, fixture.authority.clone(), fixture.owner.context().clone(), supplied,\n+        );\n+        match result {\n+            Err(NduOwnerError::Ndu(actual)) => assert_eq!(actual, expected),\n+            Err(error) => panic!(\"wrong admission error: {error:?}\"),\n+            Ok(_) => panic!(\"invalid scalarization admitted\"),\n+        }\n+        assert!(!root.exists());\n+    }\n+}\n+\n+#[test]\n+fn explicit_profile_owner_accepts_valid_single_axis_weights() {\n+    let fixture = fixture();\n+    let parent = must(tempfile::tempdir());\n+    must(std::fs::set_permissions(\n+        parent.path(),\n+        std::fs::Permissions::from_mode(0o700),\n+    ));\n+    let mut supplied = policy();\n+    supplied.scalarization = Some(crate::ScalarizationProfile {\n+        profile_id: id(\"valid-owner-weights-v1\"),\n+        weights: vec![AxisValue { axis: id(\"success\"), value: FixedQ32::ONE }],\n+    });\n+    let owner = must(NduAuthenticatedOwnerV1::open(\n+        parent.path(), fixture.authority.clone(),\n+        fixture.owner.context().clone(), supplied,\n+    ));\n+    let receipt = must(owner.evaluate(contributions()));\n+    assert_eq!(receipt.base.advisory_recommendation, Some(id(\"work\")));\n+    assert!(receipt.base.scalarization_profile_digest.is_some());\n+}\n"
+     }
+-  ]
++  ],
++  "source_patch_scope": "Original five-file revision at f10639a7423c185d277c39a9b71375f44852fcbe; the owner_tests row below includes the separately pinned positive-fixture correction.",
++  "positive_owner_fixture_fix": {
++    "published_commit": "101d10a568823fd34f3cff3fba8caf175883d632",
++    "parent": {
++      "bytes": 11894,
++      "sha256": "a15a5ce54bf4bc0916763c3c6faecee09ea2ff44dd0bd6f33b2834451c9e93ff",
++      "blob": "7e1a24c1d8a964183ca973a7dd7701b0fb6e5cd4"
++    },
++    "candidate": {
++      "bytes": 11994,
++      "sha256": "f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09",
++      "blob": "aea06aeb38db13cbe240cd51d8f2cfb98e7a889c"
++    },
++    "delta": {
++      "bytes": 896,
++      "sha256": "6b1a8d4970170828bfdc29b2f638dfbcdc7843252fb0c23907704978a4b213f1"
++    },
++    "added_lines": 5,
++    "deleted_lines": 1,
++    "production_contract_unchanged": true
++  }
+ }
