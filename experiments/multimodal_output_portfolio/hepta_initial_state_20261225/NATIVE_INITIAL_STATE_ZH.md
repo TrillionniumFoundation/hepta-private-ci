@@ -2,7 +2,8 @@
 
 本实现依托 `codex-rs/hepta-neuron/src/hcsn_qvi.rs` 的真实有限体积/FIFO
 概率律，使用 8 个 cell，每个 cell 包含 boundary、40 个 active 格点、
-8 个 refractory age 格点与 escape 质量，共 400 个独立状态坐标。
+8 个 refractory age 格点与 escape 质量，共 400 个存储坐标（受 8 条质量守恒约束）。
+其内点自由度是 392；400 维 ambient cotangent 仍是合法的链式求导接口。
 它与此前二符号 tanh body、另一研究分支的 16-state carry profile 分开。
 
 ## 范围与原有缺口
