@@ -53,3 +53,12 @@ cmp "$out/branch_third.json" branch_third.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_fourth.json"))["delta"])' > "$out/branch_fourth.json"
 cmp "$out/branch_fourth.json" branch_fourth.json
 ```
+
+## 第五次复查
+
+2026-12-24 23:58 UTC 再读全部分支引用，主分支仍为 `c85ff8b89`。[第五份清单](branch_fifth.json)含 5,905 个分支引用、5,879 个不同尖端。与第四份相对共同基准的十项变动清单逐项对比有四处变化。本次按基准树差分核验 481 个匹配源码对象共 2,139,363 字节。469 个来自研究分支 `fd888072`，其余 12 个来自 `9c9603ea`，没有在这批移动中发现其他新添的匹配源码。这是路径和对象层面的全量更新，其他名称下的实现仍需沿调用链核实。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_fifth.json"))["delta"])' > "$out/branch_fifth.json"
+cmp "$out/branch_fifth.json" branch_fifth.json
+```

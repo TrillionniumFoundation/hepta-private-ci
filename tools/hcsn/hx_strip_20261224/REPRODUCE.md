@@ -568,3 +568,14 @@ python "$src/check_roll_objective.py"
 python check_nominal.py
 (cd "$out" && python "$src/check_nominal.py" --save)
 ```
+
+在相同的解析环境中运行固定面额时钟和表界。常规检查重做较短路径，下面命令同时重做两套 4,096 帧的延迟误差实验。
+
+```bash
+python check_nominal_flow.py --full
+(
+cd "$out"
+python "$src/nominal_bounds.py" > nominal_bounds.json
+python "$src/check_nominal_flow.py" --save
+)
+```
