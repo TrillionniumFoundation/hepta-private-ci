@@ -1,0 +1,94 @@
+{
+  "schema": "ndu.worker.fourteen-one-request.v2",
+  "source_only": true,
+  "executed": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/source_v1/run_stage.py",
+      "67bf8fc153fdd6b19c6c012763c9181d961fcd3a3b931d350136a7ed93f40c38",
+      "build",
+      "ROOT_ACTUAL_V2_BUILD_AUTH_SHA256"
+    ],
+    "idempotency_key": "ndu-worker-profile-six-observed-path-real-eight-282018167c22-v2"
+  },
+  "actual_authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/transport_v1/BUILD_AUTH.json",
+  "authority_template": {
+    "name": "BUILD_AUTH.template.json",
+    "bytes": 1075,
+    "sha256": "9c2ff67c1a98a668caad7cf1b8387302c7113d7cac11a5ae025fbc69a82340f3",
+    "blob": "9141f6ba0b97d2e4f32b594054c2ee520ea40b90"
+  },
+  "source_freeze": {
+    "bytes": 8547,
+    "sha256": "67bf8fc153fdd6b19c6c012763c9181d961fcd3a3b931d350136a7ed93f40c38",
+    "blob": "62c9f48fe8c0801d64def18dae6254f9d8f6aa69"
+  },
+  "new_dependency_H": null,
+  "existing_dependency_H": {
+    "job_id": "1a2abd2ccb1-d253-23a86",
+    "request_digest": "2b8b737e545706a24ebaea8ffd28da3b9f0b2c24d902dca4b71ff46c09588ae5",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "current_proc_observations": "Produced twice inside this job, not prefilled and not a rewrite of old process_group_absent",
+  "stage_order": [
+    "current observation",
+    "read-only exact dependency copy",
+    "complete new checkout overlay",
+    "current observation",
+    "six NDU profile tests",
+    "worker-host compile",
+    "four rustc cases",
+    "four worker runtime tests"
+  ],
+  "expected_owned_commands": 7,
+  "expected_cases": 14,
+  "new_GETs": 0,
+  "work_seconds": 540,
+  "final_post_stdout_seconds": 580,
+  "shared_two_Cargo_seconds": 450,
+  "borrow_seconds": [
+    10,
+    10,
+    10,
+    10
+  ],
+  "worker_runtime_seconds": 30,
+  "aggregate_disk_bytes": 8589934592,
+  "retained_failed_v1_included": true,
+  "no_retry_or_automatic_second_H": true,
+  "root_only_actions": [
+    "normal-ref source verification",
+    "create-only materialize43",
+    "fill current source_freeze in new AUTH",
+    "bind exact AUTH SHA",
+    "one actual dispatch",
+    "collect original complete streams and retained outputs"
+  ],
+  "evidence_required": [
+    "integer exit0",
+    "complete/durable/terminal_confirmed",
+    "stdout_eof/stderr_eof",
+    "no timeout/cancel",
+    "14 actual named cases",
+    "all seven complete command receipts",
+    "no FINALIZATION_FAILED",
+    "source/tree/compiler/cache before/after",
+    "complete final output inventory"
+  ]
+}
