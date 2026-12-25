@@ -10,11 +10,13 @@ import subprocess
 import time
 
 import native_producer_budget as budget
+import native_source_batches as batches
 
 MODE = "native-selfhost-source-bundle-v1"
 SCHEMA = "codex.hia.native-build.v2"
 SOURCES = {
     "producer_driver_sha256": "native_source_producer.py",
+    "producer_batches_driver_sha256": "native_source_batches.py",
     "producer_budget_driver_sha256": "native_producer_budget.py",
     "producer_budget_source_sha256": "native_producer_budget.S",
     "producer_cargo_helper_sha256": "cargo_native_producer.rs",
@@ -98,49 +100,22 @@ def select(config_path, compiler):
     values["config"] = captured[config_path]
     return values, captured
 
+def _unchanged(captured):
+    if any(path.read_bytes() != raw for path, raw in captured.items()):
+        raise ValueError("selected producer or local build inputs changed")
 
-def compile_components(config_path, compiler, sources, output, *, text_builder=None):
-    """Compile a closed batch under the original limits, with no fallback."""
-    values, captured = select(config_path, compiler)
-    root = Path(__file__).resolve().parent
-    captured.update({root / name: (root / name).read_bytes() for name in SOURCES.values()})
+
+def _run_batch(sources, directory, values, captured, image, commands, template):
+    """Run one original bounded package in its own sealed native process."""
     wire = package(sources)
-    directory = output / "native-producer"
-    directory.mkdir(mode=0o700)
-    for key, name in (("config", "selection.json"), ("producer", "producer.elf"),
-                      ("manifest", "manifest.json"), ("cold_report", "cold.json")):
-        (directory / name).write_bytes(values[key])
-    receipt = {
-        "schema": "codex.hia.native-source-producer.v2", "status": "running",
-        "compiler_sha256": sha(Path(compiler).read_bytes()), "build_mode": MODE,
-        "budget_profile": budget.PROFILE, "limits": budget.LIMITS,
-        "budget_scope": "one entire batch; per-member compiler buffers unchanged",
-        "host_owner": "Python selection, Core precheck, framing, ELF entry wrapping, custody and receipts; GNU as/objcopy for fixed startup adapter",
-        "native_owner": "HIA source package admission and object compilation",
-        "startup_adapter_owner": "transitional fixed Linux assembly, not HIA",
-        "runtime_python": False, "whole_native_delivery_qualified": False,
-        "environment": {"PATH": ""}, "sources": {k: sha(v) for k, v in sources.items()},
-    }
-    receipt.update({key: sha(captured[root / name]) for key, name in SOURCES.items()})
-    receipt.update({"budget_" + key: value for key, value in budget.LIMITS.items()})
+    files = {"selection.json": values["config"], "producer.elf": values["producer"],
+             "manifest.json": values["manifest"], "cold.json": values["cold_report"],
+             "execution.elf": image, "sources.hiapack": wire}
+    for name, raw in files.items():
+        (directory / name).write_bytes(raw)
+    receipt = {**template, "sources": {name: sha(raw) for name, raw in sources.items()}}
     fd = -1
     try:
-        if text_builder is None:
-            image, commands = budget.wrap(values["producer"], directory)
-        else:
-            receipt.update(
-                schema="codex.hia.native-source-producer.v4",
-                entry_packing_backend="native-hia-producer-entry-window-v1",
-                startup_text_backend="native-hia-elf-remainders-v1",
-                host_owner="Python selection, Core precheck, packing transport, custody and receipts; GNU as for fixed startup adapter",
-                native_owner="HIA launcher .text extraction, producer entry packing, source package admission and object compilation")
-            image, commands = budget.wrap(values["producer"], directory, text_builder=text_builder,
-                                          entry_packer=text_builder)
-            receipt["launcher_text_recipe_sha256"] = text_builder.rows["launcher_text"]
-            receipt["entry_packing_recipe_sha256"] = text_builder.rows["producer_entry_packing"]
-            captured.update(text_builder.inputs)
-        (directory / "execution.elf").write_bytes(image)
-        (directory / "sources.hiapack").write_bytes(wire)
         fd = os.memfd_create("codex-hia-native-producer", os.MFD_ALLOW_SEALING)
         with os.fdopen(os.dup(fd), "wb") as stream:
             stream.write(image)
@@ -170,9 +145,11 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
                     or struct.unpack_from("<HH", obj, 16) != (1, 62)):
                 raise ValueError("native source or ELF object differs")
             objects[name] = obj
-        if any(path.read_bytes() != raw for path, raw in captured.items()):
-            raise ValueError("selected producer or local build inputs changed")
-        receipt.update({key: sha((directory / name).read_bytes()) for key, name in EVIDENCE.items()})
+        _unchanged(captured)
+        files["result.hiapack"] = result.stdout
+        if any((directory / name).read_bytes() != raw for name, raw in files.items()):
+            raise ValueError("native batch captured evidence changed")
+        receipt.update({key: sha(files[name]) for key, name in EVIDENCE.items()})
         receipt.update(status="built", inputs_unchanged=True,
                        objects={name: {"sha256": sha(raw), "bytes": len(raw)} for name, raw in objects.items()})
     except BaseException as error:
@@ -181,13 +158,14 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
     finally:
         if fd >= 0:
             os.close(fd)
-        receipt_path = directory / "producer-receipt.json"
-        receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
-    receipt_sha = sha(receipt_path.read_bytes())
+        receipt_sha = batches.write_receipt(directory / "producer-receipt.json", receipt)
+    return objects, receipt_sha
 
+
+def _component_stage(output, sources, objects, receipt_sha, compiler_sha):
     def stage(directory, name, actual_compiler, source, *, output_extension):
         if (directory != output or output_extension != ".o" or sources.get(name) != source
-                or sha(Path(actual_compiler).read_bytes()) != receipt["compiler_sha256"]):
+                or sha(Path(actual_compiler).read_bytes()) != compiler_sha):
             raise ValueError("native batch differs from requested component")
         obj = objects.pop(name)
         path = output / (name + ".o")
@@ -196,8 +174,71 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
         return path, {
             "schema": "codex.hia.native-source-compilation.v1", "case": name, "status": "produced",
             "transport": "sealed-native-source-cli", "producer_receipt_sha256": receipt_sha,
-            "compiler_sha256": receipt["compiler_sha256"], "source_unchanged": True,
+            "compiler_sha256": compiler_sha, "source_unchanged": True,
             "source_sha256": sha(source), "input_sha256": sha(source), "input_bytes": len(source),
             "produced_sha256": sha(obj), "produced_bytes": len(obj),
         }
-    return stage, receipt_sha, captured
+    return stage
+
+
+def compile_components(config_path, compiler, sources, output, *, text_builder=None):
+    """Compile the complete inventory as closed original batches, with no fallback."""
+    values, captured = select(config_path, compiler)
+    root = Path(__file__).resolve().parent
+    captured.update({root / name: (root / name).read_bytes() for name in SOURCES.values()})
+    parts = batches.plan(sources, package)
+    sources = dict(sources)
+    directory = output / "native-producer"
+    directory.mkdir(mode=0o700)
+    for key, name in (("config", "selection.json"), ("producer", "producer.elf"),
+                      ("manifest", "manifest.json"), ("cold_report", "cold.json")):
+        (directory / name).write_bytes(values[key])
+    receipt = {
+        "schema": "codex.hia.native-source-producer.v2", "status": "running",
+        "compiler_sha256": sha(Path(compiler).read_bytes()), "build_mode": MODE,
+        "budget_profile": budget.PROFILE, "limits": budget.LIMITS,
+        "budget_scope": "one entire batch; per-member compiler buffers unchanged",
+        "host_owner": "Python selection, Core precheck, framing, ELF entry wrapping, custody and receipts; GNU as/objcopy for fixed startup adapter",
+        "native_owner": "HIA source package admission and object compilation",
+        "startup_adapter_owner": "transitional fixed Linux assembly, not HIA",
+        "runtime_python": False, "whole_native_delivery_qualified": False,
+        "environment": {"PATH": ""},
+    }
+    receipt.update({key: sha(captured[root / name]) for key, name in SOURCES.items()})
+    receipt.update({"budget_" + key: value for key, value in budget.LIMITS.items()})
+    receipt_path = directory / "producer-receipt.json"
+    try:
+        if text_builder is None:
+            image, commands = budget.wrap(values["producer"], directory)
+        else:
+            receipt.update(
+                schema="codex.hia.native-source-producer.v4",
+                entry_packing_backend="native-hia-producer-entry-window-v1",
+                startup_text_backend="native-hia-elf-remainders-v1",
+                host_owner="Python selection, Core precheck, packing transport, custody and receipts; GNU as for fixed startup adapter",
+                native_owner="HIA launcher .text extraction, producer entry packing, source package admission and object compilation")
+            image, commands = budget.wrap(values["producer"], directory, text_builder=text_builder,
+                                          entry_packer=text_builder)
+            receipt["launcher_text_recipe_sha256"] = text_builder.rows["launcher_text"]
+            receipt["entry_packing_recipe_sha256"] = text_builder.rows["producer_entry_packing"]
+            captured.update(text_builder.inputs)
+        (directory / "execution.elf").write_bytes(image)
+        receipt.update({key: sha((directory / name).read_bytes()) for key, name in batches.COMMON.items()})
+        for name in batches.COMMON.values():
+            captured[directory / name] = (directory / name).read_bytes()
+        if len(parts) == 1:
+            objects, receipt_sha = _run_batch(parts[0], directory, values, captured, image, commands, receipt)
+        else:
+            objects, receipt_sha = batches.execute(
+                parts, sources, directory, receipt,
+                lambda part, child: _run_batch(part, child, values, captured, image, commands, receipt),
+                captured, lambda: _unchanged(captured), EVIDENCE, package)
+        _unchanged(captured)
+    except BaseException as error:
+        failed = json.loads(receipt_path.read_bytes()) if receipt_path.exists() else receipt
+        failed.update(status="failed", inputs_unchanged=False, error=type(error).__name__ + ": " + str(error))
+        batches.write_receipt(receipt_path, failed)
+        raise
+    for name in (*EVIDENCE.values(), "producer-receipt.json") if len(parts) == 1 else ("producer-receipt.json",):
+        captured[directory / name] = (directory / name).read_bytes()
+    return _component_stage(output, sources, objects, receipt_sha, receipt["compiler_sha256"]), receipt_sha, captured

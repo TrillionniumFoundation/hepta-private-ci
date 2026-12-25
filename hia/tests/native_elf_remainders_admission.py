@@ -90,6 +90,14 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     require(build["build_mode"] in ("native-selfhost", "native-selfhost-source-bundle-v1"),
             "ELF remainder build mode differs")
     cli = build["build_mode"] == "native-selfhost-source-bundle-v1"
+    source_producer = None
+    if cli:
+        from native_producer_admission import admit_producer_inputs
+        producer_inputs, source_producer = admit_producer_inputs(directory, build, source_root)
+        inputs.update(producer_inputs)
+        require(source_producer["schema"] in ("codex.hia.native-source-producer.v4",
+                                             "codex.hia.native-source-producer.v5"),
+                "native launcher requires original v4 producer leaves")
     operations = ["launcher_text", "producer_entry_packing", "fd_adapter"] if cli else ["fd_adapter"]
     parent = directory / "native-elf-remainders"
     backend = decode(bind(parent / "backend.json", naming_backend["remainder_backend_receipt_sha256"]))
@@ -184,7 +192,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     }
     for operation in operations:
         if operation == "producer_entry_packing":
-            admit_entry_packing(directory, build, backend, selection, bind)
+            admit_entry_packing(directory, build, backend, selection, bind, source_producer)
             continue
         name, input_path, output_path = roles[operation]
         _, input_bytes, output_bytes = KERNELS[name]
@@ -235,10 +243,8 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
                     "FD output no longer preserves admitted text/relocation or its actual product identity")
         else:
             require(product == original[64:308], "native launcher text differs from its input section")
-            receipt = decode(bind(directory / "native-producer/producer-receipt.json",
-                                  build["native_producer_receipt_sha256"]))
-            fixed(receipt, {"schema": "codex.hia.native-source-producer.v4",
-                            "startup_text_backend": MODE, "launcher_text_recipe_sha256": digest},
+            receipt = source_producer
+            fixed(receipt, {"startup_text_backend": MODE, "launcher_text_recipe_sha256": digest},
                   "source producer did not use the selected native launcher extraction")
             image = bind(directory / "native-producer/producer.elf", receipt["producer_sha256"])
             execution = bind(directory / "native-producer/execution.elf", receipt["execution_image_sha256"])
@@ -246,7 +252,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     return inputs
 
 
-def admit_entry_packing(directory, build, backend, selection, bind):
+def admit_entry_packing(directory, build, backend, selection, bind, producer):
     """Reconstruct every frame and compare the complete original wrapper bytes."""
     parent = directory / "native-elf-remainders"
     name = "producer_entry_packing"
@@ -394,9 +400,7 @@ def admit_entry_packing(directory, build, backend, selection, bind):
             "entry packing selector removal record differs")
     require(driver["runtime_job_id"] is None or type(driver["runtime_job_id"]) is str,
             "entry packing runtime job identity differs")
-    producer = decode(bind(directory / "native-producer/producer-receipt.json", build["native_producer_receipt_sha256"]))
-    fixed(producer, {"schema": "codex.hia.native-source-producer.v4",
-                    "entry_packing_backend": "native-hia-producer-entry-window-v1",
+    fixed(producer, {"entry_packing_backend": "native-hia-producer-entry-window-v1",
                     "entry_packing_recipe_sha256": recipe_hash, "producer_sha256": sha(image),
                     "execution_image_sha256": sha(product)}, "producer did not consume the exact packed image")
 

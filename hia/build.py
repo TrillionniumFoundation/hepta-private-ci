@@ -345,18 +345,22 @@ def main():
                                   archive_backend.SCHEMA if archive_engine is not None else producer.SCHEMA),
                           build_mode=producer.MODE)
             prepared = {}
-            for name in [*lock["modules"], *lock.get("platform_components", [])]:
+            names = [*lock["modules"], *lock.get("platform_components", [])]
+            if len(names) != len(set(names)):
+                raise ValueError("duplicate global native module or platform component")
+            for name in names:
                 path = ROOT / f"{name}.hepta"
                 source_inputs[path] = path.read_bytes()
                 checked = assemble_program(source_inputs[path])
                 entry_profile(lock, name, checked.as_dict())
                 prepared[name] = selfhost_object_source(source_inputs[path], checked.as_dict())
-            if archive_engine is not None:
-                prepared[archive_backend.AUXILIARY] = archive_engine.prepared
-            if naming_engine is not None:
-                prepared[naming_backend.AUXILIARY] = naming_engine.prepared
-            if shared_engine is not None:
-                prepared[shared_backend.AUXILIARY] = shared_engine.prepared
+            for engine, name in ((archive_engine, archive_backend.AUXILIARY),
+                                 (naming_engine, naming_backend.AUXILIARY),
+                                 (shared_engine, shared_backend.AUXILIARY)):
+                if engine is not None:
+                    if name in prepared:
+                        raise ValueError("native auxiliary collides with a global component")
+                    prepared[name] = engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
                 args.native_source_producer, compiler, prepared, output,
                 text_builder=naming_engine.remainders if naming_engine is not None else None)

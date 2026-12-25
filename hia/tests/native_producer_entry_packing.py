@@ -140,11 +140,13 @@ class PreparationReceiptSchema(unittest.TestCase):
         self.naming = "native-hia-elf-name-v2"
         self.sources = {
             "producer_driver_sha256": "native_source_producer.py",
+            "producer_batches_driver_sha256": "native_source_batches.py",
             "producer_budget_driver_sha256": "native_producer_budget.py",
             "producer_budget_source_sha256": "native_producer_budget.S",
             "producer_cargo_helper_sha256": "cargo_native_producer.rs",
         }
-        for name in ("build.py", *self.sources.values()):
+        for name in ("build.py", "tests/native_producer_admission.py", *self.sources.values()):
+            (self.hia / name).parent.mkdir(parents=True, exist_ok=True)
             (self.hia / name).write_bytes((HIA / name).read_bytes() if (HIA / name).exists()
                                           else b"labelled producing-build driver fixture\n")
         self.lock = {"revision": "a" * 40, "bootstrap_sha256": "b" * 64}
@@ -195,6 +197,37 @@ class PreparationReceiptSchema(unittest.TestCase):
                          "passed")
         with self.assertRaisesRegex(ValueError, "component producer mode, compiler or custody"):
             self.admit("gnu-objcopy-f0", "codex.hia.native-source-producer.v4")
+
+    def test_v5_routing_requires_complete_native_input_admission(self):
+        def replay(directory, build):
+            self.assertEqual(directory, self.evidence / "producing-native")
+            self.assertEqual(build["object_naming"], self.naming)
+            source = self.hia / "tests/native_producer_admission.py"
+            return {source: preparation.sha(source.read_bytes())}, preparation.decode(
+                (self.evidence / "producing-receipt.json").read_bytes())
+        with mock.patch.object(preparation, "producer_inputs", side_effect=replay) as admission:
+            report = self.admit(self.naming, "codex.hia.native-source-producer.v5")
+        admission.assert_called_once()
+        self.assertEqual(report["checks"], 14)
+        self.assertEqual(report["checks_detail"][-1], "complete-bounded-native-source-batches")
+        self.assertFalse(report["whole_native_delivery_qualified"])
+
+    def test_v5_missing_leaf_evidence_is_not_replaced_by_top_receipt(self):
+        with mock.patch.object(preparation, "producer_inputs", side_effect=FileNotFoundError("missing leaf")), \
+             self.assertRaisesRegex(FileNotFoundError, "missing leaf"):
+            self.admit(self.naming, "codex.hia.native-source-producer.v5")
+
+    def test_v5_transported_receipt_must_equal_actual_producing_receipt(self):
+        with mock.patch.object(preparation, "producer_inputs", return_value=({}, {"different": True})), \
+             self.assertRaisesRegex(ValueError, "transported native batches differ"):
+            self.admit(self.naming, "codex.hia.native-source-producer.v5")
+
+    def test_changed_batch_driver_is_rejected_before_native_evidence_replay(self):
+        (self.hia / "native_source_batches.py").write_bytes(b"changed current helper fixture")
+        with mock.patch.object(preparation, "producer_inputs") as admission, \
+             self.assertRaisesRegex(ValueError, "helper source differs"):
+            self.admit(self.naming, "codex.hia.native-source-producer.v5")
+        admission.assert_not_called()
 
 
 if __name__ == "__main__":

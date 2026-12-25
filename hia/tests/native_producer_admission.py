@@ -1,14 +1,15 @@
 """Admission of actual source-CLI artifacts; no native execution or receipt synthesis."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 
 HIA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HIA))
 from native_source_producer import EVIDENCE, MODE, SCHEMA, SOURCES, unpack
+from native_source_batches import COMMON, SCHEMA as BATCH_SCHEMA
 from native_producer_budget import LIMITS, PROFILE
-from native_archive_admission import fixture_inputs as archive_fixture_inputs
 from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA, LEGACY as ARCHIVE_LEGACY
 from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA, LEGACY as NAMING_LEGACY
 from native_elf_shared_backend import AUXILIARY as SHARED_AUXILIARY, MODE as SHARED_MODE, SCHEMA as SHARED_SCHEMA
@@ -39,36 +40,100 @@ def native_mode(build):
     return pair[1] == MODE
 
 
-def admit(directory, build, source_root=HIA):
+def decode(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, "duplicate producer receipt field")
+            result[key] = value
+        return result
+    def finite(value):
+        raise RuntimeError("nonfinite producer receipt value: " + value)
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=finite)
+
+
+def exact(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(exact(actual[key], value) for key, value in expected.items())
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(exact(a, b) for a, b in zip(actual, expected))
+    return actual == expected
+
+
+def source_paths(build):
+    names = [*build["toolchain"]["modules"], *build["toolchain"].get("platform_components", [])]
+    auxiliary = {}
+    if build["archive_backend"] == ARCHIVE_MODE:
+        names.append(AUXILIARY)
+        auxiliary[AUXILIARY] = "experimental/native_archive/archive_emit.hepta"
+    if build["object_naming"] == NAMING_MODE:
+        names.append(NAMING_AUXILIARY)
+        auxiliary[NAMING_AUXILIARY] = "experimental/native_elf_naming/normalize.hepta"
+    if build["schema"] == SHARED_SCHEMA:
+        names.append(SHARED_AUXILIARY)
+        auxiliary[SHARED_AUXILIARY] = "experimental/native_elf_shared_stream/link_shared_stream.hepta"
+    require(names and all(type(name) is str and re.fullmatch(r"[a-z][a-z0-9_]{0,116}", name)
+                          for name in names) and len(names) == len(set(names)),
+            "locked producer modules, platform and auxiliaries must be distinct")
+    return {name: auxiliary.get(name, name + ".hepta") for name in names}
+
+
+def admit_producer_inputs(directory, build, source_root=HIA):
+    """Admit leaf/aggregate source execution without invoking ELF remainders."""
     directory, source_root = Path(directory), Path(source_root)
     require(native_mode(build), "source producer admission requires its distinct build mode")
     inputs = {}
 
     def bind(path, expected):
         raw = path.read_bytes()
-        require(hashlib.sha256(raw).hexdigest() == expected, "producer input changed: " + str(path))
+        require(type(expected) is str and re.fullmatch(r"[0-9a-f]{64}", expected) and
+                hashlib.sha256(raw).hexdigest() == expected, "producer input changed: " + str(path))
         inputs[path] = expected
         return raw
 
     require(build["status"] == "built" and build["compiler_fixed_point"] is True and
             build["compiler_sha256"] == build["toolchain"]["bootstrap_sha256"],
             "source producer requires the actual locked fixed point")
+    locked = decode(bind(source_root / "toolchain.json", build["toolchain_lock_sha256"]))
+    require(exact(locked, build["toolchain"]), "source producer lock differs from current source")
     selected = directory / "native-producer"
-    receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
+    receipt = decode(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     native_launcher = build["object_naming"] == NAMING_MODE
-    fixed = {"schema": "codex.hia.native-source-producer.v4" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
-             "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
-             "budget_profile": PROFILE, "limits": LIMITS, "returncode": 0,
-             "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
-             "runtime_python": False, "whole_native_delivery_qualified": False,
-             "environment": {"PATH": ""}}
-    fixed.update({"budget_" + key: value for key, value in LIMITS.items()})
-    require(all(type(receipt.get(k)) is type(v) and receipt[k] == v for k, v in fixed.items()),
-            "native producer execution or resource contract differs")
-    for key, file in SOURCES.items():
-        bind(source_root / file, receipt[key])
-    files = {name: bind(selected / name, receipt[key]) for key, name in EVIDENCE.items()}
-    config, manifest, cold = (json.loads(files[name]) for name in ("selection.json", "manifest.json", "cold.json"))
+    leaf_schema = "codex.hia.native-source-producer.v4" if native_launcher else "codex.hia.native-source-producer.v2"
+    common = {"status": "built", "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
+              "budget_profile": PROFILE, "limits": LIMITS, "inputs_unchanged": True,
+              "runtime_python": False, "whole_native_delivery_qualified": False,
+              "environment": {"PATH": ""}}
+    common.update({"budget_" + key: value for key, value in LIMITS.items()})
+    launcher = ("startup_text_backend", "launcher_text_recipe_sha256",
+                "entry_packing_backend", "entry_packing_recipe_sha256")
+
+    def evidence(folder, record, aggregate=False):
+        fixed = {**common, "schema": BATCH_SCHEMA if aggregate else leaf_schema}
+        if aggregate:
+            fixed["budget_scope"] = "per-batch"
+        else:
+            fixed.update(returncode=0, stderr_bytes=0, seals=15)
+        require(all(exact(record.get(key), value) for key, value in fixed.items()),
+                "native producer execution or resource contract differs")
+        for key, file in SOURCES.items():
+            bind(source_root / file, record[key])
+        if native_launcher:
+            require(record.get("startup_text_backend") == "native-hia-elf-remainders-v1" and
+                    record.get("entry_packing_backend") == "native-hia-producer-entry-window-v1" and
+                    all(type(record.get(key)) is str and re.fullmatch(r"[0-9a-f]{64}", record[key])
+                        for key in ("launcher_text_recipe_sha256", "entry_packing_recipe_sha256")),
+                    "native producer launcher recipe identity differs")
+        else:
+            require(all(key not in record for key in launcher), "legacy producer claims native launcher evidence")
+        inventory = COMMON if aggregate else EVIDENCE
+        return {name: bind(folder / name, record[key]) for key, name in inventory.items()}
+
+    aggregate = receipt.get("schema") == BATCH_SCHEMA
+    files = evidence(selected, receipt, aggregate)
+    config, manifest, cold = (decode(files[name]) for name in ("selection.json", "manifest.json", "cold.json"))
     require(set(config) == {"schema", "producer", "manifest", "cold_report"} and
             config["schema"] == "codex.hia.native-source-selection.v1", "producer selection differs")
     for key, field in (("producer", "producer_sha256"), ("manifest", "producer_manifest_sha256"),
@@ -95,48 +160,90 @@ def admit(directory, build, source_root=HIA):
             manifest.get("executable_sha256") == receipt["producer_sha256"] and
             manifest.get("cold_report_sha256") == receipt["cold_report_sha256"] and
             manifest.get("native_self_repack_equal") is True, "official producer provenance differs")
-    requests, results = unpack(files["sources.hiapack"]), unpack(files["result.hiapack"])
-    names = build["toolchain"]["modules"] + build["toolchain"].get("platform_components", [])
-    if build["archive_backend"] == ARCHIVE_MODE:
-        names = [*names, AUXILIARY]
-    if build["object_naming"] == NAMING_MODE:
-        names = [*names, NAMING_AUXILIARY]
-    if build["schema"] == SHARED_SCHEMA:
-        names = [*names, SHARED_AUXILIARY]
-    require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
-            set(requests) == {n + ".hepta" for n in names} and
-            set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
+    names = source_paths(build)
+    require(type(receipt.get("sources")) is dict and type(receipt.get("objects")) is dict and
+            set(receipt["sources"]) == set(receipt["objects"]) == set(names),
             "native source package inventory differs")
-    for name in names:
-        auxiliary_sources = {
-            AUXILIARY: "experimental/native_archive/archive_emit.hepta",
-            NAMING_AUXILIARY: "experimental/native_elf_naming/normalize.hepta",
-            SHARED_AUXILIARY: "experimental/native_elf_shared_stream/link_shared_stream.hepta",
-        }
-        source_path = auxiliary_sources.get(name, name + ".hepta")
-        source = (source_root / source_path).read_bytes()
+    expected = {}
+    for name, source_path in names.items():
+        path = source_root / source_path
+        source = path.read_bytes()
+        inputs[path] = hashlib.sha256(source).hexdigest()
         header, remainder = source.split(b"\n", 1)
-        expected = header.rsplit(b" ", 1)[0] + b" selfhost_elf\n" + remainder
-        input_sha = receipt["sources"][name]
-        observed = bind(directory / (name + ".input.bin"), input_sha)
-        raw = bind(directory / (name + ".o"), receipt["objects"][name]["sha256"])
-        require(observed == expected == requests[name + ".hepta"] == results[name + ".hepta"] and
-                raw == results[name + ".hepta.bin"] and len(raw) == receipt["objects"][name]["bytes"],
-                "actual native batch source/object differs: " + name)
-    if native_launcher:
-        require(receipt.get("entry_packing_backend") == "native-hia-producer-entry-window-v1" and
-                type(receipt.get("entry_packing_recipe_sha256")) is str and
-                len(receipt["entry_packing_recipe_sha256"]) == 64 and
-                all(c in "0123456789abcdef" for c in receipt["entry_packing_recipe_sha256"]),
-                "native producer entry packing identity differs")
-        from native_elf_remainders_admission import admit as admit_remainders, decode
-        parent = decode(bind(directory / "native-elf-naming/backend.json", build["native_elf_naming_receipt_sha256"]))
-        primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
-        inputs.update(admit_remainders(directory, build, parent, primary, source_root))
+        fields = header.split(b" ")
+        require(len(fields) == 3 and fields[0] == b"hia-asm.v1" and
+                fields[1] in (b"hepta.hia.program.v8", b"hepta.hia.program.v9") and fields[2],
+                "invalid original native source header")
+        expected[name] = b"hia-asm.v1 " + fields[1] + b" selfhost_elf\n" + remainder
+
+    if aggregate:
+        require(all(key not in receipt for key in
+                    ("returncode", "seals", "stderr_bytes", "source_package_sha256", "result_sha256")),
+                "aggregate cannot claim one native execution or package")
+        count = receipt.get("batch_count")
+        require(type(count) is int and 2 <= count <= len(names) and
+                type(receipt.get("module_count")) is int and receipt["module_count"] == len(names) and
+                type(receipt.get("batches")) is dict and
+                set(receipt["batches"]) == {format(i, "04d") for i in range(count)},
+                "native producer aggregate batch inventory differs")
+        leaves = []
+        for index in range(count):
+            label = format(index, "04d")
+            row = receipt["batches"][label]
+            require(type(row) is dict and set(row) == {"receipt_sha256"}, "invalid native leaf reference")
+            folder = selected / "batches" / label
+            leaf = decode(bind(folder / "producer-receipt.json", row["receipt_sha256"]))
+            leaf_files = evidence(folder, leaf)
+            keys = [*common, *SOURCES, *COMMON, *(launcher if native_launcher else ())]
+            require(all(exact(leaf[key], receipt[key]) for key in keys), "native batch common identity differs")
+            require(all(leaf_files[name] == files[name] for name in COMMON.values()),
+                    "native batch captured common bytes differ")
+            leaves.append((leaf, leaf_files))
     else:
-        require(all(key not in receipt for key in ("startup_text_backend", "launcher_text_recipe_sha256",
-                                                   "entry_packing_backend", "entry_packing_recipe_sha256")),
-                "legacy producer claims native launcher evidence")
+        leaves = [(receipt, files)]
+
+    seen = set()
+    for leaf, leaf_files in leaves:
+        requests, results = unpack(leaf_files["sources.hiapack"]), unpack(leaf_files["result.hiapack"])
+        require(1 <= len(requests) <= 128 and len(results) == 2 * len(requests) and
+                all(label.endswith(".hepta") for label in requests),
+                "native leaf exceeds the original package inventory")
+        members = {label[:-6] for label in requests}
+        require(type(leaf.get("sources")) is dict and type(leaf.get("objects")) is dict and
+                set(leaf["sources"]) == set(leaf["objects"]) == members and
+                members <= set(names) and not seen.intersection(members) and
+                set(results) == {name + suffix for name in members for suffix in (".hepta", ".hepta.bin")},
+                "native leaf source/object inventory differs or repeats")
+        for name in members:
+            row = leaf["objects"][name]
+            require(type(row) is dict and set(row) == {"sha256", "bytes"} and
+                    type(row["bytes"]) is int and 64 <= row["bytes"] <= 1 << 20 and
+                    exact(row, receipt["objects"][name]) and leaf["sources"][name] == receipt["sources"][name],
+                    "native batch object identity differs")
+            observed = bind(directory / (name + ".input.bin"), leaf["sources"][name])
+            raw = bind(directory / (name + ".o"), row["sha256"])
+            require(observed == expected[name] == requests[name + ".hepta"] == results[name + ".hepta"] and
+                    raw == results[name + ".hepta.bin"] and len(raw) == row["bytes"] and
+                    raw[:7] == b"\x7fELF\x02\x01\x01" and raw[16:20] == b"\x01\x00\x3e\x00",
+                    "actual native batch source/object differs: " + name)
+        seen.update(members)
+    require(seen == set(names), "native batches omit a locked component")
+    return inputs, receipt
+
+
+def admit(directory, build, source_root=HIA):
+    inputs, receipt = admit_producer_inputs(directory, build, source_root)
+    directory, source_root = Path(directory), Path(source_root)
+    if build["object_naming"] == NAMING_MODE:
+        from native_elf_remainders_admission import admit as admit_remainders
+        def bound(path, expected):
+            raw = path.read_bytes()
+            require(hashlib.sha256(raw).hexdigest() == expected, "producer remainders input changed")
+            inputs[path] = expected
+            return decode(raw)
+        parent = bound(directory / "native-elf-naming/backend.json", build["native_elf_naming_receipt_sha256"])
+        primary = bound(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"])
+        inputs.update(admit_remainders(directory, build, parent, primary, source_root))
     return inputs
 
 
@@ -155,10 +262,27 @@ def compilation(build, row, name, directory):
 
 def fixture_inputs(artifacts, source, native):
     """Copy only files the actual Cargo admission reads; preserve rejection tests."""
+    from native_archive_admission import fixture_inputs as archive_fixture_inputs
     paths = {source / "cargo_native_producer.rs": (HIA / "cargo_native_producer.rs").read_bytes()}
-    if native_mode(json.loads((artifacts / "build.json").read_bytes())):
+    build = decode((artifacts / "build.json").read_bytes())
+    if native_mode(build):
         paths.update({source / name: (HIA / name).read_bytes() for name in SOURCES.values()})
-        paths.update({native / "native-producer" / name: (artifacts / "native-producer" / name).read_bytes()
-                      for name in [*EVIDENCE.values(), "producer-receipt.json"]})
+        paths[source / "toolchain.json"] = (HIA / "toolchain.json").read_bytes()
+        receipt = decode((artifacts / "native-producer/producer-receipt.json").read_bytes())
+        folders = [Path("native-producer")]
+        root_files = EVIDENCE if receipt["schema"] != BATCH_SCHEMA else COMMON
+        if receipt["schema"] == BATCH_SCHEMA:
+            require(type(receipt["batch_count"]) is int and
+                    2 <= receipt["batch_count"] <= len(source_paths(build)), "invalid fixture batch count")
+            folders.extend(Path("native-producer/batches") / format(i, "04d")
+                           for i in range(receipt["batch_count"]))
+        for index, folder in enumerate(folders):
+            inventory = root_files if index == 0 else EVIDENCE
+            for name in [*inventory.values(), "producer-receipt.json"]:
+                paths[native / folder / name] = (artifacts / folder / name).read_bytes()
+        for name, relative in source_paths(build).items():
+            paths[source / relative] = (HIA / relative).read_bytes()
+            for suffix in (".input.bin", ".o"):
+                paths[native / (name + suffix)] = (artifacts / (name + suffix)).read_bytes()
     paths.update(archive_fixture_inputs(artifacts, source, native))
     return paths

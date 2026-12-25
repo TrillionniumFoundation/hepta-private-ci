@@ -62,6 +62,7 @@ QUALIFICATION_PATHS = (
     'hia/native_elf_remainders_backend.py',
     'hia/native_elf_shared_backend.py',
     'hia/native_producer_budget.py',
+    'hia/native_source_batches.py',
     'hia/native_source_producer.py',
     'hia/tests/fixtures/agent_run_context/framing.rs',
     'hia/tests/fixtures/agent_run_context/lane_b_runtime.rs.txt',

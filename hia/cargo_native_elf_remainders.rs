@@ -186,7 +186,7 @@ fn hia_admit_elf_remainders(
         if operation == "producer_entry_packing" {
             hia_remainder_entry_packing(root, dir, report, &backend, selection);
         } else {
-            hia_remainder_operation(dir, report, link, &backend, selection, operation);
+            hia_remainder_operation(root, dir, report, link, &backend, selection, operation);
         }
     }
 }
@@ -347,6 +347,7 @@ fn hia_remainder_kernel(
 }
 
 fn hia_remainder_operation(
+    root: &std::path::Path,
     dir: &std::path::Path,
     report: &str,
     link: &HiaLink<'_>,
@@ -509,15 +510,7 @@ fn hia_remainder_operation(
             &original[64..308],
             "launcher extraction changed text"
         );
-        let producer = hia_archive_json(
-            &dir.join("native-producer/producer-receipt.json"),
-            &hia_json_hash(report, "native_producer_receipt_sha256"),
-        );
-        hia_archive_expect(
-            &producer,
-            "schema",
-            "\"codex.hia.native-source-producer.v4\"",
-        );
+        let producer = hia_producer_launcher_receipt(root, dir, report);
         hia_archive_expect(
             &producer,
             "startup_text_backend",
@@ -1012,15 +1005,7 @@ fn hia_remainder_entry_packing(
         job == "null" || (job.starts_with('"') && job.ends_with('"')),
         "entry packing runtime job identity"
     );
-    let producer = hia_archive_json(
-        &dir.join("native-producer/producer-receipt.json"),
-        &hia_json_hash(report, "native_producer_receipt_sha256"),
-    );
-    hia_archive_expect(
-        &producer,
-        "schema",
-        "\"codex.hia.native-source-producer.v4\"",
-    );
+    let producer = hia_producer_launcher_receipt(root, dir, report);
     hia_archive_expect(
         &producer,
         "entry_packing_backend",

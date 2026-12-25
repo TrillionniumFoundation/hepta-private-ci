@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from native_producer_admission import native_mode
+from native_producer_admission import admit_producer_inputs, native_mode
 from native_archive_admission import selected as archive_selected
 from native_archive_mutations import rejected_cases as rejected_archive_cases
 from native_elf_naming_admission import selected as naming_selected
@@ -18,6 +18,91 @@ from unified_diff_abi.admission import admit
 
 ROOT = Path(__file__).resolve().parents[2]
 
+
+def rejected_producer_cases(artifacts, original, check, damage):
+    """Exercise original leaf constraints and full aggregate closure on real artifacts."""
+    parent_path = artifacts / "native-producer/producer-receipt.json"
+    parent = json.loads(parent_path.read_bytes())
+    aggregate = parent["schema"] == "codex.hia.native-source-producer.v5"
+    common = ("producer.elf", "execution.elf", "manifest.json", "cold.json", "selection.json")
+    leaf_files = (*common, "sources.hiapack", "result.hiapack", "producer-receipt.json")
+    leaves = ({index: parent_path.parent / "batches" / index / "producer-receipt.json"
+               for index in parent["batches"]} if aggregate else {"single": parent_path})
+    paths = {parent_path, *(parent_path.parent / name for name in common)}
+    for path in leaves.values():
+        paths.update(path.parent / name for name in leaf_files)
+    for path in sorted(paths):
+        damage("changed-native-producer-" + str(path.relative_to(parent_path.parent)), path,
+               lambda raw: raw + b"\n")
+
+    def producer_gate():
+        return admit_producer_inputs(artifacts, json.loads((artifacts / "build.json").read_bytes()))
+
+    def mutate(label, path, transform, replacements=None):
+        replacements = {} if replacements is None else replacements
+        build_path = artifacts / "build.json"
+        captured = {item: item.read_bytes() for item in {path, parent_path, build_path, *replacements}}
+        try:
+            changed = transform(json.loads(captured[path]))
+            for item, raw in replacements.items():
+                item.write_bytes(raw)
+            path.write_text(json.dumps(changed, indent=2, sort_keys=True) + "\n")
+            if path != parent_path:
+                top = json.loads(captured[parent_path])
+                top["batches"][path.parent.name]["receipt_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                parent_path.write_text(json.dumps(top, indent=2, sort_keys=True) + "\n")
+            build = json.loads(captured[build_path])
+            build["native_producer_receipt_sha256"] = hashlib.sha256(parent_path.read_bytes()).hexdigest()
+            build_path.write_text(json.dumps(build, indent=2, sort_keys=True) + "\n")
+            check(label, producer_gate, False)
+        finally:
+            for item, raw in captured.items():
+                item.write_bytes(raw)
+
+    for index, path in leaves.items():
+        for key, value in (("budget_cpu_seconds", 11), ("seals", 0), ("returncode", 18)):
+            mutate("rehashed-producer-" + index + "-" + key, path,
+                   lambda data, key=key, value=value: {**data, key: value})
+        mutate("rehashed-producer-" + index + "-nested-limit", path,
+               lambda data: {**data, "limits": {**data["limits"], "cpu_seconds": 11}})
+        mutate("rehashed-producer-" + index + "-environment", path,
+               lambda data: {**data, "environment": {"PATH": "/usr/bin"}})
+
+    if aggregate:
+        mutate("rehashed-aggregate-module-count", parent_path,
+               lambda data: {**data, "module_count": data["module_count"] + 1})
+        mutate("rehashed-aggregate-environment", parent_path,
+               lambda data: {**data, "environment": {"PATH": "/usr/bin"}})
+        mutate("rehashed-aggregate-extra-environment", parent_path,
+               lambda data: {**data, "environment": {**data["environment"], "EXTRA": ""}})
+        mutate("rehashed-aggregate-budget-scope", parent_path,
+               lambda data: {**data, "budget_scope": "aggregate"})
+        sample_leaf = json.loads(next(iter(leaves.values())).read_bytes())
+        for key in ("returncode", "seals", "stderr_bytes", "source_package_sha256", "result_sha256"):
+            mutate("rehashed-aggregate-leaf-only-" + key, parent_path,
+                   lambda data, key=key, value=sample_leaf[key]: {**data, key: value})
+
+        def omit_batch(data):
+            index = next(reversed(data["batches"]))
+            lost = json.loads(leaves[index].read_bytes())["sources"]
+            del data["batches"][index]
+            for name in lost:
+                del data["sources"][name]
+                del data["objects"][name]
+            data["batch_count"] = len(data["batches"])
+            data["module_count"] = len(data["sources"])
+            return data
+
+        mutate("rehashed-aggregate-omits-locked-batch", parent_path, omit_batch)
+        indexes = list(leaves)
+        first, second = leaves[indexes[0]], leaves[indexes[1]]
+        first_receipt = json.loads(first.read_bytes())
+        replacements = {second.parent / name: (first.parent / name).read_bytes()
+                        for name in ("sources.hiapack", "result.hiapack")}
+        mutate("rehashed-aggregate-duplicates-batch-members", second,
+               lambda data: first_receipt, replacements)
+        mutate("rehashed-aggregate-child-is-not-original-leaf", second,
+               lambda data: {**data, "schema": "codex.hia.native-source-producer.v5"})
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -97,24 +182,7 @@ def main():
             damage("changed-unified-machine-object", artifacts / "unified_diff.o",
                    lambda raw: bytes([raw[0] ^ 1]) + raw[1:], unified)
             if native_mode(original):
-                for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
-                             "selection.json", "sources.hiapack", "result.hiapack", "producer-receipt.json"):
-                    damage("changed-native-producer-" + name, artifacts / "native-producer" / name,
-                           lambda raw: raw + b"\n")
-                producer_path = artifacts / "native-producer/producer-receipt.json"
-                for key, value in (("budget_cpu_seconds", 11), ("seals", 0), ("returncode", 18)):
-                    producer_raw = producer_path.read_bytes()
-                    build_raw = (artifacts / "build.json").read_bytes()
-                    try:
-                        data = json.loads(producer_raw); data[key] = value
-                        producer_path.write_text(json.dumps(data, indent=2) + "\n")
-                        build = json.loads(build_raw)
-                        build["native_producer_receipt_sha256"] = hashlib.sha256(producer_path.read_bytes()).hexdigest()
-                        (artifacts / "build.json").write_text(json.dumps(build, indent=2) + "\n")
-                        check("rehashed-producer-" + key, network, False)
-                    finally:
-                        producer_path.write_bytes(producer_raw)
-                        (artifacts / "build.json").write_bytes(build_raw)
+                rejected_producer_cases(artifacts, original, check, damage)
             if archive_selected(original):
                 rejected_archive_cases(artifacts, "network_host",
                                        lambda name: check(name, network, False))

@@ -34,6 +34,7 @@ HELPERS = (
     "sqlite_owned_resource_v7_package.py",
     "native_source_preparation.py",
     "native_source_producer.py",
+    "native_source_batches.py",
     "native_producer_budget.py",
     "native_producer_budget.S",
     "qualification_custody.py",
