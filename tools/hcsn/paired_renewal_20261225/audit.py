@@ -1,4 +1,5 @@
 """Content scan of pinned main, structural census of every captured branch tip."""
+
 import collections
 import functools
 import hashlib
@@ -17,17 +18,23 @@ def git(*args):
 
 
 def audit(ref):
-    heads = git("for-each-ref", "--format=%(objectname) %(tree) %(refname)", ref).splitlines()
+    heads = git(
+        "for-each-ref", "--format=%(objectname) %(tree) %(refname)", ref
+    ).splitlines()
     if not heads:
         raise ValueError("capture the remote heads before running this command")
     commits, trees, names = zip(*(r.split(b" ", 2) for r in heads))
     prefix = ref.rstrip("/").encode() + b"/"
     if not all(n.startswith(prefix) for n in names):
         raise ValueError("use a single refs/remotes/<name> prefix")
-    short = [n[len(prefix):] for n in names]
+    short = [n[len(prefix) :] for n in names]
     manifest = sorted(c + b" " + n for c, n in zip(commits, short))
-    with subprocess.Popen(["git", "--no-lazy-fetch", "cat-file", "--batch"],
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
+    with subprocess.Popen(
+        ["git", "--no-lazy-fetch", "cat-file", "--batch"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    ) as batch:
+
         def read(sha, kind):
             batch.stdin.write(sha + b"\n")
             batch.stdin.flush()
@@ -45,7 +52,7 @@ def audit(ref):
             while i < len(raw):
                 j = raw.index(0, i)
                 mode, name = raw[i:j].split(b" ", 1)
-                oid = raw[j + 1:j + 21].hex().encode()
+                oid = raw[j + 1 : j + 21].hex().encode()
                 i = j + 21
                 if mode == b"160000":
                     modules += 1
@@ -86,17 +93,28 @@ def audit(ref):
         if batch.wait():
             raise RuntimeError("batch failed")
         assert summarize(base_tree) == (main["paths"], main["path_match"], 0)
-        return dict(base=BASE, tree=base_tree.decode(), regex=TERMS.decode(), main=main,
-                    selected=len(selected), grouped=grouped,
-                    matching_manifest_sha256=hashlib.sha256(b"\0".join(selected)).hexdigest(),
-                    heads=len(heads), distinct_commits=len(set(commits)), distinct_trees=len(set(trees)),
-                    tree_objects=summarize.cache_info().currsize, named=sum(by_name),
-                    heads_with_matches=sum(k > 0 for n, k, m in census),
-                    matches_outside_named=sum(k > 0 and not flag for (_, k, _), flag in zip(census, by_name)),
-                    leaf_occurrences=sum(n for n, _, _ in census),
-                    matching_occurrences=sum(k for _, k, _ in census),
-                    gitlinks_not_descended=sum(m for _, _, m in census),
-                    refs_sha256=hashlib.sha256(b"\n".join(manifest)).hexdigest())
+        return dict(
+            base=BASE,
+            tree=base_tree.decode(),
+            regex=TERMS.decode(),
+            main=main,
+            selected=len(selected),
+            grouped=grouped,
+            matching_manifest_sha256=hashlib.sha256(b"\0".join(selected)).hexdigest(),
+            heads=len(heads),
+            distinct_commits=len(set(commits)),
+            distinct_trees=len(set(trees)),
+            tree_objects=summarize.cache_info().currsize,
+            named=sum(by_name),
+            heads_with_matches=sum(k > 0 for n, k, m in census),
+            matches_outside_named=sum(
+                k > 0 and not flag for (_, k, _), flag in zip(census, by_name)
+            ),
+            leaf_occurrences=sum(n for n, _, _ in census),
+            matching_occurrences=sum(k for _, k, _ in census),
+            gitlinks_not_descended=sum(m for _, _, m in census),
+            refs_sha256=hashlib.sha256(b"\n".join(manifest)).hexdigest(),
+        )
 
 
 if __name__ == "__main__":

@@ -1,21 +1,21 @@
 """Stationary-contract prices, integrated phase flux and log-boundary-only layers."""
+
 import json
 import math
 from pathlib import Path
 
 import torch
 from torch import nn
-import torch.nn.functional as F
 
 # The standalone accelerator wrapper substitutes the pinned table on this line.
 CURVE = json.loads(Path(__file__).with_name("curve.json").read_text())
-CENTER, SCALE = .121, .086
-RHO, LEAK = .85, .5
+CENTER, SCALE = 0.121, 0.086
+RHO, LEAK = 0.85, 0.5
 
 
 def prices(x, table):
     """Interpolated A and P. The upper cap is beyond the silent contact."""
-    q = x.clamp(0, .3) * CURVE["per_unit"]
+    q = x.clamp(0, 0.3) * CURVE["per_unit"]
     i = q.long().clamp(max=len(CURVE["pieces"]) - 1)
     t = q - i
     a, b, c, d, e, f, g, h = table[i].unbind(-1)
@@ -47,7 +47,7 @@ def propagate(v, state=None, rho=RHO, filt=None):
         old = torch.cat((start, start), -1)
     else:
         start, old = state
-        if start.shape != v[:, 0].shape or old.shape != (len(v), 2*v.size(2)):
+        if start.shape != v[:, 0].shape or old.shape != (len(v), 2 * v.size(2)):
             raise ValueError("state shape")
     # Limit time in a prefix sum, including for long streaming training.
     if v.size(1) > 128:
@@ -57,15 +57,15 @@ def propagate(v, state=None, rho=RHO, filt=None):
             parts.append(y)
         return torch.cat(parts, 1), state
     end = v.cumsum(1) + start.unsqueeze(1)
-    mid = end - .5 * v
-    sine = torch.sin(math.pi * torch.minimum(v, 1-v))
-    ac = (rho/math.pi) * sine * torch.cos((2*math.pi)*mid)
+    mid = end - 0.5 * v
+    sine = torch.sin(math.pi * torch.minimum(v, 1 - v))
+    ac = (rho / math.pi) * sine * torch.cos((2 * math.pi) * mid)
     impulse = 2 * torch.cat((v + ac, v - ac), -1) - 1
     if filt is None:
         filt = kernel(v.size(1), v)
     # Seed the convolution by z[-1]. LEAK = 1/2 so the first column is the decay.
     wire = filt @ impulse + filt[:, :1] * old.unsqueeze(1)
-    return wire, (end[:, -1].remainder(1.), wire[:, -1])
+    return wire, (end[:, -1].remainder(1.0), wire[:, -1])
 
 
 def decode(wire, previous=None):
@@ -78,7 +78,7 @@ def decode(wire, previous=None):
         raise ValueError("previous wire shape")
     prev = torch.cat((previous.unsqueeze(1), wire[:, :-1]), dim=1)
     plus, minus = ((wire - LEAK * prev) / (1 - LEAK)).chunk(2, -1)
-    return .5 + .25 * (plus + minus)
+    return 0.5 + 0.25 * (plus + minus)
 
 
 def invert_speed(target, table, mode="hx", iterations=48):
@@ -87,26 +87,28 @@ def invert_speed(target, table, mode="hx", iterations=48):
         raise ValueError("interior target required")
     if mode == "sigmoid":
         return torch.logit(target) / 2
-    low = torch.full_like(target, (CENTER - .3) / SCALE)
+    low = torch.full_like(target, (CENTER - 0.3) / SCALE)
     high = torch.full_like(target, CENTER / SCALE)
     for _ in range(iterations):
-        mid = .5 * (low + high)
+        mid = 0.5 * (low + high)
         lower = speed(mid, table, mode) < target
         low, high = torch.where(lower, mid, low), torch.where(lower, high, mid)
-    return .5 * (low + high)
+    return 0.5 * (low + high)
 
 
 class PairedEncoder(nn.Module):
     def __init__(self, dim=12, width=24, classes=6, mode="hx"):
         super().__init__()
         self.mode = mode
-        self.register_buffer("table", torch.tensor(CURVE["pieces"], dtype=torch.float64))
-        self.body = nn.ModuleList([nn.Linear(dim, width), nn.Linear(2*width, width)])
-        self.head = nn.Linear(2*width, classes)
+        self.register_buffer(
+            "table", torch.tensor(CURVE["pieces"], dtype=torch.float64)
+        )
+        self.body = nn.ModuleList([nn.Linear(dim, width), nn.Linear(2 * width, width)])
+        self.head = nn.Linear(2 * width, classes)
 
     def layer(self, layer, x, state=None, filt=None):
         v = speed(layer(x), self.table, self.mode)
-        return propagate(v, state, 0. if self.mode == "flat" else RHO, filt)
+        return propagate(v, state, 0.0 if self.mode == "flat" else RHO, filt)
 
     def stream(self, x, states=(None, None)):
         if len(states) != len(self.body):

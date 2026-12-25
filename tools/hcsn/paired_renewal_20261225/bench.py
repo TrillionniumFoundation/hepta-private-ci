@@ -1,4 +1,5 @@
 """Locked HAR experiment. No validation/test targets take part in a solve."""
+
 import copy
 import json
 import random
@@ -15,25 +16,39 @@ from sensors import data, ARCHIVE
 from write import label_body, normalized_solve, set_weights
 
 SEEDS = [113, 227, 349, 461, 577]
-ARMS = ["hx_bp", "hx_write", "frozen", "flat_write", "sigmoid_write",
-        "flat_bp", "sigmoid_bp", "lif", "attention", "linear"]
-PENALTIES = [.0001, .001, .01, .1]
+ARMS = [
+    "hx_bp",
+    "hx_write",
+    "frozen",
+    "flat_write",
+    "sigmoid_write",
+    "flat_bp",
+    "sigmoid_bp",
+    "lif",
+    "attention",
+    "linear",
+]
+PENALTIES = [0.0001, 0.001, 0.01, 0.1]
 
 
 class LIF(nn.Module):
     def __init__(self):
         super().__init__()
-        self.a, self.b, self.head = nn.Linear(12, 34), nn.Linear(34, 34), nn.Linear(34, 6)
+        self.a, self.b, self.head = (
+            nn.Linear(12, 34),
+            nn.Linear(34, 34),
+            nn.Linear(34, 6),
+        )
 
     @staticmethod
     def fire(x):
-        potential, spikes = 0., []
+        potential, spikes = 0.0, []
         for u in x.unbind(1):
-            potential = .75 * potential + u
-            s = torch.sigmoid(5 * (potential - .5))
-            hard = (potential >= .5).to(x)
+            potential = 0.75 * potential + u
+            s = torch.sigmoid(5 * (potential - 0.5))
+            hard = (potential >= 0.5).to(x)
             spike = hard + (s - s.detach())
-            potential = potential - .5 * spike
+            potential = potential - 0.5 * spike
             spikes.append(spike)
         return torch.stack(spikes, 1)
 
@@ -45,9 +60,10 @@ class Attention(nn.Module):
     def __init__(self):
         super().__init__()
         self.embed = nn.Linear(12, 12)
-        self.pos = nn.Parameter(.02*torch.randn(8, 12))
-        self.block = nn.TransformerEncoderLayer(12, 3, 30, dropout=0.,
-                                                batch_first=True, activation="gelu")
+        self.pos = nn.Parameter(0.02 * torch.randn(8, 12))
+        self.block = nn.TransformerEncoderLayer(
+            12, 3, 30, dropout=0.0, batch_first=True, activation="gelu"
+        )
         self.head = nn.Linear(12, 6)
 
     def forward(self, x):
@@ -81,7 +97,7 @@ def sync(dev):
 def fit(net, arm, train, val, seed, epochs=16):
     x, y = train
     dev = x.device
-    history, best, check = [], -1., None
+    history, best, check = [], -1.0, None
     start = sync(dev)
 
     @torch.no_grad()
@@ -95,7 +111,7 @@ def fit(net, arm, train, val, seed, epochs=16):
         history.append([acc, sync(dev) - start])
 
     if arm.endswith("_bp") or arm in ("lif", "attention"):
-        opt = torch.optim.AdamW(net.parameters(), lr=.006, weight_decay=.01)
+        opt = torch.optim.AdamW(net.parameters(), lr=0.006, weight_decay=0.01)
         rng = torch.Generator(device=dev).manual_seed(seed + 2)
         for epoch in range(epochs):
             net.train()
@@ -123,9 +139,15 @@ def fit(net, arm, train, val, seed, epochs=16):
     seconds = sync(dev) - start
     if not all(torch.isfinite(p).all() for p in net.parameters()):
         raise ArithmeticError("nonfinite checkpoint")
-    return dict(arm=arm, seed=seed, history=history, seconds=seconds,
-                best_index=int(np.argmax([r[0] for r in history])), validation=best,
-                parameters=sum(p.numel() for p in net.parameters()))
+    return dict(
+        arm=arm,
+        seed=seed,
+        history=history,
+        seconds=seconds,
+        best_index=int(np.argmax([r[0] for r in history])),
+        validation=best,
+        parameters=sum(p.numel() for p in net.parameters()),
+    )
 
 
 @torch.no_grad()
@@ -135,10 +157,18 @@ def assess(net, test, subjects):
     if not torch.isfinite(pred).all():
         raise ArithmeticError("nonfinite predictions")
     correct = (pred.argmax(-1) == y).cpu().numpy()
-    result = dict(test=float(correct.mean()), subjects={
-        str(i): [int(correct[subjects == i].sum()), int((subjects == i).sum())]
-        for i in np.unique(subjects)}, correct=np.packbits(correct).tobytes().hex())
-    for name, idx in [("acc_only", [3, 4, 5, 9, 10, 11]), ("gyro_only", [0, 1, 2, 6, 7, 8])]:
+    result = dict(
+        test=float(correct.mean()),
+        subjects={
+            str(i): [int(correct[subjects == i].sum()), int((subjects == i).sum())]
+            for i in np.unique(subjects)
+        },
+        correct=np.packbits(correct).tobytes().hex(),
+    )
+    for name, idx in [
+        ("acc_only", [3, 4, 5, 9, 10, 11]),
+        ("gyro_only", [0, 1, 2, 6, 7, 8]),
+    ]:
         masked = x.clone()
         masked[:, :, idx] = 0
         result[name] = (net(masked).argmax(-1) == y).float().mean().item()
@@ -151,20 +181,33 @@ def run(device, path, raw=None, seeds=SEEDS, arms=ARMS, epochs=16, dataset=data)
     name = torch.cuda.get_device_name(dev) if dev.type == "cuda" else "CPU"
     if dev.type == "cuda" and "T4" not in name:
         raise RuntimeError("T4 required")
-    probe = torch.arange(12., device=dev).reshape(3, 4)
+    probe = torch.arange(12.0, device=dev).reshape(3, 4)
     proof = float((probe @ probe.T).trace().item())
-    if proof != 506.:
+    if proof != 506.0:
         raise ArithmeticError("device probe")
     t0 = sync(dev)
     train, val, test, groups = dataset(dev, raw)
-    result = dict(device=name, torch=torch.__version__, probe=proof, seed_order=seeds,
-                  archive=ARCHIVE, sizes=[len(a[0]) for a in (train, val, test)],
-                  preparation=sync(dev)-t0, records=[])
+    result = dict(
+        device=name,
+        torch=torch.__version__,
+        probe=proof,
+        seed_order=seeds,
+        archive=ARCHIVE,
+        sizes=[len(a[0]) for a in (train, val, test)],
+        preparation=sync(dev) - t0,
+        records=[],
+    )
     t0 = sync(dev)
     for arm in arms:
-        fit(build(arm, 53, dev), arm, tuple(z[:256] for z in train),
-            tuple(z[:128] for z in val), 53, 1)
-    result["warmup"] = sync(dev)-t0
+        fit(
+            build(arm, 53, dev),
+            arm,
+            tuple(z[:256] for z in train),
+            tuple(z[:128] for z in val),
+            53,
+            1,
+        )
+    result["warmup"] = sync(dev) - t0
     for seed in seeds:
         order = list(arms)
         random.Random(seed + 6).shuffle(order)
@@ -178,10 +221,13 @@ def run(device, path, raw=None, seeds=SEEDS, arms=ARMS, epochs=16, dataset=data)
             rec.update(assess(net, test, groups))
             result["records"].append(rec)
             print(arm, seed, rec["seconds"], rec["validation"], rec["test"], flush=True)
-            Path(path).write_text(json.dumps(result, allow_nan=False, separators=(",", ":")) + "\n")
+            Path(path).write_text(
+                json.dumps(result, allow_nan=False, separators=(",", ":")) + "\n"
+            )
     return result
 
 
 if __name__ == "__main__":
     import sys
+
     run("cpu", sys.argv[2], Path(sys.argv[1]).read_bytes())

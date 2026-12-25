@@ -1,4 +1,5 @@
 """UCI HAR windows, following the existing subject split, processed with fit-only moments."""
+
 import hashlib
 import io
 import urllib.request
@@ -24,10 +25,17 @@ def data(device, raw=None):
         def arr(field):
             name = f"UCI HAR Dataset/{split}/{field}_{split}.txt"
             return np.fromstring(z.read(name).decode("ascii"), sep=" ")
+
         who, y = arr("subject").astype(np.int64), arr("y").astype(np.int64) - 1
-        a = np.stack([arr(f"Inertial Signals/{sensor}_{axis}").reshape(len(y), 8, 16)
-                      for sensor in ("total_acc", "body_gyro") for axis in "xyz"], -1)
-        x = np.concatenate((a.mean(2), np.log(a.std(2) + .00001)), -1)
+        a = np.stack(
+            [
+                arr(f"Inertial Signals/{sensor}_{axis}").reshape(len(y), 8, 16)
+                for sensor in ("total_acc", "body_gyro")
+                for axis in "xyz"
+            ],
+            -1,
+        )
+        x = np.concatenate((a.mean(2), np.log(a.std(2) + 0.00001)), -1)
         return x, y, who
 
     with zipfile.ZipFile(io.BytesIO(source)) as z:
@@ -39,7 +47,9 @@ def data(device, raw=None):
     center, std = x[~val].mean((0, 1)), x[~val].std((0, 1))
 
     def batch(a, b):
-        return (torch.as_tensor((a - center) / std, dtype=torch.float32, device=device),
-                torch.as_tensor(b, device=device))
+        return (
+            torch.as_tensor((a - center) / std, dtype=torch.float32, device=device),
+            torch.as_tensor(b, device=device),
+        )
 
     return batch(x[~val], y[~val]), batch(x[val], y[val]), batch(t, labels), people

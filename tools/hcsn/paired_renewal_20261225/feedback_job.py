@@ -1,4 +1,5 @@
 """Standalone data-free T4 check of the refreshed model. Never submits a HAR run."""
+
 from pathlib import Path
 
 for name in ("paired", "feedback"):
@@ -10,4 +11,6 @@ for name in ("paired", "feedback"):
         if line.startswith("CURVE = "):
             line = "CURVE = " + Path("curve.json").read_text().strip()
         print(line)
-print('Path("feedback.json").write_text(json.dumps(check_feedback("cuda"),allow_nan=False,indent=2))')
+print(
+    'Path("feedback.json").write_text(json.dumps(check_feedback("cuda"),allow_nan=False,indent=2))'
+)

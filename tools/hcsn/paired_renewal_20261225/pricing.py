@@ -1,11 +1,14 @@
 """Freeze a monotone Hermite table from the main branch's Eq. 12 / A7 oracle."""
+
 import json
 from pathlib import Path
 import sys
 
 import mpmath as mp
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "boundary_channels_20261221"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1] / "boundary_channels_20261221")
+)
 from validate import oracle
 
 
@@ -30,20 +33,23 @@ def make():
         if max(map(abs, (grid[0][0], grid[0][1] - 1, *grid[0][2:]))) > mp.mpf("1e-44"):
             raise ArithmeticError("contact")
         grid[0] = (0, 1, 0, 0)
-        if grid[-1][0] <= grid[-1][1] or not 0 < .6 * b < 1:
+        if grid[-1][0] <= grid[-1][1] or not 0 < 0.6 * b < 1:
             raise ArithmeticError("contract endpoint")
         pieces = []
         for left, right in zip(grid, grid[1:]):
             row = []
             for j, sign in [(0, 1), (1, -1)]:
                 delta = right[j] - left[j]
-                l, r = step * left[2+j], step * right[2+j]
+                l, r = step * left[2 + j], step * right[2 + j]
                 # Quadratic Bernstein coefficients for the signed derivative.
-                if min(sign * d for d in (l, 3*delta - l - r, r)) < 0:
+                if min(sign * d for d in (l, 3 * delta - l - r, r)) < 0:
                     raise ArithmeticError("nonmonotone interval")
-                row.extend(float(k) for k in (left[j], l, 3*delta - 2*l - r, l + r - 2*delta))
+                row.extend(
+                    float(k)
+                    for k in (left[j], l, 3 * delta - 2 * l - r, l + r - 2 * delta)
+                )
             pieces.append(row)
-        x0 = mp.findroot(lambda x: contract(x)[2] - contract(x)[1], (.24, .30))
+        x0 = mp.findroot(lambda x: contract(x)[2] - contract(x)[1], (0.24, 0.30))
         return dict(boundary=float(b), onset=float(x0), per_unit=200, pieces=pieces)
 
 
