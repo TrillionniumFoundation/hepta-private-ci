@@ -186,3 +186,17 @@ def write(x, target, mode=Regime()):
     if (a @ sol.solution - rhs).abs().max() > 1e-8:
         raise ValueError("inconsistent shared affine constraints")
     return sol.solution[:-1], sol.solution[-1], int(sol.rank)
+
+
+def aligned(template):
+    """Cache an exactly matched resting computation for this evaluation layout."""
+    origin = boundary(torch.zeros_like(template))
+    c0, p0 = channels(origin)
+
+    def observe(y):
+        c, p = channels(y)
+        if y.ndim == template.ndim + 1:
+            return c - c0.unsqueeze(-2), p - p0.unsqueeze(-2)
+        return c - c0, p - p0
+
+    return observe

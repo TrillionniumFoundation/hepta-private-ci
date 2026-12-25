@@ -11,7 +11,7 @@ FLOATS = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}
 INTEGERS = {"log8": 8, "log12": 12, "log16": 16}
 CODES = (*FLOATS, *INTEGERS)
 GAIN = 1 << 15
-DISTANCE = 32
+DISTANCE = 31
 
 
 def interval():
