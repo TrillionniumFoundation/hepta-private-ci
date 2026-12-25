@@ -564,6 +564,9 @@ fn nonzero_process_exit_cannot_be_a_successful_runtime_receipt() {
         Err(ExecutionContractError::StatusOutcomeMismatch)
     );
 
+    receipt.execution.status = ExecutionStatusV1::Failed;
+    assert_eq!(receipt.validate_against(&value), Ok(()));
+    receipt.execution.status = ExecutionStatusV1::Completed;
     // Non-process tools may have a terminal observation without an exit code.
     receipt.tool_outcome.exit_code = None;
     receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
