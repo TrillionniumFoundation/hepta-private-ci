@@ -1,0 +1,69 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/joint_entropic.rs b/codex-rs/hepta-bellman-operator/src/joint_entropic.rs
+index 95c1739..9f4ff76 100644
+--- a/codex-rs/hepta-bellman-operator/src/joint_entropic.rs
++++ b/codex-rs/hepta-bellman-operator/src/joint_entropic.rs
+@@ -266,8 +266,7 @@ fn evaluate(
+     for tilted_weight in &tilted_weights {
+         bytes.extend_from_slice(&tilted_weight.to_bits().to_be_bytes());
+     }
+-    checkpoint(control, 3 * atom_count)?;
+-    Ok(JointEntropicEstimateV1 {
++    finish_estimate(control, 3 * atom_count, || JointEntropicEstimateV1 {
+         scheme: SCHEME,
+         source: prediction,
+         target_id: target.id.clone(),
+@@ -284,6 +283,18 @@ fn evaluate(
+     })
+ }
+ 
++fn finish_estimate(
++    control: Option<&WorkControlV1>,
++    completed: usize,
++    finish: impl FnOnce() -> JointEntropicEstimateV1,
++) -> Result<JointEntropicEstimateV1, JointEntropicError> {
++    // Include output allocation and digest construction in the final host check.
++    // This remains cooperative: it does not preempt a blocking operation.
++    let estimate = finish();
++    checkpoint(control, completed)?;
++    Ok(estimate)
++}
++
+ fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
+     if value.is_finite() {
+         Ok(value)
+diff --git a/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs b/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs
+index 2ce0eb3..e287bec 100644
+--- a/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs
+@@ -244,6 +244,31 @@ fn controlled_evaluation_has_the_same_target_and_bounded_work() {
+     );
+ }
+ 
++#[test]
++fn cancellation_during_result_finalization_discards_the_completed_estimate() {
++    let fitted_model = model(&[("a", 0), ("b", 0)]);
++    let frozen_target = target(/*eta*/ 0.7, &[("a", 1.0), ("b", 3.0)]);
++    let expected = call(&fitted_model, &frozen_target).unwrap();
++    let (control, cancellation) = WorkControlV1::new(
++        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
++    )
++    .unwrap();
++    let mut finalization_ran = false;
++
++    let actual = finish_estimate(Some(&control), /*completed*/ 6, || {
++        let completed = expected.clone();
++        finalization_ran = true;
++        cancellation.cancel();
++        completed
++    });
++
++    assert!(finalization_ran);
++    assert_eq!(
++        actual,
++        Err(JointEntropicError::WorkControl(WorkControlError::Cancelled))
++    );
++}
++
+ #[test]
+ fn tilted_weights_match_frozen_continuation_derivatives_with_shared_successors() {
+     let quarter = FixedQ32::ONE.raw() / 4;
