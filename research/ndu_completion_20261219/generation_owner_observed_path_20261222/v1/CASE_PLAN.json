@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.owner-observed-path.semantic-case-plan.v1",
+  "source_only": true,
+  "Rust_compiled": false,
+  "tests_executed": false,
+  "case_count": 8,
+  "cases": [
+    {
+      "name": "readonly_plan_does_not_fabricate_an_event",
+      "expected": "test returns",
+      "contract": "Repeated readonly plan leaves the log empty, modeled spend zero, all eight gaps present."
+    },
+    {
+      "name": "begin_records_the_returned_decision_and_actual_post_state",
+      "expected": "test returns",
+      "contract": "Saved begin decision and F64 point bits equal the actual returned object; before/after/phase reflect the owner."
+    },
+    {
+      "name": "completed_handshake_retains_all_transitions_but_not_decoder_authority",
+      "expected": "test returns",
+      "contract": "Two refinements plus Emit create six chained events; caller Sealed still lacks decoder/MAC certification."
+    },
+    {
+      "name": "rejected_api_calls_do_not_become_success_events_or_erase_spending",
+      "expected": "test returns",
+      "contract": "Wrong snapshot/version, unsupported successor and bad emission evidence preserve state/charge and append no success event."
+    },
+    {
+      "name": "indeterminate_stop_preserves_begun_charge_and_has_no_completion",
+      "expected": "test returns",
+      "contract": "Indeterminate stop retains the charged snapshot and cannot become completion or another plan."
+    },
+    {
+      "name": "admitted_model_projection_preserves_float_words_and_separates_context",
+      "expected": "test returns",
+      "contract": "Admitted +0/-0 utility words bind different finite model digests; context config remains separately bound."
+    },
+    {
+      "name": "maximum_admitted_horizon_has_exactly_66_successful_transitions",
+      "expected": "test returns",
+      "contract": "32 refinements plus Emit produce exactly 66 transitions; a sealed begin returns the old Sealed error without append."
+    },
+    {
+      "name": "one_realized_branch_never_becomes_counterfactual_support",
+      "expected": "test returns",
+      "contract": "One selected branch of a two-successor model remains a single observed path, even after caller emission."
+    }
+  ],
+  "static_successful_run_counts": {
+    "new_owner_instances": 10,
+    "finite_model_projections": 10,
+    "successful_recorded_transitions": 82,
+    "maximum_one_owner_events": 66,
+    "physical_model_backend_calls": 0,
+    "decoder_calls": 0,
+    "physical_MAC_records": 0,
+    "counterfactual_execution": 0
+  },
+  "runtime_rules": {
+    "run_filter": "generation_completion::execution_evidence::tests::",
+    "test_threads": 1,
+    "new_dependency_installation": false,
+    "compiler_and_owned_checkout_binding": "Root must bind the existing approved Rust toolchain and isolated checkout before an actual compile/test request.",
+    "actual_command_example": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-ndu",
+      "--lib",
+      "generation_completion::execution_evidence::tests::",
+      "--",
+      "--test-threads=1"
+    ],
+    "actual_dispatch_request": null
+  },
+  "qualification_scope": "New Rust owner hooks and passive view only. The prior 40 Python fixtures qualify a different exporter surface and are not reused as Rust-build evidence."
+}
