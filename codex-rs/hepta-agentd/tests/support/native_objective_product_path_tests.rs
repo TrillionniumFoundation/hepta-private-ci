@@ -69,6 +69,10 @@ async fn freeze_request(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn published_objective_memory_kg_ndu_context_output_and_learning_reach_next_candidate()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     const OUTPUT: &str = "physical durable-capture qualification";
     let server = responses::start_mock_server().await;
     let physical = response::mount_response(&server, "objective-native-physical").await;

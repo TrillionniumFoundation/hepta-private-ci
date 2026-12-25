@@ -141,6 +141,10 @@ pub(super) async fn train_request(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_retrieval_output_to_acknowledged_learning_and_next_candidate_without_replay()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let mut host = host::DriverHost::start_with_retrieval(&server.uri()).await?;
     let journal = host.root.path().join("candidate-loop.journal");
