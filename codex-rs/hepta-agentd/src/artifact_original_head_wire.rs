@@ -23,9 +23,12 @@ pub(super) enum Status {
     Completed = 1,
     Missing = 2,
     Pending = 3,
-    #[expect(
-        dead_code,
-        reason = "Wire value 4 remains a receive-only refusal status"
+    #[cfg_attr(
+        not(test),
+        expect(
+            dead_code,
+            reason = "Wire value 4 remains a receive-only refusal status"
+        )
     )]
     Unavailable = 4,
     ReadbackRequired = 5,
@@ -136,3 +139,7 @@ impl Request {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "artifact_original_head_wire_tests.rs"]
+mod tests;
