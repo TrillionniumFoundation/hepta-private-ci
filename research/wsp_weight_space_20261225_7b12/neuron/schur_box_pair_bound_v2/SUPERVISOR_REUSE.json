@@ -1,0 +1,43 @@
+{
+  "algorithms_imported_or_executed": false,
+  "explicit_replacements": [
+    [
+      "Single-use local exact-audit supervisor; no retries or model execution.",
+      "Single-use box/action-pair supervisor; no retries or model execution."
+    ],
+    [
+      "resource.setrlimit(resource.RLIMIT_CPU, (5, 40))",
+      "resource.setrlimit(resource.RLIMIT_CPU, (3, 10))"
+    ],
+    [
+      "wsp25-7b12-schur-to-ndu-saved-matrix-v1",
+      "wsp25-7b12-schur-box-pair-v1"
+    ],
+    [
+      "'child_CPU_soft_hard_seconds': [30, 35], 'child_wall_seconds': 40",
+      "'child_CPU_soft_hard_seconds': [5, 8], 'child_wall_seconds': 12"
+    ],
+    [
+      "'launcher_CPU_soft_hard_seconds': [5, 40], 'outer_wall_seconds': 50",
+      "'launcher_CPU_soft_hard_seconds': [3, 10], 'outer_wall_seconds': 15"
+    ],
+    [
+      "child.wait(timeout=50)",
+      "child.wait(timeout=15)"
+    ],
+    [
+      "report['exact_fixed_lower_certified'] is True",
+      "report['reused_prior_certificate_verified'] is True"
+    ],
+    [
+      "report['actual_counters']['energy_summation_terms'] == 129024",
+      "report['saved_words_counters']['L1_absolute_summation_terms'] == 8736 and\n            report['saved_words_counters']['action_pair_certificates_completed'] == 210 and\n            report['saved_words_counters']['Q80_root_bounds_completed'] == 56"
+    ]
+  ],
+  "extra_guard": "Reject optimized Python before dispatch.",
+  "original_source": {
+    "bytes": 5244,
+    "path": "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/math/schur_to_ndu_bound_v1/run_once.py",
+    "sha256": "bfb3eb79a0c66595f884f4a9ce0b1249286790f3070d7dfd13ec1478f1540a09"
+  }
+}

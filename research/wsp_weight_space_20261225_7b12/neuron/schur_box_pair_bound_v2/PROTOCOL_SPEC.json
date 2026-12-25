@@ -1,0 +1,134 @@
+{
+  "bound_rules": {
+    "STOP_pair": "Use the other action's score-error upper bound.",
+    "action_preservation_condition": "Every other legal action has parent gap strictly greater than the corresponding pair bound; not evaluated in this audit.",
+    "belief_logit_upper": "min(row4_L1,row4_Q80_upper)",
+    "comparison_only": "Report reductions against the previous valid bounds; no minimum reduction required and no candidate selected.",
+    "continuation_pair": "min(L1(di-dj),continuation_upper_i+continuation_upper_j)",
+    "continuation_terminal_pair": "For terminal sign s=-1/+1, min(max(L1(dj),L1(dj-s*d4/2)),continuation_upper_j+terminal_upper).",
+    "continuation_upper": "min(row_L1,row_Q80_upper,prior_common_score_upper)",
+    "fixed_inventory": "All 15 unordered action pairs for all 14 objects, with no quality-dependent selection.",
+    "opposite_terminal_pair": "min(belief_logit_upper,2*terminal_upper)",
+    "prior_certificate": "Require complete predecessor result, source freeze, execution receipt and unchanged original patches; retain its m and exact row energies.",
+    "row_Q80_upper": "ceil(2^80*sqrt(exact_row_energy*prior_leverage_upper))/2^80; verify upper and predecessor squared.",
+    "shared_terminal_error": "t=kappa*(d4*h), kappa in [0,1/2], abs(t)<=2; SUBMIT_0 error=-t and SUBMIT_1 error=+t.",
+    "terminal_upper": "min(2,belief_logit_upper/2,prior_common_score_upper)"
+  },
+  "execution_and_failure": {
+    "Python_optimized_mode": "reject",
+    "attempts": 1,
+    "automatic_retries": 0,
+    "completion": "Exit 0, complete qualification, all 14 heads/210 pairs/56 roots/8736 summation terms, exact original identities, empty active bounds and matching RESULT/SUMMARY and all artifact hashes.",
+    "durability": "Create-only RUN_INTENT; per-phase immutable intent and complete-arm artifacts with fsync; active bounds retained if unfinished.",
+    "failure": "Keep partial evidence and counts/unknown bounds; do not alter box, precision, arm subset, m, resources or reuse this request identity.",
+    "prior_to_dispatch": [
+      "Frozen source archive durably saved",
+      "Independent source review",
+      "Parent approval for the unique bounded audit"
+    ],
+    "result_persistence_failure": "Mark incomplete and independently attempt SUMMARY; never infer completion from process exit alone."
+  },
+  "expected_actual_inventory": {
+    "L1_absolute_summation_terms": 8736,
+    "Q80_root_bounds": 56,
+    "action_pairs": 210,
+    "row_or_endpoint_linear_forms": 182,
+    "saved_heads": 14
+  },
+  "frozen_qualification": {
+    "Q80_root_inputs": [
+      "0",
+      "1/2",
+      "1",
+      "2",
+      "7/9"
+    ],
+    "actual_sigmoid_calls": 0,
+    "common_h_and_secant_points": 48,
+    "equal_continuation_difference_fixture": 1,
+    "four_row_two_dimensional_fixtures": 4,
+    "pair_inequalities": 720,
+    "qualified_scope": "Expanded box and monotone-secant algebra only, without original network or actual sigmoid evaluation.",
+    "row_sign_corner_tightness_checks": 16,
+    "strict_mixed_pair_improvement_fixture": 1
+  },
+  "input_semantics": {
+    "action_order": [
+      "STOP",
+      "WAIT",
+      "READ",
+      "REPAIR",
+      "SUBMIT_0",
+      "SUBMIT_1"
+    ],
+    "actual_tanh_reachability_of_box_extrema_claim": false,
+    "all_row_or_pair_extrema_simultaneously_attainable_claim": false,
+    "belief_map": "sigmoid(clip(z,-700,700)) in exact real arithmetic",
+    "delta": "Exact rational difference of saved binary64 W2 words; same original bias and mathematical h.",
+    "head_shape": [
+      4,
+      48
+    ],
+    "per_state_h_legal_gaps_floating_error_bounds_available": false,
+    "reference": "parent_f64",
+    "relaxed_h_box": [
+      -1,
+      1
+    ],
+    "terminal_scores": [
+      "1-2p",
+      "2p-1"
+    ]
+  },
+  "new_work_declared_zero": [
+    "Gram construction",
+    "feature construction",
+    "head energy recomputation",
+    "matrix factorization",
+    "original Actor",
+    "DP",
+    "PMF evaluation",
+    "weight gradient",
+    "new world",
+    "new parameter candidate",
+    "entropy",
+    "native execution",
+    "external optimizer",
+    "SMT solver"
+  ],
+  "request_id": "wsp25-7b12-schur-box-pair-v2",
+  "resources": {
+    "Q80_outward_grid_bits": 80,
+    "address_space_bytes": 2147483648,
+    "backend": "LOCAL_EXACT_SCALAR_AUDIT_NO_MODEL_OR_GRAPH_EXECUTION",
+    "child_CPU_soft_hard_seconds": [
+      5,
+      8
+    ],
+    "child_wall_seconds": 12,
+    "launcher_CPU_soft_hard_seconds": [
+      3,
+      10
+    ],
+    "max_completed_Fraction_numerator_or_denominator_bits": 65536,
+    "max_file_bytes": 4194304,
+    "max_immutable_artifact_bytes": 12582912,
+    "max_logical_JSON_bytes": 33554432,
+    "max_summary_bytes": 4194304,
+    "minimum_free_scratch_bytes": 67108864,
+    "outer_wall_seconds": 15,
+    "physical_compute_price": "unknown",
+    "single_CPU": true
+  },
+  "schema": "hepta-saved-Schur-box-action-pair-protocol-v1",
+  "scope": "Same 14 previously frozen four-row W2 objects and the completed predecessor exact energy certificate; no candidate construction or state evaluation.",
+  "scope_exclusions": [
+    "No per-state action preservation count.",
+    "No empirical or population NDU improvement claim.",
+    "No assertion that real F64 dot/add/exp error is zero.",
+    "No assertion that box extrema are reachable or simultaneous.",
+    "No change to a frozen candidate, precision, radius, model, prior m or exposed confirmation dataset.",
+    "No direct-edit versus training quality conclusion from these bounds alone."
+  ],
+  "state": "frozen_before_synthetic_or_actual_saved_word_arithmetic"
+}
