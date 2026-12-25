@@ -1,0 +1,34 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/hepta-cell-fcf2-moment-ridge-source-20261225-v3/moment_entry.py",
+    "--inputs",
+    "/home/qian-qi/hepta-cell-fcf2-moment-ridge-source-20261225-v3/contracts/EXECUTION_INPUTS.json",
+    "--inputs-sha256",
+    "d79004fe2874a5c37f603609d66f467cee3cf9b3fd83909716e6ee5ad96be616",
+    "--go",
+    "/home/qian-qi/hepta-cell-fcf2-moment-ridge-source-20261225-v3/contracts/GO.json",
+    "--go-sha256",
+    "25fe5a5213849d33fb96a8a342316c8f8cfb8690f6886d0ec809f3afb6890a89",
+    "--manifest",
+    "/home/qian-qi/hepta-cell-fcf2-moment-ridge-source-20261225-v3/SOURCE_MANIFEST.json",
+    "--manifest-sha256",
+    "6a5e333e62e7778ab55111d642679ab1e0fc435dea09db864c2b972cb12ce458"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/hepta-cell-fcf2-moment-ridge-source-20261225-v3",
+  "env": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "cell-fcf2-moment-ridge-fit-20261225-v3",
+  "memory_max_bytes": 2147483648,
+  "timeout_seconds": 180
+}

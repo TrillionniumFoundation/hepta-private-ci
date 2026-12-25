@@ -1,0 +1,96 @@
+{
+  "actual_helper": {
+    "text": "\"\"\"Read one retained fit without importing or rerunning scientific code.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\n\np = Path('/home/qian-qi/hepta-cell-fcf2-moment-ridge-result-20261225-v3/ORIGINAL_MOMENT_FIT_RESULT.json')\nb = p.read_bytes()\nassert len(b) == 1783000 and hashlib.sha256(b).hexdigest() == 'd16dd8a3740f853ba22cd4be09806d60dfe386665b2833bfef439e5d1856c131'\nd = json.loads(b)\ndef display(v):\n    if isinstance(v, dict):\n        if 'numerator_hex' in v:\n            return {k: x for k, x in v.items() if k not in ('numerator_hex', 'denominator_hex')}\n        return {k: display(x) for k, x in v.items()}\n    if isinstance(v, list):\n        return [display(x) for x in v]\n    return v\nkeys = ['status', 'reason', 'error', 'solver_attempts', 'solver_returns', 'scale', 'theta_q24', 'wall_ns', 'process_cpu_ns', 'raw_primal_violation_float_diagnostic', 'exact_intended_objective_bounds', 'actual_augmented_binary64_diagnostics', 'raw_cost_consistent_with_recorded_fun_1e_minus_12', 'durable_actual_solver_inputs', 'durable_raw_solver_return']\nprint(json.dumps({'original': {'path': str(p), 'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}, 'read_only_display_not_exact_bound': True, 'new_solver_or_Reader_calls': 0, 'fields': {k: display(d[k]) for k in keys if k in d}}, sort_keys=True))\n",
+    "bytes": 1318,
+    "sha256": "ccd38f7332458c0f95ac9f5cdcd3aa86b7eff51e8f6a6d71ac112a83e6654efe",
+    "base64": "IiIiUmVhZCBvbmUgcmV0YWluZWQgZml0IHdpdGhvdXQgaW1wb3J0aW5nIG9yIHJlcnVubmluZyBzY2llbnRpZmljIGNvZGUuIiIiCmltcG9ydCBoYXNobGliCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKcCA9IFBhdGgoJy9ob21lL3FpYW4tcWkvaGVwdGEtY2VsbC1mY2YyLW1vbWVudC1yaWRnZS1yZXN1bHQtMjAyNjEyMjUtdjMvT1JJR0lOQUxfTU9NRU5UX0ZJVF9SRVNVTFQuanNvbicpCmIgPSBwLnJlYWRfYnl0ZXMoKQphc3NlcnQgbGVuKGIpID09IDE3ODMwMDAgYW5kIGhhc2hsaWIuc2hhMjU2KGIpLmhleGRpZ2VzdCgpID09ICdkMTZkZDhhMzc0MGY4NTNiYTIyY2Q0YmUwOTgwNmQ2MGRmZTM4NjY2NWIyODMzYmZlZjQzOWU1ZDE4NTZjMTMxJwpkID0ganNvbi5sb2FkcyhiKQpkZWYgZGlzcGxheSh2KToKICAgIGlmIGlzaW5zdGFuY2UodiwgZGljdCk6CiAgICAgICAgaWYgJ251bWVyYXRvcl9oZXgnIGluIHY6CiAgICAgICAgICAgIHJldHVybiB7azogeCBmb3IgaywgeCBpbiB2Lml0ZW1zKCkgaWYgayBub3QgaW4gKCdudW1lcmF0b3JfaGV4JywgJ2Rlbm9taW5hdG9yX2hleCcpfQogICAgICAgIHJldHVybiB7azogZGlzcGxheSh4KSBmb3IgaywgeCBpbiB2Lml0ZW1zKCl9CiAgICBpZiBpc2luc3RhbmNlKHYsIGxpc3QpOgogICAgICAgIHJldHVybiBbZGlzcGxheSh4KSBmb3IgeCBpbiB2XQogICAgcmV0dXJuIHYKa2V5cyA9IFsnc3RhdHVzJywgJ3JlYXNvbicsICdlcnJvcicsICdzb2x2ZXJfYXR0ZW1wdHMnLCAnc29sdmVyX3JldHVybnMnLCAnc2NhbGUnLCAndGhldGFfcTI0JywgJ3dhbGxfbnMnLCAncHJvY2Vzc19jcHVfbnMnLCAncmF3X3ByaW1hbF92aW9sYXRpb25fZmxvYXRfZGlhZ25vc3RpYycsICdleGFjdF9pbnRlbmRlZF9vYmplY3RpdmVfYm91bmRzJywgJ2FjdHVhbF9hdWdtZW50ZWRfYmluYXJ5NjRfZGlhZ25vc3RpY3MnLCAncmF3X2Nvc3RfY29uc2lzdGVudF93aXRoX3JlY29yZGVkX2Z1bl8xZV9taW51c18xMicsICdkdXJhYmxlX2FjdHVhbF9zb2x2ZXJfaW5wdXRzJywgJ2R1cmFibGVfcmF3X3NvbHZlcl9yZXR1cm4nXQpwcmludChqc29uLmR1bXBzKHsnb3JpZ2luYWwnOiB7J3BhdGgnOiBzdHIocCksICdieXRlcyc6IGxlbihiKSwgJ3NoYTI1Nic6IGhhc2hsaWIuc2hhMjU2KGIpLmhleGRpZ2VzdCgpfSwgJ3JlYWRfb25seV9kaXNwbGF5X25vdF9leGFjdF9ib3VuZCc6IFRydWUsICduZXdfc29sdmVyX29yX1JlYWRlcl9jYWxscyc6IDAsICdmaWVsZHMnOiB7azogZGlzcGxheShkW2tdKSBmb3IgayBpbiBrZXlzIGlmIGsgaW4gZH19LCBzb3J0X2tleXM9VHJ1ZSkpCg=="
+  },
+  "actual_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/cell_fcf2_moment_v3_fit_display_20261225.py"
+    ],
+    "cwd": "/home/qian-qi",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "timeout_seconds": 60,
+    "idempotency_key": "cell-fcf2-moment-v3-fit-readonly-display-20261225-v1"
+  },
+  "actual_job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/cell_fcf2_moment_v3_fit_display_20261225.py"
+      ],
+      "created_unix_ms": 1798187727878,
+      "cwd": "/home/qian-qi",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2ac573c06-d253-24c0a",
+      "idempotency_key": "cell-fcf2-moment-v3-fit-readonly-display-20261225-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ac573c06-d253-24c0a",
+      "request_digest": "154b3e0390c5eea72c31b640d44fc74b6b57c1fa3794ecf32c1303b9b5a9579e",
+      "request_fingerprint": 1534388283084500700,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2ac573c06-d253-24c0a"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2ac573c06-d253-24c0a"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "actual_status": {
+    "at_unix_ms": 1798187728449,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2ac573c06-d253-24c0a",
+    "launch_nonce": "31d14920be70e4afab9001448f5048b9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4312,
+        "stored": 4312
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_stdout": "{\"fields\": {\"actual_augmented_binary64_diagnostics\": {\"assumed_exact_ridge_equals_rounded_augmented_ridge\": false, \"binary64_augmented_gradient_linf_at_raw\": {\"approximate_float_not_exact_bound\": 0.0002829336040164823}, \"binary64_augmented_objective\": {\"approximate_float_not_exact_bound\": 0.12326908547097792}, \"bottom_uses_literal_s_squared_x_minus_s_t\": true, \"max_raw_fun_consistency_error\": {\"approximate_float_not_exact_bound\": 5.0723786672814476e-18}, \"raw_fun_consistency_within_1e_minus_12\": true, \"these_diagnostics_do_not_replace_exact_intended_objective_gate\": true}, \"durable_actual_solver_inputs\": {\"bytes\": 502048, \"path\": \"/home/qian-qi/hepta-cell-fcf2-moment-ridge-result-20261225-v3/ACTUAL_SOLVER_INPUTS.json\", \"sha256\": \"1c80d36faef4e492405a0835cd84d91e9cfde4c610933417c8e9644d32a4ee37\"}, \"durable_raw_solver_return\": {\"bytes\": 8825, \"path\": \"/home/qian-qi/hepta-cell-fcf2-moment-ridge-result-20261225-v3/ORIGINAL_SOLVER_RETURN.json\", \"sha256\": \"da1a2a74292610a118c82db125629bfe21e617602ac857df05088972b07b8686\"}, \"exact_intended_objective_bounds\": {\"T1_source_conditional_integer_ridge_grid_gap_upper_bound\": {\"approximate_float_not_exact_bound\": 5.458507878487077}, \"V1_utility_established\": false, \"continuous_distance_at_clipped_raw_squared_upper_bound\": {\"approximate_float_not_exact_bound\": 16097512290.657114}, \"continuous_gap_at_clipped_raw_upper_bound\": {\"approximate_float_not_exact_bound\": 5.45850766987082}, \"hessian_max_eigenvalue_upper_bound\": {\"approximate_float_not_exact_bound\": 1.0010759693310023}, \"hessian_trace\": {\"approximate_float_not_exact_bound\": 1.0010759856073288}, \"integer_grid_exact_optimality_claimed\": false, \"method\": \"T1_schur_moment_ridge_v1\", \"new_objective_is_not_the_prior_isotropic_objective\": true, \"new_solver_calls_in_bounds\": 0, \"normal_residual_l1\": {\"approximate_float_not_exact_bound\": 0.00012167425051529521}, \"normal_residual_l2_squared\": {\"approximate_float_not_exact_bound\": 7.403704484035476e-09}, \"normal_residual_linf\": {\"approximate_float_not_exact_bound\": 6.167165051833808e-05}, \"parent_objective\": {\"approximate_float_not_exact_bound\": 0.12499858238436427}, \"q24_gap_gate_max\": {\"approximate_float_not_exact_bound\": 9.313225746154785e-10}, \"q24_gap_gate_passed\": false, \"q24_gap_upper_bound\": {\"approximate_float_not_exact_bound\": 5.45850766987082}, \"q24_objective\": {\"approximate_float_not_exact_bound\": 0.12326908547097817}, \"q24_objective_minus_clipped_raw_objective\": {\"approximate_float_not_exact_bound\": 2.525720571611442e-16}, \"q24_projection_squared_displacement\": {\"approximate_float_not_exact_bound\": 5.046915975624896e-16}, \"q24_uniform_gap_upper_bound\": {\"approximate_float_not_exact_bound\": 5.458507669874457}, \"raw_primal_violation\": {\"approximate_float_not_exact_bound\": 0.0}, \"raw_was_clipped_for_exact_analysis\": false, \"schema\": \"hepta.learn.diagonal-ridge-exact-bounds.v1\", \"strong_convexity_min_diagonal\": {\"approximate_float_not_exact_bound\": 6.781802767175273e-10}}, \"process_cpu_ns\": 2562162241, \"raw_cost_consistent_with_recorded_fun_1e_minus_12\": true, \"raw_primal_violation_float_diagnostic\": 0.0, \"reason\": \"new diagonal-ridge exact Q24 gap exceeds fixed 2^-30 gate\", \"scale\": {\"eta\": {\"approximate_float_not_exact_bound\": 6.94456603358748e-07}, \"eta_zero_is_explicit_noop_not_bias_optimality\": true, \"lambda_bias\": {\"approximate_float_not_exact_bound\": 0.0009765625}, \"lambda_nonbias\": {\"approximate_float_not_exact_bound\": 6.781802767175273e-10}, \"mean_nonbias_squared_norm\": {\"approximate_float_not_exact_bound\": 8.282067317837639e-05}, \"method\": \"T1_schur_moment_ridge_v1\", \"schema\": \"hepta.learn.T1-schur-scale.v1\", \"targets_or_V1_used_for_scale\": false, \"trace_A\": {\"approximate_float_not_exact_bound\": 9.940683100222695e-05}, \"trace_S\": {\"approximate_float_not_exact_bound\": 1.6666958480609954e-05}, \"trace_centered_covariance\": {\"approximate_float_not_exact_bound\": 1.658615782385056e-05}}, \"solver_attempts\": 1, \"solver_returns\": 1, \"status\": \"FAILED_NO_CANDIDATE\", \"theta_q24\": null, \"wall_ns\": 2576173219}, \"new_solver_or_Reader_calls\": 0, \"original\": {\"bytes\": 1783000, \"path\": \"/home/qian-qi/hepta-cell-fcf2-moment-ridge-result-20261225-v3/ORIGINAL_MOMENT_FIT_RESULT.json\", \"sha256\": \"d16dd8a3740f853ba22cd4be09806d60dfe386665b2833bfef439e5d1856c131\"}, \"read_only_display_not_exact_bound\": true}\n"
+}
