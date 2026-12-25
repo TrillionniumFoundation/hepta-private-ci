@@ -1,6 +1,13 @@
 name: Native Windows Bazel process environment
 
 on:
+  pull_request:
+    paths:
+      - ".bazelrc"
+      - "codex-rs/git-utils/**"
+      - "codex-rs/ext/queue/**"
+      - "codex-rs/utils/pty/**"
+      - ".github/workflows/windows-bazel-process-native.yml"
   workflow_dispatch:
 
 permissions:
@@ -12,14 +19,21 @@ concurrency:
 
 jobs:
   native:
-    name: Original Bazel Git and queue process controls
+    name: Original Bazel Git and queue process controls (${{ matrix.ref-kind }})
+    strategy:
+      fail-fast: false
+      matrix:
+        ref-kind: [source-head, base-merge]
     runs-on: windows-latest
     timeout-minutes: 120
     environment:
       name: bazel
       deployment: false
     env:
-      CANDIDATE_SHA: ${{ github.sha }}
+      CANDIDATE_SHA: ${{ matrix.ref-kind == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+      CHECKOUT_KIND: ${{ matrix.ref-kind }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
       PYTHONIOENCODING: "utf-8"
     steps:
       - name: Enable long paths before checkout
@@ -41,6 +55,60 @@ jobs:
       - name: Record exact source and fresh evidence paths
         shell: bash
         run: python .github/scripts/collect_windows_process_evidence.py prepare
+
+      - name: Retain original source and two-lane context
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          from pathlib import Path
+          import subprocess
+          root = Path.cwd()
+          output = Path(os.environ["RUNNER_TEMP"]) / "bazel-process-evidence"
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if head != os.environ["CANDIDATE_SHA"]:
+              raise RuntimeError("source head differs from workflow identity")
+          inputs = [
+              ".bazelrc",
+              "defs.bzl",
+              "workspace_root_test_launcher.bat.tpl",
+              "MODULE.bazel.lock",
+              "codex-rs/Cargo.lock",
+              "codex-rs/git-utils/BUILD.bazel",
+              "codex-rs/git-utils/src/git_process.rs",
+              "codex-rs/git-utils/src/git_process_tests.rs",
+              "codex-rs/ext/queue/BUILD.bazel",
+              "codex-rs/ext/queue/tests/queue_service.rs",
+              "codex-rs/utils/pty/src/win/job.rs",
+          ]
+          source = {
+              "head": head,
+              "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "platform": platform.platform(),
+              "cpu_count": os.cpu_count(),
+              "input_git_objects": subprocess.check_output(["git", "ls-tree", "HEAD", "--", *inputs], text=True),
+              "inputs": {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in inputs},
+              "environment": {k: os.environ.get(k) for k in ["TEMP", "TMP", "BAZEL_OUTPUT_BASE", "BAZEL_OUTPUT_USER_ROOT", "RUST_TEST_THREADS"]},
+              "scope": ["//codex-rs/git-utils:git-utils-unit-tests", "//codex-rs/ext/queue:queue-queue_service-test"],
+              "diagnostic_only": False,
+              "pre_test_powershell_probe": False,
+          }
+          commit = subprocess.check_output(["git", "cat-file", "-p", "HEAD"], text=True)
+          parents = [line.removeprefix("parent ") for line in commit.split("\n\n", 1)[0].splitlines()
+                     if line.startswith("parent ")]
+          source["parents"] = parents
+          source["checkout_kind"] = os.environ["CHECKOUT_KIND"]
+          if os.environ["GITHUB_EVENT_NAME"] == "pull_request" and source["checkout_kind"] == "base-merge":
+              expected_parents = [os.environ["PR_BASE_SHA"], os.environ["PR_HEAD_SHA"]]
+              if parents != expected_parents:
+                  raise RuntimeError(f"unexpected merge parents: {parents} != {expected_parents}")
+          (output / "original-source-context.json").write_text(json.dumps(source, indent=2) + "\n")
+          PY
 
       - name: Run both original suites once
         env:
@@ -88,7 +156,7 @@ jobs:
         if: always() && !cancelled()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
-          name: windows-bazel-process-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: windows-bazel-process-${{ matrix.ref-kind }}-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/bazel-process-evidence
             ${{ runner.temp }}/bazel-execution-logs
