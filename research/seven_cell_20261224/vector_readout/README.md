@@ -120,7 +120,7 @@ SITE 31秒采样抖动与少数长间隔均保留，只复现原行窗口，不�
 [SIGNED_PROFILE_ZH.md](SIGNED_PROFILE_ZH.md)给出另一个明确导出的 `readout_signed`，
 支持带正负号的预测残差及价值。原输入/参数域不变，输出不做区间裁剪，最大形状界为±520Q24。
 本地8项测试通过，包括96组随机矩阵与两种精确参考核对、正负ties-to-even、最大形状和实际ABI拒绝。
-原 `[0,1]` 读出源码及已评分实验均未修改；此primitive尚无新的数据质量结果。
+原 `[0,1]` 读出源码及已评分实验均未修改。随后 signed primitive 在下述 Metro R4 中真实执行；预测质量未胜过冻结基线。
 
 原 `readout` 的每个 head 是独立的 `[0,1]` score，Tetouan 使用它表示归一化负荷。
 它不保证概率语义、各 head 之和为 1 或校准。新增 Rust 参数 profile 因此命名为
@@ -133,7 +133,7 @@ source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一
 [RUNTIME_ZH.md](RUNTIME_ZH.md)保存现网显式v9拒绝、隔离新版worker成功及资源生命周期证据。
 
 [NEXT_PRED_PROTOCOL_ZH.md](NEXT_PRED_PROTOCOL_ZH.md)冻结下一轮同维时间表示、因果归一化、
-持久值残差与最终裁剪对照；新域资格尚未核定，协议未执行。
+持久值残差与最终裁剪对照；其 R2 严格未见确认用途未执行。后续明确标记的 R3/R4 开发运行另列如下。
 其R2修订和[pred_math_review.py](pred_math_review.py)用4组合成人工例子核对单位、函数类、
 正则化几何和Q24平移边界，结果不包含任何新的真实数据拟合或评分。
 
@@ -142,6 +142,39 @@ source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一
 [耦合稳定性](COUPLED_STABILITY_ZH.md)给出完整增益矩阵条件与两个固定数值系统：
 64次实际signed HIA调用、128个输出逐位匹配精确参考及逐步误差界。
 局部自反馈收缩和SignedWire参数合法不足以推出耦合稳定，实际七owner接线仍需单独验证。
+
+## Metro R3/R4：完整真实结果与具体表示缺口
+
+R3 的 466 个 fit 端点未达预定 512，因此在拟合前停止；R4 在已知资格失败后仅把 fit 门改为 400，
+在 `ce5b9ed463c4730933a354cc240731a3badf3ee6` 冻结 18 文件并单次执行。
+这是条件修订后的开发比较，不能改写 R3 失败或声称项目级未见确认。
+共同 fit/selection/final 为 466/426/1866 个完整逐小时窗口，目标为 1h/6h；
+八次同维拟合形成 S/N/P/C 的 16 个条件，另有四个简单基线，所有结果均保留。
+
+| 主要结果 | 本次实际值 |
+|---|---|
+| selection 的学习候选 | `s1_n1_p0_c1`，NMSE 0.2537621 |
+| selection 实际采用 | `previous_week`，NMSE 0.1175618 |
+| final 学习候选 / 周基线 | 0.2592800 / 0.0897859 |
+| 最终 85 周 | 候选 10 周更好、75 周更差；不视为 85 次独立试验 |
+| 新头实际采用增益 | 0；原选择规则保留基线 |
+| 同模型 native/float final NMSE 最大差 | 约 `3.60e-9` |
+| 候选全流 HIA batch / scalar / NumPy | 79.235 / 84.025 / 71.575 ms |
+| 同时钟周基线全流 | 1.132 ms |
+
+完整 [PRED_R4_RESULTS_ZH.md](PRED_R4_RESULTS_ZH.md)包含全部条件、两头、85 周、主效应/交互、
+输入/输出裁剪、四个新进程恢复、未来扰动及各成本口径。44,128 个主要数值核对输出均匹配整数参考；
+大量原生调用来自验证和基准重放，不能计成独立训练尝试。完整原件的身份见
+[交付清单](results/metro_r4_delivery_manifest.json)，首次资格失败、预测冻结及一次评分标记均保留。
+
+当前主要表示缺口已经具体化：S1 保存 168 点均值，却没有读取目标对齐的周滞后。
+在固定 N0 坐标中，可保持所有 S1 特征不变而改变 `Y_(t−167)` 或 `Y_(t−162)`；
+这证明摘要不能区分所有目标相位。它是下一次受控 MEM 检索实验的依据，尚不能单独解释全部实际误差。
+
+![Metro R4 的完整质量、全流成本与逐周结果](results/metro_r4_evidence.png)
+
+图由 [plot_metro_r4.py](plot_metro_r4.py)仅读保存的 JSON 生成，没有重拟合、重评分或重选模型；
+[figure_metadata.json](results/figure_metadata.json)绑定三个输入、脚本及 PNG/PDF 的摘要。
 
 ## 后续已实现的严格 simplex 数值接口
 
