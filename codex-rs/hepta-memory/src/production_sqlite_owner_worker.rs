@@ -169,14 +169,17 @@ impl Worker {
     }
 
     pub(super) fn startup(&self) -> &Arc<Reply> {
-        self.startup
-            .as_ref()
-            .expect("worker returned only after accepted ready")
+        self.startup.as_ref().unwrap_or_else(|| {
+            std::panic::panic_any("worker returned only after accepted ready".to_owned())
+        })
     }
 
     fn request(&self, action: Action) -> Request {
         Request::new(
-            self.commands.as_ref().expect("live worker handle").clone(),
+            self.commands
+                .as_ref()
+                .unwrap_or_else(|| std::panic::panic_any("live worker handle".to_owned()))
+                .clone(),
             action,
         )
     }
@@ -246,7 +249,10 @@ pub(super) struct Starting {
 
 impl Starting {
     pub(super) fn observer(&self) -> ExitObserver {
-        self.worker.as_ref().expect("starting worker").observer()
+        self.worker
+            .as_ref()
+            .unwrap_or_else(|| std::panic::panic_any("starting worker".to_owned()))
+            .observer()
     }
 
     pub(super) async fn offer(&mut self) -> Result<Arc<Reply>, DeliveryError> {
@@ -272,7 +278,10 @@ impl Future for Starting {
         self.request.take();
         match reply {
             Ok(reply) if reply.opened() => {
-                let mut worker = self.worker.take().expect("startup owns worker");
+                let mut worker = self
+                    .worker
+                    .take()
+                    .unwrap_or_else(|| std::panic::panic_any("startup owns worker".to_owned()));
                 worker.startup = Some(reply);
                 Poll::Ready(Ok(worker))
             }

@@ -146,6 +146,10 @@ impl Fixture {
         );
     }
 
+    #[expect(
+        clippy::disallowed_methods,
+        reason = "A separate read-only SQLx connection independently observes committed event rows after native owner operations."
+    )]
     async fn count_events(&self) -> i64 {
         let options = SqliteConnectOptions::new()
             .filename(self.store.path())

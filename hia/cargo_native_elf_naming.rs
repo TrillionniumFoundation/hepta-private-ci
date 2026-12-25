@@ -291,11 +291,14 @@ fn hia_admit_elf_naming(
     let text_header = hia_word(&original, 40, 8)
         .checked_add(64)
         .unwrap_or_else(|| panic!("naming table overflow"));
-    assert_eq!(
-        hia_word(&original, text_header.checked_add(24).unwrap(), 8),
-        64
-    );
-    let text_bytes = hia_word(&original, text_header.checked_add(32).unwrap(), 8);
+    let text_offset_field = text_header
+        .checked_add(24)
+        .unwrap_or_else(|| panic!("naming text offset field overflow"));
+    assert_eq!(hia_word(&original, text_offset_field, 8), 64);
+    let text_size_field = text_header
+        .checked_add(32)
+        .unwrap_or_else(|| panic!("naming text size field overflow"));
+    let text_bytes = hia_word(&original, text_size_field, 8);
     let text_end = 64usize
         .checked_add(text_bytes)
         .unwrap_or_else(|| panic!("naming text overflow"));

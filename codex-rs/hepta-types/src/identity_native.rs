@@ -44,7 +44,7 @@ fn decode_reply(
         u64::from_le_bytes(
             output[index * 8..index * 8 + 8]
                 .try_into()
-                .expect("fixed reply word"),
+                .unwrap_or_else(|error| panic!("fixed reply word: {error:?}")),
         )
     });
     if words[0] != 1 || words[1] != profile_word(profile) || words[3] != raw.len() as u64 {

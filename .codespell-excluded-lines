@@ -133,3 +133,19 @@ CVaR 的阈值表达及风险敏感 MDP 的状态扩充已有经典基础。相�
 # tools/hcsn/fixed_upper_stack_20261222/THEORY.md
 # Matrix products in retained tangent-space equations.
 Jacobian \(J_T=E^TJE\) is also block lower triangular, with diagonal
+
+# tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md
+# Mathematical products in the hash-bound capacity documents and original report.
+For a supplied separating direction, sorting and weight construction require O(nd+n log n) scalar operations plus output-head construction. Exact rational arithmetic has bit costs not represented by that count. Width grows linearly with the number of distinct anchors; evaluating this one-layer network therefore retains an O(n) cell cost per new input. A small projected gap may require large weights. The supplied projection can discard task-relevant geometry on unseen inputs.
+
+# tools/hcsn/fixed_upper_capacity_20261222/INDEPENDENT_REVIEW.md
+by \(O(nd+n\log n+nq)\) scalar operations, where \(q\) is output dimension.
+
+# tools/hcsn/fixed_upper_capacity_20261222/QUALIFICATION_CORRECTION.md
+2. Sorting and raw weight generation cost O(nd+n log n+nq) scalar operations, but the implemented all-pair separation validation performs n(n-1) exact dot products. The complete current constructor costs O(n^2 d+nq+n log n), excluding rational bit complexity and physics setup. The old report's lower complexity metadata is superseded by this accounting. Subsequent head edits cost O(nq).
+
+# tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/CONSTRUCTIVE_QUALIFICATION.json
+    "scalar_arithmetic_cost": "O(nd+n log n+nq), excluding exact-rational bit complexity and physics setup"
+
+# tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/constructive.py.txt
+        scalar_arithmetic_cost='O(nd+n log n+nq), excluding exact-rational bit complexity and physics setup')

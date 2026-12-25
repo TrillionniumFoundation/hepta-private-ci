@@ -90,6 +90,10 @@ fn library() -> Library {
     );
     library
 }
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The original SQLx connection supplies the independent fetch reference and controlled database fixture."
+)]
 async fn connect(path: &Path) -> SqliteConnection {
     SqliteConnection::connect_with(
         &SqliteConnectOptions::new()

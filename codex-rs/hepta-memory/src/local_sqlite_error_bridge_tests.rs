@@ -96,6 +96,10 @@ fn library() -> Library {
     );
     library
 }
+#[expect(
+    clippy::disallowed_methods,
+    reason = "Direct SQLx provides the original error oracle and fixture connection for native error-capture differential tests."
+)]
 async fn connect(path: &Path) -> SqliteConnection {
     SqliteConnection::connect_with(
         &SqliteConnectOptions::new()

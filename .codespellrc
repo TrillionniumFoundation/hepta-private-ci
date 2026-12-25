@@ -9,8 +9,10 @@ exclude-file = .codespell-excluded-lines
 # the Theta source audit quotes a fetched page; the solver profile records SciPy
 # file names; the retained Python AST source records its original operator name.
 # Short source lines and their provenance are in .codespell-excluded-lines.
+# The HCSN cloud v3 archive literal has fixed delimiters, length and end bytes.
 ignore-regex = (?:^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$))|(?x:
     ^PAYLOAD_BASE64[ ]=[ ]'[A-Za-z0-9+/=]{1000,}'$
+    | ^[ ]{4}RAW[ ]=[ ]base64\.b64decode\('UEsDBBQAAAAIAAAAll1loQvAem0AAPr9[A-Za-z0-9+/=]{92816}cHlQSwUGAAAAAAwADABUBAAAsgsBAAAA',[ ]validate=True\)$
     | ^[ ]*"stdin":[ ]"eNr[A-Za-z0-9+/=]{1000,}",$
     | (?<=bknyaz】[ ])commited(?=[ ]on[ ]2[ ]days[ ]ago)
     | (?<=scipy/sparse/)coo(?=\.py")

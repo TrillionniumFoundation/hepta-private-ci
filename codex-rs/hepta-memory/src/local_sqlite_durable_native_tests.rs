@@ -79,6 +79,10 @@ pub(crate) fn library() -> Library {
     assert_ne!(library.observation().namespace_id, 0);
     library
 }
+#[expect(
+    clippy::disallowed_methods,
+    reason = "SQLx opens the existing fixture as the original reference for durable-session differential tests."
+)]
 async fn connect(path: &Path) -> SqliteConnection {
     SqliteConnection::connect_with(
         &SqliteConnectOptions::new()
@@ -307,6 +311,10 @@ async fn actual_ignore_insert_can_commit_with_zero_changes_and_no_event() {
 }
 
 #[tokio::test]
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The original SQLx initializer must observe the same exclusive schema lock for comparison with the native initializer's reconstructed error."
+)]
 async fn actual_post_open_pragma_failure_reconstructs_original_sqlx_error() {
     let library = library();
     let file = tempfile::NamedTempFile::new().expect("fresh database only");

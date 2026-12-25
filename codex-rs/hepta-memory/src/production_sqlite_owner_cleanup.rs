@@ -101,13 +101,19 @@ impl Resources {
         };
         let opened = (|| {
             resources.library = Some(Library::load(&settings.artifacts)?);
-            let library = resources.library.as_ref().expect("installed library");
+            let library = resources
+                .library
+                .as_ref()
+                .unwrap_or_else(|| std::panic::panic_any("installed library".to_owned()));
             resources.session = Some(library.create_durable_reconcile(
                 settings.owner.get(),
                 settings.database.get(),
                 &retired.path,
             )?);
-            let session = resources.session.as_mut().expect("installed session");
+            let session = resources
+                .session
+                .as_mut()
+                .unwrap_or_else(|| std::panic::panic_any("installed session".to_owned()));
             let before = session.snapshot()?;
             resources.last_state = Some(before);
             let opened = session.open(&session.expected(&before))?;
@@ -318,7 +324,10 @@ impl Resources {
                     && state.connection_slot_live == 1
                     && state.statement_slot_live == 0
                 {
-                    let session = self.session.as_mut().expect("existing session");
+                    let session = self
+                        .session
+                        .as_mut()
+                        .unwrap_or_else(|| std::panic::panic_any("existing session".to_owned()));
                     self.counts.close_requests =
                         self.counts.close_requests.saturating_add(/*rhs*/ 1);
                     let reply = session
@@ -344,7 +353,12 @@ impl Resources {
                 {
                     return Err(RetainedReason::PhysicalStateUnknown);
                 }
-                if let Err(error) = self.session.as_mut().expect("existing session").destroy() {
+                if let Err(error) = self
+                    .session
+                    .as_mut()
+                    .unwrap_or_else(|| std::panic::panic_any("existing session".to_owned()))
+                    .destroy()
+                {
                     self.exit_boundary_error = Some(error);
                     return Err(RetainedReason::CleanupFailed);
                 }

@@ -78,7 +78,10 @@ impl<'owner> Future for PendingBegin<'owner> {
             Poll::Ready(reply) => reply,
         };
         self.request.take();
-        let worker = self.worker.take().expect("begin owns its lifetime borrow");
+        let worker = self
+            .worker
+            .take()
+            .unwrap_or_else(|| std::panic::panic_any("begin owns its lifetime borrow".to_owned()));
         match reply {
             Ok(reply) if reply.began() => Poll::Ready(Ok(Transaction {
                 worker,

@@ -54,6 +54,10 @@ impl Fixture {
         connections
     }
 
+    #[expect(
+        clippy::disallowed_methods,
+        reason = "The controlled close fixture rebuilds the original five-slot SQLx pool with optimize_on_close while retaining the same database guard."
+    )]
     async fn enable_test_optimize_on_close(&mut self) {
         let options = self
             .store

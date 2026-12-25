@@ -257,7 +257,7 @@ pub(super) fn start<'store>(
         let refusal = if !hold
             .guard
             .as_ref()
-            .expect("owned guard")
+            .unwrap_or_else(|| std::panic::panic_any("owned guard".to_owned()))
             .writer
             .covers_database(store.path())
         {
@@ -296,10 +296,11 @@ pub(super) fn start<'store>(
                 });
                 Ok(RetiredDatabase {
                     path: store.path().to_owned(),
-                    guard: hold
-                        .guard
-                        .take()
-                        .expect("guard retained until all original closes returned"),
+                    guard: hold.guard.take().unwrap_or_else(|| {
+                        std::panic::panic_any(
+                            "guard retained until all original closes returned".to_owned(),
+                        )
+                    }),
                     retirement: progress,
                 })
             }

@@ -125,6 +125,10 @@ async fn read_rows(
         .collect()
 }
 
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The test independently snapshots existing journal tables through read-only SQLx as the original reference."
+)]
 async fn snapshot(path: &Path) -> DatabaseSnapshot {
     let options = SqliteConnectOptions::new()
         .filename(path)
