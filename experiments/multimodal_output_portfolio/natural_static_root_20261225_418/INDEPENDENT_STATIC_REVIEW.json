@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.natural-static.independent-source-review.v1",
+  "reviewer": "math_research",
+  "source_manifest_sha256": "0925829813652abfbc2cafd168273cbe7adf37f0479ea15d41be818986e9b619",
+  "source_files_independently_hashed": 53,
+  "source_hash_mismatches": [],
+  "scope": "Read-only code and mathematical contract review. No contract entry, model, natural observation, reward target, old payload or scientific stage executed/read.",
+  "prior_unexecuted_manifest": "cffdaee6ceaa6f8cb7f2d4d8eff3043cd8609bcabb24dc50201363ab6646778e",
+  "finding": {
+    "id": "completed-carry-omitted-after-later-delivery-failure",
+    "old_behavior": "Stage physical_work aggregated only successful Delivery physical_traces. A successful carry followed by head/codec/storage failure kept fee and call counters but lost completed physical-work counts.",
+    "resolution": "static_ledger.Ledger.carry records actual returned work before either trace serialization; successful and failed delivery ledgers both feed aggregate. Failure of the carry itself records unknown partial work rather than zero. Failure-receipt write failure still returns the in-memory ledger through ExecutionFailure.",
+    "status": "resolved by static inspection before first execution"
+  },
+  "reviewed_contracts": [
+    "All sixteen fixed plans participate; eligibility requires 8 successful valid four-output deliveries and nonempty text.",
+    "One global maximum pooled-CE band at max minus 1e-8, then exact mean fee, then fixed mask order; no chained incumbent epsilon comparison.",
+    "Exact rational reservation tariff; setup, initial reservation and per-mode charges precede their actual work; no failed-attempt refund.",
+    "Original begin performs initial stem and one carry without all heads; only selected model.head calls occur with innovation=0.",
+    "CarryObserver forwards original arguments/return and restores the original instance method, including failure exit.",
+    "All 128 actual attempts and retained successful outputs are sealed before current split reward_targets and old baseline scoring metadata.",
+    "Evaluation validates complete new training manifest and recomputed selection before Bank creation or eval observations.",
+    "Endpoint alignment reads old manifests/TREE/SCORE/PANEL, hashes new actual payload/head/state words, and never opens old payload files.",
+    "Original source WORK_FIELDS are native nonnegative integer counts; new ledger domain agrees with the frozen engine's return.",
+    "Both splits are explicitly development; old eight-candidate modal-nondecrease gate and general recursive-NDU claims are not reused."
+  ],
+  "public_regressions_read_not_run": [
+    "first trace write fails",
+    "second trace write fails",
+    "later head fails",
+    "carry fails with unknown partial work",
+    "aggregate completed work from successful and failed deliveries"
+  ],
+  "passed_static_scope": true,
+  "remaining_blocking_findings": [],
+  "qualifications": "This receipt does not attest runtime success, identity of future inputs, elapsed-time admission, numeric outcomes, or interval-rounded CE comparisons. Those require the separately frozen first executions."
+}

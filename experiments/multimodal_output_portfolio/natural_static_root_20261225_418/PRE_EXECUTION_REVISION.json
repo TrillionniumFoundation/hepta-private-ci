@@ -1,0 +1,16 @@
+{
+  "cause": "Independent static review: completed physical work omitted when a later delivery stage or trace write failed.",
+  "changes": [
+    "Move charge/work ledger and transparent carry observer to a public stdlib module.",
+    "Retain completed work before any trace serialization and aggregate every successful or failed request ledger.",
+    "Report unknown partial kernel work explicitly without a zero-work assertion.",
+    "Retain ledger in ExecutionFailure even if writing the failure receipt also fails.",
+    "Add public failure-injection bookkeeping regressions; no model execution."
+  ],
+  "previous_archive_sha256": "0d888874ad2228d82157dccd933039542441cec361803a717bf653653fbf0154",
+  "previous_contract_executions": 0,
+  "previous_manifest_sha256": "cffdaee6ceaa6f8cb7f2d4d8eff3043cd8609bcabb24dc50201363ab6646778e",
+  "previous_scientific_executions": 0,
+  "schema": "natural-static-root-pre-execution-revision-v1",
+  "scientific_model_parameters_tariff_candidates_selection_unchanged": true
+}
