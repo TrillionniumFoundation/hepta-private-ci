@@ -224,7 +224,6 @@ impl HcsnQviOutputModelV1 {
         cursor.advance_to(depth)?;
         cursor.finish(/*controller_calls*/ 0)
     }
-
 }
 
 fn visible(index: usize) -> bool {

@@ -87,7 +87,30 @@ digest-only stub。应新增真实执行上述 bundle 的 backend 或明确的 F
 
 ## 4. 当前还没有被证明的内容
 
+本节保留 `bc902fb7` 审计时点的判断；后续已完成项见第5节，不能将历史缺口当成仍未实现。
+
 初态 adapter 与 native probe 使真实 HCSN 初值和轨迹可以被核验，不等于训练后
 encoder/双头/critic 已经原生加载，也不等于 ordinary production dispatch 已连接。
 有限样本 critic 估值、动态收益、自然媒体语义、实际硬件节省与全局最优性分别需要证据。
 这份接线审计保留这些区别，后续实现和结果应各自记录完整源码与模型身份。
+
+## 5. 本轮后续实际实现记录
+
+`9950816b2ef1347def2a6a9fb2987d7fdca7dc3a` 增加了独立 HCSNO001 F64LE
+envelope 与原生 `HcsnQviOutputModelV1`：模型完整保留891个F64字，在四个注册
+退出点执行真正encoder→ResetDeposit→QVI→双头，产生categorical token law和
+mode-L 8×8的u8像素。333个scoped tests通过；合成权重32请求及真实训练fixed17、
+conditioned17各16请求均有原生执行与独立比对。具体被测/格式化源码、容差、原包和
+结果见 `NATIVE_OUTPUT_RESULTS_ZH.md`，不能把之后注释变更冒充既有binary的构建源。
+因此“训练后的encoder/初态/body/双头没有原生加载”这一限定缺口已在该profile闭合。
+
+`aa89e977b3d6d5a5bba407cf7b32e350c504aa16` 进一步增加 HCSNC001 policy
+envelope、415维实际当前状态观察、原固定critic的后继身份校验与Continue/Emit执行。
+旧静态API与动态API共用实际carry；完整费用由71-unit独立profile核算，末端controller
+仍收费，完整net-return moment不再重复减费。源码有6项新增行为测试，原生门禁和
+cross-language运行结果分别记录，不因源码存在而提前宣称通过。
+
+它们仍是显式研究资格API，未接普通inference.control host，没有替换Q24 reader或
+既有MP1四模态MAC合同，没有安装新的runtime model、grant或生产dispatch路径。
+8×8可见图像→十类token+缺失像素也是具体任务，不能自动升格为自然文字/音频/
+图像/视频全语义decoder。剩余的效果、校准、全局最优性和普通生产装配需各自证据。

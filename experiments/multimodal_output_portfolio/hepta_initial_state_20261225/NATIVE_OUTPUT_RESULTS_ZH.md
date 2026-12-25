@@ -73,3 +73,12 @@ categorical law的有限资格。费用是抽象encoder/tick/head单位，权限
 `b82bf6c5329f4230c0e5acda5032862fb34ad4643f1d32b2704736a0444ce3a3`；独立回执为
 `INDEPENDENT_TRAINED_OUTPUT_PARITY_V1.json`。这增加了一个真实训练checkpoint的实现
 资格，仍不代替该模型在独立数据上的效果证据。
+
+`conditioned_eta4_seed17` 也完成同样16个原合成请求资格。原训练NPZ SHA为
+`cce107c934a3b4155b23526a887cd1ae164547e07b3626d0364b002a6e7abd7d`，envelope SHA为
+`4daaa5a15309964478be7219b7d64a4621c212960e15076ba585ad1959045474`。同一已构建binary
+执行均exit0；8,656个F64标量最大scaled差为 `2.3152075700382716e-15`，全部1024个
+u8像素及身份/费用检查通过。比较器和容差未改，未读确认行。原包
+`trained_conditioned_eta4_seed17_native_validation.zip` SHA为
+`bc669fdcea31bcaa0d7f6693a34b5ec2de41fa6f0c48d0940d075e8376a7b947`。该模式自己的
+`INDEPENDENT_TRAINED_OUTPUT_PARITY_V1.json` 保存逐请求结果，不能与fixed回执混用。

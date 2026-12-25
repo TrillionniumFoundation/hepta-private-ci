@@ -35,7 +35,9 @@ impl std::fmt::Display for HcsnQviControlErrorV1 {
 }
 impl std::error::Error for HcsnQviControlErrorV1 {}
 impl From<HcsnQviOutputErrorV1> for HcsnQviControlErrorV1 {
-    fn from(value: HcsnQviOutputErrorV1) -> Self { Self::Output(value) }
+    fn from(value: HcsnQviOutputErrorV1) -> Self {
+        Self::Output(value)
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -48,7 +50,10 @@ struct Stage {
 }
 impl Stage {
     fn words(&self) -> impl Iterator<Item = &f64> {
-        self.center.iter().chain(&self.scale).chain(&self.coefficients)
+        self.center
+            .iter()
+            .chain(&self.scale)
+            .chain(&self.coefficients)
     }
 }
 
@@ -62,45 +67,90 @@ pub struct HcsnQviVisibleMomentPolicyV1 {
     digest: Digest32,
 }
 
-struct Reader<'a> { bytes: &'a [u8], position: usize }
+struct Reader<'a> {
+    bytes: &'a [u8],
+    position: usize,
+}
 impl Reader<'_> {
     fn take<const N: usize>(&mut self) -> Result<[u8; N], HcsnQviControlErrorV1> {
-        let end = self.position.checked_add(N).ok_or(HcsnQviControlErrorV1::Envelope)?;
-        let slice = self.bytes.get(self.position..end).ok_or(HcsnQviControlErrorV1::Envelope)?;
+        let end = self
+            .position
+            .checked_add(N)
+            .ok_or(HcsnQviControlErrorV1::Envelope)?;
+        let slice = self
+            .bytes
+            .get(self.position..end)
+            .ok_or(HcsnQviControlErrorV1::Envelope)?;
         self.position = end;
-        slice.try_into().map_err(|_| HcsnQviControlErrorV1::Envelope)
+        slice
+            .try_into()
+            .map_err(|_| HcsnQviControlErrorV1::Envelope)
     }
-    fn u32(&mut self) -> Result<u32, HcsnQviControlErrorV1> { Ok(u32::from_be_bytes(self.take()?)) }
-    fn f64(&mut self) -> Result<f64, HcsnQviControlErrorV1> { Ok(f64::from_le_bytes(self.take()?)) }
+    fn u32(&mut self) -> Result<u32, HcsnQviControlErrorV1> {
+        Ok(u32::from_be_bytes(self.take()?))
+    }
+    fn f64(&mut self) -> Result<f64, HcsnQviControlErrorV1> {
+        Ok(f64::from_le_bytes(self.take()?))
+    }
     fn string(&mut self) -> Result<String, HcsnQviControlErrorV1> {
         let length = self.u32()? as usize;
-        if !(1..=512).contains(&length) { return Err(HcsnQviControlErrorV1::Envelope); }
-        let end = self.position.checked_add(length).ok_or(HcsnQviControlErrorV1::Envelope)?;
-        let slice = self.bytes.get(self.position..end).ok_or(HcsnQviControlErrorV1::Envelope)?;
+        if !(1..=512).contains(&length) {
+            return Err(HcsnQviControlErrorV1::Envelope);
+        }
+        let end = self
+            .position
+            .checked_add(length)
+            .ok_or(HcsnQviControlErrorV1::Envelope)?;
+        let slice = self
+            .bytes
+            .get(self.position..end)
+            .ok_or(HcsnQviControlErrorV1::Envelope)?;
         self.position = end;
-        std::str::from_utf8(slice).map(str::to_owned).map_err(|_| HcsnQviControlErrorV1::Envelope)
+        std::str::from_utf8(slice)
+            .map(str::to_owned)
+            .map_err(|_| HcsnQviControlErrorV1::Envelope)
     }
 }
 
 impl HcsnQviVisibleMomentPolicyV1 {
     /// Validate the frozen artifact and model before any physical execution.
-    pub fn decode(bytes: &[u8], model: &HcsnQviOutputModelV1) -> Result<Self, HcsnQviControlErrorV1> {
-        if bytes.len() > MAX_BYTES { return Err(HcsnQviControlErrorV1::Envelope); }
+    pub fn decode(
+        bytes: &[u8],
+        model: &HcsnQviOutputModelV1,
+    ) -> Result<Self, HcsnQviControlErrorV1> {
+        if bytes.len() > MAX_BYTES {
+            return Err(HcsnQviControlErrorV1::Envelope);
+        }
         let mut reader = Reader { bytes, position: 0 };
-        if &reader.take::<8>()? != MAGIC || reader.u32()? != 1 { return Err(HcsnQviControlErrorV1::Envelope); }
+        if &reader.take::<8>()? != MAGIC || reader.u32()? != 1 {
+            return Err(HcsnQviControlErrorV1::Envelope);
+        }
         let ridge = reader.u32()?;
-        if ridge > 2 { return Err(HcsnQviControlErrorV1::Profile); }
+        if ridge > 2 {
+            return Err(HcsnQviControlErrorV1::Profile);
+        }
         let model_digest = Digest32::from_array(reader.take()?);
         let model_checkpoint_digest = Digest32::from_array(reader.take()?);
         let checkpoint_digest = Digest32::from_array(reader.take()?);
-        if model_digest != model.digest() || model_checkpoint_digest != model.parameters().checkpoint_digest
-            || checkpoint_digest.is_zero() { return Err(HcsnQviControlErrorV1::ModelBinding); }
-        for expected in [ETA, LOW, HIGH] {
-            if reader.f64()?.to_bits() != expected.to_bits() { return Err(HcsnQviControlErrorV1::Profile); }
+        if model_digest != model.digest()
+            || model_checkpoint_digest != model.parameters().checkpoint_digest
+            || checkpoint_digest.is_zero()
+        {
+            return Err(HcsnQviControlErrorV1::ModelBinding);
         }
-        if reader.u32()? != HCSN_QVI_CONTROL_BUDGET_V1 as u32 || reader.u32()? != 64
+        for expected in [ETA, LOW, HIGH] {
+            if reader.f64()?.to_bits() != expected.to_bits() {
+                return Err(HcsnQviControlErrorV1::Profile);
+            }
+        }
+        if reader.u32()? != HCSN_QVI_CONTROL_BUDGET_V1 as u32
+            || reader.u32()? != 64
             || reader.f64()?.to_bits() != HCSN_QVI_OUTPUT_UNIT_PRICE_V1.to_bits()
-            || reader.u32()? != 1 || reader.u32()? != 4 { return Err(HcsnQviControlErrorV1::Profile); }
+            || reader.u32()? != 1
+            || reader.u32()? != 4
+        {
+            return Err(HcsnQviControlErrorV1::Profile);
+        }
         let mut stages = Vec::with_capacity(HCSN_QVI_OUTPUT_EXITS_V1.len());
         for (index, depth) in HCSN_QVI_OUTPUT_EXITS_V1.iter().enumerate() {
             let actions = if index == 3 { 1 } else { 2 };
@@ -111,39 +161,74 @@ impl HcsnQviVisibleMomentPolicyV1 {
             let mut center = [0.0; HCSN_QVI_CONTROL_FEATURES_V1];
             let mut scale = center;
             let mut coefficients = vec![0.0; (HCSN_QVI_CONTROL_FEATURES_V1 + 1) * actions];
-            for value in center.iter_mut().chain(&mut scale).chain(&mut coefficients) { *value = reader.f64()?; }
-            let mut stage = Stage { target_policy_id, center, scale, coefficients, digest: Digest32::ZERO };
+            for value in center.iter_mut().chain(&mut scale).chain(&mut coefficients) {
+                *value = reader.f64()?;
+            }
+            let mut stage = Stage {
+                target_policy_id,
+                center,
+                scale,
+                coefficients,
+                digest: Digest32::ZERO,
+            };
             if stage.words().any(|v| !v.is_finite()) || stage.scale.iter().any(|v| *v <= 0.0) {
                 return Err(HcsnQviControlErrorV1::Parameters);
             }
             let mut identity_bytes = stage.target_policy_id.as_bytes().to_vec();
-            for value in stage.words() { identity_bytes.extend_from_slice(&value.to_le_bytes()); }
+            for value in stage.words() {
+                identity_bytes.extend_from_slice(&value.to_le_bytes());
+            }
             stage.digest = Digest32::of_bytes(&identity_bytes);
             stages.push(stage);
         }
-        if reader.position != bytes.len() { return Err(HcsnQviControlErrorV1::Envelope); }
+        if reader.position != bytes.len() {
+            return Err(HcsnQviControlErrorV1::Envelope);
+        }
         let ridge_text = ["0.1", "1.0", "10.0"][ridge as usize];
         for index in (0..4).rev() {
-            let child = if index == 3 { "terminal-Emit".to_owned() } else { stages[index + 1].digest.to_string() };
+            let child = if index == 3 {
+                "terminal-Emit".to_owned()
+            } else {
+                stages[index + 1].digest.to_string()
+            };
             let depth = HCSN_QVI_OUTPUT_EXITS_V1[index];
-            let expected = format!("model:{model_checkpoint_digest};depth:{depth};ridge:{ridge_text};child:{child}");
-            if stages[index].target_policy_id != expected { return Err(HcsnQviControlErrorV1::ChildPolicyBinding); }
+            let expected = format!(
+                "model:{model_checkpoint_digest};depth:{depth};ridge:{ridge_text};child:{child}"
+            );
+            if stages[index].target_policy_id != expected {
+                return Err(HcsnQviControlErrorV1::ChildPolicyBinding);
+            }
         }
-        Ok(Self { model_digest, model_checkpoint_digest, checkpoint_digest, ridge,
-                  stages: stages.try_into().map_err(|_| HcsnQviControlErrorV1::Envelope)?,
-                  digest: Digest32::of_bytes(bytes) })
+        Ok(Self {
+            model_digest,
+            model_checkpoint_digest,
+            checkpoint_digest,
+            ridge,
+            stages: stages
+                .try_into()
+                .map_err(|_| HcsnQviControlErrorV1::Envelope)?,
+            digest: Digest32::of_bytes(bytes),
+        })
     }
 
-    pub fn digest(&self) -> Digest32 { self.digest }
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
 
     pub fn encode(&self) -> Vec<u8> {
         let mut bytes = MAGIC.to_vec();
         bytes.extend_from_slice(&1_u32.to_be_bytes());
         bytes.extend_from_slice(&self.ridge.to_be_bytes());
-        for digest in [self.model_digest, self.model_checkpoint_digest, self.checkpoint_digest] {
+        for digest in [
+            self.model_digest,
+            self.model_checkpoint_digest,
+            self.checkpoint_digest,
+        ] {
             bytes.extend_from_slice(digest.as_array());
         }
-        for value in [ETA, LOW, HIGH] { bytes.extend_from_slice(&value.to_le_bytes()); }
+        for value in [ETA, LOW, HIGH] {
+            bytes.extend_from_slice(&value.to_le_bytes());
+        }
         bytes.extend_from_slice(&(HCSN_QVI_CONTROL_BUDGET_V1 as u32).to_be_bytes());
         bytes.extend_from_slice(&64_u32.to_be_bytes());
         bytes.extend_from_slice(&HCSN_QVI_OUTPUT_UNIT_PRICE_V1.to_le_bytes());
@@ -155,7 +240,9 @@ impl HcsnQviVisibleMomentPolicyV1 {
             bytes.extend_from_slice(&actions.to_be_bytes());
             bytes.extend_from_slice(&(stage.target_policy_id.len() as u32).to_be_bytes());
             bytes.extend_from_slice(stage.target_policy_id.as_bytes());
-            for value in stage.words() { bytes.extend_from_slice(&value.to_le_bytes()); }
+            for value in stage.words() {
+                bytes.extend_from_slice(&value.to_le_bytes());
+            }
         }
         bytes
     }

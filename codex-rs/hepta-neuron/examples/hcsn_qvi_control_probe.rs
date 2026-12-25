@@ -19,27 +19,41 @@ fn word(bytes: &[u8]) -> f64 {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut arguments = std::env::args_os().skip(/*n*/ 1);
-    let model_path = arguments.next().ok_or("expected model and policy envelope paths")?;
-    let policy_path = arguments.next().ok_or("expected model and policy envelope paths")?;
-    if arguments.next().is_some() { return Err("expected exactly two paths".into()); }
+    let model_path = arguments
+        .next()
+        .ok_or("expected model and policy envelope paths")?;
+    let policy_path = arguments
+        .next()
+        .ok_or("expected model and policy envelope paths")?;
+    if arguments.next().is_some() {
+        return Err("expected exactly two paths".into());
+    }
     let mut model_bytes = Vec::new();
-    std::fs::File::open(model_path)?.take(HCSN_QVI_OUTPUT_MODEL_BYTES_V1 as u64 + 1)
+    std::fs::File::open(model_path)?
+        .take(HCSN_QVI_OUTPUT_MODEL_BYTES_V1 as u64 + 1)
         .read_to_end(&mut model_bytes)?;
     let model = HcsnQviOutputModelV1::decode(&model_bytes)?;
     let mut policy_bytes = Vec::new();
-    std::fs::File::open(policy_path)?.take(/*limit*/ 65_537).read_to_end(&mut policy_bytes)?;
+    std::fs::File::open(policy_path)?
+        .take(/*limit*/ 65_537)
+        .read_to_end(&mut policy_bytes)?;
     let policy = HcsnQviVisibleMomentPolicyV1::decode(&policy_bytes, &model)?;
     if model.encode() != model_bytes || policy.encode() != policy_bytes {
         return Err("binary F64 or identity roundtrip differs".into());
     }
     let mut bytes = Vec::new();
-    std::io::stdin().take(/*limit*/ 565).read_to_end(&mut bytes)?;
+    std::io::stdin()
+        .take(/*limit*/ 565)
+        .read_to_end(&mut bytes)?;
     if bytes.len() != 564 || &bytes[..8] != b"HCSNI001" || bytes[8..12] != [0, 0, 0, 0] {
         return Err("dynamic control requires exact HCSNI001 input with depth field zero".into());
     }
-    let mut source = [0; 32]; source.copy_from_slice(&bytes[12..44]);
-    let input = HcsnQviObservedImageV1 { source_digest: Digest32::from_array(source),
-        pixels: std::array::from_fn(|i| word(&bytes[44 + 8 * i..52 + 8 * i])) };
+    let mut source = [0; 32];
+    source.copy_from_slice(&bytes[12..44]);
+    let input = HcsnQviObservedImageV1 {
+        source_digest: Digest32::from_array(source),
+        pixels: std::array::from_fn(|i| word(&bytes[44 + 8 * i..52 + 8 * i])),
+    };
     let unit_uniform = word(&bytes[556..564]);
     if !unit_uniform.is_finite() || !(0.0..1.0).contains(&unit_uniform) {
         return Err("invalid supplied token variate".into());
