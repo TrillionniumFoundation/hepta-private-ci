@@ -719,3 +719,12 @@ python "$src/check_restart_audio.py" --replay "$shd" "$out"
 (cd "$src" && python restart_pool.py "$shd" "$out" -1 0 1 2 3 4)
 (cd "$out" && python "$src/check_restart_pool.py")
 ```
+
+设备上的位置相关性对照。构建使用相同目录下的 C++、CUDA 模板、结点和已验证的驱动调用。CPU 缩小回放可检查编译与导数，最后一行需要单个 CUDA 设备和 NVRTC。
+
+```bash
+python check_restart_device.py
+python restart_device_package.py "$out/pool_job.py"
+(cd "$out" && python -c 'import pool_job; pool_job.measure(True)')
+(cd "$out" && python pool_job.py)
+```
