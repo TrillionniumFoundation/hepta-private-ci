@@ -42,3 +42,18 @@ scratch separately from the paired inference effect. Compare with previous
 filtered plans, noting their additional calibration data. Include the mean
 and bounded interactions of each body with each controller. Register any
 test strategy separately before using subjects 26 to 34.
+
+The initial policy uses five zero terminal logits, four zero dates per
+head and a zero linear feedback map without intercept. Feed it the 43
+tanh-transformed slot logits and 144 proposal deviations from opening
+inventory in training residual units passed through tanh. It has six
+outputs. Three successive disjoint pairings at each date are (01,23),
+(02,13), (03,12). For feasible displacement in [-a,b], tilt the odds
+a/b of the zero displacement by exp(2 tanh z). Use zero if an endpoint
+has zero room. The unrestricted actor uses the first five channels with
+the same log odds addition to the common schedule's current conditional
+budget probabilities. Thus removing its feedback gives the same base
+schedule in continuous quantities. Use 16/2^24 capital units in all arms.
+The two actors see no hidden deadline or evaluator targets. All other
+controller state comes from their own transactions. No additional stop
+output. Include the inactive parameters when comparing stored sizes.
