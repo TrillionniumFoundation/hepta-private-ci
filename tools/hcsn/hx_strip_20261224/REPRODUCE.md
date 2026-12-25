@@ -882,3 +882,12 @@ python check_renewal_correction.py --full
 python renewal_package.py "$out/fluct_job.py"
 (cd "$out" && python -c 'import torch,json,fluct_job as f;torch.set_num_threads(2);print(json.dumps(f.run("cpu",samples=49152),allow_nan=False,separators=(",",":")))' > fluct_cpu.json)
 ```
+
+用既有 SHD 的 bands、bins 和五个 fold 文件重建编码器和九个读出。最后一条使用刚写出的模型，要求与存档使用相同 Torch 和随机序列。每条命令从研究目录调用。
+
+```bash
+python check_renewal_audio.py
+python renewal_audio.py "$shd" "$out/renewal" official 0 1 2 3 4
+python renewal_audio.py "$shd" "$out/renewal" fold 0 1 2 3 4
+python renewal_reload.py "$shd" "$out/renewal" "$src" 0 1 2 3 4
+```
