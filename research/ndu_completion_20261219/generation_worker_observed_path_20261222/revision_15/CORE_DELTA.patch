@@ -299,3 +299,28 @@
  import sys
  import types
  
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -68,8 +68,8 @@
+     if sha256(raw).hexdigest() != sys.argv[1]:
+         raise RuntimeError("execution_source_freeze")
+     binding = json.loads(raw)
++    if len(binding["files"]) != 63 or len(binding["external_files"]) != 84:
++        raise RuntimeError("fixed_v15_63_payloads_and_84_external_inputs")
+-    if len(binding["files"]) != 63 or len(binding["external_files"]) != 74:
+-        raise RuntimeError("fixed_v14_63_payloads_and_74_external_inputs")
+     binding["_freeze_pin"] = {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+     content = {}
+     for name, pin in binding["files"].items():
+@@ -84,7 +84,7 @@
+     if {"bytes": len(helper), "sha256": sha256(helper).hexdigest()} != OWNED_PIN:
+         raise RuntimeError("original_owned_command_pin")
+     if BOOT["read_calls"] != 65:
++        raise RuntimeError("fixed_v15_freeze_payloads_original_owner_65_reads")
+-        raise RuntimeError("fixed_v14_freeze_payloads_original_owner_65_reads")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs", "compiler_epoch",

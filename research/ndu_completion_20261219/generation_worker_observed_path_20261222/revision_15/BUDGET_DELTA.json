@@ -1,0 +1,108 @@
+{
+  "schema": "ndu.worker.serial-cargo-budget-delta.v15",
+  "source_only": true,
+  "parent_source_ref": "3c6956d6c60504912cb10ead31bc87dd20c4e0d9",
+  "actual_new_H": null,
+  "actual_new_Cargo": null,
+  "actual_new_tests": null,
+  "changed_build_setting": {
+    "live_Cargo_jobs_before": 2,
+    "live_Cargo_jobs_after": 1,
+    "commands": [
+      "six_explicit_profile_tests",
+      "compile_real_worker_host"
+    ],
+    "historical_v13_v14_argv_jobs": 2
+  },
+  "unchanged_caps": {
+    "H_seconds": 1800,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "shared_Cargo_seconds": 1500,
+    "memory_bytes": 4294967296,
+    "cpu_percent": 200,
+    "read_cap_bytes": 8589934592,
+    "read_cap_calls": 200000,
+    "write_cap_bytes": 1073741824,
+    "metadata_cap_bytes": 8388608,
+    "output_cap_bytes": 1073741824,
+    "output_file_cap": 256,
+    "aggregate_disk_bytes": 21474836480,
+    "active_disk_bytes": 12884901888,
+    "minimum_free_bytes": 12884901888,
+    "scan_attempts": 600
+  },
+  "command_counts": {
+    "total": 10,
+    "profile_cases": 6,
+    "borrow_cases": 4,
+    "runtime_cases": 4,
+    "memory_cases": 3,
+    "audio_cases": 23,
+    "total_cases": 40
+  },
+  "disk_domains": {
+    "before": 16,
+    "after": 17,
+    "added_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14",
+    "old_roots_preserved": true,
+    "active_roots": [
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15"
+    ],
+    "no_total_or_active_byte_cap_increase": true,
+    "scan_cap": 600,
+    "atomic_quota": false
+  },
+  "source": {
+    "native_files": 64,
+    "new_files": 12,
+    "unchanged_files": 52,
+    "parent_native_bytes": 1994152,
+    "new_native_bytes": 2016530,
+    "byte_delta": 22378,
+    "payloads": 63,
+    "external_before": 74,
+    "external_after": 84,
+    "identities_before": 138,
+    "identities_after": 148,
+    "bootstrap_reads": 65,
+    "bootstrap_returned_bytes": 2024253,
+    "bootstrap_summed_request_upper": 2024318,
+    "bootstrap_cap_bytes": 4194304,
+    "bootstrap_cap_reads": 65,
+    "largest_new_python": {
+      "name": "worker_inputs.py",
+      "bytes": 65882,
+      "unchanged_source_per_read_cap": 1048576
+    },
+    "authority_template_bytes": 18237,
+    "actual_authority_byte_pin": "Root fills freeze SHA and hashes full actual file; unchanged 1MiB read cap"
+  },
+  "historical_read_delta": {
+    "scope": "v14 ten observed raw files; all v13 and earlier reads remain unchanged; no raw output embedding",
+    "outer_source_identity_passes": 2,
+    "outer_source_identity_files_per_pass": 10,
+    "outer_source_identity_bytes": 6740020,
+    "compact_oom_passes": 2,
+    "compact_oom_files_per_pass": 10,
+    "compact_oom_bytes": 6740020,
+    "total_new_fullfile_returned_bytes": 13480040,
+    "new_complete_file_EOF_reservations": 40,
+    "normal_full_chunk_read_block_calls": 76,
+    "short_reads_still_charged_to_original_call_cap": true,
+    "charged_to_original_caps": true,
+    "compact_summaries_limit_bytes_each": 16384,
+    "full_raw_files_not_embedded_in_RESULT": true,
+    "no_added_whole_tree_pass": true,
+    "additional_source_and_authority_bytes_reported_in_final_map": true
+  },
+  "retained_v14_summary_cap_bytes": 16384,
+  "new_raw_file_output_embedding": false,
+  "all_partial_reads_and_failures_charged": true,
+  "overall_runtime_returned_bytes_unknown_until_execution": true,
+  "time_and_memory_risk": "-j1 bounds Cargo job concurrency, not arbitrary compiler/linker/buildscript memory or internal threads. It may take longer. No success, 4GiB adequacy, timeout avoidance or old process absence is inferred.",
+  "no_new_checkout_target_cache_copy": true,
+  "no_network_or_install": true,
+  "no_repair_replay": true
+}

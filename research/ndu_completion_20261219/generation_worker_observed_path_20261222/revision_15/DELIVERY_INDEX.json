@@ -1,0 +1,107 @@
+{
+  "schema": "ndu.worker.serial-cargo-oom-v14-successor.delivery.v15",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "source-only frozen; Root owns host/publication/one H",
+  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/validation_run_v1",
+  "source_manifest": {
+    "relative": "worker_serial_cargo_v15/SOURCE_MANIFEST.json",
+    "blob_sha": "5f59e4da66933bf45d67bd5f78d35e24360a7aa0",
+    "bytes": 6101,
+    "sha256": "7c59afa7b3f41d6a5d95b8b1c5cee4c3caa9df322f26f3537cedc07929a51620",
+    "lines": 39,
+    "full_readback": "full_equal"
+  },
+  "source_freeze": {
+    "relative": "worker_serial_cargo_v15/source_v1/SOURCE_FREEZE.json",
+    "blob_sha": "d64c7443fae6a0f86bca6f0beb71ecaad5a02aa7",
+    "bytes": 34764,
+    "sha256": "22560da830def41c67c4ca24cd38fa5fa940271867f17c3494a69444605b9af2",
+    "lines": 207,
+    "full_readback": "full_equal"
+  },
+  "materialization_map": {
+    "relative": "worker_serial_cargo_v15/MATERIALIZATION_MAP.json",
+    "blob_sha": "b8334f01716d04accf7783fe287a07b366645fe3",
+    "bytes": 43927,
+    "sha256": "87656c4904a4295aada6425a041d0fa6d11dc9d14c526f9e0c7c05c07ec66c58",
+    "lines": 84,
+    "full_readback": "full_equal"
+  },
+  "request_template": {
+    "relative": "worker_serial_cargo_v15/REQUESTS.json",
+    "blob_sha": "811303b52eacce4ccedf41f727de8737dbc4300c",
+    "bytes": 19677,
+    "sha256": "d3852b274876d42b32efafa02e14c1a34f448a2ea4d37887688d14ec1f58d57d",
+    "lines": 512,
+    "full_readback": "full_equal"
+  },
+  "authority_template": {
+    "relative": "worker_serial_cargo_v15/source_v1/BUILD_AUTH.template.json",
+    "blob_sha": "98a3b0b6702ccf332554c495ebb4bc4d7124eac8",
+    "bytes": 18237,
+    "sha256": "a7a0f5afafacb5f002ee5f90419ff53dd6567afe01a657ad0fefef8fc83c9c88",
+    "lines": 536,
+    "full_readback": "full_equal"
+  },
+  "authority_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/transport_v1/BUILD_AUTH.json",
+  "authority_Root_fill_fields": [
+    "source_freeze_sha256"
+  ],
+  "parent_source_ref": "3c6956d6c60504912cb10ead31bc87dd20c4e0d9",
+  "parent_source_index": "a16eabfd1d7d9adf3adc75ec7de1486f337c0a29",
+  "actual_v14_ref": "96f08eb8e41982e34d567b293fdb1e94cecf1549",
+  "actual_v14_H": {
+    "job_id": "1a2aeb55947-d253-29212",
+    "request_digest": "c9ee7a47842ded3519533807aea6c70b8997de89a4771d15bf8c8c9587a508cc",
+    "exit_code": -15,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": true
+  },
+  "actual_v14_cause": {
+    "publication": "96f08eb8e41982e34d567b293fdb1e94cecf1549",
+    "unit": "hepta-runtime-job-1a2aeb55947-d253-29212.service",
+    "invocation": "eeb7cdaa0d754e69a48503c5587fa489",
+    "unit_result": "oom-kill",
+    "memory_peak_bytes": 4294967296,
+    "memory_swap_peak_bytes": 0,
+    "journal": {
+      "blob": "4de806f105bfc962edb6d3f80a5f2964e822ae30",
+      "bytes": 7552,
+      "sha256": "00d06692d02b7aa8509afba9c78462d6dec27516eb19edef51c380d05ec7db9b",
+      "records": 5
+    },
+    "exact_signal_sender_directly_observed": false
+  },
+  "actual_v14_compile_complete": false,
+  "actual_v14_profile_passed": 6,
+  "actual_v14_compile_group_absence": null,
+  "source_evidence": {
+    "relative": "worker_serial_cargo_v15/READ_IDENTITIES.json",
+    "blob_sha": "6cc65b60b59e2dbc3f0f0e06fb967645895d3cb1",
+    "bytes": 21660,
+    "sha256": "a3c05baa2923c7f1fd9b9bb173246d1dce19de9348c27eb5dc83b385fed6ab3f",
+    "lines": 500,
+    "full_readback": "full_equal"
+  },
+  "core_index": {
+    "relative": "worker_serial_cargo_v15/CORE_INDEX.json",
+    "blob_sha": "368093245db3a81b4c86faad316b3c8174fba5c8",
+    "bytes": 10815,
+    "sha256": "0706f0a821ec8819c9d453c2ba49af278853d8a76af51b551ca1675340b8b853",
+    "lines": 286,
+    "full_readback": "full_equal"
+  },
+  "core_delta": {
+    "relative": "worker_serial_cargo_v15/CORE_DELTA.patch",
+    "blob_sha": "9451ba196310cbd3fc95a7305bc630fad85f5b43",
+    "bytes": 22123,
+    "sha256": "c42c6046e1a71c57c3b31998f71752839101c43f455313bbbcd458ba9eaa1b41",
+    "lines": 326,
+    "full_readback": "full_equal"
+  },
