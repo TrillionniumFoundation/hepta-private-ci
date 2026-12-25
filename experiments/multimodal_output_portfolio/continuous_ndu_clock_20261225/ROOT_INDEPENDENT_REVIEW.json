@@ -1,0 +1,61 @@
+{
+  "schema": "hepta-continuous-ndu-clock-independent-root-review-v1",
+  "reviewer": "root",
+  "source": {
+    "theory_bytes": 34570,
+    "theory_sha256": "f2ef96449639dcb0d27db41f0c8a89bc2e12623f87b7d01461766e1db95e58a5",
+    "manifest_sha256": "63eeaf089187679c5f50b6122299100d8eea8321c554aa781a78b50cb35260e6",
+    "complete_text_read": true
+  },
+  "outcome": "No blocking defect found in the stated real-valued operator, common-constant-risk BSDE and conditional classical-control verification results.",
+  "checked": [
+    {
+      "item": "global weighted child monotonicity",
+      "result": "The attained maximum of |tanh(z)|*sech(z)^2 is 2/(3*sqrt(3)); both derivative numerators give the stated necessary and sufficient threshold. The uniform [1/16,15/16],A<=1/4 margin is strictly above one quarter."
+    },
+    {
+      "item": "distinct sensitivity domains",
+      "result": "Derivative sum is 1/D, whereas the symmetric-child example leaves the probability derivative unbounded with child span. No global probability sensitivity is inferred from global child monotonicity."
+    },
+    {
+      "item": "clock and diffusion consistency",
+      "result": "rho/kappa and running reward scale by h; normalized innovation is order sqrt(h), so tanh-squared already supplies order h. Nonuniform Bernoulli increments are centered with the correct unit variance. The factorization in equation3.5 and rank-one/multidirection distinction are correct."
+    },
+    {
+      "item": "BSDE construction",
+      "result": "The weighted H2 Picard contraction holds for lambda>2L. The bounded-slope comparison gives both exponential barriers; clipping is inactive. The inverse transformation gives bounded Y and H2 Z. Uniqueness uses a compact interval covering both bounded solutions without assuming the common barrier for the second solution."
+    },
+    {
+      "item": "zero risk parameter",
+      "result": "A=0 uses a separate clipped cubic construction and two linear barriers, not division by beta=0."
+    },
+    {
+      "item": "HJB verification",
+      "result": "The nonnegative residual is minus the fixed-action PDE expression. The transformed candidate has F-beta*U*residual, so U_actual>=U_candidate and Y_actual<=v. An admissible maximizing feedback and closed-loop well-posedness are explicit additional assumptions."
+    },
+    {
+      "item": "manufactured candidate",
+      "result": "The derivatives and source term cancel in the declared PDE. The exact-real smooth-grid order argument is conditional on exact arithmetic. No grid/protocol/observed error is represented as executed."
+    }
+  ],
+  "clarification": {
+    "item": "conditional supremum",
+    "required_interpretation": "When F_t contains nontrivial initial information and Y_t^alpha is random, equation5.5 denotes the conditional essential supremum. In a deterministic restarted Markov setup it is the ordinary scalar value. The displayed upper-bound and attaining-selector proof establishes this interpretation.",
+    "changes_to_original_source": 0
+  },
+  "source_binding": {
+    "commit": "4a0aba521262405c5d91f99ee01d14c84868e449",
+    "path": "experiments/multimodal_output_portfolio/weighted_implicit_feedback_20261225/weighted_implicit_feedback.py",
+    "whole_source_read": true,
+    "byte_identical_to_previously_read_42d4bcf2_upstream": true,
+    "original_h1_validator_unchanged": true
+  },
+  "limits": [
+    "No general variable-A or jump/reset/age existence or comparison theorem",
+    "No original full400 continuous limit or float error guarantee",
+    "No general HJB smooth-solution existence or automatic measurable-selector admissibility",
+    "No global external CE dynamic constraint is solved by the unconstrained HJB",
+    "No grid, solver, model, training or data execution"
+  ],
+  "scientific_execution": 0
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.continuous-ndu-clock.provenance.v1",
+  "client_date": "2026-12-25",
+  "author_role": "ndu_theory",
+  "mode": "new text-only mathematical manuscript and static file/hash preparation",
+  "source_only_operations": [
+    "primary-source browsing",
+    "immutable Git file reading",
+    "create-only native rog file writes",
+    "UTF-8/JSON checks, byte identities and ZIP readback",
+    "official Library file transfer"
+  ],
+  "scientific_imports": 0,
+  "model_calls": 0,
+  "solver_calls": 0,
+  "grid_calls": 0,
+  "training_calls": 0,
+  "primary_sources": [
+    {
+      "title": "Backward Stochastic Differential Equations and Viscosity Solutions of Systems of Semilinear Parabolic and Elliptic PDEs of Second Order",
+      "author": "Etienne Pardoux",
+      "url": "https://www.i2m.univ-amu.fr/perso/etienne.pardoux/_media/geilo.pdf",
+      "read_sections": [
+        "Section1 assumptions",
+        "Theorem1.2",
+        "Theorem1.6",
+        "classical PDE-BSDE connection"
+      ],
+      "citation_refs": [
+        "turn918837511view0",
+        "turn363189675view1",
+        "turn363189675view2"
+      ],
+      "use": "Lipschitz BSDE foundation; manuscript supplies its needed special-case construction and original transformation/barriers"
+    },
+    {
+      "title": "Convergence of approximation schemes for fully nonlinear second order equations",
+      "authors": [
+        "Guy Barles",
+        "Panagiotis E. Souganidis"
+      ],
+      "year": 1991,
+      "doi": "10.3233/ASY-1991-4305",
+      "url": "https://journals.sagepub.com/doi/10.3233/ASY-1991-4305",
+      "citation_refs": [
+        "turn363189675view0"
+      ],
+      "use": "conditional monotone/stable/consistent plus comparison convergence framework; no general comparison proof claimed"
+    }
+  ],
+  "repository_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "4a0aba521262405c5d91f99ee01d14c84868e449",
+    "directory": "experiments/multimodal_output_portfolio/weighted_implicit_feedback_20261225",
+    "files": [
+      {
+        "path": "weighted_implicit_feedback.py",
+        "git_blob": "20076b640b1f7aacb68f6b67580d5655d2917573",
+        "reported_bytes": 16665
+      },
+      {
+        "path": "THEORY_ZH.md",
+        "git_blob": "0e448a34cdba48adc7878a9575b21ece9ec5bf8b",
+        "reported_bytes": 12208
+      }
+    ],
+    "scope": "read-only identity and formula audit, no import or repeat of existing qualification"
+  },
+  "originality_scope": "Clock-family/global child derivative refinement and this bounded common-A proof assembly; standard BSDE and viscosity tools are attributed. Existing Hepta/non-entropic/conditional-law work is not claimed anew."
+}
