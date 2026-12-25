@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.native35.failed-v3.root-review.v1",
+  "source_commit": "aca44a66524e3b900035b024fcbf0b0ee60f5ad8",
+  "authority_commit": "37538e162fbf57b50740d0c897de049ad2ab1301",
+  "job_id": "1a2af8d6cf7-d253-2a541",
+  "request_digest": "6f7227351d2d4313d0baf8157233f8e8f9beb0d6b6b26ebd53c01f1a73674b10",
+  "passed": false,
+  "first_error": {
+    "message": "actual_expected_exit",
+    "type": "RuntimeError"
+  },
+  "Cargo_calls": 1,
+  "actual_owner_attempts": 1,
+  "actual_started_count": 1,
+  "passed_cases": 0,
+  "install_complete": true,
+  "install_writes": 54,
+  "install_written_bytes": 719819,
+  "source_tree": {
+    "files": 10494,
+    "bytes": 110737394,
+    "sha256": "37d0a16d92bdd721b94019d41443c37407d188c51b548f34c37c5320493a951f"
+  },
+  "failure": "Rust reports five E0308/E0277 errors at three call sites in native_generation_continuation_loop_tests.rs: u8 dispatch counts are compared with usize lengths or passed to Iterator::take.",
+  "fix_commit": "e8f6bfc1d5fda89772c65f048feb27b22376d908",
+  "fix_scope": "Three lossless usize::from(dispatches) conversions; no test expectation changes.",
+  "native_fix_applied_at_this_review": false,
+  "required_successor": "Resume the installed tree after exact one-file repair; preserve v3 failure and old backups. Do not replay original installer or call tests passed."
+}
