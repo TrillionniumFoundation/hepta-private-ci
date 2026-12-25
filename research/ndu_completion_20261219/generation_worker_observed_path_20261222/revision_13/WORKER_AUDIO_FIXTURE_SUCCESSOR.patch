@@ -478,3 +478,103 @@
              if strict:
 @@ -172,7 +173,7 @@
      def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_fourteen_root_meter_sample_cap")
++                "same_fifteen_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -200,10 +201,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+-                "old_assets_bytes": old, "fourteen_roots": [str(root),
++                "old_assets_bytes": old, "fifteen_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
+-                "scope": "complete fourteen-root observation, sampled not atomic"}
++                "scope": "complete fifteen-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -217,9 +218,9 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v12", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v13", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+-                "active_v6_plus_new_v12_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
++                "active_v6_plus_new_v13_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+--- a/worker_proc_observation.py
++++ b/worker_proc_observation.py
+@@ -21,7 +21,8 @@
+          "hepta-runtime-job-1a2adadcc24-d253-27436.service",
+          "hepta-runtime-job-1a2add19e00-d253-27838.service",
+          "hepta-runtime-job-1a2adec04af-d253-27b47.service",
+-         "hepta-runtime-job-1a2ae1653c2-d253-28017.service")
++         "hepta-runtime-job-1a2ae1653c2-d253-28017.service",
++         "hepta-runtime-job-1a2ae4441ed-d253-28524.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+@@ -32,6 +33,7 @@
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12"),
+          Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -32,7 +32,7 @@
+         opened = os.fstat(stream.fileno())
+         if boot_stamp(opened) != boot_stamp(before):
+             raise RuntimeError("bootstrap_opened_identity")
+-        if before.st_size + 1 > 4194304 - BOOT["returned_bytes"] or BOOT["read_calls"] >= 64:
++        if before.st_size + 1 > 4194304 - BOOT["returned_bytes"] or BOOT["read_calls"] >= 65:
+             raise RuntimeError("bootstrap_read_budget")
+         BOOT["read_calls"] += 1
+         data = stream.read(before.st_size + 1)
+@@ -68,6 +68,8 @@
+     if sha256(raw).hexdigest() != sys.argv[1]:
+         raise RuntimeError("execution_source_freeze")
+     binding = json.loads(raw)
++    if len(binding["files"]) != 63 or len(binding["external_files"]) != 63:
++        raise RuntimeError("fixed_v13_63_payloads_and_63_external_inputs")
+     binding["_freeze_pin"] = {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+     content = {}
+     for name, pin in binding["files"].items():
+@@ -81,6 +83,8 @@
+     helper = boot_read(OWNED, 65536)
+     if {"bytes": len(helper), "sha256": sha256(helper).hexdigest()} != OWNED_PIN:
+         raise RuntimeError("original_owned_command_pin")
++    if BOOT["read_calls"] != 65:
++        raise RuntimeError("fixed_v13_freeze_payloads_original_owner_65_reads")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs", "compiler_epoch",
+--- a/HOST_RUNTIME_EPOCH.json
++++ b/HOST_RUNTIME_EPOCH.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.worker.host-runtime-epoch.v8",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13",
+   "diagnostic_root": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1",
+   "publication": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+   "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/compiler_profile_diagnostic_v1/actual_v1/",
