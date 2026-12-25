@@ -107,7 +107,7 @@ impl AuthBusAuthorityStore {
 
 async fn count(
     connection: &mut sqlx::SqliteConnection,
-    query: &str,
+    query: &'static str,
 ) -> Result<u64, AuthBusAuthorityError> {
     let value: i64 = sqlx::query_scalar(query)
         .fetch_one(connection)
