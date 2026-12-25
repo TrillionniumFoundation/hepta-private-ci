@@ -1,0 +1,24 @@
+{
+  "schema": "hepta-shared-policy-qualification-protocol-v1",
+  "source": {
+    "file": "qualify_shared_policy.py",
+    "sha256": "95b51b438839ca4031487e19a5e3b17d3bb54f295ad89ddb15f13cc94a9c240c",
+    "bytes": 10087
+  },
+  "cases": [
+    "opposite_signal_laws",
+    "aligned_signal_laws",
+    "hidden_opposite_priors"
+  ],
+  "common_history_policy_trees": 15,
+  "laws": 2,
+  "law_identity_observable": false,
+  "all_loss_atom_pairs": true,
+  "objective": "maximize minimum law J subject to three parent budgets for each law",
+  "all_feasible_LPs": "exact recovered primal and exact corrected dual",
+  "all_infeasible_LPs": "exact separating nonnegative multiplier witness",
+  "global_gap_limit": "1/1000000000",
+  "new_checkpoints": 0,
+  "new_Hepta_worlds": 0,
+  "gradient_steps": 0
+}

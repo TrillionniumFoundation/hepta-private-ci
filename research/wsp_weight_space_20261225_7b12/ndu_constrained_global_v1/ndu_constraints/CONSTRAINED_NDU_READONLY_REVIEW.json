@@ -1,0 +1,41 @@
+{
+  "schema": "hepta-constrained-ndu-independent-readonly-review-v1",
+  "reviewer": "/root/wsp_math_ndu_1225",
+  "files": {
+    "CONSTRAINED_GLOBAL_NDU.zh.md": {
+      "bytes": 9339,
+      "sha256": "05ba53b4b7316041a0fde2fe7e6e033d5a853b76ac103c7bd1fd790f6afeaea2"
+    },
+    "qualify_constrained_ndu.py": {
+      "bytes": 17181,
+      "sha256": "0df290ed2f8524798f224983839e22a8e41167a1d954e4a8b93be8929dd027ed"
+    },
+    "CONSTRAINED_NDU_QUALIFICATION.json": {
+      "bytes": 52779,
+      "sha256": "2630cc31a6355bd6d528db9ca21f2e88fbce4d9377ee772f1cafae53dd5a95d2"
+    }
+  },
+  "completed": true,
+  "blocking_defect_found": false,
+  "new_solver_executions": 0,
+  "new_Hepta_worlds": 0,
+  "new_model_forwards": 0,
+  "new_gradients": 0,
+  "checks": [
+    "Fixed-eta risk witness, objective, terminal-call counting, and occupancy flow signs agree.",
+    "For fixed law and sufficient observable state, randomized Markov recovery by occupancy normalization preserves law and all terminal statistics.",
+    "Finite terminal-loss atom theorem is valid in both directions: choose the feasible policy VaR for equality; any fixed-eta feasible witness bounds actual CVaR from above.",
+    "Compact occupancy set and continuous finite-support CVaR justify attainment when feasible. Infeasible eta values cannot use the unconstrained Lipschitz interpolation rule.",
+    "Exact reference vertex enumeration support<=4 follows from one simplex equality plus three active inequalities; enumeration includes smaller supports and degenerate vertices.",
+    "Numeric maximization dual sign conversion and nonnegative multiplier projection are correct. Exact positive residual times H+1 gives an upper bound on the original rational LP.",
+    "Numeric action masses are not assumed feasible: clipping/normalization yields a policy and exact replay independently measures all three budgets.",
+    "For the two-law extension, a single root mixture over all deterministic observable-history trees implements the same law-independent strategy. Perfect recall includes the agent private random seed, so every behavioral history strategy has such a finite mixture.",
+    "For each shared mixture choose each law own VaR atom. The Cartesian-product witness gives all risk budgets simultaneously, and min-law objectives become equal simultaneously. Conversely every threshold tuple with feasible mixture bounds each true law J from below.",
+    "The common-history extension is only a mathematical result here; the six executed cases do not qualify its implementation."
+  ],
+  "scope_conditions": [
+    "World/context labels may separate policy decisions only when genuinely observable, as the document states.",
+    "A shared policy must keep posterior computation and state encoding fixed across evaluation laws; law-specific occupancy policies or switching to the evaluation law posterior would violate the shared-policy theorem.",
+    "Exact finite-policy reference is a small synthetic qualification; it does not establish realizability by the Hepta 159 greedy head or generalization to new worlds."
+  ]
+}

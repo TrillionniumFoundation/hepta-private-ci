@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-constrained-ndu-qualification-protocol-v1",
+  "source": {
+    "file": "qualify_constrained_ndu.py",
+    "bytes": 17181,
+    "sha256": "0df290ed2f8524798f224983839e22a8e41167a1d954e4a8b93be8929dd027ed"
+  },
+  "scope": "synthetic arithmetic qualification before actual checkpoint planning",
+  "cases": [
+    "noisy_half_read",
+    "randomization_required",
+    "three_budget_case",
+    "redundant_read_is_removable",
+    "eta_feasibility_is_not_Lipschitz",
+    "two_world_shared_eta"
+  ],
+  "objective": "mean - 1/4 pooled CVaR95(loss) - 1/100 decisions including terminal",
+  "budgets": "all three parent metrics, fixed from constructed parent",
+  "comparison": "exact policy-mixture vertex enumeration versus numerical occupancy LP plus exact dual residual bounds and exact normalized-policy replay",
+  "max_support": 4,
+  "numeric_dual_gap_threshold": "1/10000000",
+  "entropy_calls": 0,
+  "new_Hepta_worlds": 0,
+  "new_checkpoints": 0,
+  "reparameterization_or_tuning_after_results": false
+}

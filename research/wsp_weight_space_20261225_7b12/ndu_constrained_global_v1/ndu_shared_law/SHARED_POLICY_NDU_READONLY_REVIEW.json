@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-shared-policy-ndu-independent-readonly-review-v1",
+  "completed": true,
+  "blocking_defect_found": false,
+  "files": {
+    "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/root/ndu_shared_law/qualify_shared_policy.py": {
+      "bytes": 10087,
+      "sha256": "95b51b438839ca4031487e19a5e3b17d3bb54f295ad89ddb15f13cc94a9c240c"
+    },
+    "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/root/ndu_shared_law/SHARED_POLICY_NDU.zh.md": {
+      "bytes": 5993,
+      "sha256": "6d5284405e5ec7612083c8ed6fb967b378ffcfb9cc214398776938b8df3276c2"
+    },
+    "/tmp/wsp-7b12-preservation/SHARED_LAW_QUALIFICATION.json": {
+      "bytes": 441313,
+      "sha256": "f7b422ba557758c7cf0e32984c8da868ba74fc81bb618bc7aaa8ed021eead35a"
+    }
+  },
+  "new_solver_executions": 0,
+  "new_Hepta_data": 0,
+  "new_model_calls": 0,
+  "checks": [
+    "All 15 policy trees have fixed observed-signal action maps across both laws; coefficients alone change. In these three fixtures both signal branches have positive mass, so positional branch maps are identical across laws.",
+    "Fixed threshold pair LP has six budget inequalities plus two common epigraph inequalities. Mean, calls, hinge, and gamma eta coefficient signs are correct.",
+    "Exact active-set primal reconstruction checks simplex, nonnegative weights, and every original rational inequality. Failure to find a basis fails closed.",
+    "Free t requires exact epigraph multiplier mass one. Normalization plus y=max negative weighted column makes an exact feasible dual; no bounded-variable residual shortcut is used.",
+    "Infeasible status alone is not accepted. Exact nonnegative z and min_i G_i^T z > b^T z prove separation from the simplex.",
+    "Max of all finite-pair exact dual upper bounds bounds global robust J. Feasible candidate true worst J supplies a valid lower bound even when its fixed eta epigraph is slack.",
+    "The finite Cartesian-product VaR proof and common randomized strategy mixture are valid. Each law must evaluate the same observable-history policy, including the same posterior/decoder mapping if one is used."
+  ],
+  "scope_caveats": [
+    "The generic successors helper omits zero-probability observations. execute_tree asserts branch count, so these fixtures are safe, but extension to degenerate signal laws must preserve explicit observation labels rather than use compressed positional branch order.",
+    "This is an exact small synthetic qualification, not a test of real-model 159 realizability, private-input restoration, or new-world generalization."
+  ]
+}
