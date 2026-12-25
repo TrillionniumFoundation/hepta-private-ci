@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.joint-affine-golden-production-plan.v1",
+  "status": "source-only plan; no golden values produced; no model or Native test executed",
+  "source_model": {
+    "published_ref": "8977e83d89fc0b2e7e74c2ed6f025adb096f5dfc",
+    "archive_index_blob": "d7ab03cebc57c4b5d3bfcda4efd45454e91c39c9",
+    "relative": "fit_11/model_affine_markov/model.json",
+    "bytes": 413193,
+    "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d",
+    "member_bytes_read_in_this_agent": false,
+    "selection": "first pre-existing registered fit 11; no efficacy-based choice"
+  },
+  "existing_export_chain": {
+    "torch_export": {
+      "path": "tools/hcsn/digital_joint_20261102/joint_model.py",
+      "blob": "a510c0655da759107607e16b79ff9c47aaa6ae8e",
+      "symbol": "Policy.export",
+      "scope": "original exporter already emitted the immutable affine model; no retraining or reconstructed state_dict"
+    },
+    "numpy": {
+      "path": "tools/hcsn/digital_joint_20261102/joint_deploy.py",
+      "blob": "2932f1207d7a4a70e5eaddc976f23d088daa0de6",
+      "symbols": [
+        "NumpyPolicy",
+        "represent",
+        "predict"
+      ]
+    },
+    "fixture_producer": {
+      "path": "tools/hcsn/digital_joint_20261102/joint_inference_package.py",
+      "blob": "ffe807050e13924b0d97f39e776f4c97dd99cc8b",
+      "sha256": "d3314a8fd13a1363afc39413ea81d4f01c71ea4a7b2268cdef499777c957958c",
+      "symbol": "fixture_rows",
+      "expected_rows": 14,
+      "source_scope": "two directly constructed completed-observation histories, seven boundaries each, same public schedule; no packet/evaluator/cohort reads"
+    }
+  },
+  "steps": [
+    "Root obtains exactly the existing 413193-byte affine JSON from the archived member, verifies original SHA and records artifact/source/runtime pins. No interpolation, regenerated weights or substitute fit.",
+    "Run only original fixture_rows(), retain all 14 returned public/state objects exactly; require a single common public object and retain every state index, including duplicate initial state by index.",
+    "Construct original NumpyPolicy from the exact JSON and call predict once for each of the 14 rows. Save q[6], belief, mass[33], bank[9], logit as finite returned numeric values with source/runtime/input provenance.",
+    "Create-only write affine_markov.json as an exact byte copy of the input and states_affine.json with schema joint-affine-golden-v1, source_model_sha256, public, 14 states, and 14 family/index/prediction rows. Re-read full output bytes and pin; source/model first/last identities must match.",
+    "Only after producer actual succeeds, Root separately compiles the existing real Native policy crate and runs the added affine regression against these actual files. Retain the old three-family golden test and its original fixture unchanged."
+  ],
+  "proposed_output_root": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v1",
+  "proposed_outputs": [
+    "affine_markov.json",
+    "states_affine.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "work": {
+    "training": 0,
+    "backward": 0,
+    "optimizer_updates": 0,
+    "new_initialization": 0,
+    "new_CTMC_expm": 0,
+    "fullhx_calls": 0,
+    "world_generation": 0,
+    "predictions": 14,
+    "policy_families": 1,
+    "cohorts_read": 0
+  },
+  "inherited_test_tolerance": 5e-12,
+  "actual_runtime": null,
+  "actual_H": null,
+  "actual_output_pins": null,
+  "genuine_existing_evidence": {
+    "current_rust_test": {
+      "blob": "fed6b863a7f0efca8e40cb28309b57250f35886c",
+      "families": [
+        "renewal",
+        "full_markov",
+        "gru"
+      ]
+    },
+    "build_receipt": {
+      "blob": "370d8c58c244f9e5e44a79f50ffc348c4914e1a9",
+      "fixture_paths": [
+        "full_markov.json",
+        "gru.json",
+        "renewal.json",
+        "states.json"
+      ],
+      "affine_fixture_bound": false
+    },
+    "historical_frozen_qualification_summary": {
+      "blob": "da628499ded2d38fbd9e608481778214b79d1daa",
+      "bytes": 26902,
+      "sha256": "8fa3fa420f9324f0c936cde220b43283498d98b0817f83ca0446a870a3a64600",
+      "all_models": 20,
+      "affine_models": 5,
+      "affine_cases": 20,
+      "scope": "summary and producer source were read; all raw episode archives not re-decoded in this task"
+    },
+    "historical_exact_qualifier_source": {
+      "blob": "53b23b49710aabf2a525abc4a9df5d1429b2fef9",
+      "sha256": "7fbf58e480abda16af3549f6db0c106f7c48ff6bc3e234132470519bb91ce7d5"
+    },
+    "full_owner_qualifier_source": {
+      "blob": "72ec79805ad918a680bafab0b2dd33ab7630e168",
+      "sha256": "50c10b172f36583505769a6e23b3c5f553e0ad012b3d80f60994c1ee2454222e"
+    }
+  },
+  "limits": "A new golden is a paid numerical producer result, not a fabricated constant. The old three-family states.json cannot be relabelled as affine, and a filter yielding zero affine rows is a failure. This qualification does not activate a production provider or establish entropic/continuum efficacy."
+}
