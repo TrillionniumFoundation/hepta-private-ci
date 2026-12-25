@@ -1045,6 +1045,9 @@ pub use frozen_stem_v4::canonical_stem_source_digest_v4;
 
 #[path = "model_worker_generation.rs"]
 mod generation;
+pub use generation::GenerationEncoderBindingV1;
+pub use generation::GenerationEncoderErrorV1;
+pub use generation::GenerationEncoderStepReceiptV1;
 pub use generation::GenerationOutputValidatorV1;
 pub use generation::GenerationWorkerErrorV1;
 pub use generation::GenerationWorkerEvidenceV1;
