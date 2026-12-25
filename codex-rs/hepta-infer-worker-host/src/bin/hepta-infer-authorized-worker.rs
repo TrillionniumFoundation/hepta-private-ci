@@ -60,6 +60,14 @@ async fn main() -> Result<()> {
         ) {
             return Err("native record export or persistence requires hepta-infer-worker".into());
         }
+        // Durable capture uses the direct worker journal and has no signed
+        // actor/output-policy port. Refuse it before opening any owner state.
+        if matches!(
+            flag.as_str(),
+            "--native-capture-config" | "--native-capture-config-digest" | "capture-decision"
+        ) {
+            return Err("native capture and capture-decision require hepta-infer-worker".into());
+        }
         let value = arguments.next().ok_or("missing argument value")?;
         match flag.as_str() {
             "--execution-trust-store" => trust_path = Some(PathBuf::from(value)),
@@ -86,6 +94,9 @@ async fn main() -> Result<()> {
             print_help();
             return Ok(());
         }
+        native_cli::Invocation::Decision(_) => {
+            return Err("native capture and capture-decision require hepta-infer-worker".into());
+        }
         native_cli::Invocation::Run(options) => *options,
     };
     let trust_path = required_absolute(trust_path, "--execution-trust-store")?;
@@ -108,9 +119,13 @@ async fn main() -> Result<()> {
         capture_record_path: _,
         remember_dev_owner: _,
         final_use_authority_config,
+        native_capture_config,
         intelligence,
         timeout_ms,
     } = options;
+    if native_capture_config.is_some() {
+        return Err("native capture and capture-decision require hepta-infer-worker".into());
+    }
     let agent_id = AgentId::parse(agent_id)?;
     let trust: TrustStoreDocument =
         read_owner_only_json(&trust_path, "execution trust store", MAX_DOCUMENT_BYTES)?;
@@ -262,6 +277,6 @@ fn unix_time_ms() -> Result<u64> {
 
 fn print_help() {
     println!(
-        "hepta-infer-authorized-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal ABSOLUTE_PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON --execution-trust-store ABSOLUTE_JSON --execution-authority-bundle ABSOLUTE_JSON [--output-protector-config ABSOLUTE_JSON] [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--writer-ordinary-capacity N --writer-terminal-capacity N --writer-record-observation-capacity N --writer-reply-timeout-ms N --writer-shutdown-timeout-ms N]\nReads one prompt from stdin. Requires the exact four-authority execution plan plus the independent final-use authority. The existing hepta-infer-worker entrypoint retains its current interface."
+        "hepta-infer-authorized-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal ABSOLUTE_PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON --execution-trust-store ABSOLUTE_JSON --execution-authority-bundle ABSOLUTE_JSON [--output-protector-config ABSOLUTE_JSON] [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--writer-ordinary-capacity N --writer-terminal-capacity N --writer-record-observation-capacity N --writer-reply-timeout-ms N --writer-shutdown-timeout-ms N]\nReads one prompt from stdin. Requires the exact four-authority execution plan plus the independent final-use authority. The existing hepta-infer-worker entrypoint retains its current interface. Native capture configuration and capture-decision require that entrypoint."
     );
 }
