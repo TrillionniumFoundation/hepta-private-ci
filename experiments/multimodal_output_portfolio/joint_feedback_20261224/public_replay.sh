@@ -103,4 +103,5 @@ python3 signal_exact.py
 python3 signal_quadratic.py
 sha256sum --check checks.signal
 
+python3 verify_elicit.py
 echo "Public replay passed"

@@ -1024,3 +1024,7 @@ python3 verify_closure.py
 ~~~
 
 [公开复算入口](public_replay.sh)在临时副本编译 Python、运行归档检查和小例，最后重建两个信号文件做字节比较。以 bash public_replay.sh 启动。AV_CACHE 下需有本机的 cpu、hx、rollsrc 和 restartsrc 依赖目录，参见上文。可只准备这些依赖，无需把音视频和真实权重加入归档。临时目录单独建立，检查结束自动清理。该流程不提交计算任务，也不修改任何线上服务。
+
+## 48　偏好信息定价
+
+只需要公开归档中的两种整数上界、原始复评分数和 Python 标准库。只读复核用 python3 verify_elicit.py，含小例穷举和完全揭示时的平段核对。重新生成时在新副本中为 elicit-orders.json 和 elicit-results.json 留空输出位置，依次运行 python3 elicit.py 和 python3 elicit_eval.py。
