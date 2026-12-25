@@ -1,0 +1,12 @@
+--- a/codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_tests.rs
+@@ -21,6 +21,9 @@
+ #[path = "cell_sequence_generation_cases.rs"]
+ mod cases;
+ 
++#[path = "native_generation_binding_tests.rs"]
++mod native_binding;
++
+ struct CellFixture {
+     host: Host,
+     base: SequenceReaderProviderV1,

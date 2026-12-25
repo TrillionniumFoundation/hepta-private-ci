@@ -1,0 +1,95 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+@@ -12,6 +12,7 @@
+ use super::NativeRunOutput;
+ use super::NativeRunStatus;
+ use super::Result;
++use super::generation::binding::NativeGenerationStepGateV1;
+ 
+ /// Explicit local capacity policy; the first request pins the journal's limit.
+ /// This limits admitted runs, not provider tokens, billing or device memory.
+@@ -48,6 +49,7 @@
+             prompt,
+             context_query,
+             /*intelligence*/ None,
++            /*step_gate*/ None,
+             cancellation,
+         )
+         .await
+@@ -70,11 +72,25 @@
+             prompt,
+             context_query,
+             Some(&intelligence),
++            /*step_gate*/ None,
+             cancellation,
+         )
+         .await
+     }
+ 
++    pub(super) async fn run_generation_native(
++        &self,
++        control: &mut DurableInferenceControl,
++        admission: NativeAdmission,
++        prompt: String,
++        step_gate: Option<&mut NativeGenerationStepGateV1<'_>>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeRunOutput> {
++        self.run_bound(
++            control, admission, prompt, None, None, step_gate, cancellation,
++        ).await
++    }
++
+     async fn run_bound(
+         &self,
+         control: &mut DurableInferenceControl,
+@@ -82,6 +98,7 @@
+         prompt: String,
+         context_query: Option<String>,
+         intelligence: Option<&NativeIntelligenceRunBinding>,
++        mut step_gate: Option<&mut NativeGenerationStepGateV1<'_>>,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeRunOutput> {
+         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
+@@ -93,19 +110,27 @@
+         {
+             return Err("context query must contain 1..2048 bytes".into());
+         }
++        if step_gate.is_some() && (intelligence.is_some() || context_query.is_some()) {
++            return Err("native per-step and Agentd context bindings require a separate joint contract".into());
++        }
++        let original_payload_digest = native_source_payload_digest(
++            &prompt, &context_query, &self.config.agentd_socket,
++            self.config.timeout.as_millis(), intelligence,
++        )?;
++        let payload_digest = match step_gate.as_ref() {
++            Some(gate) => gate.source_payload_digest(&original_payload_digest)?,
++            None => original_payload_digest.clone(),
++        };
+         let request = NativeRequest {
+             request_id: admission.request_id,
+             principal_id: self.config.agent_id.to_string(),
+             worker_generation: self.config.generation,
+             model: self.config.model.clone(),
+-            payload_digest: native_source_payload_digest(
+-                &prompt,
+-                &context_query,
+-                &self.config.agentd_socket,
+-                self.config.timeout.as_millis(),
+-                intelligence,
+-            )?,
++            payload_digest,
+         };
++        if let Some(gate) = step_gate.as_deref_mut() {
++            gate.bind_native(&request, &prompt, admission.maximum_in_flight, &original_payload_digest)?;
++        }
+         let record = control.reserve_native(request, admission.maximum_in_flight)?;
+         if let Some(reason) = &record.pre_dispatch_stop {
+             return Err(format!("request stopped before dispatch: {reason}").into());
+@@ -167,6 +192,7 @@
+                 prompt,
+                 context_query,
+                 intelligence,
++                step_gate,
+                 cancellation,
+                 &mut pending_capture,
+             )

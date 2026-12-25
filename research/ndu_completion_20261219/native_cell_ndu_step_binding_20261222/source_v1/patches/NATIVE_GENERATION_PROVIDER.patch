@@ -1,0 +1,108 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation.rs
+@@ -24,6 +24,17 @@
+ pub use profile::NativeGenerationProfileV1;
+ pub use profile::NativeGenerationProfileV2;
+ 
++#[path = "native_generation_binding.rs"]
++pub(super) mod binding;
++pub use binding::NativeGenerationActionEntryV1;
++pub use binding::NativeGenerationBindingFutureV1;
++pub use binding::NativeGenerationFinalUseV1;
++pub use binding::NativeGenerationNduPolicyV1;
++pub use binding::NativeGenerationStepInputsV1;
++pub use binding::NativeGenerationStepProviderV1;
++pub use binding::NativeGenerationStepQueryV1;
++pub use binding::NativeGenerationUseV1;
++
+ #[path = "native_generation_exact_candidate.rs"]
+ mod exact_candidate;
+ pub use exact_candidate::NativeGenerationRunOutputV2;
+@@ -91,6 +102,42 @@
+         profile: NativeGenerationProfileV1,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV1> {
++        self.run_generation_inner(durable, admission, task, profile, None, cancellation).await
++    }
++
++    /// The existing loop with an explicit current-input producer. The default
++    /// CLI has no such producer and retains its rejection guard.
++    pub async fn run_generation_with_provider(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV1,
++        policy: &NativeGenerationNduPolicyV1,
++        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV1> {
++        let provider = provider.ok_or("native per-step provider is unavailable")?;
++        if policy.native_profile() != profile.digest() {
++            return Err("native per-step policy names a different profile".into());
++        }
++        let binding = binding::NativeGenerationBindingSessionV1 {
++            policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
++        };
++        self.run_generation_inner(
++            durable, admission, task, profile, Some(binding), cancellation,
++        ).await
++    }
++
++    async fn run_generation_inner(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV1,
++        mut binding: Option<binding::NativeGenerationBindingSessionV1<'_>>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV1> {
+         if task.is_empty()
+             || task.len() > super::MAX_PROMPT_BYTES
+             || admission.request.request_id.is_empty()
+@@ -120,6 +167,12 @@
+             let decision = control.plan(control.snapshot())?;
+             let prompt = profile.prompt(&task, &decision, &previous)?;
+             let request_id = format!("ndu:{namespace}:{}", decision.version);
++            let query = if binding.is_some() {
++                Some(NativeGenerationStepQueryV1::new(
++                    &self.config, &profile, admission.request.maximum_in_flight,
++                    decision, request_id.clone(), &task, &previous, Some(&prompt),
++                )?)
++            } else { None };
+             control.begin(decision.before)?;
+             let mut step = NativeGenerationStepV1 {
+                 version: decision.version,
+@@ -133,19 +186,23 @@
+                 request_id,
+                 execution: None,
+             };
+-            let execution = match self
+-                .run(
++            let execution = match async {
++                let mut gate = match (binding.as_mut(), query) {
++                    (Some(binding), Some(query)) => Some(binding.prepare(
++                        query, NativeGenerationUseV1::Admission { now_ms: super::unix_time_ms()? },
++                    ).await?),
++                    (None, None) => None,
++                    _ => return Err("native per-step query/provider presence differs".into()),
++                };
++                self.run_generation_native(
+                     durable,
+                     NativeAdmission {
+                         request_id: step.request_id.clone(),
+                         maximum_in_flight: admission.request.maximum_in_flight,
+                     },
+-                    prompt,
+-                    /*context_query*/ None,
+-                    cancellation,
+-                )
+-                .await
+-            {
++                    prompt, gate.as_mut(), cancellation,
++                ).await
++            }.await {
+                 Ok(execution) => execution,
+                 Err(error) => {
+                     let reason = match durable.native_record(&step.request_id) {
