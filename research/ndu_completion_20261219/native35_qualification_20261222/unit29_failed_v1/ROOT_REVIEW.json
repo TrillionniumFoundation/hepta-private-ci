@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.native35.failed-unit29.root-review.v1",
+  "user_date": "2026-12-22",
+  "source_commit": "a176730972bc02984bd6794349beaaf9f28cd5a9",
+  "authority_commit": "33f80a93daa94ced9ffbcd1694b64df4187a4bf5",
+  "result": {
+    "bytes": 1251212,
+    "sha256": "2ebe7b3ae7d7c45f242ba14557906bc263654b5c8ae8db9744745067f8dbbcfc",
+    "fully_read_parts": 3,
+    "parsed_with_exact_unsafe_integer_tokens": true
+  },
+  "actual": {
+    "passed": false,
+    "expected_cases": 29,
+    "passed_cases": 0,
+    "first_error": {
+      "message": "original_minimum_free_disk",
+      "type": "RuntimeError"
+    },
+    "Cargo_calls": 0,
+    "owner_attempts": 0,
+    "started_commands": 0,
+    "install_started": false,
+    "install_writes": [],
+    "install_complete": false,
+    "phases": {
+      "admission": "completed",
+      "compile": "not_run",
+      "install": "not_run",
+      "tests": "not_run"
+    },
+    "wall_ns_before_result": 15138211524,
+    "tree_after_complete": false
+  },
+  "closure": {
+    "inputs": true,
+    "sources": true,
+    "cache": true,
+    "compiler": true,
+    "cleanup_errors": [],
+    "old_40_single_run_passed": false,
+    "failed_result_does_not_replace_prior_separate_6_1_33_actuals": true
+  },
+  "disk": {
+    "required_free_bytes": 12884901888,
+    "actual_exact_at_failure_not_recorded": true,
+    "later_df_available_KiB": 11206700,
+    "later_df_job": "1a2af52def6-d253-29fb3",
+    "limits_unchanged": true,
+    "no_deletion_or_retry": true
+  },
+  "process_scope": {
+    "cwd_coverage_complete": false,
+    "cwd_permission_denied": 7,
+    "proves_no_retained_root_writer": false
+  },
+  "IO_before_result": {
+    "read_bytes": 2323723295,
+    "read_calls": 12949,
+    "write_bytes": 129364,
+    "write_calls": 2
+  },
+  "manifest": {
+    "bytes": 533,
+    "sha256": "72f85b7c94211e77533083a1d7cdc353a64f04fb49d4d587b3d3006e997c4976",
+    "all_three_files_fully_received": true
+  },
+  "remaining": [
+    "Restore sufficient space using only identified reproducible obsolete build artifacts, preserving all source and actual evidence.",
+    "Publish a separate bounded successor before another Native29 execution.",
+    "CLI6 remains not run; Native35 remains unqualified."
+  ]
+}
