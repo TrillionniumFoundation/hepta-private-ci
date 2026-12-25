@@ -52,6 +52,10 @@ class Contract:
         a = b.load(b.y, row)
         c = b.load(b.y, b.add(row, 24))
         m = b.mul(b.rnd(b.add(a, c), 1), b.load(b.m, FEEDBACK))
+        return Contract.speed_at(b, u, m)
+
+    @staticmethod
+    def speed_at(b, u, m):
         adj = floorclip(b, b.add(m, Q), 2 * Q - 1)
         delta = b.table(SHIFT, adj, 10)
         drive = b.sub(floorclip(b, b.add(b.rnd(u, 22), 4 * Q), 8 * Q), 4 * Q)

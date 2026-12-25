@@ -24,7 +24,7 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def build(assembler, tmp, filename="classify.hepta", generate=make):
+def build(assembler, tmp, filename="classify.hepta", generate=make, symbol="classify"):
     src = Path(assembler).resolve()
     if (
         subprocess.check_output(
@@ -55,8 +55,8 @@ def build(assembler, tmp, filename="classify.hepta", generate=make):
     if raw != generate().encode():
         raise ValueError("generated program differs")
     prog = assemble_program(raw)
-    obj = emit_program_machine(prog, foreign_buffer_exports=(("classify", 1 << 20),))
-    if obj.sha256 != digest(obj.object_bytes) or obj.exports != ("classify",):
+    obj = emit_program_machine(prog, foreign_buffer_exports=((symbol, 1 << 20),))
+    if obj.sha256 != digest(obj.object_bytes) or obj.exports != (symbol,):
         raise ValueError("object identity")
     so = tmp / "native.so"
     path = tmp / "native.o"
@@ -73,7 +73,7 @@ def build(assembler, tmp, filename="classify.hepta", generate=make):
         check=True,
     )
     lib = ctypes.CDLL(str(so))
-    f = lib.classify
+    f = getattr(lib, symbol)
     f.argtypes = [ctypes.c_void_p, ctypes.c_size_t] * 3
     f.restype = ctypes.c_uint64
     return f, dict(
