@@ -1,5 +1,8 @@
 //! Cross-platform async Unix domain socket helpers.
 
+mod deadline_guard;
+pub use deadline_guard::guard_future_before_deadline;
+
 mod owner_local;
 pub use owner_local::OwnerLocalIncoming;
 pub use owner_local::OwnerLocalListener;
