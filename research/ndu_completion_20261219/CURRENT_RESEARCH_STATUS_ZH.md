@@ -1,8 +1,32 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V30 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V31 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
 
-## V30 增量：区间组合实际闭合与全部诊断原件
+## V31 增量：真实构建失败闭环、135源绑定与新32实际资格
+
+九门后继的实际准备链已闭合。原metadata请求错误使用系统Python，实际以same_explicit_physical_epoch退出1；原失败完整保留。修订仅调整三个物理入口的解释器与独立输出目录，原运行epoch、科学算法、512输入、96字、r/η/ε、九门及费用上限保持。[修订和审阅](e96_robust_first_feasible_20261222/assembly_v2/ROOT_REVIEW.json)。
+
+- 新字节装配H 1a2aaf6ecc4-d253-223be实际0，双EOF243/0；133件1048491 B、407次完整读取3310194 B，全部写入1268796 B。完整RESULT194223 B已读取核SHA。
+- 新metadata H 1a2aaf83196-d253-223ea实际0，双EOF167/0；原物理环境与703额外成员前后相同，新增freeze后135件1368151 B。完整RESULT46964 B、RUNTIME_EXTRA293826 B、SOURCE_FREEZE25834 B全部读取。
+- 固定提交aed6a0cf6633a009fd504d0300d0e39de9e6be65的135件已逐件在正常分支ref完整回读，字节、SHA256及独立计算的Git blob身份全等，前后HEAD一致。[完整源码索引](e96_robust_first_feasible_20261222/runtime_v2/CANONICAL_SOURCE_INDEX.json)与[回读原件](e96_robust_first_feasible_20261222/runtime_v2/NORMAL_REF_READBACK.json)。
+- 同一完整freeze的新32资格H 1a2aafb68ea-d253-22455实际0，32/32，双EOF124/0；完整71988 B RESULT及同源/运行库/全部case顺序已核。0模型、AD、LP、NPZ、真实origin读取；夹具中的工作数保留为合成统计。[实际32例](e96_robust_first_feasible_20261222/qualification_actual_v2/README.md)。
+- prelaunch H 1a2aafedcc9-d253-2249f实际0，双EOF31/0；完整688573 B RESULT与前后身份相同，三个新输出/cache不存在，187933765632 B可用空间超过原6GiB启动门。[实际预启动](e96_robust_first_feasible_20261222/prelaunch_actual_v2/ROOT_REVIEW.json)。
+
+所有上述H均确认完整、持久、终态，无超时或取消。源码freeze SHA为f02a718936db5566bc774c8a6b51867598f2c17779daf8da8164c6b250ea30af；实际publication receipt同时绑定135源和新32实际H。
+
+剩余物理端点实验H 1a2ab00e355-d253-224d7已经启动，request digest为cf09d9a4fe0a9682d33afa4887afc33ee306ced93e82bc5e9805511c4df6810b。最多14新槽、消费10历史槽、0新origin、原9216次reverse上游成本保留；child2400/owner2640/final2990/H3000秒、CPU200/2GiB及原输出门不变。本页写入时仍运行，尚无新的物理接受或收益结果。
+
+Rust实仓阶段一H 1a2aad27db9-d253-2204f实际0，完整双EOF246/0；固定3681dd297fe6b30b1bd27ca13b20e4d78c5ab655的10451件110200544 B完成物化，实际过滤接收检查为1commit/3363tree/0blob/0tag，然后按原计划获取选定blob并应用补丁。[实际物化](generation_owner_real_rust_20261222/materialization_v2/README.md)。
+
+阶段二真实Cargo构建H 1a2aada80ac-d253-220fe实际退出1，双EOF316/0。首次错误是owned_file_symlink，owned进程随后由owner终止；收尾另报ordinary_file_link_contract。编译未完成、八项Rust测试尚未执行。3577517 B完整RESULT已分7件原样保存并全SHA核收，3份实际命令原件也已发布；不能据此推断Rust源码错误或测试通过。[完整失败证据](generation_owner_real_rust_20261222/build_failure_v2/README.md)。
+
+只读链接扫描H 1a2aaec3a80-d253-22292实际0，双EOF3376/0，11407项中发现唯一nucleo matcher/LICENSE→../LICENSE。该扫描未读取目标payload。后续源码审查又定位Cargo自身git/db与checkout pack索引的内部硬链接；最小修订正在逐项核其完整owned闭包和固定commit树，保留个人源single-link门、旧失败target及原总预算。[实际链接扫描](generation_owner_real_rust_20261222/cargo_link_inspection_v1/actual/ROOT_REVIEW.json)。
+
+方法论继续推进保存图像中的精确I/IT质量消去，以及相同顶点上的输出线性项、非负平方项、评分舍入差与参考梯度差分解；四个小核和有限位界已全文审阅，实际只读分解待薄入口。HIA正在推进同一affine镜像的201 B复制窗口、完整前缀和任意地址Array归纳；其caller/loader、whole-f0与硬件前提继续单列。
+
+以下V30及更早内容是对应时点的历史快照。当前物理候选结果、真实四模态producer/decoder、共享参数外层训练收益和同预算优势继续保持未决。
+
+## V30 历史快照：区间组合实际闭合与全部诊断原件
 
 新的160位区间完整策略消费者已实际完成22/22：10正常返回、12指定拒绝。H 1a2aabc2d03-d253-21e6c，exit0、完整/持久/终态、无取消/超时、双EOF1004/0。全部3个原件219202 B逐字读取并核全SHA，实际证据提交c6408ba79dbef7dfcd1793505082cbdd5e968e5b。[完整结果](interval_policy_column_20261222/actual_v1/README.md)。
 
