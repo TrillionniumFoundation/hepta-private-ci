@@ -186,9 +186,12 @@ fn prefix_native_archive_preserves_exact_cut_and_extends_the_current_lineage() {
     ));
     assert_eq!(archived, prefix);
     use sha2::Digest;
+    let chain_payload = format!("{}:{segment}", first.archive_chain_digest);
     let mut chain = sha2::Sha256::new();
     chain.update(b"hepta.inference-control.archive-chain.v1\0");
-    chain.update(format!("{}:{segment}", first.archive_chain_digest).as_bytes());
+    // Match the native format: domain, u64 big-endian byte length, payload.
+    chain.update((chain_payload.len() as u64).to_be_bytes());
+    chain.update(chain_payload.as_bytes());
     assert_eq!(
         new_reference["archive_chain_digest"].as_str(),
         Some(format!("{:x}", chain.finalize()).as_str())
