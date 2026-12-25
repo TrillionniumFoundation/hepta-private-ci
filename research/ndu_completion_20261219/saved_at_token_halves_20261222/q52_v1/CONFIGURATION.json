@@ -40,3 +40,59 @@
       205
     ]
   },
+  "actual_model_execution": null,
+  "selector_physical_cost": null,
+  "loading_residency": null,
+  "total_physical_cost": null,
+  "parents": {
+    "mixture_index": {
+      "relative": "mixture_v1/DELIVERY_INDEX.json",
+      "blob_sha": "c140407ce22d80f9593f05d009ad24834ad41b37",
+      "bytes": 4033,
+      "sha256": "846f9f3ea6e162802b1733d6973fe0c8a04c2815e50432bd8aaf5447ef9278cc",
+      "lines": 109,
+      "full_readback": "full_equal"
+    },
+    "mixture_manifest": {
+      "relative": "mixture_v1/SOURCE_MANIFEST.json",
+      "blob_sha": "267dc0ef432fcc91e944a44baeef19f9e1a92408",
+      "bytes": 4435,
+      "sha256": "e61065577d937a2d6c4ebcb46aec47cdf0ba06c3edb2dd763c998cbb2af99676",
+      "lines": 124,
+      "full_readback": "full_equal"
+    },
+    "original_generator": {
+      "blob_sha": "a5ef311c7052799e3eab4f40e8d53ebe7cb82589",
+      "bytes": 9288,
+      "sha256": "f58ac7ba96e7087a3ab7213fd95d853690993900a8c963f3edd686f8c122cdbc"
+    },
+    "original_support": {
+      "blob_sha": "0183c495b13dfe7f70befbcfb17aeb629ebb6c78",
+      "bytes": 6598,
+      "sha256": "7cf7d0e2fc58926c07ec75b8b5eb9bde4da7f5fba399e20950ede6dbbdad61aa"
+    },
+    "original_positive_midpoint": {
+      "name": "source/positive_midpoint.py",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_source_v2/positive_midpoint.py",
+      "bytes": 4051,
+      "sha256": "5d63ea86794c2b275af42c926128bd20e25a400a7440605fa4aa17e62fa74ed8",
+      "blob": "7817e79e8239b2efc169a26463853c06221b6636",
+      "repository_path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/shared_ti_v1/source/positive_midpoint.py",
+      "repository_ref": "764de3baa974d82fc7f8a144705c51b1d9d0dfe0"
+    }
+  },
+  "interface": {
+    "new_helper": "at_q52_control.py; source only; not yet attached to real generator",
+    "insertion": "After real at forward/export/Q52 computation, select from fixed count profile using the same existing ticket. Record original compiler table separately from actual fixed control counts.",
+    "original_select_cell_warning": "select_cell explicitly accepts its own unmodified compiled table; do not mutate compiled.counts or fabricate its schema.",
+    "original_mode": "Existing default path remains unchanged until an explicit new profile is attached.",
+    "separate_static_specialization": "Root requested analysis after this freeze; this package does not remove at forward or alter old saved costs."
+  },
+  "verification": {
+    "saved_rows_passed": true,
+    "q52_node_law_equivalence_passed": true,
+    "JS_ticket_boundary_checks": 40,
+    "Python_fixture_methods": 4,
+    "Python_fixture_executed": false
+  }
+}
