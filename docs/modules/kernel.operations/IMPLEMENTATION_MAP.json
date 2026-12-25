@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "b4587483b5f459f4aac8063a13dd580238a2dfa9",
-    "tree": "d297f1df07fd363e5f7810a0200c71ff43b5ce23"
+    "commit": "394dc3640001b7e93d809528822d5de012968457",
+    "tree": "7f5ac51824ef71570767d013eb18fdbe4046e701"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "laneId": "LANE-A-FOUNDATION",
@@ -441,8 +441,8 @@
     ]
   },
   "observedAtHead": {
-    "commit": "b4587483b5f459f4aac8063a13dd580238a2dfa9",
-    "tree": "d297f1df07fd363e5f7810a0200c71ff43b5ce23"
+    "commit": "394dc3640001b7e93d809528822d5de012968457",
+    "tree": "7f5ac51824ef71570767d013eb18fdbe4046e701"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -459,7 +459,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "91ff45dc5f1173c877d9928bf12d09519c1676ba"
+      "object": "5c09b1a3611ef51dbe516be765495be4475570f2"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
@@ -498,8 +498,40 @@
       "object": "6388ec3343787da081e4084a0d3196f52fcdb590"
     },
     {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
       "object": "38195d147db10f80c5f8cda1914c58df3b6c52a1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+      "object": "55f23402635abef03c1c25d4b5ec586c118bcd31"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+      "object": "371be409289748dd598e6f20517102b835888d1c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
+      "object": "038c536d5645774d48aa58e836b421052691c26a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+      "object": "4271e93fe9a7fc1a73c84c2ddd9430af77da9b37"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+      "object": "46967e5ac13fefef468aa6a1224a0a80ce19aa9c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
+      "object": "87436d3ba0017184edc8f6cd2893f5afd3e71b50"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
+      "object": "d64b3fea9c6a2ead65f1ad9138cb7e76672c4b41"
     },
     {
       "path": "codex-rs/hepta-memory/src/operation_claims.rs",
@@ -542,48 +574,16 @@
       "object": "183884fbb29bd7fa4881292c51fc5f0e83b1053d"
     },
     {
-      "path": "docs/modules/kernel.operations/TECHNICAL.md",
-      "object": "744afc7479736a81e075a6bce83cb0323f1e8f45"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
-      "object": "55f23402635abef03c1c25d4b5ec586c118bcd31"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
-      "object": "371be409289748dd598e6f20517102b835888d1c"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
-      "object": "038c536d5645774d48aa58e836b421052691c26a"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
-      "object": "4271e93fe9a7fc1a73c84c2ddd9430af77da9b37"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
-      "object": "46967e5ac13fefef468aa6a1224a0a80ce19aa9c"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
-      "object": "87436d3ba0017184edc8f6cd2893f5afd3e71b50"
-    },
-    {
-      "path": "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
-      "object": "d64b3fea9c6a2ead65f1ad9138cb7e76672c4b41"
-    },
-    {
       "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
       "object": "969a5cad5bb0840398ca3e16533000026889ad91"
     },
     {
       "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
       "object": "a2874054253ca11baf52c093bd7d0b78654139fa"
+    },
+    {
+      "path": "docs/modules/kernel.operations/TECHNICAL.md",
+      "object": "744afc7479736a81e075a6bce83cb0323f1e8f45"
     },
     {
       "path": "hia/memory_claim_transition.hepta",

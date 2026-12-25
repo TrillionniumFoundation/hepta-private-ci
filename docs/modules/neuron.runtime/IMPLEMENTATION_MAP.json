@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
-    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
+    "commit": "394dc3640001b7e93d809528822d5de012968457",
+    "tree": "7f5ac51824ef71570767d013eb18fdbe4046e701"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "neuron.runtime",
@@ -669,6 +669,22 @@
       "object": "889bb72e88c90e4da0b00c8030f9ae980964f5f2"
     },
     {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "object": "afaf97f02274a261917eb6caa5f5d70bddbe9ded"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "object": "92577778ee7142f7cebbe40be3338f198723a486"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_native_tests.rs",
+      "object": "0d741c9f7e17a8fc05131e44933e3460cb329d50"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+      "object": "2c2f3952f1cbc135075506594c0607365606f380"
+    },
+    {
       "path": "codex-rs/hepta-neuron/src/metrics.rs",
       "object": "5e39980894a45f84ecc03a858859c2d5dffef5d3"
     },
@@ -757,24 +773,44 @@
       "object": "6c739443e71bfeaf1e1085a1deda6d0a0c086800"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
+      "object": "403299267cf55f807c189add333cf6d278439752"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/neuron_sparse.rs",
       "object": "b02e1223bab9a3607b742652b4dcab26c67e2399"
     },
     {
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
-      "object": "aff785fa12439d958f035ca8a069029004864c24"
+      "object": "ef8d7e3b577137b50f5846fa83862bac216dafe9"
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "ca5008fd72b72d3006f24b570e8173b9cdf064e5"
+      "object": "ff78eafe81323fd2e67752ed8a348004673b6725"
+    },
+    {
+      "path": "hia/memory_cell_q12.hepta",
+      "object": "044377699e25f80ad21b32d5391f046e58f2ffa9"
     },
     {
       "path": "hia/neuron_sparse.hepta",
       "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
     },
     {
+      "path": "hia/tests/fixtures/memory_cell_q12",
+      "object": "eab398cbeb2ce9c2bea0bcd58761f63261b68778"
+    },
+    {
       "path": "hia/tests/fixtures/neuron_sparse",
       "object": "3df60ae289691368c8cc8338f9ffc1b2fbc0c86e"
+    },
+    {
+      "path": "hia/tests/memory_cell_q12_cases.py",
+      "object": "0bec1875cf3418864addece44c651909784c1381"
+    },
+    {
+      "path": "hia/tests/memory_cell_q12_original.py",
+      "object": "b8ac715c73c79b7693088e82569d02351a24650b"
     },
     {
       "path": "hia/tests/neuron_sparse_cases.py",
@@ -793,56 +829,20 @@
       "object": "6f5b290c521fc3725339b1dbddd2658a22a89d38"
     },
     {
+      "path": "hia/tests/test_memory_cell_q12_abi.py",
+      "object": "da26e47f32a8d2f30cfc08d108e120b6f3555861"
+    },
+    {
       "path": "hia/tests/test_neuron_sparse_abi.py",
       "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
     },
     {
       "path": "hia/toolchain.json",
-      "object": "72c34b8c5b13e24f23435b8a8f8ffc95d4a3aec3"
+      "object": "d7e1d825e30070f2e43eee966d257c432a5dadff"
     },
     {
       "path": "scripts/test_hepta_cell_population.py",
       "object": "1e5648cf1dcdd24caf5ab119bdb4526cb2635585"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
-      "object": "d1f5d8f6acaf8f99dab5c75470c236b7a9f87fc6"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
-      "object": "8ca7a421f1d7fbcf1fdbc89e997fa6a91a158c42"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model_native_tests.rs",
-      "object": "db59739284d71d2b2a5cfcced781647c942f9219"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
-      "object": "ca3056722c8187c5bd785c713b6af4db364a66a0"
-    },
-    {
-      "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
-      "object": "a6f8196846700e8e75c9e70433274e6ad05d12a3"
-    },
-    {
-      "path": "hia/memory_cell_q12.hepta",
-      "object": "044377699e25f80ad21b32d5391f046e58f2ffa9"
-    },
-    {
-      "path": "hia/tests/fixtures/memory_cell_q12",
-      "object": "eab398cbeb2ce9c2bea0bcd58761f63261b68778"
-    },
-    {
-      "path": "hia/tests/memory_cell_q12_cases.py",
-      "object": "0bec1875cf3418864addece44c651909784c1381"
-    },
-    {
-      "path": "hia/tests/memory_cell_q12_original.py",
-      "object": "b8ac715c73c79b7693088e82569d02351a24650b"
-    },
-    {
-      "path": "hia/tests/test_memory_cell_q12_abi.py",
-      "object": "da26e47f32a8d2f30cfc08d108e120b6f3555861"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "005162dc9eb5e3eb22764537e8b7112587cc131d",
-    "tree": "bc91ffe167c894cd2feb70485782fd64d8d49d4b"
+    "commit": "394dc3640001b7e93d809528822d5de012968457",
+    "tree": "7f5ac51824ef71570767d013eb18fdbe4046e701"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "memory.retrieval",
@@ -345,8 +345,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "005162dc9eb5e3eb22764537e8b7112587cc131d",
-    "tree": "bc91ffe167c894cd2feb70485782fd64d8d49d4b"
+    "commit": "394dc3640001b7e93d809528822d5de012968457",
+    "tree": "7f5ac51824ef71570767d013eb18fdbe4046e701"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
@@ -374,7 +374,13 @@
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
     "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-memory-retrieval/Cargo.toml",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+    "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -389,30 +395,24 @@
     "codex-rs/utils/hia-native/src/context_delivery.rs",
     "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
     "hia/agentd_fixture_policy.py",
     "hia/cognitive_context_delivery.hepta",
     "hia/joint_module_roles.json",
+    "hia/memory_candidate_admission.hepta",
     "hia/memory_engram_sparse_select.buffer_contract.json",
     "hia/memory_engram_sparse_select.hepta",
     "hia/tests/cognitive_context_delivery_original.py",
     "hia/tests/fixtures/cognitive_context_delivery",
+    "hia/tests/fixtures/memory_candidate_admission_original.json",
+    "hia/tests/fixtures/memory_candidate_admission_original.rs",
     "hia/tests/fixtures/memory_engram_sparse_select/reference.rs",
     "hia/tests/test_cognitive_context_delivery_abi.py",
+    "hia/tests/test_memory_candidate_admission_abi.py",
     "hia/tests/test_memory_engram_sparse_select_abi.py",
     "hia/toolchain.json",
     "hia/validate.py",
-    "qualification/memory-retrieval/TARGET_HOST.md",
-    "codex-rs/hepta-memory-retrieval/Cargo.toml",
-    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
-    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
-    "codex-rs/hepta-memory-retrieval/src/engram.rs",
-    "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-    "codex-rs/hepta-memory-retrieval/src/generator.rs",
-    "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
-    "hia/memory_candidate_admission.hepta",
-    "hia/tests/fixtures/memory_candidate_admission_original.json",
-    "hia/tests/fixtures/memory_candidate_admission_original.rs",
-    "hia/tests/test_memory_candidate_admission_abi.py"
+    "qualification/memory-retrieval/TARGET_HOST.md"
   ],
   "canonicalCognitiveRecallMigration": {
     "state": "shadow_adapter_source_candidate",
@@ -687,7 +687,7 @@
     },
     {
       "path": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "object": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4"
+      "object": "9df4efcb1169de7846208f2cc4aa7f81437804f6"
     },
     {
       "path": "hia/agentd_fixture_policy.py",
@@ -703,7 +703,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "ca5008fd72b72d3006f24b570e8173b9cdf064e5"
+      "object": "ff78eafe81323fd2e67752ed8a348004673b6725"
     },
     {
       "path": "hia/memory_candidate_admission.hepta",
@@ -767,11 +767,11 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "72c34b8c5b13e24f23435b8a8f8ffc95d4a3aec3"
+      "object": "d7e1d825e30070f2e43eee966d257c432a5dadff"
     },
     {
       "path": "hia/validate.py",
-      "object": "9034905c7ef41c5c8dd8a706eb588a8abaffc191"
+      "object": "fa0925383db416f0001b664826f0c808c13e5f63"
     },
     {
       "path": "qualification/memory-retrieval/TARGET_HOST.md",
