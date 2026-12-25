@@ -1,0 +1,82 @@
+{
+  "clock": "thread_cpu",
+  "compiler": "13.3.0",
+  "flags": [
+    "gcc",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "block_timing.c"
+  ],
+  "harness": "93f83c129be8306d87f8f4d617b2b31e925e9af954e6fb09806ed0d076f171bb",
+  "n": 8,
+  "peak_kib": 483008,
+  "phase": "training",
+  "repeats": 8,
+  "seconds": 12.464704160112888,
+  "sources": {
+    "blend-training.json": "734ed71ce0a002b50f0b34be5dab684b44610ffd74859b828e2336f770e3f941",
+    "block_replay.py": "5f06c3e807effadb4823f53bc9b5da6cf2fd43696e8aae00f349213863b3acfd",
+    "block_timing.c": "5d321d3857e02cef17daaba05f703244802117db042204e31ce5206ec654c695",
+    "debit_timing.c": "29f725edd7672066ec60ad0b3466c4d0e6c1a1d384772a219e5770f288cd13a3",
+    "exposure-training.json": "847abf6f9dd82e1c474b16f5b57e06880e33fe0ce7ae44b526c13fd7bc8bc9b7",
+    "exposure_check.py": "c12302db19967129cd91d0b333e6ccfc47d3105d09eb1ebdde568cad1d8ce8e4",
+    "holdback-build.json": "1f31e1e2cae318760348b1895c48d85803746cc2d21213da1d2e1c85320b5650",
+    "holdbatch-build.json": "ab262cd95d2b6a1a08d7d631b2c153a88830648726c0e49b7b8ff9073248cf6d",
+    "holdbatch.hia": "bd1f942bff1e6927f1a310940145c97caa77343f10734a76233c6d1f2906ef3d",
+    "holdbatch_work.py": "f26dff49327246d0ef8aacbd364511a7116dcfa39886ee85cdf1ea04438a7af4",
+    "squares-build.json": "7a0703b1ec8f563b34c469df3047f038c6649fbdd4b6678338c4bbcd1d2b7306",
+    "sure_edit.py": "50f9147b6373a035be848289419ee3f4354e58eca4baecbf4959942fbc124cc9",
+    "terminal-edit-training.json": "b7f6f08833aca66b125bef0bdf12261a2b466458e03dd51d4793a9328d35578b",
+    "ticks-training.json": "e5dc415e0eb991eac36cba40c052e0159fdf26ef69e6ff061a31cc78bf879fc2"
+  },
+  "stats": {
+    "c64": [
+      {
+        "coordinates": 6084096,
+        "links": 95064,
+        "ns": 155203735,
+        "orders": 1224
+      },
+      {
+        "coordinates": 4786247,
+        "links": 79238,
+        "ns": 128013284,
+        "orders": 731
+      }
+    ],
+    "hia64": [
+      {
+        "coordinates": 6084096,
+        "links": 95064,
+        "ns": 164396739,
+        "orders": 1224
+      },
+      {
+        "coordinates": 4786247,
+        "links": 79238,
+        "ns": 134050400,
+        "orders": 731
+      }
+    ],
+    "scalar": [
+      {
+        "coordinates": 6084096,
+        "links": 6084096,
+        "ns": 1034781071,
+        "orders": 1224
+      },
+      {
+        "coordinates": 4786247,
+        "links": 4786247,
+        "ns": 831237834,
+        "orders": 731
+      }
+    ]
+  }
+}
