@@ -14,6 +14,17 @@ import numpy as np
 from risk_kernel import _positive, _probability, _vector, entropic_backup
 
 
+def _credit_product(left, right):
+    """Refuse nonzero derivative products lost to the floating-point range."""
+    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+        product = np.asarray(left) * np.asarray(right)
+    if not np.all(np.isfinite(product)):
+        raise FloatingPointError("composed derivative overflowed")
+    if np.any((np.asarray(left) != 0) & (np.asarray(right) != 0) & (product == 0)):
+        raise FloatingPointError("nonzero composed derivative underflowed")
+    return product
+
+
 @dataclass(frozen=True)
 class PolicyBackup:
     value: float
@@ -47,8 +58,8 @@ def policy_backup(action_values, actor_logits, prior_logits, *, eta, temperature
     if not math.isfinite(factor):
         raise FloatingPointError("actor-credit scale is not representable")
     # Reuse the centered small-eta law derivative instead of subtracting pi-w.
-    actor_credit = factor * evaluated.logit_cotangent
-    prior_credit = temperature * (evaluated.payoff_cotangent - prior)
+    actor_credit = _credit_product(factor, evaluated.logit_cotangent)
+    prior_credit = _credit_product(temperature, evaluated.payoff_cotangent - prior)
     if not np.all(np.isfinite(actor_credit)) or not np.all(np.isfinite(prior_credit)):
         raise FloatingPointError("policy pullback is not representable")
     return PolicyBackup(evaluated.value, policy, evaluated.payoff_cotangent,
@@ -97,15 +108,15 @@ def restricted_node(rewards, continuations, discounts, event_logits,
     q = np.array([item.value for item in conditional])
     policy = policy_backup(q, actor_logits, prior_logits,
                            eta=eta, temperature=temperature)
-    credit = tuple(policy.action_cotangent[a] * item.payoff_cotangent
+    credit = tuple(_credit_product(policy.action_cotangent[a], item.payoff_cotangent)
                    for a, item in enumerate(conditional))
-    law = tuple(policy.action_cotangent[a] * item.logit_cotangent
+    law = tuple(_credit_product(policy.action_cotangent[a], item.logit_cotangent)
                 for a, item in enumerate(conditional))
     return RestrictedNode(
         policy.value, q, policy.action_probabilities, policy.action_cotangent,
         credit,
-        tuple(c * row[2] for c, row in zip(credit, rows)),
-        tuple(c * row[1] for c, row in zip(credit, rows)),
+        tuple(_credit_product(c, row[2]) for c, row in zip(credit, rows)),
+        tuple(_credit_product(c, row[1]) for c, row in zip(credit, rows)),
         law, policy.actor_logit_cotangent, policy.prior_logit_cotangent,
     )
 
@@ -124,7 +135,12 @@ class RootObjective:
             raise ValueError("one Jacobian row is required for every context")
         if not np.all(np.isfinite(jacobian)):
             raise ValueError("conditional Jacobian must be finite")
-        result = self.context_credit @ jacobian
+        weighted = _credit_product(self.context_credit[:, None], jacobian)
+        try:
+            result = np.array([math.fsum(weighted[:, index])
+                               for index in range(jacobian.shape[1])])
+        except OverflowError as exc:
+            raise FloatingPointError("root pullback sum overflowed") from exc
         if not np.all(np.isfinite(result)):
             raise FloatingPointError("root pullback is not representable")
         return result
@@ -140,6 +156,15 @@ def root_objective(conditional_values, context_logits, *, eta):
     """
     values = _vector(conditional_values, "conditional values")
     evaluated = entropic_backup(values, context_logits, eta)
+    scale = float(np.max(np.abs(values)))
+    if scale == 0:
+        mean = 0.0
+    else:
+        normalized = values / scale
+        mean_scaled = math.fsum(evaluated.probabilities * normalized) / math.fsum(evaluated.probabilities)
+        mean_scaled = min(float(np.max(normalized)), max(float(np.min(normalized)), mean_scaled))
+        mean = scale * mean_scaled
+    if not math.isfinite(mean):
+        raise FloatingPointError("conditional diagnostic mean is not representable")
     return RootObjective(evaluated.value, evaluated.probabilities,
-                         evaluated.payoff_cotangent,
-                         float(evaluated.probabilities @ values))
+                         evaluated.payoff_cotangent, mean)

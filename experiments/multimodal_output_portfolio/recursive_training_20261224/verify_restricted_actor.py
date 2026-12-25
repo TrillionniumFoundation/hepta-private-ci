@@ -161,10 +161,14 @@ def policy_checks(rng):
     root = root_objective([0., 2.], [0., 0.], eta=1.)
     actual_root_gradient = float(root.pullback([[1.], [-2.]])[0])
     assert actual_root_gradient > 0 and .5 * (1 - 2) < 0
+    largest = np.finfo(np.float64).max
+    extreme = root_objective([largest] * 11, [0.] * 11, eta=1.)
+    assert extreme.value == largest and extreme.mean_conditional_value == largest
     return dict(optimal_actor_cases=6, max_envelope_error=max_envelope_error,
                 max_optimal_actor_gradient=max_actor_residual,
                 off_optimum_actor_gradient=actual.actor_logit_cotangent.tolist(),
-                root_gradient=actual_root_gradient, mean_conditional_gradient=-.5)
+                root_gradient=actual_root_gradient, mean_conditional_gradient=-.5,
+                finite_extreme_mean=True)
 
 
 def rejection_checks():
@@ -176,7 +180,14 @@ def rejection_checks():
                 lambda: restricted_node([[0]], [[0, 1]], [[1]], [[0]], [0], [0], eta=1, temperature=.2),
                 lambda: restricted_node([[]], [[]], [[]], [[]], [0], [0], eta=1, temperature=.2),
                 lambda: root_objective([0, float('nan')], [0, 0], eta=1),
-                lambda: root_objective([0, 1], [0, 0], eta=1).pullback([[1]])]
+                lambda: root_objective([0, 1], [0, 0], eta=1).pullback([[1]]),
+                lambda: restricted_node([[0.], [0., 0.]], [[0.], [0., 0.]],
+                                        [[1.], [1., 1.]], [[0.], [0., -460.]],
+                                        [0., -460.], [0., 0.], eta=1., temperature=0.),
+                lambda: restricted_node([[0.], [0.]], [[0.], [0.]],
+                                        [[1.], [1e-200]], [[0.], [0.]],
+                                        [0., -460.], [0., 0.], eta=1., temperature=0.),
+                lambda: root_objective([0., 0.], [0., -460.], eta=1.).pullback([[0.], [1e-200]])]
     for example in examples:
         try:
             example()
