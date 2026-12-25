@@ -1,6 +1,39 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V40 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V41 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V41 当前增量：控制变量训练已完成，执行瓶颈进入联合修复
+
+### NDU 训练的实际结果
+
+控制变量十项资格全部实际通过，完整有限律梯度比较最大绝对误差为5.551115123125783e−17。固定16次成对采样中，梯度协方差trace由1.527347610905683降至0.7169100868548294；这只是该固定样本的观测，不是普遍方差优势。[十项实际](root_moment_eta5_training_20261222/selected_context_baseline_actual_v1/ROOT_REVIEW.json)，发表557d471f。
+
+固定1103、同18份初始参数及同600×64批次的CV一叶和两叶训练各完成600次forward/backward/Adam，共1200次更新；初始全量moment提供冻结context baseline，两arm各自首末值与ID完全一致。两个完整fit主结果、清单和外层结果已全文核收；全部14个关键运行时身份首末一致。[完整实际比较](root_moment_eta5_training_20261222/selected_context_baseline_training_actual_v1/ROOT_REVIEW.json)，发表949513aa；独立源码复核4683fed。
+
+| 同一训练域、固定600步 | root moment | 根CE eta=5 | quality | policy期望MAC | 含初末全量评分的forward线性MAC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原一叶采样 | 0.171162041180 | 0.353028912388 | 0.825527949469 | 7311.706897 | 2651998592 |
+| CV一叶 | 0.167484697934 | 0.357372657501 | 0.827654773070 | 7237.486314 | 2651998592 |
+| CV两叶 | 0.160688721053 | 0.365657239011 | 0.831794597572 | 7202.325171 | 3687876992 |
+| 完整树root | 0.142164686517 | 0.390153825837 | 0.844559469737 | 7185.179666 | 26216696192 |
+
+CV一叶以相同计数前向MAC改善原一叶端点；两叶进一步改善但增加计算。两者仍落后完整树。CE均由各自完整训练域moment按普通binary64计算；训练与Cargo有重叠，不据此声称壁钟加速。该结果不改变已发表外部三候选1536顶点的负结果。同μ训练的predictable dual/proposal接口、四类独立约束及最终完整硬门继续实现，不能用minibatch最大值冒充无偏全局支持函数。
+
+### Worker 与音频的实际闭合范围
+
+原receipt字节修复的八个真实子进程例已全部通过，Root核收51个普通原件，保留非零退出与非有限值拒绝。[八项实际](generation_worker_observed_path_20261222/command_receipt_byte_fix_actual_v1/ROOT_REVIEW.json)，发表64aea327。
+
+v5的六个explicit_profile现在同时取得原生通过和framework通过。随后真实worker冷编译在完整目录采样中触及absolute_deadline，整轮H返回1；尚未执行后续八个borrow/runtime及三个memory例。完整1075条Cargo JSONL含942 artifact、89 build-script、44 warning、0 error，缺build-finished；这表示截止前未输出编译错误，不表示编译成功。76项源首末完全一致，退出时原receipt仍记录process_group_absent=false。[v5完整失败原件](generation_worker_observed_path_20261222/revision_05_actual_v1/ROOT_REVIEW.json)，发表1b3e40cf。
+
+v5完整磁盘样本峰值8407155551 B，已接近原8 GiB累计帽；new_v5为4767639654 B。源码确认旧计时以扫描开始时刻更新间隔，慢扫描可连续触发并挤占pipe排空。后继v6正改为完整扫描结束后10 s、扫描服从当前命令deadline，保留全部历史根及失败，沿原Owner生命周期收尾；原17项与新增audio23拟共用同一真实crate编译，分别报告，不重复冷编译或预填通过。
+
+音频两端Mailbox已修复先读后核累计帽：metadata长度加EOF余量先检查remaining，每次读取上限也受remaining约束；保留64 KiB单件、4 MiB累计和失败部分字节。Python原九例加真实64 B文件remaining32/64拒绝与65成功边界例，十项已实际全部通过；H 1a2acb160e5-d253-2591a退出0、完整391/0双EOF，三个原件全文核收，54read/15088790 B、10项源首末一致。[音频十项实际](omni_audio_model_driver_lifecycle_20261222/python10_fixture_v2_actual/ROOT_REVIEW.json)，发表01214d9c。它只闭合文件/control与有限字段资格；真实Rust23、同一原Owner的模型调用及完整资源观测仍待实际验证。
+
+### 当前继续推进
+
+联合v6修复扫描节律、命令时限传播和40项真实crate资格；真实模型前继续检查预算读取与原Owner接线。HIA同image发布尾段已冻结24指令、一次f3调用、九个新SMT目标和三个反例，Root正在核审完整源码及原callee证据消费，尚未宣告新证明执行完成。原六条物理ray的完整主报告仍在核收，不据其固定训练域微小改善推外部成功。
+
+以下V40及更早章节为各自时点的完整历史记录，保留原失败、反例和未完成状态；当前状态以本V41段及对应实际原件为准。
 
 ## V40 当前增量：低成本训练的实际差距与已定位的执行修复
 
