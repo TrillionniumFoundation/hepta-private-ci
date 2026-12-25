@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.single-path.actual-comparison-request-template.v1",
+  "source_only": true,
+  "stage": "comparison",
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/actual_comparison_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/actual_comparison_source_v1/run_actual_paths.py",
+      "--stage",
+      "comparison",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_comparison_v1.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-single-path-real-weights-two-contexts-282018167c22-v1"
+  },
+  "source_freeze": {
+    "bytes": 5611,
+    "sha256": "1cf61da5407c7aa18cb1b4352f54a2b96c4a73eaac177e83620c7afbc8114015"
+  },
+  "source_manifest": {
+    "bytes": 9589,
+    "sha256": "354e9209a4b30b5c436d1279d4b23afcbca5f1bbecc561afc1fd51bb92a6c0d3"
+  },
+  "authorization_template": {
+    "bytes": 4994,
+    "sha256": "9e41e38c5c0acdc0a06436aba503611bfe9135729c95fff4c52a70c16ee749e9"
+  },
+  "expected_work": {
+    "groups": 6,
+    "generate_calls": 30,
+    "full_calls": 6,
+    "full_mac": 3878592,
+    "normal_selected_mac": 335616,
+    "normal_total_mac": 4214208,
+    "branch_mismatch_total_mac_cap": 4313472,
+    "generated_node_calls": 102,
+    "generated_node_width": 642,
+    "generated_float_exports": 5826,
+    "generated_actor_features": 54,
+    "comparison_exports": 222,
+    "comparison_values": 9696,
+    "comparison_words": 7776,
+    "float_path_product_multiplications": 72,
+    "q52_product_factors": 204
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/actual_comparison_v1",
+    "names": [
+      "COMPARISONS.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "COMPARISONS_bytes": 1572864,
+    "RESULT_bytes": 6291456,
+    "total_bytes": 8388608,
+    "late_failure": "FINALIZATION_FAILED.json",
+    "complete_byte_readback": true
+  },
+  "prerequisites": {
+    "qualification": {
+      "job_id": "1a2ae2c9622-d253-282ac",
+      "request_digest": "a2acb24ba97f848fd237b7c1ec33d6880a4e6e656f65090c6b1f7c8aec608f44",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "capture": {
+      "job_id": "1a2ae0123f7-d253-27d8d",
+      "request_digest": "7638bcf1a263c10a4c322b8670d073c1d17e89f5875f7da02de9ae0435da5423",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "actual_comparison": null
+  },
+  "preconditions": [
+    "Root reviews/publishes40 immutable source files and completes whole-byte create-only source readback.",
+    "Root fills only actual source_publication/source_review_complete in AUTH; all fixed input/prerequisite pins and profile remain exact.",
+    "The output root must not exist. This new H alone does six B=1 full references and thirty selected paths; no old16/18/capture replay.",
+    "Preserve every negative word/branch comparison, partial work, original H terminal and streams. No automatic retry."
+  ],
+  "scope": "Finite real-weight implementation comparison, not a new weight selection, decoder certificate or complete physical-budget proof.",
+  "actual_H": null
+}
