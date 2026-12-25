@@ -391,14 +391,10 @@ impl SoftwarePredictionProcessV1 {
                         .source_pins
                         .iter()
                         .map(|(path, digest)| {
-                            (
-                                path.to_str()
-                                    .expect("source paths validated at construction")
-                                    .to_owned(),
-                                digest.to_string(),
-                            )
+                            let path = path.to_str().ok_or("source pin path is not UTF-8")?;
+                            Ok((path.to_owned(), digest.to_string()))
                         })
-                        .collect::<BTreeMap<_, _>>(),
+                        .collect::<std::result::Result<BTreeMap<_, _>, &'static str>>()?,
                 )?)?,
             },
             SemanticProcessSourceV1 {
@@ -468,3 +464,7 @@ fn file_digest(path: &Path) -> SemanticPredictionResultV1<Digest32> {
     }
     Ok(Digest32::from_array(hash.finalize().into()))
 }
+
+#[path = "cell_semantic_retained_process.rs"]
+pub(crate) mod retained;
+pub use retained::RetainedSoftwarePredictionProcessV1;

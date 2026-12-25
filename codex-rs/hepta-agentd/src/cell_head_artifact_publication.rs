@@ -324,6 +324,11 @@ impl PublishedCellHeadArtifactV1 {
         &self.receipt
     }
 
+    /// Identity of the manifest committed by this publication owner.
+    pub fn artifact_id(&self) -> &StableId {
+        &self.manifest.manifest.artifact_id
+    }
+
     /// Reopen the exact owner snapshot/payload while original Memory is current.
     /// Construction is read-only; the returned consumer revalidates every use.
     pub fn load_shadow<W: AnchorWitnessStore>(

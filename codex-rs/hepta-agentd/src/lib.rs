@@ -10,6 +10,10 @@ mod cell_semantic_process;
 mod cell_semantic_source;
 mod cell_semantic_wire;
 #[cfg(unix)]
+mod registered_software_provider;
+#[cfg(unix)]
+pub use cell_semantic_process::RetainedSoftwarePredictionProcessV1;
+#[cfg(unix)]
 pub use cell_semantic_process::SoftwarePredictionProcessConfigV1;
 #[cfg(unix)]
 pub use cell_semantic_process::SoftwarePredictionProcessV1;
@@ -21,6 +25,51 @@ pub use cell_semantic_wire::SemanticPredictionResultV1;
 pub use cell_semantic_wire::SoftwareInferenceRequestV1;
 pub use cell_semantic_wire::SoftwarePublicCandidateV1;
 pub use cell_semantic_wire::SoftwarePublicViewV1;
+#[cfg(unix)]
+pub use registered_software_provider::RegisteredSoftwareInvocationProviderV1;
+#[cfg(unix)]
+pub use registered_software_provider::RegisteredSoftwareInvocationTaskV1;
+#[cfg(unix)]
+pub use registered_software_provider::SoftwarePhysicalQualifiedOwnerComposerV1;
+#[cfg(unix)]
+pub use registered_software_provider::SoftwareQualifiedOwnerComposerV1;
+
+mod cell_learning_cold_start;
+mod cell_learning_dataset;
+mod cell_learning_runtime;
+#[cfg(unix)]
+mod cell_learning_training;
+mod cell_semantic_binding;
+mod cell_semantic_example;
+pub use cell_learning_cold_start::CELL_HEAD_COLD_SCORER_CONTRACT_V1;
+pub use cell_learning_cold_start::CellHeadColdAdmissionV1;
+pub use cell_learning_cold_start::CellHeadColdAttemptV1;
+pub use cell_learning_cold_start::CellHeadColdStartAuthorityV1;
+pub use cell_learning_cold_start::CellHeadColdStartPolicyV1;
+pub use cell_learning_cold_start::CellHeadColdStartResultV1;
+pub use cell_learning_cold_start::CellHeadScoredPolicyInputV1;
+pub use cell_learning_cold_start::cell_head_cold_start_binding_v1;
+pub use cell_learning_dataset::AgentdCellLearningDatasetV1;
+pub use cell_learning_dataset::CellLearningDatasetErrorV1;
+pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
+pub use cell_learning_runtime::AgentdCellLearningObservationV1;
+pub use cell_learning_runtime::CellLearningObservationCapacityV1;
+pub use cell_learning_runtime::CellLearningSampleUseV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningCandidateRouteV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningRuntimeOwnersV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTargetV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingAttemptV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingExecutionV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingResultV1;
+#[cfg(unix)]
+pub use cell_learning_training::train_agentd_cell_observations_v1;
+pub use cell_semantic_example::AgentdSemanticCellLearningExampleV1;
 
 mod cell_head_artifact_publication;
 pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
@@ -390,6 +439,7 @@ mod intelligence_authority_rollback;
 #[cfg(test)]
 mod intelligence_authority_test_support;
 mod intelligence_ingress;
+mod intelligence_invocation_context;
 mod intelligence_learning_host;
 mod intelligence_learning_outbox;
 mod intelligence_observability;
@@ -726,11 +776,14 @@ pub use intelligence_authority::intelligence_authority_manifest_digest_v1;
 pub use intelligence_authority::intelligence_authority_signing_payload_v2;
 pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackErrorV1;
 pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackGuardV1;
+pub use intelligence_ingress::AgentdContextualPhysicalInvocationV1;
+pub use intelligence_ingress::AgentdContextualQualifiedInvocationV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
 pub use intelligence_ingress::AgentdPhysicalProductQualifiedInvocationV1;
 pub use intelligence_ingress::AgentdProductQualifiedInvocationV1;
+pub use intelligence_invocation_context::AgentdIntelligenceInvocationContextV1;
 pub use intelligence_learning_host::AgentdIntelligenceAppendKnowledgeV1;
 pub use intelligence_learning_host::AgentdIntelligenceDecisionAppendV1;
 pub use intelligence_learning_host::AgentdIntelligenceLearningDispositionV1;
@@ -2980,3 +3033,6 @@ mod authority_host_q24_model_service_root_tests;
 
 /// Actual Evidence-owned writer accepted by the durable Neuron owner.
 pub use codex_hepta_evidence::metrics_sink::DurablePhaseMetricSinkV1;
+
+#[cfg(test)]
+mod transitive_resource_tests;

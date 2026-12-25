@@ -247,3 +247,209 @@ async fn invocation_success_preserves_original_identity_and_validation() {
     stale.snapshot.fence_digest = digest("foreign provider fence");
     assert!(built.validate(&identity, &stale).is_err());
 }
+
+struct ContextProvider<F>(Mutex<Option<F>>);
+
+impl<F> AgentdIntelligenceInvocationProviderV1 for ContextProvider<F>
+where
+    F: FnOnce(
+            &AgentdIdentity,
+            &RunStartRecordV1,
+            &crate::AgentdIntelligenceInvocationContextV1,
+        ) -> Result<crate::AgentdContextualQualifiedInvocationV1, AgentdError>
+        + Send,
+{
+    fn build(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        Err(AgentdError::Protocol("legacy provider was entered".into()))
+    }
+
+    fn build_product_qualified_in_context(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<crate::AgentdContextualQualifiedInvocationV1, AgentdError> {
+        let call = self
+            .0
+            .lock()
+            .map_err(|_| AgentdError::Protocol("context provider lock".into()))?
+            .take()
+            .ok_or_else(|| AgentdError::Protocol("context provider called twice".into()))?;
+        call(identity, record, context)
+    }
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn contextual_provider_preserves_typed_failure_without_legacy_fallback() {
+    let (_temporary, runner, identity, record, _) =
+        invocation_fixture(/*budget_micros*/ 2_000_000);
+    let expected = record.clone();
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> =
+        Arc::new(ContextProvider(Mutex::new(Some(
+            move |_: &AgentdIdentity,
+                  actual: &RunStartRecordV1,
+                  context: &crate::AgentdIntelligenceInvocationContextV1| {
+                assert_eq!(actual, &expected);
+                context.require_record(actual)?;
+                Err(AgentdError::Protocol("original contextual error".into()))
+            },
+        ))));
+    let outcome = runner
+        .build_host_contextual_invocation(provider, identity, record, /*writer*/ None)
+        .await;
+    assert!(matches!(outcome, Err(AgentdError::Protocol(message))
+        if message == "original contextual error"));
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "current_thread")]
+async fn contextual_timeout_keeps_original_file_until_actual_provider_completion() {
+    use std::os::unix::fs::OpenOptionsExt;
+    let (temporary, runner, identity, record, _) =
+        invocation_fixture(/*budget_micros*/ 2_000_000);
+    let writer = Arc::new(
+        std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(temporary.path().join("context-writer.lock"))
+            .expect("original writer"),
+    );
+    let weak = Arc::downgrade(&writer);
+    let expected_writer = weak.clone();
+    let (started, ready) = tokio::sync::oneshot::channel();
+    let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> =
+        Arc::new(ContextProvider(Mutex::new(Some(
+            move |_: &AgentdIdentity,
+                  record: &RunStartRecordV1,
+                  context: &crate::AgentdIntelligenceInvocationContextV1| {
+                context.require_record(record)?;
+                assert!(Arc::ptr_eq(
+                    context.require_writer()?,
+                    &expected_writer.upgrade().expect("same live original"),
+                ));
+                started
+                    .send(())
+                    .map_err(|_| AgentdError::Protocol("start receiver".into()))?;
+                finish
+                    .recv_timeout(Duration::from_secs(5))
+                    .map_err(|_| AgentdError::Protocol("release receiver".into()))?;
+                Err(AgentdError::Protocol(
+                    "completed after caller timeout".into(),
+                ))
+            },
+        ))));
+    let runner = Arc::new(runner);
+    let worker = Arc::clone(&runner);
+    let task = tokio::spawn(async move {
+        worker
+            .build_host_contextual_invocation(provider, identity, record, Some(writer))
+            .await
+    });
+    timeout(Duration::from_secs(3), ready)
+        .await
+        .expect("provider starts")
+        .expect("start");
+    let outcome = timeout(Duration::from_secs(3), task)
+        .await
+        .expect("deadline")
+        .expect("join");
+    assert!(matches!(outcome, Err(AgentdError::Protocol(message))
+        if message == "canonical intelligence invocation failed: TimedOut"));
+    assert!(weak.upgrade().is_some());
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS - 1
+    );
+    release.send(()).expect("release original provider");
+    timeout(Duration::from_secs(3), async {
+        while runner.worker_slots.available_permits() != MAX_CANONICAL_OWNER_WORKERS {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("actual provider completion");
+    assert!(weak.upgrade().is_none());
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "current_thread")]
+async fn contextual_qualified_success_preserves_original_request_and_cutoff() {
+    let (temporary, _unused_runner, mut identity, mut record, _) =
+        invocation_fixture(/*budget_micros*/ 20_000_000);
+    let (runner, qualified) =
+        product_qualified::objective_start_fixture(temporary.path(), generation(/*value*/ 7));
+    record.snapshot.run_id = qualified.invocation.request.run_id.clone();
+    record.snapshot.objective_digest = qualified.invocation.request.snapshot.objective_digest();
+    record.snapshot.authority_epoch = qualified.invocation.request.snapshot.authority_epoch();
+    record.snapshot.generation = qualified
+        .invocation
+        .request
+        .snapshot
+        .body_generation()
+        .get();
+    identity.spawn_generation = record
+        .snapshot
+        .generation
+        .checked_sub(1)
+        .expect("predecessor");
+    record.snapshot.fence_digest = Digest32::from_str(&crate::state::objective_run_fence(
+        &identity,
+        record.snapshot.generation,
+    ))
+    .expect("original fence");
+    let expected = record.clone();
+    let expected_digest = crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
+        &qualified.invocation.request,
+    )
+    .expect("request digest");
+    let (deadline_tx, deadline_rx) = tokio::sync::oneshot::channel();
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> =
+        Arc::new(ContextProvider(Mutex::new(Some(
+            move |_: &AgentdIdentity,
+                  actual: &RunStartRecordV1,
+                  context: &crate::AgentdIntelligenceInvocationContextV1| {
+                assert_eq!(actual, &expected);
+                deadline_tx
+                    .send(context.deadline())
+                    .map_err(|_| AgentdError::Protocol("deadline receiver".into()))?;
+                Ok(crate::AgentdContextualQualifiedInvocationV1::without_semantics(qualified))
+            },
+        ))));
+    let (built, context) = runner
+        .build_host_contextual_invocation(
+            provider,
+            identity.clone(),
+            record.clone(),
+            /*writer*/ None,
+        )
+        .await
+        .expect("qualified original invocation");
+    built
+        .qualified
+        .invocation
+        .validate(&identity, &record)
+        .expect("same binding");
+    assert_eq!(
+        context.deadline(),
+        deadline_rx.await.expect("original deadline")
+    );
+    assert_eq!(
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
+            &built.qualified.invocation.request,
+        )
+        .expect("actual request digest"),
+        expected_digest,
+    );
+    assert!(built.prediction.is_none());
+}

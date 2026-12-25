@@ -11,6 +11,7 @@ use std::os::unix::fs::DirBuilderExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::sync::Mutex;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::AuthorityClock;
@@ -43,8 +44,8 @@ use codex_hepta_neuron::CellHeadTrainingErrorV1;
 use codex_hepta_paths::HeptaAgentLayout;
 use serde::Deserialize;
 use serde::Serialize;
-use tokio::sync::Mutex;
-use tokio::sync::MutexGuard;
+use tokio::sync::Semaphore;
+use tokio::sync::SemaphorePermit;
 
 use crate::CellHeadMemoryPayloadGroupV1;
 use crate::CellHeadMemoryReplayEntryV1;
@@ -181,6 +182,8 @@ pub struct HostCurrentCutMemoryV1 {
     store: CognitiveStore,
     authority: Arc<RegistryMemoryAuthorityV1>,
     frontier: Arc<dyn AuthorityFrontierStore<MemoryCurrentCutFrontierV1>>,
+    // Own the complete async operation without borrowing its mutable state.
+    operation_gate: Semaphore,
     current: Mutex<LiveCut>,
 }
 
@@ -260,6 +263,7 @@ impl HostCurrentCutMemoryV1 {
             store,
             authority,
             frontier,
+            operation_gate: Semaphore::new(/*permits*/ 1),
             current: Mutex::new(LiveCut {
                 value,
                 failed: false,
@@ -279,9 +283,11 @@ impl HostCurrentCutMemoryV1 {
     /// Only returns an already externally acknowledged current cut. This never
     /// manufactures a new witness from Pending or a suspect restored database.
     pub async fn current_anchor(&self) -> Result<CognitiveRecoveryAnchor> {
-        let mut guard = self.current.lock().await;
-        self.require_current(&mut guard)?;
-        Ok(guard.value.anchor()?.clone())
+        let _permit = self.begin_operation().await?;
+        self.with_current(|current| {
+            self.require_current(current)?;
+            Ok(current.value.anchor()?.clone())
+        })
     }
 
     pub async fn close(self) {
@@ -296,10 +302,10 @@ impl HostCurrentCutMemoryV1 {
         memory_id: &StableMemoryId,
     ) -> Result<MemoryRevisionRecord> {
         self.check_access(access)?;
-        let mut guard = self.current.lock().await;
-        self.require_current(&mut guard)?;
+        let _permit = self.begin_operation().await?;
+        self.with_current(|current| self.require_current(current))?;
         let record = self.store.read_memory_head(access, memory_id).await?;
-        self.require_current(&mut guard)?;
+        self.with_current(|current| self.require_current(current))?;
         Ok(record)
     }
 
@@ -311,11 +317,31 @@ impl HostCurrentCutMemoryV1 {
         citation: &SourceRevisionId,
     ) -> Result<SourceCitationRecord> {
         self.check_access(access)?;
-        let mut guard = self.current.lock().await;
-        self.require_current(&mut guard)?;
+        let _permit = self.begin_operation().await?;
+        self.with_current(|current| self.require_current(current))?;
         let record = self.store.read_citation(access, citation).await?;
-        self.require_current(&mut guard)?;
+        self.with_current(|current| self.require_current(current))?;
         Ok(record)
+    }
+
+    // The permit, not a data-lock guard, owns the whole async operation.
+    // Dropping an interrupted operation releases only serialization: an
+    // already-published Pending cut remains fenced by require_current.
+    async fn begin_operation(&self) -> Result<SemaphorePermit<'_>> {
+        self.operation_gate
+            .acquire()
+            .await
+            .map_err(|_| E::Fenced("current-cut operation gate closed"))
+    }
+
+    // No caller can suspend while this short state borrow is live. Every
+    // supported read/mutation/replay already holds the operation permit.
+    fn with_current<T>(&self, use_current: impl FnOnce(&mut LiveCut) -> Result<T>) -> Result<T> {
+        let mut current = self
+            .current
+            .lock()
+            .map_err(|_| E::Fenced("current-cut state lock poisoned"))?;
+        use_current(&mut current)
     }
 
     fn require_current(&self, current: &mut LiveCut) -> Result<()> {

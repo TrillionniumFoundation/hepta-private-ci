@@ -159,6 +159,18 @@ pub(super) unsafe fn add_deny_ace(
         .share_mode(sharing)
         .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
         .open(path)?;
+    add_deny_ace_on_object(path, &file, sid, kind)
+}
+
+// The caller retains the original query object for the entire repair. The
+// production entry above opens it without delete sharing; physical identity
+// tests also pass a retained, deliberately share-delete fixture here.
+pub(super) unsafe fn add_deny_ace_on_object(
+    path: &Path,
+    file: &File,
+    sid: *mut c_void,
+    kind: DenyAceKind,
+) -> Result<bool> {
     let mut information: FILE_STANDARD_INFO = std::mem::zeroed();
     // Preserve the current type query: it needs no extra data/attribute rights,
     // including when this object is already protected by a read deny.
@@ -176,13 +188,13 @@ pub(super) unsafe fn add_deny_ace(
     } else {
         DenyTarget::File
     };
-    let (_descriptor, dacl) = read_dacl(&file, path)?;
+    let (_descriptor, dacl) = read_dacl(file, path)?;
     if target.already_present(dacl, sid, kind) {
         return Ok(false);
     }
     // The no-op path above needs neither WRITE_DAC nor file-ID support.
     // Every repair uses the same object that supplied its type and first ACL.
-    let writable = open_acl_repair_handle(&file, path)?;
+    let writable = open_acl_repair_handle(file, path)?;
     let (_current_descriptor, current_dacl) = read_dacl(&writable, path)?;
     if target.already_present(current_dacl, sid, kind) {
         return Ok(false);

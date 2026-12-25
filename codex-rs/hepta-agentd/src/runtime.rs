@@ -224,6 +224,7 @@ async fn run_with_admitted_evidence_store(
     let intelligence_physical = config.intelligence_physical_host();
     let objective_input_owner = config.objective_input_owner();
     let predecision_input_owner = config.predecision_input_owner();
+    let cell_learning_observation_owner = config.cell_learning_observation_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
     if episodic_snapshot_import.is_some()
         && (notes_objective.is_some() || desktop_objective.is_some() || neuron_generation.is_some())
@@ -248,6 +249,7 @@ async fn run_with_admitted_evidence_store(
         registry,
         EVENT_CAPACITY,
     )?);
+    state.attach_invocation_runtime(&writer_lock)?;
     if let Some(delivery) = &circuit_learning_delivery {
         let delivery: &crate::learning_iteration::CircuitLearningDeliveryRuntimeV1 = delivery;
         delivery.attach_sources(&state)?;
@@ -348,6 +350,28 @@ async fn run_with_admitted_evidence_store(
         state.predecision_input_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("predecision input owner already attached".to_string())
         })?;
+    }
+    if let Some(owner) = cell_learning_observation_owner {
+        owner.require_identity(&identity)?;
+        if state.predecision_input_owner.get().is_none()
+            || state
+                .intuition_policy
+                .get()
+                .is_none_or(|host| !host.is_product_ready())
+            || state.intelligence_product.get().is_none()
+            || state.intelligence_invocation.get().is_none()
+        {
+            return Err(AgentdError::Invalid(
+                "cell learning observation requires original capture and canonical product owners"
+                    .into(),
+            ));
+        }
+        state
+            .cell_learning_observation_owner
+            .set(owner)
+            .map_err(|_| {
+                AgentdError::Invalid("cell learning observation owner already attached".into())
+            })?;
     }
     if let Some(ingress) = episodic_snapshot_import {
         state

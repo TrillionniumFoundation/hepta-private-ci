@@ -127,3 +127,95 @@ impl AgentdIntelligenceProductRunnerV1 {
 fn invocation_error(error: AgentdIntelligenceProductError) -> AgentdError {
     AgentdError::Protocol(format!("canonical intelligence invocation failed: {error}"))
 }
+
+impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) async fn build_host_contextual_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+        writer: Option<Arc<std::fs::File>>,
+    ) -> Result<
+        (
+            crate::AgentdContextualQualifiedInvocationV1,
+            crate::AgentdIntelligenceInvocationContextV1,
+        ),
+        AgentdError,
+    > {
+        self.build_host_contextual_invocation_with(record, writer, move |record, context| {
+            provider.build_product_qualified_in_context(&identity, record, context)
+        })
+        .await
+    }
+
+    pub(crate) async fn build_host_contextual_physical_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+        writer: Arc<std::fs::File>,
+    ) -> Result<
+        (
+            crate::AgentdContextualPhysicalInvocationV1,
+            crate::AgentdIntelligenceInvocationContextV1,
+        ),
+        AgentdError,
+    > {
+        self.build_host_contextual_invocation_with(record, Some(writer), move |record, context| {
+            let value =
+                provider.build_physical_product_qualified_in_context(&identity, record, context)?;
+            value
+                .prompt
+                .require_request(&value.qualified.qualified.invocation.request)
+                .map_err(|error| AgentdError::Invalid(format!("physical prompt: {error}")))?;
+            Ok(value)
+        })
+        .await
+    }
+
+    async fn build_host_contextual_invocation_with<T, F>(
+        &self,
+        record: RunStartRecordV1,
+        writer: Option<Arc<std::fs::File>>,
+        build: F,
+    ) -> Result<(T, crate::AgentdIntelligenceInvocationContextV1), AgentdError>
+    where
+        T: Send + 'static,
+        F: FnOnce(
+                &RunStartRecordV1,
+                &crate::AgentdIntelligenceInvocationContextV1,
+            ) -> Result<T, AgentdError>
+            + Send
+            + 'static,
+    {
+        // Reuse the very same window creation and worker capacity as the
+        // existing interface; no second duration starts when the worker enters.
+        let window = InvocationWindow::new(&record).map_err(invocation_error)?;
+        window.require_live().map_err(invocation_error)?;
+        let context = crate::AgentdIntelligenceInvocationContextV1::from_window(
+            record.clone(),
+            window.original.clone(),
+            window.entered_wall_micros,
+            window.deadline,
+            writer,
+        )?;
+        let worker_context = context.clone();
+        let worker_window = window.clone();
+        let result = self
+            .run_owner_work_until(window.deadline, move || {
+                worker_window.require_live()?;
+                // The closure owns the original File through its actual completion,
+                // even if the waiting caller has already timed out or cancelled.
+                let result = worker_context
+                    .require_record(&record)
+                    .and_then(|()| build(&record, &worker_context));
+                worker_window.require_live()?;
+                Ok(result)
+            })
+            .await
+            .map_err(invocation_error)?;
+        window.require_live().map_err(invocation_error)?;
+        context.require_live()?;
+        Ok((result?, context))
+    }
+}

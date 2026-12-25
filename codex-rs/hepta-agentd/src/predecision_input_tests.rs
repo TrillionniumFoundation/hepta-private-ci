@@ -644,3 +644,6 @@ async fn capture_timeout_keeps_same_writer_and_original_acknowledgement() {
     cancellation.cancel();
     task.await.unwrap().unwrap();
 }
+
+#[path = "cell_learning_runtime_tests.rs"]
+mod cell_learning;

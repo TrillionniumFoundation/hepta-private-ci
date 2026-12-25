@@ -784,3 +784,6 @@ fn complete_denies_fail_closed_after_inherited_partial_denies_for_object_and_rec
     }
     Ok(())
 }
+
+#[path = "acl_identity_repair_tests.rs"]
+mod identity_repair_tests;

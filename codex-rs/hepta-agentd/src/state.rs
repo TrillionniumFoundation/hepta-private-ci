@@ -75,6 +75,7 @@ pub(crate) mod neuron_generation;
 
 pub(crate) struct AgentdState {
     physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
+    invocation_runtime: std::sync::OnceLock<intelligence_physical::InvocationRuntimeBindingV1>,
     pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
     #[cfg(target_os = "linux")]
     pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
@@ -127,6 +128,8 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) predecision_input_owner:
         std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    pub(crate) cell_learning_observation_owner:
+        std::sync::OnceLock<Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -294,6 +297,7 @@ impl AgentdState {
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
             physical_runtime: std::sync::OnceLock::new(),
+            invocation_runtime: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
             circuit_task: std::sync::OnceLock::new(),
             #[cfg(target_os = "linux")]
@@ -313,6 +317,7 @@ impl AgentdState {
             native_memory_cell: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             predecision_input_owner: std::sync::OnceLock::new(),
+            cell_learning_observation_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             ordinary_memory: std::sync::OnceLock::new(),
@@ -908,7 +913,10 @@ impl AgentdState {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         Ok(runtime.lifecycle == AgentLifecycle::Running
             && runtime.app_server_ready
-            && !runtime.fenced)
+            && !runtime.fenced
+            && self.plasticity_runtime.get().is_some_and(
+                crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::owner_channel_open,
+            ))
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
@@ -946,6 +954,7 @@ impl AgentdState {
                 || self.intelligence_product.get().is_some()
                 || self.intelligence_invocation.get().is_some()
                 || self.predecision_input_owner.get().is_some()
+                || self.cell_learning_observation_owner.get().is_some()
             {
                 return Err(AgentdError::Protocol(
                     "agentd.intuition.service.canonical_composition_required".to_string(),
@@ -966,28 +975,34 @@ impl AgentdState {
             .get()
             .map(|_| self.physical_owner_custody())
             .transpose()?;
-        let (qualified, prompt) = if let Some(custody) = &physical_custody {
-            let physical = runner
-                .build_host_physical_product_qualified_invocation(
+        let invocation_custody = self.invocation_owner_custody()?;
+        let (contextual, prompt, invocation_context) = if let Some(custody) = &physical_custody {
+            let (physical, context) = runner
+                .build_host_contextual_physical_invocation(
                     Arc::clone(provider),
                     self.identity.clone(),
                     record.clone(),
                     Arc::clone(&custody.writer),
                 )
                 .await?;
-            (physical.qualified, Some(physical.prompt))
+            (physical.qualified, Some(physical.prompt), context)
         } else {
-            (
-                runner
-                    .build_host_product_qualified_invocation(
-                        Arc::clone(provider),
-                        self.identity.clone(),
-                        record.clone(),
-                    )
-                    .await?,
-                None,
-            )
+            let (qualified, context) = runner
+                .build_host_contextual_invocation(
+                    Arc::clone(provider),
+                    self.identity.clone(),
+                    record.clone(),
+                    invocation_custody
+                        .as_ref()
+                        .map(|custody| Arc::clone(&custody.writer)),
+                )
+                .await?;
+            (qualified, None, context)
         };
+        let crate::AgentdContextualQualifiedInvocationV1 {
+            qualified,
+            prediction,
+        } = contextual;
         let crate::AgentdProductQualifiedInvocationV1 {
             invocation,
             evaluation,
@@ -1009,6 +1024,25 @@ impl AgentdState {
             AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
         })?;
         let intuition_request = inputs.intuition_request.clone();
+        let semantic = prediction
+            .as_ref()
+            .map(|prediction| {
+                prediction.bind_source(&intuition_request).map_err(|error| {
+                    AgentdError::Invalid(format!("actual semantic policy input: {error}"))
+                })
+            })
+            .transpose()?;
+        if semantic.is_some() {
+            invocation_context.require_record(record)?;
+            invocation_context.require_writer()?;
+            if self.predecision_input_owner.get().is_none()
+                || self.cell_learning_observation_owner.get().is_none()
+            {
+                return Err(AgentdError::Invalid(
+                    "semantic provider requires capture and observation owners".into(),
+                ));
+            }
+        }
         // Freeze the I/O wait cutoff before canonical preparation. Never mint a
         // fresh policy or physical time window after an owner wait.
         let physical_deadline = if physical_custody.is_some() {
@@ -1030,7 +1064,15 @@ impl AgentdState {
             None
         };
 
-        if self.predecision_input_owner.get().is_some() {
+        let physical_deadline = physical_deadline.map(|deadline| {
+            if semantic.is_some() {
+                deadline.min(invocation_context.deadline())
+            } else {
+                deadline
+            }
+        });
+
+        let observed_input = if self.predecision_input_owner.get().is_some() {
             // Retain the same physical cutoff and File. Nonphysical capture is
             // likewise bounded by this RunStart, never by a new request window.
             let deadline = match physical_deadline {
@@ -1058,7 +1100,12 @@ impl AgentdState {
                         })?
                 }
             };
-            crate::predecision_input::capture_canonical_input(
+            let deadline = if semantic.is_some() {
+                deadline.min(invocation_context.deadline())
+            } else {
+                deadline
+            };
+            let observed = crate::predecision_input::capture_canonical_input(
                 self,
                 record,
                 &request,
@@ -1066,54 +1113,76 @@ impl AgentdState {
                 crate::predecision_input::CanonicalPredecisionCaptureV1 {
                     runner,
                     deadline,
-                    writer_custody: physical_custody
-                        .as_ref()
-                        .map(|custody| Arc::clone(&custody.writer)),
+                    writer_custody: if semantic.is_some() {
+                        invocation_context.writer_custody()
+                    } else {
+                        physical_custody
+                            .as_ref()
+                            .map(|custody| Arc::clone(&custody.writer))
+                    },
                 },
             )
             .await?;
             self.require_current_run_start(record)
                 .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        }
+            observed
+        } else {
+            None
+        };
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = match (prompt, physical_custody.as_ref()) {
-            (Some(prompt), Some(custody)) => {
-                runner
-                    .prepare_physical_product_qualified_for_run_start(
-                        record,
-                        request,
-                        inputs,
-                        evaluation,
-                        crate::intelligence_product::PhysicalPreparationV1 {
-                            prompt,
-                            writer_custody: Arc::clone(&custody.writer),
-                            deadline: physical_deadline.ok_or_else(|| {
-                                AgentdError::Protocol(
-                                    "physical preparation has no original cutoff".into(),
-                                )
-                            })?,
-                        },
-                    )
-                    .await
+        let outcome = if semantic.is_some() {
+            runner
+                .prepare_contextual_product_qualified_for_run_start(
+                    record,
+                    request,
+                    inputs,
+                    evaluation,
+                    prompt,
+                    &invocation_context,
+                )
+                .await?
+        } else {
+            match (prompt, physical_custody.as_ref()) {
+                (Some(prompt), Some(custody)) => {
+                    runner
+                        .prepare_physical_product_qualified_for_run_start(
+                            record,
+                            request,
+                            inputs,
+                            evaluation,
+                            crate::intelligence_product::PhysicalPreparationV1 {
+                                prompt,
+                                writer_custody: Arc::clone(&custody.writer),
+                                deadline: physical_deadline.ok_or_else(|| {
+                                    AgentdError::Protocol(
+                                        "physical preparation has no original cutoff".into(),
+                                    )
+                                })?,
+                            },
+                        )
+                        .await
+                }
+                (None, None) => {
+                    runner
+                        .prepare_product_qualified_for_run_start(
+                            record, request, inputs, evaluation,
+                        )
+                        .await
+                }
+                _ => {
+                    return Err(AgentdError::Protocol(
+                        "physical prompt custody differs".into(),
+                    ));
+                }
             }
-            (None, None) => {
-                runner
-                    .prepare_product_qualified_for_run_start(record, request, inputs, evaluation)
-                    .await
-            }
-            _ => {
-                return Err(AgentdError::Protocol(
-                    "physical prompt custody differs".into(),
-                ));
-            }
-        }
-        .map_err(|error| {
-            AgentdError::Protocol(format!(
-                "canonical intelligence preparation failed: {error}"
-            ))
-        })?;
+            .map_err(|error| {
+                AgentdError::Protocol(format!(
+                    "canonical intelligence preparation failed: {error}"
+                ))
+            })?
+        };
 
         if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
             prepared.require_run_start(record).map_err(|error| {
@@ -1129,11 +1198,39 @@ impl AgentdState {
             run_snapshot_digest,
             outcome,
         };
+        if let Some(semantic) = semantic {
+            let custody = physical_custody.or(invocation_custody).ok_or_else(|| {
+                AgentdError::Invalid("semantic provider has no original runtime custody".into())
+            })?;
+            let deadline = physical_deadline.map_or(invocation_context.deadline(), |deadline| {
+                deadline.min(invocation_context.deadline())
+            });
+            return runner
+                .run_retained_owner_work_until(deadline, move || {
+                    let result = custody.state.finish_canonical_semantic_owner_work(
+                        work,
+                        observed_input,
+                        semantic,
+                        invocation_context,
+                    );
+                    drop(custody);
+                    result
+                })
+                .await
+                .map_err(|error| {
+                    AgentdError::from(crate::AgentdIntuitionServiceErrorV1::OwnerWork(Box::new(
+                        error,
+                    )))
+                })?
+                .map(Some);
+        }
         match (physical_custody, physical_deadline) {
             (Some(custody), Some(deadline)) => {
                 runner
                     .run_retained_owner_work_until(deadline, move || {
-                        let result = custody.state.finish_canonical_owner_work(work);
+                        let result = custody
+                            .state
+                            .finish_canonical_observed_owner_work(work, observed_input);
                         // Capture the whole custody value, including the original
                         // File, through the actual synchronous operation's end.
                         drop(custody);
@@ -1147,7 +1244,9 @@ impl AgentdState {
                     })?
                     .map(Some)
             }
-            (None, None) => self.finish_canonical_owner_work(work).map(Some),
+            (None, None) => self
+                .finish_canonical_observed_owner_work(work, observed_input)
+                .map(Some),
             _ => Err(AgentdError::Protocol(
                 "physical owner cutoff differs".into(),
             )),

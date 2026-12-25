@@ -6,45 +6,51 @@ impl HostCurrentCutMemoryV1 {
     pub(super) async fn begin_mutation(
         &self,
         operation: Sha256Digest,
-    ) -> Result<MutexGuard<'_, LiveCut>> {
-        let mut guard = self.current.lock().await;
-        self.require_current(&mut guard)?;
-        let pending = guard.value.next(CutPhase::Pending {
-            previous: guard.value.anchor()?.clone(),
-            operation,
-        })?;
-        // Any uncertain publication must fence this in-memory instance too.
-        guard.failed = true;
-        self.authority.admit_pending(|| {
-            self.frontier.compare_and_set(
-                &self.authority.scope().cut_owner_id,
-                &guard.value,
-                &pending,
-            )?;
+    ) -> Result<SemaphorePermit<'_>> {
+        let permit = self.begin_operation().await?;
+        self.with_current(|guard| {
+            self.require_current(guard)?;
+            let pending = guard.value.next(CutPhase::Pending {
+                previous: guard.value.anchor()?.clone(),
+                operation,
+            })?;
+            // Any uncertain publication must fence this in-memory instance too.
+            guard.failed = true;
+            self.authority.admit_pending(|| {
+                self.frontier.compare_and_set(
+                    &self.authority.scope().cut_owner_id,
+                    &guard.value,
+                    &pending,
+                )?;
+                Ok(())
+            })?;
+            guard.value = pending;
+            guard.failed = false;
             Ok(())
         })?;
-        guard.value = pending;
-        guard.failed = false;
-        Ok(guard)
+        Ok(permit)
     }
 
     async fn finish_mutation<T>(
         &self,
-        mut guard: MutexGuard<'_, LiveCut>,
+        _permit: SemaphorePermit<'_>,
         outcome: std::result::Result<T, CognitiveStoreError>,
     ) -> Result<T> {
         // Error/cancellation does not imply rollback. Leave durable Pending.
         let outcome = outcome?;
         let anchor = self.store.recovery_anchor().await?;
-        let current = guard.value.next(CutPhase::Current { anchor })?;
-        guard.failed = true;
-        self.frontier.compare_and_set(
-            &self.authority.scope().cut_owner_id,
-            &guard.value,
-            &current,
-        )?;
-        guard.value = current;
-        guard.failed = false;
+        self.with_current(|guard| {
+            let current = guard.value.next(CutPhase::Current { anchor })?;
+            guard.failed = true;
+            self.frontier.compare_and_set(
+                &self.authority.scope().cut_owner_id,
+                &guard.value,
+                &current,
+            )?;
+            guard.value = current;
+            guard.failed = false;
+            Ok(())
+        })?;
         // Recording completion of the already admitted intent is not a fresh
         // grant. Any subsequent use checks the live registry again.
         Ok(outcome)
@@ -100,9 +106,9 @@ impl HostCurrentCutMemoryV1 {
             draft.content.len(),
             draft.observed_at_unix_seconds,
         ))?;
-        let guard = self.begin_mutation(operation).await?;
+        let permit = self.begin_mutation(operation).await?;
         let result = self.store.append_source(access, draft).await;
-        self.finish_mutation(guard, result).await
+        self.finish_mutation(permit, result).await
     }
 
     pub async fn create_memory(
@@ -124,9 +130,9 @@ impl HostCurrentCutMemoryV1 {
             access.workspace_sha256(),
             draft,
         ))?;
-        let guard = self.begin_mutation(operation).await?;
+        let permit = self.begin_mutation(operation).await?;
         let result = self.store.create_memory(access, draft).await;
-        self.finish_mutation(guard, result).await
+        self.finish_mutation(permit, result).await
     }
 
     pub async fn grant_shared_experience(
@@ -149,12 +155,12 @@ impl HostCurrentCutMemoryV1 {
             request.expires_at_unix_seconds,
             expected_revision,
         ))?;
-        let guard = self.begin_mutation(operation).await?;
+        let permit = self.begin_mutation(operation).await?;
         let result = self
             .store
             .grant_shared_experience(access, request, expected_revision)
             .await;
-        self.finish_mutation(guard, result).await
+        self.finish_mutation(permit, result).await
     }
 
     pub async fn revoke_shared_experience(
@@ -180,9 +186,9 @@ impl HostCurrentCutMemoryV1 {
             usage.expires_at_unix_seconds(),
             usage.memory(),
         ))?;
-        let guard = self.begin_mutation(operation).await?;
+        let permit = self.begin_mutation(operation).await?;
         let result = self.store.revoke_shared_experience(access, usage).await;
-        self.finish_mutation(guard, result).await
+        self.finish_mutation(permit, result).await
     }
 
     /// Exactly one actual Memory owner, all original shard grants conjunctive.
@@ -202,8 +208,8 @@ impl HostCurrentCutMemoryV1 {
     ) -> Result<SharedReplayConsumerOutcomeV1<std::result::Result<T, CellHeadTrainingErrorV1>>>
     {
         self.check_purpose(consumer, &target.purpose(consumer)?)?;
-        let mut guard = self.current.lock().await;
-        self.require_current(&mut guard)?;
+        let permit = self.begin_operation().await?;
+        self.with_current(|current| self.require_current(current))?;
         let groups = [CellHeadMemoryPayloadGroupV1 {
             owner_id: self.owner_agent_id().clone(),
             policy_ids: expected
@@ -223,19 +229,18 @@ impl HostCurrentCutMemoryV1 {
             &owners,
             budget,
             |entry| {
-                // The existing Current mutex remains held throughout the
-                // synchronous Memory consumer. Every nested use rechecks the
-                // real external cut and actual registry/clock authority.
-                let current = std::cell::RefCell::new(&mut *guard);
+                // The same operation permit remains held throughout the
+                // async replay and synchronous consumer. Each nested use takes
+                // only a short data lock for the real cut and authority check.
                 let check = || {
-                    self.require_current(&mut current.borrow_mut())
+                    self.with_current(|current| self.require_current(current))
                         .map_err(|_| CellHeadTrainingErrorV1::SourceUseDenied)
                 };
                 entry.with_additional_current(&check, consume)
             },
         )
         .await;
-        drop(guard);
+        drop(permit);
         Ok(result?)
     }
 }

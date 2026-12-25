@@ -798,7 +798,23 @@ mod tests {
         );
         assert!(
             PlasticityRuntimeLimitsV1 {
+                queue_capacity_per_kind: MAX_PLASTICITY_RUNTIME_QUEUE,
+                ..PlasticityRuntimeLimitsV1::default()
+            }
+            .validate()
+            .is_ok()
+        );
+        assert!(
+            PlasticityRuntimeLimitsV1 {
                 queue_capacity_per_kind: 0,
+                ..PlasticityRuntimeLimitsV1::default()
+            }
+            .validate()
+            .is_err()
+        );
+        assert!(
+            PlasticityRuntimeLimitsV1 {
+                queue_capacity_per_kind: MAX_PLASTICITY_RUNTIME_QUEUE + 1,
                 ..PlasticityRuntimeLimitsV1::default()
             }
             .validate()

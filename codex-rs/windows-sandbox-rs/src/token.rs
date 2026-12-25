@@ -646,3 +646,7 @@ pub(crate) mod prepared_launch_test_support;
 #[cfg(test)]
 #[path = "token_prepared_filesystem_tests.rs"]
 mod prepared_filesystem_tests;
+
+#[cfg(test)]
+#[path = "token_integrity_probe_tests.rs"]
+mod integrity_probe;

@@ -53,6 +53,11 @@ pub(crate) struct RunStartProvenance {
 }
 
 impl RunStartProvenance {
+    #[cfg(any(unix, test))]
+    pub(crate) fn binding_digest(&self) -> Digest32 {
+        self.binding_digest
+    }
+
     pub(crate) fn from_record(record: &RunStartRecordV1) -> Result<Self, Error> {
         let projection =
             crate::lane_b_runtime::revalidated_run_start_snapshot(record).map_err(Error::Run)?;

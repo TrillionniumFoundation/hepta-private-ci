@@ -499,3 +499,35 @@ async fn current_cut_guarded_reads_survive_cold_open_and_reject_foreign_revoked_
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn current_cut_waiting_read_stays_serialized_then_fences_cancelled_pending() -> TestResult {
+    let c = Context::new()?;
+    let owner = c.initialize().await?;
+    let permit = owner
+        .begin_mutation(hash(&("cancelled-operation-with-waiting-reader",))?)
+        .await?;
+    let observed = {
+        let mut read = std::pin::pin!(owner.current_anchor());
+        let mut context = std::task::Context::from_waker(std::task::Waker::noop());
+        assert!(matches!(
+            std::future::Future::poll(read.as_mut(), &mut context),
+            std::task::Poll::Pending
+        ));
+        // Cancelling the admitted operation releases serialization, never
+        // rolls back durable Pending or publishes the previous Current cut.
+        drop(permit);
+        read.await
+    };
+    assert!(matches!(observed, Err(E::Fenced(_))));
+    assert_eq!(c.cut.load(CUT_OWNER)?.phase_name(), "pending");
+    assert!(
+        owner
+            .append_source(&c.access(), &c.source("denied-after-cancellation")?)
+            .await
+            .is_err()
+    );
+    assert_eq!(c.cut.load(CUT_OWNER)?.phase_name(), "pending");
+    owner.close().await;
+    Ok(())
+}

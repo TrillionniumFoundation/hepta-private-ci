@@ -193,6 +193,8 @@ pub struct AgentdConfig {
     desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    cell_learning_observation_owner:
+        Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
@@ -395,6 +397,7 @@ impl AgentdConfig {
             desktop_thread_tools: None,
             objective_input_owner: None,
             predecision_input_owner: None,
+            cell_learning_observation_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             episodic_snapshot_import: None,
@@ -1207,6 +1210,42 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>> {
         self.predecision_input_owner.clone()
+    }
+
+    /// Attach a bounded descriptive handoff only to the original captured input
+    /// and authenticated canonical product path. No task wire can enable it.
+    pub fn with_cell_learning_observation_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
+        owner.require_identity(&self.identity)?;
+        if self.cell_learning_observation_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "cell learning observation owner already configured".into(),
+            ));
+        }
+        if self.predecision_input_owner.is_none()
+            || self
+                .intuition_policy_host
+                .as_ref()
+                .is_none_or(|host| !host.is_product_ready())
+            || self.intelligence_product_runner.is_none()
+            || self.intelligence_invocation_provider.is_none()
+        {
+            return Err(AgentdError::Invalid(
+                "cell learning observation requires original capture and canonical product owners"
+                    .into(),
+            ));
+        }
+        self.cell_learning_observation_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn cell_learning_observation_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>> {
+        self.cell_learning_observation_owner.clone()
     }
 
     /// Select the validated host limits before the daemon composes federation.

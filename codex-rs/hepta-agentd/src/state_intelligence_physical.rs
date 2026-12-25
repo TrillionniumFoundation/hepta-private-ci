@@ -205,6 +205,52 @@ impl AgentdState {
         Ok(Some(receipt))
     }
 
+    /// Preserve the original captured value through authenticated policy commit.
+    /// A handoff failure retains that exact receipt and never authorizes replay.
+    pub(super) fn finish_canonical_observed_owner_work(
+        &self,
+        work: CanonicalAdmissionWorkV1,
+        original: Option<crate::AgentdObservedInvocationInputV1>,
+    ) -> Result<crate::CanonicalIntuitionAdmissionV2, AgentdError> {
+        let observation = match (self.cell_learning_observation_owner.get(), original) {
+            (Some(owner), Some(input)) => {
+                owner.require_identity(&self.identity)?;
+                if self
+                    .intuition_policy
+                    .get()
+                    .is_none_or(|host| !host.is_product_ready())
+                {
+                    return Err(invalid(
+                        "cell learning authenticated policy owner is absent",
+                    ));
+                }
+                Some((owner, input))
+            }
+            (Some(_), None) => {
+                return Err(invalid("cell learning original capture is absent"));
+            }
+            (None, _) => None,
+        };
+        let run_id = work.record.snapshot.run_id.clone();
+        let admission = self.finish_canonical_owner_work(work)?;
+        if let Some((owner, input)) = observation {
+            let receipt = admission
+                .policy_receipt()
+                .ok_or_else(|| invalid("cell learning authenticated policy receipt is absent"))?;
+            owner
+                .observe(&self.identity, &run_id, input, receipt)
+                .map_err(|source| {
+                    AgentdError::from(
+                        crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                            receipt: Box::new(receipt.clone()),
+                            source: Box::new(source),
+                        },
+                    )
+                })?;
+        }
+        Ok(admission)
+    }
+
     pub(super) fn finish_canonical_owner_work(
         &self,
         work: CanonicalAdmissionWorkV1,
@@ -289,4 +335,98 @@ fn invalid(message: &str) -> AgentdError {
 
 fn physical_error(error: crate::AgentdIntelligencePhysicalErrorV1) -> AgentdError {
     crate::AgentdIntuitionServiceErrorV1::Physical(Box::new(error)).into()
+}
+
+/// The registered runtime's original weak custody, including nonphysical hosts.
+pub(super) struct InvocationRuntimeBindingV1 {
+    state: Weak<AgentdState>,
+    writer: Weak<File>,
+}
+
+impl AgentdState {
+    pub(crate) fn attach_invocation_runtime(
+        self: &Arc<Self>,
+        writer: &Arc<File>,
+    ) -> Result<(), AgentdError> {
+        self.invocation_runtime
+            .set(InvocationRuntimeBindingV1 {
+                state: Arc::downgrade(self),
+                writer: Arc::downgrade(writer),
+            })
+            .map_err(|_| invalid("invocation runtime is already attached"))
+    }
+
+    pub(super) fn invocation_owner_custody(
+        &self,
+    ) -> Result<Option<PhysicalOwnerCustodyV1>, AgentdError> {
+        let Some(binding) = self.invocation_runtime.get() else {
+            return Ok(None);
+        };
+        let state = binding
+            .state
+            .upgrade()
+            .ok_or_else(|| invalid("original invocation runtime has stopped"))?;
+        let writer = binding
+            .writer
+            .upgrade()
+            .ok_or_else(|| invalid("original invocation writer has retired"))?;
+        if !std::ptr::eq(self, Arc::as_ptr(&state)) {
+            return Err(invalid("invocation runtime owner differs"));
+        }
+        Ok(Some(PhysicalOwnerCustodyV1 { state, writer }))
+    }
+
+    pub(super) fn finish_canonical_semantic_owner_work(
+        &self,
+        work: CanonicalAdmissionWorkV1,
+        original: Option<crate::AgentdObservedInvocationInputV1>,
+        semantic: crate::cell_semantic_binding::ObservedSemanticSourceV1,
+        context: crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<crate::CanonicalIntuitionAdmissionV2, AgentdError> {
+        context.require_record(&work.record)?;
+        context.require_writer()?;
+        let owner = self
+            .cell_learning_observation_owner
+            .get()
+            .ok_or_else(|| invalid("semantic learning observation owner is absent"))?;
+        let input =
+            original.ok_or_else(|| invalid("semantic learning original capture is absent"))?;
+        owner.require_identity(&self.identity)?;
+        if self
+            .intuition_policy
+            .get()
+            .is_none_or(|host| !host.is_product_ready())
+        {
+            return Err(invalid(
+                "semantic learning authenticated policy owner is absent",
+            ));
+        }
+        let run_id = work.record.snapshot.run_id.clone();
+        let admission = self.finish_canonical_owner_work(work)?;
+        let receipt = admission
+            .policy_receipt()
+            .ok_or_else(|| invalid("semantic learning authenticated policy receipt is absent"))?;
+        // A late observation preserves the actual committed receipt. It never
+        // retries the policy append or turns the prediction into an outcome.
+        context
+            .require_live()
+            .and_then(|()| {
+                owner.observe_with_semantics(
+                    &self.identity,
+                    &run_id,
+                    input,
+                    receipt,
+                    Some(semantic),
+                )
+            })
+            .map_err(|source| {
+                AgentdError::from(
+                    crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                        receipt: Box::new(receipt.clone()),
+                        source: Box::new(source),
+                    },
+                )
+            })?;
+        Ok(admission)
+    }
 }

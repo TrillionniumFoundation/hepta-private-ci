@@ -342,3 +342,45 @@ impl PreparedAgentdIntelligenceRunV1 {
             .map_err(AgentdIntelligenceProductError::Run)
     }
 }
+
+impl AgentdIntelligenceProductRunnerV1 {
+    /// Qualified composition using the provider's original cutoff and File.
+    /// The existing owner workers retain both; cancellation cannot replace them.
+    pub(crate) async fn prepare_contextual_product_qualified_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        product: AgentdProductEvaluationV1,
+        prompt: Option<crate::AgentdIntelligencePromptDeliveryV1>,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, crate::AgentdError> {
+        context.require_record(record)?;
+        let writer = std::sync::Arc::clone(context.require_writer()?);
+        if let Some(delivery) = &prompt {
+            delivery.require_request(&request).map_err(|error| {
+                crate::AgentdError::Invalid(format!("physical prompt: {error}"))
+            })?;
+        }
+        let outcome = self
+            .prepare_for_run_start_with_evaluation(
+                record,
+                request,
+                inputs,
+                AgentdPreparationModeV1 {
+                    evaluation: AgentdEvaluationModeV1::Product(Box::new(product)),
+                    prompt_delivery: prompt,
+                    writer_custody: Some(writer),
+                    original_deadline: Some(context.deadline()),
+                },
+            )
+            .await
+            .map_err(|error| {
+                crate::AgentdError::Protocol(format!(
+                    "canonical intelligence preparation failed: {error}"
+                ))
+            })?;
+        context.require_record(record)?;
+        Ok(outcome)
+    }
+}

@@ -77,6 +77,47 @@ pub struct AgentdPhysicalProductQualifiedInvocationV1 {
     pub prompt: crate::AgentdIntelligencePromptDeliveryV1,
 }
 
+/// Qualified result carried by the original bounded invocation context.
+/// Existing providers use the explicit non-semantic constructor.
+pub struct AgentdContextualQualifiedInvocationV1 {
+    pub(crate) qualified: AgentdProductQualifiedInvocationV1,
+    pub(crate) prediction: Option<crate::SoftwarePredictionObservationV1>,
+}
+
+impl AgentdContextualQualifiedInvocationV1 {
+    pub fn without_semantics(qualified: AgentdProductQualifiedInvocationV1) -> Self {
+        Self {
+            qualified,
+            prediction: None,
+        }
+    }
+
+    #[cfg(unix)]
+    pub(crate) fn with_prediction(
+        qualified: AgentdProductQualifiedInvocationV1,
+        prediction: crate::SoftwarePredictionObservationV1,
+    ) -> Self {
+        Self {
+            qualified,
+            prediction: Some(prediction),
+        }
+    }
+}
+
+pub struct AgentdContextualPhysicalInvocationV1 {
+    pub(crate) qualified: AgentdContextualQualifiedInvocationV1,
+    pub(crate) prompt: crate::AgentdIntelligencePromptDeliveryV1,
+}
+
+impl AgentdContextualPhysicalInvocationV1 {
+    pub fn without_semantics(value: AgentdPhysicalProductQualifiedInvocationV1) -> Self {
+        Self {
+            qualified: AgentdContextualQualifiedInvocationV1::without_semantics(value.qualified),
+            prompt: value.prompt,
+        }
+    }
+}
+
 impl AgentdIntelligenceInvocationV1 {
     pub(crate) fn validate(
         &self,
@@ -181,6 +222,36 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     ) -> Result<AgentdPhysicalProductQualifiedInvocationV1, AgentdError> {
         Err(AgentdError::Invalid(
             "agentd.intelligence.physical_prompt_required".to_string(),
+        ))
+    }
+
+    /// The same qualified interface with the runner's retained RunStart cutoff.
+    /// Ordinary existing providers retain their explicit non-semantic result.
+    fn build_product_qualified_in_context(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<AgentdContextualQualifiedInvocationV1, AgentdError> {
+        context.require_record(record)?;
+        let value = self.build_product_qualified(identity, record)?;
+        context.require_record(record)?;
+        Ok(AgentdContextualQualifiedInvocationV1::without_semantics(
+            value,
+        ))
+    }
+
+    fn build_physical_product_qualified_in_context(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<AgentdContextualPhysicalInvocationV1, AgentdError> {
+        context.require_record(record)?;
+        let value = self.build_physical_product_qualified(identity, record)?;
+        context.require_record(record)?;
+        Ok(AgentdContextualPhysicalInvocationV1::without_semantics(
+            value,
         ))
     }
 }
