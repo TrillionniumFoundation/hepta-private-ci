@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.root.native29-v2-failure-review.v1",
+  "first_error": {
+    "message": "fixed_Rust_target_only",
+    "type": "RuntimeError"
+  },
+  "passed": false,
+  "passed_cases": 0,
+  "Cargo_calls": 0,
+  "original_Owner_attempts": 0,
+  "started_children": 0,
+  "phases": {
+    "admission": "completed",
+    "compile": "not_run",
+    "install": "incomplete",
+    "tests": "not_run"
+  },
+  "install": {
+    "active": null,
+    "artifact_backups": {},
+    "before_complete": false,
+    "complete": false,
+    "first_error": {
+      "message": "fixed_Rust_target_only",
+      "type": "RuntimeError"
+    },
+    "source_backups": {},
+    "started": true,
+    "writes": []
+  },
+  "source_and_external_inputs_before_after_identical": true,
+  "compiler_before_after_exact_sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+  "closed_original_H_exit_code": 1,
+  "no_replay": true,
+  "cause": "The original fixed 65-member source map contains exactly one non-Rust target: codex-rs/hepta-infer-worker-host/BUILD.bazel. The installer rejected it before tree validation, backups, writes or Cargo.",
+  "successor": "Admit only that exact already-pinned Bazel path in addition to .rs; retain all path, full old/new hashes, 65-member map and original tests.",
+  "tree_after_complete": false,
+  "cleanup_errors": []
+}
