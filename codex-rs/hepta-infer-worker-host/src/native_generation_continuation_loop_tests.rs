@@ -138,7 +138,7 @@ async fn run_case(exact: bool) -> issuer::Result<()> {
     assert_eq!(steps[1].4.to_bits(), 0.8_f64.to_bits());
     let final_text = if exact { ANSWER } else { FINAL };
     assert_eq!(output_digest, Some(Digest32::of_bytes(final_text.as_bytes()).to_string()));
-    assert_eq!(observed.requests().len(), dispatches);
+    assert_eq!(observed.requests().len(), usize::from(dispatches));
 
     let stages: Vec<_> = provider.queries.iter().map(|r| (r.0, r.1)).collect();
     assert_eq!(stages, if exact {
@@ -170,7 +170,7 @@ async fn run_case(exact: bool) -> issuer::Result<()> {
     assert_eq!((provider.actual.work().encoder_calls_completed,
         provider.actual.work().reader_calls_completed), (2, 2));
     let mut saved = Vec::new();
-    for step in steps.iter().take(dispatches) {
+    for step in steps.iter().take(usize::from(dispatches)) {
         let output = step.6.as_ref().ok_or("real output missing")?;
         assert!(output.succeeded());
         assert_eq!(output.output, if step.0 == 1 { ANSWER } else { FINAL });
@@ -227,7 +227,7 @@ async fn run_case(exact: bool) -> issuer::Result<()> {
         assert_eq!(reopened.native_record(request), Some(record));
         assert_eq!(reopened.native_ndu_final_use(request)?, Some(evidence));
     }
-    assert_eq!(observed.requests().len(), dispatches);
+    assert_eq!(observed.requests().len(), usize::from(dispatches));
     issuer_task.await??;
     host.shutdown().await;
     Ok(())
