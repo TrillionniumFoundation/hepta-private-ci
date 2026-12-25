@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.hcsn.reflected-network.qualification-plan.v1.20261221",
+  "status": "source-development-before-first-network-execution",
+  "network_profile": "hepta.hcsn.reflected-network.fixed-physics.8cell-166parameter.research.v1",
+  "field_law_profile": "hepta.hcsn.reflected-upper.fixed-L.research.v1",
+  "source_dependencies": {
+    "../reflected_boundary_20261221/reflected_ops.rs": "8359cf5ee4edd65c6a9a2a56dfe85be061be1f75a1f47c2d2737f29f5e91f9cc",
+    "../../../codex-rs/hepta-neuron/src/hcsn_qvi.rs": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+  },
+  "purpose": "Add the explicit coupled controller/readout and a single-sweep VJP to the independent reflected profile; no training in this implementation task.",
+  "initializer": {
+    "API": "Network::from_research_initializer([f64;166])",
+    "suggested_file": "166 little-endian binary64 numbers, exactly 1328 bytes, with an external provenance receipt",
+    "meaning": "explicit initialization in the old parameter layout; numerical transfer does not preserve old model semantics",
+    "not_supported": ["HCSNQ001 byte decoding as a new model", "production checkpoint format", "implicit old model compatibility"]
+  },
+  "fixed_dimensions": {"cells": 8, "lower": 4, "upper": 4, "input": 5, "active": 40, "age": 8, "features": 8, "logits": 10, "parameters": 166, "max_steps": 16384},
+  "parameter_layout_half_open": {
+    "input_weights_lower4_by5": [0, 20], "bias8": [20, 28],
+    "raw_positive_gains8_by2": [28, 44], "self_boundary8": [44, 52],
+    "lower_to_upper4_by4": [52, 68], "raw_initial_boundary8": [68, 76],
+    "readout8_by10": [76, 156], "readout_bias10": [156, 166]
+  },
+  "forward": {
+    "physical_constants": "fixed constants from the pinned hcsn_qvi module; no physical parameter is learned",
+    "initial": "b=LOW+SPAN*sigmoid(raw_initial_boundary); active=B3(reset-b), age=escape=0",
+    "affine_sigmoid_evaluation": "s=sigmoid(raw); LOW+SPAN*s for s<=0.5, otherwise HIGH-SPAN*(1-s), an algebraically equivalent endpoint-stable formula without clipping; used both for initial b and drive target",
+    "observations": "new reflected Fields only, read from the old state",
+    "drive": "bias + lower-input product - softplus(g_call)*Call + softplus(g_risk)*Risk + self*normalized_b + upper-only lower-boundary product",
+    "normalized_b": "2*(b-LOW)/SPAN-1",
+    "coupling": "all eight drives read the same old boundary vector; no new-frame lower-to-upper shortcut",
+    "velocity": "RELAXATION*(LOW+SPAN*sigmoid(drive)-old_b)",
+    "law": "sealed reflected_law_step; escape remains identically zero",
+    "readout": "mean of post-step normalized upper4 boundaries, concatenated with final normalized upper4; affine ten-class logits",
+    "old_calls_forbidden": ["Model::decode", "Model::forward", "old phase_observations", "old boundary_velocity"]
+  },
+  "reverse": {
+    "API": "Linearization::new(&Network,inputs); primal(); pullback(&logit_cotangent)",
+    "outputs": "all166 parameter cotangents, T-by5 input cotangents, reverse_steps=T",
+    "complexity": "one retained primal plus one O(T*8*(40+8)) reverse sweep; no basis-JVP or finite-difference implementation",
+    "coverage": ["readout", "post-step mean/final timing", "new-frame B3 release", "relative drift mu-v", "reflected upper return", "lower-kill FIFO entry", "age shift/release", "phase boundary derivatives", "positive gain chain rule", "same-old-frame cross-layer coupling", "initial-boundary and initial-deposit derivatives"],
+    "scope": "derivative of the finite-volume/FIFO network using analytic field derivatives, disregarding rounding; native 24-term exp-remainder approximation and its branch are not claimed to be exactly globally C2",
+    "escape": "fixed zero state, no escape degree of freedom or output-loss seed",
+    "loss_seed": "arbitrary finite ten-dimensional logit cotangent; CE seeds may be formed externally"
+  },
+  "local_checks": {
+    "entry": "local_checks::run(&Path) -> Result<(JSON_String, passed), Box<dyn Error>>",
+    "execution": "not executed during source implementation; root verify.rs invokes it once under a frozen execution receipt",
+    "base_boundary": [-0.40, -0.36, -0.32, -0.28, -0.24, -0.20, -0.16, -0.12],
+    "base_mass": "active[0..39]=0.4*(j+1)/780; active[39]=0.4; age[j]=0.2*(j+1)/36; escape=0; all probabilities positive",
+    "top_mass_choice": "0.4 leaves a margin so every finite-difference input also keeps top mass >=0.35",
+    "base_velocity": "0.08*sin((cell+1)*0.7)",
+    "law_directions": "three fixed trigonometric b/velocity directions and paired opposite probability directions; pair order [39,40,0..38,41..47] includes active/age transfer",
+    "law_checks": 6,
+    "law_forward_attempts_on_completion": 13,
+    "law_pullbacks_on_completion": 1,
+    "phase_checks": "8 cells * 2 individual channel seeds * (one b direction plus three probability directions) * two step sizes =128",
+    "phase_observation_attempts_on_completion": 256,
+    "phase_pullbacks_on_completion": 16,
+    "steps": [0.00001, 0.000001],
+    "scaled_error": "abs(analytic-FD)/(1+max(abs(analytic),abs(FD)))",
+    "tolerance": 0.000005,
+    "finite_checks_required": true,
+    "expected_total_comparisons": 134,
+    "artifacts": ["local_checks.csv", "local_checks_summary.json"],
+    "failure_behavior": "continue through numerical gate failures; unexpected computation errors retain a partial summary/counters; filesystem failures propagate to the outer owner; no retries or parameter tuning"
+  },
+  "fixed_qualification_recommendations": {
+    "execution_owner": "root prepares and freezes the exact source/input identities, cases, tolerances and timing before any execution",
+    "cases": ["explicit raw initializer with deterministic T=3 inputs", "explicit raw initializer with deterministic T=80 inputs", "nondegenerate deterministic synthetic166 initializer with asymmetric cell gains and cross weights", "initial B3 knot and near-knot boundaries", "nonzero refractory mass and upper-bin reflection cotangent exercised in a standalone law adjoint check"],
+    "full_CE_FD": {"parameters": 166, "input_coordinates": "all 5*T in selected short case", "relative_steps": [0.00001, 0.000001], "suggested_scaled_tolerance": 0.000005},
+    "directional_FD": {"directions": "deterministic dense parameters and inputs", "relative_steps": [0.00001, 0.000001], "suggested_scaled_tolerance": 0.000005},
+    "primal_checks": ["retained/omitted logits bitwise equality", "mass and positivity", "escape exactly zero", "complete old-frame coupling", "saturated raw initial-boundary and drive values +/-80 remain legal by endpoint-stable affine evaluation, forward only", "same initializer is explicitly a new profile, not old-model prediction equivalence"],
+    "costs": "count the initial/perturbed forwards, trace generation, VJP, losses, all oracle checks, output serialization and failed attempts separately and in full process wall/CPU time"
+  },
+  "limits": ["not a trained model", "no scientific execution authorized by this source-writing task", "no gradient of physical parameters", "no globally contractive coupled-system theorem", "no empirical architecture superiority or training-speed claim"]
+}

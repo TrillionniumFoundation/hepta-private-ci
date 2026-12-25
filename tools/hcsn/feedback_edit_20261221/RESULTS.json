@@ -1,0 +1,490 @@
+{
+  "schema": "hcsn.qvi.forward-feedback-editing.results.v4",
+  "execution_completed": true,
+  "adaptive_continuation": true,
+  "parameter_coordinate": "effective32",
+  "direction_refitted": false,
+  "positive_one_reexecuted": false,
+  "baseline_reexecuted": false,
+  "original_fit_reexecuted": false,
+  "body_bp_or_jvp_calls": 0,
+  "body_bp_jvp_vjp_calls": 0,
+  "regression_solves": 0,
+  "probe_count": 4,
+  "evaluated_probe_count": 4,
+  "acceptable_probe_count": 4,
+  "chosen_index": 0,
+  "chosen_factor": -1.0,
+  "initial_fit": {
+    "operation": "features",
+    "dataset": "fit_panel",
+    "examples": 256,
+    "mean_ce": 0.8309538351994313,
+    "correct": 195,
+    "accuracy": 0.76171875,
+    "maximum_mass_error": 2.9976021664879227e-15,
+    "omitted_forward_examples": 256,
+    "retained_forward_examples": 0,
+    "forced_steps": 0,
+    "forced_phase_calls": 0,
+    "native_seconds": 0.243178176
+  },
+  "final_fit": {
+    "operation": "features",
+    "dataset": "fit_panel",
+    "examples": 256,
+    "mean_ce": 0.830788324556514,
+    "correct": 195,
+    "accuracy": 0.76171875,
+    "maximum_mass_error": 3.1086244689504383e-15,
+    "omitted_forward_examples": 256,
+    "retained_forward_examples": 0,
+    "forced_steps": 0,
+    "forced_phase_calls": 0,
+    "native_seconds": 1.290468115
+  },
+  "final_development": {
+    "operation": "features",
+    "dataset": "development",
+    "examples": 1495,
+    "mean_ce": 0.8836217731406153,
+    "correct": 1133,
+    "accuracy": 0.7578595317725753,
+    "maximum_mass_error": 3.3306690738754696e-15,
+    "omitted_forward_examples": 1495,
+    "retained_forward_examples": 0,
+    "forced_steps": 0,
+    "forced_phase_calls": 0,
+    "native_seconds": 6.317476397
+  },
+  "development_evaluations": 1,
+  "final_model_sha256": "a86a7ca884f77ae618e9258a2b59d99302ba9318972c7cc8bcdf8b62ff6408f6",
+  "frozen_parameter_changes": 0,
+  "mutable_parameter_changes": 32,
+  "worker_counters": {
+    "omitted_forward_examples": 2519,
+    "retained_forward_examples": 0,
+    "forced_steps": 0,
+    "forced_law_attempts": 0,
+    "forced_phase_calls": 0,
+    "reachability_forward_attempts": 0,
+    "reachability_constraint_rows": 0,
+    "reachability_replay_rows": 0
+  },
+  "counters_ok": true,
+  "worker_calls": 10,
+  "worker_owner_wall_seconds": 13.065219531999901,
+  "owner_seconds_through_selection": 9.27945427099985,
+  "final_development_owner_seconds": 6.353873150000254,
+  "whole_process_seconds_before_summary_write": 15.636526933999448,
+  "positive_one_parent_observation": {
+    "round": 0,
+    "scale": 0.125,
+    "index": 3,
+    "acceptable": false,
+    "baseline_fit": {
+      "operation": "features",
+      "dataset": "fit_panel",
+      "examples": 256,
+      "mean_ce": 0.8309538351994313,
+      "correct": 195,
+      "accuracy": 0.76171875,
+      "maximum_mass_error": 2.9976021664879227e-15,
+      "omitted_forward_examples": 256,
+      "retained_forward_examples": 0,
+      "forced_steps": 0,
+      "forced_phase_calls": 0,
+      "native_seconds": 0.243178176
+    },
+    "collocation": {
+      "operation": "collocate",
+      "feasible": true,
+      "failure": null,
+      "retained_forward_examples": 256,
+      "omitted_forward_examples": 0,
+      "forced_steps": 20480,
+      "forced_law_attempts": 20480,
+      "forced_phase_calls": 81920,
+      "native_seconds": 0.812589609
+    },
+    "regression_seconds": 0.013067875000160711,
+    "patch": {
+      "operation": "patch",
+      "mutable_parameters": 32,
+      "forbidden_changes": 0,
+      "native_seconds": 0.000464035
+    },
+    "fit": {
+      "operation": "features",
+      "dataset": "fit_panel",
+      "examples": 256,
+      "mean_ce": 0.8312092132387198,
+      "correct": 194,
+      "accuracy": 0.7578125,
+      "maximum_mass_error": 3.1086244689504383e-15,
+      "omitted_forward_examples": 256,
+      "retained_forward_examples": 0,
+      "forced_steps": 0,
+      "forced_phase_calls": 0,
+      "native_seconds": 0.470033241
+    },
+    "ce_decrease": -0.00025537803928843417,
+    "correct_change": -1,
+    "status": "rejected_free_fit_metrics",
+    "model_path": "/workspace/scratch/da8d4b2df479/audit/reachable_inverse_v3_run3/execution/inverse_output/round_0/candidate_3/candidate.hcsnq",
+    "feature_path": "/workspace/scratch/da8d4b2df479/audit/reachable_inverse_v3_run3/execution/inverse_output/round_0/candidate_3/fit_features.csv",
+    "candidate_owner_seconds_before_record_write": 1.4290073419997498
+  },
+  "verified_parent_costs": {
+    "parent_cost_references": {
+      "v2": {
+        "archive_sha256": "fb59a7aa13244c79c9b1281063090a52ff76f00eeae32cf9681a122eaca5d113",
+        "inverse_scientific_wall_seconds": 4.80820161299971,
+        "baseline_scientific_wall_seconds": 5.549568621999697,
+        "executor_before_final_receipt_and_archive_seconds": 16.548183290999987
+      },
+      "v3_first_compile_failure": {
+        "archive_sha256": "885bb26b04e605a7fe475dab945a52a7c08040e719dc6881bcde611c3483ec69",
+        "scientific_executions": 0,
+        "executor_wall_seconds_through_archive": 3.5712373520000256
+      },
+      "v3_second_disk_failure": {
+        "archive_sha256": "b52e0d0edb0425e6eba53be5855c662c4290ae99518c6aabc4e7802e258dd63d",
+        "scientific_executions": 0,
+        "known_compile_wall_seconds": [
+          3.6097068429999126,
+          2.5963657950005654
+        ],
+        "executor_total_wall_seconds": null,
+        "unknown_is_not_zero": true,
+        "scope": "EXECUTION/stderr truncated at8192 bytes; preserve partial known work"
+      },
+      "v3_success": {
+        "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+        "scientific_process_wall_seconds": 6.163063236999733,
+        "executor_wall_seconds_through_archive": 11.790481887999704
+      },
+      "aggregation": "do not sum overlapping inner/outer timers; direction and raw evaluation are inherited work, not free; incomplete historical totals stay unknown"
+    },
+    "attempts": {
+      "first_compile_failure": {
+        "phases": [
+          {
+            "phase": "build_inverse_v2",
+            "exit_code": 0,
+            "wall_seconds": 2.5570918469993558,
+            "cpu_seconds": 4.89608
+          },
+          {
+            "phase": "build_reachability_v3",
+            "exit_code": 1,
+            "wall_seconds": 0.7879074120000951,
+            "cpu_seconds": 0.7159140000000006
+          }
+        ],
+        "known_phase_wall_seconds": 3.344999258999451,
+        "known_phase_cpu_seconds": 5.611994000000001
+      },
+      "second_disk_failure": {
+        "phases": [
+          {
+            "phase": "build_inverse_v2",
+            "exit_code": 0,
+            "wall_seconds": 3.6097068429999126,
+            "cpu_seconds": 6.586597
+          },
+          {
+            "phase": "build_reachability_v3",
+            "exit_code": -6,
+            "wall_seconds": 2.5963657950005654,
+            "cpu_seconds": 4.906566999999999
+          }
+        ],
+        "known_phase_wall_seconds": 6.206072638000478,
+        "known_phase_cpu_seconds": 11.493164
+      },
+      "successful_attempt": {
+        "phases": [
+          {
+            "phase": "build_inverse_v2",
+            "exit_code": 0,
+            "wall_seconds": 2.615554212999996,
+            "cpu_seconds": 5.798668999999999
+          },
+          {
+            "phase": "build_reachability_v3",
+            "exit_code": 0,
+            "wall_seconds": 2.2265860099996644,
+            "cpu_seconds": 4.907994
+          },
+          {
+            "phase": "reachable_inverse_v3",
+            "exit_code": 0,
+            "wall_seconds": 6.163063236999733,
+            "cpu_seconds": 6.047665000000003
+          }
+        ],
+        "known_phase_wall_seconds": 11.005203459999393,
+        "known_phase_cpu_seconds": 16.754328
+      }
+    },
+    "known_phase_wall_seconds": 20.556275356999322,
+    "known_phase_cpu_seconds": 33.859486000000004,
+    "complete_end_to_end_wall_seconds": null,
+    "unknown_fields": [
+      "second failed attempt full execution/recovery/archive wall time",
+      "complete cumulative v2-to-v4 end-to-end elapsed time"
+    ],
+    "v3_worker_counters": {
+      "omitted_forward_examples": 2775,
+      "retained_forward_examples": 1280,
+      "forced_steps": 81920,
+      "forced_law_attempts": 81920,
+      "forced_phase_calls": 327680,
+      "reachability_forward_attempts": 256,
+      "reachability_constraint_rows": 81920,
+      "reachability_replay_rows": 327680
+    },
+    "v3_worker_calls": 17,
+    "v3_owner_timing": {
+      "whole_process_seconds": 6.0315569619997405,
+      "includes": "input/source verification, all worker calls and rejected candidates, solves, final evaluation, artifacts and RESULTS.json write",
+      "excludes": "Python startup before PROCESS_STARTED, this timing receipt write, final stdout, compiler/transfer/orchestration"
+    },
+    "v2_timing_scope": "inherited references; v2 archive not reopened by this helper",
+    "v3_success_archive_timing_scope": "protocol reference; final archive receipt is outside its own ZIP",
+    "aggregation": "phase sums exclude nested outer timers; unknown totals remain null; no baseline rerun"
+  },
+  "parent_cost_references": {
+    "v2": {
+      "archive_sha256": "fb59a7aa13244c79c9b1281063090a52ff76f00eeae32cf9681a122eaca5d113",
+      "inverse_scientific_wall_seconds": 4.80820161299971,
+      "baseline_scientific_wall_seconds": 5.549568621999697,
+      "executor_before_final_receipt_and_archive_seconds": 16.548183290999987
+    },
+    "v3_first_compile_failure": {
+      "archive_sha256": "885bb26b04e605a7fe475dab945a52a7c08040e719dc6881bcde611c3483ec69",
+      "scientific_executions": 0,
+      "executor_wall_seconds_through_archive": 3.5712373520000256
+    },
+    "v3_second_disk_failure": {
+      "archive_sha256": "b52e0d0edb0425e6eba53be5855c662c4290ae99518c6aabc4e7802e258dd63d",
+      "scientific_executions": 0,
+      "known_compile_wall_seconds": [
+        3.6097068429999126,
+        2.5963657950005654
+      ],
+      "executor_total_wall_seconds": null,
+      "unknown_is_not_zero": true,
+      "scope": "EXECUTION/stderr truncated at8192 bytes; preserve partial known work"
+    },
+    "v3_success": {
+      "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+      "scientific_process_wall_seconds": 6.163063236999733,
+      "executor_wall_seconds_through_archive": 11.790481887999704
+    },
+    "aggregation": "do not sum overlapping inner/outer timers; direction and raw evaluation are inherited work, not free; incomplete historical totals stay unknown"
+  },
+  "probes": [
+    {
+      "index": 0,
+      "factor": -1.0,
+      "acceptable": true,
+      "coefficients_finite": true,
+      "minimum_effective_gain": 0.4040517399968685,
+      "raw_fit_reference": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309538351994313,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 2.9976021664879227e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 0.243178176
+      },
+      "patch": {
+        "operation": "patch",
+        "mutable_parameters": 32,
+        "forbidden_changes": 0,
+        "native_seconds": 0.000122241
+      },
+      "fit": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.830788324556514,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 3.1086244689504383e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 1.290468115
+      },
+      "ce_decrease": 0.00016551064291736584,
+      "correct_change": 0,
+      "status": "acceptable",
+      "model_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_0/candidate.hcsnq",
+      "model_sha256": "a86a7ca884f77ae618e9258a2b59d99302ba9318972c7cc8bcdf8b62ff6408f6",
+      "feature_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_0/fit_features.csv",
+      "probe_owner_seconds_before_record_write": 1.3675106199998481
+    },
+    {
+      "index": 1,
+      "factor": -0.5,
+      "acceptable": true,
+      "coefficients_finite": true,
+      "minimum_effective_gain": 0.404184336430972,
+      "raw_fit_reference": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309538351994313,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 2.9976021664879227e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 0.243178176
+      },
+      "patch": {
+        "operation": "patch",
+        "mutable_parameters": 32,
+        "forbidden_changes": 0,
+        "native_seconds": 0.000345155
+      },
+      "fit": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8308599032431844,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 3.219646771412954e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 2.728741436
+      },
+      "ce_decrease": 9.393195624696205e-05,
+      "correct_change": 0,
+      "status": "acceptable",
+      "model_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_1/candidate.hcsnq",
+      "model_sha256": "29b31c6033694abfda228a48890a05e4b405254177472f771a8c4aff21a9acf4",
+      "feature_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_1/fit_features.csv",
+      "probe_owner_seconds_before_record_write": 2.9748178930003633
+    },
+    {
+      "index": 2,
+      "factor": -0.25,
+      "acceptable": true,
+      "coefficients_finite": true,
+      "minimum_effective_gain": 0.4042506346480238,
+      "raw_fit_reference": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309538351994313,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 2.9976021664879227e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 0.243178176
+      },
+      "patch": {
+        "operation": "patch",
+        "mutable_parameters": 32,
+        "forbidden_changes": 0,
+        "native_seconds": 0.000231163
+      },
+      "fit": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309040680913741,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 3.1086244689504383e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 1.294287653
+      },
+      "ce_decrease": 4.97671080572637e-05,
+      "correct_change": 0,
+      "status": "acceptable",
+      "model_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_2/candidate.hcsnq",
+      "model_sha256": "0687c12d2bcfad214aa59ddda61a09853486d34fca550ab340f64a1b2dbed5f5",
+      "feature_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_2/fit_features.csv",
+      "probe_owner_seconds_before_record_write": 1.4200933179999993
+    },
+    {
+      "index": 3,
+      "factor": -0.125,
+      "acceptable": true,
+      "coefficients_finite": true,
+      "minimum_effective_gain": 0.40428378375654966,
+      "raw_fit_reference": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309538351994313,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 2.9976021664879227e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 0.243178176
+      },
+      "patch": {
+        "operation": "patch",
+        "mutable_parameters": 32,
+        "forbidden_changes": 0,
+        "native_seconds": 0.000173427
+      },
+      "fit": {
+        "operation": "features",
+        "dataset": "fit_panel",
+        "examples": 256,
+        "mean_ce": 0.8309282504799475,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "maximum_mass_error": 3.219646771412954e-15,
+        "omitted_forward_examples": 256,
+        "retained_forward_examples": 0,
+        "forced_steps": 0,
+        "forced_phase_calls": 0,
+        "native_seconds": 0.931824626
+      },
+      "ce_decrease": 2.55847194838843e-05,
+      "correct_change": 0,
+      "status": "acceptable",
+      "model_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_3/candidate.hcsnq",
+      "model_sha256": "77f3c7c57c3b04e17dc252ba773c8ff59a613971f83f30ee221f5183e5a33c2e",
+      "feature_path": "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/feedback_output/probe_3/fit_features.csv",
+      "probe_owner_seconds_before_record_write": 1.0797696370000267
+    }
+  ],
+  "scope": [
+    "adaptive four-point negative effective-parameter probing after observing v3 fit failure",
+    "positive-one loss increase proves neither negative-factor improvement nor local directional derivative sign",
+    "use fresh unforced candidate forwards; never infer quality from forced trajectories",
+    "inherited direction used output CE derivatives; whole method is not globally derivative-free and still uses global label feedback",
+    "success on one inherited direction is not all-network credit assignment or large-model training",
+    "preserve rejects and all parent costs; exposed development is not an independent test"
+  ]
+}

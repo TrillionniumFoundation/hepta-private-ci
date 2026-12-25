@@ -1,0 +1,77 @@
+{
+  "schema": "hcsn.reflected-comparison.cloud-metadata-receipt.v1",
+  "observed_utc": "2026-12-22T03:23:45.695209+00:00",
+  "source": {
+    "path": "cloud_metadata_probe.py",
+    "commit": "65d8112a742dbb04766c14dd44e810d8a53c797c",
+    "sha256": "e24481d9a512f400cc7361ca41077803e38f782bbe8a87733445518241f9122f",
+    "bytes": 3200
+  },
+  "intent": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "timeout_seconds": 60,
+    "artifact": "CLOUD_METADATA.json",
+    "scientific_model_calls": 0,
+    "training_updates": 0
+  },
+  "execution": {
+    "router_state": "REMOTE_TERMINAL",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded",
+    "submit_attempts": 1,
+    "cloud_execution_stopped": true
+  },
+  "artifact": {
+    "path": "CLOUD_METADATA.json",
+    "bytes": 998,
+    "sha256": "62612fd6e4d43533eb79a0a53dd0342dd44fb85844d1902e16b743eb18b8a33d",
+    "verified_and_retained": true
+  },
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": true
+    },
+    "stdout": {
+      "bytes": 892,
+      "sha256": "bdf024d70805176c1c5f2d14fecfbe7bb9ea6bd697b0d03a97054ebe973a5538",
+      "complete": true
+    }
+  },
+  "collection_attempts": [
+    {
+      "attempt": 1,
+      "result": "ACCOUNT_OR_REQUEST_BUSY",
+      "science_resubmitted": false
+    },
+    {
+      "attempt": 2,
+      "result": "ACCOUNT_OR_REQUEST_BUSY",
+      "science_resubmitted": false
+    },
+    {
+      "attempt": 3,
+      "result": "outputs_verified_and_retained; release FIXED_RUNTIME_NOT_FOUND",
+      "science_resubmitted": false
+    },
+    {
+      "attempt": 4,
+      "result": "original_release_reconcile FIXED_RUNTIME_NOT_FOUND",
+      "science_resubmitted": false
+    }
+  ],
+  "cleanup": {
+    "state": "unknown",
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "fully_collected_lifecycle_confirmed": false,
+    "account_locks_changed": false,
+    "provider_request_replaced": false
+  },
+  "limitations": [
+    "Metadata only: no new comparative training has run.",
+    "CPU identity applies to this runtime; the eventual comparison must record its own actual runtime.",
+    "Output retrieval succeeded; release was not confirmed."
+  ]
+}

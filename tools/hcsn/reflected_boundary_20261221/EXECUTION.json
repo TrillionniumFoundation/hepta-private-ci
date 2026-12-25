@@ -1,0 +1,52 @@
+{
+  "schema": "hcsn.reflected.execution.v1",
+  "input_zip_sha256": "5d3f42c3a7b8b7d8eede7f7c316b960a30678d33dc4858c7eef0773369cefa94",
+  "input_zip_bytes": 85885,
+  "source_commit": "c3a76689d182b2493959d56ddd082ed3449f7652",
+  "runner_sha256": "0c97723100c3091da26f12d71a91f4da8527dbca340a08676b8954e9dd8c6e19",
+  "compiler_path": "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+  "compiler_sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "phases": [
+    {
+      "phase": "compile",
+      "argv": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "tools/hcsn/reflected_boundary_20261221/qualification.rs",
+        "-o",
+        "reflected_qualification"
+      ],
+      "status": "returned",
+      "exit_code": 0,
+      "wall_seconds": 6.31172580600014,
+      "cpu_seconds": 4.294369,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "efd2ab8b2a8626c04f334fbdecf0b59bf0b4e121885fb52e09345f27fb3a5096"
+    },
+    {
+      "phase": "qualification",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/hcsn/reflected_boundary_20261221/qualify.py",
+        "--binary",
+        "/workspace/scratch/da8d4b2df479/audit/reflected_boundary_v2/execution/reflected_qualification",
+        "--output",
+        "/workspace/scratch/da8d4b2df479/audit/reflected_boundary_v2/execution/validation"
+      ],
+      "status": "returned",
+      "exit_code": 0,
+      "wall_seconds": 7.9487981529991885,
+      "cpu_seconds": 4.0959270000000005,
+      "stdout_sha256": "36f9932b6265f57a927049b0787f2979ca2fc4bdd6297b7ec4bdff5628cd5b2f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "completed",
+  "binary_sha256": "0a79ddd43f0652e19dcb9a564a86dab0b6f4a303e4fb636b78f063801d82fb57",
+  "binary_bytes": 4453960,
+  "executor_wall_seconds_before_archive": 14.36876873500023
+}

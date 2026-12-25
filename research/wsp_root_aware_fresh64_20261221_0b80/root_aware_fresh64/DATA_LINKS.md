@@ -1,0 +1,5 @@
+# 完整私有复现数据
+
+[Hepta_Root_Aware_Fresh64_Five_Arm_Full_Reproduction_20261221_0b80.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0708e0252d3c8191878a2b91fb26e3e7_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+大小：16552775 bytes；SHA-256：`78992f33b2e59c1b79c6142e08e624ff8e9d2b23b2b9e6a55a601dd1d0130cd1`。Library version 0。完整源、输入、实际输出和原始失败均保留；包内manifest逐项经本地SHA验证。协议的绝对路径记录原执行位置，可按内容哈希重定位；没有把数据下载链接或历史运行冒充新模型执行。

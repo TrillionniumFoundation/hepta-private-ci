@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.hcsn.frozen-readout-ridge-rls.protocol.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "recording_scope": "Written before reading the retained INITIAL feature CSVs or computing this experiment's outputs. Historical baseline metrics were already known; this is a new adaptive follow-up, not a preregistered arm of the old comparison.",
+  "archive": "../reflected_comparison_20261221/RAW_RESULTS.zip",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "members": {
+    "initializer": "initial/INITIAL.f64le",
+    "pinned_initializer": "inputs/initializer.f64le",
+    "fit_features": "initial/INITIAL_FIT.csv",
+    "development_features": "initial/INITIAL_DEVELOPMENT.csv",
+    "fit_input": "inputs/fit_inputs.bin",
+    "development_input": "inputs/development_inputs.bin"
+  },
+  "pinned_input_sha256": {
+    "initializer": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9",
+    "fit_input": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "development_input": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+  },
+  "fit": {
+    "rows": 256,
+    "row_order": "Retained CSV order; require row i to have original sample ID (37*i+17)%1000 for i=0..255",
+    "features": "All eight retained INITIAL features in their original order, followed by an intercept of one",
+    "targets": "Ten-class one-hot labels checked against retained pinned input bytes",
+    "feature_transform": "None: no selection, standardization, normalization, or recalibration",
+    "hyperparameter_selection": "None"
+  },
+  "development": {
+    "rows": 1495,
+    "row_order": "Require original sample IDs 0..1494",
+    "use": "Final reporting only after both fit solutions are fixed; already exposed historical development set, not an independent test set"
+  },
+  "objective": {
+    "definition": "sum ||X W - one_hot(y)||_F^2 + lambda * ||W-W0||_F^2",
+    "lambda": 1.0,
+    "mu": 0.0,
+    "W0": "Original raw coordinates 76..155 reshaped as 8x10, then original bias coordinates 156..165 as the ninth row",
+    "regularize_intercept": true,
+    "sum_or_mean": "sum",
+    "loss_for_fitting": "Squared one-hot error, not softmax cross entropy"
+  },
+  "methods": {
+    "baseline": "Unchanged original W0",
+    "batch": "One numpy.linalg.lstsq solve of augmented [X;sqrt(lambda)I] and [Y;sqrt(lambda)W0], rcond=None; no explicit inverse",
+    "stream": "One sequential RLS pass in retained fit-row order, initialized P=I/lambda and W=W0; no forgetting, batching, clipping, or development feedback"
+  },
+  "parameter_scope": {
+    "total_raw_coordinates": 166,
+    "trainable_readout_coordinates": 90,
+    "frozen_body_coordinates": 76,
+    "frozen_byte_prefix": 608,
+    "candidate": "Write the batch solution into a 166-value little-endian research initializer; preserve the first 608 bytes exactly"
+  },
+  "required_validation": {
+    "archive_and_pinned_inputs": "Exact SHA256 match, shapes, unique row IDs and label agreement",
+    "saved_baseline_logit_absolute_tolerance": 5e-12,
+    "normal_equation_scaled_residual_tolerance": 1e-10,
+    "batch_stream_scaled_parameter_tolerance": 1e-10,
+    "batch_stream_relative_objective_tolerance": 1e-10,
+    "objective_nonincrease_relative_tolerance": 1e-10,
+    "nonfinite": "Reject any nonfinite input, iterate, solution, or reported metric",
+    "frozen_body": "Byte-identical to the original initializer"
+  },
+  "timing": {
+    "repetitions": 1,
+    "batch_window": "Augmented-system allocation and lstsq solve only, after parsing the fixed fit arrays",
+    "stream_window": "P/W initialization and one sequential RLS pass only, after parsing the fixed fit arrays",
+    "clocks": "perf_counter_ns wall time and process_time_ns CPU time",
+    "excluded": "Historical feature extraction and body forward, archive IO, parsing, validation, evaluation, artifact writes, imports, runtime allocation and end-to-end model training",
+    "interpretation": "One tiny local solve per method; no end-to-end speedup, hardware efficiency, or stable benchmark claim"
+  },
+  "required_outputs": [
+    "Input and script/protocol SHA256 identities and actual row IDs",
+    "Baseline, batch and stream fit/development CE, correct counts, accuracy, squared data loss and regularized objective",
+    "Normal-equation residuals, batch/stream parameter and objective differences, baseline logit reproduction",
+    "Method-only wall/CPU timings, frozen-body byte check, candidate hash",
+    "All real negative results and limitations"
+  ],
+  "not_claimed": [
+    "A rerun of the HCSN body or validation of a continuum limit",
+    "A replacement for or replay of the unknown normalized-BP scientific request",
+    "A matched victory over upper32 Direct/BP, a Transformer, SNN, or full-network pretraining",
+    "An independent generalization test, optimal CE fit, or end-to-end training-time improvement"
+  ]
+}
