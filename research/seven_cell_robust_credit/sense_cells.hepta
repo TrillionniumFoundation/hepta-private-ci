@@ -1,0 +1,231 @@
+hia-asm.v1 hepta.hia.program.v8 sense_cells
+exports(sense_action,sense_context,sense_control,sense_credit,sense_memory,sense_pick,sense_predict,sense_verify)
+fn sense_context(risk:u64,past:u64,recent:u64) -> (u64) effects(trap) entry(entry)
+block entry(risk:u64,past:u64,recent:u64)
+  cap:u64 = const() {"value":1024}
+  max:u64 = const() {"value":2}
+  a:bool = compare.le(risk,cap)
+  b:bool = compare.le(past,max)
+  c:bool = compare.le(recent,max)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid apply(risk,past,recent) reject()
+block apply(raw_risk:u64,raw_past:u64,raw_recent:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  cut:u64 = const() {"value":256}
+  large:bool = compare.ge(raw_risk,cut)
+  equal:bool = compare.eq(raw_past,raw_recent)
+  flat:bool = compare.eq(raw_past,one)
+  high:u64 = select(large,two,zero)
+  nonflat:u64 = select(flat,zero,one)
+  low:u64 = select(equal,nonflat,zero)
+  index:u64 = int.add.checked(high,low)
+  ret(index)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_credit(prior:u64,after:u64) -> (u64) effects(trap) entry(entry)
+block entry(prior:u64,after:u64)
+  cap:u64 = const() {"value":1024}
+  a:bool = compare.le(prior,cap)
+  b:bool = compare.le(after,cap)
+  valid:bool = bool.and(a,b)
+  branch valid apply(prior,after) reject()
+block apply(raw_prior:u64,raw_after:u64)
+  bias:u64 = const() {"value":1024}
+  total:u64 = int.add.checked(bias,raw_prior)
+  value:u64 = int.sub.checked(total,raw_after)
+  ret(value)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_memory(state:u64,code:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,code:u64)
+  width:u64 = const() {"value":7}
+  mask:u64 = const() {"value":127}
+  cap:u64 = const() {"value":63}
+  high:u64 = const() {"value":2048}
+  n:u64 = bit.and(state,mask)
+  sum:u64 = int.shr.checked(state,width)
+  limit:u64 = int.mul.checked(n,high)
+  a:bool = compare.le(sum,limit)
+  b:bool = compare.lt(n,cap)
+  c:bool = compare.le(code,high)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid apply(state,code) reject()
+block apply(raw_state:u64,raw_code:u64)
+  scale:u64 = const() {"value":128}
+  one:u64 = const() {"value":1}
+  delta:u64 = int.mul.checked(raw_code,scale)
+  inc:u64 = int.add.checked(raw_state,one)
+  next:u64 = int.add.checked(inc,delta)
+  ret(next)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_predict(g:u64,p:u64,c:u64,a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(g:u64,p:u64,c:u64,a:u64,b:u64)
+  width:u64 = const() {"value":7}
+  mask:u64 = const() {"value":127}
+  cap:u64 = const() {"value":63}
+  high:u64 = const() {"value":2048}
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  gn:u64 = bit.and(g,mask)
+  gs:u64 = int.shr.checked(g,width)
+  gmax:u64 = int.mul.checked(gn,high)
+  ga:bool = compare.le(gs,gmax)
+  gb:bool = compare.le(gn,cap)
+  gc:bool = compare.gt(gn,zero)
+  gab:bool = bool.and(ga,gb)
+  gok:bool = bool.and(gab,gc)
+  pn:u64 = bit.and(p,mask)
+  ps:u64 = int.shr.checked(p,width)
+  pmax:u64 = int.mul.checked(pn,high)
+  pa:bool = compare.le(ps,pmax)
+  pb:bool = compare.le(pn,cap)
+  pc:bool = compare.gt(pn,zero)
+  pab:bool = bool.and(pa,pb)
+  pok:bool = bool.and(pab,pc)
+  cn:u64 = bit.and(c,mask)
+  cs:u64 = int.shr.checked(c,width)
+  cmax:u64 = int.mul.checked(cn,high)
+  ca:bool = compare.le(cs,cmax)
+  cb:bool = compare.le(cn,cap)
+  cc:bool = compare.gt(cn,zero)
+  cab:bool = bool.and(ca,cb)
+  cok:bool = bool.and(cab,cc)
+  aok:bool = compare.le(a,four)
+  bok:bool = compare.le(b,four)
+  both:bool = bool.and(aok,bok)
+  gp:bool = bool.and(gok,pok)
+  counts:bool = bool.and(gp,cok)
+  valid:bool = bool.and(counts,both)
+  branch valid apply(g,p,c,a,b) reject()
+block apply(raw_g:u64,raw_p:u64,raw_c:u64,raw_a:u64,raw_b:u64)
+  shift:u64 = const() {"value":7}
+  keep:u64 = const() {"value":127}
+  origin:u64 = const() {"value":8589934592}
+  steps:u64 = const() {"value":4}
+  charge:u64 = const() {"value":4352}
+  x:u64 = bit.and(raw_g,keep)
+  y:u64 = bit.and(raw_p,keep)
+  z:u64 = bit.and(raw_c,keep)
+  first:u64 = int.shr.checked(raw_g,shift)
+  second:u64 = int.shr.checked(raw_p,shift)
+  third:u64 = int.shr.checked(raw_c,shift)
+  xy:u64 = int.mul.checked(x,y)
+  xz:u64 = int.mul.checked(x,z)
+  yz:u64 = int.mul.checked(y,z)
+  all:u64 = int.mul.checked(xy,z)
+  gross:u64 = int.mul.checked(first,yz)
+  phase:u64 = int.mul.checked(second,xz)
+  event:u64 = int.mul.checked(third,xy)
+  base:u64 = int.mul.checked(gross,steps)
+  left:u64 = int.mul.checked(phase,raw_a)
+  right:u64 = int.mul.checked(event,raw_b)
+  sum:u64 = int.add.checked(raw_a,raw_b)
+  sub:u64 = int.mul.checked(sum,gross)
+  offset:u64 = int.mul.checked(charge,all)
+  total:u64 = int.add.checked(left,right)
+  plus:u64 = int.add.checked(total,base)
+  biased:u64 = int.add.checked(origin,plus)
+  minus:u64 = int.add.checked(offset,sub)
+  signal:u64 = int.sub.checked(biased,minus)
+  ret(signal)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_control(signal:u64) -> (u64) effects(trap) entry(entry)
+block entry(signal:u64)
+  bound:u64 = const() {"value":17179869184}
+  valid:bool = compare.le(signal,bound)
+  branch valid apply(signal) reject()
+block apply(raw_signal:u64)
+  bias:u64 = const() {"value":8589934592}
+  buy:u64 = const() {"value":1}
+  skip:u64 = const() {"value":0}
+  positive:bool = compare.gt(raw_signal,bias)
+  decision:u64 = select(positive,buy,skip)
+  ret(decision)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_action(older:u64,paid:u64,flag:u64) -> (u64) effects(trap) entry(entry)
+block entry(older:u64,paid:u64,flag:u64)
+  limit:u64 = const() {"value":2251799813685248}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(older,limit)
+  active:bool = compare.eq(flag,one)
+  ceiling:u64 = select(active,limit,zero)
+  b:bool = compare.le(paid,ceiling)
+  f:bool = compare.le(flag,one)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,f)
+  branch valid apply(older,paid,flag) reject()
+block apply(raw_older:u64,raw_paid:u64,raw_flag:u64)
+  yes:u64 = const() {"value":1}
+  read:bool = compare.eq(raw_flag,yes)
+  result:u64 = select(read,raw_paid,raw_older)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_verify(prior:u64,acted:u64,action:u64,bytes:u64) -> (u64) effects(trap) entry(entry)
+block entry(prior:u64,acted:u64,action:u64,bytes:u64)
+  limit:u64 = const() {"value":1024}
+  one:u64 = const() {"value":1}
+  count:u64 = const() {"value":8}
+  none:u64 = const() {"value":0}
+  a:bool = compare.le(prior,limit)
+  b:bool = compare.le(acted,limit)
+  f:bool = compare.le(action,one)
+  bought:bool = compare.eq(action,one)
+  required:u64 = select(bought,count,none)
+  u:bool = compare.eq(required,bytes)
+  correct:u64 = select(bought,acted,prior)
+  same:bool = compare.eq(correct,acted)
+  ab:bool = bool.and(a,b)
+  fu:bool = bool.and(f,u)
+  all:bool = bool.and(ab,fu)
+  valid:bool = bool.and(all,same)
+  branch valid apply(prior,acted,action,bytes) reject()
+block apply(raw_prior:u64,raw_acted:u64,raw_action:u64,raw_bytes:u64)
+  base:u64 = const() {"value":1088}
+  unit:u64 = const() {"value":64}
+  fee:u64 = int.mul.checked(raw_action,unit)
+  pos:u64 = int.add.checked(base,raw_prior)
+  neg:u64 = int.add.checked(raw_acted,fee)
+  net:u64 = int.sub.checked(pos,neg)
+  ret(net)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn sense_pick(current:u64,trial:u64) -> (u64) effects(trap) entry(entry)
+block entry(current:u64,trial:u64)
+  cap:u64 = const() {"value":1073741824}
+  c:bool = compare.le(current,cap)
+  t:bool = compare.le(trial,cap)
+  valid:bool = bool.and(c,t)
+  branch valid apply(current,trial) reject()
+block apply(raw_current:u64,raw_trial:u64)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  improvement:bool = compare.gt(raw_trial,raw_current)
+  choice:u64 = select(improvement,yes,no)
+  ret(choice)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
