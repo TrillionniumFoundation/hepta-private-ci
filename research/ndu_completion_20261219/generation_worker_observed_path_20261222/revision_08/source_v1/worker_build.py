@@ -195,3 +195,98 @@ def main(binding, start, freeze_sha, auth_sha):
     except BaseException as exc:
         result["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
         if phase is not None:
+            result["phases"][phase] = "incomplete"
+    def close_check(name, callback):
+        try:
+            callback()
+        except BaseException as exc:
+            error = {"phase": name, "type": type(exc).__name__, "message": str(exc)}
+            result["cleanup_errors"].append(error)
+            result["first_error"] = result["first_error"] or error
+            result["passed"] = False
+    def sources_after():
+        after = source_identities(binding, final_deadline)
+        result["source_after"] = after
+        require(before is not None and after == before, "source_before_after")
+    close_check("source", sources_after)
+    if "retained_v2_failure_before" in inputs.INPUTS:
+        def failure_after():
+            after = inputs.retained_v2_failure(authority, final_deadline)
+            inputs.INPUTS["retained_v2_failure_after"] = after
+            require(after == inputs.INPUTS["retained_v2_failure_before"], "v2_failure_before_after")
+        close_check("retained_v2_failure", failure_after)
+    if "retained_v3_failure_before" in inputs.INPUTS:
+        def v3_failure_after():
+            after = inputs.retained_v3_failure(authority, final_deadline)
+            inputs.INPUTS["retained_v3_failure_after"] = after
+            require(after == inputs.INPUTS["retained_v3_failure_before"], "v3_failure_before_after")
+        close_check("retained_v3_failure", v3_failure_after)
+    if "retained_v4_failure_before" in inputs.INPUTS:
+        def v4_failure_after():
+            after = inputs.retained_v4_failure(authority, final_deadline)
+            inputs.INPUTS["retained_v4_failure_after"] = after
+            require(after == inputs.INPUTS["retained_v4_failure_before"], "v4_failure_before_after")
+        close_check("retained_v4_failure", v4_failure_after)
+    if "retained_v5_failure_before" in inputs.INPUTS:
+        def v5_failure_after():
+            after = inputs.retained_v5_failure(authority, final_deadline)
+            inputs.INPUTS["retained_v5_failure_after"] = after
+            require(after == inputs.INPUTS["retained_v5_failure_before"], "v5_failure_before_after")
+        close_check("retained_v5_failure", v5_failure_after)
+    if "retained_v7_failure_before" in inputs.INPUTS:
+        def v7_failure_after():
+            after = inputs.retained_v7_failure(authority, final_deadline)
+            inputs.INPUTS["retained_v7_failure_after"] = after
+            require(after == inputs.INPUTS["retained_v7_failure_before"], "v7_failure_before_after")
+        close_check("retained_v7_failure", v7_failure_after)
+    if "cadence_qualification_before" in inputs.INPUTS:
+        def cadence_after():
+            after = inputs.cadence_qualification(authority, final_deadline)
+            inputs.INPUTS["cadence_qualification_after"] = after
+            require(after == inputs.INPUTS["cadence_qualification_before"], "cadence_before_after")
+        close_check("cadence_qualification", cadence_after)
+    if prior is not None:
+        close_check("original_tree", lambda: tree_identities(inputs.BASE_TREE, prior["source_tree_after"], final_deadline))
+        close_check("prior_result", lambda: require(file_identity(inputs.PRIOR, final_deadline) == inputs.PRIOR_PIN, "old_result_unchanged"))
+    if expected is not None:
+        close_check("patched_tree", lambda: tree_identities(inputs.TREE, expected, final_deadline))
+    if compiler is not None:
+        close_check("compiler", lambda: compiler_epoch.check_current("after", compiler, final_deadline))
+    if old_cache is not None:
+        close_check("old_cache", lambda: owned_cache.check_owned_snapshot(old_cache, final_deadline))
+    if cache is not None:
+        close_check("new_cache", lambda: inputs.cache_snapshot(cache, final_deadline))
+        close_check("cache_reuse_manifest", lambda: require(
+            file_identity(inputs.DEPS / "CACHE_MANIFEST.json", final_deadline) ==
+            inputs.INPUTS["cache_reuse_manifest_pin"], "cache_reuse_manifest_after"))
+    if warm_state.STATE["before_complete"]:
+        close_check("warm_original_source_evidence", lambda: warm_state.after(final_deadline))
+    if auth_pin is not None:
+        close_check("authority", lambda: require(file_identity(authority_path, final_deadline) == auth_pin, "authority_after"))
+    if artifacts is not None:
+        for row in [artifacts["test"], artifacts["lib_test"], *artifacts["libraries"].values()]:
+            close_check("artifact:" + row["path"], lambda row=row:
+                        require(file_identity(row["path"], final_deadline) == row["pin"], "executed_artifact_after"))
+    if meter is not None:
+        close_check("disk", lambda: meter.sample(meter.assets, final_deadline, strict=True))
+    close_check("python_cleanup", lambda: require(not CLEANUP, "no_python_cleanup_error"))
+    result["borrow_cases"] = list(checks.BORROW_OBSERVED)
+    result["runtime_cases"] = dict(checks.RUNTIME_OBSERVED)
+    result["profile_cases"] = dict(checks.PROFILE_OBSERVED)
+    result["memory_cases"] = dict(checks.MEMORY_OBSERVED)
+    result["audio_cases"] = dict(audio_qualification.OBSERVED)
+    original_count = (sum(c["passed"] for c in checks.BORROW_OBSERVED) +
+        len(checks.RUNTIME_OBSERVED["passed_expected_names"]) +
+        len(checks.PROFILE_OBSERVED["passed_expected_names"]) +
+        len(checks.MEMORY_OBSERVED["passed_expected_names"]))
+    audio_count = len(audio_qualification.OBSERVED["passed_expected_names"])
+    result["groups"] = {"original17":{"expected":17,"observed_passed_cases":original_count},
+                        "audio23":{"expected":23,"observed_passed_cases":audio_count}}
+    result["passed_cases"] = original_count + audio_count
+    result["current_old_process_observations"] = list(worker_proc_observation.OBSERVATIONS)
+    result.update(source_before=before, inputs=inputs.INPUTS, commands=checks.OBSERVED,
+        host_runtime_epoch=compiler_epoch.STATE,
+        old_cache_checks=owned_cache.CHECKS, new_cache_checks=inputs.CACHE_PASSES,
+        disk_accounting=None if meter is None else meter.report(), python_cleanup=list(CLEANUP),
+        wall_ns_before_result=int((time.monotonic() - start) * 1000000000))
+    return finish(result, final_deadline, meter)
