@@ -45,35 +45,13 @@ const HIA_FD_FIELDS: &[&str] = &[
 
 fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let raw = hia_read(&dir.join("fd_transfer.link"));
-    assert!(
-        raw.is_ascii() && !raw.contains(&b'\r') && raw.ends_with(b"\n"),
-        "FD canonical receipt"
-    );
-    let text = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("FD ASCII receipt"));
-    let lines: Vec<_> = text
-        .strip_suffix('\n')
-        .unwrap_or_else(|| panic!("FD receipt newline"))
-        .split('\n')
-        .collect();
-    assert_eq!(lines[0], "codex.hia.fd-static-link.v1");
-    assert_eq!(lines.len(), HIA_FD_FIELDS.len() + 1, "FD field count");
-    let mut values = std::collections::BTreeMap::new();
-    for (key, line) in HIA_FD_FIELDS.iter().zip(&lines[1..]) {
-        let value = line
-            .strip_prefix(&format!("{key}="))
-            .unwrap_or_else(|| panic!("FD field order"));
-        assert!(!value.is_empty(), "FD empty field");
-        values.insert(*key, value);
-    }
-    let get = |key| {
-        *values
-            .get(key)
-            .unwrap_or_else(|| panic!("FD receipt field"))
-    };
+    let link = hia_parse_link(&raw, "codex.hia.fd-static-link", HIA_FD_FIELDS);
+    let mode = link.mode;
+    let get = |key| link.value(key);
     for (key, expected) in [
         ("module", "fd_transfer"),
         ("target", "x86_64-unknown-linux-gnu"),
-        ("mode", "native-selfhost"),
+        ("mode", mode),
         ("profile", "inherited-fd-transfer-v1"),
         ("symbol", "codex_hia_fd_transfer"),
         ("policy_symbol", "codex_hia_fd_transfer_policy_v1"),
@@ -109,7 +87,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let report = std::str::from_utf8(&report).unwrap_or_else(|_| panic!("FD build JSON"));
     for (key, expected) in [
         ("status", "\"built\""),
-        ("build_mode", "\"native-selfhost\""),
+        ("build_mode", &format!("\"{mode}\"")),
         ("compiler_fixed_point", "true"),
     ] {
         assert_eq!(
@@ -137,6 +115,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
             "FD profile identity"
         );
     }
+    hia_admit_producer(root, dir, report, mode, get("compiler_sha256"));
     for stage in ["B1", "B2", "B3"] {
         hia_checked(
             &dir.join("bootstrap").join(format!("{stage}.image.bin")),
@@ -160,6 +139,19 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let (captured_adapter, captured_policy) = hia_fd_members(&archive);
     assert_eq!(captured_adapter, adapter, "FD archive adapter identity");
     assert_eq!(captured_policy, policy, "FD archive policy identity");
+    hia_admit_archive(
+        root,
+        dir,
+        report,
+        &link,
+        &[
+            ("adapter.o", adapter.as_slice()),
+            ("policy.o", policy.as_slice()),
+        ],
+        &archive,
+    );
+    hia_admit_elf_naming(root, dir, report, &link, &policy, get("policy_symbol"));
+    hia_admit_elf_shared_fd_boundary(root, dir, report, &link);
     let out = std::path::PathBuf::from(
         std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("FD Cargo output")),
     );

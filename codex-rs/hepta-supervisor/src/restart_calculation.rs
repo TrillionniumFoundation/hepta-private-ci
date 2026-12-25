@@ -1,7 +1,5 @@
 //! Pure decisions at the existing restart journal observation point.
 
-#[cfg(not(feature = "hia-native"))]
-use super::RESTART_BUDGET_SCHEMA_VERSION;
 use super::RestartBudgetError;
 use super::RestartBudgetState;
 #[cfg(feature = "hia-native")]
@@ -59,31 +57,19 @@ pub(super) fn claim_plan(
     }
     #[cfg(not(feature = "hia-native"))]
     {
-        if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION
-            || state.window_started_unix_ms == 0
-            || state.attempts > maximum
-        {
-            return Err(RestartBudgetError::Invalid(
-                "restart budget state is outside configured bounds".to_string(),
-            ));
-        }
-        if now < state.window_started_unix_ms {
-            return Err(RestartBudgetError::Invalid(
-                "clock rollback cannot replenish restart budget".to_string(),
-            ));
-        }
-        let expired = now.saturating_sub(state.window_started_unix_ms) >= window_ms;
-        let (attempts, window_started, pending) = if expired {
-            (0, now, false)
-        } else {
-            (state.attempts, state.window_started_unix_ms, state.pending)
-        };
-        if pending {
+        super::validate_state(state, maximum, now)?;
+        if state.pending {
             return Ok(ClaimPlan::Replay {
-                attempt: attempts,
+                attempt: state.attempts,
                 remaining_ms: state.next_eligible_unix_ms.saturating_sub(now),
             });
         }
+        let expired = now.saturating_sub(state.window_started_unix_ms) >= window_ms;
+        let (attempts, window_started) = if expired {
+            (0, now)
+        } else {
+            (state.attempts, state.window_started_unix_ms)
+        };
         if attempts >= maximum {
             return Err(RestartBudgetError::Exhausted);
         }

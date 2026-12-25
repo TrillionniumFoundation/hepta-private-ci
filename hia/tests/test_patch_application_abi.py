@@ -14,6 +14,9 @@ from pathlib import Path
 import struct
 import sys
 
+from native_archive_admission import admit as admit_archive
+from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
+
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 MODULE, SYMBOL = "patch_application", "codex_hia_patch_application"
@@ -140,9 +143,10 @@ def admit(producer, library_dir):
     helper_path = producer / "hia/cargo_build.rs"
     build_path = library_dir / "build.json"
     build, lock = json.loads(build_path.read_text()), json.loads(lock_path.read_text())
-    require(build.get("schema") == "codex.hia.native-build.v1" and
-            build.get("status") == "built" and build.get("build_mode") == "native-selfhost"
-            and build.get("compiler_fixed_point") is True,
+    source_producer = native_mode(build)
+    producer_inputs = admit_source_producer(library_dir, build, producer / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(library_dir, build, producer / "hia"))
+    require(build.get("status") == "built" and build.get("compiler_fixed_point") is True,
             "a genuine complete native-selfhost build is required")
     require(build.get("toolchain") == lock and
             build.get("toolchain_lock_sha256") == sha(lock_path) and
@@ -194,14 +198,17 @@ def admit(producer, library_dir):
             and inventory.get("undefined_symbols") == [] and inventory.get("external_relocations") == []
             and inventory.get("entry_wrapper_bytes") == 78,
             "the raw object differs from the admitted buffer object")
-    require(compilation.get("status") == "returned" and compilation.get("abi_status") == 0
-            and compilation.get("source_unchanged") is True
-            and compilation.get("forbidden_compiler_modules_loaded") == []
-            and compilation.get("produced_sha256") == sha(raw)
-            and compilation.get("source_sha256") == sha(compiler_input)
-            and compilation.get("image_sha256") == build["compiler_sha256"]
-            and compilation.get("artifact_sha256") == build["compiler_sha256"],
-            "the module lacks the genuine fixed-point compilation receipt")
+    if source_producer:
+        source_compilation(build, component, MODULE, library_dir)
+    else:
+        require(compilation.get("status") == "returned" and compilation.get("abi_status") == 0
+                and compilation.get("source_unchanged") is True
+                and compilation.get("forbidden_compiler_modules_loaded") == []
+                and compilation.get("produced_sha256") == sha(raw)
+                and compilation.get("source_sha256") == sha(compiler_input)
+                and compilation.get("image_sha256") == build["compiler_sha256"]
+                and compilation.get("artifact_sha256") == build["compiler_sha256"],
+                "the module lacks the genuine fixed-point compilation receipt")
     generations = build["bootstrap_generations"]
     require([item.get("case") for item in generations] == ["B1", "B2", "B3"],
             "the actual compiler bootstrap generations are incomplete")
@@ -216,7 +223,7 @@ def admit(producer, library_dir):
         images.append(image)
     inputs = {str(path): {"bytes": path.stat().st_size, "sha256": sha(path)} for path in (
         Path(__file__).resolve(), source, contract_path, lock_path, driver_path, helper_path,
-        build_path, raw, compiler_input, *artifacts.values(), *images)}
+        build_path, raw, compiler_input, *artifacts.values(), *images, *producer_inputs)}
     return build, artifacts["library"], transitions, inputs
 
 

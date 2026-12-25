@@ -9,6 +9,8 @@ import stat
 import subprocess
 import sys
 
+from linux_runtime_apparmor import verify_ubuntu26_apparmor_conffile
+
 
 NAMESPACES = ("user", "mnt", "pid", "net")
 LOOPBACK_PROBE = """
@@ -109,19 +111,22 @@ try:
         for path in (packaged, installed) if path.is_file()
     }
     if options.require_apparmor_profile:
-        if not packaged.is_file() or not installed.is_file():
+        if not installed.is_file():
             raise RuntimeError("Ubuntu 24.04 requires its packaged bwrap AppArmor profile")
-        if packaged.read_bytes() != installed.read_bytes():
-            raise RuntimeError("installed bwrap AppArmor profile differs from the package")
-        for label, argv in (
-            ("apparmor_package", ["dpkg-query", "-W", "-f=${Package}\t${Version}\t${Status}\n", "apparmor-profiles"]),
-            ("apparmor_profile_owner", ["dpkg-query", "-S", str(packaged)]),
-        ):
-            result = subprocess.run(argv, capture_output=True, text=True, timeout=10, check=False)
-            receipt[label] = {"argv": argv, "returncode": result.returncode,
-                              "stdout": result.stdout, "stderr": result.stderr}
-            if result.returncode:
-                raise RuntimeError(f"{label} probe failed: {result.returncode}")
+        if not packaged.is_file():
+            verify_ubuntu26_apparmor_conffile(installed, receipt)
+        else:
+            if packaged.read_bytes() != installed.read_bytes():
+                raise RuntimeError("installed bwrap AppArmor profile differs from the package")
+            for label, argv in (
+                ("apparmor_package", ["dpkg-query", "-W", "-f=${Package}\t${Version}\t${Status}\n", "apparmor-profiles"]),
+                ("apparmor_profile_owner", ["dpkg-query", "-S", str(packaged)]),
+            ):
+                result = subprocess.run(argv, capture_output=True, text=True, timeout=10, check=False)
+                receipt[label] = {"argv": argv, "returncode": result.returncode,
+                                  "stdout": result.stdout, "stderr": result.stderr}
+                if result.returncode:
+                    raise RuntimeError(f"{label} probe failed: {result.returncode}")
     parent_namespaces = {name: os.readlink("/proc/self/ns/" + name) for name in NAMESPACES}
     receipt["parent_namespaces"] = parent_namespaces
     command = [str(selected), "--die-with-parent", "--new-session", "--unshare-user",

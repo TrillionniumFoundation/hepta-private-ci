@@ -249,7 +249,7 @@ def admit_execution(data, selection, cases, log, source):
     plain = re.sub(r"\x1b\[[0-9;:]*m", "", log)
     summaries = re.findall(
         r"Summary\s+\[[^\]\n]+\]\s+(\d+) tests run:\s*"
-        r"(\d+) passed,\s*(\d+) skipped", plain)
+        r"(\d+) passed(?: \(\d+ slow\))?,\s*(\d+) skipped", plain)
     direct_count = str(len(selection["selected_test_ids"]))
     require(len(summaries) == 1 and summaries[0] == (direct_count, direct_count, "1"),
             "Evidence nextest summary differs from all current independent tests + one delegated child")

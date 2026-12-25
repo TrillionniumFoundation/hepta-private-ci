@@ -82,6 +82,9 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    objective_turn_owner: Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
+    objective_memory_turn_route: Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -207,6 +210,9 @@ impl AgentdConfig {
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
             objective_input_owner: None,
+            objective_memory_input_host: None,
+            objective_turn_owner: None,
+            objective_memory_turn_route: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -422,10 +428,10 @@ impl AgentdConfig {
                 "production cognitive writer owner does not match Agentd identity".to_string(),
             ));
         }
-        if writer.generation() != self.identity.spawn_generation {
+        if host.spawn_generation() != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
-                "production cognitive writer generation {} does not match Agentd spawn generation {}",
-                writer.generation(),
+                "production cognitive host spawn generation {} does not match Agentd spawn generation {}",
+                host.spawn_generation(),
                 self.identity.spawn_generation
             )));
         }
@@ -463,6 +469,16 @@ impl AgentdConfig {
                 "cognitive retrieval context already configured".to_string(),
             ));
         }
+        if let Some(authority) = current.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
         let context = current
             .current(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(AgentdError::Invalid)?;
@@ -470,6 +486,42 @@ impl AgentdConfig {
             .validate()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         self.cognitive_retrieval_context = Some(current);
+        Ok(self)
+    }
+
+    /// Attach an explicit async composition of the supplied authenticated
+    /// external provider and an already-open Compact host. The old synchronous
+    /// configuration method and the ordinary CLI remain unchanged.
+    pub async fn with_compact_cognitive_retrieval_context(
+        mut self,
+        external: std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        compact: std::sync::Arc<
+            crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1,
+        >,
+    ) -> Result<Self, AgentdError> {
+        if self.cognitive_retrieval_context.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive retrieval context already configured".to_string(),
+            ));
+        }
+        if let Some(authority) = external.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
+        let current = crate::OwnerCompactRetrievalContext::new(
+            external,
+            compact,
+            &self.identity.agent_id,
+            self.identity.spawn_generation,
+        )
+        .await?;
+        self.cognitive_retrieval_context = Some(std::sync::Arc::new(current));
         Ok(self)
     }
 
@@ -651,6 +703,90 @@ impl AgentdConfig {
 
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
+    }
+
+    /// Attach the original runtime's weak Objective Memory route. The owning
+    /// front end must stage an actual thread/turn scope before Core starts it;
+    /// no source, tokenizer, admission or provider permission is inferred.
+    pub fn with_objective_memory_input_host(
+        mut self,
+        host: codex_extension_api::ObjectiveMemoryInputHostV1,
+    ) -> Result<Self, AgentdError> {
+        host.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
+        if self.objective_memory_input_host.is_some() {
+            return Err(AgentdError::Invalid(
+                "Objective Memory input host already configured".to_string(),
+            ));
+        }
+        self.objective_memory_input_host = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_memory_input_host(
+        &self,
+    ) -> Option<codex_extension_api::ObjectiveMemoryInputHostV1> {
+        self.objective_memory_input_host.clone()
+    }
+
+    /// Attach an embedding-owned route to this Agent's actual App Server.
+    /// Resolving a target still requires an explicit existing thread and the
+    /// original canonical Objective admission; no target or permission is made.
+    pub fn with_objective_turn_owner(
+        mut self,
+        owner: std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        let memory = owner.memory_input_host();
+        memory.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
+        if self.objective_memory_input_host.as_ref() != Some(&memory) {
+            return Err(AgentdError::Invalid(
+                "Objective turn route requires the same original Memory input host".to_string(),
+            ));
+        }
+        if self.objective_turn_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "Objective turn route already configured".to_string(),
+            ));
+        }
+        self.objective_turn_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_turn_owner(
+        &self,
+    ) -> Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>> {
+        self.objective_turn_owner.clone()
+    }
+
+    /// Opt in to the first-publication canonical Memory caller with explicit
+    /// shared tokenizer, content-admission and value owners. This selects no
+    /// target thread or user text and creates no provider permission.
+    pub fn with_objective_memory_turn_route(
+        mut self,
+        route: std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>,
+    ) -> Result<Self, AgentdError> {
+        let owner = self.objective_turn_owner.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "canonical Memory turn requires its actual App Server route".to_owned(),
+            )
+        })?;
+        route.require_host(owner)?;
+        if self.objective_memory_turn_route.is_some() {
+            return Err(AgentdError::Invalid(
+                "canonical Memory turn route already configured".to_owned(),
+            ));
+        }
+        self.objective_memory_turn_route = Some(route);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_memory_turn_route(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>> {
+        self.objective_memory_turn_route.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {

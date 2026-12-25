@@ -142,6 +142,41 @@ fn delivered_terminal(
 }
 
 #[test]
+fn owner_drop_releases_retained_descriptor_without_releasing_successor_lock() {
+    let temporary = tempfile::tempdir().expect("private owner directory");
+    let root = temporary
+        .path()
+        .canonicalize()
+        .expect("canonical owner directory")
+        .join("prompt-runtime-lock");
+    let first = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("first owner");
+    stage_raw(&first, "thread:one", "turn:one", attachment());
+    // A duplicate retains the same open file description as a forked child.
+    let retained = first
+        .store
+        .as_ref()
+        .expect("durable owner")
+        ._lock
+        .try_clone()
+        .expect("retain inherited descriptor");
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(first);
+    let successor = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor owner");
+    assert_eq!(successor.staged_count().expect("retained prompt"), 1);
+    drop(retained);
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(successor);
+    let reopened = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor exit");
+    assert_eq!(reopened.staged_count().expect("retained prompt"), 1);
+}
+
+#[test]
 fn staged_attachment_is_bound_to_exact_thread_and_turn() {
     let owner = AgentdPromptRuntimeOwner::new();
     stage_raw(&owner, "thread:one", "turn:one", attachment());
@@ -515,8 +550,51 @@ fn post_rename_ack_loss_poison_reopens_to_dispatch_claim_not_absent() {
     );
 }
 
-#[test]
-fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
+fn with_prompt_pipeline_fixture(
+    case: impl FnOnce(
+        &AgentdPromptPipelineOwner,
+        &SelectedPromptPortfolioV1,
+        &PromptExerciseRequestV1,
+        codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        u64,
+        &[u8],
+        &Path,
+    ),
+) {
+    let _ = with_retained_prompt_pipeline_fixture(case);
+}
+
+fn with_retained_prompt_pipeline_fixture<T>(
+    case: impl FnOnce(
+        &AgentdPromptPipelineOwner,
+        &SelectedPromptPortfolioV1,
+        &PromptExerciseRequestV1,
+        codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        u64,
+        &[u8],
+        &Path,
+    ) -> T,
+) -> (T, tempfile::TempDir) {
+    with_retained_prompt_pipeline_fixture_for_objective(
+        digest("objective:agentd-product"),
+        /*use_wall_clock*/ false,
+        case,
+    )
+}
+
+fn with_retained_prompt_pipeline_fixture_for_objective<T>(
+    objective_digest: Digest32,
+    use_wall_clock: bool,
+    case: impl FnOnce(
+        &AgentdPromptPipelineOwner,
+        &SelectedPromptPortfolioV1,
+        &PromptExerciseRequestV1,
+        codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        u64,
+        &[u8],
+        &Path,
+    ) -> T,
+) -> (T, tempfile::TempDir) {
     let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error}"));
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
@@ -673,11 +751,13 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
             .unwrap_or_else(|error| panic!("register realization: {error}"));
     }
 
-    let logical_now = 100_u64;
+    // The canonical runner revalidates against SystemTime. Its fixture must
+    // enumerate, expire, exercise, and compile on that same clock.
+    let logical_now = if use_wall_clock { wall_now } else { 100 };
     let candidates = pipeline
         .enumerate_candidates(PromptEnumerationRequestV1 {
             set_id: id("enumeration:agentd-product"),
-            objective_digest: digest("objective:agentd-product"),
+            objective_digest,
             state_digest: digest("state:agentd-product"),
             generation_vector_digest: digest("generation:agentd-product"),
             model_tuple: tuple.clone(),
@@ -701,7 +781,7 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
             authority: AuthorityPosture::DENY_ALL,
         },
         selected: candidates.candidates,
-        objective_digest: digest("objective:agentd-product"),
+        objective_digest,
         state_digest: digest("state:agentd-product"),
         model_tuple: tuple.clone(),
         model_tuple_digest: tuple.digest(),
@@ -721,49 +801,69 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
         policy_digest: digest("exercise-policy"),
     };
 
-    let disposition = pipeline
-        .compile_and_stage(
-            "thread:product",
-            "turn:product",
-            "gpt-test",
-            wall_now + 60_000,
-            &portfolio,
-            &exercise_request,
-            codex_hepta_intelligence::PromptRegistryCompilationRequestV2 {
-                compilation_id: id("compilation:agentd-product"),
-                serialization_id: id("serialization:agentd-product"),
-                attachment_id: id("attachment:agentd-product"),
-                registry_model_tuple: tuple.clone(),
-                context_model_profile: ContextModelProfileV2 {
-                    model_digest: tuple.model_digest,
-                    provider_id_digest: digest("provider:agentd-product"),
-                    provider_model_digest: tuple.model_digest,
-                    tokenizer_digest: tuple.tokenizer_digest,
-                    serializer_digest: digest("serializer:agentd-product"),
-                    template_digest: tuple.template_digest,
-                    tool_schema_digest: tuple.tool_schema_digest,
-                    maximum_context_tokens: 4096,
-                },
-                now_unix_ms: logical_now,
-                token_budget: 4096,
-                truncation_policy_digest: digest("truncation:agentd-product"),
-            },
-            &ByteTokenizer,
-        )
-        .unwrap_or_else(|error| panic!("compile and stage: {error}"));
-    assert_eq!(disposition, PromptRuntimeStageDisposition::Inserted);
+    let compilation_request = codex_hepta_intelligence::PromptRegistryCompilationRequestV2 {
+        compilation_id: id("compilation:agentd-product"),
+        serialization_id: id("serialization:agentd-product"),
+        attachment_id: id("attachment:agentd-product"),
+        registry_model_tuple: tuple.clone(),
+        context_model_profile: ContextModelProfileV2 {
+            model_digest: tuple.model_digest,
+            provider_id_digest: digest("provider:agentd-product"),
+            provider_model_digest: digest("gpt-test"),
+            tokenizer_digest: tuple.tokenizer_digest,
+            serializer_digest: digest("serializer:agentd-product"),
+            template_digest: tuple.template_digest,
+            tool_schema_digest: tuple.tool_schema_digest,
+            maximum_context_tokens: 4096,
+        },
+        now_unix_ms: logical_now,
+        token_budget: 4096,
+        truncation_policy_digest: digest("truncation:agentd-product"),
+    };
+    let result = case(
+        &pipeline,
+        &portfolio,
+        &exercise_request,
+        compilation_request,
+        wall_now,
+        payload,
+        &runtime_root,
+    );
+    drop(pipeline);
+    (result, temporary)
+}
 
-    let runtime = pipeline.runtime_owner();
-    let staged = runtime
-        .prepare(PromptRuntimePrepareRequest {
-            thread_id: "thread:product".to_owned(),
-            turn_id: "turn:product".to_owned(),
-            model_context_window: Some(128),
-        })
-        .unwrap_or_else(|error| panic!("prepare staged product prompt: {error}"))
-        .unwrap_or_else(|| panic!("staged attachment missing"));
-    assert_eq!(staged.developer_fragments.len(), 1);
-    assert_eq!(staged.developer_fragments[0].text.as_bytes(), payload);
+#[test]
+fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
+    with_prompt_pipeline_fixture(
+        |pipeline, portfolio, exercise_request, compilation_request, wall_now, payload, _| {
+            let disposition = pipeline
+                .compile_and_stage(
+                    "thread:product",
+                    "turn:product",
+                    "gpt-test",
+                    wall_now + 60_000,
+                    portfolio,
+                    exercise_request,
+                    compilation_request,
+                    &ByteTokenizer,
+                )
+                .unwrap_or_else(|error| panic!("compile and stage: {error}"));
+            assert_eq!(disposition, PromptRuntimeStageDisposition::Inserted);
+
+            let runtime = pipeline.runtime_owner();
+            let staged = runtime
+                .prepare(PromptRuntimePrepareRequest {
+                    thread_id: "thread:product".to_owned(),
+                    turn_id: "turn:product".to_owned(),
+                    model_context_window: Some(128),
+                })
+                .unwrap_or_else(|error| panic!("prepare staged product prompt: {error}"))
+                .unwrap_or_else(|| panic!("staged attachment missing"));
+            assert_eq!(staged.developer_fragments.len(), 1);
+            assert_eq!(staged.developer_fragments[0].text.as_bytes(), payload);
+        },
+    );
 }
 
 #[cfg(windows)]
@@ -811,4 +911,40 @@ fn windows_prompt_runtime_existing_insecure_directory_is_never_repaired() {
 fn owner_remains_send_sync_with_fault_injection() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<super::AgentdPromptRuntimeOwner>();
+}
+
+#[path = "prompt_runtime_model_tests.rs"]
+mod model_binding;
+
+#[path = "prompt_runtime_compilation_tests.rs"]
+mod current_compilation;
+
+/// Qualification data only: original durable registry, optimizer and compiler.
+pub(crate) fn canonical_prompt_fixture(
+    objective_digest: Digest32,
+) -> (
+    Arc<AgentdPromptPipelineOwner>,
+    AgentdCurrentPromptCompilationV1,
+    tempfile::TempDir,
+) {
+    let ((portfolio, exercise, request), directory) =
+        with_retained_prompt_pipeline_fixture_for_objective(
+            objective_digest,
+            /*use_wall_clock*/ true,
+            |_, portfolio, exercise, request, _, _, _| {
+                (portfolio.clone(), exercise.clone(), request)
+            },
+        );
+    let owner = Arc::new(
+        AgentdPromptPipelineOwner::open_state_dirs(
+            &directory.path().join("prompt-registry"),
+            &directory.path().join("prompt-runtime"),
+            /*maximum_registry_records*/ 64,
+        )
+        .expect("reopened original fixture owner"),
+    );
+    let compilation = owner
+        .compile_current_context(&portfolio, &exercise, request, &ByteTokenizer)
+        .expect("real current Context V2 compilation");
+    (owner, compilation, directory)
 }

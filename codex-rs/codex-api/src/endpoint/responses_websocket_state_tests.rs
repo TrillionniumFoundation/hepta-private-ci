@@ -59,6 +59,7 @@ fn transport() -> (
             tx_command,
             rx_message,
             pump_task,
+            dispatch_guard: None,
         },
         commands,
         messages,
@@ -101,7 +102,9 @@ impl Harness {
             .await
             .expect("request was not dispatched")
             .expect("command channel closed");
-        let WsCommand::Send { message, tx_result } = command;
+        let WsCommand::Send {
+            message, tx_result, ..
+        } = command;
         let Message::Text(text) = message else {
             panic!("expected text request")
         };

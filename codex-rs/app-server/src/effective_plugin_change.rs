@@ -1,5 +1,7 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
+use std::sync::Mutex;
+use std::sync::Weak;
 
 use codex_app_server_protocol::ConfigBatchWriteParams;
 use codex_app_server_protocol::ConfigEdit;
@@ -11,6 +13,8 @@ use codex_core_plugins::remote::RemotePluginScope;
 use codex_core_plugins::remote::RemotePluginShareDiscoverability;
 use codex_login::AuthManager;
 use serde_json::json;
+use tokio::sync::oneshot;
+use tokio::task::JoinSet;
 use tracing::warn;
 
 use crate::config_manager::ConfigManager;
@@ -19,6 +23,130 @@ use crate::request_serialization::RequestSerializationAccess;
 use crate::request_serialization::RequestSerializationQueueKey;
 use crate::request_serialization::RequestSerializationQueues;
 
+type EffectivePluginsChangedCallback = Arc<dyn Fn(EffectivePluginsChange) + Send + Sync>;
+
+struct EffectivePluginChangeContext {
+    auth_manager: Arc<AuthManager>,
+    thread_manager: Arc<ThreadManager>,
+    config_manager: ConfigManager,
+    config_processor: ConfigRequestProcessor,
+    request_serialization_queues: RequestSerializationQueues,
+}
+
+struct EffectivePluginChangeState {
+    context: Option<EffectivePluginChangeContext>,
+    tasks: JoinSet<()>,
+    abort_handles: Vec<tokio::task::AbortHandle>,
+}
+
+impl EffectivePluginChangeState {
+    fn spawn(
+        &mut self,
+        future: impl std::future::Future<Output = ()> + Send + 'static,
+    ) -> oneshot::Receiver<()> {
+        self.abort_handles.retain(|task| !task.is_finished());
+        let task = tokio::spawn(future);
+        self.abort_handles.push(task.abort_handle());
+        let (completed, completion) = oneshot::channel();
+        // This reaper owns no runtime resource. Signal completion only after
+        // Tokio has joined and dropped the actual task, including cancellation.
+        self.tasks.spawn(async move {
+            if let Err(err) = task.await
+                && !err.is_cancelled()
+            {
+                warn!(error = %err, "plugin change task failed");
+            }
+            let _ = completed.send(());
+        });
+        completion
+    }
+
+    fn stop(&mut self) {
+        self.context = None;
+        for task in &self.abort_handles {
+            task.abort();
+        }
+    }
+}
+
+/// Own the app-server work without lending its owners to plugin I/O threads.
+pub(crate) struct EffectivePluginChangeWorker {
+    state: Arc<Mutex<EffectivePluginChangeState>>,
+}
+
+impl EffectivePluginChangeWorker {
+    pub(crate) fn stop(&self) {
+        let mut state = match self.state.lock() {
+            Ok(state) => state,
+            Err(err) => err.into_inner(),
+        };
+        state.stop();
+    }
+
+    pub(crate) async fn shutdown(&self) {
+        let mut tasks = {
+            let mut state = match self.state.lock() {
+                Ok(state) => state,
+                Err(err) => err.into_inner(),
+            };
+            // Disarm every retained callback before moving tasks out to join.
+            state.stop();
+            std::mem::take(&mut state.tasks)
+        };
+        while let Some(result) = tasks.join_next().await {
+            if let Err(err) = result
+                && !err.is_cancelled()
+            {
+                warn!(error = %err, "plugin change task failed during shutdown");
+            }
+        }
+    }
+}
+
+impl Drop for EffectivePluginChangeWorker {
+    fn drop(&mut self) {
+        self.stop();
+    }
+}
+
+async fn trust_plugin_change_in_scope(
+    state: Weak<Mutex<EffectivePluginChangeState>>,
+    materializations: Vec<RemotePluginMaterialization>,
+) {
+    let completion = {
+        let Some(state) = state.upgrade() else {
+            return;
+        };
+        let mut state = match state.lock() {
+            Ok(state) => state,
+            Err(err) => err.into_inner(),
+        };
+        let Some(context) = state.context.as_ref() else {
+            return;
+        };
+        let auth_manager = Arc::clone(&context.auth_manager);
+        let thread_manager = Arc::clone(&context.thread_manager);
+        let config_manager = context.config_manager.clone();
+        let config_processor = context.config_processor.clone();
+        state.spawn(async move {
+            if let Err(err) = trust_materialized_plugin_hooks(
+                materializations,
+                &auth_manager,
+                &thread_manager,
+                &config_manager,
+                &config_processor,
+            )
+            .await
+            {
+                warn!(error = %err, "failed to trust materialized plugin hooks");
+            }
+        })
+    };
+    // Retain the original exclusive queue slot until the actual task has
+    // been joined; a cancellation request alone is not completion.
+    let _ = completion.await;
+}
+
 /// Refresh plugin consumers and trust hooks from newly materialized Workspace + Listed bundles.
 pub(crate) fn effective_plugins_changed_callback(
     auth_manager: Arc<AuthManager>,
@@ -26,48 +154,69 @@ pub(crate) fn effective_plugins_changed_callback(
     config_manager: ConfigManager,
     config_processor: ConfigRequestProcessor,
     request_serialization_queues: RequestSerializationQueues,
-) -> Arc<dyn Fn(EffectivePluginsChange) + Send + Sync> {
-    Arc::new(move |change| {
-        thread_manager.plugins_manager().clear_cache();
-        thread_manager.skills_service().clear_cache();
+) -> (EffectivePluginChangeWorker, EffectivePluginsChangedCallback) {
+    let worker = EffectivePluginChangeWorker {
+        state: Arc::new(Mutex::new(EffectivePluginChangeState {
+            context: Some(EffectivePluginChangeContext {
+                auth_manager,
+                thread_manager,
+                config_manager,
+                config_processor,
+                request_serialization_queues,
+            }),
+            tasks: JoinSet::new(),
+            abort_handles: Vec::new(),
+        })),
+    };
+    let state = Arc::downgrade(&worker.state);
+    let callback = Arc::new(move |change: EffectivePluginsChange| {
+        // Plugin sync can outlive the app-server. It must not extend the
+        // lifetime of ThreadManager or the prompt runtime's writer lock.
+        let Some(state_arc) = state.upgrade() else {
+            return;
+        };
+        let mut state = match state_arc.lock() {
+            Ok(state) => state,
+            Err(err) => err.into_inner(),
+        };
+        while let Some(result) = state.tasks.try_join_next() {
+            if let Err(err) = result
+                && !err.is_cancelled()
+            {
+                warn!(error = %err, "plugin change reaper failed");
+            }
+        }
+        let Some(context) = state.context.as_ref() else {
+            return;
+        };
+        context.thread_manager.plugins_manager().clear_cache();
+        context.thread_manager.skills_service().clear_cache();
 
-        let refresh_thread_manager = Arc::clone(&thread_manager);
-        tokio::spawn(async move {
+        let refresh_thread_manager = Arc::clone(&context.thread_manager);
+        let trust_request_serialization_queues = context.request_serialization_queues.clone();
+        drop(state.spawn(async move {
             refresh_thread_manager.invalidate_mcp_runtimes().await;
             refresh_thread_manager.refresh_hook_runtimes().await;
-        });
+        }));
 
         if change.materialized_remote_plugins.is_empty() {
             return;
         }
 
-        let trust_auth_manager = Arc::clone(&auth_manager);
-        let trust_thread_manager = Arc::clone(&thread_manager);
-        let trust_config_manager = config_manager.clone();
-        let trust_config_processor = config_processor.clone();
-        let trust_request_serialization_queues = request_serialization_queues.clone();
-        tokio::spawn(async move {
+        // The serialization queue outlives an individual enqueue call. Keep
+        // only a weak scope while queued; the actual work joins our task set.
+        let trust_state = Arc::downgrade(&state_arc);
+        drop(state.spawn(async move {
             trust_request_serialization_queues
                 .enqueue_background(
                     RequestSerializationQueueKey::Global("config"),
                     RequestSerializationAccess::Exclusive,
-                    async move {
-                        if let Err(err) = trust_materialized_plugin_hooks(
-                            change.materialized_remote_plugins,
-                            &trust_auth_manager,
-                            &trust_thread_manager,
-                            &trust_config_manager,
-                            &trust_config_processor,
-                        )
-                        .await
-                        {
-                            warn!(error = %err, "failed to trust materialized plugin hooks");
-                        }
-                    },
+                    trust_plugin_change_in_scope(trust_state, change.materialized_remote_plugins),
                 )
                 .await;
-        });
-    })
+        }));
+    });
+    (worker, callback)
 }
 
 fn workspace_listed_plugin_ids(

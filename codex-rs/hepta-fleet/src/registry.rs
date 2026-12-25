@@ -20,6 +20,7 @@ use crate::AgentLifecycleState;
 use crate::AgentManifest;
 use crate::AgentReleaseState;
 use crate::FleetRegistryError;
+use crate::registry_manifest_cache::ManifestDecodeCache;
 use crate::release::initialize_release_state;
 use crate::release::load_release_state;
 
@@ -50,6 +51,7 @@ impl FleetSnapshot {
 #[derive(Clone, Debug)]
 pub struct FleetRegistry {
     layout: HeptaFleetLayout,
+    manifest_decode_cache: ManifestDecodeCache,
 }
 
 impl FleetRegistry {
@@ -66,12 +68,16 @@ impl FleetRegistry {
             validate_physical_directory(directory)?;
         }
         sync_directory(layout.fleet_root().as_path())?;
-        Ok(Self { layout })
+        Ok(Self {
+            layout,
+            manifest_decode_cache: ManifestDecodeCache::default(),
+        })
     }
 
     pub fn open_existing(fleet_root: HeptaFleetRoot) -> Result<Self, FleetRegistryError> {
         let registry = Self {
             layout: fleet_root.layout(),
+            manifest_decode_cache: ManifestDecodeCache::default(),
         };
         for directory in [
             registry.layout.fleet_root().as_path(),
@@ -270,10 +276,9 @@ impl FleetRegistry {
         }
         validate_private_directory(layout.matrix_root())?;
         validate_private_directory(layout.matrix_secrets_root())?;
-        let manifest: AgentManifest = toml::from_str(&read_regular_file(layout.agent_config())?)
-            .map_err(|error| {
-                FleetRegistryError::Corrupt(format!("invalid agent manifest: {error}"))
-            })?;
+        let manifest = self
+            .manifest_decode_cache
+            .decode(read_regular_file(layout.agent_config())?)?;
         manifest.validate(self.layout.fleet_root())?;
         if &manifest.agent_id != agent_id {
             return Err(FleetRegistryError::Corrupt(format!(

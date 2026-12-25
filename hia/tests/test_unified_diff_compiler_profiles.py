@@ -64,11 +64,29 @@ def main():
             for item in actual:
                 watch(item["path"])
             copied_repo, copied_native = args.output_dir / name / "source", args.output_dir / name / "native"
-            for relative in FILES:
-                source, target = repo / relative, copied_repo / relative
-                watch(source)
+            source_files = {repo / relative for relative in FILES}
+            source_files.update(Path(item["path"]) for item in actual
+                                if Path(item["path"]).is_relative_to(repo))
+            build = json.loads((native / "build.json").read_bytes())
+            if admission.native_mode(build):
+                for section in ("modules", "platform_components"):
+                    names = build["toolchain"].get(section, [])
+                    require(set(build.get(section, {})) == set(names),
+                            "actual source producer module inventory differs")
+                    for module in names:
+                        source = repo / "hia" / (module + ".hepta")
+                        require(watch(source)["sha256"] == build[section][module]["source_sha256"],
+                                "actual source producer module input differs")
+                        source_files.add(source)
+            for source in sorted(source_files):
+                relative = source.relative_to(repo)
+                target = copied_repo / relative
+                expected = watch(source)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
+                require(admission.binding(target) == dict(expected, path=str(target.resolve())),
+                        "fixture source copy differs from the actual producing input")
+                admission.validate_binding(expected)
             shutil.copytree(native, copied_native)
             fixtures[name] = (copied_repo, copied_native, identity)
             report["sources"][name] = {"repo": str(repo), "artifacts": str(native),

@@ -1,5 +1,7 @@
 """Admit the Index's real native artifacts before it joins the template links."""
 from pathlib import Path
+from native_archive_admission import link_fields as archive_link_fields
+from native_producer_admission import compilation as source_compilation, native_mode
 
 from .common import require, sha
 
@@ -18,6 +20,7 @@ LINK_FIELDS = (
 def admit(producer, library_dir, build):
     # The caller first admits the complete lock, build, source inventory and
     # all three bootstrap generations. Add actual Index identities, not names.
+    source_producer = native_mode(build)
     lock = build["toolchain"]
     require(MODULE in lock["modules"] and MODULE in build["modules"],
             "the complete build lacks the placeholder Index")
@@ -51,20 +54,23 @@ def admit(producer, library_dir, build):
             and inventory.get("undefined_symbols") == [] and inventory.get("external_relocations") == []
             and inventory.get("entry_wrapper_bytes") == 78,
             "wrong raw Index buffer object")
-    require(compilation.get("status") == "returned" and compilation.get("abi_status") == 0
-            and compilation.get("source_unchanged") is True
-            and compilation.get("forbidden_compiler_modules_loaded") == []
-            and compilation.get("produced_sha256") == sha(raw)
-            and compilation.get("source_sha256") == sha(compiler_input)
-            and compilation.get("image_sha256") == build["compiler_sha256"]
-            and compilation.get("artifact_sha256") == build["compiler_sha256"],
-            "the Index lacks the genuine fixed-point compilation receipt")
+    if source_producer:
+        source_compilation(build, component, MODULE, library_dir)
+    else:
+        require(compilation.get("status") == "returned" and compilation.get("abi_status") == 0
+                and compilation.get("source_unchanged") is True
+                and compilation.get("forbidden_compiler_modules_loaded") == []
+                and compilation.get("produced_sha256") == sha(raw)
+                and compilation.get("source_sha256") == sha(compiler_input)
+                and compilation.get("image_sha256") == build["compiler_sha256"]
+                and compilation.get("artifact_sha256") == build["compiler_sha256"],
+                "the Index lacks the genuine fixed-point compilation receipt")
     # Keep the actual .link in native_inputs as well as build.json. The Cargo
     # helper independently verifies its object text, exact archive member and
     # bootstrap bytes before publishing the OUT_DIR archive.
     receipt = library_dir / "template_index.link"
     fields = {
-        "module": MODULE, "target": lock["target"], "mode": "native-selfhost",
+        "module": MODULE, "target": lock["target"], "mode": build["build_mode"],
         "revision": lock["revision"], "symbol": SYMBOL,
         "object": artifacts["object"].name, "archive": artifacts["archive"].name,
         "archive_member": "hia.o", "source_sha256": sha(source),
@@ -76,7 +82,11 @@ def admit(producer, library_dir, build):
         "compiler_sha256": build["compiler_sha256"],
         "build_report_sha256": sha(library_dir / "build.json"),
     }
-    expected = "codex.hia.static-link.v1\n" + "".join(f"{key}={fields[key]}\n" for key in LINK_FIELDS)
+    extension = archive_link_fields(build, component)
+    fields.update(extension)
+    version = build["schema"].rsplit(".", 1)[1]
+    expected = f"codex.hia.static-link.{version}\n" + "".join(
+        f"{key}={fields[key]}\n" for key in (*LINK_FIELDS, *extension))
     require(receipt.read_bytes() == expected.encode("ascii"),
             "Index static-link receipt differs from the actual complete build and artifacts")
     extra = [Path(__file__).resolve(), source, contract, raw, compiler_input, receipt,

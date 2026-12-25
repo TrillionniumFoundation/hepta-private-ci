@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "91ab64f792fd67a7f0655560489235308ed5d042",
+    "tree": "380085d0e73cf3a398281f359c9608f453bdbf27"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "intuition.policy",
@@ -18,7 +18,7 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "not_composed",
+  "productCallerState": "source_implemented_hia_opt_in_not_product_qualified",
   "productionWriterState": "not_established",
   "operations": [
     {
@@ -27,11 +27,49 @@
       "sourcePath": "codex-rs/hepta-intuition/src/calibrated.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-intuition/src/calibrated_tests.rs",
+        "codex-rs/hepta-intuition/src/calibrated_native_tests.rs",
+        "codex-rs/hepta-intuition/src/calibrated_admission_tests.rs",
+        "hia/tests/test_intuition_calibrated_abi.py",
+        "hia/tests/test_intuition_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "decide_calibrated",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-intuition/src/calibrated_admission_native.rs",
+          "symbol": "pub(super) fn validate(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/intuition_admission.rs",
+          "symbol": "pub fn intuition_admission(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "hia/intuition_admission.hepta",
+          "symbol": "f0",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-intuition/src/calibrated_native.rs",
+          "symbol": "pub(super) fn reduce(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/intuition_calibrated.rs",
+          "symbol": "pub fn intuition_calibrated(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "hia/intuition_calibrated.hepta",
+          "symbol": "f0",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native feature executes request admission and numeric reduction at the existing typed decision boundary. Admission preserves candidate-count precedence, required nonzero digests, canonical set/order equality, declared count, policy/objective bindings, generation equality, inclusive validity windows, quality limits, and per-row byte order before support-digest checks. The original canonical commitment encoders and established hash library remain in the caller. Numeric reduction preserves legal/veto and OOD/confidence eligibility, assignment-error precedence, full signed utility ordering, canonical ties, counter-draw boundaries and all output propensities. The default Rust implementation and its complete test inventory are retained; native boundary failures return an ABI error without running an old algorithm."
     },
     {
       "operation": "decide_calibrated_v2",
@@ -47,8 +85,8 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Qualify complete Intuition default/native owners, both native admission and numeric ABI entries, and the actual Intelligence/Agentd consumers at the combined source and merge tree.",
+    "Move the remaining canonical request/receipt encodings and authenticated host composition into their HIA domains while preserving established cryptographic libraries, trust, final-use, RNG and writer boundaries."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
@@ -67,5 +105,96 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-intuition"
+  ],
+  "productCallers": [
+    {
+      "state": "existing_numeric_entry_with_opt_in_hia_reduction",
+      "sourcePath": "codex-rs/hepta-intuition/src/production_native.rs",
+      "nativeSymbol": "native_profile_decision"
+    },
+    {
+      "state": "existing_authenticated_consumer_feature_forwarded",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "nativeSymbol": "decide_authenticated_intuition_with_proof_v3"
+    },
+    {
+      "state": "existing_agentd_consumer_feature_forwarded",
+      "sourcePath": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "nativeSymbol": "prepare_v3"
+    }
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "object": "1cb7ac1d96134ea35f5fda4aaaab702f40376461"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "object": "40161e3c560b02d61da60c4de1725db6b4178359"
+    },
+    {
+      "path": "codex-rs/hepta-intuition",
+      "object": "7873d389c2e382d1f849b32536360bea7b25e9be"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated.rs",
+      "object": "744ac1e4b9698c0f7a080a544eba9f5c6a1c38db"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_admission_native.rs",
+      "object": "8039a3040d1517c196cf169c0c458d2cb0232120"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_admission_tests.rs",
+      "object": "b6c18797342d4d2487cae9a132733097e135b371"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_binding.rs",
+      "object": "0e1c701bcc49c68098a5e8fb583e3a4af331f880"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_native.rs",
+      "object": "a976d274d15ba4605b775223de85253e1db0ab11"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_native_tests.rs",
+      "object": "457879463c1b1f1a657d8a564eda5dc62052d00c"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/calibrated_tests.rs",
+      "object": "f92fc05e60b57ec2df5b48549b2a7094d2558e7c"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/src/production_native.rs",
+      "object": "c2c5102141e5009552bcfe5300f7be82f5b439da"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/intuition_admission.rs",
+      "object": "ed45c470528db012304243644bb4f9b04bb86db7"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/intuition_calibrated.rs",
+      "object": "4a4545ddba6c413f87d7caea187b5106bfcd8bd7"
+    },
+    {
+      "path": "docs/modules/intuition.policy/TECHNICAL.md",
+      "object": "51be74f8f56d36310b94fdbbe61db002d6b8dbc9"
+    },
+    {
+      "path": "hia/intuition_admission.hepta",
+      "object": "e508948ec3898b19ac080ca41961149d65deb8e7"
+    },
+    {
+      "path": "hia/intuition_calibrated.hepta",
+      "object": "6ac683dcf4ce4c9db24eb8b0d971b95301f9253d"
+    },
+    {
+      "path": "hia/tests/test_intuition_admission_abi.py",
+      "object": "8b89d22c6220f94258f0ba3d69ffac55b3aeacc7"
+    },
+    {
+      "path": "hia/tests/test_intuition_calibrated_abi.py",
+      "object": "3d67669248f2d0a005147f048277efca9a8e68cd"
+    }
   ]
 }

@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+#[cfg(not(feature = "hia-native"))]
 use std::collections::BTreeSet;
 
 use codex_hepta_types::Digest32;
@@ -119,15 +120,22 @@ impl ArtifactRegistry {
         kind: ArtifactKind,
         objective_digest: Digest32,
     ) -> Vec<&ArtifactManifest> {
-        self.artifacts
-            .iter()
-            .filter(|(artifact_id, entry)| {
-                entry.manifest.kind == kind
-                    && entry.manifest.objective_digest == objective_digest
-                    && self.lineage_is_eligible(artifact_id)
-            })
-            .map(|(_, entry)| &entry.manifest)
-            .collect()
+        #[cfg(feature = "hia-native")]
+        {
+            native::eligible_candidates(self, kind, objective_digest)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.artifacts
+                .iter()
+                .filter(|(artifact_id, entry)| {
+                    entry.manifest.kind == kind
+                        && entry.manifest.objective_digest == objective_digest
+                        && self.lineage_is_eligible(artifact_id)
+                })
+                .map(|(_, entry)| &entry.manifest)
+                .collect()
+        }
     }
 
     #[must_use]
@@ -185,6 +193,7 @@ impl ArtifactRegistry {
         }
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn validate_manifest(&self, manifest: &ArtifactManifest) -> Result<(), ArtifactRegistryError> {
         validate_manifest_digests(manifest)?;
         if manifest.encoded_size_bytes == 0 {
@@ -223,6 +232,7 @@ impl ArtifactRegistry {
         Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn validate_state_change(
         &self,
         change: &StateChange,
@@ -234,37 +244,25 @@ impl ArtifactRegistry {
         let entry = self.artifacts.get(&change.artifact_id).ok_or_else(|| {
             ArtifactRegistryError::ArtifactNotFound(change.artifact_id.to_string())
         })?;
-        #[cfg(feature = "hia-native")]
-        {
-            crate::transition_native::registry(
-                entry.state,
-                next,
-                &entry.manifest.producer_id,
-                &change.evaluator_id,
-                &change.artifact_id,
-            )
+        if entry.manifest.producer_id == change.evaluator_id {
+            return Err(ArtifactRegistryError::ProducerSelfEvaluates(
+                change.artifact_id.to_string(),
+            ));
         }
-        #[cfg(not(feature = "hia-native"))]
-        {
-            if entry.manifest.producer_id == change.evaluator_id {
-                return Err(ArtifactRegistryError::ProducerSelfEvaluates(
-                    change.artifact_id.to_string(),
-                ));
-            }
-            if entry.state == ArtifactState::Revoked {
-                return Err(ArtifactRegistryError::RevokedArtifactCannotTransition(
-                    change.artifact_id.to_string(),
-                ));
-            }
-            if entry.state == next {
-                return Err(ArtifactRegistryError::StateAlreadyApplied(
-                    change.artifact_id.to_string(),
-                ));
-            }
-            Ok(())
+        if entry.state == ArtifactState::Revoked {
+            return Err(ArtifactRegistryError::RevokedArtifactCannotTransition(
+                change.artifact_id.to_string(),
+            ));
         }
+        if entry.state == next {
+            return Err(ArtifactRegistryError::StateAlreadyApplied(
+                change.artifact_id.to_string(),
+            ));
+        }
+        Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn lineage_is_eligible(&self, artifact_id: &StableId) -> bool {
         let mut current = Some(artifact_id);
         let mut visited = BTreeSet::new();
@@ -281,6 +279,25 @@ impl ArtifactRegistry {
             current = entry.manifest.predecessor_id.as_ref();
         }
         true
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn validate_manifest(&self, manifest: &ArtifactManifest) -> Result<(), ArtifactRegistryError> {
+        native::validate_manifest(self, manifest)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn validate_state_change(
+        &self,
+        change: &StateChange,
+        next: ArtifactState,
+    ) -> Result<(), ArtifactRegistryError> {
+        native::validate_state_change(self, change, next)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn lineage_is_eligible(&self, artifact_id: &StableId) -> bool {
+        native::is_eligible(self, artifact_id)
     }
 
     fn index_record(&mut self, record: &ArtifactRecord) -> Result<(), ArtifactRegistryError> {
@@ -315,6 +332,7 @@ impl ArtifactRegistry {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate_manifest_digests(manifest: &ArtifactManifest) -> Result<(), ArtifactRegistryError> {
     for (kind, digest) in [
         ("content", manifest.content_digest),
@@ -422,6 +440,17 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "registry_tests.rs"]
 mod tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "artifact_registry_native.rs"]
+mod native;
+
+#[cfg(test)]
+#[path = "artifact_registry_decision_tests.rs"]
+mod decision_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+pub(crate) use native::with_native_refusal;
 
 #[cfg(all(test, feature = "hia-native"))]
 #[path = "registry_native_tests.rs"]

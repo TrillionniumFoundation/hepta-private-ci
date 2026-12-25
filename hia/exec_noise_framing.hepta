@@ -1,0 +1,215 @@
+hia-asm.v1 hepta.hia.program.v9 codex_exec_noise_framing
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  control_size:usize = buffer.len(workspace)
+  expected_control:usize = const() {"value":32}
+  control_exact:bool = compare.eq(control_size,expected_control)
+  branch control_exact header(source,output,workspace) invalid()
+block header(hs:readbuf,ho:mutbuf,hw:mutbuf)
+  h0:usize = const() {"value":0}
+  h8:usize = const() {"value":8}
+  h16:usize = const() {"value":16}
+  h24:usize = const() {"value":24}
+  version:u64 = buffer.load.u64.le(hw,h0)
+  operation:u64 = buffer.load.u64.le(hw,h8)
+  total:u64 = buffer.load.u64.le(hw,h16)
+  reserved:u64 = buffer.load.u64.le(hw,h24)
+  hzero:u64 = const() {"value":0}
+  hone:u64 = const() {"value":1}
+  htwo:u64 = const() {"value":2}
+  version_ok:bool = compare.eq(version,hone)
+  operation_ok:bool = compare.le(operation,htwo)
+  reserved_ok:bool = compare.eq(reserved,hzero)
+  header_pair:bool = bool.and(version_ok,operation_ok)
+  header_ok:bool = bool.and(header_pair,reserved_ok)
+  branch header_ok extent(hs,ho,operation,total) invalid()
+block extent(es:readbuf,eo:mutbuf,ep:u64,et:u64)
+  source_size:usize = buffer.len(es)
+  source_size_word:u64 = int.cast(source_size) {"mode":"checked"}
+  ezero:u64 = const() {"value":0}
+  etwo:u64 = const() {"value":2}
+  window:u64 = const() {"value":1048576}
+  small:bool = compare.lt(et,window)
+  bounded:u64 = select(small,et,window)
+  scanning:bool = compare.eq(ep,etwo)
+  expected_size:u64 = select(scanning,bounded,ezero)
+  size_ok:bool = compare.eq(source_size_word,expected_size)
+  branch size_ok capacity(es,eo,ep,et,scanning) invalid()
+block capacity(cs:readbuf,co:mutbuf,cp:u64,ct:u64,is_scan:bool)
+  output_size:usize = buffer.len(co)
+  scalar_bytes:usize = const() {"value":48}
+  scan_bytes:usize = const() {"value":64}
+  minimum:usize = select(is_scan,scan_bytes,scalar_bytes)
+  output_ok:bool = compare.ge(output_size,minimum)
+  branch output_ok dispatch(cs,co,cp,ct,is_scan) short()
+block dispatch(ds:readbuf,do:mutbuf,dp:u64,dt:u64,scan_mode:bool)
+  branch scan_mode scan_entry(ds,do,dt) scalar(do,dp,dt)
+block scalar(so:mutbuf,sp:u64,st:u64)
+  _ = call(so,sp,st) {"function":"scalar_reply"}
+  scalar_written:u32 = const() {"value":48}
+  ret(scalar_written)
+block scan_entry(ss:readbuf,so2:mutbuf,st2:u64)
+  scan_written:u32 = call(ss,so2,st2) {"function":"scan_frames"}
+  ret(scan_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn scalar_reply(output:mutbuf,operation:u64,length:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,operation:u64,length:u64)
+  zero:u64 = const() {"value":0}
+  prefix_mode:bool = compare.eq(operation,zero)
+  branch prefix_mode prefix(output,length) record(output,length)
+block prefix(po:mutbuf,pl:u64)
+  pzero:u64 = const() {"value":0}
+  pone:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":67108864}
+  positive:bool = compare.ne(pl,pzero)
+  bounded:bool = compare.le(pl,maximum)
+  valid:bool = bool.and(positive,bounded)
+  prefix_status:u64 = select(valid,pzero,pone)
+  _ = call(po,pzero,prefix_status,pzero,pzero) {"function":"write_header"}
+  branch valid encoded(po,pl) done()
+block encoded(eo:mutbuf,el:u64)
+  e8:u64 = const() {"value":8}
+  e16:u64 = const() {"value":16}
+  e24:u64 = const() {"value":24}
+  shifted0:u64 = int.shr.checked(el,e24)
+  shifted1:u64 = int.shr.checked(el,e16)
+  shifted2:u64 = int.shr.checked(el,e8)
+  octet0:u8 = int.cast(shifted0) {"mode":"wrap"}
+  octet1:u8 = int.cast(shifted1) {"mode":"wrap"}
+  octet2:u8 = int.cast(shifted2) {"mode":"wrap"}
+  octet3:u8 = int.cast(el) {"mode":"wrap"}
+  e40:usize = const() {"value":40}
+  e41:usize = const() {"value":41}
+  e42:usize = const() {"value":42}
+  e43:usize = const() {"value":43}
+  _ = buffer.store(eo,e40,octet0)
+  _ = buffer.store(eo,e41,octet1)
+  _ = buffer.store(eo,e42,octet2)
+  _ = buffer.store(eo,e43,octet3)
+  ret()
+block record(ro:mutbuf,rl:u64)
+  rzero:u64 = const() {"value":0}
+  rone:u64 = const() {"value":1}
+  rtwo:u64 = const() {"value":2}
+  record_maximum:u64 = const() {"value":61440}
+  record_valid:bool = compare.le(rl,record_maximum)
+  record_status:u64 = select(record_valid,rzero,rtwo)
+  _ = call(ro,rone,record_status,rzero,rzero) {"function":"write_header"}
+  ret()
+block done()
+  ret()
+end
+fn scan_frames(source:readbuf,output:mutbuf,total:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,total:u64)
+  zero:u64 = const() {"value":0}
+  begin:usize = const() {"value":48}
+  jump loop(source,output,total,zero,zero,begin)
+block loop(ls:readbuf,lo:mutbuf,lt:u64,position:u64,count:u64,write_at:usize)
+  remaining:u64 = int.sub.checked(lt,position)
+  four:u64 = const() {"value":4}
+  has_prefix:bool = compare.ge(remaining,four)
+  branch has_prefix window(ls,lo,lt,position,count,write_at,remaining) tail(lo,lt,position,count,write_at)
+block window(ws:readbuf,wo:mutbuf,wt:u64,wp:u64,wc:u64,wa:usize,wr:u64)
+  size:usize = buffer.len(ws)
+  size_word:u64 = int.cast(size) {"mode":"checked"}
+  prefix_size:u64 = const() {"value":4}
+  prefix_end:u64 = int.add.checked(wp,prefix_size)
+  prefix_present:bool = compare.le(prefix_end,size_word)
+  branch prefix_present read(ws,wo,wt,wp,wc,wa,wr) more(wo,wp,wc,wa)
+block read(rs:readbuf,ro:mutbuf,rt:u64,rp:u64,rc:u64,ra:usize,rr:u64)
+  prefix_at:usize = int.cast(rp) {"mode":"checked"}
+  message_length:u64 = call(rs,prefix_at) {"function":"read_prefix"}
+  rzero:u64 = const() {"value":0}
+  rmaximum:u64 = const() {"value":67108864}
+  nonempty:bool = compare.ne(message_length,rzero)
+  within_limit:bool = compare.le(message_length,rmaximum)
+  valid_length:bool = bool.and(nonempty,within_limit)
+  branch valid_length complete(rs,ro,rt,rp,rc,ra,rr,message_length) bad_prefix(ro,rp,rc,ra)
+block complete(cs:readbuf,co:mutbuf,ct:u64,cp:u64,cc:u64,ca:usize,cr:u64,cl:u64)
+  cfour:u64 = const() {"value":4}
+  frame_length:u64 = int.add.checked(cl,cfour)
+  frame_complete:bool = compare.ge(cr,frame_length)
+  branch frame_complete capacity(cs,co,ct,cp,cc,ca,cl,frame_length) tail(co,ct,cp,cc,ca)
+block capacity(bs:readbuf,bo:mutbuf,bt:u64,bp:u64,bc:u64,ba:usize,bl:u64,bf:u64)
+  descriptor_size:usize = const() {"value":16}
+  next_at:usize = int.add.checked(ba,descriptor_size)
+  available:usize = buffer.len(bo)
+  descriptor_fits:bool = compare.le(next_at,available)
+  branch descriptor_fits emit(bs,bo,bt,bp,bc,ba,bl,bf,next_at) more(bo,bp,bc,ba)
+block emit(es:readbuf,eo:mutbuf,et:u64,ep:u64,ec:u64,ea:usize,el:u64,ef:u64,en:usize)
+  efour:u64 = const() {"value":4}
+  eone:u64 = const() {"value":1}
+  eeight:usize = const() {"value":8}
+  data_at:u64 = int.add.checked(ep,efour)
+  length_at:usize = int.add.checked(ea,eeight)
+  _ = buffer.store.u64.le(eo,ea,data_at)
+  _ = buffer.store.u64.le(eo,length_at,el)
+  next_position:u64 = int.add.checked(ep,ef)
+  next_count:u64 = int.add.checked(ec,eone)
+  jump loop(es,eo,et,next_position,next_count,en)
+block tail(to:mutbuf,tt:u64,tp:u64,tc:u64,ta:usize)
+  tzero:u64 = const() {"value":0}
+  tfour:u64 = const() {"value":4}
+  maximum_buffer:u64 = const() {"value":67108868}
+  tail_length:u64 = int.sub.checked(tt,tp)
+  too_large:bool = compare.gt(tail_length,maximum_buffer)
+  tail_status:u64 = select(too_large,tfour,tzero)
+  jump finish(to,tail_status,tp,tc,ta)
+block bad_prefix(bpo:mutbuf,bpp:u64,bpc:u64,bpa:usize)
+  bad_status:u64 = const() {"value":3}
+  jump finish(bpo,bad_status,bpp,bpc,bpa)
+block more(mo:mutbuf,mp:u64,mc:u64,ma:usize)
+  more_status:u64 = const() {"value":5}
+  jump finish(mo,more_status,mp,mc,ma)
+block finish(finish_output:mutbuf,fs:u64,fp:u64,fc:u64,fa:usize)
+  operation_scan:u64 = const() {"value":2}
+  _ = call(finish_output,operation_scan,fs,fp,fc) {"function":"write_header"}
+  written:u32 = int.cast(fa) {"mode":"checked"}
+  ret(written)
+end
+fn read_prefix(source:readbuf,at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,at:usize)
+  zero:usize = const() {"value":0}
+  initial:u64 = const() {"value":0}
+  jump loop(source,at,zero,initial)
+block loop(ls:readbuf,la:usize,index:usize,value:u64)
+  four:usize = const() {"value":4}
+  more:bool = compare.lt(index,four)
+  branch more byte(ls,la,index,value) done(value)
+block byte(bs:readbuf,ba:usize,bi:usize,bv:u64)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  offset:usize = int.add.checked(ba,bi)
+  octet:u8 = buffer.load(bs,offset)
+  word:u64 = int.cast(octet) {"mode":"checked"}
+  shifted:u64 = int.shl.checked(bv,eight)
+  combined:u64 = bit.or(shifted,word)
+  next:usize = int.add.checked(bi,one)
+  jump loop(bs,ba,next,combined)
+block done(result:u64)
+  ret(result)
+end
+fn write_header(output:mutbuf,operation:u64,status:u64,consumed:u64,count:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,operation:u64,status:u64,consumed:u64,count:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,at0,one)
+  _ = buffer.store.u64.le(output,at8,operation)
+  _ = buffer.store.u64.le(output,at16,status)
+  _ = buffer.store.u64.le(output,at24,consumed)
+  _ = buffer.store.u64.le(output,at32,count)
+  _ = buffer.store.u64.le(output,at40,zero)
+  ret()
+end

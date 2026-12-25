@@ -134,6 +134,23 @@ class ValidationTests(unittest.TestCase):
                 "production_link_sites": ["codex-rs/example/build.rs"]}]}))
         return repo
 
+    def test_colored_nextest_output_cannot_hide_skipped_tests(self):
+        report = self.root / "junit.xml"
+        report.write_text('<testsuite tests="1"><testcase name="real"/></testsuite>')
+        log = self.root / "stderr"
+        for color in ("", "\x1b[1m", "\x1b[33;1m", "\x1b[38:2:255:255:0m"):
+            for count in (0, 1, 19):
+                with self.subTest(color=color, skipped=count):
+                    text = (f"Summary: 1 test run, 1 passed, {color}{count}"
+                            f"\x1b[0m {color}skipped\x1b[0m\n")
+                    log.write_text(text)
+                    if count:
+                        with self.assertRaisesRegex(ValueError, "reported skipped tests"):
+                            validate.junit_result(report, log)
+                    else:
+                        self.assertEqual(validate.junit_result(report, log)["tests"], 1)
+                    self.assertEqual(log.read_text(), text)
+
     def test_selection_is_derived_from_real_links_and_rejects_unlisted_consumers(self):
         repo = self.make_manifest()
         selected = validate.manifest(repo)
@@ -405,6 +422,271 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
                     claim = next(row for row in summary["stages"] if row["name"] == "operations_claim_transition-abi")
                     self.assertEqual((claim["status"], claim["dependencies"]),
                                      ("blocked", ["dispatch-original"]))
+
+
+    def test_restart_gate_receives_the_selected_rust_compiler(self):
+        repo = self.root / "restart-repo"
+        (repo / "hia/tests").mkdir(parents=True)
+        script = repo / "hia/tests/test_supervisor_restart_abi.py"
+        script.write_text("import argparse, json\nfrom pathlib import Path\n"
+                          "parser = argparse.ArgumentParser()\n"
+                          "parser.add_argument('--library-dir', required=True)\n"
+                          "parser.add_argument('--build-profile', required=True)\n"
+                          "parser.add_argument('--rustc', required=True)\n"
+                          "parser.add_argument('--report', type=Path, required=True)\n"
+                          "args = parser.parse_args()\n"
+                          "args.report.with_suffix('.compiler.json').write_text(\n"
+                          "    json.dumps(dict(rustc=args.rustc, profile=args.build_profile)))\n"
+                          "args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        compiler = self.root / "qualified-rustc"
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["supervisor_restart"],
+                "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        def stage(run, name, command=None, **options):
+            if name == "supervisor_restart-abi":
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": str(compiler)},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        output = self.root / "restart-validation"
+        output.mkdir()
+        with patch.object(validate.Run, "stage", stage), \
+             patch.object(validate, "prepare_runtime_support", return_value={}), \
+             patch.object(validate, "owner_tests"):
+            returned = validate.validate(repo, output, self.root / "compiler", None)
+        self.assertEqual(returned, 0)
+        capture = output / "reports/supervisor_restart-abi.compiler.json"
+        self.assertEqual(json.loads(capture.read_text()),
+                         {"rustc": str(compiler), "profile": "current-locked"})
+
+
+class NduValidationTests(unittest.TestCase):
+    """Routing fixtures execute only Python/Git, never a substituted Rust oracle."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="ndu-validation-routing-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.repo = self.root / "history"
+        (self.repo / "codex-rs/example").mkdir(parents=True)
+        (self.repo / "hia/tests").mkdir(parents=True)
+        owner = self.repo / "codex-rs/example/original.rs"
+        owner.write_text("historical routing fixture, not compiled Rust\n")
+        lock = self.repo / "codex-rs/Cargo.lock"
+        lock.write_text("historical dependency graph fixture\n")
+        for arguments in (["init", "-q"], ["add", "codex-rs"],
+                          ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                           "-c", "commit.gpgsign=false", "commit", "-qm", "history fixture"]):
+            subprocess.run(["git", *arguments], cwd=self.repo, check=True,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        revision = validate.git(self.repo, "rev-parse", "HEAD")
+        tree = validate.git(self.repo, "rev-parse", "HEAD^{tree}")
+        (self.repo / "hia/tests/test_responses_dispatch_abi.py").write_text(
+            f"ORIGINAL = {revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+            f"OWNER_SHA = {validate.sha(owner)!r}\n")
+        self.declaration = self.repo / "hia/tests/ndu_fixed_oracle.py"
+        self.declaration.write_text(f"REVISION = {revision!r}\nTREE = {tree!r}\n"
+                                    f"LOCK_PATH = 'codex-rs/Cargo.lock'\nLOCK_SHA = {validate.sha(lock)!r}\n")
+        (self.repo / "hia/tests/operations_claim_transition_oracle.py").write_text(self.declaration.read_text())
+        self.expected = {"revision": revision, "tree": tree, "path": "codex-rs/Cargo.lock",
+                         "sha256": validate.sha(lock), "workspace": "ndu-fixed"}
+        lock.write_text("current checkout deliberately has another lock\n")
+
+    def test_ndu_discovery_preserves_dispatch_and_claim_and_is_exposed_by_cli(self):
+        rows = validate.git_oracles(self.repo)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[-1], self.expected)
+        self.assertEqual(rows[1]["workspace"], "operations-claim")
+        self.assertEqual(validate.admit_git_oracles(self.repo), rows)
+        result = subprocess.run([sys.executable, "-B", str(Path(validate.__file__)),
+                                 "--repo", str(self.repo), "--list-oracles"],
+                                check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertEqual(json.loads(result.stdout), rows)
+
+    def test_ndu_history_rejects_malformed_identity_and_wrong_original_bytes(self):
+        original = self.declaration.read_text()
+        for old, replacement, reason in (
+            (self.expected["revision"], "main", "exact commit"),
+            (self.expected["tree"], "b" * 40, "workspace tree differs"),
+            (self.expected["sha256"], "b" * 64, "oracle hash differs"),
+            (self.expected["path"], "codex-rs/../different.lock", "historical lock"),
+        ):
+            with self.subTest(reason=reason):
+                self.declaration.write_text(original.replace(old, replacement))
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate.admit_git_oracles(self.repo)
+        self.declaration.write_text(original)
+
+    def test_ndu_gate_receives_exact_rustc_and_is_blocked_by_failed_history(self):
+        script = self.repo / "hia/tests/test_ndu_fixed_abi.py"
+        script.write_text("import argparse, json, os\nfrom pathlib import Path\n"
+                          "p = argparse.ArgumentParser()\n"
+                          "p.add_argument('--library-dir', required=True)\n"
+                          "p.add_argument('--build-profile', required=True)\n"
+                          "p.add_argument('--rustc', required=True)\n"
+                          "p.add_argument('--original-workspace', required=True)\n"
+                          "p.add_argument('--report', type=Path, required=True)\n"
+                          "a = p.parse_args()\n"
+                          "a.report.with_suffix('.argv.json').write_text(json.dumps(dict(\n"
+                          "    rustc=a.rustc, profile=a.build_profile, library=a.library_dir,\n"
+                          "    report=str(a.report), original=a.original_workspace, routing_fixture=True,\n"
+                          "    profiles={k:v for k,v in os.environ.items() if k.startswith('CARGO_PROFILE_')})))\n"
+                          "a.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        rustc = self.root / "selected-real-compiler-path-fixture"
+        original = self.root / "prepared-ndu-original"
+        original.mkdir()
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["ndu_fixed"], "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+        current_environments = []
+        current_profiles = {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
+
+        def stage(run, name, command=None, **options):
+            if name == "native-build":
+                current_environments.append(dict(options["env"]))
+            if name in ("dispatch-original", "ndu_fixed-abi"):
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": str(rustc)},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        history = self.declaration.read_text()
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                output = self.root / ("admitted" if admitted else "blocked")
+                output.mkdir()
+                self.declaration.write_text(history if admitted else history.replace(self.expected["sha256"], "b" * 64))
+                with patch.dict(os.environ, current_profiles), \
+                     patch.object(validate.Run, "stage", stage), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    returned = validate.validate(self.repo, output, self.root / "compiler", None,
+                                                 ndu_original_workspace=original)
+                capture = output / "reports/ndu_fixed-abi.argv.json"
+                self.assertEqual(returned, 0 if admitted else 1)
+                if admitted:
+                    self.assertEqual(json.loads(capture.read_text()), {
+                        "rustc": str(rustc), "profile": "current-locked", "library": str(output / "native"),
+                        "report": str(output / "reports/ndu_fixed-abi.json"),
+                        "original": str(original), "routing_fixture": True, "profiles": {}})
+                    summary = json.loads((output / "summary.json").read_text())
+                    self.assertEqual(summary["ndu_original_profile_environment"], {
+                        "removed_current_override_keys": sorted(key for key in current_environments[-1]
+                                                                if key.startswith("CARGO_PROFILE_")),
+                        "historical_profiles_overridden": False})
+                    self.assertEqual({key: current_environments[-1][key] for key in current_profiles},
+                                     current_profiles)
+                else:
+                    self.assertFalse(capture.exists())
+                    summary = json.loads((output / "summary.json").read_text())
+                    gate = next(row for row in summary["stages"] if row["name"] == "ndu_fixed-abi")
+                    self.assertEqual((gate["status"], gate["dependencies"]), ("blocked", ["dispatch-original"]))
+
+
+    def test_ndu_original_workspace_cli_routes_and_protects_source(self):
+        original = self.root / "prepared-original"
+        original.mkdir()
+        output = self.root / "cli-output"
+        arguments = ["validate.py", "--repo", str(self.repo), "--output", str(output),
+                     "--ndu-original-workspace", str(original)]
+        with patch.object(sys, "argv", arguments), patch.object(validate, "validate", return_value=0) as gate:
+            self.assertEqual(validate.main(), 0)
+        self.assertIsNone(gate.call_args.kwargs["original_workspace"])
+        self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
+        self.assertIsNone(gate.call_args.kwargs["native_source_producer"])
+        self.assertIsNone(gate.call_args.kwargs["native_source_preparation"])
+        self.assertIsNone(gate.call_args.kwargs["native_archive"])
+        self.assertIsNone(gate.call_args.kwargs["native_elf_naming"])
+        self.assertIsNone(gate.call_args.kwargs["native_elf_shared"])
+        self.assertEqual(gate.call_args.args[:2], (self.repo.resolve(), output.resolve()))
+        producer = self.root / "native-source-selection.json"
+        producer.write_text("{}\n")
+        producer_arguments = arguments.copy()
+        producer_arguments[producer_arguments.index("--output") + 1] = str(self.root / "producer-output")
+        producer_arguments.extend(["--native-source-producer", str(producer)])
+        with patch.object(sys, "argv", producer_arguments), patch.object(validate, "validate", return_value=0) as gate:
+            self.assertEqual(validate.main(), 0)
+        self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
+        self.assertEqual(gate.call_args.kwargs["native_source_producer"], producer.resolve())
+        archive = self.root / "native-archive-selection.json"
+        archive.write_text("{}\n")
+        for selected in (arguments, producer_arguments):
+            archive_arguments = selected.copy()
+            archive_arguments[archive_arguments.index("--output") + 1] += "-archive"
+            archive_arguments.extend(["--native-archive", str(archive)])
+            with patch.object(sys, "argv", archive_arguments), patch.object(validate, "validate", return_value=0) as gate:
+                self.assertEqual(validate.main(), 0)
+            self.assertEqual(gate.call_args.kwargs["native_archive"], archive.resolve())
+            self.assertEqual(gate.call_args.kwargs["native_source_producer"],
+                             producer.resolve() if selected is producer_arguments else None)
+        naming = self.root / "native-elf-naming-selection.json"
+        naming.write_text("{}\n")
+        for producer_selected in (False, True):
+            for archive_selected in (False, True):
+                naming_arguments = arguments.copy()
+                naming_arguments[naming_arguments.index("--output") + 1] += f"-naming-{producer_selected}-{archive_selected}"
+                naming_arguments.extend(["--native-elf-naming", str(naming)])
+                if producer_selected:
+                    naming_arguments.extend(["--native-source-producer", str(producer)])
+                if archive_selected:
+                    naming_arguments.extend(["--native-archive", str(archive)])
+                with patch.object(sys, "argv", naming_arguments), patch.object(validate, "validate", return_value=0) as gate:
+                    self.assertEqual(validate.main(), 0)
+                self.assertEqual(gate.call_args.kwargs["native_elf_naming"], naming.resolve())
+                self.assertEqual(gate.call_args.kwargs["native_source_producer"],
+                                 producer.resolve() if producer_selected else None)
+                self.assertEqual(gate.call_args.kwargs["native_archive"],
+                                 archive.resolve() if archive_selected else None)
+        shared = self.root / "native-elf-shared-selection.json"
+        shared.write_text("{}\n")
+        for producer_selected in (False, True):
+            for archive_selected in (False, True):
+                for naming_selected in (False, True):
+                    selected = arguments.copy()
+                    selected[selected.index("--output") + 1] += f"-shared-{producer_selected}-{archive_selected}-{naming_selected}"
+                    selected.extend(["--native-elf-shared", str(shared)])
+                    for enabled, option, path in ((producer_selected, "--native-source-producer", producer),
+                                                  (archive_selected, "--native-archive", archive),
+                                                  (naming_selected, "--native-elf-naming", naming)):
+                        if enabled:
+                            selected.extend([option, str(path)])
+                    with patch.object(sys, "argv", selected), patch.object(validate, "validate", return_value=0) as gate:
+                        self.assertEqual(validate.main(), 0)
+                    self.assertEqual(gate.call_args.kwargs["native_elf_shared"], shared.resolve())
+                    self.assertEqual(gate.call_args.kwargs["native_source_producer"],
+                                     producer.resolve() if producer_selected else None)
+                    self.assertEqual(gate.call_args.kwargs["native_archive"],
+                                     archive.resolve() if archive_selected else None)
+                    self.assertEqual(gate.call_args.kwargs["native_elf_naming"],
+                                     naming.resolve() if naming_selected else None)
+        for index, (option, value) in enumerate((
+            ("--ndu-original-workspace", self.repo),
+            ("--ndu-original-workspace", self.repo / "codex-rs"),
+            ("--output", original / "output"),
+            ("--default-target-dir", original / "default-cache"),
+            ("--native-target-dir", original / "native-cache"),
+        )):
+            with self.subTest(option=option, value=value):
+                attempt = arguments.copy()
+                attempt[attempt.index("--output") + 1] = str(self.root / f"refused-{index}")
+                if option in attempt:
+                    attempt[attempt.index(option) + 1] = str(value)
+                else:
+                    attempt.extend([option, str(value)])
+                with patch.object(sys, "argv", attempt), patch.object(validate, "validate") as gate:
+                    with self.assertRaises(SystemExit) as raised:
+                        validate.main()
+                    self.assertEqual(raised.exception.code, 2)
+                    gate.assert_not_called()
 
 
 if __name__ == "__main__":

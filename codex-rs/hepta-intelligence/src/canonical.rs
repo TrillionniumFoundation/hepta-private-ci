@@ -189,7 +189,9 @@ impl CanonicalIntelligenceSnapshotV1 {
         self.revocation_frontier_digest
     }
 
-    fn binding(&self, owner: &str) -> Result<&OwnerBindingV1, CanonicalIntelligenceError> {
+    /// Read the existing frozen owner binding; this grants no currentness or
+    /// execution authority. The freshness oracle still validates every use.
+    pub fn binding(&self, owner: &str) -> Result<&OwnerBindingV1, CanonicalIntelligenceError> {
         let id = StableId::new(owner).map_err(|_| CanonicalIntelligenceError::Arithmetic)?;
         self.owners
             .get(&id)
@@ -666,6 +668,9 @@ mod continuation;
 pub use continuation::CanonicalNduPrefixV1;
 pub use continuation::prepare_intelligence_run;
 pub use continuation::suspend_after_ndu;
+
+#[path = "canonical_identity.rs"]
+mod identity;
 
 fn validate_port_receipt(
     input: &CanonicalPortInputV1,

@@ -7,11 +7,13 @@ use codex_utils_hia_native::NativeAbiError;
 use crate::AuthenticatedOutcomeRecordV2;
 use crate::CreditAllocationBatchRecordV2;
 use crate::LedgerError;
+#[cfg(test)]
 use crate::RetrievalAssignmentFact;
 
 #[derive(Clone, Copy)]
 enum Domain {
     Outcome,
+    #[cfg(test)]
     Retrieval,
     Credit,
 }
@@ -37,6 +39,8 @@ pub(crate) fn outcome_state(value: &AuthenticatedOutcomeRecordV2) -> Result<(), 
     execute(Domain::Outcome, &source)
 }
 
+// Retained original ABI oracle; production retrieval stays with its 97 owner.
+#[cfg(test)]
 pub(crate) fn retrieval_assignment(value: &RetrievalAssignmentFact) -> Result<(), LedgerError> {
     let sets = [
         &value.legal_candidate_indices,
@@ -122,12 +126,19 @@ fn execute_with(
         (_, 0) => Ok(()),
         (Domain::Outcome, 1) => Err(LedgerError::InvalidAuthorityEpoch),
         (Domain::Outcome, 2) => Err(LedgerError::OutcomeStateMismatch),
+        #[cfg(test)]
         (Domain::Retrieval, 3) => Err(LedgerError::RetrievalCandidateLimitExceeded),
+        #[cfg(test)]
         (Domain::Retrieval, 4) => Err(LedgerError::ZeroSelectedPropensity),
+        #[cfg(test)]
         (Domain::Retrieval, 5) => Err(LedgerError::ZeroDeliveryPropensity),
+        #[cfg(test)]
         (Domain::Retrieval, 6) => Err(LedgerError::RetrievalIndexOutOfRange),
+        #[cfg(test)]
         (Domain::Retrieval, 7) => Err(LedgerError::RetrievalSelectionOutsideLegal),
+        #[cfg(test)]
         (Domain::Retrieval, 8) => Err(LedgerError::RetrievalDeliveryOutsideSelection),
+        #[cfg(test)]
         (Domain::Retrieval, 9) => Err(LedgerError::RetrievalExposureStateMismatch),
         (Domain::Credit, 10) => Err(LedgerError::CreditConservation),
         _ => Err(LedgerError::NativeBoundary),

@@ -161,7 +161,11 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
         )
     } else {
         match state
-            .response(request.request_id, request.spawn_generation, request.method)
+            .response_with_memory_request(
+                request.request_id,
+                request.spawn_generation,
+                request.method,
+            )
             .await
         {
             Ok(response) => response,

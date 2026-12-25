@@ -721,15 +721,15 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
     assert!(!sidecar_path(&fixture).exists());
 }
 
-#[test]
-fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
+fn recheck_sharded_ack_in_fresh_process() -> (Fixture, PathBuf, u32, std::process::Output) {
     let (fixture, proof) = full_fixture();
     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture("owner");
     let receipt = owner
         .publish_pft_shards(fixture.request.clone(), &proof, &full_payloads())
         .fixture("publish");
     drop(owner);
-    let output = std::process::Command::new(std::env::current_exe().fixture("test binary"))
+    let executable = std::env::current_exe().fixture("test binary");
+    let child = std::process::Command::new(&executable)
         .args([
             "--exact",
             "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
@@ -740,14 +740,25 @@ fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
             "HEPTA_PFT_OWNER_STATE_PIN",
             receipt.state_digest.to_string(),
         )
-        .output()
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
         .fixture("new owner process");
+    let child_pid = child.id();
+    let output = child.wait_with_output().fixture("reap new owner process");
     assert!(
         output.status.success(),
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("COLD_OWNER_ACK_RECHECKED"));
+    (fixture, executable, child_pid, output)
+}
+
+#[test]
+fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
+    let (_fixture, executable, child_pid, output) = recheck_sharded_ack_in_fresh_process();
+    crate::test_support::artifact_fixture_evidence::sharded_cold(&executable, child_pid, &output);
 }
 
 #[test]
@@ -755,9 +766,9 @@ fn owner_sharded_cold_worker() {
     if std::env::var_os("HEPTA_PFT_OWNER_FIXTURE_ROOT").is_none()
         && std::env::var_os("HEPTA_PFT_OWNER_STATE_PIN").is_none()
     {
-        // Direct suite execution must exercise the same real cold owner path.
-        // The child receives both values, so this starts exactly one new process.
-        owner_sharded_ack_is_rechecked_in_a_fresh_process();
+        // Direct suite selection still executes the real cold process.
+        // Only the named parent test writes its single completion record.
+        let _ = recheck_sharded_ack_in_fresh_process();
         return;
     }
     let (fixture, proof) = full_fixture();

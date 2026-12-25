@@ -76,8 +76,8 @@ def build_consumers(work, directory, report):
     commands.append(command(
         [rustc, "--edition=2024", "--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
          "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="ndu-scalarization"',
-         "--cfg", 'feature="types-fixed"',
          "--cfg", 'feature="ndu-aggregation"', "--cfg", 'feature="ndu-preference"',
+         "--cfg", 'feature="types-fixed"',
          "--cfg", 'feature="hia-native"',
          str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)], work, "bridge-build"))
     libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
@@ -90,6 +90,7 @@ def build_consumers(work, directory, report):
          "-L", "native=" + str(directory), "-l", "static=codex_hia_ndu_pareto",
          "-l", "static=codex_hia_ndu_scalarization",
          "-l", "static=codex_hia_ndu_aggregation",
+         "-l", "static=codex_hia_ndu_preference",
          "-l", "static=codex_hia_types_fixed",
          "--extern", "codex_utils_hia_native=" + str(bridge),
          "--extern", "codex_hepta_types=" + str(libraries[0]), "-o", str(binary)],

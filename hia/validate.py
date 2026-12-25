@@ -29,15 +29,28 @@ import xml.etree.ElementTree as ET
 
 
 import agentd_fixture_policy
+import agentd_test_support
+import app_server_fixture_policy
+import app_server_test_support
+import core_test_support
+import core_runtime_workspace as core_workspace
+import artifact_fixture_policy
+import exec_server_version_support
 from consumer_manifest import select_consumers
-from crash_fixture_policy import admit_result, has_fixture, prepare_selection
+from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
-import qualification_custody as custody
-import consumer_qualification as qualification
+import native_source_preparation as source_preparation
+import supervisor_fixture_policy
+import supervisor_test_support
 from platform_manifest import native_links, platform_entries
 from runtime_test_support import (admit_codex_cli, owner_dependencies, owner_environment,
                                   prepare_codex_cli, prepare_runtime_support)
 from validation_paths import create_validation_temporary_directory
+import validation_matrix
+import target_provenance
+import qualification_custody as custody
+import qualification_transport as transport
+import consumer_qualification as qualification
 
 
 def require(condition, message):
@@ -55,6 +68,7 @@ def git(repo, *args):
 
 def source_state(repo):
     state = {"revision": git(repo, "rev-parse", "HEAD"),
+             "tree": git(repo, "rev-parse", "HEAD^{tree}"),
              "status": git(repo, "status", "--porcelain", "--untracked-files=normal")}
     require(not state["status"], "source checkout must be clean; commit changes before validation")
     return state
@@ -148,6 +162,19 @@ def git_oracles(repo):
                 "original claim workspace requires an exact historical lock")
         rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
                      "workspace": "operations-claim"})
+    ndu = repo / "hia/tests/ndu_fixed_oracle.py"
+    if ndu.is_file():
+        tree = ast.parse(ndu.read_text())
+        values = {n.targets[0].id: n.value.value for n in tree.body
+                  if isinstance(n, ast.Assign) and len(n.targets) == 1
+                  and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
+        revision, tree, path, digest = (values[key] for key in ("REVISION", "TREE", "LOCK_PATH", "LOCK_SHA"))
+        require(re.fullmatch(r"[0-9a-f]{40}", revision) and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original NDU workspace requires exact commit and tree identities")
+        require(path == "codex-rs/Cargo.lock" and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "original NDU workspace requires an exact historical lock")
+        rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
+                     "workspace": "ndu-fixed"})
     return rows
 
 
@@ -199,15 +226,19 @@ def junit_result(path, log, selection=None):
                 "nextest JUnit contains unsuccessful suite counts")
     # Ordinary owners run every test. Reviewed fixture/profile selections must
     # match their actual compiled identities, JUnit cases and precise skip counts.
-    # Nextest can style the count and label separately. Remove SGR presentation
-    # bytes before checking the same exact test and whole-binary skip counts.
-    log_text = re.sub(r"\x1b\[[0-9;:]*m", "", log.read_text(errors="replace"))
-    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log_text)
+    # Cargo/nextest retain SGR color codes when CI requests colored output.
+    # Normalize only presentation in memory; keep the original evidence bytes.
+    output = re.sub(r"\x1b\[[0-9;:]*m", "", log.read_text(errors="replace"))
+    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", output)
     result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
     if selection is None:
         require(not any(int(n) for n in skipped), "nextest reported skipped tests")
+    elif selection.get("schema") == app_server_fixture_policy.SCHEMA:
+        result.update(app_server_fixture_policy.admit_result(
+            selection, cases, skipped, output))
     elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
-        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped, log_text))
+        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped,
+                                                        output))
     else:
         result.update(admit_result(selection, cases, skipped))
     return result
@@ -289,10 +320,14 @@ def owner_command(package, native, config, agentd_selection=None):
     elif package == agentd_fixture_policy.PACKAGE:
         require(agentd_selection is not None, "Agentd requires its compiled profile selection")
         args.extend(agentd_fixture_policy.command_arguments(agentd_selection))
+    elif package == supervisor_fixture_policy.PACKAGE:
+        args.extend(supervisor_fixture_policy.command_arguments())
+    elif package == app_server_fixture_policy.PACKAGE:
+        args.extend(app_server_fixture_policy.command_arguments())
     elif not has_fixture(package):
         args.extend(["--run-ignored", "all"])
     if native:
-        args.extend(["--features", f"{package}/hia-native"])
+        args.extend(native_feature_arguments(package))
     return args
 
 
@@ -337,6 +372,10 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
             results[profile] = run.stage(name, depends=(planned,))
             continue
         selection = planned["result"]["profiles"][profile]
+        admitted = run.stage(name + "-configuration-admission", depends=(planned,),
+            check=configuration_admission)
+        profile_environment, profile_dependencies, support_state = agentd_test_support.prepare_profile(
+            run, repo, native, profile, environment, (planned, admitted, required), cli, selection)
         def current_selection(item, current=profile, expected=selection):
             configuration_admission(item)
             actual = policy.admit_inventory(repo, Path(item["stdout"]), current)
@@ -345,11 +384,10 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
                     "Agentd profile changed after planning")
             return actual
         retained = (qualification.capture_stage(run, repo, policy.PACKAGE, native, config,
-            environment, (planned, required, cli), name,
+            profile_environment, profile_dependencies, name,
             command=policy.inventory_command(profile, native, config),
             selection_check=current_selection) if complete else planned)
-        admitted = run.stage(name + "-configuration-admission", depends=(planned, required, retained),
-            check=configuration_admission)
+        profile_dependencies = (*profile_dependencies, required, retained)
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
             junit.unlink()
@@ -367,8 +405,9 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
         if complete:
             command += ["--test-threads", "2"]
         results[profile] = run.stage(name, command,
-            cwd=repo / "codex-rs", env=environment, check=result,
-            depends=(planned, required, retained, admitted))
+            cwd=repo / "codex-rs", env=profile_environment, check=result, depends=profile_dependencies)
+        agentd_test_support.finish_profile(
+            run, name, profile_environment, support_state, results[profile])
     run.stage(prefix + "-offline-coverage", depends=tuple(results.values()),
         check=lambda _: policy.admit_coverage(repo, planned["result"],
                             {profile: item["result"] for profile, item in results.items()}))
@@ -376,6 +415,7 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
 
 def owner_tests(run, repo, owners, native, config, environment, dependencies, runtime_support=None):
     mode = "native" if native else "default"
+    complete = run.summary.get("complete_consumer_gate_enabled", False)
     environment = {**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]}
     if not native:
         environment.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
@@ -384,9 +424,17 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
     junit = store / "local/junit.xml"
     for owner in owners:
         env = owner_environment(environment, owner["package"], runtime_support)
+        if owner["package"] == artifact_fixture_policy.PACKAGE:
+            env = artifact_fixture_policy.owner_environment(
+                env, run.output / "reports" / (mode + "-artifact"))
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         if owner["package"] == agentd_fixture_policy.PACKAGE:
             agentd_owner_tests(run, repo, native, config, env, deps, junit)
+            continue
+        if owner["package"] == exec_server_version_support.PACKAGE:
+            exec_server_version_support.run_owner(
+                run, repo, native, config, env, deps, owner_command,
+                qualification=qualification if complete else None)
             continue
         name = f"{mode}-{owner['package']}"
         cli = None
@@ -418,6 +466,20 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                                  check=prepare_memory_environment)
             deps += (prepared,)
             env = environment_holder
+        support_module = None
+        support_state = None
+        runtime_state, runtime_dependencies = None, ()
+        support_dependencies = ()
+        if owner["package"] == supervisor_fixture_policy.PACKAGE:
+            support_module = supervisor_test_support
+        elif owner["package"] == app_server_fixture_policy.PACKAGE:
+            support_module = app_server_test_support
+        elif owner["package"] == core_test_support.PACKAGE:
+            support_module = core_test_support
+        if support_module is not None:
+            env, deps, support_state = support_module.prepare_support(
+                run, repo, native, owner_config, env, deps)
+            support_dependencies = deps
         selection = prepare_selection(run, repo, owner["package"], native, owner_config, env, deps)
         if selection is not None:
             deps += (selection,)
@@ -425,9 +487,19 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             admitted = run.stage(name + "-configuration-admission", depends=deps,
                 check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
             deps += (admitted,)
-        complete = run.summary.get("complete_consumer_gate_enabled", False)
+        if support_state is not None and support_module is not core_test_support:
+            def support_admission(_):
+                if support_module is app_server_test_support:
+                    require(selection is not None and selection["status"] == "passed",
+                            "App support requires its actual compiled test selection")
+                    return support_module.admit_runtime(repo, owner_config, env, support_state,
+                                                        selection["result"], run.output)
+                return support_module.recheck(repo, owner_config, env, support_state)
+            admitted = run.stage(name + "-support-admission", depends=deps, check=support_admission)
+            deps += (admitted,)
         retained = None
-        if complete:
+        current_custody = complete or support_module is core_test_support
+        if current_custody:
             retained = qualification.capture_stage(run, repo, owner["package"], native, owner_config,
                 env, deps, name)
             deps += (retained,)
@@ -435,6 +507,22 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                 checked_selection = run.stage(name + "-current-selection-custody", depends=deps,
                     check=lambda _: qualification.check_selection(retained, selection["result"]))
                 deps += (checked_selection,)
+            if owner["package"] == artifact_fixture_policy.PACKAGE:
+                original_protocols = run.stage(name + "-original-parent-protocols", depends=deps,
+                    check=lambda _: qualification.artifact_original_admission(repo, retained, selection["result"]))
+                deps += (original_protocols,)
+        original_retained = retained
+        if support_module is core_test_support:
+            # Keep original custody, then bind the equally complete remapped
+            # inventory before Nextest installs per-test helper variables.
+            if retained is not None:
+                runtime_state, runtime_dependencies, retained = core_workspace.prepare_runtime(
+                    run, repo, native, owner_config, env, support_dependencies, retained, name)
+                deps = runtime_dependencies
+            bound = run.stage(name + "-support-admission", depends=deps,
+                check=lambda _: core_test_support.admit_runtime(
+                    repo, owner_config, env, support_state, retained, run.output, name, run=run))
+            deps += (bound,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
@@ -447,17 +535,35 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             if cli is not None:
                 admit_codex_cli(cli["result"], native)
             exact = (qualification.verify_execution(retained, saved,
-                selection["result"]["selected_test_ids"] if selection is not None else None)
-                if complete else None)
+                selection["result"]["selected_test_ids"] if selection is not None else None,
+                original_stage=original_retained if runtime_state is not None else None)
+                if current_custody else None)
             actual = junit_result(saved, Path(item["stderr"]),
                                   selection["result"] if selection is not None else None)
-            if complete:
+            if current_custody:
                 actual["exact_execution"] = exact
+                if owner["package"] == artifact_fixture_policy.PACKAGE:
+                    actual["original_parent_protocols"] = qualification.artifact_original_execution(
+                        repo, retained, selection["result"], saved, item["stderr"])
             return actual
         command = owner_command(owner["package"], native, owner_config)
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
         if complete and owner["package"] == "codex-hepta-infer-worker-host":
             command.extend(["--test-threads", "2"])
-        run.stage(name, command, cwd=repo / "codex-rs", env=env, check=result, depends=deps)
+        run.stage(name, command, cwd=repo / "codex-rs",
+                  env=env, check=result, depends=deps)
+        if support_state is not None:
+            # Retain input failures independently, including after a failing test.
+            run.stage(name + "-support-posthash", depends=support_dependencies,
+                check=lambda _: support_module.recheck(
+                    repo, owner_config, env, support_state,
+                    **({"completed": True, "run": run} if support_module is core_test_support else
+                       {"completed": True} if support_module is app_server_test_support else {})))
+        if runtime_state is not None:
+            run.stage(name + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=name, completed=True))
 
 
 
@@ -474,13 +580,29 @@ def write_nextest_configuration(repo, config, store):
             "store": str(store)}
 
 
-def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None, feature_mode="both", complete_consumers=False):
+def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
+             feature_mode=None, complete_consumers=False, *,
+             ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode=None,
+             native_elf_naming=None, native_source_preparation=None, native_elf_shared=None,
+             native_source_layout=None):
+    if feature_mode is not None:
+        require(feature_mode in ("both", "default", "native"), "invalid consumer mode")
+        require(consumer_mode is None, "select only one consumer mode option")
+        consumer_mode = "all" if feature_mode == "both" else feature_mode
+    elif consumer_mode is None:
+        consumer_mode = "all"
+    require(native_source_preparation is None or native_source_producer is not None,
+            "prepared source evidence requires an explicit native source producer")
+    require(native_source_layout is None or (native_source_producer is not None and native_elf_naming is not None),
+            "native source layout requires explicit source producer and ELF naming selections")
+    modes = validation_matrix.consumer_modes(consumer_mode)
     run = Run(output)
-    require(feature_mode in ("both", "default", "native"), "invalid consumer mode")
-    run.summary["feature_mode"] = feature_mode
+    leases, claims = {}, {}
+    source_retained = native_before = final_custody = transported = None
     run.summary["complete_consumer_gate_enabled"] = complete_consumers
-    source_retained = {"status": "blocked"}
-    native_before = None
+    run.summary["output_root"] = str(output)
+    run.summary["consumer_mode"] = consumer_mode
+    run.summary["feature_mode"] = "both" if consumer_mode == "all" else consumer_mode
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
     temporary = run.stage("temporary-directory",
@@ -493,9 +615,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             **{name: temporary["result"]["path"] for name in ("TMPDIR", "TEMP", "TMP")}}
     # Avoid inheriting an unrecorded compiler wrapper, native artifact selection
     # or flags. Callers must make these choices in checked repository config.
-    for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER",
+    for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
                  "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CODEX_HIA_SIMILAR_POLICY_CONFIG",
-                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD"):
+                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD", "CARGO_TARGET_DIR", "RUSTC", "CARGO_BUILD_RUSTC"):
         base.pop(name, None)
     try:
         source = run.stage("source", check=lambda _: source_state(repo))
@@ -512,6 +634,16 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         lock, owners = data["lock"], data["owners"]
         if complete_consumers:
             run.summary["same_domain_owner_admission"] = qualification.admit_same_domain_owner_manifest(repo, owners)
+        run.summary["plan"] = validation_matrix.plan(data, consumer_mode, hepta_root is not None,
+                                                        native_archive=native_archive is not None,
+                                                        native_elf_naming=native_elf_naming is not None,
+                                                        native_source_preparation=native_source_preparation is not None,
+                                                        native_elf_shared=native_elf_shared is not None,
+                                                        complete_consumers=complete_consumers,
+                                                        native_source_layout=native_source_layout is not None)
+        bound = run.stage("input-identity", depends=(source, inventory),
+                          check=lambda _: validation_matrix.identity(repo, data, source["result"]))
+        run.summary["input_identity"] = bound.get("result")
         oracle = run.stage("dispatch-original", check=lambda _: admit_git_oracles(repo))
         run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
         run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
@@ -546,8 +678,48 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             base["RUSTC"] = rust["result"]["path"]
             base["HIA_ORACLE_RUSTC"] = rust["result"]["path"]
         native = output / "native"
-        build = run.stage("native-build", [sys.executable, repo / "hia/build.py", "--hepta-root",
-                          hepta, "--output", native], cwd=repo, env=base, depends=(source, compiler))
+        build_command = [sys.executable, repo / "hia/build.py", "--hepta-root", hepta, "--output", native]
+        if native_source_producer is not None:
+            build_command.extend(["--native-source-producer", native_source_producer])
+            run.summary["native_source_selection"] = {
+                "path": str(native_source_producer), "sha256": sha(native_source_producer)}
+        if native_archive is not None:
+            build_command.extend(["--native-archive", native_archive])
+            run.summary["native_archive_selection"] = {
+                "path": str(native_archive), "sha256": sha(native_archive)}
+        if native_elf_naming is not None:
+            build_command.extend(["--native-elf-naming", native_elf_naming])
+            selection_hash = sha(native_elf_naming)
+            run.summary["native_elf_naming_selection"] = {
+                "path": str(native_elf_naming), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_elf_naming)] = selection_hash
+        if native_elf_shared is not None:
+            build_command.extend(["--native-elf-shared", native_elf_shared])
+            selection_hash = sha(native_elf_shared)
+            run.summary["native_elf_shared_selection"] = {
+                "path": str(native_elf_shared), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_elf_shared)] = selection_hash
+        if native_source_layout is not None:
+            build_command.extend(["--native-source-layout", native_source_layout])
+            selection_hash = sha(native_source_layout)
+            run.summary["native_source_layout_selection"] = {
+                "path": str(native_source_layout), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_source_layout)] = selection_hash
+        build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
+        preparation_dependency = ()
+        if native_source_preparation is not None:
+            def prepared_source(_):
+                path = output / "reports/native-source-preparation.json"
+                evidence = output / "reports/native-source-preparation"
+                record, captured = source_preparation.capture(
+                    native_source_preparation, native_source_producer, hepta, native, evidence)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+                run.summary["external_artifact_hashes"].update({str(p): digest for p, digest in captured.items()})
+                return positive_report(path, "checks")
+            # The selected build remains unusable until its fresh source evidence is admitted.
+            build = run.stage("native-source-preparation", depends=(source, compiler, build), check=prepared_source)
+            preparation_dependency = (build,)
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
             ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
@@ -560,6 +732,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             run.summary["external_configuration_hashes"][str(config)] = configured["result"]["sha256"]
         runtime_support = prepare_runtime_support(run, repo, owners, base)
         checks = [
+            ("bridge-feature-routes", "test_hia_bridge_feature_routes.py", [], "checks"),
             ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),
             ("current-admission", "test_current_build_admission.py", ["--artifacts", native], "checks"),
             ("token-admission", "test_scalar_build_admission.py",
@@ -570,45 +743,142 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
              "--symbol", "codex_hia_seek_sequence"], "boundary_calls"),
             ("token-abi", "test_token_budget_abi.py", ["--library-dir", native], "native_calls"),
         ]
+        if native_archive is not None:
+            checks.append(("native-archive-budget", "test_native_archive_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
+        if native_elf_naming is not None:
+            checks.append(("native-elf-naming-budget", "test_native_elf_naming_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
+            checks.append(("native-elf-remainders-budget", "test_native_elf_remainders_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
+        if native_elf_shared is not None:
+            checks.append(("native-elf-shared-budget", "test_native_elf_shared_budget.py",
+                           ["--artifacts", native], "native_calls"))
+        if native_source_layout is not None:
+            checks.append(("native-source-layout-abi", "test_native_source_layout_abi.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "native_calls"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
-        for module in run.summary["raw_abi_modules"][2:]:
+        domain_modules = list(run.summary["raw_abi_modules"][2:])
+        if "learning_ledger_envelope" in domain_modules:
+            require("learning_ledger_event" in domain_modules,
+                    "Ledger envelope verification requires its joint event gate")
+            # The event gate executes the original Rust oracle and both native
+            # codecs. The envelope gate verifies that exact report and its files.
+            domain_modules.remove("learning_ledger_envelope")
+            domain_modules.append("learning_ledger_envelope")
+        for module in domain_modules:
             arguments = ["--library-dir", native, "--build-profile", "current-locked"]
             if module == "operations_claim_transition" and original_workspace is not None:
                 arguments.extend(["--original-workspace", original_workspace])
-            checks.append((f"{module}-abi", f"test_{module}_abi.py",
-                           arguments,
-                           "native_calls"))
+            if module == "ndu_fixed" and ndu_original_workspace is not None:
+                arguments.extend(["--original-workspace", ndu_original_workspace])
+            if module == "learning_ledger_envelope":
+                arguments.extend(["--event-report",
+                                  output / "reports/learning_ledger_event-abi.json"])
+            checks.append((f"{module}-abi", f"test_{module}_abi.py", arguments,
+                           "checks" if module == "learning_ledger_envelope" else "native_calls"))
         if complete_consumers and "objective_timestamp" in lock["modules"]:
             checks.append(("objective-timestamp-receipt", "test_build_receipt.py",
-                ["--artifacts", native, "--mutation-module", "objective_timestamp"], "checks"))
+                           ["--artifacts", native, "--mutation-module", "objective_timestamp"], "checks"))
+        checked_gates = {}
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
-            if script in ("test_build_receipt.py", "test_seek_sequence.py",
+            if script in ("test_hia_bridge_feature_routes.py",
+                          "test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
-                          "test_automation_interval_math_abi.py", "test_knowledge_query_rules_abi.py") and "RUSTC" in base:
+                          "test_agent_run_deadline_abi.py",
+                          "test_neuron_plasticity_abi.py",
+                          "test_neuron_temporal_credit_abi.py",
+                          "test_neuron_interval_plan_abi.py",
+                          "test_neuron_calibration_abi.py",
+                          "test_intuition_calibrated_abi.py",
+                          "test_intuition_admission_abi.py",
+                          "test_neuron_runtime_config_abi.py",
+                          "test_neuron_output_plan_abi.py",
+                          "test_neuron_calibration_profile_abi.py",
+                          "test_neuron_tick_input_abi.py",
+                          "test_inference_admission_abi.py",
+                          "test_inference_journal_budget_abi.py",
+                          "test_memory_engram_sparse_select_abi.py",
+                          "test_memory_engram_confidence_abi.py",
+                          "test_native_reserve_admission_abi.py", "test_native_dispatch_admission_abi.py",
+                          "test_native_event_admission_abi.py",
+                          "test_native_observation_admission_abi.py",
+                          "test_knowledge_query_rules_abi.py",
+                          "test_agent_run_transition_abi.py",
+                          "test_cognitive_context_lease_abi.py",
+                          "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
+                          "test_ndu_recursive_abi.py",
+                          "test_learning_ledger_event_abi.py",
+                          "test_prompt_lifecycle_revision_abi.py",
+                          "test_prompt_portfolio_step_abi.py",
+                          "test_artifact_registry_decision_abi.py",
+                          "test_learning_ledger_append_abi.py",
+                          "test_learning_ledger_retrieval_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = ((build, rust, oracle) if script in
-                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py")
+                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
+                     "test_ndu_fixed_abi.py")
                     else (build, rust))
-            run.stage(name, command, cwd=repo, env=native_env, depends=deps,
-                      check=lambda _, p=report, key=count, n=name: qualification.formal_report(
-                          run, repo, p, n, key, Path(base["RUSTC"]), lock, positive_report)
-                          if complete_consumers else positive_report(p, key))
+            if script == "test_learning_ledger_envelope_abi.py":
+                deps += (checked_gates["learning_ledger_event-abi"],)
+            gate_environment = native_env
+            if script == "test_cognitive_learned_order_abi.py":
+                # The fresh oracle must select the compiler admitted by this run,
+                # including when PATH resolves rustc to a rustup proxy.
+                gate_environment = {**native_env, "HIA_ORACLE_RUSTC": base["RUSTC"]}
+            if script == "test_ndu_fixed_abi.py":
+                # The frozen Rust oracle must use its historical Cargo profiles.
+                # Current consumer build settings belong only to the current lane.
+                removed_profiles = sorted(key for key in native_env
+                                          if key.startswith("CARGO_PROFILE_"))
+                gate_environment = {key: value for key, value in native_env.items()
+                                    if key not in removed_profiles}
+                run.summary["ndu_original_profile_environment"] = {
+                    "removed_current_override_keys": removed_profiles,
+                    "historical_profiles_overridden": False,
+                }
+            checked = run.stage(name, command, cwd=repo, env=gate_environment, depends=deps,
+                                check=lambda _, p=report, key=count, n=name: qualification.matrix_formal_report(
+                                    run, repo, p, n, key, Path(base["RUSTC"]), lock, positive_report)
+                                    if complete_consumers else positive_report(p, key))
+            checked_gates[name] = checked
+            if name == "ndu_fixed-abi":
+                # Retain the complete original 32-byte ABI gate. Its actual Rust
+                # answer stream is the sole arithmetic oracle for both wire formats.
+                convergence_report = output / "reports/ndu-fixed-convergence-abi.json"
+                legacy_sha = sha(report) if checked["status"] == "passed" else "unavailable"
+                run.stage("ndu-fixed-convergence-abi",
+                          [sys.executable, repo / "hia/tests/test_ndu_fixed_convergence_abi.py",
+                           "--library-dir", native, "--legacy-report", report,
+                           "--legacy-report-sha256", legacy_sha, "--report", convergence_report],
+                          cwd=repo, env=native_env, depends=(checked,),
+                          check=lambda _, p=convergence_report: positive_report(p, "native_calls"))
         if complete_consumers:
             native_snapshot = run.stage("native-artifacts-before-consumers", depends=(build,),
                 check=lambda _: custody.native_inventory(native))
             if native_snapshot["status"] == "passed":
                 native_before = native_snapshot["result"]
-        if feature_mode in ("both", "default"):
+        def claim(mode, environment):
+            lease = target_provenance.Lease(
+                repo, Path(run.summary["cargo_targets"][mode]), mode, base.get("RUSTC"), environment,
+                output / "reports" / (mode + "-target-provenance.json"),
+                native if mode == "native" else None)
+            leases[mode] = lease
+            return lease.acquire()
+        if "default" in modes:
+            claims["default"] = run.stage("default-target-origin", depends=(source, rust, bound, configured),
+                                          check=lambda _: claim("default", base))
+            complete_dependencies = (source, source_retained, obligations, rust, configured, claims["default"], *preparation_dependency)
             if complete_consumers:
-                qualification.additional_default_packages(run, repo, config, base,
-                    (source, source_retained, obligations, rust, configured), owner_command, junit_result)
+                qualification.additional_default_packages(run, repo, config, base, complete_dependencies,
+                    owner_command, junit_result, packages=qualification.supporting_packages(owners))
             owner_tests(run, repo, owners, False, config, base,
-                (source, source_retained, obligations, rust, configured), runtime_support)
-        if feature_mode in ("both", "native"):
+                        complete_dependencies, runtime_support)
+        if "native" in modes:
             policy_report = output / "reports/policy-prepare.json"
             def policy_configuration(_):
                 value = json.loads(policy_report.read_text())
@@ -622,7 +892,13 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                                 "--config", output / "policy/config.json",
                                 "--receipt-root", output / "policy/receipts", "--bind-input",
                                 config, "--report", policy_report], cwd=repo, env=base,
-                                depends=(source, rust, configured), check=policy_configuration)
+                                depends=(source, rust, configured, *preparation_dependency), check=policy_configuration)
+            native_gates = (checked_gates["current-admission"],)
+            if "fd_transfer" in data["platform_components"]:
+                native_gates += (checked_gates["fd-build-receipt"],)
+            claims["native"] = run.stage("native-target-origin",
+                depends=(source, rust, bound, build, *native_gates),
+                check=lambda _: claim("native", native_env))
             # A real Cargo artifact event is necessary to admit both fresh and cached
             # similar arithmetic policy receipts; configuration alone is not evidence.
             policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
@@ -632,7 +908,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             refreshed = run.stage("policy-defining-crate-refresh",
                                   ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
                                    run.summary["cargo_targets"]["native"]],
-                                  cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
+                                  cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare, claims["native"]))
             policy_build = run.stage("policy-consumer-build", ["cargo", "build", "--locked",
                                      "-p", "codex-apply-patch", "--lib", "--features",
                                      "codex-apply-patch/hia-native", "--message-format=json"],
@@ -648,31 +924,56 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             # Owners are separate invocations so a broken crate cannot hide the other
             # results or turn a zero-test crate into a successful aggregate count.
             for owner in owners:
-                deps = (source, source_retained, obligations, rust, build, configured)
+                deps = (source, source_retained, obligations, rust, build, configured, claims["native"])
                 env = native_env if prepare["status"] == "passed" else {**base,
                       "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
                 if "unified_diff" in owner["modules"]:
                     deps += (admitted,)
                 owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
+            if complete_consumers:
+                deps = (source, source_retained, obligations, rust, build, configured,
+                        claims["native"], admitted)
+                env = native_env if prepare["status"] == "passed" else {**base,
+                      "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+                qualification.additional_native_packages(run, repo, config, env, deps,
+                    owner_command, junit_result,
+                    packages=qualification.supporting_native_packages(owners))
         def unchanged(_):
             require(sha(Path(__file__)) == run.summary["driver"]["sha256"],
                     "validation driver changed during execution")
             require(source_state(repo) == source.get("result"), "source identity changed during validation")
             require(manifest(repo) == data, "HIA source/owner manifest changed during validation")
+            require(validation_matrix.identity(repo, data, source["result"]) == bound.get("result"),
+                    "frozen source bytes changed during validation")
             require(source_state(hepta) == compiler.get("result"), "compiler source changed during validation")
             for path, expected in run.summary["external_configuration_hashes"].items():
                 require(sha(Path(path)) == expected, "external nextest configuration changed: " + path)
             for path, expected in run.summary["external_artifact_hashes"].items():
                 require(sha(Path(path)) == expected, "external runtime fixture changed: " + path)
             return {"unchanged": True}
-        run.stage("inputs-unchanged", check=unchanged)
+        postcheck = run.stage("inputs-unchanged", check=unchanged)
+        if complete_consumers:
+            final_custody = run.stage("current-source-native-and-retained-ELFs-final",
+                check=lambda _: custody.finish(run, repo, source_retained, native_before))
+        for mode in modes:
+            run.stage(mode + "-target-provenance", depends=(claims[mode], postcheck),
+                      check=lambda item, selected=mode: leases[selected].finish(all(
+                          row["status"] == "passed" for row in run.summary["stages"] if row is not item)))
+        if complete_consumers:
+            transported = run.stage(transport.STAGE, check=lambda _: transport.freeze(run))
+        run.stage("plan-coverage", check=lambda _: validation_matrix.coverage(
+            run.summary, run.summary["plan"], finishing=True))
     except Exception as error:
         run.summary["stages"].append({"name": "orchestration", "status": "failed",
                                       "error": f"{type(error).__name__}: {error}"})
     finally:
-        if complete_consumers:
+        if complete_consumers and final_custody is None:
             run.stage("current-source-native-and-retained-ELFs-final",
                 check=lambda _: custody.finish(run, repo, source_retained, native_before))
+        if complete_consumers and transported is None:
+            run.stage(transport.STAGE, check=lambda _: transport.freeze(run))
+        for lease in leases.values():
+            lease.abort("validation did not complete its target provenance stage")
         run.save()
     return run.finish()
 
@@ -686,13 +987,32 @@ def main():
                         help="print immutable Git oracle inputs for explicit setup; never fetch")
     parser.add_argument("--hepta-root", type=Path, default=os.environ.get("HIA_SOURCE"))
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
-    parser.add_argument("--feature-mode", choices=("both", "default", "native"), default="both",
-                        help="run the complete selected owner mode; CI retains each mode separately")
+    parser.add_argument("--native-source-producer", type=Path,
+                        help="explicit pinned native producer selection; forwarded without fallback")
+    parser.add_argument("--native-source-layout", type=Path,
+                        help="explicit HIA source-package layout; requires producer and ELF naming")
+    parser.add_argument("--native-source-preparation", type=Path,
+                        help="fresh official cold/bootstrap preparation directory; capture for matrix replay")
+    parser.add_argument("--native-archive", type=Path,
+                        help="explicit HIA archive selection; independent of source producer")
+    parser.add_argument("--native-elf-naming", type=Path,
+                        help="explicit HIA ELF naming selection; independent of source producer and archive")
+    parser.add_argument("--native-elf-shared", type=Path,
+                        help="explicit HIA shared linker; independent of producer, archive and naming")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--consumer-mode", choices=("all", "default", "native"), default="all",
+                       help="complete consumer mode; common source/build/ABI gates always run")
+    modes.add_argument("--feature-mode", choices=("both", "default", "native"),
+                       help="compatible owner mode selection; both runs complete default/native consumers")
     parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
     parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
     parser.add_argument("--operations-original-workspace", type=Path,
                         help="prepared historical operations oracle checkout; no current lock substitution")
+    parser.add_argument("--ndu-original-workspace", type=Path,
+                        help="prepared historical NDU oracle checkout; no current lock substitution")
     args = parser.parse_args()
+    if args.feature_mode is not None:
+        args.consumer_mode = "all" if args.feature_mode == "both" else args.feature_mode
     repo = args.repo.resolve(strict=True)
     if args.list_oracles:
         print(json.dumps(git_oracles(repo), indent=2))
@@ -704,18 +1024,27 @@ def main():
         parser.error("--output must be outside the source checkout")
     hepta = args.hepta_root.resolve(strict=True) if args.hepta_root else None
     original = args.operations_original_workspace.resolve(strict=True) if args.operations_original_workspace else None
-    if original and (original.is_relative_to(repo) or repo.is_relative_to(original)
-                     or output.is_relative_to(original)):
-        parser.error("the original oracle workspace must be separate from the current checkout and output")
+    ndu_original = args.ndu_original_workspace.resolve(strict=True) if args.ndu_original_workspace else None
+    originals = [path for path in (original, ndu_original) if path is not None]
+    for path in originals:
+        if path.is_relative_to(repo) or repo.is_relative_to(path) or output.is_relative_to(path):
+            parser.error("the original oracle workspace must be separate from the current checkout and output")
     if hepta and output.is_relative_to(hepta):
         parser.error("--output must be outside the Hepta checkout")
+    preparation = args.native_source_preparation.resolve(strict=True) if args.native_source_preparation else None
+    if args.native_source_layout and (not args.native_source_producer or not args.native_elf_naming):
+        parser.error("native source layout requires explicit source producer and ELF naming selections")
+    if preparation and (not args.native_source_producer or output.is_relative_to(preparation)):
+        parser.error("source preparation requires an explicit producer and a separate output")
     targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
                for mode in ("default", "native")}
     for target in targets.values():
         if target.is_relative_to(repo) or (hepta and target.is_relative_to(hepta)):
             parser.error("Cargo target directories must be outside both source checkouts")
-        if original and target.is_relative_to(original):
+        if any(target.is_relative_to(path) for path in originals):
             parser.error("Cargo target directories must be outside the original oracle workspace")
+        if preparation and target.is_relative_to(preparation):
+            parser.error("Cargo targets must be outside prepared source evidence")
     if any(targets[a].is_relative_to(targets[b])
            for a, b in (("default", "native"), ("native", "default"))):
         parser.error("default and native Cargo target directories must be separate")
@@ -723,8 +1052,16 @@ def main():
         output.mkdir(parents=True, exist_ok=False)
     except FileExistsError:
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
-    return validate(repo, output, hepta, args.rustc, targets, original, args.feature_mode,
-                    complete_consumers=True)
+    producer = args.native_source_producer.resolve(strict=True) if args.native_source_producer else None
+    archive = args.native_archive.resolve(strict=True) if args.native_archive else None
+    naming = args.native_elf_naming.resolve(strict=True) if args.native_elf_naming else None
+    shared = args.native_elf_shared.resolve(strict=True) if args.native_elf_shared else None
+    layout = args.native_source_layout.resolve(strict=True) if args.native_source_layout else None
+    return validate(repo, output, hepta, args.rustc, targets=targets,
+                    original_workspace=original, ndu_original_workspace=ndu_original,
+                    native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
+                    native_elf_naming=naming, native_source_preparation=preparation, native_elf_shared=shared,
+                    complete_consumers=True, native_source_layout=layout)
 
 
 if __name__ == "__main__":

@@ -29,6 +29,19 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[path = "memory_context_value.rs"]
+mod context_value;
+pub use context_value::MemoryContextValueCalibrationPinV1;
+pub use context_value::MemoryContextValueCalibrationRowV1;
+pub use context_value::MemoryContextValueCalibrationV1;
+pub use context_value::PinnedMemoryContextValueOwnerV1;
+pub use context_value::encode_memory_context_value_calibration_v1;
+pub use context_value::memory_context_value_semantics_v1;
+
+#[path = "cognitive_rank_predictions.rs"]
+mod predictions;
+pub(crate) use predictions::CognitiveRankPredictionsV1;
+
 #[path = "cognitive_rank_evaluation.rs"]
 mod evaluation;
 pub use evaluation::CognitiveRankArtifactHoldoutProviderV1;
@@ -43,6 +56,9 @@ pub use evaluation::cognitive_rank_evaluation_semantics_v1;
 mod learned_order_native;
 
 #[cfg(feature = "hia-native")]
+pub(crate) use learned_order_native::order as order_cognitive_scores;
+
+#[cfg(feature = "hia-native")]
 #[path = "cognitive_rank_batch_native.rs"]
 mod rank_batch_native;
 
@@ -51,6 +67,23 @@ mod rank_batch_native;
 /// only after signed CURRENT verification and exact snapshot binding.
 pub trait CurrentCognitiveRegistry: Send + Sync {
     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String>;
+}
+
+/// The existing artifact owner's read-only store supplies the real registry.
+/// Construction retains its independently admitted head floor and trust; each
+/// call reacquires signed CURRENT without opening another writer. Agentd uses
+/// the original Ledger millisecond clock on both sides of that read.
+impl CurrentCognitiveRegistry for codex_hepta_learning_artifacts::ArtifactOwnerCurrentReaderV1 {
+    fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+        self.current_registry_view_with_clock(|| {
+            codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+                std::time::SystemTime::now(),
+            )
+            .map(codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::ledger_unix_millis)
+            .map_err(|_| codex_hepta_learning_artifacts::ArtifactOwnerHostError::CurrentHeadContext)
+        })
+        .map_err(|error| error.to_string())
+    }
 }
 
 #[cfg(test)]
@@ -209,6 +242,7 @@ pub struct PinnedCognitiveRanker {
     body_generation: u64,
     policy_digest: Digest32,
     model: LoadedTabularOperatorV1,
+    model_pin: TabularPayloadPinV1,
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
     selection: Option<CurrentCognitiveSelectionV1>,
@@ -276,6 +310,7 @@ impl PinnedCognitiveRanker {
             body_generation,
             policy_digest: model_pin.payload_digest,
             model,
+            model_pin,
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             selection: None,
@@ -640,3 +675,7 @@ mod metric_tests {
 #[cfg(test)]
 #[path = "cognitive_ranker_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_registry_owner_tests.rs"]
+mod current_owner_tests;

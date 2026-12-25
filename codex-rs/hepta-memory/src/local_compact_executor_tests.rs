@@ -171,7 +171,7 @@ fn process_soak_trace(phase: &str) {
         serde_json::json!({
             "pid": std::process::id(),
             "phase": phase,
-            "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).expect("diagnostic clock").as_millis(),
+            "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).ok().map(|elapsed| elapsed.as_millis()),
             "mode": env::var(PROCESS_SOAK_MODE_ENV).ok(),
             "operation": env::var(PROCESS_SOAK_OPERATION_ENV).ok(),
             "stage": env::var(PROCESS_SOAK_STAGE_ENV).ok(),
@@ -366,16 +366,16 @@ impl ProcessSoakChild {
                 "pid": self.pid,
                 "phase": phase,
                 "elapsed_seconds": self.started.elapsed().as_secs_f64(),
-                "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).expect("diagnostic clock").as_millis(),
+                "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).ok().map(|elapsed| elapsed.as_millis()),
                 "status": status.map(ToString::to_string),
                 "marker": marker,
             })
         )
     }
 
-    fn record_failed_process(&self) {
+    fn record_failed_process(&self) -> std::io::Result<()> {
         let Some(evidence) = self.evidence.as_ref() else {
-            return;
+            return Ok(());
         };
         let observations = serde_json::Map::new();
         // These are failure-time observations, never claims about past scheduling.
@@ -406,12 +406,24 @@ impl ProcessSoakChild {
         let mut output = OpenOptions::new()
             .create_new(true)
             .write(true)
-            .open(evidence.join("failure-process.json"))
-            .expect("retain process soak failure snapshot");
-        writeln!(output, "{value}").expect("write process soak failure snapshot");
-        output
-            .sync_all()
-            .expect("sync process soak failure snapshot");
+            .open(evidence.join("failure-process.json"))?;
+        writeln!(output, "{value}")?;
+        output.sync_all()
+    }
+
+    fn record_failure(&self, phase: &str, status: Option<&ExitStatus>, marker: Option<&Path>) {
+        // Keep the original assertion/panic primary if failure-time evidence I/O fails.
+        for (kind, result) in [
+            ("event", self.record(phase, status, marker)),
+            ("process", self.record_failed_process()),
+        ] {
+            if let Err(error) = result {
+                let _ = writeln!(
+                    std::io::stderr(),
+                    "process soak {kind} evidence unavailable: {error}"
+                );
+            }
+        }
     }
 
     fn wait_for_marker(&mut self, marker: &Path, timeout: Duration) -> String {
@@ -431,9 +443,7 @@ impl ProcessSoakChild {
                 .try_wait()
                 .expect("poll process soak child")
             {
-                self.record("exited-before-marker", Some(&status), Some(marker))
-                    .expect("retain process soak early exit");
-                self.record_failed_process();
+                self.record_failure("exited-before-marker", Some(&status), Some(marker));
                 panic!(
                     "process soak child exited before marker {}: {status}",
                     marker.display()
@@ -441,9 +451,7 @@ impl ProcessSoakChild {
             }
             let deadline_reached = Instant::now() >= deadline;
             if deadline_reached {
-                self.record("marker-timeout", None, Some(marker))
-                    .expect("retain process soak marker timeout");
-                self.record_failed_process();
+                self.record_failure("marker-timeout", None, Some(marker));
             }
             assert!(
                 !deadline_reached,
@@ -467,15 +475,17 @@ impl ProcessSoakChild {
                 .try_wait()
                 .expect("poll process soak child")
             {
-                self.record("exited", Some(&status), None)
-                    .expect("retain process soak child exit");
+                if status.success() {
+                    self.record("exited", Some(&status), None)
+                        .expect("retain process soak child exit");
+                } else {
+                    self.record_failure("exited", Some(&status), None);
+                }
                 self.child.take();
                 return status;
             }
             if Instant::now() >= deadline {
-                self.record("exit-timeout", None, None)
-                    .expect("retain process soak exit timeout");
-                self.record_failed_process();
+                self.record_failure("exit-timeout", None, None);
                 let _ = self
                     .child
                     .as_mut()

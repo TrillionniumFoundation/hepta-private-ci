@@ -15,12 +15,17 @@ import qualification_eval_policy as I
 import qualification_required_agentd as REQUIRED
 import qualification_custody as C
 import same_domain_obligations as SD
+import crash_fixture_policy as fixtures
+import core_test_support as core_support
+import core_runtime_workspace as core_workspace
 
 SUPPORTING = (
+    "codex-core", "codex-extension-api",
     "codex-hepta-agent-protocol", "codex-hepta-cognitive-types",
     "codex-hepta-contracts", "codex-hepta-infer-core",
     "codex-hepta-learning-ledger", E.PACKAGE, I.PACKAGE,
 )
+NATIVE_SUPPORTING = ("codex-core",)
 CAPSULES = {
     "agentd": ("qualification_agentd_original_ids.json",
                "5eac4d1c201885c0b7d8c62bb62eef1fd133955ebfcfc2c92dbde96bd469dd67"),
@@ -111,8 +116,10 @@ def full_inventory_command(package, native, config):
     command = ["cargo", "nextest", "list", "--locked", "-p", package,
                "--config-file", str(config), "--profile", "local",
                "--ignore-default-filter", "--run-ignored", "all", "--message-format", "json"]
+    if package == fixtures.app_server_fixture_policy.PACKAGE:
+        command.append("--tests")
     if native:
-        command.extend(["--features", package + "/hia-native"])
+        command.extend(fixtures.native_feature_arguments(package))
     return command
 
 
@@ -151,13 +158,22 @@ def capture_stage(run, repo, package, native, config, env, dependencies, label,
         cwd=repo / "codex-rs", env=env, depends=dependencies, check=admitted)
 
 
-def verify_execution(stage, saved, expected=None):
+def verify_execution(stage, saved, expected=None, *, original_stage=None):
     result = stage["result"]
     C.require(C.identity(result["inventory"]["path"]) == result["inventory"],
               "compiled inventory changed before execution admission")
     C.require(C.identity(result["configuration"]["path"]) == result["configuration"],
               "nextest configuration changed during execution")
     result["actual_ELFs_after_execution"] = C.verify_preserved(result["preserved"], True)
+    if original_stage is not None:
+        original = original_stage["result"]
+        C.require(original["preserved"] == result["preserved"]
+                  and original["compiled_test_ids"] == result["compiled_test_ids"]
+                  and original["configuration"] == result["configuration"],
+                  "runtime execution does not belong to the original captured bundle")
+        # The original transport replayer reads this original capture.
+        # Copy only the result of the actual post-execution ELF check.
+        original["actual_ELFs_after_execution"] = dict(result["actual_ELFs_after_execution"])
     return C.exact_junit(saved, expected if expected is not None else result["compiled_test_ids"])
 
 
@@ -194,21 +210,36 @@ def delegated_admission(repo, data, package):
     return result
 
 
-def additional_default_packages(run, repo, config, env, dependencies, owner_command, junit_result):
+def additional_default_packages(run, repo, config, env, dependencies, owner_command, junit_result, packages=None):
     import tomllib
     env = {**env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["default"]}
     env.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
     junit = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
     results = []
-    for package in (*SUPPORTING, A.PACKAGE):
+    for package in ((*SUPPORTING, A.PACKAGE) if packages is None else packages):
         label = "default-" + package + "-complete-support"
+        owner_env, owner_dependencies, support_state = dict(env), dependencies, None
+        runtime_state, runtime_dependencies = None, ()
+        if package == core_support.PACKAGE:
+            owner_env, owner_dependencies, support_state = core_support.prepare_support(
+                run, repo, False, config, owner_env, dependencies, label=label)
         policy = {A.PACKAGE: A, E.PACKAGE: E, I.PACKAGE: I}.get(package)
         admitted = None
         def extra(item, pkg=package):
             data = json.loads(Path(item["stdout"]).read_bytes())
             return delegated_admission(repo, data, pkg)
-        current = capture_stage(run, repo, package, False, config, env, dependencies, label,
+        current = capture_stage(run, repo, package, False, config, owner_env, owner_dependencies, label,
                                 selection_check=extra if policy else None)
+        original_current = current
+        execution_dependencies = (*owner_dependencies, current)
+        if package == core_support.PACKAGE:
+            runtime_state, runtime_dependencies, current = core_workspace.prepare_runtime(
+                run, repo, False, config, owner_env, owner_dependencies, current, label)
+            execution_dependencies = runtime_dependencies
+            bound = run.stage(label + "-support-admission", depends=execution_dependencies,
+                check=lambda _: core_support.admit_runtime(
+                    repo, config, owner_env, support_state, current, run.output, label, run=run))
+            execution_dependencies += (bound,)
         if junit.exists():
             C.put(run.output / "reports" / (label + "-previous.xml"), junit.read_bytes())
             junit.unlink()
@@ -222,12 +253,15 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
             command.extend(["--test-threads", "2"])
         else:
             command = None
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
         def checked(item, pkg=package, current_stage=current, current_policy=policy,
-                    delegated=admitted, stage_label=label):
+                    delegated=admitted, stage_label=label, original_stage=original_current):
             saved = run.output / "reports" / (stage_label + ".xml")
             C.put(saved, junit.read_bytes())
             if current_policy is None:
-                exact = verify_execution(current_stage, saved)
+                exact = verify_execution(current_stage, saved,
+                    original_stage=original_stage if pkg == core_support.PACKAGE else None)
                 result = junit_result(saved, Path(item["stderr"]))
                 result["exact_execution"] = exact
                 return result
@@ -241,10 +275,75 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
             result = (current_policy.admit_execution(data, selected, cases, log)
                       if pkg == A.PACKAGE else
                       current_policy.admit_execution(data, selected, cases, log, repo))
-            return {**result, "exact_execution": exact, "historical_pass_transferred": False}
-        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=env,
-                                 depends=(*dependencies, current), check=checked))
+            return {**result, "tests": len(cases), "junit": str(saved), "sha256": C.sha(saved),
+                    "exact_execution": exact, "historical_pass_transferred": False}
+        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=owner_env,
+                                 depends=execution_dependencies, check=checked))
+        if support_state is not None:
+            # Test failure must not hide drift of helpers or the runtime audit.
+            run.stage(label + "-support-posthash", depends=owner_dependencies,
+                check=lambda _: core_support.recheck(
+                    repo, config, owner_env, support_state, completed=True, run=run))
+        if runtime_state is not None:
+            run.stage(label + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=label, completed=True))
     return results
+
+def additional_native_packages(run, repo, config, env, dependencies, owner_command, junit_result, packages=None):
+    """Retain and execute each additional owner's complete native inventory."""
+    import tomllib
+    env = {**env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
+    junit = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
+    results = []
+    for package in (NATIVE_SUPPORTING if packages is None else packages):
+        C.require(package in NATIVE_SUPPORTING, "unknown additional native owner: " + package)
+        label = "native-" + package + "-complete-support"
+        owner_env, owner_dependencies, support_state = dict(env), dependencies, None
+        runtime_state, runtime_dependencies = None, ()
+        if package == core_support.PACKAGE:
+            owner_env, owner_dependencies, support_state = core_support.prepare_support(
+                run, repo, True, config, owner_env, dependencies, label=label)
+        current = capture_stage(run, repo, package, True, config, owner_env, owner_dependencies, label)
+        original_current = current
+        execution_dependencies = (*owner_dependencies, current)
+        if package == core_support.PACKAGE:
+            runtime_state, runtime_dependencies, current = core_workspace.prepare_runtime(
+                run, repo, True, config, owner_env, owner_dependencies, current, label)
+            execution_dependencies = runtime_dependencies
+            bound = run.stage(label + "-support-admission", depends=execution_dependencies,
+                check=lambda _: core_support.admit_runtime(
+                    repo, config, owner_env, support_state, current, run.output, label, run=run))
+            execution_dependencies += (bound,)
+        if junit.exists():
+            C.put(run.output / "reports" / (label + "-previous.xml"), junit.read_bytes())
+            junit.unlink()
+        command = owner_command(package, True, config)
+        command.extend(["--test-threads", "2"])
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
+        def checked(item, current_stage=current, stage_label=label,
+                    original_stage=original_current, pkg=package):
+            saved = run.output / "reports" / (stage_label + ".xml")
+            C.put(saved, junit.read_bytes())
+            exact = verify_execution(current_stage, saved,
+                original_stage=original_stage if pkg == core_support.PACKAGE else None)
+            result = junit_result(saved, Path(item["stderr"]))
+            result["exact_execution"] = exact
+            return result
+        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=owner_env,
+                                 depends=execution_dependencies, check=checked))
+        if support_state is not None:
+            # Test failure must not hide drift of helpers or the runtime audit.
+            run.stage(label + "-support-posthash", depends=owner_dependencies,
+                check=lambda _: core_support.recheck(
+                    repo, config, owner_env, support_state, completed=True, run=run))
+        if runtime_state is not None:
+            run.stage(label + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=label, completed=True))
+    return results
+
 
 def check_selection(stage, selection):
     compiled = stage["result"]["compiled_test_ids"]
@@ -274,11 +373,37 @@ def admit_algorithm_inputs(repo):
                   and (repo / rel).stat().st_size == row["bytes"]
                   and C.sha(repo / rel) == row["sha256"],
                   "original algorithm input changed: " + row["path"])
-    lock = json.loads((repo / "hia/toolchain.json").read_bytes())
-    C.require(lock["revision"] == value["compiler_revision"]
-              and lock["bootstrap_sha256"] == value["bootstrap_sha256"]
-              and "objective_timestamp" in lock["modules"], "original compiler/module is required")
-    return {"original_algorithm_inputs_verified": 8, "historical_pass_transferred": False}
+    lock_path = repo / "hia/toolchain.json"
+    C.require(lock_path.is_file() and not lock_path.is_symlink(),
+              "current toolchain lock must be an ordinary file")
+    lock_raw = lock_path.read_bytes()
+    lock = json.loads(lock_raw)
+    C.require(value["compiler_revision"] == 'dc7c2d68440cc030426054e19665b6f20a85290a'
+              and value["bootstrap_sha256"] == '515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a',
+              "immutable historical compiler provenance differs")
+    # This source-obligation stage precedes manifest and native-build admission.
+    # Preserve historical provenance here; the later current-build gates bind
+    # the selected lock to its actual compiler, B1/B2/B3 and complete module set.
+    C.require(isinstance(lock, dict) and lock.get("schema") == "codex.hia.toolchain.v1",
+              "unknown current toolchain lock schema")
+    for identity, width in ((lock.get("revision"), 40), (lock.get("bootstrap_sha256"), 64)):
+        C.require(isinstance(identity, str) and len(identity) == width
+                  and all(character in "0123456789abcdef" for character in identity),
+                  "current toolchain requires exact revision and bootstrap identities")
+    modules = lock.get("modules")
+    C.require(lock.get("target") == "x86_64-unknown-linux-gnu"
+              and isinstance(modules, list) and modules
+              and all(isinstance(module, str) for module in modules)
+              and len(modules) == len(set(modules)) and "objective_timestamp" in modules,
+              "explicit current target and complete unique module inventory are required")
+    lock_digest = hashlib.sha256(lock_raw).hexdigest()
+    C.require(C.sha(lock_path) == lock_digest, "current toolchain lock changed during preflight")
+    return {"original_algorithm_inputs_verified": 8, "historical_pass_transferred": False,
+            "original_compiler_revision": value["compiler_revision"],
+            "original_bootstrap_sha256": value["bootstrap_sha256"],
+            "current_compiler_revision": lock["revision"],
+            "current_bootstrap_sha256": lock["bootstrap_sha256"],
+            "current_toolchain_lock_sha256": lock_digest, "current_build_qualified": False}
 
 
 def formal_report(run, repo, path, name, key, rustc, lock, positive_report):
@@ -291,6 +416,24 @@ def formal_report(run, repo, path, name, key, rustc, lock, positive_report):
                   "formal evidence changed during this run")
         entries[str(path)] = row
         return row
+    if name == "native-source-layout-abi":
+        value = json.loads(path.read_bytes())
+        C.require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True
+                  and value.get("native_calls") == value.get("case_count") == len(value.get("cases", [])) == 563
+                  and value.get("inputs_unchanged") is True and value.get("original_limits_preserved") is True,
+                  "source layout original full ABI population differs")
+        labels = [row["label"] for row in value["cases"]]
+        C.require(len(set(labels)) == 563 and hashlib.sha256(json.dumps(labels, separators=(",", ":")).encode()).hexdigest()
+                  == "e7b88015e65a59b7ea530e356da45b6aaee6ae624f1d8f33834b488f1bc284b3",
+                  "source layout original case identities differ")
+        record(path)
+        work = path.parent / (path.stem + "-work")
+        C.require(work.is_dir() and not work.is_symlink(), "source layout actual observer evidence is missing")
+        for artifact in sorted(work.rglob("*")):
+            C.require(not artifact.is_symlink(), "source layout observer evidence symlink")
+            if artifact.is_file():
+                record(artifact)
+        return positive_report(path, key)
     if name == "objective-timestamp-receipt":
         return p3_raw_result(path, "build", repo, native, rustc, lock, record)
     if name == "objective_timestamp-abi":
@@ -356,8 +499,25 @@ def p3_raw_result(path, kind, repo, native, rustc, lock, record):
     else:
         C.require(value.get('passed') is True and value.get('checks'), 'P3 original admission failed')
         if kind == 'admission':
-            C.require(len(value['checks']) == 11
-                    and [row['accepted'] for row in value['checks']] == [True, True] + [False] * 9,
+            build_path = Path(native['path']) / 'build.json'
+            record(build_path, value['build_report_sha256'])
+            build = json.loads(build_path.read_bytes())
+            C.require(value['bootstrap_sha256'] == build['compiler_sha256'] == lock['bootstrap_sha256'],
+                    'P3 current-build compiler identity differs')
+            original_names = ['current-complete-network-admission', 'current-complete-unified-admission',
+                'current-build-cannot-claim-historical43', 'changed-B2-image',
+                'self-reported-compiler-without-lock-identity', 'seed-only-is-not-native',
+                'omitted-current-module', 'changed-producing-revision', 'changed-namespaced-library',
+                'changed-static-link-record', 'changed-unified-machine-object']
+            positive_names = set(original_names[:2])
+            if build.get('source_package_framing') == 'native-hia-source-package-layout-v1':
+                positive_names.add('source-layout-unchanged')
+            C.require([row['name'] for row in value['checks'][:11]] == original_names
+                    and len({row['name'] for row in value['checks']}) == len(value['checks'])
+                    and positive_names <= {row['name'] for row in value['checks']}
+                    and all(type(row['accepted']) is bool
+                            and row['accepted'] == (row['name'] in positive_names)
+                            for row in value['checks']),
                     'P3 original current-build controls differ')
     return {'report': report, 'checks': len(value['checks'])
             if isinstance(value['checks'], list) else value['checks']}
@@ -435,3 +595,52 @@ def admit_learned_order_result(path, native, record, repo, rustc, lock):
     return {'report': report, 'original_cases': 1564, 'native_calls': 3372,
             'malformed_cases': 79, 'concurrent_calls': 64, 'current_modules': len(lock['modules']),
             'fresh_original_rust_oracle_retained': True, 'historical_qualification_transferred': False}
+
+def supporting_packages(owners):
+    packages = {row['package'] for row in owners}
+    C.require(E.PACKAGE not in packages and I.PACKAGE not in packages,
+              'Evidence and Eval retain their original default parent protocols')
+    C.require(A.PACKAGE in packages, 'Artifacts must retain its current complete two-mode owner')
+    return tuple(package for package in SUPPORTING if package not in packages)
+
+
+def supporting_native_packages(owners):
+    packages = {row["package"] for row in owners}
+    return tuple(package for package in NATIVE_SUPPORTING if package not in packages)
+
+
+def capture_existing_stage(run, repo, package, native, config, inventory, dependencies, label):
+    """Preserve an already compiled full inventory without replaying its command."""
+    def admitted(_):
+        configuration = C.identity(config)
+        C.require(run.summary['external_configuration_hashes'].get(str(config)) == configuration['sha256'],
+                  'existing inventory configuration is unbound')
+        result = admit_full_inventory(repo, Path(inventory['stdout']), package, native)
+        result['configuration'] = configuration
+        result['preserved'] = C.capture(run, Path(inventory['stdout']), package, label)
+        return result
+    return run.stage(label + '-compiled-custody', depends=(*dependencies, inventory), check=admitted)
+
+
+def artifact_original_admission(repo, retained, selected):
+    data = json.loads(Path(retained['stdout']).read_bytes())
+    original = delegated_admission(repo, data, A.PACKAGE)
+    C.require(original['selection']['selected_test_ids'] == selected['selected_test_ids']
+              and original['selection']['delegated_child_ids'] == selected['excluded_fixture_ids'],
+              'original Artifact protocols differ from current recorder selection')
+    return original
+
+
+def artifact_original_execution(repo, retained, selected, saved, log):
+    original = artifact_original_admission(repo, retained, selected)
+    data = json.loads(Path(retained['stdout']).read_bytes())
+    cases = list(ET.parse(saved).getroot().iter('testcase'))
+    return A.admit_execution(data, original['selection'], cases, Path(log).read_text(errors='replace'))
+
+
+def matrix_formal_report(run, repo, path, name, key, rustc, lock, positive_report):
+    result = formal_report(run, repo, path, name, key, rustc, lock, positive_report)
+    if isinstance(result.get('report'), dict):
+        result = {**result, 'report_identity': result['report'],
+                  'report': result['report']['path'], 'sha256': result['report']['sha256']}
+    return result

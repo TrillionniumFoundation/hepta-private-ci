@@ -45,6 +45,11 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_memory_request.rs"]
+mod memory_request;
+#[path = "client_objective_candidates.rs"]
+mod objective_candidates;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -105,6 +110,22 @@ impl AgentdClient {
         }
     }
 
+    /// Request the existing current-generation drain protocol. The owning
+    /// runtime closes admission and reports its actual App Server drain state.
+    pub async fn drain(&self) -> Result<codex_hepta_agent_protocol::DrainSnapshot, AgentdError> {
+        match self
+            .send(AgentdRequest::drain(
+                self.request_id(),
+                self.spawn_generation,
+            ))
+            .await?
+            .payload
+        {
+            AgentdPayload::Drain(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
     pub async fn lifecycle(&self) -> Result<LifecycleSnapshot, AgentdError> {
         match self
             .send(AgentdRequest::lifecycle(
@@ -154,6 +175,26 @@ impl AgentdClient {
                 run_id,
                 conflict_digest,
             }),
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Capture an observation from this spawn's verified production owner.
+    /// The caller must retain/authenticate it outside the candidate database.
+    pub async fn production_writer_recovery_snapshot(
+        &self,
+    ) -> Result<crate::ProductionWriterRecoverySnapshotV1, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::ProductionWriterRecoverySnapshot,
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::ProductionWriterRecoverySnapshot(snapshot) => Ok(snapshot),
             payload => unexpected(payload),
         }
     }

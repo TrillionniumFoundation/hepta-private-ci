@@ -11,7 +11,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
-hia-native = ["hia-native-admission"]
+hia-native = ["hia-native-admission", "codex-hepta-types/hia-native", "codex-utils-hia-native/memory-engram-resource-budget", "codex-utils-hia-native/memory-engram-confidence", "codex-utils-hia-native/memory-engram-sparse-select", "codex-utils-hia-native/cognitive-learned-order"]
 hia-native-admission = ["dep:codex-utils-hia-native", "codex-utils-hia-native/memory-candidate-admission"]
 
 [lints]
@@ -21,3 +21,6 @@ workspace = true
 codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+
+[dev-dependencies]
+pretty_assertions.workspace = true

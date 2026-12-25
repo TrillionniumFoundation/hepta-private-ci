@@ -596,34 +596,16 @@ impl DurableOperationStore {
         if operation.intent.owner_generation != receipt.observer_generation {
             return Err(DurableOperationError::StaleGeneration);
         }
-        if operation.state.is_terminal() {
-            if operation.terminal_outcome == Some(receipt.outcome)
-                && operation.terminal_evidence_digest == Some(receipt.evidence_digest)
-                && operation.terminal_observer_id.as_ref() == Some(&receipt.observer_id)
-                && operation.terminal_observer_generation == Some(receipt.observer_generation)
-            {
-                tx.commit().await.map_err(sqlx_error)?;
-                return Ok(operation);
-            }
-            return Err(DurableOperationError::Conflict(operation_id.clone()));
-        }
-        if !matches!(
-            operation.state,
-            DurableOperationState::Dispatching
-                | DurableOperationState::Dispatched
-                | DurableOperationState::Indeterminate
-        ) {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "terminal_observation",
-            });
-        }
-        let state = match receipt.outcome {
-            ReconciliationOutcome::Applied => DurableOperationState::Applied,
-            ReconciliationOutcome::NotApplied => DurableOperationState::NotApplied,
-            ReconciliationOutcome::Quarantined => DurableOperationState::Quarantined,
-        };
-        let revision = next_revision(operation.revision)?;
+        let (state, revision) =
+            match crate::terminal_transition::operation(&operation, receipt, operation_id)? {
+                crate::terminal_transition::OperationDecision::Replay => {
+                    tx.commit().await.map_err(sqlx_error)?;
+                    return Ok(operation);
+                }
+                crate::terminal_transition::OperationDecision::Apply { state, revision } => {
+                    (state, revision)
+                }
+            };
         sqlx::query(
             "UPDATE operation_ledger SET state = ?, terminal_outcome = ?,
              terminal_evidence_digest = ?, terminal_observer_id = ?,
@@ -643,6 +625,10 @@ impl DurableOperationStore {
         .execute(&mut *tx)
         .await
         .map_err(sqlx_error)?;
+        #[cfg(test)]
+        terminal_midtransaction_crash_tests::after_ledger_update(&mut tx, &operation, receipt, now)
+            .await;
+
         if let Some(status) = load_outbox_tx(
             &mut tx,
             &operation.intent.destination,
@@ -650,12 +636,8 @@ impl DurableOperationStore {
             operation_id,
         )
         .await?
-            && status.state != DurableOutboxState::Acknowledged
+            && let Some(fence) = crate::terminal_transition::outbox_fence(&status)?
         {
-            let fence = status
-                .fence
-                .checked_add(1)
-                .ok_or(DurableOperationError::Capacity)?;
             sqlx::query(
                 "UPDATE cross_owner_outbox SET state = 'acked', fence = ?, worker_id = NULL,
                      lease_until_ms = NULL, acknowledgement_digest = ?, updated_at_ms = ?,
@@ -1543,3 +1525,7 @@ fn sqlx_error(error: sqlx::Error) -> DurableOperationError {
 #[cfg(test)]
 #[path = "durable_store_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "terminal_midtransaction_crash_tests.rs"]
+mod terminal_midtransaction_crash_tests;

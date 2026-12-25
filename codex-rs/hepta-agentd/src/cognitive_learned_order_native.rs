@@ -5,7 +5,7 @@ const MAX_CANDIDATES: usize = 1024;
 const HEADER_BYTES: usize = 16;
 const WORD_BYTES: usize = 8;
 
-pub(super) fn order(scored: &[(usize, i64)]) -> Result<Vec<usize>, String> {
+pub(crate) fn order(scored: &[(usize, i64)]) -> Result<Vec<usize>, String> {
     if scored.len() > MAX_CANDIDATES {
         return Err("native learned ordering exceeds the cognitive read bound".to_string());
     }

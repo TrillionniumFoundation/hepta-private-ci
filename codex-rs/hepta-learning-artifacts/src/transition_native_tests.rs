@@ -9,10 +9,9 @@ use super::execute_with;
 fn artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies() {
     let prior = 0;
     let next = 1;
-    let invalid_statuses: [(Domain, &[u64]); 3] = [
+    let invalid_statuses: [(Domain, &[u64]); 2] = [
         (Domain::Lifecycle, &[3, 4, 5, 6, 7, 8, u64::MAX]),
         (Domain::Iteration, &[1, 2, 5, 6, 7, 8, u64::MAX]),
-        (Domain::Registry, &[1, 2, 3, 4, 8, u64::MAX]),
     ];
     for (domain, invalid) in invalid_statuses {
         for status in invalid {

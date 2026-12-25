@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "f901d80a5741f2ba57502c57da1a0a7e614256e1",
-    "tree": "8a124807f555f5766840af5f46d8f080cf768051"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "neuron.runtime",
@@ -201,6 +201,305 @@
       "sourceSemantics": "After original configuration, shape, frontier, sequence and clock validation, HIA computes temporal state, bounded inhibition, stable-score top-k, activity, threshold adaptation and L1-projected eligibility with exact Q24 arithmetic. The host validates all successor vectors and aggregates before publishing any state, retains canonical checkpoint/receipt digests, and reports NativeBoundary without Rust fallback. Journal, witness, model selection and authoritative state ownership remain with the original owners."
     },
     {
+      "operation": "open_cell_population_run",
+      "designOperation": "open_cell_population_run",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "symbol": "pub fn open(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn open(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "symbol": "pub fn open(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs"
+      ],
+      "sourceSemantics": "Open one witnessed Cell journal with the complete host-selected definition table for a single Agent, principal and run. Reject empty or over-capacity cohorts, duplicate cells, crossed identities, changed order or mixed/latest replacement definitions on reopen. The run retains each original definition/version and independent witness; a missing original table is not replaced by current selection. Selection, promotion, leases and ordinary Agentd activation remain external.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "step_cell_population_run",
+      "designOperation": "step_cell_population_run",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "symbol": "pub fn step(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn step(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn enter_cell_step(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+          "symbol": "pub fn infer_cell_with_clock(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn decide_cell(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn commit_cell_step(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs"
+      ],
+      "sourceSemantics": "Execute the selected member through the original enter, durable inference admission, measured host clock, supplied control port, decision and witnessed commit. Definitions come from the retained complete cohort, never per-step parameters. Exact completed retries return their original full receipt without encoding or dispatch, and unresolved inference requires readback. The supplied port must still establish live Cell/Circuit and final-use authority.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "recover_cell_population_step",
+      "designOperation": "recover_cell_population_step",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "symbol": "pub fn recover_step(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn recover_step(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+          "symbol": "pub fn recover_cell_inference(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn decide_cell(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn commit_cell_step(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs"
+      ],
+      "sourceSemantics": "Recover only the original admitted Cell request and exact cohort from historical control readback, then use the unchanged decision and witnessed commit path. The operation cannot dispatch a model; a completed retry returns before source/readback/clock work. Missing receipts or original queue measurements stay pending, and late resolution retains actual cost and abstains. Journal uncertainty remains with the same original writer and witness.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "reset_cell_population_source_frontier",
+      "designOperation": "reset_cell_population_source_frontier",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "symbol": "pub fn reset_at_frontier(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn reset_at_frontier(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "symbol": "pub fn reset_at_frontier(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs::source_reset_preserves_versions_and_rejects_old_source_before_dispatch",
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs::dropped_staged_token_keeps_missing_cost_pending_and_blocks_reset_or_new_work"
+      ],
+      "sourceSemantics": "Forward an explicit source-frontier invalidation to the original Cell journal with the supplied writer epoch after selecting an existing partition. Preserve the complete definition/version table and original pending-work fence; this is not parameter adoption, cohort replacement or permission to repeat unresolved inference.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "prepare_deferred_cell_step",
+      "designOperation": "prepare_deferred_cell_step",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "symbol": "pub fn prepare_deferred_step(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn prepare_deferred_step(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "symbol": "pub fn enter_cell_step(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs"
+      ],
+      "sourceSemantics": "Prepare against the original complete cohort, checkpoint and source through enter_cell_step without appending admission or dispatching a model. Return either the exact stored completed receipt or an opaque non-clone preparation retaining the original definition, encoded input and version vector. Public descriptive getters do not construct or authorize a new preparation.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "admit_deferred_cell_step",
+      "designOperation": "admit_deferred_cell_step",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "symbol": "pub fn admit_deferred_step(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn admit_deferred_step(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+          "symbol": "pub(crate) fn admission_for_step(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "symbol": "fn admit_inference(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs"
+      ],
+      "sourceSemantics": "Consume the opaque preparation only if its full cohort and checkpoint still match. Append through the original witnessed Cell admission with queue age explicitly absent, preserving original deadline, capacity, duplicate and pending checks. Awaiting a remote grant afterward cannot convert that missing measurement into zero cost or permit a second admission.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "sample_deferred_cell_dispatch",
+      "designOperation": "sample_deferred_cell_dispatch",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "symbol": "pub fn sample_deferred_dispatch(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn sample_deferred_dispatch(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "state": "source_implemented_read_only_original_clock_boundary_not_authority",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs"
+      ],
+      "sourceSemantics": "At the actual synchronous numerical boundary after acquisition and durable intents, validate the exact pending admission and original clock epoch, reject backward time, excessive queue age or an expired deadline, and create an opaque timing sample bound to that request. This read-only step does no await or write. Live source, Circuit and final-use checks remain distinct host/worker obligations.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "record_deferred_cell_dispatch",
+      "designOperation": "record_deferred_cell_dispatch",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "symbol": "pub fn record_deferred_dispatch(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn record_deferred_dispatch(",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "symbol": "fn record_host_queue_age(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs"
+      ],
+      "sourceSemantics": "Consume the exact opaque boundary sample and recheck its request, admission time and elapsed difference before recording original host queue age in the existing journal. Record the actual sample after numerical return, including error paths; uncertain persistence stays uncertain. Recovery never substitutes zero or later recovery elapsed time for a missing dispatch sample.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "read_recorded_neuron_execution",
+      "designOperation": "read_recorded_neuron_execution",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/metrics.rs",
+        "symbol": "pub fn recorded_execution(",
+        "buildTarget": "codex-hepta-neuron"
+      },
+      "nativeSymbol": "pub fn recorded_execution(",
+      "sourcePath": "codex-rs/hepta-neuron/src/metrics.rs",
+      "state": "source_implemented_read_only_execution_wal_fact_not_authority",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs"
+      ],
+      "sourceSemantics": "Expose the exact terminal execution digest and whether it followed the matching real dispatch intent from the existing bounded group-commit metrics owner. Reopen reconstructs the same facts; legacy completions without that predecessor remain distinguishable. Poisoned writers reject readback and unresolved intent returns no completion. These are historical execution facts, not a grant, current source selection, permission to retry or an independent control receipt.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "native_population_reference_consumer",
+      "designOperation": "native_population_reference_consumer",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+        "symbol": "fn run()",
+        "buildTarget": "codex-hepta-neuron::bin::hepta-cell-population"
+      },
+      "nativeSymbol": "fn run()",
+      "sourcePath": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+      "state": "source_implemented_bounded_reference_consumer_not_product_authority",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+          "symbol": "pub fn open(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+          "symbol": "pub fn execute(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+          "symbol": "pub fn evaluate(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "scripts/test_hepta_cell_population.py"
+      ],
+      "sourceSemantics": "The explicit native-q24-affine-reference.v1 CLI consumes one bounded JSON command per process. Its separate locked local reference journal serializes complete operator-selected cohort installation and immutable request pins; old requests retain the full prior cohort while new requests see a later selection. Read/evaluate commands preserve committed journal bytes and run stateless affine heads through the existing identity encoder. This is not CellPopulationRunV1, an independent anti-rollback witness, authenticated context, learning qualification, exactly-once numerical work or ordinary Agentd/inference.control activation; responses explicitly grant no authority.",
+      "sourcePathExists": true
+    },
+    {
       "operation": "memory_cell_forward_q12",
       "designOperation": "bounded_memory_cell_prediction",
       "nativeSymbol": "MemoryCellArtifactV1::predict_q12",
@@ -232,11 +531,13 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
+    "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation. The new complete-cohort and staged Cell APIs plus the opt-in worker bridge preserve that obligation; neither constructs the real live authority port nor joins the ordinary daemon lifecycle.",
     "If PopulationSparseConfigV2 is promoted beyond qualification, implement a separately versioned durable journal/owner migration and recovery path; never reinterpret V1 journal bytes as V2 state.",
     "Run current exact-head, deterministic synthetic-merge and product-host qualification before changing productionImplementation or productExecutionProved.",
     "Execute unified-candidate rollover/anchor, learned feature host and lost-witness-ack reconciliation tests.",
     "Qualify the final combined Agentd feature build and actual collect_neural_signal consumers at the exact candidate and ordered-parent merge; isolated sparse-kernel and complete neuron-crate receipts do not imply daemon activation.",
+    "Keep the standalone native Q24 affine reference CLI separate from the witnessed Cell owner: its operator-declared context, local cohort journal and repeatable pure evaluation do not provide authenticated runtime selection, independent witness, model/effect authority or production activation.",
+    "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
     "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result."
   ],
   "externalEvidenceGates": [
@@ -277,11 +578,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
-      "object": "f1b796ffe69feeebec14f7f4b098581875bc7362"
+      "object": "0c43b4b059b21ec6e4c25281806874e4b8ae16e9"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      "object": "51acf096f3d3f7569b389c01e9c03944424102c4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
@@ -289,7 +590,7 @@
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
-      "object": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6"
+      "object": "f3725c47ea2e9fc0847a119698699f6f654f4857"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
@@ -297,7 +598,47 @@
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "29bb10a3f6b34d9c616b9047417251674441fb92"
+      "object": "634ff73a928a747f89c0980c7af560967886a065"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+      "object": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "object": "f8ccc8057eb200f8be88d5607e53005ccb2312cd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+      "object": "5aa52e4aea72ee2d660841d832ec1a32351415ca"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "object": "2ed26e46ec0628a227982d1a57d6879074138361"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "object": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "object": "279897dd1d2bb5a719f8aa265d984f0daa868aa8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "object": "a1a10837c47ce5a7dcd9bbeffdcd35d5faeb8de6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "object": "3a53ca07c61e3218626b5b0460f9d0cc8def4d85"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs",
+      "object": "bfe0f0f8c5c8265c62e58f80213db97eaa32d00d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "object": "3362baee5a0c4e9ac743993146cc38d229654c61"
     },
     {
       "path": "codex-rs/hepta-neuron/src/deletion.rs",
@@ -328,24 +669,16 @@
       "object": "889bb72e88c90e4da0b00c8030f9ae980964f5f2"
     },
     {
-      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
-      "object": "d1f5d8f6acaf8f99dab5c75470c236b7a9f87fc6"
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "object": "5e39980894a45f84ecc03a858859c2d5dffef5d3"
     },
     {
-      "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
-      "object": "8ca7a421f1d7fbcf1fdbc89e997fa6a91a158c42"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model_native_tests.rs",
-      "object": "db59739284d71d2b2a5cfcced781647c942f9219"
-    },
-    {
-      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
-      "object": "ca3056722c8187c5bd785c713b6af4db364a66a0"
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "object": "4f1eda7ac69adf6a68d2f15eff0e59620d725f1d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/plasticity.rs",
-      "object": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca"
+      "object": "855387b8f851bace69d7265cc0af5d145de9a3f5"
     },
     {
       "path": "codex-rs/hepta-neuron/src/plasticity_tests.rs",
@@ -377,15 +710,15 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime.rs",
-      "object": "2495a6f7ade8534c8a144e592d83171d78194311"
+      "object": "6daf6f2cdbb6d982a36a6e616031898c895f6bcd"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
-      "object": "903c681bf5d7821bfbd8ad0c81e6324b6d32807c"
+      "object": "6905527c2ee477e3c6b3f05d6fc21f3683ea91f7"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
-      "object": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4"
+      "object": "5cdfdca0d5d084c4bd66abf70c4711f41fd8c7c8"
     },
     {
       "path": "codex-rs/hepta-neuron/src/sparse.rs",
@@ -413,19 +746,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "756a45c21982d5008453b372672f6070d13137c1"
+      "object": "87af1fbb92f80cf8e08a8ece52e5d0813dcda55e"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "644df25efc03008a63b927f2ce6a57d0c3373d05"
+      "object": "7eb8219d1ef51158fabf2848e843157d09719ad8"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "fec0ca041c88a3c4cac9e10fbe82f0abcb573c48"
-    },
-    {
-      "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
-      "object": "a6f8196846700e8e75c9e70433274e6ad05d12a3"
+      "object": "6c739443e71bfeaf1e1085a1deda6d0a0c086800"
     },
     {
       "path": "codex-rs/utils/hia-native/src/neuron_sparse.rs",
@@ -433,35 +762,19 @@
     },
     {
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
-      "object": "ef8d7e3b577137b50f5846fa83862bac216dafe9"
+      "object": "aff785fa12439d958f035ca8a069029004864c24"
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "04a7c61e091d542e5a5fa6aef62535895972de03"
-    },
-    {
-      "path": "hia/memory_cell_q12.hepta",
-      "object": "044377699e25f80ad21b32d5391f046e58f2ffa9"
+      "object": "ca5008fd72b72d3006f24b570e8173b9cdf064e5"
     },
     {
       "path": "hia/neuron_sparse.hepta",
       "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
     },
     {
-      "path": "hia/tests/fixtures/memory_cell_q12",
-      "object": "eab398cbeb2ce9c2bea0bcd58761f63261b68778"
-    },
-    {
       "path": "hia/tests/fixtures/neuron_sparse",
       "object": "3df60ae289691368c8cc8338f9ffc1b2fbc0c86e"
-    },
-    {
-      "path": "hia/tests/memory_cell_q12_cases.py",
-      "object": "0bec1875cf3418864addece44c651909784c1381"
-    },
-    {
-      "path": "hia/tests/memory_cell_q12_original.py",
-      "object": "b8ac715c73c79b7693088e82569d02351a24650b"
     },
     {
       "path": "hia/tests/neuron_sparse_cases.py",
@@ -480,16 +793,56 @@
       "object": "6f5b290c521fc3725339b1dbddd2658a22a89d38"
     },
     {
-      "path": "hia/tests/test_memory_cell_q12_abi.py",
-      "object": "da26e47f32a8d2f30cfc08d108e120b6f3555861"
-    },
-    {
       "path": "hia/tests/test_neuron_sparse_abi.py",
       "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
     },
     {
       "path": "hia/toolchain.json",
-      "object": "95a736ece7872e5a11249dd5b728997237836e2b"
+      "object": "72c34b8c5b13e24f23435b8a8f8ffc95d4a3aec3"
+    },
+    {
+      "path": "scripts/test_hepta_cell_population.py",
+      "object": "1e5648cf1dcdd24caf5ab119bdb4526cb2635585"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "object": "d1f5d8f6acaf8f99dab5c75470c236b7a9f87fc6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "object": "8ca7a421f1d7fbcf1fdbc89e997fa6a91a158c42"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_native_tests.rs",
+      "object": "db59739284d71d2b2a5cfcced781647c942f9219"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+      "object": "ca3056722c8187c5bd785c713b6af4db364a66a0"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
+      "object": "a6f8196846700e8e75c9e70433274e6ad05d12a3"
+    },
+    {
+      "path": "hia/memory_cell_q12.hepta",
+      "object": "044377699e25f80ad21b32d5391f046e58f2ffa9"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_cell_q12",
+      "object": "eab398cbeb2ce9c2bea0bcd58761f63261b68778"
+    },
+    {
+      "path": "hia/tests/memory_cell_q12_cases.py",
+      "object": "0bec1875cf3418864addece44c651909784c1381"
+    },
+    {
+      "path": "hia/tests/memory_cell_q12_original.py",
+      "object": "b8ac715c73c79b7693088e82569d02351a24650b"
+    },
+    {
+      "path": "hia/tests/test_memory_cell_q12_abi.py",
+      "object": "da26e47f32a8d2f30cfc08d108e120b6f3555861"
     }
   ]
 }

@@ -20,6 +20,7 @@ use codex_extension_api::EphemeralModelInputSource;
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionMetrics;
+use codex_extension_api::HostedModelConfigurationObservationV1;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
 use codex_extension_api::ModelProviderRequestKind;
@@ -403,9 +404,20 @@ impl CognitiveExtension {
             store.owner_agent_id().clone(),
             workspace_digest(input.cwd),
         );
+        let configuration = input
+            .turn_store
+            .get::<HostedModelConfigurationObservationV1>();
+        if let Some(configuration) = configuration.as_ref() {
+            configuration
+                .revalidate_for_request(input.provider_id, input.model, Some(input.request_kind))
+                .ok()?;
+        }
         let explanations = self
             .revalidate_bindings(&access, &prepared.bindings, now)
             .await?;
+        if let Some(configuration) = configuration {
+            configuration.revalidate().ok()?;
+        }
         let content = compile_explanations(&explanations)?;
         let content_sha256 = Sha256Digest::for_bytes(content.as_bytes());
         let source_binding_sha256 = cognitive_source_binding(
@@ -609,12 +621,25 @@ impl EphemeralModelInputContributor for CognitiveExtension {
                 store.owner_agent_id().clone(),
                 workspace_digest(input.cwd),
             );
+            let configuration = input
+                .turn_store
+                .get::<HostedModelConfigurationObservationV1>();
+            if let Some(configuration) = configuration.as_ref() {
+                configuration.revalidate_for_request(
+                    input.provider_id,
+                    input.model,
+                    Some(input.request_kind),
+                )?;
+            }
             let Some(explanations) = self
                 .revalidate_bindings(&access, &prepared.bindings, now)
                 .await
             else {
                 return Ok(None);
             };
+            if let Some(configuration) = configuration {
+                configuration.revalidate()?;
+            }
             let Some(content) = compile_explanations(&explanations) else {
                 return Ok(None);
             };

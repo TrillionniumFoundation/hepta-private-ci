@@ -75,6 +75,23 @@ impl RetrievalObservation {
     pub fn observation_sha256(&self) -> &Sha256Digest {
         &self.observation_sha256
     }
+
+    /// The actual bounded RRF generator's policy, not an embedding/model pin or
+    /// an authenticated HNMF retrieval context. Existing generation is unchanged.
+    pub fn generator_profile_sha256(&self) -> Result<Sha256Digest, CognitiveStoreError> {
+        let bytes = serde_json::to_vec(&(
+            "hepta.memory.sqlite-rrf-generator.v1",
+            RRF_K,
+            RRF_SCALE,
+            MAX_FTS_TERMS,
+            MAX_RETRIEVAL_OWNER_CHANNELS,
+            MAX_RETRIEVAL_CHANNEL_CANDIDATES,
+            MAX_RETRIEVAL_RESULTS,
+            "rrf-desc-memory-id-asc-revision-asc",
+        ))
+        .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
+        Ok(Sha256Digest::for_bytes(&bytes))
+    }
 }
 
 pub(super) struct GeneratedRetrieval {

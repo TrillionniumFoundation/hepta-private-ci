@@ -277,6 +277,64 @@ impl CodexThread {
         &self.session.services.thread_extension_data
     }
 
+    /// Explicitly select generation assets on this session's actual client.
+    /// This configuration write is never performed by a currentness callback.
+    pub fn select_generation(
+        &self,
+        selection: codex_extension_api::HostedGenerationSelectionV1,
+    ) -> Result<
+        codex_extension_api::HostedGenerationSelectionObservationV1,
+        codex_extension_api::ModelProviderPolicyError,
+    > {
+        self.require_generation_runtime()?;
+        let observed = self
+            .session
+            .services
+            .model_client
+            .select_generation(selection)?;
+        self.require_generation_runtime()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Read the original client selection without creating a new owner or value.
+    pub fn generation_selection(
+        &self,
+    ) -> Result<
+        codex_extension_api::HostedGenerationSelectionObservationV1,
+        codex_extension_api::ModelProviderPolicyError,
+    > {
+        self.require_generation_runtime()?;
+        let observed = self.session.services.model_client.generation_selection()?;
+        self.require_generation_runtime()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Explicitly retire this session's generation selection.
+    pub fn retire_generation_selection(
+        &self,
+    ) -> Result<(), codex_extension_api::ModelProviderPolicyError> {
+        self.require_generation_runtime()?;
+        self.session
+            .services
+            .model_client
+            .retire_generation_selection()?;
+        self.require_generation_runtime()
+    }
+
+    fn require_generation_runtime(
+        &self,
+    ) -> Result<(), codex_extension_api::ModelProviderPolicyError> {
+        if !self.is_running() {
+            return Err(codex_extension_api::ModelProviderPolicyError::new(
+                "thread_generation_selection_unavailable",
+                "the original Core session is no longer running",
+            ));
+        }
+        Ok(())
+    }
+
     pub async fn shutdown_and_wait(&self) -> CodexResult<()> {
         self.io.shutdown_and_wait().await
     }
@@ -400,6 +458,7 @@ impl CodexThread {
             request,
             state,
             TurnInputMode::StartOrSteer,
+            /*objective_memory*/ None,
         )
         .await
     }
@@ -409,6 +468,7 @@ impl CodexThread {
         request: TurnInputRequest,
         state: PendingUserMessageAdmissionState,
         mode: TurnInputMode,
+        objective_memory: Option<crate::model_provider_policy::ObjectiveMemorySubmission<'_>>,
     ) -> Result<(TurnInputSubmission, Option<AdmittedUserMessage>), UserMessageAdmissionError> {
         let client_user_message_id = match &request.input {
             SubmittedTurnInput::UserInput { client_id, .. } => client_id.clone(),
@@ -441,6 +501,13 @@ impl CodexThread {
         }
 
         let submission_id = crate::session::new_submission_id();
+        let objective_submission_id = objective_memory.as_ref().map(|_| submission_id.clone());
+        // The source receives Core's actual new ID before the same ordered
+        // request can start. Cancellation leaves a refusal for a late message.
+        let mut objective_reservation = objective_memory
+            .as_ref()
+            .map(|source| source.stage(self, &submission_id))
+            .transpose()?;
         let (_pending_admission, admission) = self
             .session
             .pending_user_message_admissions
@@ -472,6 +539,18 @@ impl CodexThread {
                 ),
             ));
         }
+        if let Some(expected_id) = &objective_submission_id
+            && !matches!(&submission,
+                TurnInputSubmission::Started { turn_id } if turn_id == expected_id)
+            && !matches!(&submission, TurnInputSubmission::NotSubmitted { .. })
+        {
+            return Err(UserMessageAdmissionError::Admission(
+                CodexErr::InvalidRequest(
+                    "Objective Memory routing did not retain Core's allocated submission ID"
+                        .to_string(),
+                ),
+            ));
+        }
 
         let expected = match &submission {
             TurnInputSubmission::Started { turn_id } => Some((turn_id.as_str(), true)),
@@ -479,6 +558,9 @@ impl CodexThread {
             TurnInputSubmission::NotSubmitted { .. } => None,
         };
         let Some((expected_turn_id, expected_started)) = expected else {
+            // The actual ordered dispatcher already retired an unclaimed
+            // Objective scope, even if this waiter had been cancelled.
+            drop(objective_reservation.take());
             return Ok((submission, None));
         };
 
@@ -504,6 +586,9 @@ impl CodexThread {
                     "turn-input routing reply did not match exact Hepta admission".to_string(),
                 ),
             ));
+        }
+        if let Some(reservation) = objective_reservation.take() {
+            reservation.retain_after_started();
         }
         Ok((submission, Some(admitted)))
     }
@@ -638,12 +723,22 @@ impl CodexThread {
         &self,
         request: TurnInputRequest,
     ) -> Result<StartIfIdleSubmission, UserMessageAdmissionError> {
+        self.start_turn_if_idle_and_wait_for_persisted_admission_inner(request, None)
+            .await
+    }
+
+    pub(crate) async fn start_turn_if_idle_and_wait_for_persisted_admission_inner(
+        &self,
+        request: TurnInputRequest,
+        objective_memory: Option<crate::model_provider_policy::ObjectiveMemorySubmission<'_>>,
+    ) -> Result<StartIfIdleSubmission, UserMessageAdmissionError> {
         Self::validate_persisted_user_input(&request)?;
         let (submission, admitted) = self
             .submit_turn_input_with_mode_and_wait_for_exact_admission(
                 request,
                 PendingUserMessageAdmissionState::WaitingForAdmission,
                 TurnInputMode::StartIfIdle,
+                objective_memory,
             )
             .await?;
         match (submission, admitted) {

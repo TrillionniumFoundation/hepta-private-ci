@@ -1,0 +1,99 @@
+{
+  "schema": "codex.hia.archive-emission.contract.v1",
+  "status": "experimental-separate-stage",
+  "source": "archive_emit.hepta",
+  "entry": {
+    "function": "f0",
+    "parameters": [
+      "readbuf",
+      "mutbuf",
+      "mutbuf"
+    ],
+    "returns": "u32",
+    "abi": "borrowed-buffers-u32-v1",
+    "buffers": "caller-owned disjoint regions",
+    "workspace_bytes": 0
+  },
+  "packet": {
+    "byte_order": "little",
+    "header_bytes": 32,
+    "words": [
+      "version=1",
+      "profile=1|2",
+      "first_object_bytes",
+      "second_object_bytes"
+    ],
+    "payload": "first object then second if profile=2"
+  },
+  "limits": {
+    "minimum_object_bytes": 64,
+    "maximum_object_bytes": 1048576,
+    "maximum_input_bytes": 2097184,
+    "maximum_archive_bytes": 2097406,
+    "bridge_output_capacity": 2097664
+  },
+  "profiles": {
+    "pure": {
+      "id": 1,
+      "members": [
+        "hia.o"
+      ],
+      "elf_sections": 6,
+      "symbols": 3,
+      "export_prefix": "codex_hia_",
+      "export_name_bytes": [
+        11,
+        127
+      ],
+      "export_alphabet": "[a-z0-9_]"
+    },
+    "fd": {
+      "id": 2,
+      "members": [
+        "adapter.o",
+        "policy.o"
+      ],
+      "elf_sections": [
+        9,
+        6
+      ],
+      "symbols": [
+        3,
+        3
+      ],
+      "exports": [
+        "codex_hia_fd_transfer",
+        "codex_hia_fd_transfer_policy_v1"
+      ],
+      "hidden_import": "codex_hia_fd_transfer_policy_v1"
+    }
+  },
+  "errors": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "atomicity": "all validation and capacity checks precede all output writes"
+  },
+  "archive": {
+    "format": "GNU ar deterministic 32-bit symbol-index short-member profiles",
+    "symbol_index_name": "/",
+    "member_header_bytes": 60,
+    "timestamp": 0,
+    "uid": 0,
+    "gid": 0,
+    "index_mode": "0",
+    "object_mode": "644",
+    "index_padding": "NUL to even internal size",
+    "odd_object_padding": "newline",
+    "object_bytes": "copied exactly"
+  },
+  "host_boundaries": [
+    "Python Core precheck/orchestration/selection/framing/ctypes/filesystem/receipts",
+    "existing GNU as/objcopy native producer startup adapter",
+    "existing object namespacing",
+    "GNU ld linking"
+  ],
+  "production_ar_fallback": false,
+  "default_toolchain_pin_changed": false,
+  "locked_module_inventory_changed": false,
+  "whole_native_delivery_qualified": false
+}

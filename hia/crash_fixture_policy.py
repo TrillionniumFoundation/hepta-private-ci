@@ -2,6 +2,8 @@
 import hashlib
 import json
 
+import app_server_fixture_policy
+import artifact_fixture_policy
 import memory_fixture_policy
 import supervisor_fixture_policy
 
@@ -22,7 +24,17 @@ def require(condition, message):
 
 
 def has_fixture(package):
-    return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE)
+    return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE,
+                       app_server_fixture_policy.PACKAGE, artifact_fixture_policy.PACKAGE)
+
+
+def native_feature_arguments(package):
+    if package == app_server_fixture_policy.PACKAGE:
+        features = app_server_fixture_policy.native_features()
+    else:
+        features = (supervisor_fixture_policy.native_features()
+                    if package == supervisor_fixture_policy.PACKAGE else [package + "/hia-native"])
+    return ["--features", ",".join(features)]
 
 
 def inventory_command(package, native, config):
@@ -30,9 +42,11 @@ def inventory_command(package, native, config):
     command = ["cargo", "nextest", "list", "--locked", "-p", package,
                "--config-file", str(config), "--profile", "local",
                "--ignore-default-filter", "--message-format", "json"]
+    if package == app_server_fixture_policy.PACKAGE:
+        command.extend(["--tests", "--run-ignored", "all"])
     if native:
-        command.extend(["--features", package + "/hia-native"])
-    if package == memory_fixture_policy.PACKAGE:
+        command.extend(native_feature_arguments(package))
+    if package in (memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE):
         command.extend(["--run-ignored", "all"])
     return command
 
@@ -83,10 +97,15 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
     if not has_fixture(package):
         return None
     name = ("native-" if native else "default-") + package + "-selection"
-    admit = (memory_fixture_policy.admit_inventory
-             if package == memory_fixture_policy.PACKAGE else
-             supervisor_fixture_policy.admit_inventory
-             if package == supervisor_fixture_policy.PACKAGE else admit_inventory)
+    admit = {memory_fixture_policy.PACKAGE: memory_fixture_policy.admit_inventory,
+             supervisor_fixture_policy.PACKAGE: supervisor_fixture_policy.admit_inventory,
+             PACKAGE: admit_inventory,
+             artifact_fixture_policy.PACKAGE:
+                 lambda current_repo, current_path: artifact_fixture_policy.admit_inventory(
+                     current_repo, current_path, environment[artifact_fixture_policy.PREFIX_ENV]),
+             app_server_fixture_policy.PACKAGE:
+                 lambda current_repo, current_path: app_server_fixture_policy.admit_inventory(
+                     current_repo, current_path, native)}[package]
     return run.stage(name, inventory_command(package, native, config),
                      cwd=repo / "codex-rs", env=environment, depends=dependencies,
                      check=lambda item: admit(repo, run.output / "logs" /
@@ -94,6 +113,8 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
 
 
 def admit_result(selection, cases, skipped):
+    if selection.get("schema") == artifact_fixture_policy.SCHEMA:
+        return artifact_fixture_policy.admit_result(selection, cases, skipped)
     if selection.get("schema") == supervisor_fixture_policy.SCHEMA:
         return supervisor_fixture_policy.admit_result(selection, cases, skipped)
     if selection.get("schema") == memory_fixture_policy.SCHEMA:

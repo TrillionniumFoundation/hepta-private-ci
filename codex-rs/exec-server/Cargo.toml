@@ -15,8 +15,9 @@ path = "src/bin/codex-fs-helper.rs"
 workspace = true
 
 [features]
-hia-native = ["hia-native-fd"]
+hia-native = ["hia-native-fd", "hia-native-noise-framing"]
 hia-native-fd = ["dep:codex-utils-hia-native", "codex-utils-hia-native/fd-transfer"]
+hia-native-noise-framing = ["dep:codex-utils-hia-native", "codex-utils-hia-native/exec-noise-framing"]
 
 [dependencies]
 arc-swap = { workspace = true }

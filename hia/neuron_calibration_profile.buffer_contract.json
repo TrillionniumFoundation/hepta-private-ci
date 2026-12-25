@@ -1,0 +1,84 @@
+{
+  "schema": "codex.hia.neuron-calibration-profile-buffer-contract.v1",
+  "module": "neuron_calibration_profile",
+  "semantic_reference": "818aee4efeea5acbdf187454897d24e2577e218b:codex-rs/hepta-neuron/src/runtime_types.rs::NeuronCalibrationProfileV1::validate numeric predicate",
+  "source_bytes": 10367,
+  "source_sha256": "8dfcda34885a5187d8fa56044b201093c161079c10b54429dc9bfb19a0b8408e",
+  "request": {
+    "bytes": 128,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "profile_generation",
+      "expected_generation",
+      "valid_from",
+      "expires_after",
+      "zero_error",
+      "maximum_error",
+      "minimum_confidence",
+      "maximum_ood",
+      "minimum_active",
+      "maximum_active",
+      "measured_ece",
+      "maximum_ece",
+      "measured_false_acceptance",
+      "maximum_false_acceptance",
+      "reserved=0"
+    ],
+    "signed_words": [
+      5,
+      6
+    ],
+    "u32_words": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "reply": {
+    "bytes": 160,
+    "words": [
+      "schema=1",
+      "status",
+      "echo profile_generation",
+      "echo expected_generation",
+      "echo valid_from",
+      "echo expires_after",
+      "echo zero_error",
+      "echo maximum_error",
+      "echo minimum_confidence",
+      "echo maximum_ood",
+      "echo minimum_active",
+      "echo maximum_active",
+      "echo measured_ece",
+      "echo maximum_ece",
+      "echo measured_false_acceptance",
+      "echo maximum_false_acceptance",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "statuses": {
+    "0": "existing numeric predicate valid",
+    "1": "existing InvalidCalibration"
+  },
+  "scope": "Only the existing calibration numeric predicate. Full generation/sequence u64, signed i64 errors, and all u32 input domains. maximum_projection_count remains unrestricted by this validator. Digest checks stay before this predicate. No changes to calibration formulas, journal, witness, authorities or daemon activation.",
+  "error_order": [
+    "calibration artifact EmptyDigest",
+    "ood artifact EmptyDigest",
+    "InvalidCalibration"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/header/u32/workspace",
+    "4294967294": "valid request with output below160",
+    "output_unchanged": true
+  },
+  "workspace_bytes": 0
+}

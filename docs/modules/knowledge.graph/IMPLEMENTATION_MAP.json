@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "efe7a4289c11a6bc4de859512e697159f4e0a777",
-    "tree": "883b5ee605805651c6dd28cb558f6207cbcdbcf1"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "knowledge.graph",
@@ -166,7 +166,7 @@
           "symbol": "fn f0("
         }
       ],
-      "sourceSemantics": "The original full and indexed query paths retain traversal, deterministic ordering, generation verification and their existing state owners. With hia-native, KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charging, and external query shape use knowledge_query_rules at their existing call sites. The adapter validates a complete native reply before mutating used; an unsuccessful charge or malformed reply preserves the prior budget. Memory forwards this feature for the existing runtime-dependent Agentd CognitiveContext path. Prompt Optimizer retains its separate library/test graph consumer."
+      "sourceSemantics": "The original full and indexed query paths retain traversal, deterministic ordering, generation verification and their existing state owners. With hia-native, KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charging, and external query shape use knowledge_query_rules at their existing call sites. The adapter validates a complete native reply before mutating used; an unsuccessful charge or malformed reply preserves the prior budget. Memory forwards this feature for the existing runtime-dependent Agentd CognitiveContext path. Prompt Optimizer retains its separate library/test graph consumer. The unchanged knowledge_query_rules source retains its recorded source_revision 0de081171a881fda46db909b7c275421fe45459d. The frozen source still exposes visible_at; the separately reviewed typed try_visible_at/NativeBoundary candidate is not claimed to be applied or qualified by this navigation map."
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -221,9 +221,9 @@
     "codex-rs/hepta-kg"
   ],
   "compositionRoots": [
+    "codex-rs/Cargo.toml",
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
     "codex-rs/Cargo.lock",
-    "codex-rs/Cargo.toml",
     "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
     "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
     "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
@@ -235,9 +235,6 @@
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
     "codex-rs/hepta-contracts/CALLERS.toml",
     "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
-    "codex-rs/hepta-kg/src/generation.rs",
-    "codex-rs/hepta-kg/src/query_rules.rs",
-    "codex-rs/hepta-kg/src/query_rules_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
@@ -248,13 +245,16 @@
     "codex-rs/hepta-memory/src/cognitive_store.rs",
     "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
     "codex-rs/hepta-memory/src/lib.rs",
-    "codex-rs/hepta-prompt-optimizer/Cargo.toml",
-    "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
-    "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-registry/Cargo.toml",
     "codex-rs/hepta-prompt-registry/src/lib.rs",
     "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+    "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+    "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/query_rules.rs",
+    "codex-rs/hepta-kg/src/query_rules_tests.rs",
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/knowledge_query_rules.rs",
@@ -275,8 +275,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "efe7a4289c11a6bc4de859512e697159f4e0a777",
-    "tree": "883b5ee605805651c6dd28cb558f6207cbcdbcf1"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -327,11 +327,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
-      "object": "f8c0ab649059308c6abb72be7a68b4d805075b1f"
+      "object": "9e05d61181b39833e489c005bd065f063bbafd1c"
     },
     {
       "path": "codex-rs/hepta-kg",
-      "object": "fd4c4edfd10085a0c50d9c79812458ce111a0464"
+      "object": "e170509f7f11fdab260dd0f8b7651b0b335c1e1b"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation.rs",
@@ -350,14 +350,6 @@
       "object": "017fe5d9983a0e7a984948d66ac2c91a16b26279"
     },
     {
-      "path": "codex-rs/hepta-kg/src/query_rules.rs",
-      "object": "567dbe73dd4ecc9fe0a4597e4539199ceca2c3a6"
-    },
-    {
-      "path": "codex-rs/hepta-kg/src/query_rules_tests.rs",
-      "object": "edabf94830279f8a23cb4eea9050caedda21bd97"
-    },
-    {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
       "object": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
     },
@@ -367,7 +359,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
-      "object": "4504ee3dea914b558a262df110342ac76bd88f53"
+      "object": "509d40ef199d64d07a356c05e210cb8962830732"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
@@ -379,27 +371,35 @@
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-      "object": "384b82903fd4eff9b052f91baca2a85023374924"
+      "object": "e1d7d55ee0f09dc59796eabd51ada43d1bba1454"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
-      "object": "5092031531b4a035cefed0c55955c57abdb8fc4a"
+      "object": "cb62d09041841a457a2784481f3be03e9ccdb576"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
-      "object": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054"
+      "object": "46e2f8fc328bf3d30ae8a77fa27c1ffd88374ea9"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
       "object": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
     },
     {
-      "path": "codex-rs/utils/hia-native/src/knowledge_query_rules.rs",
-      "object": "4417fbb3bfbbddfb2eb68796ea1e2dd8423dfba7"
+      "path": "docs/modules/knowledge.graph/TECHNICAL.md",
+      "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
     },
     {
-      "path": "docs/modules/knowledge.graph/TECHNICAL.md",
-      "object": "7d29d289bfe28491aef43633630e9f3b54596001"
+      "path": "codex-rs/hepta-kg/src/query_rules.rs",
+      "object": "567dbe73dd4ecc9fe0a4597e4539199ceca2c3a6"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/query_rules_tests.rs",
+      "object": "edabf94830279f8a23cb4eea9050caedda21bd97"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/knowledge_query_rules.rs",
+      "object": "4417fbb3bfbbddfb2eb68796ea1e2dd8423dfba7"
     },
     {
       "path": "hia/knowledge_query_rules.hepta",

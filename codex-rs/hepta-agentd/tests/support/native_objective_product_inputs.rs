@@ -109,7 +109,7 @@ pub(super) fn build(
             organ_ids: vec![id("planner")],
         },
     };
-    let utility_contributions = ContributionSet {
+    let mut utility_contributions = ContributionSet {
         objective_digest,
         generation: generation(record.snapshot.generation),
         contributions: vec![UtilityContribution {
@@ -131,6 +131,28 @@ pub(super) fn build(
             support_digest: memory.support_digest,
         }],
     };
+    // NDU requires an explicit feasible abstain candidate alongside the read.
+    // This utility alternative creates no physical action or observation.
+    utility_contributions
+        .contributions
+        .push(UtilityContribution {
+            candidate_id: id("abstain"),
+            organ_id: id("planner"),
+            objective_digest,
+            generation: generation(record.snapshot.generation),
+            feasibility: FeasibilityPosture::Feasible,
+            utility: vec![AxisValue {
+                axis: id("quality.ratio"),
+                value: FixedQ32::ZERO,
+            }],
+            risk: Vec::new(),
+            resource: Vec::new(),
+            uncertainty: vec![AxisValue {
+                axis: id("quality.ratio"),
+                value: FixedQ32::ZERO,
+            }],
+            support_digest: memory.support_digest,
+        });
     let utility_policy = EvaluationPolicyV1 {
         policy_id: id("utility-policy.agentd.v1"),
         utility_rules: vec![AxisAggregationRule {

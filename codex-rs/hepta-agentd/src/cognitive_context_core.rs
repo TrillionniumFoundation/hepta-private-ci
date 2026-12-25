@@ -19,7 +19,6 @@ use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
 use codex_hepta_memory::DurableCognitiveSnapshot;
 use codex_hepta_memory::RetrievalCandidateIdentityV1;
-use codex_hepta_memory::RetrievalExecutionContextV1;
 use codex_hepta_memory::RetrievalRequest;
 use codex_hepta_memory::RevalidationStatus;
 use codex_hepta_memory::execute_owner_observation;
@@ -33,6 +32,9 @@ use crate::CognitiveContextItem;
 use crate::CognitiveContextPlan;
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
+use crate::MemoryRetrievalEngramSource;
+
+use super::source;
 
 const MAX_CONTEXT_JSON_BYTES: usize = crate::MAX_COGNITIVE_CONTEXT_BYTES;
 const CONTEXT_READ_BINDING_DOMAIN: &[u8] = b"hepta.agentd.cognitive-context-read.v1";
@@ -49,6 +51,7 @@ pub(crate) enum CognitiveContextError {
     RankerUnavailable,
     ReadUnavailable(String),
     RetrievalContextUnavailable,
+    ProductionAuthority(codex_hepta_memory::ProductionWriterError),
     RetrievalLearningUnavailable,
 }
 
@@ -64,6 +67,7 @@ pub(super) struct PreparedContextRead {
     pub(super) response: CognitiveContextSnapshot,
     pub(super) cut: DurableCognitiveSnapshot,
     pub(super) retrieval_context_digest: Option<Digest32>,
+    pub(super) owner_engram_binding: Option<source::OwnerEngramBinding>,
     pub(super) learning: Option<PreparedRetrievalAssignment>,
 }
 
@@ -144,18 +148,34 @@ pub(super) async fn prepare_read(
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
     let retrieval_context = match current_retrieval {
-        Some(current) => Some(load_retrieval_context(current, owner, body_generation).await?),
+        Some(current) => Some(source::load(current, store, owner, body_generation).await?),
         None => None,
     };
-    let expected_retrieval_context_digest = retrieval_context
-        .as_ref()
-        .map(RetrievalExecutionContextV1::binding_digest);
     if learning_requested && retrieval_context.is_none() {
         return Err(CognitiveContextError::RetrievalLearningUnavailable);
     }
     let mut pending_assignment = None;
 
-    let cut = store.lane_c_snapshot(&access, &scope, now).await?;
+    let owner_cut = source::read_owner_cut(
+        store,
+        owner,
+        retrieval_context
+            .as_ref()
+            .map_or(MemoryRetrievalEngramSource::Provider, |loaded| {
+                loaded.source
+            }),
+        now,
+    )
+    .await?;
+    let retrieval_context = retrieval_context
+        .map(|loaded| owner_cut.bind(loaded, now))
+        .transpose()?;
+    let retrieval_binding = retrieval_context
+        .as_ref()
+        .map(|bound| bound.binding)
+        .unwrap_or_default();
+    let expected_retrieval_context_digest = retrieval_binding.digest;
+    let cut = owner_cut.into_cut();
     let observation = store
         .observe_memory_retrieval(&access, &RetrievalRequest::new(query, now))
         .await?;
@@ -194,7 +214,7 @@ pub(super) async fn prepare_read(
         let execution = execute_owner_observation(
             &observation,
             &cut,
-            context,
+            &context.context,
             Digest32::of_bytes(query.as_bytes()),
             acquired_at_unix_ms,
             lease_expires_unix_ms,
@@ -448,14 +468,10 @@ pub(super) async fn prepare_read(
             .map_err(|_| CognitiveContextError::RankerUnavailable)?
             .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     }
-    if let (Some(current), Some(expected)) = (current_retrieval, expected_retrieval_context_digest)
-    {
-        let actual = load_retrieval_context(current, owner, body_generation)
+    if current_retrieval.is_some() {
+        source::current_binding(current_retrieval, store, owner, body_generation)
             .await?
-            .binding_digest();
-        if actual != expected {
-            return Err(CognitiveContextError::RetrievalContextUnavailable);
-        }
+            .revalidate(retrieval_binding)?;
     }
     // Recheck after the awaited providers before returning pure preparation.
     // The outer wrapper still has currentness and publication checks to perform.
@@ -501,6 +517,7 @@ pub(super) async fn prepare_read(
         response,
         cut,
         retrieval_context_digest: expected_retrieval_context_digest,
+        owner_engram_binding: retrieval_binding.owner_engram,
         learning,
     })
 }
@@ -527,6 +544,7 @@ pub(crate) async fn revalidate(
         ranker,
         1,
         None,
+        /*expected_owner_engram*/ None,
     )
     .await
 }
@@ -542,6 +560,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
     body_generation: u64,
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    expected_owner_engram: Option<source::OwnerEngramBinding>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
     if items.len() > 4 {
         return Err(CognitiveStoreError::Invalid(
@@ -581,11 +600,17 @@ pub(crate) async fn revalidate_with_retrieval_context(
             .into());
         }
     }
-    let access = CognitiveAccess::agent_private(owner.clone());
-    let scope = CognitiveScope::AgentPrivate;
-    let cut = store
-        .lane_c_snapshot(&access, &scope, now_seconds()?)
-        .await?;
+    let now = now_seconds()?;
+    let owner_cut = source::read_owner_cut(
+        store,
+        owner,
+        current_retrieval.map_or(MemoryRetrievalEngramSource::Provider, |current| {
+            current.engram_source()
+        }),
+        now,
+    )
+    .await?;
+    let cut = owner_cut.cut();
     if cut.snapshot().snapshot_digest != expected_snapshot {
         return Err(CognitiveStoreError::Conflict(
             "cognitive context snapshot is stale".to_string(),
@@ -593,15 +618,21 @@ pub(crate) async fn revalidate_with_retrieval_context(
         .into());
     }
 
-    let read = read_selected_items(&cut, items)?;
-    let retrieval_context_digest = match current_retrieval {
-        Some(current) => Some(
-            load_retrieval_context(current, owner, body_generation)
-                .await?
-                .binding_digest(),
-        ),
-        None => None,
+    let read = read_selected_items(cut, items)?;
+    let retrieval_binding = match current_retrieval {
+        Some(current) => {
+            owner_cut
+                .bind(
+                    source::load(current, store, owner, body_generation).await?,
+                    now,
+                )?
+                .binding
+        }
+        None => source::RetrievalBinding::default(),
     };
+    source::revalidate_owner_binding(expected_owner_engram, retrieval_binding.owner_engram)?;
+    let retrieval_context_digest = retrieval_binding.digest;
+    let cut = owner_cut.into_cut();
     let current_read_binding = bind_selected_read(&cut, &read, retrieval_context_digest);
     if current_read_binding != expected_read {
         return Err(CognitiveStoreError::Conflict(
@@ -718,7 +749,7 @@ fn read_selected_items(
     .map_err(map_read_ids_error)
 }
 
-fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
+pub(super) fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
     let message = error.to_string();
     match error {
         ReadIdsError::Read(error) => {
@@ -739,24 +770,7 @@ fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
     }
 }
 
-async fn load_retrieval_context(
-    current: &std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
-    owner: &AgentId,
-    body_generation: u64,
-) -> Result<RetrievalExecutionContextV1, CognitiveContextError> {
-    let current = std::sync::Arc::clone(current);
-    let owner = owner.clone();
-    let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    context
-        .validate()
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    Ok(context)
-}
-
-fn now_seconds() -> Result<i64, CognitiveStoreError> {
+pub(super) fn now_seconds() -> Result<i64, CognitiveStoreError> {
     let seconds = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?
@@ -767,3 +781,7 @@ fn now_seconds() -> Result<i64, CognitiveStoreError> {
 #[cfg(test)]
 #[path = "cognitive_context_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_context_owner_engram_tests.rs"]
+mod owner_engram_tests;

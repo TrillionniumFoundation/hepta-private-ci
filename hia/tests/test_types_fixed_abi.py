@@ -173,7 +173,7 @@ def main():
         require(recheck_inputs(report), "native inputs changed before calls")
         report["production_admission"] = True
         exercise(library, report)
-        from test_ndu_fixed_abi import exercise as exercise_ties_even
+        from ndu_fixed_types6_original import exercise as exercise_ties_even
         exercise_ties_even(library, report,
                            args.report.parent / (args.report.stem + "-ties-even-original"))
         require(recheck_inputs(report), "native inputs changed during qualification")

@@ -25,6 +25,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 use crate::linux_run_main::synthetic_mount_registry_root;
+use crate::writable_root_aliases::WritableRootAliases;
 use codex_protocol::error::CodexErr;
 use codex_protocol::error::Result;
 use codex_protocol::permissions::is_protected_metadata_name;
@@ -324,6 +325,9 @@ fn create_bwrap_flags(
             .glob_scan_max_depth
             .or(file_system_sandbox_policy.glob_scan_max_depth),
     )?;
+    // Only the private-root alias plan emits symlink operations. Seal its
+    // backing tmpfs after all mount targets, including /proc, exist.
+    let seal_private_root = filesystem_args.iter().any(|arg| arg == "--symlink");
     let normalized_command_cwd = normalize_command_cwd_for_bwrap(command_cwd);
     let mut args = Vec::new();
     args.push("--new-session".to_string());
@@ -349,6 +353,10 @@ fn create_bwrap_flags(
         // relative paths stay aligned with the mounted filesystem view.
         args.push("--chdir".to_string());
         args.push(path_to_string(normalized_command_cwd.as_path()));
+    }
+    if seal_private_root {
+        args.push("--remount-ro".to_string());
+        args.push("/".to_string());
     }
     args.push("--cap-drop".to_string());
     args.push("ALL".to_string());
@@ -451,6 +459,8 @@ fn create_filesystem_args(
     unreadable_roots.sort();
     unreadable_roots.dedup();
 
+    let mut writable_aliases = WritableRootAliases::default();
+    let mut canonical_read_only_roots = Vec::new();
     let args = if file_system_sandbox_policy.has_full_disk_read_access() {
         // Read-only root, then mount a minimal device tree.
         // In bubblewrap (`bubblewrap.c`, `SETUP_MOUNT_DEV`), `--dev /dev`
@@ -500,6 +510,38 @@ fn create_filesystem_args(
                 "/dev".to_string(),
             ];
         } else {
+            let roots = writable_roots
+                .iter()
+                .map(|root| root.root.as_path().to_path_buf())
+                .collect::<Vec<_>>();
+            writable_aliases = WritableRootAliases::discover(&roots)?;
+            if !writable_aliases.is_empty() {
+                for root in &readable_roots {
+                    if file_system_sandbox_policy.can_write_path_with_cwd(root, cwd)
+                        || missing_auto_metadata_read_only_project_root_subpaths.contains(root)
+                    {
+                        continue;
+                    }
+                    let resolved = writable_aliases.resolve(root)?;
+                    if let Some(target) = canonical_target_if_symlinked_path(root)
+                        && target != resolved
+                        && roots.iter().any(|writable_root| {
+                            writable_aliases.canonical_root(writable_root).is_some_and(
+                                |canonical| {
+                                    target.starts_with(canonical) || canonical.starts_with(&target)
+                                },
+                            )
+                        })
+                    {
+                        return Err(CodexErr::Fatal(format!(
+                            "cannot reconcile read-only alias {} with writable alias roots",
+                            root.display()
+                        )));
+                    }
+                    canonical_read_only_roots.push(resolved);
+                }
+            }
+            writable_aliases.append_synthetic_args(&mut args, Path::new("/"))?;
             for root in readable_roots {
                 if !root.exists() {
                     continue;
@@ -508,13 +550,14 @@ fn create_filesystem_args(
                 // for their restricted-read bootstrap mount. Plain read-only
                 // roots must stay logical because callers may execute those
                 // paths inside bwrap, such as Bazel runfiles helper binaries.
+                let resolved_root = writable_aliases.resolve(&root)?;
                 let mount_root = if writable_roots
                     .iter()
                     .any(|writable_root| root.starts_with(writable_root.root.as_path()))
                 {
-                    canonical_target_if_symlinked_path(&root).unwrap_or(root)
+                    canonical_target_if_symlinked_path(&resolved_root).unwrap_or(resolved_root)
                 } else {
-                    root
+                    resolved_root
                 };
                 args.push("--ro-bind".to_string());
                 args.push(path_to_string(&mount_root));
@@ -534,10 +577,20 @@ fn create_filesystem_args(
     for writable_root in &writable_roots {
         let root = writable_root.root.as_path();
         allowed_write_paths.push(root.to_path_buf());
-        if let Some(target) = canonical_target_if_symlinked_path(root) {
+        let target = writable_aliases
+            .canonical_root(root)
+            .map(Path::to_path_buf)
+            .or_else(|| canonical_target_if_symlinked_path(root));
+        if let Some(target) = target
+            && target != root
+        {
             allowed_write_paths.push(target);
         }
     }
+    let unreadable_mount_roots = unreadable_roots
+        .iter()
+        .map(|root| writable_aliases.resolve(root))
+        .collect::<io::Result<Vec<_>>>()?;
     let unreadable_paths: HashSet<PathBuf> = unreadable_roots.iter().cloned().collect();
     let mut sorted_writable_roots = writable_roots;
     sorted_writable_roots.sort_by_key(|writable_root| path_depth(writable_root.root.as_path()));
@@ -560,24 +613,44 @@ fn create_filesystem_args(
     unreadable_ancestors_of_writable_roots.sort_by_key(|path| path_depth(path));
 
     for unreadable_root in &unreadable_ancestors_of_writable_roots {
-        append_unreadable_root_args(&mut bwrap_args, unreadable_root, &allowed_write_paths)?;
+        append_unreadable_root_args(
+            &mut bwrap_args,
+            unreadable_root,
+            &allowed_write_paths,
+            &writable_aliases,
+        )?;
     }
 
     for writable_root in &sorted_writable_roots {
         let root = writable_root.root.as_path();
-        let symlink_target = canonical_target_if_symlinked_path(root);
-        // If a denied ancestor was already masked, recreate any missing mount
-        // target parents before binding the narrower writable descendant.
-        if let Some(masking_root) = unreadable_roots
+        let symlink_target = writable_aliases
+            .canonical_root(root)
+            .map(Path::to_path_buf)
+            .or_else(|| canonical_target_if_symlinked_path(root))
+            .filter(|target| target != root);
+        let mount_root = symlink_target.as_deref().unwrap_or(root);
+        // A denied ancestor already contains the private alias scaffold.
+        // Recreate only real mount parents in that branch; creating the
+        // logical alias as a directory would replace it. Other filesystem
+        // branches keep their original logical parent construction.
+        let mount_parent_root = if writable_aliases.is_empty() {
+            root
+        } else {
+            mount_root
+        };
+        if let Some(masking_root) = unreadable_mount_roots
             .iter()
             .map(PathBuf::as_path)
-            .filter(|unreadable_root| root.starts_with(unreadable_root))
+            .filter(|unreadable_root| mount_parent_root.starts_with(unreadable_root))
             .max_by_key(|unreadable_root| path_depth(unreadable_root))
         {
-            append_mount_target_parent_dir_args(&mut bwrap_args.args, root, masking_root);
+            append_mount_target_parent_dir_args(
+                &mut bwrap_args.args,
+                mount_parent_root,
+                masking_root,
+            );
         }
 
-        let mount_root = symlink_target.as_deref().unwrap_or(root);
         bwrap_args.args.push("--bind".to_string());
         bwrap_args.args.push(path_to_string(mount_root));
         bwrap_args.args.push(path_to_string(mount_root));
@@ -597,6 +670,25 @@ fn create_filesystem_args(
         );
         if let Some(target) = &symlink_target {
             read_only_subpaths = remap_paths_for_symlink_target(read_only_subpaths, root, target);
+        }
+        if !writable_aliases.is_empty() {
+            // A read rule written using the canonical name must survive the
+            // writable bind reached through its logical alias as well.
+            for read_only_root in &canonical_read_only_roots {
+                if read_only_root == mount_root {
+                    return Err(CodexErr::Fatal(format!(
+                        "writable alias {} conflicts with a read-only rule for its canonical root",
+                        root.display()
+                    )));
+                }
+                if read_only_root.starts_with(mount_root)
+                    && !unreadable_mount_roots.contains(read_only_root)
+                {
+                    read_only_subpaths.push(read_only_root.clone());
+                }
+            }
+            let mut seen_read_only_subpaths = HashSet::new();
+            read_only_subpaths.retain(|path| seen_read_only_subpaths.insert(path.clone()));
         }
         append_protected_create_targets_for_writable_root(
             &mut bwrap_args,
@@ -628,7 +720,10 @@ fn create_filesystem_args(
         }
         let mut nested_unreadable_roots: Vec<PathBuf> = unreadable_roots
             .iter()
-            .filter(|path| path.starts_with(root))
+            .filter(|path| {
+                path.starts_with(root)
+                    || (!writable_aliases.is_empty() && path.starts_with(mount_root))
+            })
             .cloned()
             .collect();
         if let Some(target) = &symlink_target {
@@ -637,7 +732,12 @@ fn create_filesystem_args(
         }
         nested_unreadable_roots.sort_by_key(|path| path_depth(path));
         for unreadable_root in nested_unreadable_roots {
-            append_unreadable_root_args(&mut bwrap_args, &unreadable_root, &allowed_write_paths)?;
+            append_unreadable_root_args(
+                &mut bwrap_args,
+                &unreadable_root,
+                &allowed_write_paths,
+                &writable_aliases,
+            )?;
         }
     }
 
@@ -653,9 +753,15 @@ fn create_filesystem_args(
         .collect();
     rootless_unreadable_roots.sort_by_key(|path| path_depth(path));
     for unreadable_root in rootless_unreadable_roots {
-        append_unreadable_root_args(&mut bwrap_args, &unreadable_root, &allowed_write_paths)?;
+        append_unreadable_root_args(
+            &mut bwrap_args,
+            &unreadable_root,
+            &allowed_write_paths,
+            &writable_aliases,
+        )?;
     }
 
+    writable_aliases.verify()?;
     Ok(bwrap_args)
 }
 
@@ -1141,6 +1247,7 @@ fn append_unreadable_root_args(
     bwrap_args: &mut BwrapArgs,
     unreadable_root: &Path,
     allowed_write_paths: &[PathBuf],
+    writable_aliases: &WritableRootAliases,
 ) -> Result<()> {
     if let Some(symlink) =
         first_writable_symlink_component_in_path(unreadable_root, allowed_write_paths)
@@ -1168,13 +1275,20 @@ fn append_unreadable_root_args(
         return Ok(());
     }
 
-    append_existing_unreadable_path_args(bwrap_args, unreadable_root, allowed_write_paths)
+    let mount_root = writable_aliases.resolve(unreadable_root)?;
+    append_existing_unreadable_path_args(
+        bwrap_args,
+        &mount_root,
+        allowed_write_paths,
+        writable_aliases,
+    )
 }
 
 fn append_existing_unreadable_path_args(
     bwrap_args: &mut BwrapArgs,
     unreadable_root: &Path,
     allowed_write_paths: &[PathBuf],
+    writable_aliases: &WritableRootAliases,
 ) -> Result<()> {
     if unreadable_root.is_dir() {
         let mut writable_descendants: Vec<&Path> = allowed_write_paths
@@ -1187,11 +1301,15 @@ fn append_existing_unreadable_path_args(
         // re-opened writable descendants while still hiding the denied
         // directory contents. Plain denied directories with no writable child
         // mounts stay at `000`.
-        bwrap_args.args.push(if writable_descendants.is_empty() {
-            "000".to_string()
-        } else {
-            "111".to_string()
-        });
+        bwrap_args.args.push(
+            if writable_descendants.is_empty()
+                && !writable_aliases.requires_traversal_of(unreadable_root)
+            {
+                "000".to_string()
+            } else {
+                "111".to_string()
+            },
+        );
         bwrap_args.args.push("--tmpfs".to_string());
         bwrap_args.args.push(path_to_string(unreadable_root));
         // Recreate any writable descendants inside the tmpfs before remounting
@@ -1199,12 +1317,16 @@ fn append_existing_unreadable_path_args(
         // nested mount targets after the parent has been frozen.
         writable_descendants.sort_by_key(|path| path_depth(path));
         for writable_descendant in writable_descendants {
-            append_mount_target_parent_dir_args(
-                &mut bwrap_args.args,
-                writable_descendant,
-                unreadable_root,
-            );
+            let mount_target = writable_aliases.resolve(writable_descendant)?;
+            if mount_target.starts_with(unreadable_root) {
+                append_mount_target_parent_dir_args(
+                    &mut bwrap_args.args,
+                    &mount_target,
+                    unreadable_root,
+                );
+            }
         }
+        writable_aliases.append_synthetic_args(&mut bwrap_args.args, unreadable_root)?;
         bwrap_args.args.push("--remount-ro".to_string());
         bwrap_args.args.push(path_to_string(unreadable_root));
         return Ok(());
@@ -2764,3 +2886,7 @@ mod tests {
             .collect()
     }
 }
+
+#[cfg(test)]
+#[path = "bwrap_alias_tests.rs"]
+mod writable_alias_tests;

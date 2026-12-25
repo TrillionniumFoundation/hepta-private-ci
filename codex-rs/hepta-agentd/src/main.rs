@@ -1,3 +1,4 @@
+use std::io::Write;
 use std::path::PathBuf;
 
 use codex_hepta_agentd::AgentdConfig;
@@ -10,12 +11,34 @@ use std::ffi::OsString;
 use std::sync::Arc;
 
 fn main() -> anyhow::Result<()> {
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|arg| arg == "objective-memory")
+    {
+        return codex_arg0::arg0_dispatch_or_else(|_| async {
+            let mut args = std::env::args_os().skip(2);
+            let path = args.next().ok_or_else(|| {
+                anyhow::anyhow!("usage: codex-hepta-agentd objective-memory REQUEST.json")
+            })?;
+            anyhow::ensure!(
+                args.next().is_none(),
+                "objective-memory accepts one request file"
+            );
+            let output =
+                codex_hepta_agentd::run_objective_memory_command_v1(&PathBuf::from(path)).await?;
+            std::io::stdout().lock().write_all(&output)?;
+            Ok(())
+        });
+    }
     let mut config = AgentdConfig::from_process_environment()?;
     let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
     codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
     codex_arg0::arg0_dispatch_or_else(move |arg0_paths| async move {
         // Helper re-execs must reach arg0 dispatch before daemon-only flags.
         let mut args = std::env::args_os().skip(1);
+        let mut production_writer_bootstrap_file = None;
+        let mut production_writer_authority_signer = None;
+        let mut production_writer_authority_verifying_key = None;
         let mut authbus_trust = None;
         let mut intelligence_authority_file = None;
         let mut intelligence_authority_signer = None;
@@ -23,6 +46,8 @@ fn main() -> anyhow::Result<()> {
         let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
         let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
         let mut objective_profile = None;
+        let mut objective_input_max_records = None;
+        let mut objective_input_max_bytes = None;
         let mut authbus_checkpoint = None;
         let mut evidence_trust = None;
         let mut automation_effect_host = None;
@@ -35,6 +60,28 @@ fn main() -> anyhow::Result<()> {
             if flag == "--authbus-trust-file" {
                 anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                 authbus_trust = Some(path);
+            } else if flag == "--production-writer-bootstrap-file" {
+                anyhow::ensure!(
+                    production_writer_bootstrap_file.is_none(),
+                    "duplicate --production-writer-bootstrap-file"
+                );
+                production_writer_bootstrap_file = Some(PathBuf::from(path));
+            } else if flag == "--production-writer-authority-signer" {
+                anyhow::ensure!(
+                    production_writer_authority_signer.is_none(),
+                    "duplicate --production-writer-authority-signer"
+                );
+                production_writer_authority_signer = Some(
+                    path.into_string()
+                        .map_err(|_| anyhow::anyhow!("production writer signer must be UTF-8"))?,
+                );
+            } else if flag == "--production-writer-authority-verifying-key" {
+                anyhow::ensure!(
+                    production_writer_authority_verifying_key.is_none(),
+                    "duplicate --production-writer-authority-verifying-key"
+                );
+                production_writer_authority_verifying_key =
+                    Some(parse_verifying_key_hex(path, "production writer")?);
             } else if flag == "--plasticity-bootstrap-descriptor" {
                 anyhow::ensure!(
                     plasticity_bootstrap_descriptor.is_none(),
@@ -73,13 +120,38 @@ fn main() -> anyhow::Result<()> {
                     intelligence_authority_verifying_key.is_none(),
                     "duplicate --intelligence-authority-verifying-key"
                 );
-                intelligence_authority_verifying_key = Some(parse_verifying_key_hex(path)?);
+                intelligence_authority_verifying_key =
+                    Some(parse_verifying_key_hex(path, "intelligence")?);
             } else if flag == "--objective-profile-file" {
                 anyhow::ensure!(
                     objective_profile.is_none(),
                     "duplicate --objective-profile-file"
                 );
                 objective_profile = Some(path);
+            } else if flag == "--objective-input-max-records" {
+                anyhow::ensure!(
+                    objective_input_max_records.is_none(),
+                    "duplicate --objective-input-max-records"
+                );
+                objective_input_max_records = Some(
+                    path.into_string()
+                        .map_err(|_| {
+                            anyhow::anyhow!("objective input record capacity must be UTF-8")
+                        })?
+                        .parse::<usize>()?,
+                );
+            } else if flag == "--objective-input-max-bytes" {
+                anyhow::ensure!(
+                    objective_input_max_bytes.is_none(),
+                    "duplicate --objective-input-max-bytes"
+                );
+                objective_input_max_bytes = Some(
+                    path.into_string()
+                        .map_err(|_| {
+                            anyhow::anyhow!("objective input byte capacity must be UTF-8")
+                        })?
+                        .parse::<usize>()?,
+                );
             } else if flag == "--automation-effect-host-file" {
                 anyhow::ensure!(
                     automation_effect_host.is_none(),
@@ -110,6 +182,28 @@ fn main() -> anyhow::Result<()> {
             } else {
                 anyhow::bail!("unknown Agentd argument {flag:?}");
             }
+        }
+        match (
+            production_writer_bootstrap_file,
+            production_writer_authority_signer,
+            production_writer_authority_verifying_key,
+        ) {
+            (None, None, None) => {}
+            (Some(path), Some(signer_id), Some(verifying_key)) => {
+                let host = codex_hepta_agentd::load_production_writer_bootstrap_v1(
+                    &config,
+                    path,
+                    codex_hepta_agentd::ProductionWriterBootstrapVerifierV1 {
+                        signer_id,
+                        verifying_key,
+                    },
+                )
+                .await?;
+                config = config.with_production_writer_host(Arc::new(host))?;
+            }
+            _ => anyhow::bail!(
+                "--production-writer-bootstrap-file, --production-writer-authority-signer and --production-writer-authority-verifying-key must be supplied together"
+            ),
         }
         match (
             intelligence_authority_file,
@@ -148,6 +242,20 @@ fn main() -> anyhow::Result<()> {
         if let Some(path) = objective_profile {
             config = config.with_objective_profile_file(path.into());
         }
+        match (objective_input_max_records, objective_input_max_bytes) {
+            (None, None) => {}
+            (Some(maximum_records), Some(maximum_objective_bytes)) => {
+                config = config.with_bounded_objective_input_owner(
+                    codex_hepta_agentd::ObjectiveInputCapacityV1 {
+                        maximum_records,
+                        maximum_objective_bytes,
+                    },
+                )?;
+            }
+            _ => anyhow::bail!(
+                "--objective-input-max-records and --objective-input-max-bytes must be supplied together"
+            ),
+        }
         if let Some(path) = evidence_trust {
             config = config.with_evidence_trust_file(path.into());
         }
@@ -185,19 +293,19 @@ fn main() -> anyhow::Result<()> {
     })
 }
 
-fn parse_verifying_key_hex(value: OsString) -> anyhow::Result<[u8; 32]> {
+fn parse_verifying_key_hex(value: OsString, label: &str) -> anyhow::Result<[u8; 32]> {
     let value = value
         .into_string()
-        .map_err(|_| anyhow::anyhow!("intelligence verifying key must be UTF-8 hex"))?;
+        .map_err(|_| anyhow::anyhow!("{label} verifying key must be UTF-8 hex"))?;
     anyhow::ensure!(
         value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit()),
-        "intelligence verifying key must contain exactly 64 hex characters"
+        "{label} verifying key must contain exactly 64 hex characters"
     );
     let mut output = [0_u8; 32];
     for (index, slot) in output.iter_mut().enumerate() {
         let offset = index * 2;
         *slot = u8::from_str_radix(&value[offset..offset + 2], 16)
-            .map_err(|_| anyhow::anyhow!("invalid intelligence verifying key hex"))?;
+            .map_err(|_| anyhow::anyhow!("invalid {label} verifying key hex"))?;
     }
     Ok(output)
 }

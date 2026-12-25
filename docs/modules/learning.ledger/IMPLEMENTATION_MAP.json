@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "17c74a6f818cc2ad72eceb46edabd68895dcaed6",
-    "tree": "68b9f677921c6d34314d97a7a364752e5b682cb5"
+    "commit": "b4587483b5f459f4aac8063a13dd580238a2dfa9",
+    "tree": "d297f1df07fd363e5f7810a0200c71ff43b5ce23"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.ledger",
@@ -502,11 +502,12 @@
       "authority": "none",
       "mappingClass": "owner_native",
       "sourcePathExists": true,
-      "sourceSemantics": "Append the exact retrieval-owner assignment using the supplied predecessor through the sole product writer. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority.",
+      "sourceSemantics": "Append the exact retrieval-owner assignment using the supplied predecessor through the sole product writer. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority. In this combined source, production retrieval preserves the original 97 retrieval_validation_native -> learning_ledger_retrieval path. The ledger_validation retrieval domain is retained only as a cfg(test) original ABI oracle; it does not replace the production retrieval owner. The newly composed ledger_validation production path is limited to outcome state and credit conservation.",
       "tests": [
         "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
         "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
         "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+        "hia/tests/test_learning_ledger_retrieval_abi.py",
         "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
         "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
         "hia/tests/test_ledger_validation_abi.py"
@@ -517,15 +518,15 @@
           "symbol": "LearningLedger::validate_retrieval_assignment"
         },
         {
-          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
-          "symbol": "retrieval_assignment"
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_validation_native.rs",
+          "symbol": "validate"
         },
         {
-          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
-          "symbol": "ledger_validation"
+          "path": "codex-rs/utils/hia-native/src/learning_ledger_retrieval.rs",
+          "symbol": "learning_ledger_retrieval"
         },
         {
-          "path": "hia/ledger_validation.hepta",
+          "path": "hia/learning_ledger_retrieval.hepta",
           "symbol": "f0"
         }
       ]
@@ -539,11 +540,12 @@
       "authority": "none",
       "mappingClass": "owner_native",
       "sourcePathExists": true,
-      "sourceSemantics": "Select the historical predecessor for an existing record identity or the current tail for a new identity under the sole writer lock; then append the exact retrieval assignment. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority.",
+      "sourceSemantics": "Select the historical predecessor for an existing record identity or the current tail for a new identity under the sole writer lock; then append the exact retrieval assignment. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority. In this combined source, production retrieval preserves the original 97 retrieval_validation_native -> learning_ledger_retrieval path. The ledger_validation retrieval domain is retained only as a cfg(test) original ABI oracle; it does not replace the production retrieval owner. The newly composed ledger_validation production path is limited to outcome state and credit conservation.",
       "tests": [
         "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
         "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
         "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+        "hia/tests/test_learning_ledger_retrieval_abi.py",
         "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
         "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
         "hia/tests/test_ledger_validation_abi.py"
@@ -558,15 +560,15 @@
           "symbol": "LearningLedger::validate_retrieval_assignment"
         },
         {
-          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
-          "symbol": "retrieval_assignment"
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_validation_native.rs",
+          "symbol": "validate"
         },
         {
-          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
-          "symbol": "ledger_validation"
+          "path": "codex-rs/utils/hia-native/src/learning_ledger_retrieval.rs",
+          "symbol": "learning_ledger_retrieval"
         },
         {
-          "path": "hia/ledger_validation.hepta",
+          "path": "hia/learning_ledger_retrieval.hepta",
           "symbol": "f0"
         }
       ]
@@ -650,6 +652,16 @@
       "state": "source_composed_authenticated_terminal_closure_live_daemon_binding_pending",
       "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
       "nativeSymbol": "append_outcome_credit_v2"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "nativeSymbol": "SharedRetrievalDatasetV1::freeze",
+      "state": "source_composed_current_execution_and_activation_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "nativeSymbol": "SharedRetrievalDatasetV1::restore",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "crossLaneRepositoryDependencies": [
@@ -658,6 +670,10 @@
     "learning.artifacts remains authoritative for dataset-to-artifact membership, withdrawal fanout and descendant revocation; learning.ledger only persists the verified source-to-dataset edge plus handoff identity"
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "object": "2151c88b19fabb6dcbd9c1cb751a59944c9ee6ad"
+    },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
       "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
@@ -680,7 +696,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "12d73f695d3e9f209207ea0dc9820a5798fc93e8"
+      "object": "2737f462e66ed12f13c8358ad2bb7fd8c7fcb226"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
@@ -700,7 +716,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/durable.rs",
-      "object": "278181277136d49cda808fd8a99d5b086c50d595"
+      "object": "9bbd786611da07280155bbdc82884e6238007268"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
@@ -708,7 +724,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
-      "object": "33cead3ac657a856523aa12fd9040063952a0f18"
+      "object": "39fc680d97ee1f09b69820c72fc7e5dfee9ddf19"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
@@ -716,11 +732,11 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-      "object": "8a447040c50edafc4f969601e5ade846ecfe38b0"
+      "object": "8187ec4e40519938a1597ef36729fb631a22d55c"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
-      "object": "4654719432b3b34d860930d20d44a1bede9f5a2f"
+      "object": "3766a8afc6a02dccdee3c0621137ea8caacb1c4e"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/protocol.rs",
@@ -744,7 +760,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
-      "object": "16f953649233313703bcbef03563a79c2964702c"
+      "object": "e8d8dd64e905a06f6a20df84d75cd34a07cf0d7a"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_wire.rs",
@@ -760,7 +776,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
-      "object": "750fd0808b456353393f0e5a9e026d8b5b65212f"
+      "object": "aaead82c940ad699d79f1f157d248894682eff9e"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation.rs",
@@ -768,7 +784,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs",
-      "object": "e14b2f102cf21bfdcf889c832fe1a24872887125"
+      "object": "cc958bcdc50d20f1c00de3d01fb582e19561b157"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_wire.rs",
@@ -779,20 +795,24 @@
       "object": "6c57cb254bedc69af7ec0cf6469bbab88ea9d0a7"
     },
     {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_validation_native.rs",
+      "object": "b8b4bc293d229cd4f979bfd2ad4d0fcb62574c77"
+    },
+    {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
-      "object": "2308ca13fef7fc862554860c2f6bc62c0e887745"
+      "object": "cb28d0fadf31bf8da7f773e600fc514498fd80be"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
-      "object": "6bf3a6ebec27854c018dc51bf15b58a1c449fd93"
+      "object": "cb23ac036efbe49cfb515f1c267b3dbc8b29eb32"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
-      "object": "f58f0b2bb557e15dcbb1eb692822933c159b4411"
+      "object": "cd4a6fbef65732a27e8b9bf0d8ed111b84e52090"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
-      "object": "979019c0a447e0c7e61a730024d31e4e0873524b"
+      "object": "a21e4dee1cba0f47fd9394a9c13aba75b76353be"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
@@ -804,11 +824,11 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
-      "object": "1ad2070cfe4006cde82e56d1889660e6cbedfd82"
+      "object": "5c4dcf25d9c780d8e0fbfeae55eeaaac5a583e1d"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
-      "object": "d620829371ae695092715a6dc82be550b0599ae6"
+      "object": "c41243b096927d3bf553ae9b9259cdc58bb95130"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
@@ -816,15 +836,19 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
-      "object": "a1ef60031e6317893ff2d4c437e2bf0209935532"
+      "object": "93f810cfc2478f8f2115f089e138bed22113413e"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
-      "object": "8b94d3603baa6b1bca27b9c06934892d1e72f92d"
+      "object": "aec0055e462a44b6239b4dd5fc9561e1230debd7"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
       "object": "fb5174baa14350cab3118a80f4be3bcca9f2cf93"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/learning_ledger_retrieval.rs",
+      "object": "c4955bdf6b85289b533b1ae455b128ce2942f307"
     },
     {
       "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
@@ -832,11 +856,19 @@
     },
     {
       "path": "docs/modules/learning.ledger/TECHNICAL.md",
-      "object": "5fe95288e4d79b4461e2a8bf24a36f3e05855011"
+      "object": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54"
+    },
+    {
+      "path": "hia/learning_ledger_retrieval.hepta",
+      "object": "42bd0e7efbea5113c82ced25afe0620834d8c0db"
     },
     {
       "path": "hia/ledger_validation.hepta",
       "object": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350"
+    },
+    {
+      "path": "hia/tests/test_learning_ledger_retrieval_abi.py",
+      "object": "4d565944a64c1ee39012a4d0640f79ef094d3b6e"
     },
     {
       "path": "hia/tests/test_ledger_validation_abi.py",

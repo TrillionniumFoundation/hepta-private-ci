@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 
 from toolchain_identity import compiler_identity
+from native_archive_admission import admit as admit_archive
+from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 SOURCE_SHA = "36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5"
 CONTRACT_SHA = "758ffca2ba472ba7e8cd0618a92b5867c611efcdbc633d00ecae9bbafea1045e"
@@ -93,9 +95,8 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
     profile = OBJECT_PROFILES.get((compiler_revision, compiler_sha))
     require(profile is not None, "the compiler revision/fixed-point pair has no admitted object profile")
     expected_raw_sha, expected_named_sha = profile
-    require(build.get("schema") == "codex.hia.native-build.v1" and
-            build.get("status") == "built" and
-            build.get("build_mode") == "native-selfhost" and
+    source_producer = native_mode(build)
+    require(build.get("status") == "built" and
             build.get("compiler_fixed_point") is True and
             build.get("compiler_sha256") == compiler_sha,
             "a genuine complete fixed-point native build is required")
@@ -148,12 +149,15 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
             inventory["external_relocations"] == [] and inventory["entry_wrapper_bytes"] == 78,
             "the raw object differs from the admitted buffer ABI")
     compilation = component["compilation"]
-    require(compilation["status"] == "returned" and compilation["abi_status"] == 0 and
-            compilation["source_unchanged"] is True and
-            compilation["forbidden_compiler_modules_loaded"] == [] and
-            compilation["produced_sha256"] == sha256(raw) and
-            compilation["image_sha256"] == compilation["artifact_sha256"] == compiler_sha,
-            "the actual native compilation receipt differs")
+    if source_producer:
+        source_compilation(build, component, "unified_diff", directory)
+    else:
+        require(compilation["status"] == "returned" and compilation["abi_status"] == 0 and
+                compilation["source_unchanged"] is True and
+                compilation["forbidden_compiler_modules_loaded"] == [] and
+                compilation["produced_sha256"] == sha256(raw) and
+                compilation["image_sha256"] == compilation["artifact_sha256"] == compiler_sha,
+                "the actual native compilation receipt differs")
     generations = build["bootstrap_generations"]
     require([entry["case"] for entry in generations] == ["B1", "B2", "B3"],
             "all three compiler generations are required")
@@ -166,7 +170,9 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
                 entry["produced_sha256"] == sha256(image) == compiler_sha,
                 "a compiler generation does not reproduce the fixed point")
         images.append(image)
+    producer_inputs = admit_source_producer(directory, build, repo / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(directory, build, repo / "hia"))
     return [binding(path) for path in (
         source_path, contract_path, report_path, lock_path, driver, helper,
-        raw, *artifacts, *images, Path(__file__).resolve(),
+        raw, *artifacts, *images, *producer_inputs, Path(__file__).resolve(),
     )]

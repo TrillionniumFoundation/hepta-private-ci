@@ -1,0 +1,30 @@
+fn original_validate(context_plans: &ContextPlanningHostV1, key: String, plan: &CognitiveContextPlan, retrieval_context_digest: Option<Digest32>, ranker_policy_digest: Option<Digest32>) -> Result<(), CognitiveContextError> {
+    let now = Instant::now();
+    let leases = context_plans
+        .leases
+        .lock()
+        .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+    let lease = leases
+        .get(&key)
+        .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
+    if lease.expires_at <= now {
+        return Err(conflict("context plan monotonic lease expired"));
+    }
+    if lease.wire_receipt_digest != plan.plan_receipt_digest {
+        return Err(conflict("context plan receipt changed before final use"));
+    }
+    if lease.retrieval_context_digest != retrieval_context_digest {
+        return Err(conflict(
+            "context retrieval profile changed before final use",
+        ));
+    }
+    if lease.ranker_policy_digest != ranker_policy_digest {
+        return Err(conflict("context ranker policy changed before final use"));
+    }
+    if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+        return Err(conflict(
+            "context plan lease lost its authenticated binding",
+        ));
+    }
+    Ok(())
+}

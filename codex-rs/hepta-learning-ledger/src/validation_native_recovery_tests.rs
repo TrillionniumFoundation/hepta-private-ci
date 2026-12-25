@@ -46,6 +46,15 @@ fn events() -> Vec<LedgerEvent> {
     ]
 }
 
+// The retained retrieval owner keeps its original transport error category.
+fn boundary_for(event: &LedgerEvent) -> LedgerError {
+    if matches!(event, LedgerEvent::RetrievalAssignment(_)) {
+        LedgerError::InternalInvariant
+    } else {
+        LedgerError::NativeBoundary
+    }
+}
+
 fn binding() -> Digest32 {
     Digest32::of_bytes(b"native-validation-independent-owner-binding")
 }
@@ -117,7 +126,7 @@ fn native_owner_failure_never_mutates_and_historical_retry_still_replays() {
         let before = ledger.snapshot();
         assert_eq!(
             with_unavailable(|| ledger.append(event.clone())),
-            Err(LedgerError::NativeBoundary),
+            Err(boundary_for(event)),
         );
         assert_eq!(ledger.snapshot(), before);
         must(ledger.append(event.clone()));
@@ -130,7 +139,7 @@ fn native_owner_failure_never_mutates_and_historical_retry_still_replays() {
     }
     assert!(matches!(
         with_unavailable(|| LearningLedger::from_snapshot(complete.clone())),
-        Err(LedgerError::NativeBoundary),
+        Err(LedgerError::InternalInvariant),
     ));
     assert_eq!(
         must(LearningLedger::from_snapshot(complete.clone())).snapshot(),
@@ -181,7 +190,7 @@ fn native_durable_failure_preserves_bytes_and_recovery_never_truncates_on_transp
         let bytes = must(ledger.bytes_for_test());
         assert_eq!(
             with_unavailable(|| ledger.append(predecessor, event.clone())),
-            Err(DurableLedgerError::Semantic(LedgerError::NativeBoundary)),
+            Err(DurableLedgerError::Semantic(boundary_for(event))),
         );
         assert_eq!(must(ledger.snapshot()), before);
         assert_eq!(must(ledger.bytes_for_test()), bytes);
@@ -209,10 +218,7 @@ fn native_durable_failure_preserves_bytes_and_recovery_never_truncates_on_transp
             recovery,
         )
     });
-    assert!(matches!(
-        failed,
-        Err(DurableLedgerError::Semantic(LedgerError::NativeBoundary))
-    ));
+    assert!(matches!(failed, Err(DurableLedgerError::Corrupt)));
     assert_eq!(files.bytes("ledger"), with_tail);
     let restored = must(DurableLedger::recover(
         files.file("ledger"),
@@ -281,10 +287,7 @@ fn native_segmented_recovery_preserves_both_generations_and_releases_owner_on_fa
             checkpoint,
         )
     });
-    assert!(matches!(
-        failed,
-        Err(DurableLedgerError::Semantic(LedgerError::NativeBoundary))
-    ));
+    assert!(matches!(failed, Err(DurableLedgerError::Corrupt)));
     assert_eq!([files.bytes("0"), files.bytes("1")], with_tail);
     let mut restored = must(SegmentedLedger::recover(
         files.file("owner"),
@@ -301,4 +304,93 @@ fn native_segmented_recovery_preserves_both_generations_and_releases_owner_on_fa
         must(expected.append(event));
     }
     assert_eq!(actual, expected.snapshot());
+}
+
+#[test]
+fn native_outcome_recovery_preserves_transport_error_and_both_store_bytes() {
+    let rows = events();
+    let outcome_rows = [rows[0].clone(), rows[2].clone()];
+    let files = Files::new();
+    let mut durable = must(DurableLedger::create(
+        files.new_file("outcome-ledger"),
+        binding(),
+        /*max_records*/ 16,
+    ));
+    let mut head = Digest32::ZERO;
+    for event in &outcome_rows {
+        head = must(durable.append(head, event.clone())).chain_digest;
+    }
+    let snapshot = must(durable.snapshot());
+    let bytes = must(durable.bytes_for_test());
+    drop(durable);
+    files.incomplete_tail("outcome-ledger");
+    let with_tail = files.bytes("outcome-ledger");
+    let recovery = LedgerRecovery::Acknowledged(anchor(&snapshot));
+    let failed = with_unavailable(|| {
+        DurableLedger::recover(
+            files.file("outcome-ledger"),
+            binding(),
+            /*max_records*/ 16,
+            recovery,
+        )
+    });
+    assert!(matches!(
+        failed,
+        Err(DurableLedgerError::Semantic(LedgerError::NativeBoundary))
+    ));
+    assert_eq!(files.bytes("outcome-ledger"), with_tail);
+    let restored = must(DurableLedger::recover(
+        files.file("outcome-ledger"),
+        binding(),
+        /*max_records*/ 16,
+        recovery,
+    ));
+    assert_eq!(must(restored.snapshot()), snapshot);
+    drop(restored);
+    assert_eq!(files.bytes("outcome-ledger"), bytes);
+
+    let limits = LedgerSegmentLimits {
+        records: 2,
+        bytes: 4096,
+    };
+    let mut segmented = must(SegmentedLedger::create(
+        files.new_file("outcome-owner"),
+        files.new_file("outcome-segment"),
+        binding(),
+        limits,
+    ));
+    let mut head = Digest32::ZERO;
+    for event in outcome_rows {
+        head = must(segmented.append(head, event)).chain_digest;
+    }
+    let checkpoint = must(segmented.checkpoint());
+    let snapshot = must(segmented.snapshot());
+    drop(segmented);
+    let bytes = files.bytes("outcome-segment");
+    files.incomplete_tail("outcome-segment");
+    let with_tail = files.bytes("outcome-segment");
+    let failed = with_unavailable(|| {
+        SegmentedLedger::recover(
+            files.file("outcome-owner"),
+            vec![files.file("outcome-segment")],
+            binding(),
+            limits,
+            checkpoint,
+        )
+    });
+    assert!(matches!(
+        failed,
+        Err(DurableLedgerError::Semantic(LedgerError::NativeBoundary))
+    ));
+    assert_eq!(files.bytes("outcome-segment"), with_tail);
+    let restored = must(SegmentedLedger::recover(
+        files.file("outcome-owner"),
+        vec![files.file("outcome-segment")],
+        binding(),
+        limits,
+        checkpoint,
+    ));
+    assert_eq!(must(restored.snapshot()), snapshot);
+    drop(restored);
+    assert_eq!(files.bytes("outcome-segment"), bytes);
 }

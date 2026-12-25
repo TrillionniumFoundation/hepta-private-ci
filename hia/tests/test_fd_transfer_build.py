@@ -12,6 +12,11 @@ import tempfile
 from fd_admission import HIA, admit, unchanged
 from fd_build import INPUTS
 from test_build_receipt import update_field
+from native_producer_admission import fixture_inputs
+from native_archive_admission import mutation_paths, selected as archive_selected
+from native_archive_mutations import rejected_cases as rejected_archive_cases
+from native_elf_naming_admission import selected as naming_selected
+from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 
 
 def digest(raw):
@@ -40,7 +45,9 @@ def main():
             for name in ("build.json", "fd_transfer.link", "fd_transfer.namespaced.o", "fd_transfer.adapter.o",
                          "libcodex_hia_fd_transfer.a", *(f"bootstrap/B{i}.image.bin" for i in (1, 2, 3))):
                 saved[native / name] = (args.artifacts / name).read_bytes()
+            saved.update(fixture_inputs(args.artifacts, source, native))
             for path, raw in saved.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(raw)
             driver = base / "helper.rs"
             driver.write_text('include!("source/hia/cargo_build.rs");\ninclude!("source/hia/cargo_fd_build.rs");\nfn main(){link_native_fd("fd_transfer");}\n')
@@ -78,7 +85,8 @@ def main():
                 raise AssertionError("Cargo changed the captured archive")
             run("disabled-feature", True, {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows"},
                 ("CARGO_FEATURE_HIA_NATIVE", "CODEX_HIA_NATIVE_LIB_DIR", "OUT_DIR"))
-            for path, raw in saved.items():
+            for path in mutation_paths(saved, "fd_transfer"):
+                raw = saved[path]
                 if path.name != "fd_transfer.link":
                     path.write_bytes(raw + b"\n"); run("changed-" + path.name)
             receipt = native / "fd_transfer.link"
@@ -88,7 +96,7 @@ def main():
                                ("archive", "../other.a"), ("adapter_member", "policy.o"), ("revision", "0" * 40)):
                 update_field(receipt, key, value); run("wrong-field-" + key)
             for label, raw in (("extra", saved[receipt] + b"unexpected=value\n"),
-                               ("schema", saved[receipt].replace(b"fd-static-link.v1", b"static-link.v1")),
+                               ("schema", saved[receipt].replace(b"fd-static-link.", b"static-link.")),
                                ("CRLF", saved[receipt].replace(b"\n", b"\r\n"))):
                 receipt.write_bytes(raw); run("noncanonical-" + label)
             for key, value in (("status", "failed"), ("build_mode", "seed-only"), ("compiler_fixed_point", False)):
@@ -139,6 +147,10 @@ def main():
             archive.write_bytes(raw + member)
             update_field(receipt, "archive_sha256", digest(archive.read_bytes()))
             run("rehashed-extra-archive-member")
+            if archive_selected(json.loads(saved[native / "build.json"])):
+                rejected_archive_cases(native, "fd_transfer", lambda label: run(label))
+            if naming_selected(json.loads(saved[native / "build.json"])):
+                rejected_naming_cases(native, "fd_transfer", lambda label: run(label))
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

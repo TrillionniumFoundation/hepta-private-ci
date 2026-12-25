@@ -1,0 +1,299 @@
+{
+  "schema": "codex.hia.prompt-portfolio-step-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_prompt_portfolio_step",
+  "source_bytes": 12933,
+  "source_sha256": "1f30b50b73a88e79bcbde46286c6cb4eee1bc207c12d7995a4793e23acca2925",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "scope": "One numeric transition in the original optimize candidate loop; all identity, graph ownership and publication remain in Rust.",
+  "authority": "Pure bounded arithmetic over borrowed input; no state owner, clock, allocation or external effect.",
+  "source_authority": {
+    "revision": "9e8de9afcedf22bb1007bb6a8d541fbcb2c0a987",
+    "optimizer_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+    "optimizer_bytes": 11030,
+    "optimizer_sha256": "9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95",
+    "optimizer_git_blob": "3b97c8d141246be91fbf2c45c8843b4728bd9024",
+    "fixed_path": "codex-rs/hepta-types/src/fixed.rs",
+    "fixed_bytes": 5451,
+    "fixed_sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+    "whole_original_fixed_module": true,
+    "original_selection_loop_bytes_preserved": true
+  },
+  "selected_original_blocks": {
+    "disposition": {
+      "start_byte": 2263,
+      "bytes": 219,
+      "sha256": "6e1ad5f8eea0ed7b89e07c59bb16f16d1389c7661f8756261822e0dcfdb714c1"
+    },
+    "decision": {
+      "start_byte": 2484,
+      "bytes": 146,
+      "sha256": "0494fe6cd83d2c9a02f3758649d86480271ff027d443ad0f698b8eb6a266ad2e"
+    },
+    "selection_loop": {
+      "start_byte": 5225,
+      "bytes": 1830,
+      "sha256": "d68244cddc8bfcf465d5f06d17b42cae4ab656d941c7d2c115c6129b281794c6"
+    },
+    "factor_pair": {
+      "start_byte": 10081,
+      "bytes": 205,
+      "sha256": "0ecf9e314ba629e4265b51418ab92ea72afbc4ea82d830bfb23f847349c5093a"
+    },
+    "disposition_code": {
+      "start_byte": 10288,
+      "bytes": 471,
+      "sha256": "150fc64e9b404f19e791aa0607194457970801a5d481bf89c8632503a98f0be9"
+    }
+  },
+  "request_bytes": 104,
+  "output_bytes": 152,
+  "input": {
+    "encoding": "Exactly thirteen little-endian u64 words. Signed Q32 values retain their full i64 bit patterns.",
+    "words": [
+      "version=1",
+      "remaining",
+      "selected_count",
+      "maximum_selected",
+      "total_gain_raw_i64",
+      "marginal_excluded_gain_raw_i64",
+      "candidate_gain_raw_i64",
+      "candidate_cost",
+      "admitted",
+      "legal",
+      "conflict",
+      "substitute",
+      "budget"
+    ],
+    "bounds": {
+      "budget_max": 1000000,
+      "maximum_selected_min": 1,
+      "maximum_selected_max": 128,
+      "boolean_fields": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "structural_checks": [
+      "Exact 104-byte extent and version 1",
+      "remaining <= budget <= 1000000 and selected_count <= maximum_selected <= 128 with maximum_selected positive",
+      "total_gain and marginal_excluded_gain nonnegative, candidate_cost positive, all four booleans exactly 0 or 1"
+    ],
+    "candidate_gain": "Full signed i64 domain; nonpositive gain is a semantic disposition.",
+    "trailing_bytes": "Rejected."
+  },
+  "output": {
+    "exact_written_bytes": 152,
+    "words": [
+      "status",
+      "disposition",
+      "remaining",
+      "selected_count",
+      "total_gain_raw_i64",
+      "marginal_excluded_gain_raw_i64"
+    ],
+    "source_echo": {
+      "offset": 48,
+      "bytes": 104,
+      "comparison": "Every original input byte."
+    },
+    "status": {
+      "0": "Complete ordinary disposition",
+      "1": "Original checked-add Arithmetic refusal"
+    },
+    "dispositions": {
+      "0": "Selected",
+      "1": "NotAdmitted",
+      "2": "Illegal",
+      "3": "NonPositiveGain",
+      "4": "OverBudget",
+      "5": "SelectionLimit",
+      "6": "GraphConflict",
+      "7": "GraphSubstitute",
+      "8": "Arithmetic"
+    },
+    "arithmetic_refusal": "Only status 1/disposition 8, with the four original state fields unchanged.",
+    "tail": "All bytes at offsets 152 and above remain unchanged."
+  },
+  "semantic_priority": [
+    "NotAdmitted",
+    "Illegal",
+    "NonPositiveGain",
+    "GraphConflict",
+    "GraphSubstitute",
+    "SelectionLimit",
+    "OverBudget",
+    "Selected"
+  ],
+  "arithmetic": {
+    "selected": "remaining-cost, count+1 and checked original signed-Q32 total_gain+candidate_gain; marginal unchanged.",
+    "excluded_by_capacity_or_budget": "Original state except max(original marginal, positive candidate gain).",
+    "other_exclusions": "Every state field unchanged.",
+    "overflow": "The selected gain addition is checked before output stores; Arithmetic returns untouched original state and exact input echo."
+  },
+  "return_values": {
+    "complete_reply": 152,
+    "invalid_source": 4294967295,
+    "insufficient_output": 4294967294
+  },
+  "workspace": {
+    "minimum_bytes": 0,
+    "reads": false,
+    "writes": false,
+    "extra_capacity": "Accepted and completely unchanged."
+  },
+  "mutation": {
+    "source": "Read-only on every path.",
+    "validation_order": [
+      "Complete header and exact extent",
+      "Output capacity",
+      "Original semantic priority and checked arithmetic",
+      "Complete reply and echo stores"
+    ],
+    "error_paths": "Invalid source and insufficient output return without changing output or workspace.",
+    "aliasing": "The safe borrowed bridge supplies shared input and exclusive output/workspace slices."
+  },
+  "typed_host": {
+    "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native.rs",
+    "entry": "decide",
+    "reply_checks": [
+      "Exact written count 152",
+      "All 104 echoed bytes",
+      "Exact allowed status/disposition",
+      "Bounded and monotone state postconditions before caller mutation"
+    ],
+    "backend_failure": "NativeBoundary without fallback; valid original overflow remains Arithmetic.",
+    "default_owner": "Original optimize loop and original caller validation remain in the non-native branch.",
+    "target": "Existing Linux x86-64 GNU borrowed-buffer admission; no additional platform."
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6191,
+      "sha256": "56f7d677b2916749538e07d8d6e51d421894df05aaa9e8b468805707131299f6"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "bytes": 2008,
+      "sha256": "7405e3099f1f864e8a1c7f3ab73d03bd3f7fa3ea9e0a1358eb3f15133ffb3040"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "bytes": 886,
+      "sha256": "9288da648e2e3e872c8b8f14ae70abb00f94d78b2f747154f2be3893aecd5371"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "bytes": 12898,
+      "sha256": "40a65cdd4b64a7e3299e8dae96f9a3fca4d5db046734332572251a451413d2a6"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native.rs",
+      "bytes": 4882,
+      "sha256": "46c922aebc610b74834393adf14d869e92479744afb8073be7b754ccde55e30f"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+      "bytes": 14428,
+      "sha256": "8e8d736ab2b6c2060a359d380d6364603a499c933257b05e7f3fe4602187ce1a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2873,
+      "sha256": "2a7cbfa32096c48b644ba3ae73a934adfdb9208348a1fd0feb0ef63370ac0723"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 8920,
+      "sha256": "6cc8d845143774599f86da3676ea0f3156bf4af6b7ada0b1137f53a4199fd337"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 15532,
+      "sha256": "e5c20e4515a60f3f03d53916f8327cc95c4f3386babeea1192d361f24d18826a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+      "bytes": 567,
+      "sha256": "219a968d2051689d4c4f1967e0c416d38c1dd7f1911ed05cf4af32c5a2882d38"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 9781,
+      "sha256": "7760137a6a834d71a17292d600f7a13e129b390d31a0e2233a7e3f92d751e14e"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 158127,
+      "sha256": "0cefc4b18e2dfd2b8d3a302b8422e8f2607313cca82ea8753696aea0ce2f30cc"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.hepta",
+      "bytes": 12933,
+      "sha256": "1f30b50b73a88e79bcbde46286c6cb4eee1bc207c12d7995a4793e23acca2925"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+      "bytes": 11030,
+      "sha256": "9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_step_oracle.py",
+      "bytes": 8621,
+      "sha256": "0f00a74f2e0d9d47a4cc7da51b0d753a86a8fb2e472b92879a4e4783bac029be"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_step_abi.py",
+      "bytes": 10531,
+      "sha256": "01b2c9df2345cc2dbe2870ec304296033d59a63877c9601658fc25a7261a931c"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3680,
+      "sha256": "60f7d0ee720e9b2e863dd57032fbecaa444da7f33cb18f26818aaf6dce776f67"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 65877,
+      "sha256": "d9774ac8ad99cdb0759a798d21cad5a53d350e6d6e56ef53aa75934ed3460b68"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "full_component_build": "NOT_RUN",
+    "raw_current_locked_abi": "NOT_RUN",
+    "complete_default_owners": "NOT_RUN",
+    "complete_native_owners": "NOT_RUN",
+    "product_execution": "NOT_RUN",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_prompt_portfolio_step_abi.py",
+    "reference_profiles": [
+      "Original Rust checked arithmetic",
+      "Original Rust optimized arithmetic"
+    ],
+    "entry_points": [
+      "f0",
+      "codex_hia_prompt_portfolio_step"
+    ],
+    "planned_raw_calls": {
+      "corpus_cases": 8291,
+      "reference_cases": 6398,
+      "concurrent_calls_per_entry": 256,
+      "calls_per_entry": 8547,
+      "total_calls": 17094
+    },
+    "resource_budgets": "Original cold 180+3, component, raw oracle 120, complete owner and HNMF budgets remain unchanged."
+  }
+}

@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "f4f05b925988c11c7a7d439b99a6efe9e55b311e",
-    "tree": "b18232e4d189f8c8d2e2d9902245b5b329fbb5c2"
+    "commit": "650ded3909799086d3791e7aff45b0c99251966f",
+    "tree": "c5ee852f175e83bfc1d46dd7e27d5480ec8a1c43"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "inference.worker",
@@ -118,7 +118,6 @@
       },
       "nativeSymbol": "pub async fn retained_retrieval_outcome_relation(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
-      "sourcePathExists": true,
       "state": "source_implemented_read_only_retained_evidence_not_deployment_qualified",
       "authority": "none",
       "delegatedCallees": [
@@ -145,12 +144,377 @@
           "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
         }
       ],
-      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required."
+      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "run_intelligence_with_retrieval_durable_learning",
+      "designOperation": "run_intelligence_with_retrieval_durable_learning",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+        "symbol": "pub async fn run_intelligence_with_retrieval_durable_learning(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub async fn run_intelligence_with_retrieval_durable_learning(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector.rs",
+          "symbol": "pub(super) async fn retain_acknowledged_selector("
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
+          "symbol": "pub(super) async fn prepare_durable_capture("
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+          "symbol": "pub fn current_native_retrieval_assignment_terminal(",
+          "ownerModule": "inference.control"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
+          "symbol": "pub(in crate::shared_terminal_runtime) async fn commit_native_retrieval_terminal(",
+          "ownerModule": "runtime.agentd"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_learning_tests.rs",
+        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
+        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs"
+      ],
+      "sourceSemantics": "An explicit retrieval capture profile retains the original negotiated serving ACK before dispatch, then requires the actual owner-recorded Started and terminal plus fresh original retrieval-owner evidence before preparing a V2 capture. The ordinary V1 profile and the existing send/abort/terminal authorities remain unchanged. Prepared relation bytes are journaled before the original Observer signatures and existing learning-owner commit; retries reconcile acknowledged capture records without another provider submission or writer. Physical output, retrieval exposure and independent evaluation targets remain distinct facts. The existing infer-worker-host consumer reaches cognitive_context_delivery through Agentd. The hia-native feature continues to forward codex-hepta-agentd/hia-native at that existing Cargo link site; this route does not create a second native owner or grant product qualification.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "acquire_neuron_feature_grant_v2",
+      "designOperation": "acquire_neuron_feature_grant_v2",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+        "symbol": "pub async fn acquire_neuron_feature_v2(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub async fn acquire_neuron_feature_v2(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs",
+          "symbol": "NeuronFeatureGrantProposalV2",
+          "role": "source_declaration"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs"
+      ],
+      "sourceSemantics": "The configured Unix final-use client sends the complete versioned neuron.feature.acquire.v2 proposal once, validates the exact response operation, schema, plan binding, grant epoch and deadline, and applies actual revocation updates to the existing verifier. It returns an unclaimed signed grant; the original worker remains the sole claimant. Denied, unsupported, malformed and old-schema responses remain typed failures, with no legacy fallback, signing authority or model execution.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "run_authorized_neuron_feature_v2",
+      "designOperation": "run_authorized_neuron_feature_v2",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+        "symbol": "pub fn run_authorized_feature_v2<",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn run_authorized_feature_v2<",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+          "symbol": "pub fn run_authorized<",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+          "symbol": "pub fn begin_neuron_feature(",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.control"
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+          "symbol": "pub fn record_neuron_feature_observation(",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.control"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs"
+      ],
+      "sourceSemantics": "Borrow the exact ordinary Assigned control owner, frozen V2 plan and signed grant. The original microbatch worker owns the sole claim, live revocation fence and worker intent; its feature bridge syncs the control intent, rechecks the real deadline after that write, invokes the actual backend, and persists the complete control receipt before the terminal worker metric. Existing facts force reconciliation instead of redispatch. The original reservation and economic settlement remain separate.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "recover_neuron_feature_v2",
+      "designOperation": "recover_neuron_feature_v2",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+        "symbol": "pub fn recover_neuron_feature_v2(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn recover_neuron_feature_v2(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "state": "source_implemented_read_only_two_owner_reconciliation_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+          "symbol": "pub fn neuron_feature_record(",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.control"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/metrics.rs",
+          "symbol": "pub fn recorded_execution(",
+          "role": "supporting_algorithm",
+          "ownerModule": "neuron.runtime"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs"
+      ],
+      "sourceSemantics": "Reconcile only historical facts from the existing control and worker metrics owners. The complete control receipt must match the original plan/runtime and a terminal worker execution digest with a real preceding dispatch intent. Missing, mismatched, poisoned or partial facts cannot become success or a retry license. Recovery performs no grant acquisition, claim, backend call, append or ordinary-budget release.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "load_sequence_reader_artifact",
+      "designOperation": "load_sequence_reader_artifact",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+        "symbol": "pub fn load(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn load(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "state": "source_implemented_bounded_artifact_input_not_execution_authority",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+          "symbol": "SequenceCellHeadV3",
+          "role": "source_declaration"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs"
+      ],
+      "sourceSemantics": "Load the bounded strict Sequence Reader head document from a host-opened regular file, compare the supplied selected digest with the exact bytes read, and validate the original Q24 head parameters and modality. The resulting immutable head retains no pathname and does not reread changed bytes during execution. Byte integrity and numerical compatibility do not establish independent artifact provenance, current selection, permission or learning qualification.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "bootstrap_sequence_reader_runtime",
+      "designOperation": "bootstrap_sequence_reader_runtime",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
+        "symbol": "pub fn bootstrap(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn bootstrap(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
+      "state": "source_implemented_linux_executable_identity_not_execution_authority",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs::actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs"
+      ],
+      "sourceSemantics": "On Linux, boundedly read the actual /proc/self/exe image and compare its digest with the independent protected host selection on every bootstrap. Cache only the observed image bytes; bind the original four source fingerprints and fixed scalar CPU Q24 profile separately. Other platforms reject without source-only fallback. The OS/architecture profile is not unique hardware attestation, and neither executable identity nor PID grants Cell/Circuit or execution authority.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "bind_sequence_reader_provider",
+      "designOperation": "bind_sequence_reader_provider",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+        "symbol": "pub fn bind(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn bind(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "state": "source_implemented_bounded_immutable_provider_input_not_execution_authority",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+          "symbol": "LoadedSequenceHeadV1",
+          "role": "source_declaration"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
+          "symbol": "SequenceReaderRuntimeV1",
+          "role": "source_declaration"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+          "symbol": "ImmutableFeatureSequenceV3",
+          "role": "source_declaration"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs"
+      ],
+      "sourceSemantics": "Bind the already loaded head, original immutable feature sequence and independently selected executable profile without executing them. Preserve the complete original mask, coordinates, identity, content and expiry, the 512-value wire ceiling and protected attention-work limit; do not truncate, pool or widen inputs. The frozen plan retains exact subject, scope, NDU and generation bindings. Expired material may reconstruct historical plans, but every new numerical execution rechecks real-time expiry. The scalar drive/zero-prediction profile, process RSS sample and known logical vector allocations are not a general learned head, model-residency proof or peak-memory measurement.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "run_existing_sequence_reader",
+      "designOperation": "run_existing_sequence_reader",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+        "symbol": "pub async fn run_existing(",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub async fn run_existing(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs",
+          "symbol": "AcquisitionFenceV2",
+          "role": "source_declaration"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+          "symbol": "pub async fn acquire_neuron_feature_v2(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+          "symbol": "pub fn run_authorized(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+          "symbol": "pub fn recover_neuron_feature_v2(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs"
+      ],
+      "sourceSemantics": "Use the existing configured authorizer/worker and borrowed Assigned control owner. Before polling the issuer, independently lock and sync the original request acquisition file; then acquire once, reconstruct the same full plan after the await, and dispatch the held numerical provider through the original authorized worker. Exact two-WAL completion returns read-only recovery, while any incomplete acquisition, intent, denial, cancellation or uncertain write remains reconcile-only. The host must retain the same stable file and source/lease/resource authorities. This opt-in composition does not reserve or assign work, settle tokens, activate Agentd, or make the three journals one atomic transaction.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "dispatch_prepared_cell_sequence",
+      "designOperation": "dispatch_prepared_cell_sequence",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "symbol": "pub async fn dispatch_prepared_cell<",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub async fn dispatch_prepared_cell<",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
+          "symbol": "pub fn freeze_cell_plan(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+          "symbol": "pub fn admit_deferred_step(",
+          "role": "supporting_algorithm",
+          "ownerModule": "neuron.runtime"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+          "symbol": "pub fn sample_deferred_dispatch(",
+          "role": "supporting_algorithm",
+          "ownerModule": "neuron.runtime"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+          "symbol": "pub fn record_deferred_dispatch(",
+          "role": "supporting_algorithm",
+          "ownerModule": "neuron.runtime"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+          "symbol": "async fn run_existing_material<",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs"
+      ],
+      "sourceSemantics": "Consume the opaque preparation from the existing complete Cell cohort, validate its original encoded input, scope/NDU and the already Assigned ordinary owner, and append original Cell pending state with unknown queue cost before asynchronous acquisition. After both worker/control intents, sample the original Cell clock immediately before real Q24 arithmetic; persist that exact sample after synchronous return even on failure. Only matching original two-WAL readback reaches the original Cell decision/commit. The fixed scalar-axis readout is an explicit new profile, not a relabelled generic receipt; cancellation cannot invent queue cost or authorize redispatch.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "recover_cell_sequence",
+      "designOperation": "recover_cell_sequence",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "symbol": "pub fn recover_cell_step<",
+        "buildTarget": "codex-hepta-infer-worker-host"
+      },
+      "nativeSymbol": "pub fn recover_cell_step<",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+          "symbol": "pub fn recover_neuron_feature_v2(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+          "symbol": "pub fn recover_step(",
+          "role": "supporting_algorithm",
+          "ownerModule": "neuron.runtime"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs"
+      ],
+      "sourceSemantics": "Read only the exact original control/worker numerical facts and hand them to CellPopulationRunV1 recovery under the unchanged cohort, witness and clock epoch. Exact completed Cell retries return the stored receipt without contacting source, issuer or worker. Matching pending work may complete the original Cell decision/commit; missing output or queue measurements remain pending. No source adoption, new grant, model computation, reset or ordinary-budget release is authorized by recovery.",
+      "sourcePathExists": true
     }
   ],
   "repositoryControlledGaps": [
-    "Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.",
-    "Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss."
+    "The bounded local CPU Sequence Reader now binds actual selected artifact bytes and the running executable, but isolated worker deployment and independent current model provenance, device and memory-grant authority remain required before claiming isolated local inference.",
+    "Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss.",
+    "Compose the opt-in Sequence Reader and staged Cell bridge with the ordinary Agentd run lifecycle and real current principal/purpose, source, Cell/Circuit lease, reservation/assignment and eventual token-settlement owners; the new plan and host APIs do not establish those authorities.",
+    "Qualify the independent issuer, stable request-to-acquisition-file custody and original two-WAL reconciliation on the actual target process lifecycle; same-process fixture reopening and a software CPU profile are not deployed-process or hardware attestation.",
+    "Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference."
   ],
   "externalEvidenceGates": [
     "identified real weights/tokenizer/runtime/device",

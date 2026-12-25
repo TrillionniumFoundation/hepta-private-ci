@@ -670,6 +670,7 @@ impl DriverHost {
             current.generation,
             AgentLifecycle::Draining,
         )?;
+        drain_current_runtime(&self.identity).await?;
         self.registry.compare_and_transition(
             &self.identity.agent_id,
             draining.generation,
@@ -688,6 +689,12 @@ impl DriverHost {
         // otherwise idle external authorization endpoint retains no new work.
         self.issuer.abort();
         let _ = self.issuer.await;
+        require_runtime_owner_locks_released(&self.identity)?;
+        // This replay donor belongs to the fixture, not the cold Agentd owner.
+        // Await its SQLite workers before the caller freezes the cold write set.
+        let replay_source = Arc::try_unwrap(self.replay_source)
+            .map_err(|_| "retired runtime still retains the replay source owner")?;
+        replay_source.close().await;
         Ok(self.root.keep())
     }
 
@@ -697,6 +704,59 @@ impl DriverHost {
         self.issuer.abort();
         let _ = self.issuer.await;
     }
+}
+
+/// Await the existing owner acknowledgement before the Fleet stop fence.
+/// A joined outer task does not acknowledge separately spawned inner owners.
+pub(super) async fn drain_current_runtime(identity: &AgentdIdentity) -> TestResult<()> {
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id.clone(),
+        identity.spawn_generation,
+    )?;
+    tokio::time::timeout(Duration::from_secs(10), async {
+        loop {
+            let observed = client.drain().await?;
+            if observed.lifecycle != AgentLifecycle::Draining
+                || observed.fenced
+                || !observed.admission_closed
+            {
+                return Err("original runtime drain did not close current admission".into());
+            }
+            if observed.drained {
+                if observed.running_turns != 0 {
+                    return Err("original runtime acknowledged drain with running turns".into());
+                }
+                return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+            }
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+    })
+    .await
+    .map_err(|error| format!("original runtime drain acknowledgement exceeded 10s: {error}"))?
+}
+
+/// Probe existing files after the original runtime has joined. This never
+/// unlinks a lock, opens another store, or certifies an external effect.
+pub(super) fn require_runtime_owner_locks_released(identity: &AgentdIdentity) -> TestResult<()> {
+    let paths = [
+        identity.layout.writer_lock().to_path_buf(),
+        identity.run_root.join("prompt-runtime/prompt-runtime.lock"),
+    ];
+    for path in paths {
+        let owner_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)?;
+        owner_lock.try_lock().map_err(|error| {
+            format!(
+                "original runtime owner lock remains held: {}: {error}",
+                path.display()
+            )
+        })?;
+        owner_lock.unlock()?;
+    }
+    Ok(())
 }
 
 async fn admit(
@@ -911,4 +971,76 @@ async fn seed_replay(
         )
         .await?;
     Ok(granted)
+}
+
+#[cfg(test)]
+mod retirement_tests {
+    use super::*;
+
+    fn fixture() -> TestResult<(
+        tempfile::TempDir,
+        AgentdIdentity,
+        std::fs::File,
+        std::fs::File,
+    )> {
+        let root = tempfile::tempdir()?;
+        let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
+        let fleet_root = HeptaFleetRoot::parse(root.path().join("fleet"))?;
+        let layout = fleet_root.layout().agent(&agent_id);
+        let identity = AgentdIdentity {
+            agent_id,
+            workspace: root.path().join("workspace"),
+            home_root: layout.home_root().to_path_buf(),
+            run_root: layout.run_root().to_path_buf(),
+            control_socket: layout.agentd_control_socket().to_path_buf(),
+            app_server_socket: layout.app_server_socket().to_path_buf(),
+            layout,
+            spawn_generation: 1,
+            fleet_root: fleet_root.as_path().to_path_buf(),
+            resources: ResourceBudget::local_default(),
+        };
+        let writer_path = identity.layout.writer_lock();
+        let prompt_path = identity.run_root.join("prompt-runtime/prompt-runtime.lock");
+        for path in [writer_path, prompt_path.as_path()] {
+            std::fs::create_dir_all(path.parent().ok_or("lock parent missing")?)?;
+        }
+        let writer = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(writer_path)?;
+        let prompt = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(prompt_path)?;
+        Ok((root, identity, writer, prompt))
+    }
+
+    #[test]
+    fn retirement_probe_rejects_a_live_prompt_runtime_owner() -> TestResult<()> {
+        let (_root, identity, _writer, prompt) = fixture()?;
+        prompt.try_lock()?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        prompt.unlock()?;
+        require_runtime_owner_locks_released(&identity)?;
+        assert_eq!(prompt.metadata()?.len(), 0);
+        Ok(())
+    }
+
+    #[test]
+    fn retirement_probe_requires_daemon_release_and_both_existing_lock_files() -> TestResult<()> {
+        let (_root, identity, writer, prompt) = fixture()?;
+        writer.try_lock()?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        writer.unlock()?;
+        require_runtime_owner_locks_released(&identity)?;
+        drop(prompt);
+        let prompt_path = identity.run_root.join("prompt-runtime/prompt-runtime.lock");
+        std::fs::remove_file(&prompt_path)?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        assert!(!prompt_path.exists());
+        assert_eq!(writer.metadata()?.len(), 0);
+        Ok(())
+    }
 }

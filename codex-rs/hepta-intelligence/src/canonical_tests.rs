@@ -370,3 +370,50 @@ fn legal_candidate_set_rejects_replay_identity_with_duplicate_semantics() {
 
 #[path = "canonical_continuation_tests.rs"]
 mod continuation_tests;
+
+#[test]
+fn historical_digest_identity_replays_the_original_chain_without_owner_calls() {
+    let request = request();
+    let snapshot = request.snapshot.clone();
+    let mut oracle = Oracle::new(&snapshot);
+    let mut ports = Ports::new();
+    let CanonicalRunOutcomeV1::Ready(envelope) =
+        prepare_intelligence_run(request, &mut ports, &mut oracle)
+            .expect("actual original seven-stage fixture")
+    else {
+        panic!("ready");
+    };
+    let calls = ports.calls.clone();
+    let freshness_calls = oracle.calls.clone();
+    let objective_output = digest("objective.compiler:ObjectiveValidated");
+    envelope
+        .verify_historical_identity(&snapshot, objective_output)
+        .expect("original identity");
+    assert!(
+        envelope
+            .verify_historical_identity(&snapshot, snapshot.objective_digest())
+            .is_err(),
+        "the fixture port output differs from the Objective subject digest"
+    );
+    for field in 0..8 {
+        let mut changed = envelope.clone();
+        match field {
+            0 => changed.trace_digest = digest("wrong request trace"),
+            1 => changed.snapshot_digest = digest("wrong artifact snapshot"),
+            2 => changed.envelope_digest = digest("wrong compilation"),
+            3 => changed.context_binding_digest = digest("wrong context binding"),
+            4 => changed.context_receipt_digest = digest("wrong context"),
+            5 => changed.decision.decision_digest = digest("wrong decision"),
+            6 => changed.utility_receipt_digest = digest("wrong actual utility output"),
+            _ => changed.decision.run_id = id("another-run"),
+        }
+        assert!(
+            changed
+                .verify_historical_identity(&snapshot, objective_output)
+                .is_err(),
+            "field {field}"
+        );
+    }
+    assert_eq!(ports.calls, calls);
+    assert_eq!(oracle.calls, freshness_calls);
+}

@@ -196,6 +196,21 @@ fn sign(
     evidence
 }
 
+// Read through the same locked descriptions: Windows excludes a second handle.
+// This is test-only and leaves both owner cursors and writer exclusion unchanged.
+impl LedgerWriter {
+    fn durable_bytes_for_test(&self) -> std::io::Result<(Vec<u8>, Vec<u8>)> {
+        match &self.backend {
+            LedgerBackend::Durable(ledger) => {
+                Ok((ledger.bytes_for_test()?, self.witness.bytes_for_test()?))
+            }
+            LedgerBackend::Segmented(_) => {
+                Err(std::io::Error::other("fixture requires a durable backend"))
+            }
+        }
+    }
+}
+
 struct Fixture {
     root: PathBuf,
 }

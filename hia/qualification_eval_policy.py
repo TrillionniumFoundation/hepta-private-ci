@@ -392,7 +392,7 @@ def admit_execution(data, selection, cases, log, source):
     plain = re.sub(r"\x1b\[[0-9;:]*m", "", log)
     summaries = re.findall(
         r"^\s*Summary\s+\[[^\]\n]+\]\s+(\d+) tests run:\s*"
-        r"(\d+) passed,\s*(\d+) skipped\s*$", plain, re.MULTILINE)
+        r"(\d+) passed(?: \(\d+ slow\))?,\s*(\d+) skipped\s*$", plain, re.MULTILINE)
     headers = re.findall(r"^\s*Summary\b[^\n]*$", plain, re.MULTILINE)
     expected_count = str(len(selection["selected_test_ids"]))
     require(len(headers) == 1 and len(summaries) == 1

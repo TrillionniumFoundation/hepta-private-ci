@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "efe7a4289c11a6bc4de859512e697159f4e0a777",
-    "tree": "883b5ee605805651c6dd28cb558f6207cbcdbcf1"
+    "commit": "005162dc9eb5e3eb22764537e8b7112587cc131d",
+    "tree": "bc91ffe167c894cd2feb70485782fd64d8d49d4b"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "prompt.optimizer",
@@ -27,11 +27,29 @@
       "sourcePath": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+        "hia/tests/test_prompt_portfolio_step_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "optimize",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native.rs",
+          "symbol": "decide"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+          "symbol": "prompt_portfolio_step"
+        },
+        {
+          "path": "hia/prompt_portfolio_step.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With hia-native selected, the existing optimize owner delegates only each bounded numeric portfolio step through the private typed adapter and borrowed-buffer HIA bridge. The original Rust owner retains complete request validation, candidate and factor identities, BTreeSet graph membership, decision ordering, receipt construction and real digests. The HIA step preserves admission, legality, nonpositive gain, graph conflict, graph substitute, selection limit and budget priority, exact Q32 checked gain addition and marginal excluded gain. The typed adapter checks the complete 152-byte reply, all 104 echoed input bytes, status and state postconditions before caller-owned state changes. Original arithmetic overflow remains Arithmetic; transport or malformed replies become NativeBoundary without fallback. The default branch retains the original selection loop. This pure computation adds no writer, authority, default activation or product qualification."
     },
     {
       "operation": "calculate_local_shadow",
@@ -67,5 +85,32 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-prompt-optimizer"
+  ],
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "005162dc9eb5e3eb22764537e8b7112587cc131d",
+    "tree": "bc91ffe167c894cd2feb70485782fd64d8d49d4b"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/hepta-prompt-optimizer",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/borrowed.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+    "hia/BUILD.bazel",
+    "hia/joint_module_roles.json",
+    "hia/prompt_portfolio_step.buffer_contract.json",
+    "hia/prompt_portfolio_step.hepta",
+    "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+    "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+    "hia/tests/prompt_portfolio_step_oracle.py",
+    "hia/tests/test_prompt_portfolio_step_abi.py",
+    "hia/toolchain.json",
+    "hia/validate.py"
   ]
 }

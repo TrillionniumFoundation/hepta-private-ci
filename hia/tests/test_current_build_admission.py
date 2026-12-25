@@ -6,6 +6,14 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from native_producer_admission import native_mode
+from native_archive_admission import selected as archive_selected
+from native_archive_mutations import rejected_cases as rejected_archive_cases
+from native_elf_naming_admission import selected as naming_selected
+from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
+from native_elf_shared_admission import selected as shared_selected
+from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
+from native_source_layout_mutations import selected as layout_selected, rejected_cases as rejected_layout_cases
 from test_network_host_abi import native_inputs
 from unified_diff_abi.admission import admit
 
@@ -89,6 +97,38 @@ def main():
                    lambda raw: raw.replace(b"mode=native-selfhost", b"mode=seed-only"))
             damage("changed-unified-machine-object", artifacts / "unified_diff.o",
                    lambda raw: bytes([raw[0] ^ 1]) + raw[1:], unified)
+            if native_mode(original):
+                for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
+                             "selection.json", "sources.hiapack", "result.hiapack", "producer-receipt.json"):
+                    damage("changed-native-producer-" + name, artifacts / "native-producer" / name,
+                           lambda raw: raw + b"\n")
+                producer_path = artifacts / "native-producer/producer-receipt.json"
+                for key, value in (("budget_cpu_seconds", 11), ("seals", 0), ("returncode", 18)):
+                    producer_raw = producer_path.read_bytes()
+                    build_raw = (artifacts / "build.json").read_bytes()
+                    try:
+                        data = json.loads(producer_raw); data[key] = value
+                        producer_path.write_text(json.dumps(data, indent=2) + "\n")
+                        build = json.loads(build_raw)
+                        build["native_producer_receipt_sha256"] = hashlib.sha256(producer_path.read_bytes()).hexdigest()
+                        (artifacts / "build.json").write_text(json.dumps(build, indent=2) + "\n")
+                        check("rehashed-producer-" + key, network, False)
+                    finally:
+                        producer_path.write_bytes(producer_raw)
+                        (artifacts / "build.json").write_bytes(build_raw)
+            if archive_selected(original):
+                rejected_archive_cases(artifacts, "network_host",
+                                       lambda name: check(name, network, False))
+            if naming_selected(original):
+                rejected_naming_cases(artifacts, "network_host",
+                                      lambda name: check(name, network, False))
+            if shared_selected(original):
+                rejected_shared_cases(artifacts, "network_host",
+                                      lambda name: check(name, network, False))
+            if layout_selected(original):
+                check("source-layout-unchanged", network, True)
+                rejected_layout_cases(artifacts, "network_host",
+                                      lambda name: check(name, network, False))
             report["bootstrap_sha256"] = original["compiler_sha256"]
             report["build_report_sha256"] = hashlib.sha256(
                 (args.artifacts / "build.json").read_bytes()).hexdigest()

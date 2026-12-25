@@ -686,6 +686,7 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         let mut other = evicted.clone();
         let receipt = Digest32::of_bytes(&index.to_be_bytes()).to_string();
         other.plan.as_mut().unwrap().plan_receipt_digest = receipt.clone();
+        other.plan.as_mut().unwrap().evaluated_context_digest = receipt.clone();
         let mut lease = base_lease.clone();
         lease.wire_receipt_digest = receipt.clone();
         lease.authenticated_receipt_digest = receipt.parse().unwrap();

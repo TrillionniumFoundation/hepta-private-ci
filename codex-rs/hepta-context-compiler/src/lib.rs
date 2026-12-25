@@ -13,17 +13,25 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+mod artifact_tokenizer;
 mod candidate_bound;
 #[cfg(feature = "hia-native")]
 mod context_v1_selection_native;
+mod generation_tokenizer;
 mod provider_request;
 mod requirements;
 mod v2;
 mod wire;
 
+pub use artifact_tokenizer::ExactTokenizerArtifactRuntimeV1;
+pub use artifact_tokenizer::ExactTokenizerArtifactV1;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use generation_tokenizer::GenerationTokenizerArtifactRuntimeV1;
+pub use generation_tokenizer::GenerationTokenizerArtifactV1;
+pub use generation_tokenizer::GenerationTokenizerAttemptReadinessV1;
+pub use generation_tokenizer::GenerationTokenizerSelectionV1;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
@@ -45,8 +53,11 @@ pub use provider_request::ProviderRequestSegmentKindV2;
 pub use provider_request::ProviderRequestSegmentMapV2;
 pub use provider_request::ProviderRequestSegmentV2;
 pub use provider_request::VerifiedAdmissionSnapshotSuccessorV2;
+pub use provider_request::canonical_context_text_serializer_digest_v3;
+pub use provider_request::canonical_context_text_template_digest_v3;
 pub use provider_request::prepare_provider_bound_delivery_v2;
 pub use provider_request::record_canonical_serialization_v2;
+pub use provider_request::record_canonical_text_serialization_v3;
 pub use provider_request::verify_typed_admission_snapshot_successor_v2;
 pub use requirements::CompilationRequirementsV1;
 pub use requirements::MandatoryContextGroup;

@@ -59,6 +59,7 @@ pub enum EngramPopulationV1 {
     MetaMemory,
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 impl EngramPopulationV1 {
     const ALL: [Self; 7] = [
         Self::SensoryTrace,
@@ -467,31 +468,36 @@ impl EngramResourceReceiptV1 {
     }
 
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
-        if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
-            return Err(EngramErrorV1::SettlingStepLimitExceeded);
-        }
-        let candidate_records =
-            usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let expanded_nodes =
-            usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let traversed_synapses =
-            usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let active_nodes =
-            usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
-            return Err(EngramErrorV1::PolicyBoundExceeded);
-        }
-        if expanded_nodes > MAX_ENGRAM_NODES {
-            return Err(EngramErrorV1::NodeLimitExceeded);
-        }
-        if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
-            return Err(EngramErrorV1::ActiveNodeLimitExceeded);
-        }
-        let maximum_traversals = MAX_ENGRAM_SYNAPSES
-            .checked_mul(usize::from(self.settling_steps))
-            .ok_or(EngramErrorV1::Arithmetic)?;
-        if traversed_synapses > maximum_traversals {
-            return Err(EngramErrorV1::SynapseLimitExceeded);
+        #[cfg(feature = "hia-native")]
+        resource_budget::validate(self)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
+                return Err(EngramErrorV1::SettlingStepLimitExceeded);
+            }
+            let candidate_records =
+                usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let expanded_nodes =
+                usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let traversed_synapses =
+                usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let active_nodes =
+                usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
+                return Err(EngramErrorV1::PolicyBoundExceeded);
+            }
+            if expanded_nodes > MAX_ENGRAM_NODES {
+                return Err(EngramErrorV1::NodeLimitExceeded);
+            }
+            if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
+                return Err(EngramErrorV1::ActiveNodeLimitExceeded);
+            }
+            let maximum_traversals = MAX_ENGRAM_SYNAPSES
+                .checked_mul(usize::from(self.settling_steps))
+                .ok_or(EngramErrorV1::Arithmetic)?;
+            if traversed_synapses > maximum_traversals {
+                return Err(EngramErrorV1::SynapseLimitExceeded);
+            }
         }
         if self.receipt_digest != self.compute_digest() {
             return Err(EngramErrorV1::DigestMismatch("engram_resource"));
@@ -648,7 +654,7 @@ impl EngramRecallReceiptV1 {
         {
             return Err(EngramErrorV1::NonCanonical("engram_resources"));
         }
-        let expected_coverage = ratio_probability(
+        let expected_coverage = coverage::probability(
             self.selected_support.len(),
             usize::try_from(self.resources.candidate_records)
                 .map_err(|_| EngramErrorV1::Arithmetic)?,
@@ -656,7 +662,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != active_confidence(&self.active_nodes)? {
+        if self.confidence != confidence::probability(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -952,8 +958,8 @@ pub fn settle_engram(
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect::<Vec<_>>();
-    let coverage = ratio_probability(selected_support.len(), candidate_scores.len())?;
-    let confidence = active_confidence(&active_nodes)?;
+    let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
+    let confidence = confidence::probability(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
         expanded_nodes: u32::try_from(expanded.len()).unwrap_or(u32::MAX),
@@ -1278,6 +1284,7 @@ fn contribution(edge: &SynapseV1, source: FixedQ32) -> Result<FixedQ32, EngramEr
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn sparse_select(
     nodes: &[EngramNodeV1],
     raw: &[FixedQ32],
@@ -1355,6 +1362,7 @@ fn active_support_strength(
     values
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1> {
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
@@ -1383,6 +1391,7 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn ratio_probability(
     numerator: usize,
     denominator: usize,
@@ -1414,6 +1423,7 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     Ok(FixedQ32::from_raw(value.raw().abs()))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
     let raw = i128::from(value.raw())
         .checked_mul(i128::try_from(scalar).map_err(|_| EngramErrorV1::Arithmetic)?)
@@ -1533,6 +1543,22 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
     }
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "engram_sparse_selection.rs"]
+mod sparse_selection;
+#[cfg(feature = "hia-native")]
+use sparse_selection::select as sparse_select;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_resource_budget.rs"]
+mod resource_budget;
+
 #[cfg(test)]
 #[path = "engram_tests.rs"]
 mod tests;
+
+#[path = "engram_coverage.rs"]
+mod coverage;
+
+#[path = "engram_confidence.rs"]
+mod confidence;

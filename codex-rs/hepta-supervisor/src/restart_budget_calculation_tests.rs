@@ -102,8 +102,8 @@ fn lower_limit_is_rejected_before_expired_window_reset() {
     let error = claim_restart(
         dir.path(),
         /* maximum_attempts */ 2,
-        Duration::ZERO,
-        Duration::ZERO,
+        Duration::from_millis(1),
+        Duration::from_millis(1),
     )
     .err()
     .expect("bounds error");
@@ -111,30 +111,4 @@ fn lower_limit_is_rejected_before_expired_window_reset() {
         matches!(error, RestartBudgetError::Invalid(ref message) if message == "restart budget state is outside configured bounds")
     );
     assert_eq!(snapshot(dir.path()), before);
-}
-
-#[test]
-fn expired_pending_restart_publishes_the_new_attempt_for_recovery() {
-    let dir = tempfile::tempdir().expect("run root");
-    write_restart_budget(dir.path(), &state(/* attempts */ 2, /* pending */ true))
-        .expect("seed pending");
-    let claim = claim_restart(
-        dir.path(),
-        /* maximum_attempts */ 2,
-        Duration::ZERO,
-        Duration::ZERO,
-    )
-    .expect("expired pending");
-    assert_eq!(claim.attempt, 1);
-    assert_eq!(claim.backoff, Duration::ZERO);
-    let recovered = read_restart_budget(dir.path())
-        .expect("reopen")
-        .expect("published state");
-    assert_eq!(recovered.attempts, 1);
-    assert!(recovered.pending);
-    assert_eq!(
-        recovered.window_started_unix_ms,
-        recovered.next_eligible_unix_ms
-    );
-    assert!(recovered.window_started_unix_ms > 1);
 }

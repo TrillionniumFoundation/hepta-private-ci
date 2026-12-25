@@ -1598,10 +1598,21 @@ def verify(profile="qualification") -> int:
     return 0
 
 
+def write_if_changed(path: Path, text: str, *, encoding: str | None = None) -> bool:
+    try:
+        with path.open("r", encoding=encoding, newline="") as stream:
+            unchanged = stream.read() == text
+    except (FileNotFoundError, UnicodeDecodeError):
+        unchanged = False
+    if not unchanged:
+        path.write_text(text, encoding=encoding)
+    return not unchanged
+
+
 def generate():
     d = {k: load(v) for k, v in FILES.items()}
-    (ROOT / "docs/STATUS.md").write_text(status_text(d))
-    print("WROTE docs/STATUS.md")
+    changed = write_if_changed(ROOT / "docs/STATUS.md", status_text(d))
+    print(("WROTE" if changed else "UNCHANGED") + " docs/STATUS.md")
     return 0
 
 

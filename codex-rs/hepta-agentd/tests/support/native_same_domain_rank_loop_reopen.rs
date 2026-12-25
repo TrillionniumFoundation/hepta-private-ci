@@ -236,7 +236,7 @@ pub(super) async fn query(
     codex_utils_home_dir::set_process_codex_home_override(AbsolutePathBuf::from_absolute_path(
         identity.home_root.clone(),
     )?)?;
-    let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+    let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
         config,
         Arg0DispatchPaths {
             codex_self_exe: Some(executable()?),
@@ -329,6 +329,9 @@ pub(super) async fn query(
                 );
             }
         };
+        if ending.lifecycle == AgentLifecycle::Draining {
+            super::host::drain_current_runtime(&identity).await?;
+        }
         fleet.compare_and_transition(owner, ending.generation, AgentLifecycle::Stopped)?;
         match (&mut runtime).await? {
             Err(AgentdError::GenerationFenced(_)) => {}
@@ -349,12 +352,7 @@ pub(super) async fn query(
     }
     let final_state = fleet.load_agent(owner)?.lifecycle;
     assert_eq!(final_state.lifecycle, AgentLifecycle::Stopped);
-    let owner_lock = std::fs::OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(identity.layout.writer_lock())?;
-    owner_lock.try_lock()?;
-    owner_lock.unlock()?;
+    super::host::require_runtime_owner_locks_released(&identity)?;
     let mut result = result?;
     result["fleet_after"] = json!(final_state.generation);
     result["original_owner_lock_released"] = json!(true);

@@ -3,6 +3,18 @@ use std::collections::BTreeMap;
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_deadline_native.rs"]
+mod deadline_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_transition_native.rs"]
+mod transition_native;
+
+#[path = "lane_b_memory_input.rs"]
+mod memory_input;
+pub(crate) use memory_input::CurrentRunMemoryInputV1;
+
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
 const MAX_CANCEL_REASON_BYTES: usize = 512;
@@ -127,11 +139,13 @@ pub enum AgentRunError {
     ContextRequired,
     TerminalObservationRequired,
     ArithmeticOverflow,
+    NativeBoundary,
     InvalidRunStart(&'static str),
 }
 
 #[derive(Clone, Debug)]
 struct RunRecord {
+    approved_memory_input: Option<memory_input::ApprovedMemoryInputV1>,
     snapshot: RunSnapshot,
     revision: u64,
     phase: RunPhase,
@@ -153,6 +167,7 @@ pub struct AgentRunCoordinator {
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
+    next_memory_input_incarnation: u64,
 }
 
 impl AgentRunCoordinator {
@@ -172,6 +187,7 @@ impl AgentRunCoordinator {
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
+            next_memory_input_incarnation: 1,
         })
     }
 
@@ -206,6 +222,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: snapshot.clone(),
             revision: 1,
             phase: RunPhase::Admitted,
@@ -315,20 +332,28 @@ impl AgentRunCoordinator {
             .runs
             .get_mut(run_id)
             .ok_or(AgentRunError::RunNotFound)?;
-        if record.phase == RunPhase::Dispatched {
-            return Ok(receipt(record, /*idempotent*/ true));
+        #[cfg(feature = "hia-native")]
+        {
+            let idempotent = transition_native::mark_dispatched(record, now_ms, expected_revision)?;
+            Ok(receipt(record, idempotent))
         }
-        require_revision(record, expected_revision)?;
-        require_live_deadline(record, now_ms)?;
-        if record.phase == RunPhase::Indeterminate {
-            return Err(AgentRunError::InvalidTransition);
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if record.phase == RunPhase::Dispatched {
+                return Ok(receipt(record, /*idempotent*/ true));
+            }
+            require_revision(record, expected_revision)?;
+            require_live_deadline(record, now_ms)?;
+            if record.phase == RunPhase::Indeterminate {
+                return Err(AgentRunError::InvalidTransition);
+            }
+            if record.phase != RunPhase::ContextAttached {
+                return Err(AgentRunError::ContextRequired);
+            }
+            record.phase = RunPhase::Dispatched;
+            advance_revision(record)?;
+            Ok(receipt(record, /*idempotent*/ false))
         }
-        if record.phase != RunPhase::ContextAttached {
-            return Err(AgentRunError::ContextRequired);
-        }
-        record.phase = RunPhase::Dispatched;
-        advance_revision(record)?;
-        Ok(receipt(record, /*idempotent*/ false))
     }
 
     pub fn cancel_run(
@@ -401,30 +426,70 @@ impl AgentRunCoordinator {
             .runs
             .get_mut(run_id)
             .ok_or(AgentRunError::RunNotFound)?;
-        if record.phase == phase
-            && ((terminal_observed && phase.terminal_observed())
-                || (!terminal_observed && phase == RunPhase::Indeterminate))
+        #[cfg(feature = "hia-native")]
         {
-            return Ok(receipt(record, /*idempotent*/ true));
-        }
-        require_revision(record, expected_revision)?;
-        if !record.phase.unresolved_after_dispatch() {
-            return Err(AgentRunError::InvalidTransition);
-        }
-        if terminal_observed {
-            if !matches!(
+            let idempotent = transition_native::observe_terminal(
+                record,
+                expected_revision,
                 phase,
-                RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed
-            ) {
+                terminal_observed,
+            )?;
+            Ok(receipt(record, idempotent))
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if record.phase == phase
+                && ((terminal_observed && phase.terminal_observed())
+                    || (!terminal_observed && phase == RunPhase::Indeterminate))
+            {
+                return Ok(receipt(record, /*idempotent*/ true));
+            }
+            require_revision(record, expected_revision)?;
+            if !record.phase.unresolved_after_dispatch() {
+                return Err(AgentRunError::InvalidTransition);
+            }
+            if terminal_observed {
+                if !matches!(
+                    phase,
+                    RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed
+                ) {
+                    return Err(AgentRunError::TerminalObservationRequired);
+                }
+            } else if phase != RunPhase::Indeterminate {
                 return Err(AgentRunError::TerminalObservationRequired);
             }
-        } else if phase != RunPhase::Indeterminate {
-            return Err(AgentRunError::TerminalObservationRequired);
+            record.phase = phase;
+            record.cancel_ack_deadline_ms = None;
+            advance_revision(record)?;
+            Ok(receipt(record, /*idempotent*/ false))
         }
-        record.phase = phase;
-        record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
-        Ok(receipt(record, /*idempotent*/ false))
+    }
+
+    /// Rehydrate the last durable canonical ContextAttached checkpoint after
+    /// a possible dispatch. The new revision is a recovery transition from
+    /// that checkpoint, not a claim about revisions lost with the old process.
+    /// Repeated reconciliation never overwrites a still-live matching run.
+    pub(crate) fn recover_canonical_checkpoint(
+        &mut self,
+        mut checkpoint: RunRecovery,
+    ) -> Result<RunReceipt, AgentRunError> {
+        validate_recovery(&checkpoint)?;
+        if let Some(current) = self.runs.get(&checkpoint.snapshot.run_id) {
+            if current.snapshot != checkpoint.snapshot
+                || current.revision < checkpoint.revision
+                || current.context_digest.as_deref() != Some(checkpoint.context_digest.as_str())
+                || current.compilation_receipt_digest.as_deref()
+                    != Some(checkpoint.compilation_receipt_digest.as_str())
+            {
+                return Err(AgentRunError::Conflict);
+            }
+            return Ok(receipt(current, /*idempotent*/ true));
+        }
+        checkpoint.revision = checkpoint
+            .revision
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
+        self.recover_indeterminate(checkpoint)
     }
 
     pub fn recover_indeterminate(
@@ -450,6 +515,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: recovery.snapshot,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
@@ -610,7 +676,7 @@ fn validate_attachment(value: &ContextAttachment) -> Result<(), AgentRunError> {
     Ok(())
 }
 
-fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
+pub(crate) fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
     validate_snapshot_fields(&value.snapshot)?;
     if value.revision == 0 {
         return Err(AgentRunError::StaleRevision);
@@ -672,6 +738,12 @@ fn require_live_deadline(record: &RunRecord, now_ms: u64) -> Result<(), AgentRun
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {
+    deadline_native::expire(record, now_ms)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {
     if record.phase == RunPhase::Cancelling
         && record

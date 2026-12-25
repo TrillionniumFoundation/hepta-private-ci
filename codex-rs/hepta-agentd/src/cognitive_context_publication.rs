@@ -47,6 +47,7 @@ pub(super) struct ContextPlanLeaseV1 {
     pub(super) authenticated_receipt_digest: Digest32,
     pub(super) request_binding_digest: Digest32,
     pub(super) retrieval_context_digest: Option<Digest32>,
+    pub(super) owner_engram_binding: Option<super::source::OwnerEngramBinding>,
     pub(super) ranker_policy_digest: Option<Digest32>,
     pub(super) expires_at: Instant,
 }
@@ -154,7 +155,9 @@ impl PreparedCognitiveContextPublication<'_> {
     }
 }
 
+#[derive(Debug)]
 pub(super) struct ValidatedContextPlanLease {
+    pub(super) owner_engram_binding: Option<super::source::OwnerEngramBinding>,
     pub(super) key: String,
     pub(super) publication: Arc<ContextPublication>,
     pub(super) expires_at: Instant,
@@ -296,7 +299,7 @@ pub(crate) fn test_context_plans() -> &'static ContextPlanningHostV1 {
     TEST_PLANS.get_or_init(ContextPlanningHostV1::default)
 }
 
-fn plan_lease_key(
+fn publication_lease_key(
     owner: &AgentId,
     body_generation: u64,
     snapshot_digest: &str,
@@ -323,6 +326,74 @@ fn plan_lease_key(
     Digest32::of_bytes(&bytes).to_string()
 }
 
+pub(super) fn plan_lease_key(
+    owner: &AgentId,
+    body_generation: u64,
+    snapshot_digest: &str,
+    read_digest: &str,
+    omitted_records: u64,
+    items: &[CognitiveContextItem],
+    plan: &CognitiveContextPlan,
+) -> String {
+    let mut bytes = b"hepta.agentd.context-plan-lease-key.v1\0".to_vec();
+    push_bytes(&mut bytes, owner.as_str().as_bytes());
+    bytes.extend_from_slice(&body_generation.to_be_bytes());
+    push_bytes(&mut bytes, snapshot_digest.as_bytes());
+    push_bytes(&mut bytes, read_digest.as_bytes());
+    bytes.extend_from_slice(&omitted_records.to_be_bytes());
+    push_bytes(&mut bytes, plan.evaluated_context_digest.as_bytes());
+    bytes.push(u8::from(plan.read_allowed));
+    bytes.extend_from_slice(&(items.len() as u64).to_be_bytes());
+    for item in items {
+        push_bytes(&mut bytes, item.memory_id.as_bytes());
+        bytes.extend_from_slice(&item.revision.to_be_bytes());
+        push_bytes(&mut bytes, item.content_sha256.as_bytes());
+    }
+    Digest32::of_bytes(&bytes).to_string()
+}
+
+#[cfg(feature = "hia-native")]
+struct NativePublicationCleanup {
+    after_expiry: BTreeMap<String, ContextPlanLeaseV1>,
+    before_insert: BTreeMap<String, ContextPlanLeaseV1>,
+}
+
+#[cfg(feature = "hia-native")]
+fn native_publication_cleanup(
+    leases: &BTreeMap<String, RegisteredContextPlanLease>,
+    origin: Instant,
+    now: Instant,
+    preserve_replay: bool,
+) -> Result<NativePublicationCleanup, CognitiveContextError> {
+    let source: BTreeMap<String, ContextPlanLeaseV1> = leases
+        .iter()
+        .map(|(key, value)| (key.clone(), value.lease.clone()))
+        .collect();
+    let mut before_insert = source.clone();
+    super::lease_native::cleanup(&mut before_insert, origin, now)?;
+    let after_expiry = if preserve_replay && source.len() == CONTEXT_PLAN_LEASE_CAPACITY {
+        let mut first: BTreeMap<_, _> = source
+            .iter()
+            .take(CONTEXT_PLAN_LEASE_CAPACITY / 2)
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect();
+        let mut second: BTreeMap<_, _> = source
+            .into_iter()
+            .skip(CONTEXT_PLAN_LEASE_CAPACITY / 2)
+            .collect();
+        super::lease_native::cleanup(&mut first, origin, now)?;
+        super::lease_native::cleanup(&mut second, origin, now)?;
+        first.extend(second);
+        first
+    } else {
+        before_insert.clone()
+    };
+    Ok(NativePublicationCleanup {
+        after_expiry,
+        before_insert,
+    })
+}
+
 pub(super) fn register_plan_lease<'host>(
     context_plans: &'host ContextPlanningHostV1,
     owner: &AgentId,
@@ -342,14 +413,20 @@ pub(super) fn register_plan_lease<'host>(
     let plan = response.plan.as_ref().ok_or_else(|| {
         conflict("canonical cognitive context response is missing its control plan")
     })?;
-    if lease.wire_receipt_digest != plan.plan_receipt_digest
-        || lease.authenticated_receipt_digest.to_string() != plan.plan_receipt_digest
+    if learning.is_some()
+        && (lease.wire_receipt_digest != plan.plan_receipt_digest
+            || lease.authenticated_receipt_digest.to_string() != plan.plan_receipt_digest)
     {
         return Err(conflict(
             "published context receipt is not the authenticated plan",
         ));
     }
-    let key = plan_lease_key(
+    let key_for = if learning.is_some() {
+        publication_lease_key
+    } else {
+        plan_lease_key
+    };
+    let key = key_for(
         owner,
         body_generation,
         &response.snapshot_digest,
@@ -363,6 +440,12 @@ pub(super) fn register_plan_lease<'host>(
         .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+    #[cfg(feature = "hia-native")]
+    let cleanup =
+        native_publication_cleanup(&leases, context_plans.started, now, learning.is_some())?;
+    #[cfg(feature = "hia-native")]
+    leases.retain(|key, _| cleanup.after_expiry.contains_key(key));
+    #[cfg(not(feature = "hia-native"))]
     leases.retain(|_, value| value.lease.expires_at > now);
     if let Some(next) = &learning
         && leases.values().any(|registered| {
@@ -380,7 +463,9 @@ pub(super) fn register_plan_lease<'host>(
             "original context request is already bound to another response",
         ));
     }
-    if let Some(existing) = leases.get(&key) {
+    if learning.is_some()
+        && let Some(existing) = leases.get(&key)
+    {
         let same_learning = match (&existing.publication.learning, &learning) {
             (None, None) => true,
             (Some(previous), Some(next)) => {
@@ -406,6 +491,9 @@ pub(super) fn register_plan_lease<'host>(
             committed: true,
         });
     }
+    #[cfg(feature = "hia-native")]
+    leases.retain(|key, _| cleanup.before_insert.contains_key(key));
+    #[cfg(not(feature = "hia-native"))]
     if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
         && let Some(oldest) = leases
             .iter()
@@ -487,7 +575,7 @@ pub(super) fn validate_plan_lease(
     retrieval_context_digest: Option<Digest32>,
     ranker_policy_digest: Option<Digest32>,
 ) -> Result<ValidatedContextPlanLease, CognitiveContextError> {
-    let key = plan_lease_key(
+    let publication_key = publication_lease_key(
         owner,
         body_generation,
         snapshot_digest,
@@ -501,6 +589,27 @@ pub(super) fn validate_plan_lease(
         .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+    let key = if leases.contains_key(&publication_key) {
+        publication_key
+    } else {
+        let legacy_key = plan_lease_key(
+            owner,
+            body_generation,
+            snapshot_digest,
+            read_digest,
+            omitted_records,
+            items,
+            plan,
+        );
+        if leases
+            .get(&legacy_key)
+            .is_some_and(|registered| registered.publication.learning.is_none())
+        {
+            legacy_key
+        } else {
+            publication_key
+        }
+    };
     let registered = leases
         .get(&key)
         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
@@ -510,29 +619,54 @@ pub(super) fn validate_plan_lease(
         ));
     }
     let lease = &registered.lease;
-    if lease.expires_at <= now {
-        return Err(conflict("context plan monotonic lease expired"));
-    }
-    if lease.wire_receipt_digest != plan.plan_receipt_digest {
-        return Err(conflict("context plan receipt changed before final use"));
-    }
-    if lease.retrieval_context_digest != retrieval_context_digest {
-        return Err(conflict(
-            "context retrieval profile changed before final use",
-        ));
-    }
-    if lease.ranker_policy_digest != ranker_policy_digest {
-        return Err(conflict("context ranker policy changed before final use"));
-    }
-    if lease.publication_id.is_zero()
-        || lease.authenticated_receipt_digest.is_zero()
-        || lease.request_binding_digest.is_zero()
+    #[cfg(feature = "hia-native")]
     {
-        return Err(conflict(
-            "context plan lease lost its authenticated binding",
-        ));
+        let projection = leases
+            .iter()
+            .map(|(key, value)| (key.clone(), value.lease.clone()))
+            .collect();
+        super::lease_native::validate(
+            &projection,
+            context_plans.started,
+            now,
+            &key,
+            plan,
+            retrieval_context_digest,
+            ranker_policy_digest,
+        )?;
+        if lease.publication_id.is_zero() {
+            return Err(conflict(
+                "context plan lease lost its authenticated binding",
+            ));
+        }
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if lease.expires_at <= now {
+            return Err(conflict("context plan monotonic lease expired"));
+        }
+        if lease.wire_receipt_digest != plan.plan_receipt_digest {
+            return Err(conflict("context plan receipt changed before final use"));
+        }
+        if lease.retrieval_context_digest != retrieval_context_digest {
+            return Err(conflict(
+                "context retrieval profile changed before final use",
+            ));
+        }
+        if lease.ranker_policy_digest != ranker_policy_digest {
+            return Err(conflict("context ranker policy changed before final use"));
+        }
+        if lease.publication_id.is_zero()
+            || lease.authenticated_receipt_digest.is_zero()
+            || lease.request_binding_digest.is_zero()
+        {
+            return Err(conflict(
+                "context plan lease lost its authenticated binding",
+            ));
+        }
     }
     Ok(ValidatedContextPlanLease {
+        owner_engram_binding: lease.owner_engram_binding,
         key,
         publication: Arc::clone(&registered.publication),
         expires_at: lease.expires_at,
@@ -542,3 +676,66 @@ pub(super) fn validate_plan_lease(
 #[cfg(test)]
 #[path = "cognitive_context_selector_tests.rs"]
 mod selector_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+mod native_cleanup_tests {
+    use super::super::lease_tests::lease;
+    use super::*;
+
+    fn full_table(origin: Instant) -> BTreeMap<String, RegisteredContextPlanLease> {
+        (0..CONTEXT_PLAN_LEASE_CAPACITY)
+            .map(|index| {
+                (
+                    format!("{index:064x}"),
+                    RegisteredContextPlanLease {
+                        lease: lease(origin + Duration::from_secs(3600)),
+                        publication: Arc::new(ContextPublication {
+                            published: AtomicBool::new(true),
+                            learning: None,
+                        }),
+                    },
+                )
+            })
+            .collect()
+    }
+
+    #[test]
+    fn full_native_cleanup_separates_replay_expiry_from_new_insert_eviction() {
+        let origin = Instant::now();
+        let leases = full_table(origin);
+        let oldest = leases.keys().next().unwrap().clone();
+        let plan = native_publication_cleanup(&leases, origin, origin, true).unwrap();
+        assert_eq!(plan.after_expiry.len(), CONTEXT_PLAN_LEASE_CAPACITY);
+        assert_eq!(plan.before_insert.len(), CONTEXT_PLAN_LEASE_CAPACITY - 1);
+        assert!(plan.after_expiry.contains_key(&oldest));
+        assert!(!plan.before_insert.contains_key(&oldest));
+        assert_eq!(leases.len(), CONTEXT_PLAN_LEASE_CAPACITY);
+        assert!(
+            leases
+                .values()
+                .all(|value| value.publication.published.load(Ordering::Acquire))
+        );
+        let compatibility = native_publication_cleanup(&leases, origin, origin, false).unwrap();
+        assert_eq!(
+            compatibility.after_expiry.keys().collect::<Vec<_>>(),
+            plan.before_insert.keys().collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn native_expired_rows_open_capacity_without_eviction_or_owner_mutation() {
+        let origin = Instant::now();
+        let mut leases = full_table(origin);
+        let expired = leases.keys().next().unwrap().clone();
+        leases.get_mut(&expired).unwrap().lease.expires_at = origin;
+        let plan = native_publication_cleanup(&leases, origin, origin, true).unwrap();
+        assert_eq!(plan.after_expiry.len(), CONTEXT_PLAN_LEASE_CAPACITY - 1);
+        assert!(!plan.after_expiry.contains_key(&expired));
+        assert_eq!(
+            plan.after_expiry.keys().collect::<Vec<_>>(),
+            plan.before_insert.keys().collect::<Vec<_>>()
+        );
+        assert_eq!(leases.len(), CONTEXT_PLAN_LEASE_CAPACITY);
+        assert_eq!(leases[&expired].lease.expires_at, origin);
+    }
+}

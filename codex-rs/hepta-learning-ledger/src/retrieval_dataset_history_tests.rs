@@ -251,13 +251,18 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         trust,
     } = fixture.learning;
     drop(witness);
+    let mut witness = must(LedgerWitnessStore::recover(
+        fixture.learning_files.file("witness"),
+        binding(),
+    ));
+    // Recovery must first synchronize the real owner. Inject only the later append.
+    witness.use_append_file_for_test(must(File::open(
+        fixture.learning_files.root.join("witness"),
+    )));
     fixture.learning = LedgerWriter {
         backend,
         trust,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness,
     };
     let mut other = decision();
     other.record_id = id("unacknowledged-history-decision");
@@ -292,13 +297,18 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         trust,
     } = fixture.learning;
     drop(witness);
+    let mut witness = must(LedgerWitnessStore::recover(
+        fixture.learning_files.file("witness"),
+        binding(),
+    ));
+    // Recovery must first synchronize the real owner. Inject only the later append.
+    witness.use_append_file_for_test(must(File::open(
+        fixture.learning_files.root.join("witness"),
+    )));
     fixture.learning = LedgerWriter {
         backend,
         trust,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness,
     };
     // The original writer accepts one committed but unwitnessed tail record.
     // Recovering its independently durable witness does not erase the older,

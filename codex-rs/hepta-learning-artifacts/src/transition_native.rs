@@ -8,15 +8,12 @@ use codex_utils_hia_native::NativeAbiError;
 
 use crate::ArtifactClosureError;
 use crate::ArtifactLifecycleEventV1;
-use crate::ArtifactRegistryError;
-use crate::ArtifactState;
 use crate::IterationCandidateStateV1;
 
 #[derive(Clone, Copy)]
 enum Domain {
     Lifecycle,
     Iteration,
-    Registry,
 }
 
 #[derive(Clone, Copy)]
@@ -42,9 +39,6 @@ enum Decision {
     InvalidLifecycle,
     TerminalIteration,
     InvalidIteration,
-    ProducerSelfEvaluation,
-    RevokedRegistry,
-    RepeatedRegistryState,
 }
 
 pub(crate) fn lifecycle(
@@ -60,14 +54,9 @@ pub(crate) fn lifecycle(
         Ok(Decision::Accepted) => Ok(()),
         Ok(Decision::ProducerSelfDecision) => Err(ArtifactClosureError::ProducerSelfDecision),
         Ok(Decision::InvalidLifecycle) => Err(ArtifactClosureError::InvalidLifecycleTransition),
-        Ok(
-            Decision::TerminalIteration
-            | Decision::InvalidIteration
-            | Decision::ProducerSelfEvaluation
-            | Decision::RevokedRegistry
-            | Decision::RepeatedRegistryState,
-        )
-        | Err(()) => Err(ArtifactClosureError::InternalInvariant),
+        Ok(Decision::TerminalIteration | Decision::InvalidIteration) | Err(()) => {
+            Err(ArtifactClosureError::InternalInvariant)
+        }
     }
 }
 
@@ -86,47 +75,9 @@ pub(crate) fn iteration(
             Err("terminal iteration candidate cannot transition".to_owned())
         }
         Ok(Decision::InvalidIteration) => Err("invalid iteration candidate transition".to_owned()),
-        Ok(
-            Decision::ProducerSelfDecision
-            | Decision::InvalidLifecycle
-            | Decision::ProducerSelfEvaluation
-            | Decision::RevokedRegistry
-            | Decision::RepeatedRegistryState,
-        )
-        | Err(()) => Err("native iteration transition boundary rejected".to_owned()),
-    }
-}
-
-pub(crate) fn registry(
-    prior: ArtifactState,
-    next: ArtifactState,
-    producer_id: &StableId,
-    actor_id: &StableId,
-    artifact_id: &StableId,
-) -> Result<(), ArtifactRegistryError> {
-    match execute(
-        Domain::Registry,
-        registry_tag(prior),
-        registry_tag(next),
-        ActorRelation::from_ids(producer_id, actor_id),
-    ) {
-        Ok(Decision::Accepted) => Ok(()),
-        Ok(Decision::ProducerSelfEvaluation) => Err(ArtifactRegistryError::ProducerSelfEvaluates(
-            artifact_id.to_string(),
-        )),
-        Ok(Decision::RevokedRegistry) => Err(
-            ArtifactRegistryError::RevokedArtifactCannotTransition(artifact_id.to_string()),
-        ),
-        Ok(Decision::RepeatedRegistryState) => Err(ArtifactRegistryError::StateAlreadyApplied(
-            artifact_id.to_string(),
-        )),
-        Ok(
-            Decision::ProducerSelfDecision
-            | Decision::InvalidLifecycle
-            | Decision::TerminalIteration
-            | Decision::InvalidIteration,
-        )
-        | Err(()) => Err(ArtifactRegistryError::InternalInvariant),
+        Ok(Decision::ProducerSelfDecision | Decision::InvalidLifecycle) | Err(()) => {
+            Err("native iteration transition boundary rejected".to_owned())
+        }
     }
 }
 
@@ -150,7 +101,6 @@ fn execute_with(
     let kind = match domain {
         Domain::Lifecycle => 0,
         Domain::Iteration => 1,
-        Domain::Registry => 2,
     };
     let actor = match actor {
         ActorRelation::Independent => 0,
@@ -176,9 +126,6 @@ fn execute_with(
         (Domain::Lifecycle, 2) => Ok(Decision::InvalidLifecycle),
         (Domain::Iteration, 3) => Ok(Decision::TerminalIteration),
         (Domain::Iteration, 4) => Ok(Decision::InvalidIteration),
-        (Domain::Registry, 5) => Ok(Decision::ProducerSelfEvaluation),
-        (Domain::Registry, 6) => Ok(Decision::RevokedRegistry),
-        (Domain::Registry, 7) => Ok(Decision::RepeatedRegistryState),
         _ => Err(()),
     }
 }
@@ -197,14 +144,6 @@ fn iteration_tag(state: IterationCandidateStateV1) -> u64 {
         IterationCandidateStateV1::Rejected => 9,
         IterationCandidateStateV1::Quarantined => 10,
         IterationCandidateStateV1::Superseded => 11,
-    }
-}
-
-fn registry_tag(state: ArtifactState) -> u64 {
-    match state {
-        ArtifactState::Candidate => 0,
-        ArtifactState::Quarantined => 1,
-        ArtifactState::Revoked => 2,
     }
 }
 

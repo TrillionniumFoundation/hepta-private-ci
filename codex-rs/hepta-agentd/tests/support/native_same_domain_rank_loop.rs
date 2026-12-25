@@ -731,5 +731,5 @@ async fn run_fixture() -> TestResult<()> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "spawned exactly by the physical same-domain parent with host-owned pins"]
 async fn cold_child_reopens_admitted_host_and_revalidates_original_selection() -> TestResult<()> {
-    cold::child().await
+    tokio::task::LocalSet::new().run_until(cold::child()).await
 }

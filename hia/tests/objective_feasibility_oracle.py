@@ -4,9 +4,11 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 import tomllib
 
 from objective_original import ROOT, frozen_sources, require, sha
+import frozen_oracle_workspace as frozen_dependencies
 
 
 def build_original(output, dependency_target=None):
@@ -21,11 +23,13 @@ def build_original(output, dependency_target=None):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     original_lock = tomllib.loads(sources["codex-rs/Cargo.lock"].decode())
-    current_lock = tomllib.loads((ROOT / "codex-rs/Cargo.lock").read_text())
     locked = lambda lock: {(p["name"], p["version"], p.get("source"), p.get("checksum"))
                            for p in lock["package"] if p.get("source")}
-    require(locked(current_lock) <= locked(original_lock),
-            "oracle dependency lock drift: preserve the original dependency versions")
+    if dependency_target is not None:
+        current_lock = tomllib.loads((ROOT / "codex-rs/Cargo.lock").read_text())
+        require(locked(current_lock) <= locked(original_lock),
+                "oracle dependency lock drift: preserve the original dependency versions")
+    dependency_state = None
     libraries = {}
     env = dict(os.environ)
     for key in ("CODEX_HIA_NATIVE_LIB_DIR", "HIA_SOURCE", "LD_PRELOAD"):
@@ -33,10 +37,22 @@ def build_original(output, dependency_target=None):
     if dependency_target is None:
         target = output / "dependency-target"
         env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0")
+        dependency_root, dependency_state = frozen_dependencies.prepare(
+            "objective", sources, output / "dependency-source")
+        dependency_started = time.monotonic()
+        metadata = subprocess.run(["cargo", "+1.96.0", "metadata", "--format-version=1"],
+                                  cwd=dependency_root / "codex-rs", env=env,
+                                  capture_output=True, timeout=900)
+        (output / "dependency-metadata.stdout").write_bytes(metadata.stdout)
+        (output / "dependency-metadata.stderr").write_bytes(metadata.stderr)
+        require(metadata.returncode == 0, "original dependency resolution failed")
+        frozen_dependencies.seal_lock(dependency_state)
+        remaining = 900 - (time.monotonic() - dependency_started)
+        require(remaining > 0, "original dependency build budget expired")
         command = ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-objective",
                    "--no-default-features", "--lib", "--message-format=json"]
-        result = subprocess.run(command, cwd=ROOT / "codex-rs", env=env,
-                                capture_output=True, timeout=900)
+        result = subprocess.run(command, cwd=dependency_root / "codex-rs", env=env,
+                                capture_output=True, timeout=remaining)
         (output / "dependencies.stdout").write_bytes(result.stdout)
         (output / "dependencies.stderr").write_bytes(result.stderr)
         require(result.returncode == 0, "oracle dependency build failed")
@@ -88,7 +104,11 @@ def build_original(output, dependency_target=None):
             "original source changed while compiling")
     require(all(sha(Path(p).read_bytes()) == expected for p, expected in dependency_hashes.items()),
             "original dependency artifact changed while compiling")
+    if dependency_state is not None:
+        frozen_dependencies.recheck(dependency_state)
     receipt = {
+        "dependency_workspace": None if dependency_state is None else
+            {key: value for key, value in dependency_state.items() if key != "original_lock"},
         "passed": True, "original_revision": inventory["revision"],
         "complete_original_files": len(sources), "original_archive_sha256": inventory["archive_sha256"],
         "commands": commands, "dependency_hashes": dependency_hashes,

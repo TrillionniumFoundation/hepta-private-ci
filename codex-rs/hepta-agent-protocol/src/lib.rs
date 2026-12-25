@@ -7,6 +7,8 @@ mod capabilities;
 mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
+mod objective_memory_candidates;
+mod objective_memory_submit;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -35,6 +37,18 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use objective_memory_candidates::OBJECTIVE_MEMORY_CANDIDATES_CAPABILITY_V1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidateStageV1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidateV1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidatesV1;
+pub use objective_memory_candidates::ObjectiveMemoryFrontiersV1;
+pub use objective_memory_candidates::ObjectiveMemoryInputIdentityV1;
+pub use objective_memory_submit::OBJECTIVE_MEMORY_SUBMIT_CAPABILITY_V1;
+pub use objective_memory_submit::ObjectiveMemoryPublicationV1;
+pub use objective_memory_submit::ObjectiveMemoryQueryV1;
+pub use objective_memory_submit::ObjectiveMemoryReadResultV1;
+pub use objective_memory_submit::ObjectiveMemorySubmissionV1;
+pub use objective_memory_submit::ObjectiveMemorySubmitOutcomeV1;
 
 use std::path::PathBuf;
 
@@ -61,6 +75,7 @@ pub const MAX_CONTROL_FRAME_BYTES: u64 = 65_536;
 pub const MAX_AUTOMATION_EFFECT_WIRE_BYTES: usize = 24 * 1024;
 /// Maximum serialized cognitive context accepted by both Agentd and the final model consumer.
 pub const MAX_COGNITIVE_CONTEXT_BYTES: usize = 8 * 1024;
+pub const PRODUCTION_WRITER_RECOVERY_CAPABILITY: &str = "cognitive.production.recovery-snapshot";
 pub const COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY: &str = "cognitive.context.revalidate";
 pub const MAX_EVENT_BATCH: u16 = 256;
 pub const MAX_FEDERATION_CONTROL_LIST: u16 = 128;
@@ -345,7 +360,7 @@ impl AgentdRequest {
             method: AgentdMethod::AutomationExecuteEffect {
                 intent,
                 wire_payload_hex,
-                signed_grant,
+                signed_grant: Box::new(signed_grant),
                 command_id,
             },
         }
@@ -587,6 +602,11 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    /// Publish through the original Objective owner, then read candidates only.
+    ObjectiveSubmitWithCandidatesV1 {
+        request: AuthBusObjectiveIngress,
+        memory: ObjectiveMemoryQueryV1,
+    },
     AuthBusText {
         request: AuthBusTextIngress,
     },
@@ -602,9 +622,38 @@ pub enum AgentdMethod {
     KernelEvidenceVerify {
         request: KernelEvidenceVerifyV1,
     },
+    ProductionWriterRecoverySnapshot,
     CognitiveContext {
         query: String,
         limit: u16,
+    },
+    /// First forward read: an authenticated Objective publication, before a
+    /// runtime run or final ContextPlan exists. Returns candidate observations.
+    CognitiveCandidatesForObjectiveV1 {
+        objective_id: String,
+        objective_revision: u64,
+        /// Optional exact publication pin. Without it the owner must resolve
+        /// exactly one real publication for the Objective ID and revision.
+        publication_digest: Option<String>,
+        query: String,
+        limit: u16,
+    },
+    /// A later read bound to one already-approved runtime input. This is not
+    /// the initial Objective-to-Memory admission or a caller-supplied context.
+    CognitiveContextForRunV1 {
+        run_id: String,
+        expected_revision: u64,
+        query: String,
+        limit: u16,
+    },
+    CognitiveContextAcknowledgeForRunV1 {
+        run_id: String,
+        expected_revision: u64,
+        snapshot_digest: String,
+        read_digest: String,
+        omitted_records: u64,
+        items: Vec<CognitiveContextItem>,
+        plan: Option<CognitiveContextPlan>,
     },
     CognitiveContextRevalidate {
         snapshot_digest: String,
@@ -668,7 +717,7 @@ pub enum AgentdMethod {
     AutomationExecuteEffect {
         intent: AuthorizedEffectIntent,
         wire_payload_hex: String,
-        signed_grant: SignedFinalUseGrant,
+        signed_grant: Box<SignedFinalUseGrant>,
         command_id: String,
     },
     AutomationReconcileEffect {
@@ -762,7 +811,10 @@ pub enum AgentdPayload {
         run_id: String,
         conflict_digest: String,
     },
+    ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
+    ObjectiveMemoryCandidatesV1(ObjectiveMemoryCandidatesV1),
+    ObjectiveMemorySubmissionV1(ObjectiveMemorySubmissionV1),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
     CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),
@@ -791,6 +843,28 @@ pub enum AgentdPayload {
         code: String,
         message: String,
     },
+}
+
+/// An observation captured by the current verified production writer. This is
+/// not authority. The supervisor must authenticate and independently retain the
+/// exact cut before it can be used for a later writable recovery.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProductionWriterRecoverySnapshotV1 {
+    pub owner_agent_id: AgentId,
+    /// Fleet process identity used by the authenticated control request.
+    pub spawn_generation: u64,
+    /// Durable writer sequence, which advances by exactly one per successor.
+    pub lease_generation: u64,
+    pub database_path: PathBuf,
+    pub lease_id: String,
+    pub authority_grant_digest: Sha256Digest,
+    pub authority_epoch: u64,
+    pub owner_epoch: u64,
+    pub lease_expires_at_unix_seconds: u64,
+    pub profile: String,
+    pub schema_digest: Sha256Digest,
+    pub state_digest: Sha256Digest,
 }
 
 /// A bounded read from the owning Agent's canonical SQLite store. The digest
@@ -1199,6 +1273,24 @@ mod tests {
 
     #[test]
     fn automation_effect_wire_round_trip_is_strict_and_bounded() {
+        #[derive(Serialize)]
+        struct LegacyEffectMethod<'a> {
+            #[serde(rename = "type")]
+            kind: &'static str,
+            intent: &'a AuthorizedEffectIntent,
+            wire_payload_hex: &'a str,
+            signed_grant: &'a SignedFinalUseGrant,
+            command_id: &'a str,
+        }
+
+        #[derive(Serialize)]
+        struct LegacyEffectRequest<'a> {
+            schema_version: u32,
+            request_id: u64,
+            spawn_generation: u64,
+            method: LegacyEffectMethod<'a>,
+        }
+
         let payload = b"{\"effect\":\"test\"}";
         let payload_digest = Sha256Digest::for_bytes(payload);
         let intent = AuthorizedEffectIntent {
@@ -1233,6 +1325,19 @@ mod tests {
             .iter()
             .flat_map(|byte| format!("{byte:02x}").chars().collect::<Vec<_>>())
             .collect::<String>();
+        let legacy_bytes = serde_json::to_vec(&LegacyEffectRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: 11,
+            spawn_generation: 3,
+            method: LegacyEffectMethod {
+                kind: "automation_execute_effect",
+                intent: &intent,
+                wire_payload_hex: &wire_payload_hex,
+                signed_grant: &signed_grant,
+                command_id: "effect-command",
+            },
+        })
+        .expect("serialize the original by-value wire layout");
         let request = AgentdRequest::automation_execute_effect(
             11,
             3,
@@ -1242,11 +1347,20 @@ mod tests {
             "effect-command".to_string(),
         );
         let bytes = serde_json::to_vec(&request).expect("serialize effect request");
+        assert_eq!(bytes, legacy_bytes);
+        assert!(std::mem::size_of::<AgentdMethod>() < 512);
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
             request
         );
+
+        let mut unknown = serde_json::to_value(&request).expect("effect JSON");
+        unknown["method"]["unexpected"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<AgentdRequest>(unknown).is_err());
+        let mut null_grant = serde_json::to_value(&request).expect("effect JSON");
+        null_grant["method"]["signed_grant"] = serde_json::Value::Null;
+        assert!(serde_json::from_value::<AgentdRequest>(null_grant).is_err());
 
         let response =
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {

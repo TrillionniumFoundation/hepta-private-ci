@@ -112,10 +112,18 @@ def select_consumers(repo, rows, link_owners):
             package_source(repo, consumer)
             require(package not in seen, "duplicate consumer package: " + package)
             seen.add(package)
+            explicit_site = consumer.get("link_site")
+            if explicit_site is not None:
+                require(isinstance(explicit_site, str) and explicit_site in sites,
+                        "consumer link site is not a declared native owner")
             if relative + "/build.rs" not in sites:
-                require(len(sites) == 1, "a bridged domain requires one native link owner")
-                native_route(repo, workspace, consumer, by_site[sites[0]], row)
+                require(explicit_site is not None or len(sites) == 1,
+                        "a bridged domain requires one native link owner or an explicit link site")
+                site = explicit_site if explicit_site is not None else sites[0]
+                native_route(repo, workspace, consumer, by_site[site], row)
             else:
+                require(explicit_site is None or explicit_site == relative + "/build.rs",
+                        "a direct consumer must name its own native link site")
                 require(not consumer.get("via"), "a native link owner cannot have a routed consumer")
             existing = selected.setdefault(package, {"package": package, "path": relative,
                                                       "modules": []})

@@ -1,0 +1,61 @@
+{
+  "schema": "codex.hia.learning-ledger-byte-contract.v1",
+  "source_revision": "63a335b4773019e3f5c6ab191503427ed6dcc0d1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "buffers_nonoverlapping": true,
+  "abi_errors": {
+    "invalid_request": 4294967295,
+    "insufficient_buffer": 4294967294
+  },
+  "invalid_request_writes": {
+    "source": false,
+    "output": false,
+    "workspace": false
+  },
+  "successful_calls_preserve": {
+    "source": true,
+    "output_guards": true,
+    "output_suffix": true,
+    "workspace_guards": true
+  },
+  "retained_rust_scope": "Original persistent codec fragments with all 22 real historical production Types modules and real SHA2. Not a whole original crate.",
+  "rust_retains": [
+    "core normalization, canonical event digest, validation and apply",
+    "JSON protocol",
+    "File I/O, locks, fsync, poison and witness/recovery transitions"
+  ],
+  "gate": {
+    "event": "test_learning_ledger_event_abi.py",
+    "envelope": "test_learning_ledger_envelope_abi.py",
+    "joint_schema": "codex.hia.learning-ledger-joint-abi.v1",
+    "joint_original_cases": 5502,
+    "joint_native_calls": 11046,
+    "native_only_controls": 21,
+    "envelope_new_calls": 0,
+    "envelope_required_checks": "Full original journal, byte streams, four symbols, current complete native build and input custody"
+  },
+  "qualification_scope": "Acceptance obligations; actual execution receipts are external.",
+  "module": "learning_ledger_envelope",
+  "hia_source_sha256": "8b44266c9a44fc05920330a6992bd03812ce622ced7bc292861b94bc41f23e46",
+  "workspace": {
+    "bytes": 69632,
+    "control_prefix_bytes": 32,
+    "control_prefix_read_only": true,
+    "scratch_may_change_on_success": true
+  },
+  "source_maximum_bytes": 65648,
+  "operations": {
+    "0": "frame payload with sequence/predecessor/chain/checksum",
+    "1": "V1 header",
+    "2": "V2 segment header",
+    "3": "V2 seal footer",
+    "4": "independent raw SHA256 qualification operation",
+    "5": "verify frame checksum",
+    "6": "V1 header validation with Corrupt before BindingMismatch",
+    "7": "V1 prefix with zero-size refusal",
+    "8": "V2 prefix with zero-size seal acceptance"
+  },
+  "checksum": "SHA256; raw byte preimages match retained original Rust Digest32/SHA2. No reuse of canonical-core or unrelated wire preimages.",
+  "semantic_results": "Successful status words may represent Corrupt/BindingMismatch; ABI shape/capacity errors have no writes.",
+  "joint_reference": "This module's raw gate consumes the same mandatory event report and rechecks it without executing the corpus twice."
+}

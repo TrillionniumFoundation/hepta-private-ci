@@ -6,6 +6,7 @@
 //! measurements and supply a correctly generated random draw; nonzero digests
 //! alone establish neither fact. It grants no dispatch or effect authority.
 
+#[cfg(any(test, not(feature = "hia-native")))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -201,48 +202,17 @@ pub(crate) fn decide_calibrated_with_routing(
     request: CalibratedDecisionRequestV1,
     routing: KernelRiskRouting,
 ) -> Result<CalibratedIntuitionReceiptV1, CalibratedError> {
+    #[cfg(feature = "hia-native")]
+    admission_native::validate(&request)?;
+    #[cfg(not(feature = "hia-native"))]
     validate_request(&request)?;
 
-    let mut legal_count = 0usize;
-    let mut ood_count = 0usize;
-    let mut low_confidence_count = 0usize;
-    let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
-
-    for candidate in &request.candidates {
-        if !candidate.legal || candidate.hard_veto {
-            continue;
-        }
-        legal_count += 1;
-        if candidate.ood_score > request.ood.maximum_in_domain_score {
-            ood_count += 1;
-            continue;
-        }
-        if candidate.calibrated_confidence < request.minimum_confidence {
-            low_confidence_count += 1;
-            continue;
-        }
-        eligible.push(candidate);
-    }
-
-    validate_assignment(&request, &eligible)?;
-
-    let disposition =
-        if request.risk_class == RiskClass::High || routing == KernelRiskRouting::ProfileSlowPath {
-            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::HighRisk)
-        } else if legal_count == 0 {
-            CalibratedDispositionV1::Abstained(AbstentionReasonV1::NoLegalCandidate)
-        } else if eligible.is_empty() && ood_count > 0 {
-            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::OutOfDistribution)
-        } else if eligible.is_empty() && low_confidence_count > 0 {
-            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::LowConfidence)
-        } else if eligible.is_empty() {
-            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::Unsupported)
-        } else {
-            select(&request, &eligible)?
-        };
-
-    let (propensities, abstain_probability, slow_path_probability) =
-        output_distribution(&request, &disposition)?;
+    #[cfg(feature = "hia-native")]
+    let (disposition, propensities, abstain_probability, slow_path_probability) =
+        native::reduce(&request, routing)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (disposition, propensities, abstain_probability, slow_path_probability) =
+        reduce_rust(&request, routing)?;
     let receipt_digest = digest_receipt(
         &request,
         &disposition,
@@ -265,6 +235,75 @@ pub(crate) fn decide_calibrated_with_routing(
     })
 }
 
+type Reduction = (
+    CalibratedDispositionV1,
+    Vec<CalibratedCandidatePropensityV1>,
+    ProbabilityQ32,
+    ProbabilityQ32,
+);
+
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_native.rs"]
+mod native;
+
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_admission_native.rs"]
+mod admission_native;
+
+#[cfg(any(test, not(feature = "hia-native")))]
+fn reduce_rust(
+    request: &CalibratedDecisionRequestV1,
+    routing: KernelRiskRouting,
+) -> Result<Reduction, CalibratedError> {
+    let mut legal_count = 0usize;
+    let mut ood_count = 0usize;
+    let mut low_confidence_count = 0usize;
+    let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
+
+    for candidate in &request.candidates {
+        if !candidate.legal || candidate.hard_veto {
+            continue;
+        }
+        legal_count += 1;
+        if candidate.ood_score > request.ood.maximum_in_domain_score {
+            ood_count += 1;
+            continue;
+        }
+        if candidate.calibrated_confidence < request.minimum_confidence {
+            low_confidence_count += 1;
+            continue;
+        }
+        eligible.push(candidate);
+    }
+
+    validate_assignment(request, &eligible)?;
+
+    let disposition =
+        if request.risk_class == RiskClass::High || routing == KernelRiskRouting::ProfileSlowPath {
+            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::HighRisk)
+        } else if legal_count == 0 {
+            CalibratedDispositionV1::Abstained(AbstentionReasonV1::NoLegalCandidate)
+        } else if eligible.is_empty() && ood_count > 0 {
+            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::OutOfDistribution)
+        } else if eligible.is_empty() && low_confidence_count > 0 {
+            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::LowConfidence)
+        } else if eligible.is_empty() {
+            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::Unsupported)
+        } else {
+            select(request, &eligible)?
+        };
+
+    let (propensities, abstain_probability, slow_path_probability) =
+        output_distribution(request, &disposition)?;
+    Ok((
+        disposition,
+        propensities,
+        abstain_probability,
+        slow_path_probability,
+    ))
+}
+
+#[cfg(any(test, not(feature = "hia-native")))]
 fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
     validate_candidate_count(request.candidates.len())?;
     for (name, digest) in [
@@ -362,6 +401,7 @@ fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), Calibra
     Ok(())
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn validate_assignment(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -404,6 +444,7 @@ fn validate_assignment(
     Ok(())
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn select(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -446,6 +487,7 @@ fn select(
     }
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn output_distribution(
     request: &CalibratedDecisionRequestV1,
     disposition: &CalibratedDispositionV1,

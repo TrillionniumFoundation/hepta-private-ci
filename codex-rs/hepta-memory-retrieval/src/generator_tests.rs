@@ -706,3 +706,53 @@ fn recomputed_wrappers_reject_unobserved_candidates_and_unavailable_owners() {
         assert_eq!(recall.validate(), Err(error));
     }
 }
+
+#[test]
+fn engram_execution_errors_preserve_native_boundary_after_generator_admission() {
+    let input = GeneratedCandidateInputV1::new(vec![batch(
+        RetrievalGeneratorOwnerV1::CognitiveLexical,
+        vec![candidate(
+            record(1),
+            RetrievalChannelV1::Lexical,
+            1,
+            "native-boundary-support",
+        )],
+        RetrievalSourceCompletenessV1::Exhausted,
+    )])
+    .expect("valid owner input");
+    let cue = cue();
+    let policy = lexical_policy();
+    for (failure, expected) in [
+        (
+            crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+            GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary),
+        ),
+        (
+            crate::EngramErrorV1::Arithmetic,
+            GeneratorErrorV1::Engram("Arithmetic".to_string()),
+        ),
+    ] {
+        let calls = std::cell::Cell::new(0);
+        let result = recall_generated_engram_with(&cue, &policy, &input, |candidates| {
+            calls.set(calls.get() + 1);
+            assert_eq!(candidates.len(), 1);
+            assert_eq!(candidates[0].record, record(1));
+            assert_eq!(
+                candidates[0].generation_vector_digest,
+                cue.snapshot_key.vector_digest
+            );
+            Err(failure)
+        });
+        assert_eq!(result, Err(expected));
+        assert_eq!(calls.get(), 1);
+    }
+
+    let mut tampered = input;
+    tampered.batches[0].receipt.candidate_count = 2;
+    assert_eq!(
+        recall_generated_engram_with(&cue, &policy, &tampered, |_| {
+            panic!("invalid generator receipt reached recall")
+        }),
+        Err(GeneratorErrorV1::DigestMismatch("generator_receipt"))
+    );
+}

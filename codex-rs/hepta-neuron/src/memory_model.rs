@@ -324,6 +324,14 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
             .iter()
             .map(|value| ((*value + Q12 / 2).div_euclid(Q12)) as i16)
             .collect::<Vec<_>>();
+        #[cfg(feature = "hia-native")]
+        let mut features = features;
+        #[cfg(feature = "hia-native")]
+        let readout = native::predict_owned(&self.artifact, &mut features, |index| {
+            ((request.feature_vector_q24[index] + Q12 / 2).div_euclid(Q12)) as i16
+        })
+        .map_err(|_| NeuronModelError::Rejected)?;
+        #[cfg(not(feature = "hia-native"))]
         let readout = self
             .artifact
             .predict_q12(&features)

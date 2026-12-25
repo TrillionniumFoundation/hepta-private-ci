@@ -11,7 +11,7 @@ comparison; it is not an independent architecture benchmark.
 ## Completed Colab result
 
 The original three-arm run completed once on a Colab CPU through hepta-runtime.
-The complete [raw archive](RAW_RESULTS.zip) is bound to its
+The complete [raw archive manifest](../../../qualification/hcsn-reflected-comparison/EVIDENCE.json) is bound to its
 [result identity](RESULT_IDENTITY.json) and [cloud lifecycle](CLOUD_EXECUTION_RECEIPT.json).
 Source, inputs, effective-coordinate preflight and all saved updates were
 independently checked; regression and realization analyses use the original
@@ -37,6 +37,21 @@ The [target realization bound](DIRECT_REALIZATION_BOUND.md) and
 [drive-residual propagation bound](DRIVE_RESIDUAL_PROPAGATION.md) explain the
 remaining mathematical link between a descending artificial target and a
 freely running candidate. Their assumptions and numerical scope are explicit.
+
+## Restore the original evidence
+
+The 21,510,946-byte archive is retained in the recorded Git commit and complete
+recovery repository. Restore it into a fresh directory outside the source tree:
+
+```sh
+python qualification/hcsn-reflected-comparison/restore_evidence.py --output /tmp/hcsn-reflected-evidence
+```
+
+For a shallow checkout, pass `--repository` pointing to a complete recovery
+repository. The restorer checks the original byte length, SHA256 and Git blob
+identity before writing. It preserves every original result and performs zero
+scientific executions. The ridge/RLS and CE consumers accept the restored file
+through `--archive`; their protocol and recorded results remain unchanged.
 
 ## Frozen original protocol
 

@@ -1,0 +1,248 @@
+{
+  "schema": "codex.hia.memory-engram-confidence-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_engram_confidence",
+  "source_bytes": 12754,
+  "source_sha256": "6ffe6490feb2068b433de7752187da67e4203f55cd81bfb8bb7003a8a593c426",
+  "scope": "The two original active_confidence calls in settle_engram and EngramRecallReceiptV1::validate, after their unchanged public owner validation.",
+  "authority": "Pure bounded weighted confidence over borrowed input. The kernel owns no persistent state, clock, allocator or external effect.",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_origin": "New isolated candidate on exact published 8c1456 source. Current full component, raw ABI and complete consumer qualification are required after integration.",
+  "source_authority": {
+    "revision": "20b6b7023f0c3308001e6ac40769129c9ee5b4c1",
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "bytes": 59590,
+    "sha256": "0b3035fac229248519008b9d28e8326c9a2936c2f4ab99f5176deb345dfabe9d",
+    "git_blob": "ab77ef9090225dd7d8cd842fb428e54fdef237e7",
+    "function": {
+      "name": "active_confidence",
+      "bytes": 1110,
+      "sha256": "0e1b30b4336e9dd171d6abce1141830ae16604302ea0963a089bc271d36da2dd"
+    },
+    "original_body_retained": true,
+    "reference": "The original Rust function and original FixedQ32/ProbabilityQ32 definitions execute unchanged through a complete two-field read projection."
+  },
+  "input": {
+    "encoding": "Little-endian u64 words.",
+    "exact_bytes": "32 + 16 * count",
+    "header_words": [
+      "version = 1",
+      "count = 0..448",
+      "reserved = 0",
+      "reserved = 0"
+    ],
+    "row_words": [
+      "activation_raw = 0..4294967296",
+      "confidence_raw = 0..4294967296"
+    ],
+    "max_bytes": 7200,
+    "trailing_bytes": "Rejected.",
+    "malformed": "Reject the entire frame before output capacity or semantic zero-weight handling; every pair is validated."
+  },
+  "output": {
+    "encoding": "Little-endian u64 words.",
+    "minimum_bytes": 24,
+    "written_bytes": 24,
+    "header_words": [
+      "version = 1",
+      "semantic_tag = 0 (probability) or 1 (Arithmetic)",
+      "value = probability_raw for tag 0; exactly 0 for tag 1"
+    ],
+    "probability_range": "0..4294967296",
+    "tail": "Bytes at and above the returned extent remain unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": 0,
+    "reads": false,
+    "writes": false,
+    "contents": "The complete workspace and its surrounding canaries remain unchanged on every path."
+  },
+  "numeric_semantics": {
+    "empty": "ProbabilityQ32::ZERO",
+    "nonempty_zero_weight": "Semantic Arithmetic reply after ordinary source and capacity validation.",
+    "nonempty_positive_weight": "floor(sum(activation_raw * confidence_raw) / sum(activation_raw)), preserving full products and performing one final division.",
+    "per_product_max": "18446744073709551616",
+    "numerator_max": "8264141345021879123968",
+    "denominator_max": 1924145348608,
+    "wide_representation": "Exact low u64 plus high bits; the bounded numerator occupies at most 73 bits.",
+    "division": "73 exact unsigned long-division steps. Remainder is always less than the bounded positive denominator; the result is at most 2^32."
+  },
+  "return_values": {
+    "complete_reply": 24,
+    "invalid_source": 4294967295,
+    "insufficient_output": 4294967294
+  },
+  "mutation": {
+    "source": "Read-only on every path.",
+    "validation_order": [
+      "Complete header and exact extent",
+      "Every activation/confidence pair",
+      "Output capacity",
+      "Empty and zero-denominator semantics",
+      "Full wide quotient and complete reply writes"
+    ],
+    "error_paths": "Invalid-source and insufficient-output returns leave output and workspace completely unchanged.",
+    "aliasing": "The safe Rust bridge passes non-overlapping shared input and exclusive output/workspace slices."
+  },
+  "typed_host": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+    "entry": "confidence::probability",
+    "accepted_inputs": "The original bounded public owner inputs; the private adapter additionally rejects more than 448 rows and activation values outside [0, 2^32].",
+    "packet": "Every original activation and confidence raw word is encoded without per-product rounding or truncation.",
+    "reply_checks": [
+      "Exact returned extent of 24",
+      "Version exactly 1",
+      "Only tag 0 can produce a probability; every nonzero tag returns Arithmetic",
+      "Probability tag value is within the original ProbabilityQ32 range"
+    ],
+    "backend_failure": "EngramErrorV1::Arithmetic without Rust fallback.",
+    "default_owner": "The complete 1110-byte original active_confidence function remains the default/reference implementation.",
+    "preserved_owner": "Original caller bounds and error precedence, candidate and receipt identities, canonical ordering, complete receipt construction and validation, digests and all authoritative writers.",
+    "target": "The existing Linux x86-64 GNU, 64-bit, little-endian native admission."
+  },
+  "source_control_bounds": {
+    "functions": 5,
+    "blocks": 30,
+    "maximum_call_depth": 3,
+    "recursion": false,
+    "maximum_records": 448,
+    "wide_division_steps": 73,
+    "byte_io_steps_per_word": 8
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/memory_engram_confidence.hepta",
+      "bytes": 12754,
+      "sha256": "6ffe6490feb2068b433de7752187da67e4203f55cd81bfb8bb7003a8a593c426"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_confidence_abi.py",
+      "bytes": 16173,
+      "sha256": "8b805710560b72b6967ea55f4abcedfe3c293addafbe1d4d8fe11ad4c88d114e"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/active_confidence.rs",
+      "bytes": 1110,
+      "sha256": "0e1b30b4336e9dd171d6abce1141830ae16604302ea0963a089bc271d36da2dd"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+      "bytes": 2581,
+      "sha256": "70e92a86baf8315335ebb2b8df8a48296ed8da7713ea1e1432c31eaa5044e537"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/source.json",
+      "bytes": 1941,
+      "sha256": "5be8e3f66695b176983947d4285ef78f1cf84ebe081f981075dc9d5ce8306418"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+      "bytes": 2665,
+      "sha256": "7e6ff5cafe45f4684973aa1261f6ed07c0c282b813d7813c46138e8837153f75"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+      "bytes": 3570,
+      "sha256": "8217415b06711e25510306af6e5e5c46550fea3f305f78310ef1b7684862161b"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 59699,
+      "sha256": "45067db8043b7d0ff73fe4bea7d71c9b0d2bc3748bd4c96b5ec1572c6fcd13f3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 91884,
+      "sha256": "5b4af34ce3b8642f759cf7b33de6e00a365ca3f90f42d31c5261ba1e550d36ff"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+      "bytes": 628,
+      "sha256": "341527345c89af12f3ab600e07bcedad1e6c73bc163eac60fe5b6ae7ab91d796"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 896,
+      "sha256": "3353c8787df8e59de6f56e49c4d4ebe350725aba641578df1a9d6ed965749dde"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2873,
+      "sha256": "2a7cbfa32096c48b644ba3ae73a934adfdb9208348a1fd0feb0ef63370ac0723"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 8920,
+      "sha256": "6cc8d845143774599f86da3676ea0f3156bf4af6b7ada0b1137f53a4199fd337"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 15532,
+      "sha256": "e5c20e4515a60f3f03d53916f8327cc95c4f3386babeea1192d361f24d18826a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3680,
+      "sha256": "60f7d0ee720e9b2e863dd57032fbecaa444da7f33cb18f26818aaf6dce776f67"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 158127,
+      "sha256": "0cefc4b18e2dfd2b8d3a302b8422e8f2607313cca82ea8753696aea0ce2f30cc"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 65877,
+      "sha256": "d9774ac8ad99cdb0759a798d21cad5a53d350e6d6e56ef53aa75934ed3460b68"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "full_component_build": "NOT_RUN",
+    "raw_current_locked_abi": "NOT_RUN",
+    "default_owner": "NOT_RUN",
+    "native_owner": "NOT_RUN",
+    "real_consumer": "NOT_RUN",
+    "real_merge_ci": "NOT_RUN",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_memory_engram_confidence_abi.py",
+    "raw_reference": "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+    "reference_profiles": [
+      {
+        "opt_level": 0,
+        "overflow_checks": true
+      },
+      {
+        "opt_level": 2,
+        "overflow_checks": false
+      }
+    ],
+    "entry_points": [
+      "f0",
+      "codex_hia_memory_engram_confidence"
+    ],
+    "planned_raw_calls": {
+      "well_formed_frames": 3928,
+      "malformed_frames": 353,
+      "short_output_calls_per_entry": 96,
+      "empty_calls_per_entry": 4,
+      "zero_weight_calls_per_entry": 4,
+      "workspace_reuse_calls_per_entry": 32,
+      "concurrent_calls_per_entry": 64,
+      "total_per_entry": 4481,
+      "total_calls": 8962
+    },
+    "owner_tests": "Retain complete dynamic default/native owner inventories and verify the four actual new regression IDs after complete execution.",
+    "resource_budgets": "All original cold bootstrap, subprocess, full owner and HNMF 50-pair budgets remain unchanged."
+  }
+}

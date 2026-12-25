@@ -30,12 +30,13 @@ class AgentdProfileTests(unittest.TestCase):
         shutil.copyfile(repository / "codex-rs/hepta-agentd/Cargo.toml",
                         self.root / "codex-rs/hepta-agentd/Cargo.toml")
         common = {*policy.REQUIRED, *policy.READ_ONLY, *policy.QUALIFICATION,
-                  policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL,
-                  (policy.PACKAGE, "ordinary_owner_case")}
+                  policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL, (policy.PACKAGE, "ordinary_owner_case")}
         self.data, self.paths = {}, {}
         for profile in policy.PROFILES:
             keys = set(common)
-            if profile != "production":
+            if profile == "production":
+                keys.update(policy.PRODUCTION)
+            else:
                 keys.add((policy.PACKAGE, profile.replace("-", "_") + "_cfg_case"))
             ignored = {policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL, policy.HISTORY,
                        *(policy.READ_ONLY if profile == "qualification" else policy.QUALIFICATION)}
@@ -83,14 +84,14 @@ class AgentdProfileTests(unittest.TestCase):
         self.assertIn(list(policy.PARENT), selected["production"]["selected_test_ids"])
         self.assertIn(list(policy.SAME_DOMAIN_PARENT), selected["production"]["selected_test_ids"])
         self.assertNotIn(list(policy.SAME_DOMAIN_CHILD), plan["offline_test_ids"])
-        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [8, 3, 3])
+        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [9, 3, 3])
         for key in policy.READ_ONLY:
             self.assertIn(list(key), selected["read-only"]["selected_test_ids"])
         for key in policy.QUALIFICATION:
             self.assertIn(list(key), selected["qualification"]["selected_test_ids"])
         results = {p: self.result(row) for p, row in selected.items()}
         report = policy.admit_coverage(self.root, plan, results)
-        self.assertEqual(report["executed_test_count"], 14)
+        self.assertEqual(report["executed_test_count"], 15)
         self.assertEqual(report["excluded_test_ids"], policy.excluded_ids())
         self.assertIs(report["whole_product_qualified"], False)
         self.assertTrue(all(row["qualified"] is False for row in report["provider_obligations"]))
@@ -148,13 +149,27 @@ class AgentdProfileTests(unittest.TestCase):
         original = copy.deepcopy(self.data)
         for profile in policy.PROFILES:
             for key in (*policy.REQUIRED, *policy.READ_ONLY, *policy.QUALIFICATION,
-                        policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL):
+                        policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL,
+                        *(policy.PRODUCTION if profile == "production" else ())):
                 with self.subTest(profile=profile, key=key):
                     self.data = copy.deepcopy(original)
                     del self.data[profile]["rust-suites"][key[0]]["testcases"][key[1]]
                     self.data[profile]["test-count"] -= 1
                     self.save()
                     with self.assertRaisesRegex(ValueError, "required Agentd"):
+                        self.plan()
+
+    def test_production_process_case_cannot_move_to_another_writer_profile(self):
+        original = copy.deepcopy(self.data)
+        for profile in ("read-only", "qualification"):
+            for binary, name in policy.PRODUCTION:
+                with self.subTest(profile=profile, case=name):
+                    self.data = copy.deepcopy(original)
+                    cases = self.data[profile]["rust-suites"][binary]["testcases"]
+                    cases[name] = copy.deepcopy(self.case("production", (binary, name)))
+                    self.data[profile]["test-count"] += 1
+                    self.save()
+                    with self.assertRaisesRegex(ValueError, "different writer profile"):
                         self.plan()
 
     def test_unknown_ignored_filtered_or_foreign_cases_are_rejected(self):
@@ -219,6 +234,33 @@ class AgentdProfileTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "skip count differs"):
                     self.result(selection, skipped=skipped)
 
+    def test_colored_output_keeps_exact_test_and_binary_skip_counts(self):
+        for selection in self.plan()["profiles"].values():
+            with self.subTest(profile=selection["profile"]):
+                expected = self.result(selection)
+                skipped = selection["reported_test_skip_count"]
+                binaries = len(selection["skipped_binary_ids"])
+                text = (f"Starting 1 tests (\x1b[1m{skipped}\x1b[0m tests and "
+                        f"\x1b[1m{binaries}\x1b[0m binaries \x1b[33;1mskipped\x1b[0m)\n"
+                        f"Summary: \x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
+                self.log.write_text(text)
+                self.assertEqual(fixture.validate.junit_result(self.junit, self.log, selection), expected)
+                self.assertEqual(self.log.read_text(), text)
+                for before, after, reason in (
+                    (f"\x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped", "999 skipped", "skip count differs"),
+                    (f"\x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped", "unreported", "skip count differs"),
+                    (f"\x1b[1m{binaries}\x1b[0m binaries", "999 binaries", "binary skip count differs"),
+                    (f"\x1b[1m{binaries}\x1b[0m binaries", "unreported", "binary skip count differs"),
+                ):
+                    with self.subTest(changed=before, replacement=after):
+                        self.log.write_text(text.replace(before, after))
+                        if reason == "binary skip count differs" and binaries == 0 and after == "unreported":
+                            self.assertEqual(
+                                fixture.validate.junit_result(self.junit, self.log, selection), expected)
+                        else:
+                            with self.assertRaisesRegex(ValueError, reason):
+                                fixture.validate.junit_result(self.junit, self.log, selection)
+
     def test_result_rejects_provider_overclaim_and_selection_drift(self):
         original = self.plan()["profiles"]["production"]
         for change in ("providers", "whole-product", "source", "count", "duplicate", "profile"):
@@ -248,34 +290,6 @@ class AgentdProfileTests(unittest.TestCase):
                 str(len(selection["skipped_binary_ids"])) + " binaries skipped", replacement))
             with self.assertRaisesRegex(ValueError, "binary skip count differs"):
                 fixture.validate.junit_result(self.junit, self.log, selection)
-
-    def test_colored_output_preserves_exact_test_and_binary_skip_counts(self):
-        for profile, selection in self.plan()["profiles"].items():
-            with self.subTest(profile=profile):
-                self.result(selection)
-                tests = selection["selected_test_count"]
-                skipped = selection["reported_test_skip_count"]
-                binaries = len(selection["skipped_binary_ids"])
-
-                def colored(test_skips, binary_skips):
-                    return (f"Starting \x1b[1m{tests}\x1b[0m tests "
-                            f"(\x1b[1m{test_skips}\x1b[0m tests and "
-                            f"\x1b[1m{binary_skips}\x1b[0m binaries \x1b[33;1mskipped\x1b[0m)\n"
-                            f"Summary: \x1b[1m{tests}\x1b[0m tests run, "
-                            f"\x1b[1m{tests}\x1b[0m passed, "
-                            f"\x1b[1m{test_skips}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
-
-                self.log.write_text(colored(skipped, binaries))
-                result = fixture.validate.junit_result(self.junit, self.log, selection)
-                self.assertEqual(result["reported_test_skip_count"], skipped)
-                self.assertEqual(result["skipped_binary_ids"], selection["skipped_binary_ids"])
-                for test_skips, binary_skips, error in (
-                    (skipped + 1, binaries, "skip count differs"),
-                    (skipped, binaries + 1, "binary skip count differs"),
-                ):
-                    self.log.write_text(colored(test_skips, binary_skips))
-                    with self.assertRaisesRegex(ValueError, error):
-                        fixture.validate.junit_result(self.junit, self.log, selection)
 
     def test_final_coverage_rechecks_results_inventory_and_source(self):
         plan = self.plan()
@@ -316,14 +330,26 @@ class AgentdProfileTests(unittest.TestCase):
         self.assertEqual(other[other.index("--run-ignored") + 1], "all")
 
     def test_real_nextest_executes_mutually_exclusive_profiles_and_cfg_only_cases(self):
-        # A zero-dependency Rust harness validates the actual nextest filter,
-        # feature, JUnit and profile-union behavior. It is not an Agentd receipt.
-        # This CLI has no apply-patch/similar dependency. Its real Cargo artifact
-        # is admitted below; native policy has its own consumer-runtime tests
-        # and remains mandatory in the production consumer gate.
+        # A local Rust harness executes profile filtering and frozen process
+        # bindings through the real pipeline. It is not an Agentd product receipt.
         workspace = self.root / "codex-rs"
         crate = workspace / "hepta-agentd"
-        (workspace / "Cargo.toml").write_text('[workspace]\nmembers=["hepta-agentd","cli"]\nresolver="2"\n')
+        units = fixture.validate.agentd_test_support.UNITS
+        members = ["hepta-agentd", "cli"] + [relative for package, relative in units.items()
+                                             if package != policy.PACKAGE]
+        (workspace / "Cargo.toml").write_text(
+            '[workspace]\nmembers=' + json.dumps(members) + '\nresolver="2"\n')
+        for package, relative in units.items():
+            if package == policy.PACKAGE:
+                continue
+            dependency = workspace / relative
+            (dependency / "src").mkdir(parents=True)
+            (dependency / "Cargo.toml").write_text(
+                f'[package]\nname="{package}"\nversion="0.0.0"\nedition="2021"\n'
+                '[features]\nhia-native=[]\n')
+            (dependency / "src/lib.rs").write_text("// Local feature-closure fixture.\n")
+        native_features = ["dep:codex-utils-hia-native"] + [
+            package + "/hia-native" for package in units if package != policy.PACKAGE]
         cli = workspace / "cli"
         cli.mkdir()
         (cli / "Cargo.toml").write_text(
@@ -335,12 +361,23 @@ class AgentdProfileTests(unittest.TestCase):
                  'edition="2021"\nautotests=false\n[lib]\npath="fixture/lib.rs"\ndoctest=false\n'
                  '[features]\ndefault = ["production-cognitive-write"]\n'
                  'production-cognitive-write = []\n'
-                 'qualification-cognitive-write = ["production-cognitive-write"]\nhia-native=[]\n')
+                 'qualification-cognitive-write = ["production-cognitive-write"]\nhia-native='
+                 + json.dumps(native_features) + '\n'
+                 '[[bin]]\nname="codex-hepta-agentd"\npath="fixture/main.rs"\ntest=false\n'
+                 '[dependencies]\n')
+        for package, relative in units.items():
+            if package != policy.PACKAGE:
+                optional = ", optional=true" if package == "codex-utils-hia-native" else ""
+                cargo += f'{package}={{path="../{relative}"{optional}}}\n'
         for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner",
                        "native_retrieval_terminal_capture_durable", "cfg_empty"):
             cargo += f'[[test]]\nname="{binary}"\npath="fixture/{binary}.rs"\n'
         (crate / "Cargo.toml").write_text(cargo)
         (crate / "fixture").mkdir()
+        (crate / "fixture/main.rs").write_text(
+            'fn main() { println!("{}:{}:{}", cfg!(feature="hia-native"), '
+            'cfg!(feature="production-cognitive-write"), '
+            'cfg!(feature="qualification-cognitive-write")); }\n')
         (crate / "fixture/cfg_empty.rs").write_text("// A compiled target with no cases.\n")
         (crate / "fixture/native_retrieval_terminal_capture_durable.rs").write_text(
             '#[test] fn ' + policy.RETRIEVAL_CAPTURE[1] +
@@ -386,6 +423,13 @@ class AgentdProfileTests(unittest.TestCase):
             '.env("HIA_FIXTURE_CHILD","1").status().unwrap().success()); }\n')
         product = '''
 fn source_built_cli() {
+    let agentd = std::env::var("CARGO_BIN_EXE_codex-hepta-agentd").unwrap();
+    assert_eq!(agentd, std::env::var("CARGO_BIN_EXE_codex_hepta_agentd").unwrap());
+    let output = std::process::Command::new(agentd).output().unwrap();
+    assert!(output.status.success());
+    assert_eq!(std::str::from_utf8(&output.stdout).unwrap().trim(),
+        format!("{}:{}:{}", cfg!(feature="hia-native"), cfg!(feature="production-cognitive-write"),
+            cfg!(feature="qualification-cognitive-write")));
     let output = std::process::Command::new(std::env::var("HEPTA_COGNITIVE_TEST_CODEX_EXE").unwrap())
         .output().unwrap();
     assert!(output.status.success());
@@ -399,6 +443,15 @@ fn source_built_cli() {
         for _, name in policy.QUALIFICATION:
             product += ('#[test] #[cfg_attr(not(feature="qualification-cognitive-write"),ignore)] '
                         f'fn {name}() {{ source_built_cli(); assert!(cfg!(feature="qualification-cognitive-write")); }}\n')
+        for _, name in policy.PRODUCTION:
+            module, function = name.split("::", 1)
+            product += (
+                '#[cfg(all(feature="production-cognitive-write", '
+                'not(feature="qualification-cognitive-write")))] '
+                f'mod {module} {{ #[test] fn {function}() {{ '
+                'super::source_built_cli(); '
+                'assert!(cfg!(feature="production-cognitive-write")); '
+                'assert!(!cfg!(feature="qualification-cognitive-write")); } }\n')
         for _, name in policy.EXTERNAL:
             product += f'#[test] #[ignore] fn {name}() {{ panic!("provider must remain unqualified"); }}\n'
         (crate / "fixture/cognitive_product_e2e.rs").write_text(product)
@@ -446,24 +499,45 @@ fn source_built_cli() {
                 run.summary["external_artifact_hashes"].update(built["result"]["input_hashes"])
             return environment, built
 
+        support = fixture.validate.agentd_test_support
+        native_cli_cargo_log = support.native_cli_cargo_log
+
+        def harness_native_cli_cargo_log(cli):
+            # This zero-dependency fixture has no native policy qualification.
+            # Production still rejects it; only this test supplies its real log.
+            self.assertEqual(cli["result"]["qualification_scope"],
+                             "zero-dependency-nextest-harness")
+            self.assertIs(cli["result"]["native_policy_qualified"], False)
+            self.assertEqual(cli["result"]["mode"], "native")
+            self.assertIn("hia-native", cli["result"]["features"])
+            with self.assertRaisesRegex(KeyError, "native_policy"):
+                native_cli_cargo_log(cli)
+            cargo_log = Path(cli["stdout"])
+            self.assertEqual(support.file_record(cargo_log)["sha256"],
+                             cli["result"]["input_hashes"][str(cargo_log)])
+            return cargo_log
+
         for native in (False, True):
             output = Path(evidence.name) / ("native" if native else "default")
             output.mkdir()
             run = fixture.validate.Run(output)
             config = output / "nextest.toml"
             fixture.validate.write_nextest_configuration(self.root, config, output / "nextest")
-            environment = {**os.environ, "HIA_FIXTURE_NATIVE": "1" if native else "0",
-                           "CARGO_TERM_COLOR": "always",
+            environment = {**os.environ, "CARGO_TERM_COLOR": "always",
+                           "HIA_FIXTURE_NATIVE": "1" if native else "0",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
-            with patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli):
+            with (patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli),
+                  patch.object(support, "native_cli_cargo_log", side_effect=harness_native_cli_cargo_log)
+                  as harness_log):
                 fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
                                              native, config, environment, ())
+            self.assertEqual(harness_log.call_count, len(policy.PROFILES) if native else 0)
             failures = [{"name": item["name"], "error": item.get("error"),
                          "stderr": Path(item["stderr"]).read_text()[-4000:] if "stderr" in item else ""}
                         for item in run.summary["stages"] if item["status"] == "failed"]
             self.assertEqual(run.finish(), 0, failures)
             coverage = run.summary["stages"][-1]["result"]
-            self.assertEqual(coverage["executed_test_count"], 14)
+            self.assertEqual(coverage["executed_test_count"], 15)
             self.assertEqual(coverage["excluded_test_ids"], policy.excluded_ids())
             self.assertIs(coverage["whole_product_qualified"], False)
             built = next(row for row in run.summary["stages"] if row["name"].endswith("-agentd-codex-build"))
@@ -475,10 +549,29 @@ fn source_built_cli() {
             self.assertIn(built["result"]["executable"], run.summary["external_artifact_hashes"])
             production = next(row for row in run.summary["stages"]
                               if row["name"].endswith(policy.PACKAGE + "-production"))
-            self.assertIn("\x1b[", Path(production["stderr"]).read_text())
             history = next(case for case in ET.parse(production["result"]["junit"]).iter("testcase")
                            if case.get("name") == policy.HISTORY[1])
             self.assertGreaterEqual(float(history.get("time")), 0.3)
+            prefix = ("native-" if native else "default-") + policy.PACKAGE
+            planned = next(row["result"] for row in run.summary["stages"]
+                           if row["name"] == prefix + "-offline-plan")
+            for profile in policy.PROFILES:
+                post = next(row["result"] for row in run.summary["stages"]
+                            if row["name"] == prefix + "-" + profile + "-support-posthash")
+                self.assertEqual(post["runtime"]["actual_bound_tests"],
+                                 planned["profiles"][profile]["selected_test_count"])
+            transport = output / "transported"
+            for directory in ("logs", "reports"):
+                shutil.copytree(output / directory, transport / directory)
+            target = Path(run.summary["cargo_targets"]["native" if native else "default"])
+            target.rename(target.with_name(target.name + "-unavailable"))
+            (output / "agentd-process-support").rename(output / "retired-process-support")
+            fixture.validate.validation_matrix.check_evidence(self.root, transport, {
+                "stages": run.summary["stages"],
+                "plan": {"consumer_modes": ["native" if native else "default"], "reports": {},
+                         "junit": {prefix + "-" + profile: {
+                             "package": policy.PACKAGE, "mode": "native" if native else "default",
+                             "profile": profile} for profile in policy.PROFILES}}})
 
 
 if __name__ == "__main__":

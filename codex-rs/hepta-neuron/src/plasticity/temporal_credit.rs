@@ -35,6 +35,10 @@ use super::scale_toward_zero;
 use super::validate_projection;
 use super::validate_trust_region;
 
+#[cfg(feature = "hia-native")]
+#[path = "temporal_credit_native.rs"]
+mod native;
+
 /// A distinct evaluated event must never be quietly treated as training data.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum TemporalSplitV1 {
@@ -210,14 +214,18 @@ pub fn accumulate_temporal_credit_q24(
     contract: TemporalCreditContractV1,
     arm: TemporalCreditArmV1,
 ) -> Result<TemporalCreditReceiptV1, TemporalCreditError> {
-    accumulate_credit_with_decay(
+    accumulate_credit_with_engine(
         actions,
         feedback,
         parameter_groups,
         contract,
         arm,
-        /*minimum_sequence*/ 1,
-        |lag| decay_power_q24(contract.decay_q24, lag),
+        CreditComputation {
+            minimum_sequence: 1,
+            #[cfg(feature = "hia-native")]
+            native_power: true,
+            decay_for_lag: |lag| decay_power_q24(contract.decay_q24, lag),
+        },
     )
 }
 
@@ -230,6 +238,42 @@ pub(super) fn accumulate_credit_with_decay(
     minimum_sequence: u64,
     decay_for_lag: impl Fn(u64) -> Result<i64, TemporalCreditError>,
 ) -> Result<TemporalCreditReceiptV1, TemporalCreditError> {
+    accumulate_credit_with_engine(
+        actions,
+        feedback,
+        parameter_groups,
+        contract,
+        arm,
+        CreditComputation {
+            minimum_sequence,
+            #[cfg(feature = "hia-native")]
+            native_power: false,
+            decay_for_lag,
+        },
+    )
+}
+
+struct CreditComputation<F> {
+    minimum_sequence: u64,
+    #[cfg(feature = "hia-native")]
+    native_power: bool,
+    decay_for_lag: F,
+}
+
+fn accumulate_credit_with_engine(
+    actions: &[TemporalEligibilityActionV1],
+    feedback: &[TemporalFeedbackV1],
+    parameter_groups: &[ParameterGroupMapV1],
+    contract: TemporalCreditContractV1,
+    arm: TemporalCreditArmV1,
+    computation: CreditComputation<impl Fn(u64) -> Result<i64, TemporalCreditError>>,
+) -> Result<TemporalCreditReceiptV1, TemporalCreditError> {
+    let CreditComputation {
+        minimum_sequence,
+        #[cfg(feature = "hia-native")]
+        native_power,
+        decay_for_lag,
+    } = computation;
     if contract.owner_scope_digest.is_zero()
         || contract.model_digest.is_zero()
         || contract.generation == 0
@@ -292,6 +336,11 @@ pub(super) fn accumulate_credit_with_decay(
         return Err(TemporalCreditError::InvalidGroup);
     }
 
+    #[cfg(feature = "hia-native")]
+    let mut native = Some(native::Accumulator::new(
+        &groups, dim, mod_dim, contract, arm,
+    )?);
+
     let mut feedback_sorted: Vec<_> = feedback.iter().collect();
     feedback_sorted.sort_by(|a, b| {
         a.action_id
@@ -348,6 +397,17 @@ pub(super) fn accumulate_credit_with_decay(
             continue;
         }
         matched += 1;
+        #[cfg(feature = "hia-native")]
+        if let Some(native) = native.as_mut() {
+            if native_power {
+                native.step(action, item, lag)?;
+            } else {
+                // The real-time closure computes the original Q48 decay in HIA.
+                // A power of one preserves that already-rounded Q24 value.
+                native.step_with_decay(action, item, decay_for_lag(lag)?)?;
+            }
+            continue;
+        }
         let decay = decay_for_lag(lag)?;
         let projections = groups
             .iter()
@@ -385,35 +445,13 @@ pub(super) fn accumulate_credit_with_decay(
 
     let unobserved = u32::try_from(actions.len() - observed_targets.len())
         .map_err(|_| TemporalCreditError::Arithmetic)?;
-    let mut projection_count = 0_u32;
-    let mut deltas = Vec::with_capacity(groups.len());
-    for (group, sum) in groups.iter().zip(sums) {
-        let raw = i64::try_from(sum).map_err(|_| TemporalCreditError::Arithmetic)?;
-        let delta = raw.clamp(
-            -contract.trust_region.maximum_group_delta_q24,
-            contract.trust_region.maximum_group_delta_q24,
-        );
-        projection_count += u32::from(delta != raw);
-        deltas.push(TemporalGroupDeltaV1 {
-            group_id: group.group_id.clone(),
-            delta_q24: delta,
-        });
-    }
-    let l1 = deltas.iter().try_fold(0_i64, |total, group| {
-        total
-            .checked_add(group.delta_q24.abs())
-            .ok_or(TemporalCreditError::Arithmetic)
-    })?;
-    if l1 > contract.trust_region.maximum_global_l1_q24 {
-        for delta in &mut deltas {
-            delta.delta_q24 = scale_toward_zero(
-                delta.delta_q24,
-                contract.trust_region.maximum_global_l1_q24,
-                l1,
-            )?;
-        }
-        projection_count += 1;
-    }
+    let (deltas, projection_count) = finish_credit(
+        &groups,
+        sums,
+        contract,
+        #[cfg(feature = "hia-native")]
+        native,
+    )?;
 
     let mut canonical = b"hepta.neuron.temporal-credit-shadow.v1".to_vec();
     canonical.extend_from_slice(contract.owner_scope_digest.as_array());
@@ -497,6 +535,48 @@ pub(super) fn accumulate_credit_with_decay(
     })
 }
 
+fn finish_credit(
+    groups: &[&ParameterGroupMapV1],
+    sums: Vec<i128>,
+    contract: TemporalCreditContractV1,
+    #[cfg(feature = "hia-native")] native: Option<native::Accumulator>,
+) -> Result<(Vec<TemporalGroupDeltaV1>, u32), TemporalCreditError> {
+    #[cfg(feature = "hia-native")]
+    if let Some(native) = native {
+        return native.finish(groups);
+    }
+    let mut projection_count = 0_u32;
+    let mut deltas = Vec::with_capacity(groups.len());
+    for (group, sum) in groups.iter().zip(sums) {
+        let raw = i64::try_from(sum).map_err(|_| TemporalCreditError::Arithmetic)?;
+        let delta = raw.clamp(
+            -contract.trust_region.maximum_group_delta_q24,
+            contract.trust_region.maximum_group_delta_q24,
+        );
+        projection_count += u32::from(delta != raw);
+        deltas.push(TemporalGroupDeltaV1 {
+            group_id: group.group_id.clone(),
+            delta_q24: delta,
+        });
+    }
+    let l1 = deltas.iter().try_fold(0_i64, |total, group| {
+        total
+            .checked_add(group.delta_q24.abs())
+            .ok_or(TemporalCreditError::Arithmetic)
+    })?;
+    if l1 > contract.trust_region.maximum_global_l1_q24 {
+        for delta in &mut deltas {
+            delta.delta_q24 = scale_toward_zero(
+                delta.delta_q24,
+                contract.trust_region.maximum_global_l1_q24,
+                l1,
+            )?;
+        }
+        projection_count += 1;
+    }
+    Ok((deltas, projection_count))
+}
+
 /// Construct an explicitly frozen, causal-prefix proposal only.
 ///
 /// Reject *every* post-cutoff feedback input instead of silently returning a
@@ -545,3 +625,16 @@ pub fn accumulate_frozen_temporal_credit_q24(
 #[cfg(test)]
 #[path = "temporal_credit_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "temporal_credit_original_tests.rs"]
+mod original_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+pub(super) fn with_native_test_fault<T>(
+    after: usize,
+    mode: u8,
+    operation: impl FnOnce() -> T,
+) -> T {
+    native::with_test_fault(after, mode, operation)
+}

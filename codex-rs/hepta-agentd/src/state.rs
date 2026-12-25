@@ -30,6 +30,46 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[path = "objective_initial_memory.rs"]
+mod initial_memory;
+#[path = "state_memory_request.rs"]
+mod memory_request;
+#[path = "state_objective_candidates.rs"]
+mod objective_candidates;
+pub use initial_memory::AgentdCanonicalMemoryPolicyConfigurationV1;
+pub use initial_memory::AgentdCanonicalMemoryPolicyObservationV1;
+pub use initial_memory::AgentdCanonicalMemoryPolicyV1;
+pub use initial_memory::AgentdCompiledMemoryContextV1;
+pub use initial_memory::AgentdInitialMemorySourceV1;
+pub use initial_memory::AgentdMemoryClassificationBindingV1;
+pub use initial_memory::AgentdMemoryClassificationObservationV1;
+pub use initial_memory::AgentdMemoryClassificationOwnerV1;
+pub use initial_memory::AgentdMemoryClassificationRecordV1;
+pub use initial_memory::AgentdMemoryClassificationV1;
+pub use initial_memory::AgentdMemoryContextAdmissionV1;
+pub use initial_memory::AgentdMemoryContextRevalidationV1;
+pub use initial_memory::AgentdMemoryContextValuesV1;
+pub use initial_memory::AgentdMemoryPhysicalAdaptersV1;
+pub use initial_memory::AgentdMemoryPhysicalEvidenceV1;
+pub use initial_memory::AgentdMemoryPhysicalInputV1;
+pub use initial_memory::AgentdMemoryPhysicalMaterialsV1;
+pub use initial_memory::AgentdMemoryPhysicalReadV1;
+pub use initial_memory::AgentdMemoryPhysicalScopeV1;
+pub use initial_memory::AgentdMemoryRankPredictionsV1;
+pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
+pub use initial_memory::AgentdSerializedMemoryContextV1;
+pub use initial_memory::issue_memory_classification_record_v1;
+#[path = "objective_memory_dispatch.rs"]
+mod memory_dispatch;
+#[path = "state_objective_recovery.rs"]
+mod objective_recovery;
+#[path = "state_objective_submit.rs"]
+mod objective_submit;
+pub use memory_dispatch::AgentdCanonicalGenerationMemoryTurnConfigurationV1;
+pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;
+pub use memory_dispatch::AgentdObjectiveMemoryTurnRouteV1;
+pub(crate) use memory_dispatch::MemoryTurnAdmission;
+
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
@@ -44,11 +84,23 @@ pub(crate) struct AgentdState {
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
+    pub(crate) production_writer: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    pub(crate) objective_memory_input_host:
+        std::sync::OnceLock<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    pub(crate) objective_turn_owner:
+        std::sync::OnceLock<Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
+    pub(crate) objective_memory_turn_route:
+        std::sync::OnceLock<Arc<AgentdObjectiveMemoryTurnRouteV1>>,
+    pub(crate) objective_candidate_state: std::sync::OnceLock<std::sync::Weak<Self>>,
+    #[cfg(test)]
+    pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
+    #[cfg(test)]
+    pub(crate) objective_candidates_after_delivery: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -199,7 +251,16 @@ impl AgentdState {
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
+            objective_memory_input_host: std::sync::OnceLock::new(),
+            objective_turn_owner: std::sync::OnceLock::new(),
+            objective_memory_turn_route: std::sync::OnceLock::new(),
+            objective_candidate_state: std::sync::OnceLock::new(),
+            #[cfg(test)]
+            objective_candidates_after_observation: Mutex::new(None),
+            #[cfg(test)]
+            objective_candidates_after_delivery: Mutex::new(None),
             cognitive_ranker: std::sync::OnceLock::new(),
+            production_writer: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
@@ -653,7 +714,7 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
         // This check precedes every early return, including an entirely absent
@@ -666,6 +727,7 @@ impl AgentdState {
             if self.intuition_policy.get().is_some()
                 || self.intelligence_product.get().is_some()
                 || self.intelligence_invocation.get().is_some()
+                || self.objective_memory_turn_route.get().is_some()
             {
                 return Err(AgentdError::Protocol(
                     "agentd.intuition.service.canonical_composition_required".to_string(),
@@ -676,22 +738,25 @@ impl AgentdState {
 
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
+        let record = objective.record();
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let (invocation, budget) = runner
+            .build_invocation_from_published(&self.identity, objective, Arc::clone(provider))
+            .await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
-        let crate::AgentdIntelligenceInvocationV1 {
-            request,
-            inputs,
-            intuition_product,
-        } = invocation;
+        if self.objective_memory_turn_route.get().is_some() {
+            invocation.require_memory_turn_plan(objective)?;
+        }
+        let (request, inputs, intuition_product) = invocation.into_parts();
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
-        let intuition_request = inputs.intuition_request.clone();
+        let intuition_request = inputs.intuition_request().clone();
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_published_for_run_start(record, request, inputs, budget)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
@@ -721,6 +786,7 @@ impl AgentdState {
                 let now_ms = first_now.max(second_now);
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
+                let observed_input = self.observed_prepared_memory_input(record)?;
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
                 let admitted = runs
                     .start_run(
@@ -757,6 +823,12 @@ impl AgentdState {
                         },
                     )
                     .map_err(run_error)?;
+                // This compiler output is approved input only to a later
+                // request. Raw RunAttachContext cannot set this provenance.
+                if let Some(observed) = &observed_input {
+                    runs.retain_prepared_memory_input(&prepared, observed)
+                        .map_err(run_error)?;
+                }
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -769,11 +841,18 @@ impl AgentdState {
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
+        let mut admission = crate::intuition_policy_service::finish_canonical_admission(
             admission,
             authenticated_intuition,
-        )
-        .map(Some)
+        )?;
+        match self
+            .submit_canonical_memory_turn(objective, &admission)
+            .await
+        {
+            Ok(turn) => admission.retain_memory_turn_admission(turn),
+            Err(error) => return Err(admission.retain_post_policy_failure(error)),
+        }
+        Ok(Some(admission))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,

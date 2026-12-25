@@ -31,6 +31,8 @@ QUALIFICATION = (
     (PRODUCT_BINARY, "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends"),
     (PRODUCT_BINARY, "two_real_agentd_app_servers_never_cross_recall"),
 )
+PRODUCTION = ((PRODUCT_BINARY,
+               "production::real_agentd_production_memory_mutations_survive_process_restart"),)
 RETRIEVAL_CAPTURE = (
     PACKAGE + "::native_retrieval_terminal_capture_durable",
     "retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1",
@@ -52,15 +54,19 @@ REQUIRED = (
 )
 SOURCES = {
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs":
-        "9d81c9f8fa10d4c2ddd805ae2f2ba26d3c809048f49cb1ed3e67e6db440ff15a",
+        "9ab6ce866176716af60648812f291ea673703a5883b57cd2fc4d91882a02c91b",
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs":
         "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2",
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
         "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs":
-        "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c",
+        "6d43ae72639d487f40a908b130d3daa8feade16f9db136d107ddabf58ff101c3",
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs":
+        "69443b933fdf99e821fb00ae429f48b2425391e05e3e4aac923081489fdd17b5",
     "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs":
         "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5",
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_supervisor.rs":
+        "24dcba999e150f532c433b37337a669bb1f969c41e5316e6a2673ac110179637",
 }
 
 
@@ -199,6 +205,12 @@ def admit_inventory(repo, path, profile):
             "compiled Agentd inventory count differs")
     require(set((*REQUIRED, *READ_ONLY, *QUALIFICATION, CHILD, SAME_DOMAIN_CHILD, *EXTERNAL)) <= set(compiled),
             "required Agentd context, learning, history, product or restart test is missing")
+    if profile == "production":
+        require(set(PRODUCTION) <= set(compiled),
+                "required Agentd production process round trip is missing")
+    else:
+        require(not set(PRODUCTION) & set(compiled),
+                "production-only Agentd round trip leaked into a different writer profile")
     return {
         "schema": INVENTORY_SCHEMA, "package": PACKAGE, "profile": profile,
         "feature_arguments": features, "source_hashes": observed,
@@ -239,7 +251,8 @@ def plan_selections(inventories):
     require(set.union(*selected.values()) == offline
             and sum(map(len, selected.values())) == len(offline),
             "Agentd profile union lost or duplicated tests")
-    require(set(REQUIRED) <= selected["production"], "Agentd owner parents must run in production")
+    require(set((*REQUIRED, *PRODUCTION)) <= selected["production"],
+            "Agentd owner parents and production round trip must run in production")
     selections = {}
     for profile, values in selected.items():
         require(values and values <= compiled[profile], "Agentd test assigned to an absent profile")

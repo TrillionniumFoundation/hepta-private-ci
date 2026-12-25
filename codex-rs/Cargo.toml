@@ -54,6 +54,7 @@ members = [
     "hepta-authbus",
     "hepta-authbus-p1-3-qualification",
     "hepta-bao-adapter",
+    "hepta-cell-roles",
     "hepta-codex-adapter",
     "hepta-cognitive-read",
     "hepta-cognitive-store",
@@ -446,7 +447,7 @@ libsqlite3-sys = { version = "=0.39.1", default-features = false }
 log = "0.4"
 lru = "0.18.2"
 maplit = "1.0.2"
-matrix-sdk = { version = "=0.19.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
+matrix-sdk = { version = "=0.20.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
 memchr = "2.7.6"
 mime_guess = "2.0.5"
 multimap = "0.10.0"
@@ -691,14 +692,9 @@ starlark = { path = "third_party/starlark-0.14.2-blake3-backport" }
 oauth2 = { path = "third_party/oauth2-5.0.0-time" }
 rmcp = { path = "third_party/rmcp-3.9.0-time" }
 zip = { path = "third_party/zip-9.1.3" }
-# Matrix SDK exposes anymap2 in its event handler API. Keep that
-# API stable while replacing the unmaintained implementation with anymap3.
-anymap2 = { path = "third_party/anymap2-compat" }
-# Align Matrix's rusqlite and SQLx on libsqlite3-sys 0.39.1 with manifest
-# compatibility patches. Matrix source bytes are unchanged. The SQLx vendor
-# also carries formatting and import-order changes; its Rust syntax and
-# comments were compared separately with the published 0.9.0 crate.
-matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.19.1" }
+# Keep SQLx compatible with the SQLite link version used by Matrix.
+# This SQLx vendor also carries formatting and import-order changes; its Rust
+# syntax and comments were compared with the published 0.9.0 crate.
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }
@@ -711,3 +707,12 @@ tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev 
 
 [patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
 tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+
+# Keep workspace test code at its original profile while compiling these locked
+# validation dependencies with optimization. All assertions and checks inherit
+# the existing test profile; dependency versions and features are unchanged.
+[profile.test.package."ed25519-dalek:3.0.0"]
+opt-level = 3
+
+[profile.test.package."curve25519-dalek:5.1.0"]
+opt-level = 3

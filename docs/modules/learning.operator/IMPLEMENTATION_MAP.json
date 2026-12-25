@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "ab7329cf5a8dcbb81201ab3344f1b1d93f59a197",
-    "tree": "4795ab303a7fd88822468e3756d5de0d19c454eb"
+    "commit": "b4587483b5f459f4aac8063a13dd580238a2dfa9",
+    "tree": "d297f1df07fd363e5f7810a0200c71ff43b5ce23"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.operator",
@@ -354,6 +354,32 @@
       "sourcePathExists": true
     },
     {
+      "operation": "freeze_supported_terminal_cells_from_owner_v1",
+      "designOperation": "freeze_supported_terminal_cells_from_owner_v1",
+      "nativeSymbol": "pub fn freeze_supported_terminal_cells_from_owner_v1(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+          "symbol": "TerminalSupportedCellProfileV1"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+          "symbol": "freeze_terminal_cell_from_owner_v1"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_seed.rs",
+        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
+        "codex-rs/hepta-agentd/tests/support/native_objective_product_path_tests.rs"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceSemantics": "The original supported-terminal profile bounds the complete candidate grammar and explicit fitted subset to 128 unique StableIds, requires the admitted abstain candidate, and requires every fitted action to belong to that grammar. It delegates dataset-record, complete Decision, terminal-outcome, unit and time admission to the unchanged original owner freeze. Every observed action must remain in the fitted subset; no unobserved abstain target is manufactured. The original full grammar digest and sorted fitted subset are bound into the supported-profile digest. Existing strict fitting still revalidates the original dataset, minimum real support and frozen time. The actual Agentd caller separately checks signed replay bindings before fitting. This Rust owner adapter does not change ledger writer authority or establish HIA owner migration, current execution, activation or release."
+    },
+    {
       "operation": "fit_terminal_cell_from_owner_v1",
       "designOperation": "fit_terminal_cell_from_owner_v1",
       "nativeSymbol": "pub fn fit_terminal_cell_from_owner_v1(",
@@ -440,6 +466,44 @@
         "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs"
       ],
       "sourceSemantics": "The ordered batch API admits at most 512 actions per transport window and returns the first input-ordinal error. After the existing full payload, pin and rectangular-grid admission, the opt-in hia-native path lends an immutable sensor/action key index to HIA for complete search and row-major index computation. Rust does not search or sort as a native fallback. The typed decoder verifies complete framing, input preservation, ordinal and outcome fields, and the returned original cell identities before copying that cell's signed Q32 value, evidence digest and prediction metadata. Missing keys remain UnsupportedCell; transport or malformed native results remain NativeBoundary. The 64 MiB payload, 262144-cell, 4096-sensor, 128-action and 128-byte StableId limits remain. The original default Rust search and original validators are retained. No state owner, CURRENT authority or learning writer moves to this kernel; full integrated execution and performance qualification remain separate."
+    },
+    {
+      "operation": "predict_loaded_tabular_batch_values_v1",
+      "designOperation": "predict_loaded_tabular_batch_values_v1",
+      "nativeSymbol": "pub fn predict_batch_values(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "symbol": "pub fn predict_batch_values(",
+        "buildTarget": "codex-hepta-bellman-operator"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "find_indices"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+          "symbol": "tabular_grid_lookup"
+        },
+        {
+          "path": "hia/tabular_grid_lookup.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_batch_values_tests.rs"
+      ],
+      "sourceSemantics": "The value-only batch API returns the immutable signed Q32 values of the same admitted cells in input order, with the existing 512-action transport limit and first input-ordinal error. The default path projects the original single-cell prediction. The opt-in hia-native path uses the same fully checked key-index and result decoder, then copies each admitted cell mean_target without allocating the complete prediction metadata. The real cognitive rank batch caller uses this API over consecutive 512-action windows and preserves all input ordinals and deferred encoding-error precedence. Payload and artifact pin admission, buffer bounds, immutable input validation, cell identity checks and all existing grid limits remain unchanged. The complete predict and predict_batch APIs remain available. CURRENT, metrics, ranking order, caches, persistent state and learning writers remain with their existing owners. Actual complete product execution, performance acceptance and activation remain separate."
     }
   ],
   "repositoryControlledGaps": [
@@ -470,16 +534,16 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "ab7329cf5a8dcbb81201ab3344f1b1d93f59a197",
-    "tree": "4795ab303a7fd88822468e3756d5de0d19c454eb"
+    "commit": "b4587483b5f459f4aac8063a13dd580238a2dfa9",
+    "tree": "d297f1df07fd363e5f7810a0200c71ff43b5ce23"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
+    "codex-rs/hepta-bellman-operator",
     "codex-rs/hepta-agentd/Cargo.toml",
     "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
     "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
-    "codex-rs/hepta-bellman-operator",
     "codex-rs/hepta-bellman-operator/Cargo.toml",
     "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
     "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
@@ -510,16 +574,59 @@
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
       "nativeSymbol": "PinnedCognitiveRanker",
       "state": "explicit_loaded_operator_read_consumer_not_training_loop"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+      "nativeSymbol": "score",
+      "state": "source_composed_current_execution_and_activation_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "nativeSymbol": "LoadedPublishedTerminalV1::predict",
+      "state": "source_composed_current_execution_and_activation_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "nativeSymbol": "fit_supported_bound_from_source",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+      "object": "76cd843ecd7bf1a89f81afd66c3089830746d8f8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_rank_batch_values_tests.rs",
+      "object": "06443170de5063a7d05931aff0779e70f90d78e9"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
-      "object": "da7ccb40af61c023fde100a23f5d01a139f733b0"
+      "object": "97410e105c1bf21f21be9307a0b505b6d36d5b2f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "7342b1c234d8b4780caa4c000de7fa6880ef918c"
+      "object": "19e04d1eb4f3697e531309e4b6d105af639a14d6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "object": "24087486bfae4d9ea982d066eaecb1deda3667e8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "object": "d7fd96126f0301975229f74cda332548e7aada28"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_objective_product_path_tests.rs",
+      "object": "1a0701f429b58abc4f8bdb0324ec61e0134a0821"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
+      "object": "bf3cf61476691e61528175245bc87990d070a6cd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_seed.rs",
+      "object": "acbf834be1734ecc1f1b5fe3e3364d1d132a1b79"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -527,7 +634,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator",
-      "object": "efb568c1a7b4e46d8a625e6396a7daece8b36d96"
+      "object": "28188e8b91109010601043ef53ecfa9c32193ba8"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
@@ -535,7 +642,23 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
-      "object": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615"
+      "object": "ce380a85020d14da0bc0a5e0ac133f167dddc6ef"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "object": "95c1739f70cd8a1baeb2be15a8c8cd9574be668c"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "object": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "object": "3b2712484c257e5ae2d61fb57fa523c6669e0cd3"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "object": "b1dc978db0a9f90607565e3803b20dfc47609e0a"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
@@ -563,11 +686,11 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
-      "object": "1555887af43ac51b11d7b75f297f8a1bf76b02f5"
+      "object": "3f24e65fc09f3951cf0241951334263fd118e9bc"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
-      "object": "c2e1f1dd8bf25bba47761986385d2393960e0e54"
+      "object": "03ad3011d7a238d07268aeab678c9a679f41b63f"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
@@ -579,7 +702,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
-      "object": "629b36757ff16637cd85030418afead577849dc5"
+      "object": "d5da30779a381f6838b078970833638efd833f12"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
@@ -607,7 +730,7 @@
     },
     {
       "path": "docs/modules/learning.operator/TECHNICAL.md",
-      "object": "becde025d33546a0a751623047d1b22f1c0460e1"
+      "object": "9fa795685e26a6074e893d4d8ae6f514c554d2e3"
     },
     {
       "path": "hia/tabular_cell_bounds.hepta",
@@ -615,7 +738,7 @@
     },
     {
       "path": "hia/tabular_grid_lookup.hepta",
-      "object": "28c2779b767c555d34a27d7de5451eff3ae7e41c"
+      "object": "79e1b66db3405489d91b54731693c0dd1d21e3d0"
     },
     {
       "path": "hia/tabular_statistics.hepta",
