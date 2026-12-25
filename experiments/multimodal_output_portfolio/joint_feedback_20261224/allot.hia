@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_allot
+fn allot(previous:u32,due:u32,home:u32,peer:u32) -> (u32) effects() entry(entry)
+block entry(previous:u32,due:u32,home:u32,peer:u32)
+  cap:u32 = const() {"value":15728640}
+  refuse:u32 = const() {"value":15728641}
+  total:u32 = int.add.wrap(home,peer)
+  next:u32 = int.add.wrap(previous,peer)
+  match:bool = compare.eq(total,due)
+  over:bool = compare.gt(next,cap)
+  prior:bool = compare.gt(previous,cap)
+  price:bool = compare.gt(due,cap)
+  own:bool = compare.gt(home,due)
+  other:bool = compare.gt(peer,due)
+  a:u32 = select(match,next,refuse)
+  b:u32 = select(over,refuse,a)
+  c:u32 = select(prior,refuse,b)
+  d:u32 = select(price,refuse,c)
+  e:u32 = select(own,refuse,d)
+  out:u32 = select(other,refuse,e)
+  ret(out)
+end
