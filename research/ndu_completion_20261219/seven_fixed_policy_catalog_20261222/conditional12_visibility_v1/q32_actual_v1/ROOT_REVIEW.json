@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.visibility32.root.actual-review.v1",
+  "source_commit": "98140f1bd258e3080529a90cbddd724d3631a9dd",
+  "new_qualification_cases": 12,
+  "all_new_cases_passed": true,
+  "actual_passed": true,
+  "status": "exact_saved_two_state_Q32_feasible",
+  "first_error": null,
+  "source_and_inputs_before_after_equal": true,
+  "result": {
+    "bytes": 80492,
+    "sha256": "bdf387fe330a4ec900fe41d4b7c4182902442c10c9c15df9cc9462bc6edfab4b"
+  },
+  "complete_exact_rows": 9258,
+  "convex_coordinate_checks": 14,
+  "state0": {
+    "mean_count": "4294967296",
+    "full_count": "0",
+    "ticket": null
+  },
+  "state1": {
+    "mean_count": "3527918890",
+    "full_count": "767048406",
+    "denominator": "4294967296"
+  },
+  "rounding_loss_vs_original_optimum": [
+    "2022539701455378705657846547231154869",
+    "25126792651830774600371196031482214077058800156672"
+  ],
+  "objective": {
+    "original": 0.14332318459899082,
+    "q32": 0.1433231845990713,
+    "loss": 8.049334944896016e-14
+  },
+  "worst_pixel": {
+    "index": 346,
+    "id": 446,
+    "value": -1.994467344279581e-13,
+    "exact": [
+      "-32362082894228652991",
+      "162259276829213363391578010288128"
+    ],
+    "negative_rows": 512
+  },
+  "worst_saved_normalized_MAC": -0.002500478071927338,
+  "worst_raw_MAC": -45.008605294692074,
+  "worst_same_mu_ratio": 0.8091329665248297,
+  "saved_table_CE_gain_bounds": {
+    "lower": 0.03817340669503405,
+    "upper": 0.04717816264363346
+  },
+  "original_optimality": "exact_conditional_matrix_optimum",
+  "q32_optimality": "not_claimed_given_weights",
+  "determinants": 0,
+  "new_LP": 0,
+  "new_model": 0,
+  "new_AD": 0,
+  "new_RNG": 0,
+  "new_exp": 0,
+  "new_log": 0,
+  "elapsed_ms": 3220,
+  "elapsed_is_not_benchmark": true,
+  "physical_dispatcher_and_all_costs_closed": false,
+  "scope": "same frozen F64 P1078/C512 table, two public visibility states and seven fixed complete policies"
+}
