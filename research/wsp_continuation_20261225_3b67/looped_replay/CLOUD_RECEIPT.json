@@ -1,0 +1,109 @@
+{
+  "request_id": "wsp-looped-20261225-3b67-v1",
+  "state": "COLLECTED",
+  "source_sha256": "75e72f33fee90dc3c1ae56ec89161d477ff3a5e5a28e82870e0290e75121ad83",
+  "compute_succeeded": true,
+  "files": [
+    {
+      "bytes": 5288,
+      "name": "INPUTS.json",
+      "sha256": "92516b55a28e101e022df7c6bb5588fc16bc754bee88f1d856dadc67b5a0393c"
+    },
+    {
+      "bytes": 595,
+      "name": "PROTOCOL.json",
+      "sha256": "b1f36d15656c48bec0d0176b4f32fa75b44170e683a6ebc1637fc95615f8364c"
+    },
+    {
+      "bytes": 8056,
+      "name": "RESULTS.json",
+      "sha256": "9aa0e50d6e69d23afa63ad80516849663d77fd0cb5a9370c1c525ebea4d6a0d5"
+    },
+    {
+      "bytes": 828,
+      "name": "SOURCE_HASHES.json",
+      "sha256": "a9c29ce9421fc271160c73cfda272088f7bd7075fcfac84a83552615dfdd2b32"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-25T13:46:13.517834+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-25T13:47:37.753880+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-25T13:47:45.158498+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T13:48:00.080607+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T13:48:00.096466+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T13:48:19.236158+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T13:48:19.241742+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T13:48:20.524510+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T13:48:20.530773+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-25T13:48:20.535406+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T13:48:59.870343+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T13:49:05.339706+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T13:49:26.216956+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T13:49:31.054488+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-25T13:49:31.058338+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T13:49:41.174989+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T13:49:41.178568+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "release_confirmed": true
+}
