@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.quantized-utility-bound.v1",
-  "source_sha256": "9ad37b44ec01cb0fe90005e5ab36223abf49fc4aed67bed8199b9db8836550cc",
+  "schema": "hepta.quantized-utility-bound.v2",
+  "source_sha256": "2b24c6e5e0646c17a111172b8328c51a2bb69b1def02d884c352ec0b974bb7f5",
   "exact_arithmetic": {
     "quantizer_points": 767,
     "ties_checked": 255,
@@ -14,6 +14,19 @@
     "absolute_ce_bound": "1/1020",
     "ranking_bound": "2039/1040400",
     "ranking_bound_float": 0.001959823144944252
+  },
+  "f64_pixel_representation": {
+    "assumptions": "correctly rounded binary64 multiplication, division, and ties-to-even integer rounding; input in [0,1]",
+    "points": 765,
+    "ideal_bound_exceedances": 112,
+    "maximum_ideal_excess": "1/17944029765304320",
+    "maximum_ideal_excess_float": 5.572884202040001e-17,
+    "maximum_array_error": "17661175009297/9007199254740992",
+    "e_bytes": "11728124029611/5981343255101440",
+    "e_array": "1501199875790293/765611936652984320",
+    "array_payoff_lower": "-1501199875790293/1531223873305968640",
+    "array_payoff_upper": "2296419487346978676497262561385671/2344646550182133101008302248663449600",
+    "excluded_error": "MSE accumulation, exp, log, and final CE arithmetic"
   },
   "synthetic_checks": {
     "ce_comparisons": 1536,

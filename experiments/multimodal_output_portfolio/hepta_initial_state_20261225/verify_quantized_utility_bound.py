@@ -55,6 +55,24 @@ def main():
     visible_changes = [(quantize(F(k, 16))-F(k, 16))**2 for k in range(17)]
     assert max(visible_changes) == e*e
 
+    e_bytes = e+F(1, 2**46*255)
+    e_array = e_bytes+F(1, 2**53)
+    floating_checks, ideal_exceedances = 0, 0
+    maximum_ideal_excess, maximum_array_error = F(0), F(0)
+    for index in range(255):
+        middle = float(F(2*index+1, 510))
+        for x in (np.nextafter(middle, -np.inf), middle, np.nextafter(middle, np.inf)):
+            exact_x = F.from_float(float(x))
+            integer = int(np.rint(float(x)*255.))
+            byte_error = abs(F(integer, 255)-exact_x)
+            array_error = abs(F.from_float(float(integer)/255.)-exact_x)
+            assert byte_error <= e_bytes and array_error <= e_array
+            ideal_exceedances += int(byte_error > e)
+            maximum_ideal_excess = max(maximum_ideal_excess, byte_error-e)
+            maximum_array_error = max(maximum_array_error, array_error)
+            floating_checks += 1
+    assert ideal_exceedances > 0, 'the real-arithmetic bound must not be mislabeled as F64 exact'
+
     rng = np.random.Generator(np.random.PCG64(202612259))
     visible = np.array([(i//8+i%8) % 2 == 0 for i in range(64)])
     checks, maximum_ce_change, maximum_ranking_change = 0, 0., 0.
@@ -86,7 +104,7 @@ def main():
             assert difference <= float(ranking)+4e-12
             maximum_ranking_change = max(maximum_ranking_change, difference)
     result = {
-        'schema': 'hepta.quantized-utility-bound.v1',
+        'schema': 'hepta.quantized-utility-bound.v2',
         'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'exact_arithmetic': {'quantizer_points': len(points), 'ties_checked': ties,
                             'visible_levels': 17, 'maximum_pixel_error': str(maximum_pixel_error),
@@ -94,6 +112,16 @@ def main():
         'proved_constants': {'payoff_lower': str(lower), 'payoff_upper': str(upper),
                              'absolute_ce_bound': str(e/2), 'ranking_bound': str(ranking),
                              'ranking_bound_float': float(ranking)},
+        'f64_pixel_representation': {'assumptions': 'correctly rounded binary64 multiplication, '
+                                    'division, and ties-to-even integer rounding; input in [0,1]',
+                                    'points': floating_checks, 'ideal_bound_exceedances': ideal_exceedances,
+                                    'maximum_ideal_excess': str(maximum_ideal_excess),
+                                    'maximum_ideal_excess_float': float(maximum_ideal_excess),
+                                    'maximum_array_error': str(maximum_array_error),
+                                    'e_bytes': str(e_bytes), 'e_array': str(e_array),
+                                    'array_payoff_lower': str(-e_array/2),
+                                    'array_payoff_upper': str(e_array/2-e_array*e_array/4),
+                                    'excluded_error': 'MSE accumulation, exp, log, and final CE arithmetic'},
         'synthetic_checks': {'ce_comparisons': checks, 'maximum_abs_ce_change': maximum_ce_change,
                              'maximum_abs_ranking_change': maximum_ranking_change,
                              'eta_values': [0., .01, 1., 4., 40., 400.]},
