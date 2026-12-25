@@ -1,0 +1,149 @@
+{
+  "base": "8f173850d68d96c2930f71d9bce51e5ab15ecb7a",
+  "candidate": "7deac5f357e5d6f53f90a894762bf08ab9215ebb",
+  "before": {
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "8e9758c48de57146027586edc95fc37924d68a2ec580c8c7acb917a0de3715a6",
+    "codex-rs/hepta-neuron/src/cell_mem_owner.rs": "439ba01220edb263041f50d06194156d108213d297736c79a9287db763e7282e",
+    "codex-rs/hepta-neuron/src/cell_mem_trace_link.rs": "d31c18a9e8ae65a6af785f0dfb1a788d87efc8f7b5f46cbddb53bcf815e3d064",
+    "codex-rs/hepta-neuron/src/cell_mem_trace_link_tests.rs": "88e5ee4054ae3152f1313768abee9b574ab2b7a3142a0ad6a329138a09ad0d3e",
+    "codex-rs/hepta-neuron/src/cell_owner.rs": "c18a0e1577aab4dafd210841592cda3664991896d230aefd4a1d0280589f7cd6",
+    "codex-rs/hepta-neuron/src/cell_paired_native_tests.rs": "0ca8959ff7ebb6a971efbb0df38fe444983fa015455a073525ea32ef001f5dae",
+    "codex-rs/hepta-neuron/src/cell_temporal_use_history.rs": "43b7bf66ab60c55ccc4c19d8e43402c066a284a719975f12095a5081642fa90b",
+    "codex-rs/hepta-neuron/src/cell_temporal_use_history_tests.rs": "b5ebcad91c0092e852077669c479029d384ff918bf224995add4aff0eae971b0",
+    "codex-rs/hepta-neuron/src/lib.rs": "b2bbbb8e00e9162fbb91dc61c5f1a25793a89e6c83a224483f8648dd33eff304"
+  },
+  "after": {
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "cbe6185ac18d953a704cf84c67b33fdc39aefe1c55fb95a099bc70a6fe87de6e",
+    "codex-rs/hepta-neuron/src/cell_mem_owner.rs": "8bd3c014660bc6bc38dd5f43157d88908bc9841bfe5e18a69469de316a023a42",
+    "codex-rs/hepta-neuron/src/cell_mem_trace_link.rs": "d31c18a9e8ae65a6af785f0dfb1a788d87efc8f7b5f46cbddb53bcf815e3d064",
+    "codex-rs/hepta-neuron/src/cell_mem_trace_link_tests.rs": "88e5ee4054ae3152f1313768abee9b574ab2b7a3142a0ad6a329138a09ad0d3e",
+    "codex-rs/hepta-neuron/src/cell_owner.rs": "c403707a467ca24a6c43b40cca007bbeee9875debb93a4b0ea5d3e85593cd25c",
+    "codex-rs/hepta-neuron/src/cell_paired_native_tests.rs": "e4333fbdca66be9dfd5170d2cbad5f1afc4750748542d825aca62d81fc893f7e",
+    "codex-rs/hepta-neuron/src/cell_temporal_use_history.rs": "7b84227f71eaa447e0e0bedef945fe08fd84ee3a598f801a6ce97e3318136ca8",
+    "codex-rs/hepta-neuron/src/cell_temporal_use_history_tests.rs": "e091954f5515d307a40d11be95006160dd61e72f91ba8fd778f5e81a1c6ee1e2",
+    "codex-rs/hepta-neuron/src/lib.rs": "b2bbbb8e00e9162fbb91dc61c5f1a25793a89e6c83a224483f8648dd33eff304"
+  },
+  "fix": 0,
+  "fmt": 0,
+  "fix_unchanged": true,
+  "pre_format_test": {
+    "code": {
+      "agentd_hia.py": "0918eae60cf62a4c6e1148ad6ebdd4a89bc239c79dcfa8aa927a4cf55d584d3b",
+      "candidate_host.py": "9f2312735a36e1292bdf5bd5e5a2f6bbf8acefb72551440753a29649ce2f5854",
+      "candidate_peer.py": "9e169730943f839fbf53b1d63109ed243edcd3fc2db6b3804d1e09227fbe8160",
+      "pair_peer.py": "cc584b79690e92cd5b4d45b35182fdf823b41a6576ffe70d73385326b5c48312",
+      "price_peer.py": "c5c2f7e2ed9aecd34f5f0a8a128950da601f77fc498c6aa87115797cb71d4d42"
+    },
+    "detail_digest": "5f5690ecbf12643d29270265751207b6e23a34d1cfb12c5bd63e20a70014cd4d",
+    "fixture": true,
+    "loaded": 21,
+    "modes": {
+      "dynamic": {
+        "bought": 36,
+        "calls": {
+          "batch_cost": 475,
+          "control": 14,
+          "local_credit": 64,
+          "perceive": 251,
+          "predict": 640,
+          "rank_guard": 155,
+          "read_gate": 84,
+          "remember": 167,
+          "verify": 2
+        },
+        "paid": 487,
+        "rounds": 76,
+        "tasks": 84,
+        "wire": 1619
+      },
+      "fixed": {
+        "bought": 36,
+        "calls": {
+          "batch_cost": 475,
+          "control": 14,
+          "local_credit": 64,
+          "perceive": 251,
+          "predict": 640,
+          "rank_guard": 130,
+          "read_gate": 84,
+          "remember": 167,
+          "verify": 2
+        },
+        "paid": 515,
+        "rounds": 51,
+        "tasks": 84,
+        "wire": 1622
+      },
+      "full": {
+        "bought": 36,
+        "calls": {
+          "batch_cost": 475,
+          "control": 14,
+          "local_credit": 64,
+          "perceive": 251,
+          "predict": 640,
+          "rank_guard": 112,
+          "read_gate": 84,
+          "remember": 167,
+          "verify": 2
+        },
+        "paid": 560,
+        "rounds": 36,
+        "tasks": 84,
+        "wire": 1652
+      }
+    },
+    "orders": "b52a60b24705b94fc7b921dfa570d03e5b04d3faacfd4d32f031ce964e8a2978",
+    "package": "57c57185b3f57bd2cdd6ce5edbd71772c4aa33eaf0257f052b721b729131823e",
+    "pair": [
+      {
+        "exchange": "52f5ece924838084cb3db0a6ee0b73cffd9007cb38e3edca00cde45e92b57d54",
+        "register": 5,
+        "stage": 0,
+        "trace": 0
+      },
+      {
+        "exchange": "23972fde58fc0907b2c69e6a8e1e5f2c07a7ab14542f630717cdc543aa0c0691",
+        "register": 4,
+        "stage": 1,
+        "trace": 2
+      },
+      {
+        "exchange": "5458af63b9776c052f7bed68a77ce37b6823de97f4e9421b1554338d662a37ca",
+        "register": 15,
+        "stage": 2,
+        "trace": 0
+      },
+      {
+        "exchange": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "register": 0,
+        "stage": 3,
+        "trace": 0
+      }
+    ],
+    "predictions": "88fd13be5051539c2ab782e16d61bdd434a26effad1f4e686a2e674d929a5a8b",
+    "production": false,
+    "scores": {
+      "evaluate": 10,
+      "evaluate_accept": 5,
+      "evaluate_ties": 3,
+      "predict": 18,
+      "predict_accept": 15,
+      "predict_ties": 0,
+      "recover": 5,
+      "recover_accept": 4,
+      "recover_ties": 0
+    },
+    "shadow_checks": 2,
+    "text": 57894,
+    "total": 959,
+    "passed": {
+      "agentd": 340,
+      "neuron": 429,
+      "learning_artifacts": 190
+    },
+    "skipped": 8,
+    "seconds": 21.89,
+    "log_sha256": "25bbc691512649924b6d2c6f0ee264c595d7274142b91ff864852a3f673ec841"
+  }
+}
