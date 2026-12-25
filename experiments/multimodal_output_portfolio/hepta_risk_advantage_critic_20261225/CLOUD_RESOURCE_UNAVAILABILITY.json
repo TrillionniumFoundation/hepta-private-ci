@@ -1,0 +1,97 @@
+{
+  "schema": "hepta-natural-prepare-preallocation-public-receipt-v1",
+  "phase": "prepare",
+  "outcome": "blocked_before_allocation",
+  "request_continuity": "The unchanged prepare v2 request remains staged; no new request or science retry was created.",
+  "source": {
+    "entry_sha256": "cd30d21dfaba4a0a774098eb74c80dbb2a9ceca460a43e7451161c90b4e3a955",
+    "execution_manifest_sha256": "19c975cf2aeb90750f6fc34fceccf4b9892c5ad3a5618426a8a14455b5d82190",
+    "task_configuration_sha256": "c50bac6646503dcc8da26bb74de4b04a3488e5bce8f158e0c9aa777b3639ef0c",
+    "private_input_manifest_sha256": "0ab14f32025e73c4bd9d196b7227954d5dc31ffb62584fc96d844a77b583f03b",
+    "time_admission_sha256": "9017f91c631cfd5d30fac9e78fad0be489594b0c9b1e29b317a17f2ac884c021",
+    "environment_lock_sha256": "f76f64b67242e0ccc61ef2cca5bccfe5f7f2213ec38409429ee974a1b2440356"
+  },
+  "profile": {
+    "id": "private-ml-cpu600-as16g-art96m-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "staged_inputs": {
+    "files": 4,
+    "bytes": 6120430,
+    "private_bytes_embedded_in_code": 0
+  },
+  "prior_dispatch_check": {
+    "records_scanned": 529,
+    "matching_records": 0,
+    "oversized_or_unread_records": 0,
+    "request_preexisting": false,
+    "scope": "Configured local scheduler ledger and exact request inspect; not an atomic global cloud inventory."
+  },
+  "plan": {
+    "timing": {
+      "stage": "plan",
+      "started_utc": "2026-12-25T13:58:02.620877+00:00",
+      "finished_utc": "2026-12-25T13:58:03.636767+00:00",
+      "wall_seconds": 1.0158941100817174,
+      "exit_code": 2
+    },
+    "error_code": "NO_READY_ACCOUNT",
+    "authenticated": false,
+    "blockers": [
+      "AUTH_KEYRING_LOCKED"
+    ]
+  },
+  "official_read_only_route_evaluation": {
+    "colab": {
+      "observed_at": "2026-12-25T14:06:47.913597+00:00",
+      "elapsed_seconds": 0.846,
+      "configured_candidates": 3,
+      "authenticated_candidates": 0,
+      "ready_candidates": 0,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ]
+    },
+    "kaggle": {
+      "observed_at": "2026-12-25T14:06:53.041093+00:00",
+      "elapsed_seconds": 3.697,
+      "configured_candidates": 3,
+      "authenticated_candidates": 0,
+      "ready_candidates": 0,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "http_status_not_exposed_by_evaluation": true
+    },
+    "allocation_attempts": 0,
+    "account_rotation": false
+  },
+  "execution": {
+    "new_allocations": 0,
+    "kernels_created": 0,
+    "science_submissions": 0,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "media_decodes": 0,
+    "foreign_resources_modified": 0
+  },
+  "retained_originals": [
+    {
+      "name": "plan.stdout",
+      "bytes": 518,
+      "sha256": "b0f8a52e5b056f7a2f19d898c7edcbbaca8dc22fab2ba3c75e65a3f5b5e881ef"
+    },
+    {
+      "name": "PLAN_TIMING.json",
+      "bytes": 185,
+      "sha256": "99c18805994c4547576f2cdc7297b207caddab47e80c53d0d43461654ec6c4b0"
+    },
+    {
+      "name": "PRIOR_SCHEDULING.private.json",
+      "bytes": 326,
+      "sha256": "1c5255dc85175ffae3786cf2bd9b926ea3ab80f82d6d6ceb85448833b7b2d0f7"
+    }
+  ],
+  "required_next_action": "An authorized user or administrator must unlock the normal credential keyring, or restore a supported authenticated provider route. No cached credential read, keyring bypass, or policy change was attempted."
+}
+
