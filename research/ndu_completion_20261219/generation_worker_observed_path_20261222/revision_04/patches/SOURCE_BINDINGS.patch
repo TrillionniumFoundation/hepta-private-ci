@@ -1,0 +1,143 @@
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,15 +1,15 @@
+ {
+-  "schema": "ndu.worker.real-seventeen-source-bindings.v3",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2/source_v1",
++  "schema": "ndu.worker.real-seventeen-source-bindings.v4",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4",
++  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3/source_v1",
+   "parent_freeze": {
+-    "bytes": 8547,
+-    "sha256": "67bf8fc153fdd6b19c6c012763c9181d961fcd3a3b931d350136a7ed93f40c38"
++    "bytes": 9533,
++    "sha256": "db98d772304c66691b8b678cdf3216a407ee72df6570bc815e0898902c0b09e7"
+   },
+   "original_dependency_publication": "5a856178d8b9bb25d245f66f07692bebae75ec1e",
+   "original_failure_publication": "23366d8a722eed68b01e7b12f4869ab9b5fa04f6",
+-  "profile_production_commit": "f10639a7423c185d277c39a9b71375f44852fcbe",
++  "profile_production_commit": "101d10a568823fd34f3cff3fba8caf175883d632",
+   "profile_delivery_index": {
+     "blob": "601d05cc8382c3c0c30081be6b0aa830ee2b5132",
+     "bytes": 4493,
+@@ -68,11 +68,13 @@
+     "scope": "Two non-atomic current samples: every visible enumerated cgroup must be readable/valid, exact bound units reject, identity errors reject. Same-UID cwd PermissionError only is recorded unknown with incomplete cwd coverage; other errors reject, vanished PIDs are counted. Any observed retained-root cwd rejects. This is not a no-writer or historical group-closure proof. No env/cmdline/privilege/kill.",
+     "units": [
+       "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+-      "hepta-runtime-job-1a2ac34f445-d253-24746.service"
++      "hepta-runtime-job-1a2ac34f445-d253-24746.service",
++      "hepta-runtime-job-1a2ac571375-d253-24c04.service"
+     ],
+     "retained_roots": [
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"
+     ],
+     "cwd_unknown_cap": 64,
+     "proves_no_retained_root_writer": false,
+@@ -84,7 +86,7 @@
+   "expected_borrow_cases": 4,
+   "expected_worker_runtime_cases": 4,
+   "exact_tree_files": 10454,
+-  "exact_tree_payload_bytes": 110242354,
++  "exact_tree_payload_bytes": 110242454,
+   "bootstrap_cap_bytes": 4194304,
+   "bootstrap_cap_calls": 64,
+   "read_cap_bytes": 8589934592,
+@@ -110,7 +112,8 @@
+   "ref_writes": 0,
+   "retained_failed_roots": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"
+   ],
+   "retained_v2_failure": {
+     "publication": "220ce93aa86e15a41003f80bbda7a5b9791731cb",
+@@ -157,8 +160,78 @@
+   "bootstrap_runtime_payload_count": 45,
+   "proc_counterfixture": {
+     "source_manifest_blob": "3c9bcaeed41636996add72b0c9a297cf0adbf336",
+-    "source_only": true,
+-    "actual": null,
+-    "scope": "six owned-file cases, separate 30s request; not a live proc observation"
+-  }
++    "historical_actual_publication": "da95cd4b3465012c6ac402070fc373011b5995fe",
++    "historical_result": {
++      "bytes": 3028,
++      "sha256": "1bf2ec0607e7c40ba83d80bd3f1da060e21fb174af550e8a1270b092ee2a45fb"
++    },
++    "historical_H_job_id": "1a2ac487fa6-d253-24a31",
++    "historical_cases_passed": 6,
++    "scope": "Historical six owned-file regressions of the v3 helper algorithm. v4 changes only exact UNITS/ROOTS constants; not a new execution or live-proc coverage proof.",
++    "rerun_in_v4": false
++  },
++  "parent_source_publication": "665712e71710672aac8ff4e27512fb9878ea6a76",
++  "original_profile_production_commit": "f10639a7423c185d277c39a9b71375f44852fcbe",
++  "profile_delivery_index_scope": "Historical original five-file change. PROFILE_OVERLAY.json explicitly replaces only owner_tests with the following positive fixture fix.",
++  "positive_owner_fixture_fix": {
++    "published_commit": "101d10a568823fd34f3cff3fba8caf175883d632",
++    "parent": {
++      "bytes": 11894,
++      "sha256": "a15a5ce54bf4bc0916763c3c6faecee09ea2ff44dd0bd6f33b2834451c9e93ff",
++      "blob": "7e1a24c1d8a964183ca973a7dd7701b0fb6e5cd4"
++    },
++    "candidate": {
++      "bytes": 11994,
++      "sha256": "f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09",
++      "blob": "aea06aeb38db13cbe240cd51d8f2cfb98e7a889c"
++    },
++    "delta": {
++      "bytes": 896,
++      "sha256": "6b1a8d4970170828bfdc29b2f638dfbcdc7843252fb0c23907704978a4b213f1"
++    },
++    "added_lines": 5,
++    "deleted_lines": 1,
++    "production_contract_unchanged": true
++  },
++  "aggregate_root_count": 5,
++  "retained_v3_failure": {
++    "publication": "6b2e12d11cace17300acbe873e115f38195b8eca",
++    "root_review": {
++      "blob": "72d7b3fd8fb12b3b4b26db65283c3b7c962c0d21",
++      "bytes": 4049,
++      "sha256": "da6fb61a00e530c4a953274b95fbe9dbd1d615dbec0ed285ad54f46507fe7b54"
++    },
++    "result": {
++      "bytes": 3964518,
++      "sha256": "33fd97d51f869cb8e17cee2821135d2ef074c6fb4aeb85aa621b1bac714b5e02"
++    },
++    "manifest": {
++      "bytes": 939,
++      "sha256": "042ced77f9567024b6084ff4de1658b976bc288da39b6500b90fdd4ba9d98158"
++    },
++    "H": {
++      "job_id": "1a2ac571375-d253-24c04",
++      "request_digest": "888518352c4862afc00cdde13bea87b591706176e89ee09f87e53cd6fce8f65e",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "framework_completed_cases": 0,
++    "native_profile_tests_observed": {
++      "passed": 5,
++      "failed": 1
++    },
++    "v3_command_process_group_absent": true,
++    "v1_historical_process_group_absent": false,
++    "new_failure_input_bytes_per_pass": 3970266,
++    "not_a_worker_build_or_runtime_pass": true,
++    "additional_external_identity_bytes_per_pass": 3979799,
++    "full_read_payload_bytes_across_both_identity_and_semantic_passes": 15900130
++  },
++  "external_identity_count": 24
+ }
