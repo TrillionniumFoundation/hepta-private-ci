@@ -53,6 +53,10 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_learning.rs"]
+mod learning;
+pub(crate) use learning::StoredCanonicalLearningIntent;
+
 #[path = "prompt_runtime_completed_output.rs"]
 mod completed_output;
 use completed_output::StoredCompletedOutput;
@@ -149,6 +153,8 @@ struct PromptRuntimeState {
     completed_output_schema: bool,
     // Retained policy ACKs require a format old readers explicitly reject.
     policy_ack_schema: bool,
+    canonical_learning: BTreeMap<String, StoredCanonicalLearningIntent>,
+    learning_intent_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -565,7 +571,7 @@ impl AgentdPromptRuntimeOwner {
     }
 
     #[cfg(test)]
-    fn fail_directory_sync_after_rename_once(&self) {
+    pub(crate) fn fail_directory_sync_after_rename_once(&self) {
         if let Some(store) = &self.store {
             store
                 .fail_directory_sync_after_rename_once
@@ -742,6 +748,7 @@ fn has_unresolved_dispatch(state: &PromptRuntimeState, key: &PromptRuntimeKey) -
 
 fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeError> {
     recovery::validate_canonical_state(state)?;
+    learning::validate_learning_state(state)?;
     if state.staged.len() > MAX_STAGED_TURNS
         || state.dispatch_records.len() > MAX_DISPATCH_RECORDS
         || state.terminal_records.len() > MAX_TERMINAL_RECORDS
@@ -853,6 +860,8 @@ struct StoredPromptRuntimeState {
     terminals: Vec<StoredTerminal>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     canonical_runs: Vec<CanonicalRunCheckpoint>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    canonical_learning: Vec<StoredCanonicalLearningIntent>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -1075,7 +1084,9 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: if state.policy_ack_schema {
+        schema: if state.learning_intent_schema {
+            learning::LEARNING_INTENT_RUNTIME_SCHEMA
+        } else if state.policy_ack_schema {
             if state.completed_output_schema {
                 recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
             } else {
@@ -1111,6 +1122,7 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
             .map(stored_terminal)
             .collect(),
         canonical_runs: state.canonical_runs.values().cloned().collect(),
+        canonical_learning: state.canonical_learning.values().cloned().collect(),
     }
 }
 
@@ -1126,10 +1138,14 @@ fn restore_state(
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+            | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     ) || (matches!(
         stored.schema,
         PROMPT_RUNTIME_SCHEMA | COMPLETED_OUTPUT_RUNTIME_SCHEMA
     ) && !stored.canonical_runs.is_empty())
+        || (stored.schema != learning::LEARNING_INTENT_RUNTIME_SCHEMA
+            && !stored.canonical_learning.is_empty())
+        || stored.canonical_learning.len() > MAX_TERMINAL_RECORDS
         || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
@@ -1145,17 +1161,31 @@ fn restore_state(
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+            | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
     state.completed_output_schema = matches!(
         stored.schema,
         COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+            | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
     state.policy_ack_schema = matches!(
         stored.schema,
-        recovery::POLICY_ACK_RUNTIME_SCHEMA | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+        recovery::POLICY_ACK_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+            | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
+    state.learning_intent_schema = stored.schema == learning::LEARNING_INTENT_RUNTIME_SCHEMA;
+    for intent in stored.canonical_learning {
+        if state
+            .canonical_learning
+            .insert(intent.attempt_id().to_owned(), intent)
+            .is_some()
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
+    }
     for checkpoint in stored.canonical_runs {
         if state
             .canonical_runs

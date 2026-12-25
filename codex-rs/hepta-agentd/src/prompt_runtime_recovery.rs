@@ -215,6 +215,36 @@ impl StoredRunSnapshot {
 }
 
 impl CanonicalRunCheckpoint {
+    pub(super) fn require_learning_intent(
+        &self,
+        intent: &super::StoredCanonicalLearningIntent,
+    ) -> Result<(), AgentdPromptRuntimeError> {
+        let policy = self
+            .policy_acknowledgement
+            .as_ref()
+            .ok_or(AgentdPromptRuntimeError::CorruptState)?
+            .facts()?;
+        let binding = self
+            .canonical_binding
+            .as_ref()
+            .ok_or(AgentdPromptRuntimeError::CorruptState)?;
+        let (selected, propensity) = binding.selected_decision()?;
+        let original = intent.original_decision()?;
+        if intent.run_id() != self.run.run_id
+            || intent.run_revision() <= self.context_attached_revision
+            || intent.deadline_unix_ms() > self.stage_deadline_ms.min(self.run.deadline_ms)
+            || original.decision.record_id != policy.production_record_id
+            || original.decision.episode_id.as_str() != self.run.run_id
+            || original.decision.run_snapshot_digest.to_string() != self.run.artifact_set_digest
+            || original.decision.objective_digest.to_string() != self.run.objective_digest
+            || original.decision.selected_candidate_id != selected
+            || original.decision.selected_propensity != propensity
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
+        Ok(())
+    }
+
     pub(super) fn has_policy_acknowledgement(&self) -> bool {
         self.policy_acknowledgement.is_some()
     }
