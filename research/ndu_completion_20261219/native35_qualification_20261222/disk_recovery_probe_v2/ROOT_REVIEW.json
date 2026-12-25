@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.registry-probe.v5-only-successor-review.v1",
+  "user_date": "2026-12-22",
+  "previous_H": "1a2af6807a4-d253-2a1c8",
+  "previous_actual_passed": false,
+  "previous_failure": "combined_filesystem_tar_entry_limit",
+  "previous_verified_recorded_packages": 970,
+  "previous_discovered_packages": 1832,
+  "source_delta": {
+    "hunks": 2,
+    "additions": 2,
+    "deletions": 2,
+    "exact_forward_reverse": true,
+    "changes": [
+      "New independent source/output root v2",
+      "Only old worker v5 registry/src and retained cache; no old v1 repeat"
+    ]
+  },
+  "unchanged_caps": {
+    "archive_bytes": 67108864,
+    "combined_entries": 150000,
+    "file_bytes": 67108864,
+    "final_seconds": 238,
+    "generated_raw_bytes_per_file": 4194304,
+    "host_memory_bytes": 1073741824,
+    "host_seconds": 240,
+    "inflated_bytes": 134217728,
+    "output_bytes": 33554432,
+    "read_bytes_including_expansion": 8589934592,
+    "read_calls": 1000000,
+    "stat_checks": 2000000,
+    "work_seconds": 230
+  },
+  "remaining_old_v1_requirement": "Every package chosen from the prior complete prefix must undergo fresh full set/hash/metadata checks before cleanup. No global metadata closure inferred from the failed probe.",
+  "no_deletion": true,
+  "actual": null
+}
