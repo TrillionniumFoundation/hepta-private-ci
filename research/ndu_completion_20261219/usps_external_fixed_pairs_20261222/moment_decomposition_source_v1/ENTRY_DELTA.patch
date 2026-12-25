@@ -1,0 +1,108 @@
+--- a/run_external_ce.py
++++ b/run_moment_decomposition.py
+@@ -1,4 +1,4 @@
+-"""Posthoc CE on the three closed external pairs; no model, direction, or slot search."""
++"""Saved moment reward/law decomposition; no model, direction, log, CE, or slot search."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -10,16 +10,16 @@
+ import sys
+ import time
+ 
+-ROOT=Path("/home/qian-qi/.cache/ndu-usps-external-saved-ce-source-282018167c22-v1/source_v1")
+-OWNED=Path("/home/qian-qi/.cache/ndu-usps-external-saved-ce-result-282018167c22-v1")
++ROOT=Path("/home/qian-qi/.cache/ndu-usps-external-moment-decomposition-source-282018167c22-v1/source_v1")
++OWNED=Path("/home/qian-qi/.cache/ndu-usps-external-moment-decomposition-result-282018167c22-v1")
+ OUTPUT,CACHE=OWNED/"result_v1",OWNED/"cache_v1"
+ READ_BYTES=512<<20
+ READ_FILES=640
+ STAT=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
+ MODULES=("exact_cost","bounded_npz","baseline_io","hard_mac_actual","staged_payload_saved",
+-         "npz_cheap_io","interval_math","saved_ce_functions","npz_ce_budget","npz_ce_core",
+-         "saved_error_budget","external_ce_rows","external_ce_math","external_ce_admission",
+-         "external_ce_io","external_ce_study")
++         "npz_cheap_io","interval_math","npz_ce_budget","external_ce_rows","external_ce_admission",
++         "moment_budget","moment_coefficients","moment_fold","moment_oracles","moment_admission",
++         "moment_io","moment_study")
+ WALL,CPU=time.perf_counter_ns(),time.process_time_ns()
+ PHASE={"deadline_ns":270000000000}
+ STARTUP={"attempts":0,"returned":0,"bytes_read":0,"events":[],"cleanup_failures":[]}
+@@ -100,7 +100,7 @@
+     raw,pin=startup_read(ROOT/"SOURCE_MANIFEST.json",limit=1<<16)
+     need(pin["sha256"]==sys.argv[2],"new_source_manifest_SHA")
+     manifest=parse(raw)
+-    need(manifest["schema"]=="ndu.external-saved-posthoc-CE.source.v1"
++    need(manifest["schema"]=="ndu.external-moment-decomposition.source.v1"
+          and manifest["source_root"]==str(ROOT) and 1<=len(manifest["files"])<=32,"new_source_manifest_contract")
+     found={"SOURCE_MANIFEST.json":pin};values={}
+     for name,declared in manifest["files"].items():
+@@ -191,7 +191,7 @@
+ def main():
+     need(__debug__ and sys.flags.optimize==0 and sys.flags.isolated==sys.flags.no_site==1
+          and sys.flags.dont_write_bytecode==1 and sys.byteorder=="little"
+-         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_external_ce.py"
++         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_moment_decomposition.py"
+          and Path(sys.executable).resolve()==Path("/usr/bin/python3.14")
+          and sys.pycache_prefix==str(CACHE),"fixed_new_diagnostic_interpreter_and_flags")
+     need(OWNED.parent.resolve(strict=True)==OWNED.parent and not OWNED.exists() and not OWNED.is_symlink()
+@@ -209,13 +209,14 @@
+         NPZ_open_attempts=48,NPZ_open_returned=48,NPY_member_read_attempts=864,
+         NPY_member_read_returned=864,NPY_uncompressed_bytes_read=64<<20)
+     reads=modules["baseline_io"].Reads(check,caps)
+-    outputs=modules["external_ce_io"].Outputs(OUTPUT,reads,check)
++    outputs=modules["moment_io"].Outputs(OUTPUT,reads,check)
+     first=diagnosis=runtime_after=source_after=None
+     cleanup=[]
+     try:
+         outputs.save("RUNTIME_BEFORE.json",runtime_before)
+-        diagnosis=modules["external_ce_study"].execute(parse(values["INPUTS.json"]),
+-            parse(values["INPUT_OBSERVATION.json"]),values,reads,outputs,check)
++        diagnosis=modules["moment_study"].execute(parse(values["INPUTS.json"]),
++            parse(values["INPUT_OBSERVATION.json"]),parse(values["CE_INPUTS.json"]),
++            runtime,values,reads,outputs,check)
+     except BaseException as error:first=error
+     PHASE["deadline_ns"]=290000000000
+     def finish(label,action):
+@@ -237,9 +238,9 @@
+         and not outputs.invalid_write_returns,"complete_new_output_streams"))
+     compared=(diagnosis is not None and diagnosis["complete"] and diagnosis["input_identity_final"]
+               and diagnosis["all_required_payloads_and_original_metadata_verified"])
+-    finish("complete_required_posthoc_work",lambda:need(compared,"complete_posthoc_CE_work"))
++    finish("complete_required_moment_work",lambda:need(compared,"complete_moment_decomposition_work"))
+     status="complete" if first is None else "unresolved_incomplete"
+-    result=dict(schema="ndu.external-saved-posthoc-CE.result.v1",status=status,
++    result=dict(schema="ndu.external-moment-decomposition.result.v1",status=status,
+         complete=first is None,diagnosis=diagnosis,partial_state=outputs.snapshot(),
+         first_failure=None if first is None else failure(first),cleanup_failures=cleanup,
+         source_before=source_before,source_after=source_after,runtime_first_last_files_equal=
+@@ -256,20 +257,23 @@
+             ("exp_interval_calls","log_interval_calls","CE_interval_calls")})
+     finish("save_result",lambda:outputs.save("RESULT.json",result))
+     listed={name:{key:pin[key] for key in ("bytes","sha256")} for name,pin in outputs.files.items()}
+-    finish("save_manifest",lambda:outputs.save("MANIFEST.json",dict(schema="ndu.external-saved-posthoc-CE.outputs.v1",files=listed)))
++    finish("save_manifest",lambda:outputs.save("MANIFEST.json",dict(schema="ndu.external-moment-decomposition.outputs.v1",files=listed)))
+     inventory=finish("final_complete_output_readback",outputs.inventory)
+-    expected=set(modules["external_ce_io"].EXPECTED_STREAMS)|{
+-        str(seed)+"_k"+str(k)+suffix for seed,k in modules["external_ce_study"].TRIALS
+-        for suffix in ("_NEW_CE_SUMMARY.json","_NEW_MOMENTS.json","_NEW_ROBUST.json")}
+-    expected|={"RUNTIME_BEFORE.json","RUNTIME_AFTER.json","INPUT_ADMISSION.json","INTERVAL_WORK.json","RESULT.json","MANIFEST.json"}
++    expected=set(modules["moment_io"].EXPECTED_STREAMS)|{
++        str(seed)+"_k"+str(k)+suffix for seed,k in modules["moment_study"].TRIALS
++        for suffix in ("_DECOMPOSITION.json",)}
++    expected|={"RUNTIME_BEFORE.json","RUNTIME_AFTER.json","INPUT_ADMISSION.json","MOMENT_WORK.json","ORACLES.json","RESULT.json","MANIFEST.json"}
+     if first is None:
+         finish("final_output_inventory",lambda:need(inventory is not None and set(inventory)==expected
+             and all(set(pin)=={"bytes","sha256"} for pin in inventory.values())
+             and sum(pin["bytes"] for pin in inventory.values())<=32<<20,"exact_closed_new_output_set_and_bytes"))
++    if first is None:
++        finish("all_fixed_output_record_counts",lambda:need(outputs.kind_records==
++            dict(keys=43008,rows=1536,vertices=1536,npz=48,progress=49),"all_complete_moment_records"))
+     finish("final_reads_closed",reads.require_closed)
+     finish("final_deadline_and_free",check)
+     stdout=dict(status=status if first is None else "unresolved_incomplete",output=str(OUTPUT),
+-        all_fixed_posthoc_CE_complete=bool(compared and first is None),
++        all_fixed_moment_decomposition_complete=bool(compared and first is None),
+         original_gates_changed=False,new_reference_Armijo_status="not_evaluated",
+         raw_bytes_returned=STARTUP["bytes_read"]+reads.actual["input_bytes_read"]+SPECIAL["maps_bytes_returned"],
+         NPY_bytes_returned=reads.actual["NPY_uncompressed_bytes_read"],output_bytes_returned=outputs.bytes_returned,
