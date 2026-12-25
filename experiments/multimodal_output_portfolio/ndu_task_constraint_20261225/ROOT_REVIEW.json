@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.ndu-constraint.root-review.v1",
+  "review_date": "2026-12-25",
+  "source_sha256": {
+    "ndu_task_constraint.py": "f3f509c4d0f3d81cd0d74b25b227c83ab4f8ca2ab4aee5cac915ac2b86c4cd83",
+    "frozen_policy_moment_calibration.py": "22123a0b1931f7c3a3e05ab33396dd0ab74215b72e515bd07afd229f7b728938",
+    "frozen_weighted_implicit_feedback.py": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+    "verify_ndu_task_constraint.py": "22be3d00999b04d831f8851a43d87b2b832fb4a62b7871bde5669893c78f0951"
+  },
+  "qualification_sha256": "730772f313e989164a1c6723666bfceb58f7bc6cda11c11cf24ef2bcc54d07aa",
+  "review_method": "independent source and theorem inspection; existing exhaustive qualification not rerun",
+  "reviewed_properties": [
+    "Candidate set contains complete frozen policies, rather than arbitrarily composable actions.",
+    "The baseline has a predeclared all-path work bound within cap.",
+    "Paired confidence bounds allocate alpha/2 over all nonbaseline candidates and declared inspection prefixes.",
+    "Filtering uses CE of actual complete net return; subsequent ranking still uses frozen recursive NDU values or explicitly labeled scores.",
+    "The exact-population API treats inputs as given exact numbers and does not authenticate statistical estimates as population values.",
+    "General recursive NDU is not estimated with a sampled terminal return.",
+    "Observed work only detects violations; it does not establish a whole-path bound.",
+    "Binary64 implementation is distinguished from the real-arithmetic simultaneous-event theorem."
+  ],
+  "root_review_status": "consistent_with_declared_finite_policy_scope",
+  "independent_qualification_false_adoption": [
+    {
+      "method": "hoeffding",
+      "false_adoption_over_any_inspection": 4.860979107275413e-05,
+      "paired_family_budget": 0.025,
+      "two_prefix_count_block_pairs": 314721
+    },
+    {
+      "method": "empirical_bernstein",
+      "false_adoption_over_any_inspection": 6.450482405469942e-13,
+      "paired_family_budget": 0.025,
+      "two_prefix_count_block_pairs": 314721
+    }
+  ],
+  "additional_tests_executed": 0
+}
