@@ -1,0 +1,490 @@
+{
+  "adapter_sha256": "9a4c2cec11317df9245d1211aa2d8493fac965ba78abe02c73918795217d219e",
+  "archive_sha256": "a0db79ee96ea297c22458ac77a28fba20d41246e75d24b2655ca3ab624cc08fd",
+  "benchmark": {
+    "features": 12,
+    "heads": 1,
+    "rows": 128,
+    "timings": {
+      "batch_native": {
+        "median_ns": 612907,
+        "native_calls": 5,
+        "ns": [
+          640646,
+          612907,
+          598614,
+          626158,
+          601567
+        ]
+      },
+      "numpy_float": {
+        "median_ns": 10555,
+        "native_calls": 0,
+        "ns": [
+          19864,
+          12776,
+          10555,
+          10389,
+          9751
+        ]
+      },
+      "scalar_native": {
+        "median_ns": 3860788,
+        "native_calls": 640,
+        "ns": [
+          3949336,
+          3779894,
+          3860788,
+          3781878,
+          4028597
+        ]
+      }
+    }
+  },
+  "code_sha256": "2e31ac6dd7e94f06de6b748ec3606c59b4c8b325f5d4435bbad7ff74ecb8f2c5",
+  "counts": {
+    "C_development": 211,
+    "fit": 256,
+    "selection": 128
+  },
+  "csv_sha256": "c090ee5c94b61762bfec9d22767864490b51030f98cca030f02822468db25d9c",
+  "freeze_commit": "6e0f890608abac7a74484a0598f0bc5306e9438e",
+  "helper_sha256": "004255bd27b8385e7a58fff6f00ff5bc5536948880ff4efbad09648adf835ceb",
+  "input_grid_sha256": {
+    "C_development": "70434a6b80457a0e20ad8285bfa02f7e6492f0cf2773249cbe3dafc4214fba08",
+    "fit": "4b8da677746455a904b4ed29ecde4f58f68c6f655ede09b0e98060fe8e331b03",
+    "selection": "a1f582986baac770adfe945382e03241510488549eb73b6206e1e97f7bf19ec6"
+  },
+  "license": "CC BY 4.0",
+  "models": {
+    "last_mean_trend": {
+      "metrics": {
+        "C_development": {
+          "float_clipped": {
+            "accuracy": 0.957345971563981,
+            "brier": 0.03845462204223285
+          },
+          "float_unclipped": {
+            "accuracy": 0.957345971563981,
+            "brier": 0.039249781366002476
+          },
+          "native": {
+            "accuracy": 0.957345971563981,
+            "brier": 0.03845462316984575
+          }
+        },
+        "fit": {
+          "float_clipped": {
+            "accuracy": 0.90234375,
+            "brier": 0.09128519422213088
+          },
+          "float_unclipped": {
+            "accuracy": 0.90234375,
+            "brier": 0.09187046715993642
+          },
+          "native": {
+            "accuracy": 0.90234375,
+            "brier": 0.09128519655000582
+          }
+        },
+        "selection": {
+          "float_clipped": {
+            "accuracy": 0.8359375,
+            "brier": 0.10198572972420916
+          },
+          "float_unclipped": {
+            "accuracy": 0.8359375,
+            "brier": 0.10266307486163032
+          },
+          "native": {
+            "accuracy": 0.8359375,
+            "brier": 0.10198573820879131
+          }
+        }
+      },
+      "numerical": {
+        "C_development": {
+          "bound": 4.887580887569243e-06,
+          "integer_exact": true,
+          "max_float_error": 1.0739119482572335e-07
+        },
+        "fit": {
+          "bound": 4.887580887569243e-06,
+          "integer_exact": true,
+          "max_float_error": 1.3385383457187316e-07
+        },
+        "selection": {
+          "bound": 4.887580887569243e-06,
+          "integer_exact": true,
+          "max_float_error": 1.1013793133063388e-07
+        }
+      },
+      "weights": [
+        [
+          0.6612012286346873,
+          0.7364349989277578,
+          0.40789153736415223,
+          0.587948840621714,
+          0.4494606237290357,
+          0.33501399301949136,
+          0.535289293900125,
+          0.49252064700788745,
+          0.2858602178458654,
+          0.5282396823253319,
+          -0.32641485914861773,
+          0.7081407489332732,
+          0.11695107742405274,
+          0.2458754224928636,
+          0.12081946625700134,
+          0.03792079161890585,
+          0.8088939264793882,
+          0.16750699650974585,
+          -0.543611345130048
+        ]
+      ],
+      "weights_q24": [
+        [
+          11093116,
+          12355329,
+          6843284,
+          9864145,
+          7540698,
+          5620602,
+          8980664,
+          8263125,
+          4795939,
+          8862391,
+          -5476333,
+          11880630,
+          1962113,
+          4125105,
+          2027014,
+          636205,
+          13570988,
+          2810301,
+          -9120285
+        ]
+      ]
+    },
+    "mean": {
+      "metrics": {
+        "C_development": {
+          "float_clipped": {
+            "accuracy": 0.9383886255924171,
+            "brier": 0.04466757302836374
+          },
+          "float_unclipped": {
+            "accuracy": 0.9383886255924171,
+            "brier": 0.04474979070418683
+          },
+          "native": {
+            "accuracy": 0.9383886255924171,
+            "brier": 0.04466757315699852
+          }
+        },
+        "fit": {
+          "float_clipped": {
+            "accuracy": 0.85546875,
+            "brier": 0.11039508648214723
+          },
+          "float_unclipped": {
+            "accuracy": 0.85546875,
+            "brier": 0.1105475798626237
+          },
+          "native": {
+            "accuracy": 0.85546875,
+            "brier": 0.11039508520810878
+          }
+        },
+        "selection": {
+          "float_clipped": {
+            "accuracy": 0.8359375,
+            "brier": 0.10294599324495629
+          },
+          "float_unclipped": {
+            "accuracy": 0.8359375,
+            "brier": 0.10298839621219105
+          },
+          "native": {
+            "accuracy": 0.8359375,
+            "brier": 0.10294599535794044
+          }
+        }
+      },
+      "numerical": {
+        "C_development": {
+          "bound": 1.668930059040008e-06,
+          "integer_exact": true,
+          "max_float_error": 1.1492804125046163e-07
+        },
+        "fit": {
+          "bound": 1.668930059040008e-06,
+          "integer_exact": true,
+          "max_float_error": 1.0504921960086122e-07
+        },
+        "selection": {
+          "bound": 1.668930059040008e-06,
+          "integer_exact": true,
+          "max_float_error": 8.998002798410454e-08
+        }
+      },
+      "weights": [
+        [
+          0.7941834350490891,
+          1.0136750008410562,
+          0.5498835615365886,
+          0.7688064362693913,
+          0.25587258672875973,
+          0.8554844535899632,
+          -0.2869843366808314
+        ]
+      ],
+      "weights_q24": [
+        [
+          13324187,
+          17006644,
+          9225515,
+          12898432,
+          4292830,
+          14352647,
+          -4814798
+        ]
+      ]
+    },
+    "mean_trend": {
+      "metrics": {
+        "C_development": {
+          "float_clipped": {
+            "accuracy": 0.9478672985781991,
+            "brier": 0.04212817398694722
+          },
+          "float_unclipped": {
+            "accuracy": 0.9478672985781991,
+            "brier": 0.042191924793140094
+          },
+          "native": {
+            "accuracy": 0.9478672985781991,
+            "brier": 0.042128174276113525
+          }
+        },
+        "fit": {
+          "float_clipped": {
+            "accuracy": 0.859375,
+            "brier": 0.1031876214925789
+          },
+          "float_unclipped": {
+            "accuracy": 0.859375,
+            "brier": 0.10329164270352659
+          },
+          "native": {
+            "accuracy": 0.859375,
+            "brier": 0.10318762064101801
+          }
+        },
+        "selection": {
+          "float_clipped": {
+            "accuracy": 0.8515625,
+            "brier": 0.10010733502907673
+          },
+          "float_unclipped": {
+            "accuracy": 0.8515625,
+            "brier": 0.10014119947771499
+          },
+          "native": {
+            "accuracy": 0.8515625,
+            "brier": 0.10010734091108664
+          }
+        }
+      },
+      "numerical": {
+        "C_development": {
+          "bound": 3.2782554733046254e-06,
+          "integer_exact": true,
+          "max_float_error": 1.1869294902489003e-07
+        },
+        "fit": {
+          "bound": 3.2782554733046254e-06,
+          "integer_exact": true,
+          "max_float_error": 1.3158460970830177e-07
+        },
+        "selection": {
+          "bound": 3.2782554733046254e-06,
+          "integer_exact": true,
+          "max_float_error": 9.643783488444413e-08
+        }
+      },
+      "weights": [
+        [
+          0.7782694083036146,
+          0.9776033501831293,
+          0.5485540380867608,
+          0.7563606588066257,
+          0.26420454982206043,
+          0.791725360739963,
+          0.12800669752392202,
+          0.27644655881178903,
+          0.13346627392354254,
+          0.04464953573829116,
+          0.905542441205361,
+          0.24870323236437666,
+          -0.27091831732412136
+        ]
+      ],
+      "weights_q24": [
+        [
+          13057194,
+          16401463,
+          9203210,
+          12689626,
+          4432617,
+          13282947,
+          2147596,
+          4638004,
+          2239193,
+          749095,
+          15192481,
+          4172548,
+          -4545255
+        ]
+      ]
+    }
+  },
+  "native_sha256": "d6d24a02e2f84a716118dcbdc07dbf6d4b71755f5e231e97bc060cd3f3b2b2ab",
+  "numpy": "2.4.6",
+  "old_bound": {
+    "moments_rows_sha256": "3fde65fa738cf6f8a7ac51546ea4c31f7b501fd712515708809d14bbd4e58f7f",
+    "old_reader_predictions_replayed": false,
+    "old_reader_scores_omitted": true,
+    "points": {
+      "posthoc_tangent": {
+        "any_query_key": 0.09040789265240251,
+        "denominator": 16717142290509775232237773520896,
+        "exact": "131089722901016499013091/1449980959129600000000000",
+        "fixed_query_key": 0.09044017193292384,
+        "gap_numerator": 0,
+        "loss_numerator": 1511934603028340339322692567040,
+        "lower_surrogate": 0.09044216868852381,
+        "theta": [
+          -16777216,
+          -16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          16777216,
+          16777216,
+          -16777216,
+          -16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          16777216,
+          16777216,
+          4194304
+        ]
+      },
+      "training_selection": {
+        "any_query_key": 0.0894494044988417,
+        "denominator": 16717142290509775232237773520896,
+        "exact": "129699933328802045888091/1449980959129600000000000",
+        "fixed_query_key": 0.08948168377936302,
+        "gap_numerator": 134574394737623174131023347712,
+        "loss_numerator": 1630485814919119578387844169728,
+        "lower_surrogate": 0.089483680534963,
+        "theta": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          -16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          16777216,
+          -16777216,
+          4194304
+        ]
+      }
+    },
+    "scope": "published moment/witness arithmetic, not fresh moment generation or a future test",
+    "sources": {
+      "site_bound.json": "71a82fbcbb11d1fa8ad64cc539b67e27c7bd3948ecbfe1bb17ef36fe22c29d4b",
+      "site_score.json": "0b979edb45c602024dbce366e21f1d6f8b51d9c0e288167bdb18846ba1676c72",
+      "site_training.json": "7db9a62cbfa5fd4884d6bd9aec2751a3c7b523f7e2f73dc612da8e2a572510af"
+    }
+  },
+  "positives": {
+    "C_development": 17,
+    "fit": 77,
+    "selection": 17
+  },
+  "predictions_sha256": "a086d3c8f8efc49029e359ff4d879281f1de747494d2bbf61a3cc7a2be4e9bb8",
+  "protocol_sha256": "5b5b3eb463312f446a8e83eccc02decc8cb01b6801d7ac59745998a5f893ebfe",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "references": {
+    "C_development": {
+      "fit_frequency": {
+        "accuracy": 0.919431279620853,
+        "brier": 0.12257095987762885
+      },
+      "half": {
+        "accuracy": 0.08056872037914692,
+        "brier": 0.25
+      }
+    },
+    "fit": {
+      "fit_frequency": {
+        "accuracy": 0.69921875,
+        "brier": 0.2103118896484375
+      },
+      "half": {
+        "accuracy": 0.30078125,
+        "brier": 0.25
+      }
+    },
+    "selection": {
+      "fit_frequency": {
+        "accuracy": 0.8671875,
+        "brier": 0.1433868408203125
+      },
+      "half": {
+        "accuracy": 0.1328125,
+        "brier": 0.25
+      }
+    }
+  },
+  "retain_original_windows": true,
+  "scope": "SITE exposed development replay; no independent generalization or RSI claim",
+  "selected_by_development_selection": "mean_trend",
+  "source": "https://archive.ics.uci.edu/dataset/864/room+occupancy+estimation",
+  "status": "completed",
+  "total_native_calls": 912,
+  "windows_with_non30_second_step": {
+    "C_development": 211,
+    "fit": 256,
+    "selection": 128
+  }
+}
