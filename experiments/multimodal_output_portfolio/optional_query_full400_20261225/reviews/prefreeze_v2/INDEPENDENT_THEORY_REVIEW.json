@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "git_mutations": 0,
+    "model_imports": 0,
+    "private_data_reads": 0,
+    "scientific_executions": 0
+  },
+  "files": {
+    "INTERFACE_PLAN.json": {
+      "bytes": 4731,
+      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 16473,
+      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+    }
+  },
+  "findings": [
+    {
+      "conclusion": "prefix17, bypasshead2 =>19; one gate replaces controller1: dynamic stop20 and query current19 plus future18 =>37. Enumerated query55 plus real stop head2 =>57/context. Costs inside H cannot move outside by entropic translation.",
+      "id": "fee-time"
+    },
+    {
+      "conclusion": "Absorbing stop bypasses cubic. A dummy H(v,v) generally changes v. No fixed terminal-time or dt-scaled preference equivalence inferred.",
+      "id": "stop-preference"
+    },
+    {
+      "conclusion": "Equation4 is an explicitly chosen root CE over complete action NDU values, not a unique consequence of continuous NDU. The vertex argument requires no across-context feasibility/shared-representation coupling.",
+      "id": "policy-extension"
+    },
+    {
+      "conclusion": "Gate sign in5/10 and H partials in6 agree with direct chain rule. Query event/probability and posterior/child-driver paths both enter7. Common parent state, encoded, normalized-prior and unique initial VJP sum before reverse.",
+      "id": "vjp"
+    },
+    {
+      "conclusion": "Costs20/37 are paired inside the complete moment; subtracting average work outside CE is invalid. Baseline input derivative is not zero merely because baseline parameters are fixed.",
+      "id": "external-law"
+    },
+    {
+      "conclusion": "Equation12 follows tower cancellation and gives a strict external fee loss for g>0. It does not imply the same comparison for the nonlinear NDU or prove information helps.",
+      "id": "same-output"
+    },
+    {
+      "conclusion": "Author identified and repaired v1 ambiguous extra-controller sentence: query-only extra call gives20/38;21/38 requires common g2. All g1/dq0 equations unchanged. Initial a884 source remains preserved.",
+      "id": "r2-author-correction",
+      "origin": "ndu_theory self-review before implementation freeze"
+    }
+  ],
+  "limitations": [
+    "Pure mathematical/source review only; no new import, numeric qualification, training, model, source modification, selection or evaluation read.",
+    "No claim sensor/prior calibration, natural multimodal effect, hardware cost fairness, population improvement, global Merton optimum, or full continuous PDE/BSDE convergence.",
+    "Independent code implementation will require its own full source/protocol freeze and first qualification; this receipt is not an implementation pass."
+  ],
+  "read_scope": [
+    "THEORY_ZH.md sections1-7 all equations1-12",
+    "INTERFACE_PLAN.json complete",
+    "MINIMAL_V2.patch and unchanged upstream forward/objective/adjoint source"
+  ],
+  "reviewer": "repo_audit",
+  "schema": "hepta.optional-query.theory.independent-review.v1",
+  "source_manifest_sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450",
+  "status": "no_blocking_formula_or_contract_issue_in_declared_g1_dq0_profile"
+}

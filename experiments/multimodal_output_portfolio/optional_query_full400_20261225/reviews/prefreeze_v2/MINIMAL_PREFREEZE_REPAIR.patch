@@ -1,0 +1,120 @@
+--- 63f/PROTOCOL.json
++++ r2/PROTOCOL.json
+@@ -28,6 +28,8 @@
+       "external_ce"
+     ],
+     "old_37_graph_replays": 0,
++    "omission_saved_fd_acceptance": "For each of six bad gradients, reuse all seven directions times two saved external CE FD steps. At least one bad residual must exceed max(10*same-direction good scaled error,1e-10), using the same good/central fixed scale. No new graph, step, forward, reverse or FD.",
++    "omission_saved_fd_witnesses_per_bad_gradient": 14,
+     "omissions": [
+       "omit_gate_score",
+       "omit_gate_state",
+@@ -46,10 +48,10 @@
+     ]
+   },
+   "information_contract": {
+-    "actual_target_access": "only declared environment/scoring support, never gate or generator",
++    "actual_target_access": "Realized target and ScoreSupport labels/missing-pixel templates belong only to the declared environment/offline scorer; fixed hypothesis-axis identifiers are public model metadata, not revealed realized targets.",
+     "channel_receives_pre_gate_history": true,
+     "current_gate_after_remaining": 22,
+-    "inputs": "same visible masked inputs, known prior, state-dependent fixed K; target IDs only in generator",
++    "inputs": "Same visible masked inputs, parameters, known prior and fixed K. Fixed ordered hypothesis identifiers define prior/channel axes; no realized target or ScoreSupport values are generator/gate arguments.",
+     "no_fullX_oracle_as_cheap_emit_claim": true,
+     "no_lazy_inference_claim": true,
+     "root15": [
+@@ -151,6 +153,8 @@
+     "central_scaled": 3e-07,
+     "dummy_stop_gap_minimum": 1e-10,
+     "law_value_or_mass_absolute": 3e-14,
++    "omission_fd_good_error_multiplier": 10,
++    "omission_fd_scaled_error_minimum": 1e-10,
+     "omission_max_absolute_minimum": 1e-12,
+     "static_shared_gradient_absolute": 3e-13,
+     "tower_channel_gradient_norm": 3e-13,
+--- 63f/SOURCE_MANIFEST.json
++++ r2/SOURCE_MANIFEST.json
+@@ -1,8 +1,8 @@
+ {
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 5218,
+-      "sha256": "6ade4620ee43c807bcbd16023382616e8653a93bd3a6bd618969a179907d21cf"
++      "bytes": 5923,
++      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
+     },
+     "REPRODUCE.md": {
+       "bytes": 3837,
+@@ -53,8 +53,8 @@
+       "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
+     },
+     "optional_qualification_math.py": {
+-      "bytes": 3692,
+-      "sha256": "2bcec630ab855a24f23bef3108fa4f6af81eddd8cc396b415b4e9a94579a0122"
++      "bytes": 5092,
++      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
+     },
+     "optional_qualification_semantics.py": {
+       "bytes": 5770,
+--- 63f/execution/EXECUTOR_MANIFEST.json
++++ r2/execution/EXECUTOR_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "files": {
+     "PLAN_FIXED.json": {
+       "bytes": 1558,
+-      "sha256": "871c12de6c17ba297ec4483277df892a12ffc51923628f10447ddf985803c341"
++      "sha256": "260a885bca01702167026f01177982a65016b72a666c902e9ac2f8dc2bf7d91e"
+     },
+     "SUPERVISOR_DELTA.patch": {
+       "bytes": 681,
+--- 63f/execution/PLAN_FIXED.json
++++ r2/execution/PLAN_FIXED.json
+@@ -43,7 +43,7 @@
+   "python_version": "3.12.16",
+   "schema": "hepta.optional-query.execution.v1",
+   "selection_evaluation_access": 0,
+-  "source_manifest_sha256": "63f394409177297ae3714982094c08b2263f310f727d64a873705bc74a375497",
++  "source_manifest_sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba",
+   "source_status": "unexecuted candidate; requires full actual published source commit",
+   "terminate_grace_seconds": 2,
+   "thread_variables": [
+--- 63f/optional_qualification_math.py
++++ r2/optional_qualification_math.py
+@@ -23,7 +23,8 @@
+         complete[kind] = reverse.pullback(graph, evaluated, kind, local)
+         store.child("reverse_"+kind).arrays("returned", {**complete[kind][0], "observed": complete[kind][1]})
+     comparisons = []
+-    for index, direction in enumerate(fixtures.directions(p, gate, observed)):
++    fixed_directions = fixtures.directions(p, gate, observed)
++    for index, direction in enumerate(fixed_directions):
+         for scale in (2e-5, 1e-5):
+             returned = []
+             for sign in (-1, 1):
+@@ -55,8 +56,27 @@
+         gap = max(float(np.max(np.abs(bad[0][key]-complete["external_ce"][0][key]))) for key in bad[0])
+         gap = max(gap, float(np.max(np.abs(bad[1]-complete["external_ce"][1]))))
+         store.event("returned_omission_before_assert", omission=name, max_absolute_gradient_difference=gap)
++        witnesses = []
++        for direction in fixed_directions:
++            bad_pairing = fixtures.pairing(bad[0], bad[1], direction)
++            for good in comparisons:
++                if good["objective"] != "external_ce" or good["direction"] != direction[0]:
++                    continue
++                scale = max(1., abs(good["analytic"]), abs(good["central"]))
++                residual = abs(bad_pairing-good["central"])/scale
++                threshold = max(10*good["scaled_error"], 1e-10)
++                witnesses.append({"direction": direction[0], "step": good["step"],
++                    "central": good["central"], "good_pairing": good["analytic"],
++                    "bad_pairing": bad_pairing, "fixed_comparison_scale": scale,
++                    "good_scaled_error": good["scaled_error"], "bad_scaled_error": residual,
++                    "required_threshold": threshold, "exceeds_threshold": residual > threshold})
++        store.event("returned_omission_fd_before_assert", omission=name, witnesses=witnesses,
++                    reused_fd_values=True, additional_forward_calls=0)
+         if gap <= 1e-12:
+             raise AssertionError("The fixed omitted path did not affect the complete derivative")
+-        omissions.append({"omission": name, "max_absolute_gradient_difference": gap})
++        if len(witnesses) != 14 or not any(row["exceeds_threshold"] for row in witnesses):
++            raise AssertionError("The omitted path has no significant error against the saved external FD")
++        omissions.append({"omission": name, "max_absolute_gradient_difference": gap,
++                          "saved_fd_witnesses": witnesses})
+     return graph, evaluated, complete, {"comparisons": comparisons, "omissions": omissions}
+ 
