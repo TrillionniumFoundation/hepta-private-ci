@@ -1,14 +1,57 @@
-# 条件边界增量与压力水平
+# Forward prediction when the measurement stream keeps arriving
 
-[前一轮](ROLL_BANK.md)的逐帧再发行把压力读入有泄漏的下游单元。压力自身有延迟，再加上不应期队列，固定当期驱动也会产生历史响应。检验能否从同一前向状态计算一次条件增量，保留状态对当前输入敏感性的影响，同时消除零新输入时的重复输出。
+The one-shot gate is sensitive to device shifts, and the optional
+refinement trial gained mainly at a free price. Test a different
+hypothesis on the already sampled data. Do fresh physical innovations
+have value if the raw writer receives them in sequence while the trader
+still sees only the coarse filtration? Do not use either former GRID
+confirmation users or the remaining Lombard lists. No new raw files.
+Use only the same anonymous GRID numerical archive in cloud and TRAIN
+rows for all network updates. No post-transfer tuning.
 
-## 固定比较
+Fit a training-only multivariate linear forecast R_t of the existing three
+terminal physical targets from every allowed physical prefix up to t,
+in the original physical units. Standardize each input by the training
+mean and standard deviation at that position, use an unpenalized
+intercept and .001 times the identity on the mean Gram matrix. Omit
+the time-two analog motion measurement from all dates, including later
+dates. Any extra two bits of its resolution still require purchase.
+Freeze this least squares pilot. Never reveal the terminal measurement.
+The trader and old recursive evaluator do not see the private analog
+forecasts of the writer. Separate (a) a pilot on each prefix with no
+other trades, (b) persistence and (c) the endpoint using only the first
+pilot. All keep the same grammar prior and time fee, no other charges.
 
-取当前 $m=\tanh(d)$，$B(m)$ 为给定上一帧压力和队列后的新压力，$s$ 为静息状态下 $B'(0)$。原再发行用 $B(m)/s$。新比较为
+For both learned arms use exactly the ORIGIN learned initial state.
+For an output proposal arriving at date t, add a trained gain times
+R_t minus R_0 to its displacement relative to that initial state and
+clip the result to [0,1]. A matched control arm freezes all such gains
+at zero. Allow a separate scalar in (-2,2) by physical head and each
+of dates 1,2,3. Initialize it at one in the streaming arm. The trader
+does not see the new inputs, and the current four-period exchange
+program, informed residual, one-purchase options and original six
+tariffs remain available. Never rewrite a settled quantity at an earlier
+time when a new measurement becomes visible. No free rebasing of unspent
+inventory. Check the normalized mixture again after Q24 settlement.
 
-- 减去延续项后的 $(B(m)-B(0))/s$。
-- 再除以相对当期导数，得到 $(B(m)-B(0))/B'(0)$。
-- 在上一种读出里使用永久静息的压力和队列，保留静态非线性而消除历史。
-- 仅把收益方向 H 换成其静息处切线，仍采用当期导数归一化。
+Train 24 models from three seeds, two memory cells, two gain choices
+and two risk criteria, same 192-step joint surrogate, optimizer and
+balanced acquisition training as ORIGIN. Check causal suffix replacement,
+the counterfactual removal of all innovations with fixed orders, disjoint
+risk gradients, equal old initial predictions, the dense versus grouped
+gradient, and integer settlement. Solve each acquisition menu on train
+under that fit's own risk rule. Compare the streaming arms with the
+matched static controls, identical weights after disabling gains,
+same-weight disabled trading, and each pilot. Report the four design
+contrasts at the common recursive evaluation preference. Report calibration
+drift, head errors and price sensitivity. The compact tree prices private
+variation as residual uncertainty and does not give an unrestricted
+optimal-control theorem. The extra wire has no explicit price in the
+primary calculation. Measure the constant fee margin at period zero
+by repricing within the same tree and distinguish it from hardware cost.
 
-使用同一驱动、泄漏、训练数据和时间表。四种读出、两种效用、各三颗种子共 24 次，每次 48 步。比较其训练、原 512 和 883 份录制上的 CE、实际预算和上下游贡献。逐次对普通泄漏、完整再发行以及同组其他读出比较。重点检验去掉条件延续项能否缩小原差距，历史依赖的导数能否进一步改善，以及保留完整非线性是否有必要。对微小收益直接报告量级。先核验静息点单位增益、任意到达态零输入响应、恢复与一阶导数，锁定权重后再评分。实际推理要把 Q24 回执反馈进下一期，不向模型提供未来代价或目标。仍是重复使用的探索数据。
+Use the HeptaRuntime preflight for a single T4 job up to 540 seconds and
+15 GiB. No existing sessions of uncertain origin. If none can start,
+run the prechecked reduced equivalent on CPU in optimizer-isolated blocks,
+with checkpoints and matching input hashes. Never start a second copy
+of a cloud submission whose outcome is unknown.
