@@ -214,11 +214,11 @@ fn host(
     let bytes = encode_compiled_body_graph_v2(&body, &graph)?;
     let graph_digest = compiled_body_graph_digest_v2(&bytes)?;
     let hierarchy = CnsHierarchyV1 {
-        cns: cns_id.clone(),
+        cns: cns_id,
         generation,
         body_graph_digest: graph_digest,
         systems: vec![OrganSystemV1 {
-            id: system_id.clone(),
+            id: system_id,
             organs: names
                 .iter()
                 .map(|name| id(name))
@@ -229,8 +229,8 @@ fn host(
     let admission = CompiledOrganAdmissionV2 {
         expected_digest: graph_digest,
         generation,
-        process: process_id.clone(),
-        host: host_id.clone(),
+        process: process_id,
+        host: host_id,
     };
     let (verified, _) = admit_compiled_body_graph_v2(
         &bytes,

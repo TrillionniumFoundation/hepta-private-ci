@@ -140,7 +140,7 @@ pub fn select_portfolio_verified_v2(
         KnowledgeRelationQueryV2 {
             query_id: request.graph_query_id.clone(),
             generation_digest: graph.generation_digest,
-            seed_node_ids: factor_ids.clone(),
+            seed_node_ids: factor_ids,
             valid_at_unix_seconds: Some(
                 i64::try_from(now_unix_ms / 1000)
                     .map_err(|_| VerifiedPromptError::PortfolioExpired)?,
