@@ -1,0 +1,15 @@
+{
+  "external_paper_or_repository_claims_independently_reverified": false,
+  "findings": [
+    "Alias theorem now explicitly requires identical legal masks, fixed decoder side inputs, controller memory and clocks, or includes them in the fixed representation. This closes the caveat raised in the earlier source-bound review.",
+    "The affine input-calibration algebra and its inverse-direction/clipping qualifications remain correct. Mask conditions only test the given explicit parameter transform, not all functionally equivalent networks.",
+    "Trajectory equivalence retains full state-memory/reset/queue, transition, reward, initial-law and stopping assumptions.",
+    "No extension of these real-arithmetic theorems to arbitrary F32 execution, tokenized inputs or population quality is asserted."
+  ],
+  "new_Actor_DP_solver_native_or_numeric_experiments": 0,
+  "reviewer": "wsp_math_ndu_1225",
+  "schema": "hepta-state-calibration-final-readonly-review-v1",
+  "source_bytes": 12578,
+  "source_sha256": "5486e91225e9ea6652160d11da9ab63b261be4decc29c6c24ac4c104d1ed1ad1",
+  "status": "mathematical scope correction confirmed"
+}
