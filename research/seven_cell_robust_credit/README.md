@@ -17,6 +17,8 @@
 | 同一候选能否追到原始请求 | [21 库与 25 个导出](CANDIDATE.md)统一清单，并在同一数值进程中接入 Agentd 与四进程 CJ06。Neuron、Agentd、学习产物合计 959 项通过、8 项跳过 | 实际寄存器和时间核已运行，独立环境评分、外部效果与生产发布仍是分开的条件 |
 | 写入多久后才有价值 | [固定后续动作的 2,432 个干预](WRITE_CREDIT.md)，[重算后续动作的 682 个干预](REACTIVE.md)，最早反馈只有 454 笔能给对符号。经精确回退的符号算法在两台机器中位分别快 4.396、4.292 倍 | 只加速给定输入路径上的方向判决。实际操作身份、反馈可见时点及反事实计算须分别记录 |
 | 改进器是否越用越强 | [第一条链](OFFSPRING.md)固定排序在三批中两批不可能过门。[第二条链](MENU.md)已真实换阶。六批都未通过全部预定要求 | [凸包下界](ENVELOPE.md)显示四个来源即使逐时刻免费混合现有预测、预知结果，也无法胜过直接方法。必须允许改变预测输入或读出 |
+| 迟到反馈能否改变读出提案 | [下一笔实际消费作为目标](FORECAST.md)，接纳过早的目标会被拒绝。完成两笔消费、一次结算、一次保留，重启后恢复同一训练摘要。最新三模块 967 项通过，8 项跳过 | 内部测量仍可能来自自己的输出。外部效果和独立采用需另行验证 |
+| 增加直接路径能否弥补读出缺陷 | [24 个新来源](LAG.md)按时解锁反馈，计费后仅胜 5/24 个已选端点。[后验分段下界与在线复核](LAG_BUDGET.md)发现要达 16 胜至少需要五段，在线五段只赢四个来源 | 保留单路。分化前先预测购买价值，避免无条件维护两套状态 |
 | HIA 哪一处确有加速 | [固定字段访问改写](REGISTER.md)在两台机器分别取得 2.41 和 2.37 倍的配对中位加速，每台 24/24。新库下重复四进程验收，旧库不能冒充新登记 | 只覆盖数值循环及返回核验。不能原地更改既有日志的库身份 |
 | 有选择地写入能否增益 | [12 个新来源](EVENT.md)的 1,307 个未来位置，事件策略计费后对每步、定期、直接方法只赢 4、6、3 个来源。[合并计算](FUSED.md)把计分调用从 7,899 降到 5,285，[原生对照](NATIVE.md)没有稳定的单独时间收益 | 暂不作为统一默认。保留直接和定期基线。阈值变大不能保证写入变少 |
 | 七项职责是否进入普通任务 | [七类联合](SEVEN_LIVE.md)签收 84 次决策，购买 36 次，净分 1,116，父代也是 1,116，全不读 1,120。[两轮实测](PRICE_LIVE.md)中简化协议把三种传输量降到 1,619、1,622、1,652 字节 | 三种方法复用相同输入，模型按受控服务回应。最后 Agentd 340 项通过，6 项跳过。减少字节没有给出尾延迟优势 |
@@ -67,6 +69,8 @@
 
 [12 月 25 日再次核对](refresh_dec25.json)以 d33cd92 为本分支截面。5,916 个分支指向 5,891 个不同提交、5,855 棵根树。相对首次新增 10 个分支，12 个分支的尖端有变化，未删除分支，主干不变。时间核与持久信用路径仍只在一个尖端同时出现。研究子目录里的联合 HIA 构建不能算作顶层生产清单。
 
+[读出改进后的扫描](refresh_forecast.json)以 [20fc627](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/20fc6275bfb38cc118aab6fcd46fa69d09227bd7) 为本分支截面。5,917 个分支，5,892 个不同提交，5,856 棵根树。相对首次增加 11 个分支、前移 13 个，主干未变。时间核、MEM 信用、学习所有者路径各命中 2、4、3 个尖端。时间核和 MEM 信用仍只有一次交集，和上游联合清单没有交集。研究用 21 库及两项独立扩展不能视为原生产清单已覆盖本分支。
+
 全分支覆盖的是尖端树，未逐行审读全部历史、执行所有分支或恢复已撤回材料。精确路径没有命中时，其他命名仍可能实现同样功能。代码中出现一个类型也不能证明运行时曾调用它。遵守[隐私说明](../PRIVACY_REDACTION_NOTICE_20261224.md)，这里只提交公开数据的程序与汇总。
 
 三个 HIA 清单的口径不同。[0f3d844](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0f3d844e0a8caa475af0a57076681a194d5a02e7/hia/joint_module_roles.json) 为 76 个可选生产模块和 3 个保留对照，[8c1456b](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8c1456bad6b6169c68591fece26f2da111d82b06/hia/joint_module_roles.json) 为 111 和 5，[f5018b4](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f5018b4451fed384a4e84ad205931ce7fb523a99/hia/joint_module_roles.json) 为 92 和 5。三份清单的路径和源摘要核对均为零不一致。模块有重叠，不相加。实际加载字节、主机 ABI、构建链、运行预算和默认启用仍需整包复验。
@@ -88,7 +92,7 @@
 | 职责 | 现有角色及最强证据 | 本次 HIA 和下一项开发 | 判断是否继续分化 |
 |---|---|---|---|
 | **PERC 感知** | Representation。[共享编码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/SITE_ZH.md)在 128 个窗口把四头前向由 512 降至 128，读出相同 | `perceive` 只使用廉价最高票、首邻一致性、半径。下步在[共享编码](../../codex-rs/hepta-neuron/src/shared_encoder.rs)与[多模态入口](../../codex-rs/hepta-neuron/src/multimodal_stem.rs)绑定采样与可用时间，批量输出缺失掩码和可复用统计量 | 与独立编码、同价缓存比较，按新来源测误差、延迟、失效和缺模态表现。共享引起负迁移才复制适配层 |
-| **MEM 记忆** | MemoryRead。[V6](../../qualification/memory-cell-v6/RESULTS.md)中参数读者未超过同路由的精确读者，结构搜索计费后仍选固定结构 | `remember` 用四个 16 位槽累计反馈。[持久信用](../../codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs)保留首次、最新写入与实际读取的版本。[HIA 返回与读集已在 CJ06 中绑定](BOUND_PAIR.md)。[批量查实际写入者](ORIGIN.md)已经接通。下步把迟到反馈和外部效果关联到原请求 | 与 exact-key、仅最新、固定容量回放比较。过期、撤回和跨主体误用是硬约束。只有前向未用信息能改善新任务且覆盖维护费时才增生 |
+| **MEM 记忆** | MemoryRead。[V6](../../qualification/memory-cell-v6/RESULTS.md)中参数读者未超过同路由的精确读者，结构搜索计费后仍选固定结构 | `remember` 用四个 16 位槽累计反馈。[持久信用](../../codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs)保留首次、最新写入与实际读取的版本。[HIA 返回与读集已在 CJ06 中绑定](BOUND_PAIR.md)。[批量查实际写入者](ORIGIN.md)及[后续实际消费](FORECAST.md)已接通。下步把外部效果关联到原请求 | 与 exact-key、仅最新、固定容量回放比较。过期、撤回和跨主体误用是硬约束。只有前向未用信息能改善新任务且覆盖维护费时才增生 |
 | **PRED 预测** | Predictor。[受限头分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/SITE_THEORY_ZH.md)在 211 个窗口的 Brier 下界 0.09040，高于趋势回归 0.03699 | `predict` 计算相对净值，`temporal_q24` 跟踪多时间尺度。[可达性复核](ENVELOPE.md)要求保留直接读出。下一步提供条件分布、延迟及不确定性，按组比较线性残差、GRU、状态空间模型与 HCSN | 按时间外推报告 Brier、CRPS、校准与决策价值。若最优可达值仍落后，先扩展输入或读出族 |
 | **CTRL 控制** | Value、Decision、Planner、Router。[有限状态规划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/VALUE_ZH.md)核对 497,295 个状态，跨环境收益仍不稳定 | `control` 按价选父阈值。下一步把等待、再读、直接答、退出列成有成本的互斥行动，加入未来状态和 NDU 延续价值 | 同预算比较固定阈值、一步信息价值、有限动态规划。必须超过强基线且不突破尾延迟与预算 |
 | **ACT 行动** | ActionProposal。[真实读取交接](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/HANDOFF_ZH.md)中 236 份意图、269 次读取，仍有两份待定 | `read_gate` 只给允许读取的长度，宿主负责真正执行。下一步把意图、幂等键、目标对象和最终效果读回接到普通工具调用 | 与现有工具路由器并行记录，报告精确对象匹配、完整序列、漏做、重复和未决。收到模型文本不足以判成功 |
