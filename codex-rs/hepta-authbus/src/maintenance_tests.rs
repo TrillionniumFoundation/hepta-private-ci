@@ -876,6 +876,27 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
             .count(),
         1
     );
+    assert_eq!(
+        before_reopen
+            .iter()
+            .filter(|value| value.state == ReservationState::Held)
+            .count(),
+        1
+    );
+    let quota_before_reopen = fixture
+        .owner
+        .read()
+        .quota_snapshot(&reservations[2].quota_key)
+        .await
+        .unwrap();
+    assert_eq!(
+        (
+            quota_before_reopen.available,
+            quota_before_reopen.reserved,
+            quota_before_reopen.consumed,
+        ),
+        (1, 2, 0)
+    );
     let Fixture {
         owner,
         key: _,
@@ -891,13 +912,22 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
     .await
     .expect("actual owner recovery");
     for old in &before_reopen[..2] {
+        let mut expected = old.clone();
+        if expected.state == ReservationState::Held {
+            // Restart drains the remaining expired hold at the persisted time.
+            // The expiry already published by maintenance remains unchanged.
+            assert!(expected.expires_at_ms <= 3_000);
+            expected.state = ReservationState::Expired;
+            expected.revision += 1;
+            expected.updated_at_ms = 3_000;
+        }
         assert_eq!(
             reopened
                 .read()
                 .reservation(&old.reservation_id)
                 .await
                 .unwrap(),
-            *old
+            expected
         );
     }
     assert_eq!(
@@ -909,14 +939,32 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
             .state,
         ReservationState::Indeterminate
     );
+    let quota_after_reopen = reopened
+        .read()
+        .quota_snapshot(&reservations[2].quota_key)
+        .await
+        .unwrap();
     assert_eq!(
-        reopened
-            .read()
-            .quota_snapshot(&reservations[2].quota_key)
-            .await
-            .unwrap()
-            .reserved,
-        2
+        (
+            quota_after_reopen.available,
+            quota_after_reopen.reserved,
+            quota_after_reopen.consumed,
+        ),
+        (2, 1, 0)
+    );
+    let recovered = reopened
+        .read()
+        .operational_snapshot(/*expiry_cutoff_ms*/ 3_000)
+        .await
+        .unwrap();
+    assert!(!recovered.checkpoint_dirty);
+    assert_eq!(recovered.checkpoint.digest, recovered.frontier_digest);
+    assert_eq!(
+        (
+            recovered.active_reservations,
+            recovered.expired_active_reservations,
+        ),
+        (1, 0)
     );
     reopened.host.store.pool.close().await;
 }
