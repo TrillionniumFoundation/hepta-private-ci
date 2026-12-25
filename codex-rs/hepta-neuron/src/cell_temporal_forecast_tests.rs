@@ -255,3 +255,6 @@ fn already_admitted_target_committing_later_is_not_new_feedback() {
     );
     assert!(owner.healthy);
 }
+
+#[path = "cell_forecast_native_tests.rs"]
+mod native;

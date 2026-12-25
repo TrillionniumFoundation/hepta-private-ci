@@ -186,7 +186,10 @@ fn valid_modulator(values: &[i64]) -> bool {
         && values.iter().all(|value| (-Q..=Q).contains(value))
 }
 
-fn decay_power_q24(mut base: i64, mut exponent: u64) -> Result<i64, TemporalCreditError> {
+pub(super) fn decay_power_q24(
+    mut base: i64,
+    mut exponent: u64,
+) -> Result<i64, TemporalCreditError> {
     let mut result = Q;
     while exponent > 0 {
         if exponent & 1 == 1 {

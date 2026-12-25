@@ -20,6 +20,8 @@ mod cell_batch;
 mod cell_binding;
 mod cell_direct_quarter;
 mod cell_evidence;
+#[cfg(all(test, unix))]
+mod cell_forecast_socket_tests;
 mod cell_head;
 mod cell_inference;
 mod cell_journal;
@@ -305,6 +307,7 @@ pub use plasticity::TemporalSplitV1;
 pub use plasticity::accumulate_frozen_temporal_credit_q24;
 pub use plasticity::accumulate_plasticity;
 pub use plasticity::accumulate_temporal_credit_q24;
+pub use plasticity::forecast_native::CellTemporalForecastNativeV1;
 pub use plasticity::real_time_credit;
 pub use population_v2::ActivationPopulationV2;
 pub use population_v2::PopulationSparseCheckpointV2;

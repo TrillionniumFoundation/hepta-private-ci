@@ -56,5 +56,40 @@ pub(super) fn preview(owner: &mut Journal) -> Digest32 {
     assert_eq!(proposal.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(proposal.group_deltas[0].delta_q24, 15 * Q / 128);
     assert_eq!(proposal.group_deltas[1].delta_q24, 5 * Q / 64);
+    if std::env::var(PHASE).as_deref() == Ok("2")
+        && let Some(mut peer) = checked(crate::cell_forecast_socket_tests::CreditPeer::open(
+            /*scenario*/ 1,
+        ))
+    {
+        let inputs = [&prior, &next];
+        for (spec, arm) in [
+            (plan, TemporalCreditArmV1::Routed),
+            (plan, TemporalCreditArmV1::NoEligibility),
+            (
+                CellTemporalForecastPlanV1 {
+                    maximum_feedback_frames: 0,
+                    ..plan
+                },
+                TemporalCreditArmV1::Routed,
+            ),
+            (
+                CellTemporalForecastPlanV1 {
+                    decay_per_frame_q24: Q - 11,
+                    trust_region: PlasticityTrustRegionV1 {
+                        maximum_group_delta_q24: Q / 11,
+                        maximum_global_l1_q24: Q / 9,
+                        ..plan.trust_region
+                    },
+                    ..plan
+                },
+                TemporalCreditArmV1::Routed,
+            ),
+        ] {
+            let reference = checked(owner.preview_temporal_forecast(&inputs, spec, arm));
+            let actual =
+                checked(owner.preview_temporal_forecast_native(&inputs, spec, arm, &mut peer));
+            assert_eq!(actual, reference);
+        }
+    }
     proposal.causal_training_digest
 }

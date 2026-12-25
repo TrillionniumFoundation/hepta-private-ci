@@ -3,6 +3,7 @@
 //! Callers choose the training interval, but do not supply labels or features.
 
 use super::*;
+use crate::CellTemporalForecastNativeV1;
 use crate::FrozenTemporalCreditProposalV1;
 use crate::ParameterGroupMapV1;
 use crate::PlasticityTrustRegionV1;
@@ -65,6 +66,28 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         inputs: &[&CellStepInputV1],
         plan: CellTemporalForecastPlanV1,
         arm: TemporalCreditArmV1,
+    ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
+        self.preview_with_port(inputs, plan, arm, /*native*/ None)
+    }
+
+    /// Additionally check all eligible contributions and the final projection
+    /// using the host's HIA port. Any error aborts the preview. No fallback.
+    pub fn preview_temporal_forecast_native(
+        &mut self,
+        inputs: &[&CellStepInputV1],
+        plan: CellTemporalForecastPlanV1,
+        arm: TemporalCreditArmV1,
+        port: &mut impl CellTemporalForecastNativeV1,
+    ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
+        self.preview_with_port(inputs, plan, arm, Some(port))
+    }
+
+    fn preview_with_port(
+        &mut self,
+        inputs: &[&CellStepInputV1],
+        plan: CellTemporalForecastPlanV1,
+        arm: TemporalCreditArmV1,
+        native: Option<&mut dyn CellTemporalForecastNativeV1>,
     ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
         self.require_healthy()?;
         if inputs.len() > 64 {
@@ -162,7 +185,14 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
             group("forecast-memory", [Q, 0])?,
             group("forecast-trace", [0, Q])?,
         ];
-        accumulate_frozen_temporal_credit_q24(&actions, &feedback, &groups, contract, arm)
-            .map_err(|_| CellExecutionError::InvalidInput)
+        let proposal =
+            accumulate_frozen_temporal_credit_q24(&actions, &feedback, &groups, contract, arm)
+                .map_err(|_| CellExecutionError::InvalidInput)?;
+        if let Some(port) = native {
+            crate::plasticity::forecast_native::verify(
+                port, &actions, &feedback, contract, &proposal,
+            )?;
+        }
+        Ok(proposal)
     }
 }
