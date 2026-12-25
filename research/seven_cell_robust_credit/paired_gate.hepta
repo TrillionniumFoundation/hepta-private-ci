@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v8 paired_gate
+exports(paired_gate)
+fn paired_gate(parent:u64,child:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,child:u64)
+  max:u64 = const() {"value":4294967295}
+  p:bool = compare.le(parent,max)
+  q:bool = compare.le(child,max)
+  both:bool = bool.and(p,q)
+  branch both pack(parent,child) invalid()
+block pack(left:u64,right:u64)
+  shared:u64 = bit.and(left,right)
+  added:u64 = int.add.checked(left,right)
+  either:u64 = int.sub.checked(added,shared)
+  limb:u64 = const() {"value":4294967296}
+  high:u64 = int.mul.checked(either,limb)
+  result:u64 = int.add.checked(high,shared)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":1}
+  ret(error)
+end
