@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.saved-path-dominance.protocol.v1",
+  "analysis_type": "post-hoc mechanism diagnosis of previously inspected retained outputs; not new confirmatory evidence",
+  "archive": {
+    "bytes": 9763466,
+    "sha256": "388e2270c90cadcbac29cb542ad906b705c429ea17cf7dec472928806a8898a2",
+    "library_file_id": "libfile_fde3_f-54f11ce77b108191889d55a377bd3a89_8da960a3c0b48191a74898256d846263",
+    "version": 0
+  },
+  "original_commits": {
+    "qualification": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+    "saved_64_contexts": "ccf240174d47d848e0fb7e84f383775c3beeb094"
+  },
+  "panels": {
+    "qualification": {
+      "member": "weighted_root_control_20261225/results/local_public_synthetic_v1/PATH_LAWS.json",
+      "bytes": 63191,
+      "sha256": "d61208968e6916ed63b89f087b7b68b0aa451fc2dd112451e7eaf5b584a778b3",
+      "models": [
+        "baseline",
+        "candidate_0",
+        "candidate_1",
+        "candidate_2"
+      ],
+      "contexts": 2
+    },
+    "saved_64_contexts": {
+      "member": "root_context_evaluation_20261225/second_execution/results/PATH_LAWS.json",
+      "bytes": 589278,
+      "sha256": "431d8ea99bd8acdefcd6ad5910f2022d9c0631b0e4cd9eb7a89c742b4c42b3cd",
+      "models": [
+        "baseline",
+        "candidate_2"
+      ],
+      "contexts": 64
+    }
+  },
+  "tariff": {
+    "profile": "hepta.qvi.weighted-visible-control.v1.h1.eta4.floor1_16.cap40",
+    "work": "4+18*depth",
+    "exact_nonnegative_price": "1/2000",
+    "eta": 4,
+    "first_refinement_probability_lower_bound": "1/8"
+  },
+  "analysis": {
+    "context_model_pairs": 136,
+    "complete_paths_per_context": 21,
+    "total_saved_path_rows": 2856,
+    "rational_arithmetic": "Fraction.from_float on saved finite F64 terminal CE; exact canonical tariff",
+    "reported": [
+      "all20 refinement gaps per context",
+      "per-depth maximum gross gain",
+      "path-dominance price threshold",
+      "arbitrary-path CE ceiling",
+      "strict floor CE upper bound only if every refined gap is positive"
+    ],
+    "decimal_digits": 90,
+    "saved_net_rounding_admission_absolute": "1/10**14",
+    "saved_cost_rounding_admission_absolute": "1/10**16",
+    "statistical_population_test": false,
+    "recursive_NDU_replacement": false,
+    "dominance_required_for_execution_success": false
+  },
+  "execution": {
+    "entrypoint": "python analyze_retained_dominance.py --archive <original ZIP> --out <new directory>",
+    "standard_library_only": true,
+    "model_imports": 0,
+    "model_calls": 0,
+    "new_contexts": 0,
+    "training_updates": 0,
+    "old_qualification_reexecuted": false,
+    "outer_wall_limit_seconds": 60,
+    "workers": 1,
+    "automatic_retry": false,
+    "full_original_source_input_output_prefix_and_first_failure_retained": true
+  },
+  "limits": [
+    "Finite saved F64 table, not unrounded-model proof",
+    "Post-hoc analysis, not fresh holdout",
+    "Known fixed physical/target-law profile only",
+    "No population or natural-data guarantee",
+    "No new actual model capability gain",
+    "Decimal exp/log is not outward-rounded interval arithmetic"
+  ]
+}
