@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.native-cell-ndu-publication-groups.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_support_prefix": "research/ndu_completion_20261219/native_cell_ndu_step_binding_20261222/source_v1",
+  "root_only_publication": true,
+  "groups": [
+    {
+      "id": "A",
+      "mode": "create six-new names only after absence check",
+      "targets": [
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding_query.rs"
+      ],
+      "change_lines": 445
+    },
+    {
+      "id": "B",
+      "mode": "create-only new files",
+      "targets": [
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding_gate.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding_tests.rs"
+      ],
+      "change_lines": 389
+    },
+    {
+      "id": "C",
+      "mode": "create-only new files",
+      "targets": [
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding_cases.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation_binding_async_tests.rs"
+      ],
+      "change_lines": 328
+    },
+    {
+      "id": "D",
+      "mode": "apply seven exact parent patches; never recreate the large existing native_app_server.rs",
+      "targets": [
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_v1.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_tests.rs"
+      ],
+      "change_lines": 302
+    }
+  ],
+  "support": "Publish support text in separate groups below 500 changed lines; full candidate blobs are immutable transport, not normal branch evidence.",
+  "patch_rule": "Seven parent pins must match actual normal-ref full text, then exact patch. New targets must be absent. No guessed merge or force ref.",
+  "scope": [
+    "No v13 frozen tree modification",
+    "No main/HIA branch modification",
+    "No resource grant/Owner code changes",
+    "No automatic CLI enablement"
+  ]
+}
