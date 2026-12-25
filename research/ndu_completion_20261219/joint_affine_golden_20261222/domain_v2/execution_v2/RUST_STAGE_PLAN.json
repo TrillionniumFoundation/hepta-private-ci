@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.joint-affine-golden.real-rust-stage-plan.v2",
+  "status": "source-only; domain-corrected v2. Actual producer/compiled exact tests remain required.",
+  "parent_test": {
+    "path": "tools/hcsn/digital_joint_20261102/joint_native_full_tests.rs",
+    "ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "blob_sha": "fed6b863a7f0efca8e40cb28309b57250f35886c",
+    "bytes": 1837,
+    "sha256": "0b074542e50c19d246bd26712ab8ff982048eac824f566e53733252b9c9c82a0"
+  },
+  "candidate_test": {
+    "relative": "core_v2/joint_native_full_tests.rs",
+    "bytes": 9065,
+    "sha256": "4e3db8579005a4b482de5dabf2f4884ce1210ffe75c02c4b88e021ff81d62234",
+    "lines": 199,
+    "blob_sha": "1615b802346f6e077d96852f9c335911bda92fc7",
+    "full_readback": "full_equal"
+  },
+  "literal_patch": {
+    "relative": "core_v2/RUST_FROM_ORIGINAL.patch",
+    "bytes": 7504,
+    "sha256": "5a32b48b94f90d54f6c1c260285a969a3362dff4bcbf42c6a5603736586dd16e",
+    "lines": 162,
+    "parent_blob": "fed6b863a7f0efca8e40cb28309b57250f35886c",
+    "new_blob": "1615b802346f6e077d96852f9c335911bda92fc7",
+    "hunks": 1,
+    "add": 156,
+    "del": 0,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "blob_sha": "e6566a0d6457ae88d51b42ac62865b48c741526d",
+    "full_readback": "full_equal"
+  },
+  "unchanged_policy": {
+    "path": "tools/hcsn/digital_joint_20261102/joint_native_policy.rs",
+    "ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "blob_sha": "e528f353efa2ddefd6d00d4c29c8126ced946c7a",
+    "bytes": 16990,
+    "sha256": "424e42f9f100736ebb65c8ac0e6df06763d17576d93e4750c0435e0575197b4d"
+  },
+  "unchanged_task": {
+    "path": "tools/hcsn/digital_joint_20261102/joint_native_task.rs",
+    "ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "blob_sha": "1c12a35246c58c9a8f3e73a7392a60fba09ae60f",
+    "bytes": 12761,
+    "sha256": "2238312aa19dbac426b5a752eee3c322806950c0162e5ede8f8a887846046263"
+  },
+  "crate": "hepta-digital-joint-native",
+  "crate_dir": "codex-rs/digital-joint-native",
+  "original_generated_archive": {
+    "blob": "ae1a2d616c0937d8b3697b9f9a27686e7ac8b562",
+    "bytes": 159110,
+    "sha256": "945b02c564591df1baba49748247825b6dffc0f3d81735e28cd6f4d4841bfbc1"
+  },
+  "actual_original_build_receipt": {
+    "blob": "370d8c58c244f9e5e44a79f50ffc348c4914e1a9",
+    "bytes": 18952,
+    "sha256": "538e99e3c35280a6ab497b65ddb7fa4ed02ea3d7364d2f94746ffc61c5c20d39"
+  },
+  "original_lock": {
+    "blob": "2df3e063514bcc678f0759924784b8e3bce8b63b",
+    "bytes": 6125,
+    "sha256": "2ccde5f1a565035157bbf9376145afbc5ca0103b79c5cdb529f94d4aef675a39"
+  },
+  "historical_workspace_sha256": "757bab0974ffe0a1897700d35c71fc11759f37dd9a37bd9f8779502e713dbcb9",
+  "historical_crate_sha256": "2cb33a85aa0e7c9ad9c70076cb6186aa471e19d880e684ed5b82502774686d8d",
+  "model_pin": {
+    "bytes": 413193,
+    "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d"
+  },
+  "actual_numpy_producer_H": null,
+  "actual_golden_pin": null,
+  "actual_workspace_path": null,
+  "current_rustc_profile": null,
+  "current_offline_cache": null,
+  "environment": {
+    "HEPTA_JOINT_AFFINE_GOLDEN_DIR": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v2",
+    "HEPTA_JOINT_GOLDEN_DIR": "<UNCHANGED_ORIGINAL_THREE_FAMILY_FIXTURE_DIR>"
+  },
+  "compile_argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "<ACTUAL_ORIGINAL_WORKSPACE>/codex-rs/Cargo.toml",
+    "-p",
+    "hepta-digital-joint-native",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "artifact_rule": "Use unique Cargo JSON test executable for this actual package/source. Require original test and both added tests in complete --list output; never accept empty filter or unrelated worker artifact.",
+  "exact_new_tests": [
+    "tests::trained_fit11_affine_numpy_golden_covers_fourteen_public_states",
+    "tests::affine_golden_rejects_empty_duplicate_wrong_family_and_changed_history"
+  ],
+  "per_test_argv": [
+    "<ACTUAL_TEST_EXECUTABLE>",
+    "<EXACT_NAME>",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "expected_new_tests_run": 2,
+  "expected_rust_predictions": 14,
+  "expected_compared_values": 700,
+  "expected_negative_subchecks": 7,
+  "tolerance_strict_absolute": 5e-12,
+  "scope": "The original three-family test is retained unchanged. It is not counted as new affine evidence. Do not substitute a mock crate, HCSNQ001/PEN loader, empty filter or prior test result. Production authority and full all-modality qualification remain outside this stage. The original dt1.0 unsupported context is preserved and actually checked by the unchanged model validator before14 predictions on the rebuilt dt0.75 fixture. No new transition table or tolerance change.",
+  "execution": false,
+  "exact_v1_candidate_revision": {
+    "parent_blob": "594ec1ad586ee8a86fc2724451c70ead9ff6ea19",
+    "delta_blob": "7afc110c52d27e75f3ac5cd24b72c2a047283dae",
+    "rule": "Root may select this exact predecessor when already present; no automatic/fuzzy fallback. Final full test source must match candidate_test."
+  },
+  "negative_domain": {
+    "public_third_duration": 1,
+    "original_public_validate": "must pass",
+    "original_policy_validate_error": "missing public transition context",
+    "predict_calls": 0
+  }
+}
