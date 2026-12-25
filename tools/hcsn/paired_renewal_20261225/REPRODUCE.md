@@ -63,6 +63,9 @@ python3 pricing.py > "$M/curve.json"
 cmp curve.json "$M/curve.json"
 python3 check.py
 python3 quote_edit.py
+python3 switching.py > "$M/switching.json"
+python3 rate_bounds.py > "$M/rate_bounds.json"
+python3 memory_fit.py > "$M/memory_fit.json"
 python3 feedback.py
 python3 local_edit.py > "$M/local_edit.json"
 python3 solver.py > "$M/solver.json"
@@ -72,7 +75,7 @@ python3 ../boundary_channels_20261221/validate.py \
 python3 ../fixed_upper_moving_network_20261222/qualify.py --out "$M/moving"
 ```
 
-最后两个结果节选在 [legacy.json](legacy.json)。原论文 [He 与 Xiong，2012](https://www.princeton.edu/~wxiong/papers/rollover.pdf) 使用作者提供的期刊排版 PDF，SHA-256 为 `5a99dcd43d4e71b09baca901ed7fa0e5ac7844042f2937720b224cdac337db21`。本仓保存公式实现，未上传原文。
+两个机制图由 `figure.py` 和 `memory_figure.py` 生成，后者读取存档的 `switching.json`。运行绘图脚本将更新同目录 SVG。最后两个结果节选在 [legacy.json](legacy.json)。原论文 [He 与 Xiong，2012](https://www.princeton.edu/~wxiong/papers/rollover.pdf) 使用作者提供的期刊排版 PDF，SHA-256 为 `5a99dcd43d4e71b09baca901ed7fa0e5ac7844042f2937720b224cdac337db21`。本仓保存公式实现，未上传原文。
 
 ## 动作识别
 
