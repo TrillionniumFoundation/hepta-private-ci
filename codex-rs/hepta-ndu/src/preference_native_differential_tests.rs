@@ -17,7 +17,8 @@ fn values(raw: &[i64]) -> Vec<AxisValue> {
     raw.iter()
         .enumerate()
         .map(|(index, value)| AxisValue {
-            axis: StableId::new(format!("axis-{index:02}")).expect("fixed valid axis"),
+            axis: StableId::new(format!("axis-{index:02}"))
+                .unwrap_or_else(|error| panic!("fixed valid axis: {error:?}")),
             value: FixedQ32::from_raw(*value),
         })
         .collect()
@@ -25,12 +26,14 @@ fn values(raw: &[i64]) -> Vec<AxisValue> {
 
 fn initial(raw: &[i64], revision: u64) -> PreferenceState {
     let mut state = PreferenceState::genesis(
-        StableId::new("native-preference-subject").expect("fixed valid subject"),
+        StableId::new("native-preference-subject")
+            .unwrap_or_else(|error| panic!("fixed valid subject: {error:?}")),
         SubjectClass::Agent,
         values(raw),
     )
-    .expect("bounded reference state");
-    state.revision = Revision::new(revision).expect("nonzero reference revision");
+    .unwrap_or_else(|error| panic!("bounded reference state: {error:?}"));
+    state.revision = Revision::new(revision)
+        .unwrap_or_else(|error| panic!("nonzero reference revision: {error:?}"));
     state.state_digest = digest_state(
         &state.subject_id,
         state.subject_class,
@@ -44,7 +47,8 @@ fn initial(raw: &[i64], revision: u64) -> PreferenceState {
 fn compare(current: &[i64], desired: &[i64], eta: i64, revision: u64) {
     let state = initial(current, revision);
     let mut target = values(desired);
-    normalize_preference_values(&mut target).expect("bounded canonical target");
+    normalize_preference_values(&mut target)
+        .unwrap_or_else(|error| panic!("bounded canonical target: {error:?}"));
     let expected = solve_normalized_reference(state.clone(), &target, FixedQ32::from_raw(eta));
     // Exercise the original axis normalization before the complete HIA loop.
     target.reverse();
@@ -92,7 +96,7 @@ fn full_native_preference_matches_original_rust_states_receipts_and_errors() {
 #[test]
 fn native_preference_deterministic_vectors_keep_every_original_digest() {
     let one = FixedQ32::ONE.raw();
-    let mut seed = 0x4849_4150_5245_46_u64;
+    let mut seed = 0x0048_4941_5052_4546_u64;
     let mut next = || {
         seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
         seed

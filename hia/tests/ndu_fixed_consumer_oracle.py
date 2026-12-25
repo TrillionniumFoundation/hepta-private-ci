@@ -104,6 +104,7 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
              directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a",
              directory / "libcodex_hia_ndu_scalarization.a",
              directory / "libcodex_hia_ndu_aggregation.a",
+             directory / "libcodex_hia_ndu_candidate_admission.a",
              directory / "libcodex_hia_ndu_preference.a"]
     inputs.update({str(p): sha(p) for p in paths})
     outputs, binaries, commands = [], [], []
@@ -139,6 +140,7 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
                             "-l", "static=codex_hia_types_fixed", "-l", "static=codex_hia_ndu_pareto",
                             "-l", "static=codex_hia_ndu_scalarization",
                             "-l", "static=codex_hia_ndu_aggregation",
+                            "-l", "static=codex_hia_ndu_candidate_admission",
                             "-l", "static=codex_hia_ndu_preference",
                             "--extern", "codex_utils_hia_native=" + str(bridge)])
         result = subprocess.run(command, capture_output=True, timeout=120)

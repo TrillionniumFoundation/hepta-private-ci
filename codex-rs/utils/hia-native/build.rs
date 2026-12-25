@@ -217,6 +217,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NDU_AGGREGATION").is_some() {
         link_native("ndu_aggregation");
     }
+    if std::env::var_os("CARGO_FEATURE_NDU_CANDIDATE_ADMISSION").is_some() {
+        link_native("ndu_candidate_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_NDU_RECURSIVE").is_some() {
         link_native("ndu_recursive");
     }

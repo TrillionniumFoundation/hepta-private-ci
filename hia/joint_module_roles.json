@@ -3892,6 +3892,59 @@
       "source_comparison_tree": "9e60283946421b063d8cea82f128fc96a749e445",
       "abi_contract": "hia/production_cognitive_receipt_validation.buffer_contract.json",
       "source_origin": "SOURCE_ONLY on the exact published and clean route-policy120 source. No compiler, raw ABI, Rust consumer, database or whole writer qualification transfers from that parent."
+    },
+    {
+      "module": "ndu_candidate_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_candidate_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete per-candidate required-organ, hard/risk/resource feasibility and conditional utility/uncertainty availability in evaluate_candidates_with_policy at the original ordered loop position. Original typed validation, complete identities, error strings, global abstain rules, candidate materialization and receipt digests stay in their existing owners. The complete gate executes only with the existing opt-in hia-native feature. This does not supply a production Agentd invocation provider or claim full P3 closure.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_candidate_admission_abi.py",
+      "source_sha256": "5ed5a90be3328bf55fd879a3cb96d2fc3aeb369fd2a279a90b8923acaeccd590",
+      "source_git_blob": "38bc833cafc474d9c136cc38ead8e8185ad37e93",
+      "integration_parent": "ea390c12165e6eb2a0ac3c07e3550cea5a901f95",
+      "abi_contract": "hia/ndu_candidate_admission.buffer_contract.json"
     }
   ],
   "platform_components": [

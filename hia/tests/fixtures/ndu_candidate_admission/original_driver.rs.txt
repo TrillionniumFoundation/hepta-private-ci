@@ -1,0 +1,107 @@
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{Read, Write};
+type StableId = String;
+type FixedQ32 = i64;
+#[derive(Debug)]
+enum NduError { MissingRequiredOrgan { candidate:String, organ:String }, MissingAxis { candidate:String, axis:String } }
+#[derive(Clone,Copy)]
+enum CandidateRejectionReason { HardConstraintViolation, RiskCeilingExceeded, ResourceCeilingExceeded }
+struct AxisLimit { axis:StableId, maximum:FixedQ32 }
+struct RequiredOrganSet { organ_ids:Vec<StableId> }
+struct UtilityProfile { required_organs:RequiredOrganSet, risk_ceilings:Vec<AxisLimit>, resource_ceilings:Vec<AxisLimit>, dimensions:Vec<(StableId,())> }
+#[derive(Default)]
+struct CandidateAccumulator { organs:BTreeSet<StableId>, risk:BTreeMap<StableId,FixedQ32>, resource:BTreeMap<StableId,FixedQ32>, utility:BTreeMap<StableId,FixedQ32>, uncertainty:BTreeMap<StableId,FixedQ32>, hard_violation:bool }
+__REQUIRED_ORGANS__
+__CEILINGS__
+
+fn reference(candidate_id: &StableId, accumulator: &CandidateAccumulator, profile: &UtilityProfile) -> Result<Vec<CandidateRejectionReason>, NduError> {
+__ORDERED_REASONS__
+    if reasons.is_empty() {
+__CONDITIONAL_DIMENSIONS__
+    }
+    Ok(reasons)
+}
+
+fn one(frame: &[u8]) -> [u64; 4] {
+    let words: Vec<u64> = frame.chunks_exact(8).map(|chunk| {
+        u64::from_le_bytes(chunk.try_into().unwrap())
+    }).collect();
+    assert_eq!(words[0], 1);
+    let (organs, risk, resource, dimensions) = (
+        words[1] as usize, words[2] as usize, words[3] as usize, words[4] as usize,
+    );
+    let mut accumulator = CandidateAccumulator { hard_violation: words[5] != 0, ..Default::default() };
+    let mut profile = UtilityProfile {
+        required_organs: RequiredOrganSet { organ_ids: Vec::new() },
+        risk_ceilings: Vec::new(), resource_ceilings: Vec::new(), dimensions: Vec::new(),
+    };
+    let mut at = 7;
+    for i in 0..organs {
+        let id = format!("organ:{i:02}");
+        profile.required_organs.organ_ids.push(id.clone());
+        if words[at] == 1 { accumulator.organs.insert(id); }
+        at += 1;
+    }
+    for (name, count, ceilings, values) in [
+        ("risk", risk, &mut profile.risk_ceilings, &mut accumulator.risk),
+        ("resource", resource, &mut profile.resource_ceilings, &mut accumulator.resource),
+    ] {
+        for i in 0..count {
+            let axis = format!("{name}:{i:02}");
+            ceilings.push(AxisLimit { axis: axis.clone(), maximum: words[at + 2] as i64 });
+            if words[at] == 1 { values.insert(axis, words[at + 1] as i64); }
+            at += 3;
+        }
+    }
+    for i in 0..dimensions {
+        let axis = format!("utility:{i:02}");
+        profile.dimensions.push((axis.clone(), ()));
+        if words[at] == 1 { accumulator.utility.insert(axis.clone(), 0); }
+        if words[at + 1] == 1 { accumulator.uncertainty.insert(axis, 0); }
+        at += 2;
+    }
+    assert_eq!(at, words.len());
+    let candidate = "candidate:".to_owned() + &"x".repeat(118);
+    assert_eq!(candidate.len(), 128);
+    match reference(&candidate, &accumulator, &profile) {
+        Ok(reasons) => {
+            let mask = reasons.iter().fold(0, |mask, reason| mask | match reason {
+                CandidateRejectionReason::HardConstraintViolation => 1,
+                CandidateRejectionReason::RiskCeilingExceeded => 2,
+                CandidateRejectionReason::ResourceCeilingExceeded => 4,
+            });
+            [1, u64::from(mask != 0), u64::MAX, mask]
+        }
+        Err(NduError::MissingRequiredOrgan { candidate: id, organ }) => {
+            assert_eq!(id, candidate);
+            [1, 2, profile.required_organs.organ_ids.iter().position(|id| id == &organ).unwrap() as u64, 0]
+        }
+        Err(NduError::MissingAxis { candidate: id, axis }) => {
+            assert_eq!(id, candidate);
+            let (status, value) = if let Some(value) = axis.strip_prefix("uncertainty:utility:") {
+                (6, value)
+            } else if let Some(value) = axis.strip_prefix("utility:") {
+                (5, value)
+            } else if let Some(value) = axis.strip_prefix("risk:") {
+                (3, value)
+            } else if let Some(value) = axis.strip_prefix("resource:") {
+                (4, value)
+            } else { panic!("unexpected original axis {axis}") };
+            [1, status, value.parse().unwrap(), 0]
+        }
+    }
+}
+
+fn main() {
+    let mut input = Vec::new();
+    std::io::stdin().read_to_end(&mut input).unwrap();
+    let mut at = 0;
+    let mut output = Vec::new();
+    while at != input.len() {
+        let count = u64::from_le_bytes(input[at..at + 8].try_into().unwrap()) as usize;
+        at += 8;
+        for word in one(&input[at..at + count]) { output.extend_from_slice(&word.to_le_bytes()); }
+        at += count;
+    }
+    std::io::stdout().write_all(&output).unwrap();
+}

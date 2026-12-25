@@ -114,6 +114,7 @@ impl Error for NativeAbiError {}
     feature = "ndu-scalarization",
     feature = "ndu-preference",
     feature = "ndu-aggregation",
+    feature = "ndu-candidate-admission",
     feature = "ndu-recursive",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
@@ -482,6 +483,11 @@ pub use ndu_preference::ndu_preference;
 mod ndu_aggregation;
 #[cfg(feature = "ndu-aggregation")]
 pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "ndu-candidate-admission")]
+mod ndu_candidate_admission;
+#[cfg(feature = "ndu-candidate-admission")]
+pub use ndu_candidate_admission::ndu_candidate_admission;
 
 #[cfg(feature = "artifact-lifecycle")]
 mod artifact_lifecycle;

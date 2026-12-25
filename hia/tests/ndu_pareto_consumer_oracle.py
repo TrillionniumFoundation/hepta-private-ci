@@ -68,7 +68,7 @@ def build_consumers(work, directory, report):
     shutil.copy2(FIXTURES / "consumer_main.rs", current / "src/main.rs")
     crate = ROOT / "codex-rs/hepta-ndu/src"
     for name in (*names, "pareto_native", "fixed_native", "scalarization_native",
-                 "aggregation_native"):
+                 "aggregation_native", "candidate_admission_native"):
         path = crate / (name + ".rs")
         bind(inputs, path)
         shutil.copy2(path, current / "src" / path.name)
@@ -79,17 +79,20 @@ def build_consumers(work, directory, report):
          ROOT / "codex-rs/utils/hia-native/src/ndu_pareto.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+         ROOT / "codex-rs/utils/hia-native/src/ndu_candidate_admission.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_preference.rs",
          ROOT / "codex-rs/utils/hia-native/src/fixed.rs",
          directory / "libcodex_hia_ndu_pareto.a",
          directory / "libcodex_hia_ndu_scalarization.a",
          directory / "libcodex_hia_ndu_aggregation.a",
+         directory / "libcodex_hia_ndu_candidate_admission.a",
          directory / "libcodex_hia_ndu_preference.a",
          directory / "libcodex_hia_types_fixed.a")
     command(
         [rustc, "--edition=2024", "--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
          "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="ndu-scalarization"',
          "--cfg", 'feature="ndu-aggregation"', "--cfg", 'feature="ndu-preference"',
+         "--cfg", 'feature="ndu-candidate-admission"',
          "--cfg", 'feature="types-fixed"',
          "--cfg", 'feature="hia-native"',
          str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)],
@@ -104,6 +107,7 @@ def build_consumers(work, directory, report):
          "-L", "native=" + str(directory), "-l", "static=codex_hia_ndu_pareto",
          "-l", "static=codex_hia_ndu_scalarization",
          "-l", "static=codex_hia_ndu_aggregation",
+         "-l", "static=codex_hia_ndu_candidate_admission",
          "-l", "static=codex_hia_ndu_preference",
          "-l", "static=codex_hia_types_fixed",
          "--extern", "codex_utils_hia_native=" + str(bridge),
