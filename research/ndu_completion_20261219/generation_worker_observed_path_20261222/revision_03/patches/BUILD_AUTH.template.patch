@@ -1,0 +1,36 @@
+--- a/BUILD_AUTH.template.json
++++ b/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "ndu.worker.build.authorization.v2",
++  "schema": "ndu.worker.build.authorization.v3",
+   "source_freeze_sha256": null,
+   "dependency_H": {
+     "job_id": "1a2abd2ccb1-d253-23a86",
+@@ -25,5 +25,25 @@
+     "bytes": 3595166,
+     "sha256": "9713d92e81c4bc94186132f8a41de343962dc4daf0f965e65a8229481efbbcbc"
+   },
+-  "instruction": "Only Root fills current source_freeze_sha256, writes a new v2 transport file and binds its whole SHA in the one build request. Historical dependency H stays at its original root. No historical process_group_absent is changed."
++  "instruction": "Only Root fills current source_freeze_sha256, writes new v3 transport and binds its whole SHA in one build request. Retained dependency H and v1/v2 failure facts remain original; no historical process_group_absent changes.",
++  "retained_v2_H": {
++    "job_id": "1a2ac34f445-d253-24746",
++    "request_digest": "aaac638ca4187cc272f7b61e1f41f60b610225a04da198db6e7b56ea1ca83e3e",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v2_result": {
++    "bytes": 2387061,
++    "sha256": "5c84ff5f4c263c86adeefa94fade375a83a1edf0143d6577ef50162a59268d48"
++  },
++  "retained_v2_manifest": {
++    "bytes": 120,
++    "sha256": "452494fa684efb28994aed96886d0586f40b150a9d9e754360f837eb2c0fee00"
++  }
+ }
