@@ -303,10 +303,21 @@ impl Model {
         })
     }
     pub fn forward(&self, inputs: &[[f64; 5]], trace_mode: TraceMode) -> Result<Output, Error> {
+        self.forward_from_state(&self.initial_state()?, inputs, trace_mode)
+    }
+    /// Runs the unchanged transport/reset/readout kernel from a validated law.
+    /// Callers own the initial-law identity and its corresponding pullback.
+    pub fn forward_from_state(
+        &self,
+        initial: &State,
+        inputs: &[[f64; 5]],
+        trace_mode: TraceMode,
+    ) -> Result<Output, Error> {
         if inputs.is_empty() || inputs.len() > MAX_SEQUENCE_STEPS {
             return Err(Error::InvalidInput);
         }
-        let mut state = self.initial_state()?;
+        initial.validate()?;
+        let mut state = initial.clone();
         let mut accumulated = [0.0; 4];
         let mut event_count = [0.0; CELLS];
         let mut trace = Vec::new();
