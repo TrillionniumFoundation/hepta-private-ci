@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.joint-due-time-request-plan.v1",
+  "dispatchable": false,
+  "reason": "Root must fill actual qualified Python/NumPy runtime and independently authenticated source map after normal-ref restoration",
+  "request": {
+    "host": "rog",
+    "argv": [
+      null,
+      "-I",
+      "-B",
+      "-c",
+      "import runpy,sys;sys.path.insert(0,\"/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/source_v1\");sys.argv=['joint_due_time_causality_tests','--out',\"/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/qualification_run_v1\"];runpy.run_module('tools.hcsn.digital_joint_20261102.joint_due_time_causality_tests',run_name='__main__')"
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "timeout_seconds": 60,
+    "memory_MiB": 512,
+    "cpu_percent": 100,
+    "idempotency_key": "ndu-joint-due-time-causality-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/qualification_run_v1",
+  "preconditions": [
+    "all 22 source/data files match SOURCE_MAP, and fixed output does not exist",
+    "Root runtime admission is real and saved; NumPy and actual loaded native dependencies available",
+    "source roots are fixed and protected during the test; only the new output root is writable",
+    "Root existing owner captures full output, first/late failures and actual cost; no reused H key"
+  ],
+  "expected_tests": [
+    "test_01_request_does_not_complete_or_reveal",
+    "test_02_due_observation_uses_due_reliability",
+    "test_03_request_time_completion_is_rejected",
+    "test_04_premature_completion_is_rejected",
+    "test_05_missing_due_completion_is_rejected",
+    "test_06_failure_keeps_cost_and_requires_repair",
+    "test_07_terminal_cancel_keeps_paid_prefix",
+    "test_08_evaluator_only_accepts_terminal_state",
+    "test_09_history_features_use_observation_boundary",
+    "test_10_deadline_feasibility_uses_completion_time",
+    "test_11_owner_reads_only_due_member",
+    "test_12_owner_missing_due_is_charged_failure"
+  ],
+  "actual_H": null,
+  "actual_result": null
+}
