@@ -85,6 +85,11 @@ def layout(path, exports):
 
 
 def build_all(compiler, folder):
+    return build_pinned(compiler, folder, MODULES, ARITY, pins())
+
+
+def build_pinned(compiler, folder, sources, arities, hashes):
+    same(sorted(sources), sorted(hashes), "module pins")
     folder.mkdir(mode=0o700)
     count = compiler_tree(compiler)
     def tool(*args):
@@ -92,7 +97,7 @@ def build_all(compiler, folder):
                                          cwd=compiler)
         return json.loads(result)
     modules = {}
-    for base, stem in MODULES.items():
+    for base, stem in sources.items():
         src, obj, lib = HERE/(stem+".hepta"), folder/(base+".o"), folder/(base+".so")
         ast, core = tool("check-assembly", src), tool("verify", src)
         require(ast["accepted"] and core["ok"] and core["status"] == "standalone_core_checked", "core")
@@ -105,21 +110,21 @@ def build_all(compiler, folder):
         require(claim["direct_machine_code"] and claim["standalone_core_reverified"]
                 and not claim["fallback_used"], "machine code")
         subprocess.run(["ld", "-shared", "-z", "noexecstack", "-o", lib, obj], check=True)
-        same(digest(lib), pins()[base], "prior ELF "+base)
+        same(digest(lib), hashes[base], "prior ELF "+base)
         modules[base] = dict(source=stem+".hepta", source_sha256=digest(src), core=ast["core_sha256"],
                              profile=core["profile"], assembly=ast["core_schema"], object=digest(obj),
                              implementation=report["implementation_sha256"],
                              machine_sha256=report["machine_text_sha256"], elf=digest(lib),
                              elf_bytes=lib.stat().st_size, **layout(lib, report["exports"]))
-    same(sorted(k for item in modules.values() for k in item["symbols"]), sorted(ARITY), "interface")
+    same(sorted(k for item in modules.values() for k in item["symbols"]), sorted(arities), "interface")
     manifest = dict(compiler=COMPILER, tree=COMPILER_TREE, files=count, artifacts=modules,
-                    arguments_u64=ARITY, return_type="u64", abi="Linux SysV AMD64",
+                    arguments_u64=arities, return_type="u64", abi="Linux SysV AMD64",
                     production=False, authority=False)
     write(folder/"manifest.json", (json.dumps(manifest, sort_keys=True, indent=2)+"\n").encode())
     return manifest
 
 
-def sealed_load(path, item, owned):
+def sealed_load(path, item, owned, arities=ARITY):
     payload = path.read_bytes()
     same(sha256(payload).hexdigest(), item["elf"], "load identity")
     fd = os.memfd_create("hepta-research", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
@@ -133,7 +138,7 @@ def sealed_load(path, item, owned):
     funcs, origins = {}, set()
     for name, delta in item["symbols"].items():
         fn = getattr(handle, name)
-        fn.argtypes, fn.restype = [ctypes.c_uint64]*ARITY[name], ctypes.c_uint64
+        fn.argtypes, fn.restype = [ctypes.c_uint64]*arities[name], ctypes.c_uint64
         origins.add(ctypes.cast(fn, ctypes.c_void_p).value-delta)
         funcs[name] = fn
     require(len(origins) == 1, "coherent addresses")
@@ -148,14 +153,21 @@ class Loaded(Circuit):
     def __init__(self, folder, expected):
         # A fresh worker accepts only the committed manifest, never layout
         # arguments supplied by a candidate.
-        same((folder/"manifest.json").read_bytes(), (HERE/"artifact_lock.json").read_bytes(), "manifest")
+        self.load_set(folder, expected, "artifact_lock.json", MODULES, ARITY, pins())
+
+    def load_set(self, folder, expected, record, sources, arities, hashes):
+        same((folder/"manifest.json").read_bytes(), (HERE/record).read_bytes(), "manifest")
+        same(expected, read(record), "fixed input")
+        same(expected["arguments_u64"], arities, "ABI")
+        same(sorted(expected["artifacts"]), sorted(sources), "module set")
         self.calls, self.ops, self.owned = Counter(), {}, []
-        for base in MODULES:
+        for base in sources:
             item = expected["artifacts"][base]
-            same(item["elf"], pins()[base], "prior lock")
+            same(item["elf"], hashes[base], "prior lock")
+            same(item["source"], sources[base]+".hepta", "source path")
             same(digest(HERE/item["source"]), item["source_sha256"], "current source")
-            self.ops.update(sealed_load(folder/(base+".so"), item, self.owned))
-        same(sorted(self.ops), sorted(ARITY), "loaded exports")
+            self.ops.update(sealed_load(folder/(base+".so"), item, self.owned, arities))
+        same(sorted(self.ops), sorted(arities), "loaded exports")
 
 
 def check_keys(api, replay, queries):
@@ -231,6 +243,10 @@ def exercise(api, replay):
 def probe(folder, replay):
     manifest = read("artifact_lock.json")
     api = Loaded(folder, manifest)
+    return check_roles(folder, replay, manifest, api)
+
+
+def check_roles(folder, replay, manifest, api):
     same(api.call("remember", 0, 0, 1, 1), 1+(1<<16)+(1<<48), "MEM")
     same(api.call("perceive", 5, 1, 82, 81), 23, "PERC")
     same(api.call("shared_credit", 3, 3, 0, 3, 0), 45<<34, "shared")
