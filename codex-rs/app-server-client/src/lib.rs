@@ -761,6 +761,9 @@ impl AppServerClient {
 
 #[cfg(test)]
 mod tests {
+    #[path = "remote_lifecycle_tests.rs"]
+    mod remote_lifecycle_tests;
+
     use super::*;
     use codex_app_server_protocol::AccountUpdatedNotification;
     use codex_app_server_protocol::ConfigRequirementsReadResponse;
@@ -1988,7 +1991,7 @@ mod tests {
 
     #[tokio::test]
     async fn next_event_surfaces_lagged_markers() {
-        let (command_tx, _command_rx) = mpsc::channel(1);
+        let (command_tx, _) = mpsc::channel(1);
         let (event_tx, event_rx) = mpsc::unbounded_channel();
         let worker_handle = tokio::spawn(async {});
         event_tx
