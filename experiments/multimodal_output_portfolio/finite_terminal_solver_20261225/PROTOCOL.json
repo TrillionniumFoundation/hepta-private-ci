@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.finite-terminal.fixed-iteration.qualification-protocol.v1",
+  "status_at_source_creation": "unexecuted_draft_reconstructed_after_executor_reset",
+  "scientific_scope": "finite declared joint target law; free terminal output class; fixed-iteration solver and gradients",
+  "eta": 4,
+  "problem_limits": {
+    "contexts": [1, 8], "candidates": [1, 10], "joint_support_atoms": [1, 16],
+    "continuous_coordinates": [1, 64], "iterations": [0, 64],
+    "support_and_outputs": [0, 1], "coefficient_absolute_bound": 2,
+    "diagonal_weights": "fixed, strictly positive, at most one",
+    "joint_probabilities": "strictly positive; each row sums to one within 2e-14",
+    "max_abstract_units_per_context": 100000000
+  },
+  "method": {
+    "objective": "F_c(J)=log sum_r beta_r exp(-4 a_cr+4 sum_d w_d(J_d-I_rd)^2)/4",
+    "iteration": "J_next=(1-alpha)J+alpha E_lambda[I]",
+    "default_alpha": "nearest F64 to 2/(2+L), L=2 sum_d w_d computed as an exact rational from F64 words",
+    "plain_mode": "alpha=1 only when its outward rounded real contraction bound is strictly below one",
+    "fixed_steps": true,
+    "adaptive_residual_stopping": false,
+    "candidate_selection": "minimum final F plus the full common work fee and candidate render fee; ties use fewer render units then fixed candidate order",
+    "gradient": "complete finite-iteration VJP on a unique selected branch",
+    "stationary_interface": "separate conditional implicit-output linearization, always marked uncertified and not a finite-iteration gradient",
+    "context_aggregation": "uniform context root CE at eta=4",
+    "fee_timing": "solver fee is included in Emit value before the parent nonlinear recursion"
+  },
+  "work": {
+    "common_units_formula": "external+C*(setup+comparison)+C*K*(S+1)+C*D*(S*update+residual)",
+    "charged_final_units": "common+render[selected]",
+    "charge_all_candidates": true,
+    "charge_final_support_scan": true,
+    "charge_coordinate_updates_and_final_residual": true,
+    "invalid_or_overbudget_requests": "reject before any moment kernel",
+    "numeric_failure": "retain the attempted work prefix and explicit failure",
+    "unit_interpretation": "declared abstract operation tariff; not FLOPs, MACs, measured latency, or posterior estimation cost",
+    "actual_codec_execution": false,
+    "posterior_estimation_execution": false
+  },
+  "synthetic_qualification": {
+    "fixture_seed": 202612281,
+    "direction_seed": 202612282,
+    "bridge_seed": 202612283,
+    "central_steps": [0.00002, 0.00001],
+    "scaled_error": "abs(central-analytic)/max(1,abs(central),abs(analytic))",
+    "scaled_tolerance": 0.0000002,
+    "central_comparisons": {
+      "local_F_and_T": 24,
+      "finite_six_step_objective_and_output": 24,
+      "unique_selected_root_objective": 16,
+      "conditional_IFT_at_known_symmetric_stationary_point": 12,
+      "fixed_joint_law_snapshot_bridge": 12,
+      "frozen_visible_input_law_map_total_derivative": 4,
+      "total": 92
+    },
+    "pre_kernel_refusals": 24,
+    "numerical_refusals": 4,
+    "root_candidate_margin_minimum_in_directional_fixture": 0.01,
+    "old_complete_stochastic_terminal_value_and_gradient_parity_tolerance": 3e-12,
+    "literal_joint_atom_settlement_tolerance": 3e-14,
+    "contraction_examples": "32 coordinates with W=I/128, exact stationary point 1/2; 12 plain and 12 damped updates",
+    "noncontractive_plain_counterexample": "one coordinate, W=1, equal target support at 0/1; 41 raw-T steps from 0.1; 40 admitted damped steps",
+    "stationary_directional_comparator_steps": 40,
+    "negative_controls": [
+      "omit finite-loop derivative", "substitute implicit gradient at a nonstationary point",
+      "charge only the selected candidate", "move Emit fee after a nonlinear parent",
+      "omit frozen law-map input chain", "silently lose a nonzero credit product",
+      "silently lose a nonzero residual square", "silently lose positive posterior support",
+      "silently lose a positive root-context weight after normalization"
+    ],
+    "no_new_QVI_forward": true,
+    "no_benchmark_or_private_media": true,
+    "no_confirmation_rows": true,
+    "no_generator_parameter_training": true,
+    "threads": 1,
+    "maximum_planned_wall_seconds": 120,
+    "first_attempt_only_before_reviewing_any_failure": true
+  },
+  "qualified_reference": {
+    "source_commit": "d062b73b645cf53987694813db3e3afd94c9e99c",
+    "result_commit": "0b110a34dcca4b2c84946009edd80248f28f5914",
+    "manifest_sha256": "c9097bfa22146be0329c913b43b1b7ecc5ebadda1261c8e062c1bd404e97cbc4",
+    "qualification_sha256": "e45effd5cca4fd5f60bf3e6cc5738ff15441fd53e68a657f885a9186ad3babf5",
+    "all_55_source_closure_entries_verified_before_import": true
+  },
+  "interpretation_limits": [
+    "A declared target law is not a learned or calibrated true conditional law.",
+    "The free terminal class differs from the existing finite-width Hepta decoder.",
+    "Real arithmetic contraction and residual theorems are not complete IEEE certificates.",
+    "An identity guard is not security against arbitrary Python object mutation.",
+    "Fixed initial-output input gradients require the caller's additional initial-output chain when appropriate.",
+    "This slice does not establish general multimodal, continuum, or continuation-control advantage."
+  ]
+}
