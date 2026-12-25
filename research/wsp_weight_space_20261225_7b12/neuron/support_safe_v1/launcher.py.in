@@ -1,0 +1,84 @@
+"""Pinned, bounded private-input support-safe launcher; standard library only."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import zipfile
+
+PROTOCOL = None  # REPLACED_PROTOCOL
+
+
+def pin(raw):
+    return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def intent(value):
+    target = Path('LAUNCH_INTENT.json')
+    temporary = Path('LAUNCH_INTENT.json.tmp')
+    raw = (json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
+    assert len(raw) <= 65536
+    with temporary.open('xb') as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    os.replace(temporary, target)
+    descriptor = os.open('.', os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def bootstrap():
+    started = False
+    intent(dict(schema='hepta-support-safe-launch-intent-v1', phase='before_preparation',
+                request_id=PROTOCOL['request_id'], scientific_invocation_bounds=[0, 0]))
+    try:
+        assert not sys.flags.optimize, 'normal Python assertion mode required'
+        source = Path('../inputs/SUPPORT_INPUT.private.zip')
+        assert not source.is_symlink() and source.stat().st_size <= 4 * 1024**2
+        raw = source.read_bytes()
+        assert pin(raw) == PROTOCOL['input_archive']
+        folder = Path('.support_safe_stage')
+        folder.mkdir(exist_ok=False)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            assert len(archive.infolist()) == PROTOCOL['input_files'] <= 64
+            assert sum(item.file_size for item in archive.infolist()) == PROTOCOL['input_uncompressed_bytes'] <= 8 * 1024**2
+            manifest_raw = archive.read('MANIFEST.json')
+            assert pin(manifest_raw) == PROTOCOL['input_manifest']
+            manifest = json.loads(manifest_raw)['files']
+            assert len(archive.infolist()) == len(manifest) + 1
+            assert set(archive.namelist()) == set(manifest) | {'MANIFEST.json'}
+            for name, expected in manifest.items():
+                relative = Path(name)
+                assert not relative.is_absolute() and '..' not in relative.parts
+                body = archive.read(name)
+                assert pin(body) == expected and len(body) <= 4 * 1024**2
+                destination = folder / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with destination.open('xb') as stream:
+                    stream.write(body); stream.flush(); os.fsync(stream.fileno())
+        sys.path.insert(0, str((folder / 'code').resolve()))
+        import driver
+        intent(dict(schema='hepta-support-safe-launch-intent-v1', phase='before_scientific_invocation',
+                    request_id=PROTOCOL['request_id'], scientific_invocation_bounds=[0, 1]))
+        started = True
+        code = driver.main(PROTOCOL, folder)
+        intent(dict(schema='hepta-support-safe-launch-intent-v1', phase='scientific_invocation_returned',
+                    request_id=PROTOCOL['request_id'], scientific_invocation_bounds=[1, 1], exit_code=code))
+        return code
+    except BaseException as error:
+        if not started:
+            result = dict(schema='hepta-support-safe-preparation-failure-v1', completed=False,
+                          error=repr(error), actual_scientific_invocations=0, new_optimization_DPs=0,
+                          new_PMFs=0, new_Actor_calls=0, new_worlds=0, new_gradients=0)
+            for name in PROTOCOL['scientific_artifacts']:
+                raw = b'' if name.endswith('.bin') else (json.dumps(result) + '\n').encode()
+                with Path(name).open('xb') as stream:
+                    stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+        print(json.dumps(dict(error=repr(error), scientific_dispatch_stage_reached=started)), flush=True)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(bootstrap())

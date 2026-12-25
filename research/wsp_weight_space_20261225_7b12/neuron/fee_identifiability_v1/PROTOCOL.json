@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-wsp-fee-identifiability-archive-audit-v1",
+  "frozen_before_archive_grouping": true,
+  "inputs": {
+    "graph_manifest_sha256": "dc913ee196ad39dad18bc695d642f8ccf92cebc8e2596e4b25643ab721149d34",
+    "checkpoint_gzip_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+    "checkpoint_raw_sha256": "8ce611d55876c97f12f97679decc610c7d2e1c0756fe081f6d3f6bb45101eb49",
+    "cases": 256,
+    "exposure": "Previously exposed confirmation archive; no new holdout or population inference."
+  },
+  "method": {
+    "equivalence": "Within one world, exact canonical equality of every stored state field except charges; retain masks and history including request times.",
+    "material_fee_separation": "Exact rational difference greater than 1/1000000000; report smaller floating-word differences separately.",
+    "reachability": "Breadth-first search over positive raw transition probabilities under every legal continuation action; construct one positive-probability path per witness. No policy-value or distribution DP.",
+    "fee_semantics": "Witness accumulated fees are exact sums of the original F64 edge words, kept separate from the stored accumulated charges word.",
+    "actual_terminal_witness": "In frozen case/node order, search material aliases with only STOP/CALL/PUT legal and equal raw-law posterior. Construct one eta strictly between fee-dependent terminal switching thresholds when possible; report exact three-action scores at both paths. This is a post hoc representational witness, not a preselected eta or policy-quality result.",
+    "objective_scope": "J = E[R] - gamma CVaR_alpha(-R) - c E[N], alpha=19/20, gamma=1/4. Conditional translation invariance is distinguished from root precommitment and support constraints.",
+    "toy": "Four complete policies in a declared three-branch rational model, proving that a charges-blind decision rule can be strictly suboptimal for root CVaR although conditional-CVaR rankings are fee invariant."
+  },
+  "resources": {
+    "local_readonly_archive_audit": true,
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 22,
+    "wall_alarm_seconds": 30,
+    "max_output_bytes": 4194304
+  },
+  "new_actor_calls": 0,
+  "new_policy_DP_calls": 0,
+  "new_gradient_updates": 0,
+  "new_weight_mutations": 0,
+  "selection_or_deployment_authority": false
+}
