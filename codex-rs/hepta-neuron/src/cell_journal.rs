@@ -54,6 +54,10 @@ pub use history::CellWitnessedHistoryV1;
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;
 
+#[path = "cell_mem_credit_owner.rs"]
+mod mem_credit;
+pub use mem_credit::CellMemCreditOwnerV1;
+
 #[path = "cell_mem_journal.rs"]
 mod memory;
 pub use memory::CellJournalPartitionV2;

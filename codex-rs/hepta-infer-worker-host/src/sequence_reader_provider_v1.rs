@@ -309,6 +309,7 @@ mod parameter_reader;
 pub use parameter_reader::AgentdSequenceParameterStageOwnersV1;
 pub use parameter_reader::PreparedSequenceParameterCellV1;
 pub use parameter_reader::SequenceParameterErrorV1;
+pub(crate) use parameter_reader::SequenceParameterSourceV1;
 
 #[cfg(test)]
 #[path = "sequence_reader_provider_v1_tests.rs"]

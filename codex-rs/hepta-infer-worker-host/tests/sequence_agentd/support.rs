@@ -49,13 +49,24 @@ pub(super) fn runtime() -> SequenceReaderRuntimeV1 {
         .clone()
 }
 
-fn provider(expiry: u64) -> SequenceReaderProviderV1 {
+pub(super) struct ParameterMaterial {
+    pub(super) head_bytes: Vec<u8>,
+    pub(super) sequence: Arc<ImmutableFeatureSequenceV3>,
+    pub(super) runtime: SequenceReaderRuntimeV1,
+    pub(super) config: SequenceReaderHostConfigV1,
+}
+
+pub(super) fn parameter_material(
+    expiry: u64,
+    generation: Generation,
+    cell_id: &StableId,
+) -> ParameterMaterial {
     let identity = FeatureSequenceIdentityV3 {
         base: SharedFeatureIdentityV2 {
             principal_id: id("subject"),
             purpose_id: id("reader"),
             scope_id: id("scope"),
-            generation: generation(7),
+            generation,
             authority_epoch: 1,
             encoder_digest: digest("encoder"),
             tokenizer_digest: digest("tokenizer"),
@@ -70,7 +81,7 @@ fn provider(expiry: u64) -> SequenceReaderProviderV1 {
         adapter_digest: digest("sequence-adapter"),
     };
     let bytes = serde_json::to_vec(&serde_json::json!({
-        "schema":"hepta.sequence-reader.head.v1", "cell_id":"reader",
+        "schema":"hepta.sequence-reader.head.v1", "cell_id":cell_id.as_str(),
         "encoder_digest":identity.base.encoder_digest.to_string(),
         "tokenizer_digest":identity.base.tokenizer_digest.to_string(),
         "normalizer_digest":identity.base.normalizer_digest.to_string(),
@@ -79,10 +90,6 @@ fn provider(expiry: u64) -> SequenceReaderProviderV1 {
         "adapter_digest":identity.adapter_digest.to_string(), "modality":"text", "attention":"causal",
         "query_q24":[Q24,0], "key_q24":[0,Q24], "value_q24":[Q24,0], "local_q24":[0,Q24], "bias_q24":0
     })).expect("declared parameter fixture");
-    let mut file = tempfile::tempfile().expect("head");
-    file.write_all(&bytes).expect("head bytes");
-    let artifact =
-        LoadedSequenceHeadV1::load(file, Digest32::of_bytes(&bytes)).expect("loaded head");
     let sequence = Arc::new(
         ImmutableFeatureSequenceV3::build(
             identity,
@@ -95,14 +102,28 @@ fn provider(expiry: u64) -> SequenceReaderProviderV1 {
         )
         .expect("immutable admitted-source fixture"),
     );
-    SequenceReaderProviderV1::bind(
-        artifact,
+    ParameterMaterial {
+        head_bytes: bytes,
         sequence,
-        runtime(),
-        SequenceReaderHostConfigV1 {
+        runtime: runtime(),
+        config: SequenceReaderHostConfigV1 {
             model_id: id("reader-model"),
             maximum_attention_pairs: 3,
         },
+    }
+}
+
+fn provider(expiry: u64) -> SequenceReaderProviderV1 {
+    let material = parameter_material(expiry, generation(/*value*/ 7), &id("reader"));
+    let mut file = tempfile::tempfile().expect("head");
+    file.write_all(&material.head_bytes).expect("head bytes");
+    let artifact = LoadedSequenceHeadV1::load(file, Digest32::of_bytes(&material.head_bytes))
+        .expect("loaded head");
+    SequenceReaderProviderV1::bind(
+        artifact,
+        material.sequence,
+        material.runtime,
+        material.config,
     )
     .expect("provider")
 }
@@ -122,12 +143,16 @@ pub(super) fn metrics(
     path: &Path,
     context: &SequenceReaderPlanContextV1,
 ) -> NeuronMetricsGroupCommitWriterV1 {
-    NeuronMetricsGroupCommitWriterV1::open(
-        open(path, "metrics"),
-        context.scope_digest,
-        generation(7),
-    )
-    .expect("original metrics")
+    metrics_for_generation(path, context, generation(/*value*/ 7))
+}
+
+pub(super) fn metrics_for_generation(
+    path: &Path,
+    context: &SequenceReaderPlanContextV1,
+    generation: Generation,
+) -> NeuronMetricsGroupCommitWriterV1 {
+    NeuronMetricsGroupCommitWriterV1::open(open(path, "metrics"), context.scope_digest, generation)
+        .expect("original metrics")
 }
 
 pub(super) fn owners(
@@ -176,6 +201,7 @@ pub(super) fn owners_with_provider(
     provider: SequenceReaderProviderV1,
     definition: CellDefinitionV1,
 ) -> (Owners, SequenceReaderPlanContextV1) {
+    let selected_generation = definition.runtime.generation;
     let readout = CellSequenceReadoutV1::new(5, 0).expect("scalar-axis profile");
     let reader =
         CellSequenceReaderV1::bind(&provider, readout.clone(), digest("source")).expect("reader");
@@ -214,7 +240,7 @@ pub(super) fn owners_with_provider(
             scope_digest: scope.digest(),
             objective_digest: step.objective_digest,
         },
-        generation(7),
+        selected_generation,
         64,
     )
     .expect("original witness");
@@ -288,7 +314,7 @@ pub(super) fn owners_with_provider(
                 reserved.revision,
                 Assignment {
                     worker_id: context.worker_id.to_string(),
-                    worker_generation: 7,
+                    worker_generation: selected_generation.get(),
                     assignment_digest: digest("fixture assignment").to_string(),
                 },
             )
@@ -301,9 +327,9 @@ pub(super) fn owners_with_provider(
     let host = authorizer
         .into_sequence_reader_host(
             context.worker_id.clone(),
-            generation(7),
+            selected_generation,
             scope.digest(),
-            metrics(path, &context),
+            metrics_for_generation(path, &context, selected_generation),
         )
         .expect("original host");
     let attempt_file = open(path, "attempt");
