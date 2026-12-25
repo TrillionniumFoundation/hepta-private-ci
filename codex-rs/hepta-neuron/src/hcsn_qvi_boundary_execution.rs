@@ -1,5 +1,6 @@
 //! Actual QVI carry with explicit drivers and one terminal all-boundary head.
 use super::*;
+use crate::HcsnQviTree400CallLedgerV1;
 
 /// Crate-private execution state; the public HCSNO002 exit contract is unchanged.
 #[derive(Clone, Debug)]
@@ -36,6 +37,22 @@ impl HcsnQviBoundaryOutputModelV2 {
         &self,
         input: &HcsnQviObservedImageV1,
     ) -> Result<BoundaryCursor<'_>, HcsnQviBoundaryOutputErrorV2> {
+        self.start_cursor_inner(input, None)
+    }
+
+    pub(crate) fn start_cursor_accounted(
+        &self,
+        input: &HcsnQviObservedImageV1,
+        ledger: &mut HcsnQviTree400CallLedgerV1,
+    ) -> Result<BoundaryCursor<'_>, HcsnQviBoundaryOutputErrorV2> {
+        self.start_cursor_inner(input, Some(ledger))
+    }
+
+    fn start_cursor_inner(
+        &self,
+        input: &HcsnQviObservedImageV1,
+        mut ledger: Option<&mut HcsnQviTree400CallLedgerV1>,
+    ) -> Result<BoundaryCursor<'_>, HcsnQviBoundaryOutputErrorV2> {
         if input.source_digest.is_zero()
             || input.pixels.iter().enumerate().any(|(i, value)| {
                 !value.is_finite() || !(0.0..=1.0).contains(value) || (!visible(i) && *value != 0.0)
@@ -46,6 +63,9 @@ impl HcsnQviBoundaryOutputModelV2 {
         let mut input_bytes = b"hepta.hcsn.qvi.observed-checkerboard.v1".to_vec();
         for value in input.pixels {
             input_bytes.extend_from_slice(&value.to_le_bytes());
+        }
+        if let Some(ledger) = ledger.as_deref_mut() {
+            ledger.initialization.attempted += 1;
         }
         let encoded = std::array::from_fn(|j| {
             let sum = input
@@ -72,6 +92,9 @@ impl HcsnQviBoundaryOutputModelV2 {
         let maximum_mass_error = (0..8)
             .map(|cell| (state.mass(cell) - 1.0).abs())
             .fold(/*init*/ 0.0_f64, f64::max);
+        if let Some(ledger) = ledger {
+            ledger.initialization.completed += 1;
+        }
         Ok(BoundaryCursor {
             owner: self,
             source_digest: input.source_digest,
@@ -116,6 +139,24 @@ impl BoundaryCursor<'_> {
         depth: usize,
         driver: [f64; 5],
     ) -> Result<(), HcsnQviBoundaryOutputErrorV2> {
+        self.advance_inner(depth, driver, None)
+    }
+
+    pub(crate) fn advance_accounted(
+        &mut self,
+        depth: usize,
+        driver: [f64; 5],
+        ledger: &mut HcsnQviTree400CallLedgerV1,
+    ) -> Result<(), HcsnQviBoundaryOutputErrorV2> {
+        self.advance_inner(depth, driver, Some(ledger))
+    }
+
+    fn advance_inner(
+        &mut self,
+        depth: usize,
+        driver: [f64; 5],
+        mut ledger: Option<&mut HcsnQviTree400CallLedgerV1>,
+    ) -> Result<(), HcsnQviBoundaryOutputErrorV2> {
         if !HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2.contains(&depth) || depth < self.executed_ticks {
             return Err(HcsnQviBoundaryOutputErrorV2::Exit);
         }
@@ -124,9 +165,19 @@ impl BoundaryCursor<'_> {
         }
         let mut next = self.clone();
         while next.executed_ticks < depth {
+            if let Some(ledger) = ledger.as_deref_mut() {
+                ledger.ticks.attempted += 1;
+            }
             #[cfg(test)]
             crate::hcsn_qvi_execution_spy::record(/*index*/ 1);
             let tick = next.owner.model.step(&next.state, driver)?;
+            if let Some(ledger) = ledger.as_deref_mut() {
+                ledger.ticks.completed += 1;
+                #[cfg(test)]
+                if ledger.injected_error_after_ticks == Some(ledger.ticks.completed) {
+                    return Err(HcsnQviBoundaryOutputErrorV2::NumericalFailure);
+                }
+            }
             next.state = tick.state;
             for (cell, total) in next.event_count.iter_mut().enumerate() {
                 *total += tick.events[cell];
@@ -144,6 +195,20 @@ impl BoundaryCursor<'_> {
     pub(crate) fn finish(
         self,
     ) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
+        self.finish_inner(None)
+    }
+
+    pub(crate) fn finish_accounted(
+        self,
+        ledger: &mut HcsnQviTree400CallLedgerV1,
+    ) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
+        self.finish_inner(Some(ledger))
+    }
+
+    fn finish_inner(
+        self,
+        mut ledger: Option<&mut HcsnQviTree400CallLedgerV1>,
+    ) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
         let Self {
             owner,
             source_digest,
@@ -159,6 +224,9 @@ impl BoundaryCursor<'_> {
         let boundary_features = state
             .boundary
             .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0);
+        if let Some(ledger) = ledger.as_deref_mut() {
+            ledger.paired_head.attempted += 1;
+        }
         #[cfg(test)]
         crate::hcsn_qvi_execution_spy::record(/*index*/ 2);
         let logits: [f64; 42] = std::array::from_fn(|j| {
@@ -197,6 +265,9 @@ impl BoundaryCursor<'_> {
             }
         }
         let image_u8 = image.map(|value| (255.0 * value).round_ties_even() as u8);
+        if let Some(ledger) = ledger {
+            ledger.paired_head.completed += 1;
+        }
         Ok(HcsnQviBoundaryPairedOutputV2 {
             model_digest: owner.digest,
             checkpoint_digest: owner.parameters.checkpoint_digest,
@@ -220,3 +291,7 @@ impl BoundaryCursor<'_> {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "hcsn_qvi_boundary_accounting_tests.rs"]
+mod accounting_tests;
