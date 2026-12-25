@@ -1,0 +1,333 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -86,6 +86,7 @@
+ pub use generation::NativeGenerationActionV1;
+ pub use generation::NativeGenerationAdmissionV1;
+ pub use generation::NativeGenerationCompletionModeV2;
++pub use generation::NativeGenerationContinuationV1;
+ pub use generation::NativeGenerationProfileV1;
+ pub use generation::NativeGenerationProfileV2;
+ pub use generation::NativeGenerationRunOutputV1;
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation.rs
+@@ -24,6 +24,10 @@
+ pub use profile::NativeGenerationProfileV1;
+ pub use profile::NativeGenerationProfileV2;
+ 
++#[path = "native_generation_continuation.rs"]
++mod continuation;
++pub use continuation::NativeGenerationContinuationV1;
++
+ #[path = "native_generation_binding.rs"]
+ pub(super) mod binding;
+ pub use binding::NativeGenerationActionEntryV1;
+@@ -112,7 +116,7 @@
+         profile: NativeGenerationProfileV1,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV1> {
++        self.run_generation_inner(durable, admission, task, profile, None, None, cancellation).await
+-        self.run_generation_inner(durable, admission, task, profile, None, cancellation).await
+     }
+ 
+     /// The existing loop with an explicit current-input producer. The default
+@@ -135,7 +139,34 @@
+             policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
+         };
+         self.run_generation_inner(
++            durable, admission, task, profile, Some(binding), None, cancellation,
++        ).await
++    }
++
++    /// Explicit complete-payoff opt-in. The same original session owns every
++    /// action; the current-input provider still revalidates each actual effect.
++    /// A missing provider, incomplete table or mismatched scope rejects before
++    /// any modeled action charge or Native dispatch.
++    pub async fn run_generation_with_continuation(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV1,
++        continuation: NativeGenerationContinuationV1,
++        policy: &NativeGenerationNduPolicyV1,
++        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV1> {
++        let provider = provider.ok_or("native per-step provider is unavailable")?;
++        if policy.native_profile() != profile.digest() {
++            return Err("native per-step policy names a different profile".into());
++        }
++        let binding = binding::NativeGenerationBindingSessionV1 {
++            policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
++        };
++        self.run_generation_inner(
++            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
+-            durable, admission, task, profile, Some(binding), cancellation,
+         ).await
+     }
+ 
+@@ -146,6 +177,7 @@
+         task: String,
+         profile: NativeGenerationProfileV1,
+         mut binding: Option<binding::NativeGenerationBindingSessionV1<'_>>,
++        continuation: Option<NativeGenerationContinuationV1>,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV1> {
+         if task.is_empty()
+@@ -169,7 +201,16 @@
+             initial_state: profile.initial_state(),
+             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
+         };
++        let (mut control, continuation) = match continuation {
++            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
++            Some(input) => {
++                if binding.is_none() {
++                    return Err("Native continuation requires the current-input provider".into());
++                }
++                let (session, receipt) = input.start(config, &profile)?;
++                (session, Some(receipt))
++            }
++        };
+-        let mut control = GenerationExecutionSessionV1::new(config, profile.model())?;
+         let namespace = Digest32::of_bytes(admission.request.request_id.as_bytes());
+         let mut steps = Vec::new();
+         let mut previous = String::new();
+@@ -181,7 +222,7 @@
+                 Some(NativeGenerationStepQueryV1::new(
+                     &self.config, &profile, admission.request.maximum_in_flight,
+                     decision, request_id.clone(), &task, &previous, Some(&prompt),
++                )?.with_continuation(continuation)?)
+-                )?)
+             } else { None };
+             control.begin(decision.before)?;
+             let mut step = NativeGenerationStepV1 {
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
+@@ -26,6 +26,7 @@
+ use super::NativeGenerationActionV1;
+ use super::NativeGenerationAdmissionV1;
+ use super::NativeGenerationCompletionModeV2;
++use super::NativeGenerationContinuationV1;
+ use super::NativeGenerationProfileV2;
+ use super::NativeGenerationStatusV1;
+ use super::NativeRunOutput;
+@@ -79,7 +80,7 @@
+         profile: NativeGenerationProfileV2,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV2> {
++        self.run_generation_exact_inner(durable, admission, task, profile, None, None, cancellation).await
+-        self.run_generation_exact_inner(durable, admission, task, profile, None, cancellation).await
+     }
+ 
+     /// Current per-step NDU admission for the same native Refine/local Emit loop.
+@@ -102,7 +103,32 @@
+             policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
+         };
+         self.run_generation_exact_inner(
++            durable, admission, task, profile, Some(binding), None, cancellation,
++        ).await
++    }
++
++    /// Complete finite g/c supplied before the first Refine. Emit retains V2's
++    /// exact observed-candidate semantics and never invokes another decoder.
++    pub async fn run_generation_exact_candidate_with_continuation(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV2,
++        continuation: NativeGenerationContinuationV1,
++        policy: &NativeGenerationNduPolicyV1,
++        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV2> {
++        let provider = provider.ok_or("native per-step provider is unavailable")?;
++        if policy.native_profile() != profile.digest() {
++            return Err("native per-step policy names a different exact-candidate profile".into());
++        }
++        let binding = NativeGenerationBindingSessionV1 {
++            policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
++        };
++        self.run_generation_exact_inner(
++            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
+-            durable, admission, task, profile, Some(binding), cancellation,
+         ).await
+     }
+ 
+@@ -113,6 +139,7 @@
+         task: String,
+         profile: NativeGenerationProfileV2,
+         mut binding: Option<NativeGenerationBindingSessionV1<'_>>,
++        continuation: Option<NativeGenerationContinuationV1>,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV2> {
+         if task.is_empty()
+@@ -138,7 +165,16 @@
+             initial_state: profile.initial_state(),
+             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
+         };
++        let (mut control, continuation) = match continuation {
++            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
++            Some(input) => {
++                if binding.is_none() {
++                    return Err("Native continuation requires the current-input provider".into());
++                }
++                let (session, receipt) = input.start(config, &profile)?;
++                (session, Some(receipt))
++            }
++        };
+-        let mut control = GenerationExecutionSessionV1::new(config, profile.model())?;
+         let namespace = Digest32::of_bytes(admission.request.request_id.as_bytes());
+         let mut steps = Vec::new();
+         let mut previous = String::new();
+@@ -157,7 +193,7 @@
+                 Some(NativeGenerationStepQueryV1::new(
+                     &self.config, &profile, admission.request.maximum_in_flight,
+                     decision, request_id.clone(), &task, &previous, prompt.as_deref(),
++                )?.with_continuation(continuation)?)
+-                )?)
+             } else { None };
+             control.begin(decision.before)?;
+             let mut step = NativeGenerationStepV2 {
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation_binding_query.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_binding_query.rs
+@@ -5,6 +5,7 @@
+ use codex_hepta_infer_core::durable_control::native::NativeReservationState;
+ use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
+ use codex_hepta_ndu::GenerationActionV1;
++use codex_hepta_ndu::GenerationContinuationReceiptV1;
+ use codex_hepta_ndu::GenerationExecutionDecisionV1;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+@@ -36,6 +37,8 @@
+     catalog: Vec<NativeGenerationActionEntryV1>,
+     encoder_input: Vec<u8>,
+     encoder_input_digest: Digest32,
++    task_digest: Digest32,
++    continuation: Option<GenerationContinuationReceiptV1>,
+ }
+ 
+ impl NativeGenerationStepQueryV1 {
+@@ -91,9 +94,45 @@
+             maximum_in_flight, profile_digest: profile.digest(), decision, request_id,
+             prompt: prompt.map(str::to_owned), previous: previous.to_owned(),
+             catalog, encoder_input, encoder_input_digest,
++            task_digest: Digest32::of_bytes(task.as_bytes()), continuation: None,
+         })
+     }
+ 
++    /// Only the original Native loop attaches the receipt from its own session.
++    /// None returns the original query bytes and digest without reserialization.
++    pub(crate) fn with_continuation(
++        mut self, receipt: Option<GenerationContinuationReceiptV1>,
++    ) -> Result<Self> {
++        let Some(receipt) = receipt else { return Ok(self); };
++        let initial = receipt.initial();
++        let scope = receipt.scope();
++        if self.continuation.is_some()
++            || initial.session_id != self.decision.before.session_id
++            || scope.physical_profile_digest != self.profile_digest
++            || scope.task_digest != self.task_digest
++            || scope.observation_digest != self.task_digest
++            || initial.observation_digest != scope.observation_digest
++            || receipt.admitted_model_digest().is_zero()
++        {
++            return Err("Native continuation receipt belongs to another initial problem".into());
++        }
++        let original: serde_json::Value = serde_json::from_slice(&self.encoder_input)?;
++        self.encoder_input = serde_json::to_vec(&(
++            "hepta.native-generation.cell-continuation-input.v1", original,
++            super::super::continuation::receipt_binding(receipt),
++        ))?;
++        if self.encoder_input.len() > 128 * 1024 {
++            return Err("Native complete continuation query exceeds its fixed byte cap".into());
++        }
++        self.encoder_input_digest = Digest32::of_bytes(&self.encoder_input);
++        self.continuation = Some(receipt);
++        Ok(self)
++    }
++
++    pub fn continuation(&self) -> Option<GenerationContinuationReceiptV1> {
++        self.continuation
++    }
++
+     pub fn principal_id(&self) -> &StableId { &self.principal_id }
+     pub fn worker_generation(&self) -> u64 { self.worker_generation }
+     pub fn model(&self) -> &str { &self.model }
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_continuation.rs
+@@ -0,0 +1,74 @@
++//! Explicit complete finite payoffs for the existing Native generation loops.
++//! This is a numerical input, not a Cell receipt, permission or learned-state proof.
++
++use codex_hepta_ndu::{
++    GenerationContinuationPayoffsV1, GenerationContinuationReceiptV1,
++    GenerationContinuationScopeV1, GenerationExecutionConfigV1,
++    GenerationExecutionSessionV1, GenerationUtilityV1, start_generation_continuation_v1,
++};
++use serde_json::{Value, json};
++
++use super::{NativeGenerationProfileV1, Result};
++
++/// The host supplies the independently selected scope and ALL existing g/c
++/// slots before the first action. The original profile retains its state graph,
++/// probabilities, costs, horizon and Emit semantics. A current-action head is
++/// not a producer for this table, and a JSON field mask is not a sufficient-state proof.
++#[derive(Clone, Debug)]
++pub struct NativeGenerationContinuationV1 {
++    pub expected_scope: GenerationContinuationScopeV1,
++    pub payoffs: GenerationContinuationPayoffsV1,
++}
++
++impl NativeGenerationContinuationV1 {
++    pub(super) fn start(
++        self, config: GenerationExecutionConfigV1, profile: &NativeGenerationProfileV1,
++    ) -> Result<(GenerationExecutionSessionV1, GenerationContinuationReceiptV1)> {
++        if self.expected_scope.physical_profile_digest != profile.digest()
++            || config.validator_digest != profile.digest()
++        {
++            return Err("Native continuation names a different fixed physical profile".into());
++        }
++        // This original constructor validates the complete scope/table, mutates
++        // only primitive g/c, and calls the original finite solver exactly once.
++        Ok(start_generation_continuation_v1(
++            config, profile.model(), self.expected_scope, self.payoffs,
++        )?)
++    }
++}
++
++/// Exact binding of the realized model returned by the original constructor.
++/// The caller does not supply this model digest. It covers every payoff slot,
++/// including slots not visited on the subsequently observed path.
++pub(super) fn receipt_binding(receipt: GenerationContinuationReceiptV1) -> Value {
++    let scope = receipt.scope();
++    let initial = receipt.initial();
++    let utility = match scope.utility {
++        GenerationUtilityV1::ExpectedValue => json!({ "kind": "expected_value" }),
++        GenerationUtilityV1::Entropic { risk_aversion } => json!({
++            "kind": "entropic", "risk_aversion_f64_bits": risk_aversion.to_bits().to_string(),
++        }),
++    };
++    let scope = json!({
++        "objective_digest": scope.objective_digest.to_string(),
++        "utility_unit_digest": scope.utility_unit_digest.to_string(),
++        "physical_profile_digest": scope.physical_profile_digest.to_string(),
++        "value_model_digest": scope.value_model_digest.to_string(),
++        "task_digest": scope.task_digest.to_string(),
++        "observation_digest": scope.observation_digest.to_string(),
++        "utility": utility,
++    });
++    json!({
++        "schema": "hepta.native-generation.complete-continuation.v1",
++        "scope": scope,
++        "admitted_model_digest": receipt.admitted_model_digest().to_string(),
++        "initial": {
++            "session_id": initial.session_id, "version": initial.version,
++            "state": initial.state, "remaining_refinements": initial.remaining_refinements,
++            "remaining_units": initial.remaining_units,
++            "observation_digest": initial.observation_digest.to_string(),
++        },
++        "terminal_values": receipt.terminal_values(),
++        "refinement_charges": receipt.refinement_charges(),
++    })
++}
