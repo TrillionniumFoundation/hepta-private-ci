@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_shrink
+fn shrink(numer:u64,quotient:u64) -> (u64) effects() entry(entry)
+block entry(numer:u64,quotient:u64)
+  limit:u64 = const() {"value":281474976710656}
+  cap:u64 = const() {"value":1099511627776}
+  refuse:u64 = const() {"value":281474976710657}
+  last:u64 = const() {"value":255}
+  a:u64 = int.add.wrap(quotient,quotient)
+  b:u64 = int.add.wrap(a,a)
+  c:u64 = int.add.wrap(b,b)
+  d:u64 = int.add.wrap(c,c)
+  e:u64 = int.add.wrap(d,d)
+  f:u64 = int.add.wrap(e,e)
+  g:u64 = int.add.wrap(f,f)
+  h:u64 = int.add.wrap(g,g)
+  rest:u64 = int.sub.wrap(numer,h)
+  too_large:bool = compare.gt(numer,limit)
+  overflow:bool = compare.gt(quotient,cap)
+  bad:bool = compare.gt(rest,last)
+  r:u64 = select(bad,refuse,quotient)
+  t:u64 = select(overflow,refuse,r)
+  out:u64 = select(too_large,refuse,t)
+  ret(out)
+end
