@@ -15,6 +15,6 @@ No tests were rerun after fix or formatting. Packaging this evidence does not ad
 
 ## Preserved evidence
 
-[The separate reviewable evidence stage](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/audit/cell-owner-current-evidence-20261202-84ee/qualification/cell_owner_current_evidence_20261202_84ee) contains the original validation scripts in plain text and an exact, individually hashed archive of all 42 original qualification files.
+[The separate reviewable evidence stage](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/de32fb6e2cca33a8eb4ee8fa982162c295080ddc/qualification/cell_owner_current_evidence_20261202_84ee) contains the original validation scripts in plain text and an exact, individually hashed archive of all 42 original qualification files.
 [The immutable original evidence](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fa54076c9cafffd1901b067ba73dec9c41cc7590/qualification/cell_owner_current_export_20261202_84ee/README.zh.md) remains in Git history, including setup and packaging failures.
 Source PR: [#7965](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7965). Its body links the evidence PR.
