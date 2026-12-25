@@ -712,3 +712,10 @@ python "$src/check_restart_trial.py"
 python "$src/check_restart_audio.py" --replay "$shd" "$out"
 )
 ```
+
+上节生成逐帧存档后，在原始 SHD 数据与相同五折上生成整句拟合。
+
+```bash
+(cd "$src" && python restart_pool.py "$shd" "$out" -1 0 1 2 3 4)
+(cd "$out" && python "$src/check_restart_pool.py")
+```
