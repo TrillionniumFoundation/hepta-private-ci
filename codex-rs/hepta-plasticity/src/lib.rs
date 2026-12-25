@@ -12,6 +12,7 @@ mod cell_split;
 mod cell_split_candidate;
 mod cell_split_topology;
 pub mod coverage_v1;
+mod differentiation_demand;
 mod differentiation_observations;
 mod differentiation_plan;
 mod differentiation_types;
@@ -57,6 +58,10 @@ pub use cell_split_candidate::propose_cell_split_candidate_v1;
 pub use cell_split_candidate::verify_cell_split_candidate_v1;
 pub use cell_split_topology::CellSplitTopologyCandidateErrorV1;
 pub use cell_split_topology::CellSplitTopologyCandidateV1;
+pub use differentiation_demand::DifferentiationDemandAssessmentV1;
+pub use differentiation_demand::DifferentiationDemandCaseV1;
+pub use differentiation_demand::DifferentiationDemandWindowV1;
+pub use differentiation_demand::assess_differentiation_demand_v1;
 pub use differentiation_observations::DifferentiationArmObservationV1;
 pub use differentiation_observations::DifferentiationCandidateV1;
 pub use differentiation_observations::DifferentiationCostReadingV1;
@@ -247,3 +252,6 @@ mod cell_split_topology_tests;
 
 #[cfg(test)]
 mod robustness_tests;
+
+#[cfg(test)]
+mod differentiation_test_support;
