@@ -442,3 +442,7 @@ fn each_mem_commit_prefix_recovers_only_at_a_witnessed_boundary() {
     let owner = checked(reopen(&fixture, /*capacity*/ 64));
     checked(owner.require_temporal_mem_current(&committed));
 }
+
+#[cfg(unix)]
+#[path = "cell_paired_native_tests.rs"]
+mod native;
