@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.readout.trained-transfer.v1",
+  "source_profile_commit": "d7e3e1a6280d58ed4eb9583816178b8cb6657c6d",
+  "direct_training_commit": "170b3a48fc84a7d570e2bb6a00ad967a1efab9f6",
+  "source_runs": {
+    "17": {"checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64", "validation_sha256": "18c39553b536842fc94ad0d04f6a619410292eab26686afc6dbb15c61c40a33e"},
+    "71": {"checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6", "validation_sha256": "282444386d311f538f9ed7eabaeb7c7d81f75cfb8e5c45630e7a56fcd14c03db"}
+  },
+  "mapping": "A=2W_transpose; adapter_bias=2hidden_bias-base_initial_bias; encoder and heads copied",
+  "validation_rows": 256,
+  "extra_training_updates": 0,
+  "mapping_reads_labels_or_examples": false,
+  "evaluation_reads_validation_targets": true,
+  "confirmation_read": false,
+  "candidate_selection": "none; all declared representations reported",
+  "representations": ["direct", "all_boundary_last8", "legacy_profile_reuse_negative_control"],
+  "common_comparison_work": 4.0,
+  "legacy_hcsn_work_reported_separately": 3.0,
+  "unit_price": 0.0005,
+  "eta": 4.0,
+  "parameter_box": [-16.0, 16.0],
+  "maximum_output_error": 0.00000000002,
+  "maximum_probability_error": 0.00000000002,
+  "maximum_common_cost_root_ce_error": 0.0000000000002,
+  "exact_uint8_images_required_on_these_rows": true,
+  "images": "actual PIL grayscale PNG encode/decode; round to nearest even",
+  "token_draw_seed": "202612270 + model seed; paired uniform, first CDF interval ending strictly above draw",
+  "negative_control": "old profile is intentionally different; retain its result, never select it",
+  "cost_scope": "preserve source 240-step training costs; mapping cost alone is not a replacement for source training",
+  "claim": "Finite validation equivalence of a constructive real-arithmetic transfer; no online acceleration or new task learning."
+}
