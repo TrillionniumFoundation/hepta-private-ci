@@ -952,3 +952,6 @@ pub(crate) fn canonical_prompt_fixture(
         .expect("real current Context V2 compilation");
     (owner, compilation, directory)
 }
+
+#[path = "prompt_runtime_completed_output_tests.rs"]
+mod completed_output;
