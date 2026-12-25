@@ -57,3 +57,215 @@
 +        for name, wanted in V15_FILES.items():
 +            row["active"] = name
 +            path = output/name
++            found, raw, observed = read_file(path,deadline,wanted["bytes"],keep=True)
++            row["observations"][str(path)] = {"pin":found,"metadata":observed}
++            require(found == wanted, "same_observed_oom_file:"+name)
++            data[name] = raw
++        row["active"] = None
++        for name in V15_ABSENT:
++            row["absent"][name] = not os.path.lexists(output/name)
++            require(row["absent"][name], "v15_producer_or_compile_receipt_still_absent:"+name)
++        profile = json.loads(data["commands/six_explicit_profile_tests.receipt.json"])
++        profile_argv = json.loads(data["commands/six_explicit_profile_tests.argv.json"])
++        compile_argv = json.loads(data["commands/compile_real_worker_host.argv.json"])
++        require(profile["returncode"] == 0 and type(profile["returncode"]) is int and
++                all(profile[k] is True for k in
++                    ("started","passed","wait_returned","waitpid_ECHILD","process_group_absent")) and
++                profile["first_error"] is None and profile["cleanup_error"] is None and
++                profile["eof"] == {"stdout":True,"stderr":True} and
++                profile["argv"] == profile_argv["argv"] and
++                profile["original_owner_sha256"] ==
++                    "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
++                "v15_only_six_profile_command_has_actual_closed_receipt")
++        for stream in ("stdout","stderr"):
++            pin = V15_FILES["commands/six_explicit_profile_tests."+stream+".bin"]
++            require(profile["observed_bytes"][stream] == profile["retained_log_bytes"][stream] == pin["bytes"] and
++                    profile["observed_sha256"][stream] == pin["sha256"], "v15_profile_streams_match_receipt")
++        from worker_checks import PROFILE_NAMES
++        lines = data["commands/six_explicit_profile_tests.stdout.bin"].decode("utf-8","strict").splitlines()
++        names = [line[5:-7] for line in lines if line.startswith("test ") and line.endswith(" ... ok")]
++        require(len(names) == 6 and sorted(names) == sorted(PROFILE_NAMES) and
++                "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.04s" in lines,
++                "original_v15_six_names_not_new_forty")
++        require(profile_argv["cwd"] == compile_argv["cwd"] == str(TREE/"codex-rs") and
++                profile_argv["stdin_bytes"] == compile_argv["stdin_bytes"] == 0 and
++                compile_argv["argv"] == [
++                    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
++                    "test","--locked","--offline","-p","codex-hepta-infer-worker-host",
++                    "--test","generation_execution","--lib","--no-run","--profile","ci-test",
++                    "--target","x86_64-unknown-linux-gnu","-j","1","--message-format=json"],
++                "v15_historical_serial_argv_is_not_rewritten")
++        counts = {"compiler-artifact":0,"build-script-executed":0,"compiler-message":0}
++        rows = data["commands/compile_real_worker_host.stdout.bin"].decode("utf-8","strict").splitlines()
++        require(len(rows) == 1380, "v15_saved_partial_compile_record_count")
++        for encoded in rows:
++            check_time(deadline)
++            value = json.loads(encoded)
++            require(value["reason"] in counts, "v15_no_build_finished_or_other_record")
++            counts[value["reason"]] += 1
++            if value["reason"] == "compiler-message":
++                require(value["message"]["level"] == "warning", "v15_saved_diagnostic_not_error")
++        require(counts == {"compiler-artifact":1174,"build-script-executed":104,"compiler-message":102},
++                "same_v15_partial_cargo_observation")
++        row["facts"] = {"observed_profile_passed":6,"new_forty_credit":0,
++            "compile_records":counts,"compile_build_finished":False,"compile_success":None,
++            "compile_receipt_present":False,"compile_process_group_absent":None,
++            "compile_wait_or_pipe_EOF_proved":False,"producer_RESULT_or_manifest_present":False,
++            "historical_source_before_after_available":False,"tree_files":10461,"tree_bytes":110392201,
++            "current_tree_still_requires_full_read":True,"published_cause":V15_CAUSE,
++            "global_writer_absence_proved":False,"past_six_not_counted_as_current":True}
++        require(len(json.dumps(row,sort_keys=True,separators=(",",":")).encode()) <= 16384,
++                "compact_v15_observation_not_embedded_raw_files")
++        row["complete"] = True
++        return row
++    except BaseException as exc:
++        row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
++        raise
+--- a/source_v1/worker_build.py
++++ b/source_v1/worker_build.py
+@@ -1,4 +1,4 @@
+-"""Fresh original40 with serial Cargo; retain v14 OOM and all earlier evidence."""
++"""Fresh original40 at explicit 8 GiB; retain both 4 GiB OOM runs and original Owner."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -89,14 +89,15 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 1680, start + 1760
+     inputs.OUTPUT.mkdir(mode=0o700)
+-    result = {"schema": "ndu.worker.joint-original17-audio23.root-joined-epoch.v15", "passed": False,
++    result = {"schema": "ndu.worker.joint-original17-audio23.root-joined-epoch.v16", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"], "passed_cases": 0,
+         "phases": {k: "not_run" for k in ("admission", "warm", "profile", "compile", "borrow", "runtime", "memory", "audio")},
+         "physical_MAC": False, "physical_decoder_completion": False, "complete_policy_law": False,
+         "neural_backend_calls": 0, "prior_ndu_eight_tests_are_worker_host_qualification": False,
+         "warm_parent_root": str(inputs.WARM_ROOT), "new_source_tree_copies": 0,
+-        "new_cache_copies": 0, "new_GETs": 0, "past_six_not_counted_as_current": True}
++        "new_cache_copies": 0, "new_GETs": 0, "past_six_not_counted_as_current": True,
++        "memory_limit_contract_bytes": 8 * 1024 ** 3}
+     before = prior = compiler = old_cache = cache = expected = artifacts = auth_pin = meter = None
+     phase = None
+     try:
+@@ -105,7 +106,7 @@
+         require(Path(sys.executable).resolve() == PYTHON and re.fullmatch("[0-9a-f]{64}", auth_sha),
+                 "fixed_python_actual_authority")
+         before = source_identities(binding, deadline)
+-        require(binding["schema"] == "ndu.worker.source-freeze.v15" and
++        require(binding["schema"] == "ndu.worker.source-freeze.v16" and
+                 SOURCE == inputs.RUN_ROOT / "source_v1" and
+                 inputs.OUTPUT == inputs.RUN_ROOT / "validation_run_v1" and
+                 binding["root"] == str(inputs.RUN_ROOT) and
+@@ -116,14 +117,17 @@
+         auth_pin = file_identity(authority_path, deadline, 1024 ** 2)
+         require(auth_pin["sha256"] == auth_sha, "actual_authority_bytes")
+         authority = pinned_json(authority_path, auth_pin, deadline)
+-        require(authority["schema"] == "ndu.worker.build.authorization.v15" and
++        require(authority["schema"] == "ndu.worker.build.authorization.v16" and
+                 authority["source_freeze_sha256"] == freeze_sha, "current_source_authority")
+         require(authority["current_paths"] == {
+             "root": str(inputs.RUN_ROOT), "source_root": str(SOURCE),
+             "output_root": str(inputs.OUTPUT), "authority": str(authority_path)},
+             "same_current_authority_paths")
++        require(binding["memory_max_bytes"] == authority["memory_max_bytes"] == 8 * 1024 ** 3,
++                "current_explicit_eight_GiB_memory_contract")
+         inputs.INPUTS["retained_v13_cancelled_before"] = inputs.retained_v13_cancelled(authority, deadline)
+         inputs.INPUTS["retained_v14_oom_before"] = inputs.retained_v14_oom(authority, deadline)
++        inputs.INPUTS["retained_v15_oom_before"] = inputs.retained_v15_oom(authority, deadline)
+         inputs.INPUTS["retained_v12_failure_before"] = inputs.retained_v12_failure(authority, deadline)
+         inputs.INPUTS["retained_v11_failure_before"] = inputs.retained_v11_failure(authority, deadline)
+         cache_repair_epoch.retained_v9(authority, deadline)
+@@ -242,6 +246,11 @@
+             after = inputs.retained_v14_oom(authority, final_deadline)
+             require(after == inputs.INPUTS["retained_v14_oom_before"], "v14_oom_before_after")
+         close_check("retained_v14_oom", v14_oom_after)
++    if "retained_v15_oom_before" in inputs.INPUTS:
++        def v15_oom_after():
++            after = inputs.retained_v15_oom(authority, final_deadline)
++            require(after == inputs.INPUTS["retained_v15_oom_before"], "v15_oom_before_after")
++        close_check("retained_v15_oom", v15_oom_after)
+     if "retained_v12_failure_before" in inputs.INPUTS:
+         def v12_failure_after():
+             after = inputs.retained_v12_failure(authority, final_deadline)
+--- a/source_v1/byte_inputs.py
++++ b/source_v1/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/source_v1/worker_disk.py
++++ b/source_v1/worker_disk.py
+@@ -1,4 +1,4 @@
+-"""Seventeen complete roots; repaired current baselines, same active and aggregate byte caps."""
++"""Eighteen complete roots; both OOM outputs retained, same active and aggregate disk caps."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -27,9 +27,10 @@
+     "retained_failed_v12": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12"),
+     "retained_cancelled_v13": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13"),
+     "retained_oom_v14": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14"),
++    "retained_oom_v15": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15"),
+     "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
+ }
+-ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v15": RUN_ROOT}
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v16": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+--- a/source_v1/worker_proc_observation.py
++++ b/source_v1/worker_proc_observation.py
+@@ -24,7 +24,8 @@
+          "hepta-runtime-job-1a2ae1653c2-d253-28017.service",
+          "hepta-runtime-job-1a2ae4441ed-d253-28524.service",
+          "hepta-runtime-job-1a2ae7d222e-d253-28ba2.service",
+-         "hepta-runtime-job-1a2aeb55947-d253-29212.service")
++         "hepta-runtime-job-1a2aeb55947-d253-29212.service",
++         "hepta-runtime-job-1a2aed8650a-d253-29549.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+@@ -38,6 +39,7 @@
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v12"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15"),
+          Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+--- a/source_v1/run_stage.py
++++ b/source_v1/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -68,8 +68,8 @@
+     if sha256(raw).hexdigest() != sys.argv[1]:
+         raise RuntimeError("execution_source_freeze")
+     binding = json.loads(raw)
+-    if len(binding["files"]) != 63 or len(binding["external_files"]) != 84:
+-        raise RuntimeError("fixed_v15_63_payloads_and_84_external_inputs")
++    if len(binding["files"]) != 63 or len(binding["external_files"]) != 94:
++        raise RuntimeError("fixed_v16_63_payloads_and_94_external_inputs")
+     binding["_freeze_pin"] = {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+     content = {}
+     for name, pin in binding["files"].items():
+@@ -84,7 +84,7 @@
+     if {"bytes": len(helper), "sha256": sha256(helper).hexdigest()} != OWNED_PIN:
+         raise RuntimeError("original_owned_command_pin")
+     if BOOT["read_calls"] != 65:
+-        raise RuntimeError("fixed_v15_freeze_payloads_original_owner_65_reads")
++        raise RuntimeError("fixed_v16_freeze_payloads_original_owner_65_reads")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs", "compiler_epoch",
