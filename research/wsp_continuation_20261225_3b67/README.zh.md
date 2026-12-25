@@ -37,6 +37,10 @@
 | `act_full256_price_bound/` 与 `act_full256_unprotected_bound/` | 一次精确 PRICE 消元及原256坐标独立审计；撤去PRICE等式后，原raw错误必要L仍约45.9%、v2约27.7%–32.9%，原0.5%预算逐行排除全部错误 | 理想实数层预算必要界；240旧界复核+240无PRICE新界，0候选/QP/BP/模型，原部署门保持 |
 | `f32_semantic_rollback/` 与 `f32_semantic_independent_audit/` | 实际 Rust 返回载荷接入 Torch head；固定负对照因 PRICE 保持失败拒绝，inverse 恢复完整 9,988 B 和 72 条 logits/v2；574 原始 payload 独立审计通过 | 2 owned 调用、3 released/0 active，另计编译准入；无质量提升或原生浮点 head 声明 |
 | `pocket4_status/REFRESH_20261225_1506_NY.json` | 15:06 纽约时间新只读快照：RUNNING 0，QUOTE 0，内存压力和窗口不适配继续阻塞 | 3 个研究服务 active 不等于训练正在运行；不触发 broker 或改变 guard |
+| `diagnosis_numerical/` | 九来源八臂实际编辑/BP；独立737指标、72菜单及36万官方correctness标记逐字一致 | 局部damped均值略低于Adam、测试门9/9对8/9；已曝光基准复现，原NPZ容器身份缺失仍open |
+| `rn_f32_primitives/` | 481固定F32原语案例，962 Core与962 native全四观察一致；q1失败与独立保存数据审计保留 | 整数HIA加/乘/固定dot64；未证明Torch BLAS、ACT2或完整编译器等价 |
+| `law_observation_scope/` | tick2原记录反例澄清432项是势平衡，不是相同转移概率 | 0新图/PMF/model；微小终端势残差不是轨迹TV上界 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至真实九源与RN-F32阶段 | 当前实施与历史阶段明确区分；生产数据、ACT2原生评价与新holdout仍推进 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
@@ -46,7 +50,7 @@
 
 本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
-12:44纽约再次读取仍无新训练或有效quote，详见 pocket4_status。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
+15:06纽约再次读取仍无新训练或有效quote，详见 pocket4_status 的最新只读快照。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
 
 公开 Git 保存程序、协议、摘要与上游MIT/Apache-2.0许可的公开材料；私有 checkpoint、
 输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。
