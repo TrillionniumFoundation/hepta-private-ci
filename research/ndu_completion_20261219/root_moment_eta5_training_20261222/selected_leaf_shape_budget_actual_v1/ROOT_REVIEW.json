@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.root.selected-leaf-shape-eight.actual-review.v1",
+  "source_ref": "bbd409b17bd0ae4f924c9b0de57190b8da3f815f",
+  "job_id": "1a2ac6403df-d253-24da8",
+  "request_digest": "0ab8040c4f95fdff86e8f5ca2ed0a03038bac6ceede93074eae409861b44d89a",
+  "H_terminal": {
+    "at_unix_ms": 1798188573752,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2ac6403df-d253-24da8",
+    "launch_nonce": "99afa9c3e6467d7a313dc28d5f62d588",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1402,
+        "stored": 1402
+      },
+      "stdout": {
+        "seen": 139,
+        "stored": 139
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "stdout_bytes": 139,
+    "stderr_bytes": 1402,
+    "both_eof": true
+  },
+  "result": {
+    "bytes": 627534,
+    "sha256": "bfd8372029b242e495c416c56c78c05727fa14a5044d548c069015cdfbc33f77"
+  },
+  "manifest": {
+    "bytes": 113,
+    "sha256": "115cbfeb5a2fc5d16b93546eb881b122bd60a40d0665b8221c1a92ac742db45e"
+  },
+  "testsRun": 8,
+  "test_names": [
+    "test_01_original_values_and_gradients_are_bit_identical",
+    "test_02_large_external_weight_is_rejected_before_forward",
+    "test_03_every_generator_parameter_shape_is_checked",
+    "test_04_missing_and_extra_generator_keys_are_rejected",
+    "test_05_actor_weight_and_bias_shapes_are_checked",
+    "test_06_parameter_and_module_types_are_closed",
+    "test_07_operation_reservation_precedes_call_and_preserves_partial_work",
+    "test_08_model_subclass_and_used_method_shadows_are_rejected"
+  ],
+  "registered_work": {
+    "candidate_attempted_mac": 65536,
+    "candidate_calls": 35,
+    "candidate_completed": 1,
+    "candidate_moment_exp": 10,
+    "candidate_rejected": 34,
+    "candidate_returned_mac": 65536,
+    "legacy_attempted_mac": 65536,
+    "legacy_calls": 1,
+    "legacy_completed": 1,
+    "legacy_gate_only_calls": 1,
+    "legacy_moment_exp": 10,
+    "legacy_returned_mac": 65536,
+    "operation_units": 1,
+    "reverse_calls": 2,
+    "unit_attempted_mac": 8192,
+    "unit_returned_mac": 4096
+  },
+  "source_and_critical_before_after_equal": true,
+  "critical_IO": {
+    "cleanup_errors": [],
+    "opens": 28,
+    "read_calls": 1002,
+    "reserved_bytes": 998606552,
+    "returned_bytes": 998606496
+  },
+  "elapsed_seconds": 6.801339930854738,
+  "cpu_seconds": 5.290814265,
+  "original_twelve_source_results_preserved": true,
+  "scope": "Eight finite shape/reservation regressions. Legal frozen models preserve all compared values and eighteen gradients bit-for-bit; thirty-four invalid models reject before forward. Exact class/method/source and no concurrent mutation assumptions remain explicit; linear forward accounting is not total hardware work.",
+  "new_training_updates": 0
+}
