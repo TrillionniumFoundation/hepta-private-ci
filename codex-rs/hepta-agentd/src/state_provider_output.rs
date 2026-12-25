@@ -9,6 +9,10 @@ use super::*;
 use crate::CanonicalProviderOutputFactsV1;
 use crate::prompt_runtime::OwnedPromptCompletedOutputV1;
 
+#[path = "state_provider_output_recovery.rs"]
+mod recovery;
+pub(crate) use recovery::RecoveredCanonicalProviderOutputV1;
+
 pub(crate) struct CurrentCanonicalProviderOutputV1 {
     objective: Weak<crate::objective_runtime::ObjectiveRuntimeHost>,
     evidence: Weak<crate::authbus_ingress::TextIngress>,

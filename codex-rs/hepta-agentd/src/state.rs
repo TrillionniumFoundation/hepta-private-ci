@@ -36,6 +36,7 @@ pub use provider_output_facts::CanonicalProviderOutputFactsV1;
 #[path = "state_provider_output.rs"]
 mod provider_output;
 pub(crate) use provider_output::CurrentCanonicalProviderOutputV1;
+pub(crate) use provider_output::RecoveredCanonicalProviderOutputV1;
 
 #[path = "objective_initial_memory.rs"]
 mod initial_memory;
