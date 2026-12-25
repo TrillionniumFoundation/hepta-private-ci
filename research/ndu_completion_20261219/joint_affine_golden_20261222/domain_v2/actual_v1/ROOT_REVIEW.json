@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.root.fit11-affine-golden-domain-v2.actual-review.v1",
+  "source_commit": "c45aeab4f53e885b57949b0b0da7a4c346aa4478",
+  "authority_commit": "e68592670be31a86907780167e55406155d761ee",
+  "H": {
+    "job_id": "1a2af1ba093-d253-29b78",
+    "request_digest": "38991e99b3738d28c8c4bdee352876666880f309d65b15b91cb7232f4bfbcd50",
+    "status": {
+      "at_unix_ms": 1798234162127,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2af1ba093-d253-29b78",
+      "launch_nonce": "d786e223d538d5c8c2d9206fd6098bd5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 683,
+          "stored": 683
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_EOF": 683,
+    "stderr_EOF": 0
+  },
+  "result": {
+    "bytes": 3559019,
+    "sha256": "8638a53783a662d774c87bc49f046b4da49066615f2f9bde010a7871fb8e05b0",
+    "full_root_read": true
+  },
+  "golden": {
+    "bytes": 21537,
+    "sha256": "de89c99721d9d558cfc9a8a25e5acc5d186c5952a7a590e83031c9f126596314",
+    "full_root_read": true,
+    "predictions": 14,
+    "finite_values": 700
+  },
+  "source_files_before_after": 15,
+  "model_before_after_exact": true,
+  "model_original_pin": {
+    "bytes": 413193,
+    "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d"
+  },
+  "epoch": {
+    "same_H_preflight": "complete_in_this_H",
+    "complete_before_after": true,
+    "file_identities_before_after_equal": 1881,
+    "module_identities_before_after_equal": 1976,
+    "returned_bytes": 1194564918,
+    "returned_calls": 8510,
+    "cleanup_errors": []
+  },
+  "work": {
+    "cohort_reads": 0,
+    "ctmc_matrix_exponentials": 0,
+    "domain_attempts": [
+      {
+        "error": null,
+        "profile": "dt075",
+        "status": "returned"
+      },
+      {
+        "error": {
+          "message": "missing_public_transition_context:2:1.0:0",
+          "type": "ValueError"
+        },
+        "profile": "dt100",
+        "status": "expected_rejection"
+      }
+    ],
+    "domain_membership_checks": 12,
+    "fixture_calls": 2,
+    "negative_domain_rejections": 1,
+    "negative_predict_calls": 0,
+    "packet_opens": 0,
+    "policy_exports": 0,
+    "policy_initializations": 1,
+    "positive_domain_returns": 1,
+    "prediction_attempts": [
+      {
+        "error": null,
+        "state_index": 0,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 1,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 2,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 3,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 4,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 5,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 6,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 7,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 8,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 9,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 10,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 11,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 12,
+        "status": "returned"
+      },
+      {
+        "error": null,
+        "state_index": 13,
+        "status": "returned"
+      }
+    ],
+    "prediction_returns": 14,
+    "reverse_calls": 0,
+    "serialized_numeric_fields": 700,
+    "table_key_rows": 12,
+    "training_updates": 0
+  },
+  "elapsed_before_RESULT": 7.387288223020732,
+  "source_matmul_MAC": 155720,
+  "source_tanh_scalars": 672,
+  "source_belief_exp_scalars": 14,
+  "negative_domain": "missing_public_transition_context:2:1.0:0",
+  "old_v1_H_dispatched": false,
+  "Rust_tests_run": 0,
+  "Rust_700_value_comparison": null,
+  "training_updates": 0,
+  "model_export": 0,
+  "decoder_calls": 0,
+  "physical_per_prediction_cost": null,
+  "scope": "Original saved fit11 affine model; actual14 NumPy predictions and finite exact-serialization outputs on dt0.75; explicit dt1.0 pre-predict rejection. Does not establish Rust parity, model utility advantage, full multimodality or global training optimum."
+}
