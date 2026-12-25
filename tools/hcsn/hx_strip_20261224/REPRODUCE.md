@@ -793,3 +793,13 @@ python restart_probe_package.py "$out/probe_job.py"
 (cd "$out" && python -c 'import probe_job as a; a.compare(a.create(True),123,True,32,512,3)')
 (cd "$out" && python probe_job.py)
 ```
+
+同一满秩设计下的风险分离。前两条复算解析常数、矩阵、设备记录与方法清单。第三、四条生成实际单文件程序并对比两种观测实现。
+
+```bash
+python check_rotation.py
+python check_restart_rotation.py
+python restart_rotation_package.py "$out/rotation_job.py"
+(cd "$out" && python -c 'import rotation_job as a; a.sensitivity(a.create(True))')
+(cd "$out" && python rotation_job.py)
+```
