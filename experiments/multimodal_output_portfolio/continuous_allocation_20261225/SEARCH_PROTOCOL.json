@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.continuous-allocation.projected-study.v1",
+  "status_at_freeze": "projected-search qualification and real-data training have not run",
+  "dependencies": {
+    "allocation_source_commit": "c28f5f7e1665561345a96b9bf8964db25a54668f",
+    "allocation_qualification_commit": "a9e761c202254c0206e20398347b5df1ffa31f64",
+    "real_arithmetic_admissibility_source_commit": "bf90514c6b4c5ba890dafd69ae81b6a866b52744",
+    "direct_transfer_source_commit": "a4aa8eb56ca9a568542349ad3601dbc95629adb2"
+  },
+  "data": {
+    "archive_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "model_fit_positions": [0, 512],
+    "validation_positions": [1024, 1280],
+    "confirmation_positions_not_evaluated": [1280, 1797],
+    "split": "reuse original PCG64 seed202612254 permutation and512-row observed-only normalizer",
+    "prior_information": "old digit model and earlier validation summaries were known before this freeze; old16-model joint study selected static candidates in both seeds while these new scripts were being written; this is methodology development on an already-used benchmark"
+  },
+  "training": {
+    "seeds": [17, 71],
+    "arms_in_order": ["feedback", "AA", "AB", "BA", "BB", "half"],
+    "total_models": 12,
+    "maximum_updates": 240,
+    "segments": [60, 60, 60, 60],
+    "batch_rows": 512,
+    "initialization": "seed-matched actual trained direct model mapped exactly into eight-boundary initial readout; all six arms begin with the same body/adapter/encoder/head and matched new driver/allocator coordinates",
+    "source_training": "each original direct model used240 Adam updates; retain that cost and shared-source lineage, do not call this240 updates from scratch",
+    "objective": "negative global eta4 CE of exact ten-token law and continuous paired image, reward0.5*token_correct+0.5*(1-MSE64)-0.0005*actual abstract work",
+    "forward": "32 genuine QVI ticks in two16-tick segments; feedback alpha reads current eight boundaries, fixed encoded input, depth and remaining budget; fixed arms execute no allocator",
+    "work": {"feedback": 37, "AA": 35, "AB": 35, "BA": 35, "BB": 35, "half": 35},
+    "work_scope": "abstract registered operations, not measured FLOPs/MACs/latency",
+    "optimizer": {"name": "projected full-batch gradient descent with Armijo backtracking", "initial_step_each_update": 16.0, "reduction": 0.5, "armijo_coefficient": 0.25, "maximum_proposals_per_update": 24, "parameter_box": [-16, 16], "gradient_clipping": false},
+    "fixed_coordinates": "body68:76 retain initial teacher bias; fixed schedules also freeze allocator parameters; all unused derivatives remain mathematically accounted for",
+    "stopping": "maximum240 accepted updates, or zero representable projected displacement, or exhausted24-proposal search; every early stop and rejection retained; no validation stopping",
+    "acceptance": "same finite loss must be strictly smaller and at most old_loss+0.25*gradient_dot_displacement; no tolerance relaxes merit acceptance",
+    "numerical_scope": "observed floating-point merit comparisons; real-arithmetic convergence conditions separately stated, no claim that all finite-precision iterations satisfy a global exact theorem",
+    "resume": "exact parameters, normalizer, fixed-coordinate values, global accepted-step count, source/input/mapped identities and complete proposal history; this optimizer has no Adam moments or hidden adaptive step state",
+    "threads": "all three BLAS/OpenMP environment variables1 before NumPy import",
+    "accounting": "count all gradient forward passes, rejected and accepted proposal forward passes, and32 QVI ticks per visited row separately from online work; retain wall clocks and all12 fits"
+  },
+  "validation": {
+    "candidates_per_seed": 37,
+    "order": "six trained models in training order, each evaluated feedback then AA/AB/BA/BB/half; final candidate is frozen zero-update mapped direct depth0 at work4",
+    "source_inclusion": "frozen direct-mapped candidate is retained even if all32-tick candidates lose",
+    "image": "actual round-to-nearest-even uint8 grayscale PNG encode/decode; exact10-token law",
+    "selection": "highest root CE_eta4, then lower work, then fixed candidate index; selection is an empirical validation property",
+    "common_work_view": "remove each original per-atom work charge then charge all candidates4 before CE; this is a quality diagnostic and never claimed as real online savings",
+    "physical_controls": "feedback share is a pre-transition physical driver mixture, never a lottery over endpoint output laws",
+    "no_confirmation": true,
+    "fairness": "matched warm source and maximum accepted updates; different proposal counts and unequal training compute are explicitly retained"
+  },
+  "qualification": {
+    "input": "original three-row synthetic allocation fixture only",
+    "fixed_gradient_directions": "five fixed schedules times all ten parameter blocks, two central steps2e-5 and1e-5; scaled tolerance2e-8",
+    "fixed_forward": "same outputs as frozen allocation forced_shares at corresponding five schedules; tolerance2e-13, allocator calls exactly0",
+    "optimizer_cases": "high-curvature backtracking, constrained boundary projection, nonfinite objective rejection, exhaustion leaves parameters unchanged, invalid mask/gradient rejection, no mutation of caller arrays",
+    "real_model": "four accepted synthetic updates and identical two-plus-save/reload-plus-two; complete numerical proposal histories and weights match; retain all synthetic improvement values without a benchmark claim",
+    "failures": "preserve failed first receipts and issue a new source freeze before rerun"
+  },
+  "scope": "finite32-tick digit token/image experiment; not natural four-modal generation, general continuous-time NDU, population optimality, equal-compute superiority, or evidence of20-hour continuous work"
+}
