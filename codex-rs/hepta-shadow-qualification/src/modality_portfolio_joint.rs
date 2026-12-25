@@ -280,3 +280,7 @@ pub fn choose_mp1_joint_v1(
         authority: AuthorityPosture::DENY_ALL,
     })
 }
+
+#[cfg(test)]
+#[path = "modality_portfolio_joint_tests.rs"]
+mod tests;
