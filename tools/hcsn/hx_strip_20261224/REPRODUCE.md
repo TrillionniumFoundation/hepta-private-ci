@@ -590,3 +590,26 @@ python "$src/check_nominal_stress.py" --save
 python "$src/check_nominal_stress.py"
 )
 ```
+
+### 固定面额的听觉实验和检查点重放
+
+先准备前文的 SHD 七频带、五折数据和源参考记录。`src`、`out`、`shd` 均为绝对路径。在发布目录运行训练命令，以读取现有时钟与划分摘要。检查器从工作目录读取新结果，并与发布目录中的原重发、线性、LIF 和 tanh 进行核对。首次编译需要支持 C++17 的本地主机。
+
+```bash
+(
+cd "$src"
+python check_nominal_native.py --native
+for split in official fold; do
+  for i in {0..4}; do
+    python nominal_audio.py "$shd" "$out" "$split" "$i"
+  done
+done
+(
+cd "$out"
+for f in "$src"/roll_audio_{official,fold}_*.json "$src"/{progress_clock,shd_counts,speech_folds}.json; do
+  test -e "$(basename "$f")" || ln -s "$f" .
+done
+python "$src/check_nominal_audio.py" --replay "$shd" "$out"
+)
+)
+```
