@@ -1,0 +1,231 @@
+--- v1/source/hia_affine_publish_tail_model.py
++++ revision_02/source/hia_affine_publish_tail_model.py
+@@ -21,6 +21,7 @@
+                                z.BitVecSort(8, self.ctx))
+         self.work_counts = {key: 0 for key in MODEL_LIMITS}
+         self.complete_runs = 0
++        self.memory_ledger_events = 0
+         self.stack_lo, self.stack_hi = self.frame-self.bv(7480), self.frame+self.bv(16)
+         self.initial_saved = {r: z.BitVec("tail_initial_"+r, 64, self.ctx)
+                               for r in ("rbx", "r12", "r13", "r14", "r15")}
+@@ -109,7 +110,24 @@
+         for name in ("rax", "rcx", "rdx", "rsi", "rdi", "r8", "r9", "r10", "r11"):
+             r[name] = z.BitVec("tail_run"+str(run)+"_initial_"+name, 64, self.ctx)
+         faults, calls, trace, pc, normal = [], [], [], START, self.true
++        post_call_reads, memory_events = [], []
++
++        def record_word(event):
++            self.memory_ledger_events += 1
++            self.checkpoint()
++            require(self.memory_ledger_events <= 100, "tail word ledger event cap")
++            memory_events.append(event)
++
++        def read_word(address):
++            value = self.load8(memory, address)
++            record_word(("load", memory, address, value, memory))
++            return value
++
++        def write_word(address, value):
++            nonlocal memory
++            before = memory
++            memory = self.store8(memory, address, value)
++            record_word(("store", before, address, value, memory))
+-        post_call_reads = []
+ 
+         def access(address, writing=False):
+             allowed = self.inside(address, 8, self.stack_lo, self.stack_hi)
+@@ -136,11 +154,11 @@
+             elif op == "load":
+                 address = r[args[1]]+b(args[2])
+                 access(address)
++                r[args[0]] = read_word(address)
+-                r[args[0]] = self.load8(memory, address)
+             elif op == "store":
+                 address = r[args[0]]+b(args[1])
+                 access(address, True)
++                write_word(address, r[args[2]])
+-                memory = self.store8(memory, address, r[args[2]])
+             elif op == "lea":
+                 r[args[0]] = r[args[1]]+b(args[2])
+             elif op == "call":
+@@ -149,12 +167,12 @@
+                 self.count("summary_applications")
+                 pre_sp, r["rsp"] = r["rsp"], r["rsp"]-b(8)
+                 access(r["rsp"], True)
++                write_word(r["rsp"], self.codebase+b(following))
+-                memory = self.store8(memory, r["rsp"], self.codebase+b(following))
+                 arg, result = r["rdi"], r["rsi"]
+                 words = []
+                 for offset in (0, 8, 16, 32):
+                     access(arg+b(offset))
++                    words.append(read_word(arg+b(offset)))
+-                    words.append(self.load8(memory, arg+b(offset)))
+                 pointer, length, offset, value = words
+                 valid = z.And(*[z.ULT(offset+b(i), length) for i in range(8)])
+                 call = {"pc": pc, "arguments": arg, "result": result, "sp": r["rsp"],
+@@ -164,9 +182,9 @@
+                 normal = z.And(normal, valid)
+                 # Normal-case instantiation of the retained complete f3 theorem.
+                 # Abort behavior is not replaced by rollback or claimed on invalid inputs.
++                write_word(pointer+offset, value)
+-                memory = self.store8(memory, pointer+offset, value)
+                 access(result, True)
++                write_word(result, b(0))
+-                memory = self.store8(memory, result, b(0))
+                 # Omitted callee-private writes are unobserved and never subsequently read.
+                 for name in ("rax", "rcx", "rdx", "rsi", "rdi", "r8", "r9", "r10", "r11"):
+                     r[name] = z.BitVec("tail_run"+str(run)+"_callee_"+name, 64, self.ctx)
+@@ -174,11 +192,11 @@
+             elif op == "leave":
+                 r["rsp"] = r["rbp"]
+                 access(r["rsp"])
++                r["rbp"] = read_word(r["rsp"])
+-                r["rbp"] = self.load8(memory, r["rsp"])
+                 r["rsp"] = r["rsp"]+b(8)
+             elif op == "ret":
+                 access(r["rsp"])
++                return_pc = read_word(r["rsp"])
+-                return_pc = self.load8(memory, r["rsp"])
+                 r["rsp"] = r["rsp"]+b(8)
+                 require(following == END, "tail final return boundary")
+             else:
+@@ -189,7 +207,7 @@
+         return {"memory": memory, "registers": r, "return_pc": return_pc,
+                 "calls": calls, "faults": faults, "trace": trace, "normal": normal,
+                 "mutant": mutant, "private_callee_writes_projected_out": True,
++                "post_call_reads": post_call_reads, "memory_events": memory_events}
+-                "post_call_reads": post_call_reads}
+ 
+     def byte_mismatch(self, row):
+         a, z = self.address, self.z
+--- v1/source/hia_affine_publish_tail_goals.py
++++ revision_02/source/hia_affine_publish_tail_goals.py
+@@ -1,5 +1,6 @@
+ """Fixed main goals plus three countermodels; no extra solver checks."""
+ from .hia_safe_core import require
++from .hia_affine_publish_tail_projection import reduce_external_goal
+ 
+ QUERIES = (
+     ("tail_contract_nonvacuous", "sat"),
+@@ -40,7 +41,7 @@
+     wrong_return.extend(r[name] != value for name, value in model.initial_saved.items())
+     goals = [
+         model.true, z.Or(*normal["faults"], *wrong_call),
++        callee_bad, readback, reduce_external_goal(model, normal), z.Or(*wrong_return),
+-        callee_bad, readback, model.byte_mismatch(normal), z.Or(*wrong_return),
+     ]
+     for mutation in ("offset_8", "completion_0", "return_255"):
+         changed = model.run(code, mutation)
+--- v1/source/hia_affine_publish_tail_proof.py
++++ revision_02/source/hia_affine_publish_tail_proof.py
+@@ -13,6 +13,7 @@
+ from .hia_affine_publish_tail_binding import PROFILE, bind_publication_tail
+ from .hia_affine_publish_tail_model import TailModel, MODEL_LIMITS
+ from .hia_affine_publish_tail_goals import QUERIES, obligations
++from .hia_affine_publish_tail_projection import METHOD as PROJECTION_METHOD, LIMITS as PROJECTION_LIMITS
+ from .hia_affine_publish_tail_evidence import consume_buffer_evidence
+ 
+ SCHEMA = "hepta.hia.affine-publish-tail-validation.v1"
+@@ -27,12 +28,12 @@
+     "hia_affine_buffer_binding.py": (BUFFER, "44cedc3e12f08040e6574b73182598bcad09e0d273eea13d9e834298871884bf"),
+ }
+ NEW_NAMES = ("hia_affine_publish_tail_binding", "hia_affine_publish_tail_model",
++    "hia_affine_publish_tail_projection", "hia_affine_publish_tail_goals", "hia_affine_publish_tail_evidence",
+-    "hia_affine_publish_tail_goals", "hia_affine_publish_tail_evidence",
+     "hia_affine_publish_tail_proof", "hia_affine_publish_tail_receipt")
+ LIMITS = {"queries":9, "query_bytes_each":1048576, "solver_query_ms":20000,
+     "timeout_ms":60000, "proof_output_files":40, "proof_output_bytes":18874368,
+     "retained_files_per_pass":39, "retained_bytes_per_pass":619419,
++    "retained_passes":2, "source_bytes_per_pass":5242880, "word_ledger_events":100, **MODEL_LIMITS}
+-    "retained_passes":2, "source_bytes_per_pass":5242880, **MODEL_LIMITS}
+ ASSUMPTIONS = (
+     "The same complete image is immutable and physically separate from writable buffers and stack.",
+     "The caller reached C+8160 with the 28 recorded live-value, nonwrap and separation conditions.",
+@@ -109,6 +110,10 @@
+             "retained_io_before":dict(evidence_before), "retained_io_after":dict(evidence_after),
+             "obligations":list(reports), "limits":dict(LIMITS), "io":files.state(),
+             "model_work":None if not hasattr(model,"work_counts") else dict(model.work_counts),
++            "projection_method":PROJECTION_METHOD, "projection_limits":dict(PROJECTION_LIMITS),
++            "projection_certificate":getattr(model,"projection_certificate",None),
++            "memory_ledger_events":getattr(model,"memory_ledger_events",None),
++            "original_external_byte_formula_direct_solver_result":None,
+             "model_initialization_complete":model_initialized,
+             "complete_model_runs":getattr(model,"complete_runs",None),
+             "caller_assumptions_count":None if not hasattr(model,"h") else len(model.h),
+@@ -144,6 +149,11 @@
+             row = dict(index=i,name=name,expected=expected,
+                 query_file="tail-"+str(i).zfill(2)+"-"+name+".smt2",
+                 started=False,returned=False,result=None,negative_control=i>=6)
++            if i == 4:
++                row["formula_reduction"] = dict(method=PROJECTION_METHOD,
++                    complete=model.projection_certificate["complete"],
++                    same_28_assumptions=True,guards_added_to_assumptions=False,
++                    original_formula_submitted=False,requires_complete_nine_obligations=True)
+             reports.append(row)
+             query_once(z,model,files,row,goal,h,deadline)
+         phase = "final_source_solver_and_retained_identity"
+--- v1/source/hia_affine_publish_tail_receipt.py
++++ revision_02/source/hia_affine_publish_tail_receipt.py
+@@ -8,7 +8,7 @@
+ from .hia_affine_publish_tail_binding import PROFILE, TEXT_SHA256, CALLEE_SHA256
+ from .hia_affine_publish_tail_evidence import PLAN_SHA256
+ from .hia_affine_publish_tail_proof import (SCHEMA, STATUS, LIMITS, ASSUMPTIONS,
++    NEW_NAMES, QUERIES, LEAF_RETAINED, EXTRA_RETAINED, PROJECTION_METHOD, PROJECTION_LIMITS)
+-    NEW_NAMES, QUERIES, LEAF_RETAINED, EXTRA_RETAINED)
+ 
+ FALSE_CLAIMS = ("whole_f0_lowering_refinement", "whole_affine_lowering_refinement",
+     "caller_reachability_proved", "machine_checked_hardware_ISA_refinement",
+@@ -47,6 +47,29 @@
+             and proof["caller_assumptions_count"] == 28
+             and proof["old_solver_checks_reexecuted"] == proof["new_native_calls"] == 0,
+             "tail complete local work without old-query replay")
++    certificate = proof["projection_certificate"]
++    require(proof["projection_method"] == PROJECTION_METHOD
++            and proof["projection_limits"] == PROJECTION_LIMITS
++            and proof["memory_ledger_events"] == 100
++            and proof["original_external_byte_formula_direct_solver_result"] is None
++            and certificate["complete"] is True and certificate["first_error"] is None
++            and certificate["method"] == PROJECTION_METHOD and certificate["phase"] == "complete"
++            and certificate["rewrite_returns"] == 54
++            and certificate["original_formula_submitted"] is False
++            and certificate["guards_are_query_goals_not_assumptions"] is True
++            and certificate["whole_external_address_domain_retained"] is True
++            and certificate["full_original_memory_chain_checked"] is True
++            and certificate["private_callee_projection_requires_original_query_3"] is True
++            and len(certificate["events"]) == 25,
++            "tail complete word-ledger projection certificate")
++    expected_projection = dict(events=25,loads=13,stores=12,private_stores=10,
++        external_stores=2,rewrites=54,structural_byte_terms=256,
++        observation_selects=2,guards=17)
++    require(set(certificate["counts"]) == set(PROJECTION_LIMITS)
++            and all(certificate["counts"][k] == v for k,v in expected_projection.items())
++            and type(certificate["counts"]["display_bytes"]) is int
++            and 0 <= certificate["counts"]["display_bytes"] <= PROJECTION_LIMITS["display_bytes"],
++            "tail exact projection work and bounded display")
+     retained = proof["retained_evidence"]
+     require(retained == proof["retained_evidence_after"] and retained["complete"] is True
+             and retained["plan_sha256"] == PLAN_SHA256
+@@ -84,6 +107,11 @@
+                 and type(row["timeout_ms_requested"]) is int
+                 and 1 <= row["timeout_ms_requested"] <= 20000
+                 and row["assertion_count"] == 29, "tail actual query outcome:"+name)
++        if i == 4:
++            require(row["formula_reduction"] == dict(method=PROJECTION_METHOD,complete=True,
++                    same_28_assumptions=True,guards_added_to_assumptions=False,
++                    original_formula_submitted=False,requires_complete_nine_obligations=True),
++                    "tail reduced query cannot impersonate original direct solver result")
+         raw, result = read_query(filename), read_query(filename+".result.json")
+         require(type(raw) is bytes and 0 < len(raw) <= 1048576
+                 and len(raw) == row["query_bytes"] == row["serialized_bytes"]
+--- v1/source/run_publish_tail.py
++++ revision_02/source/run_publish_tail.py
+@@ -14,7 +14,8 @@
+ LEAF = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02")
+ IO_SHA = "c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"
+ ORDER = ("hia_affine_publish_tail_binding","hia_affine_publish_tail_model",
++         "hia_affine_publish_tail_projection","hia_affine_publish_tail_goals",
++         "hia_affine_publish_tail_evidence",
+-         "hia_affine_publish_tail_goals","hia_affine_publish_tail_evidence",
+          "hia_affine_publish_tail_proof","hia_affine_publish_tail_receipt")
+ EXTRA_ORDER = ("hia_affine_buffer_binding","hia_affine_publish_binding",
+                "hia_affine_publish_model","hia_affine_publish_proof")
