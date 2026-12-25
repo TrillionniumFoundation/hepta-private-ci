@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.independent.finite-ndu.v2-delta-review.v1",
+  "reviewer": "recursive_ndu_review",
+  "original_review_index": "2f436cada1fefcb84605dd74e181890207f59eea",
+  "reviewed_commit": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+  "files": [
+    {
+      "name": "finite_ndu_control_v1.js",
+      "ref": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/finite_ndu_control_v1.js",
+      "blob_sha": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "normal_ref_full_first_last_equal": true
+    },
+    {
+      "name": "finite_ndu_checks_v1.js",
+      "ref": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/finite_ndu_checks_v1.js",
+      "blob_sha": "b41f8d04c95ecbd6dc71043983cbc61c81d3a296",
+      "bytes": 9646,
+      "sha256": "04a79143029135a5709ab75be94fb0b52cd484e7131ac63871c3fcbbfc441683",
+      "normal_ref_full_first_last_equal": true
+    },
+    {
+      "name": "FINITE_RECURSIVE_NDU_ZH.md",
+      "ref": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/FINITE_RECURSIVE_NDU_ZH.md",
+      "blob_sha": "97445b8e5bf430b83ab6fe966c68ff7f89651e66",
+      "bytes": 16567,
+      "sha256": "686d712ca6e7807c5b8142841ec4cc1fc1d07d75d8019efb73587c6c90eea63b",
+      "normal_ref_full_first_last_equal": true
+    },
+    {
+      "name": "ROOT_REVISION.json",
+      "ref": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/ROOT_REVISION.json",
+      "blob_sha": "92354475b6d12645e011069ec63f751c8795db20",
+      "bytes": 1976,
+      "sha256": "46b3a41e4d1f58ffcc416c4adcb48019b9dfc387cebf56e9a286b68a3bca8725",
+      "normal_ref_full_first_last_equal": true
+    }
+  ],
+  "count": 4,
+  "total_bytes": 41093,
+  "exact_deltas": [
+    {
+      "name": "finite_ndu_control_v1.js",
+      "changes": [
+        {
+          "old_line": 157,
+          "new_line": 157,
+          "removed": [
+            "          result.enum_check={count,value:T(maximum),first_state_map:firstMap,all_equal_to_dp:true};"
+          ],
+          "added": [
+            "          result.enum_check={count,value:T(maximum),first_state_map:firstMap,maximum_equal_to_dp:true};"
+          ]
+        }
+      ],
+      "added": 1,
+      "removed": 1,
+      "unchanged": 201,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "finite_ndu_checks_v1.js",
+      "changes": [
+        {
+          "old_line": 92,
+          "new_line": 92,
+          "removed": [],
+          "added": [
+            "      equal(r.enum_check.maximum_equal_to_dp,true);",
+            "      equal(Object.hasOwn(r.enum_check,\"all_equal_to_dp\"),false);"
+          ]
+        }
+      ],
+      "added": 2,
+      "removed": 0,
+      "unchanged": 156,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "FINITE_RECURSIVE_NDU_ZH.md",
+      "changes": [
+        {
+          "old_line": 3,
+          "new_line": 3,
+          "removed": [
+            "状态：SOURCE_ONLY。本文先于本包参考核冻结；没有运行新模型、资格、H 或连续时间求解器。旧 Golden14 v2、Q32 路径折叠、η=5 实验及所有失败记录均不修改。来源编号对应 SOURCE_BINDINGS.json，均为固定 Git 原文；这里的有限定理是新增证明。"
+          ],
+          "added": [
+            "状态：SOURCE_ONLY。原版证明先于 v1 参考核冻结，本版包含独立审阅后的文字修订；没有运行新模型、资格、H 或连续时间求解器。旧 Golden14 v2、Q32 路径折叠、η=5 实验及所有失败记录均不修改。来源编号对应 SOURCE_BINDINGS.json，均为固定 Git 原文；这里的有限定理是新增证明。"
+          ]
+        },
+        {
+          "old_line": 90,
+          "new_line": 90,
+          "removed": [
+            "若两个已比较的 driver \\(f\\le\\widetilde f\\) 对所有输入成立，且 p、h、Σ、投影及菜单相同，则固定 y 时 \\(A_f(y)\\le A_{\\widetilde f}(y)\\)。配合单步保序和终端排序可归纳得到整策略和最优值排序。改变菜单、预算或实际法律时不能直接套这一比较。"
+          ],
+          "added": [
+            "若两个已比较的 driver \\(f\\le\\widetilde f\\) 对所有输入成立，且 p、h、Σ、投影及菜单相同，则固定 y 时 \\(A_f(y)\\le A_{\\widetilde f}(y)\\)。配合单步保序和终端排序可归纳得到整策略和最优值排序。改变菜单、预算或实际条件分布时不能直接套这一比较。"
+          ]
+        },
+        {
+          "old_line": 153,
+          "new_line": 153,
+          "removed": [
+            "它不包含量化前真实参数/费用/终端的偏差，后者必须另加；若要推 n→∞ 收敛还需严格收缩。乘法 ties-even 单调，非负 d 与 clamp 保序；i128 乘积/加和与最终 i64 检验依旧是运行条件。参考中的 Q32 算术检查不替代 crate 的 digest/sequence/admission 资格。"
+          ],
+          "added": [
+            "它不包含量化前真实参数/费用/终端的偏差，后者必须另加；对同一组已量化参数的实数递推，向无限时域延伸须另外核实终端影响消失；累计舍入误差的统一上界还须核实折扣乘积权重的可求和性。统一严格收缩是一组充分条件，并非必要条件。例如 \\(d_i=(i+1)/(i+3)\\) 满足 \\(\\prod_{i<j}d_i=2/[(j+1)(j+2)]\\to0\\)，这些权重之和为2，但 \\(\\sup_i d_i=1\\)。量化误差上界本身不证明 Q32 无限迭代的极限存在，也不证明误差趋零。乘法 ties-even 单调，非负 d 与 clamp 保序；i128 乘积/加和与最终 i64 检验依旧是运行条件。参考中的 Q32 算术检查不替代 crate 的 digest/sequence/admission 资格。"
+          ]
+        },
+        {
+          "old_line": 180,
+          "new_line": 180,
+          "removed": [
+            "本包交付 proof→有界有理核→预定有限 checks；Root 可单次运行，核完整工作账与所有拒例。第一阶段没有真实生产 law输入，不增加模型/训练，也不借新的合成资格提升旧实验结论。实际接入须提供(1)联合 law/状态绑定、固定driver profile及整盒比较证书、所有费用和真实终端定义。当前代码的回归/固定点残差只能作为部件，不能替代这些条件。"
+          ],
+          "added": [
+            "本包交付 proof→有界有理核→预定有限 checks；Root 可单次运行，核完整工作账与所有拒例。第一阶段没有真实生产 law输入，不增加模型/训练，也不借新的合成资格提升旧实验结论。实际接入须提供(1)联合 law/状态绑定、固定driver profile及整盒比较条件的验证、所有费用和真实终端定义。当前代码的回归/固定点残差只能作为部件，不能替代这些条件。"
+          ]
+        }
+      ],
+      "added": 4,
+      "removed": 4,
+      "unchanged": 179,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "F1": "closed_at_source_v2",
+  "F2": "closed_at_source_v2",
+  "algorithm_changes": 0,
+  "new_kernel_calls": 0,
+  "unchanged_arithmetic_binding": {
+    "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "bytes": 5263,
+    "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+    "reread_in_this_delta_review": false,
+    "prior_full_review": true
+  },
+  "candidate_parse": 0,
+  "candidate_eval": 0,
+  "candidate_calls": 0,
+  "models": 0,
+  "H": 0,
+  "host_writes": 0,
+  "Git_ref_changes": 0,
+  "actual_qualification": null
+}
