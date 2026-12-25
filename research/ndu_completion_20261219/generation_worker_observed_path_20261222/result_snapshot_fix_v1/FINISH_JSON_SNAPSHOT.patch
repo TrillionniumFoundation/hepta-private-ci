@@ -1,0 +1,47 @@
+--- a/worker_build.py
++++ b/worker_build.py
+@@ -35,13 +35,21 @@
+ 
+ 
+ def finish(result, deadline, meter):
++    snapshot = None
+     try:
+         check_time(deadline)
+         result["IO_before_result"] = dict(IO)
+         result["owned_stdout_read_reservations"] = list(checks.RESERVATIONS)
+-        inputs.metadata(inputs.OUTPUT / "RESULT.json", result)
++        # Freeze the declared JSON representation before the create-only write.
++        # Tuples in observed metadata become lists here, not in the comparison.
++        serialized = (json.dumps(result, sort_keys=True, separators=(",", ":"),
++                                 allow_nan=False) + "\n").encode("utf-8")
++        require(len(serialized) <= inputs.META_BYTES - inputs.META_WRITTEN,
++                "cumulative_new_metadata_limit")
++        snapshot = json.loads(serialized)
++        inputs.metadata(inputs.OUTPUT / "RESULT.json", snapshot)
+         raw = raw_file(inputs.OUTPUT / "RESULT.json", deadline, 8 * 1024 ** 2)
+-        require(json.loads(raw) == result, "whole_result_readback")
++        require(raw == serialized and json.loads(raw) == snapshot, "whole_result_readback")
+         rows, _, _ = inventory(deadline)
+         inputs.metadata(inputs.OUTPUT / "OUTPUT_MANIFEST.json", {"files": rows})
+         final, total, meta = inventory(deadline)
+@@ -49,15 +57,16 @@
+                 all(final[k] == v for k, v in rows.items()), "complete_final_output_identity")
+         if meter is not None:
+             meter.sample(meter.assets, deadline, strict=True)
+-        print(json.dumps({"passed": result["passed"], "cases": result.get("passed_cases", 0),
++        print(json.dumps({"passed": snapshot["passed"], "cases": snapshot.get("passed_cases", 0),
+             "files": len(final), "bytes": total, "metadata_bytes": meta,
+             "result_bytes": len(raw), "result_sha256": sha256(raw).hexdigest(),
+-            "first_error": result["first_error"], "IO_after_full_readback": dict(IO)}, sort_keys=True), flush=True)
++            "first_error": snapshot["first_error"], "IO_after_full_readback": dict(IO)}, sort_keys=True), flush=True)
+         check_time(deadline)
+-        return 0 if result["passed"] else 1
++        return 0 if snapshot["passed"] else 1
+     except BaseException as exc:
++        prior = result if snapshot is None else snapshot
+         failure = {"passed": False, "prior_result_preserved": True,
+-                   "first_error": result.get("first_error") or
++                   "first_error": prior.get("first_error") or
+                    {"type": type(exc).__name__, "message": str(exc)},
+                    "late_error": {"type": type(exc).__name__, "message": str(exc)}}
+         try:
