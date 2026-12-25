@@ -1,0 +1,279 @@
+{
+  "CPU_seconds_before_final_results": 191.261471147,
+  "completed": true,
+  "counts": {
+    "alpha_cross_sum_vectors": 945,
+    "compiled_nodes": 28,
+    "compiled_vectors": 1029,
+    "deadline_forward_backward_equalities": 105,
+    "exact_action_value_equalities": 490,
+    "exact_backward_matvecs": 207,
+    "exact_backward_multiply_adds": 225423,
+    "exact_belief_Q48_enclosure_checks": 99,
+    "exact_belief_dot_calls": 30625,
+    "exact_belief_dot_multiply_adds": 111973,
+    "exact_coefficient_Q48_enclosure_checks": 33957,
+    "exact_coefficient_stream_bytes": 67122212,
+    "exact_forward_matvecs": 878,
+    "exact_forward_multiply_adds": 742962,
+    "exact_reference_value_Q48_enclosure_checks": 490,
+    "normalized_Bayes_nodes": 1015,
+    "normalized_Bayes_positive_branches": 910,
+    "normalized_rows": 1194,
+    "original_prior_constructions": 1,
+    "original_successor_calls": 26,
+    "original_successor_fee_equalities": 26,
+    "terminal_normalization_equalities": 315,
+    "verified_beliefs": 105
+  },
+  "counts_semantics": "completed point counters at the last persisted checkpoint; unfinished-root work is not represented as zero",
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "numpy": "2.4.6",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+  },
+  "independent_audit": {
+    "bytes": 3268,
+    "sha256": "1b7eabd8bc9541ccd1c1f44add8266d2b5b69f6675ece540402875054ecb9f33"
+  },
+  "new_Actor_calls": 0,
+  "new_Q48_endpoint_words": 67914,
+  "new_compiled_coefficient_scalars": 33957,
+  "new_holdout_reads": 0,
+  "new_training_gradients": 0,
+  "new_worlds": 0,
+  "original_E6_weight_updates": 0,
+  "original_scientific_result": {
+    "bytes": 7070,
+    "sha256": "5a8df3ac62a192464d88b9af526fc9f0f3cbfa5a5612660f66bedc4f80ef6c8b"
+  },
+  "peak_rss_kib": 113296,
+  "phase": "completed",
+  "privacy": "raw head coefficients, beliefs, worlds and model retained privately; this file has only source pins and aggregate qualification results",
+  "protocol": {
+    "bytes": 3662,
+    "sha256": "f9a127179ddd50f4e5c4c74791d77b052fd75c033db6a73deca7628fc515769d"
+  },
+  "roots": [
+    {
+      "all_exact_values_and_actions_equal": true,
+      "artifact": {
+        "bytes": 31281,
+        "file": "HEAD_ROOT0.private.json",
+        "sha256": "2670a3938d155b676721a70e4ef8d410af0ef1a94d2e4ad2052a2896011dac81"
+      },
+      "coefficient_absolute_bound": 24,
+      "coefficient_parts": [
+        {
+          "bytes": 79216,
+          "file": "ROOT0_PART0.q48le",
+          "first_vector": 0,
+          "sha256": "c7bb3019688e7226fbb434f766161544339f6b1eef7ffc04cb9a932915cd6891",
+          "vectors": 150
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT0_PART1.q48le",
+          "first_vector": 150,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT0_PART2.q48le",
+          "first_vector": 150,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        }
+      ],
+      "coefficient_scalars": 4950,
+      "compile_CPU_seconds": 35.239007926999996,
+      "depth": 2,
+      "exact_coefficient_stream_sha256": "38ad81c89005f8d392d37f3f8dd14058ae957b002ba02a59c5837d94ea6c1e63",
+      "exact_fraction_statistics": {
+        "coefficients": 4950,
+        "coefficients_with_either_width_above512": 4356,
+        "denominator_bytes": 5201541,
+        "denominator_max_bits": 11051,
+        "denominator_min_bits": 7,
+        "numerator_bytes": 5199881,
+        "numerator_max_bits": 11050,
+        "numerator_min_bits": 1
+      },
+      "export_verification": {
+        "F64_endpoint_owner_encoding_exact": true,
+        "complete_node_action_partition_verified": true,
+        "endpoint_pairs_verified": 4950,
+        "parts_verified": 3,
+        "vector_rows_verified": 150
+      },
+      "kernel_maximum_row_l1_change": {
+        "confusion": "1/72057594037927936",
+        "transition": "186753/2305843009213693952"
+      },
+      "label": "initial",
+      "maximum_fraction_bits": 13230,
+      "node_count": 10,
+      "physical_state": 0,
+      "qualification_CPU_seconds": 50.173282088,
+      "root_vectors_by_action": {
+        "0": 1,
+        "1": 33,
+        "2": 30,
+        "4": 1,
+        "5": 1
+      },
+      "total_root_CPU_seconds": 85.689808644,
+      "vectors": 150,
+      "verified_beliefs": 35
+    },
+    {
+      "all_exact_values_and_actions_equal": true,
+      "artifact": {
+        "bytes": 27149,
+        "file": "HEAD_ROOT1.private.json",
+        "sha256": "98001c9a71d3682f41e7a0a0371639d618f12240f43d19fe6ee99fd8499a6296"
+      },
+      "coefficient_absolute_bound": 24,
+      "coefficient_parts": [
+        {
+          "bytes": 410272,
+          "file": "ROOT1_PART0.q48le",
+          "first_vector": 0,
+          "sha256": "33af0d44d962a88c0827466dded49765aa9e4901780bf238b775ed4dcd330c1e",
+          "vectors": 777
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT1_PART1.q48le",
+          "first_vector": 777,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT1_PART2.q48le",
+          "first_vector": 777,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        }
+      ],
+      "coefficient_scalars": 25641,
+      "compile_CPU_seconds": 19.001252478999987,
+      "depth": 2,
+      "exact_coefficient_stream_sha256": "a3525f0de37293060f98e3af5b1acbcc8f70ec77f2aa53aaf33ec049e35efb5b",
+      "exact_fraction_statistics": {
+        "coefficients": 25641,
+        "coefficients_with_either_width_above512": 24222,
+        "denominator_bytes": 26352210,
+        "denominator_max_bits": 8847,
+        "denominator_min_bits": 56,
+        "numerator_bytes": 26345150,
+        "numerator_max_bits": 8847,
+        "numerator_min_bits": 53
+      },
+      "export_verification": {
+        "F64_endpoint_owner_encoding_exact": true,
+        "complete_node_action_partition_verified": true,
+        "endpoint_pairs_verified": 25641,
+        "parts_verified": 3,
+        "vector_rows_verified": 777
+      },
+      "kernel_maximum_row_l1_change": {
+        "confusion": "1/72057594037927936",
+        "transition": "186753/2305843009213693952"
+      },
+      "label": "pending",
+      "maximum_fraction_bits": 11172,
+      "node_count": 10,
+      "physical_state": 1,
+      "qualification_CPU_seconds": 55.31229089500002,
+      "root_vectors_by_action": {
+        "0": 1,
+        "1": 729,
+        "4": 1,
+        "5": 1
+      },
+      "total_root_CPU_seconds": 76.49917771,
+      "vectors": 777,
+      "verified_beliefs": 35
+    },
+    {
+      "all_exact_values_and_actions_equal": true,
+      "artifact": {
+        "bytes": 32360,
+        "file": "HEAD_ROOT2.private.json",
+        "sha256": "3a0d39ebb6a99e52e1ac66d9fa2de19183c7045d7a7a523fe975245c29fc853c"
+      },
+      "coefficient_absolute_bound": 24,
+      "coefficient_parts": [
+        {
+          "bytes": 53872,
+          "file": "ROOT2_PART0.q48le",
+          "first_vector": 0,
+          "sha256": "a88318abe97b05f508b7e892d0063160bc0403e0685f78771632381287cb28f8",
+          "vectors": 102
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT2_PART1.q48le",
+          "first_vector": 102,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        },
+        {
+          "bytes": 16,
+          "file": "ROOT2_PART2.q48le",
+          "first_vector": 102,
+          "sha256": "3e8e82e91ce66a5db504b0f023ff43a5dd415bc34cbbf2fd81342dcb8d065f1b",
+          "vectors": 0
+        }
+      ],
+      "coefficient_scalars": 3366,
+      "compile_CPU_seconds": 9.948756267999983,
+      "depth": 2,
+      "exact_coefficient_stream_sha256": "36a10e7397ca3dd8eebb620122418d1ec7513e29a3b89fdb2553fd0802b80a51",
+      "exact_fraction_statistics": {
+        "coefficients": 3366,
+        "coefficients_with_either_width_above512": 2772,
+        "denominator_bytes": 1857685,
+        "denominator_max_bits": 6811,
+        "denominator_min_bits": 56,
+        "numerator_bytes": 1857213,
+        "numerator_max_bits": 6811,
+        "numerator_min_bits": 53
+      },
+      "export_verification": {
+        "F64_endpoint_owner_encoding_exact": true,
+        "complete_node_action_partition_verified": true,
+        "endpoint_pairs_verified": 3366,
+        "parts_verified": 3,
+        "vector_rows_verified": 102
+      },
+      "kernel_maximum_row_l1_change": {
+        "confusion": "1/72057594037927936",
+        "transition": "186753/2305843009213693952"
+      },
+      "label": "broken",
+      "maximum_fraction_bits": 11165,
+      "node_count": 8,
+      "physical_state": 5,
+      "qualification_CPU_seconds": 18.813476721,
+      "root_vectors_by_action": {
+        "0": 1,
+        "1": 9,
+        "3": 33,
+        "4": 1,
+        "5": 1
+      },
+      "total_root_CPU_seconds": 28.896103315999994,
+      "vectors": 102,
+      "verified_beliefs": 35
+    }
+  ],
+  "schema": "hepta-alpha33-two-step-result-v2",
+  "scope": "new max-affine architecture; exact normalized checkpoint-word reference; not old159 repair",
+  "wall_seconds_before_final_results": 193.33858672999997
+}

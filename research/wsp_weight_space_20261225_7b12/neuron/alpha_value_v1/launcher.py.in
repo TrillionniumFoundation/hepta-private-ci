@@ -1,0 +1,53 @@
+"""Frozen private-input alpha compiler launcher; no dependency installation."""
+import os
+for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[name]='1'
+import gzip
+import hashlib
+import io
+import json
+import sys
+import zipfile
+from pathlib import Path
+PROTOCOL = None  # REPLACED_PROTOCOL
+
+
+def pin(raw):return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+
+
+def bootstrap():
+    started = False
+    try:
+        source = Path('../inputs/ALPHA_INPUT.private.zip')
+        assert not source.is_symlink() and source.stat().st_size<=4*1024**2
+        raw = source.read_bytes()
+        assert pin(raw) == PROTOCOL['input_archive']
+        folder = Path('.alpha_stage');folder.mkdir(exist_ok=False)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            assert len(archive.infolist())<=16 and sum(x.file_size for x in archive.infolist())<=8*1024**2
+            metadata = archive.read('MANIFEST.json')
+            assert pin(metadata) == PROTOCOL['input_manifest']
+            manifest = json.loads(metadata)['files']
+            assert set(archive.namelist()) == set(manifest)|{'MANIFEST.json'}
+            for name,expected in manifest.items():
+                path = Path(name);assert not path.is_absolute() and '..' not in path.parts
+                body = archive.read(name);assert pin(body)==expected and len(body)<=4*1024**2
+                target = folder/path;target.parent.mkdir(parents=True,exist_ok=True)
+                with target.open('xb') as stream:stream.write(body);stream.flush();os.fsync(stream.fileno())
+        sys.path.insert(0,str((folder/'code').resolve()))
+        import runner
+        started = True
+        return runner.main(PROTOCOL,folder)
+    except BaseException as error:
+        if not started:
+            result = dict(schema='hepta-alpha33-bootstrap-failure-v1',completed=False,
+                error=repr(error),actual_scientific_compilations=0,new_Actor_calls=0,new_gradients=0,new_worlds=0)
+            for name in ('SUMMARY.json','RESULT.json'):
+                with Path(name).open('xb') as stream:stream.write((json.dumps(result)+'\n').encode());stream.flush();os.fsync(stream.fileno())
+            for index in range(3):
+                with Path('HEAD_ROOT'+str(index)+'.private.json.gz').open('xb') as stream:
+                    stream.write(gzip.compress(b'{"completed":false,"not_started":true}\n',mtime=0));stream.flush();os.fsync(stream.fileno())
+        print(json.dumps(dict(bootstrap_or_uncaught_worker_error=repr(error),worker_started=started)),flush=True)
+        return 1
+
+
+if __name__ == '__main__':sys.exit(bootstrap())

@@ -1,0 +1,112 @@
+{
+  "CPU_seconds": 0.8081879919999999,
+  "all18_official_files_verified": true,
+  "all6_empty_parts_present": true,
+  "all9_fixed_coefficient_parts_verified": true,
+  "completed": true,
+  "conservative_abstentions": 0,
+  "counters": {
+    "complete_endpoint_pairs": 33957,
+    "complete_exported_vectors": 1029,
+    "new_Bayes_recursions": 0,
+    "new_E6_Actor_calls": 0,
+    "new_Q48_head_dot_evaluations": 29505,
+    "new_alpha_compilations": 0,
+    "new_four_corner_products": 3894660,
+    "new_native_calls": 0,
+    "new_training_gradients": 0,
+    "new_worlds": 0
+  },
+  "exact_action_certifications": 105,
+  "exact_reference_Q48_intervals_enclosed": 490,
+  "kernel_row_correction": {
+    "confusion": {
+      "changed_rows": 2,
+      "maximum_display": 1.3877787807814457e-17,
+      "maximum_exact_l1_correction": "1/72057594037927936",
+      "normalized_rows_exactly_stochastic": true,
+      "raw_rows_nonnegative": true,
+      "rows": 2
+    },
+    "transition": {
+      "changed_rows": 396,
+      "maximum_display": 8.099120332727416e-14,
+      "maximum_exact_l1_correction": "186753/2305843009213693952",
+      "normalized_rows_exactly_stochastic": true,
+      "raw_rows_nonnegative": true,
+      "rows": 396
+    }
+  },
+  "maximum_action_interval_display": 2.3447910280083306e-13,
+  "maximum_action_interval_exact_width": "33/140737488355328",
+  "maximum_root_legal_action_interval_Q48_units": 66,
+  "maximum_vector_interval_Q48_units": 70,
+  "official_one_submit_and_release_verified": true,
+  "protocol": {
+    "bytes": 3662,
+    "sha256": "f9a127179ddd50f4e5c4c74791d77b052fd75c033db6a73deca7628fc515769d"
+  },
+  "root_results": [
+    {
+      "abstentions": 0,
+      "certified_actions": 35,
+      "complete_vectors": 150,
+      "maximum_action_interval_Q48_units": 50,
+      "nodes": 10,
+      "reference_action_enclosures": 175,
+      "root": 0,
+      "root_Q48_dot_evaluations": 2310,
+      "root_action_groups": {
+        "0": 1,
+        "1": 33,
+        "2": 30,
+        "4": 1,
+        "5": 1
+      }
+    },
+    {
+      "abstentions": 0,
+      "certified_actions": 35,
+      "complete_vectors": 777,
+      "maximum_action_interval_Q48_units": 66,
+      "nodes": 10,
+      "reference_action_enclosures": 140,
+      "root": 1,
+      "root_Q48_dot_evaluations": 25620,
+      "root_action_groups": {
+        "0": 1,
+        "1": 729,
+        "4": 1,
+        "5": 1
+      }
+    },
+    {
+      "abstentions": 0,
+      "certified_actions": 35,
+      "complete_vectors": 102,
+      "maximum_action_interval_Q48_units": 66,
+      "nodes": 8,
+      "reference_action_enclosures": 175,
+      "root": 2,
+      "root_Q48_dot_evaluations": 1575,
+      "root_action_groups": {
+        "0": 1,
+        "1": 9,
+        "3": 33,
+        "4": 1,
+        "5": 1
+      }
+    }
+  ],
+  "schema": "hepta-alpha33-independent-collection-audit-v1",
+  "scientific_result": {
+    "bytes": 7070,
+    "sha256": "5a8df3ac62a192464d88b9af526fc9f0f3cbfa5a5612660f66bedc4f80ef6c8b"
+  },
+  "scope": "all frozen 105 root beliefs and all490 legal root actions; not all177 quality or whole control-tree native evaluation",
+  "source": {
+    "bytes": 11385,
+    "sha256": "125534ef7c398be0695da13da7f71d30c5b856f6c6202200eca1e1e6dfc79d8d"
+  },
+  "source_and_input_closure_verified": true
+}

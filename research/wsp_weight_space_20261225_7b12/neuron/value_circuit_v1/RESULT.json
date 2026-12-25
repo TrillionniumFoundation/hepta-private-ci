@@ -1,0 +1,60 @@
+{
+  "schema": "hepta-value-circuit-qualification-v1",
+  "completed": true,
+  "protocol_sha256": "ce40c83f13f5d7eadeee55399679ffdedc490f2b510f62c5921803fce4c2421f",
+  "source_sha256": "a446126e40c0eb5fc27885b583ed76fae9d4f21de9c72cc90e504b2f06f50017",
+  "belief_grid_points": 15,
+  "depth": 2,
+  "all_legal_action_equalities": 75,
+  "positive_homogeneity_checks": 15,
+  "zero_mass_passed": true,
+  "Bellman_telescoping_and_regret_checks": 15,
+  "Q48_interval_checks": 45,
+  "maximum_interval_width": {
+    "numerator": "1",
+    "denominator": "281474976710656",
+    "display": 3.552713678800501e-15
+  },
+  "trajectory_coupling_checks": 15,
+  "raw_terminal_algebra": {
+    "error": {
+      "numerator": "85017627",
+      "denominator": "68719476736",
+      "display": 0.0012371693010209128
+    },
+    "bound": {
+      "numerator": "3148801",
+      "denominator": "1073741824",
+      "display": 0.0029325494542717934
+    }
+  },
+  "E6_previous_audit_reuse": {
+    "sha256": "a03916f99940f4b9c780c671fa7b797f09d6e891eaa1687574de396f0c95e712",
+    "tables": 12,
+    "maximum_exact_row_L1_correction": {
+      "numerator": "186753",
+      "denominator": "2305843009213693952",
+      "display": 8.099120332727416e-14
+    },
+    "six_step_unit_terminal_raw_word_product_bound": {
+      "numerator": "73041135300186490996827958697169406675059844623099082559181172894504020328199429367743940813052161",
+      "denominator": "150306725297525326584926758194517569752043683130132471725266622178061377607334940381676735896625196994043838464",
+      "display": 4.859472199637433e-13
+    },
+    "is_probability_TV_bound": false,
+    "includes_F64_operations": false,
+    "includes_policy_or_Bayes_error": false
+  },
+  "counts": {
+    "factored_nodes": 2120,
+    "bayes_nodes": 315,
+    "flat_vectors": 447,
+    "exact_dot_calls": 14136,
+    "kernel_propagations": 2541
+  },
+  "new_model_forwards": 0,
+  "new_checkpoint_candidates": 0,
+  "new_holdout_reads": 0,
+  "scientific_scope": "synthetic algebra qualification plus prior-audit arithmetic",
+  "CPU_seconds": 0.143993668
+}
