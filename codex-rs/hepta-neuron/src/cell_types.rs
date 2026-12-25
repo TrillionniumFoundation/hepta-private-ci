@@ -360,6 +360,8 @@ pub enum CellExecutionError {
     OperationAlreadyCommitted,
     InferencePending,
     InferenceNotAdmitted,
+    PartitionDormant,
+    PartitionRetired,
     UnmeasuredQueueCost,
     JournalCorrupt,
     AcknowledgedHistoryMissing,

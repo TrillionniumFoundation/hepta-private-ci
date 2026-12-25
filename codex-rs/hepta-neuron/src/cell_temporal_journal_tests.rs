@@ -432,3 +432,6 @@ fn temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_a
     );
     assert_eq!((model.calls, model.reads, encoder.0.get()), (1, 0, 1));
 }
+
+#[path = "cell_temporal_mem_tests.rs"]
+mod memory;

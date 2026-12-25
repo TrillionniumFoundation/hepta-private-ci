@@ -11,7 +11,12 @@ use codex_hepta_types::StableId;
 
 use crate::cell_types::*;
 
+#[path = "cell_owner_split.rs"]
+mod split;
+pub(crate) use split::SplitOwnerDelta;
+
 struct Partition<K: CellKernelV1> {
+    lifecycle: split::Lifecycle,
     snapshot: CellOwnerSnapshotV1<K>,
     receipts: Vec<CellDecisionReceiptV1>,
     pending: Option<CellInferenceAdmissionV1<K>>,
@@ -62,6 +67,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             return Err(CellExecutionError::CapacityExceeded);
         }
         self.partitions.push(Partition {
+            lifecycle: split::Lifecycle::Active,
             snapshot: CellOwnerSnapshotV1 {
                 scope,
                 definition_digest,
@@ -84,6 +90,34 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .sum()
     }
 
+    /// Borrow a completed partition without cloning a pending admission or state.
+    /// The caller must still validate current checkpoint, definition and witness.
+    pub(crate) fn current_parts(
+        &self,
+        scope: &CellScopeV1,
+        operation_id: &StableId,
+        request_digest: Digest32,
+    ) -> Result<(&CellOwnerSnapshotV1<K>, &CellDecisionReceiptV1), CellExecutionError> {
+        let partition = self
+            .partitions
+            .iter()
+            .find(|partition| &partition.snapshot.scope == scope)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        if partition.pending.is_some() {
+            return Err(CellExecutionError::InferencePending);
+        }
+        let receipt = partition
+            .receipts
+            .iter()
+            .find(|receipt| &receipt.operation_id == operation_id)
+            .ok_or(CellExecutionError::OperationConflict)?;
+        if receipt.semantic_request_digest != request_digest {
+            return Err(CellExecutionError::OperationConflict);
+        }
+        Ok((&partition.snapshot, receipt))
+    }
+
     pub(crate) fn check_host_queue_age(
         &self,
         scope: &CellScopeV1,
@@ -96,6 +130,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         let pending = partition
             .pending
             .as_ref()
@@ -122,6 +157,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| p.snapshot.scope == admission.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if let Some(receipt) = partition
             .receipts
             .iter()
@@ -173,6 +209,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| p.snapshot.scope == proposal.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if let Some(receipt) = partition
             .receipts
             .iter()
@@ -232,6 +269,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if partition.pending.is_some() {
             return Err(CellExecutionError::InferencePending);
         }
@@ -286,11 +324,13 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
         &self,
         scope: &CellScopeV1,
     ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
-        self.partitions
+        let partition = self
+            .partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
-            .map(|p| p.pending.clone())
-            .ok_or(CellExecutionError::ScopeMismatch)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        Ok(partition.pending.clone())
     }
 
     fn record_host_queue_age(
@@ -322,6 +362,7 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         match partition
             .receipts
             .iter()
@@ -345,11 +386,13 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
     }
 
     fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
-        self.partitions
+        let partition = self
+            .partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
-            .map(|p| p.snapshot.clone())
-            .ok_or(CellExecutionError::ScopeMismatch)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        Ok(partition.snapshot.clone())
     }
 
     fn commit(
@@ -387,6 +430,7 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         match partition
             .receipts
             .iter()
