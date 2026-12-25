@@ -1,0 +1,96 @@
+hia-asm.v1 hepta.hia.program.v8 offspring_step
+exports(offspring_step)
+fn offspring_step(x:u64,m:u64,z:u64,pair:u64,tau:u64,policy:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,m:u64,z:u64,pair:u64,tau:u64,policy:u64)
+  max:u64 = const() {"value":268435456}
+  field:u64 = const() {"value":536870911}
+  width:u64 = const() {"value":29}
+  maxmask:u64 = const() {"value":255}
+  w:u64 = bit.and(pair,field)
+  previous:u64 = int.shr.checked(pair,width)
+  limit:u64 = bit.and(policy,field)
+  mask:u64 = int.shr.checked(policy,width)
+  ap:bool = compare.le(previous,max)
+  ak:bool = compare.le(mask,maxmask)
+  extra:bool = bool.and(ap,ak)
+  zero:u64 = const() {"value":0}
+  ceiling:u64 = const() {"value":15}
+  ax:bool = compare.le(x,max)
+  am:bool = compare.le(m,max)
+  az:bool = compare.le(z,max)
+  aw:bool = compare.le(w,max)
+  at:bool = compare.le(tau,ceiling)
+  pos:bool = compare.gt(tau,zero)
+  al:bool = compare.le(limit,max)
+  active:bool = bool.and(at,pos)
+  a:bool = bool.and(ax,am)
+  b:bool = bool.and(az,aw)
+  c:bool = bool.and(active,al)
+  ab:bool = bool.and(a,b)
+  bound:bool = bool.and(ab,c)
+  ok:bool = bool.and(bound,extra)
+  branch ok both(x,m,z,w,tau,limit,previous,mask) fail()
+block both(now:u64,last:u64,first:u64,second:u64,t:u64,radius:u64,prev:u64,ban:u64)
+  above:bool = compare.gt(now,last)
+  hi:u64 = select(above,now,last)
+  lo:u64 = select(above,last,now)
+  gap:u64 = int.sub.checked(hi,lo)
+  large:bool = compare.gt(gap,radius)
+  double:u64 = int.add.checked(radius,radius)
+  far:bool = compare.gt(gap,double)
+  stayup:bool = compare.le(now,prev)
+  staydown:bool = compare.le(prev,now)
+  oldup:bool = compare.gt(first,last)
+  olddown:bool = compare.lt(first,last)
+  clear:u64 = const() {"value":0}
+  unit:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  firstbit:u64 = select(far,unit,clear)
+  uflag:u64 = select(stayup,two,clear)
+  dflag:u64 = select(staydown,two,clear)
+  secondbit:u64 = select(above,uflag,dflag)
+  utag:u64 = select(oldup,four,clear)
+  dtag:u64 = select(olddown,four,clear)
+  thirdbit:u64 = select(above,utag,dtag)
+  low:u64 = int.add.checked(firstbit,secondbit)
+  index:u64 = int.add.checked(low,thirdbit)
+  shifted:u64 = int.shr.checked(ban,index)
+  blocked:u64 = bit.and(shifted,unit)
+  allow:bool = compare.eq(blocked,clear)
+  write:bool = bool.and(large,allow)
+  latest:u64 = select(write,now,last)
+  one:u64 = const() {"value":1}
+  den:u64 = int.add.checked(t,one)
+  half:u64 = const() {"value":134217728}
+  cut:u64 = int.mul.checked(half,den)
+  u:u64 = int.mul.checked(t,first)
+  v:u64 = int.mul.checked(t,second)
+  n:u64 = int.add.checked(u,latest)
+  p:u64 = int.add.checked(v,first)
+  q:u64 = int.div.checked(n,den)
+  s:u64 = int.div.checked(p,den)
+  nq:u64 = int.mul.checked(q,den)
+  ps:u64 = int.mul.checked(s,den)
+  neg:bool = compare.lt(n,cut)
+  neg2:bool = compare.lt(p,cut)
+  frac:bool = compare.lt(nq,n)
+  frac2:bool = compare.lt(ps,p)
+  up:bool = bool.and(neg,frac)
+  up2:bool = bool.and(neg2,frac2)
+  nil:u64 = const() {"value":0}
+  adjust:u64 = select(up,one,nil)
+  adjust2:u64 = select(up2,one,nil)
+  zz:u64 = int.add.checked(q,adjust)
+  ww:u64 = int.add.checked(s,adjust2)
+  base:u64 = const() {"value":536870912}
+  flag:u64 = const() {"value":288230376151711744}
+  tag:u64 = select(write,flag,nil)
+  offset:u64 = int.mul.checked(ww,base)
+  code:u64 = int.add.checked(offset,zz)
+  packed:u64 = int.add.checked(code,tag)
+  ret(packed)
+block fail()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
