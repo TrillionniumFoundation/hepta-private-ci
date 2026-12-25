@@ -259,3 +259,31 @@ fn run_git_process_fixture() -> std::io::Result<()> {
     }
     Ok(())
 }
+
+#[cfg(windows)]
+#[tokio::test]
+async fn failed_git_job_creation_does_not_start_an_uncontained_process() {
+    let mut command = Command::new(std::env::current_exe().expect("locate Git test binary"));
+    command.arg("--list");
+    let failed_job = Err(std::io::Error::new(
+        std::io::ErrorKind::PermissionDenied,
+        "injected Git job creation failure",
+    ));
+
+    let result = super::spawn_git_command_with_job(&mut command, failed_job);
+
+    assert!(result.is_none());
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn failed_contained_git_spawn_returns_no_process() {
+    let temp_dir = tempfile::tempdir().expect("create temp dir");
+    let mut command = Command::new(std::env::current_exe().expect("locate Git test binary"));
+    command.current_dir(temp_dir.path().join("missing-working-directory"));
+    let job = codex_utils_pty::JobObject::create().expect("create Git containment job");
+
+    let result = super::spawn_git_command_with_job(&mut command, Ok(job));
+
+    assert!(result.is_none());
+}

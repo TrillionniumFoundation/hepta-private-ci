@@ -1,11 +1,18 @@
 mod operation_receipt;
 mod operation_registry;
+mod semantic_observation;
 
 use operation_receipt::PendingScript;
 use operation_receipt::TerminalReceipt;
 use operation_receipt::advance_page_generation;
 use operation_receipt::operation_receipt;
 use operation_registry::OperationRegistry;
+use semantic_observation::AdmittedObservation;
+use semantic_observation::MAX_SEMANTIC_OBSERVATION_BYTES;
+use semantic_observation::MIN_SEMANTIC_OBSERVATION_BYTES;
+use semantic_observation::ObservationState;
+use semantic_observation::semantic_snapshot_script;
+use semantic_observation::validate_action_target;
 
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -222,6 +229,7 @@ struct Browser {
     seen_load_revision: u64,
     reserved_load_revision: Option<u64>,
     operations: OperationRegistry,
+    observations: ObservationState,
 }
 
 impl Browser {
@@ -263,6 +271,7 @@ impl Browser {
             seen_load_revision: 0,
             reserved_load_revision: None,
             operations: OperationRegistry::new(),
+            observations: ObservationState::default(),
         };
         let deadline = Instant::now() + Duration::from_secs(5);
         while !browser.current_load_is_complete() {
@@ -320,14 +329,26 @@ impl Browser {
         .ok_or_else(|| "current document has no HTTP(S) origin".to_string())
     }
 
-    fn observe(&mut self) -> Result<Value, String> {
+    fn observe(&mut self, observation_budget: usize) -> Result<Value, String> {
+        self.observations.invalidate();
         self.pump()?;
         let document = self.current_document()?;
-        Ok(json!({
-            "pageGeneration": document.page_generation,
-            "documentDigest": document.digest,
-            "origin": document.origin,
-        }))
+        if !self.allowed_origins.contains(&document.origin) {
+            return Err("current document origin is outside the admitted set".to_string());
+        }
+        if observation_budget < MIN_SEMANTIC_OBSERVATION_BYTES {
+            return Err(format!(
+                "observationBudget must be at least {MIN_SEMANTIC_OBSERVATION_BYTES} bytes"
+            ));
+        }
+        let budget = observation_budget.min(MAX_SEMANTIC_OBSERVATION_BYTES);
+        let observation =
+            self.evaluate_json(semantic_snapshot_script(budget), Duration::from_secs(5))?;
+        self.pump()?;
+        if self.current_document().ok().as_ref() != Some(&document) {
+            return Err("document changed during semantic observation".to_string());
+        }
+        self.observations.admit(document, observation, budget)
     }
 
     fn dispatch(&mut self, frame: &Frame) -> Result<Value, String> {
@@ -356,25 +377,63 @@ impl Browser {
         // or evaluation error must not turn a later duplicate into redispatch.
         self.operations
             .reserve(operation_id, &frame.payload_digest)?;
+        // Unsupported typed capabilities retain their existing explicit failure.
+        if matches!(kind, "credential" | "upload" | "download") {
+            return self.finish_operation_observation(
+                operation_id,
+                &failed(kind, "capability_not_connected"),
+            );
+        }
+        let (physical_payload, snapshot) =
+            self.prepare_observed_source(&frame.payload, action, kind)?;
+        let guarded_script = |script: String| {
+            snapshot
+                .as_ref()
+                .ok_or_else(|| "page-local action lacks a semantic observation".to_string())?
+                .guard_script(&script)
+        };
+        // A fresh observation is required for each new effect. Original
+        // operation replays return above and never consume another snapshot.
+        self.observations.invalidate();
         let (receipt, pending_navigation) = match kind {
-            "navigate" => self.navigate(operation_id, action, &frame.payload)?,
+            "navigate" => self.navigate(operation_id, action, &physical_payload)?,
             "click" => (
-                self.fixed_script(operation_id, fixed_click(action)?, kind, &frame.payload)?,
+                self.fixed_script(
+                    operation_id,
+                    guarded_script(fixed_click(action)?)?,
+                    kind,
+                    &physical_payload,
+                )?,
                 None,
             ),
             "type" => (
-                self.fixed_script(operation_id, fixed_type(action)?, kind, &frame.payload)?,
+                self.fixed_script(
+                    operation_id,
+                    guarded_script(fixed_type(action)?)?,
+                    kind,
+                    &physical_payload,
+                )?,
                 None,
             ),
             "focus" => (
-                self.fixed_script(operation_id, fixed_focus(action)?, kind, &frame.payload)?,
+                self.fixed_script(
+                    operation_id,
+                    guarded_script(fixed_focus(action)?)?,
+                    kind,
+                    &physical_payload,
+                )?,
                 None,
             ),
             "scroll" => (
-                self.fixed_script(operation_id, fixed_scroll(action)?, kind, &frame.payload)?,
+                self.fixed_script(
+                    operation_id,
+                    guarded_script(fixed_scroll(action)?)?,
+                    kind,
+                    &physical_payload,
+                )?,
                 None,
             ),
-            "wait" => (self.wait(action, &frame.payload)?, None),
+            "wait" => (self.wait(action, &physical_payload)?, None),
             "credential" | "upload" | "download" => {
                 (failed(kind, "capability_not_connected"), None)
             }
@@ -385,6 +444,35 @@ impl Browser {
             .ok_or_else(|| "operation disappeared during dispatch".to_string())?
             .pending_navigation = pending_navigation;
         self.finish_operation_observation(operation_id, &receipt)
+    }
+
+    fn prepare_observed_source(
+        &mut self,
+        payload: &Value,
+        action: &Map<String, Value>,
+        kind: &str,
+    ) -> Result<(Value, Option<AdmittedObservation>), String> {
+        self.pump()?;
+        if kind == "navigate"
+            && self.page_generation == 0
+            && navigation_source_matches(0, None, payload)
+        {
+            return Ok((payload.clone(), None));
+        }
+        let document = self.current_document()?;
+        let admitted = self.observations.prepare(&document, payload)?;
+        let observation = self.evaluate_json(
+            semantic_snapshot_script(admitted.budget),
+            Duration::from_secs(5),
+        )?;
+        validate_safe_json(&observation, 0)?;
+        self.pump()?;
+        if self.current_document().ok().as_ref() != Some(&document) {
+            return Err("document changed during action-surface revalidation".to_string());
+        }
+        admitted.verify_surface(&observation)?;
+        validate_action_target(action, &observation)?;
+        Ok((admitted.physical_payload(payload)?, Some(admitted)))
     }
 
     fn navigate(
@@ -586,6 +674,32 @@ impl Browser {
         }
     }
 
+    fn evaluate_json(&mut self, script: String, timeout: Duration) -> Result<Value, String> {
+        let result = Rc::new(RefCell::new(None));
+        let callback_result = result.clone();
+        self.webview.evaluate_javascript(script, move |value| {
+            *callback_result.borrow_mut() = Some(value);
+        });
+        let deadline = Instant::now() + timeout;
+        loop {
+            self.pump()?;
+            if let Some(value) = result.borrow_mut().take() {
+                return match value {
+                    Ok(JSValue::String(value)) => serde_json::from_str(&value)
+                        .map_err(|error| format!("semantic observation JSON invalid: {error}")),
+                    Ok(_) => {
+                        Err("semantic observation script returned an unexpected value".to_string())
+                    }
+                    Err(error) => Err(format!("semantic observation evaluation failed: {error:?}")),
+                };
+            }
+            if Instant::now() >= deadline {
+                return Err("semantic observation evaluation timed out".to_string());
+            }
+            thread::sleep(Duration::from_millis(2));
+        }
+    }
+
     fn reconcile(&mut self, frame: &Frame) -> Result<Value, String> {
         let operation_id = string_field(&frame.payload, "operationId")?;
         let prior = self
@@ -728,7 +842,18 @@ fn run() -> Result<(), String> {
                     "observe" => browser
                         .as_mut()
                         .ok_or_else(|| "worker is not started".to_string())?
-                        .observe(),
+                        .observe(
+                            frame
+                                .payload
+                                .get("observationBudget")
+                                .and_then(Value::as_u64)
+                                .filter(|value| *value <= MAX_SAFE_INTEGER)
+                                .ok_or_else(|| {
+                                    "observe.observationBudget must be a safe integer".to_string()
+                                })?
+                                .min(MAX_SEMANTIC_OBSERVATION_BYTES as u64)
+                                as usize,
+                        ),
                     "dispatch" => browser
                         .as_mut()
                         .ok_or_else(|| "worker is not started".to_string())?

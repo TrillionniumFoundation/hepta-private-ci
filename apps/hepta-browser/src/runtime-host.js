@@ -18,6 +18,7 @@ import {
   stableId,
 } from "./runtime-contract.js";
 import { callWithDeadline, exclusive } from "./runtime-boundary.js";
+import { normalizePageObservation } from "./semantic-observation.js";
 
 export class BrowserProfileHost {
   #driver;
@@ -182,6 +183,8 @@ export class BrowserProfileHost {
           processId,
           pageGeneration: 0,
           documentDigest: null,
+          observationRevision: 0,
+          physicalDocumentDigest: null,
           allowedOrigins,
           effectGrants,
           operations: new Map(),
@@ -273,18 +276,23 @@ export class BrowserProfileHost {
         ),
         "driver page observation",
       );
-      const pageGeneration = positiveInteger(
-        observed.pageGeneration,
-        "pageGeneration",
-      );
-      if (pageGeneration <= state.pageGeneration) {
-        throw new TypeError("page generation did not advance");
-      }
-      const documentDigest = digest(observed.documentDigest, "documentDigest");
-      const origin = canonicalOrigin(observed.origin);
+      const snapshot = normalizePageObservation(observed, state, observationBudget);
+      const { pageGeneration, documentDigest, origin } = snapshot;
+      const semanticFields = snapshot.observationRevision === undefined
+        ? {}
+        : {
+            physicalDocumentDigest: snapshot.physicalDocumentDigest,
+            observationRevision: snapshot.observationRevision,
+            semanticDigest: snapshot.semanticDigest,
+            semanticObservation: snapshot.semanticObservation,
+          };
       const originAllowed = state.allowedOrigins.has(origin);
       state.pageGeneration = pageGeneration;
       state.documentDigest = originAllowed ? documentDigest : null;
+      if (snapshot.observationRevision !== undefined) {
+        state.observationRevision = snapshot.observationRevision;
+        state.physicalDocumentDigest = snapshot.physicalDocumentDigest;
+      }
       return freezeResult({
         kind: "PageObservationV1",
         profileId: state.profileId,
@@ -292,6 +300,7 @@ export class BrowserProfileHost {
         profileGeneration: state.generation,
         pageGeneration,
         documentDigest,
+        ...semanticFields,
         origin,
         originAllowed,
         quarantined: !originAllowed,
@@ -868,6 +877,8 @@ export class BrowserProfileHost {
       ...state,
       pageGeneration: durable.pageGeneration,
       documentDigest: durable.documentDigest,
+      // Recovery validates the retained identity, not a new observation admission.
+      observationRevision: 0,
       allowedOrigins: new Set([durable.destinationOrigin]),
       effectGrants: new Map([
         [

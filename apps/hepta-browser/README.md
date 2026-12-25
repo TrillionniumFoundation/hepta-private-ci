@@ -13,6 +13,18 @@ The code in this package does **not** by itself prove that a Servo artifact exis
 
 Typed runtime actions are closed-world and bounded. Current action kinds are `navigate`, `click`, `type`, `credential`, `upload`, `focus`, `scroll`, `wait` and `download`. Credential and upload actions carry only `credentialRef` / `fileRef` plus bounded metadata; raw secret bytes and ambient filesystem paths are rejected as unknown fields.
 
+These nine kinds describe accepted typed input. The current Servo worker dispatches six kinds; `credential`, `upload` and `download` return an explicit failed `capability_not_connected` result. Keeping their input contract does not claim that those three execution capabilities are connected.
+
+## Observation snapshots
+
+A semantic page observation keeps physical navigation identity separate from observation identity. `pageGeneration` advances on a load; observing the same document does not fabricate another load. A worker-local `observationRevision` advances on every successful semantic observation, including repeated observations of one physical page. Both are positive safe integers on the wire.
+
+The response carries `physicalDocumentDigest`, the original physical document identity, and bounded `semanticObservation` data. The Node host verifies `semanticDigest` from the canonical worker JSON of that data. It also verifies `documentDigest` from canonical worker JSON with the exact fields `schema: "hepta.browser.observation-snapshot.v1"`, `origin`, `pageGeneration`, `physicalDocumentDigest`, `observationRevision` and `semanticDigest`. A physical generation may stay unchanged, but cannot regress; the observation revision must increase, and the same physical generation cannot acquire another physical digest. The semantic JSON is copied, frozen and limited to the smaller of the caller's observation budget and 262,144 bytes.
+
+A new action after a semantic observation must supply `expectedDocumentDigest` equal to that snapshot's `documentDigest`. The navigation bridge carries it from the admitted page. A newer observation invalidates stale new-action input even when physical generation is unchanged. The worker independently revalidates the snapshot and actual document before effect admission; the Node check alone does not establish that the DOM remained unchanged.
+
+Replay and reconciliation keep the original stored request and document. An explicitly supplied expected digest must match that stored digest; an older retained request may omit the added field. Recovery does not use the current observation to invent a new request or authorize redispatch. The existing request-semantics fields and `operation-receipt.v1` remain unchanged; the receipt's observed document digest continues to describe physical document identity. A legacy observation retains its original strictly advancing page-generation contract until semantic mode begins, after which downgrade is rejected.
+
 ## Effect correctness
 
 `BrowserProfileHost` serializes profile mutations and reserves an operation identity before dispatch. Final-use authority is expressed as `authority.withVerifiedUse(request, callback)`: durable intent fsync and local worker dispatch execute inside that fence. A concurrent retry therefore cannot race a revocation or dispatch the same operation twice.
