@@ -1,6 +1,34 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V42 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V43 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V43 当前增量：终点硬门、有限罚项与完整策略组合
+
+同μ600的保存终点现已完成P1078/C512独立验收。H 1a2acf93df3-d253-260d8退出0、完整持久终态、1053/0字节双EOF；10项有限例通过，随后原512个顶点全部按保存binary64值的精确有理数重算。五份原件共426763 B已全文核收并发表6b4a55e。[实际验收](same_mu_fixed_training_20261222/saved_endpoint_execution_v1/actual_v1/ROOT_REVIEW.json)。
+
+| C512全部同μ顶点 | 最大增量 | 实际结论 |
+| --- | ---: | --- |
+| moment eta5 | −0.011428519791846186 | 512个顶点全负 |
+| negative quality | −0.008992271945215246 | 512个顶点全负 |
+| pixel | +0.0004188863047350484 | 512个顶点全正，硬门失败 |
+| MAC/18000 | +0.0024014326214287485 | 512个顶点全正，硬门失败 |
+| raw MAC | +43.22578718571748 | 512个顶点全正，单列保留 |
+
+同μ最坏CE增益的保存moment有理界约为[0.012481306693605103, 0.01331206662496454]。这确认效用/质量改善与pixel/MAC违规同时存在；不认证原exp正确舍入，不把执行退出0记成constraints_accepted=true。
+
+有限总L1对偶帽的内层精确值为F+Γ·max(0,max g)。Root独立复算Γ=1下当前违规点相对baseline的罚目标差为−10514544679816605131155/1272677767133369385091072，约−0.008261749322061302；内层即使求完也偏好此点。两点打平Γ约4.440341922708586，仅是两个保存点的比较，不是λ*范数界、全局精确罚阈值或调参建议。有限全局乘子与修复误差界的充分条件、无有限阈值反例、完整law混合、有限目录LP及对偶无改善判据已发表b5301b0f；16项固定有理手算和原保存字段重放实际通过。[完整推导与源](same_mu_fixed_training_20261222/penalty_mixture_finite_lp_v1/PENALTY_MIXTURE_AND_FINITE_POLICY_LP_ZH.md)。
+
+在同一完整law和费用定义下，baseline与当前候选按常数根抽签混合的约束增量正比于候选权重；任何正权重仍违反当前pixel/MAC。下一步先认证原mean600、full-root600、raw-selected600、CV-n1/n2、sameμ600的共同P/C和完整保存列，才做有限七列恢复。新选择/调度成本若影响净回报，必须同时重算moment与成本列；表层LP不等于物理q+或全神经网络全局最优。
+
+HIA v3实际13/13项通过：9个查询为5 UNSAT、4 SAT、0 UNKNOWN，SAT用于预设反例；原28假设、20秒单query和64 rewrite帽保持。T05外部字节与T06完整返回槽归约分别约0.694秒、0.922秒UNSAT。21个原件429442 B全部全文核收，原source/compiler/input/inherited首末相等，f3的39件原证据619419 B两遍全字节相等。发表faf9dc2f。[完整实际](affine_publish_tail_20261222/v3/actual_v1/ROOT_REVIEW.json)。这闭合指定同image尾段及返回分量，不证明f0可达、全affine流程、硬件ISA或生产部署。
+
+六条固定物理ray的12份选定原件/每profile已全文核收，old与sharp各完成3102次真实forward、1986174720 linear MAC、0新增reverse；历史9216次方向reverse费用仍保留。三个seed的原五门与新增同μ四门都通过，CE增益约2.6e−13至6.5e−12，sharp约为old四倍但绝对值很小；平均conditional CE均为负，逐输入不利行完整保留。不同seed的C512不能拼作1103/P1078候选列。发表f818bbf8。[六ray对照](fixed_endpoint_six_rays_20261222/actual_v1/README_ZH.md)。
+
+worker v7源码57件1781759 B与实际AUTH已全部逐字核收，完整源发表df86e9ee。唯一H 1a2ad0c387d-d253-262d4实际退出1、完整持久终态、405/0双EOF；首错original_installed_compiler_profile，收尾另记compiler_after。0条Cargo/owned命令、0/40项当前案例；104个固定源首末同，旧失败和cadence证据同，旧cache1278项完整。原两次当前snapshot没有保存，不能从错误字符串认定哪项内容或metadata变化。完整RESULT1186251 B以三片无损原文保留，实际发表25446c3b；后继只读快照正在定位差异。[v7实际失败](generation_worker_observed_path_20261222/revision_07_actual_v1/ROOT_REVIEW.json)。
+
+音频identity四项和Python十项原实际保持；薄AudioOwnerDriver→原GenerationWorker调用模块及专属四项已有最小源码，未编入v7的40项。新增编译将独立记录artifact与四项结果；真实完整权重、模型调用与云授权仍未闭合。既有Colab正常接口报告AUTH_KEYRING_LOCKED，Kaggle未知提交不重放；本节不声称云端训练已经成功。
+
+当前并行推进：末次dual/完整journal只读诊断、同P/C六arm保存列与有限组合恢复、编译器快照差分和原worker40项、真实音频Owner接线，以及一般递归NDU的时间一致性与状态增广。共同encoder/decoder、动态全模态闭环、同预算端到端优势和剩余全仓语义审计继续开放。以下V42及更早内容保留历史时点，当前以V43及其原件为准。
 
 ## V42 当前增量：同 μ 训练已执行，完整硬门与联合运行继续推进
 
