@@ -2,6 +2,24 @@ use pretty_assertions::assert_eq;
 
 use super::ParsedSkillFrontmatter;
 use super::parse_skill_frontmatter_metadata;
+use super::repair_frontmatter_scalar_fields;
+
+#[test]
+fn repair_preserves_yaml_structure_while_quoting_unrelated_prose() {
+    for scalar in [
+        "!!str text: detail",
+        "&label text: detail",
+        "*label text: detail",
+    ] {
+        let source = format!("description: {scalar}\nargument-hint: input: details");
+        assert_eq!(
+            repair_frontmatter_scalar_fields(&source),
+            Some(format!(
+                "description: {scalar}\nargument-hint: 'input: details'"
+            ))
+        );
+    }
+}
 
 #[test]
 fn parses_repairs_and_sanitizes_frontmatter() {

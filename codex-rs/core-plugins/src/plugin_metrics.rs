@@ -77,7 +77,8 @@ pub(crate) fn load_plugin_metrics_operations(
     // Validate duplicate mapping keys in the original document before typed
     // schema conversion, including keys nested below ignored values.
     codex_utils_yaml::validate(std::str::from_utf8(&contents).ok()?).ok()?;
-    let manifest: AnalyticsManifest = codex_utils_yaml::from_slice(&contents).ok()?;
+    let manifest: AnalyticsManifest =
+        codex_utils_yaml::from_slice_with_strict_tags(&contents).ok()?;
     validate_manifest(manifest, plugin_root)
 }
 
