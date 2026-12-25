@@ -1,10 +1,10 @@
 {
   "schema": "hepta.multimodal-output-portfolio.blockers.v1",
-  "observed_at_utc": "2026-12-25T12:31:47Z",
+  "observed_at_utc": "2026-12-25 14:32:51 UTC",
   "base_main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
-  "last_observed_research_head": "65f366d8fdfb29cb6cbd56bc40bbb1cf555be9a5",
-  "ci_observation_at_utc": "2026-12-25T12:31:47Z",
-  "ci_observation_head": "65f366d8fdfb29cb6cbd56bc40bbb1cf555be9a5",
+  "last_observed_research_head": "a5beece67f4a6a9c8f130d7dbe45bfd12d37eb41",
+  "ci_observation_at_utc": "2026-12-25T14:29:29Z",
+  "ci_observation_head": "bb54ecc552673217187653f366c7cb8f9cb4c265",
   "objective": "Encoder-conditioned Hepta generation controlled by global NDU under a dynamic output and compute portfolio",
   "all_original_blockers_closed": false,
   "twenty_hours_continuous_research_claimed": false,
@@ -14,10 +14,12 @@
     {
       "id": "repository_scope",
       "status": "partially_reviewed",
-      "observed": "18,326 main tree leaves and 5,916 head references inventoried; 55 initial main files and additional relevant dependencies reviewed",
+      "observed": "18,326 fixed-main tree leaves and 5,916 head references inventoried. Relevant implementations, source manifests, callers and actual execution artifacts reviewed; no every-line or every-branch claim. Forty registry source roots exist; two registry production_implementation flags differ from module-map deployment fields.",
       "exit": "Explicit coverage of all research-critical implementations, callers, artifacts and failure paths; tree inventory is not every-line review",
       "evidence": [
-        "learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json"
+        "learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json",
+        "audit_20261225_418/MAIN_TREE_RECEIPT.json",
+        "audit_20261225_root/MODULE_STATUS_FIELD_RECONCILIATION.json"
       ]
     },
     {
@@ -52,24 +54,26 @@
     },
     {
       "id": "corrected_all_eight_empirical_benefit",
-      "status": "seed17_complete_negative_seed71_active",
-      "observed": "Seed17 all16 models and117 actual validation candidates complete; static winner CE0.7862100733801727 work3, no gain over strongest static. Even the fixed warm joint target-informed path ceiling0.7830981991411834 is lower. Seed71 original Colab training continues; no confirmation.",
+      "status": "both_seeds_completed_no_dynamic_net_gain",
+      "observed": "All 32 models (64 original segments, 240 new updates each) and 117 actual validation candidates per seed completed. Static winners: seed17 warm_static_B/static_Emit CE 0.7862100733801727; seed71 warm_joint/static_Emit CE 0.7980209833290968. Original costs and all candidates retained; no current 517-example confirmation.",
       "exit": "Complete all trajectories, 117 validation candidates per seed, actual PNG/token laws, original training costs and fixed selection; assess benefit from the retained results",
       "evidence": [
         "hepta_all_boundary_control_20261225/ALL_BOUNDARY_PROTOCOL.json",
         "hepta_all_boundary_control_20261225/results/runtime_execution_v1",
-        "hepta_all_boundary_control_20261225/results/validation_seed17/ORIGINAL_ARCHIVE.json",
-        "route_envelope_20261225/RESULTS_ZH.md"
+        "hepta_all_boundary_control_20261225/results/validation_seed17",
+        "route_envelope_20261225/RESULTS_ZH.md",
+        "hepta_all_boundary_control_20261225/results/colab_cohort_v1"
       ]
     },
     {
       "id": "continuous_physical_portfolio",
-      "status": "actual_colab_training_active",
-      "observed": "First seed all6 models completed240 accepted steps in24 original Colab segments; second seed active. Fixed37-candidate validation per seed is being prepared; no claim of benefit.",
+      "status": "both_seeds_completed_no_gain_over_strongest_static",
+      "observed": "All 12 models, 48 original segments and 37 validation candidates per seed completed. Seed17 mapped_no_update CE 0.7338116352483004; seed71 feedback__AA CE 0.753460452540897. Retained 3779 proposals, 2880 accepted-gradient passes, 899 rejections and 2963.512077413998 optimizer seconds across both seeds. Complete physical costs remain reported.",
       "exit": "Complete feedback, four endpoints and half-allocation for both seeds; retain all rejected proposal costs, resume chains, 37 validation candidates per seed and actual codecs",
       "evidence": [
         "continuous_allocation_20261225/PROJECTED_SOURCE_MANIFEST.json",
-        "continuous_allocation_20261225/PROJECTED_RESULTS_ZH.md"
+        "continuous_allocation_20261225/PROJECTED_RESULTS_ZH.md",
+        "continuous_allocation_20261225/results"
       ]
     },
     {
@@ -84,15 +88,13 @@
     },
     {
       "id": "visible_filtration_and_general_ndu",
-      "status": "finite_public_goal_qualified_conditional_target_law_open",
-      "observed": "Real21-state/20-edge full400 QVI with observed physical binary innovation and frozen dissipative neural driver passed146 derivative comparisons,630 joint-atom replay and omission/identity checks. Fixed public goal is known before rollout; unknown target conditional law remains open.",
+      "status": "finite_declared_conditional_law_qualified_population_learning_open",
+      "observed": "Physical-innovation full400 finite profile passed 146 derivative comparisons; conditional unknown-target terminal law profile passed 112 with max scaled error 5.402e-12 and 21-path/1890-atom replay. These assume a declared finite law. New joint-law/Bayes recursive VJP and weighted posterior-TV transfer derived, executable interface under preparation. Actual learned posterior calibration and end-to-end population benefit remain open.",
       "exit": "Fixed external monotone neural utility driver, visible innovation classes including codec collisions, conditional target law, unique backward solve and complete VJPs on actual transitions",
       "evidence": [
-        "hepta_recursive_control_20261225/THEORY_ZH.md",
-        "natural_four_modality_audit_20261225/README_ZH.md",
-        "nonentropic_innovation_20261225/THEORY_AND_INTERFACE_ZH.md",
-        "hepta_innovation_ndu_20261225/THEORY_ZH.md",
-        "hepta_innovation_ndu_20261225/QUALIFICATION_RESULTS_ZH.md"
+        "hepta_innovation_ndu_20261225/QUALIFICATION_RESULTS_ZH.md",
+        "hepta_conditional_target_law_20261225",
+        "dynamic_ndu_interface_20261225/DYNAMIC_NDU_INTERFACE_ZH.md"
       ]
     },
     {
@@ -117,43 +119,41 @@
     },
     {
       "id": "natural_four_modalities",
-      "status": "source_frozen_input_capacity_revision_active",
-      "observed": "Complete memory/copy source and pooled objective frozen at23328a manifest after two independent reviews; no natural model or codec run in this profile. Original bank and full head8 retained.",
+      "status": "first_qualification_complete_cloud_authentication_blocked",
+      "observed": "Core memory/copy source and revised single-candidate execution source frozen. First qualification completed: 12 derivatives max scaled 1.3985e-11, 18-atom reduction, all 22 checkpoint arrays exact. No actual natural bank/encoder/learning execution in this profile. Prepared original four inputs total 6,120,430 bytes and revised time-transfer envelope.",
       "exit": "Qualify and execute complete 8 train plus 8 already-used evaluation contexts, every candidate and copy-only comparison; preserve negative outcomes and development-data labels",
-      "resource_blocker": "Most recent private environment request rejected before allocation while owned public cohorts active. Actual private inputs total cap8MiB makes original complete-predecessor train/eval entry inadmissible.",
-      "artifact_constraint": "Uncompressed journal bounds each output phase below80MiB within96MiB artifact cap; input predecessor lower bound29,765,940bytes still exceeds8MiB. Single-candidate transfer and complete train aggregation are being prepared.",
+      "resource_blocker": "Prepare-v2 request returned NO_READY_ACCOUNT before allocation; three Colab routes AUTH_KEYRING_LOCKED, three Kaggle auth discovery routes HTTP_ERROR. User has been asked to unlock normal runtime keyring. No credential bypass, duplicate unknown job, or scientific retries.",
+      "artifact_constraint": "Former 8 MiB aggregate-input blocker resolved in revised per-candidate source and prepared 6.12 MB transfer. Existing private CPU600/as16g/art96m profile unchanged; authenticated allocation remains unavailable.",
       "evidence": [
-        "natural_four_modality_audit_20261225/README_ZH.md",
-        "natural_four_modality_audit_20261225/METADATA_RECEIPT.json",
         "natural_memory_decoder_20261225/SOURCE_MANIFEST.json",
-        "natural_memory_decoder_20261225/RESOURCE_ADMISSION_BLOCKER.json"
+        "natural_memory_execution_20261225",
+        "hepta_risk_advantage_critic_20261225/CLOUD_RESOURCE_UNAVAILABILITY.json"
       ]
     },
     {
       "id": "all_boundary_native_controller",
-      "status": "qualified_for_declared_profile",
-      "observed": "350 tests and72 cold/warm trained-model requests; independent45,472 coordinates maxscaled3.798476924587045e-15,72 tokens and4608 pixels exact. Four fixed inputs selected Emit0 dynamically; deeper carry covered by static routes and tests. Post-test format reviewed without scientific rerun.",
+      "status": "qualified_for_declared_1024_request_profile",
+      "observed": "In addition to previous 350 tests/72 requests, 1024 actual native requests using two trained seed17 checkpoints and 256 inputs each under sampled/greedy control agree with independent NumPy. 1,580,928 scalar entries, maximum scaled error 6.439293542825908e-15; routes, depth, token, 64 uint8 pixels, fees and calls exact. Internal every-tick state and other binaries remain outside scope.",
       "exit": "Original checkpoints exported, independent Python/native comparisons complete, legacy APIs unchanged; tested and subsequent fix/fmt source identities kept distinct",
       "evidence": [
-        "hepta_all_boundary_control_20261225/native_carry_stage3",
-        "hepta_all_boundary_control_20261225/native_carry_stage4",
-        "hepta_all_boundary_control_20261225/results/native_all8_v1/PUBLIC_QUALIFICATION_RECEIPT.json",
-        "hepta_all_boundary_control_20261225/results/native_all8_v1/PUBLIC_ARCHIVE_MANIFEST.json"
+        "hepta_all_boundary_control_20261225/native_validation_replay_v1/RESULTS_ZH.md"
       ]
     },
     {
       "id": "hia_backend_scope",
-      "status": "integer_runtime_qualified_float_training_open",
-      "observed": "480 machine/VM budget comparisons and 11,280 actual HIA ELF calls in the old inference profile",
+      "status": "two_new_bounded_kernels_source_frozen_actual_qualification_in_progress",
+      "observed": "Loaded catalog 61325aad remains integer/bool scalar x86-64 with independent one-function 64-op/16-block/6-word refinement profile. Frozen route_quote cap39 and exact finite binary64 bit-order predicate, each 256-case workload. Actual MCP qualification underway after publication bb54ecc; no result claimed yet. Complete F64 critic/training and 400-state consumer API remain open.",
       "exit": "Versioned floating-point/model backend and training integration on real workloads; the budget71 kernel is not automatically compatible with budget38",
       "evidence": [
-        "hia_budget_20261225/LIVE_RESULTS_ZH.md"
+        "hia_budget_20261225/LIVE_RESULTS_ZH.md",
+        "hia_risk_control_20261225/QUALIFICATION_PLAN.json",
+        "hia_risk_control_20261225/DEPLOYMENT_MAPPING_ZH.md"
       ]
     },
     {
       "id": "hardware_cost_and_scaling",
-      "status": "open_measurement_protocol_requested",
-      "observed": "Abstract costs and actual CPU training costs retained. Hepta work3 includes full state initialization while original direct work4 includes hidden stage, so equal unit labels cannot establish hardware efficiency. Explicit same-host measurement protocol requested.",
+      "status": "measurement_protocol_prepared_not_executed",
+      "observed": "Abstract and actual CPU research costs retained; matched native timing protocol prepared. Full400 initialization, controller features and direct hidden stage differ, so unit labels cannot establish hardware efficiency or speedup. No new timing run claimed.",
       "exit": "Matched operation and end-to-end hardware measurements followed by separately frozen cost calibration; never retune current prices after results",
       "evidence": [
         "continuous_allocation_20261225/SEARCH_PROTOCOL.json"
@@ -162,7 +162,7 @@
     {
       "id": "unseen_quality_and_foundation_scale",
       "status": "open",
-      "observed": "Digits models are small conditional generators; natural encoder is frozen; all 8+8 natural rows were already used",
+      "observed": "Small digit generators and frozen natural encoders remain below foundation-scale objective. All 8+8 natural rows already used; current 517 confirmation rows not forwarded or scored. Old undertrained Direct240 comparison cannot establish Hepta architecture gain.",
       "exit": "Frozen model selection, untouched data, meaningful cross-modal semantics, strong matched baselines and scale/cost evidence",
       "current_digit_517_confirmation_forward_or_score_performed": false,
       "evidence": [
@@ -170,16 +170,45 @@
         "natural_four_modality_audit_20261225/README_ZH.md",
         "hepta_initial_state_20261225/DIRECT_CHECKPOINT_AUDIT_20261225.json"
       ],
-      "matched_baseline_blocker": "Warm all8 has original direct240 plus new240. Original direct checkpoints lack Adam moments and full per-step history; any new comparison must declare zero-state warm restart or separately reproduce a fresh run, never invent exact resume."
+      "matched_baseline_blocker": "Matched total480 Direct baseline completed with explicitly zeroed Adam warm restart; old optimizer moments were absent. Seed17 CE 0.7896906076483192, seed71 CE 0.798319540895856, both above respective strongest All8 static validation CE. This closes that finite comparison, not unseen generalization or architecture-scale evidence."
     },
     {
       "id": "ordinary_product_integration_and_ci",
       "status": "open",
-      "observed": "At12:31:47UTC PR8806 open/draft,91commits/599changedfiles, mergeable true but mergeable_state blocked; current checks pending/queued. Earlier unrelated CI failures and cancellations retained.",
+      "observed": "At bb54ecc PR8806 open/draft, 142 commits/978 changed files, mergeable true and mergeable_state blocked; all 9 observed check runs queued. Fixed main c85 has 102 retained checks: 34 success,36 failure,13 skipped,19 cancelled, not attributed to this research. Ordinary learned owner, Prepared400 consumer and required CI remain open.",
       "exit": "Ordinary encoder/generator/controller/reward-version assembly, compatible model/runtime versions and passing required gates; mergeability is not successful CI",
       "evidence": [
-        "learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json",
-        "native_joint_20261223/INTEGRATION_ZH.md"
+        "audit_20261225_418/MAIN_CI_OBSERVATION.json",
+        "audit_20261225_root/MODULE_STATUS_FIELD_RECONCILIATION.json",
+        "hia_risk_control_20261225/DEPLOYMENT_MAPPING_ZH.md"
+      ]
+    },
+    {
+      "id": "finite_terminal_output_solver",
+      "status": "qualified_for_declared_finite_solver",
+      "observed": "Finite-step risk output solver including law/input/output VJPs, full candidate scan fees and residual diagnostics passed first qualification: 92 differences max scaled 1.30016997168525e-10,24 pre-kernel rejects,4 numerical rejects,complete-atom comparison. Exact finite solve differentiation is separate from stationary IFT; no learned target law or real output benefit implied.",
+      "exit": "Connect a learned admissible conditional joint law and actual serialized outputs under matched total costs; qualify that complete new system.",
+      "evidence": [
+        "finite_terminal_solver_20261225"
+      ]
+    },
+    {
+      "id": "risk_advantage_critic",
+      "status": "both_seeds_completed_static_selected",
+      "observed": "Frozen 384-fit/128-calibration/256-development, two96-weight ridge critics and7static routes per seed. First qualification passed; all9 actual candidates retained. Calibration selects Emit for both seeds. Seed71 risk-minus-mean CE +0.000898322165806098, risk-minus-static -0.0016776510270328. No generator updates; no population calibration proof.",
+      "exit": "A fixed-information policy must improve actual cost-adjusted utility under independent evaluation, beyond existing static and matched Direct baselines.",
+      "evidence": [
+        "hepta_risk_advantage_critic_20261225/RESULTS_ZH.md"
+      ]
+    },
+    {
+      "id": "fee_aware_tree",
+      "status": "synthetic_qualified_real_two_seed_execution_authorized",
+      "observed": "First qualification passed once from frozen61-file closure:26 refusals/16 beforephysics,7 static physical paths exact,mixed1.665e-16,cap39,552 PNG/UTF8; source ab5eb5c8 unchanged. First two real seed runs authorized after publication a5beece6, results pending.",
+      "exit": "Freeze source and cost/selection protocol, pass first independent qualification, execute retained candidates and report complete outcomes without validation re-selection.",
+      "evidence": [
+        "hepta_fee_aware_tree_20261225/PROTOCOL.json",
+        "hepta_fee_aware_tree_20261225/results/qualification_v1/qualification.json"
       ]
     }
   ]
