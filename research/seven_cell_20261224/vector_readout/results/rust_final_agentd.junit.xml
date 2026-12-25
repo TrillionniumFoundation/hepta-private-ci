@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="401" skipped="0" failures="0" errors="0" uuid="18564364-9fc8-4133-9d25-02db191ed72c" timestamp="2026-12-25T10:16:26.991-05:00" time="48.295">
+    <testsuite name="codex-hepta-agentd" tests="324" skipped="0" errors="0" failures="0">
+        <testcase name="app_runtime::tests::manifest_queue_capacity_reaches_app_server_runtime_options_exactly" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:26.995-05:00" time="0.011"/>
+        <testcase name="app_runtime::tests::agentd_forces_hepta_turn_recovery_on" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:26.995-05:00" time="0.012"/>
+        <testcase name="app_runtime::tests::agentd_forces_explicit_cognitive_write_profile_state" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:26.995-05:00" time="0.012"/>
+        <testcase name="authbus_dispatch::tests::matching_receipt_metadata_with_different_queue_input_never_acknowledges" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.007-05:00" time="0.110"/>
+        <testcase name="authbus_dispatch::tests::abandoned_first_claim_without_admission_is_quarantined_after_lookup_missing" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:26.995-05:00" time="0.138"/>
+        <testcase name="authbus_dispatch::tests::objective_input_tests::objective_input_capture_crosses_real_signed_control_and_refuses_forged_inputs" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.118-05:00" time="0.134"/>
+        <testcase name="authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.007-05:00" time="0.365"/>
+        <testcase name="authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_refuses_large_real_objective_without_affecting_run" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.252-05:00" time="0.127"/>
+        <testcase name="authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.133-05:00" time="0.331"/>
+        <testcase name="authbus_dispatch::tests::revocation_during_queue_request_prevents_success_ack" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.379-05:00" time="0.116"/>
+        <testcase name="authbus_dispatch::tests::ready_generation_and_owner_private_trust_are_required_before_admission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.373-05:00" time="0.125"/>
+        <testcase name="automation::service_tests::process_shutdown_does_not_turn_into_durable_timer_retirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.496-05:00" time="0.032"/>
+        <testcase name="automation::service_tests::production_constructor_never_resumes_a_draining_owner" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.527-05:00" time="0.032"/>
+        <testcase name="automation::service_tests::cancellation_preserves_in_flight_queue_ack_before_scheduler_exit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.464-05:00" time="0.121"/>
+        <testcase name="automation::service_tests::production_constructor_rejects_mismatched_identity_before_spawn" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.559-05:00" time="0.031"/>
+        <testcase name="authbus_dispatch::tests::lost_queue_reply_recovers_from_sqlite_using_lookup_only_and_exact_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.007-05:00" time="1.266"/>
+        <testcase name="automation::tests::automation_reconcile_payload_uses_stable_client_identity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.273-05:00" time="0.010"/>
+        <testcase name="automation::tests::dispatch_retry_budget_is_bounded_and_progress_resets_it" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.283-05:00" time="0.010"/>
+        <testcase name="automation::tests::queue_failures_after_admission_seam_are_never_dispatch_retries" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.293-05:00" time="0.009"/>
+        <testcase name="automation_effect_host::reconciliation_outcome_keeps_receipts_out_of_line" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.302-05:00" time="0.008"/>
+        <testcase name="automation_effect_host::tests::host_dispatches_exact_wire_payload_once" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.310-05:00" time="0.113"/>
+        <testcase name="automation_effect_host::tests::protected_file_observes_only_bounded_private_regular_bytes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.423-05:00" time="0.010"/>
+        <testcase name="automation::service_tests::production_constructor_keeps_retired_timer_absent_after_reopen" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.498-05:00" time="2.041"/>
+        <testcase name="browser_servo::tests::challenge_request_digest_must_match_signed_final_use_binding" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.539-05:00" time="0.040"/>
+        <testcase name="automation::service_tests::production_service_retirement_drains_owner_then_unpublishes_only_automation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.585-05:00" time="2.042"/>
+        <testcase name="browser_servo::tests::non_effect_calls_never_enter_final_use_authority" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.627-05:00" time="0.012"/>
+        <testcase name="automation::service_tests::unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:27.590-05:00" time="2.056"/>
+        <testcase name="browser_servo::tests::final_use_fence_covers_exactly_the_browser_local_dispatch_boundary" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.579-05:00" time="0.069"/>
+        <testcase name="cell_split_owner::tests::artifact_identity_is_independent_from_cell_and_candidate_ids" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.639-05:00" time="0.010"/>
+        <testcase name="cell_split_owner::tests::bootstrap_repositions_nonzero_cursor_on_an_empty_file" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.646-05:00" time="0.010"/>
+        <testcase name="cell_split_owner::tests::canonical_plan_binding_separates_identity_boundaries" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.648-05:00" time="0.009"/>
+        <testcase name="cell_split_owner::tests::complete_invalid_frame_is_never_silently_repaired" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.649-05:00" time="0.011"/>
+        <testcase name="cell_split_owner::tests::incomplete_tail_is_repaired_only_beyond_authenticated_anchor" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.657-05:00" time="0.009"/>
+        <testcase name="cell_split_owner::tests::externally_acknowledged_history_cannot_be_rolled_back" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.656-05:00" time="0.011"/>
+        <testcase name="cell_split_owner::tests::live_owner_rejects_a_truncated_ledger_before_any_side_effect" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.659-05:00" time="0.010"/>
+        <testcase name="cell_split_owner::tests::live_owner_rejects_same_length_header_tampering_before_any_external_effect" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.667-05:00" time="0.012"/>
+        <testcase name="cell_split_owner::tests::live_owner_rejects_same_length_accepted_frame_tampering_before_resume" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.666-05:00" time="0.012"/>
+        <testcase name="cell_split_owner::tests::lost_ack_recovers_from_authoritative_readback_without_repeating_effect" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.669-05:00" time="0.011"/>
+        <testcase name="cell_split_owner::tests::owner_locks_are_exclusive_and_scope_bound" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.678-05:00" time="0.009"/>
+        <testcase name="cell_split_owner::tests::public_recovery_requires_independently_authenticated_observer_anchor" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.680-05:00" time="0.008"/>
+        <testcase name="cell_split_owner::tests::observer_ack_is_required_before_first_external_mutation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.678-05:00" time="0.011"/>
+        <testcase name="cell_split_owner::tests::recovery_rejects_oversized_journal_without_mutating_it" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.688-05:00" time="0.009"/>
+        <testcase name="cell_split_owner::tests::selection_candidate_mapping_changes_operation_keys" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.690-05:00" time="0.010"/>
+        <testcase name="cell_split_owner::tests::route_cas_failure_keeps_predecessor_fenced_and_cutover_pending" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.688-05:00" time="0.013"/>
+        <testcase name="cell_split_owner::tests::split_binding_rejects_rebound_baseline_and_future_window" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.697-05:00" time="0.009"/>
+        <testcase name="cell_split_owner::tests::split_requires_independent_selection_and_final_use_before_fence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.699-05:00" time="0.014"/>
+        <testcase name="cell_split_owner::tests::stale_observation_blocks_further_mutations" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.702-05:00" time="0.011"/>
+        <testcase name="cell_split_owner::tests::terminal_receipt_without_independent_ack_is_not_completed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.706-05:00" time="0.011"/>
+        <testcase name="cognitive_context::core::tests::budget::byte_cut_cannot_hide_an_unsupported_candidate_from_whole_batch_abstention" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.713-05:00" time="0.085"/>
+        <testcase name="cognitive_context::core::tests::budget::learned_ranker_can_select_a_candidate_outside_legacy_top_four" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.713-05:00" time="0.099"/>
+        <testcase name="cognitive_context::core::tests::budget::learned_winner_survives_legacy_byte_cut_and_response_stays_bounded" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.716-05:00" time="0.102"/>
+        <testcase name="cognitive_context::core::tests::encoded_read_budget_unavailability_is_local_not_store_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.818-05:00" time="0.009"/>
+        <testcase name="cognitive_context::core::tests::context_reads_real_owner_content_and_removes_committed_tombstones" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.812-05:00" time="0.058"/>
+        <testcase name="cognitive_context::core::tests::final_use_binds_complete_owner_cut_not_only_memory_snapshot" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.827-05:00" time="0.051"/>
+        <testcase name="cognitive_context::core::tests::budget::oversized_learned_winner_does_not_consume_the_only_result_slot" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.798-05:00" time="0.087"/>
+        <testcase name="cognitive_context::core::tests::hnmf::changed_hnmf_context_before_publication_fails_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.870-05:00" time="0.059"/>
+        <testcase name="cognitive_context::core::tests::hnmf::current_hnmf_context_filters_owner_candidates_before_delivery" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.878-05:00" time="0.055"/>
+        <testcase name="cognitive_context::core::tests::hnmf::final_use_revalidation_rejects_changed_hnmf_context" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.885-05:00" time="0.060"/>
+        <testcase name="cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_publication_validation_fails_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.933-05:00" time="0.054"/>
+        <testcase name="cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_final_use_validation_fails_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.929-05:00" time="0.059"/>
+        <testcase name="cognitive_context::integrity_tests::substituted_plan_receipt_is_rejected_by_generation_lease" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.987-05:00" time="0.010"/>
+        <testcase name="cognitive_ranker::metric_tests::ranker_metrics_snapshot_is_monotonic_and_reason_specific" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.988-05:00" time="0.009"/>
+        <testcase name="cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_wrapper_validation_fails_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.945-05:00" time="0.063"/>
+        <testcase name="cognitive_ranker::tests::missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.998-05:00" time="0.032"/>
+        <testcase name="cognitive_ranker::tests::current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_records" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:29.997-05:00" time="0.039"/>
+        <testcase name="cognitive_ranker::tests::new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_restores_it" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.008-05:00" time="0.040"/>
+        <testcase name="cognitive_retrieval_learning::tests::different_rpc_ids_create_distinct_assignment_records" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.048-05:00" time="0.016"/>
+        <testcase name="cognitive_retrieval_learning::tests::historical_assignment_retry_keeps_original_predecessor_after_later_appends" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.065-05:00" time="0.020"/>
+        <testcase name="cognitive_retrieval_learning::tests::indexed_historical_identity_does_not_accept_changed_assignment" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.084-05:00" time="0.016"/>
+        <testcase name="cognitive_retrieval_learning::tests::same_rpc_and_observation_replays_idempotently" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.101-05:00" time="0.014"/>
+        <testcase name="cognitive_retrieval_learning::tests::same_rpc_with_different_assignment_is_identity_conflict" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.115-05:00" time="0.017"/>
+        <testcase name="compaction_checkpoint_host::tests::rolling_timing_window_retains_only_recent_completed_operations" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.132-05:00" time="0.010"/>
+        <testcase name="cognitive_ranker::tests::sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deletion" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.036-05:00" time="0.113"/>
+        <testcase name="config::intelligence_startup_tests::canonical_provider_without_runner_rejects_without_calling_provider" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.142-05:00" time="0.012"/>
+        <testcase name="config::intelligence_startup_tests::canonical_runner_without_provider_rejects_before_runtime_owners" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.148-05:00" time="0.012"/>
+        <testcase name="config::intelligence_startup_tests::complete_canonical_pair_reaches_the_next_existing_configuration_gate" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.155-05:00" time="0.011"/>
+        <testcase name="config::intelligence_startup_tests::daemon_without_canonical_components_reaches_the_existing_configuration_gate" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.160-05:00" time="0.011"/>
+        <testcase name="config::intelligence_startup_tests::independently_configured_policy_host_does_not_require_canonical_components" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.166-05:00" time="0.011"/>
+        <testcase name="config::tests::cognitive_retrieval_process_profile_is_explicit_and_fail_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.171-05:00" time="0.008"/>
+        <testcase name="config::tests::config_binds_exact_registered_agent_roots_and_workspace" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.178-05:00" time="0.010"/>
+        <testcase name="control::tests::accept_path_authenticates_before_consuming_a_permit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.180-05:00" time="0.009"/>
+        <testcase name="control::tests::control_peer_check_runs_before_control_frames" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.188-05:00" time="0.010"/>
+        <testcase name="cognitive_ranker::tests::running_socket_uses_launch_bound_model_and_isolates_ranker_revocation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.030-05:00" time="0.168"/>
+        <testcase name="cross_owner_terminal::tests::corrected_b_evaluation_closes_selection_that_alone_is_still_live" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.189-05:00" time="1.131"/>
+        <testcase name="cross_owner_terminal::tests::current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.198-05:00" time="1.204"/>
+        <testcase name="cross_owner_terminal::tests::final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:30.198-05:00" time="1.357"/>
+        <testcase name="cross_owner_terminal::tests::preview_reads_actual_pinned_bytes_without_candidate_fallback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:31.319-05:00" time="1.003"/>
+        <testcase name="cross_owner_terminal::tests::receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:31.402-05:00" time="1.106"/>
+        <testcase name="cross_owner_terminal::tests::separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:31.554-05:00" time="1.097"/>
+        <testcase name="error::tests::compaction_error_preserves_the_wire_message_and_the_recovery_advice" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.652-05:00" time="0.011"/>
+        <testcase name="error::tests::intuition_policy_service_error_keeps_its_type_and_stable_code" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.663-05:00" time="0.009"/>
+        <testcase name="event_buffer::tests::bounded_buffer_reports_cursor_gap_and_resumes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.671-05:00" time="0.009"/>
+        <testcase name="intelligence_product::deadline::tests::expiry_during_sampling_does_not_create_a_fresh_window" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.681-05:00" time="0.008"/>
+        <testcase name="intelligence_product::deadline::tests::fractional_wall_samples_only_shorten_the_retained_millisecond_cutoff" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.689-05:00" time="0.008"/>
+        <testcase name="intelligence_product::deadline::tests::pause_between_samples_cannot_extend_the_original_run_or_auth_cutoff" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.698-05:00" time="0.008"/>
+        <testcase name="intelligence_product::evaluation_tests::evaluator_key_epoch_expiry_and_signed_metrics_are_not_self_asserted" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.706-05:00" time="0.075"/>
+        <testcase name="intelligence_product::evaluation_tests::signed_candidate_passes_only_with_bound_owner_run_context_and_root_trust" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.781-05:00" time="0.035"/>
+        <testcase name="intelligence_product::evaluation_tests::signed_use_rejects_context_snapshot_candidate_set_and_run_substitution" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.816-05:00" time="0.057"/>
+        <testcase name="intelligence_product::tests::aborted_owner_work_retains_its_budget_until_computation_finishes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.873-05:00" time="0.012"/>
+        <testcase name="intelligence_product::tests::canonical_runner_uses_the_durable_running_generation_and_fence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.885-05:00" time="0.264"/>
+        <testcase name="intelligence_product::tests::cell::cell_policy_consumes_profile_forced_slow_path" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.149-05:00" time="0.166"/>
+        <testcase name="automation_recovery::tests::stalled_observation_times_out_and_releases_inflight_future" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:28.433-05:00" time="5.011"/>
+        <testcase name="intelligence_product::tests::cell::checked_scope_cannot_switch_before_committed_output_consumption" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.445-05:00" time="0.089"/>
+        <testcase name="intelligence_product::tests::cell::cell_rescores_same_candidate_through_real_context_and_signed_evaluation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.315-05:00" time="0.257"/>
+        <testcase name="intelligence_product::tests::cell::committed_operation_cannot_be_relabelled_with_new_snapshot_or_candidates" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.572-05:00" time="0.014"/>
+        <testcase name="cross_owner_terminal::tests::two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.323-05:00" time="1.269"/>
+        <testcase name="intelligence_product::tests::cell::expired_durable_run_and_extended_cell_window_refuse_dispatch" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.592-05:00" time="0.013"/>
+        <testcase name="intelligence_product::tests::cell::fresh_expired_never_dispatches_and_pending_expired_only_reads_original" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.604-05:00" time="0.013"/>
+        <testcase name="intelligence_product::tests::cell::pending_cell_reopens_and_reads_only_original_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.618-05:00" time="0.011"/>
+        <testcase name="intelligence_product::tests::cell::previous_completion_cannot_supply_new_input_or_template" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.628-05:00" time="0.017"/>
+        <testcase name="intelligence_product::tests::missing_current_owner_fails_before_product_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.645-05:00" time="0.032"/>
+        <testcase name="intelligence_product::tests::cell::committed_cell_changes_consumed_policy_and_cold_replay_does_not_dispatch" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.534-05:00" time="0.306"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::composite_capture_and_both_scoring_witness_checks_refuse_without_refresh" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.840-05:00" time="0.040"/>
+        <testcase name="cross_owner_terminal::tests::valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:32.508-05:00" time="1.401"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::composite_original_context_template_and_budget_refuse_without_score_or_write" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.880-05:00" time="0.032"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::composite_read_use_rejects_cross_scope_zero_and_same_cell_plans" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.909-05:00" time="0.012"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::composite_scores_cannot_replace_state_candidates_assignment_template_or_feature" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.921-05:00" time="0.027"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::windows::composite_clock_changes_at_every_boundary_refuse_late_features" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.948-05:00" time="0.029"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::composite_runstart_authenticates_both_scopes_before_stage_work" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.912-05:00" time="0.091"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::windows::composite_expired_worker_context_never_polls_owner_or_clock" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.004-05:00" time="0.035"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::windows::composite_outer_stage_refuses_old_completion_under_a_renewed_read_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.038-05:00" time="0.112"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::actual_cell_output_switches_a_to_b_and_late_signed_evaluation_reaches_ready" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.677-05:00" time="0.501"/>
+        <testcase name="intelligence_product::tests::cell::execution_lifetime::outer_timeout_retains_permit_until_original_blocked_backend_finishes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.586-05:00" time="1.016"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::composite_selected_evaluator_refusal_has_no_old_material_fallback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.178-05:00" time="0.436"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::forecast::disk::forecast_owner_never_reinitializes_an_existing_pair" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.614-05:00" time="0.010"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::forecast::forecast_checkpoint_is_bounded_and_pair_specific" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.625-05:00" time="0.010"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::forecast::lookup::forecast_lookup_checks_key_partition_and_explicit_absence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.635-05:00" time="0.011"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::windows::composite_completion_keeps_its_context_template_and_private_expiry" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:33.977-05:00" time="1.068"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::boundaries::windows::timed_out_composite_read_holds_the_worker_until_physical_return" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.150-05:00" time="1.018"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::absent_damaged_and_oversize_mem_results_preserve_pending_without_score_or_dispatch" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.168-05:00" time="0.022"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::changed_mem_context_template_action_and_original_window_reject_before_commit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.190-05:00" time="0.049"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::legacy_prebuilt_a_stays_valid_for_a_and_cannot_follow_cell_selection_to_b" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.045-05:00" time="0.425"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::forecast::original_feedback_changes_canonical_choice_after_hold" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.646-05:00" time="0.951"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::mem_original_expiry_and_clock_changes_never_score_late_owner_results" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.598-05:00" time="0.027"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::mem_scores_cannot_change_state_identity_assignment_template_or_feature_binding" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.625-05:00" time="0.040"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::mem_stage_cannot_substitute_scope_definition_or_source_owner" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.665-05:00" time="0.020"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::old_mem_material_under_new_pending_is_not_a_current_policy_feature" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.685-05:00" time="0.018"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::mem_selected_evaluation_refuses_wrong_candidate_old_context_and_failure_without_fallback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.703-05:00" time="0.442"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::execution_lifetime::timed_out_mem_readback_holds_permit_and_never_scores_its_late_commit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.239-05:00" time="1.019"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::boundaries::mem_completion_retains_private_expiry_and_rejects_new_context_or_template" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:35.470-05:00" time="1.068"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::composite::each_composite_state_changes_actual_selection_with_the_other_value_fixed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:34.602-05:00" time="1.974"/>
+        <testcase name="intelligence_product::tests::signed::signed_input_cannot_install_host_trust_or_change_actual_context" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.576-05:00" time="0.116"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::selected_evaluation_rejects_old_candidate_context_and_provider_failure_without_fallback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.259-05:00" time="0.444"/>
+        <testcase name="intelligence_product::tests::total_budget_timeout_never_creates_a_dispatch_or_ledger_capability" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.692-05:00" time="0.020"/>
+        <testcase name="intelligence_product::tests::unsigned_currentness_substitution_fails_before_owner_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.703-05:00" time="0.022"/>
+        <testcase name="intelligence_product::tests::signed::signed_evaluation_completes_existing_owner_preparation_and_run_admission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.539-05:00" time="0.210"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_cancellation_leaves_no_current_use_from_preparation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.713-05:00" time="0.106"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_preserves_censored_usefulness_and_distinct_generations" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.818-05:00" time="0.127"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_prepared_handles_cannot_cross_runtime_owners" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.749-05:00" time="0.197"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_rejects_changed_support_outcome_and_signer_without_writes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.946-05:00" time="0.121"/>
+        <testcase name="intelligence_product::tests::selected_evaluation::memory::retained_mem_values_change_real_v4_selection_and_cold_duplicate_uses_no_new_native" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.145-05:00" time="0.998"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_rechecks_source_revision_and_revocation_after_prepare" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.946-05:00" time="0.199"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::incomplete_or_ambiguous_material_is_refused_before_signing" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.142-05:00" time="0.011"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.067-05:00" time="0.106"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::variable_length_identity_fields_cannot_alias_or_escape_the_domain" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.154-05:00" time="0.029"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::original_signature_cannot_authorize_a_changed_relation_commitment" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.145-05:00" time="0.126"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_config_rejects_a_different_writer_with_identical_trust" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.182-05:00" time="0.105"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_preserves_committed_but_unacknowledged_receipt_on_real_witness_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.271-05:00" time="0.099"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_queue_is_bounded_and_cancelling_a_waiter_preserves_admitted_work" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.287-05:00" time="0.092"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_readiness_and_actual_fleet_generation_fence_every_request" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.380-05:00" time="0.088"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_queued_signature_expiry_is_checked_at_owner_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.370-05:00" time="0.146"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::native_reads_the_existing_product_sink_and_appends_ms_signed_outcome" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.467-05:00" time="0.105"/>
+        <testcase name="intuition_policy::tests::failed_reconciliation_preserves_the_first_durable_commit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.573-05:00" time="0.010"/>
+        <testcase name="intuition_policy::tests::final_use_samples_the_clock_while_holding_the_writer" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.583-05:00" time="0.089"/>
+        <testcase name="intuition_policy::tests::host_identity_and_owner_pins_fail_closed_before_policy_admission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.672-05:00" time="0.010"/>
+        <testcase name="intuition_policy::tests::prepared_time_rejects_expiry_and_clock_rollback" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.682-05:00" time="0.008"/>
+        <testcase name="intuition_policy::tests::product_host_binding_mutation_covers_every_profile_pin" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.690-05:00" time="0.010"/>
+        <testcase name="intuition_policy::tests::successful_reconciliation_returns_the_verified_replay_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.700-05:00" time="0.007"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_binding_changes_with_service_host_or_authentication" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.707-05:00" time="0.008"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.715-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_explicit_compatibility_does_not_fabricate_a_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.724-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_mismatch_keeps_policy_receipt_and_typed_cause" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.733-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_preserves_complete_abstention_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.742-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_preserves_complete_slow_path_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.751-05:00" time="0.008"/>
+        <testcase name="intuition_policy_service::admission::tests::intuition_policy_admission_rejects_zero_binding_and_keeps_its_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.759-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::tests::intuition_policy_post_commit_check_error_is_not_an_uncommitted_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.768-05:00" time="0.008"/>
+        <testcase name="intuition_policy_service::tests::intuition_policy_post_commit_rejection_preserves_exact_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.776-05:00" time="0.009"/>
+        <testcase name="intuition_policy_service::tests::intuition_policy_post_commit_success_retains_the_same_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.785-05:00" time="0.008"/>
+        <testcase name="intuition_policy_serving::tests::compatibility_profile_must_be_explicit" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.793-05:00" time="0.008"/>
+        <testcase name="intuition_policy_serving::tests::decision_parity_rejects_zero_missing_duplicate_and_changed_propensity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.801-05:00" time="0.008"/>
+        <testcase name="intuition_policy_serving::tests::decision_parity_requires_exact_selected_candidate_and_propensity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.809-05:00" time="0.007"/>
+        <testcase name="intuition_policy_serving::tests::malformed_profiles_do_not_fall_back" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.817-05:00" time="0.008"/>
+        <testcase name="intuition_policy_serving::tests::missing_profile_defaults_to_production_in_all_builds" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.825-05:00" time="0.011"/>
+        <testcase name="intuition_policy_serving::tests::production_profile_rejects_missing_or_legacy_only_host" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.836-05:00" time="0.009"/>
+        <testcase name="intuition_policy_serving::tests::telemetry_dimensions_are_stable_and_low_cardinality" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.845-05:00" time="0.009"/>
+        <testcase name="intuition_policy_serving::tests::telemetry_retains_static_policy_reason_without_request_details" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.854-05:00" time="0.008"/>
+        <testcase name="intuition_policy_serving::tests::terminal_outcome_parity_preserves_disposition_class" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.862-05:00" time="0.009"/>
+        <testcase name="lane_b_runtime::tests::active_run_capacity_is_bound_by_runtime_composition" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.871-05:00" time="0.008"/>
+        <testcase name="lane_b_runtime::tests::cancellation_preserves_the_dispatch_boundary_and_reason" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.880-05:00" time="0.008"/>
+        <testcase name="lane_b_runtime::tests::drain_closes_admission_and_preserves_dispatch_uncertainty" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.888-05:00" time="0.010"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.517-05:00" time="0.384"/>
+        <testcase name="lane_b_runtime::tests::freezes_the_complete_run_tuple_before_context_attachment" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.898-05:00" time="0.008"/>
+        <testcase name="lane_b_runtime::tests::lifecycle_deadline_is_enforced_after_admission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.906-05:00" time="0.008"/>
+        <testcase name="lane_b_runtime::tests::indeterminate_outcomes_reconcile_without_redispatch_or_leaked_capacity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.901-05:00" time="0.020"/>
+        <testcase name="lane_b_runtime::tests::operation_identity_is_idempotent_only_for_equal_semantics" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.914-05:00" time="0.009"/>
+        <testcase name="lane_b_runtime::tests::recovery_rehydrates_only_an_indeterminate_non_redispatchable_run" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.920-05:00" time="0.009"/>
+        <testcase name="lane_b_runtime::tests::revalidated_durable_explicit_abstain_never_enters_runtime_admission" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.923-05:00" time="0.010"/>
+        <testcase name="lane_b_runtime::tests::revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.929-05:00" time="0.008"/>
+        <testcase name="lane_b_runtime::tests::terminal_observation_is_idempotent_and_only_closed_runs_can_be_removed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.933-05:00" time="0.008"/>
+        <testcase name="learning_owner::tests::learning_owner_keeps_expired_pending_and_checks_frozen_scope" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.937-05:00" time="0.010"/>
+        <testcase name="learning_owner::tests::learning_owner_reconciles_only_the_same_partial_delivery" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.941-05:00" time="0.009"/>
+        <testcase name="learning_owner::tests::learning_owner_requires_complete_acknowledged_prefix_and_single_writer" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.947-05:00" time="0.010"/>
+        <testcase name="neuron_runtime::tests::agentd_neuron_owner_is_a_compiled_product_surface" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.958-05:00" time="0.008"/>
+        <testcase name="learning_owner::tests::learning_owner_restarts_both_sides_of_every_stage" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.950-05:00" time="0.023"/>
+        <testcase name="objective_runtime::tests::durable_authentication_frontier_allows_only_exact_replay" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.966-05:00" time="0.009"/>
+        <testcase name="objective_runtime::tests::frozen_credit_preview_requires_a_final_admitting_disposition" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.973-05:00" time="0.007"/>
+        <testcase name="objective_runtime::tests::legacy_record_without_protocol_identity_is_rejected_at_final_use" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.975-05:00" time="0.009"/>
+        <testcase name="objective_runtime::tests::runtime_consumes_compiled_record_but_not_explicit_abstain" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.984-05:00" time="0.009"/>
+        <testcase name="objective_runtime::tests::recovered_authentication_rejects_revoked_and_stale_owner_trust" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.981-05:00" time="0.022"/>
+        <testcase name="operations_host::tests::configured_host_create_is_terminal_and_reopen_is_idempotent" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.993-05:00" time="0.049"/>
+        <testcase name="operations_host::tests::delayed_destination_is_not_a_negative_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.003-05:00" time="0.048"/>
+        <testcase name="operations_host::tests::denied_request_has_no_destination_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.042-05:00" time="0.032"/>
+        <testcase name="operations_host::tests::fenced_destination_does_not_invent_a_terminal_receipt" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.051-05:00" time="0.046"/>
+        <testcase name="operations_host::tests::newer_generation_reopen_reconciles_applied_destination_without_redispatch" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.075-05:00" time="0.046"/>
+        <testcase name="plasticity_anchor_journal::tests::journal_never_discards_a_complete_invalid_frame" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.121-05:00" time="0.008"/>
+        <testcase name="plasticity_anchor_journal::tests::journal_preserves_committed_anchor_across_reopen_and_generation_rollover" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.129-05:00" time="0.009"/>
+        <testcase name="plasticity_anchor_journal::tests::journal_repairs_only_an_incomplete_crash_tail" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.138-05:00" time="0.009"/>
+        <testcase name="operations_host::tests::owner_reconciles_delayed_receipt_without_restarting_the_service" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.098-05:00" time="0.050"/>
+        <testcase name="plasticity_host::tests::anchor_store_fence_is_monotonic_and_reopen_preserves_acknowledged_state" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.147-05:00" time="0.009"/>
+        <testcase name="plasticity_host::tests::owner_evidence_policy_rejects_authenticated_wrong_owner" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.147-05:00" time="0.010"/>
+        <testcase name="plasticity_host::tests::owner_evidence_receipt_is_context_bound" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.156-05:00" time="0.008"/>
+        <testcase name="plasticity_host::tests::owner_evidence_rejects_context_substitution" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.157-05:00" time="0.009"/>
+        <testcase name="plasticity_host::tests::owner_evidence_rejects_parameter_signal_value_substitution" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.164-05:00" time="0.008"/>
+        <testcase name="plasticity_host::tests::owner_evidence_set_includes_mutation_policy_and_canonical_kinds" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.166-05:00" time="0.009"/>
+        <testcase name="plasticity_host::tests::real_append_ack_crash_then_registry_rollback_is_rejected_on_restart" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.173-05:00" time="0.009"/>
+        <testcase name="plasticity_host::tests::retained_external_anchor_blocks_rolled_back_registry_reopen" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.176-05:00" time="0.009"/>
+        <testcase name="plasticity_owner_evidence::tests::concrete_adapters_reject_rollback_frontiers_and_missing_dynamic_owner" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.182-05:00" time="0.009"/>
+        <testcase name="plasticity_owner_evidence::tests::concrete_dataset_and_policy_adapters_bind_live_frontiers" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.185-05:00" time="0.009"/>
+        <testcase name="plasticity_owner_evidence::tests::dynamic_owner_adapters_bind_ndu_neuron_broadcast_and_exact_signal_values" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.191-05:00" time="0.010"/>
+        <testcase name="plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_ndu_rollback_and_unavailable_neuron_owner" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.193-05:00" time="0.009"/>
+        <testcase name="plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_stale_wrong_owner_and_value_substitution" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.201-05:00" time="0.009"/>
+        <testcase name="plasticity_process_bootstrap::neuron_chain_recovery::tests::chain_admission_requires_an_owned_regular_file" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.202-05:00" time="0.009"/>
+        <testcase name="plasticity_process_bootstrap::neuron_chain_recovery::tests::selects_legacy_file_or_only_a_bounded_chain" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.209-05:00" time="0.008"/>
+        <testcase name="plasticity_process_bootstrap::tests::descriptor_digest_rejects_byte_substitution" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.211-05:00" time="0.008"/>
+        <testcase name="plasticity_process_bootstrap::tests::mutable_owner_hardlink_alias_is_rejected" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.218-05:00" time="0.009"/>
+        <testcase name="plasticity_runtime::tests::runtime_queue_capacity_is_bounded" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.227-05:00" time="0.008"/>
+        <testcase name="prompt_runtime::tests::dispatch_without_terminal_reopens_as_unknown_and_blocks_blind_retry" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.235-05:00" time="0.010"/>
+        <testcase name="prompt_runtime::tests::final_delivered_terminal_releases_staged_turn" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.245-05:00" time="0.009"/>
+        <testcase name="prompt_runtime::tests::indeterminate_terminal_reopens_blocked_and_reconciles_monotonically" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.254-05:00" time="0.009"/>
+        <testcase name="prompt_runtime::tests::named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.263-05:00" time="0.024"/>
+        <testcase name="prompt_runtime::tests::non_dispatch_terminal_is_idempotent_and_retains_stage_for_retry" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.286-05:00" time="0.010"/>
+        <testcase name="prompt_runtime::tests::not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.296-05:00" time="0.010"/>
+        <testcase name="prompt_runtime::tests::owner_remains_send_sync_with_fault_injection" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.306-05:00" time="0.009"/>
+        <testcase name="plasticity_runtime::lifetime_tests::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.219-05:00" time="0.097"/>
+        <testcase name="prompt_runtime::tests::post_rename_ack_loss_poison_reopens_to_dispatch_claim_not_absent" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.315-05:00" time="0.010"/>
+        <testcase name="prompt_runtime::tests::staged_attachment_is_bound_to_exact_thread_and_turn" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.316-05:00" time="0.009"/>
+        <testcase name="runtime::tests::automation_generation_change_during_open_remains_fail_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.325-05:00" time="0.011"/>
+        <testcase name="runtime::tests::automation_owner_fence_still_terminates_the_runtime_monitor" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.325-05:00" time="0.012"/>
+        <testcase name="runtime::tests::compatibility_retrieval_mode_does_not_require_hnmf_context" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.337-05:00" time="0.010"/>
+        <testcase name="runtime::tests::automation_owner_mismatch_remains_fail_closed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.336-05:00" time="0.010"/>
+        <testcase name="runtime::tests::compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.346-05:00" time="0.009"/>
+        <testcase name="runtime::tests::dispatch_uncertain_tick_stays_live_for_durable_reconciliation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.346-05:00" time="0.029"/>
+        <testcase name="runtime::tests::duplicate_automation_attachment_does_not_replace_the_live_store" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.376-05:00" time="0.069"/>
+        <testcase name="runtime::tests::generation_change_during_open_is_fenced_before_serving" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.445-05:00" time="0.011"/>
+        <testcase name="runtime::tests::generation_monitor_honors_host_cancellation_during_readiness_probe" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.456-05:00" time="0.011"/>
+        <testcase name="runtime::tests::hnmf_required_retrieval_mode_fails_closed_without_current_context" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.467-05:00" time="0.008"/>
+        <testcase name="runtime::tests::product_write_profile_fails_closed_when_cognitive_store_is_unavailable" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.476-05:00" time="0.009"/>
+        <testcase name="runtime::tests::drain_runtime_keeps_control_reconciliation_live_until_terminal_observation" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.355-05:00" time="0.149"/>
+        <testcase name="runtime::tests::stale_generation_is_fenced_before_cognitive_store_open" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.504-05:00" time="0.012"/>
+        <testcase name="runtime::tests::unavailable_automation_store_degrades_without_startup_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.516-05:00" time="0.011"/>
+        <testcase name="runtime::tests::unavailable_cognitive_store_degrades_without_leaking_open_error" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.527-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::failure_latch_tests::observed_required_failure_latches_stop_even_when_caller_handles_error" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.537-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::failure_latch_tests::rejected_or_panicking_retirement_callback_latches_host_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.548-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::failure_latch_tests::retirement_timeout_does_not_masquerade_as_a_shared_fence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.558-05:00" time="0.052"/>
+        <testcase name="runtime_tasks::failure_latch_tests::retirement_writer_fence_cancels_siblings_and_blocks_fresh_names" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.611-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::failure_latch_tests::successful_optional_quarantine_does_not_latch_host_failure" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.622-05:00" time="0.030"/>
+        <testcase name="runtime_tasks::outcome_tests::dropped_retirement_wait_does_not_erase_an_unacknowledged_abort" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.652-05:00" time="0.063"/>
+        <testcase name="runtime_tasks::outcome_tests::isolated_optional_failure_does_not_poison_healthy_host" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.715-05:00" time="0.063"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::capture::native_capture_dropped_reply_recovers_exact_ack_after_expiry_and_revoke" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:36.725-05:00" time="2.114"/>
+        <testcase name="runtime_tasks::outcome_tests::late_owner_acknowledgement_after_timeout_preserves_clean_shutdown" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.779-05:00" time="0.062"/>
+        <testcase name="runtime_tasks::outcome_tests::observed_required_failure_cannot_become_cancelled_success" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.839-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::outcome_tests::rejected_quarantine_cannot_be_reclassified_as_normal_shutdown" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.850-05:00" time="0.009"/>
+        <testcase name="runtime_tasks::outcome_tests::rejected_retirement_remains_failed_after_cleanup" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.859-05:00" time="0.009"/>
+        <testcase name="runtime_tasks::outcome_tests::ordinary_host_abort_does_not_invent_a_retirement_request" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.841-05:00" time="0.063"/>
+        <testcase name="runtime_tasks::outcome_tests::shutdown_listener_failure_is_latched_across_reentry" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.869-05:00" time="0.061"/>
+        <testcase name="runtime_tasks::outcome_tests::successful_optional_retirement_preserves_clean_host_outcome" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.905-05:00" time="0.063"/>
+        <testcase name="runtime_tasks::retirement_tests::a_writer_fence_during_retirement_still_propagates" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.968-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::retirement_tests::failed_drain_is_quarantine_not_retirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.979-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::retirement_tests::forty_first_running_service_retires_without_stopping_other_services" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.991-05:00" time="0.011"/>
+        <testcase name="runtime_tasks::retirement_tests::owner_retirement_rejection_or_panic_never_publishes_success" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.002-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::retirement_tests::rejected_service_factory_is_never_invoked" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.012-05:00" time="0.031"/>
+        <testcase name="runtime_tasks::outcome_tests::timed_out_retirement_aborted_by_shutdown_remains_failed" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.930-05:00" time="0.115"/>
+        <testcase name="runtime_tasks::retirement_tests::retirement_cannot_stop_required_or_legacy_uncontracted_tasks" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.043-05:00" time="0.031"/>
+        <testcase name="runtime::tests::runtime_automation_store_failure_stops_only_the_scheduler_plane" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:38.485-05:00" time="0.590"/>
+        <testcase name="runtime_tasks::service_generations::abi_tests::abi_bound_replacements_reuse_one_slot_and_reject_stale_retirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.075-05:00" time="0.018"/>
+        <testcase name="runtime_tasks::service_generations::abi_tests::incompatible_abi_never_starts_factory_or_consumes_a_slot" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.093-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::retirement_tests::retirement_timeout_never_acknowledges_unfinished_drain" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.074-05:00" time="0.033"/>
+        <testcase name="runtime_tasks::service_generations::tests::failed_retirement_callback_fences_host_without_releasing_identity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.107-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::service_generations::tests::a_drain_timeout_does_not_free_the_slot_or_acknowledge_retirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.103-05:00" time="0.020"/>
+        <testcase name="runtime_tasks::service_generations::tests::quarantined_failure_is_not_an_acknowledged_retirement" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.118-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::service_generations::tests::rejected_registration_never_invokes_factory_or_advances_fence" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.123-05:00" time="0.009"/>
+        <testcase name="runtime_tasks::service_generations::tests::retired_legacy_name_cannot_bypass_its_single_use_contract" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.133-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::service_generations::tests::replacements_reuse_one_slot_even_at_full_identity_capacity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.128-05:00" time="0.022"/>
+        <testcase name="runtime_tasks::service_generations::tests::stale_and_unversioned_requests_cannot_stop_or_resurrect_a_successor" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.143-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::tests::admission_is_bounded_and_rejects_duplicate_or_invalid_names" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.153-05:00" time="0.030"/>
+        <testcase name="runtime_tasks::tests::cancelled_observation_keeps_completion_identity" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.183-05:00" time="0.012"/>
+        <testcase name="runtime_tasks::tests::cooperative_shutdown_precedes_forced_abort" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.195-05:00" time="0.009"/>
+        <testcase name="runtime_tasks::tests::forty_first_service_executes_and_failure_preserves_required_services" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.204-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::tests::generation_fence_cannot_be_downgraded_to_optional_availability" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.215-05:00" time="0.030"/>
+        <testcase name="intuition_policy::shared_terminal_runtime_tests::historical::native_lost_reply_remains_exactly_queryable_after_original_evidence_expires" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:37.173-05:00" time="2.098"/>
+        <testcase name="runtime_tasks::tests::optional_panic_preserves_registered_identity_and_quarantines_once" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.244-05:00" time="0.030"/>
+        <testcase name="runtime_tasks::tests::quarantine_panic_is_fatal_and_still_drains" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.271-05:00" time="0.033"/>
+        <testcase name="runtime_tasks::tests::quarantine_rejection_is_fatal_and_reaps_other_tasks" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.275-05:00" time="0.031"/>
+        <testcase name="runtime_tasks::tests::required_clean_exit_is_not_misreported_as_success" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.304-05:00" time="0.010"/>
+        <testcase name="runtime_tasks::tests::shutdown_grace_cannot_be_zero_or_unbounded" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.306-05:00" time="0.009"/>
+        <testcase name="runtime_tasks::tests::shutdown_listener_error_does_not_detach_live_tasks" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.314-05:00" time="0.030"/>
+        <testcase name="shared_terminal_runtime::pen_tests::pen_current_registry_corruption_never_falls_back_to_cached_bytes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.315-05:00" time="0.212"/>
+        <testcase name="shared_terminal_runtime::pen_tests::pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.527-05:00" time="0.327"/>
+        <testcase name="shared_terminal_runtime::pen_tests::rejection::pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_closes" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.854-05:00" time="0.179"/>
+        <testcase name="shared_terminal_runtime::pen_tests::pen_manifest_queue_and_shared_resident_capacity_are_bounded" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.344-05:00" time="1.045"/>
+        <testcase name="shared_terminal_runtime::pen_tests::rejection::pen_registered_finite_overflow_emits_no_logits_and_destroys_handle" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:40.389-05:00" time="0.194"/>
+        <testcase name="runtime_tasks::retirement_tests::retirement_keeps_observing_unrelated_failures" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.045-05:00" time="2.012"/>
+        <testcase name="state::isolation_tests::configured_intelligence_runner_is_not_advertised_without_daemon_ingress" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.058-05:00" time="0.013"/>
+        <testcase name="state::isolation_tests::current_durable_run_start_requires_live_owner_trust" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.071-05:00" time="0.086"/>
+        <testcase name="state::isolation_tests::daemon_control_owns_the_run_lifecycle_and_advertises_it" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.157-05:00" time="0.014"/>
+        <testcase name="runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:39.150-05:00" time="2.022"/>
+        <testcase name="state::isolation_tests::missing_local_record_immediately_fences_the_serving_agent" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.171-05:00" time="0.011"/>
+        <testcase name="state::isolation_tests::final_use_revalidation_rejects_stale_spawn_generation_before_store_access" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.171-05:00" time="0.012"/>
+        <testcase name="state::isolation_tests::serving_agent_survives_unrelated_registry_corruption" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.183-05:00" time="0.011"/>
+        <testcase name="state::isolation_tests::targeted_read_preserves_lifecycle_and_resource_fences" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.183-05:00" time="0.011"/>
+        <testcase name="topology_plasticity_host::tests::topology_real_append_ack_crash_then_registry_rollback_is_rejected_on_restart" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.195-05:00" time="0.009"/>
+        <testcase name="topology_plasticity_host::tests::topology_anchor_store_preserves_fence_and_anchor" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:41.194-05:00" time="0.010"/>
+        <testcase name="shared_terminal_runtime::pen_tests::rejection::pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:40.583-05:00" time="0.829"/>
+        <testcase name="shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle" classname="codex-hepta-agentd" timestamp="2026-12-25T10:16:40.034-05:00" time="3.100"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::cognitive_product_e2e" tests="9" skipped="0" errors="0" failures="0">
+        <testcase name="cognitive_store_unavailable_fails_closed_before_provider" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:41.412-05:00" time="0.052"/>
+        <testcase name="real_agentd_final_use_revalidation_rejects_concurrent_tombstone" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:43.134-05:00" time="0.364"/>
+        <testcase name="five_real_agents_survive_one_automation_store_failure_without_peer_stall" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:41.464-05:00" time="2.180"/>
+        <testcase name="five_running_agents_share_only_with_the_explicit_consumer" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:42.003-05:00" time="2.321"/>
+        <testcase name="runtime_automation_store_failure_does_not_end_real_agentd_or_normal_turns" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:44.324-05:00" time="0.409"/>
+        <testcase name="unavailable_automation_store_keeps_real_agentd_and_app_server_ready" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:44.733-05:00" time="0.422"/>
+        <testcase name="running_consumer_observes_owner_control_grant_and_revoke_without_restart" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:43.645-05:00" time="2.291"/>
+        <testcase name="real_agentd_local_memory_review_is_read_only_and_replayable" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:43.645-05:00" time="2.412"/>
+        <testcase name="real_agentd_local_memory_review_hides_host_tombstone_after_reopen" classname="codex-hepta-agentd::cognitive_product_e2e" timestamp="2026-12-25T10:16:43.499-05:00" time="3.073"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::authbus_text_product" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="real_agentd_without_explicit_trust_rejects_signed_text" classname="codex-hepta-agentd::authbus_text_product" timestamp="2026-12-25T10:16:41.204-05:00" time="0.799"/>
+        <testcase name="signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_ingress" classname="codex-hepta-agentd::authbus_text_product" timestamp="2026-12-25T10:16:41.204-05:00" time="2.441"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::cognitive_store_product_writer" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="agentd_product_host_recovers_exact_cut_into_fenced_writer_generation" classname="codex-hepta-agentd::cognitive_store_product_writer" timestamp="2026-12-25T10:16:45.156-05:00" time="0.589"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::decision_replay_binding" tests="7" skipped="0" errors="0" failures="0">
+        <testcase name="actual_replay_revision_scope_consumer_and_owner_are_exact" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:45.744-05:00" time="0.178"/>
+        <testcase name="dataset_records_and_original_decision_support_cannot_be_substituted" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:45.923-05:00" time="0.080"/>
+        <testcase name="incomplete_duplicate_extra_and_other_dataset_relations_are_rejected" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:45.936-05:00" time="0.097"/>
+        <testcase name="real_owner_relation_preserves_distinct_commitments_and_canonical_order" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:46.003-05:00" time="0.104"/>
+        <testcase name="signatures_roles_and_validity_windows_are_checked_by_existing_verifier" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:46.033-05:00" time="0.077"/>
+        <testcase name="valid_signatures_cannot_borrow_a_changed_generator_identity" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:46.107-05:00" time="0.182"/>
+        <testcase name="training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry" classname="codex-hepta-agentd::decision_replay_binding" timestamp="2026-12-25T10:16:46.057-05:00" time="0.439"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::fleet_harness_diagnostics" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="readiness_reports_exited_child_with_bounded_decoded_output" classname="codex-hepta-agentd::fleet_harness_diagnostics" timestamp="2026-12-25T10:16:46.289-05:00" time="0.038"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::intuition_policy_commit_boundary" tests="3" skipped="0" errors="0" failures="0">
+        <testcase name="prepared_decision_rejects_every_changed_host_pin_before_writing" classname="codex-hepta-agentd::intuition_policy_commit_boundary" timestamp="2026-12-25T10:16:46.327-05:00" time="0.131"/>
+        <testcase name="v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys" classname="codex-hepta-agentd::intuition_policy_commit_boundary" timestamp="2026-12-25T10:16:46.495-05:00" time="0.028"/>
+        <testcase name="v3_product_host_commits_once_replays_idempotently_and_reopens" classname="codex-hepta-agentd::intuition_policy_commit_boundary" timestamp="2026-12-25T10:16:46.459-05:00" time="0.081"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::intuition_policy_product" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="agentd_calls_authenticated_current_intuition_policy_with_owner_pins" classname="codex-hepta-agentd::intuition_policy_product" timestamp="2026-12-25T10:16:46.524-05:00" time="0.031"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::intuition_policy_product_v3" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys" classname="codex-hepta-agentd::intuition_policy_product_v3" timestamp="2026-12-25T10:16:46.555-05:00" time="0.028"/>
+        <testcase name="v3_product_host_commits_once_replays_idempotently_and_reopens" classname="codex-hepta-agentd::intuition_policy_product_v3" timestamp="2026-12-25T10:16:46.539-05:00" time="0.084"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::kernel_evidence_product" tests="3" skipped="0" errors="0" failures="0">
+        <testcase name="signed_recovery_frontier_rejects_valid_older_database_image" classname="codex-hepta-agentd::kernel_evidence_product" timestamp="2026-12-25T10:16:46.623-05:00" time="0.078"/>
+        <testcase name="signed_recovery_frontier_allows_exact_current_database" classname="codex-hepta-agentd::kernel_evidence_product" timestamp="2026-12-25T10:16:46.582-05:00" time="0.338"/>
+        <testcase name="real_agentd_composes_authenticated_evidence_writer_query_verifier_and_terminal_observer" classname="codex-hepta-agentd::kernel_evidence_product" timestamp="2026-12-25T10:16:46.572-05:00" time="0.403"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::mem_direct_parameters" tests="5" skipped="0" errors="0" failures="0">
+        <testcase name="checked_candidates_preserve_parent_fields_and_cumulative_two_rne" classname="codex-hepta-agentd::mem_direct_parameters" timestamp="2026-12-25T10:16:46.701-05:00" time="0.343"/>
+        <testcase name="owned_source_keeps_original_append_and_replay_receipts" classname="codex-hepta-agentd::mem_direct_parameters" timestamp="2026-12-25T10:16:47.044-05:00" time="0.348"/>
+        <testcase name="current_change_fails_closed_and_keeps_original_material" classname="codex-hepta-agentd::mem_direct_parameters" timestamp="2026-12-25T10:16:46.921-05:00" time="0.491"/>
+        <testcase name="different_parents_keep_distinct_material_and_reject_misbound_bias" classname="codex-hepta-agentd::mem_direct_parameters" timestamp="2026-12-25T10:16:46.975-05:00" time="0.711"/>
+        <testcase name="real_owner_head_cell_and_direct_numeric_domains_are_checked" classname="codex-hepta-agentd::mem_direct_parameters" timestamp="2026-12-25T10:16:47.392-05:00" time="1.011"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::native_terminal_capture_driver" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="actual_driver_captures_censored_evidence_and_recovers_cancelled_reply" classname="codex-hepta-agentd::native_terminal_capture_driver" timestamp="2026-12-25T10:16:47.412-05:00" time="1.225"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::native_terminal_capture_durable_driver" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends" classname="codex-hepta-agentd::native_terminal_capture_durable_driver" timestamp="2026-12-25T10:16:47.686-05:00" time="1.235"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::optional_module_restart" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="forty_first_service_survives_faults_replacement_retirement_and_real_process_restart" classname="codex-hepta-agentd::optional_module_restart" timestamp="2026-12-25T10:16:48.636-05:00" time="0.448"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::plasticity_process_e2e" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor" classname="codex-hepta-agentd::plasticity_process_e2e" timestamp="2026-12-25T10:16:48.922-05:00" time="0.262"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::queue_capacity_product" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="real_agentd_rejects_redirected_sqlite_and_in_memory_thread_stores" classname="codex-hepta-agentd::queue_capacity_product" timestamp="2026-12-25T10:16:49.184-05:00" time="0.179"/>
+        <testcase name="real_agentd_manifest_capacity_bounds_its_private_app_server_queue" classname="codex-hepta-agentd::queue_capacity_product" timestamp="2026-12-25T10:16:49.084-05:00" time="0.578"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::native_terminal_capture_durable_history" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="cold_history_preserves_outcome_ack_without_claiming_relation_admission" classname="codex-hepta-agentd::native_terminal_capture_durable_history" timestamp="2026-12-25T10:16:48.403-05:00" time="1.071"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::runtime_shutdown_outcomes" tests="9" skipped="0" errors="0" failures="0">
+        <testcase name="already_ready_shutdown_cannot_hide_unobserved_required_failure" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.475-05:00" time="0.005"/>
+        <testcase name="forced_abort_never_publishes_retirement_acknowledgement" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.480-05:00" time="0.107"/>
+        <testcase name="normal_host_stop_is_not_permanent_module_retirement" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.587-05:00" time="0.003"/>
+        <testcase name="optional_failure_during_shutdown_is_quarantined_exactly_once" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.590-05:00" time="0.003"/>
+        <testcase name="optional_shared_fence_during_shutdown_still_stops_the_host" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.594-05:00" time="0.003"/>
+        <testcase name="owner_failure_after_cancellation_is_not_a_successful_shutdown" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.597-05:00" time="0.003"/>
+        <testcase name="quarantine_rejection_during_shutdown_is_latched" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.599-05:00" time="0.002"/>
+        <testcase name="required_panic_during_cleanup_is_not_discarded" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.602-05:00" time="0.008"/>
+        <testcase name="unfinished_retirement_callback_is_checked_during_final_cleanup" classname="codex-hepta-agentd::runtime_shutdown_outcomes" timestamp="2026-12-25T10:16:49.610-05:00" time="0.106"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::sequence_parameters" tests="17" skipped="0" errors="0" failures="0">
+        <testcase name="affine::affine_exact_cas_pin_and_metadata_changes_affect_selected_identity" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:49.662-05:00" time="0.014"/>
+        <testcase name="affine::affine_rejects_last_weight_l1_overflow_encoding_coordinates_units_and_shape" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:49.716-05:00" time="0.005"/>
+        <testcase name="affine::affine_owner_supplies_exact_native_weights_and_preserves_source_identity" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:49.676-05:00" time="0.376"/>
+        <testcase name="affine::affine_synchronous_material_keeps_original_owners_and_objects" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:50.052-05:00" time="0.471"/>
+        <testcase name="affine::affine_rejects_source_range_encoder_and_selected_runtime_drift" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:49.721-05:00" time="0.978"/>
+        <testcase name="affine::affine_retains_original_owner_and_never_refreshes_to_new_current" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:49.808-05:00" time="0.937"/>
+        <testcase name="changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:50.698-05:00" time="1.583"/>
+        <testcase name="changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:50.522-05:00" time="1.824"/>
+        <testcase name="material::with_current_tests::busy_original_owner_rejects_without_callback_or_retry" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:50.745-05:00" time="1.678"/>
+        <testcase name="material::with_current_tests::callback_panic_keeps_original_guards_and_reader_fail_closed" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:52.346-05:00" time="1.559"/>
+        <testcase name="material::with_current_tests::callback_holds_original_owners_and_returns_owned_material" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:52.281-05:00" time="1.707"/>
+        <testcase name="material::with_current_tests::changed_original_current_never_invokes_callback" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:52.424-05:00" time="2.073"/>
+        <testcase name="material::with_current_tests::legacy_single_sample_and_callback_error_remain_distinct" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:53.989-05:00" time="1.353"/>
+        <testcase name="material::with_current_tests::expiry_or_clock_regression_after_callback_retains_attempt_and_invalidates" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:53.906-05:00" time="1.682"/>
+        <testcase name="owner_identity_composition_actual_weights_and_busy_refresh_are_checked" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:54.497-05:00" time="1.398"/>
+        <testcase name="pending_original_attempt_survives_current_change_without_reacquisition" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:55.343-05:00" time="1.892"/>
+        <testcase name="real_published_head_numbers_change_committed_features_and_agentd_consumption" classname="codex-hepta-agentd::sequence_parameters" timestamp="2026-12-25T10:16:55.588-05:00" time="2.606"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::runtime_codex_product_e2e" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="runtime_codex_product_caller_commits_one_authorized_terminal_turn" classname="codex-hepta-agentd::runtime_codex_product_e2e" timestamp="2026-12-25T10:16:49.362-05:00" time="0.446"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::five_agent_rolling_upgrade" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="five_real_agentd_processes_roll_one_agent_without_stopping_peers" classname="codex-hepta-agentd::five_agent_rolling_upgrade" timestamp="2026-12-25T10:16:46.125-05:00" time="8.736"/>
+        <testcase name="six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated" classname="codex-hepta-agentd::five_agent_rolling_upgrade" timestamp="2026-12-25T10:16:54.861-05:00" time="4.050"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::supervised_two_agents" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="two_supervised_real_agentd_processes_are_fault_isolated" classname="codex-hepta-agentd::supervised_two_agents" timestamp="2026-12-25T10:16:55.895-05:00" time="1.111"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::supervisord_product_e2e" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="supervisord_child_entry" classname="codex-hepta-agentd::supervisord_product_e2e" timestamp="2026-12-25T10:16:57.235-05:00" time="0.004"/>
+        <testcase name="five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes" classname="codex-hepta-agentd::supervisord_product_e2e" timestamp="2026-12-25T10:16:57.005-05:00" time="4.966"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::terminal_cell_owner" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="clean_agent_recall_replay_training_load_and_source_withdrawal" classname="codex-hepta-agentd::terminal_cell_owner" timestamp="2026-12-25T10:16:57.240-05:00" time="0.870"/>
+        <testcase name="real_owner_decision_outcome_freeze_fit_registry_reload_and_withdrawal" classname="codex-hepta-agentd::terminal_cell_owner" timestamp="2026-12-25T10:16:58.110-05:00" time="0.283"/>
+    </testsuite>
+    <testsuite name="codex-hepta-agentd::two_agent_turn_recovery" tests="2" skipped="0" errors="0" failures="0">
+        <testcase name="poisoned_request_capture_is_reported_without_counting_a_send" classname="codex-hepta-agentd::two_agent_turn_recovery" timestamp="2026-12-25T10:16:58.393-05:00" time="0.015"/>
+        <testcase name="killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_stays_live" classname="codex-hepta-agentd::two_agent_turn_recovery" timestamp="2026-12-25T10:16:58.194-05:00" time="17.090"/>
+    </testsuite>
+</testsuites>

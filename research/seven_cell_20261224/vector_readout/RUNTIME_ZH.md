@@ -78,4 +78,40 @@ SITE 选中 mean_trend 后，128×12×1 的批量中位数为 0.613 ms，逐行�
 
 原队列核对结果为：向云派发次数 0，dispatched_at=null，cloud_receipt=null。随后使用同一受控 CLI 的 cancel，原队列终态为 cancelled、local_only_cancel=true。cloud_execution_stopped 的原始标志为 false，记录原样保留；它没有被改写成一次运行后停止的云计算。
 
-因此有符号版本只有本地 8 项测试通过的证据，本轮没有云测试结果，也没有把它加入前述已执行作业的耗时统计。取消未派发队列不等于删除 runtime/kernel；账户 keyring 阻塞及资源未确认释放仍然存在。完整脱敏身份、错误和清理结果见 [signed_cloud_attempt.json](results/signed_cloud_attempt.json)。
+该次 Colab 尝试没有产生有符号版本的云测试结果，也没有被加入前述已执行作业的耗时统计；后续经已授权 ROG 执行的独立验证另见下一节。取消未派发队列不等于删除 runtime/kernel；账户 keyring 阻塞及资源未确认释放仍然存在。完整脱敏身份、错误和清理结果见 [signed_cloud_attempt.json](results/signed_cloud_attempt.json)。
+
+## 8. ROG 上的有符号镜像独立复核
+
+随后使用原已授权 ROG CPU executor 的任务独立目录，保留独立源码、构建目录和回执，没有改变共享服务，也没有通过此入口操作被 keyring 阻塞的 Colab 资源。项目源码固定在 b20839fd2259d450143957f0b4c3650efe0312b3；编译器使用实际干净 Git checkout，固定在 62649f3b05e84ef1309837de52958ca6df8fb923。构建依赖 build.py 同样取自 b20839，其附加 SHA 已单独记录，没有改写原 14 文件运行 manifest。
+
+同机实际构建的 signed.so 为 23,416 字节，SHA256 为 ad8c13ed365101254600e78a526f69d0e38f0f9dae8903ac0da346c7edad3974。它与此前本地 ELF 的哈希不同；没有把本地镜像身份代填为 ROG 构建身份。构建路由、源文件 SHA 和导出合同见 [ROG 构建回执](results/metro_r3_build_receipt.json)，源码准备步骤见 [准备摘要](results/metro_r3_preparation_summary.json)。
+
+在该镜像上执行同一提交的 test_signed.py，8 项纯 synthetic 数值与 ABI 测试通过，进程 exit 0，外层墙钟 0.170 秒。覆盖整数及有理数 oracle、正负 ties-to-even、无输出裁剪、最大受支持形状、输入拒绝及缓冲区 ABI 等有限合同。该独立测试没有读取 Metro 数据，没有重跑 Metro 实验；四个 Metro 结果 JSON 前后字节一致。见 [8 项测试回执](results/metro_r3_signed_tests.json) 和 [原始 stderr](results/metro_r3_signed_tests.stderr.txt)。这些是原生实现验证，不是预测质量证据。
+
+## 9. Rust 参数准入与持锁接口的实际包门禁
+
+Rust 验证使用独立源码 checkout、Cargo home、target 和任务私有 cargo-nextest 0.9.154，固定已安装 Rust 1.96。源码基准为 f38fe63c81563e378ca9999506b760b3df6ae3af，加上 affine、reader 和薄转发三个补丁；最终七文件 SHA 与交回项目的文件逐个一致。Cargo.lock 未变。完整身份见 [最终源码清单](results/rust_final_source_manifest.json)。
+
+按仓库入口完成 scoped just fix 和 just fmt 后冻结源码，再顺序执行下列 just test 门禁。Clippy 有警告，不能表述为零警告。Clippy 自动触及的两个无关旧文件已在独立 checkout 中保留差异记录并恢复为基准字节，未提交无关修改；所有最终门禁前后七文件 SHA 均稳定。
+
+| 门禁 | 实际结果 | 外层墙钟 |
+| --- | --- | ---: |
+| codex-hepta-agentd 的 sequence_parameters target | 17/17 通过，0 跳过 | 21.345 秒 |
+| codex-hepta-agentd 完整包 | 401/401 执行项通过，12 项按原 local profile 跳过 | 89.997 秒 |
+| codex-hepta-infer-worker-host 完整包 | 197/197 通过，0 跳过 | 54.819 秒 |
+
+三项命令均通过 just test 使用仓库 nextest 入口，带 --locked 和 --test-threads 4；完整 argv、退出码及原始 XML 见 [最终门禁索引](results/rust_final_gates.json)。17 项 target 属于完整 agentd 包内的同一批测试，不能重复计作额外独立覆盖。agentd 的原始 JUnit 只收录 401 个执行项，所以 XML 的 skipped 节点数为 0；12 项跳过来自 nextest 的实际汇总，两个计数来源没有混用。
+
+保留两类历史记录。首次完整 agentd 包为 397 通过、3 失败，失败均因实际 CLI 前置产物 CARGO_BIN_EXE_codex 不存在；随后在同一私有 target 中构建 codex-cli，最终完整包的三个对应 driver 用例全部通过，没有加排除规则。更早的 10 项 affine 定向测试已真实通过，但第一次 collector 查错 JUnit 路径写入 tests_run=false；原 receipt 保留，纠正记录引用实际原始 XML，没有篡改字段或重跑原测试以替代证据。历史 10 项、16 项和最初整包失败与最终 17 项、两个整包成功分别归档。
+
+本节关闭的是这七个 Rust 文件在两个指定包中的构建与测试门禁。它不代表整个 workspace 的全量测试通过，也不代表 native loader、完整 worker 执行接线或 RSI 已经完成。
+
+## 10. Metro R3 单次执行与终态
+
+项目 b20839 和 14 文件 manifest 在首次真实数据访问前已发布冻结。ROG 单次执行使用上述本机 signed ELF，Python 3.14.4、NumPy 2.3.5，CPU 上限 1 核、内存上限 4 GiB，BLAS/OMP/MKL 线程均为 1。脚本先解析官方 UCI Download 链接再取档，未传 synthetic fixture 参数。执行外层墙钟 9.687 秒，进程 exit 3；这是保留的 data_eligibility_failed 终态。
+
+冻结要求为 fit 至少 512、selection 至少 256、final 至少 512 个合格端点，以及至少 12 个非空 final ISO 周。实际为 466、426、1866 个端点和 85 周；只有 fit 计数不足，差 46 个。资格检查仅用时间、完整性和冻结窗口规则。fit_started、selection_scored、final_scored 均为 false；没有训练、选模或终评，没有放宽阈值重跑 R3。见 [原 run.json](results/metro_r3_run.json) 和 [原资格结果](results/metro_r3_qualification.json)。
+
+原档包含 48,204 行，规范化后 40,575 行，合并重复行 7,629，发现时间缺口 2,588；没有冲突重复组。原 ZIP、规范数组、端点数组、同机镜像和真实 Git checkout 保留在授权远端任务目录。仓库保存小型原始 JSON、逐文件哈希与明确标为脱敏派生的启动摘要，见 [产物索引](results/metro_r3_artifact_index.json)、[来源访问记录](results/metro_r3_source_access.json)、[规范化记录](results/metro_r3_canonicalization.json) 和 [执行摘要](results/metro_r3_execution_summary.json)。此次资格失败本身不提供预测性能优劣结论。
+
+在 [ROG 终态观察](results/runtime_rog_terminal.json) 记录的时点，本批 Metro、signed 单测、Rust target 和两个包门禁五个作业均已确认终态，未自动重试。这个观察仅适用于列明的本任务作业；它不等于删除基础设施，也不改变先前 Colab 资源释放未获确认的状态。
