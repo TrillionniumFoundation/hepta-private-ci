@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.root.v15-actual-oom-review.v1",
+  "source_commit": "27a0f4f8856eab4848b2bfb3e16cf75b840c0cf5",
+  "prepared_commit": "fa5b9d23f8e5accfe2d5dc84644bc52f3ddee39b",
+  "job_id": "1a2aed8650a-d253-29549",
+  "request_digest": "6f1dba61d2fef0b42e3c3660aec298175a087cc819e26d93d3c27f941183d6af",
+  "created_unix_ms": 1798229746954,
+  "status": {
+    "at_unix_ms": 1798229882579,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a2aed8650a-d253-29549",
+    "launch_nonce": "eb90e77b5564f68a6a66f0119ef6b915",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "log_complete": true,
+  "wall_ms": 135625,
+  "raw_files": 10,
+  "raw_bytes": 3370871,
+  "full_raw_transport_accepted": true,
+  "tree_reused_by_exact_current_whole_file_identity": true,
+  "profile": {
+    "passed": true,
+    "returncode": 0,
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "filtered_out": 187,
+    "elapsed_ns_before_receipt": 579183232,
+    "eof": {
+      "stderr": true,
+      "stdout": true
+    },
+    "process_group_absent": true,
+    "wait_returned": true,
+    "waitpid_ECHILD": true
+  },
+  "partial_compile": {
+    "rows": 1380,
+    "reasons": {
+      "compiler-artifact": 1174,
+      "build-script-executed": 104,
+      "compiler-message": 102
+    },
+    "build_finished_records": 0,
+    "compiled_worker_test_artifact": false,
+    "compile_success": null,
+    "forty_case_execution_complete": false
+  },
+  "oom": {
+    "journal_job_id": "1a2aedda2e6-d253-295b2",
+    "journal_request_digest": "1acd963c2f5041e445f9de73435fc555d4856a8aa27186ca56eb8f6b196673fe",
+    "unit": "hepta-runtime-job-1a2aed8650a-d253-29549.service",
+    "user_invocation_id": "a6e6ac47d0384cca8cb1471f5e93cac7",
+    "unit_result": "oom-kill",
+    "memory_peak_bytes": 4294967296,
+    "memory_swap_peak_bytes": 0,
+    "cpu_usage_ns": 78282513000,
+    "precise_killed_crate": null,
+    "all_compiler_process_groups_absent": null
+  },
+  "prior_v14": {
+    "commit": "96f08eb8e41982e34d567b293fdb1e94cecf1549",
+    "job_id": "1a2aeb55947-d253-29212",
+    "unit_result": "oom-kill",
+    "memory_peak_bytes": 4294967296
+  },
+  "next_resource_decision": {
+    "memory_max_bytes_before": 4294967296,
+    "memory_max_bytes_after": 8589934592,
+    "cargo_jobs": 1,
+    "features_profile_target_filters_case_set_unchanged": true,
+    "other_numeric_caps_unchanged": true,
+    "reason": "Two distinct actual units reached the 4 GiB cap, including serial Cargo. A bounded 8 GiB follow-up is selected; success is not inferred.",
+    "source_candidate": null,
+    "actual_job_id": null,
+    "host_memory_is_snapshot_not_reservation": true
+  },
+  "limits": [
+    "No v15 replay.",
+    "No compile-complete or forty-case claim.",
+    "Only the current unit journal was queried; precise OOM victim is unknown.",
+    "No source, macro, fixture or old checkout repair in this collection."
+  ]
+}
