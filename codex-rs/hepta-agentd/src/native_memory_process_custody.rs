@@ -3,6 +3,7 @@
 //! A reservation exists before spawn. An unconfirmed child occupies that same
 //! slot after the originating call returns and permanently closes its owner.
 
+use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::ExitStatus;
@@ -27,6 +28,7 @@ struct RetainedChild {
     pid: Option<u32>,
     receipt_directory: PathBuf,
     wait_failed: bool,
+    private_receipts: bool,
 }
 
 pub(super) struct Cleanup {
@@ -45,6 +47,7 @@ pub(super) struct ProcessCustody<'a> {
     receipt_directory: PathBuf,
     cancellation: CancellationToken,
     pub(super) wait_failed: bool,
+    private_receipts: bool,
 }
 
 impl ProcessCustody<'static> {
@@ -53,6 +56,18 @@ impl ProcessCustody<'static> {
         receipt_directory: &Path,
     ) -> Result<Self, String> {
         Self::from_table(&CUSTODY, cancellation, receipt_directory)
+    }
+}
+
+impl ProcessCustody<'static> {
+    #[cfg(unix)]
+    pub(super) fn reserve_private(
+        cancellation: &CancellationToken,
+        receipt_directory: &Path,
+    ) -> Result<Self, String> {
+        let mut custody = Self::reserve(cancellation, receipt_directory)?;
+        custody.private_receipts = true;
+        Ok(custody)
     }
 }
 
@@ -70,6 +85,7 @@ impl<'a> ProcessCustody<'a> {
             receipt_directory: receipt_directory.to_path_buf(),
             cancellation: cancellation.clone(),
             wait_failed: false,
+            private_receipts: false,
         };
         let mut reaped = Vec::new();
         let mut reap_errors = Vec::new();
@@ -90,7 +106,12 @@ impl<'a> ProcessCustody<'a> {
                 {
                     match retained.child.try_wait() {
                         Ok(Some(status)) => {
-                            reaped.push((retained.receipt_directory.clone(), retained.pid, status));
+                            reaped.push((
+                                retained.receipt_directory.clone(),
+                                retained.pid,
+                                status,
+                                retained.private_receipts,
+                            ));
                             *slot = Slot::Vacant;
                         }
                         Ok(None) => {}
@@ -118,7 +139,7 @@ impl<'a> ProcessCustody<'a> {
         for (pid, error) in reap_errors {
             tracing::warn!(?pid, %error, "native process remains in retained custody");
         }
-        for (receipt_directory, pid, status) in reaped {
+        for (receipt_directory, pid, status, private_receipts) in reaped {
             let receipt = serde_json::json!({
                 "pid": pid,
                 "exit_code": status.code(),
@@ -126,9 +147,16 @@ impl<'a> ProcessCustody<'a> {
                 "reaped_after_retention": true,
                 "owner_reopened": false,
             });
-            if let Err(error) =
+            let recorded = if private_receipts {
+                write_private_receipt(
+                    &receipt_directory.join("cleanup.json"),
+                    receipt.to_string().as_bytes(),
+                )
+                .map_err(std::io::Error::other)
+            } else {
                 std::fs::write(receipt_directory.join("cleanup.json"), receipt.to_string())
-            {
+            };
+            if let Err(error) = recorded {
                 tracing::warn!(?pid, %error, "cleanup receipt write failed");
             }
         }
@@ -205,6 +233,7 @@ impl<'a> ProcessCustody<'a> {
                                 pid: self.pid,
                                 receipt_directory: self.receipt_directory.clone(),
                                 wait_failed: self.wait_failed,
+                                private_receipts: self.private_receipts,
                             }),
                             Cleanup {
                                 status: None,
@@ -225,6 +254,22 @@ impl<'a> ProcessCustody<'a> {
         slots[index] = replacement;
         cleanup
     }
+}
+
+pub(super) fn write_private_receipt(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
+    }
+    options
+        .open(path)
+        .and_then(|mut file| file.write_all(bytes))
+        .map_err(|e| e.to_string())
 }
 
 impl Drop for ProcessCustody<'_> {

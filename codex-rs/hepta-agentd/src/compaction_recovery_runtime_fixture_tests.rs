@@ -401,6 +401,30 @@ impl RuntimeFixture {
                 spawn_generation: config.identity().spawn_generation,
             });
         let store = DurableCognitiveStore::open(&config.identity().layout).await?;
+        // A recovered generation has a real append-only predecessor history.
+        // The fixture issuer authorizes each distinct token; production checks
+        // still require generation + 1, a released head and newer owner epochs.
+        for generation in 1..lease_generation {
+            let historical_authority = ProductionAuthorityLease::from_verified_parts(
+                lease.agent_id.clone(),
+                lease.grant_digest.clone(),
+                /*authority_epoch*/ 1,
+                /*owner_epoch*/ generation,
+                lease.lease_expires_at_unix_seconds,
+                ProductionAuthorityToken::from_verified_bytes(
+                    format!("a6-runtime-recovery-history-{generation}").into_bytes(),
+                )?,
+            )?;
+            let historical = ProductionDurableWriter::open_with_live_verifier(
+                store.clone(),
+                historical_authority,
+                verifier(Arc::clone(&live)),
+                "a6-runtime-recovery-writer",
+                generation,
+            )
+            .await?;
+            historical.release().await?;
+        }
         let predecessor = ProductionDurableWriter::open_with_live_verifier(
             store.clone(),
             lease.clone(),

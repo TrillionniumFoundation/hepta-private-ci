@@ -17,6 +17,18 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
+SOURCE_PACKAGES = ("experiments", "experiments/multimodal_output_portfolio",
+                   "experiments/multimodal_output_portfolio/v6")
+
+
+def verify_source_packages():
+    for relative in SOURCE_PACKAGES:
+        initializer = ROOT / relative / "__init__.py"
+        if initializer.is_symlink() or initializer.exists():
+            raise ValueError("Unexpected source package initializer")
+
+
+verify_source_packages()
 sys.path.insert(0, str(ROOT))
 import numpy as np
 import PIL
@@ -36,8 +48,11 @@ def sha(data):
 
 
 def source_digest():
-    return sha("".join(f"{name}\0{sha(Path(__file__).with_name(name).read_bytes())}\n"
-                       for name in SOURCE_NAMES).encode())
+    verify_source_packages()
+    result = sha("".join(f"{name}\0{sha(Path(__file__).with_name(name).read_bytes())}\n"
+                         for name in SOURCE_NAMES).encode())
+    verify_source_packages()
+    return result
 
 
 def runtime_versions():

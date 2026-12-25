@@ -63,7 +63,7 @@ pub(super) fn recover_neuron_chain_v1(
 }
 
 #[cfg(unix)]
-fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
+pub(crate) fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
     use std::os::unix::fs::MetadataExt;
 
     use rustix::fs::Mode;
@@ -87,7 +87,7 @@ fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
 }
 
 #[cfg(windows)]
-fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
+pub(crate) fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
     use std::fs::OpenOptions;
     use std::os::windows::fs::OpenOptionsExt;
 
@@ -116,7 +116,7 @@ fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
 }
 
 #[cfg(not(any(unix, windows)))]
-fn open_chain_file(_path: &Path) -> Result<File, AgentdError> {
+pub(crate) fn open_chain_file(_path: &Path) -> Result<File, AgentdError> {
     Err(invalid_chain_file())
 }
 

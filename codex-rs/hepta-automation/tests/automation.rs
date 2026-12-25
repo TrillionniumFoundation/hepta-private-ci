@@ -1002,17 +1002,17 @@ async fn uncertain_dispatch_requires_explicit_negative_provider_proof_before_ret
 
 #[tokio::test]
 async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
-    let fixture = FleetFixture::new(/*count*/ 1);
+    let fixture = FleetFixture::new(1);
     let layout = &fixture.layouts[0];
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f7500e",
         AutomationSchedule::Once,
-        /*due*/ 100,
+        100,
     );
-
-    // Build the original v1 schema and SQLx ledger directly. Rewinding a
-    // current database can leave newer objects that mask migration defects.
     let database_path = layout.automation_root().join("automation_1.sqlite3");
+
+    // Build the historical fixture with the released v1 migration. Later
+    // tables and triggers must not participate in its construction.
     let sqlite_home = AbsolutePathBuf::from_absolute_path(layout.automation_root())
         .expect("absolute sqlite home");
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
@@ -1022,12 +1022,16 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     sqlx::migrate!("./migrations")
         .run_to(1, &pool)
         .await
-        .expect("apply original v1 migration");
-    sqlx::query("INSERT INTO automation_meta VALUES (1, 1, ?)")
-        .bind(layout.agent_id().as_str())
-        .execute(&pool)
-        .await
-        .expect("seed v1 owner metadata");
+        .expect("apply only the v1 migration");
+    let mut legacy = pool.begin().await.expect("begin legacy fixture");
+    sqlx::query(
+        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
+         VALUES (1, 1, ?)",
+    )
+    .bind(layout.agent_id().as_str())
+    .execute(&mut *legacy)
+    .await
+    .expect("create v1 owner metadata");
     sqlx::query(
         "INSERT INTO automation_tasks (
             task_id, owner_agent_id, thread_id, prompt, schedule_kind, interval_ms,
@@ -1038,17 +1042,46 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     .bind(layout.agent_id().as_str())
     .bind(&task.thread_id)
     .bind(&task.prompt)
-    .bind(i64::try_from(task.first_run_at_ms).expect("due timestamp fits SQLite"))
-    .bind(i64::try_from(task.created_at_ms).expect("creation timestamp fits SQLite"))
-    .bind(i64::try_from(task.created_at_ms).expect("update timestamp fits SQLite"))
-    .execute(&pool)
+    .bind(i64::try_from(task.first_run_at_ms).expect("legacy due time fits sqlite"))
+    .bind(i64::try_from(task.created_at_ms).expect("legacy creation time fits sqlite"))
+    .bind(i64::try_from(task.created_at_ms).expect("legacy update time fits sqlite"))
+    .execute(&mut *legacy)
     .await
     .expect("create legacy task");
+    legacy.commit().await.expect("commit legacy fixture");
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT version FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await
+            .expect("v1 migration ledger"),
+        vec![1],
+    );
+    let legacy_objects: Vec<String> = sqlx::query_scalar(
+        "SELECT type || ':' || name FROM sqlite_schema
+         WHERE name NOT LIKE 'sqlite_%' AND name != '_sqlx_migrations'
+         ORDER BY type, name",
+    )
+    .fetch_all(&pool)
+    .await
+    .expect("inspect released v1 schema");
+    assert_eq!(
+        legacy_objects,
+        vec![
+            "index:automation_due_idx",
+            "index:automation_recovery_idx",
+            "table:automation_meta",
+            "table:automation_runs",
+            "table:automation_tasks",
+            "trigger:automation_meta_no_delete",
+            "trigger:automation_meta_no_update",
+        ],
+        "the migration fixture must contain only v1 schema objects"
+    );
     pool.close().await;
 
     let migrated = AutomationStore::open(layout)
         .await
-        .expect("migrate v1 store");
+        .expect("v1 to current migration");
     let migrated_task = migrated
         .task(task.task_id)
         .await
@@ -1060,9 +1093,7 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     assert_eq!(migrated_task.schedule, task.schedule);
     assert_eq!(migrated_task.state, AutomationTaskState::Enabled);
     let lease = migrated
-        .claim_due(
-            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
-        )
+        .claim_due(100, 1, 60_000)
         .await
         .expect("claim migrated task")
         .expect("migrated task due");
@@ -1070,7 +1101,7 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
         lease.schedule_revision, 1,
         "the first post-migration claim must freeze the authoritative schedule revision"
     );
-    prepare_direct_dispatch(&migrated, &lease, /*now_ms*/ 101).await;
+    prepare_direct_dispatch(&migrated, &lease, 101).await;
     migrated
         .record_occurrence_admitted(
             &lease,
@@ -1078,7 +1109,7 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
                 queued_submission_id: "migration-receipt".to_string(),
                 client_user_message_id: lease.client_user_message_id.clone(),
             },
-            /*admitted_at_ms*/ 102,
+            102,
         )
         .await
         .expect("write migrated causal outcome");
@@ -1096,6 +1127,24 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
             .await
             .expect("read migrated schema version");
     assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
+    let later_owner_objects: Vec<String> = sqlx::query_scalar(
+        "SELECT type || ':' || name FROM sqlite_schema
+         WHERE name IN ('automation_timer_lifecycle',
+                        'automation_timer_lifecycle_drain', 'destination_operation_dedupe')
+         ORDER BY type, name",
+    )
+    .fetch_all(&pool)
+    .await
+    .expect("inspect later owner schema after migration");
+    assert_eq!(
+        later_owner_objects,
+        vec![
+            "table:automation_timer_lifecycle",
+            "table:destination_operation_dedupe",
+            "trigger:automation_timer_lifecycle_drain",
+        ],
+        "the real migration must install both later owner tables and the drain trigger"
+    );
     let frozen_revision: Option<i64> = sqlx::query_scalar(
         "SELECT schedule_revision FROM automation_runs
          WHERE task_id = ? AND occurrence = ?",

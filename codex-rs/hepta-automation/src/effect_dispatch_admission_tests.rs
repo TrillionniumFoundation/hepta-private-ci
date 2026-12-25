@@ -54,7 +54,7 @@ async fn cancellation_or_expiry_after_preflight_prevents_the_dispatch_barrier() 
         }
         let started_at_ms = if cancelled { 23 } else { 10_020 };
         let result = store
-            .begin_effect_dispatch_attempt(
+            .begin_effect_dispatch_attempt_with_retained_wire(
                 "effect-run",
                 "work",
                 /*attempt*/ 1,
@@ -85,7 +85,7 @@ async fn cancellation_or_expiry_after_preflight_prevents_the_dispatch_barrier() 
 
 async fn admitted_attempt(store: &AutomationStore, fence: &TaskFlowFence) {
     store
-        .begin_effect_dispatch_attempt(
+        .begin_effect_dispatch_attempt_with_retained_wire(
             "effect-run",
             "work",
             /*attempt*/ 1,
@@ -210,7 +210,7 @@ async fn only_one_unfinished_effect_crosses_the_run_dispatch_barrier() {
     admitted_attempt(&store, &fence).await;
     assert!(matches!(
         store
-            .begin_effect_dispatch_attempt(
+            .begin_effect_dispatch_attempt_with_retained_wire(
                 "effect-run",
                 "work",
                 /*attempt*/ 2,

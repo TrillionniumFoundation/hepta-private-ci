@@ -169,6 +169,12 @@ impl HoldoutFenceIssuerV1 {
     }
 }
 
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HoldoutOwnerProfile {
+    Current,
+    Source16dV1,
+}
+
 pub struct FencedFinalHoldoutOwnerV1<S> {
     store: S,
     binding: Digest32,
@@ -176,6 +182,8 @@ pub struct FencedFinalHoldoutOwnerV1<S> {
     journal: HoldoutJournalV2,
     state_digest: Digest32,
     poisoned: bool,
+    profile: HoldoutOwnerProfile,
+    read_error: Option<FinalHoldoutCasStoreError>,
 }
 
 #[cfg(any(test, feature = "qualification-file-observation"))]
@@ -184,7 +192,7 @@ impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
         &mut self,
         maximum_bytes: u64,
     ) -> Result<Vec<u8>, crate::LockedFileCasErrorV1> {
-        if self.poisoned {
+        if self.is_poisoned() {
             return Err(crate::LockedFileCasErrorV1::Indeterminate);
         }
         self.store.qualification_file_bytes(maximum_bytes)
@@ -216,6 +224,8 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
             journal,
             state_digest: record.state_digest,
             poisoned: false,
+            profile: HoldoutOwnerProfile::Current,
+            read_error: None,
         })
     }
 
@@ -254,6 +264,8 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
             journal,
             state_digest: record.state_digest,
             poisoned: false,
+            profile: HoldoutOwnerProfile::Current,
+            read_error: None,
         })
     }
 
@@ -263,6 +275,9 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         &mut self,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.consume_source16d_v1(plan);
+        }
         if self.poisoned {
             return Err(FencedHoldoutError::Poisoned);
         }
@@ -300,6 +315,9 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         &mut self,
         plan: &FrozenPairedPlanV1,
     ) -> Result<PairedHoldoutJournalReceiptV1, FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.consume_paired_source16d_v1(plan);
+        }
         if self.poisoned {
             return Err(FencedHoldoutError::Poisoned);
         }
@@ -344,6 +362,9 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         &mut self,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<(Digest32, Option<FinalHoldoutJournalReceiptV1>), FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.read_consumption_source16d_v1(plan);
+        }
         if self.poisoned {
             return Err(FencedHoldoutError::Poisoned);
         }
@@ -420,7 +441,7 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
 
     #[must_use]
     pub fn is_poisoned(&self) -> bool {
-        self.poisoned
+        self.poisoned || self.read_error.is_some()
     }
 
     #[cfg(test)]
@@ -514,7 +535,7 @@ impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
         crate::protected_paired_provider::ProtectedPairedObservationProviderV1,
         crate::ProductProviderErrorV1,
     > {
-        if self.poisoned {
+        if self.is_poisoned() {
             return Err(crate::ProductProviderErrorV1::Indeterminate);
         }
         crate::protected_paired_provider::ProtectedPairedObservationProviderV1::open(
@@ -526,3 +547,13 @@ impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
         )
     }
 }
+
+#[path = "fenced_holdout_source16d.rs"]
+mod source16d;
+
+#[path = "fenced_paired_holdout.rs"]
+mod source16d_paired;
+
+#[cfg(test)]
+#[path = "fenced_holdout_source16d_tests.rs"]
+mod source16d_tests;

@@ -45,8 +45,13 @@ use crate::circuit_cell_scope_digest_v1;
 
 #[path = "circuit_task_source_codec.rs"]
 mod codec;
+#[cfg(target_os = "linux")]
+pub(crate) use codec::RootHistoricalTaskPublicationDataV1;
 #[path = "circuit_task_source_history.rs"]
 mod history;
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_source_close.rs"]
+pub(crate) mod source_close;
 pub use history::HistoricalCircuitTaskSourceObservationV1;
 pub use history::HistoricalCircuitTaskSourceV1;
 #[path = "circuit_task_source_journal.rs"]
@@ -350,6 +355,15 @@ impl<W: AnchorWitnessStore + Send> AgentdCircuitTaskInvocationProviderV1
             )
             .map_err(agent_error)?;
         Ok(request)
+    }
+
+    fn observe_learning(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+        _trace: &codex_hepta_automation::CircuitCommittedTraceV2,
+    ) -> crate::CircuitTaskLearningReadinessV1 {
+        crate::CircuitTaskLearningReadinessV1::NonLearning
     }
 
     fn publish_result(

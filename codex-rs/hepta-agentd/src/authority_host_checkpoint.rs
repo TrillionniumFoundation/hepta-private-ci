@@ -63,7 +63,7 @@ use material_binding::FreshMaterial;
 
 #[path = "authority_host_checkpoint_material_recovery.rs"]
 mod material_recovery;
-pub(crate) type PreparedMaterialRecovery = material_recovery::PreparedMaterialRecovery;
+pub(crate) use material_recovery::PreparedMaterialRecovery;
 
 /// Actual trusted launcher registration. The peer cannot replace these fields.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -385,3 +385,7 @@ mod tests;
 #[cfg(test)]
 #[path = "authority_host_checkpoint_fresh_tests.rs"]
 mod fresh_tests;
+
+#[cfg(test)]
+#[path = "authority_host_checkpoint_session_custody_tests.rs"]
+mod session_custody_tests;

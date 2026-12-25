@@ -6,6 +6,32 @@
 
 use crate::native_memory_types::NativeMemoryError;
 
+/// Select only process environment and cleanup mechanics. Both choices use the
+/// same actual admission checks and typed terminal-certainty contract.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum NativeMemoryProcessProfile {
+    Current,
+    Source16d,
+}
+
+#[path = "native_memory_process_source16d.rs"]
+mod source16d;
+
+pub(crate) fn execute_with_profile(
+    profile: NativeMemoryProcessProfile,
+    config: &crate::native_memory_types::NativeMemoryModelConfigV1,
+    input: Vec<u8>,
+    cancellation: &tokio_util::sync::CancellationToken,
+    before_spawn: impl FnOnce() -> Result<(), String>,
+) -> Result<Vec<u8>, NativeMemoryProcessError> {
+    match profile {
+        NativeMemoryProcessProfile::Current => execute(config, input, cancellation, before_spawn),
+        NativeMemoryProcessProfile::Source16d => {
+            source16d::execute_owned(config, input, cancellation, before_spawn)
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum NativeMemoryProcessTerminal {
     NotStarted,

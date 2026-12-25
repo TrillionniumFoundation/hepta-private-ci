@@ -140,7 +140,7 @@ fn explicit_posix_offset_hours_retain_configuration_rejection() {
             matches!(Zone::posix(value), Err(ConfigurationError::Invalid)),
             "{value}"
         );
-        for version in [b'2', b'3'] {
+        for version in *b"23" {
             let mut bytes = fixed_fixture(version, (0, 0));
             bytes.truncate(bytes.len() - 2);
             bytes.extend(format!("\n{value}\n").as_bytes());

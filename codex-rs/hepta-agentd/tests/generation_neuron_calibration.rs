@@ -636,3 +636,6 @@ fn actual_generation_feature_owner_preserves_calibration_rejection() -> Result<(
     })).context("admission JSON")?).context("retain rejection")?;
     Ok(())
 }
+
+#[path = "generation_neuron_calibration/source16d.rs"]
+mod source16d;

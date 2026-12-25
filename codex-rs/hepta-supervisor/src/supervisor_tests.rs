@@ -697,6 +697,10 @@ fn unexpected_running_exit_uses_durable_restart_budget_and_backoff() -> Result<(
     assert!(!crashed.active);
     assert!(crashed.restart_pending);
     assert_eq!(crashed.restart_attempt, 1);
+    assert!(crashed.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartQueued { attempt: 1 }
+    )));
     assert_eq!(control.spawn_count(&fleet.first), 1);
 
     assert_eq!(
@@ -2444,3 +2448,6 @@ mod process_exit_recovery_tests;
 
 #[path = "supervisor_signed_grant_tests.rs"]
 mod signed_grant;
+
+#[path = "supervisor_tests_source16d.rs"]
+mod source16d;

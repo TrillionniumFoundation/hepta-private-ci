@@ -4,10 +4,17 @@
 
 mod authbus;
 mod capabilities;
+mod episodic;
 mod evidence;
 pub mod frozen_credit;
+mod generation;
 mod memory_cell;
 mod objective_history;
+mod q24_completed_history;
+mod q24_initial_task_progress;
+mod q24_outcome;
+mod q24_task_observation;
+mod q24_terminal_acceptance;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -42,6 +49,36 @@ pub use objective_history::ObjectiveAdmissionQuery;
 pub use objective_history::ObjectiveAdmissionUnknownReason;
 pub use objective_history::ObjectiveJournalAnchor;
 pub use objective_history::ObjectivePublicationOutcome;
+
+pub use episodic::EPISODIC_SNAPSHOT_IMPORT_CAPABILITY;
+pub use episodic::EpisodicSnapshotImportResult;
+pub use episodic::MAX_EPISODIC_SNAPSHOT_IMPORT_BYTES;
+pub use generation::AGENTD_GENERATION_CONTROL_CAPABILITY;
+pub use generation::GenerationControlRequestV1;
+pub use generation::GenerationControlResponseV1;
+pub use generation::GenerationCostSummaryV1;
+pub use generation::GenerationCostTotalV1;
+pub use generation::GenerationDispositionV1;
+pub use generation::GenerationOutputReferenceV1;
+pub use generation::GenerationPendingV1;
+pub use generation::GenerationReceiptV1;
+pub use generation::GenerationStatusV1;
+pub use generation::GenerationStepV1;
+pub use generation::MAX_GENERATION_CONTROL_INPUT_BYTES;
+pub use generation::MAX_GENERATION_OUTPUT_PAGE_BYTES;
+pub use q24_completed_history::AGENTD_Q24_COMPLETED_HISTORY_CAPABILITY;
+pub use q24_completed_history::OriginalQ24CompletedHistoryDataV1;
+pub use q24_initial_task_progress::Q24OriginalInitialTaskCompletionV1;
+pub use q24_initial_task_progress::Q24OriginalInitialTaskProgressV1;
+pub use q24_outcome::AGENTD_Q24_ORIGINAL_OUTCOME_CAPABILITY;
+pub use q24_outcome::MAX_Q24_OUTCOME_PREIMAGE_BYTES;
+pub use q24_outcome::Q24OriginalObserverEvidenceV1;
+pub use q24_outcome::Q24OriginalTerminalOutcomeReceiptV1;
+pub use q24_outcome::Q24OriginalTerminalOutcomeRequestV1;
+pub use q24_task_observation::AGENTD_Q24_ORIGINAL_TASK_OBSERVATION_CAPABILITY;
+pub use q24_task_observation::MAX_Q24_DECISION_PREIMAGE_BYTES;
+pub use q24_task_observation::Q24OriginalTaskObservationV1;
+pub use q24_terminal_acceptance::OriginalQ24TerminalAcceptanceDataV1;
 
 use std::path::PathBuf;
 
@@ -79,7 +116,7 @@ pub const MAX_EVENT_BATCH: u16 = 256;
 pub const MAX_FEDERATION_CONTROL_LIST: u16 = 128;
 pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_ID: &str = "run.lifecycle";
 pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MAJOR: u16 = 1;
-pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR: u16 = 1;
+pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR: u16 = 2;
 pub const MAX_RUN_CANCEL_REASON_BYTES: usize = 512;
 pub const AGENTD_OVERLOAD_RETRY_AFTER_MS: u64 = 50;
 pub const AGENTD_CONTROL_OVERLOAD_FRAME: &[u8] =
@@ -605,6 +642,34 @@ impl AgentdRequest {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdMethod {
+    Generation {
+        request: Box<GenerationControlRequestV1>,
+    },
+    Q24OriginalTerminalOutcome {
+        request: Box<Q24OriginalTerminalOutcomeRequestV1>,
+    },
+    Q24OriginalTaskObservation {},
+    Q24OriginalInitialTaskProgress {
+        request: AuthBusObjectiveIngress,
+    },
+    OriginalQ24CompletedHistory {},
+    OriginalQ24TerminalAcceptance {},
+    EpisodicSnapshotImport {
+        snapshot_json: String,
+    },
+    RunMarkBoundDispatched {
+        binding: AgentRunBinding,
+    },
+    RunCancelBound {
+        binding: AgentRunBinding,
+        reason: String,
+    },
+    RunObserveBoundTerminal {
+        observation: AgentRunTerminalObservation,
+    },
+    RunReconciliationState {
+        run_id: String,
+    },
     MemoryCellReadStart {
         request: crate::MemoryCellReadIngress,
     },
@@ -833,6 +898,20 @@ pub struct AgentdResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdPayload {
+    Generation(GenerationControlResponseV1),
+    Q24OriginalTerminalOutcome(Q24OriginalTerminalOutcomeReceiptV1),
+    Q24OriginalTaskObservation(Q24OriginalTaskObservationV1),
+    Q24OriginalInitialTaskProgress(Q24OriginalInitialTaskProgressV1),
+    OriginalQ24CompletedHistory {
+        data: Option<OriginalQ24CompletedHistoryDataV1>,
+    },
+    OriginalQ24TerminalAcceptance {
+        data: Option<OriginalQ24TerminalAcceptanceDataV1>,
+    },
+    EpisodicSnapshotImported(EpisodicSnapshotImportResult),
+    RunReconciliationState {
+        run: Option<AgentRunReconciliationState>,
+    },
     MemoryCellRead(crate::MemoryCellReadSnapshot),
     /// Plain serialized owner-approved record and receipt; never a mutation cap.
     DevNativeRecordStored {
@@ -927,7 +1006,7 @@ pub struct CognitiveContextItem {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct HealthSnapshot {
-    /// True once the App Server initialized while this exact spawn still owns Starting.
+    /// True once the configured execution service initialized while this exact spawn still owns Starting.
     pub promotion_ready: bool,
     /// True only after the supervisor promoted this spawn to Running.
     pub ready: bool,
@@ -1133,6 +1212,88 @@ fn validate_protocol_text(value: &str, label: &str, max_bytes: usize) -> Result<
         ));
     }
     Ok(())
+}
+
+#[doc = " Frozen admission identity compared inside the owner's lifecycle mutation lock."]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AgentRunBinding {
+    pub snapshot: AgentRunSnapshot,
+    pub expected_revision: u64,
+    pub context_digest: String,
+    pub compilation_receipt_digest: String,
+}
+
+#[doc = " Compare the complete original admission before publishing an observed terminal."]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AgentRunTerminalObservation {
+    pub binding: AgentRunBinding,
+    pub phase: AgentRunPhase,
+    pub terminal_observed: bool,
+}
+
+#[doc = " One atomic owner read of the immutable admission and its current lifecycle."]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AgentRunReconciliationState {
+    pub snapshot: AgentRunSnapshot,
+    pub receipt: AgentRunReceipt,
+}
+
+impl AgentdRequest {
+    pub fn run_mark_bound_dispatched(
+        request_id: u64,
+        spawn_generation: u64,
+        binding: AgentRunBinding,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunMarkBoundDispatched { binding },
+        }
+    }
+
+    pub fn run_cancel_bound(
+        request_id: u64,
+        spawn_generation: u64,
+        binding: AgentRunBinding,
+        reason: String,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunCancelBound { binding, reason },
+        }
+    }
+
+    pub fn run_observe_bound_terminal(
+        request_id: u64,
+        spawn_generation: u64,
+        observation: AgentRunTerminalObservation,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunObserveBoundTerminal { observation },
+        }
+    }
+
+    pub fn run_reconciliation_state(
+        request_id: u64,
+        spawn_generation: u64,
+        run_id: String,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunReconciliationState { run_id },
+        }
+    }
 }
 
 #[cfg(test)]
@@ -1638,3 +1799,7 @@ mod objective_tests;
 #[cfg(test)]
 #[path = "automation_effect_chain_tests.rs"]
 mod automation_effect_chain_tests;
+
+#[cfg(test)]
+#[path = "source16d_tests.rs"]
+mod source16d_tests;

@@ -42,6 +42,19 @@ mod notes_organ;
 
 #[path = "state_circuit_task.rs"]
 mod circuit_task;
+
+#[path = "state_episodic.rs"]
+mod episodic;
+#[cfg(target_os = "linux")]
+#[path = "state_q24_completed_history.rs"]
+mod q24_completed_history;
+#[cfg(target_os = "linux")]
+#[path = "state_q24_outcome.rs"]
+mod q24_outcome;
+#[cfg(target_os = "linux")]
+#[path = "state_retained_learning_source.rs"]
+mod retained_learning_source;
+pub use circuit_task::AgentdCircuitTaskInvocationProviderV1;
 #[path = "state_control.rs"]
 mod control;
 #[path = "state_current_objective.rs"]
@@ -50,6 +63,8 @@ mod current_objective;
 mod generation_read;
 #[path = "state_intelligence_observability.rs"]
 mod intelligence_observability;
+#[path = "state_neuron_generation.rs"]
+pub(crate) mod neuron_generation;
 pub(crate) use current_objective::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
@@ -67,12 +82,13 @@ pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) circuit_task: std::sync::OnceLock<crate::CircuitTaskHandleV1>,
     pub(crate) circuit_task_invocation:
-        std::sync::OnceLock<Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
+        std::sync::OnceLock<Arc<dyn AgentdCircuitTaskInvocationProviderV1>>,
     circuit_task_admissions: Arc<std::sync::atomic::AtomicUsize>,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
-    pub(crate) intelligence_invocation:
-        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    pub(crate) intelligence_invocation: std::sync::OnceLock<
+        crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1,
+    >,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
     pub(crate) cognitive_retrieval_mode: std::sync::OnceLock<crate::CognitiveRetrievalMode>,
     pub(crate) cognitive_retrieval_context:
@@ -89,9 +105,26 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
-    plasticity_runtime: std::sync::OnceLock<
-        crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1,
+    plasticity_runtime:
+        std::sync::OnceLock<crate::plasticity_learning_producer::PlasticityProducerProfileV1>,
+    #[cfg(target_os = "linux")]
+    original_q24_outcome_control:
+        std::sync::OnceLock<Arc<crate::OriginalCellQ24TaskLedgerProducerV1>>,
+    #[cfg(target_os = "linux")]
+    original_q24_completed_history: std::sync::OnceLock<
+        Arc<crate::root_completed_learning_history::OriginalCompletedLearningHistoryV1>,
     >,
+    #[cfg(target_os = "linux")]
+    original_q24_terminal_acceptance: std::sync::OnceLock<
+        crate::root_completed_learning_history::OriginalCompletedLearningAcknowledgementV1,
+    >,
+    circuit_learning_source:
+        std::sync::OnceLock<crate::circuit_task_learning::RegisteredCircuitLearningSourcesV1>,
+    pub(crate) episodic_snapshot_import:
+        std::sync::OnceLock<Arc<crate::episodic_import::EpisodicImportIngress>>,
+    episodic_imports: Arc<std::sync::atomic::AtomicUsize>,
+    episodic_import_unresolved: Arc<std::sync::atomic::AtomicBool>,
+    neuron_generation: Mutex<Option<Arc<neuron_generation::NeuronGenerationProjection>>>,
     identity: AgentdIdentity,
     registry: FleetRegistry,
     generation_reads: Arc<tokio::sync::Semaphore>,
@@ -279,6 +312,17 @@ impl AgentdState {
                 drain_requested: false,
                 fenced: false,
             }),
+            #[cfg(target_os = "linux")]
+            original_q24_outcome_control: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            original_q24_completed_history: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            original_q24_terminal_acceptance: std::sync::OnceLock::new(),
+            circuit_learning_source: std::sync::OnceLock::new(),
+            episodic_snapshot_import: std::sync::OnceLock::new(),
+            episodic_imports: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+            episodic_import_unresolved: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            neuron_generation: Mutex::new(None),
             identity,
             registry,
             generation_reads: Arc::new(tokio::sync::Semaphore::new(generation_read::CAPACITY)),
@@ -299,9 +343,9 @@ impl AgentdState {
     ) -> Result<(), AgentdError> {
         self.plasticity_runtime
             .set(
-                crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::new(
-                    handle,
-                ),
+                crate::plasticity_learning_producer::PlasticityProducerProfileV1::Current {
+                    _producer: crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::new(handle),
+                },
             )
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
     }
@@ -378,6 +422,67 @@ impl AgentdState {
             .get()
             .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
         producer.submit_topology(request, now).await
+    }
+
+    pub(crate) fn attach_source16d_plasticity_runtime(
+        &self,
+        handle: crate::plasticity_source16d_v1::runtime::PlasticityRuntimeHandleV1,
+    ) -> Result<(), AgentdError> {
+        self.plasticity_runtime
+            .set(crate::plasticity_learning_producer::PlasticityProducerProfileV1::Source16d(
+                crate::plasticity_source16d_v1::producer::AgentdLearningPlasticityProducerV1::new(handle),
+            ))
+            .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
+    }
+
+    /// Explicit original Source request route; it cannot use the Current owner.
+    pub(crate) async fn submit_source16d_parameter_plasticity_v1(
+        &self,
+        request: codex_hepta_intelligence::plasticity_product_source16d_v1::ParameterPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<
+        codex_hepta_intelligence::plasticity_product_source16d_v1::ParameterPlasticityProductReceiptV1,
+        crate::plasticity_source16d_v1::runtime::PlasticityRuntimeCallErrorV1,
+    >{
+        use crate::plasticity_learning_producer::PlasticityProducerProfileV1;
+        use crate::plasticity_source16d_v1::runtime::PlasticityRuntimeCallErrorV1;
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(PlasticityRuntimeCallErrorV1::Closed)?;
+        match producer {
+            PlasticityProducerProfileV1::Source16d(producer) => {
+                producer.submit_parameter(request, now).await
+            }
+            PlasticityProducerProfileV1::Current { .. } => {
+                Err(PlasticityRuntimeCallErrorV1::Unavailable)
+            }
+        }
+    }
+
+    /// Original Source topology submission shares its explicitly selected owner.
+    pub(crate) async fn submit_source16d_topology_plasticity_v1(
+        &self,
+        request: codex_hepta_intelligence::TopologyPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<
+        codex_hepta_intelligence::TopologyPlasticityProductReceiptV1,
+        crate::plasticity_source16d_v1::runtime::PlasticityRuntimeCallErrorV1,
+    > {
+        use crate::plasticity_learning_producer::PlasticityProducerProfileV1;
+        use crate::plasticity_source16d_v1::runtime::PlasticityRuntimeCallErrorV1;
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(PlasticityRuntimeCallErrorV1::Closed)?;
+        match producer {
+            PlasticityProducerProfileV1::Source16d(producer) => {
+                producer.submit_topology(request, now).await
+            }
+            PlasticityProducerProfileV1::Current { .. } => {
+                Err(PlasticityRuntimeCallErrorV1::Unavailable)
+            }
+        }
     }
 
     pub(crate) fn attach_cognitive_store(
@@ -482,6 +587,15 @@ impl AgentdState {
     }
 
     pub(crate) fn refresh_generation(&self) -> Result<(), AgentdError> {
+        // Retained imports may outlive the response future. Publish their
+        // unresolved owner state through the ordinary readiness/read fence,
+        // even when no caller remains to observe the task's JoinError.
+        if self
+            .episodic_import_unresolved
+            .load(std::sync::atomic::Ordering::Acquire)
+        {
+            self.mark_fenced();
+        }
         // Registration/startup retains fleet-wide validation. Serving an
         // already admitted generation must not scan or depend on peer stores.
         loop {
@@ -501,6 +615,15 @@ impl AgentdState {
     }
 
     pub(crate) async fn refresh_generation_async(&self) -> Result<(), AgentdError> {
+        // Retained imports may outlive the response future. Publish their
+        // unresolved owner state through the ordinary readiness/read fence,
+        // even when no caller remains to observe the task's JoinError.
+        if self
+            .episodic_import_unresolved
+            .load(std::sync::atomic::Ordering::Acquire)
+        {
+            self.mark_fenced();
+        }
         loop {
             let generation_before_read = self
                 .runtime
@@ -533,6 +656,15 @@ impl AgentdState {
         generation_before_read: u64,
         record: Result<AgentRecord, FleetRegistryError>,
     ) -> Result<GenerationObservationOutcome, AgentdError> {
+        // Retained imports may outlive the response future. Publish their
+        // unresolved owner state through the ordinary readiness/read fence,
+        // even when no caller remains to observe the task's JoinError.
+        if self
+            .episodic_import_unresolved
+            .load(std::sync::atomic::Ordering::Acquire)
+        {
+            self.mark_fenced();
+        }
         let record = record.map_err(|_| {
             self.mark_fenced();
             AgentdError::GenerationFenced(format!(
@@ -635,6 +767,11 @@ impl AgentdState {
                 self.observe_intelligence_runs(&runs);
                 drained.map_err(run_error)?;
             }
+        }
+        let draining = runtime.lifecycle == AgentLifecycle::Draining;
+        drop(runtime);
+        if draining {
+            self.close_neuron_generation_admission()?;
         }
         Ok(GenerationObservationOutcome::Applied)
     }
@@ -740,6 +877,7 @@ impl AgentdState {
             .map_err(poisoned_state)?
             .push(AgentdEventKind::Draining);
         drop(runtime);
+        self.close_neuron_generation_admission()?;
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
         let drained = runs.begin_drain(unix_now_ms()?, "agentd_shutdown");
         self.observe_intelligence_runs(&runs);
@@ -770,6 +908,9 @@ impl AgentdState {
             Some(store) => store.drain_blockers().await?,
             None => 1,
         };
+        let automation_blockers = automation_blockers
+            .checked_add(self.circuit_task_drain_blockers().await?)
+            .ok_or_else(|| AgentdError::Protocol("drain blocker count overflow".into()))?;
         self.drain_snapshot(automation_blockers)
     }
 
@@ -778,6 +919,7 @@ impl AgentdState {
         automation_blockers: u32,
     ) -> Result<DrainSnapshot, AgentdError> {
         self.refresh_generation()?;
+        let generation_blockers = self.neuron_generation_drain_blockers()?;
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         let running_turns = u32::try_from(self.app_server_drain.running_turns()).map_err(|_| {
             AgentdError::Protocol("running assistant turn count exceeds u32".to_string())
@@ -792,6 +934,9 @@ impl AgentdState {
                 && self.app_server_drain.drained()
                 && running_turns == 0
                 && automation_blockers == 0
+                && self.circuit_task_pending_count() == 0
+                && self.episodic_import_drain_clear()
+                && generation_blockers == 0
                 && self
                     .native_memory_factory
                     .get()
@@ -908,12 +1053,8 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        let invocation = runner
-            .build_host_invocation(
-                std::sync::Arc::clone(provider),
-                self.identity.clone(),
-                record.clone(),
-            )
+        let (invocation, source16d_evaluation) = provider
+            .build(runner, self.identity.clone(), record.clone())
             .await?;
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
@@ -935,14 +1076,24 @@ impl AgentdState {
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!(
-                    "canonical intelligence preparation failed: {error}"
-                ))
-            })?;
+        let outcome = match source16d_evaluation {
+            None => runner.prepare_for_run_start(record, request, inputs).await,
+            Some(signed_evaluation) => {
+                runner
+                    .prepare_for_run_start_with_source16d_evaluation(
+                        record,
+                        request,
+                        inputs,
+                        signed_evaluation,
+                    )
+                    .await
+            }
+        }
+        .map_err(|error| {
+            AgentdError::Protocol(format!(
+                "canonical intelligence preparation failed: {error}"
+            ))
+        })?;
 
         if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
             prepared.require_run_start(record).map_err(|error| {
@@ -1207,7 +1358,7 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
-mod isolation_tests;
+pub(crate) mod isolation_tests;
 
 #[cfg(test)]
 #[path = "state_native_memory_drain_tests.rs"]

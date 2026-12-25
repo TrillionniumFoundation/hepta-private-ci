@@ -87,9 +87,11 @@ mod retirement;
 #[path = "owner_service_withdrawn_current_closure.rs"]
 mod withdrawn_current_closure;
 
-#[cfg(target_os = "linux")]
 #[path = "owner_service_original_read_view.rs"]
 mod original_read_view;
+#[path = "owner_service_source16d_profile.rs"]
+mod source16d_profile;
+use source16d_profile::OwnerPublicationProfile;
 #[path = "owner_request_journal.rs"]
 mod request_journal;
 #[path = "owner_request_journal_codec.rs"]
@@ -162,7 +164,6 @@ pub struct LearningArtifactOwnerService {
     controls: controls::OwnerDurableControls,
     withdrawal_registry: DatasetWithdrawalRegistry,
     withdrawal_persistence_uncertain: bool,
-    #[cfg(target_os = "linux")]
     original_withdrawal_frontier: Option<DatasetWithdrawalRegistry>,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
@@ -177,6 +178,7 @@ pub struct LearningArtifactOwnerService {
     original_preparation_instance: Arc<()>,
     original_preparation_fenced: AtomicBool,
     original_preparation_active: Option<StableId>,
+    publication_profile: OwnerPublicationProfile,
 }
 
 impl fmt::Debug for LearningArtifactOwnerService {
@@ -227,6 +229,20 @@ impl LearningArtifactOwnerService {
         complete_provenance: bool,
         require_durable_withdrawals: bool,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_with_profile(
+            config,
+            complete_provenance,
+            require_durable_withdrawals,
+            OwnerPublicationProfile::Current,
+        )
+    }
+
+    fn open_with_profile(
+        mut config: LearningArtifactOwnerServiceConfigV1,
+        complete_provenance: bool,
+        require_durable_withdrawals: bool,
+        publication_profile: OwnerPublicationProfile,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
         controls::require_platform_durability(require_durable_withdrawals)?;
         if config.storage_binding.is_zero()
             || config.withdrawal_registry.scope_digest()
@@ -263,6 +279,32 @@ impl LearningArtifactOwnerService {
             }
         };
         let observation_guard = Some(host.acquire_current_observation_exclusive()?);
+        if publication_profile == OwnerPublicationProfile::Source16dV1 {
+            // The legacy physical frontier can only extend this authenticated
+            // prefix under the same writer fence. It can withdraw authority;
+            // it cannot authenticate an actor or renew the supplied lease.
+            if let Some(current) = host.discover_current_head(config.now)?
+                && current.signed.binding != config.storage_binding
+            {
+                return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
+            }
+            config.withdrawal_registry = host.recover_original_withdrawal_frontier(
+                &config.withdrawal_registry,
+                config.storage_binding,
+            )?;
+            // Preserve the source profile's exact read-only drain-record
+            // diagnosis before the current host's stricter custody checks.
+            // The same bounded decoder is used by the current local controls;
+            // no error is relabelled and no drain is created or acknowledged.
+            durable_control::DurableDrain::new(
+                &config.root,
+                &trust.registry_id,
+                trust.withdrawal_scope_digest,
+                config.storage_binding,
+            )
+            .requested()
+            .map_err(ArtifactOwnerHostError::from)?;
+        }
         host.reconcile_readable_acknowledgements()?;
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
@@ -308,14 +350,23 @@ impl LearningArtifactOwnerService {
             require_durable_withdrawals,
         )?;
         let draining = draining || controls.initial_draining;
+        let original_withdrawal_frontier =
+            if publication_profile == OwnerPublicationProfile::Source16dV1 {
+                host.require_original_withdrawal_frontier(
+                    &config.withdrawal_registry,
+                    config.storage_binding,
+                )?;
+                Some(config.withdrawal_registry.clone())
+            } else {
+                None
+            };
         let mut service = Self {
             host,
             observation_guard,
             controls,
             withdrawal_registry: config.withdrawal_registry,
             withdrawal_persistence_uncertain: false,
-            #[cfg(target_os = "linux")]
-            original_withdrawal_frontier: None,
+            original_withdrawal_frontier,
             registry,
             storage_binding: config.storage_binding,
             recovery_required,
@@ -329,6 +380,7 @@ impl LearningArtifactOwnerService {
             original_preparation_instance: Arc::new(()),
             original_preparation_fenced: AtomicBool::new(false),
             original_preparation_active: None,
+            publication_profile,
         };
         service.release_settled_observation()?;
         Ok(service)
@@ -445,7 +497,10 @@ impl LearningArtifactOwnerService {
                 && now >= self.last_now
                 && now >= self.lease.issued_at
                 && now <= self.lease.expires_at
-                && signer_live,
+                && signer_live
+                && (!self.is_source16d_profile()
+                    || (self.host.check_current_writer(now).is_ok()
+                        && self.require_original_withdrawal().is_ok())),
             draining: self.draining,
             recovery_required: self.recovery_required.clone(),
             successful_requests: self.successful_requests,
@@ -484,7 +539,6 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
         self.ensure_observation_guard()?;
-        #[cfg(target_os = "linux")]
         if let Some(before) = &self.original_withdrawal_frontier
             && self.withdrawal_persistence_uncertain
             && next_snapshot != current
@@ -506,7 +560,6 @@ impl LearningArtifactOwnerService {
         self.withdrawal_persistence_uncertain = true;
         self.host
             .persist_withdrawal_floor(&self.withdrawal_registry, self.storage_binding)?;
-        #[cfg(target_os = "linux")]
         if let Some(before) = &self.original_withdrawal_frontier {
             self.host.install_original_withdrawal_frontier(
                 before,
@@ -525,7 +578,6 @@ impl LearningArtifactOwnerService {
         if self.withdrawal_persistence_uncertain {
             return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
         }
-        #[cfg(target_os = "linux")]
         if self.original_withdrawal_frontier.is_some() {
             self.host.require_original_withdrawal_frontier(
                 &self.withdrawal_registry,
@@ -612,7 +664,21 @@ impl LearningArtifactOwnerService {
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.require_durable_withdrawal_floor()?;
         self.require_settled_withdrawals()?;
-        if self.draining {
+        if self.is_source16d_profile() {
+            match self.source16d_publication_preflight(&request, &payload, state_changes) {
+                Ok(Some(receipt)) => {
+                    // This exact historical ACK is an observation. In
+                    // particular it neither samples nor advances last_now.
+                    self.successful_requests = self.successful_requests.saturating_add(1);
+                    self.terminal_replays = self.terminal_replays.saturating_add(1);
+                    return Ok(receipt);
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    return Err(self.source16d_preflight_rejected(&request.operation_id, error));
+                }
+            }
+        } else if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
         if request.now < self.last_now {
@@ -785,6 +851,15 @@ impl LearningArtifactOwnerService {
         }
         if staged.snapshot().head_digest != request.signed_current_head.witness.head_digest {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
+        }
+        if self.is_source16d_profile()
+            && let Some(recovery) = &checkpoint
+        {
+            // Original recovery revalidates the actual payload/snapshot/witness
+            // before any phase can advance. The host retains and rechecks the
+            // same verified descriptors through each original content read.
+            self.host
+                .verify_source16d_durable_inputs(&staged, request, &recovery.checkpoint)?;
         }
         // Authentication and pure preview have completed, with the real writer
         // lease checked by staging. The mode marker must precede Prepared, but
@@ -1235,3 +1310,15 @@ mod request_prepared_tests;
 #[cfg(all(test, unix))]
 #[path = "owner_request_terminal_tests.rs"]
 mod request_terminal_tests;
+
+#[cfg(test)]
+#[path = "owner_service_source16d_tests.rs"]
+mod source16d_tests;
+
+#[cfg(test)]
+#[path = "owner_service_source16d_readback_tests.rs"]
+mod source16d_publication_readback_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_service_crash_tests.rs"]
+mod process_crash_tests;

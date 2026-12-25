@@ -549,13 +549,8 @@ async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        // VACUUM creates this fixture's new backup with the process umask.
-        // Restore a valid private bundle; opening must not repair unsafe files.
-        std::fs::set_permissions(&backup, std::fs::Permissions::from_mode(/*mode*/ 0o600)).unwrap();
-        assert_eq!(
-            std::fs::metadata(&backup).unwrap().permissions().mode() & 0o7777,
-            0o600
-        );
+        // The VACUUM output must be a valid private backup before it is reopened.
+        std::fs::set_permissions(&backup, std::fs::Permissions::from_mode(0o600)).unwrap();
     }
     std::fs::copy(&backup, layout.cognitive_root().join("cognitive_1.sqlite3")).unwrap();
     // Legacy open verifies internal integrity, but cannot know which backup is latest.

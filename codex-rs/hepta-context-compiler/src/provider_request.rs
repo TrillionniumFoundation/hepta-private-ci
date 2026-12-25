@@ -1588,3 +1588,48 @@ fn push_ids(bytes: &mut Vec<u8>, ids: &[StableId]) {
 #[cfg(test)]
 #[path = "provider_request_tests.rs"]
 mod tests;
+
+/// Compatibility for the source V2 preparation error contract.
+///
+/// Valid preparations and proof types are shared with the current entry. This
+/// entry preserves attachment-first rejection and the source's generic token
+/// count error; it cannot bypass any current validation or create authority.
+pub mod source_v2_compat {
+    use super::*;
+
+    pub fn prepare_provider_bound_delivery_v2(
+        compiled: &CompiledContextV2,
+        serialization: &SerializedContextV2,
+        attachment: &ContextAttachmentV2,
+        profile: &ContextModelProfileV2,
+        snapshot_successor: &VerifiedAdmissionSnapshotSuccessorV2,
+        final_request_proof: ProviderFinalRequestProofV2,
+        preparation_id: StableId,
+    ) -> Result<ProviderBoundDeliveryPreparationV2, ProviderRequestProofErrorV2> {
+        if final_request_proof.context_attachment_digest != attachment.attachment_digest()
+            || final_request_proof.canonical_context_payload_digest
+                != serialization.receipt().payload_digest()
+        {
+            return Err(ProviderRequestProofErrorV2::PreparationMismatch);
+        }
+        super::prepare_provider_bound_delivery_v2(
+            compiled,
+            serialization,
+            attachment,
+            profile,
+            snapshot_successor,
+            final_request_proof,
+            preparation_id,
+        )
+        .map_err(|error| match error {
+            ProviderRequestProofErrorV2::FinalRequestTokenBudgetExceeded { .. } => {
+                ProviderRequestProofErrorV2::InvalidTokenCount
+            }
+            other => other,
+        })
+    }
+}
+
+#[cfg(test)]
+#[path = "provider_request_source_tests.rs"]
+mod source_tests;

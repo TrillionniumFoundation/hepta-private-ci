@@ -146,3 +146,6 @@ async fn owner_transition_during_canonical_preparation_never_refreshes_the_old_r
         Some(&fixture.record)
     );
 }
+
+#[path = "intelligence_canonical_source16d_runtime_tests.rs"]
+mod source16d_evaluation;

@@ -11,6 +11,9 @@ import unittest
 import zipfile
 from unittest.mock import patch
 
+from format_test_support import copy_formatter_archive_fixture
+from format_test_support import read_formatter_fixture_bytes
+
 
 SPEC = importlib.util.spec_from_file_location(
     "repo_format_frozen_target", Path(__file__).with_name("format.py")
@@ -25,11 +28,15 @@ class FrozenSourceFormattingTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="frozen-format-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
+        archive_members = FMT._read_original_evidence_archive()
         snapshot = FMT.verified_frozen_snapshot_paths()
         for relative in snapshot | FMT.verified_verbatim_fixture_paths():
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
+            target.write_bytes(
+                read_formatter_fixture_bytes(FMT, relative, archive_members)
+            )
+        copy_formatter_archive_fixture(FMT, self.root)
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)

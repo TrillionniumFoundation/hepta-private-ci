@@ -1,9 +1,21 @@
-//! Logical residency accounting for shared encoders.
+//! Composition-aware shared encoder residency seam.
 //!
-//! This module does not load models, issue grants, or run inference.
-//! It makes the resource claim explicit and testable: a frozen encoder is keyed
-//! by its full preprocessing/runtime identity and can fan out to many private
-//! Cell heads. A head never changes the encoder key or its bytes.
+//! SOURCE_ONLY_HOLD: this authority-free qualification module is not wired into
+//! the production model loader. It tracks caller-declared encoder/head identities
+//! and byte counts; these observations do not prove loaded model bytes, physical
+//! memory use, signed authorization, or real resource reclamation.
+//!
+//! A frozen encoder key can fan out to private Cell heads. A head never changes
+//! that key or its declared shared bytes. Driver error atomicity and physical
+//! reconciliation remain unqualified: an unload error restores the logical handle
+//! without proving that the physical encoder is still present. Existing bindings
+//! in a supplied pool have no imported driver handles, and dropping a worker does
+//! not call its driver's unload method. A production integration must close these
+//! lifecycle gaps before relying on this seam.
+
+//! SharedEncoderPool retains the existing logical-only resource accounting.
+//! The current manifest constructor and the explicitly registered-normalizer
+//! constructor are separate APIs; neither establishes model execution authority.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -86,6 +98,34 @@ impl CompositionManifestV1 {
             private_memory_bytes,
             maximum_tokens: manifest.maximum_tokens,
         }
+    }
+
+    pub fn from_registered_model_manifest(
+        manifest: &crate::model_manifest::ModelManifest,
+        cell_id: String,
+        normalization_digest: String,
+        head_digest: String,
+        shared_memory_bytes: u64,
+        private_memory_bytes: u64,
+    ) -> Result<Self, CompositionError> {
+        if normalization_digest != manifest.normalizer_digest {
+            return Err(CompositionError::EncoderIdentityMismatch);
+        }
+        Ok(Self {
+            cell_id,
+            encoder_digest: manifest.model_digest.clone(),
+            weights_digest: manifest.weights_digest.clone(),
+            tokenizer_digest: manifest.tokenizer_digest.clone(),
+            preprocessor_digest: manifest.preprocessor_digest.clone(),
+            normalization_digest: manifest.normalizer_digest.clone(),
+            quantization_digest: manifest.quantization_digest.clone(),
+            runtime_digest: manifest.runtime_digest.clone(),
+            device_digest: manifest.device_digest.clone(),
+            head_digest,
+            shared_memory_bytes,
+            private_memory_bytes,
+            maximum_tokens: manifest.maximum_tokens,
+        })
     }
 
     pub fn key(&self) -> CompositionKey {
@@ -178,6 +218,8 @@ pub enum CompositionError {
     EncoderIdentityMismatch,
     CellKeyMismatch,
     DuplicateCellInFanout,
+    InvalidRequest,
+    DriverFailure(&'static str),
     ArithmeticOverflow,
 }
 
@@ -426,6 +468,198 @@ impl SharedEncoderPool {
             active_cells: self.cells.len(),
             resident_encoders: self.encoders.len(),
         })
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CompositionRequest {
+    pub cell_id: String,
+    pub input_digest: String,
+    pub maximum_tokens: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CompositionRunObservation {
+    pub output_digest: String,
+    pub consumed_tokens: u32,
+}
+
+/// Driver seam for logical shared-encoder qualification.
+///
+/// Implementations provide their own handles and execution observations. This
+/// trait does not authorize model access or establish physical error atomicity.
+/// The worker's declared byte accounting and error rollback are insufficient to
+/// qualify a production loader or its cleanup lifecycle.
+pub trait CompositionDriver {
+    type Handle: Clone;
+
+    fn load_encoder(&mut self, key: &CompositionKey) -> Result<Self::Handle, CompositionError>;
+    fn unload_encoder(
+        &mut self,
+        key: &CompositionKey,
+        handle: Self::Handle,
+    ) -> Result<(), CompositionError>;
+    fn run_head(
+        &mut self,
+        handle: &Self::Handle,
+        head: &CellHeadManifest,
+        request: &CompositionRequest,
+    ) -> Result<CompositionRunObservation, CompositionError>;
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CompositionExecutionObservation {
+    pub cell_id: String,
+    pub output_digest: String,
+    pub consumed_tokens: u32,
+    pub shared_memory_bytes: u64,
+    pub private_head_memory_bytes: u64,
+}
+
+pub struct CompositionWorker<D: CompositionDriver> {
+    pool: SharedEncoderPool,
+    driver: D,
+    handles: BTreeMap<CompositionKey, D::Handle>,
+}
+
+impl<D: CompositionDriver> CompositionWorker<D> {
+    pub fn new(pool: SharedEncoderPool, driver: D) -> Self {
+        Self {
+            pool,
+            driver,
+            handles: BTreeMap::new(),
+        }
+    }
+
+    pub fn attach_manifest(
+        &mut self,
+        manifest: CompositionManifestV1,
+    ) -> Result<CompositionReceipt, CompositionError> {
+        manifest.validate()?;
+        self.attach_cell(
+            manifest.key(),
+            manifest.head(),
+            manifest.shared_memory_bytes,
+        )
+    }
+
+    pub fn attach_model_manifest(
+        &mut self,
+        manifest: &crate::model_manifest::ModelManifest,
+        cell_id: String,
+        normalization_digest: String,
+        head_digest: String,
+        shared_memory_bytes: u64,
+        private_memory_bytes: u64,
+    ) -> Result<CompositionReceipt, CompositionError> {
+        let composition = CompositionManifestV1::from_registered_model_manifest(
+            manifest,
+            cell_id,
+            normalization_digest,
+            head_digest,
+            shared_memory_bytes,
+            private_memory_bytes,
+        )?;
+        self.attach_manifest(composition)
+    }
+
+    pub fn attach_cell(
+        &mut self,
+        key: CompositionKey,
+        head: CellHeadManifest,
+        shared_memory_bytes: u64,
+    ) -> Result<CompositionReceipt, CompositionError> {
+        let cell_id = head.cell_id.clone();
+        let receipt = self
+            .pool
+            .attach_cell(key.clone(), head, shared_memory_bytes)?;
+        if receipt.encoder_loaded {
+            match self.driver.load_encoder(&key) {
+                Ok(handle) => {
+                    self.handles.insert(key, handle);
+                }
+                Err(error) => {
+                    // Rollback failure is an invariant failure, never silently discard it.
+                    self.pool.detach_cell(&cell_id)?;
+                    return Err(error);
+                }
+            }
+        } else if !self.handles.contains_key(&key) {
+            // A logical reference without a resident driver handle must not
+            // produce a successful attach observation.
+            self.pool.detach_cell(&cell_id)?;
+            return Err(CompositionError::DriverFailure("missing encoder handle"));
+        }
+        Ok(receipt)
+    }
+
+    pub fn detach_cell(&mut self, cell_id: &str) -> Result<CompositionReceipt, CompositionError> {
+        let key = self.pool.key_for_cell(cell_id)?;
+        let references = self.pool.encoder_reference_count(&key)?;
+        if !self.handles.contains_key(&key) {
+            // Do not remove the Cell if its encoder has already been lost.
+            return Err(CompositionError::DriverFailure("missing encoder handle"));
+        }
+        if references == 1 {
+            let handle = self
+                .handles
+                .remove(&key)
+                .ok_or(CompositionError::DriverFailure("missing encoder handle"))?;
+            if let Err(error) = self.driver.unload_encoder(&key, handle.clone()) {
+                self.handles.insert(key, handle);
+                return Err(error);
+            }
+        }
+        self.pool.detach_cell(cell_id)
+    }
+
+    pub fn run(
+        &mut self,
+        request: CompositionRequest,
+    ) -> Result<CompositionExecutionObservation, CompositionError> {
+        if request.cell_id.is_empty()
+            || request.input_digest.is_empty()
+            || request.maximum_tokens == 0
+        {
+            return Err(CompositionError::InvalidRequest);
+        }
+        let key = self.pool.key_for_cell(&request.cell_id)?;
+        let head = self.pool.head_for_cell(&request.cell_id)?;
+        if request.maximum_tokens > head.maximum_tokens {
+            return Err(CompositionError::InvalidTokens);
+        }
+        let handle = self
+            .handles
+            .get(&key)
+            .ok_or(CompositionError::DriverFailure("missing encoder handle"))?;
+        let observed = self.driver.run_head(handle, &head, &request)?;
+        if observed.consumed_tokens > request.maximum_tokens {
+            return Err(CompositionError::InvalidTokens);
+        }
+        Ok(CompositionExecutionObservation {
+            cell_id: request.cell_id,
+            output_digest: observed.output_digest,
+            consumed_tokens: observed.consumed_tokens,
+            shared_memory_bytes: self
+                .pool
+                .fanout(&key, std::slice::from_ref(&head.cell_id))?
+                .shared_memory_bytes,
+            private_head_memory_bytes: head.private_memory_bytes,
+        })
+    }
+
+    pub fn resident_encoder_count(&self) -> usize {
+        self.pool.resident_encoder_count()
+    }
+
+    /// Logical resident byte accounting for qualification only. A real
+    /// backend must independently report physical allocations.
+    pub fn total_resident_memory_bytes(&self) -> Result<u64, CompositionError> {
+        self.pool.total_resident_memory_bytes()
+    }
+
+    pub fn active_cell_count(&self) -> usize {
+        self.pool.active_cell_count()
     }
 }
 
@@ -718,3 +952,8 @@ mod tests {
         assert_eq!(pool.total_resident_memory_bytes(), Ok(u64::MAX));
     }
 }
+
+#[cfg(test)]
+#[allow(clippy::expect_used)]
+#[path = "composition_tests.rs"]
+mod source16d_tests;

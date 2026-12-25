@@ -23,8 +23,6 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
 use std::time::Duration;
-#[cfg(target_os = "linux")]
-use std::time::UNIX_EPOCH;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -307,12 +305,44 @@ async fn file_system_no_follow_metadata_preserves_linux_birthtime(
     let tmp = TempDir::new()?;
     let file = tmp.path().join("created.txt");
     std::fs::write(&file, "created")?;
-    let expected = match std::fs::metadata(&file)?.created() {
-        Ok(created) => Some(i64::try_from(
-            created.duration_since(UNIX_EPOCH)?.as_millis(),
-        )?),
-        Err(error) if error.kind() == std::io::ErrorKind::Unsupported => None,
-        Err(error) => return Err(error.into()),
+    // musl's std metadata can omit birth time even when statx provides it.
+    // Query the kernel independently of the production rustix conversion.
+    let c_path = CString::new(file.as_os_str().as_bytes())?;
+    let mut raw = std::mem::MaybeUninit::<libc::statx>::zeroed();
+    // SAFETY: the path is NUL-terminated and raw is writable statx storage.
+    let result = unsafe {
+        libc::syscall(
+            libc::SYS_statx,
+            libc::AT_FDCWD,
+            c_path.as_ptr(),
+            libc::AT_SYMLINK_NOFOLLOW,
+            libc::STATX_BTIME,
+            raw.as_mut_ptr(),
+        )
+    };
+    let expected = if result == 0 {
+        // SAFETY: a successful statx call initialized raw.
+        let raw = unsafe { raw.assume_init() };
+        if raw.stx_mask & libc::STATX_BTIME == 0 {
+            None
+        } else {
+            Some(
+                raw.stx_btime
+                    .tv_sec
+                    .checked_mul(1_000)
+                    .and_then(|seconds| {
+                        seconds.checked_add(i64::from(raw.stx_btime.tv_nsec / 1_000_000))
+                    })
+                    .context("kernel birth time does not fit milliseconds")?,
+            )
+        }
+    } else {
+        let error = std::io::Error::last_os_error();
+        if matches!(error.raw_os_error(), Some(libc::ENOSYS | libc::EPERM)) {
+            None
+        } else {
+            return Err(error.into());
+        }
     };
 
     let metadata = context
@@ -1101,11 +1131,15 @@ async fn file_system_sandboxed_read_rejects_symlink_parent_dotdot_escape(
     Ok(())
 }
 
-fn remote_bounded_reads_are_unsupported(implementation: FileSystemImplementation) -> bool {
-    // Only the Darwin server can advertise the probed stable-handle capability.
-    // Other remote endpoints must decline this request instead of substituting
-    // an ordinary path-based read.
-    !cfg!(target_os = "macos") && matches!(implementation, FileSystemImplementation::Remote)
+fn remote_bounded_reads_are_unsupported(
+    implementation: FileSystemImplementation,
+    advertised: Option<bool>,
+) -> bool {
+    // Use the capability reported by this fixture's actual remote executor.
+    // Linux and Darwin can provide stable-handle reads; an unadvertised peer
+    // must still refuse them without substituting an ordinary path read.
+    matches!(implementation, FileSystemImplementation::Remote)
+        && !advertised.expect("remote fixture must retain its handshake capability")
 }
 
 fn assert_unsupported_remote_bounded_read(error: &std::io::Error) {
@@ -1150,7 +1184,10 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
         )
         .await
         .expect_err("a file larger than the bound must fail closed");
-    if remote_bounded_reads_are_unsupported(implementation) {
+    if remote_bounded_reads_are_unsupported(
+        implementation,
+        context.remote_stable_handle_authorized_read,
+    ) {
         assert_unsupported_remote_bounded_read(
             &exact.expect_err("the remote endpoint must not fall back to a path-based read"),
         );
@@ -1194,7 +1231,10 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         )
         .await
         .expect_err("a symlink escaping the readable root must fail closed");
-    if remote_bounded_reads_are_unsupported(implementation) {
+    if remote_bounded_reads_are_unsupported(
+        implementation,
+        context.remote_stable_handle_authorized_read,
+    ) {
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
         assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
@@ -1217,7 +1257,10 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         )
         .await
         .expect_err("a parent traversal escaping the readable root must fail closed");
-    if remote_bounded_reads_are_unsupported(implementation) {
+    if remote_bounded_reads_are_unsupported(
+        implementation,
+        context.remote_stable_handle_authorized_read,
+    ) {
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
         match error.kind() {
@@ -1227,7 +1270,7 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
             std::io::ErrorKind::InvalidInput => {
                 assert_eq!(
                     error.to_string(),
-                    "remote authorized file read was rejected"
+                    "remote authorized file read is not permitted"
                 );
             }
             kind => panic!("unexpected normalized-path error kind: {kind:?}: {error}"),

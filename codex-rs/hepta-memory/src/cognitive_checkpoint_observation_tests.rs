@@ -159,21 +159,21 @@ async fn protected_checkpoint_read_only_polling_preserves_current_and_rejects_wr
             .execute(&mut *connection)
             .await
             .unwrap();
-        // A deferred transaction is valid for this physical READONLY connection.
-        sqlx::query("BEGIN")
-            .execute(&mut *connection)
-            .await
-            .unwrap();
-        assert!(
-            sqlx::query("CREATE TABLE observer_write_probe (v INTEGER)")
+        // Preserve both original observation fixtures. Neither transaction
+        // mode is a publication barrier on this physical READONLY connection.
+        for begin in ["BEGIN", "BEGIN IMMEDIATE"] {
+            sqlx::query(begin).execute(&mut *connection).await.unwrap();
+            assert!(
+                sqlx::query("CREATE TABLE observer_write_probe (v INTEGER)")
+                    .execute(&mut *connection)
+                    .await
+                    .is_err()
+            );
+            sqlx::query("ROLLBACK")
                 .execute(&mut *connection)
                 .await
-                .is_err()
-        );
-        sqlx::query("ROLLBACK")
-            .execute(&mut *connection)
-            .await
-            .unwrap();
+                .unwrap();
+        }
         connection.close().await.unwrap();
     }
     // Force a replacement; its physical open flags and rejecting commit hook

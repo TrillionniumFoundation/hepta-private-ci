@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::fs;
+use std::io::Read;
 use std::io::Write;
 use std::num::NonZeroUsize;
 use std::path::Path;
@@ -233,7 +234,6 @@ fn powershell_path(path: &Path) -> String {
     format!("'{}'", path.to_string_lossy().replace('\'', "''"))
 }
 
-
 #[cfg(windows)]
 fn queue_python_default_shell_hook_command(script_path: &Path) -> String {
     let python = queue_python_executable();
@@ -310,20 +310,28 @@ fn write_queue_hook(home: &Path, command: String) {
 }
 
 fn write_rejecting_prompt_hook(home: &Path) {
-    let log_path = home.join("queue_prompt_hook.log");
     let script_path = home.join("queue_prompt_hook.py");
+    let log_path = home.join("queue_prompt_hook.log");
+    let started_path = home.join("queue_prompt_hook.started");
+    let input_read_path = home.join("queue_prompt_hook.input-read");
     let script = format!(
         r#"import json
+import os
 from pathlib import Path
 import sys
 
+marker_pid = os.getpid()
+Path(r"{started_path}").write_text(json.dumps({{"pid": marker_pid}}), encoding="utf-8")
 payload = json.load(sys.stdin)
+Path(r"{input_read_path}").write_text(json.dumps({{"pid": marker_pid, "prompt": payload["prompt"][:256]}}, ensure_ascii=True), encoding="utf-8")
 with Path(r"{log_path}").open("a", encoding="utf-8") as log:
     log.write(payload["prompt"] + "\n")
 if payload["prompt"] == "blocked":
     print(json.dumps({{"decision": "block", "reason": "blocked by queue hook"}}))
 "#,
         log_path = log_path.display(),
+        started_path = started_path.display(),
+        input_read_path = input_read_path.display(),
     );
     std::fs::write(&script_path, script)
         .unwrap_or_else(|error| panic!("write queue hook script: {error}"));
@@ -331,16 +339,22 @@ if payload["prompt"] == "blocked":
 }
 
 fn write_blocking_prompt_hook(home: &Path) {
+    let script_path = home.join("queue_blocking_prompt_hook.py");
+    let started_path = home.join("queue_blocking_prompt_hook.started");
+    let input_read_path = home.join("queue_blocking_prompt_hook.input-read");
     let entered_path = home.join("queue_blocking_prompt_hook.entered");
     let release_path = home.join("queue_blocking_prompt_hook.release");
-    let script_path = home.join("queue_blocking_prompt_hook.py");
     let script = format!(
         r#"import json
+import os
 from pathlib import Path
 import sys
 import time
 
+marker_pid = os.getpid()
+Path(r"{started_path}").write_text(json.dumps({{"pid": marker_pid}}), encoding="utf-8")
 payload = json.load(sys.stdin)
+Path(r"{input_read_path}").write_text(json.dumps({{"pid": marker_pid, "prompt": payload["prompt"][:256]}}, ensure_ascii=True), encoding="utf-8")
 if payload["prompt"] in ["delay exact persistence", "delay exact rejection"]:
     Path(r"{entered_path}").write_text("entered", encoding="utf-8")
     deadline = time.monotonic() + 20
@@ -353,6 +367,8 @@ if payload["prompt"] in ["delay exact persistence", "delay exact rejection"]:
 "#,
         entered_path = entered_path.display(),
         release_path = release_path.display(),
+        started_path = started_path.display(),
+        input_read_path = input_read_path.display(),
     );
     std::fs::write(&script_path, script)
         .unwrap_or_else(|error| panic!("write blocking queue hook script: {error}"));
@@ -1116,7 +1132,17 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
     phase("hook.enter.await");
-    wait_for_path(&entered).await?;
+    wait_for_path(&entered).await.with_context(|| {
+        format!(
+            "{}; owner_start_finished={}",
+            queue_hook_timeout_context(
+                test.codex_home_path(),
+                "queue_blocking_prompt_hook",
+                "delay exact persistence",
+            ),
+            owner_start.is_finished(),
+        )
+    })?;
     phase("hook.entered");
     phase("caller.abort");
     owner_start.abort();
@@ -1262,7 +1288,17 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
     phase("hook.enter.await");
-    wait_for_path(&entered).await?;
+    wait_for_path(&entered).await.with_context(|| {
+        format!(
+            "{}; owner_start_finished={}",
+            queue_hook_timeout_context(
+                test.codex_home_path(),
+                "queue_blocking_prompt_hook",
+                "delay exact rejection",
+            ),
+            owner_start.is_finished(),
+        )
+    })?;
     phase("hook.entered");
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
@@ -2625,6 +2661,7 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
     })
     .await
     .context("resumed turn did not settle its queued item")??;
+    assert!(queue.list(thread_id).await?.is_empty());
 
     let prompts = model_responses
         .requests()
@@ -2682,15 +2719,24 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     phase("queue.rejection.await");
     tokio::time::timeout(Duration::from_secs(10), async {
         test.submit_text_turn("A").await?;
-        for _ in 0..2 {
-            wait_for_event_match(test.codex.as_ref(), |event| {
-                matches!(event, EventMsg::TurnComplete(_)).then_some(())
-            })
-            .await;
+        let rejected_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) => Some(completed.turn_id.clone()),
+            _ => None,
+        })
+        .await;
+        if let Some(completion) = test
+            .codex
+            .pending_normal_turn_finish_completion(&rejected_turn_id)
+        {
+            completion.await;
         }
         anyhow::Ok(())
     })
-    .await??;
+    .await
+    .context("the queued head must complete its rejection after turn A")
+    .with_context(|| {
+        queue_hook_timeout_context(test.codex_home_path(), "queue_prompt_hook", "blocked")
+    })??;
     phase("queue.rejection.completed");
 
     let prompts = responses
@@ -2757,7 +2803,10 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
             /*trace*/ None,
         ),
     )
-    .await?
+    .await
+    .with_context(|| {
+        queue_hook_timeout_context(test.codex_home_path(), "queue_prompt_hook", "blocked")
+    })?
     .expect_err("hook rejection must not consume an unpersisted queue item");
     phase("queue.start.returned");
     let QueueServiceError::CoreSubmissionError(error) = error else {
@@ -3137,6 +3186,35 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         drop(observer);
         assert!(test.codex.pending_admission_fence_completion().is_some());
 
+        // Repeated notifications for the same captured owner must share one
+        // queued callback. Otherwise they exhaust Core's bounded scheduler and
+        // steal capacity from other contributors while the owner is fenced.
+        for _ in 0..64 {
+            emit_idle(queue.as_ref(), thread_id).await;
+        }
+        for _ in 0..31 {
+            let completion = test
+                .codex
+                .pending_admission_fence_completion()
+                .expect("the original cleanup owner remains held");
+            test.codex.defer_idle_work(
+                IdleWorkPriority::AutomaticContinuation,
+                completion,
+                async {},
+            )?;
+        }
+        assert!(
+            test.codex
+                .defer_idle_work(
+                    IdleWorkPriority::AutomaticContinuation,
+                    test.codex
+                        .pending_admission_fence_completion()
+                        .expect("the original cleanup owner remains held"),
+                    async {},
+                )
+                .is_err()
+        );
+
         // A positively pre-routing refusal releases only that attempt's lease.
         // Repeating it must not encounter ambiguous authority from either the
         // deferred lifecycle wake or the earlier rejected manual attempt.
@@ -3170,29 +3248,37 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         assert_eq!(vec![queued.clone()], queue.list(thread_id).await?);
         assert_eq!(1, responses.requests().len());
 
-        // Core publishes A's TurnComplete before entering its idle callbacks.
-        // Consume that exact completion while the gate still holds, so the
-        // next observed completion proves that the deferred B actually ran.
-        // The shared event helper also waits for the finish owner. This raw
-        // observation must return while our idle gate still holds that owner.
-        let initial_turn_id = loop {
-            let event = test.codex.next_event().await?;
-            if let EventMsg::TurnComplete(completed) = event.msg {
-                break completed.turn_id;
-            }
+        // Public TurnComplete delivery now waits for this exact finish owner.
+        // Capture its ID from normal admission; observe the matching public
+        // completion only after releasing the deliberately held idle gate.
+        let initial_turn_id = match &initial_submission {
+            TurnInputSubmission::Started { turn_id } => turn_id.clone(),
+            other => anyhow::bail!("initial user turn was not started: {other:?}"),
         };
-        assert_eq!(
-            initial_submission,
-            TurnInputSubmission::Started {
-                turn_id: initial_turn_id.clone(),
-            }
-        );
         let initial_finish = test
             .codex
             .pending_normal_turn_finish_completion(&initial_turn_id)
             .context("the held initial idle gate must retain its finish owner")?;
         release.notify_one();
         initial_finish.await;
+        let published_initial = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) => Some(completed.turn_id.clone()),
+            _ => None,
+        })
+        .await;
+        assert_eq!(published_initial, initial_turn_id);
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: published_initial,
+            }
+        );
         let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
             EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
                 assert!(completed.error.is_none(), "queued turn did not succeed");
@@ -3302,21 +3388,13 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
             .await?;
         phase = "waiting for the initial idle contributor";
         entered.notified().await;
-        phase = "observing the initial completion while its idle gate is held";
-        // The shared event helper also waits for the finish owner. This raw
-        // observation must return while our idle gate still holds that owner.
-        let initial_turn_id = loop {
-            let event = test.codex.next_event().await?;
-            if let EventMsg::TurnComplete(completed) = event.msg {
-                break completed.turn_id;
-            }
+        phase = "capturing the admitted turn while its idle gate is held";
+        // Public terminal delivery observes this owner, so it cannot be used
+        // to release the fixture gate. Retain the real admitted turn ID.
+        let initial_turn_id = match &initial_submission {
+            TurnInputSubmission::Started { turn_id } => turn_id.clone(),
+            other => anyhow::bail!("initial user turn was not started: {other:?}"),
         };
-        assert_eq!(
-            initial_submission,
-            TurnInputSubmission::Started {
-                turn_id: initial_turn_id.clone(),
-            }
-        );
         let initial_finish = test
             .codex
             .pending_normal_turn_finish_completion(&initial_turn_id)
@@ -3347,6 +3425,25 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         release.notify_one();
         phase = "waiting for the initial finish owner after releasing its idle gate";
         initial_finish.await;
+        phase = "observing the initial public completion after its finish owner";
+        let published_initial = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) => Some(completed.turn_id.clone()),
+            _ => None,
+        })
+        .await;
+        assert_eq!(published_initial, initial_turn_id);
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: published_initial,
+            }
+        );
         phase = "waiting for deferred automatic admission after queued input";
 
         assert_eq!(
@@ -3502,4 +3599,71 @@ async fn queue_empty_observer_waits_for_owned_database_ack_after_turn_complete()
     })
     .await??;
     Ok(())
+}
+
+fn queue_python_interpreter() -> &'static str {
+    // The Windows hosted Bazel runner invokes `python`; `python3` is not
+    // guaranteed to resolve to an executable in the Windows test environment.
+    if cfg!(windows) { "python" } else { "python3" }
+}
+
+#[test]
+fn rejecting_queue_hook_runs_with_real_platform_python() -> anyhow::Result<()> {
+    let home = tempfile::tempdir()?;
+    write_rejecting_prompt_hook(home.path());
+    let script_path = home.path().join("queue_prompt_hook.py");
+    let hooks: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(home.path().join("hooks.json"))?)?;
+    let command = hooks
+        .pointer("/hooks/UserPromptSubmit/0/hooks/0/command")
+        .and_then(serde_json::Value::as_str)
+        .context("generated UserPromptSubmit command should exist")?;
+    assert_eq!(command, queue_python_hook_command(&script_path));
+
+    let mut child = std::process::Command::new(queue_python_interpreter())
+        .arg(&script_path)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .context("host Python executable must be available for queue hook tests")?;
+    {
+        let mut stdin = child
+            .stdin
+            .take()
+            .context("queue hook stdin must be piped")?;
+        stdin.write_all(br#"{"prompt":"blocked"}"#)?;
+    }
+    let output = child.wait_with_output()?;
+    anyhow::ensure!(
+        output.status.success(),
+        "queue hook Python exited unsuccessfully: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let reply: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(reply["decision"].as_str(), Some("block"));
+    let hook_log = std::fs::read_to_string(home.path().join("queue_prompt_hook.log"))?;
+    anyhow::ensure!(
+        hook_log.ends_with('\n'),
+        "queue hook log must end with a newline"
+    );
+    assert_eq!(hook_log.lines().collect::<Vec<_>>(), ["blocked"]);
+    Ok(())
+}
+
+fn queue_hook_timeout_context(home: &Path, hook_stem: &str, expected_prompt: &str) -> String {
+    let started = home.join(format!("{hook_stem}.started"));
+    let input_read = home.join(format!("{hook_stem}.input-read"));
+    let read_marker = |path: &Path| -> std::io::Result<String> {
+        let mut content = String::new();
+        fs::File::open(path)?
+            .take(/*limit*/ 512)
+            .read_to_string(&mut content)?;
+        Ok(content)
+    };
+    format!(
+        "queue hook marker snapshots (possibly stale or truncated; at most 512 bytes per file, 1024 bytes total): expected_prompt={expected_prompt:?}, started={:?}, input_read={:?}",
+        read_marker(&started),
+        read_marker(&input_read),
+    )
 }

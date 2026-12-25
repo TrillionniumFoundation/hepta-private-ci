@@ -160,7 +160,7 @@ impl ProductionDurableWriter {
                         &lease, &operation, &destination, &semantic, &payload_sha256, &event_payload,
                     ) {
                         Ok(retained) => retained.receipt,
-                        Err(_) if topic == crate::NOTES_REPLACE_TOPIC_V1 => {
+                        Err(_) if crate::production_notes::is_notes_topic(&topic) => {
                             let policy_generation = u64::try_from(policy_generation)
                                 .map_err(|_| ProductionWriterError::Invalid(
                                     "Notes read floor original policy generation is invalid".into(),

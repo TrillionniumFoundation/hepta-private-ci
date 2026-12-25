@@ -28,6 +28,8 @@ use codex_hepta_types::FixedQ32;
 
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
+#[path = "intelligence_evaluation_profile.rs"]
+mod evaluation_profile;
 pub use evaluation::AgentdEvaluationBindingV1;
 use evaluation::AgentdEvaluationSessionV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
@@ -229,6 +231,7 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     InvalidWorkerPolicy,
+    MixedEvaluationProfile,
     Run(crate::AgentRunError),
 }
 
@@ -268,6 +271,8 @@ mod prepare;
 mod prepared_integrity;
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+#[path = "intelligence_product_source16d_evaluation.rs"]
+mod source16d_evaluation;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
 

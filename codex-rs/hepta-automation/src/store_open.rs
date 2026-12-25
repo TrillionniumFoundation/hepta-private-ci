@@ -87,11 +87,13 @@ pub(super) async fn migrate_owner(
     {
         return Err(AutomationError::AccessDenied);
     }
-    reconcile_legacy_migration_ids_connection(&mut transaction).await?;
-    MIGRATOR
-        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
-        .await
-        .map_err(unavailable)?;
+    if !super::source16d::try_migrate(&mut transaction).await? {
+        reconcile_legacy_migration_ids_connection(&mut transaction).await?;
+        MIGRATOR
+            .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+            .await
+            .map_err(unavailable)?;
+    }
     sqlx::query(
         "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
          VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",

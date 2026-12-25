@@ -596,11 +596,10 @@ impl PinnedCognitiveRanker {
         // Keep the cache absent on witness errors, panics and failed refreshes.
         // The provider cannot inject a bare file/receipt: the artifact authority
         // must first issue an opaque verified CURRENT view.
-        let current = self.current.current().map_err(|error| {
+        let current = self.current.current().inspect_err(|_| {
             self.metrics
                 .current_view_failures
                 .fetch_add(1, Ordering::Relaxed);
-            error
         })?;
         let current_validity = current.use_window().map_err(|error| error.to_string())?;
         if current.trust_digest() != self.current_owner_trust_digest {
@@ -610,21 +609,19 @@ impl PinnedCognitiveRanker {
         }
         let result = candidate
             .with_current_at(current, current_unix_micros()? / 1_000_000, |_| consume())
-            .map_err(|error| {
+            .inspect_err(|_| {
                 self.metrics
                     .revalidation_failures
                     .fetch_add(1, Ordering::Relaxed);
-                error.to_string()
             })??;
         // Reobserve the original owner before making a computed permutation
         // visible. A publication or revocation while computing must extend the
         // same frontier and leave this exact candidate eligible. The outer
         // product FinalUse fence still owns serialization with actual effects.
-        let current_after = self.current.current().map_err(|error| {
+        let current_after = self.current.current().inspect_err(|_| {
             self.metrics
                 .current_view_failures
                 .fetch_add(1, Ordering::Relaxed);
-            error
         })?;
         let validity_after = current_after
             .use_window()
@@ -634,11 +631,10 @@ impl PinnedCognitiveRanker {
         }
         candidate
             .with_current_at(current_after, current_unix_micros()? / 1_000_000, |_| ())
-            .map_err(|error| {
+            .inspect_err(|_| {
                 self.metrics
                     .revalidation_failures
                     .fetch_add(1, Ordering::Relaxed);
-                error.to_string()
             })?;
         let completed_at = current_unix_micros()?;
         current_validity
@@ -700,11 +696,10 @@ impl PinnedCognitiveRanker {
                 .fetch_add(1, Ordering::Relaxed);
             return Err("ranking candidates exceed cognitive read bound".to_string());
         }
-        let sensor = cognitive_sensor_id(query).map_err(|error| {
+        let sensor = cognitive_sensor_id(query).inspect_err(|_| {
             self.metrics
                 .input_rejections
                 .fetch_add(1, Ordering::Relaxed);
-            error
         })?;
         let (observation, ranked) = self.with_current(|| {
             let neural_scores = match &self.model {
@@ -717,11 +712,10 @@ impl PinnedCognitiveRanker {
                 CognitiveRankModel::Tabular(_) => None,
             };
             if let Some(scores) = neural_scores {
-                let scores = scores.map_err(|error| {
+                let scores = scores.inspect_err(|_| {
                     self.metrics
                         .prediction_failures
                         .fetch_add(1, Ordering::Relaxed);
-                    error
                 })?;
                 let applied = scores.is_some();
                 let ranked = scores.map(|scores| {
@@ -746,11 +740,10 @@ impl PinnedCognitiveRanker {
             };
             let mut scored = Vec::with_capacity(items.len());
             for (index, item) in items.iter().enumerate() {
-                let action = cognitive_action_id(item).map_err(|error| {
+                let action = cognitive_action_id(item).inspect_err(|_| {
                     self.metrics
                         .prediction_failures
                         .fetch_add(1, Ordering::Relaxed);
-                    error
                 })?;
                 match model.predict(&sensor, &action) {
                     Ok(prediction) => scored.push((index, prediction.value.raw())),

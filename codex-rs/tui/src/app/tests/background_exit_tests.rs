@@ -684,3 +684,6 @@ async fn background_exit_shell_readiness_rejects_failed_start() -> Result<()> {
     assert!(!missing_cwd.exists());
     Ok(())
 }
+
+#[path = "background_exit_source16d_tests.rs"]
+mod source16d_tests;

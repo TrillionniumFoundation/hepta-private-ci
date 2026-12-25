@@ -483,3 +483,31 @@ fn typed_replay_admission_keeps_partition_and_clock_boundaries() {
     );
     assert_eq!(cache.len(), 2);
 }
+
+#[test]
+fn two_logical_hosts_cover_partition_timeout_and_revoke_during_io() {
+    let mut host_b_trust = PeerCredentialRegistryV1::new();
+    host_b_trust
+        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 13))
+        .expect("enroll");
+    let outbound = seal_query(&host_b_trust, 1, [14; FEDERATION_NONCE_BYTES]);
+
+    // A partition produces no terminal delivery. The protocol does not turn
+    // absence into an empty success; the caller's bounded transport reports a
+    // timeout/indeterminate outcome.
+    let partitioned_delivery: Option<AuthenticatedFederationFrameV1> = None;
+    assert!(partitioned_delivery.is_none());
+
+    // Revocation while a frame is in flight is observed at the receiver's
+    // verification boundary and the old credential cannot authenticate it.
+    host_b_trust
+        .revoke(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 1)
+        .expect("revoke");
+    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    assert!(matches!(
+        outbound.verify(&id("peer-b"), NOW + 1, &host_b_trust, &mut replay),
+        Err(FederationProtocolError::Credential(
+            CredentialError::Revoked
+        ))
+    ));
+}

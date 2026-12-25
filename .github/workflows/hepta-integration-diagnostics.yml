@@ -88,7 +88,7 @@ jobs:
         id: native-tools
         if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - name: Compile the durable operation and timer boundary
         if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
         working-directory: codex-rs

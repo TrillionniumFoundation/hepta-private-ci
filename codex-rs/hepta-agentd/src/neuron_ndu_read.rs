@@ -5,6 +5,8 @@
 //! pin an independent NDU owner key, protected time and a control-owned current
 //! scope frontier; no synthetic or permit-all default exists.
 
+#![cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+
 use std::fmt;
 use std::sync::Arc;
 

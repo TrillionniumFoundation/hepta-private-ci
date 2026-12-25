@@ -1,0 +1,654 @@
+{
+  "schema": "hepta.hcsn.fixed-H.pilot-physics-replay.v1",
+  "status": "passed",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+    "fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+    "fixed_upper_closed_loop_20261222/closed_loop.py": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+    "fixed_upper_pilot_20261222/run_seed.py": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e",
+    "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+  },
+  "sources_unchanged": true,
+  "script_sha256": "9566ff90809a291e17e8395ea19af53dd7915ba0eb52f062618d380d8cfd423c",
+  "auditor_sha256": "6d337122126056f582d2ce80f115d33f7f740a1a6afcaf9c4933e8fcd8b25bac",
+  "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+  "seeds": [
+    {
+      "seed": 11,
+      "status": "passed",
+      "archive_sha256": "2952a89c951d271a00aec3ac600a76f9d843d37bda78d18267148977e3fdee47",
+      "artifact_payload_hashes_verified": true,
+      "strict_archive_validation": true,
+      "minibatch_identities_verified": true,
+      "checks": [
+        {
+          "label": "update_1/sample_ce",
+          "maximum_scaled_error": 9.587714886689115e-17
+        },
+        {
+          "label": "update_1/head_gradient",
+          "maximum_scaled_error": 2.318452628955373e-15
+        },
+        {
+          "label": "update_1/E",
+          "maximum_scaled_error": 3.463828896932282e-18
+        },
+        {
+          "label": "update_1/U",
+          "maximum_scaled_error": 3.346750607317985e-17
+        },
+        {
+          "label": "update_1/V",
+          "maximum_scaled_error": 2.466999013839463e-17
+        },
+        {
+          "label": "update_1/bias",
+          "maximum_scaled_error": 4.845220314086512e-17
+        },
+        {
+          "label": "update_1/raw_coupling",
+          "maximum_scaled_error": 2.1569197849246665e-18
+        },
+        {
+          "label": "update_1/xi",
+          "maximum_scaled_error": 3.395888516841702e-18
+        },
+        {
+          "label": "update_1/objective",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "update_60/sample_ce",
+          "maximum_scaled_error": 9.81157531390928e-16
+        },
+        {
+          "label": "update_60/head_gradient",
+          "maximum_scaled_error": 1.0390156494807432e-15
+        },
+        {
+          "label": "update_60/E",
+          "maximum_scaled_error": 2.0617487421675112e-16
+        },
+        {
+          "label": "update_60/U",
+          "maximum_scaled_error": 1.843358454454403e-15
+        },
+        {
+          "label": "update_60/V",
+          "maximum_scaled_error": 2.132935100273575e-15
+        },
+        {
+          "label": "update_60/bias",
+          "maximum_scaled_error": 5.066429633024863e-15
+        },
+        {
+          "label": "update_60/raw_coupling",
+          "maximum_scaled_error": 3.4684843790237664e-16
+        },
+        {
+          "label": "update_60/xi",
+          "maximum_scaled_error": 6.575463310029837e-16
+        },
+        {
+          "label": "update_60/objective",
+          "maximum_scaled_error": 3.519059828103246e-16
+        },
+        {
+          "label": "hcsn_initial/fit/0",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_initial/fit/127",
+          "maximum_scaled_error": 1.11918087113033e-17
+        },
+        {
+          "label": "hcsn_initial/development/0",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_initial/development/255",
+          "maximum_scaled_error": 2.2295507084825838e-17
+        },
+        {
+          "label": "hcsn_joint/fit/0",
+          "maximum_scaled_error": 2.2089167845679176e-17
+        },
+        {
+          "label": "hcsn_joint/fit/127",
+          "maximum_scaled_error": 2.2444365861252172e-17
+        },
+        {
+          "label": "hcsn_joint/development/0",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_joint/development/255",
+          "maximum_scaled_error": 2.167063023370933e-17
+        }
+      ],
+      "maximum_scaled_error": 5.066429633024863e-15,
+      "work": {
+        "forward_sequences": 40,
+        "reverse_sequences": 32
+      },
+      "wall_seconds": 1.0826027691364288
+    },
+    {
+      "seed": 29,
+      "status": "passed",
+      "archive_sha256": "244b2f84f8ffcd7fb0c0dea10d09f598516a410571ffefb9d23cde4ff9a47e99",
+      "artifact_payload_hashes_verified": true,
+      "strict_archive_validation": true,
+      "minibatch_identities_verified": true,
+      "checks": [
+        {
+          "label": "update_1/sample_ce",
+          "maximum_scaled_error": 1.7129055572407345e-16
+        },
+        {
+          "label": "update_1/head_gradient",
+          "maximum_scaled_error": 4.656956261094627e-16
+        },
+        {
+          "label": "update_1/E",
+          "maximum_scaled_error": 1.0816466674738036e-18
+        },
+        {
+          "label": "update_1/U",
+          "maximum_scaled_error": 2.388982986411831e-17
+        },
+        {
+          "label": "update_1/V",
+          "maximum_scaled_error": 3.360872311125905e-17
+        },
+        {
+          "label": "update_1/bias",
+          "maximum_scaled_error": 7.562397708120275e-17
+        },
+        {
+          "label": "update_1/raw_coupling",
+          "maximum_scaled_error": 8.619779740061523e-18
+        },
+        {
+          "label": "update_1/xi",
+          "maximum_scaled_error": 3.4288174537340318e-18
+        },
+        {
+          "label": "update_1/objective",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "update_60/sample_ce",
+          "maximum_scaled_error": 1.6860574725916622e-15
+        },
+        {
+          "label": "update_60/head_gradient",
+          "maximum_scaled_error": 4.732944269928659e-16
+        },
+        {
+          "label": "update_60/E",
+          "maximum_scaled_error": 4.137411347362142e-17
+        },
+        {
+          "label": "update_60/U",
+          "maximum_scaled_error": 5.01848838462941e-16
+        },
+        {
+          "label": "update_60/V",
+          "maximum_scaled_error": 4.589752507942042e-16
+        },
+        {
+          "label": "update_60/bias",
+          "maximum_scaled_error": 8.537946064910082e-16
+        },
+        {
+          "label": "update_60/raw_coupling",
+          "maximum_scaled_error": 9.09437901531946e-17
+        },
+        {
+          "label": "update_60/xi",
+          "maximum_scaled_error": 1.5379416051712815e-16
+        },
+        {
+          "label": "update_60/objective",
+          "maximum_scaled_error": 1.2940725750482237e-16
+        },
+        {
+          "label": "hcsn_initial/fit/0",
+          "maximum_scaled_error": 2.1330622732339922e-17
+        },
+        {
+          "label": "hcsn_initial/fit/127",
+          "maximum_scaled_error": 2.1774026797500388e-17
+        },
+        {
+          "label": "hcsn_initial/development/0",
+          "maximum_scaled_error": 1.1150771850141814e-17
+        },
+        {
+          "label": "hcsn_initial/development/255",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_joint/fit/0",
+          "maximum_scaled_error": 1.1131072670810904e-17
+        },
+        {
+          "label": "hcsn_joint/fit/127",
+          "maximum_scaled_error": 2.1977107897468872e-17
+        },
+        {
+          "label": "hcsn_joint/development/0",
+          "maximum_scaled_error": 2.1372919763827785e-17
+        },
+        {
+          "label": "hcsn_joint/development/255",
+          "maximum_scaled_error": 2.204344009747882e-17
+        }
+      ],
+      "maximum_scaled_error": 1.6860574725916622e-15,
+      "work": {
+        "forward_sequences": 40,
+        "reverse_sequences": 32
+      },
+      "wall_seconds": 1.1100269579328597
+    },
+    {
+      "seed": 47,
+      "status": "passed",
+      "archive_sha256": "6e05f666a9b380548c0e4da049a3c518c9aa9caed8a5b3cff4c0a0afdd58b229",
+      "artifact_payload_hashes_verified": true,
+      "strict_archive_validation": true,
+      "minibatch_identities_verified": true,
+      "checks": [
+        {
+          "label": "update_1/sample_ce",
+          "maximum_scaled_error": 1.592653999504713e-16
+        },
+        {
+          "label": "update_1/head_gradient",
+          "maximum_scaled_error": 7.887459892778182e-16
+        },
+        {
+          "label": "update_1/E",
+          "maximum_scaled_error": 3.883488898555821e-18
+        },
+        {
+          "label": "update_1/U",
+          "maximum_scaled_error": 3.754506670414232e-17
+        },
+        {
+          "label": "update_1/V",
+          "maximum_scaled_error": 5.708620933408931e-17
+        },
+        {
+          "label": "update_1/bias",
+          "maximum_scaled_error": 9.559652335738383e-17
+        },
+        {
+          "label": "update_1/raw_coupling",
+          "maximum_scaled_error": 1.0114304936692226e-17
+        },
+        {
+          "label": "update_1/xi",
+          "maximum_scaled_error": 1.3373693784398512e-17
+        },
+        {
+          "label": "update_1/objective",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "update_60/sample_ce",
+          "maximum_scaled_error": 8.792042969226183e-16
+        },
+        {
+          "label": "update_60/head_gradient",
+          "maximum_scaled_error": 6.695836974258511e-16
+        },
+        {
+          "label": "update_60/E",
+          "maximum_scaled_error": 1.1903573416280282e-17
+        },
+        {
+          "label": "update_60/U",
+          "maximum_scaled_error": 2.9449385393367307e-16
+        },
+        {
+          "label": "update_60/V",
+          "maximum_scaled_error": 1.5475086791599408e-16
+        },
+        {
+          "label": "update_60/bias",
+          "maximum_scaled_error": 2.73471814004366e-16
+        },
+        {
+          "label": "update_60/raw_coupling",
+          "maximum_scaled_error": 2.9911445543017144e-17
+        },
+        {
+          "label": "update_60/xi",
+          "maximum_scaled_error": 1.9772842419670742e-17
+        },
+        {
+          "label": "update_60/objective",
+          "maximum_scaled_error": 1.3810125862795344e-16
+        },
+        {
+          "label": "hcsn_initial/fit/0",
+          "maximum_scaled_error": 2.2348271436893945e-17
+        },
+        {
+          "label": "hcsn_initial/fit/127",
+          "maximum_scaled_error": 2.2573233420122426e-17
+        },
+        {
+          "label": "hcsn_initial/development/0",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_initial/development/255",
+          "maximum_scaled_error": 2.108575991090622e-17
+        },
+        {
+          "label": "hcsn_joint/fit/0",
+          "maximum_scaled_error": 1.133668725902361e-17
+        },
+        {
+          "label": "hcsn_joint/fit/127",
+          "maximum_scaled_error": 2.164265845709178e-17
+        },
+        {
+          "label": "hcsn_joint/development/0",
+          "maximum_scaled_error": 2.1648794102998892e-17
+        },
+        {
+          "label": "hcsn_joint/development/255",
+          "maximum_scaled_error": 0.0
+        }
+      ],
+      "maximum_scaled_error": 8.792042969226183e-16,
+      "work": {
+        "forward_sequences": 40,
+        "reverse_sequences": 32
+      },
+      "wall_seconds": 1.057837774977088
+    },
+    {
+      "seed": 71,
+      "status": "passed",
+      "archive_sha256": "dd43ca456a0ae2ff640584095461460d6835e477d4c7f537d92c0669b136303b",
+      "artifact_payload_hashes_verified": true,
+      "strict_archive_validation": true,
+      "minibatch_identities_verified": true,
+      "checks": [
+        {
+          "label": "update_1/sample_ce",
+          "maximum_scaled_error": 1.6718949230573125e-16
+        },
+        {
+          "label": "update_1/head_gradient",
+          "maximum_scaled_error": 8.150404962613347e-16
+        },
+        {
+          "label": "update_1/E",
+          "maximum_scaled_error": 4.767284830815713e-18
+        },
+        {
+          "label": "update_1/U",
+          "maximum_scaled_error": 1.184186292847486e-16
+        },
+        {
+          "label": "update_1/V",
+          "maximum_scaled_error": 4.604209217787163e-17
+        },
+        {
+          "label": "update_1/bias",
+          "maximum_scaled_error": 1.3483967461687025e-16
+        },
+        {
+          "label": "update_1/raw_coupling",
+          "maximum_scaled_error": 9.95713419261178e-18
+        },
+        {
+          "label": "update_1/xi",
+          "maximum_scaled_error": 7.726720738324283e-18
+        },
+        {
+          "label": "update_1/objective",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "update_60/sample_ce",
+          "maximum_scaled_error": 1.120108010951134e-15
+        },
+        {
+          "label": "update_60/head_gradient",
+          "maximum_scaled_error": 3.2989901483661357e-16
+        },
+        {
+          "label": "update_60/E",
+          "maximum_scaled_error": 2.5435494414827742e-17
+        },
+        {
+          "label": "update_60/U",
+          "maximum_scaled_error": 4.075402356694345e-16
+        },
+        {
+          "label": "update_60/V",
+          "maximum_scaled_error": 2.264563936627909e-16
+        },
+        {
+          "label": "update_60/bias",
+          "maximum_scaled_error": 5.599285682605336e-16
+        },
+        {
+          "label": "update_60/raw_coupling",
+          "maximum_scaled_error": 3.7695926004875483e-17
+        },
+        {
+          "label": "update_60/xi",
+          "maximum_scaled_error": 6.506043174851108e-18
+        },
+        {
+          "label": "update_60/objective",
+          "maximum_scaled_error": 2.241777325959606e-16
+        },
+        {
+          "label": "hcsn_initial/fit/0",
+          "maximum_scaled_error": 1.136420509753e-17
+        },
+        {
+          "label": "hcsn_initial/fit/127",
+          "maximum_scaled_error": 2.2049882009718062e-17
+        },
+        {
+          "label": "hcsn_initial/development/0",
+          "maximum_scaled_error": 1.1192509481706945e-17
+        },
+        {
+          "label": "hcsn_initial/development/255",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_joint/fit/0",
+          "maximum_scaled_error": 2.1251807399501282e-17
+        },
+        {
+          "label": "hcsn_joint/fit/127",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_joint/development/0",
+          "maximum_scaled_error": 2.2141333202684592e-17
+        },
+        {
+          "label": "hcsn_joint/development/255",
+          "maximum_scaled_error": 1.1171574016626235e-17
+        }
+      ],
+      "maximum_scaled_error": 1.120108010951134e-15,
+      "work": {
+        "forward_sequences": 40,
+        "reverse_sequences": 32
+      },
+      "wall_seconds": 1.038284505950287
+    },
+    {
+      "seed": 101,
+      "status": "passed",
+      "archive_sha256": "16732e3decba81b39be52c72b5e85445711ec0d26e7aa86ba7258df2d1d43a3b",
+      "artifact_payload_hashes_verified": true,
+      "strict_archive_validation": true,
+      "minibatch_identities_verified": true,
+      "checks": [
+        {
+          "label": "update_1/sample_ce",
+          "maximum_scaled_error": 2.460493924257657e-16
+        },
+        {
+          "label": "update_1/head_gradient",
+          "maximum_scaled_error": 6.534156352270614e-16
+        },
+        {
+          "label": "update_1/E",
+          "maximum_scaled_error": 4.323379844852286e-18
+        },
+        {
+          "label": "update_1/U",
+          "maximum_scaled_error": 2.4400687309964273e-17
+        },
+        {
+          "label": "update_1/V",
+          "maximum_scaled_error": 2.6339281565893806e-17
+        },
+        {
+          "label": "update_1/bias",
+          "maximum_scaled_error": 2.323470907934332e-17
+        },
+        {
+          "label": "update_1/raw_coupling",
+          "maximum_scaled_error": 3.4481567036842697e-18
+        },
+        {
+          "label": "update_1/xi",
+          "maximum_scaled_error": 1.7305512396447224e-18
+        },
+        {
+          "label": "update_1/objective",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "update_60/sample_ce",
+          "maximum_scaled_error": 1.1727579017053951e-15
+        },
+        {
+          "label": "update_60/head_gradient",
+          "maximum_scaled_error": 6.364858830588811e-16
+        },
+        {
+          "label": "update_60/E",
+          "maximum_scaled_error": 5.642771294394636e-17
+        },
+        {
+          "label": "update_60/U",
+          "maximum_scaled_error": 5.672341190336677e-16
+        },
+        {
+          "label": "update_60/V",
+          "maximum_scaled_error": 4.95397793192205e-16
+        },
+        {
+          "label": "update_60/bias",
+          "maximum_scaled_error": 9.425261612718178e-16
+        },
+        {
+          "label": "update_60/raw_coupling",
+          "maximum_scaled_error": 1.3559020358557655e-16
+        },
+        {
+          "label": "update_60/xi",
+          "maximum_scaled_error": 1.9857907493328538e-16
+        },
+        {
+          "label": "update_60/objective",
+          "maximum_scaled_error": 1.3384078443803144e-16
+        },
+        {
+          "label": "hcsn_initial/fit/0",
+          "maximum_scaled_error": 2.0974667147596278e-17
+        },
+        {
+          "label": "hcsn_initial/fit/127",
+          "maximum_scaled_error": 1.12752933768623e-17
+        },
+        {
+          "label": "hcsn_initial/development/0",
+          "maximum_scaled_error": 1.1270663242409247e-17
+        },
+        {
+          "label": "hcsn_initial/development/255",
+          "maximum_scaled_error": 2.270081726429528e-17
+        },
+        {
+          "label": "hcsn_joint/fit/0",
+          "maximum_scaled_error": 0.0
+        },
+        {
+          "label": "hcsn_joint/fit/127",
+          "maximum_scaled_error": 1.1267918623378227e-17
+        },
+        {
+          "label": "hcsn_joint/development/0",
+          "maximum_scaled_error": 2.2580713332826764e-17
+        },
+        {
+          "label": "hcsn_joint/development/255",
+          "maximum_scaled_error": 2.1282341459177558e-17
+        }
+      ],
+      "maximum_scaled_error": 1.1727579017053951e-15,
+      "work": {
+        "forward_sequences": 40,
+        "reverse_sequences": 32
+      },
+      "wall_seconds": 1.0308068981394172
+    }
+  ],
+  "environment": {
+    "utc_finished": "2026-12-23T03:26:55.512576+00:00",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "timing": {
+    "wall_seconds": 5.339999998919666,
+    "cpu_seconds": 5.284222576
+  },
+  "selection": {
+    "updates": [
+      1,
+      60
+    ],
+    "fit_endpoint_rows": [
+      0,
+      127
+    ],
+    "development_endpoint_rows": [
+      0,
+      255
+    ]
+  },
+  "tolerance_scaled": 2e-08,
+  "parameter_updates_performed": 0,
+  "scope": [
+    "independent CE/logit and gradient aggregation on retained checkpoints",
+    "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+    "replays two saved minibatches per seed and fixed endpoint feature rows",
+    "no optimizer, hyperparameter selection, new training endpoint, or test data",
+    "host timing is verification overhead, not a new training-speed measurement"
+  ]
+}

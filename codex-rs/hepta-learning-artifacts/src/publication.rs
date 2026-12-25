@@ -28,6 +28,7 @@ use crate::verify_artifact_admission_v3;
 
 #[path = "publication_original.rs"]
 mod original;
+pub(crate) use original::digest_original_registry_intent;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ArtifactPublicationPhaseV1 {
@@ -425,7 +426,7 @@ fn validate_snapshot_shape(
     Ok(())
 }
 
-fn digest_intent(
+pub(crate) fn digest_intent(
     operation_id: &StableId,
     admission: &WithdrawalBoundArtifactAdmissionV3,
     expected_registry_predecessor_head: Digest32,

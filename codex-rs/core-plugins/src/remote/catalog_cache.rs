@@ -140,9 +140,10 @@ pub(crate) fn write_cached_directory_plugins(
     // preserving atomic publication and propagating persistent failures.
     let mut attempts_left = if cfg!(windows) { 8 } else { 1 };
     loop {
-        match codex_utils_path::write_atomically(&cache_path, &contents) {
+        match codex_utils_path::write_atomically_with_error_stage(&cache_path, &contents) {
             Ok(()) => return Ok(()),
-            Err(error) => {
+            Err(failure) => {
+                let error = &failure.error;
                 attempts_left -= 1;
                 if attempts_left == 0
                     || !cfg!(windows)
@@ -150,12 +151,14 @@ pub(crate) fn write_cached_directory_plugins(
                     || !cache_path.is_file()
                 {
                     warn!(
-                        cache_path = %cache_path.display(),
-                        error = %error,
+                        stage = "remote_plugin_catalog_cache_write",
+                        atomic_write_stage = ?failure.stage,
                         raw_os_error = ?error.raw_os_error(),
+                        error_kind = ?error.kind(),
+                        cache_file = ?cache_path.file_name(),
                         "failed to write remote plugin catalog disk cache"
                     );
-                    return Err(error);
+                    return Err(failure.error);
                 }
                 std::thread::sleep(Duration::from_millis(25));
             }

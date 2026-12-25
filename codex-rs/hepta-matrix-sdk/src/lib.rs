@@ -91,3 +91,7 @@ pub use qualification::post_send_pre_mark_ack_drop_receipt_path;
 pub use sdk::MatrixSdkClient;
 pub use sdk::MatrixSdkError;
 pub use sdk::MatrixSyncExit;
+
+/// Original Source16d transport contract, enabled only by explicit feature selection.
+#[cfg(feature = "source16d-v1")]
+pub mod source16d_v1;

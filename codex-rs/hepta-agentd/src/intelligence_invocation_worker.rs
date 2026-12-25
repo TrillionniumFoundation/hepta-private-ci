@@ -82,3 +82,6 @@ impl AgentdIntelligenceProductRunnerV1 {
 fn invocation_error(error: AgentdIntelligenceProductError) -> AgentdError {
     AgentdError::Protocol(format!("canonical intelligence invocation failed: {error}"))
 }
+
+#[path = "intelligence_invocation_source16d_worker.rs"]
+mod source16d_evaluation;

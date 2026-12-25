@@ -1,5 +1,8 @@
 use std::collections::BTreeMap;
 
+#[path = "lane_b_bound.rs"]
+mod bound;
+
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 
@@ -280,7 +283,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        self.start_run(now_ms, revalidated_run_start_snapshot(record)?)
+        self.start_run(now_ms, RunSnapshot::from_run_start(record)?)
     }
 
     pub fn attach_context(

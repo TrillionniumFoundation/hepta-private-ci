@@ -1,6 +1,7 @@
 use std::fs;
 use std::time::Duration;
 
+use crate::local::test_support::private_home;
 use codex_app_server_protocol::CodexErrorInfo;
 use codex_protocol::ThreadId;
 use codex_protocol::protocol::EventMsg;
@@ -917,7 +918,7 @@ async fn lineage_reads_nested_forks() {
 async fn store_with_mode(
     history_mode: ThreadHistoryMode,
 ) -> std::io::Result<(TempDir, LocalThreadStore, ThreadId)> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path())?;
     let thread_id = ThreadId::default();
     let rollout_path = rollout_path(home.path(), thread_id);

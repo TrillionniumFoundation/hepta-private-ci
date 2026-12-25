@@ -13,6 +13,7 @@ use sqlx::migrate::Migrator;
 enum LegacyExtent {
     Original,
     WithDestinationGuard,
+    WithAllGuards,
 }
 
 fn legacy_migrator(extent: LegacyExtent) -> Migrator {
@@ -51,7 +52,10 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
             /*no_tx*/ false,
         ));
     }
-    if matches!(extent, LegacyExtent::WithDestinationGuard) {
+    if matches!(
+        extent,
+        LegacyExtent::WithDestinationGuard | LegacyExtent::WithAllGuards
+    ) {
         let guard = MIGRATOR
             .iter()
             .find(|migration| migration.version == 19)
@@ -62,6 +66,81 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
             MigrationType::Simple,
             guard.sql.clone(),
             /*no_tx*/ false,
+        ));
+    }
+    if matches!(extent, LegacyExtent::WithAllGuards) {
+        migrations.push(Migration::new(
+            23,
+            "legacy pre boundary rejection insert guard".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0023_pre_boundary_rejection_insert_guard.sql")
+                .into_sql_str(),
+            false,
+        ));
+    }
+    Migrator::with_migrations(migrations)
+}
+
+// Independent source16d producer with exact original SQL bytes, descriptions,
+// and versions. This fixture does not grant Current or publish a generation.
+fn source16d_migrator() -> Migrator {
+    let mut migrations = MIGRATOR
+        .iter()
+        .take_while(|m| m.version <= 15)
+        .cloned()
+        .collect::<Vec<_>>();
+    for (version, description, sql) in [
+        (
+            16,
+            "operation pre boundary rejections",
+            include_str!(
+                "../legacy_migrations/source16d/0016_operation_pre_boundary_rejections.sql"
+            ),
+        ),
+        (
+            17,
+            "objective sender",
+            include_str!("../legacy_migrations/source16d/0017_objective_sender.sql"),
+        ),
+        (
+            18,
+            "application retirement ack",
+            include_str!("../legacy_migrations/source16d/0018_application_retirement_ack.sql"),
+        ),
+        (
+            19,
+            "notes fence exclusion",
+            include_str!("../legacy_migrations/source16d/0019_notes_fence_exclusion.sql"),
+        ),
+        (
+            20,
+            "pre boundary rejection insert guard",
+            include_str!(
+                "../legacy_migrations/source16d/0020_pre_boundary_rejection_insert_guard.sql"
+            ),
+        ),
+        (
+            21,
+            "source16d atomic semantic commits",
+            include_str!("../migrations/0016_atomic_semantic_commits.sql"),
+        ),
+        (
+            22,
+            "source16d destination terminal",
+            include_str!("../migrations/0017_kernel_operation_destination_terminal.sql"),
+        ),
+        (
+            23,
+            "source16d destination terminal insert guard",
+            include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
+        ),
+    ] {
+        migrations.push(Migration::new(
+            version,
+            description.into(),
+            MigrationType::Simple,
+            sql.into_sql_str(),
+            false,
         ));
     }
     Migrator::with_migrations(migrations)
@@ -214,10 +293,27 @@ async fn fixture(prefix: i64, suffix: u8) -> (tempfile::TempDir, HeptaAgentLayou
     let owner = agent_id(suffix);
     let layout = layout(&temp, &owner);
     let pool = open_v2_test_pool(&layout).await.unwrap();
-    legacy_migrator(LegacyExtent::Original)
-        .run_to(prefix, &pool)
-        .await
-        .unwrap();
+    legacy_migrator(if prefix > 21 {
+        LegacyExtent::WithAllGuards
+    } else {
+        LegacyExtent::Original
+    })
+    .run_to(prefix, &pool)
+    .await
+    .unwrap();
+    seed_business(&pool, &owner).await;
+    (temp, layout, pool)
+}
+
+async fn source16d_fixture(
+    prefix: i64,
+    suffix: u8,
+) -> (tempfile::TempDir, HeptaAgentLayout, SqlitePool) {
+    let temp = tempfile::tempdir().unwrap();
+    let owner = agent_id(suffix);
+    let layout = layout(&temp, &owner);
+    let pool = open_v2_test_pool(&layout).await.unwrap();
+    source16d_migrator().run_to(prefix, &pool).await.unwrap();
     seed_business(&pool, &owner).await;
     (temp, layout, pool)
 }
@@ -271,7 +367,7 @@ async fn selected_legacy_extension_appends_truthful_records_and_preserves_nonemp
         let before_ledger = ledger(&pool).await;
         let before_business = business(&pool).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
-        let extension = legacy_migrator(LegacyExtent::WithDestinationGuard);
+        let extension = legacy_migrator(LegacyExtent::WithAllGuards);
         extension
             .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
             .await
@@ -312,17 +408,23 @@ async fn selected_legacy_extension_appends_truthful_records_and_preserves_nonemp
 
 #[tokio::test]
 async fn legacy_extension_late_ledger_failure_rolls_back_all_pending_scripts() {
-    for prefix in 18..=21 {
+    for (prefix, final_version) in
+        (18..=21).flat_map(|prefix| [22, 23].map(|version| (prefix, version)))
+    {
         let (_temp, _layout, pool) = fixture(prefix, /*suffix*/ 243).await;
-        sqlx::raw_sql(
-            "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
+        let abort_trigger: &'static str = match final_version {
+            22 => "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
              WHEN NEW.version = 22 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
-        ).execute(&pool).await.unwrap();
+            23 => "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
+             WHEN NEW.version = 23 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
+            _ => unreachable!("the fixture enumerates only migration versions 22 and 23"),
+        };
+        sqlx::raw_sql(abort_trigger).execute(&pool).await.unwrap();
         let before_ledger = ledger(&pool).await;
         let before_schema = schema(&pool).await;
         let before_business = business(&pool).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
-        let error = legacy_migrator(LegacyExtent::WithDestinationGuard)
+        let error = legacy_migrator(LegacyExtent::WithAllGuards)
             .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
             .await
             .unwrap_err();
@@ -454,7 +556,7 @@ async fn completed_original_history_reopens_without_relabeling_any_record() {
     for prefix in 18..=21 {
         let (_temp, layout, pool) = fixture(prefix, 247).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
-        legacy_migrator(LegacyExtent::WithDestinationGuard)
+        legacy_migrator(LegacyExtent::WithAllGuards)
             .run_direct(None, &mut *transaction, false)
             .await
             .unwrap();
@@ -480,3 +582,116 @@ async fn completed_original_history_reopens_without_relabeling_any_record() {
 
 #[path = "cognitive_legacy_transition_tests.rs"]
 mod transition_tests;
+
+#[tokio::test]
+async fn completed_arm22_appends_only_the_new_guard_without_relabeling_history() {
+    let (_temp, layout, pool) = fixture(21, 251).await;
+    legacy_migrator(LegacyExtent::WithDestinationGuard)
+        .run(&pool)
+        .await
+        .unwrap();
+    let original = ledger(&pool).await;
+    let retained = business(&pool).await;
+    assert_eq!(original.len(), 22);
+    pool.close().await;
+    let store = CognitiveStore::open(&layout).await.unwrap();
+    let migrated = ledger(&store.pool).await;
+    assert_eq!(migrated.len(), 23);
+    assert_eq!(&migrated[..22], original.as_slice());
+    assert_eq!(migrated[22].0, 23);
+    assert_eq!(migrated[22].1, "legacy pre boundary rejection insert guard");
+    assert_eq!(business(&store.pool).await, retained);
+    assert_eq!(
+        store
+            .recovery_anchor()
+            .await
+            .unwrap()
+            .schema_digest
+            .as_str(),
+        REQUIRED_SCHEMA_ORACLE_SHA256
+    );
+    store.close().await;
+}
+
+#[tokio::test]
+async fn source16d_original_prefixes_require_current_and_keep_their_exact_ledgers() {
+    for version in 16..=20 {
+        let (_temp, layout, pool) = source16d_fixture(version, 252).await;
+        let original = ledger(&pool).await;
+        let original_schema = schema(&pool).await;
+        let retained = business(&pool).await;
+        let mut transaction = pool.begin().await.unwrap();
+        let recognized = legacy_lineage::recognize(&mut transaction)
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(recognized.version(), version);
+        assert!(!recognized.is_complete());
+        let cut = recovery::capture_legacy(&mut transaction, layout.agent_id(), recognized)
+            .await
+            .unwrap();
+        assert_eq!(cut.schema_digest.as_str(), recognized.schema_digest());
+        transaction.rollback().await.unwrap();
+        pool.close().await;
+        let result = CognitiveStore::open(&layout).await;
+        assert!(matches!(result, Err(CognitiveStoreError::Corrupt(_))));
+        let config = SqliteConfig::from_sqlite_home(
+            AbsolutePathBuf::try_from(layout.cognitive_root().to_path_buf()).unwrap(),
+        );
+        let inspected = config
+            .open_durable_evidence_pool(&layout.cognitive_root().join(COGNITIVE_DB_FILENAME))
+            .await
+            .unwrap();
+        assert_eq!(ledger(&inspected).await, original);
+        assert_eq!(schema(&inspected).await, original_schema);
+        assert_eq!(business(&inspected).await, retained);
+        assert!(
+            !layout
+                .cognitive_root()
+                .join(COGNITIVE_ACTIVE_DB_POINTER)
+                .exists()
+        );
+        inspected.close().await;
+    }
+}
+
+#[tokio::test]
+async fn source16d_recognition_rejects_mixed_changed_or_dirty_original_records() {
+    for mutation in [
+        "UPDATE _sqlx_migrations SET description = 'different original history' WHERE version = 16",
+        "UPDATE _sqlx_migrations SET checksum = zeroblob(48) WHERE version = 17",
+        "UPDATE _sqlx_migrations SET success = 0 WHERE version = 18",
+        "INSERT INTO _sqlx_migrations SELECT 99, description, installed_on, success, checksum, execution_time FROM _sqlx_migrations WHERE version = 20",
+    ] {
+        let (_temp, _layout, pool) = source16d_fixture(20, 253).await;
+        sqlx::raw_sql(mutation).execute(&pool).await.unwrap();
+        let original = ledger(&pool).await;
+        let mut transaction = pool.begin().await.unwrap();
+        assert!(legacy_lineage::recognize(&mut transaction).await.is_err());
+        transaction.rollback().await.unwrap();
+        assert_eq!(ledger(&pool).await, original);
+        pool.close().await;
+    }
+}
+
+#[tokio::test]
+async fn completed_source16d_reopens_without_rewriting_its_original_records() {
+    let (_temp, layout, pool) = source16d_fixture(23, 254).await;
+    let original = ledger(&pool).await;
+    let retained = business(&pool).await;
+    assert_eq!(original.len(), 23);
+    pool.close().await;
+    let store = CognitiveStore::open(&layout).await.unwrap();
+    assert_eq!(ledger(&store.pool).await, original);
+    assert_eq!(business(&store.pool).await, retained);
+    assert_eq!(
+        store
+            .recovery_anchor()
+            .await
+            .unwrap()
+            .schema_digest
+            .as_str(),
+        REQUIRED_SCHEMA_ORACLE_SHA256
+    );
+    store.close().await;
+}

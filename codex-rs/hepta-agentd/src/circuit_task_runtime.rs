@@ -46,6 +46,10 @@ struct Command {
     _pending: PendingWork,
 }
 
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_successor_runtime.rs"]
+mod successor;
+
 struct DirectTaskHandle {
     sender: mpsc::Sender<Command>,
     generation: u64,
@@ -54,7 +58,13 @@ struct DirectTaskHandle {
 
 #[derive(Clone)]
 enum TaskHandleRoute {
-    Direct { original: Arc<DirectTaskHandle> },
+    Direct {
+        original: Arc<DirectTaskHandle>,
+    },
+    #[cfg(target_os = "linux")]
+    OriginalQ24 {
+        slot: Arc<crate::circuit_q24_successor::SuccessorSlot>,
+    },
 }
 
 /// Submission is crate-private: the ordinary signed ingress supplies the
@@ -70,12 +80,32 @@ impl CircuitTaskHandleV1 {
     pub fn pending_count(&self) -> usize {
         match &self.route {
             TaskHandleRoute::Direct { original } => original.pending.load(Ordering::Acquire),
+            #[cfg(target_os = "linux")]
+            TaskHandleRoute::OriginalQ24 { slot } => slot.pending_count(),
         }
     }
 
     fn original_direct_handle(&self) -> Result<Arc<DirectTaskHandle>, Error> {
         match &self.route {
             TaskHandleRoute::Direct { original } => Ok(Arc::clone(original)),
+            #[cfg(target_os = "linux")]
+            TaskHandleRoute::OriginalQ24 { slot } => {
+                // Resolve before validating or queuing any request. Pending is
+                // never a queue which later executes old pre-install admission.
+                let installed = slot.actual_handle()?;
+                match installed.route {
+                    TaskHandleRoute::Direct { original } => Ok(original),
+                    TaskHandleRoute::OriginalQ24 { .. } => Err(Error::Unavailable),
+                }
+            }
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn require_direct_original_handle(&self) -> Result<(), Error> {
+        match &self.route {
+            TaskHandleRoute::Direct { .. } => Ok(()),
+            TaskHandleRoute::OriginalQ24 { .. } => Err(Error::Unavailable),
         }
     }
 

@@ -1023,3 +1023,7 @@ fn final_sse(response_id: &str) -> String {
         responses::ev_completed(response_id),
     ])
 }
+
+// Keep the original Source16d concurrent bootstrap fixtures independently callable.
+#[path = "support/five_agent_rolling_upgrade_source16d.rs"]
+mod source16d_original;

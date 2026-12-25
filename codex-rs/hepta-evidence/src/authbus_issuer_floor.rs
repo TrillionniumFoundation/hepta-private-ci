@@ -185,3 +185,7 @@ pub(crate) async fn append_frontier(
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "authbus_issuer_floor_tests.rs"]
+mod tests;

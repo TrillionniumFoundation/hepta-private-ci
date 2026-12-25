@@ -1,5 +1,8 @@
 #![cfg(unix)]
 
+#[path = "paired_process_product/connection_tests.rs"]
+mod connection_tests;
+
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Write;
@@ -11,7 +14,12 @@ use std::time::Instant;
 
 use anyhow::Context;
 use anyhow::Result;
+use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
+use codex_hepta_agent_protocol::AgentdPayload;
+use codex_hepta_agent_protocol::AgentdResponse;
+use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ReleaseId;
@@ -80,9 +88,23 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let started = Instant::now();
+    eprintln!("paired-stage scenario_start pairs=2");
     let mut fixture = PairFleet::new(/*count*/ 2)?;
+    eprintln!(
+        "paired-stage fixture_setup_complete pairs=2 elapsed={:?}",
+        started.elapsed()
+    );
     fixture.start_all()?;
+    eprintln!(
+        "paired-stage start_all_complete pairs=2 elapsed={:?}",
+        started.elapsed()
+    );
     fixture.wait_ready(Duration::from_secs(60))?;
+    eprintln!(
+        "paired-stage initial_health_ready pairs=2 elapsed={:?}",
+        started.elapsed()
+    );
     let target = fixture.agents[0].clone();
     let peer = fixture.agents[1].clone();
     let target_before = fixture.pair_runtime_fence(&target)?;
@@ -100,6 +122,10 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
         .as_mut()
         .context("supervisor")?
         .restart(&target, Instant::now())?;
+    eprintln!(
+        "paired-stage restart_requested elapsed={:?}",
+        started.elapsed()
+    );
     let target_after = fixture.wait_restarted(
         &target,
         target_before,
@@ -107,6 +133,10 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
         expected_runtime_generation,
         Duration::from_secs(60),
     )?;
+    eprintln!(
+        "paired-stage restart_fence_complete elapsed={:?}",
+        started.elapsed()
+    );
     assert_ne!(target_after.agent_pid, target_before.agent_pid);
     assert_ne!(target_after.matrix_pid, target_before.matrix_pid);
     assert_eq!(
@@ -124,8 +154,13 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(/*count*/ 5)?;
     let started = Instant::now();
+    eprintln!("paired-stage scenario_start pairs=5");
+    let mut fixture = PairFleet::new(/*count*/ 5)?;
+    eprintln!(
+        "paired-stage fixture_setup_complete pairs=5 elapsed={:?}",
+        started.elapsed()
+    );
     fixture.warm_first_pair()?;
     eprintln!(
         "paired-stage warm_pair_complete elapsed={:?}",
@@ -390,31 +425,67 @@ impl PairFleet {
     }
 
     fn start_all(&mut self) -> Result<()> {
-        for agent_id in &self.agents {
+        let started = Instant::now();
+        eprintln!("paired-stage start_all_begin pairs={}", self.agents.len());
+        for (index, agent_id) in self.agents.iter().enumerate() {
             let release =
                 AgentRelease::try_from(self.registry.resolve_release(agent_id, &self.release_id)?)?;
+            eprintln!(
+                "paired-stage start_release_resolved pair={} elapsed={:?}",
+                index + 1,
+                started.elapsed()
+            );
             self.supervisor
                 .as_mut()
                 .context("supervisor")?
                 .start_release(agent_id, release, Instant::now())?;
+            eprintln!(
+                "paired-stage start_release_returned pair={} elapsed={:?}",
+                index + 1,
+                started.elapsed()
+            );
         }
         Ok(())
     }
 
     fn warm_first_pair(&mut self) -> Result<()> {
+        let started = Instant::now();
+        eprintln!("paired-stage warm_begin");
         let agent_id = self.agents[0].clone();
         let release =
             AgentRelease::try_from(self.registry.resolve_release(&agent_id, &self.release_id)?)?;
+        eprintln!(
+            "paired-stage warm_release_resolved elapsed={:?}",
+            started.elapsed()
+        );
         self.supervisor
             .as_mut()
             .context("supervisor")?
             .start_release(&agent_id, release, Instant::now())?;
+        eprintln!(
+            "paired-stage warm_start_returned elapsed={:?}",
+            started.elapsed()
+        );
         self.wait_agents_ready(std::slice::from_ref(&agent_id), Duration::from_secs(60))?;
+        eprintln!(
+            "paired-stage warm_health_ready elapsed={:?}",
+            started.elapsed()
+        );
         self.supervisor
             .as_mut()
             .context("supervisor")?
             .kill(&agent_id)?;
-        self.wait_agents_inactive(std::slice::from_ref(&agent_id), Duration::from_secs(10))
+        eprintln!(
+            "paired-stage warm_kill_requested elapsed={:?}",
+            started.elapsed()
+        );
+        let result =
+            self.wait_agents_inactive(std::slice::from_ref(&agent_id), Duration::from_secs(10));
+        eprintln!(
+            "paired-stage warm_inactive_returned elapsed={:?}",
+            started.elapsed()
+        );
+        result
     }
 
     fn wait_ready(&mut self, timeout: Duration) -> Result<()> {

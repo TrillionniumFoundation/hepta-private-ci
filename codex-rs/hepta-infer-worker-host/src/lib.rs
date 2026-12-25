@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 /// Logical shared encoder and private head residency accounting.
+/// Composition-aware shared encoder residency seam (qualification only).
 pub mod composition;
 
 pub mod generation_driver;
@@ -87,6 +88,69 @@ pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
 pub use neuron_microbatch::SequenceReaderHostV2;
+
+// Source16d profiles retain their original nominal DTOs and input domains.
+// They do not change the default Current model/host APIs or feature activation.
+/// Explicit qualification bridge, available only with the optional legacy fixture.
+#[cfg(feature = "composition-model-driver-qualification")]
+pub mod composition_model_adapter;
+/// Registered generation backend using the explicit qualification-only legacy driver.
+#[cfg(feature = "legacy-local-model-boundary")]
+pub mod generation_driver_source16d;
+pub mod governed_app_server;
+/// Experimental signed-grant local-model boundary. It is absent from default
+/// builds and cannot be treated as production execution evidence.
+#[cfg(feature = "local-model-experimental")]
+pub mod local_model_source16d;
+/// Identity data shared by composition and the optional legacy model driver.
+pub mod model_manifest;
+/// Legacy in-memory model-driver fixture. Validation-only and never provider
+/// execution evidence.
+#[cfg(feature = "legacy-local-model-boundary")]
+pub mod model_worker_source16d;
+#[path = "source16d_host/native_app_server.rs"]
+pub mod native_app_server_source16d;
+/// Shared-feature reference neuron microbatch planning and execution.
+pub mod neuron_microbatch_source16d;
+/// Durable evidence adapter for signed terminal/usage reconciliation.
+pub mod verified_reconciliation;
+pub use neuron_microbatch_source16d::NeuronMicrobatchExecutionV1;
+pub use neuron_microbatch_source16d::NeuronMicrobatchWorkerError;
+pub use neuron_microbatch_source16d::NeuronMicrobatchWorkerV1;
+
+#[cfg(feature = "legacy-local-model-boundary")]
+mod memory_cell_driver;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellBindingV1;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellDriver;
+
+// Source16d classification is separate from the Current profiles registry.
+/// Closed-world public capability split for `inference.worker`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum InferenceWorkerProfile {
+    HostedAppServerWorker,
+    LocalModelWorker,
+    LegacyReceiptBoundary,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ProfileMaturity {
+    ProductionCandidateNotActivated,
+    ExperimentalNonProduction,
+    ValidationOnly,
+}
+
+#[must_use]
+pub const fn profile_maturity(profile: InferenceWorkerProfile) -> ProfileMaturity {
+    match profile {
+        InferenceWorkerProfile::HostedAppServerWorker => {
+            ProfileMaturity::ProductionCandidateNotActivated
+        }
+        InferenceWorkerProfile::LocalModelWorker => ProfileMaturity::ExperimentalNonProduction,
+        InferenceWorkerProfile::LegacyReceiptBoundary => ProfileMaturity::ValidationOnly,
+    }
+}
 
 use std::error::Error as StdError;
 use std::fmt;

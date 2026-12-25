@@ -685,3 +685,7 @@ fn abi_port_binding_mismatch_is_rejected_before_cutover() {
         Generation::new(/* value */ 1).unwrap()
     );
 }
+
+#[cfg(test)]
+#[path = "cell_split_route_source16d_tests.rs"]
+mod source16d_tests;

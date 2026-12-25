@@ -33,7 +33,7 @@ jobs:
       - name: Install repository test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
 
       - name: Install evaluator coverage tool
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.test_hepta_lane_e_registry
+          python3 -m unittest discover -s scripts -p 'test_hepta_lane_e*.py' -v
           python3 scripts/hepta-lane-e-closure.py self-test
           python3 scripts/hepta-lane-e-closure.py verify
 
@@ -240,7 +240,7 @@ jobs:
       - name: Install repository test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
 
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
@@ -402,7 +402,7 @@ jobs:
       - name: Install qualification tools
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103,cargo-llvm-cov@0.9.1
+          tool: just@1.51.0,nextest@0.9.146,cargo-llvm-cov@0.9.1
 
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input

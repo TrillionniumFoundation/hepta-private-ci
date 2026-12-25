@@ -100,6 +100,7 @@ async fn mcp_tool_results_use_command_hook_output_contract() {
         source: HookSource::User,
         display_order: 0,
         kind: ConfiguredHandlerKind::McpTool {
+            allow_model_hidden: false,
             server: "security".to_string(),
             tool: "scan".to_string(),
             input: configured_input.clone(),
@@ -137,4 +138,108 @@ async fn mcp_tool_results_use_command_hook_output_contract() {
             timeout: Duration::from_secs(30),
         }]
     );
+}
+
+struct VisibilityRecordingExecutor {
+    calls: Arc<Mutex<Vec<(bool, HookMcpCall)>>>,
+}
+
+impl HookMcpExecutor for VisibilityRecordingExecutor {
+    fn execute(&self, call: HookMcpCall) -> BoxFuture<'_, anyhow::Result<String>> {
+        async move {
+            self.calls.lock().expect("lock calls").push((false, call));
+            Ok("ordinary".to_string())
+        }
+        .boxed()
+    }
+
+    fn execute_allowing_model_hidden(
+        &self,
+        call: HookMcpCall,
+    ) -> BoxFuture<'_, anyhow::Result<String>> {
+        async move {
+            self.calls.lock().expect("lock calls").push((true, call));
+            Ok("explicit".to_string())
+        }
+        .boxed()
+    }
+}
+
+fn visibility_handler(allow_model_hidden: bool) -> ConfiguredHandler {
+    ConfiguredHandler {
+        event_name: HookEventName::PostToolUse,
+        matcher: None,
+        timeout_sec: 30,
+        status_message: None,
+        additional_context_limit: Default::default(),
+        source_path: test_path_buf("/tmp/hooks.json").abs().into(),
+        source: HookSource::User,
+        display_order: 0,
+        kind: ConfiguredHandlerKind::McpTool {
+            server: "security".to_string(),
+            tool: "scan".to_string(),
+            allow_model_hidden,
+            input: Map::new(),
+        },
+    }
+}
+
+#[tokio::test]
+async fn model_hidden_permission_uses_a_distinct_executor_entrypoint() {
+    let calls = Arc::new(Mutex::new(Vec::new()));
+    let executor = VisibilityRecordingExecutor {
+        calls: Arc::clone(&calls),
+    };
+    for (allow_model_hidden, expected_output) in [(false, "ordinary"), (true, "explicit")] {
+        let handler = visibility_handler(allow_model_hidden);
+        let result = run_mcp_tool(
+            &executor,
+            &handler,
+            "security",
+            "scan",
+            &Map::new(),
+            "{}",
+            None,
+        )
+        .await;
+        assert_eq!(result.exit_code, Some(0));
+        assert_eq!(result.stdout, expected_output);
+        assert_eq!(result.error, None);
+    }
+    let calls = calls.lock().expect("lock calls");
+    assert_eq!(calls.len(), 2);
+    assert!(!calls[0].0);
+    assert!(calls[1].0);
+    assert_eq!(calls[0].1, calls[1].1);
+    assert_eq!(calls[1].1.environment_id, None);
+}
+
+#[tokio::test]
+async fn unsupported_executor_rejects_explicit_model_hidden_permission_without_fallback() {
+    let calls = Arc::new(Mutex::new(Vec::new()));
+    let executor = RecordingExecutor {
+        calls: Arc::clone(&calls),
+        output: "ordinary execution must not run".to_string(),
+    };
+    let handler = visibility_handler(true);
+    let result = run_mcp_tool(
+        &executor,
+        &handler,
+        "security",
+        "scan",
+        &Map::new(),
+        "{}",
+        None,
+    )
+    .await;
+
+    assert_eq!(result.exit_code, None);
+    assert_eq!(result.stdout, "");
+    assert!(
+        result
+            .error
+            .expect("unsupported capability must fail")
+            .contains("does not support explicitly authorized model-hidden tools")
+    );
+    assert!(calls.lock().expect("lock calls").is_empty());
 }

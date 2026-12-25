@@ -212,6 +212,8 @@ struct GuardianReviewSessionReuseKey {
     zsh_path: Option<PathBuf>,
     features: ManagedFeatures,
     environment_ids: Vec<String>,
+    #[cfg(feature = "source16d-client-v1")]
+    source16d_client_v1: bool,
 }
 
 impl GuardianReviewSessionReuseKey {
@@ -250,6 +252,8 @@ impl GuardianReviewSessionReuseKey {
             zsh_path: spawn_config.zsh_path.clone(),
             features: spawn_config.features.clone(),
             environment_ids: Vec::new(),
+            #[cfg(feature = "source16d-client-v1")]
+            source16d_client_v1: spawn_config.source16d_client_v1,
         }
     }
 
@@ -1325,6 +1329,22 @@ async fn wait_for_guardian_review(
                     }
                     Ok(event) => match event.msg {
                         EventMsg::TurnComplete(turn_complete) => {
+                            // Core emits TurnComplete before its normal finish owner retires.
+                            // Reuse must wait for this turn's history-mutation fence to clear.
+                            let finish = async {
+                                if let Some(completion) = review_session
+                                    .session
+                                    .pending_normal_turn_finish_completion(expected_turn_id)
+                                {
+                                    completion.await;
+                                }
+                            };
+                            if let Err(outcome) =
+                                run_before_review_deadline(deadline, external_cancel, finish).await
+                            {
+                                // The terminal event was consumed; do not start a second drain.
+                                return (outcome, false, false);
+                            }
                             analytics_result.time_to_first_token_ms = turn_complete
                                 .time_to_first_token_ms
                                 .and_then(|ms| u64::try_from(ms).ok());
@@ -1545,6 +1565,11 @@ async fn interrupt_and_drain_turn(
     review_session: &GuardianReviewSession,
     expected_turn_id: &str,
 ) -> anyhow::Result<()> {
+    #[cfg(feature = "source16d-client-v1")]
+    if review_session.reuse_key.source16d_client_v1 {
+        return interrupt_and_drain_turn_source16d_v1(review_session, expected_turn_id).await;
+    }
+
     // Public event delivery may retain TurnComplete while this exact owner
     // finishes cleanup. Cancellation cannot interrupt or drain that owner.
     if review_session
@@ -1559,13 +1584,75 @@ async fn interrupt_and_drain_turn(
 
     let _ = review_session.io.submit(Op::Interrupt).await;
 
-    tokio::time::timeout(GUARDIAN_INTERRUPT_DRAIN_TIMEOUT, async {
+    let deadline = tokio::time::Instant::now() + GUARDIAN_INTERRUPT_DRAIN_TIMEOUT;
+    tokio::time::timeout_at(deadline, async {
         loop {
             let event = review_session.io.next_event().await?;
             if !event_matches_turn(&event, expected_turn_id) {
                 continue;
             }
             review_session.admit_node_repl_evidence(&event).await;
+            if matches!(&event.msg, EventMsg::TurnComplete(_)) {
+                // Normal owner retirement shares the original event-drain budget.
+                let finish = async {
+                    if let Some(completion) = review_session
+                        .session
+                        .pending_normal_turn_finish_completion(expected_turn_id)
+                    {
+                        completion.await;
+                    }
+                };
+                run_before_review_deadline(deadline, /*external_cancel*/ None, finish)
+                    .await
+                    .map_err(|_| {
+                        anyhow!("timed out draining guardian review session after interrupt")
+                    })?;
+            }
+            if matches!(
+                event.msg,
+                EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_)
+            ) {
+                return Ok::<(), anyhow::Error>(());
+            }
+        }
+    })
+    .await
+    .map_err(|_| anyhow!("timed out draining guardian review session after interrupt"))??;
+
+    Ok(())
+}
+
+#[cfg(feature = "source16d-client-v1")]
+async fn interrupt_and_drain_turn_source16d_v1(
+    review_session: &GuardianReviewSession,
+    expected_turn_id: &str,
+) -> anyhow::Result<()> {
+    let _ = review_session.io.submit(Op::Interrupt).await;
+
+    let deadline = tokio::time::Instant::now() + GUARDIAN_INTERRUPT_DRAIN_TIMEOUT;
+    tokio::time::timeout_at(deadline, async {
+        loop {
+            let event = review_session.io.next_event().await?;
+            if !event_matches_turn(&event, expected_turn_id) {
+                continue;
+            }
+            review_session.admit_node_repl_evidence(&event).await;
+            if matches!(&event.msg, EventMsg::TurnComplete(_)) {
+                // Normal owner retirement shares the original event-drain budget.
+                let finish = async {
+                    if let Some(completion) = review_session
+                        .session
+                        .pending_normal_turn_finish_completion(expected_turn_id)
+                    {
+                        completion.await;
+                    }
+                };
+                run_before_review_deadline(deadline, /*external_cancel*/ None, finish)
+                    .await
+                    .map_err(|_| {
+                        anyhow!("timed out draining guardian review session after interrupt")
+                    })?;
+            }
             if matches!(
                 event.msg,
                 EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_)
@@ -1595,7 +1682,52 @@ mod tests {
     use codex_protocol::protocol::TurnAbortedEvent;
     use codex_protocol::protocol::TurnCompleteEvent;
 
-    async fn test_review_session() -> (
+    #[cfg(feature = "source16d-client-v1")]
+    pub(super) async fn test_review_session_source16d() -> (
+        GuardianReviewSession,
+        async_channel::Sender<Event>,
+        async_channel::Receiver<Submission>,
+    ) {
+        let (session, _turn, _rx) =
+            crate::session::tests::make_source16d_session_and_context_with_rx().await;
+        let (tx_sub, rx_sub) = async_channel::bounded(4);
+        let (tx_event, rx_event) = async_channel::unbounded();
+        let (_agent_status_tx, agent_status) =
+            tokio::sync::watch::channel(AgentStatus::PendingInit);
+        let reuse_key = GuardianReviewSessionReuseKey::from_spawn_config(
+            session.get_config().await.as_ref(),
+            session.user_instructions().await,
+            session.clone_history().await.history_version(),
+        );
+
+        (
+            GuardianReviewSession {
+                session,
+                io: SessionIo {
+                    terminal_publications: Default::default(),
+                    event_delivery: Default::default(),
+                    tx_sub,
+                    rx_event,
+                    agent_status,
+                    session_loop_termination: crate::session::completed_session_loop_termination(),
+                },
+                cancel_token: CancellationToken::new(),
+                reuse_key,
+                review_lock: Semaphore::new(/*permits*/ 1),
+                state: Mutex::new(GuardianReviewState {
+                    prior_review_count: 0,
+                    last_reviewed_transcript_cursor: None,
+                    last_admitted_node_repl_response_sequence: 0,
+                    pending_node_repl_evidence_admission: None,
+                    last_committed_fork_snapshot: None,
+                }),
+            },
+            tx_event,
+            rx_sub,
+        )
+    }
+
+    pub(super) async fn test_review_session() -> (
         GuardianReviewSession,
         async_channel::Sender<Event>,
         async_channel::Receiver<Submission>,
@@ -1638,7 +1770,7 @@ mod tests {
         )
     }
 
-    fn turn_complete_event(
+    pub(super) fn turn_complete_event(
         turn_id: &str,
         last_agent_message: Option<&str>,
         time_to_first_token_ms: Option<i64>,

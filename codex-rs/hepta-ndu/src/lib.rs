@@ -380,3 +380,7 @@ pub use projection_epoch::NduProjectionEpochJournalV1;
 pub use projection_epoch::NduProjectionRetentionPolicyV1;
 pub use projection_epoch::plan_projection_archive_retention_v1;
 pub use projection_epoch::verify_projection_archive_chain_v1;
+
+/// Explicit historical Source16d receipt and budget protocols.
+/// Current default receipts and validators remain at the crate root.
+pub mod source16d_v1;

@@ -473,3 +473,6 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
 
 #[path = "production_hos2_progress_tests.rs"]
 mod progress_tests;
+
+#[path = "production_hos2_source16d_tests.rs"]
+mod source16d_tests;

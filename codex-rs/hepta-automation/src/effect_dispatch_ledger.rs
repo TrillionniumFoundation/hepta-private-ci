@@ -77,6 +77,7 @@ pub(crate) enum EffectDispatchStart {
 }
 
 impl AutomationStore {
+    #[cfg(test)]
     #[allow(clippy::too_many_arguments)]
     pub(crate) async fn begin_effect_dispatch_attempt(
         &self,
@@ -957,3 +958,7 @@ mod tests {
 #[cfg(test)]
 #[path = "effect_dispatch_admission_tests.rs"]
 mod admission_tests;
+
+#[cfg(test)]
+#[path = "effect_dispatch_source16d_tests.rs"]
+mod source16d_tests;

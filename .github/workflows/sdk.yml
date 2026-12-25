@@ -8,29 +8,54 @@ permissions:
 
 jobs:
   python-sdk:
+    name: Python SDK / ${{ matrix.lane }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","prospective-merge"]' || '["source-head"]') }}
+    env:
+      SOURCE_SHA: ${{ matrix.lane == 'source-head' && (github.event.pull_request.head.sha || github.sha) || github.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
+
+      - name: Verify exact SDK source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
       - name: Test Python SDK
         shell: bash
         run: |
           set -euo pipefail
 
-          # Run inside a glibc Linux image so dependency resolution exercises
-          # the pinned manylinux runtime wheel that users install.
+          # Build a minimal glibc test image with the real zstd CLI required
+          # by provenance-archive tests. Build-time package installation runs
+          # before repository code; the test container remains unprivileged.
+          image_context="$(mktemp -d)"
+          trap 'rm -rf "${image_context}"' EXIT
+          cat > "${image_context}/Dockerfile" <<'DOCKERFILE'
+          FROM python:3.12-slim
+          RUN apt-get update \
+              && apt-get install -y --no-install-recommends zstd \
+              && zstd --version \
+              && rm -rf /var/lib/apt/lists/*
+          DOCKERFILE
+          docker build --pull --tag "codex-python-sdk-ci:${GITHUB_SHA}" "${image_context}"
+
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             -e HOME=/tmp/codex-python-sdk-home \
             -e UV_LINK_MODE=copy \
             -v "${GITHUB_WORKSPACE}:${GITHUB_WORKSPACE}" \
             -w "${GITHUB_WORKSPACE}/sdk/python" \
-            python:3.12-slim \
+            "codex-python-sdk-ci:${GITHUB_SHA}" \
             sh -euxc '
+              zstd --version
               python -m venv /tmp/uv
               /tmp/uv/bin/python -m pip install uv==0.11.3
               /tmp/uv/bin/uv sync --group dev --frozen
@@ -44,9 +69,16 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   sdks:
+    name: SDK packages / ${{ matrix.lane }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","prospective-merge"]' || '["source-head"]') }}
+    env:
+      SOURCE_SHA: ${{ matrix.lane == 'source-head' && (github.event.pull_request.head.sha || github.sha) || github.sha }}
     runs-on: ubuntu-24.04
     # The private cold LLVM/V8 and Rust build exceeded three hours before SDK checks.
-    # The separate Python SDK job and every SDK build, lint, and test command stay unchanged.
+    # Every SDK build, lint, and test command runs for each exact selected identity.
     timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 180 }}
     environment:
       name: bazel
@@ -55,14 +87,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
+
+      - name: Verify exact SDK source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
       - name: Install Linux bwrap build dependencies
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update -y
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libdbus-1-dev libcap-dev
 
       - name: Setup pnpm
         uses: pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288 # v5
@@ -108,7 +145,7 @@ jobs:
             --remote-download-toplevel \
             -- \
             build \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --build_metadata=COMMIT_SHA=${SOURCE_SHA} \
             --build_metadata=TAG_job=sdk \
             -- \
             "${codex_target}" \
@@ -205,6 +242,17 @@ jobs:
 
       - name: Test SDK packages
         run: pnpm -r --filter ./sdk/typescript run test
+
+      - name: Preserve MCP conformance reports
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: sdk-mcp-conformance-reports-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/codex-mcp-conformance-*.json
+            ${{ runner.temp }}/codex-mcp-review-*.json
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Save bazel repository cache
         if: always() && !cancelled() && steps.setup_bazel.outcome == 'success' && steps.cache_bazel_repository_restore.outputs.cache-hit != 'true'

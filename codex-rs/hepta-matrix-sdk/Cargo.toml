@@ -7,12 +7,18 @@ publish = false
 
 [features]
 default = []
+source16d-v1 = []
 qualification-failpoints = []
 
 [lib]
 name = "codex_hepta_matrix_sdk"
 path = "src/lib.rs"
 doctest = true
+
+[[test]]
+name = "source16d_original"
+path = "tests/source16d_original.rs"
+required-features = ["source16d-v1"]
 
 [lints]
 workspace = true

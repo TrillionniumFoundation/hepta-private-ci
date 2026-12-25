@@ -363,3 +363,132 @@ fn acquire(file: File, binding: Digest32) -> Result<HoldoutFileLock, DurableHold
 #[cfg(test)]
 #[path = "durable_holdout_tests.rs"]
 mod tests;
+
+impl DurableFinalHoldoutJournalV1 {
+    /// Explicit Source16d process-failure classification; current defaults are unchanged.
+    /// Single-host compatibility path.
+    ///
+    /// This relies on the supplied file lock and independently retained anchor.
+    /// Multi-process or multi-host production owners must use consume_fenced_source16d_v1
+    /// with a linearizable external anchor authority.
+    pub fn consume_single_host_trusted_source16d_v1(
+        &mut self,
+        expected: HoldoutAnchorV1,
+        plan: &CrossFoldPlanReceiptV1,
+    ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file
+            .check_process()
+            .map_err(|_| DurableHoldoutError::Indeterminate)?;
+        if self.poisoned {
+            return Err(DurableHoldoutError::Poisoned);
+        }
+        if expected != self.anchor() {
+            return Err(DurableHoldoutError::Conflict);
+        }
+        if self.file.metadata()?.len() != self.length {
+            self.poisoned = true;
+            return Err(DurableHoldoutError::Indeterminate);
+        }
+        let mut candidate = self.journal.clone();
+        let receipt = candidate
+            .consume(expected.head, plan)
+            .map_err(|_| DurableHoldoutError::Semantic)?;
+        if receipt.disposition == HoldoutUseDispositionV1::IdempotentReplay {
+            return Ok(receipt);
+        }
+        let payload = encode_holdout_plan(plan).map_err(|_| DurableHoldoutError::Semantic)?;
+        let length = self.length + 4 + payload.len() as u64 + 32;
+        if payload.len() > MAX_FRAME || length > MAX_BYTES {
+            return Err(DurableHoldoutError::Capacity);
+        }
+        let mut frame = (payload.len() as u32).to_be_bytes().to_vec();
+        frame.extend_from_slice(&payload);
+        frame.extend_from_slice(Digest32::of_bytes(&payload).as_array());
+        let write = self
+            .file
+            .seek(SeekFrom::Start(self.length))
+            .and_then(|_| self.file.write_all(&frame))
+            .and_then(|()| self.file.sync_all());
+        if write.is_err() {
+            self.poisoned = true;
+            return Err(DurableHoldoutError::Indeterminate);
+        }
+        self.journal = candidate;
+        self.length = length;
+        Ok(receipt)
+    }
+
+    /// Explicit Source16d process-failure classification; current defaults are unchanged.
+    /// Multi-owner production path with external fencing.
+    ///
+    /// The authority CAS reserves the next semantic head before the local append.
+    /// If the local append becomes indeterminate after a successful reservation,
+    /// this handle is poisoned and recovery against the advanced external anchor
+    /// fails closed until an operator reconciles the durable stores.
+    pub fn consume_fenced_source16d_v1<A: HoldoutAnchorAuthorityV1>(
+        &mut self,
+        authority: &mut A,
+        expected: HoldoutAnchorV1,
+        plan: &CrossFoldPlanReceiptV1,
+    ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file
+            .check_process()
+            .map_err(|_| DurableHoldoutError::Indeterminate)?;
+        if self.poisoned {
+            return Err(DurableHoldoutError::Poisoned);
+        }
+        if authority.current_anchor(self.binding)? != expected || expected != self.anchor() {
+            return Err(DurableHoldoutError::Conflict);
+        }
+        if self.file.metadata()?.len() != self.length {
+            self.poisoned = true;
+            return Err(DurableHoldoutError::Indeterminate);
+        }
+
+        let mut candidate = self.journal.clone();
+        let staged = candidate
+            .consume(expected.head, plan)
+            .map_err(|_| DurableHoldoutError::Semantic)?;
+        if staged.disposition == HoldoutUseDispositionV1::IdempotentReplay {
+            return Ok(staged);
+        }
+        // Finish all deterministic local admission/capacity work before
+        // reserving the external anchor. Once the CAS commits, every local
+        // failure is outcome-indeterminate and requires reconciliation.
+        let payload = encode_holdout_plan(plan).map_err(|_| DurableHoldoutError::Semantic)?;
+        let next_length = self
+            .length
+            .checked_add(4)
+            .and_then(|value| value.checked_add(payload.len() as u64))
+            .and_then(|value| value.checked_add(32))
+            .ok_or(DurableHoldoutError::Capacity)?;
+        if payload.len() > MAX_FRAME || next_length > MAX_BYTES {
+            return Err(DurableHoldoutError::Capacity);
+        }
+
+        let next = HoldoutAnchorV1 {
+            sequence: candidate.records().len() as u64,
+            head: candidate.head_digest(),
+        };
+        match authority.compare_and_swap_anchor(self.binding, expected, next) {
+            Ok(true) => {}
+            Ok(false) => return Err(DurableHoldoutError::Conflict),
+            Err(_) => {
+                self.poisoned = true;
+                return Err(DurableHoldoutError::Indeterminate);
+            }
+        }
+
+        match self.consume_single_host_trusted_source16d_v1(expected, plan) {
+            Ok(receipt) if self.anchor() == next => Ok(receipt),
+            Ok(_) | Err(_) => {
+                self.poisoned = true;
+                Err(DurableHoldoutError::Indeterminate)
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "durable_holdout_source16d_tests.rs"]
+mod source16d_tests;

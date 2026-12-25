@@ -8,6 +8,15 @@ use tokio_util::sync::CancellationToken;
 use crate::AgentdError;
 use crate::AgentdProductionWriterHost;
 
+// The fixture selects a quiescent cancellation point after all observer-owned
+// retirement awaits have returned. No task outside this explicit test scope
+// pauses, and the production cancellation branch remains unchanged.
+#[cfg(test)]
+tokio::task_local! {
+    pub(super) static DESTINATION_OBSERVER_RENDEZVOUS:
+        (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>);
+}
+
 pub(super) async fn run(
     host: Arc<AgentdProductionWriterHost>,
     interval: Duration,
@@ -48,7 +57,6 @@ async fn renew(host: &AgentdProductionWriterHost, interval: Duration) -> Result<
 
 /// Keep the deployment-fixed Notes destination on the same independent
 /// observer and proof-renewal schedule as the original product reconciler.
-#[cfg(target_os = "linux")]
 pub(super) async fn run_for_destination(
     host: Arc<AgentdProductionWriterHost>,
     destination: &str,
@@ -68,7 +76,6 @@ pub(super) async fn run_for_destination(
     }
 }
 
-#[cfg(target_os = "linux")]
 async fn observe_destination(
     host: &AgentdProductionWriterHost,
     destination: &str,
@@ -77,11 +84,17 @@ async fn observe_destination(
     loop {
         host.reconcile_for_destination(destination, /*limit*/ 256)
             .await?;
+        #[cfg(test)]
+        if let Ok((completed, resume)) = DESTINATION_OBSERVER_RENDEZVOUS.try_with(Clone::clone) {
+            // Committed status alone precedes retirement ACK and rollback.
+            // Notify only after the complete reconciliation future returned.
+            completed.notify_one();
+            resume.notified().await;
+        }
         tokio::time::sleep(interval).await;
     }
 }
 
-#[cfg(target_os = "linux")]
 async fn renew_destination(
     host: &AgentdProductionWriterHost,
     destination: &str,

@@ -128,9 +128,13 @@ impl StateFixture {
         let builds = Arc::new(AtomicUsize::new(/*v*/ 0));
         self.state
             .intelligence_invocation
-            .set(Arc::new(AdvertisementOnlyProvider {
-                builds: Arc::clone(&builds),
-            }))
+            .set(
+                crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Current(
+                    Arc::new(AdvertisementOnlyProvider {
+                        builds: Arc::clone(&builds),
+                    }),
+                ),
+            )
             .map_err(|_| anyhow::anyhow!("provider already attached"))?;
         Ok(builds)
     }

@@ -14,6 +14,10 @@ doctest = false
 name = "ndu-generation-rollout"
 path = "src/bin/ndu-generation-rollout.rs"
 
+[[bin]]
+name = "ndu-feedback-generation"
+path = "src/bin/ndu-feedback-generation.rs"
+
 [lints]
 workspace = true
 
@@ -27,3 +31,6 @@ rustix = { workspace = true, features = ["fs", "process"] }
 [dev-dependencies]
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
+
+[target.'cfg(unix)'.dev-dependencies]
+nix = { workspace = true, features = ["fs"] }

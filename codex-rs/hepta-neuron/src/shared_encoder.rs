@@ -21,7 +21,8 @@ pub struct SharedEncoderRequestV1 {
     pub input_features_q24: Vec<i64>,
 }
 
-/// Output attested by the concrete Encoder backend.
+/// Output reported by the concrete Encoder backend. Digest consistency does
+/// not independently authenticate the backend or prove physical execution.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedEncoderOutputV1 {
     pub request_id: StableId,

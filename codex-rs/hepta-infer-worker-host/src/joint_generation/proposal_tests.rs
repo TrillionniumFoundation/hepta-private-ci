@@ -16,8 +16,7 @@ use crate::protocol::Reader;
 use crate::protocol::Sampler;
 use crate::protocol::parse;
 
-#[path = "proposal_test_support.rs"]
-mod support;
+use crate::test_support as support;
 use support::Fixture;
 use support::raw_frame;
 use support::request;
@@ -30,6 +29,9 @@ mod planner_legacy;
 
 #[path = "observed_tests.rs"]
 mod observed;
+
+#[path = "kernel_profile_tests.rs"]
+mod kernel_profile;
 
 fn init() -> Command {
     Command::Init(EmissionLaw {

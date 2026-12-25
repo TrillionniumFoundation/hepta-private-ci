@@ -61,7 +61,7 @@ use crate::resume_agentd_plasticity_writer_v1;
 use crate::resume_agentd_topology_writer_v1;
 
 #[path = "plasticity_process_files.rs"]
-mod process_files;
+pub(crate) mod process_files;
 use process_files::open_existing_read;
 use process_files::open_existing_rw;
 use process_files::read_bounded;
@@ -70,7 +70,7 @@ use process_files::read_bounded;
 mod process_iteration;
 
 #[path = "neuron_chain_recovery.rs"]
-mod neuron_chain_recovery;
+pub(crate) mod neuron_chain_recovery;
 use neuron_chain_recovery::NeuronSegmentDescriptorV1;
 use neuron_chain_recovery::recover_neuron_chain_v1;
 use neuron_chain_recovery::select_neuron_segments_v1;

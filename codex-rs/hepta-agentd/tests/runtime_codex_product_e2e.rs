@@ -274,3 +274,6 @@ async fn serve_one_grant(listener: UnixListener, signer: SigningKey) -> Result<(
     stream.flush().await?;
     Ok(())
 }
+
+#[path = "runtime_codex_product_e2e/source16d.rs"]
+mod source16d;

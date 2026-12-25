@@ -7,6 +7,16 @@
 use std::fs::File;
 use std::os::fd::AsRawFd;
 
+#[path = "hos2_device_bootstrap.rs"]
+mod bootstrap;
+#[path = "hos2_history.rs"]
+mod history;
+
+pub use history::AgentdHos2HistoryDevice;
+
+use bootstrap::Attachment;
+use bootstrap::ProcessIdentity;
+
 use codex_hepta_memory::HOS2_CPU_PERIOD_NS;
 use codex_hepta_memory::Hos2DeliveryId;
 use codex_hepta_memory::Hos2DeliveryObservation;
@@ -18,7 +28,8 @@ use codex_hepta_memory::Hos2RetirementObservation;
 use codex_hepta_memory::Hos2RetirementPermit;
 
 const HEADER_BYTES: usize = 64;
-const HOS2_IOCTL: libc::c_ulong = 0xc020_4802;
+// Preserve the 32-bit Linux command word across unsigned GNU and signed musl APIs.
+const HOS2_IOCTL: u32 = 0xc020_4802;
 
 /// Retains a control file for the current manager or recovery image. The
 /// constructor verifies QueryAbi against the sealed bootstrap discovery page;
@@ -84,8 +95,13 @@ impl ControlTransport for FileTransport {
         // remain live for this synchronous ioctl. The lengths describe their
         // actual bounds. HOS2 snapshots input and copies output before return;
         // it retains no Rust reference. The File retains the process binding.
-        let result =
-            unsafe { libc::ioctl(self.file.as_raw_fd(), HOS2_IOCTL, descriptor.as_mut_ptr()) };
+        let result = unsafe {
+            libc::ioctl(
+                self.file.as_raw_fd(),
+                HOS2_IOCTL as _,
+                descriptor.as_mut_ptr(),
+            )
+        };
         if result != 0 {
             // EINTR is not retried: the original outbox must query D after an
             // ambiguous call, never dispatch the operation a second time.
@@ -106,16 +122,40 @@ impl AgentdHos2Device {
         Self::attach(Box::new(FileTransport { file }), bootstrap)
     }
 
+    /// Attach the current initial G2 manager or recovery image through its own
+    /// process-bound file and the sealed HOS2BOOT v3 page. Root must remain PID 1
+    /// and the actual parent. QueryAbi must independently match this image's
+    /// capability space. This does not create a writer, issuer or FinalUse grant.
+    pub fn from_g2_initial_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+        Self::attach_profile(
+            Box::new(FileTransport { file }),
+            bootstrap,
+            Attachment::InitialOwnerV3(ProcessIdentity::current()),
+        )
+    }
+
+    /// Attach the current G2 management successor through HOS2BOOT v4 (240
+    /// declared bytes). The generation is kernel discovery, not a Supervisor
+    /// registry generation or proof of saved retirement. History-only role 5
+    /// is deliberately outside this management constructor.
+    pub fn from_g2_successor_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+        Self::attach_profile(
+            Box::new(FileTransport { file }),
+            bootstrap,
+            Attachment::SuccessorOwnerV4(ProcessIdentity::current()),
+        )
+    }
+
     fn attach(transport: Box<dyn ControlTransport>, bootstrap: &[u8]) -> Result<Self, String> {
-        if bootstrap.len() < 192
-            || &bootstrap[..8] != b"HOS2BOOT"
-            || read64(bootstrap, /*offset*/ 8)? != 2
-            || read64(bootstrap, /*offset*/ 24)? != 192
-            || bootstrap[192..].iter().any(|byte| *byte != 0)
-            || read64(bootstrap, /*offset*/ 176)? != HOS2_CPU_PERIOD_NS
-        {
-            return Err("invalid sealed HOS2 bootstrap discovery page".to_string());
-        }
+        Self::attach_profile(transport, bootstrap, Attachment::QualificationV2)
+    }
+
+    fn attach_profile(
+        transport: Box<dyn ControlTransport>,
+        bootstrap: &[u8],
+        attachment: Attachment,
+    ) -> Result<Self, String> {
+        attachment.validate(bootstrap)?;
         let manager_space = read16(bootstrap, /*offset*/ 112)?;
         let recovery_space = read16(bootstrap, /*offset*/ 128)?;
         let local_space = match read64(bootstrap, /*offset*/ 16)? {
@@ -156,7 +196,12 @@ impl AgentdHos2Device {
         {
             return Err("invalid HOS2 bootstrap management binding".to_string());
         }
-        let response = device.exchange(
+        device.check_query_abi()?;
+        Ok(device)
+    }
+
+    fn check_query_abi(&self) -> Result<(), String> {
+        let response = self.exchange(
             /*opcode*/ 1,
             /*sequence*/ 1,
             /*slot*/ 0,
@@ -166,7 +211,7 @@ impl AgentdHos2Device {
         if response.status != 0
             || response.revision != 0
             || response.payload.len() != 48
-            || read16(&response.payload, /*offset*/ 0)? != device.local_space
+            || read16(&response.payload, /*offset*/ 0)? != self.local_space
             || read32(&response.payload, /*offset*/ 16)? != 4096
             || read32(&response.payload, /*offset*/ 20)? != 40
             || read32(&response.payload, /*offset*/ 24)? != 64
@@ -174,9 +219,9 @@ impl AgentdHos2Device {
             || read64(&response.payload, /*offset*/ 32)? != 62
             || read64(&response.payload, /*offset*/ 40)? != 0
         {
-            return Err("native QueryAbi differs from HOS2BOOT v2".to_string());
+            return Err("native QueryAbi differs from the sealed HOS2 bootstrap".to_string());
         }
-        Ok(device)
+        Ok(())
     }
 
     /// Read the already-delegated CPU object once, without allocating D,
@@ -544,3 +589,7 @@ fn read16(bytes: &[u8], offset: usize) -> Result<[u8; 16], String> {
 #[cfg(test)]
 #[path = "hos2_device_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "hos2_device_bootstrap_tests.rs"]
+mod bootstrap_tests;

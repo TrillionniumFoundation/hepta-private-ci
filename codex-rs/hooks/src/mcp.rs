@@ -21,4 +21,18 @@ pub struct HookMcpCall {
 pub trait HookMcpExecutor: Send + Sync {
     /// Returns text that is interpreted using ordinary command-hook output semantics.
     fn execute(&self, call: HookMcpCall) -> BoxFuture<'_, anyhow::Result<String>>;
+
+    /// Executes a model-hidden tool only for a handler admitted by its explicit,
+    /// normalized hook-trust identity. The executor must retain its policy checks.
+    /// Existing implementations fail closed until they support this capability.
+    fn execute_allowing_model_hidden(
+        &self,
+        _call: HookMcpCall,
+    ) -> BoxFuture<'_, anyhow::Result<String>> {
+        Box::pin(async {
+            anyhow::bail!(
+                "MCP hook executor does not support explicitly authorized model-hidden tools"
+            )
+        })
+    }
 }

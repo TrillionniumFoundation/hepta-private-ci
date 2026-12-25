@@ -22,6 +22,14 @@ use codex_hepta_types::StableId;
 pub struct CognitiveRetrievalLearningSink {
     writer: Mutex<LedgerWriter>,
     admission: Option<RetrievalLearningAdmission>,
+    evidence_profile: RetrievalEvidenceProfile,
+}
+
+#[derive(Clone, Copy)]
+enum RetrievalEvidenceProfile {
+    Current,
+    #[cfg(any(test, feature = "qualification-legacy-learning-write"))]
+    Source16d,
 }
 
 pub(crate) struct RetrievalLearningAdmission {
@@ -48,6 +56,7 @@ impl CognitiveRetrievalLearningSink {
         Self {
             writer: Mutex::new(writer),
             admission: None,
+            evidence_profile: RetrievalEvidenceProfile::Current,
         }
     }
 
@@ -58,6 +67,7 @@ impl CognitiveRetrievalLearningSink {
         Self {
             writer: Mutex::new(writer),
             admission: Some(admission),
+            evidence_profile: RetrievalEvidenceProfile::Current,
         }
     }
 
@@ -117,6 +127,17 @@ impl CognitiveRetrievalLearningSink {
             native_owner.native_record(&binding.request_id),
         )
         .map_err(|error| error.to_string())
+    }
+
+    pub(crate) fn append_context_evidence(
+        &self,
+        request: RetrievalPreparationRequestV1<'_>,
+    ) -> Result<AppendReceipt, String> {
+        match self.evidence_profile {
+            RetrievalEvidenceProfile::Current => self.append_preparation(request),
+            #[cfg(any(test, feature = "qualification-legacy-learning-write"))]
+            RetrievalEvidenceProfile::Source16d => self.append_source16d_context_evidence(request),
+        }
     }
 
     pub(crate) fn append_preparation(
@@ -288,3 +309,9 @@ pub(crate) mod tests;
 #[cfg(test)]
 #[path = "cognitive_retrieval_preparation_tests.rs"]
 pub(crate) mod preparation_tests;
+
+// The explicit historical producer has no native-delivery authority. Its
+// constructor is unavailable to a normal product build.
+#[cfg(any(test, feature = "qualification-legacy-learning-write"))]
+#[path = "cognitive_retrieval_learning_source16d.rs"]
+mod source16d;

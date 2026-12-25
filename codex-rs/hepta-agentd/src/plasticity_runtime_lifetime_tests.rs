@@ -94,6 +94,9 @@ use crate::resolve_agentd_plasticity_admission_v1;
 use crate::resolve_agentd_plasticity_owner_evidence_set_v1;
 use crate::resolve_agentd_topology_admission_v1;
 
+#[path = "terminal_learning_tests.rs"]
+mod terminal_learning_tests;
+
 const Q24: i64 = 1_i64 << 24;
 
 fn id(value: &str) -> StableId {

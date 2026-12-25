@@ -1803,7 +1803,7 @@ mod tests {
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
+        NeuralCircuitCandidateV1::new_with_requirements(
             "compat",
             /*version*/ 1,
             /*predecessor_digest*/ None,

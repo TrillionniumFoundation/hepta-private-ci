@@ -1612,6 +1612,10 @@ mod tests {
             workspace.is_absolute(),
             "provider workspace must stay absolute"
         );
+        assert_eq!(
+            crate::framing::registered_workspace_path(&workspace),
+            Some(registered_workspace.clone()),
+        );
         let capability = owner
             .grant_federated_recall(
                 &owner_access,

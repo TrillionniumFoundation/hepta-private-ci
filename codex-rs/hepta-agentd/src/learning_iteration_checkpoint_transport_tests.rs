@@ -18,6 +18,9 @@ use support::FileCas;
 use support::owner;
 use support::snapshots;
 
+#[path = "learning_iteration_checkpoint_transport_ports_tests.rs"]
+mod ports_tests;
+
 #[path = "learning_iteration_checkpoint_transport_scope_tests.rs"]
 mod scope_tests;
 

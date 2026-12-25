@@ -630,7 +630,8 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
     let old_image_identity = sqlite_image_identity(&database_path)?;
 
     let external = tempfile::tempdir()?;
-    let old_image = external.path().join("hepta-evidence-old.sqlite");
+    let canonical_external_root = external.path().canonicalize()?;
+    let old_image = canonical_external_root.join("hepta-evidence-old.sqlite");
     std::fs::copy(&database_path, &old_image)?;
 
     let current_store = HeptaEvidenceStore::open(&sqlite).await?;
@@ -667,8 +668,6 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
     );
     current_store.close().await;
     let current_image_identity = sqlite_image_identity(&database_path)?;
-
-    let canonical_external_root = external.path().canonicalize()?;
     let (frontier_file, frontier_trust_file) = write_recovery_frontier(
         &canonical_external_root,
         "store:kernel-evidence-recovery-old",

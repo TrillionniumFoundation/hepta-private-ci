@@ -630,6 +630,14 @@ pub enum ConfiguredHookHandler {
     McpTool {
         server: String,
         tool: String,
+        /// Explicit permission in this trusted hook's normalized configuration.
+        #[serde(
+            default,
+            rename = "allowModelHidden",
+            skip_serializing_if = "std::ops::Not::not"
+        )]
+        #[ts(rename = "allowModelHidden")]
+        allow_model_hidden: bool,
         input: serde_json::Map<String, serde_json::Value>,
         #[serde(rename = "timeoutSec")]
         #[ts(rename = "timeoutSec")]
@@ -1104,4 +1112,38 @@ pub struct ConfigWarningNotification {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub range: Option<TextRange>,
+}
+
+#[cfg(test)]
+mod configured_hook_model_visibility_tests {
+    use super::ConfiguredHookHandler;
+    use pretty_assertions::assert_eq;
+    use serde_json::json;
+
+    #[test]
+    fn model_hidden_permission_round_trips_without_changing_legacy_output() {
+        let legacy = json!({
+            "type": "mcp_tool",
+            "server": "notes",
+            "tool": "thread_hint",
+            "input": {},
+            "timeoutSec": null,
+            "statusMessage": null,
+        });
+        let parsed: ConfiguredHookHandler =
+            serde_json::from_value(legacy.clone()).expect("legacy API hook");
+        assert_eq!(
+            serde_json::to_value(&parsed).expect("serialize hook"),
+            legacy
+        );
+
+        let mut enabled = legacy;
+        enabled["allowModelHidden"] = json!(true);
+        let parsed: ConfiguredHookHandler =
+            serde_json::from_value(enabled.clone()).expect("explicit API permission");
+        assert_eq!(
+            serde_json::to_value(&parsed).expect("serialize hook"),
+            enabled
+        );
+    }
 }

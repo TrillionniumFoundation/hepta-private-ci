@@ -368,10 +368,11 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
     }
 
     /// Authenticate one request against a *currently durable* remote-domain
-    /// registry entry. Sign only after repeated source reads, then recheck
-    /// once more before sending: a revoked or advancing frontier never gets
-    /// a positive response from this owner. This is not a cross-owner atomic
-    /// snapshot; separate monotonic custody is still required.
+    /// registry entry. Check the source three times before signing and again
+    /// before sending. A changed or revoked frontier suppresses the response.
+    /// Retain every signed frontier even if the final read or socket write
+    /// fails. This is not a cross-owner atomic snapshot; separate monotonic
+    /// custody is still required.
     pub fn serve_connection(
         &mut self,
         stream: &mut UnixStream,
@@ -404,16 +405,8 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
             challenge_nonce: request.challenge_nonce,
             signature_bytes: Vec::new(),
         };
-        proof.signature_bytes = self
-            .signer
-            .sign(
-                &cell_split_supervisor_monotonic_frontier_signing_payload_v1(&proof)
-                    .map_err(|_| CellSplitMonotonicRpcErrorV1::Invalid)?,
-            )
-            .to_bytes()
-            .to_vec();
-        // Signing is not a commit. A fresh third read must prove the same
-        // durable source before writing this positive evidence to the socket.
+        // Check the original durable source again before creating a signature.
+        // The separate post-signing read below also guards response delivery.
         if self.read_verified_domain(&first.journal_domain_id)? != first {
             return Err(CellSplitMonotonicRpcErrorV1::Invalid);
         }
@@ -426,9 +419,22 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
         // high-water if that independent verification outlived the request
         // budget. This denies stale positives; hung backend calls still
         // require deployment-managed cancellation and worker limits.
-        let remaining = remaining_rpc_budget(started_at, self.timeout)?;
+        remaining_rpc_budget(started_at, self.timeout)?;
+        proof.signature_bytes = self
+            .signer
+            .sign(
+                &cell_split_supervisor_monotonic_frontier_signing_payload_v1(&proof)
+                    .map_err(|_| CellSplitMonotonicRpcErrorV1::Invalid)?,
+            )
+            .to_bytes()
+            .to_vec();
+        // A signature has now been created. Retain its floor even if the
+        // final source read or response delivery fails.
         self.retained_frontiers
-            .insert(first.journal_domain_id.clone(), first);
+            .insert(first.journal_domain_id.clone(), first.clone());
+        if self.read_verified_domain(&first.journal_domain_id)? != first {
+            return Err(CellSplitMonotonicRpcErrorV1::Invalid);
+        }
         send_frame_with_deadline(
             stream,
             &CellSplitMonotonicRpcResponseV1 {
@@ -437,7 +443,7 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
                 proof: Some(proof),
                 error: None,
             },
-            remaining,
+            remaining_rpc_budget(started_at, self.timeout)?,
         )?;
         Ok(())
     }
@@ -463,7 +469,7 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
         {
             return Err(CellSplitMonotonicRpcErrorV1::Invalid);
         }
-        // Three independently challenged custody readbacks per successful
+        // Four independently challenged custody readbacks per successful
         // response prohibit self-confirming old registry files after an RPC
         // process restart, provided the custody key/store really are separate.
         self.require_independent_custody(&current)?;

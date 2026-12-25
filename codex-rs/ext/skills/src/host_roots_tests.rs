@@ -760,3 +760,7 @@ async fn resolved_config_and_repo_roots_preserve_order_and_dedupe_paths_not_name
         ]
     );
 }
+
+// Preserve the source branch's original fixtures and assertions against this production implementation.
+#[path = "host_roots_source16d_tests.rs"]
+mod source16d_original;

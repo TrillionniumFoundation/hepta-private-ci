@@ -735,3 +735,9 @@ async fn active_async_effect_blocks_revocation_and_absence_cannot_terminalize_it
 
 #[path = "production_terminal_journal_tests.rs"]
 mod terminal_journal_tests;
+
+#[path = "production_cognitive_source_target_source16d_tests.rs"]
+mod source16d_original_tests;
+
+#[path = "production_cognitive_source_history_source16d_tests.rs"]
+mod source16d_history_tests;

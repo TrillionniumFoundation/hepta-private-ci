@@ -4,6 +4,7 @@ codex_rust_crate(
     name = "hepta-evidence",
     compile_data = glob(["migrations/**"]),
     crate_name = "codex_hepta_evidence",
+    integration_compile_data_extra = ["//qualification/codex-exec-p2e:corpus.json"],
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-authbus:hepta-authbus": "//codex-rs/hepta-authbus:hepta-authbus-qualification-retirement-lib",
     },

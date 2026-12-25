@@ -154,13 +154,35 @@ pub(crate) async fn prepare_unified_exec_zsh_fork(
         approval_policy: ctx.step_context.turn.approval_policy(),
         permission_profile: exec_request.permission_profile.clone(),
         sandbox_permissions: req.sandbox_permissions,
-        approval_sandbox_permissions: sandbox_permissions_preserving_denied_reads(
-            approval_sandbox_permissions(
-                req.sandbox_permissions,
-                req.additional_permissions_preapproved,
-            ),
-            &exec_request.permission_profile.file_system_sandbox_policy(),
-        ),
+        approval_sandbox_permissions: {
+            #[cfg(feature = "source16d-client-v1")]
+            {
+                if ctx.step_context.turn.config.source16d_client_v1 {
+                    approval_sandbox_permissions(
+                        req.sandbox_permissions,
+                        req.additional_permissions_preapproved,
+                    )
+                } else {
+                    sandbox_permissions_preserving_denied_reads(
+                        approval_sandbox_permissions(
+                            req.sandbox_permissions,
+                            req.additional_permissions_preapproved,
+                        ),
+                        &exec_request.permission_profile.file_system_sandbox_policy(),
+                    )
+                }
+            }
+            #[cfg(not(feature = "source16d-client-v1"))]
+            {
+                sandbox_permissions_preserving_denied_reads(
+                    approval_sandbox_permissions(
+                        req.sandbox_permissions,
+                        req.additional_permissions_preapproved,
+                    ),
+                    &exec_request.permission_profile.file_system_sandbox_policy(),
+                )
+            }
+        },
         prompt_permissions: req.additional_permissions.clone(),
         stopwatch: Stopwatch::unlimited(),
     };

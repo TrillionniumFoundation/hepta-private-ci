@@ -260,15 +260,37 @@ pub(super) async fn verify_pairing(
                 "Notes fence settlement does not follow its exact terminal event",
             ));
         }
-        let receipt = committed_receipt(lease_id, &cancellation_operation, terminal)?;
+        let receipt =
+            committed_receipt(lease_id, &cancellation_operation, terminal).or_else(|_| {
+                // This is an already recorded exclusion, not permission to
+                // append a new one. Keep proof_in_transaction envelope-only.
+                let semantic = Sha256Digest::parse(&cancellation_operation.semantic_sha256)
+                    .map_err(LocalLeaseOutboxError::Invalid)?;
+                let legacy = crate::production_notes::legacy_terminal_receipt(
+                    &cancellation.topic,
+                    &semantic,
+                    &cancellation_operation.subject_id,
+                    cancellation_operation.policy_generation,
+                    &cancellation.payload_json,
+                    &terminal.payload_json,
+                )
+                .map_err(LocalLeaseOutboxError::Invalid)?;
+                if legacy.outcome() != LocalReconcileOutcome::Committed {
+                    return Err(corrupt("legacy Notes fence has no committed terminal"));
+                }
+                Ok(legacy.as_str().to_string())
+            })?;
         crate::production_notes::verify_fence_settlement(
             &settlement.payload_json,
             &original_id,
             &original.payload_json,
             &cancellation_id,
             &cancellation.payload_json,
-            (&terminal.event_id, &terminal.event_sha256),
-            &receipt,
+            crate::production_notes::NotesFenceTerminalEvent {
+                event_id: &terminal.event_id,
+                event_sha256: &terminal.event_sha256,
+                receipt: &receipt,
+            },
         )
         .map_err(corrupt)?;
     }

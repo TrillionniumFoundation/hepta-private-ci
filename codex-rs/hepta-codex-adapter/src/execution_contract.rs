@@ -2,6 +2,7 @@
 
 pub use codex_hepta_types::CellExecutionIntentV1;
 pub use codex_hepta_types::CodexTurnBindingV1;
+pub use codex_hepta_types::EXECUTION_CONTRACT_VERSION_V1;
 pub use codex_hepta_types::ExecutionContractError;
 pub use codex_hepta_types::ExecutionIntentKindV1;
 pub use codex_hepta_types::ExecutionReceiptV1;

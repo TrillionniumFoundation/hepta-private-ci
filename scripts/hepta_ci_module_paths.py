@@ -121,6 +121,47 @@ def _tokens(text):
     return tokens, pairs
 
 
+def _lint_only_cfg_attr(body):
+    """A non-module outer attribute can only select built-in lint controls.
+
+    Do not evaluate its predicate. Both outcomes leave module discovery alone.
+    Module/inner contexts, path attributes, custom attributes, nested cfg_attr
+    and incomplete payloads retain the existing opaque fallback.
+    """
+    if (
+        len(body) < 7
+        or body[0][1] != "cfg_attr"
+        or body[1][1] != "("
+        or body[-1][1] != ")"
+    ):
+        return False
+    depth = body[1][2] + 1
+    parts, start = [], 2
+    for index in range(2, len(body) - 1):
+        if body[index][1] == "," and body[index][2] == depth:
+            parts.append(body[start:index])
+            start = index + 1
+    parts.append(body[start:-1])
+    if parts and not parts[-1]:
+        parts.pop()
+    if len(parts) < 2 or not parts[0]:
+        return False
+    for attribute in parts[1:]:
+        if (
+            len(attribute) < 4
+            or attribute[0][0] != "identifier"
+            or attribute[0][1] not in {"allow", "deny", "warn", "forbid", "expect"}
+            or attribute[0][2] != depth
+            or attribute[1][1] != "("
+            or attribute[1][2] != depth
+            or attribute[-1][1] != ")"
+            or attribute[-1][2] != depth + 1
+            or any(token[2] < depth + 1 for token in attribute[2:-1])
+        ):
+            return False
+    return True
+
+
 def literal_module_paths(text: str) -> tuple[list[str], bool]:
     """Return literal spellings plus whether any module-path context is unknown."""
     # No module attribute can exist without its introducing token. Includes
@@ -153,17 +194,21 @@ def literal_module_paths(text: str) -> tuple[list[str], bool]:
             end, body, inner = attributes[cursor]
             group.append((body, inner))
             cursor = end + 1
-        names = [body[0][1] if body else "" for body, _ in group]
-        if "cfg_attr" in names and (
-            has_path or any(token[1] == "path" for body, _ in group for token in body)
-        ):
-            opaque = True
         declaration = cursor
         if declaration < len(tokens) and tokens[declaration][1] == "pub":
             declaration += 1
             if declaration in pairs and tokens[declaration][1] == "(":
                 declaration = pairs[declaration] + 1
         module = declaration < len(tokens) and tokens[declaration][1] == "mod"
+        if any(
+            body
+            and body[0][1] == "cfg_attr"
+            and not (not inner and not module and _lint_only_cfg_attr(body))
+            for body, inner in group
+        ) and (
+            has_path or any(token[1] == "path" for body, _ in group for token in body)
+        ):
+            opaque = True
         if module and any(
             body and not inner and body[0][1] not in {"cfg", "path", "allow"}
             for body, inner in group

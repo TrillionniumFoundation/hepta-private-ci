@@ -32,11 +32,18 @@ const MAX_DIAGNOSTIC_CHARS: usize = 2_048;
 
 type Quarantine = Box<dyn FnOnce() -> Result<(), AgentdError> + Send>;
 
+#[derive(Clone, Copy)]
+enum ShutdownContract {
+    Abortable,
+    MustComplete,
+}
+
 struct TaskEntry {
     name: String,
     quarantine: Option<Quarantine>,
     retirement: Option<(CancellationToken, Quarantine)>,
     retiring: bool,
+    shutdown: ShutdownContract,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -97,7 +104,32 @@ impl RuntimeTasks {
     {
         self.reject_versioned_name(name)?;
         self.spawn(
-            name, future, /*quarantine*/ None, /*retirement*/ None,
+            name,
+            future,
+            /*quarantine*/ None,
+            /*retirement*/ None,
+            ShutdownContract::Abortable,
+        )
+    }
+
+    /// This owner must finish its child work before returning. The grace period
+    /// still bounds host shutdown, but forcibly aborting its waiter is failure,
+    /// never evidence that a blocking child drained or a handoff is safe.
+    pub(crate) fn spawn_required_with_drain<F>(
+        &mut self,
+        name: &str,
+        future: F,
+    ) -> Result<(), AgentdError>
+    where
+        F: Future<Output = Result<(), AgentdError>> + Send + 'static,
+    {
+        self.reject_versioned_name(name)?;
+        self.spawn(
+            name,
+            future,
+            /*quarantine*/ None,
+            /*retirement*/ None,
+            ShutdownContract::MustComplete,
         )
     }
 
@@ -120,6 +152,7 @@ impl RuntimeTasks {
             future,
             Some(Box::new(quarantine)),
             /*retirement*/ None,
+            ShutdownContract::Abortable,
         )
     }
 
@@ -168,6 +201,7 @@ impl RuntimeTasks {
             async move { start(service_cancellation).await },
             Some(Box::new(quarantine)),
             Some((cancellation, Box::new(retire))),
+            ShutdownContract::Abortable,
         )
     }
 
@@ -227,6 +261,7 @@ impl RuntimeTasks {
         future: F,
         quarantine: Option<Quarantine>,
         retirement: Option<(CancellationToken, Quarantine)>,
+        shutdown: ShutdownContract,
     ) -> Result<(), AgentdError>
     where
         F: Future<Output = Result<(), AgentdError>> + Send + 'static,
@@ -259,6 +294,7 @@ impl RuntimeTasks {
                 quarantine,
                 retirement,
                 retiring: false,
+                shutdown,
             },
         );
         Ok(())
@@ -411,6 +447,7 @@ impl RuntimeTasks {
         };
         let name = entry.name.clone();
         let retiring = entry.retiring;
+        let shutdown = entry.shutdown;
         let result = match completion {
             Ok((id, Ok(()))) if !retiring => {
                 self.entries.remove(&id);
@@ -426,7 +463,12 @@ impl RuntimeTasks {
                         "service retirement aborted before owner acknowledgement".to_string(),
                     ))
                 } else {
-                    Ok(())
+                    match shutdown {
+                        ShutdownContract::Abortable => Ok(()),
+                        ShutdownContract::MustComplete => Err(AgentdError::Protocol(
+                            "required owner aborted before child work completed".to_string(),
+                        )),
+                    }
                 }
             }
             completion => self.observe(completion),
@@ -436,15 +478,17 @@ impl RuntimeTasks {
             if self.failures.len() == MAX_TASKS {
                 self.failures.pop_front();
             }
-            lifecycle_warning(&name, "runtime owner failure retained during shutdown");
-            self.failures.push_back(RuntimeTaskFailure {
-                name,
-                diagnostic: error
-                    .to_string()
-                    .chars()
-                    .take(MAX_DIAGNOSTIC_CHARS)
-                    .collect(),
-            });
+            let diagnostic: String = error
+                .to_string()
+                .chars()
+                .take(MAX_DIAGNOSTIC_CHARS)
+                .collect();
+            lifecycle_warning(
+                &name,
+                &format!("runtime owner failure retained during shutdown: {diagnostic}"),
+            );
+            self.failures
+                .push_back(RuntimeTaskFailure { name, diagnostic });
         }
     }
 

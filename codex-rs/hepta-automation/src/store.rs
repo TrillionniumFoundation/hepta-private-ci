@@ -1510,6 +1510,9 @@ mod migration_process_recovery_tests;
 #[path = "store_open.rs"]
 mod open;
 
+#[path = "store_legacy_source16d.rs"]
+mod source16d;
+
 #[cfg(test)]
 #[path = "owner_preflight_tests.rs"]
 mod owner_preflight_tests;

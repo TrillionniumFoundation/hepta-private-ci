@@ -62,6 +62,7 @@ mod context_annotations;
 mod current_time_reminder;
 mod cyber_exec_policy;
 mod deprecation_notice;
+mod durable_history;
 mod exec;
 mod exec_policy;
 #[cfg(not(target_os = "windows"))]
@@ -88,6 +89,7 @@ mod injected_models_cache;
 mod items;
 mod json_result;
 mod live_cli;
+mod live_thread_materialization;
 mod mcp_auth_elicitation;
 mod mcp_auth_refresh;
 #[cfg(unix)]

@@ -15,6 +15,17 @@ on:
       - ".github/scripts/check_windows_private_state_acquisition.py"
       - ".github/scripts/test_check_windows_private_state_acquisition.py"
       - ".github/fixtures/windows-private-state-acquisition/**"
+      - "codex-rs/hepta-intelligence-eval/**"
+      - "codex-rs/hepta-learning-ledger/**"
+      - "scripts/hepta_windows_learn_regressions.py"
+      - "scripts/test_hepta_windows_learn_regressions.py"
+      - "scripts/hepta_ci_exec.py"
+      - "scripts/hepta_ci_junit.py"
+      - "scripts/run-nextest.py"
+      - "codex-rs/.config/nextest.toml"
+      - "justfile"
+      - "scripts/just-shell.py"
+      - ".github/scripts/test_windows_signed_credit_workflow.py"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +36,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RUSTUP_TOOLCHAIN: 1.96.0
+  RUSTUP_TOOLCHAIN: 1.99.0
   EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
   CARGO_TERM_COLOR: never
   PYTHONDONTWRITEBYTECODE: "1"
@@ -40,6 +51,8 @@ jobs:
     name: ACL, anti-reparse, signed-owner durability and recovery on Windows
     runs-on: windows-latest
     timeout-minutes: 65
+    env:
+      CARGO_BUILD_TARGET: "x86_64-pc-windows-msvc"
     steps:
       - name: Enable Windows long paths before checkout
         shell: pwsh
@@ -54,15 +67,15 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-ci
       - name: Install the pinned native compiler and formatter
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f
         with:
-          toolchain: 1.96.0
+          toolchain: 1.99.0
           targets: x86_64-pc-windows-msvc
           components: rustfmt
       - name: Install the repository native test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: nextest@0.9.111
+          tool: nextest@0.9.146
       - name: Configure verified sandbox V8 artifacts
         uses: ./.github/actions/setup-rusty-v8
         with:
@@ -93,7 +106,7 @@ jobs:
           Set-Location -LiteralPath (Join-Path $root "codex-rs")
           $compiler = @(rustc --version --verbose)
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ($compiler[0] -notmatch '^rustc 1\.96\.0 ' -or $compiler -notcontains 'host: x86_64-pc-windows-msvc') { throw "native Rust 1.96.0 MSVC is required" }
+          if ($compiler[0] -notmatch '^rustc 1\.99\.0 ' -or $compiler -notcontains 'host: x86_64-pc-windows-msvc') { throw "native Rust 1.99.0 MSVC is required" }
           $compiler | Set-Content -Encoding utf8 (Join-Path $evidence "rustc.txt")
           cargo --version | Tee-Object -FilePath (Join-Path $evidence "cargo.txt")
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -136,7 +149,7 @@ jobs:
         shell: pwsh
         run: |
           Set-Location -LiteralPath (Join-Path $env:GITHUB_WORKSPACE "codex-rs")
-          cargo fmt --package codex-utils-path --package codex-hepta-prompt-registry --package codex-hepta-contracts --package codex-hepta-agentd -- --check
+          cargo fmt --package codex-utils-path --package codex-hepta-prompt-registry --package codex-hepta-contracts --package codex-hepta-agentd --package codex-hepta-intelligence-eval --package codex-hepta-learning-ledger -- --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prove directory acquisition rejects both original native attacks
         shell: pwsh
@@ -145,6 +158,136 @@ jobs:
           python -m unittest discover -s (Join-Path $root ".github/scripts") -p test_check_windows_private_state_acquisition.py 2>&1 | Tee-Object -FilePath (Join-Path $env:PRIVATE_STATE_EVIDENCE "portable-controls.log")
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python (Join-Path $root ".github/scripts/check_windows_private_state_acquisition.py") (Join-Path $env:PRIVATE_STATE_EVIDENCE "acquisition")
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify exact signed-credit receipt rejection controls
+        shell: pwsh
+        run: |
+          python -m unittest discover -s .github/scripts -p test_windows_signed_credit_workflow.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exercise the original signed-credit case on the exact Windows source
+        shell: pwsh
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          Set-Location codex-rs
+          @'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+
+          sys.path.insert(0, str(Path.cwd().parent / "scripts"))
+          from hepta_ci_exec import identity, observed_test_counts
+
+          records = Path(os.environ["RUNNER_TEMP"]) / "mem8-windows-credit-fixture"
+          records.mkdir(parents=True, exist_ok=False)
+          receipt = records / "credit-fixture.json"
+          log = records / "credit-fixture.log"
+          case = (
+              "circuit_cell::tests::credit_tests::signed_tests::"
+              "signed_credit_rejects_cross_owner_ledger_episode_before_any_append"
+          )
+          command = [
+              "just", "test", "--locked", "-p", "codex-hepta-agentd", "--lib",
+              "-E", f"test(={case})", "--test-threads", "1",
+              "--no-tests", "fail", "--retries", "0",
+          ]
+          record = {
+              "schema": "mem8.windows-credit-fixture.v1",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "tested_sha": os.environ["SOURCE_SHA"],
+              "base_sha": os.environ["BASE_SHA"],
+              "lane": "source-head",
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "job": os.environ["GITHUB_JOB"],
+              "case": case,
+              "command": command,
+              "working_directory": str(Path.cwd().resolve()),
+              "minimum_tests": 1,
+              "status": "running",
+              "command_exit_code": None,
+              "started_at": datetime.now(timezone.utc).isoformat(),
+              "supervision": "Existing Windows Actions job timeout; no POSIX process-group claim.",
+          }
+          with receipt.open("x", encoding="utf-8") as stream:
+              json.dump(record, stream, sort_keys=True)
+              stream.flush()
+              os.fsync(stream.fileno())
+          started = time.monotonic()
+          exit_code = 1
+          try:
+              before = identity()
+              record["before"] = before
+              if not re.fullmatch(r"[0-9a-f]{40}", record["tested_sha"]):
+                  raise ValueError("invalid tested SHA")
+              if before["dirty"] or before["commit"] != record["tested_sha"]:
+                  raise ValueError("checkout differs from the clean exact source")
+              with log.open("xb") as stream:
+                  completed = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT)
+                  stream.flush()
+                  os.fsync(stream.fileno())
+              record["command_exit_code"] = completed.returncode
+              data = log.read_bytes()
+              record["log_file"] = log.name
+              record["log_bytes"] = len(data)
+              record["log_sha256"] = hashlib.sha256(data).hexdigest()
+              text = re.sub(r"\x1b\[[0-9;]*m", "", data.decode("utf-8", errors="replace"))
+              passed, failed = observed_test_counts(text)
+              record["observed_passed_tests"] = passed
+              record["observed_failed_tests"] = failed
+              record["named_pass_rows"] = len(re.findall(
+                  r"^\s*PASS\s+\[[^\]]+\]\s+(?:\(\s*\d+/\d+\)\s+)?\S+\s+" + re.escape(case) + r"\s*$",
+                  text, re.MULTILINE,
+              ))
+              after = identity()
+              record["after"] = after
+              sys.stdout.buffer.write(data)
+              sys.stdout.buffer.flush()
+              if completed.returncode:
+                  raise ValueError(f"native test command exited {completed.returncode}")
+              if passed != 1 or failed or record["named_pass_rows"] != 1:
+                  raise ValueError("exact named case was not observed passing once")
+              if after != before:
+                  raise ValueError("source identity or bytes changed during the native test")
+              record["status"] = "passed"
+              exit_code = 0
+          except (OSError, ValueError, subprocess.SubprocessError) as error:
+              record["status"] = "failed"
+              record["error"] = str(error)
+          finally:
+              record["finished_at"] = datetime.now(timezone.utc).isoformat()
+              record["elapsed_seconds"] = time.monotonic() - started
+              record["exit_code"] = exit_code
+              pending = receipt.with_suffix(".pending")
+              with pending.open("x", encoding="utf-8") as stream:
+                  json.dump(record, stream, indent=2, sort_keys=True)
+                  stream.write("\n")
+                  stream.flush()
+                  os.fsync(stream.fileno())
+              pending.replace(receipt)
+              print(json.dumps(record, sort_keys=True), flush=True)
+          sys.exit(exit_code)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exercise exact Windows LEARN file and CURRENT regressions
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m unittest discover -s scripts -p test_hepta_windows_learn_regressions.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/hepta_windows_learn_regressions.py --expected-head "$env:SOURCE_SHA" --output "$env:RUNNER_TEMP/hepta-windows-learn-regressions"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Confirm no generated or modified tracked source
         if: always()
@@ -175,5 +318,21 @@ jobs:
         with:
           name: windows-private-state-acquisition-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.PRIVATE_STATE_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain the exact signed-credit execution receipt and raw output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mem8-windows-credit-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mem8-windows-credit-fixture
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain native LEARN logs, exact case coverage and original JUnit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-learn-regressions-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-windows-learn-regressions/
           if-no-files-found: error
           retention-days: 14

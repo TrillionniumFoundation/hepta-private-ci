@@ -84,7 +84,7 @@ impl SharedTerminalCellError {
 
 /// Immutable candidate with the exact source use and dataset retained for later
 /// revalidation. Exposing the artifact does not authorize adoption or an effect.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedTerminalCandidateV1 {
     artifact: TabularOperatorArtifactV1,
     dataset: DatasetSnapshotReceiptV3,
@@ -92,11 +92,25 @@ pub struct SharedTerminalCandidateV1 {
     source_relation: SharedTerminalSourceRelationV1,
     payload_digest: Digest32,
     payload_bytes: u64,
+    training_samples: usize,
 }
 
 impl SharedTerminalCandidateV1 {
     pub fn artifact(&self) -> &TabularOperatorArtifactV1 {
         &self.artifact
+    }
+
+    pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 {
+        &self.dataset
+    }
+    pub fn payload_digest(&self) -> Digest32 {
+        self.payload_digest
+    }
+    pub fn payload_bytes(&self) -> u64 {
+        self.payload_bytes
+    }
+    pub fn training_samples(&self) -> usize {
+        self.training_samples
     }
 
     /// Immutable original freeze receipt, including producer and projection cuts.
@@ -155,9 +169,9 @@ pub struct SharedTerminalModelV1 {
 /// Native consumer configuration, supplied by the existing owner composition.
 /// Caller identity is not inferred from Memory prose or a supplied model payload.
 pub struct AgentdSharedReplayHostV1 {
-    source: Arc<CognitiveStore>,
-    consumer: FederationConsumerAccess,
-    purpose: SharedExperiencePurposeV1,
+    pub(super) source: Arc<CognitiveStore>,
+    pub(super) consumer: FederationConsumerAccess,
+    pub(super) purpose: SharedExperiencePurposeV1,
 }
 
 impl AgentdSharedReplayHostV1 {
@@ -217,6 +231,10 @@ impl AgentdSharedReplayHostV1 {
         })
     }
 
+    pub fn consumer_agent_id(&self) -> &AgentId {
+        self.consumer.agent_id()
+    }
+
     pub async fn train(
         &self,
         policy_id: &Sha256Digest,
@@ -229,6 +247,16 @@ impl AgentdSharedReplayHostV1 {
         let candidate = Self::fit_from_source(source, ledger, dataset, profile, now)?;
         self.revalidate(&candidate, ledger, now).await?;
         Ok(candidate)
+    }
+
+    pub(crate) async fn training_source(
+        &self,
+        policy_id: &Sha256Digest,
+    ) -> Result<SharedExperienceUseV1, SharedTerminalCellError> {
+        Ok(self
+            .source
+            .read_shared_experience(&self.consumer, policy_id, &self.purpose)
+            .await?)
     }
 
     pub(crate) async fn read_source(
@@ -266,12 +294,14 @@ impl AgentdSharedReplayHostV1 {
         }) {
             return Err(SharedTerminalCellError::Binding("decision source support"));
         }
+        let training_samples = frozen.sample_count();
         let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
         SharedTerminalCandidateV1::from_artifact(
             artifact,
             dataset,
             source,
             SharedTerminalSourceRelationV1::LegacyDirect,
+            training_samples,
         )
     }
 
@@ -526,6 +556,24 @@ impl AgentdSharedReplayHostV1 {
             ));
         }
         Ok(())
+    }
+
+    pub(crate) async fn revalidate_training_source(
+        &self,
+        source: &SharedExperienceUseV1,
+    ) -> Result<(), SharedTerminalCellError> {
+        let current = self.training_source(source.policy_id()).await?;
+        if &current != source {
+            return Err(SharedTerminalCellError::Binding("source use changed"));
+        }
+        Ok(())
+    }
+
+    pub(crate) async fn revalidate_source(
+        &self,
+        candidate: &SharedTerminalCandidateV1,
+    ) -> Result<(), SharedTerminalCellError> {
+        self.revalidate_training_source(&candidate.source).await
     }
 
     async fn revalidate(

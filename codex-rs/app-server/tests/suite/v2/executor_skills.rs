@@ -17,6 +17,13 @@ use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::UserInput;
 use codex_app_server_protocol::WarningNotification;
 use codex_exec_server::CreateDirectoryOptions;
+use codex_exec_server::FileSystemSandboxContext;
+use codex_protocol::models::PermissionProfile;
+use codex_protocol::permissions::FileSystemAccessMode;
+use codex_protocol::permissions::FileSystemPath;
+use codex_protocol::permissions::FileSystemSandboxEntry;
+use codex_protocol::permissions::FileSystemSandboxPolicy;
+use codex_protocol::permissions::NetworkSandboxPolicy;
 use codex_utils_path_uri::PathUri;
 use core_test_support::responses;
 use core_test_support::skip_if_remote;
@@ -167,19 +174,6 @@ stream_max_retries = 0
         .build()
         .await?;
     let auto_env = app_server.auto_env()?;
-    let remote_authorized_read_unsupported = if auto_env.environment().is_remote()
-        && matches!(
-            scenario,
-            ExecutorSkillScenario::RestrictedPermittedReference
-                | ExecutorSkillScenario::RestrictedVisible
-        ) {
-        !timeout(READ_TIMEOUT, auto_env.environment().info())
-            .await??
-            .capabilities
-            .stable_handle_authorized_read
-    } else {
-        false
-    };
     let environment_id = auto_env.selection().environment_id.clone();
     let file_system = auto_env.environment().get_filesystem();
     // Use the target filesystem's canonical workspace spelling for this positive
@@ -244,10 +238,62 @@ stream_max_retries = 0
         ),
         file_system.write_file(
             &reference_path,
-            reference_contents.into_bytes(),
+            reference_contents.as_bytes().to_vec(),
             Default::default(), /*sandbox*/ None,
         ),
     )?;
+    // Establish the result for one valid reference before arranging any denied symlink.
+    // A typed Unsupported response is distinct from a permissions or fixture failure.
+    let file_system_policy = if restricted {
+        FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry::new(
+            FileSystemPath::Path {
+                path: workspace.clone(),
+            },
+            FileSystemAccessMode::Read,
+        )])
+    } else {
+        FileSystemSandboxPolicy::read_only()
+    };
+    let sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
+        PermissionProfile::from_runtime_permissions(
+            &file_system_policy,
+            NetworkSandboxPolicy::Restricted,
+        ),
+        workspace.clone(),
+    );
+    let reference_read_deadline = tokio::time::Instant::now() + READ_TIMEOUT;
+    let advertised_stable_read = timeout(READ_TIMEOUT, auto_env.environment().info())
+        .await??
+        .capabilities
+        .stable_handle_authorized_read;
+    let reference_read_supported = if file_system_policy.has_full_disk_read_access() {
+        // Full-disk read-only skills use ordinary bounded reads without a sandbox.
+        true
+    } else {
+        match tokio::time::timeout_at(
+            reference_read_deadline,
+            file_system.read_file_bounded_authorized(
+                &reference_path,
+                &sandbox,
+                reference_contents.len(),
+            ),
+        )
+        .await?
+        {
+            Ok(bytes) => {
+                assert_eq!(bytes, reference_contents.as_bytes());
+                true
+            }
+            Err(error) => {
+                assert!(
+                    !advertised_stable_read,
+                    "an executor advertising stable authorized reads must read this valid reference"
+                );
+                assert_eq!(error.kind(), std::io::ErrorKind::Unsupported);
+                false
+            }
+        }
+    };
     #[cfg(unix)]
     if scenario == ExecutorSkillScenario::RestrictedDeniedReference {
         let external_reference_dir = codex_home.path().join("external-reference");
@@ -406,6 +452,7 @@ stream_max_retries = 0
 
     // Use the canonical target cwd for the thread as well as its skill root.
     let mut environment_params = app_server.auto_env_params()?;
+    environment_params.runtime_workspace_roots = Some(vec![workspace.clone().into()]);
     environment_params.cwd = workspace.into();
 
     let request_id = app_server
@@ -615,12 +662,22 @@ stream_max_retries = 0
         let approved_reference_output = requests[5]
             .function_call_output_text("approved-reference")
             .expect("approved skill reference output");
-        assert!(approved_reference_output.contains(REFERENCE_MARKER));
+        if reference_read_supported {
+            assert!(approved_reference_output.contains(REFERENCE_MARKER));
+        } else {
+            assert_eq!(approved_reference_output, "failed to read skill resource");
+            assert!(!approved_reference_output.contains(REFERENCE_MARKER));
+            assert!(!approved_reference_output.contains("DENIED_REFERENCE_MARKER"));
+            assert!(!approved_reference_output.contains(&reference_resource));
+            assert!(
+                !approved_reference_output.contains(&reference_path.inferred_native_path_string())
+            );
+        }
         return Ok(());
     }
-    if remote_authorized_read_unsupported {
-        // The real read still runs; an endpoint without this capability must
-        // return the existing redacted refusal instead of reference contents.
+    if !reference_read_supported {
+        // The real read still runs; a confirmed unsupported authorized read
+        // must return the existing redacted refusal instead of reference contents.
         assert_eq!(reference_output_text, "failed to read skill resource");
         assert!(!reference_output_text.contains(REFERENCE_MARKER));
         assert!(!reference_output_text.contains(&reference_resource));

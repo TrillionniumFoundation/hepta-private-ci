@@ -247,6 +247,10 @@ impl QualificationEvidenceEnvelopeV1 {
         if self.schema_version != QUALIFICATION_EVIDENCE_SCHEMA_VERSION {
             return Err("unsupported qualification evidence schema version".to_string());
         }
+        if self.payload.get("payload_type").and_then(Value::as_str) == Some("hepta.verify1.report")
+        {
+            crate::parse_verify1_payload(&self.payload)?;
+        }
         self.candidate.validate()?;
         if self.asset_digests.len() > QUALIFICATION_EVIDENCE_MAX_ASSETS {
             return Err("qualification evidence references more than 64 assets".to_string());
@@ -467,8 +471,17 @@ impl QualificationEvidenceStore<'_> {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(&mut transaction, issuer)
+            .await
+            .map_err(|error| EvidenceError::InvalidRecord(error.to_string()))?;
         let now = u64::try_from(now_millis()?)
             .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            now,
+        )
+        .map_err(|error| EvidenceError::InvalidRecord(error.to_string()))?;
         let authenticated = message
             .authenticate(
                 issuer,

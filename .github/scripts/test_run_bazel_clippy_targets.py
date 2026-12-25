@@ -404,5 +404,43 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         self.assertEqual(result.stdout.splitlines(), PREFIX + [unit, cross, other])
 
 
+class SourceClippyTargetSelectionTests(unittest.TestCase):
+    # Keep the four original source cases while using the real configured-query
+    # fixture for native MSVC. Only fixture transport changes; assertions remain.
+    setUp = ClippyTargetSelectionTests.setUp
+    run_script = ClippyTargetSelectionTests.run_script
+
+    def select(self, runner_os, *args, fail=False):
+        return self.run_script(
+            self.selector,
+            runner_os,
+            *args,
+            fail=fail,
+            inputs={"raw": [UNIT, NATIVE, CROSS], "configured": [UNIT, NATIVE]},
+        )
+
+    def test_linux_and_native_windows_preserve_native_test_helpers(self):
+        for runner in ("Linux", "Windows", "macOS"):
+            with self.subTest(runner=runner):
+                result = self.select(runner)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), PREFIX + [UNIT, NATIVE])
+
+    def test_explicit_windows_cross_leg_preserves_cross_helpers(self):
+        result = self.select("Windows", "--windows-cross-compile")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), PREFIX + [UNIT, CROSS])
+
+    def test_failed_query_emits_no_partial_target_list(self):
+        result = self.select("Windows", fail=True)
+        self.assertEqual(result.returncode, 29, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_unknown_selector_option_is_rejected(self):
+        result = self.select("Windows", "--invalid-selector")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Usage:", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

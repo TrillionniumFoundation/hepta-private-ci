@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Bazel's test-setup.sh prepends "." to launch top-level test executables.
+# This launcher resolves the test through runfiles, so restore the incoming PATH.
+# Remove only that one injected prefix, preserving all caller-provided entries.
+if [[ "${BAZEL_TEST:-}" == "1" && "${PATH:-}" == ".:"* ]]; then
+  export PATH="${PATH#.:}"
+fi
+
 # macOS can expose its native temporary directory through /var, an alias
 # for /private/var. Keep the same test isolation and use its physical name
 # for fixtures whose owner validation correctly rejects symlinked paths.

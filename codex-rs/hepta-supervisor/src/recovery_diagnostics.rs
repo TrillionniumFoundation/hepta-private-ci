@@ -158,6 +158,7 @@ pub fn diagnose_recovery(
             SignedIntentStatus::Prepared
                 | SignedIntentStatus::Queued
                 | SignedIntentStatus::RecoveryRequired
+                | SignedIntentStatus::Aborted
         )
     });
     let release_pending = transaction
@@ -190,6 +191,14 @@ pub fn diagnose_recovery(
         diagnostic.agent_id = Some(intent.agent_id.clone());
         diagnostic.intent_status = Some(intent.status);
         diagnostic.intent_sha256 = Some(intent.intent_sha256.clone());
+        if intent.status == SignedIntentStatus::Aborted {
+            push_blocker(
+                &mut diagnostic,
+                RecoveryBlockerKind::IntentMismatch,
+                "a legacy aborted label has no independently verified terminal recovery outcome",
+                RecoveryOperatorAction::InspectExactIntentAndTransactionDigests,
+            );
+        }
         if (context.live_process_present || process_lease_present) && intent_pending {
             let detail = if context.live_process_present {
                 "a live process still overlaps an unresolved signed transition"

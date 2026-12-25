@@ -23,6 +23,11 @@ use crate::AgentdIntelligenceOwnerInputsV1;
 
 #[path = "intelligence_ingress_authoritative.rs"]
 mod authoritative;
+#[path = "intelligence_ingress_evaluation_profile.rs"]
+mod evaluation_profile;
+pub use evaluation_profile::AgentdSource16dEvaluationInvocationProviderV1;
+pub use evaluation_profile::AgentdSource16dEvaluationInvocationV1;
+pub(crate) use evaluation_profile::RegisteredIntelligenceInvocationProviderV1;
 
 /// Host-owned authenticated product material for the intuition stage.
 ///

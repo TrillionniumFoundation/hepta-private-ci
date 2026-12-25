@@ -1,4 +1,4 @@
-load("//:defs.bzl", "codex_rust_crate")
+load("//:defs.bzl", "codex_rust_crate", "hepta_dev_rustc_flags")
 
 codex_rust_crate(
     name = "hepta-neuron",
@@ -6,6 +6,7 @@ codex_rust_crate(
         "tests/fixtures/hcsn-streaming-ridge-v1.json",
         "tests/support/joint_synthetic.rs",
         "tests/fixtures/joint-synthetic-v1.json",
+        "tests/fixtures/perception-bytes-v1.json",
     ] + glob(["tests/fixtures/associative-memory/*.json"]),
     crate_name = "codex_hepta_neuron",
     integration_compile_data_extra = [
@@ -18,6 +19,11 @@ codex_rust_crate(
         "fixtures/hcsn_qvi/*.golden",
         "fixtures/hcsn_qvi/*.hcsnq",
     ]),
+    rustc_flags_extra = hepta_dev_rustc_flags(1),
+    unit_test_dependency_replacements = {
+        "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+    },
+    unit_test_features = ["qualification-owned-file-read"],
     unit_test_extra_binaries = ["//codex-rs/hepta-infer-worker-host:hepta-joint-propose"],
 )
 

@@ -60,6 +60,7 @@ pub enum OriginalArtifactPreparationErrorV1 {
     Publication(ArtifactPublicationError),
     Service(LearningArtifactOwnerServiceError),
     ReadbackRequired,
+    ShuttingDown,
     NoCheckpoint,
     Pending(ArtifactPublicationPhaseV1),
     Context,
@@ -146,7 +147,11 @@ impl LearningArtifactOwnerService {
         }
         self.require_original_withdrawal()?;
         if self.draining {
-            return Err(LearningArtifactOwnerServiceError::ShuttingDown.into());
+            return Err(if self.is_source16d_profile() {
+                OriginalArtifactPreparationErrorV1::ShuttingDown
+            } else {
+                LearningArtifactOwnerServiceError::ShuttingDown.into()
+            });
         }
         // A known terminal disposition must not recreate its cleared recovery
         // fence. An uncertain read still fences this exact operation.
@@ -338,7 +343,7 @@ impl LearningArtifactOwnerService {
         {
             return Err(OriginalArtifactPreparationErrorV1::ReadbackRequired);
         }
-        if self.draining {
+        if self.draining && !self.is_source16d_profile() {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown.into());
         }
         self.ensure_observation_guard()?;
@@ -433,3 +438,7 @@ fn now_unix_millis() -> Result<u64, OriginalArtifactPreparationErrorV1> {
 #[cfg(all(test, target_os = "linux"))]
 #[path = "owner_service_preparation_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "owner_service_source16d_preparation_tests.rs"]
+mod source16d_tests;

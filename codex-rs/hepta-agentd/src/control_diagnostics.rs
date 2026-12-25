@@ -2,6 +2,7 @@
 
 use std::future::Future;
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU8;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -32,6 +33,7 @@ pub(super) struct ConnectionObservation {
     started: Instant,
     phase: AtomicU8,
     phase_started_ms: AtomicU64,
+    timed_out: AtomicBool,
 }
 
 impl Default for ConnectionObservation {
@@ -40,11 +42,16 @@ impl Default for ConnectionObservation {
             started: Instant::now(),
             phase: AtomicU8::new(ControlPhase::ReadFrame as u8),
             phase_started_ms: AtomicU64::default(),
+            timed_out: AtomicBool::default(),
         }
     }
 }
 
 impl ConnectionObservation {
+    pub(super) fn timed_out(&self) -> bool {
+        self.timed_out.load(Ordering::Relaxed)
+    }
+
     fn record(&self, phase: ControlPhase) {
         let elapsed = self.elapsed_ms();
         self.phase_started_ms.store(elapsed, Ordering::Relaxed);
@@ -90,6 +97,14 @@ pub(crate) fn record_phase(phase: ControlPhase) {
     // Direct in-process callers have no socket observation. This is diagnostic
     // state only; it neither grants authority nor changes their dispatch.
     let _ = OBSERVATION.try_with(|observation| observation.record(phase));
+}
+
+pub(super) fn record_timeout() {
+    // Phase-local transport deadlines retain the same timeout classification
+    // after Circuit completion stops using a whole-connection timer.
+    let _ = OBSERVATION.try_with(|observation| {
+        observation.timed_out.store(true, Ordering::Relaxed);
+    });
 }
 
 pub(super) fn handler_error_class(error: &AgentdError) -> &'static str {

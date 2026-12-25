@@ -181,3 +181,7 @@ pub fn install_prompt_runtime<C: Sync>(
 #[cfg(test)]
 #[path = "root_tests.rs"]
 mod tests;
+
+/// Source16d V3 metadata/staging declarations. Physical send is unavailable.
+#[path = "v3.rs"]
+pub mod source16d_v3;

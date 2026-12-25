@@ -144,5 +144,9 @@ fn native_memory_cancellation_during_final_guard_refuses_child_spawn() {
 }
 
 #[cfg(unix)]
+#[path = "native_memory_process_source16d_escaped_tests.rs"]
+mod source16d_escaped_tests;
+
+#[cfg(unix)]
 #[path = "native_memory_process_pipe_tests.rs"]
 mod pipe_tests;

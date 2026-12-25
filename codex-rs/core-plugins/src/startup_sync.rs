@@ -1135,8 +1135,13 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                     let needs_directory = checked_path != output_path || is_directory;
                     if metadata.file_type().is_symlink() || (needs_directory && !metadata.is_dir())
                     {
+                        let symlink_detail = if metadata.file_type().is_symlink() {
+                            ": traverses a symbolic link"
+                        } else {
+                            ""
+                        };
                         return Err(format!(
-                            "curated plugins zip path {} is not a usable extraction path",
+                            "curated plugins zip path {} is not a usable extraction path{symlink_detail}",
                             checked_path.display()
                         ));
                     }

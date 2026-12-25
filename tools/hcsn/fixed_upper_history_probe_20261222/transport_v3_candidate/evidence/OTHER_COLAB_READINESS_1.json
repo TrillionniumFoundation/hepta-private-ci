@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.hcsn.independent-colab-slot-observation.v1",
+  "read_only": true,
+  "qiqian_owned_allocation_untouched": true,
+  "records": [
+    {
+      "account": "sunfo",
+      "argv": [
+        "/REDACTED_LOCAL_PATH",
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "sunfo",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 28.56388953793794,
+      "stdout_sha256": "aefa1d506848be3fcef88def145fbffff54b9d966e07ff3c464217476028b532",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "BOOTSTRAP_OPERATION_FAILED"
+              ],
+              "completed_at": "2026-12-23T03:54:43.440048+00:00",
+              "observed_at": "2026-12-23T03:54:14.982211+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 28.458,
+          "observed_at": "2026-12-23T03:54:43.440250+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    {
+      "account": "tomas",
+      "argv": [
+        "/REDACTED_LOCAL_PATH",
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "tomas",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 43.41605555196293,
+      "stdout_sha256": "5a9f7343665bff5b8700182f03c61e1302ee364d37a215bf249d746be5c2289c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "tomas",
+              "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+              "active_runtime_count": null,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [
+                "ASSIGNMENTS_UNKNOWN"
+              ],
+              "completed_at": "2026-12-23T03:54:58.294938+00:00",
+              "observed_at": "2026-12-23T03:54:14.981136+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 43.314,
+          "observed_at": "2026-12-23T03:54:58.295192+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    }
+  ]
+}

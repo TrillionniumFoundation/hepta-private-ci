@@ -84,3 +84,67 @@ impl AgentdLearningPlasticityProducerV1 {
         self.handle.propose_topology(request, now).await
     }
 }
+
+/// Exactly one producer profile is installed for an Agentd generation.
+/// The Current handle remains a lifetime holder outside qualification tests.
+#[derive(Clone)]
+pub(crate) enum PlasticityProducerProfileV1 {
+    Current {
+        _producer: AgentdLearningPlasticityProducerV1,
+    },
+    Source16d(crate::plasticity_source16d_v1::producer::AgentdLearningPlasticityProducerV1),
+}
+
+#[cfg(test)]
+impl PlasticityProducerProfileV1 {
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match self {
+            Self::Current { _producer } => {
+                _producer
+                    .submit_self_iteration_parameter(submission, now, cancellation)
+                    .await
+            }
+            Self::Source16d(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match self {
+            Self::Current { _producer } => {
+                _producer
+                    .submit_self_iteration_topology(submission, now, cancellation)
+                    .await
+            }
+            Self::Source16d(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
+    pub(crate) async fn submit_parameter(
+        &self,
+        request: ParameterPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match self {
+            Self::Current { _producer } => _producer.submit_parameter(request, now).await,
+            Self::Source16d(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
+    pub(crate) async fn submit_topology(
+        &self,
+        request: TopologyPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match self {
+            Self::Current { _producer } => _producer.submit_topology(request, now).await,
+            Self::Source16d(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
+}

@@ -273,5 +273,1768 @@
     "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
     "codex-rs/hepta-control-plane/src/planner_tests.rs",
     "docs/modules/control.runtime/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "module": "control.runtime",
+      "owner": "runtime-control",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/control.runtime/TECHNICAL.md",
+      "executionSpecification": "docs/readiness/CONTROL_RUNTIME_EXECUTION.md",
+      "sourceRoot": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "authorityDelta": "none",
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_composed",
+      "operations": [
+        {
+          "operation": "collect_snapshot",
+          "nativeSymbol": "codex_hepta_control_plane::collect_snapshot",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "SnapshotRequestV1",
+            "OwnerSummaryV1 list"
+          ],
+          "outputs": [
+            "GlobalStateSnapshotV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "missing_or_stale_required_owner_blocks_global_planning"
+            }
+          ],
+          "designOperation": "collect_snapshot",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+        },
+        {
+          "operation": "prepare_plan",
+          "nativeSymbol": "codex_hepta_control_plane::prepare_plan",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "GlobalStateSnapshotV1",
+            "PlanningRequestV1"
+          ],
+          "outputs": [
+            "PreparedPlanInputV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "essential_floor_survives_overload_before_ndu_evaluation"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "missing_resource_axis_is_unavailable_not_zero_cost"
+            }
+          ],
+          "designOperation": "prepare_plan",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+        },
+        {
+          "operation": "bind_ndu_plan_evaluation_v1",
+          "nativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "NduPlanEvaluationInputV1"
+          ],
+          "outputs": [
+            "NduPlanEvaluationV1"
+          ],
+          "state": "source_implemented_owner_port_adapter",
+          "authority": "deny_all",
+          "ownerBoundary": "utility.ndu computes the opaque evaluation digest; control.runtime binds only the consumed projection",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_ndu_binding_is_rejected"
+            }
+          ],
+          "designOperation": "bind_ndu_plan_evaluation_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+        },
+        {
+          "operation": "finalize_plan",
+          "nativeSymbol": "codex_hepta_control_plane::finalize_plan",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "GlobalStateSnapshotV1",
+            "PreparedPlanInputV1",
+            "NduPlanEvaluationV1",
+            "current monotonic time"
+          ],
+          "outputs": [
+            "FeasiblePlanReceiptV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "evaluation_must_cover_exact_prepared_candidate_set"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "evaluation_policy_is_frozen_before_ndu_evaluation"
+            }
+          ],
+          "designOperation": "finalize_plan",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+        },
+        {
+          "operation": "request_execution_grants",
+          "nativeSymbol": "codex_hepta_control_plane::request_execution_grants",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "current GlobalStateSnapshotV1",
+            "PreparedPlanInputV1",
+            "FeasiblePlanReceiptV1",
+            "current monotonic time"
+          ],
+          "outputs": [
+            "GrantRequestSetV1"
+          ],
+          "state": "source_implemented_request_only",
+          "authority": "deny_all",
+          "nonClaim": "GrantRequestSetV1 is not a capability or execution acknowledgement",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "changed_configuration_invalidates_prepared_plan"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_candidate_payload_is_rejected_before_grant_request"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_candidate_operation_resource_or_owner_is_rejected"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "grant_request_revalidates_snapshot_masks_and_digest"
+            }
+          ],
+          "designOperation": "request_execution_grants",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+        },
+        {
+          "operation": "PlannerJournalV1",
+          "nativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+          "inputs": [
+            "snapshot, decision, selection and revocation records"
+          ],
+          "outputs": [
+            "bounded hash-chain bytes",
+            "selected plan projection"
+          ],
+          "state": "source_implemented_owner_local_durability_reference",
+          "authority": "none",
+          "nonClaim": "not an activated production store or external-effect ledger",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "hash_chain_round_trips_and_preserves_selected_pointer"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "truncation_and_tampering_fail_closed"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "revocation_clears_selection_and_prevents_reselection"
+            }
+          ],
+          "designOperation": "PlannerJournalV1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true,
+          "sourceBlob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
+        }
+      ],
+      "canonicalDomainContracts": [
+        "DomainRead::global_state_snapshotV1",
+        "DomainRead::optimization_decisionV1"
+      ],
+      "ownerLocalTypes": [
+        "GlobalStateSnapshotV1",
+        "PreparedPlanInputV1",
+        "NduPlanEvaluationV1",
+        "FeasiblePlanReceiptV1",
+        "GrantRequestSetV1",
+        "PlannerJournalEntryV1"
+      ],
+      "completion": {
+        "specification": "complete",
+        "nativePlanningKernel": "candidate_implemented",
+        "ownerLocalDurabilityReference": "candidate_implemented",
+        "canonicalExternalProtocolAdmission": "not_established",
+        "productionCaller": "not_established",
+        "productionWriter": "not_established",
+        "exactHeadQualification": "required",
+        "independentAcceptanceState": "not_established",
+        "activationState": "not_established",
+        "releaseState": "not_established"
+      },
+      "laneId": "LANE-D-OBJECTIVE-VALUE",
+      "declaredRoots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceBase": {
+        "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
+        "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+      },
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-control-plane",
+        "codex-rs/hepta-control-plane/src/planner.rs",
+        "codex-rs/hepta-control-plane/src/planner_journal.rs",
+        "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+        "codex-rs/hepta-control-plane/src/planner_tests.rs",
+        "docs/modules/control.runtime/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "module": "control.runtime",
+      "owner": "runtime-control",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/control.runtime/TECHNICAL.md",
+      "executionSpecification": "docs/readiness/CONTROL_RUNTIME_EXECUTION.md",
+      "sourceRoot": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "authorityDelta": "none",
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_composed",
+      "operations": [
+        {
+          "operation": "collect_snapshot",
+          "nativeSymbol": "codex_hepta_control_plane::collect_snapshot",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "SnapshotRequestV1",
+            "OwnerSummaryV1 list"
+          ],
+          "outputs": [
+            "GlobalStateSnapshotV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "missing_or_stale_required_owner_blocks_global_planning"
+            }
+          ],
+          "designOperation": "collect_snapshot",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        },
+        {
+          "operation": "prepare_plan",
+          "nativeSymbol": "codex_hepta_control_plane::prepare_plan",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "GlobalStateSnapshotV1",
+            "PlanningRequestV1"
+          ],
+          "outputs": [
+            "PreparedPlanInputV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "essential_floor_survives_overload_before_ndu_evaluation"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "missing_resource_axis_is_unavailable_not_zero_cost"
+            }
+          ],
+          "designOperation": "prepare_plan",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        },
+        {
+          "operation": "bind_ndu_plan_evaluation_v1",
+          "nativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "NduPlanEvaluationInputV1"
+          ],
+          "outputs": [
+            "NduPlanEvaluationV1"
+          ],
+          "state": "source_implemented_owner_port_adapter",
+          "authority": "deny_all",
+          "ownerBoundary": "utility.ndu computes the opaque evaluation digest; control.runtime binds only the consumed projection",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_ndu_binding_is_rejected"
+            }
+          ],
+          "designOperation": "bind_ndu_plan_evaluation_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        },
+        {
+          "operation": "finalize_plan",
+          "nativeSymbol": "codex_hepta_control_plane::finalize_plan",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "GlobalStateSnapshotV1",
+            "PreparedPlanInputV1",
+            "NduPlanEvaluationV1",
+            "current monotonic time"
+          ],
+          "outputs": [
+            "FeasiblePlanReceiptV1"
+          ],
+          "state": "source_implemented",
+          "authority": "deny_all",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "evaluation_must_cover_exact_prepared_candidate_set"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "evaluation_policy_is_frozen_before_ndu_evaluation"
+            }
+          ],
+          "designOperation": "finalize_plan",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        },
+        {
+          "operation": "request_execution_grants",
+          "nativeSymbol": "codex_hepta_control_plane::request_execution_grants",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+          "inputs": [
+            "current GlobalStateSnapshotV1",
+            "PreparedPlanInputV1",
+            "FeasiblePlanReceiptV1",
+            "current monotonic time"
+          ],
+          "outputs": [
+            "GrantRequestSetV1"
+          ],
+          "state": "source_implemented_request_only",
+          "authority": "deny_all",
+          "nonClaim": "GrantRequestSetV1 is not a capability or execution acknowledgement",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "changed_configuration_invalidates_prepared_plan"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_candidate_payload_is_rejected_before_grant_request"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "tampered_candidate_operation_resource_or_owner_is_rejected"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+              "symbol": "grant_request_revalidates_snapshot_masks_and_digest"
+            }
+          ],
+          "designOperation": "request_execution_grants",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        },
+        {
+          "operation": "PlannerJournalV1",
+          "nativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
+          "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+          "inputs": [
+            "snapshot, decision, selection and revocation records"
+          ],
+          "outputs": [
+            "bounded hash-chain bytes",
+            "selected plan projection"
+          ],
+          "state": "source_implemented_owner_local_durability_reference",
+          "authority": "none",
+          "nonClaim": "not an activated production store or external-effect ledger",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "hash_chain_round_trips_and_preserves_selected_pointer"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "truncation_and_tampering_fail_closed"
+            },
+            {
+              "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+              "symbol": "revocation_clears_selection_and_prevents_reselection"
+            }
+          ],
+          "designOperation": "PlannerJournalV1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourcePathExists": true
+        }
+      ],
+      "canonicalDomainContracts": [
+        "DomainRead::global_state_snapshotV1",
+        "DomainRead::optimization_decisionV1"
+      ],
+      "ownerLocalTypes": [
+        "GlobalStateSnapshotV1",
+        "PreparedPlanInputV1",
+        "NduPlanEvaluationV1",
+        "FeasiblePlanReceiptV1",
+        "GrantRequestSetV1",
+        "PlannerJournalEntryV1"
+      ],
+      "completion": {
+        "specification": "complete",
+        "nativePlanningKernel": "candidate_implemented",
+        "ownerLocalDurabilityReference": "candidate_implemented",
+        "canonicalExternalProtocolAdmission": "not_established",
+        "productionCaller": "not_established",
+        "productionWriter": "not_established",
+        "exactHeadQualification": "required",
+        "independentAcceptanceState": "not_established",
+        "activationState": "not_established",
+        "releaseState": "not_established"
+      },
+      "laneId": "LANE-D-OBJECTIVE-VALUE",
+      "declaredRoots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceBase": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "sourceObservationRebind": {
+        "ledger": "qualification/module-execution-dossiers/SOURCE_OBSERVATION_REBIND_20261027.json",
+        "record": "control.runtime",
+        "previousMapBlob": "15e2ee01e8b0e625de1345b1eec34857f7c262dc",
+        "scope": "source_navigation_only_no_execution_evidence_transferred"
+      }
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current default source behavior and all original Source declarations are retained. Shared paths identify source locations only; they do not transfer historical execution evidence or imply nominal compatibility.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "collect_snapshot",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::collect_snapshot",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "prepare_plan",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::prepare_plan",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "bind_ndu_plan_evaluation_v1",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "finalize_plan",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::finalize_plan",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "request_execution_grants",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::request_execution_grants",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 5,
+        "operation": "PlannerJournalV1",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+            "mode": "100644",
+            "blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+            "sha256": "fde16aac12ce4e0e88655e7f3a9a58cbba4f6d0ee73c316ec31a2bb94cfbd835",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlannerJournalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+            "mode": "100644",
+            "blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+            "sha256": "fde16aac12ce4e0e88655e7f3a9a58cbba4f6d0ee73c316ec31a2bb94cfbd835",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlannerJournalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "collect_snapshot",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::collect_snapshot",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "collect_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "prepare_plan",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::prepare_plan",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "bind_ndu_plan_evaluation_v1",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "bind_ndu_plan_evaluation_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "finalize_plan",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::finalize_plan",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "finalize_plan",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "request_execution_grants",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::request_execution_grants",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner.rs",
+            "mode": "100644",
+            "blob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+            "sha256": "8c7ea9abf1ef4e1d75bcc78d4fe424aa23c260ccbff07da6ac331495d17833ef",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+            "mode": "100644",
+            "blob": "b5c14129fca00752ce0d0b11115dccdd34137eb2",
+            "sha256": "18619bcc538b06c5dee4df5f222cb94b136b471d7d421c1886616d1abd96b91f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "request_execution_grants",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "28df494d3fd347e99340e108fb05db5567fbc16d",
+                "sha256": "98f129cd425926dc8d3b34faae5a3389515b46922432907ff934a1e6b547ef7e",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+                "mode": "100644",
+                "blob": "50b5e6a532743a47dbd4de91433b897696a1aff3",
+                "sha256": "896258b9589d45a52c7eae0d1b88d86812087d53ec2c9f85fdc947d8090d9c83",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 5,
+        "operation": "PlannerJournalV1",
+        "originalSourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+        "originalNativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+            "mode": "100644",
+            "blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+            "sha256": "fde16aac12ce4e0e88655e7f3a9a58cbba4f6d0ee73c316ec31a2bb94cfbd835",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlannerJournalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+                "mode": "100644",
+                "blob": "0994b9867484d2b19114008f3bf0f725780aee5e",
+                "sha256": "56fe73fc163d67bf0fe1b044e5e9d953e54a0f5ff79ba6634bbbf8c0f7aff8fc",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-control-plane",
+      "object": "41bb75813cc067c408c174fdae2470995800e3b7"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "object": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "object": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "object": "0994b9867484d2b19114008f3bf0f725780aee5e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_source16d_tests.rs",
+      "object": "28df494d3fd347e99340e108fb05db5567fbc16d"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_source16d_v1.rs",
+      "object": "b5c14129fca00752ce0d0b11115dccdd34137eb2"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "object": "50b5e6a532743a47dbd4de91433b897696a1aff3"
+    },
+    {
+      "path": "docs/modules/control.runtime/TECHNICAL.md",
+      "object": "97a38e4e3a9ece8b296ba98cebdca690bf5e2516"
+    }
   ]
 }

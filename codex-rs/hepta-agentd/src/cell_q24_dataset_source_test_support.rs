@@ -100,7 +100,7 @@ pub(crate) fn model(
     })?;
     let bundle = CellCompatibilityBundleV1 {
         artifact_id: cell::id("original-q24-dataset-baseline"),
-        generation: Generation::new(/*value*/ 1)?,
+        generation: Generation::new(1)?,
         components: model.components().clone(),
         rollback_predecessor: None,
         training_lineage: None,
@@ -144,7 +144,7 @@ pub(crate) fn candidate_page_model(
     })?;
     let bundle = CellCompatibilityBundleV1 {
         artifact_id: cell::id("original-q24-page-baseline"),
-        generation: Generation::new(/*value*/ 1)?,
+        generation: Generation::new(1)?,
         components: model.components().clone(),
         rollback_predecessor: None,
         training_lineage: None,
@@ -200,3 +200,7 @@ pub(crate) async fn completed(
     store.close().await;
     Ok((identity, owner))
 }
+
+#[path = "circuit_original_evaluation_task_support_tests.rs"]
+mod original_evaluation;
+pub(crate) use original_evaluation::original_evaluation_source;

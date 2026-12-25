@@ -4,6 +4,10 @@ license.workspace = true
 name = "codex-core"
 version.workspace = true
 
+[features]
+# Explicit historical provider transport contract; the default stays Current.
+source16d-client-v1 = []
+
 [lib]
 name = "codex_core"
 path = "src/lib.rs"
@@ -140,7 +144,6 @@ openssl-sys = { workspace = true, features = ["vendored"] }
 codex-shell-escalation = { workspace = true }
 
 [dev-dependencies]
-time = { workspace = true }
 codex-arg0 = { path = "../arg0" }
 assert_cmd = { workspace = true }
 assert_matches = { workspace = true }
@@ -167,6 +170,7 @@ opentelemetry_sdk = { workspace = true, features = [
 serial_test = { workspace = true }
 tempfile = { workspace = true }
 test-log = { workspace = true }
+time = { workspace = true }
 tracing-opentelemetry = { workspace = true }
 tracing-subscriber = { workspace = true }
 tracing-test = { workspace = true, features = ["no-env-filter"] }
@@ -177,3 +181,8 @@ zstd = { workspace = true }
 [package.metadata.cargo-shear]
 ignored = ["openssl-sys"]
 ignored-paths = ["tests/remote_env_windows/*.rs"]
+
+[[test]]
+name = "source16d_client_original"
+path = "tests/source16d_client_original.rs"
+required-features = ["source16d-client-v1"]

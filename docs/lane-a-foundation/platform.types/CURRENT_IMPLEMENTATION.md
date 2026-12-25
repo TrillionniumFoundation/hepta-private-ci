@@ -105,6 +105,9 @@ issue authority, own product persistence, or claim source completion for the
 three target-only manifest protocols above. Generated language bindings are
 compatibility surfaces, not activation or production-execution evidence.
 
+Library source, generated bindings and conformance oracles do not establish
+product activation or independent acceptance.
+
 ## Verification
 
 Native tests cover bounds, exhaustive identifier grammar/profile substitution,
@@ -127,3 +130,8 @@ manifest protocol requires a native bounded contract, negative conformance
 vectors and a named caller before activation. Separately governed acceptance
 remains required; neither a runtime binding nor a conformance fixture supplies
 those product-owner decisions.
+
+A product owner must provision an authenticated registry generation and a named
+consumer composition. Full consumer compilation, independent semantic review,
+target-host qualification and operator acceptance remain separate requirements;
+the library cannot issue these approvals for itself.

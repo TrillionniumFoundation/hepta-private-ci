@@ -75,17 +75,15 @@ impl LearningArtifactOwnerService {
                 LearningArtifactOwnerServiceError::Host(error) => error,
                 _ => ArtifactOwnerHostError::Indeterminate,
             })?;
-        #[cfg(target_os = "linux")]
-        {
-            if self.original_withdrawal_frontier.is_none() {
-                return Err(ArtifactOwnerHostError::WithdrawalFloorConflict);
-            }
-            Ok(())
+        if self.original_withdrawal_frontier.is_none() {
+            #[cfg(target_os = "linux")]
+            return Err(ArtifactOwnerHostError::WithdrawalFloorConflict);
+            #[cfg(not(target_os = "linux"))]
+            return Err(ArtifactOwnerHostError::Indeterminate);
         }
-        #[cfg(not(target_os = "linux"))]
-        {
-            Err(ArtifactOwnerHostError::Indeterminate)
-        }
+        // Non-Linux activation is possible only through the explicit source
+        // profile; all current default constructors still leave it disabled.
+        Ok(())
     }
 }
 

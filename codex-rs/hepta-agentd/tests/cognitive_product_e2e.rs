@@ -2595,3 +2595,7 @@ async fn seed_verified_agent_memory_with_receipt(
         citation,
     ))
 }
+
+// Keep the complete Source16d cognitive product fixtures independently callable.
+#[path = "support/cognitive_product_e2e_source16d.rs"]
+mod source16d_original;

@@ -1,4 +1,4 @@
-//! Original compact-usage controls using the retained-file observation API.
+//! Original compact-usage controls observing the actual held journal descriptor.
 use super::*;
 use crate::durable_control::tests::held_journal_bytes;
 
@@ -9,9 +9,7 @@ fn usage_delta_rejects_stale_predecessor_and_nonmonotonic_usage_before_append() 
     start(&mut control, "live");
     let terminal = output(NativeRunStatus::Completed, Some(2));
     let settled = control.settle_native("live", terminal).unwrap();
-    let bytes = control
-        .qualification_file_bytes(/*max_bytes*/ 1024 * 1024)
-        .unwrap();
+    let bytes = held_journal_bytes(&control.file).unwrap();
     for (revision, tokens) in [
         (settled.revision - 1, 3),
         (settled.revision, 1),
@@ -29,12 +27,7 @@ fn usage_delta_rejects_stale_predecessor_and_nonmonotonic_usage_before_append() 
             Err(Error::Conflict)
         );
         assert_eq!(control.native_record("live"), Some(&settled));
-        assert_eq!(
-            control
-                .qualification_file_bytes(/*max_bytes*/ 1024 * 1024)
-                .unwrap(),
-            bytes
-        );
+        assert_eq!(held_journal_bytes(&control.file).unwrap(), bytes);
     }
     let delta = Event::RefineUsage {
         request_id: "live".into(),
@@ -53,9 +46,7 @@ fn usage_optimization_does_not_hide_terminal_identity_or_body_mutation() {
     start(&mut control, "live");
     let terminal = output(NativeRunStatus::Completed, /*tokens*/ None);
     let settled = control.settle_native("live", terminal.clone()).unwrap();
-    let bytes = control
-        .qualification_file_bytes(/*max_bytes*/ 1024 * 1024)
-        .unwrap();
+    let bytes = held_journal_bytes(&control.file).unwrap();
     for variant in 0..5 {
         let mut changed = terminal.clone();
         changed.observed_output_tokens = Some(4);
@@ -69,12 +60,7 @@ fn usage_optimization_does_not_hide_terminal_identity_or_body_mutation() {
         }
         assert!(control.settle_native("live", changed).is_err());
         assert_eq!(control.native_record("live"), Some(&settled));
-        assert_eq!(
-            control
-                .qualification_file_bytes(/*max_bytes*/ 1024 * 1024)
-                .unwrap(),
-            bytes
-        );
+        assert_eq!(held_journal_bytes(&control.file).unwrap(), bytes);
     }
 }
 

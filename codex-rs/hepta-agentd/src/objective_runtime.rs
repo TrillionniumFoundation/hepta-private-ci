@@ -25,6 +25,7 @@ use codex_hepta_learning_ledger::RunStartAuthenticationV1;
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::RunStartRecovery;
+use codex_hepta_learning_ledger::RunStartSnapshotV1;
 use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
 use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
@@ -56,12 +57,22 @@ const RUN_START_FILE: &str = "journal.bin";
 #[path = "objective_history.rs"]
 mod history;
 
+#[path = "objective_learning_outbox.rs"]
+mod learning_outbox;
+
+#[path = "objective_learning_source.rs"]
+mod learning_source;
+
 #[cfg(unix)]
 #[path = "objective_run_start_files.rs"]
 mod run_start_files;
 
 #[path = "objective_submission.rs"]
 mod submission;
+
+#[cfg(target_os = "linux")]
+#[path = "objective_run_start_retention.rs"]
+mod run_start_retention;
 
 #[path = "objective_input.rs"]
 mod input;
@@ -81,6 +92,9 @@ pub(crate) struct ObjectiveRuntimeHost {
     profile: ObjectiveAdmissionProfileV1,
     profile_digest: Digest32,
     state: Mutex<ObjectiveHostState>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
 }
 
 struct ObjectiveHostState {
@@ -137,6 +151,8 @@ impl ObjectiveRuntimeHost {
                 highest_sequences,
                 notes_cursor: 0,
             }),
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
         })
     }
 
@@ -148,7 +164,12 @@ impl ObjectiveRuntimeHost {
     ) -> Result<(), AgentdError> {
         // Startup attaches the durable service before App Server readiness.
         // Runtime projection is deferred until the daemon owner admits runs.
-        if !agentd.automation_admission_ready()? {
+        let ready = if agentd.circuit_task_enabled() {
+            agentd.objective_admission_ready()?
+        } else {
+            agentd.automation_admission_ready()?
+        };
+        if !ready {
             return Ok(());
         }
         let desktop = agentd.desktop_objective.get().is_some();
@@ -171,6 +192,11 @@ impl ObjectiveRuntimeHost {
                 continue;
             }
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
+                if agentd.circuit_task_enabled() {
+                    // The original Circuit owners recover their handoff on an
+                    // authenticated retry; do not project an App Server run.
+                    continue;
+                }
                 // A missing composition must not bypass Production through
                 // startup replay. Admission and recovery use the same profile.
                 if !desktop {
@@ -294,12 +320,13 @@ fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, Agentd
     Ok(bytes)
 }
 
-fn objective_payload(
+pub(crate) fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
     current_generation: u64,
 ) -> Result<Vec<u8>, AgentdError> {
     if body.spawn_generation != identity.spawn_generation
+        || body.spawn_generation == 0
         || body.objective_revision == 0
         || body.authority_epoch == 0
         || current_generation == 0
@@ -368,18 +395,35 @@ fn objective_claims(
     })
 }
 
-fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
+pub(crate) fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
     let mut bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     Digest32::of_bytes(&bytes)
 }
 
-fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest32 {
+pub(crate) fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest32 {
     let mut bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     bytes.extend_from_slice(&identity.spawn_generation.to_be_bytes());
     bytes.extend_from_slice(&current_generation.to_be_bytes());
     Digest32::of_bytes(&bytes)
+}
+
+/// Check the original publisher's Running generation, independently of the
+/// Cell/model generation. This data binding does not authenticate the record;
+/// callers must retain their original session, physical and trust checks.
+pub(crate) fn run_start_matches_original_publisher(
+    identity: &AgentdIdentity,
+    snapshot: &RunStartSnapshotV1,
+) -> bool {
+    identity.spawn_generation != 0
+        && identity
+            .spawn_generation
+            .checked_add(/*rhs*/ 1)
+            .is_some_and(|running_generation| {
+                snapshot.generation == running_generation
+                    && snapshot.fence_digest == objective_fence(identity, running_generation)
+            })
 }
 
 fn parse_digest(value: &str, field: &'static str) -> Result<Digest32, AgentdError> {
@@ -391,7 +435,7 @@ fn parse_digest(value: &str, field: &'static str) -> Result<Digest32, AgentdErro
     Ok(digest)
 }
 
-fn run_start_binding(identity: &AgentdIdentity, profile_digest: Digest32) -> Digest32 {
+pub(crate) fn run_start_binding(identity: &AgentdIdentity, profile_digest: Digest32) -> Digest32 {
     let mut bytes = b"hepta:agentd:objective-run-start-owner:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     bytes.extend_from_slice(profile_digest.as_array());
@@ -511,7 +555,7 @@ fn require_replay_admission(
     }
 }
 
-fn authentication_is_current(
+pub(crate) fn authentication_is_current(
     record: &RunStartRecordV1,
     trust: &TextTrust,
     identity: &AgentdIdentity,

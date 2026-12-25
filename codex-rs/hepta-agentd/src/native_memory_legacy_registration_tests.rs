@@ -75,6 +75,9 @@ async fn legacy_installation_requires_no_admitted_run_and_runtime_drop_closes_li
         .await
         .unwrap();
     drop(lifetime);
+    // The child token itself does not cancel its parent. In this original
+    // current-thread test, the required factory has not been polled again yet.
+    assert!(!runtime.is_cancelled());
     assert!(f.registration.host().is_err());
     assert!(host.prepare_read("run.current", query.clone()).is_err());
     assert!(owner.read(query).await.is_err());

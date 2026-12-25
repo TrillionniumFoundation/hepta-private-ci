@@ -1,18 +1,12 @@
 name: Hepta architecture convergence
-
 on:
-  # Always report a terminal identity check; select expensive boundaries below.
-  # Workflow-level path skipping can leave a required check permanently pending.
-  pull_request:
-  workflow_dispatch:
-
+  pull_request: null
+  workflow_dispatch: null
 permissions:
   contents: read
-
 concurrency:
-  group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: hepta-architecture-convergence::${{ github.event.pull_request.head.repo.full_name || github.repository }}::${{ github.event.pull_request.number || github.ref_name }}::${{ github.event.pull_request.head.sha || 'manual' }}
   cancel-in-progress: true
-
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -21,12 +15,11 @@ env:
   CARGO_BUILD_JOBS: "2"
   CARGO_PROFILE_TEST_DEBUG: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
-
 jobs:
   qualification:
     name: Architecture convergence (${{ matrix.lane }})
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -180,16 +173,40 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_merge_identity_records
+      - name: Cell Split signed observer and target-matrix rejection regressions
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-target-matrix-rejections.json" --minimum-tests 4 -- python3 -m unittest -v scripts.tests.test_hepta_cell_split_target_matrix_security
       - name: Prepare native prerequisites
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
-          sudo sysctl -w kernel.unprivileged_userns_clone=1
-          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          fi
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config libdbus-1-dev
+      - name: Qualify distro AppArmor Bubblewrap userns profile
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          test "$(sysctl -n kernel.unprivileged_userns_clone)" = 1
+          before="$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)"
+          test "$before" = 1
+          sudo apt-get install -y apparmor-profiles apparmor-utils
+          distro_profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          test -r "$distro_profile"
+          sudo install -m 0644 "$distro_profile" /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          test "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)" = "$before"
+          # Real user and network namespace operations, no mock or elevation
+          # of the E2E process. Fail closed before any expensive compilation.
+          bwrap --unshare-user --unshare-net --uid 0 --gid 0 \
+            --ro-bind / / --dev-bind /dev /dev --proc /proc \
+            /bin/true
+          printf 'AppArmor userns restriction remains %s; confined bwrap smoke passed\n' "$before" \
+            | tee "$RUNNER_TEMP/hepta-command-records/bwrap-apparmor.log"
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
         if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
       - name: Expose DotSlash for existing integration tests
@@ -198,7 +215,7 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - name: Resolve verified V8 artifacts
         if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         env:
@@ -218,17 +235,35 @@ jobs:
           if [ "$locked_status" -eq 0 ]; then
             exit 0
           fi
-          echo "::error::Cargo.lock differs from the exact candidate manifests"
+          echo "::error::Locked Cargo metadata failed; this alone does not establish lockfile drift (see resolver/transport diagnostics)"
           set +e
           cargo metadata --offline --format-version=1 >/dev/null
           offline_status=$?
+          git diff --quiet -- Cargo.lock
+          drift_status=$?
           set -e
           git diff -- Cargo.lock
           git checkout -- Cargo.lock
           if [ "$offline_status" -ne 0 ]; then
-            echo "::warning::offline resolver could not fully materialize cached dependencies; source checkout restored"
+            echo "::error::Cargo metadata lock verification unresolved: online and offline resolution failed; inspect resolver output (no lock drift inference)"
+          elif [ "$drift_status" -eq 1 ]; then
+            echo "::error::Cargo.lock differs from the exact candidate manifests"
+          elif [ "$drift_status" -eq 0 ]; then
+            echo "::error::Cargo metadata --locked failed with no observed Cargo.lock drift; inspect resolver output"
+          else
+            echo "::error::Cargo diff could not be checked; source qualification is unresolved"
           fi
           exit "$locked_status"
+      - name: Neuron legacy Tick production denial and mechanism parity
+        if: steps.execution.outputs.run_native == 'true'
+        run: |
+          set -euo pipefail
+          # This external integration test links an ordinary non-cfg(test)
+          # Neuron library; the unit reference path cannot qualify product use.
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-neuron -- --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/neuron-legacy-non-test-deny.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-neuron --test legacy_tick_non_test_gate -- --nocapture --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/neuron-reference-parity.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-neuron --lib runtime::tests -- --nocapture --test-threads=1
+          cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-neuron --all-targets -- -D warnings
       - name: Inference owner regressions and streaming digest
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
         run: |
@@ -242,6 +277,13 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/operations.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operations
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/automation-owner.json" --minimum-tests 43 -- just test --locked -p codex-hepta-automation --lib --status-level pass
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/retirement.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-automation --test retirement_recovery
+      - name: Cell Split reference anti-replay and rollback qualification
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        run: |
+          set -euo pipefail
+          # This is fixture-only recovery validation, NOT production authorization.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-reference-recovery.json" --minimum-tests 3 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --lib cell_split::tests:: -- --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/scope-lane-incremental-wal.json" --minimum-tests 5 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane --lib scope_lane_wal -- --test-threads=1
       - name: Module lifecycle generations and migration rollback
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
         run: |
@@ -310,8 +352,6 @@ jobs:
           # Independent owner lanes remain in force; do not repeat their gates.
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/derived.json" -- python3 scripts/hepta-module-docs.py refresh-derived --check
       - name: Retain advisory candidate Git transport observation
-        # Network ambiguity is retained as unknown and never claims write denial.
-        # Live branch protection and independent authority remain separate gates.
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -353,7 +393,6 @@ jobs:
           path: ${{ runner.temp }}/hepta-command-records/*
           if-no-files-found: error
           retention-days: 30
-
   required:
     name: Architecture required
     if: ${{ !cancelled() }}

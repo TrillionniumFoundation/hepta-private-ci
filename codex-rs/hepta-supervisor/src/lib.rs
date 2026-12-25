@@ -4,6 +4,7 @@
 
 mod authority_bundle;
 mod authority_signer;
+mod cell_split;
 mod control;
 mod control_admission;
 mod daemon;
@@ -77,6 +78,22 @@ pub use authority_signer::load_signing_key_from_fd;
 pub use authority_signer::load_signing_key_from_path;
 pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
+pub use cell_split::CellSplitArtifactCasReceiptV1;
+pub use cell_split::CellSplitCnsRouteOwnerV1;
+pub use cell_split::CellSplitExecutionErrorV1;
+pub use cell_split::CellSplitExecutionOwnerV1;
+pub use cell_split::CellSplitGenerationFenceOwnerV1;
+pub use cell_split::CellSplitGenerationFenceReceiptV1;
+pub use cell_split::CellSplitLedgerReceiptV1;
+pub use cell_split::CellSplitLedgerV1;
+pub use cell_split::CellSplitMigrationReceiptV1;
+pub use cell_split::CellSplitPhaseV1;
+pub use cell_split::CellSplitPlanV1;
+pub use cell_split::CellSplitRollbackReceiptV1;
+pub use cell_split::CellSplitRouteCutoverReceiptV1;
+pub use cell_split::CellSplitSnapshotReceiptV1;
+pub use cell_split::CellSplitStateMigrationOwnerV1;
+pub use cell_split::FileCellSplitArtifactCasV1;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
 #[cfg(all(feature = "qualification", unix))]
@@ -244,3 +261,12 @@ pub use writer_handoff::WriterHandoffPlanV1;
 pub use unix::UnixManagedProcess;
 #[cfg(unix)]
 pub use unix::UnixProcessDriver;
+
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedProcessDriver;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn_with_descriptor;

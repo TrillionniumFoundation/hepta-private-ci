@@ -189,11 +189,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
-      "object": "b52f3ebc421c8975098d119774016ac9865ed7d4"
+      "object": "ba7baf1238745e5f4d0d00dbfe29cda18684e223"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "0f3281dffd3f4ae29957d9583c02bb612a3293e8"
+      "object": "c93cfd523f2ad1203f8c4a8f8abf74f2cae76d72"
     },
     {
       "path": "codex-rs/hepta-memory-federation",
@@ -209,15 +209,19 @@
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-      "object": "58a6b45bc4608a02aca28fb90f5539658b124cbf"
+      "object": "62d473f016b2eca3126adaa56900662ef1e90a66"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
-      "object": "58536180be5b384014877c431abae3eb8267fb15"
+      "object": "60435202567485dc1af96385638162723122ff48"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_source16d_tests.rs",
+      "object": "a09bacf53750dfce4e951902ebafe11e356013f8"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
-      "object": "cebd00d0fdde9809e7ed2375678df2d65def5322"
+      "object": "eb423f9f2e1610b9714c0a1ebe91a45b9f04e3dc"
     },
     {
       "path": "docs/modules/memory.federation/TECHNICAL.md",
@@ -254,5 +258,846 @@
       "scope": "In-process protocol fixtures; earlier full 288-target timeout remains failed"
     }
   ],
-  "qualificationObservationBoundary": "Each receipt applies only to its recorded frozen source and selected cases. No transfer to current source, final composition, production execution, independent acceptance, activation or release. Receipt paths are relative to the retained ci-22661-20261210 audit directory."
+  "qualificationObservationBoundary": "Each receipt applies only to its recorded frozen source and selected cases. No transfer to current source, final composition, production execution, independent acceptance, activation or release. Receipt paths are relative to the retained ci-22661-20261210 audit directory.",
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+        "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "memory.federation",
+      "owner": "cognitive-platform",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/memory.federation/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "in_process_source_composed_final_composition_pending",
+      "productionWriterState": "not_applicable_read_only",
+      "operations": [
+        {
+          "operation": "execute_once",
+          "nativeSymbol": "execute_once",
+          "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "state": "source_hardened_scoped_observations_separate",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "execute_once",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [
+            "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+            "codex-rs/hepta-agentd/src/runtime.rs",
+            "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
+          ],
+          "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
+        },
+        {
+          "operation": "observe_cancellation",
+          "nativeSymbol": "observe_cancellation",
+          "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "state": "source_hardened_scoped_observations_separate",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-memory-federation/src/v2_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "observe_cancellation",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Qualify the exact final composed source and merge candidate. The recorded 825 native and 16 wire cases are separate frozen observations, not a final-tree pass.",
+        "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic and security review",
+        "multi-host authenticated transport qualification when federation crosses a process or host boundary",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "headAttestation": {
+        "candidateHead": "662cf8320c887f5a4a9897d9df2957b8a1f9f699",
+        "candidateTree": "250fb91c7a2b327c250c59eedb4d7c511dff1cfd",
+        "headMeaning": "mapped source navigation at the recorded integration candidate; not a current-main or execution-pass assertion",
+        "status": "scoped_prerequisites_observed_final_composition_open",
+        "scope": [
+          "remote_response_field_binding",
+          "cross_query_response_replay_protection",
+          "authority_lifetime_ceiling",
+          "preflight_live_authority_fence",
+          "post_io_authority_revalidation",
+          "interruptible_single_attempt_transport",
+          "explicit_product_coverage",
+          "agentd_product_runtime_composition",
+          "legacy_product_path_retirement_boundary",
+          "bounded_final_model_input_revalidation",
+          "adversarial_race_integrity_tests",
+          "exact_scope_same_snapshot_owner_data_frontier",
+          "prefix_sensitive_item_order_binding",
+          "partial_empty_preservation",
+          "product_v2_only_attachment_api_guard",
+          "legacy_v2_runtime_downgrade_prohibited",
+          "one_peer_engine_multi_peer_product_orchestrator_ownership",
+          "in_process_v2_contract_not_claimed_as_cross_host_wire",
+          "module_doc_and_dossier_projection_sync",
+          "same_owner_capability_batch_final_revalidation",
+          "local_frontier_count_not_remote_cut_witness",
+          "exact_head_and_full_synthetic_merge_same_suite",
+          "current_main_head_resolved_at_merge_qualification",
+          "current_main_generated_index_preservation",
+          "candidate_or_exact_observation_source_identity",
+          "physical_http_final_use_guard_before_dispatch",
+          "post_batch_final_use_expiry_recheck",
+          "bounded_concurrent_peer_fanout_one_global_horizon",
+          "peer_truncation_and_owner_candidate_omission_visibility",
+          "typed_failure_coverage_bound_to_result_and_attachment",
+          "dispatch_contract_aligned_final_use_revocation_semantics"
+        ],
+        "productCallsites": [
+          "codex-rs/hepta-agentd/src/runtime.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "codex-rs/app-server/src/lib.rs"
+        ],
+        "evidencePaths": [
+          ".github/workflows/memory-federation-v2-final-verify.yml",
+          "codex-rs/hepta-memory-federation/src/v2.rs",
+          "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+          "docs/modules/memory.federation/TECHNICAL.md",
+          "docs/modules/memory.federation/V2_HARDENING.md",
+          "qualification/memory-federation/FINAL_V2_VERIFICATION.md",
+          "qualification/module-execution-dossiers/detail/memory.federation.md",
+          "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "codex-rs/hepta-memory/src/cognitive_federation.rs",
+          "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
+          "docs/modules/MODULE_DOCS.json",
+          "qualification/module-execution-dossiers/DETAILS.json",
+          "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+          "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
+        ],
+        "note": "Frozen execution observations are separate. Product cancellation safety uses host future-drop propagation; explicit receipt attribution remains open. No cross-host transport, productExecutionProved, acceptance, activation or release is claimed.",
+        "metadataOnlyPaths": [
+          "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+          "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
+        ],
+        "kind": "current_source_navigation",
+        "historicalCandidate": {
+          "candidateBranch": "fix/memory-federation-v2-closure-20260920",
+          "baseCommit": "a74246c4d7657d4c6b09fc50c41f1d715ace5e0e",
+          "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
+          "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
+          "meaning": "historical unqualified candidate; not current main and not renewed execution evidence"
+        }
+      },
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-memory-federation",
+        "codex-rs/hepta-memory-federation-wire",
+        "codex-rs/hepta-memory-federation/src/v2.rs",
+        "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+        "docs/modules/memory.federation/TECHNICAL.md"
+      ],
+      "productCallers": [
+        {
+          "sourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+          "nativeSymbol": "attach_federation_after_generation_fence",
+          "state": "local_registered_owner_composition_not_cross_host_authentication"
+        },
+        {
+          "sourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "nativeSymbol": "CombinedCognitiveEphemeralContributor",
+          "state": "final_use_revalidated_local_owner_federation"
+        }
+      ],
+      "sourceObjects": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "object": "b52f3ebc421c8975098d119774016ac9865ed7d4"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime.rs",
+          "object": "0f3281dffd3f4ae29957d9583c02bb612a3293e8"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation",
+          "object": "0dbad90233ad86eb46cca05bcbeb630fe8f78a9f"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation-wire",
+          "object": "ae1d665544f8cb97cd732ae9a8d79cd6e7c31739"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "object": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+          "object": "58a6b45bc4608a02aca28fb90f5539658b124cbf"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "object": "58536180be5b384014877c431abae3eb8267fb15"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+          "object": "cebd00d0fdde9809e7ed2375678df2d65def5322"
+        },
+        {
+          "path": "docs/modules/memory.federation/TECHNICAL.md",
+          "object": "d8480148c59d6bd05cb9836e25eb413df3805f51"
+        }
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "qualificationObservations": [
+        {
+          "kind": "scoped_native_execution",
+          "head": "78c7abc4debf870826a0dd74a92e2c469fe75079",
+          "tree": "bc38eb6fab4e58d6dd99cc1716e8468fbb679c33",
+          "passed": 825,
+          "originalIgnored": 14,
+          "activeSkipped": 0,
+          "retries": 0,
+          "packageCount": 5,
+          "strictPackageCount": 6,
+          "executionReceiptSha256": "bfc22250527542346164829a5a101909089ef5f53da696032ae6facbdf3ebc09",
+          "handoff": "memory-federation-61520-review-v1/adaptation-v1/final-qualified-handoff-v1/HANDOFF.json",
+          "handoffSha256": "eacb514e33d3a2409ba6f5ffa0337ddc3ffdfe040ba16b83376687ed3f4ff5dc",
+          "scope": "Five-package normal cohort and six-package all-targets -D warnings; Agentd/AppServer check is not full AppServer tests; legacy 35 and worker 149 overlap"
+        },
+        {
+          "kind": "scoped_wire_bazel_execution",
+          "head": "526e420820e41746a279c116a443fe9ebc8fd9b3",
+          "tree": "cf0ca15d60787ed05638a6665d78ae22845382d5",
+          "passed": 16,
+          "activeSkipped": 0,
+          "retries": 0,
+          "lintTargets": 3,
+          "receipt": "memory-federation-61520-review-v1/adaptation-v1/wire-bazel-qualified-targets-v1/RESULT.json",
+          "receiptSha256": "6365fe8e1e7f9dc08c933c60b33ab9e8bd7fd9bb033995c096df82b66c575b36",
+          "scope": "In-process protocol fixtures; earlier full 288-target timeout remains failed"
+        }
+      ],
+      "qualificationObservationBoundary": "Each receipt applies only to its recorded frozen source and selected cases. No transfer to current source, final composition, production execution, independent acceptance, activation or release. Receipt paths are relative to the retained ci-22661-20261210 audit directory."
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "fd6d8d3fcd9aee36711381adf74b6ba7162cda1b",
+        "tree": "755e3264fb49a7fedf56a4d2a77befca7af8c384"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "memory.federation",
+      "owner": "cognitive-platform",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/memory.federation/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "composed_candidate_pending_execution",
+      "productionWriterState": "not_applicable_read_only",
+      "operations": [
+        {
+          "operation": "execute_once",
+          "nativeSymbol": "execute_once",
+          "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "state": "source_hardened_candidate_pending_execution",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "execute_once",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [
+            "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+            "codex-rs/hepta-agentd/src/runtime.rs",
+            "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
+          ],
+          "sourceBlob": "760d972ef2adec706a2cbeada5727a1c379f2e4d"
+        },
+        {
+          "operation": "observe_cancellation",
+          "nativeSymbol": "observe_cancellation",
+          "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "state": "source_hardened_candidate_pending_execution",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-memory-federation/src/v2_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "observe_cancellation",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "760d972ef2adec706a2cbeada5727a1c379f2e4d"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Run exact-current-head focused/package/product-composition/all-target/strict-lint checks and deterministic merge-candidate checks; fix any defect before changing productExecutionProved.",
+        "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic and security review",
+        "multi-host authenticated transport qualification when federation crosses a process or host boundary",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "headAttestation": {
+        "candidateBranch": "fix/memory-federation-v2-closure-20260920",
+        "baseCommit": "a74246c4d7657d4c6b09fc50c41f1d715ace5e0e",
+        "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
+        "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
+        "headMeaning": "current_main_merged canonical_v2 integrity ordered_prefix partial_empty live_authority interruptible_transport concurrent_product_fanout typed_failure_coverage peer_omission_visibility batch_final_use post_batch_expiry_recheck physical_http_final_use_guard current_verifier_and_generated_indexes",
+        "status": "pending_exact_current_head_and_merge_candidate_execution",
+        "scope": [
+          "remote_response_field_binding",
+          "cross_query_response_replay_protection",
+          "authority_lifetime_ceiling",
+          "preflight_live_authority_fence",
+          "post_io_authority_revalidation",
+          "interruptible_single_attempt_transport",
+          "explicit_product_coverage",
+          "agentd_product_runtime_composition",
+          "legacy_product_path_retirement_boundary",
+          "bounded_final_model_input_revalidation",
+          "adversarial_race_integrity_tests",
+          "exact_scope_same_snapshot_owner_data_frontier",
+          "prefix_sensitive_item_order_binding",
+          "partial_empty_preservation",
+          "product_v2_only_attachment_api_guard",
+          "legacy_v2_runtime_downgrade_prohibited",
+          "one_peer_engine_multi_peer_product_orchestrator_ownership",
+          "in_process_v2_contract_not_claimed_as_cross_host_wire",
+          "module_doc_and_dossier_projection_sync",
+          "same_owner_capability_batch_final_revalidation",
+          "local_frontier_count_not_remote_cut_witness",
+          "exact_head_and_full_synthetic_merge_same_suite",
+          "current_main_head_resolved_at_merge_qualification",
+          "current_main_generated_index_preservation",
+          "candidate_or_exact_observation_source_identity",
+          "physical_http_final_use_guard_before_dispatch",
+          "post_batch_final_use_expiry_recheck",
+          "bounded_concurrent_peer_fanout_one_global_horizon",
+          "peer_truncation_and_owner_candidate_omission_visibility",
+          "typed_failure_coverage_bound_to_result_and_attachment",
+          "dispatch_contract_aligned_final_use_revocation_semantics"
+        ],
+        "productCallsites": [
+          "codex-rs/hepta-agentd/src/runtime.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "codex-rs/app-server/src/lib.rs"
+        ],
+        "evidencePaths": [
+          ".github/workflows/memory-federation-v2-final-verify.yml",
+          "codex-rs/hepta-memory-federation/src/v2.rs",
+          "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+          "docs/modules/memory.federation/TECHNICAL.md",
+          "docs/modules/memory.federation/V2_HARDENING.md",
+          "qualification/memory-federation/FINAL_V2_VERIFICATION.md",
+          "qualification/module-execution-dossiers/detail/memory.federation.md",
+          "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "codex-rs/hepta-memory/src/cognitive_federation.rs",
+          "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
+          "docs/modules/MODULE_DOCS.json",
+          "qualification/module-execution-dossiers/DETAILS.json",
+          "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+          "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
+        ],
+        "note": "sourceBase uses candidate_or_exact_observation_v1 and is bound to the frozen current-main merge candidate. The candidate includes current main, exact-scope same-snapshot owner data frontier, ordered prefix-sensitive response integrity, Partial+[] preservation, live pre/post-I/O authority, interruptible single-attempt transport, concurrent bounded product peer fan-out under one global horizon, deterministic aggregation, explicit peer truncation and owner-candidate omission, typed discovery/deadline-authority/integrity/transport failure coverage bound into result/attachment evidence, V2-only product attachment, batch final-use revalidation, a fresh post-batch wall-clock check that rejects capability expiry crossing or clock regression before provider transport entry, and dispatch-contract-aligned revocation semantics. Product cancellation safety currently relies on the host dropping the contributor future through its turn cancellation token; explicit canonical cancellation receipt attribution remains a repository-controlled observability gap. productExecutionProved, independent acceptance, activation and release remain false until executable and external gates pass.",
+        "metadataOnlyPaths": [
+          "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+          "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
+        ]
+      },
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-memory-federation"
+      ],
+      "productCallers": [
+        {
+          "sourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+          "nativeSymbol": "attach_federation_after_generation_fence",
+          "state": "local_registered_owner_composition_not_cross_host_authentication"
+        },
+        {
+          "sourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "nativeSymbol": "CombinedCognitiveEphemeralContributor",
+          "state": "final_use_revalidated_local_owner_federation"
+        }
+      ],
+      "sourceObjects": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "object": "8fd6d6b52e1ff6f16fa61f74cc5952852b30d7d5"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime.rs",
+          "object": "28ce06434e6d0ab97e8da925211c50a9c094471b"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation",
+          "object": "88ef08d87dcf6d98372fff8d514adafbe19829a7"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "object": "760d972ef2adec706a2cbeada5727a1c379f2e4d"
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+          "object": "040cc8abbd8414e4df9127ffd17069c4cec12c95"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+          "object": "4c2061eb540bb19267e0c4af1d3b9453dd403a16"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+          "object": "1f4fde2d3b69214b6a681d3e18a64578b9931aa2"
+        },
+        {
+          "path": "docs/modules/memory.federation/TECHNICAL.md",
+          "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
+        }
+      ],
+      "sourceObservationRebind": {
+        "ledger": "qualification/module-execution-dossiers/SOURCE_OBSERVATION_REBIND_20261027.json",
+        "record": "memory.federation",
+        "previousMapBlob": "15ac734cf551d8c976cb7e8a00db378554c5d1d0",
+        "scope": "source_navigation_only_no_execution_evidence_transferred"
+      },
+      "mappingSourceIdentityMode": "exact_blob"
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Historical head/qualification records remain scoped to their original commits. Neither a source-only rebind nor this map merge promotes them to current execution evidence; cancellation and transport gaps stay explicit.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "execute_once",
+        "originalSourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+        "originalNativeSymbol": "execute_once",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "execute_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d473f016b2eca3126adaa56900662ef1e90a66",
+                "sha256": "ce8231db62b4ec158f8ac04a5ebdd6be8c7b8444f4606aad18dde0d7cb54299b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_runtime_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "a09bacf53750dfce4e951902ebafe11e356013f8",
+                "sha256": "521f0435e31d2c2b040a7cce43d7ad87a3d53ba07ee09ad02a1f4bee753737e5",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+                "mode": "100644",
+                "blob": "eb423f9f2e1610b9714c0a1ebe91a45b9f04e3dc",
+                "sha256": "f71eb4099465758ef5da9a5a492b4c45b187989b4852084540aeb07a90322283",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "execute_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "observe_cancellation",
+        "originalSourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+        "originalNativeSymbol": "observe_cancellation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "observe_cancellation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d473f016b2eca3126adaa56900662ef1e90a66",
+                "sha256": "ce8231db62b4ec158f8ac04a5ebdd6be8c7b8444f4606aad18dde0d7cb54299b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "observe_cancellation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+        "originalNativeSymbol": "attach_federation_after_generation_fence",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-agentd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "c93cfd523f2ad1203f8c4a8f8abf74f2cae76d72",
+            "sha256": "191b17816608f26530a5cb90a84bbac9fde6c7581ff243f02d303c64d28bcf6e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "attach_federation_after_generation_fence",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-agentd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "c93cfd523f2ad1203f8c4a8f8abf74f2cae76d72",
+            "sha256": "191b17816608f26530a5cb90a84bbac9fde6c7581ff243f02d303c64d28bcf6e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "attach_federation_after_generation_fence",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 1,
+        "operation": null,
+        "originalSourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "originalNativeSymbol": "CombinedCognitiveEphemeralContributor",
+        "actualLocations": [
+          {
+            "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+            "mode": "100644",
+            "blob": "ba7baf1238745e5f4d0d00dbfe29cda18684e223",
+            "sha256": "05efc805bb0094bc293bea83e543188ef1cb3ca81acb7fbab497272731dc1ba6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CombinedCognitiveEphemeralContributor",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+            "mode": "100644",
+            "blob": "ba7baf1238745e5f4d0d00dbfe29cda18684e223",
+            "sha256": "05efc805bb0094bc293bea83e543188ef1cb3ca81acb7fbab497272731dc1ba6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CombinedCognitiveEphemeralContributor",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "execute_once",
+        "originalSourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+        "originalNativeSymbol": "execute_once",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "execute_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d473f016b2eca3126adaa56900662ef1e90a66",
+                "sha256": "ce8231db62b4ec158f8ac04a5ebdd6be8c7b8444f4606aad18dde0d7cb54299b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_runtime_source16d_tests.rs",
+                "mode": "100644",
+                "blob": "a09bacf53750dfce4e951902ebafe11e356013f8",
+                "sha256": "521f0435e31d2c2b040a7cce43d7ad87a3d53ba07ee09ad02a1f4bee753737e5",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+                "mode": "100644",
+                "blob": "eb423f9f2e1610b9714c0a1ebe91a45b9f04e3dc",
+                "sha256": "f71eb4099465758ef5da9a5a492b4c45b187989b4852084540aeb07a90322283",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "observe_cancellation",
+        "originalSourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
+        "originalNativeSymbol": "observe_cancellation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+            "mode": "100644",
+            "blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+            "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "observe_cancellation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d473f016b2eca3126adaa56900662ef1e90a66",
+                "sha256": "ce8231db62b4ec158f8ac04a5ebdd6be8c7b8444f4606aad18dde0d7cb54299b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+        "originalNativeSymbol": "attach_federation_after_generation_fence",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-agentd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "c93cfd523f2ad1203f8c4a8f8abf74f2cae76d72",
+            "sha256": "191b17816608f26530a5cb90a84bbac9fde6c7581ff243f02d303c64d28bcf6e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "attach_federation_after_generation_fence",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 1,
+        "operation": null,
+        "originalSourcePath": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "originalNativeSymbol": "CombinedCognitiveEphemeralContributor",
+        "actualLocations": [
+          {
+            "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+            "mode": "100644",
+            "blob": "ba7baf1238745e5f4d0d00dbfe29cda18684e223",
+            "sha256": "05efc805bb0094bc293bea83e543188ef1cb3ca81acb7fbab497272731dc1ba6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CombinedCognitiveEphemeralContributor",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ]
 }

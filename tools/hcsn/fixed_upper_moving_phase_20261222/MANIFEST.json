@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-phase.release-manifest.v1",
+  "scope": "single-cell exact-boundary/RK4 deterministic reference and qualification; no training",
+  "qualification_job_id": "1a2a1199a03-d253-f5dd",
+  "artifact_identity_job_id": "1a2a1227e05-d253-f77e",
+  "source_files_verified": 4,
+  "arrays_verified": 42,
+  "qualified_source_dependencies": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_moving_phase_20261222/qualify.py": "99cadd7cfaa1271a21c3932afefc3912ea26861e8ff65685c37bd3fbb3f94e12"
+  },
+  "files": {
+    "ATTEMPTS.json": {
+      "bytes": 3590,
+      "sha256": "e8a99c27d7198eae33dc7cbba7ffb33b8bc102dc3b5bec5dda83d57bb34de82a"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 17481,
+      "sha256": "e471e8b9fdc3fd1ae87ae7ced0d6ac77df3304952b0d2865022783994752f947"
+    },
+    "QUALIFICATION.npz": {
+      "bytes": 14437,
+      "sha256": "b1914905d12621eb18da5f688f295c3c495bbbf1a23daab01a7edb7aa12103d5"
+    },
+    "README.md": {
+      "bytes": 5184,
+      "sha256": "e31d5a01da900be24a6e6d2ffeda565e9de5c483788f4bef9cfdb3627d4d332e"
+    },
+    "THEORY.md": {
+      "bytes": 17811,
+      "sha256": "395e6c0f90c53e8432c5f4b46f338a33223a31ad3eb5a4d331004a24a0697854"
+    },
+    "moving.py": {
+      "bytes": 12360,
+      "sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095"
+    },
+    "qualify.py": {
+      "bytes": 19474,
+      "sha256": "99cadd7cfaa1271a21c3932afefc3912ea26861e8ff65685c37bd3fbb3f94e12"
+    },
+    "qualify_attempt_1.py.txt": {
+      "bytes": 17733,
+      "sha256": "b8dd462ec8d47754ceb5c7c10d263bf9a783ec7e1ea43db19d51ed5ca698ae51"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 3156,
+      "sha256": "9e37b35c94102d7a3ffc75fc9426c4e78a52de63c7707809eac0ef5ed33d10b4"
+    }
+  },
+  "independent_current_module_review": {
+    "status": "completed",
+    "reviewers": [
+      "temporal_implementation",
+      "root"
+    ],
+    "record": "INDEPENDENT_REVIEW.md",
+    "scope": "read-only mathematical/source review; no independent numerical rerun"
+  },
+  "publication": "Parent/root owns git commit and push; manifest does not assert publication."
+}

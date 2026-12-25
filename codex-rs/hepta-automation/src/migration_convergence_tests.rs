@@ -189,6 +189,10 @@ async fn reopen_persisted_history(displaced: bool, after_rebind: bool) {
         .await
         .expect("persist historical cut");
     pool.close().await;
+    // Preserve the source canonical-path recheck after snapshot creation.
+    let root = root
+        .canonicalize()
+        .expect("canonical private owner root after snapshot");
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner ID");
     let store = AutomationStore::open_root(root.clone(), owner.clone())
         .await

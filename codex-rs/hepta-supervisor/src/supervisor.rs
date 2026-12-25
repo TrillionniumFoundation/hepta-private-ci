@@ -108,16 +108,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                 supervisor.restore_release_state(&agent_id, slot, &record)?;
                 let mut process_fault =
                     supervisor.recover_slot(&agent_id, slot, &record, now).err();
-                // Exact main-process adoption may resolve a newer active release.
-                // Restore that release's Matrix window before orphan recovery can
-                // charge and persist another companion failure.
+                supervisor.recover_restart_budget(&agent_id, slot, now)?;
+                // Main adoption may resolve a release-state crash window.
+                // Restore the companion's window against that final release
+                // before Matrix adoption/degradation can persist another fault.
                 supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
                 if process_fault.is_none() {
                     process_fault = supervisor
                         .recover_matrix_companion(&agent_id, slot, &record, now)
                         .err();
                 }
-                supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
                 supervisor.recover_signed_intent(&agent_id, slot, &record)?;
                 #[cfg(unix)]
@@ -397,7 +397,6 @@ impl<D: ProcessDriver> Supervisor<D> {
             || slot.signed_intent.is_some()
             || slot.restart_pending
             || slot.restart_after_exit
-            || slot.restart_exhausted
             || slot.observed_exit.is_some()
             || slot.exit_lease_removal.is_some()
             || slot.observed_exit_restart_fault.is_some()
@@ -871,9 +870,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.signed_intent = Some(intent.clone());
         if matches!(
             intent.status,
-            SignedIntentStatus::Committed
-                | SignedIntentStatus::RolledBack
-                | SignedIntentStatus::Aborted
+            SignedIntentStatus::Committed | SignedIntentStatus::RolledBack
         ) {
             return Ok(());
         }

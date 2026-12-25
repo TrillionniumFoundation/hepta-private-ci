@@ -1,0 +1,3497 @@
+{
+  "schema": "hepta.hcsn.fixed-H.local-stability.v1",
+  "status": "completed",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+    "fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+    "fixed_upper_closed_loop_20261222/closed_loop.py": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+    "fixed_upper_closed_loop_20261222/STABILITY.md": "aeb93342de928a937f18cc0d252dce3109ed71b4800f9c08958bb9cfda587406",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+    "fixed_upper_stability_20261222/stability_bounds.py": "bad190965afb2613bc3faa698d3c1fde714d16de8bec531c60ed2f11ba276778",
+    "fixed_upper_stability_20261222/local_stability.py": "7cab0538f4be5e80f71bc038b51292401865d6cc5fce97b1c9eb8bf03bf3b73e",
+    "fixed_upper_pilot_20261222/run_seed.py": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+  },
+  "sources_unchanged": true,
+  "environment": {
+    "utc_started": "2026-12-23T03:04:03.969163+00:00",
+    "git_head_at_start": "2daab03912266292353eeac5c3f440cf303e0ce9",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "configuration": [
+    "hepta.hcsn.fixed-H.coupled-ale.closed-loop.research.v1",
+    3,
+    5,
+    [
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ],
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ],
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ]
+    ],
+    [
+      0.05,
+      0.05,
+      0.05
+    ],
+    [
+      0.8,
+      0.8,
+      0.8
+    ],
+    [
+      -1.5,
+      -1.5,
+      -1.5
+    ],
+    1.01,
+    0.8
+  ],
+  "cases": [
+    {
+      "label": "default_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 5,
+        "njev": 5,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 1.1168843627729075e-13,
+        "stationary_rates": [
+          0.6248254861025905,
+          0.6135675149674261,
+          0.5690990199727043
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.022295980004441107,
+              0.007816980509322446,
+              -0.05381231698932076
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.5028053570338944,
+              -0.5162253078425009,
+              -0.5701778958737267
+            ],
+            "residual": [
+              0.0009983678321237033,
+              0.0001157383521100952,
+              -0.007758363428211901
+            ],
+            "stationary_linear_residual": 3.608224830031759e-16
+          },
+          {
+            "boundary": [
+              -0.5018250944738123,
+              -0.5160921459132971,
+              -0.5777389985352702
+            ],
+            "residual": [
+              2.3136540188151145e-06,
+              -3.7451116330355916e-07,
+              -0.00021408297306291235
+            ],
+            "stationary_linear_residual": 6.106226635438361e-16
+          },
+          {
+            "boundary": [
+              -0.5018232393231306,
+              -0.5160920367336902,
+              -0.5779533764450554
+            ],
+            "residual": [
+              1.4711765139452382e-10,
+              -3.3382574482487826e-10,
+              -1.7220950165874882e-07
+            ],
+            "stationary_linear_residual": 6.661338147750939e-16
+          },
+          {
+            "boundary": [
+              -0.5018232395453069,
+              -0.5160920366787515,
+              -0.5779535490295873
+            ],
+            "residual": [
+              1.1102230246251565e-16,
+              -3.3306690738754696e-16,
+              -1.1168843627729075e-13
+            ],
+            "stationary_linear_residual": 4.440892098500626e-16
+          }
+        ],
+        "stationary_banded_solves": 30,
+        "controller_adjoint_solves": 15
+      },
+      "full_state_residual_inf": 1.3211653993039363e-14,
+      "mass_errors": [
+        1.1102230246251565e-16,
+        2.220446049250313e-16,
+        2.220446049250313e-16
+      ],
+      "minimum_mass": 2.0598449682931085e-11,
+      "event_rates": [
+        0.6248254861025906,
+        0.6135675149674247,
+        0.5690990199723963
+      ],
+      "renewal_rate_difference": 3.079758670310184e-13,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9547914429469024,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 7.102221774606868e-16,
+      "eigenvector_condition_2": 452621.3484054473,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          1.0000000000000004,
+          0.0
+        ],
+        [
+          1.0000000000000009,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 3.3306690738754696e-16,
+      "tangent_mass_leakage": 5.480606716350098e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.394965864015985e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 2.7148952072339823e-10,
+        "second_predeclared_scale": {
+          "nominal_step": 1e-05,
+          "actual_steps": [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05
+          ],
+          "forward_evaluations": 120,
+          "mass_scheme": "second-order feasible one-sided",
+          "boundary_scheme": "second-order central",
+          "basis_change_condition_2": 4.4721359549995805,
+          "maximum_scaled_vjp_difference": 6.865576380029091e-11
+        }
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1518988961951304
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3168956245598957
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0642984662268224
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8745733148213052
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.45595109208786144
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.02678119124241271
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 4434,
+        "population_forward_solves": 723,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 30,
+        "reduced_root_controller_adjoint_solves": 15
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.01684037782251835,
+        "jacobian_wall_seconds": 0.014236686984077096,
+        "fd_wall_seconds": 0.6610263020265847,
+        "total_wall_seconds": 0.7039778749458492,
+        "cpu_seconds": 0.69132654
+      }
+    },
+    {
+      "label": "default_near_plus",
+      "input": [
+        0.022360679774997897,
+        0.022360679774997897,
+        0.022360679774997897,
+        0.022360679774997897,
+        0.022360679774997897
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 5,
+        "njev": 5,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 2.1926904736346842e-13,
+        "stationary_rates": [
+          0.6261007407749745,
+          0.6126222537091318,
+          0.5675333737153936
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.023887626378265914,
+              0.00658713497940866,
+              -0.05615892227653885
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.5013634573032679,
+              -0.5174111763040402,
+              -0.5718911410080413
+            ],
+            "residual": [
+              0.0011419359841164933,
+              7.825670607009005e-05,
+              -0.008397791042155878
+            ],
+            "stationary_linear_residual": 9.43689570931383e-16
+          },
+          {
+            "boundary": [
+              -0.500241661672756,
+              -0.5173139937495628,
+              -0.5800553101653448
+            ],
+            "residual": [
+              3.0141843422315517e-06,
+              -4.6125031061272637e-07,
+              -0.00025179133232444695
+            ],
+            "stationary_linear_residual": 6.106226635438361e-16
+          },
+          {
+            "boundary": [
+              -0.5002391859366928,
+              -0.5173138878510842,
+              -0.5803074073186157
+            ],
+            "residual": [
+              2.0747781270813448e-10,
+              -4.635402062191929e-10,
+              -2.402694508907288e-07
+            ],
+            "stationary_linear_residual": 5.828670879282072e-16
+          },
+          {
+            "boundary": [
+              -0.5002391862437104,
+              -0.5173138877739787,
+              -0.5803076481079447
+            ],
+            "residual": [
+              5.551115123125783e-16,
+              -2.220446049250313e-16,
+              -2.1926904736346842e-13
+            ],
+            "stationary_linear_residual": 3.885780586188048e-16
+          }
+        ],
+        "stationary_banded_solves": 30,
+        "controller_adjoint_solves": 15
+      },
+      "full_state_residual_inf": 2.5757174171303632e-14,
+      "mass_errors": [
+        2.220446049250313e-16,
+        2.220446049250313e-16,
+        1.1102230246251565e-16
+      ],
+      "minimum_mass": 2.056361868866118e-11,
+      "event_rates": [
+        0.6261007407749759,
+        0.6126222537091308,
+        0.5675333737147915
+      ],
+      "renewal_rate_difference": 6.020739462542224e-13,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9548001896865845,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 9.172580458651434e-16,
+      "eigenvector_condition_2": 456003.29332184227,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.9999999999999993,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 4.440892098500626e-16,
+      "tangent_mass_leakage": 5.480606716350098e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 7.062327870406967e-18
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 2.751020487830035e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1522629974099006
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3174910514566367
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0644519069257914
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8747318741402497
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.4559712261897884
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.026805634792725925
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2274,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 30,
+        "reduced_root_controller_adjoint_solves": 15
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.015106957871466875,
+        "jacobian_wall_seconds": 0.015306842047721148,
+        "fd_wall_seconds": 0.3225760131608695,
+        "total_wall_seconds": 0.3581404578872025,
+        "cpu_seconds": 0.35804996199999994
+      }
+    },
+    {
+      "label": "default_near_minus",
+      "input": [
+        -0.022360679774997897,
+        -0.022360679774997897,
+        -0.022360679774997897,
+        -0.022360679774997897,
+        -0.022360679774997897
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 5,
+        "njev": 5,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 5.5067062021407764e-14,
+        "stationary_rates": [
+          0.6235565734905857,
+          0.6145165606305851,
+          0.5706796560160259
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.020705778171038913,
+              0.009047997242656924,
+              -0.05145633330522803
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.5042551335690664,
+              -0.515044385649408,
+              -0.5684359035422076
+            ],
+            "residual": [
+              0.0008641662695567653,
+              0.00015926353627881973,
+              -0.007138185580959022
+            ],
+            "stationary_linear_residual": 6.106226635438361e-16
+          },
+          {
+            "boundary": [
+              -0.5034071824441615,
+              -0.5148691879110044,
+              -0.5754090749097592
+            ],
+            "residual": [
+              1.7437641492978884e-06,
+              -2.8467677004595515e-07,
+              -0.0001805002574041259
+            ],
+            "stationary_linear_residual": 6.106226635438361e-16
+          },
+          {
+            "boundary": [
+              -0.5034058257956812,
+              -0.5148690635588913,
+              -0.575589850007269
+            ],
+            "residual": [
+              1.0276524076147098e-10,
+              -2.3638069279741103e-10,
+              -1.213744361683311e-07
+            ],
+            "stationary_linear_residual": 5.551115123125783e-16
+          },
+          {
+            "boundary": [
+              -0.5034058259535702,
+              -0.5148690635203765,
+              -0.5755899716477149
+            ],
+            "residual": [
+              1.1102230246251565e-16,
+              0.0,
+              -5.5067062021407764e-14
+            ],
+            "stationary_linear_residual": 6.106226635438361e-16
+          }
+        ],
+        "stationary_banded_solves": 30,
+        "controller_adjoint_solves": 15
+      },
+      "full_state_residual_inf": 6.5503158452884236e-15,
+      "mass_errors": [
+        0.0,
+        1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "minimum_mass": 2.0633596033314188e-11,
+      "event_rates": [
+        0.6235565734905855,
+        0.614516560630585,
+        0.5706796560158741
+      ],
+      "renewal_rate_difference": 1.517674874662589e-13,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9547826757068515,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 5.861244033826015e-16,
+      "eigenvector_condition_2": 449124.1854251294,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          0.9999999999999999,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 4.440892098500626e-16,
+      "tangent_mass_leakage": 5.323223186917198e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.393528319900082e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 2.689043189507405e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.151523017248523
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3162889120930694
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0641495187807888
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8744206307210035
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.4559355836469974
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.026756541684177345
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2274,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 30,
+        "reduced_root_controller_adjoint_solves": 15
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.010902325855568051,
+        "jacobian_wall_seconds": 0.013461903901770711,
+        "fd_wall_seconds": 0.3116812710650265,
+        "total_wall_seconds": 0.34084788290783763,
+        "cpu_seconds": 0.340336086
+      }
+    },
+    {
+      "label": "pilot_seed_11_initial_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 6,
+        "njev": 6,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 2.220446049250313e-16,
+        "stationary_rates": [
+          0.6420115341879311,
+          0.6066310345870773,
+          0.5585970383338049
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.0427908693691586,
+              -0.0014367881437928887,
+              -0.06992175232267184
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.4845642492580849,
+              -0.5251252746719773,
+              -0.5814468582250947
+            ],
+            "residual": [
+              0.003536332181445778,
+              -6.970496494862477e-05,
+              -0.012534774930172743
+            ],
+            "stationary_linear_residual": 4.718447854656915e-16
+          },
+          {
+            "boundary": [
+              -0.4810314822469443,
+              -0.5251452327061593,
+              -0.5934239997356449
+            ],
+            "residual": [
+              2.7800292047519548e-05,
+              -3.199840988288294e-06,
+              -0.0005711918844438779
+            ],
+            "stationary_linear_residual": 2.3592239273284576e-16
+          },
+          {
+            "boundary": [
+              -0.4810030895474441,
+              -0.5251464457295822,
+              -0.5939947627047002
+            ],
+            "residual": [
+              -3.790671665448997e-10,
+              -7.383628819468413e-09,
+              -1.2998384470996882e-06
+            ],
+            "stationary_linear_residual": 9.992007221626409e-16
+          },
+          {
+            "boundary": [
+              -0.4810030888333424,
+              -0.5251464487038466,
+              -0.5939960646282595
+            ],
+            "residual": [
+              -1.2045919817182948e-14,
+              -3.8413716652030416e-14,
+              -6.763145599109066e-12
+            ],
+            "stationary_linear_residual": 8.881784197001252e-16
+          },
+          {
+            "boundary": [
+              -0.4810030888333488,
+              -0.5251464487038622,
+              -0.5939960646350335
+            ],
+            "residual": [
+              0.0,
+              2.220446049250313e-16,
+              0.0
+            ],
+            "stationary_linear_residual": 5.551115123125783e-16
+          }
+        ],
+        "stationary_banded_solves": 36,
+        "controller_adjoint_solves": 18
+      },
+      "full_state_residual_inf": 2.7755575615628914e-17,
+      "mass_errors": [
+        2.220446049250313e-16,
+        0.0,
+        1.1102230246251565e-16
+      ],
+      "minimum_mass": 2.0186377716261476e-11,
+      "event_rates": [
+        0.6420115341879313,
+        0.6066310345870783,
+        0.5585970383338047
+      ],
+      "renewal_rate_difference": 9.992007221626409e-16,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.95485101927762,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 6.715955950944702e-16,
+      "eigenvector_condition_2": 73235.89595406412,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.9999999999999997,
+          0.0
+        ],
+        [
+          0.9999999999999991,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 4.440892098500626e-16,
+      "tangent_mass_leakage": 4.3745951309078365e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.395322773542417e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 3.094394913178465e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1541593802197503
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3209881346429646
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0693610262267292
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8825485888386796
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.4603232523418936
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.026897974032817344
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "8519e82ba8fc7b2fe5e3da0d839df7fc00fe18d1bddbbf1d1082583f1249756b"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "61a5538de729b4e4be703fae758ae1d03ead2ad0d0be90e422e266c6f8202ead"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "32b26be3251307f166da22cc895904e9898f4aee30f5de2d8ec72b8795ef5e60"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "c30dc73234f2c0bfa5d5f1a1455557a663786a64a500709f03cf19443fbfb471"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "0e54c7929c680b7af2ebe88af29534d7417a3de0fd6503ded7ea74a4ff8aaa16"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "3302274afeab279f4e06c39d3dcda43154140d60dba5c1eb5b014f8b8d195e8d"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2673,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 36,
+        "reduced_root_controller_adjoint_solves": 18
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.014063331065699458,
+        "jacobian_wall_seconds": 0.013405569130554795,
+        "fd_wall_seconds": 0.3348216370213777,
+        "total_wall_seconds": 0.3673228700645268,
+        "cpu_seconds": 0.3672966590000002
+      }
+    },
+    {
+      "label": "pilot_seed_29_initial_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 5,
+        "njev": 5,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 1.4432899320127035e-15,
+        "stationary_rates": [
+          0.6072491333891602,
+          0.6212061260325313,
+          0.5779166755762181
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              -0.0006016770962840035,
+              0.017900916712884518,
+              -0.0407676516212272
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.524373075987973,
+              -0.506965545541357,
+              -0.560290601213539
+            ],
+            "residual": [
+              1.5078772966692355e-05,
+              0.0006323917277838431,
+              -0.004621174116339666
+            ],
+            "stationary_linear_residual": 5.273559366969494e-16
+          },
+          {
+            "boundary": [
+              -0.5243319133922747,
+              -0.5063546634094431,
+              -0.5648580856194045
+            ],
+            "residual": [
+              2.694498671962364e-07,
+              6.405138948117894e-07,
+              -7.434242765436139e-05
+            ],
+            "stationary_linear_residual": 8.881784197001252e-16
+          },
+          {
+            "boundary": [
+              -0.5243312561621976,
+              -0.5063543276481398,
+              -0.5649327790766292
+            ],
+            "residual": [
+              7.230283038950347e-11,
+              -5.866651608954498e-11,
+              -1.986858766400701e-08
+            ],
+            "stationary_linear_residual": 6.661338147750939e-16
+          },
+          {
+            "boundary": [
+              -0.524331255987214,
+              -0.5063543277874405,
+              -0.5649327990451715
+            ],
+            "residual": [
+              0.0,
+              0.0,
+              -1.4432899320127035e-15
+            ],
+            "stationary_linear_residual": 5.551115123125783e-16
+          }
+        ],
+        "stationary_banded_solves": 30,
+        "controller_adjoint_solves": 15
+      },
+      "full_state_residual_inf": 2.220446049250313e-16,
+      "mass_errors": [
+        0.0,
+        2.220446049250313e-16,
+        2.220446049250313e-16
+      ],
+      "minimum_mass": 2.0699842661054792e-11,
+      "event_rates": [
+        0.6072491333891598,
+        0.6212061260325312,
+        0.5779166755762144
+      ],
+      "renewal_rate_difference": 3.6637359812630166e-15,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9547453329327815,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 9.561151319395695e-16,
+      "eigenvector_condition_2": 127848.99607447577,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.9999999999999981,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 3.3306690738754696e-16,
+      "tangent_mass_leakage": 3.3306690738754696e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.3948781708912896e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 2.638235020779779e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1495489564468622
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3148628602289119
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0654166406894723
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8807476225765425
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.4621484106783122
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.027137198065167203
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "abd467fca13dd44a941d96843203591d99654f5f71de15c063244642c8a3c444"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "b3a2dd0bba00a96c3003c135e3d328cf3327ed03a00c7ea314be95d8d6152f2d"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "2587e16a94c8f99017e9a1e3efa212b82efe41bb326be97815fd478463856959"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "7a9bd1265bbc0ea398f6b4ba596d473a413dd5ad1909eb589ad2a30df91150a8"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "224d6b2ea1de82dc9c983139076fae36d70935b7a1bf3cc9b50e8f4263da4730"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "fb93ff593c886959c7d7920d37e6d547704dc9c94ef33cc79621194d94e1ec68"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2652,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 30,
+        "reduced_root_controller_adjoint_solves": 15
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.012008139165118337,
+        "jacobian_wall_seconds": 0.013407322112470865,
+        "fd_wall_seconds": 0.3421176029369235,
+        "total_wall_seconds": 0.3726056332234293,
+        "cpu_seconds": 0.3726064820000001
+      }
+    },
+    {
+      "label": "pilot_seed_47_initial_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 6,
+        "njev": 6,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 3.3306690738754696e-16,
+        "stationary_rates": [
+          0.6627836722016756,
+          0.6012392675701368,
+          0.5505375987769988
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.06649902721821249,
+              -0.008684107025200172,
+              -0.08228192666135548
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.46549720592807087,
+              -0.5320920378220125,
+              -0.5897578498434157
+            ],
+            "residual": [
+              0.008187878761584055,
+              -0.0003115872050362123,
+              -0.016897328924109
+            ],
+            "stationary_linear_residual": 4.440892098500626e-16
+          },
+          {
+            "boundary": [
+              -0.4574359532719361,
+              -0.5323272244002102,
+              -0.6056618803229432
+            ],
+            "residual": [
+              0.00015954232265608104,
+              -6.398633624060679e-06,
+              -0.0010559223477242252
+            ],
+            "stationary_linear_residual": 3.608224830031759e-16
+          },
+          {
+            "boundary": [
+              -0.45727552832703217,
+              -0.5323283463667661,
+              -0.6067164362084542
+            ],
+            "residual": [
+              7.100164123308161e-08,
+              -2.7265513180552148e-08,
+              -4.6669028469503715e-06
+            ],
+            "stationary_linear_residual": 8.881784197001252e-16
+          },
+          {
+            "boundary": [
+              -0.45727545519951646,
+              -0.532328349081986,
+              -0.6067211163560929
+            ],
+            "residual": [
+              1.9473311851925246e-13,
+              -5.367928324062632e-13,
+              -9.19512244124121e-11
+            ],
+            "stationary_linear_residual": 4.718447854656915e-16
+          },
+          {
+            "boundary": [
+              -0.4572754551992838,
+              -0.5323283490820367,
+              -0.6067211164483045
+            ],
+            "residual": [
+              5.551115123125783e-17,
+              0.0,
+              3.3306690738754696e-16
+            ],
+            "stationary_linear_residual": 5.828670879282072e-16
+          }
+        ],
+        "stationary_banded_solves": 36,
+        "controller_adjoint_solves": 18
+      },
+      "full_state_residual_inf": 5.551115123125783e-17,
+      "mass_errors": [
+        2.220446049250313e-16,
+        0.0,
+        0.0
+      ],
+      "minimum_mass": 1.992428566830041e-11,
+      "event_rates": [
+        0.6627836722016756,
+        0.6012392675701363,
+        0.5505375987769993
+      ],
+      "renewal_rate_difference": 4.440892098500626e-16,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9548998632675775,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 7.779328697633405e-16,
+      "eigenvector_condition_2": 78070.92497531354,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.9999999999999992,
+          0.0
+        ],
+        [
+          0.9999999999999987,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 4.440892098500626e-16,
+      "tangent_mass_leakage": 5.551115123125783e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.398141661162721e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 3.5874762943904526e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1550713339997756
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3225015271492806
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0715725642400182
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8846899279115096
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.46065984525609216
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.027159340219321853
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "261cd9c2c1d0a4934656ddf026289e2307ea80e8e4eda0866ddb8495ec0fd611"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "265bc3fc22d45c76c4240eaa2cc799b7f566e823c333d697e93eeeb7c429fe9d"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "7da307236ef14a8220e0ef2621dd86186d654c0c40c273e848dac738c60b3294"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "16bb576813e5e385a14c3dd061ef8ddb30d91c531ae24c91b3749798083a0796"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "be942f000733b45c084e09a76fa942124c52fb38d80ebcb02cb1e5d494c4b1a9"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "904303b1ea11a6179d8f5624d032629dcc670c3359c22a1e3263e238e0a01aeb"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2673,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 36,
+        "reduced_root_controller_adjoint_solves": 18
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.01400805707089603,
+        "jacobian_wall_seconds": 0.013355424860492349,
+        "fd_wall_seconds": 0.33405952784232795,
+        "total_wall_seconds": 0.3664929331280291,
+        "cpu_seconds": 0.3664940579999998
+      }
+    },
+    {
+      "label": "pilot_seed_71_initial_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 5,
+        "njev": 5,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 5.88418203051333e-15,
+        "stationary_rates": [
+          0.6115103117945158,
+          0.6303791665820107,
+          0.575257231329147
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.0053683294639623735,
+              0.02900426255873273,
+              -0.04486288750528988
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.5188035537901846,
+              -0.49663057401449223,
+              -0.5633155831672786
+            ],
+            "residual": [
+              6.105614141216353e-05,
+              0.0016519560418760681,
+              -0.005500899319823893
+            ],
+            "stationary_linear_residual": 6.38378239159465e-16
+          },
+          {
+            "boundary": [
+              -0.5187556057061808,
+              -0.4949772836436183,
+              -0.5687122397459758
+            ],
+            "residual": [
+              -1.0284262152993051e-07,
+              5.648891479692608e-06,
+              -0.00010561629402250361
+            ],
+            "stationary_linear_residual": 7.216449660063518e-16
+          },
+          {
+            "boundary": [
+              -0.5187560112788976,
+              -0.4949714297319608,
+              -0.5688179707320392
+            ],
+            "residual": [
+              -5.704059446998144e-11,
+              -1.2253342784873666e-10,
+              -4.0524385735984936e-08
+            ],
+            "stationary_linear_residual": 3.885780586188048e-16
+          },
+          {
+            "boundary": [
+              -0.5187560114563932,
+              -0.49497142976932523,
+              -0.5688180113269402
+            ],
+            "residual": [
+              0.0,
+              -1.1102230246251565e-16,
+              -5.88418203051333e-15
+            ],
+            "stationary_linear_residual": 4.996003610813204e-16
+          }
+        ],
+        "stationary_banded_solves": 30,
+        "controller_adjoint_solves": 15
+      },
+      "full_state_residual_inf": 6.661338147750939e-16,
+      "mass_errors": [
+        0.0,
+        2.220446049250313e-16,
+        2.220446049250313e-16
+      ],
+      "minimum_mass": 2.045089835097969e-11,
+      "event_rates": [
+        0.6115103117945161,
+        0.6303791665820099,
+        0.5752572313291304
+      ],
+      "renewal_rate_difference": 1.6542323066914832e-14,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9547573120797699,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 7.561655841744667e-16,
+      "eigenvector_condition_2": 113710.71645175408,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          1.0000000000000004,
+          0.0
+        ],
+        [
+          1.0000000000000009,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 5.551115123125783e-16,
+      "tangent_mass_leakage": 6.343864553571074e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.3961757139093927e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 2.8324392878506144e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1504961897478716
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.315351406571159
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0651476166573082
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8763542888536007
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.45756145126504927
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.026696300647114684
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "4b31c2e14f93bbfbe58de073112620b7a81ec9367d4cce5826d73880a0032713"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "fba8d39bb9e0b099d30b26a2953da3fc31c38b11f6c8c9ab4c787a24db3eef13"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "20d18caeac4da14f897df713b92f17d11ee0e4bdab5d90daee25ecca9fb5f72c"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "ac7a3ddc804f2a13d1eb82f99ddd69191f5b787f0f4527f1d67a7101b741fe1f"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "551bdbf63523f174748ecfea5c247fa50a55177f37e2f2a371f69564daca33c8"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "31b6b14cca109e51cace6dad518ec0b91c00195c49b36344577798f7a2a72148"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2652,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 30,
+        "reduced_root_controller_adjoint_solves": 15
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.011757879983633757,
+        "jacobian_wall_seconds": 0.013339545112103224,
+        "fd_wall_seconds": 0.3421008409932256,
+        "total_wall_seconds": 0.3721668899524957,
+        "cpu_seconds": 0.37061946400000023
+      }
+    },
+    {
+      "label": "pilot_seed_101_initial_zero",
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "diagnostic_completed",
+      "fixed_point": {
+        "solver": "bounded least_squares with analytic reduced Jacobian",
+        "success": true,
+        "message": "`gtol` termination condition is satisfied.",
+        "nfev": 6,
+        "njev": 6,
+        "boundary_boxes": [
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ],
+          [
+            -0.844183015367999,
+            -0.0478014330288388
+          ]
+        ],
+        "maximum_boundary_residual": 6.106226635438361e-15,
+        "stationary_rates": [
+          0.6302183763250032,
+          0.6460264948408103,
+          0.5275684449759864
+        ],
+        "trace": [
+          {
+            "boundary": [
+              -0.5240222386336066,
+              -0.5240222386336066,
+              -0.5240222386336066
+            ],
+            "residual": [
+              0.02895997544944523,
+              0.048248790778423756,
+              -0.12071786715564148
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          },
+          {
+            "boundary": [
+              -0.49683851425189074,
+              -0.4805523170603819,
+              -0.6118727552748913
+            ],
+            "residual": [
+              0.0016328666748283704,
+              0.004354245894467645,
+              -0.03311714639607666
+            ],
+            "stationary_linear_residual": 6.938893903907228e-16
+          },
+          {
+            "boundary": [
+              -0.49517945189052404,
+              -0.47632154831181356,
+              -0.6409514468076475
+            ],
+            "residual": [
+              3.733651314619113e-06,
+              3.308412482960765e-05,
+              -0.004144664569949996
+            ],
+            "stationary_linear_residual": 5.828670879282072e-16
+          },
+          {
+            "boundary": [
+              -0.4951682209721825,
+              -0.4762978777228094,
+              -0.6450292746294691
+            ],
+            "residual": [
+              -4.6260507591266986e-08,
+              -2.0672985084901896e-07,
+              -8.313565222850539e-05
+            ],
+            "stationary_linear_residual": 4.996003610813204e-16
+          },
+          {
+            "boundary": [
+              -0.49516811127002963,
+              -0.47629827606606423,
+              -0.645112710814142
+            ],
+            "residual": [
+              -1.9404811091305874e-11,
+              -8.764838854702361e-11,
+              -3.4818063432418e-08
+            ],
+            "stationary_linear_residual": 9.159339953157541e-16
+          },
+          {
+            "boundary": [
+              -0.495168111224095,
+              -0.4762982762340238,
+              -0.6451127457727043
+            ],
+            "residual": [
+              5.551115123125783e-17,
+              1.1102230246251565e-16,
+              -6.106226635438361e-15
+            ],
+            "stationary_linear_residual": 3.3306690738754696e-16
+          }
+        ],
+        "stationary_banded_solves": 36,
+        "controller_adjoint_solves": 18
+      },
+      "full_state_residual_inf": 7.771561172376096e-16,
+      "mass_errors": [
+        2.220446049250313e-16,
+        1.1102230246251565e-16,
+        2.220446049250313e-16
+      ],
+      "minimum_mass": 2.0112689070995503e-11,
+      "event_rates": [
+        0.6302183763250033,
+        0.6460264948408104,
+        0.5275684449759701
+      ],
+      "renewal_rate_difference": 1.63202784619898e-14,
+      "ambient_dimension": 63,
+      "tangent_dimension": 60,
+      "tangent_spectral_radius": 0.9550487704914213,
+      "observed_radius_below_one": true,
+      "eigenpair_scaled_residual": 8.197418687372213e-16,
+      "eigenvector_condition_2": 74199.36339213948,
+      "ambient_eigenvalues_closest_to_one": [
+        [
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.9999999999999997,
+          0.0
+        ],
+        [
+          1.0000000000000016,
+          0.0
+        ]
+      ],
+      "conservation_jacobian_error": 4.440892098500626e-16,
+      "tangent_mass_leakage": 5.2216901903381415e-16,
+      "basis_orthogonality_error": 2.220446049250313e-16,
+      "vjp_residuals": {
+        "population": 2.220446049250313e-16,
+        "controller": 1.3980210826133e-17
+      },
+      "finite_difference": {
+        "nominal_step": 2e-05,
+        "actual_steps": [
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05,
+          2e-05
+        ],
+        "forward_evaluations": 120,
+        "mass_scheme": "second-order feasible one-sided",
+        "boundary_scheme": "second-order central",
+        "basis_change_condition_2": 4.4721359549995805,
+        "maximum_scaled_vjp_difference": 3.1939621872899384e-10
+      },
+      "tangent_power_norms": [
+        {
+          "steps": 1,
+          "norm_2": 1.1533665644919993
+        },
+        {
+          "steps": 5,
+          "norm_2": 1.3221731705661526
+        },
+        {
+          "steps": 20,
+          "norm_2": 1.0648215601974207
+        },
+        {
+          "steps": 50,
+          "norm_2": 0.8729848664696732
+        },
+        {
+          "steps": 100,
+          "norm_2": 0.4567810549908631
+        },
+        {
+          "steps": 200,
+          "norm_2": 0.027635495906248964
+        }
+      ],
+      "parameters": {
+        "E": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "f86cc91ffaa63b5e031a381f1e0c4a322fda9882dba3ac6f734c118a8f672f5b"
+        },
+        "U": {
+          "shape": [
+            3,
+            5
+          ],
+          "sha256": "00690321af6fe1f7551d6e183253adfaddf592ad9f40b890060612fd96d02458"
+        },
+        "V": {
+          "shape": [
+            3,
+            3
+          ],
+          "sha256": "a56013ae2713ab4721e01c564638b2ac66502038722a11cc185e4941461be579"
+        },
+        "bias": {
+          "shape": [
+            3
+          ],
+          "sha256": "c7506c54d59bafd7cd35c01603b5eef7b43384fe61718ad18171c279f8fdf2e3"
+        },
+        "raw_coupling": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "sha256": "4268445c6656fad77a67b10bc48d287ff20c47deb207252d1fa6a04ab4457016"
+        },
+        "xi": {
+          "shape": [
+            3
+          ],
+          "sha256": "11ad0f234c5c53f66081780498de5c12c3dd583b66ad0dfbc83856f5b3ecfeb5"
+        }
+      },
+      "work": {
+        "controller_scalar_inverse_calls": 2673,
+        "population_forward_solves": 363,
+        "population_adjoint_solves": 189,
+        "full_vjp_calls": 63,
+        "stationary_banded_solves": 36,
+        "reduced_root_controller_adjoint_solves": 18
+      },
+      "timing": {
+        "fixed_point_wall_seconds": 0.014000453986227512,
+        "jacobian_wall_seconds": 0.013412692118436098,
+        "fd_wall_seconds": 0.3368698649574071,
+        "total_wall_seconds": 0.369245532900095,
+        "cpu_seconds": 0.3692422089999998
+      }
+    }
+  ],
+  "setup_scalar_inverse_calls": 15,
+  "timing": {
+    "wall_seconds": 3.2566334581933916,
+    "cpu_seconds": 3.239776598
+  },
+  "interpretation": [
+    "no fitting, no real-data evaluation",
+    "numerical local linearization at one resolved fixed point per case",
+    "per-cell conserved-mass directions excluded before spectral evaluation",
+    "nearby inputs are two finite sample points, not a certified input neighborhood",
+    "binary64 spectra and residuals are not global or interval-validated stability proofs"
+  ],
+  "tensor_artifact": {
+    "filename": "LOCAL_DIAGNOSTICS_RECOVERY.npz",
+    "sha256": "5389dcdd3c9e2a21f04ba7b7676919d562bb81d71914feda427740abdcd37e12",
+    "arrays": {
+      "default_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "d0e57d39924c2d1257c9589895e2b90b474875862d1816d31c761e2f770726bd"
+      },
+      "default_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "f3b2e07504ca1f48897cec3134b2377de4294e37a89a77d655db1d76620cdead"
+      },
+      "default_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "bcc1be59f77b948247fb667dbfbd7c31a8e6a861b0fec75a13319acd68415c73"
+      },
+      "default_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "default_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "default_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "b3417436e606e1c475d923c74ce26afdb7748bb1884d8c2e1165717d3eb3cb09"
+      },
+      "default_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "404044eefc6c468bcce58d5f1c9fc30a967a9125875f39cd76b4b1249e9e52ae"
+      },
+      "default_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "84d5a0d42a4b4d46c93c098a7f48fc72d0c9b8f6067d8c0c74e32fdcb069c016"
+      },
+      "default_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "default_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+      },
+      "default_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "default_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+      },
+      "default_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "default_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      "default_near_plus__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "e1f4eb9fdac27577633d5421f88a2f09c62d7c315732b351b14f270ec5422a79"
+      },
+      "default_near_plus__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "b99b3b9ed7654abb4b243e58d5f9f8579e4f713467c91d837f9f596c188934a3"
+      },
+      "default_near_plus__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "dc05316bddb933e87254bb36d5164ddf835535b9ea27d11560156788417191d5"
+      },
+      "default_near_plus__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "default_near_plus__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "default_near_plus__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "58899cb5fb3ff59977671dcea23c2b65aa1d8c3dcc591df0cf0b0c028c182d2d"
+      },
+      "default_near_plus__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "2a9750914508616b6162d7abc85fdc3d0b808b53ce90e0e1f0f274098be3108e"
+      },
+      "default_near_plus__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "aafd0251fae61c9b95a26ea2539e10e2fe74662f7fcb6f6d3819aa7ecdc597f4"
+      },
+      "default_near_plus__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "default_near_plus__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+      },
+      "default_near_plus__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "default_near_plus__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+      },
+      "default_near_plus__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "default_near_plus__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      "default_near_minus__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "258902942cd2fb8694261df1098eb2385f637ef3cef8cf9908186fb0d5a666a7"
+      },
+      "default_near_minus__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "216bbc862456ea3dfad9a7528b9788ef75963fc7d57d656e6411fce2321fefda"
+      },
+      "default_near_minus__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "b31b1cd286af8da30b3a57b99f252c739c0af0feb4455ea48d812d9385209186"
+      },
+      "default_near_minus__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "default_near_minus__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "default_near_minus__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "fbfeaccfa04b8dd8251737e041a2a45bdf0adc6fc1251063f25788873c49e2cb"
+      },
+      "default_near_minus__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "d610f36c1215144f49d4aadab97db65969fa9642fee65e838ead2f8a5dad5c46"
+      },
+      "default_near_minus__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "d1403e7cbdf3a2df3abaec43a36ed41eeff2b7111cda073ed6eccb324d52bb35"
+      },
+      "default_near_minus__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "default_near_minus__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+      },
+      "default_near_minus__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "default_near_minus__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+      },
+      "default_near_minus__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "default_near_minus__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      "pilot_seed_11_initial_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "33a266f1c611dc226a75ed76533a258a2c291975aef13e9d38c0f97a16c020be"
+      },
+      "pilot_seed_11_initial_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "8f47d00fe791f511bd4b7204d14a7c19051d10c0bcc95df328f5cd9db37671bb"
+      },
+      "pilot_seed_11_initial_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "b65cd60397c2040c52e904f66554e5da2519e0543fa47497e89bdd9bb97d4888"
+      },
+      "pilot_seed_11_initial_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "pilot_seed_11_initial_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "pilot_seed_11_initial_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "33245b749bab988e1dea7796e2e1c239a84ad26114eb74fcef069a77c4aae032"
+      },
+      "pilot_seed_11_initial_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "d298446ec0703ee85006763741dc986b5736515a23d8c71f490ce4cca0faf8a2"
+      },
+      "pilot_seed_11_initial_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "d31b7364da6038772598b15dfc9b0750d5dd0e92f1a83787f91e237d12e3b9b7"
+      },
+      "pilot_seed_11_initial_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "8519e82ba8fc7b2fe5e3da0d839df7fc00fe18d1bddbbf1d1082583f1249756b"
+      },
+      "pilot_seed_11_initial_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "61a5538de729b4e4be703fae758ae1d03ead2ad0d0be90e422e266c6f8202ead"
+      },
+      "pilot_seed_11_initial_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "32b26be3251307f166da22cc895904e9898f4aee30f5de2d8ec72b8795ef5e60"
+      },
+      "pilot_seed_11_initial_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "c30dc73234f2c0bfa5d5f1a1455557a663786a64a500709f03cf19443fbfb471"
+      },
+      "pilot_seed_11_initial_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0e54c7929c680b7af2ebe88af29534d7417a3de0fd6503ded7ea74a4ff8aaa16"
+      },
+      "pilot_seed_11_initial_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "3302274afeab279f4e06c39d3dcda43154140d60dba5c1eb5b014f8b8d195e8d"
+      },
+      "pilot_seed_29_initial_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "f34c15a7b6640e57f014ea31434569d74f5a7b9a97c6e7e42f470eb8ece8bb9d"
+      },
+      "pilot_seed_29_initial_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "a776b56600f2872e41cad39cd42cd4ca1fe5e0dac23bea43e7cff6b08d9e24e6"
+      },
+      "pilot_seed_29_initial_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "376727dbaf411c226e6a1155479e6e409e2124eabe1a44ab9f4d0b86ca5482ca"
+      },
+      "pilot_seed_29_initial_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "pilot_seed_29_initial_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "pilot_seed_29_initial_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "402cfa0ef2cb49daa468a1e611a403112e76685eb02429ed91824f4d456b74cf"
+      },
+      "pilot_seed_29_initial_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "0806b52fcded0d26314ce8bbbc9764343ba870992b1b34c7c5df591727f12294"
+      },
+      "pilot_seed_29_initial_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "d73e4fe310496d68abe1f90cc409642ff4bb20c3630cd4f558008157a352b752"
+      },
+      "pilot_seed_29_initial_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "abd467fca13dd44a941d96843203591d99654f5f71de15c063244642c8a3c444"
+      },
+      "pilot_seed_29_initial_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "b3a2dd0bba00a96c3003c135e3d328cf3327ed03a00c7ea314be95d8d6152f2d"
+      },
+      "pilot_seed_29_initial_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "2587e16a94c8f99017e9a1e3efa212b82efe41bb326be97815fd478463856959"
+      },
+      "pilot_seed_29_initial_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "7a9bd1265bbc0ea398f6b4ba596d473a413dd5ad1909eb589ad2a30df91150a8"
+      },
+      "pilot_seed_29_initial_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "224d6b2ea1de82dc9c983139076fae36d70935b7a1bf3cc9b50e8f4263da4730"
+      },
+      "pilot_seed_29_initial_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "fb93ff593c886959c7d7920d37e6d547704dc9c94ef33cc79621194d94e1ec68"
+      },
+      "pilot_seed_47_initial_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "62f8789ee2a6df37eae3ce1aff21c909988f7a3d1de3095891765219301f7fd4"
+      },
+      "pilot_seed_47_initial_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "9986305aa0883fb1c7f39b7add7240622fe17dffe6ec2788ae45ee807f135289"
+      },
+      "pilot_seed_47_initial_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "9c9afffc2a5296eb6dd09b756839cfae91b2cd6d63b244ab8456b4c4232b3d43"
+      },
+      "pilot_seed_47_initial_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "pilot_seed_47_initial_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "cd1e1ef01539be598562b8211ed32fcefd7f4b7a2988ee0caae9ad5b45b1abcb"
+      },
+      "pilot_seed_47_initial_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "eb5044550a8a755c09694c2416d41ddf9d3f1b957ff3d7ec865bef0b0e9a4b6e"
+      },
+      "pilot_seed_47_initial_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "c90e2abab718c1f00975110e2c712515141bdfee2acb9eb4418eb042355e321a"
+      },
+      "pilot_seed_47_initial_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "0a06f4797b8be0ecad98bc0cc209d94cc9815e3afbec524381c914cf7833e64d"
+      },
+      "pilot_seed_47_initial_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "261cd9c2c1d0a4934656ddf026289e2307ea80e8e4eda0866ddb8495ec0fd611"
+      },
+      "pilot_seed_47_initial_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "265bc3fc22d45c76c4240eaa2cc799b7f566e823c333d697e93eeeb7c429fe9d"
+      },
+      "pilot_seed_47_initial_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "7da307236ef14a8220e0ef2621dd86186d654c0c40c273e848dac738c60b3294"
+      },
+      "pilot_seed_47_initial_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "16bb576813e5e385a14c3dd061ef8ddb30d91c531ae24c91b3749798083a0796"
+      },
+      "pilot_seed_47_initial_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "be942f000733b45c084e09a76fa942124c52fb38d80ebcb02cb1e5d494c4b1a9"
+      },
+      "pilot_seed_47_initial_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "904303b1ea11a6179d8f5624d032629dcc670c3359c22a1e3263e238e0a01aeb"
+      },
+      "pilot_seed_71_initial_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "8341ac21d2a5d283da67eb9fb56c70980599c04b160f5d32b4c6265891cd5f56"
+      },
+      "pilot_seed_71_initial_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "6aa989345e3f253264eca9d4b5179766ec2b594baf2b9da5f2c81cfd52b7caba"
+      },
+      "pilot_seed_71_initial_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "712251c4bf7af1dce550d0a84f1a8ef1f2ca8f0a5abe00619df2c4ff53762af8"
+      },
+      "pilot_seed_71_initial_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "pilot_seed_71_initial_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "pilot_seed_71_initial_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "28b6c4b1d532f96e2e4775af99216fd3f4411c3ea145a467364018c39bb8be40"
+      },
+      "pilot_seed_71_initial_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "0d4db559187cbefba73b5dcfd32f55988e1ea740996a75005f230eb2623e49a3"
+      },
+      "pilot_seed_71_initial_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "50c51bc50a59379afa9df1cfe6ca3eb4581669f8cc2dadd071fe33e3a78edce7"
+      },
+      "pilot_seed_71_initial_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "4b31c2e14f93bbfbe58de073112620b7a81ec9367d4cce5826d73880a0032713"
+      },
+      "pilot_seed_71_initial_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fba8d39bb9e0b099d30b26a2953da3fc31c38b11f6c8c9ab4c787a24db3eef13"
+      },
+      "pilot_seed_71_initial_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "20d18caeac4da14f897df713b92f17d11ee0e4bdab5d90daee25ecca9fb5f72c"
+      },
+      "pilot_seed_71_initial_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "ac7a3ddc804f2a13d1eb82f99ddd69191f5b787f0f4527f1d67a7101b741fe1f"
+      },
+      "pilot_seed_71_initial_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "551bdbf63523f174748ecfea5c247fa50a55177f37e2f2a371f69564daca33c8"
+      },
+      "pilot_seed_71_initial_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "31b6b14cca109e51cace6dad518ec0b91c00195c49b36344577798f7a2a72148"
+      },
+      "pilot_seed_101_initial_zero__state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "1007b460be89e375670b890296250ebb881cc3cf1701714f55a8288109da3ce8"
+      },
+      "pilot_seed_101_initial_zero__next_state": {
+        "shape": [
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "ff167a14c9ce77782e1c35cc8784bd4803fb1284288e754ed1b3c8664a6914b9"
+      },
+      "pilot_seed_101_initial_zero__jacobian": {
+        "shape": [
+          63,
+          63
+        ],
+        "dtype": "float64",
+        "sha256": "26656050a8fad86f6059bccfaac506bfa1ed6c0958339983d18d5ec68e438e78"
+      },
+      "pilot_seed_101_initial_zero__tangent_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "02684b444a12776eee83f41f77bb11b43dd1d2e400b9f938ad968bd298372b47"
+      },
+      "pilot_seed_101_initial_zero__feasible_basis": {
+        "shape": [
+          63,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "5e8083c5dfcb9a0653b5203c2b0e1fd0f33c4633ffef5ef6550451a5a1c2a2c3"
+      },
+      "pilot_seed_101_initial_zero__tangent_jacobian": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "c1ac5b0732137046334ef6b74c613027198fc34d66faa40e339cb2d7a8160921"
+      },
+      "pilot_seed_101_initial_zero__tangent_fd": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64",
+        "sha256": "409c6408bf9781e60ebdb27cf80414398f078d2d4459a2c3f68b9c2419cb7431"
+      },
+      "pilot_seed_101_initial_zero__eigenvalues": {
+        "shape": [
+          60
+        ],
+        "dtype": "complex128",
+        "sha256": "70315ddf5cd8a47662421aa00179ac3412cb7502b28a3ed1eaba9e549061c55c"
+      },
+      "pilot_seed_101_initial_zero__parameter_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "f86cc91ffaa63b5e031a381f1e0c4a322fda9882dba3ac6f734c118a8f672f5b"
+      },
+      "pilot_seed_101_initial_zero__parameter_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "00690321af6fe1f7551d6e183253adfaddf592ad9f40b890060612fd96d02458"
+      },
+      "pilot_seed_101_initial_zero__parameter_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "a56013ae2713ab4721e01c564638b2ac66502038722a11cc185e4941461be579"
+      },
+      "pilot_seed_101_initial_zero__parameter_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "c7506c54d59bafd7cd35c01603b5eef7b43384fe61718ad18171c279f8fdf2e3"
+      },
+      "pilot_seed_101_initial_zero__parameter_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "4268445c6656fad77a67b10bc48d287ff20c47deb207252d1fa6a04ab4457016"
+      },
+      "pilot_seed_101_initial_zero__parameter_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "11ad0f234c5c53f66081780498de5c12c3dd583b66ad0dfbc83856f5b3ecfeb5"
+      }
+    }
+  }
+}

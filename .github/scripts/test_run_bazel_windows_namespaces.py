@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the launcher's actual PowerShell blocks with ordinary fake tests."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -251,7 +252,7 @@ class WindowsNamespaceLauncherTests(unittest.TestCase):
         )
         self.assertEqual(self.thread_counts(), ["1"] * len(calls))
 
-    def make_windows_dispatch_fixture(self):
+    def make_windows_dispatch_fixture(self, *, stage_helpers=False):
         source = self.root / "ordinary_runner.cs"
         binary = self.root / "ordinary_runner.exe"
         source.write_text(
@@ -263,6 +264,16 @@ public class OrdinaryRunner {
             String.Join("\\t", args) + "\\n");
         File.AppendAllText(Environment.GetEnvironmentVariable("WRAPPER_DISPATCH_THREADS"),
             (Environment.GetEnvironmentVariable("RUST_TEST_THREADS") ?? "<unset>") + "\\n");
+        string bundleLog = Environment.GetEnvironmentVariable("WRAPPER_DISPATCH_LAYOUT");
+        if (!String.IsNullOrEmpty(bundleLog)) {
+            string executable = System.Reflection.Assembly.GetExecutingAssembly().Location;
+            string directory = Path.GetDirectoryName(executable);
+            File.AppendAllText(bundleLog, executable + ((char)9)
+                + File.Exists(Path.Combine(directory, "codex-command-runner.exe")).ToString()
+                + ((char)9)
+                + File.Exists(Path.Combine(directory, "codex-windows-sandbox-setup.exe")).ToString()
+                + Environment.NewLine);
+        }
         if (args.Length > 0 && args[0] == "--list") {
             Console.Write(Environment.GetEnvironmentVariable("WRAPPER_FAKE_LIST"));
             return 0;
@@ -298,12 +309,24 @@ public class OrdinaryRunner {
             .replace("__TEST_BIN__", "fixture/ordinary_runner.exe")
             .replace("__RUNFILE_ENV_EXPORTS__", "rem ordinary fixture")
             .replace("__WORKSPACE_ROOT_SETUP__", "rem ordinary fixture")
+            .replace(
+                "__WINDOWS_SANDBOX_BUNDLE_SETUP__",
+                "call :stage_windows_sandbox_helpers\nif errorlevel 1 exit /b 1"
+                if stage_helpers
+                else "rem no declared sandbox helper bundle",
+            )
         )
         self.dispatch_log = self.root / "dispatch-calls.tsv"
         self.env["WRAPPER_DISPATCH_LOG"] = str(self.dispatch_log)
         self.dispatch_threads_log = self.root / "dispatch-threads.txt"
         self.env["WRAPPER_DISPATCH_THREADS"] = str(self.dispatch_threads_log)
         self.env["CODEX_BAZEL_REQUIRED_TEST_NAMESPACES"] = "module_a::,module_b::"
+        self.env.pop("WRAPPER_DISPATCH_LAYOUT", None)
+        if stage_helpers:
+            self.env["CARGO_BIN_EXE_codex-command-runner"] = str(binary)
+            self.env["CARGO_BIN_EXE_codex-windows-sandbox-setup"] = str(binary)
+            self.bundle_log = self.root / "bundle-layout.tsv"
+            self.env["WRAPPER_DISPATCH_LAYOUT"] = str(self.bundle_log)
         return launcher
 
     def dispatch(self, launcher, extra_args):
@@ -362,6 +385,61 @@ public class OrdinaryRunner {
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("no discovered tests", result.stderr)
         self.assertEqual(self.dispatch_calls(), [["--list", "--format", "terse"]])
+
+    def assert_observed_bundle_was_removed(self, expected_observations):
+        rows = [line.split("\t") for line in self.bundle_log.read_text().splitlines()]
+        self.assertEqual(len(rows), expected_observations)
+        for executable, runner_exists, setup_exists in rows:
+            directory = Path(executable).parent
+            self.assertEqual(directory.parent, self.root)
+            self.assertTrue(directory.name.startswith("codex_test_windows_bundle_"))
+            self.assertEqual((runner_exists, setup_exists), ("True", "True"))
+            self.assertFalse(directory.exists())
+        self.assertEqual(list(self.root.glob("codex_test_windows_bundle_*")), [])
+
+    @unittest.skipUnless(os.name == "nt", "cmd.exe dispatch is Windows-specific")
+    def test_declared_helper_bundle_cleans_up_after_success_and_failure(self):
+        launcher = self.make_windows_dispatch_fixture(stage_helpers=True)
+        self.env["WRAPPER_FAKE_LIST"] = (
+            "module_a::case_one: test\nmodule_b::case_two: test\n"
+        )
+        original = self.root / "ordinary_runner.exe"
+        original_sha = hashlib.sha256(original.read_bytes()).hexdigest()
+        for exit_code in (0, 7):
+            with self.subTest(exit_code=exit_code):
+                for log in (
+                    self.dispatch_log,
+                    self.dispatch_threads_log,
+                    self.bundle_log,
+                ):
+                    if log.exists():
+                        log.unlink()
+                self.env["WRAPPER_FAKE_EXIT"] = str(exit_code)
+                result = self.dispatch(launcher, [])
+                self.assertEqual(
+                    result.returncode, 0 if exit_code == 0 else 1, result.stderr
+                )
+                self.assertEqual(
+                    self.dispatch_calls(),
+                    [
+                        ["--list", "--format", "terse"],
+                        ["module_a::case_one", "module_b::case_two", "--exact"],
+                    ],
+                )
+                self.assert_observed_bundle_was_removed(2)
+                self.assertEqual(
+                    hashlib.sha256(original.read_bytes()).hexdigest(), original_sha
+                )
+
+    @unittest.skipUnless(os.name == "nt", "cmd.exe dispatch is Windows-specific")
+    def test_missing_namespace_cleans_up_the_declared_helper_bundle(self):
+        launcher = self.make_windows_dispatch_fixture(stage_helpers=True)
+        self.env["WRAPPER_FAKE_LIST"] = "module_a::case_one: test\n"
+        result = self.dispatch(launcher, [])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no discovered tests", result.stderr)
+        self.assertEqual(self.dispatch_calls(), [["--list", "--format", "terse"]])
+        self.assert_observed_bundle_was_removed(1)
 
 
 if __name__ == "__main__":

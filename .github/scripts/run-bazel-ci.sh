@@ -108,6 +108,34 @@ print_bazel_test_log_tails() {
   local console_log="$1"
   local testlogs_dir
 
+  # The original attempt collector also observes FLAKY retries after a
+  # successful Bazel result. Use its unchanged parser so no target-name or
+  # status policy is duplicated here, and avoid an info query for empty scope.
+  local observed_attempts=""
+  if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" && "${bazel_args[0]}" == "test" ]]; then
+    if ! observed_attempts="$(
+      collector_script="$(dirname "${BASH_SOURCE[0]}")/collect_bazel_test_logs.py"
+      collector_console="$console_log"
+      if [[ "${RUNNER_OS:-}" == "Windows" ]] && command -v cygpath >/dev/null 2>&1; then
+        collector_script="$(cygpath -w "$collector_script")" || exit 1
+        collector_console="$(cygpath -w "$collector_console")" || exit 1
+      fi
+      MSYS2_ARG_CONV_EXCL='*' python3 - "$collector_script" "$collector_console" <<'PY'
+from pathlib import Path
+import runpy
+import sys
+
+parse_console = runpy.run_path(sys.argv[1])["parse_console"]
+events, reported = parse_console(Path(sys.argv[2]).read_text(errors="replace"))
+print("observed" if events or reported else "")
+PY
+    )"; then
+      echo "::warning::Attempt-log selection failed; preserving Bazel exit status." >&2
+      # Still let the original collector record its partial evidence/errors.
+      observed_attempts="probe-error"
+    fi
+  fi
+
   local retained_targets=""
   if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" && "${bazel_args[0]}" == "test" ]]; then
     if ! retained_targets="$(
@@ -133,7 +161,7 @@ print_bazel_test_log_tails() {
         s#^[[:space:]]*(//[^[:space:]]+)[[:space:]]+(\(cached\)[[:space:]]+)?(FAILED|TIMEOUT)([[:space:]].*)?$#\1#p' "$console_log" | sort -u
   )
 
-  if [[ ${#failed_targets[@]} -eq 0 && -z "$retained_targets" ]]; then
+  if [[ ${#failed_targets[@]} -eq 0 && -z "$retained_targets" && -z "$observed_attempts" ]]; then
     echo "No failed Bazel test targets were found in console output."
     return
   fi
@@ -172,6 +200,31 @@ print_bazel_test_log_tails() {
     --noexperimental_remote_repo_contents_cache \
     "${bazel_info_args[@]}" \
     bazel-testlogs 2>/dev/null || echo bazel-testlogs)"
+
+  # Preserve source log/XML retry evidence as well as the current complete
+  # failed-shard and selected-target archives below. Diagnostic errors never
+  # replace the original Bazel result or declare a missing attempt successful.
+  if [[ -n "$observed_attempts" ]]; then
+    if ! (
+      collector_script="$(dirname "${BASH_SOURCE[0]}")/collect_bazel_test_logs.py"
+      collector_console="$console_log"
+      collector_testlogs="$testlogs_dir"
+      collector_output="$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+      if [[ "${RUNNER_OS:-}" == "Windows" ]] && command -v cygpath >/dev/null 2>&1; then
+        collector_script="$(cygpath -w "$collector_script")" || exit 1
+        collector_console="$(cygpath -w "$collector_console")" || exit 1
+        collector_testlogs="$(cygpath -w "$collector_testlogs")" || exit 1
+        collector_output="$(cygpath -w "$collector_output")" || exit 1
+      fi
+      MSYS2_ARG_CONV_EXCL='*' python3 "$collector_script" \
+        --console-log "$collector_console" \
+        --testlogs-root "$collector_testlogs" \
+        --output-root "$collector_output" \
+        --bazel-exit-code "${bazel_pipeline_status[0]}"
+    ); then
+      echo "::warning::Bazel attempt evidence is incomplete; inspect collector stderr and any manifest." >&2
+    fi
+  fi
 
   if (( ${#failed_targets[@]} > 0 )); then
     for target in "${failed_targets[@]}"; do
@@ -371,6 +424,29 @@ if [[ ${#bazel_args[@]} -eq 0 || ${#bazel_targets[@]} -eq 0 ]]; then
 fi
 
 post_config_bazel_args=()
+linux_target_platform="${CODEX_BAZEL_LINUX_TARGET_PLATFORM:-}"
+if [[ -n "$linux_target_platform" ]]; then
+  if [[ "${RUNNER_OS:-}" != "Linux" || "$linux_target_platform" != "@rules_rs//rs/platforms:x86_64-unknown-linux-musl" ]]; then
+    echo "CODEX_BAZEL_LINUX_TARGET_PLATFORM requires a Linux runner and the supported x86_64 musl platform." >&2
+    exit 1
+  fi
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --platforms | --platforms=*)
+        echo "Do not combine CODEX_BAZEL_LINUX_TARGET_PLATFORM with --platforms." >&2
+        exit 1
+        ;;
+    esac
+  done
+  # ci-linux selects the GNU RBE target. Override only the target after that
+  # config; keep the GNU host/exec platform for compiler tools and proc macros.
+  # The keyless Python fallback also preserves this explicit platform.
+  post_config_bazel_args+=(
+    "--platforms=${linux_target_platform}"
+    "--extra_toolchains=//:linux_musl_tests_on_gnu_host_toolchain"
+  )
+fi
+
 if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; then
   has_host_platform_override=0
   for arg in "${bazel_args[@]}"; do
@@ -420,8 +496,7 @@ default_jobs=""
 if [[ "$ci_config" == *-native ]]; then
   default_jobs=HOST_CPUS
 elif [[ "$ci_config" == "ci-macos" && -n "${BUILDBUDDY_API_KEY:-}" &&
-      ( "${bazel_args[0]}" == "build" ||
-        ( "${bazel_args[0]}" == "test" && " ${bazel_targets[*]} " == *" //... "* ) ) ]]; then
+      "${bazel_args[0]}" == "build" ]]; then
   default_jobs=128
 fi
 if [[ -n "$default_jobs" ]]; then
@@ -436,6 +511,28 @@ if [[ -n "$default_jobs" ]]; then
   done
   if [[ $has_jobs_override -eq 0 ]]; then
     post_config_bazel_args+=("--jobs=$default_jobs")
+  fi
+fi
+
+# Keep the source test scheduler bound after remote configs. Private native
+# builds retain HOST_CPUS and explicit --jobs values; release builds retain
+# their existing cache-lookup budget. A workflow may explicitly select its
+# measured local test concurrency without changing any target or deadline.
+if [[ "${RUNNER_OS:-}" == "macOS" && "${bazel_args[0]}" == "test" ]]; then
+  if [[ "$ci_config" != *-native ]]; then
+    post_config_bazel_args+=(--jobs=30)
+  fi
+  has_local_test_jobs_override=0
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --local_test_jobs|--local_test_jobs=*)
+        has_local_test_jobs_override=1
+        break
+        ;;
+    esac
+  done
+  if [[ $has_local_test_jobs_override -eq 0 ]]; then
+    post_config_bazel_args+=(--local_test_jobs=1)
   fi
 fi
 

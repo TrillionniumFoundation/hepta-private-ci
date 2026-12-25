@@ -1,0 +1,254 @@
+{
+  "schema": "hepta.hcsn.fixed-H.closed-loop.interface-review.v1",
+  "date": "2026-12-22",
+  "passed": true,
+  "source_sha256": {
+    "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+    "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+    "tools/hcsn/fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+    "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+  },
+  "configuration": {
+    "input_size": 5,
+    "cells": 3,
+    "bins": 16,
+    "delay_bins": 4,
+    "dt": 0.025,
+    "relaxation": 5.0
+  },
+  "checks": [
+    {
+      "check": "parameter_mapping_replacement",
+      "rejected": true,
+      "exception": "TypeError",
+      "message": "'mappingproxy' object does not support item assignment"
+    },
+    {
+      "check": "parameter_array_assignment",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "assignment destination is read-only"
+    },
+    {
+      "check": "caller_input_and_parameter_copy",
+      "preserved": true
+    },
+    {
+      "check": "cross_relaxation_reverse",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "sequence belongs to a different closed-loop operator configuration"
+    },
+    {
+      "check": "bins8_cost_box_endpoint_support",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "reset cubic support must lie inside the physical interval"
+    },
+    {
+      "check": "same_configuration_reverse",
+      "maximum_absolute_difference": 0.0,
+      "accepted": true
+    }
+  ],
+  "cost_box_reset_endpoints": [
+    {
+      "cell": 0,
+      "cost": 0.05,
+      "boundary": -0.0478014330288388,
+      "reset_index": 1.705373104960597,
+      "admitted": true
+    },
+    {
+      "cell": 0,
+      "cost": 0.8,
+      "boundary": -0.844183015367999,
+      "reset_index": 5.940150192532972,
+      "admitted": true
+    },
+    {
+      "cell": 1,
+      "cost": 0.05,
+      "boundary": -0.0478014330288388,
+      "reset_index": 1.705373104960597,
+      "admitted": true
+    },
+    {
+      "cell": 1,
+      "cost": 0.8,
+      "boundary": -0.844183015367999,
+      "reset_index": 5.940150192532972,
+      "admitted": true
+    },
+    {
+      "cell": 2,
+      "cost": 0.05,
+      "boundary": -0.0478014330288388,
+      "reset_index": 1.705373104960597,
+      "admitted": true
+    },
+    {
+      "cell": 2,
+      "cost": 0.8,
+      "boundary": -0.844183015367999,
+      "reset_index": 5.940150192532972,
+      "admitted": true
+    }
+  ],
+  "forward": {
+    "timesteps": 2,
+    "cells": 3,
+    "scalar_inverse_calls": 36,
+    "population_linear_solves": 6,
+    "controller_iterations": 12,
+    "maximum_mass_error": 2.220446049250313e-16,
+    "maximum_controller_residual": 3.3306690738754696e-16,
+    "maximum_population_residual": 1.1102230246251565e-16
+  },
+  "reverse": {
+    "population_adjoint_solves": 6,
+    "controller_adjoint_solves": 2,
+    "maximum_population_adjoint_residual": 2.220446049250313e-16,
+    "maximum_controller_adjoint_residual": 4.336808689942018e-19,
+    "maximum_controller_condition_inf": 1.0351260771559512
+  },
+  "equivalent_reverse": {
+    "population_adjoint_solves": 6,
+    "controller_adjoint_solves": 2,
+    "maximum_population_adjoint_residual": 2.220446049250313e-16,
+    "maximum_controller_adjoint_residual": 4.336808689942018e-19,
+    "maximum_controller_condition_inf": 1.0351260771559512
+  },
+  "setup_scalar_inverse_calls": [
+    15,
+    15,
+    15
+  ],
+  "additional_endpoint_inverse_calls": 6,
+  "wall_seconds": 0.03295844100011891,
+  "scope": "independent interface and domain review; one two-step forward, two reverses; no fitting, no training, no quality/speed claim",
+  "prior_review_before_endpoint_preflight": {
+    "schema": "hepta.hcsn.fixed-H.closed-loop.interface-review.v1",
+    "date": "2026-12-22",
+    "passed": true,
+    "source_sha256": {
+      "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": "16efc0a318551bd263d3bafefb4ca981c61d9c5a65762bb756be695c51ff4f02",
+      "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+      "tools/hcsn/fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+      "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "configuration": {
+      "input_size": 5,
+      "cells": 3,
+      "bins": 16,
+      "delay_bins": 4,
+      "dt": 0.025,
+      "relaxation": 5.0
+    },
+    "checks": [
+      {
+        "check": "parameter_mapping_replacement",
+        "rejected": true,
+        "exception": "TypeError",
+        "message": "'mappingproxy' object does not support item assignment"
+      },
+      {
+        "check": "parameter_array_assignment",
+        "rejected": true,
+        "exception": "ValueError",
+        "message": "assignment destination is read-only"
+      },
+      {
+        "check": "caller_input_and_parameter_copy",
+        "preserved": true
+      },
+      {
+        "check": "cross_relaxation_reverse",
+        "rejected": true,
+        "exception": "ValueError",
+        "message": "sequence belongs to a different closed-loop operator configuration"
+      },
+      {
+        "check": "same_configuration_reverse",
+        "maximum_absolute_difference": 0.0,
+        "accepted": true
+      }
+    ],
+    "cost_box_reset_endpoints": [
+      {
+        "cell": 0,
+        "cost": 0.05,
+        "boundary": -0.0478014330288388,
+        "reset_index": 1.705373104960597,
+        "admitted": true
+      },
+      {
+        "cell": 0,
+        "cost": 0.8,
+        "boundary": -0.844183015367999,
+        "reset_index": 5.940150192532972,
+        "admitted": true
+      },
+      {
+        "cell": 1,
+        "cost": 0.05,
+        "boundary": -0.0478014330288388,
+        "reset_index": 1.705373104960597,
+        "admitted": true
+      },
+      {
+        "cell": 1,
+        "cost": 0.8,
+        "boundary": -0.844183015367999,
+        "reset_index": 5.940150192532972,
+        "admitted": true
+      },
+      {
+        "cell": 2,
+        "cost": 0.05,
+        "boundary": -0.0478014330288388,
+        "reset_index": 1.705373104960597,
+        "admitted": true
+      },
+      {
+        "cell": 2,
+        "cost": 0.8,
+        "boundary": -0.844183015367999,
+        "reset_index": 5.940150192532972,
+        "admitted": true
+      }
+    ],
+    "forward": {
+      "timesteps": 2,
+      "cells": 3,
+      "scalar_inverse_calls": 36,
+      "population_linear_solves": 6,
+      "controller_iterations": 12,
+      "maximum_mass_error": 2.220446049250313e-16,
+      "maximum_controller_residual": 3.3306690738754696e-16,
+      "maximum_population_residual": 1.1102230246251565e-16
+    },
+    "reverse": {
+      "population_adjoint_solves": 6,
+      "controller_adjoint_solves": 2,
+      "maximum_population_adjoint_residual": 2.220446049250313e-16,
+      "maximum_controller_adjoint_residual": 4.336808689942018e-19,
+      "maximum_controller_condition_inf": 1.0351260771559512
+    },
+    "equivalent_reverse": {
+      "population_adjoint_solves": 6,
+      "controller_adjoint_solves": 2,
+      "maximum_population_adjoint_residual": 2.220446049250313e-16,
+      "maximum_controller_adjoint_residual": 4.336808689942018e-19,
+      "maximum_controller_condition_inf": 1.0351260771559512
+    },
+    "setup_scalar_inverse_calls": [
+      9,
+      9,
+      9
+    ],
+    "additional_endpoint_inverse_calls": 6,
+    "wall_seconds": 0.04831729100010307,
+    "scope": "independent interface and domain review; one two-step forward, two reverses; no fitting, no training, no quality/speed claim"
+  }
+}

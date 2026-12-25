@@ -1,6 +1,9 @@
 //! Real SQLite durability and reopen tests with an explicit observer fixture.
 //! No fixture authority below is a production issuer or native-device proof.
 
+#[path = "production_calculator_legacy_tests.rs"]
+mod legacy_tests;
+
 use super::*;
 use crate::CalculatorTargetIdentity;
 use crate::calculator_operation_intent;

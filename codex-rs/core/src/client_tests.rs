@@ -1564,3 +1564,6 @@ async fn non_chatgpt_codex_endpoints_omit_attestation_generation() {
 
 #[path = "client_websocket_request_metadata_tests.rs"]
 mod websocket_request_metadata;
+
+#[path = "client_metadata_boundary_tests.rs"]
+mod metadata_boundary;

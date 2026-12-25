@@ -1,23 +1,7 @@
 //! Storage regression matrix; child entry points are invoked by parent tests.
 use super::*;
+use crate::durable_control::tests::held_journal_bytes;
 use std::io::Write;
-
-// Same owned File, never a diagnostic-path reopen. Read and restore errors
-// remain failures of the calling test; no lock is released.
-fn held_journal_bytes(file: &std::fs::File) -> std::io::Result<Vec<u8>> {
-    use std::io::Read;
-    use std::io::Seek;
-    use std::io::SeekFrom;
-    let mut file = file;
-    let position = file.stream_position()?;
-    file.rewind()?;
-    let mut bytes = Vec::new();
-    let read = file.read_to_end(&mut bytes);
-    let restored = file.seek(SeekFrom::Start(position));
-    read?;
-    restored?;
-    Ok(bytes)
-}
 
 #[test]
 fn old_overcommitted_journal_can_release_without_admitting_new_work() {

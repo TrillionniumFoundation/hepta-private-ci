@@ -126,7 +126,6 @@ pub(crate) fn persist_withdrawal_floor_at(
 
 /// Compare the original physical snapshot with this store's current authenticated
 /// withdrawal floor. Reading this record does not authenticate a new frontier.
-#[cfg(target_os = "linux")]
 pub(super) fn require_original_read_view_floor(
     root: &std::path::Path,
     registry_id: &codex_hepta_types::StableId,

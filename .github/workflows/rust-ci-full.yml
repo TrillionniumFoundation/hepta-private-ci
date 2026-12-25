@@ -148,7 +148,7 @@ jobs:
         shell: bash
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libdbus-1-dev libcap-dev
       - name: Restore native argument lint build cache
         id: argument_lint_cache
         if: ${{ runner.os != 'Windows' }}
@@ -288,7 +288,7 @@ jobs:
           set -euo pipefail
           if command -v apt-get >/dev/null 2>&1; then
             sudo apt-get update -y
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libdbus-1-dev libcap-dev
           fi
       - uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
@@ -412,6 +412,26 @@ jobs:
           target: ${{ matrix.target }}
 
       # Keep the existing Cargo/sccache caches outside the qualified checkout.
+      - name: Install cargo-chef
+        if: ${{ matrix.profile == 'release' }}
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: cargo-chef@0.1.78
+
+      - name: Pre-warm dependency cache (cargo-chef)
+        if: ${{ matrix.profile == 'release' }}
+        shell: bash
+        run: python3 ../scripts/hepta_ci_chef.py --target ${{ matrix.target }}
+
+      - name: Verify original source before clippy
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+          git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
+
       - name: Verify checkout commit before Cargo
         id: rust-source-preflight
         shell: bash
@@ -468,6 +488,14 @@ jobs:
             ${{ env.CARGO_TARGET_DIR }}/**/cargo-timings/cargo-timing.html
             ${{ runner.temp }}/rust-source-before.txt
             ${{ runner.temp }}/rust-source-after.txt
+          if-no-files-found: warn
+
+      - name: Upload cargo-chef source custody (clippy)
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: cargo-chef-source-custody-rust-ci-clippy-${{ matrix.target }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/cargo-chef-source-custody.json
           if-no-files-found: warn
 
       # Save caches explicitly; make non-fatal so cache packaging
@@ -596,7 +624,7 @@ jobs:
         tests_windows_x64,
         tests_windows_arm64,
       ]
-    if: ${{ !cancelled() }}
+    if: always()
     runs-on: ubuntu-24.04
     steps:
       - name: Summarize

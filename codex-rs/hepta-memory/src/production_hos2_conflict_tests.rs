@@ -583,3 +583,9 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     assert_eq!(fixture.device.retire_calls.load(Ordering::SeqCst), 0);
     Ok(())
 }
+
+#[path = "production_hos2_source16d_wait_tests.rs"]
+mod source16d_wait_tests;
+
+#[path = "production_source16d_observation_tests.rs"]
+mod source16d_observation_tests;

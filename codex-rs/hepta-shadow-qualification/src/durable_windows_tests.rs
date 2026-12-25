@@ -131,7 +131,10 @@ fn directory_flush_allows_private_artifact_round_trip() -> Result<(), Qualificat
     durable::sync_directory(&root)?;
     let artifact = root.join("evidence.json");
     durable::write_private_new(&artifact, b"{}")?;
-    assert_eq!(durable::read_private_bounded(&artifact, /*max_bytes*/ 2)?, b"{}");
+    assert_eq!(
+        durable::read_private_bounded(&artifact, /*max_bytes*/ 2)?,
+        b"{}"
+    );
     Ok(())
 }
 

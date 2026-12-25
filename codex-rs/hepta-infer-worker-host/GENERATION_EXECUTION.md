@@ -13,6 +13,21 @@ and timeout. A request cannot select a path, executable, shell command, model
 checkpoint, or output location. This is a POSIX research backend; the Python
 implementation uses the platform's process resource measurements.
 
+## Preserved worker profiles
+
+The default `generation_driver` uses the Current `model_worker` public types,
+budget-aware loading and original retry semantics. The explicit
+`generation_driver_source16d` uses `model_worker_source16d` under
+`legacy-local-model-boundary`; its manifest retains the required
+`normalizer_digest`, and an unknown physical outcome fences the generation.
+These are separate interfaces. No implicit conversion substitutes one manifest,
+resource accounting policy or unknown-effect receipt for the other.
+
+Both drivers retain the Source namespace-initializer refusal and
+completion-before-deadline checks. The Source qualification harness is selected
+with `composition-model-driver-qualification`; the Current original harness
+remains available under its original target.
+
 ## Exact scope and identities
 
 The `hepta-infer-core` generation contract admits one public observation:
@@ -39,6 +54,18 @@ The registration separately binds:
   CPU platform tuple. These local identities are not remote attestation or
   proof of unique hardware identity.
 
+The Source16d worker manifest also binds the generation encoder's normalizer under its
+own domain, using the registered source, configuration and parameter digests.
+This includes conditioned LayerNorm implementation, epsilon and learned affine
+parameters. This identity does not admit the backend to the shared-feature V3
+contract.
+
+The three namespace package parents must have no `__init__.py` entry.
+Both registration checks and the Python worker reject files or links at those
+paths before local package imports. This closes unregistered initializer
+execution under the stated local source custody; it does not attest arbitrary
+third-party runtime packages or protect against a concurrently hostile host.
+
 The backend uses the registered checkpoint loaders with the expected file hash.
 The subprocess runs in Python isolated mode and reads source instead of an
 ignored source-tree bytecode cache. Source/checkpoint/runtime pins are checked
@@ -64,7 +91,11 @@ execution and peak RSS. These are measured units, not FLOPs or energy estimates.
 Capture is bounded to 256 KiB stdout and 16 KiB stderr, with explicit truncation
 flags, and the host timeout is at most 60 seconds. The process record retains
 request/model pins, exit code, diagnostics and raw captured bytes even on
-failure. Nonzero child exit is failed execution; timeout, failed process start,
+failure. Successful exit and output/source/checkpoint verification must all be
+observed before the original deadline; a late completion remains indeterminate.
+The deadline controls result admission. Process cleanup and blocking host file
+operations may finish later under the registered host's custody.
+Nonzero child exit is failed execution; timeout, failed process start,
 or invalid successful output is indeterminate. Missing RSS on a failed process
 is not a measured zero, even though the older worker field requires a numeric
 placeholder. Exact in-process retries reuse the same retained process evidence.
@@ -84,15 +115,20 @@ Prepare fixtures using the repository's pinned Python environment:
 python -B -m experiments.multimodal_output_portfolio.v6.owner_worker_tests --prepare-fixture /absolute/fixture-root
 HEPTA_GENERATION_TEST_FIXTURE=/absolute/fixture-root/fixture.json \
   just test --locked -p codex-hepta-infer-worker-host --test generation_owner_execution --run-ignored only --test-threads 1
+HEPTA_GENERATION_TEST_FIXTURE=/absolute/fixture-root/fixture.json \
+  just test --locked -p codex-hepta-infer-worker-host --features composition-model-driver-qualification --test generation_owner_source16d_execution --run-ignored only --test-threads 1
 ```
 
 Run `just` from `codex-rs`. The explicit integration target is ignored by generic
 test runs because it requires the prepared Python/Torch fixture. Five separate
 cases cover legacy, conditioned and controlled model execution, loader failure
-and timeout, within the normal per-test timeout. Run these fixture-dependent
-cases explicitly and retain the complete fixture/evidence directory with the
-command result. The initialized tiny models exercise execution and custody
-mechanics; trained-model efficacy requires a separately evaluated checkpoint.
+and timeout, within the normal per-test timeout. Run each original harness
+explicitly and retain its complete fixture/evidence directory with the command
+result. The initialized tiny models exercise execution and custody mechanics;
+trained-model efficacy requires a separately evaluated checkpoint. The Source
+harness keeps its original generation-fencing assertions; the Current harness
+keeps its original cached-retry and unload assertions. The same test name in
+these two targets does not imply the same worker policy.
 
 The additional [generation-neuron adapter](GENERATION_NEURON.md) implements the
 existing `NeuronFeatureDriver` boundary with an explicit bounded latent

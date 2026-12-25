@@ -69,3 +69,6 @@ pub use store::MatrixRecoveryPurpose;
 pub use store::MatrixSyncUnchangedRequestV1;
 #[doc(hidden)]
 pub use store::MatrixSyncUnchangedResultV1;
+
+/// Original Source16d queue semantics with an independent five-migration history.
+pub mod source16d_v1;

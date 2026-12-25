@@ -262,3 +262,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+/// Original Source16d owner and store protocol, selected explicitly.
+pub mod source16d_v1;
+
+#[cfg(test)]
+mod source16d_profile_tests;

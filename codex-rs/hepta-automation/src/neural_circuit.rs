@@ -95,6 +95,34 @@ impl CircuitEdgeV1 {
     }
 }
 
+/// Graph and declared capabilities supplied when constructing a V1 candidate.
+/// Candidate construction canonicalizes and validates these fields before
+/// computing the existing versioned circuit digest.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CircuitProgramV1 {
+    pub entry_node: String,
+    pub nodes: Vec<CircuitNodeV1>,
+    pub edges: Vec<CircuitEdgeV1>,
+    pub capability_set: Vec<String>,
+}
+
+/// Caller-owned fields used to construct a neural-circuit candidate. Keeping
+/// them together makes the constructor hard to misuse when a new digest or
+/// graph field is added.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NeuralCircuitCandidateInputV1 {
+    pub circuit_id: String,
+    pub version: u32,
+    pub predecessor_digest: Option<Sha256Digest>,
+    pub entry_node: String,
+    pub nodes: Vec<CircuitNodeV1>,
+    pub edges: Vec<CircuitEdgeV1>,
+    pub capability_set: Vec<String>,
+    pub route_policy_digest: Sha256Digest,
+    pub parameter_bundle_digest: Sha256Digest,
+    pub resource_profile_digest: Sha256Digest,
+}
+
 /// Declared execution requirements bound into a circuit candidate's digest.
 /// This construction input does not grant the listed capabilities.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -132,6 +160,69 @@ pub struct CircuitCompilationReceiptV1 {
 }
 
 impl NeuralCircuitCandidateV1 {
+    /// Construct a candidate from the complete caller-owned input bundle.
+    /// The existing constructor remains the single validation and digest path.
+    pub fn from_input(input: NeuralCircuitCandidateInputV1) -> Result<Self, TaskFlowError> {
+        let NeuralCircuitCandidateInputV1 {
+            circuit_id,
+            version,
+            predecessor_digest,
+            entry_node,
+            nodes,
+            edges,
+            capability_set,
+            route_policy_digest,
+            parameter_bundle_digest,
+            resource_profile_digest,
+        } = input;
+        Self::new_with_program(
+            circuit_id,
+            version,
+            predecessor_digest,
+            CircuitProgramV1 {
+                entry_node,
+                nodes,
+                edges,
+                capability_set,
+            },
+            route_policy_digest,
+            parameter_bundle_digest,
+            resource_profile_digest,
+        )
+    }
+
+    /// Source grouped graph constructor using the current canonical checks.
+    pub fn new_with_program(
+        circuit_id: impl Into<String>,
+        version: u32,
+        predecessor_digest: Option<Sha256Digest>,
+        program: CircuitProgramV1,
+        route_policy_digest: Sha256Digest,
+        parameter_bundle_digest: Sha256Digest,
+        resource_profile_digest: Sha256Digest,
+    ) -> Result<Self, TaskFlowError> {
+        let CircuitProgramV1 {
+            entry_node,
+            nodes,
+            edges,
+            capability_set,
+        } = program;
+        Self::new_with_requirements(
+            circuit_id,
+            version,
+            predecessor_digest,
+            entry_node,
+            nodes,
+            edges,
+            CircuitExecutionRequirementsV1 {
+                capability_set,
+                route_policy_digest,
+                parameter_bundle_digest,
+                resource_profile_digest,
+            },
+        )
+    }
+
     /// Build with grouped requirements using the same canonical shape checks.
     pub fn new_with_requirements(
         circuit_id: impl Into<String>,
@@ -481,7 +572,7 @@ mod tests {
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
+        NeuralCircuitCandidateV1::new_with_requirements(
             "retrieval-control",
             /*version*/ 1,
             /*predecessor_digest*/ None,
@@ -524,7 +615,7 @@ mod tests {
     #[test]
     fn successor_binds_exact_predecessor_and_can_change_route_and_parameters() {
         let current = v1();
-        let successor = NeuralCircuitCandidateV1::new(
+        let successor = NeuralCircuitCandidateV1::new_with_requirements(
             current.circuit_id.clone(),
             /*version*/ 2,
             Some(current.circuit_digest.clone()),
@@ -558,7 +649,7 @@ mod tests {
     #[test]
     fn structural_successor_cannot_rebind_predecessor_or_widen_capabilities() {
         let current = v1();
-        let wrong = NeuralCircuitCandidateV1::new(
+        let wrong = NeuralCircuitCandidateV1::new_with_requirements(
             current.circuit_id.clone(),
             /*version*/ 2,
             Some(digest("wrong-predecessor")),
@@ -575,7 +666,7 @@ mod tests {
         .expect("wrong successor shape");
         assert!(validate_circuit_successor_v1(&current, &wrong).is_err());
 
-        let widened = NeuralCircuitCandidateV1::new(
+        let widened = NeuralCircuitCandidateV1::new_with_requirements(
             current.circuit_id.clone(),
             /*version*/ 2,
             Some(current.circuit_digest.clone()),
@@ -607,7 +698,7 @@ mod tests {
     fn final_representable_circuit_version_is_terminal() {
         let template = v1();
         let make_circuit = |version, predecessor| {
-            NeuralCircuitCandidateV1::new(
+            NeuralCircuitCandidateV1::new_with_requirements(
                 template.circuit_id.clone(),
                 version,
                 Some(predecessor),
@@ -639,7 +730,7 @@ mod tests {
 
     #[test]
     fn circuit_reuses_taskflow_cycle_and_terminal_rejection() {
-        let result = NeuralCircuitCandidateV1::new(
+        let result = NeuralCircuitCandidateV1::new_with_requirements(
             "loop",
             /*version*/ 1,
             /*predecessor_digest*/ None,
@@ -697,3 +788,7 @@ mod tests {
         assert_eq!(grouped_receipt, original_receipt);
     }
 }
+
+#[cfg(test)]
+#[path = "neural_circuit_source16d_tests.rs"]
+mod source16d_tests;

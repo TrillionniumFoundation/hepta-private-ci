@@ -14,6 +14,36 @@ use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
 
+#[path = "config_episodic.rs"]
+mod episodic;
+#[cfg(target_os = "linux")]
+#[path = "config_initial_q24.rs"]
+mod initial_q24;
+#[path = "config_q24_circuit_task.rs"]
+#[cfg(target_os = "linux")]
+mod q24_circuit_task;
+#[cfg(target_os = "linux")]
+#[path = "config_q24_completed_history.rs"]
+mod q24_completed_history;
+#[cfg(target_os = "linux")]
+#[path = "config_q24_outcome.rs"]
+mod q24_outcome;
+#[cfg(target_os = "linux")]
+#[path = "config_q24_successor.rs"]
+mod q24_successor;
+#[cfg(target_os = "linux")]
+#[path = "config_resident_learning.rs"]
+mod resident_learning;
+#[cfg(target_os = "linux")]
+#[path = "config_root_learning.rs"]
+mod root_learning;
+#[cfg(target_os = "linux")]
+#[path = "config_run_start_retention.rs"]
+mod run_start_retention;
+#[cfg(target_os = "linux")]
+#[path = "config_source_capture.rs"]
+mod source_capture;
+
 #[path = "config_circuit_task.rs"]
 mod circuit_task;
 #[path = "config_desktop.rs"]
@@ -171,6 +201,8 @@ pub struct AgentdConfig {
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+    source16d_plasticity_bootstrap:
+        Option<crate::plasticity_source16d_v1::runtime::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
     circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
@@ -179,7 +211,31 @@ pub struct AgentdConfig {
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
-        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+        Option<crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1>,
+    episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
+    original_notes_seed_only: bool,
+    learning_iteration_bootstrap: Option<crate::LearningIterationRuntimeBootstrapV1>,
+    #[cfg(target_os = "linux")]
+    root_learning_inputs: Option<crate::AgentdRootLearningInputsV1>,
+    #[cfg(target_os = "linux")]
+    resident_learning_delivery: Option<crate::AgentdRootResidentDeliveryV3>,
+    terminal_learning_bootstrap: Option<crate::TerminalLearningRuntimeBootstrapV1>,
+    neuron_generation_bootstrap: Option<crate::NeuronGenerationRuntimeBootstrapV2>,
+    #[cfg(target_os = "linux")]
+    original_q24_outcome_control:
+        Option<std::sync::Arc<crate::OriginalCellQ24TaskLedgerProducerV1>>,
+    #[cfg(target_os = "linux")]
+    original_q24_completed_history: Option<
+        std::sync::Arc<crate::root_completed_learning_history::OriginalCompletedLearningHistoryV1>,
+    >,
+    #[cfg(target_os = "linux")]
+    original_source_close: Option<crate::circuit_task::OriginalCircuitSourceCloseV1>,
+    #[cfg(target_os = "linux")]
+    original_source_capture:
+        Option<crate::production_launcher::source_capture::OriginalSourceCaptureRequestV1>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
     // Retire the configured facades before this reference to the original lock file.
     _writer_lock: std::sync::Arc<File>,
 }
@@ -313,6 +369,25 @@ impl AgentdConfig {
                 app_server_socket,
             },
             registry,
+            episodic_snapshot_import: None,
+            original_notes_seed_only: false,
+            learning_iteration_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            root_learning_inputs: None,
+            #[cfg(target_os = "linux")]
+            resident_learning_delivery: None,
+            terminal_learning_bootstrap: None,
+            neuron_generation_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            original_q24_outcome_control: None,
+            #[cfg(target_os = "linux")]
+            original_q24_completed_history: None,
+            #[cfg(target_os = "linux")]
+            original_source_close: None,
+            #[cfg(target_os = "linux")]
+            original_source_capture: None,
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
             _writer_lock: std::sync::Arc::new(writer_lock),
             sockets: AgentdSocketInputs::Bind,
             authbus_trust_file: None,
@@ -345,6 +420,7 @@ impl AgentdConfig {
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
+            source16d_plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
             cell_evidence_bootstrap: None,
             circuit_task_bootstrap: None,
@@ -816,7 +892,7 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::PlasticityRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
-        if self.plasticity_bootstrap.is_some() {
+        if self.plasticity_bootstrap.is_some() || self.source16d_plasticity_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "plasticity runtime bootstrap already configured".to_string(),
             ));
@@ -829,6 +905,27 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::PlasticityRuntimeBootstrapV1> {
         self.plasticity_bootstrap.take()
+    }
+
+    /// Select the original Source sealed-qualification proposal protocol explicitly.
+    /// This cannot coexist with the Current proposal owner for the same generation.
+    pub fn with_source16d_plasticity_runtime_bootstrap(
+        mut self,
+        bootstrap: crate::plasticity_source16d_v1::runtime::PlasticityRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        if self.plasticity_bootstrap.is_some() || self.source16d_plasticity_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "plasticity runtime bootstrap already configured".to_string(),
+            ));
+        }
+        self.source16d_plasticity_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_source16d_plasticity_runtime_bootstrap(
+        &mut self,
+    ) -> Option<crate::plasticity_source16d_v1::runtime::PlasticityRuntimeBootstrapV1> {
+        self.source16d_plasticity_bootstrap.take()
     }
 
     /// Attach learning for this exact workspace and generation, sharing the
@@ -942,13 +1039,37 @@ impl AgentdConfig {
                 "intelligence invocation provider already configured".to_string(),
             ));
         }
-        self.intelligence_invocation_provider = Some(provider);
+        self.intelligence_invocation_provider = Some(
+            crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Current(
+                provider,
+            ),
+        );
+        Ok(self)
+    }
+
+    /// Explicit host configuration for original Source16d sealed evaluation.
+    /// A configured Current provider cannot be replaced and request data cannot select this route.
+    pub fn with_source16d_evaluation_invocation_provider(
+        mut self,
+        provider: std::sync::Arc<dyn crate::AgentdSource16dEvaluationInvocationProviderV1>,
+    ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
+        if self.intelligence_invocation_provider.is_some() {
+            return Err(AgentdError::Invalid(
+                "intelligence invocation provider already configured".to_string(),
+            ));
+        }
+        self.intelligence_invocation_provider = Some(
+            crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Source16d(
+                provider,
+            ),
+        );
         Ok(self)
     }
 
     pub(crate) fn intelligence_invocation_provider(
         &self,
-    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
+    ) -> Option<crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1> {
         self.intelligence_invocation_provider.clone()
     }
 
@@ -981,7 +1102,10 @@ impl AgentdConfig {
     ) -> Result<Self, AgentdError> {
         self.require_no_circuit_task_profile()?;
         config.validate()?;
-        if self.notes_objective.is_some() || self.desktop_objective.is_some() {
+        if self.notes_objective.is_some()
+            || self.desktop_objective.is_some()
+            || self.neuron_generation_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
                 "Notes Objective adapter already configured".into(),
             ));
@@ -1015,8 +1139,14 @@ impl AgentdConfig {
             || self.cognitive_retrieval_context.is_some()
             || self.cognitive_retrieval_learning.is_some()
             || self.plasticity_bootstrap.is_some()
+            || self.source16d_plasticity_bootstrap.is_some()
             || self.shared_terminal_bootstrap.is_some()
             || self.cell_evidence_bootstrap.is_some()
+            || self.episodic_snapshot_import.is_some()
+            || self.learning_iteration_bootstrap.is_some()
+            || self.resident_learning_delivery.is_some()
+            || self.terminal_learning_bootstrap.is_some()
+            || self.neuron_generation_bootstrap.is_some()
             || self.intuition_policy_host.is_some()
             || self.intelligence_product_runner.is_some()
             || self.intelligence_invocation_provider.is_some()
@@ -1221,3 +1351,103 @@ mod compaction_recovery_tests;
 #[cfg(test)]
 #[path = "compaction_mutation_clock_tests.rs"]
 mod compaction_mutation_clock_tests;
+
+impl AgentdConfig {
+    /// Explicit owner-managed public-key/route registry. No file is generated
+    /// or trusted implicitly; the runtime validates and reloads it before use.
+    /// Select a deny-only App Server for the unused Notes thread seed.
+    /// The retained production attachment is installed only by the final owner.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_seed_only(mut self) -> Result<Self, AgentdError> {
+        crate::notes_thread_execution::inspect(&self.identity.home_root)?;
+        self.original_notes_seed_only = true;
+        Ok(self)
+    }
+
+    pub(crate) fn original_notes_seed_only(&self) -> bool {
+        self.original_notes_seed_only
+    }
+
+    /// Explicit control-owner opt-in. Work runs separately from foreground turns.
+    /// The governed plasticity owner must also be attached before runtime start.
+    pub fn with_learning_iteration_bootstrap(
+        mut self,
+        bootstrap: crate::LearningIterationRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        #[cfg(target_os = "linux")]
+        self.require_root_learning_assembled()?;
+        bootstrap.require_identity(&self.identity)?;
+        #[cfg(target_os = "linux")]
+        if self.resident_learning_delivery.is_some() {
+            return Err(AgentdError::Invalid(
+                "resident learning already configured".into(),
+            ));
+        }
+        if self.learning_iteration_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "learning iteration owner already configured".into(),
+            ));
+        }
+        self.learning_iteration_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_learning_iteration_bootstrap(
+        &mut self,
+    ) -> Option<crate::LearningIterationRuntimeBootstrapV1> {
+        self.learning_iteration_bootstrap.take()
+    }
+
+    /// Attach the narrow native terminal-value learner explicitly. It shares
+    /// the existing ledger/Memory owners and runs outside foreground turns.
+    pub fn with_terminal_learning_bootstrap(
+        mut self,
+        bootstrap: crate::TerminalLearningRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.terminal_learning_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "terminal learning owner already configured".into(),
+            ));
+        }
+        self.terminal_learning_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_terminal_learning_bootstrap(
+        &mut self,
+    ) -> Option<crate::TerminalLearningRuntimeBootstrapV1> {
+        self.terminal_learning_bootstrap.take()
+    }
+
+    /// Attach an already admitted stateful control adapter and its exclusive
+    /// journal. Ordinary process configuration leaves this service absent.
+    pub fn with_neuron_generation_bootstrap(
+        mut self,
+        bootstrap: crate::NeuronGenerationRuntimeBootstrapV2,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        self.require_neuron_generation_profile()?;
+        self.neuron_generation_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    /// Check the explicit generation profile before opening its durable owners.
+    pub fn require_neuron_generation_profile(&self) -> Result<(), AgentdError> {
+        if self.neuron_generation_bootstrap.is_some()
+            || self.notes_objective.is_some()
+            || self.desktop_objective.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "generation service requires its own explicit non-finite profile".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn take_neuron_generation_bootstrap(
+        &mut self,
+    ) -> Option<crate::NeuronGenerationRuntimeBootstrapV2> {
+        self.neuron_generation_bootstrap.take()
+    }
+}

@@ -82,6 +82,7 @@ pub struct LockedFileFinalHoldoutCasStoreV1 {
     binding: Digest32,
     state: Option<FinalHoldoutCasRecordV1>,
     length: u64,
+    image_digest: Digest32,
     history_digest: Digest32,
     poisoned: bool,
 }
@@ -114,19 +115,24 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
-        let observed = current::read_physical(&mut file, binding, /*minimum*/ None)
+        let observed = current::read_physical(&mut file, binding, None)
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
         if observed.bytes != header || observed.state.is_some() {
             return Err(LockedFileCasErrorV1::Indeterminate);
         }
-        Ok(Self {
+        let mut store = Self {
             file,
             binding,
-            state: observed.state,
-            length: observed.bytes.len() as u64,
+            state: None,
+            length: HEADER as u64,
+            image_digest: Digest32::of_bytes(&header),
             history_digest: observed.history_digest,
             poisoned: false,
-        })
+        };
+        store
+            .require_physical_current()
+            .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
+        Ok(store)
     }
 
     /// Recover the original physical history against the retained minimum
@@ -146,20 +152,50 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         minimum: Option<FinalHoldoutCasAnchorV1>,
     ) -> Result<Self, LockedFileCasErrorV1> {
         let mut file = acquire(file, binding)?;
+        let bytes = physical::read_stable_image(&mut file)?;
+        let state = physical::replay_image(&bytes, binding, minimum)?;
         let observed = current::read_physical(&mut file, binding, minimum)?;
+        if observed.bytes != bytes || observed.state != state {
+            return Err(LockedFileCasErrorV1::Indeterminate);
+        }
         file.sync_all()
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
-        if current::read_physical(&mut file, binding, minimum)?.bytes != observed.bytes {
+        if physical::read_stable_image(&mut file)? != bytes
+            || current::read_physical(&mut file, binding, minimum)?.bytes != observed.bytes
+        {
             return Err(LockedFileCasErrorV1::Indeterminate);
         }
         Ok(Self {
             file,
             binding,
-            state: observed.state,
-            length: observed.bytes.len() as u64,
+            state,
+            length: bytes.len() as u64,
+            image_digest: Digest32::of_bytes(&bytes),
             history_digest: observed.history_digest,
             poisoned: false,
         })
+    }
+
+    fn require_physical_current(&mut self) -> Result<Vec<u8>, FinalHoldoutCasStoreError> {
+        self.file
+            .check_process()
+            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
+        if self.poisoned {
+            return Err(FinalHoldoutCasStoreError::Indeterminate);
+        }
+        self.poisoned = true;
+        let bytes = physical::read_stable_image(&mut self.file)
+            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
+        if bytes.len() as u64 != self.length
+            || Digest32::of_bytes(&bytes) != self.image_digest
+            || physical::replay_image(&bytes, self.binding, /*minimum*/ None)
+                .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?
+                != self.state
+        {
+            return Err(FinalHoldoutCasStoreError::Indeterminate);
+        }
+        self.poisoned = false;
+        Ok(bytes)
     }
 
     /// Qualification-only physical bytes from the original locked file.
@@ -199,11 +235,13 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         if self.poisoned {
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
+        let stable = self.require_physical_current()?;
         self.poisoned = true;
         let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
         match observed {
             Ok(current)
-                if current.bytes.len() as u64 == self.length
+                if current.bytes == stable
+                    && current.bytes.len() as u64 == self.length
                     && current.history_digest == self.history_digest
                     && current.state == self.state =>
             {
@@ -272,6 +310,7 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
             return Err(FinalHoldoutCasStoreError::Conflict);
         }
         let current = self.require_current()?;
+        let mut expected_image = current.bytes.clone();
         next.validate(binding)
             .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         let current_digest = current.state.as_ref().map(|record| record.state_digest);
@@ -296,8 +335,7 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         let mut frame = (payload.len() as u32).to_be_bytes().to_vec();
         frame.extend_from_slice(&payload);
         frame.extend_from_slice(Digest32::of_bytes(&payload).as_array());
-        let mut expected_bytes = current.bytes;
-        expected_bytes.extend_from_slice(&frame);
+        expected_image.extend_from_slice(&frame);
         self.poisoned = true;
         let write = self
             .file
@@ -308,16 +346,27 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
             self.poisoned = true;
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
-        let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
+        let observed = physical::read_stable_image(&mut self.file)
+            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
+        if observed != expected_image
+            || physical::replay_image(&observed, binding, /*minimum*/ None)
+                .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?
+                .as_ref()
+                != Some(next)
+        {
+            return Err(FinalHoldoutCasStoreError::Indeterminate);
+        }
+        let observed = current::read_physical(&mut self.file, self.binding, None);
         match observed {
             Ok(current)
-                if current.bytes == expected_bytes
+                if current.bytes == expected_image
                     && current.bytes.len() as u64 == next_length
                     && current.state.as_ref() == Some(next) =>
             {
                 self.state = current.state;
                 self.length = next_length;
                 self.history_digest = current.history_digest;
+                self.image_digest = Digest32::of_bytes(&current.bytes);
                 self.poisoned = false;
                 Ok(())
             }
@@ -543,3 +592,11 @@ fn io_error(error: io::Error) -> LockedFileCasErrorV1 {
 #[cfg(test)]
 #[path = "fenced_holdout_file_tests.rs"]
 mod tests;
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "fenced_holdout_file_observation.rs"]
+mod source16d_observation;
+
+#[cfg(test)]
+#[path = "fenced_holdout_file_source16d_tests.rs"]
+mod source16d_tests;

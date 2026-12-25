@@ -119,7 +119,7 @@ impl EncodedRequestBodyObserver for LeaseFinalRequestObserver {
 /// shared dispatch witness; no `Drop` implementation spawns new async work.
 #[must_use = "an admitted provider attempt must retain its terminal owner"]
 pub(crate) struct ProviderAttemptOwner {
-    commands: mpsc::UnboundedSender<OwnerCommand>,
+    commands: OwnerCommands,
 }
 
 impl ProviderAttemptOwner {
@@ -164,23 +164,54 @@ impl ProviderAttemptOwner {
     ) -> Self {
         let (commands, receiver) = mpsc::unbounded_channel();
         tokio::spawn(run_owner(lease, dispatch_probe, receiver));
-        Self { commands }
+        Self {
+            commands: OwnerCommands::Current(commands),
+        }
+    }
+
+    #[cfg(feature = "source16d-client-v1")]
+    pub(crate) fn new_source16d_v1(
+        lease: Box<dyn ModelProviderAttemptLease>,
+        dispatch_metadata: RequestDispatchMetadata,
+    ) -> Self {
+        Self {
+            commands: OwnerCommands::Source16dV1(source16d_v1::ProviderAttemptOwner::new(
+                lease,
+                dispatch_metadata,
+            )),
+        }
     }
 
     pub(crate) async fn finish(
         self,
         terminal: ModelProviderTerminal,
     ) -> Result<(), ModelProviderPolicyError> {
-        let (acknowledge, acknowledged) = oneshot::channel();
-        self.commands
-            .send(OwnerCommand::Finish {
-                terminal,
-                acknowledge,
-            })
-            .map_err(|_| owner_stopped_error())?;
-        acknowledged.await.map_err(|_| owner_stopped_error())?
+        match self.commands {
+            OwnerCommands::Current(commands) => {
+                let (acknowledge, acknowledged) = oneshot::channel();
+                commands
+                    .send(OwnerCommand::Finish {
+                        terminal,
+                        acknowledge,
+                    })
+                    .map_err(|_| owner_stopped_error())?;
+                acknowledged.await.map_err(|_| owner_stopped_error())?
+            }
+            #[cfg(feature = "source16d-client-v1")]
+            OwnerCommands::Source16dV1(owner) => owner.finish(terminal).await,
+        }
     }
 }
+
+enum OwnerCommands {
+    Current(mpsc::UnboundedSender<OwnerCommand>),
+    #[cfg(feature = "source16d-client-v1")]
+    Source16dV1(source16d_v1::ProviderAttemptOwner),
+}
+
+#[cfg(feature = "source16d-client-v1")]
+#[path = "attempt_owner_source16d_v1.rs"]
+mod source16d_v1;
 
 enum OwnerCommand {
     Finish {

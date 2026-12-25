@@ -9,6 +9,8 @@ use std::io::Read;
 #[cfg(unix)]
 use std::io::Write;
 #[cfg(unix)]
+use std::os::unix::fs::MetadataExt;
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -43,21 +45,30 @@ impl DurableDrain {
         }
     }
 
-    fn validated_record(&self) -> io::Result<Option<File>> {
+    fn validated_record(&self, writable: bool) -> io::Result<Option<File>> {
         let path = self.directory.join(RECORD_NAME);
         let metadata = match fs::symlink_metadata(&path) {
             Ok(metadata) => metadata,
             Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
             Err(error) => return Err(error),
         };
-        if !metadata.is_file() || metadata.len() > MAX_RECORD_BYTES {
+        let expected_length = self.expected.len() as u64;
+        if !metadata.is_file()
+            || metadata.len() != expected_length
+            || metadata.len() > MAX_RECORD_BYTES
+        {
             return Err(invalid_record("invalid drain record"));
         }
         // This is an existing-record reconciliation handle, never a create-only
         // capability and never used to overwrite bytes. The host protects paths.
-        let mut file = OpenOptions::new().read(true).write(true).open(path)?;
-        if !file.metadata()?.is_file() {
+        let mut file = OpenOptions::new().read(true).write(writable).open(path)?;
+        let opened = file.metadata()?;
+        if !opened.is_file() || opened.len() != expected_length {
             return Err(invalid_record("drain is not a file"));
+        }
+        #[cfg(unix)]
+        if opened.nlink() != 1 || (opened.dev(), opened.ino()) != (metadata.dev(), metadata.ino()) {
+            return Err(invalid_record("drain record identity changed"));
         }
         let mut bytes = Vec::new();
         (&mut file)
@@ -70,7 +81,7 @@ impl DurableDrain {
     }
 
     pub(super) fn requested(&self) -> io::Result<bool> {
-        Ok(self.validated_record()?.is_some())
+        Ok(self.validated_record(/*writable*/ false)?.is_some())
     }
 
     pub(super) fn persist(&self) -> io::Result<()> {
@@ -95,7 +106,7 @@ impl DurableDrain {
                 }
                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
                     let file = self
-                        .validated_record()?
+                        .validated_record(/*writable*/ true)?
                         .ok_or_else(|| invalid_record("drain disappeared"))?;
                     // Reconcile an uncertain sync on the exact validated handle.
                     file.sync_all()?;

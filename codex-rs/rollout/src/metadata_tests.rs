@@ -4,6 +4,7 @@ use super::*;
 use crate::CompactedItem;
 use crate::RolloutItem;
 use crate::RolloutLine;
+use crate::test_support::private_home;
 use codex_protocol::ThreadId;
 use codex_protocol::protocol::GitInfo;
 use codex_protocol::protocol::SessionMeta;
@@ -227,7 +228,7 @@ fn builder_from_items_falls_back_to_filename() {
 
 #[tokio::test]
 async fn backfill_sessions_resumes_from_watermark_and_marks_complete() {
-    let dir = tempdir().expect("tempdir");
+    let dir = private_home().expect("tempdir");
     let codex_home = dir.path().to_path_buf();
     let first_uuid = Uuid::new_v4();
     let second_uuid = Uuid::new_v4();
@@ -299,7 +300,7 @@ async fn backfill_sessions_resumes_from_watermark_and_marks_complete() {
 
 #[tokio::test]
 async fn backfill_sessions_preserves_existing_git_branch_and_fills_missing_git_fields() {
-    let dir = tempdir().expect("tempdir");
+    let dir = private_home().expect("tempdir");
     let codex_home = dir.path().to_path_buf();
     let thread_uuid = Uuid::new_v4();
     let rollout_path = write_rollout_in_sessions(
@@ -350,7 +351,7 @@ async fn backfill_sessions_preserves_existing_git_branch_and_fills_missing_git_f
 
 #[tokio::test]
 async fn backfill_sessions_preserves_existing_paginated_memory_mode() {
-    let dir = tempdir().expect("tempdir");
+    let dir = private_home().expect("tempdir");
     let codex_home = dir.path().to_path_buf();
     let thread_uuid = Uuid::new_v4();
     let rollout_path = write_rollout_in_sessions_with_cwd(
@@ -399,7 +400,7 @@ async fn backfill_sessions_preserves_existing_paginated_memory_mode() {
 
 #[tokio::test]
 async fn backfill_sessions_normalizes_cwd_before_upsert() {
-    let dir = tempdir().expect("tempdir");
+    let dir = private_home().expect("tempdir");
     let codex_home = dir.path().to_path_buf();
     let thread_uuid = Uuid::new_v4();
     let session_cwd = codex_home.join(".");

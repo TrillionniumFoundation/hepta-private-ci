@@ -829,6 +829,27 @@ async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Resul
     Ok(())
 }
 
+// Global skill watcher updates are unrelated to a fork's response/lifecycle
+// ordering. Every other message remains visible to the original ordering guard.
+async fn read_next_message_ignoring_global_skills_changes(
+    server: &mut TestAppServer,
+) -> Result<JSONRPCMessage> {
+    loop {
+        let message = server.read_next_message().await?;
+        if !matches!(
+            &message,
+            JSONRPCMessage::Notification(notification)
+                if notification.method == "skills/changed"
+                    && matches!(
+                        notification.params.as_ref(),
+                        Some(serde_json::Value::Object(params)) if params.is_empty()
+                    )
+        ) {
+            return Ok(message);
+        }
+    }
+}
+
 #[tokio::test]
 async fn assigned_forks_inherit_projects_for_persistent_and_ephemeral_children() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
@@ -901,18 +922,13 @@ async fn read_fork_response_before_thread_started(
     server: &mut TestAppServer,
     request_id: i64,
 ) -> Result<ThreadForkResponse> {
-    loop {
-        match server.read_next_message().await? {
-            JSONRPCMessage::Response(response) => {
-                assert_eq!(response.id, RequestId::Integer(request_id));
-                return Ok(serde_json::from_value(response.result)?);
-            }
-            // The file watcher may emit an unrelated notification at any time.
-            JSONRPCMessage::Notification(notification)
-                if notification.method == "skills/changed" => {}
-            message => anyhow::bail!(
-                "thread/fork must respond before its lifecycle notifications; got {message:?}"
-            ),
+    match read_next_message_ignoring_global_skills_changes(server).await? {
+        JSONRPCMessage::Response(response) => {
+            assert_eq!(response.id, RequestId::Integer(request_id));
+            Ok(serde_json::from_value(response.result)?)
         }
+        message => anyhow::bail!(
+            "thread/fork must respond before its lifecycle notifications; got {message:?}"
+        ),
     }
 }

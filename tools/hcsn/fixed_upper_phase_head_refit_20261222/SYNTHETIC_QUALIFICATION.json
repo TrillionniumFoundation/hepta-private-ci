@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-head-refit-synthetic-qualification.v1",
+  "passed": true,
+  "checks": [
+    {
+      "label": "joint_features_original_statistics",
+      "maximum_scaled_error": 0.0,
+      "passed": true
+    },
+    {
+      "label": "original_W0_prior",
+      "maximum_scaled_error": 0.0,
+      "passed": true
+    },
+    {
+      "label": "fit_labels",
+      "maximum_scaled_error": 0.0,
+      "passed": true
+    },
+    {
+      "label": "objective_independent_logaddexp",
+      "maximum_scaled_error": 9.143831898774638e-17,
+      "passed": true
+    },
+    {
+      "label": "gradient_direction_0",
+      "maximum_scaled_error": 3.4668335191541645e-10,
+      "passed": true
+    },
+    {
+      "label": "hessian_direction_0",
+      "maximum_scaled_error": 1.290539883159897e-09,
+      "passed": true
+    },
+    {
+      "label": "gradient_direction_1",
+      "maximum_scaled_error": 1.8514748380502047e-10,
+      "passed": true
+    },
+    {
+      "label": "hessian_direction_1",
+      "maximum_scaled_error": 2.1741362681965626e-10,
+      "passed": true
+    },
+    {
+      "label": "gradient_direction_2",
+      "maximum_scaled_error": 2.1954483218616446e-10,
+      "passed": true
+    },
+    {
+      "label": "hessian_direction_2",
+      "maximum_scaled_error": 1.2241552153668138e-09,
+      "passed": true
+    },
+    {
+      "label": "gradient_direction_3",
+      "maximum_scaled_error": 6.364445929556261e-11,
+      "passed": true
+    },
+    {
+      "label": "hessian_direction_3",
+      "maximum_scaled_error": 4.06388746987697e-10,
+      "passed": true
+    },
+    {
+      "label": "strong_convexity",
+      "passed": true
+    },
+    {
+      "label": "candidate_real_fit_guard",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "PROTOCOL.json": "2d29a29cdac8374b792d36f8f34d0c5d775af6d9d17efb743ca2a703ff40d641",
+    "run_seed.py": "e4f2319fb2e5d88376fe249ca8a9402bba4f4d3ef5a58bd7b69f250e56da2633",
+    "qualify_candidate.py": "96d55ad663adf2fa29d7bfe78968577530d9269a84c7e629ebb740be4d41b033"
+  },
+  "helper_sha256": "d25455d86500aac9500a35b33e87338591f6c54751fb2973a3a4826a3ca4f041",
+  "work": {
+    "real_data_reads": 0,
+    "original_artifact_reads": 0,
+    "neural_forward": 0,
+    "neural_reverse": 0,
+    "newton_calls": 0,
+    "optimizer_updates": 0,
+    "synthetic_head_value_calls": 9
+  },
+  "wall_seconds": 0.007246471010148525
+}

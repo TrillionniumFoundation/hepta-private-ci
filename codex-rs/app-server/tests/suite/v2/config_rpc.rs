@@ -215,6 +215,7 @@ statusMessage = "Scanning file"
                 additional_context_limit: Some(4_096),
             },
             ConfiguredHookHandler::McpTool {
+                allow_model_hidden: false,
                 server: "security".to_string(),
                 tool: "scan".to_string(),
                 input: serde_json::from_value(json!({

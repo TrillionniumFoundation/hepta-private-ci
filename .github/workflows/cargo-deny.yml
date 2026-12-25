@@ -19,18 +19,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Enforce tracked RustSec no-suppression policy
+        working-directory: .
+        run: |
+          python3 -B -m unittest -v scripts.tests.test_hepta_rustsec_guard
+          python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
+
       - uses: ./.github/actions/setup-ci-build
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
           toolchain: "1.99.0"
-
-      - name: Check tracked RustSec advisory policy
-        working-directory: .
-        run: |
-          python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
-          python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
 
       - name: Run cargo-deny
         id: cargo_deny

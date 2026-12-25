@@ -1377,5 +1377,385 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertEqual(build[build.index("--") + 1 :], ["//codex-rs/fake:library"])
 
 
+class SourceBazelCiIntegrationTest(unittest.TestCase):
+    # Preserve every original source case. Its split-ABI fixture now selects
+    # that supported profile explicitly; the current native default stays.
+    setUp = RunBazelCiIntegrationTest.setUp
+    run_wrapper = RunBazelCiIntegrationTest.run_wrapper
+
+    def run_argument_lint(self):
+        return RunBazelCiIntegrationTest.run_argument_lint(
+            self, "--platforms=//:windows_x86_64_gnullvm"
+        )
+
+    def test_macos_bounds_scheduler_after_remote_configs_and_keeps_full_roster(
+        self,
+    ) -> None:
+        self.env["RUNNER_OS"] = "macOS"
+        targets = [
+            "//...",
+            "-//third_party/v8:all",
+            "-//codex-rs/v8-poc:v8-poc-unit-tests",
+        ]
+        for authenticated in (False, True):
+            with self.subTest(authenticated=authenticated):
+                self.env.pop("BUILDBUDDY_API_KEY", None)
+                if authenticated:
+                    self.env["BUILDBUDDY_API_KEY"] = "test-only-token"
+                if self.log.exists():
+                    self.log.unlink()
+                result, calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    "--jobs=800",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--test_verbose_timeout_warnings",
+                    "--",
+                    *targets,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                args = calls[0]
+                self.assertEqual(
+                    [arg for arg in args if arg.startswith("--jobs=")][-1], "--jobs=30"
+                )
+                self.assertIn("--local_test_jobs=1", args)
+                self.assertTrue(
+                    all(
+                        index < args.index("--jobs=30")
+                        for index, arg in enumerate(args)
+                        if arg.startswith("--config=")
+                    )
+                )
+                if authenticated:
+                    self.assertIn("--config=ci-macos", args)
+                else:
+                    self.assertIn("--config=ci-macos", args)
+                    self.assertNotIn("--config=remote", args)
+                    self.assertFalse(
+                        any(
+                            arg.startswith(
+                                (
+                                    "--config=buildbuddy-",
+                                    "--remote_header=",
+                                    "--remote_executor=",
+                                    "--remote_cache=",
+                                    "--bes_backend=",
+                                )
+                            )
+                            for arg in args
+                        )
+                    )
+                self.assertIn("--test_tag_filters=-argument-comment-lint", args)
+                self.assertIn("--test_verbose_timeout_warnings", args)
+                self.assertEqual(args[args.index("--") + 1 :], targets)
+
+    def test_macos_scheduler_bound_preserves_real_child_failure(self) -> None:
+        self.env.update(RUNNER_OS="macOS", BAZEL_PROBE_FAIL="1")
+        result, calls = self.run_wrapper(
+            "--print-failed-action-summary",
+            "--print-failed-test-logs",
+            "--",
+            "test",
+            "--",
+            "//fake:target",
+        )
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("--jobs=30", calls[0])
+        self.assertIn("--local_test_jobs=1", calls[0])
+        self.assertIn("actual failing test diagnostic", result.stdout)
+        self.assertIn("undefined symbol: __stack_chk_fail", result.stdout)
+
+    def test_linux_scheduler_selection_is_not_changed_by_macos_bound(self) -> None:
+        self.env.update(RUNNER_OS="Linux", BUILDBUDDY_API_KEY="test-only-token")
+        result, calls = self.run_wrapper(
+            "--", "test", "--jobs=800", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("--jobs=800", calls[0])
+        self.assertNotIn("--jobs=30", calls[0])
+        self.assertNotIn("--local_test_jobs=1", calls[0])
+
+    def test_linux_musl_platform_follows_configs_and_preserves_test_routes(
+        self,
+    ) -> None:
+        self.env["RUNNER_OS"] = "Linux"
+        platform = "@rules_rs//rs/platforms:x86_64-unknown-linux-musl"
+        routes = [
+            (
+                ["--test_verbose_timeout_warnings"],
+                [
+                    "//...",
+                    "-//third_party/v8:all",
+                    "-//codex-rs/v8-poc:v8-poc-unit-tests",
+                    "-//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests",
+                    "-//codex-rs/linux-sandbox:linux-sandbox-all-test",
+                    "-//codex-rs/cli:cli-sandbox_network_proxy-test",
+                    "-//codex-rs/core:core-all-test",
+                    "-//codex-rs/core:core-all-wine-exec-test",
+                ],
+            ),
+            (
+                [
+                    "--strategy=TestRunner=linux-sandbox",
+                    "--nocache_test_results",
+                    "--build_metadata=TAG_job=native-openssh-test",
+                ],
+                [
+                    "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests"
+                ],
+            ),
+            (
+                [
+                    "--strategy=TestRunner=linux-sandbox",
+                    "--test_verbose_timeout_warnings",
+                    "--nocache_test_results",
+                    "--build_metadata=TAG_job=native-linux-sandbox-tests",
+                ],
+                [
+                    "//codex-rs/linux-sandbox:linux-sandbox-all-test",
+                    "//codex-rs/cli:cli-sandbox_network_proxy-test",
+                ],
+            ),
+            (
+                [
+                    "--strategy=TestRunner=local",
+                    "--test_verbose_timeout_warnings",
+                    "--nocache_test_results",
+                    "--build_metadata=TAG_job=native-core-integration-tests",
+                ],
+                [
+                    "//codex-rs/core:core-all-test",
+                    "//codex-rs/core:core-all-wine-exec-test",
+                ],
+            ),
+        ]
+        for authenticated in (False, True):
+            for flags, targets in routes:
+                with self.subTest(authenticated=authenticated, targets=targets):
+                    self.env.pop("BUILDBUDDY_API_KEY", None)
+                    if authenticated:
+                        self.env["BUILDBUDDY_API_KEY"] = "test-only-token"
+                    arguments = [
+                        "--",
+                        "test",
+                        "--test_tag_filters=-argument-comment-lint",
+                        "--build_metadata=COMMIT_SHA=test-source",
+                        *flags,
+                        "--",
+                        *targets,
+                    ]
+                    self.env.pop("CODEX_BAZEL_LINUX_TARGET_PLATFORM", None)
+                    self.log.unlink(missing_ok=True)
+                    baseline, baseline_calls = self.run_wrapper(*arguments)
+                    self.assertEqual(
+                        baseline.returncode, 0, baseline.stdout + baseline.stderr
+                    )
+                    self.env["CODEX_BAZEL_LINUX_TARGET_PLATFORM"] = platform
+                    self.log.unlink()
+                    result, calls = self.run_wrapper(*arguments)
+                    self.assertEqual(
+                        result.returncode, 0, result.stdout + result.stderr
+                    )
+                    self.assertEqual(len(calls), 1)
+                    target_option = f"--platforms={platform}"
+                    toolchain_option = (
+                        "--extra_toolchains=//:linux_musl_tests_on_gnu_host_toolchain"
+                    )
+                    self.assertEqual(calls[0].count(target_option), 1)
+                    self.assertEqual(calls[0].count(toolchain_option), 1)
+                    self.assertEqual(
+                        [
+                            arg
+                            for arg in calls[0]
+                            if arg not in (target_option, toolchain_option)
+                        ],
+                        baseline_calls[0],
+                    )
+                    self.assertTrue(
+                        all(
+                            index < calls[0].index(target_option)
+                            and index < calls[0].index(toolchain_option)
+                            for index, arg in enumerate(calls[0])
+                            if arg.startswith("--config=")
+                        )
+                    )
+                    self.assertEqual(calls[0][calls[0].index("--") + 1 :], targets)
+                    self.assertEqual("--config=ci-linux" in calls[0], authenticated)
+
+    def test_linux_musl_platform_rejects_invalid_or_conflicting_selection(self) -> None:
+        platform = "@rules_rs//rs/platforms:x86_64-unknown-linux-musl"
+        cases = [
+            ("Linux", "//:rbe", []),
+            ("macOS", platform, []),
+            ("Windows", platform, []),
+            ("Linux", platform, ["--platforms=//:rbe"]),
+            ("Linux", platform, ["--platforms", "//:rbe"]),
+        ]
+        for runner, selected, flags in cases:
+            with self.subTest(runner=runner, selected=selected, flags=flags):
+                self.env.update(
+                    RUNNER_OS=runner,
+                    CODEX_BAZEL_LINUX_TARGET_PLATFORM=selected,
+                )
+                result = subprocess.run(
+                    [
+                        self.bash,
+                        str(SCRIPTS / "run-bazel-ci.sh"),
+                        "--",
+                        "test",
+                        *flags,
+                        "--",
+                        "//fake:target",
+                    ],
+                    env=self.env,
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                )
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("CODEX_BAZEL_LINUX_TARGET_PLATFORM", result.stderr)
+                self.assertFalse(
+                    self.log.exists(), "Invalid selection must not run Bazel"
+                )
+
+    def test_linux_musl_failure_keeps_status_and_matching_test_log_platform(
+        self,
+    ) -> None:
+        platform = "@rules_rs//rs/platforms:x86_64-unknown-linux-musl"
+        self.env.update(
+            RUNNER_OS="Linux",
+            CODEX_BAZEL_LINUX_TARGET_PLATFORM=platform,
+            BAZEL_PROBE_FAIL="1",
+        )
+        for authenticated in (False, True):
+            with self.subTest(authenticated=authenticated):
+                self.env.pop("BUILDBUDDY_API_KEY", None)
+                if authenticated:
+                    self.env["BUILDBUDDY_API_KEY"] = "test-only-token"
+                self.log.unlink(missing_ok=True)
+                result, calls = self.run_wrapper(
+                    "--print-failed-action-summary",
+                    "--print-failed-test-logs",
+                    "--",
+                    "test",
+                    "--strategy=TestRunner=linux-sandbox",
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 2)
+                for args in calls:
+                    target_option = f"--platforms={platform}"
+                    self.assertIn(target_option, args)
+                    self.assertTrue(
+                        all(
+                            index < args.index(target_option)
+                            for index, arg in enumerate(args)
+                            if arg.startswith("--config=")
+                        )
+                    )
+                self.assertIn("info", calls[1])
+                self.assertIn("actual failing test diagnostic", result.stdout)
+                self.assertIn("undefined symbol: __stack_chk_fail", result.stdout)
+
+    def test_windows_argument_lint_uses_the_shared_split_abi_wrapper(self) -> None:
+        self.env["BAZEL_PROBE_QUERY_CRLF"] = "1"
+        result = self.run_argument_lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        calls = [
+            json.loads(line)
+            for line in self.log.read_text(encoding="utf-8").splitlines()
+        ]
+        self.assertEqual(len(calls), 2)
+        query, build = calls
+        self.assertIn("query", query)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", query)
+        self.assertIn("build", build)
+        self.assertIn("--config=argument-comment-lint", build)
+        self.assertIn("--host_platform=//:local_windows_msvc", build)
+        self.assertIn("--platforms=//:windows_x86_64_gnullvm", build)
+        self.assertNotIn("--platforms=//:local_windows", build)
+        self.assertIn("--skip_incompatible_explicit_targets", build)
+        self.assertEqual(build[build.index("--") + 1 :], ["//codex-rs/fake:library"])
+
+
+class BazelAttemptEvidenceIntegrationTest(unittest.TestCase):
+    setUp = RunBazelCiIntegrationTest.setUp
+    run_wrapper = RunBazelCiIntegrationTest.run_wrapper
+
+    def test_successful_flaky_result_keeps_original_attempt_logs_and_xml(self):
+        output = self.root / "flaky execution logs"
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(output)
+        target = self.testlogs / "fake" / "target"
+        (target / "test.xml").write_bytes(b"<testsuite tests='1'/>")
+        attempt = target / "test_attempts"
+        attempt.mkdir()
+        log_bytes = b"original failed attempt\x00with complete bytes\n"
+        xml_bytes = (
+            b"<testsuite failures='1'><testcase><failure/></testcase></testsuite>"
+        )
+        (attempt / "attempt_1.log").write_bytes(log_bytes)
+        (attempt / "attempt_1.xml").write_bytes(xml_bytes)
+        summary = self.root / "flaky console.txt"
+        summary.write_text(
+            "//fake:target FLAKY, failed in 1 out of 2\n", encoding="utf-8"
+        )
+        self.env["BAZEL_PROBE_SUMMARY_FILE"] = str(summary)
+        result, calls = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 2, calls)
+        self.assertEqual(calls[0][calls[0].index("--") + 1 :], ["//fake:target"])
+        self.assertIn("info", calls[1])
+        manifests = list(output.glob("test-attempt-logs-*/manifest.json"))
+        self.assertEqual(len(manifests), 1)
+        data = json.loads(manifests[0].read_text())
+        self.assertEqual(data["bazel_exit_code"], 0)
+        self.assertTrue(data["complete_for_observed_scope"], data)
+        self.assertEqual([event["status"] for event in data["events"]], ["FLAKY"])
+        attempts = {row["relative_log_path"]: row for row in data["attempts"]}
+        self.assertEqual(
+            set(attempts),
+            {"fake/target/test.log", "fake/target/test_attempts/attempt_1.log"},
+        )
+        row = attempts["fake/target/test_attempts/attempt_1.log"]
+        self.assertEqual(
+            (manifests[0].parent / row["log"]["artifact"]).read_bytes(), log_bytes
+        )
+        self.assertEqual(
+            (manifests[0].parent / row["junit"]["artifact"]).read_bytes(), xml_bytes
+        )
+        self.assertEqual(row["log"]["sha256"], hashlib.sha256(log_bytes).hexdigest())
+        self.assertEqual(row["junit"]["sha256"], hashlib.sha256(xml_bytes).hexdigest())
+        self.assertFalse((output / "failed-test-logs").exists())
+
+    def test_incomplete_attempt_evidence_keeps_original_failure_and_current_archive(
+        self,
+    ):
+        output = self.root / "incomplete attempt logs"
+        self.env.update(
+            CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR=str(output),
+            BAZEL_PROBE_FAIL="1",
+        )
+        result, calls = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 2, calls)
+        self.assertIn("actual failing test diagnostic", result.stdout)
+        self.assertIn("Bazel attempt evidence is incomplete", result.stderr)
+        manifests = list(output.glob("test-attempt-logs-*/manifest.json"))
+        self.assertEqual(len(manifests), 1)
+        data = json.loads(manifests[0].read_text())
+        self.assertEqual(data["bazel_exit_code"], 37)
+        self.assertFalse(data["complete_for_observed_scope"])
+        self.assertEqual(data["attempts"][0]["log"]["status"], "copied")
+        self.assertEqual(data["attempts"][0]["junit"]["status"], "unavailable")
+        self.assertTrue((output / "failed-test-logs").is_dir())
+
+
 if __name__ == "__main__":
     unittest.main()

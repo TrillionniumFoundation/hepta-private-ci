@@ -100,6 +100,11 @@ impl CellQ24DatasetRuleV1 {
     }
 }
 
+struct DatasetReadInputs<'a> {
+    initial: &'a LearningIterationSnapshotV1,
+    baseline: &'a LoadedCellQ24ModelV1,
+}
+
 /// Borrow original owners. Construction creates no claim, file or authority.
 pub struct CellQ24DatasetReaderV1<'a, W: AnchorWitnessStore> {
     source: &'a CircuitTaskSourceReadbackV1<W>,
@@ -155,8 +160,7 @@ impl<'a, W: AnchorWitnessStore> CellQ24DatasetReaderV1<'a, W> {
         freeze_evidence: &SignedLearningEvidenceV1,
     ) -> Result<OriginalCellQ24DatasetV1, CellQ24DatasetErrorV1> {
         self.read_current_at_clock(
-            initial,
-            baseline,
+            DatasetReadInputs { initial, baseline },
             rule,
             plan,
             freeze_evidence,
@@ -183,8 +187,7 @@ impl<'a, W: AnchorWitnessStore> CellQ24DatasetReaderV1<'a, W> {
         clock: impl FnMut() -> Result<u64, CellQ24DatasetErrorV1>,
     ) -> Result<OriginalCellQ24DatasetV1, CellQ24DatasetErrorV1> {
         self.read_current_at_clock(
-            initial,
-            baseline,
+            DatasetReadInputs { initial, baseline },
             rule,
             plan,
             freeze_evidence,
@@ -195,14 +198,14 @@ impl<'a, W: AnchorWitnessStore> CellQ24DatasetReaderV1<'a, W> {
 
     fn read_current_at_clock(
         &mut self,
-        initial: &LearningIterationSnapshotV1,
-        baseline: &LoadedCellQ24ModelV1,
+        inputs: DatasetReadInputs<'_>,
         rule: CellQ24DatasetRuleV1,
         plan: DatasetFreezePlanV2,
         freeze_evidence: &SignedLearningEvidenceV1,
         require_work_deadline: bool,
         mut clock: impl FnMut() -> Result<u64, CellQ24DatasetErrorV1>,
     ) -> Result<OriginalCellQ24DatasetV1, CellQ24DatasetErrorV1> {
+        let DatasetReadInputs { initial, baseline } = inputs;
         let started_at = clock()?;
         let policy = rule.inclusion_policy_digest(initial)?;
         let request = &initial.request;
@@ -525,3 +528,9 @@ fn terminal_target(
 #[cfg(test)]
 #[path = "cell_q24_dataset_tests.rs"]
 mod tests;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_dataset_remote.rs"]
+mod remote;
+#[cfg(target_os = "linux")]
+pub(crate) use remote::OriginalCellQ24MaterialWireV1;

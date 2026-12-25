@@ -51,6 +51,8 @@ mod model_receipt;
 mod neuron_proposal;
 mod objective_sender_checkpoint;
 mod operation_claims;
+mod production_android;
+mod production_android_wire;
 mod production_calculator;
 mod production_cognitive_source_target;
 mod production_hos2;
@@ -82,6 +84,16 @@ pub use objective_sender_checkpoint::ObjectiveSenderCheckpoint;
 pub use objective_sender_checkpoint::ObjectiveSenderCheckpointError;
 pub use objective_sender_checkpoint::ObjectiveSenderWriterFence;
 
+pub use production_android::ANDROID_SET_TEXT_TOPIC_V1;
+pub use production_android::OriginalAndroidTextDevice;
+pub use production_android::ProductionAndroidTextTarget;
+pub use production_android::android_text_operation_intent;
+pub use production_android_wire::AndroidApplicationGeneration;
+pub use production_android_wire::AndroidCellGeneration;
+pub use production_android_wire::AndroidNativeTextNode;
+pub use production_android_wire::AndroidNativeTextObservation;
+pub use production_android_wire::AndroidNativeWindow;
+pub use production_android_wire::AndroidSetTextV1;
 pub use production_calculator::CALCULATOR_EVALUATE_TOPIC_V1;
 pub use production_calculator::CALCULATOR_REQUEST_MAX_BYTES;
 pub use production_calculator::CALCULATOR_RESPONSE_MAX_BYTES;
@@ -670,3 +682,13 @@ mod lane_c_snapshot_tests;
 #[cfg(test)]
 #[path = "memory_cell_owner_tests.rs"]
 mod memory_cell_owner_tests;
+
+#[cfg(test)]
+#[path = "cognitive_retirement_migration_tests.rs"]
+mod retirement_migration_tests;
+
+#[cfg(test)]
+#[path = "cognitive_notes_fence_migration_tests.rs"]
+mod notes_fence_migration_tests;
+
+pub use production_cognitive_source_target::CognitiveSourceHistoryObservationSource16dV1;

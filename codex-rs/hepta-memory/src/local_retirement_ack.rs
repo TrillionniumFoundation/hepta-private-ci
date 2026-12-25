@@ -26,8 +26,21 @@ fn checked_terminal_destination(
         terminal,
     ) {
         Ok(retained) => retained.receipt,
-        Err(_) if topic == crate::NOTES_REPLACE_TOPIC_V1 => {
+        Err(_) if crate::production_notes::is_notes_topic(topic) => {
             crate::production_notes::legacy_terminal_receipt(
+                topic,
+                &semantic,
+                &operation.subject_id,
+                operation.policy_generation,
+                payload,
+                terminal,
+            )
+            .map_err(LocalLeaseOutboxError::Invalid)?
+            .as_str()
+            .to_string()
+        }
+        Err(_) if topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+            crate::production_calculator::legacy_terminal_receipt(
                 topic,
                 &semantic,
                 &operation.subject_id,

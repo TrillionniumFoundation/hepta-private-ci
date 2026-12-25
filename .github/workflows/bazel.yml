@@ -54,6 +54,7 @@ jobs:
             target: x86_64-unknown-linux-gnu
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-musl
+            bazel_platform: "@rules_rs//rs/platforms:x86_64-unknown-linux-musl"
           # 2026-02-27 Bazel tests have been flaky on arm in CI.
           # Disable until we can investigate and stabilize them.
           # - os: ubuntu-24.04-arm
@@ -62,6 +63,9 @@ jobs:
           #   target: aarch64-unknown-linux-gnu
 
     runs-on: ${{ matrix.os }}
+    env:
+      # Apply the target ABI to the broad and all required native test calls.
+      CODEX_BAZEL_LINUX_TARGET_PLATFORM: ${{ matrix.bazel_platform || '' }}
 
     # Configure a human readable name for each job
     name: Bazel test on ${{ matrix.os }} for ${{ matrix.target }}
@@ -129,6 +133,8 @@ jobs:
             # provide system OpenSSH or working nested user namespaces.
             bazel_targets+=(
               -//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
+              -//codex-rs/linux-sandbox:linux-sandbox-all-test
+              -//codex-rs/cli:cli-sandbox_network_proxy-test
               -//codex-rs/core:core-all-test
               -//codex-rs/core:core-all-wine-exec-test
               -//codex-rs/app-server:app-server-all-test
@@ -199,12 +205,48 @@ jobs:
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
 
+      - name: Run Linux sandbox integration on the native kernel
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          # Keep compilation remote while executing the unchanged tests inside
+          # the runner's Linux sandbox. Required failures remain blocking.
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --strategy=TestRunner=linux-sandbox \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --nocache_test_results \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --build_metadata=TAG_job=native-linux-sandbox-tests \
+            -- \
+            //codex-rs/linux-sandbox:linux-sandbox-all-test \
+            //codex-rs/cli:cli-sandbox_network_proxy-test
+
       - name: Run Core, App Server, and Exec Server integration tests with native user namespaces
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
         run: |
+          # Wine requires the actual GNU target constraint; the two native
+          # services and capability discovery run on both Linux ABIs.
+          native_targets=(
+            //codex-rs/core:core-all-test
+            //codex-rs/app-server:app-server-all-test
+            //codex-rs/exec-server:exec-server-capability_discovery-test
+          )
+          if [[ "${{ matrix.target }}" == "x86_64-unknown-linux-gnu" ]]; then
+            native_targets+=(
+              //codex-rs/core:core-all-wine-exec-test
+              //codex-rs/app-server:app-server-all-wine-exec-test
+            )
+          fi
           ./.github/scripts/run-bazel-ci.sh \
             --print-failed-action-summary \
             --print-failed-test-logs \
@@ -218,11 +260,7 @@ jobs:
             "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=native-core-integration-test \
             -- \
-            //codex-rs/core:core-all-test \
-            //codex-rs/core:core-all-wine-exec-test \
-            //codex-rs/app-server:app-server-all-test \
-            //codex-rs/app-server:app-server-all-wine-exec-test \
-            //codex-rs/exec-server:exec-server-capability_discovery-test
+            "${native_targets[@]}"
 
       - name: Capture unverified MODULE.bazel.lock evidence
         if: always() && !cancelled()
@@ -364,6 +402,7 @@ jobs:
             --skip_incompatible_explicit_targets
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
+            --local_test_jobs=1
             "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             "--build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}"
           )
@@ -377,6 +416,19 @@ jobs:
             "${bazel_test_args[@]}" \
             -- \
             "${selected_targets[@]}"
+
+      # A large failed test can exceed Bazel's 1 MiB console limit. Keep
+      # source test.log files for review: the compact execution trace does
+      # not preserve their assertion/snapshot stdout (see shard-1 on #2734).
+      # Diagnostic-only: no test selection, command, or gate is changed.
+      - name: Upload raw Windows Bazel test logs on failure
+        if: failure() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: bazel-testlogs-windows-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: ${{ env.BAZEL_OUTPUT_BASE }}/execroot/_main/bazel-out/**/testlogs/**/test.log
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Report Windows loader fault modules
         if: failure() && steps.windows_test_shard.outcome == 'failure' && !cancelled()

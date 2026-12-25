@@ -109,6 +109,27 @@ pub struct FinalUseAuthorizerConfig {
     pub issuer_process_identity: Option<IssuerProcessIdentityConfig>,
 }
 
+// Source16d keeps its original explicit-null configuration encoding.
+/// Protected host configuration for the independent final-use authority port.
+///
+/// `verifying_key` is public. The private signing key is intentionally absent.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Source16dFinalUseAuthorizerConfig {
+    pub issuer_socket: PathBuf,
+    pub issuer_uid: u32,
+    pub signer_id: String,
+    pub verifying_key: [u8; 32],
+    pub authority_state_dir: PathBuf,
+    pub authority_epoch: u64,
+    pub revocation_revision: u64,
+    #[serde(default)]
+    pub revoked_grant_ids: BTreeSet<String>,
+    pub issuer_timeout_ms: u64,
+    #[serde(default)]
+    pub issuer_process_identity: Option<IssuerProcessIdentityConfig>,
+}
+
 /// Production runtime.codex authorizer. The independent endpoint decides
 /// whether to issue a grant; this process only verifies and consumes it.
 pub struct UnixFinalUseAuthorizer {
@@ -118,6 +139,8 @@ pub struct UnixFinalUseAuthorizer {
     #[cfg(target_os = "linux")]
     issuer_process_identity: Option<IssuerProcessIdentityConfig>,
     authority: FinalUseAuthority,
+    #[cfg(unix)]
+    source16d_directory_chain: bool,
 }
 
 impl UnixFinalUseAuthorizer {
@@ -158,6 +181,8 @@ impl UnixFinalUseAuthorizer {
             #[cfg(target_os = "linux")]
             issuer_process_identity: config.issuer_process_identity,
             authority,
+            #[cfg(unix)]
+            source16d_directory_chain: false,
         })
     }
 
@@ -195,7 +220,11 @@ impl UnixFinalUseAuthorizer {
     // typed protocol separately constructs and checks its complete exchange.
     #[cfg(unix)]
     async fn exchange(&self, request_bytes: &[u8]) -> Result<Vec<u8>> {
-        validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        if self.source16d_directory_chain {
+            validate_source16d_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        } else {
+            validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        }
         #[cfg(target_os = "linux")]
         if self.issuer_process_identity.is_some() {
             let parent = self
@@ -569,6 +598,131 @@ fn validate_pinned_issuer_ancestors(parent: &Path, issuer_uid: u32) -> Result<()
     Ok(())
 }
 
+/// Source16d hosted authorizer with its original strict production-open policy.
+/// It shares the existing verifier, bounded transport and process revalidation;
+/// it does not expose a signing key or the inner Current feature authority.
+pub struct Source16dUnixFinalUseAuthorizer {
+    inner: UnixFinalUseAuthorizer,
+}
+
+impl Source16dUnixFinalUseAuthorizer {
+    /// Open production configuration from a protected file.
+    ///
+    /// Linux production use requires process-instance identity in addition to
+    /// pathname ownership and peer UID. Tests may use `from_config` without that
+    /// external deployment binding.
+    pub fn open(config_path: &Path) -> Result<Self> {
+        let config: Source16dFinalUseAuthorizerConfig =
+            serde_json::from_slice(&read_private_config(config_path)?)?;
+        Self::from_config_inner(config, cfg!(target_os = "linux"))
+    }
+
+    pub fn from_config(config: Source16dFinalUseAuthorizerConfig) -> Result<Self> {
+        Self::from_config_inner(config, false)
+    }
+
+    fn from_config_inner(
+        config: Source16dFinalUseAuthorizerConfig,
+        require_process_identity: bool,
+    ) -> Result<Self> {
+        if !config.issuer_socket.is_absolute() || !config.authority_state_dir.is_absolute() {
+            return Err("final-use authority socket and state directory must be absolute".into());
+        }
+        let issuer_timeout = Duration::from_millis(config.issuer_timeout_ms);
+        if issuer_timeout.is_zero() || issuer_timeout > MAX_ISSUER_TIMEOUT {
+            return Err("final-use issuer timeout must be 1..=30000 ms".into());
+        }
+        if let Some(expected) = config.issuer_process_identity.as_ref() {
+            validate_process_identity_config(expected)?;
+        } else if require_process_identity {
+            return Err(
+                "Linux production final-use authority requires issuer process identity".into(),
+            );
+        }
+        #[cfg(not(target_os = "linux"))]
+        if config.issuer_process_identity.is_some() {
+            return Err("issuer process identity is currently supported only on Linux".into());
+        }
+        let inner = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
+            issuer_socket: config.issuer_socket,
+            issuer_uid: config.issuer_uid,
+            signer_id: config.signer_id,
+            verifying_key: config.verifying_key,
+            authority_state_dir: config.authority_state_dir,
+            authority_epoch: config.authority_epoch,
+            revocation_revision: config.revocation_revision,
+            revoked_grant_ids: config.revoked_grant_ids,
+            issuer_timeout_ms: config.issuer_timeout_ms,
+            issuer_process_identity: config.issuer_process_identity,
+        })?;
+        #[cfg(unix)]
+        let inner = UnixFinalUseAuthorizer {
+            source16d_directory_chain: true,
+            ..inner
+        };
+        Ok(Self { inner })
+    }
+}
+
+impl crate::native_app_server_source16d::TurnStartAuthorizer for Source16dUnixFinalUseAuthorizer {
+    fn claim<'a>(
+        &'a self,
+        binding: FinalUseBinding,
+    ) -> crate::native_app_server_source16d::TurnStartAuthorityFuture<'a> {
+        Box::pin(async move { self.inner.claim_exact(binding).await })
+    }
+}
+
+#[cfg(unix)]
+fn validate_source16d_issuer_socket(path: &Path, issuer_uid: u32) -> Result<()> {
+    use std::os::unix::fs::FileTypeExt;
+    use std::os::unix::fs::MetadataExt;
+
+    if !path.is_absolute() {
+        return Err("final-use authority socket path must be absolute".into());
+    }
+    let metadata = std::fs::symlink_metadata(path)?;
+    if !metadata.file_type().is_socket()
+        || metadata.uid() != issuer_uid
+        || metadata.mode() & 0o007 != 0
+    {
+        return Err("final-use authority socket identity or permissions are unsafe".into());
+    }
+    validate_protected_directory_chain(
+        path.parent()
+            .ok_or("final-use authority socket has no parent directory")?,
+    )?;
+    Ok(())
+}
+
+#[cfg(unix)]
+fn validate_protected_directory_chain(path: &Path) -> Result<()> {
+    use std::os::unix::fs::MetadataExt;
+
+    if !path.is_absolute() {
+        return Err("protected socket directory must be absolute".into());
+    }
+    let mut current = Some(path);
+    while let Some(directory) = current {
+        let metadata = std::fs::symlink_metadata(directory)?;
+        let writable_by_others = metadata.mode() & 0o022 != 0;
+        let trusted_sticky_ancestor = metadata.uid() == 0 && metadata.mode() & 0o1000 != 0;
+        if !metadata.is_dir() || (writable_by_others && !trusted_sticky_ancestor) {
+            return Err(format!(
+                "final-use authority socket directory is writable by an unsafe principal: {}",
+                directory.display()
+            )
+            .into());
+        }
+        current = directory.parent();
+    }
+    Ok(())
+}
+
 #[cfg(all(test, unix))]
 #[path = "final_use_authorizer_tests.rs"]
 pub(crate) mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "source16d_host/final_use_authorizer_tests.rs"]
+pub(crate) mod source16d_tests;

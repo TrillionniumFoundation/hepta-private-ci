@@ -44,7 +44,7 @@ async fn cancelled_or_expired_runs_cannot_dispatch_but_keep_historical_step_read
             RecordingDriver::receipt(AuthorizedEffectOutcome::Succeeded, b"must-not-send");
         assert!(
             store
-                .execute_authorized_taskflow_effect(
+                .execute_authorized_taskflow_effect_request(
                     &authority,
                     &mut sync_driver,
                     AuthorizedEffectExecutionRequest {
@@ -70,7 +70,7 @@ async fn cancelled_or_expired_runs_cannot_dispatch_but_keep_historical_step_read
                 .expect("driver");
         assert!(
             store
-                .execute_authorized_taskflow_effect_async(
+                .execute_authorized_taskflow_effect_request_async(
                     &authority,
                     &mut async_driver,
                     AuthorizedEffectExecutionRequest {
@@ -119,7 +119,7 @@ async fn cancel_after_provider_barrier_survives_restart_and_reconciles_without_r
         let crash_expected = expected.clone();
         let crashed = tokio::spawn(async move {
             crash_store
-                .execute_authorized_taskflow_effect(
+                .execute_authorized_taskflow_effect_request(
                     &authority,
                     &mut CrashAfterProviderContactDriver,
                     AuthorizedEffectExecutionRequest {

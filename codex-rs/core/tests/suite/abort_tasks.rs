@@ -6,6 +6,9 @@ use codex_core::TurnInputRequest;
 use codex_features::Feature;
 use codex_history::RolloutItem;
 use codex_history::RolloutLine;
+use codex_protocol::protocol::EnvironmentConfigState;
+use codex_protocol::protocol::TurnEnvironmentSelection;
+use codex_utils_path_uri::PathUri;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -222,22 +225,45 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
         Some(turn_id.as_str()),
         "the closed rollout must retain the original bound recovery candidate"
     );
+    // Reconstruct target-native URI selections from the closed rollout, not
+    // from the previous runtime. The caller supplies them to Core's resume API;
+    // Core must still match them against the persisted recovery binding.
+    let persisted_environments = items
+        .iter()
+        .rev()
+        .find_map(|item| match item {
+            RolloutItem::TurnRecoveryRequestBinding(binding) if binding.turn_id == turn_id => {
+                binding.replay.as_ref().map(|replay| &replay.environments)
+            }
+            _ => None,
+        })
+        .expect("closed rollout must retain replay environment selections")
+        .iter()
+        .map(|selection| TurnEnvironmentSelection {
+            environment_id: selection.environment_id.clone(),
+            cwd: PathUri::parse(&selection.cwd).expect("persisted target-native cwd URI"),
+            workspace_roots: selection
+                .workspace_roots
+                .iter()
+                .map(|root| PathUri::parse(root).expect("persisted target-native root URI"))
+                .collect(),
+            config: EnvironmentConfigState::FromThread,
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(persisted_environments, original_environments);
     test.thread_manager
         .remove_thread(&test.session_configured.thread_id)
         .await
         .expect("unload the suspended root");
-    // Replace the runtime without changing the provider or the execution
-    // workspace recorded for the suspended turn.
-    let cwd = test.config.cwd.clone();
-    let mut replacement = test_codex()
-        .with_config(move |config| {
-            let _ = config.features.enable(Feature::HeptaTurnRecovery);
-            config.cwd = cwd;
-            config.model_provider.base_url = Some(sampling_base_url);
-        })
-        .with_model("gpt-5.4");
-    let resumed = replacement
-        .resume_in_same_environment(&server, &test)
+    let original_config = test.config.clone();
+    let mut resume_builder = test_codex()
+        .with_config(move |config| *config = original_config)
+        .with_resume_environments(persisted_environments);
+    if let Some(exec_server_url) = test.executor_environment().exec_server_url() {
+        resume_builder = resume_builder.with_exec_server_url(exec_server_url);
+    }
+    let resumed = resume_builder
+        .resume(&server, Arc::clone(&test.home), rollout_path)
         .await
         .expect("resume the suspended root on a replacement runtime");
     assert_eq!(

@@ -1,6 +1,5 @@
-#[cfg(not(windows))]
 use std::io::ErrorKind;
-#[cfg(not(windows))]
+#[cfg(any(not(windows), test))]
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -12,18 +11,15 @@ use codex_uds::OwnerLocalListener;
 use codex_uds::OwnerLocalStream as ControlStream;
 #[cfg(not(windows))]
 use codex_uds::UnixListener;
-#[cfg(not(windows))]
+#[cfg(any(not(windows), test))]
 use codex_uds::UnixStream;
 #[cfg(not(windows))]
 use codex_uds::UnixStream as ControlStream;
-#[cfg(not(windows))]
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Semaphore;
-#[cfg(not(windows))]
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
-#[cfg(not(windows))]
 use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
 use crate::AGENTD_CONTROL_SCHEMA_VERSION;
 use crate::AgentdError;
@@ -39,12 +35,15 @@ mod frames;
 
 #[path = "control_diagnostics.rs"]
 mod diagnostics;
+
+#[cfg(target_os = "linux")]
+#[path = "control_source_capture.rs"]
+pub(crate) mod source_capture;
 pub(crate) use diagnostics::ControlPhase;
 pub(crate) use diagnostics::record_phase;
 
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
-#[cfg(not(windows))]
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 
 /// Static host composition keeps finite Organ dispatch out of the full router.
@@ -105,6 +104,8 @@ pub(crate) struct AgentdControlServer {
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
+    #[cfg(target_os = "linux")]
+    source_capture_completion: Option<source_capture::OriginalControlCompletionV1>,
 }
 
 impl AgentdControlServer {
@@ -142,6 +143,8 @@ impl AgentdControlServer {
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+            #[cfg(target_os = "linux")]
+            source_capture_completion: None,
         };
         #[cfg(not(windows))]
         set_owner_only(&server.socket_path).await?;
@@ -186,84 +189,37 @@ impl AgentdControlServer {
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+            #[cfg(target_os = "linux")]
+            source_capture_completion: None,
         })
     }
 
-    pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
-        let mut connections = tokio::task::JoinSet::new();
-        let mut failure = None;
-        loop {
-            let accepted = tokio::select! {
-                biased;
-                _ = self.cancellation.cancelled() => break,
-                Some(completion) = connections.join_next(), if !connections.is_empty() => {
-                    retain_control_connection_failure(&mut failure, completion);
-                    continue;
-                }
-                accepted = self.listener.accept() => accepted,
-            };
-            let stream = match accepted {
-                Ok(stream) => stream,
-                Err(error) => {
-                    failure.get_or_insert_with(|| error.into());
-                    break;
-                }
-            };
-            // Socket path permissions protect rendezvous, but same-UID peers
-            // still need a kernel-authenticated identity check before they can
-            // consume a connection slot or submit any control frame.
-            #[cfg(unix)]
-            if let Err(error) = ensure_control_peer(&stream) {
-                eprintln!("rejecting unauthenticated Agentd control peer: {error}");
-                continue;
-            }
-            let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
-                // Pending Windows connections have not authenticated yet.
-                #[cfg(not(windows))]
-                {
-                    let mut stream = stream;
-                    let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
-                        stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
-                        stream.shutdown().await
-                    })
-                    .await;
-                }
-                continue;
-            };
-            let state = Arc::clone(&self.state);
-            let cancellation = self.cancellation.child_token();
-            let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
-                std::time::Instant::now() + IO_TIMEOUT,
-                cancellation.clone(),
-            );
-            connections.spawn(async move {
-                let _permit = permit;
-                let _cancel_on_exit = cancellation.drop_guard();
-                let observation = Arc::new(diagnostics::ConnectionObservation::default());
-                let result = tokio::time::timeout_at(
-                    tokio::time::Instant::from_std(execution.deadline()),
-                    diagnostics::observe(Arc::clone(&observation), async move {
-                        #[cfg(windows)]
-                        let stream = stream.authenticate().await?;
-                        serve_connection(stream, state, &execution).await
-                    }),
-                )
-                .await;
-                observed_connection_result(result, &observation)
-            });
-        }
-        // Stop admission, then join every accepted request. Dropping this
-        // required control task aborts its owned children through the JoinSet.
-        while let Some(completion) = connections.join_next().await {
-            retain_control_connection_failure(&mut failure, completion);
-        }
-        if let Some(error) = failure {
-            return Err(error);
-        }
-        Ok(())
+    pub(crate) async fn run(self) -> Result<(), AgentdError> {
+        self.run_for::<FullControlProfile>().await
     }
     #[cfg(target_os = "linux")]
-    pub(crate) async fn run_notes(mut self) -> Result<(), AgentdError> {
+    pub(crate) async fn run_notes(self) -> Result<(), AgentdError> {
+        self.run_for::<NotesControlProfile>().await
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn original_source_capture_join(
+        &mut self,
+    ) -> Result<source_capture::OriginalControlJoinV1, AgentdError> {
+        if self.source_capture_completion.is_some() {
+            return Err(AgentdError::Invalid(
+                "original control join was already selected".into(),
+            ));
+        }
+        let (completion, join) = source_capture::original_control_join_v1();
+        self.source_capture_completion = Some(completion);
+        Ok(join)
+    }
+
+    async fn run_for<P>(mut self) -> Result<(), AgentdError>
+    where
+        P: ControlProfile + 'static,
+    {
         let mut connections = tokio::task::JoinSet::new();
         let mut failure = None;
         loop {
@@ -271,7 +227,7 @@ impl AgentdControlServer {
                 biased;
                 _ = self.cancellation.cancelled() => break,
                 Some(completion) = connections.join_next(), if !connections.is_empty() => {
-                    retain_control_connection_failure(&mut failure, completion);
+                    retain_connection_failure(&mut failure, completion);
                     continue;
                 }
                 accepted = self.listener.accept() => accepted,
@@ -283,22 +239,34 @@ impl AgentdControlServer {
                     break;
                 }
             };
-            // Root keeps the inherited pathname and its supervisor access.
-            // Ordinary Notes bindings keep the original owner-only peer gate.
-            let authenticated = if self.root_path_custody {
-                stream
-                    .ensure_current_user_or_root_peer()
-                    .map_err(AgentdError::Io)
-            } else {
+            let request_end = tokio::time::Instant::now() + IO_TIMEOUT;
+            // Inherited Linux rendezvous retains its supervisor's peer policy.
+            // Privately bound Unix sockets authenticate their actual owner
+            // before consuming a connection permit or reading a control frame.
+            #[cfg(unix)]
+            let authenticated = {
+                #[cfg(target_os = "linux")]
+                if self.root_path_custody {
+                    stream
+                        .ensure_current_user_or_root_peer()
+                        .map_err(AgentdError::Io)
+                } else {
+                    ensure_control_peer(&stream)
+                }
+                #[cfg(not(target_os = "linux"))]
                 ensure_control_peer(&stream)
             };
+            #[cfg(unix)]
             if let Err(error) = authenticated {
                 eprintln!("rejecting unauthenticated Agentd control peer: {error}");
                 continue;
             }
             let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
-                let mut stream = stream;
                 let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
+                    #[cfg(windows)]
+                    let mut stream = stream.authenticate().await?;
+                    #[cfg(not(windows))]
+                    let mut stream = stream;
                     stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
                     stream.shutdown().await
                 })
@@ -308,31 +276,35 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             let cancellation = self.cancellation.child_token();
             let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
-                std::time::Instant::now() + IO_TIMEOUT,
+                request_end.into_std(),
                 cancellation.clone(),
             );
             connections.spawn(async move {
                 let _permit = permit;
                 let _cancel_on_exit = cancellation.drop_guard();
                 let observation = Arc::new(diagnostics::ConnectionObservation::default());
-                let result = tokio::time::timeout_at(
-                    tokio::time::Instant::from_std(execution.deadline()),
-                    diagnostics::observe(
-                        Arc::clone(&observation),
-                        serve_connection_for::<NotesControlProfile>(stream, state, &execution),
-                    ),
-                )
+                let result = diagnostics::observe(Arc::clone(&observation), async move {
+                    #[cfg(windows)]
+                    let stream = tokio::time::timeout_at(request_end, stream.authenticate())
+                        .await
+                        .map_err(|_| connection_timeout())??;
+                    ControlConnection::<P>::serve_connection(stream, state, &execution).await
+                })
                 .await;
-                observed_connection_result(result, &observation)
+                observed_connection_result(Ok(result), &observation)
             });
         }
-        // Stop admission, then join all accepted requests. Dropping this task
-        // drops the owned JoinSet; no accepted continuation is detached here.
+        // Stop admission, then join every accepted request. Dropping this
+        // required control task aborts its owned children through the JoinSet.
         while let Some(completion) = connections.join_next().await {
-            retain_control_connection_failure(&mut failure, completion);
+            retain_connection_failure(&mut failure, completion);
         }
         if let Some(error) = failure {
             return Err(error);
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(completion) = self.source_capture_completion.take() {
+            completion.acknowledge_original_control_completion()?;
         }
         Ok(())
     }
@@ -345,10 +317,12 @@ fn observed_connection_result(
     match result {
         Ok(Ok(())) => Ok(()),
         Ok(Err(error)) => {
-            eprintln!(
-                "{}",
-                observation.failure(diagnostics::handler_error_class(&error))
-            );
+            let outcome = if observation.timed_out() {
+                "timeout"
+            } else {
+                diagnostics::handler_error_class(&error)
+            };
+            eprintln!("{}", observation.failure(outcome));
             Err(error)
         }
         Err(_) => {
@@ -359,6 +333,8 @@ fn observed_connection_result(
         }
     }
 }
+
+use self::retain_control_connection_failure as retain_connection_failure;
 
 fn retain_control_connection_failure(
     failure: &mut Option<AgentdError>,
@@ -383,34 +359,14 @@ impl Drop for AgentdControlServer {
         if self.root_path_custody {
             return;
         }
-        // On Windows the path is not unlinked by an old owner: a newer
-        // generation can own the same rendezvous after a restart.
+        // Inherited listeners and Windows pipes do not own an unlinkable
+        // entry. A bound Unix owner removes only its own original inode.
         #[cfg(unix)]
-        {
-            // A displaced predecessor must not unlink a successor's rendezvous or
-            // another replacement object. The private namespace still belongs to
-            // the trusted operator; this is not an atomic unlink against a hostile
-            // same-UID process changing the path between observation and removal.
-            match control_socket_identity(&self.socket_path) {
-                Ok(Some(identity)) if identity == self.socket_identity => {}
-                Ok(_) => return,
-                Err(error) if error.kind() == ErrorKind::NotFound => return,
-                Err(error) => {
-                    eprintln!(
-                        "failed to inspect owned agentd control socket {}: {error}",
-                        self.socket_path.display()
-                    );
-                    return;
-                }
-            }
-            if let Err(error) = std::fs::remove_file(&self.socket_path)
-                && error.kind() != ErrorKind::NotFound
-            {
-                eprintln!(
-                    "failed to remove agentd control socket {}: {error}",
-                    self.socket_path.display()
-                );
-            }
+        if let Err(error) = remove_owned_control_socket(&self.socket_path, self.socket_identity) {
+            eprintln!(
+                "failed to remove agentd control socket {}: {error}",
+                self.socket_path.display()
+            );
         }
     }
 }
@@ -420,19 +376,40 @@ fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
     use std::os::unix::fs::FileTypeExt;
     use std::os::unix::fs::MetadataExt;
 
-    let metadata = std::fs::symlink_metadata(path)?;
-    Ok(metadata
-        .file_type()
-        .is_socket()
-        .then_some((metadata.dev(), metadata.ino())))
+    match std::fs::symlink_metadata(path) {
+        Ok(metadata) => Ok(metadata
+            .file_type()
+            .is_socket()
+            .then_some((metadata.dev(), metadata.ino()))),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
 }
 
-async fn serve_connection(
-    stream: ControlStream,
-    state: Arc<AgentdState>,
-    execution: &crate::NeuralCognitiveExecutionV1,
-) -> Result<(), AgentdError> {
-    serve_connection_for::<FullControlProfile>(stream, state, execution).await
+#[cfg(unix)]
+fn remove_owned_control_socket(path: &Path, identity: (u64, u64)) -> std::io::Result<()> {
+    // A retired listener must not unlink a successor or a replacement file.
+    // The parent directory remains private to the operator; this check does
+    // not provide atomic compare-and-unlink against hostile same-UID writers.
+    if control_socket_identity(path)? != Some(identity) {
+        return Ok(());
+    }
+    match std::fs::remove_file(path) {
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+        result => result,
+    }
+}
+
+struct ControlConnection<P>(std::marker::PhantomData<P>);
+
+impl<P: ControlProfile> ControlConnection<P> {
+    async fn serve_connection(
+        stream: ControlStream,
+        state: Arc<AgentdState>,
+        execution: &crate::NeuralCognitiveExecutionV1,
+    ) -> Result<(), AgentdError> {
+        serve_connection_for::<P>(stream, state, execution).await
+    }
 }
 
 async fn serve_connection_for<P: ControlProfile>(
@@ -441,9 +418,13 @@ async fn serve_connection_for<P: ControlProfile>(
     execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
-    let frame = frames::read_frame(reader).await?;
+    let end = tokio::time::Instant::from_std(execution.deadline());
+    let frame = frames::read_frame(reader, end).await?;
     record_phase(ControlPhase::DecodeFrame);
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
+    let circuit_admission = request.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
+        && state.circuit_task_enabled()
+        && matches!(&request.method, crate::AgentdMethod::ObjectiveStart { .. });
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
             &state,
@@ -455,7 +436,19 @@ async fn serve_connection_for<P: ControlProfile>(
     } else {
         let request_id = request.request_id;
         let spawn_generation = request.spawn_generation;
-        match P::response(&state, request, execution).await {
+        // Once admitted, the original Circuit owner controls its authenticated
+        // task budget. Keep the accepted connection and permit owned until its
+        // computation and result publication finish, even after a transport ACK
+        // is lost. Ordinary requests retain the original absolute I/O budget.
+        let outcome = if circuit_admission {
+            P::response(&state, request, execution).await
+        } else {
+            within_connection_deadline(end, async {
+                Ok(P::response(&state, request, execution).await)
+            })
+            .await?
+        };
+        match outcome {
             Ok(response) => response,
             Err(error) => error_response(
                 &state,
@@ -475,7 +468,50 @@ async fn serve_connection_for<P: ControlProfile>(
         ));
     }
     record_phase(ControlPhase::WriteResponse);
-    frames::write_frame(&mut writer, &bytes).await
+    let completed_circuit = circuit_admission
+        && matches!(&response.payload, AgentdPayload::ObjectiveRun(receipt)
+            if receipt.disposition.eq("circuit_succeeded"));
+    let health_snapshot = matches!(&response.payload, AgentdPayload::Health(_));
+    let written = if circuit_admission {
+        frames::write_frame(&mut writer, &bytes).await
+    } else {
+        within_connection_deadline(end, frames::write_frame(&mut writer, &bytes)).await
+    };
+    match written {
+        // A read-only probe may lose its caller; a completed Circuit exception
+        // is available only after the original owner and final postchecks.
+        Err(AgentdError::Io(error))
+            if (health_snapshot || completed_circuit)
+                && matches!(
+                    error.kind(),
+                    ErrorKind::BrokenPipe | ErrorKind::ConnectionReset
+                ) =>
+        {
+            Ok(())
+        }
+        result => result,
+    }
+}
+
+fn connection_timeout() -> AgentdError {
+    diagnostics::record_timeout();
+    AgentdError::Protocol("agentd control connection timed out".into())
+}
+
+async fn within_connection_deadline<T>(
+    end: tokio::time::Instant,
+    future: impl std::future::Future<Output = Result<T, AgentdError>>,
+) -> Result<T, AgentdError> {
+    if tokio::time::Instant::now() >= end {
+        return Err(connection_timeout());
+    }
+    let result = tokio::time::timeout_at(end, future)
+        .await
+        .map_err(|_| connection_timeout())?;
+    if tokio::time::Instant::now() >= end {
+        return Err(connection_timeout());
+    }
+    result
 }
 
 fn error_response(
@@ -502,7 +538,7 @@ fn bounded_message(message: &str) -> String {
     message.chars().take(512).collect()
 }
 
-#[cfg(not(windows))]
+#[cfg(any(not(windows), test))]
 async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
     let parent = socket_path.parent().ok_or_else(|| {
         AgentdError::Invalid("agentd control socket has no parent directory".to_string())
@@ -510,6 +546,34 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
     codex_uds::prepare_private_socket_directory(parent)
         .await
         .map_err(|error| io_context("prepare agentd control socket directory", parent, error))?;
+    // Reject foreign entry types before connect's platform-specific errno.
+    // This check never authorizes cleanup: live probing and the final stale
+    // socket classification below remain mandatory.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::FileTypeExt;
+
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Ok(metadata) if !metadata.file_type().is_socket() => {
+                return Err(AgentdError::Io(std::io::Error::new(
+                    ErrorKind::AlreadyExists,
+                    format!(
+                        "agentd control socket path is not a stale socket: {}",
+                        socket_path.display()
+                    ),
+                )));
+            }
+            Ok(_) => {}
+            Err(error) if error.kind() == ErrorKind::NotFound => {}
+            Err(error) => {
+                return Err(io_context(
+                    "inspect agentd control socket entry",
+                    socket_path,
+                    error,
+                ));
+            }
+        }
+    }
     // Winsock may report ConnectionRefused for a socket pathname that has
     // never existed. Confirm absence without following a link or treating
     // an inspection error as absence.
@@ -757,3 +821,11 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "control_socket_tests.rs"]
+mod original_socket_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "control_circuit_completion_test_support.rs"]
+mod circuit_completion_test_support;

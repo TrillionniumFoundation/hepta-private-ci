@@ -63,3 +63,6 @@ fn v1_public_receipt_values_remain_readable() {
     let z_reader: fn(ZQ24ConversionReceiptV1) = consume_z_v1;
     let _ = (iteration_reader, z_reader);
 }
+
+#[path = "support/source16d_public_api_compat.rs"]
+mod source16d;

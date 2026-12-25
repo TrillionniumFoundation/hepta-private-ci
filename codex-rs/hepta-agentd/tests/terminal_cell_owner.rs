@@ -1071,3 +1071,9 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
             .is_err()
     );
 }
+
+#[path = "support/memory_training_cases.rs"]
+mod memory_training_cases;
+
+#[path = "support/terminal_cell_owner_source16d.rs"]
+mod source16d;

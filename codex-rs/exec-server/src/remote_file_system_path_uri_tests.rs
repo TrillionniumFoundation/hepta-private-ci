@@ -210,6 +210,10 @@ async fn authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_con
 #[tokio::test]
 async fn authorized_read_redacts_all_remote_server_errors() {
     let cases = [
+        (
+            AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+            std::io::ErrorKind::InvalidData,
+        ),
         (INVALID_REQUEST_ERROR_CODE, std::io::ErrorKind::InvalidInput),
         (-32602, std::io::ErrorKind::InvalidInput),
         (NOT_FOUND_ERROR_CODE, std::io::ErrorKind::NotFound),
@@ -350,7 +354,7 @@ async fn authorized_read_unrecognized_metadata_keeps_legacy_errors_without_read_
                 INVALID_REQUEST_ERROR_CODE,
                 data,
                 std::io::ErrorKind::InvalidInput,
-                "remote authorized file read was rejected",
+                "remote authorized file read is not permitted",
             )
         })
         .collect::<Vec<_>>();
@@ -371,13 +375,13 @@ async fn authorized_read_unrecognized_metadata_keeps_legacy_errors_without_read_
             INVALID_REQUEST_ERROR_CODE,
             Some(serde_json::json!({"method": "fs/readFileAuthorized", "version": 1, "kind": "boundExceeded"})),
             std::io::ErrorKind::InvalidInput,
-            "remote authorized file read was rejected",
+            "remote authorized file read is not permitted",
         ),
         (
             -32602,
             Some(serde_json::json!({"method": "fs/readFileAuthorized", "version": 1, "kind": "permissionDenied"})),
             std::io::ErrorKind::InvalidInput,
-            "remote authorized file read was rejected",
+            "remote authorized file read is not permitted",
         ),
         (
             METHOD_NOT_FOUND_ERROR_CODE,
@@ -1079,6 +1083,7 @@ async fn complete_websocket_initialize(websocket: &mut WebSocketStream<TcpStream
         JSONRPCMessage::Response(JSONRPCResponse {
             id: request.id,
             result: serde_json::to_value(InitializeResponse {
+                process_exit_observation: true,
                 session_id: "session-1".to_string(),
                 environment_info: None,
             })

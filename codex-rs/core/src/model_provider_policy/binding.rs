@@ -67,6 +67,14 @@ pub(crate) struct ModelProviderAttemptEnvelope {
 }
 
 impl ModelProviderAttemptEnvelope {
+    // Source16d owns the one exact-tokenizer call in its outer envelope.
+    // This is private to the explicit profile; the default constructor is unchanged.
+    #[cfg(feature = "source16d-client-v1")]
+    pub(super) fn without_integrated_source16d_tokenizer(mut self) -> Self {
+        self.exact_tokenization = None;
+        self
+    }
+
     pub(super) fn attempt_id(&self) -> &str {
         &self.attempt_id
     }
@@ -477,7 +485,7 @@ fn digest_parts<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
     format!("{:x}", hasher.finalize())
 }
 
-pub(super) fn digest_parts_sha256<'a>(
+pub(crate) fn digest_parts_sha256<'a>(
     parts: impl IntoIterator<Item = &'a str>,
 ) -> Result<ModelProviderSha256Digest, ModelProviderPolicyError> {
     ModelProviderSha256Digest::parse(digest_parts(parts))

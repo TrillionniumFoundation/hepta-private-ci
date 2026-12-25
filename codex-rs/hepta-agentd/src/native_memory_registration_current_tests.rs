@@ -135,17 +135,44 @@ async fn starting_factory_fixture_with_lease_generation(
         workspace,
     )?;
     let store = CognitiveStore::open(&config.identity().layout).await?;
-    let anchor = store.recovery_anchor().await?;
+    let mut anchor = store.recovery_anchor().await?;
     store.close().await;
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner,
         Sha256Digest::for_bytes(b"registered-source-test"),
         /*authority_epoch*/ 1,
-        /*owner_epoch*/ 1,
+        /*owner_epoch*/ lease_generation,
         crate::authbus_ingress::now_ms()? / 1000 + 3600,
         ProductionAuthorityToken::from_verified_bytes(b"registered-source-test".to_vec())?,
     )?;
     let verifier = Arc::new(Verifier(AtomicBool::default()));
+    if lease_generation > 1 {
+        let history = CognitiveStore::open(&config.identity().layout).await?;
+        let history_verifier: Arc<dyn ProductionAuthorityVerifier> = verifier.clone();
+        for generation in 1..lease_generation {
+            let historical_authority = ProductionAuthorityLease::from_verified_parts(
+                authority.agent_id.clone(),
+                authority.grant_digest.clone(),
+                /*authority_epoch*/ 1,
+                /*owner_epoch*/ generation,
+                authority.lease_expires_at_unix_seconds,
+                ProductionAuthorityToken::from_verified_bytes(
+                    format!("registered-source-history-{generation}").into_bytes(),
+                )?,
+            )?;
+            let historical = codex_hepta_memory::ProductionDurableWriter::open_with_live_verifier(
+                history.clone(),
+                historical_authority,
+                Arc::clone(&history_verifier),
+                "registered-source-test",
+                generation,
+            )
+            .await?;
+            historical.release().await?;
+        }
+        anchor = history.recovery_anchor().await?;
+        history.close().await;
+    }
     let writer_verifier: Arc<dyn ProductionAuthorityVerifier> = if lease_generation == 1 {
         verifier.clone()
     } else {
@@ -308,6 +335,9 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
         .await
         .unwrap();
     drop(lifetime);
+    // The child token itself does not cancel its parent. In this original
+    // current-thread test, the required factory has not been polled again yet.
+    assert!(!runtime.is_cancelled());
     assert!(f.registration.host().is_err());
     assert!(host.prepare_read("run.current", query.clone()).is_err());
     assert!(owner.read(query).await.is_err());

@@ -47,7 +47,7 @@ fn run_stdio_fixture() -> std::io::Result<()> {
     writeln!(
         output,
         "{}",
-        serde_json::json!({"id": request["id"], "result": {"sessionId": "stdio-test"}})
+        serde_json::json!({"id": request["id"], "result": {"sessionId": "stdio-test", "processExitObservation": true}})
     )?;
     output.flush()?;
 

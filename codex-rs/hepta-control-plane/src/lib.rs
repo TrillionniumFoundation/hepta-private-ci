@@ -35,6 +35,9 @@ mod planner_ingress;
 mod planner_journal;
 mod planner_journal_store;
 mod planner_ndu;
+/// Original direct-kernel planning profile, with its own nominal types and errors.
+/// Outputs remain advisory and deny-all; the default owner and signed store use the guarded ingress.
+pub mod planner_source16d_v1;
 mod planner_store;
 mod planner_weight;
 mod scope_lane_wal;

@@ -148,6 +148,10 @@ pub struct VerifiedArtifactSelectionV1 {
 }
 
 impl VerifiedArtifactSelectionV1 {
+    pub(crate) fn pin(&self) -> &PinnedCandidateSpec {
+        &self.pin
+    }
+
     #[must_use]
     pub fn artifact_id(&self) -> &StableId {
         &self.pin.manifest.artifact_id
@@ -427,7 +431,7 @@ pub fn load_selected_candidate(
     payload_file: File,
     selection: VerifiedArtifactSelectionV1,
 ) -> Result<RevalidatingCandidate, ArtifactSelectionError> {
-    initial_smollm_genesis::validate_manifest(&selection.pin.manifest)?;
+    initial_smollm_genesis::validate_manifest(&selection.pin().manifest)?;
     let loaded = load_pinned_candidate(snapshot_file, payload_file, selection.pin)
         .map_err(ArtifactSelectionError::Load)?;
     initial_smollm_genesis::validate_payload(&loaded)?;
@@ -968,6 +972,28 @@ mod tests {
                 Err(PinnedCandidateLoadError::Unavailable),
             ));
             must(std::fs::remove_dir_all(directory));
+        }
+    }
+    #[test]
+    fn art_12_verified_selection_carries_the_intersection_of_the_trust_windows() {
+        let key = SigningKey::from_bytes(&[44; 32]);
+        let selector = id("selector");
+        let manifest = manifest(id("producer"));
+        let owner_key = SigningKey::from_bytes(&[13; 32]);
+        let owner_trust = owner_trust(&owner_key);
+        let current = current_view(&manifest, &owner_trust, &owner_key);
+        let signed = signed_selection(&key, selector.clone(), &manifest, &current);
+
+        for (key_expiry, revocation, expected_expiry) in
+            [(100, None, 80), (40, None, 40), (100, Some(40), 39)]
+        {
+            let mut enrolled = trust(&key, selector.clone());
+            enrolled.selectors[0].expires_at = key_expiry;
+            enrolled.selectors[0].revoked_at = revocation;
+            let verifier = must(ArtifactSelectionVerifierV1::new(enrolled, &owner_trust));
+            let verified = must(verifier.verify(&signed, &current, expected_expiry));
+            assert_eq!(verified.expires_at, expected_expiry);
+            assert_eq!(verified.authority(), AuthorityPosture::DENY_ALL);
         }
     }
 }

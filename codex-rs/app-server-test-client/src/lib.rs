@@ -1,3 +1,8 @@
+mod auth_diagnostics;
+
+use auth_diagnostics::jsonrpc_message_for_logging;
+use auth_diagnostics::login_completion_status;
+
 use std::collections::VecDeque;
 use std::ffi::OsString;
 use std::fs;
@@ -1199,10 +1204,7 @@ async fn test_login(
 
                 let completion =
                     client.wait_for_account_login_completion(/*expected_login_id*/ None)?;
-                println!(
-                    "< account/login/completed notification: success={}",
-                    completion.success
-                );
+                println!("{}", login_completion_status(&completion));
 
                 loop {
                     let notification = client.next_notification()?;
@@ -1243,10 +1245,7 @@ async fn test_login(
         };
 
         let completion = client.wait_for_account_login_completion(Some(&login_id))?;
-        println!(
-            "< account/login/completed notification: success={}",
-            completion.success
-        );
+        println!("{}", login_completion_status(&completion));
 
         if completion.success {
             println!("Login succeeded.");
@@ -2084,7 +2083,10 @@ impl CodexClient {
         if request.method.starts_with("account/") {
             println!("> account request sent (contents omitted)");
         } else {
-            let request_for_logging = serde_json::to_value(&request)?;
+            let request_for_logging = jsonrpc_message_for_logging(
+                &serde_json::to_value(&request)?,
+                /*pending_login_response_id*/ None,
+            )?;
             let request_pretty = serde_json::to_string_pretty(&request_for_logging)?;
             print_multiline_with_prefix("> ", &request_pretty);
         }
@@ -2184,7 +2186,9 @@ impl CodexClient {
                     anyhow::anyhow!("account response was not a valid JSON-RPC message")
                 })?
             } else {
-                let pretty = serde_json::to_string_pretty(&parsed)?;
+                let logged =
+                    jsonrpc_message_for_logging(&parsed, /*pending_login_response_id*/ None)?;
+                let pretty = serde_json::to_string_pretty(&logged)?;
                 print_multiline_with_prefix("< ", &pretty);
                 serde_json::from_value(parsed)
                     .context("response was not a valid JSON-RPC message")?

@@ -361,3 +361,8 @@ pub fn assess_signed_structural_comparison_v1(
 #[cfg(test)]
 #[path = "structural_comparison_tests.rs"]
 mod tests;
+
+/// Original Source16d wire profile; it is never selected by the default comparator.
+#[path = "structural_comparison_source16d.rs"]
+pub mod source16d_v1;
+pub use source16d_v1::structural_comparison_plan_digest_v1;

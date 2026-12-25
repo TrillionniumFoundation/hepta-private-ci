@@ -1,4 +1,4 @@
-//! Finite, original ARM migration identities for an explicit Current-bound transition.
+//! Finite original migration identities for an explicit Current-bound transition.
 //! Existing records are never relabelled or assigned replacement checksums.
 
 use std::sync::LazyLock;
@@ -48,6 +48,74 @@ static LEGACY_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
             "legacy destination terminal insert guard",
             include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
         ),
+        (
+            23,
+            "legacy pre boundary rejection insert guard",
+            include_str!("../migrations/0023_pre_boundary_rejection_insert_guard.sql"),
+        ),
+    ] {
+        migrations.push(Migration::new(
+            version,
+            description.into(),
+            MigrationType::Simple,
+            sql.into_sql_str(),
+            /*no_tx*/ false,
+        ));
+    }
+    Migrator::with_migrations(migrations)
+});
+
+static SOURCE16D_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
+    let mut migrations = MIGRATOR
+        .iter()
+        .take_while(|migration| migration.version <= 15)
+        .cloned()
+        .collect::<Vec<_>>();
+    for (version, description, sql) in [
+        (
+            16,
+            "operation pre boundary rejections",
+            include_str!(
+                "../legacy_migrations/source16d/0016_operation_pre_boundary_rejections.sql"
+            ),
+        ),
+        (
+            17,
+            "objective sender",
+            include_str!("../legacy_migrations/source16d/0017_objective_sender.sql"),
+        ),
+        (
+            18,
+            "application retirement ack",
+            include_str!("../legacy_migrations/source16d/0018_application_retirement_ack.sql"),
+        ),
+        (
+            19,
+            "notes fence exclusion",
+            include_str!("../legacy_migrations/source16d/0019_notes_fence_exclusion.sql"),
+        ),
+        (
+            20,
+            "pre boundary rejection insert guard",
+            include_str!(
+                "../legacy_migrations/source16d/0020_pre_boundary_rejection_insert_guard.sql"
+            ),
+        ),
+        (
+            21,
+            "source16d atomic semantic commits",
+            include_str!("../migrations/0016_atomic_semantic_commits.sql"),
+        ),
+        (
+            22,
+            "source16d destination terminal",
+            include_str!("../migrations/0017_kernel_operation_destination_terminal.sql"),
+        ),
+        (
+            23,
+            "source16d destination terminal insert guard",
+            include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
+        ),
     ] {
         migrations.push(Migration::new(
             version,
@@ -67,6 +135,15 @@ pub(super) enum LegacyPrefix {
     Original20,
     Original21,
     Reconciled22,
+    Reconciled23,
+    Source16d16,
+    Source16d17,
+    Source16d18,
+    Source16d19,
+    Source16d20,
+    Source16d21,
+    Source16d22,
+    Source16dReconciled23,
 }
 
 impl LegacyPrefix {
@@ -77,11 +154,51 @@ impl LegacyPrefix {
             Self::Original20 => 20,
             Self::Original21 => 21,
             Self::Reconciled22 => 22,
+            Self::Reconciled23 => 23,
+            Self::Source16d16 => 16,
+            Self::Source16d17 => 17,
+            Self::Source16d18 => 18,
+            Self::Source16d19 => 19,
+            Self::Source16d20 => 20,
+            Self::Source16d21 => 21,
+            Self::Source16d22 => 22,
+            Self::Source16dReconciled23 => 23,
         }
     }
 
+    // These prefixes were completed protected publications. The prior ARM
+    // image at 22 retains artifact custody while appending the new guard.
     pub(super) const fn is_complete(self) -> bool {
-        matches!(self, Self::Reconciled22)
+        matches!(
+            self,
+            Self::Reconciled22 | Self::Reconciled23 | Self::Source16dReconciled23
+        )
+    }
+
+    pub(super) const fn is_current_schema(self) -> bool {
+        matches!(self, Self::Reconciled23 | Self::Source16dReconciled23)
+    }
+
+    const fn is_source16d(self) -> bool {
+        matches!(
+            self,
+            Self::Source16d16
+                | Self::Source16d17
+                | Self::Source16d18
+                | Self::Source16d19
+                | Self::Source16d20
+                | Self::Source16d21
+                | Self::Source16d22
+                | Self::Source16dReconciled23
+        )
+    }
+
+    pub(super) const fn completed_prefix(self) -> Self {
+        if self.is_source16d() {
+            Self::Source16dReconciled23
+        } else {
+            Self::Reconciled23
+        }
     }
 
     pub(super) const fn schema_digest(self) -> &'static str {
@@ -90,10 +207,24 @@ impl LegacyPrefix {
             Self::Original19 => "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb",
             Self::Original20 => "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
             Self::Original21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
-            Self::Reconciled22 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Reconciled22 => {
+                "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
+            }
+            Self::Reconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Source16d16 => "c448a01d9749d7c409bb9c384ceaa7245ef6aca0eda722ac3ec8b2501602bed0",
+            Self::Source16d17 => "55a697816bedf97c5fa3ef36a4d9d39d98f6f572d825a38541afe62e19203773",
+            Self::Source16d18 => "efe57698e8999796cd0aa95a279ba85ef5ed05a823d016fb8cefd0d36d7dd46d",
+            Self::Source16d19 => "4e2fbe096bc4f6c936a932fe279d47b6709da9468499358f34df48ae6cc1c025",
+            Self::Source16d20 => "bd1b427a9f23ee9f9ce0afa19d304869f0d50197fd9acaffe6aaabc67e442e08",
+            Self::Source16d21 => "a4ce85f4bb57e1ba2027e4ca1852533d130fd00ab6fb7f3bdc95e59d399b4512",
+            Self::Source16d22 => "fa61a9d2238668933bf08890d8ed76afefaab1f4fd7db30e32b9c8fa52d37d60",
+            Self::Source16dReconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
         }
     }
 
+    // A schema selects only the finite custody class. If completed lineages
+    // share a schema, the authenticated copy's exact ledger resolves the family
+    // before the complete original cut (including that ledger) is compared.
     pub(super) fn from_schema_digest(digest: &str) -> Option<Self> {
         [
             Self::Original18,
@@ -101,6 +232,15 @@ impl LegacyPrefix {
             Self::Original20,
             Self::Original21,
             Self::Reconciled22,
+            Self::Reconciled23,
+            Self::Source16d16,
+            Self::Source16d17,
+            Self::Source16d18,
+            Self::Source16d19,
+            Self::Source16d20,
+            Self::Source16d21,
+            Self::Source16d22,
+            Self::Source16dReconciled23,
         ]
         .into_iter()
         .find(|prefix| prefix.schema_digest() == digest)
@@ -109,16 +249,97 @@ impl LegacyPrefix {
     pub(super) fn schema_objects(self) -> Vec<(&'static str, &'static str)> {
         let absent: &[&str] = match self {
             Self::Original18 => &[
+                "cognitive_operation_pre_boundary_rejections",
+                "cognitive_operation_pre_boundary_rejections_no_update",
+                "cognitive_operation_pre_boundary_rejections_no_delete",
                 "cognitive_local_outbox_hos2_delivery",
                 "cognitive_operation_destination_terminal_no_reinsert",
-                "cognitive_operation_pre_boundary_rejections",
-                "cognitive_operation_pre_boundary_rejections_no_delete",
-                "cognitive_operation_pre_boundary_rejections_no_update",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
             ],
-            Self::Original19 | Self::Original20 | Self::Original21 => {
-                &["cognitive_operation_destination_terminal_no_reinsert"]
-            }
-            Self::Reconciled22 => &[],
+            Self::Original19 => &[
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Original20 => &[
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Original21 => &[
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Reconciled22 => &["cognitive_operation_pre_boundary_rejections_no_replace"],
+            Self::Reconciled23 => &[],
+            Self::Source16d16 => &[
+                "cognitive_objective_sender_requests",
+                "cognitive_objective_sender_requests_no_update",
+                "cognitive_objective_sender_requests_no_delete",
+                "cognitive_objective_sender_events",
+                "cognitive_objective_sender_events_no_update",
+                "cognitive_objective_sender_events_no_delete",
+                "cognitive_objective_sender_events_append",
+                "cognitive_atomic_semantic_commits",
+                "cognitive_atomic_semantic_commits_no_update",
+                "cognitive_atomic_semantic_commits_no_delete",
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Source16d17 => &[
+                "cognitive_atomic_semantic_commits",
+                "cognitive_atomic_semantic_commits_no_update",
+                "cognitive_atomic_semantic_commits_no_delete",
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Source16d18 => &[
+                "cognitive_atomic_semantic_commits",
+                "cognitive_atomic_semantic_commits_no_update",
+                "cognitive_atomic_semantic_commits_no_delete",
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Source16d19 => &[
+                "cognitive_atomic_semantic_commits",
+                "cognitive_atomic_semantic_commits_no_update",
+                "cognitive_atomic_semantic_commits_no_delete",
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+            ],
+            Self::Source16d20 => &[
+                "cognitive_atomic_semantic_commits",
+                "cognitive_atomic_semantic_commits_no_update",
+                "cognitive_atomic_semantic_commits_no_delete",
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+            ],
+            Self::Source16d21 => &[
+                "cognitive_operation_destination_terminal",
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "cognitive_operation_destination_terminal_no_update",
+                "cognitive_operation_destination_terminal_no_delete",
+                "cognitive_operation_destination_terminal_disposition_lookup",
+            ],
+            Self::Source16d22 => &["cognitive_operation_destination_terminal_no_reinsert"],
+            Self::Source16dReconciled23 => &[],
         };
         REQUIRED_SCHEMA_OBJECTS
             .iter()
@@ -127,13 +348,22 @@ impl LegacyPrefix {
             .collect()
     }
 
-    fn from_version(version: i64) -> Option<Self> {
-        match version {
-            18 => Some(Self::Original18),
-            19 => Some(Self::Original19),
-            20 => Some(Self::Original20),
-            21 => Some(Self::Original21),
-            22 => Some(Self::Reconciled22),
+    fn from_version(version: i64, source16d: bool) -> Option<Self> {
+        match (source16d, version) {
+            (false, 18) => Some(Self::Original18),
+            (false, 19) => Some(Self::Original19),
+            (false, 20) => Some(Self::Original20),
+            (false, 21) => Some(Self::Original21),
+            (false, 22) => Some(Self::Reconciled22),
+            (false, 23) => Some(Self::Reconciled23),
+            (true, 16) => Some(Self::Source16d16),
+            (true, 17) => Some(Self::Source16d17),
+            (true, 18) => Some(Self::Source16d18),
+            (true, 19) => Some(Self::Source16d19),
+            (true, 20) => Some(Self::Source16d20),
+            (true, 21) => Some(Self::Source16d21),
+            (true, 22) => Some(Self::Source16d22),
+            (true, 23) => Some(Self::Source16dReconciled23),
             _ => None,
         }
     }
@@ -141,6 +371,14 @@ impl LegacyPrefix {
 
 pub(super) fn migrator() -> &'static Migrator {
     &LEGACY_MIGRATOR
+}
+
+pub(super) fn migrator_for(prefix: LegacyPrefix) -> &'static Migrator {
+    if prefix.is_source16d() {
+        &SOURCE16D_MIGRATOR
+    } else {
+        migrator()
+    }
 }
 
 /// Recognizes only an exact successful original prefix or its approved append.
@@ -161,7 +399,7 @@ pub(super) async fn recognize(
     let rows: Vec<Identity> = sqlx::query_as(
         "SELECT version, substr(description, 1, 129), length(CAST(description AS BLOB)),
                 success, substr(checksum, 1, 49), length(checksum), typeof(checksum)
-         FROM _sqlx_migrations ORDER BY version LIMIT 23",
+         FROM _sqlx_migrations ORDER BY version LIMIT 24",
     )
     .fetch_all(&mut *connection)
     .await
@@ -175,15 +413,29 @@ pub(super) async fn recognize(
     let claims_original = rows
         .iter()
         .any(|row| row.0 == 18 && row.4.as_slice() == original18.checksum.as_ref());
-    if !claims_original {
+    let source16 = SOURCE16D_MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 16)
+        .ok_or_else(|| {
+            CognitiveStoreError::Corrupt("compiled source16d migration 16 is missing".to_string())
+        })?;
+    let claims_source = rows
+        .iter()
+        .any(|row| row.0 == 16 && row.4.as_slice() == source16.checksum.as_ref());
+    if claims_original && claims_source {
+        return Err(CognitiveStoreError::Corrupt(
+            "mixed original migration lineages".to_string(),
+        ));
+    }
+    if !claims_original && !claims_source {
         return Ok(None);
     }
-    let prefix = LegacyPrefix::from_version(rows.len() as i64).ok_or_else(|| {
+    let prefix = LegacyPrefix::from_version(rows.len() as i64, claims_source).ok_or_else(|| {
         CognitiveStoreError::Corrupt(
-            "original ARM migration 18 lineage is incomplete or has unknown entries".to_string(),
+            "original migration lineage is incomplete or has unknown entries".to_string(),
         )
     })?;
-    for (row, expected) in rows.iter().zip(migrator().iter()) {
+    for (row, expected) in rows.iter().zip(migrator_for(prefix).iter()) {
         if row.0 != expected.version
             || row.1 != expected.description
             || row.2 != expected.description.len() as i64
@@ -193,7 +445,7 @@ pub(super) async fn recognize(
             || row.6 != "blob"
         {
             return Err(CognitiveStoreError::Corrupt(format!(
-                "original ARM migration identity {} does not match the retained lineage",
+                "original migration identity {} does not match the retained lineage",
                 row.0
             )));
         }
@@ -205,9 +457,9 @@ pub(super) async fn normal_migrator(
     connection: &mut SqliteConnection,
 ) -> Result<&'static Migrator, CognitiveStoreError> {
     match recognize(connection).await? {
-        Some(prefix) if prefix.is_complete() => Ok(migrator()),
+        Some(prefix) if prefix.is_complete() => Ok(migrator_for(prefix)),
         Some(prefix) => Err(CognitiveStoreError::Corrupt(format!(
-            "migration 18 begins an original ARM lineage at prefix {}; explicit independently authenticated Current transition is required",
+            "original migration lineage at prefix {}; explicit independently authenticated Current transition is required",
             prefix.version()
         ))),
         None => Ok(&MIGRATOR),
@@ -222,9 +474,9 @@ pub(super) async fn verify_completed_if_legacy(
         recognize(&mut connection).await?
     };
     match prefix {
-        Some(prefix) if prefix.is_complete() => Ok(true),
+        Some(prefix) if prefix.is_current_schema() => Ok(true),
         Some(prefix) => Err(CognitiveStoreError::Corrupt(format!(
-            "original ARM migration 18 lineage at prefix {} has no completed transition",
+            "original migration lineage at prefix {} has no completed transition",
             prefix.version()
         ))),
         None => Ok(false),

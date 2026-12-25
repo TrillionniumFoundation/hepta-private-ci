@@ -1,5 +1,6 @@
 //! Host-owned PoN configuration and signed provider binding.
 use super::AgentdAutomationEffectHost;
+use super::EffectProvider;
 use super::decode_hex_array;
 use super::open_protected_file;
 use super::pon_adapter::PonLocalProviderEffectAdapter;
@@ -290,7 +291,11 @@ impl AgentdAutomationEffectHost {
             authority,
             revocations_file: config.final_use_revocations_file,
             revocation_refresh: Arc::new(Mutex::new(())),
-            adapter: AgentdProviderEffectAdapter::Pon(adapter),
+            #[cfg(target_os = "linux")]
+            pq_gate: None,
+            #[cfg(all(test, unix))]
+            retain_predispatch_fixture: false,
+            adapter: EffectProvider::Standard(AgentdProviderEffectAdapter::Pon(adapter)),
         })
     }
 }

@@ -15,7 +15,7 @@ Read-only review against canonical base a679b4e66d102b004f54533893b50f3fa1d55a00
 | process_deadline_exit_tests.rs | c5974a654537f09c36d22de1a236bd1e3c20a1081d192424fc3e9fdb6ffa39a8 |
 | unix_exit_log_tests.rs | b43ab6c5a30a1f6f2fa4ce58d60fe548d3d2acaef7ffbb355eab61c6c100d6d6 |
 
-The authoritative eight-file manifest is /home/qian-qi/work/supervisor-exit-log-drain-3346/CANDIDATE_SOURCE_v1.json. A separately derived base/final Git-blob manifest and read-only diff are retained at /home/qian-qi/work/audit-publication-20261130-3346/supervisor-review-identities.json and SUPERVISOR_READONLY_REVIEW.diff.
+The authoritative eight-file manifest is /REDACTED_LOCAL_PATH A separately derived base/final Git-blob manifest and read-only diff are retained at /REDACTED_LOCAL_PATH and SUPERVISOR_READONLY_REVIEW.diff.
 
 ## Result
 

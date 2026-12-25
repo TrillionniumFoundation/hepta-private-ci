@@ -537,3 +537,73 @@ fn bundle_owner_snapshot_reopens_only_from_its_retained_digest() {
         ))
     ));
 }
+
+#[test]
+fn source16d_receipt_profile_keeps_exact_disposition_and_current_repeated_replay() {
+    let mut owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).expect("owner");
+    let appended = owner
+        .append(Digest32::ZERO, genesis())
+        .expect("original append");
+    let before = owner.snapshot_wire().expect("retained owner snapshot");
+    let replay = owner
+        .replay_source16d_receipt(&appended)
+        .expect("exact source append evidence");
+    assert_eq!(
+        appended.disposition,
+        CellParameterBundleAppendDispositionV1::Appended
+    );
+    assert_eq!(
+        replay.disposition,
+        CellParameterBundleAppendDispositionV1::IdempotentReplay
+    );
+    assert_eq!(replay.head_digest, appended.head_digest);
+    assert_eq!(
+        owner
+            .replay_receipt(&replay)
+            .expect("current repeated replay"),
+        replay
+    );
+    assert!(matches!(
+        owner.replay_source16d_receipt(&replay),
+        Err(CellParameterBundleErrorV1::ReceiptMismatch)
+    ));
+    let mut forged = appended.clone();
+    forged.sequence += 1;
+    assert!(matches!(
+        owner.replay_receipt(&forged),
+        Err(CellParameterBundleErrorV1::ReceiptMismatch)
+    ));
+    assert!(matches!(
+        owner.replay_source16d_receipt(&forged),
+        Err(CellParameterBundleErrorV1::ReceiptMismatch)
+    ));
+    assert_eq!(
+        owner.snapshot_wire().expect("unchanged owner snapshot"),
+        before
+    );
+    let reopened =
+        CellParameterBundleOwnerV1::reopen_wire_retained(&before, Digest32::of_bytes(&before))
+            .expect("reopen exact independently retained owner snapshot");
+    assert_eq!(
+        reopened
+            .replay_source16d_receipt(&appended)
+            .expect("cold original evidence"),
+        replay
+    );
+    assert_eq!(
+        reopened
+            .replay_receipt(&replay)
+            .expect("cold current repeated replay"),
+        replay
+    );
+    assert!(matches!(
+        reopened.replay_source16d_receipt(&replay),
+        Err(CellParameterBundleErrorV1::ReceiptMismatch)
+    ));
+    assert_eq!(
+        reopened
+            .snapshot_wire()
+            .expect("unchanged cold owner snapshot"),
+        before
+    );
+}

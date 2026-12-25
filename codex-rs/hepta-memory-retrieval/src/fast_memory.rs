@@ -222,7 +222,7 @@ impl FastMemoryV1 {
         for (weight, chunk) in restored
             .weights
             .iter_mut()
-            .zip(bytes[HEADER_BYTES..].as_chunks::<8>().0.iter())
+            .zip(bytes[HEADER_BYTES..].as_chunks::<8>().0)
         {
             *weight = f64::from_be_bytes(*chunk);
             if !weight.is_finite() || weight.abs() > WEIGHT_BOUND {

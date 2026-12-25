@@ -448,3 +448,7 @@ impl FinalUseProductionOutboxTarget for CognitiveSourceOutboxTarget {
 #[cfg(test)]
 #[path = "production_cognitive_source_target_tests.rs"]
 mod tests;
+
+#[path = "production_cognitive_source_history_source16d.rs"]
+mod source16d_history;
+pub use source16d_history::CognitiveSourceHistoryObservationSource16dV1;

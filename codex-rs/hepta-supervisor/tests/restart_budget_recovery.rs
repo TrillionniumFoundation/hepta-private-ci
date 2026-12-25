@@ -533,3 +533,306 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
     }
     Ok(())
 }
+
+#[test]
+fn restart_budget_survives_repeated_supervisord_recovery_source16d() -> Result<(), SupervisorError>
+{
+    let temp = tempfile::tempdir()?;
+    let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let registry = FleetRegistry::initialize(root.clone())?;
+    let workspace = temp.path().join("workspace");
+    std::fs::create_dir(&workspace)?;
+    let agent_id =
+        AgentId::parse(AGENT_ID).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    registry.register(AgentManifest::new(
+        agent_id.clone(),
+        WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
+        ResourceBudget::local_default(),
+    )?)?;
+    let run_root = registry
+        .load()?
+        .agent(&agent_id)
+        .expect("registered agent")
+        .layout
+        .run_root()
+        .to_path_buf();
+    let release_id = ReleaseId::parse("restart-budget-release")?;
+    let release_source = temp.path().join("restart-budget-release");
+    std::fs::write(&release_source, b"#!/bin/sh\nexit 0\n")?;
+    registry.install_release(release_id.clone(), &release_source, Vec::new())?;
+    registry.allow_release(&agent_id, &release_id)?;
+    let release = AgentRelease::try_from(registry.resolve_release(&agent_id, &release_id)?)?;
+    let control = FakeControl::default();
+    let mut now = Instant::now();
+    let (mut supervisor, recovered) =
+        Supervisor::recover(registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovered, TickReport::default());
+    supervisor.start_release(&agent_id, release, now)?;
+    control.healthy(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    now += Duration::from_millis(1);
+    control.crash(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 1,
+            pending: true,
+        }
+    );
+    assert_eq!(control.spawn_count(&agent_id), 1);
+    assert_eq!(
+        supervisor.tick(now + Duration::from_millis(249)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 1);
+    now += Duration::from_millis(250);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(control.spawn_count(&agent_id), 2);
+    control.healthy(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 1,
+            pending: false,
+        }
+    );
+    drop(supervisor);
+    let (mut supervisor, recovered) =
+        Supervisor::recover(registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovered, TickReport::default());
+    assert!(supervisor.snapshot(&agent_id).expect("snapshot").active);
+    let recovered_snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
+    assert_eq!(
+        (
+            recovered_snapshot.active,
+            recovered_snapshot.restart_attempt(),
+            recovered_snapshot.restart_pending()
+        ),
+        (true, 1, false)
+    );
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 1,
+            pending: false,
+        }
+    );
+    now += Duration::from_millis(1);
+    control.crash(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 2,
+            pending: true,
+        }
+    );
+    let queued = supervisor.snapshot(&agent_id).expect("queued snapshot");
+    assert!(!queued.active);
+    assert!(
+        queued
+            .events
+            .iter()
+            .any(|event| matches!(&event.kind, SupervisorEventKind::RestartQueued))
+    );
+    assert!(queued.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartQueued { attempt: 2 }
+    )));
+    assert_eq!(
+        supervisor.tick(now + Duration::from_millis(499)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 2);
+    now += Duration::from_millis(500);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(control.spawn_count(&agent_id), 3);
+    control.healthy(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 2,
+            pending: false,
+        }
+    );
+    drop(supervisor);
+    let (mut supervisor, recovered) =
+        Supervisor::recover(registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovered, TickReport::default());
+    assert!(supervisor.snapshot(&agent_id).expect("snapshot").active);
+    let recovered_snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
+    assert_eq!(
+        (
+            recovered_snapshot.active,
+            recovered_snapshot.restart_attempt(),
+            recovered_snapshot.restart_pending()
+        ),
+        (true, 2, false)
+    );
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 2,
+            pending: false,
+        }
+    );
+    now += Duration::from_millis(1);
+    control.crash(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: true,
+        }
+    );
+    let queued = supervisor.snapshot(&agent_id).expect("queued snapshot");
+    assert!(queued.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartQueued { attempt: 3 }
+    )));
+    assert!(
+        queued
+            .events
+            .iter()
+            .any(|event| matches!(&event.kind, SupervisorEventKind::RestartQueued))
+    );
+    assert_eq!(
+        supervisor.tick(now + Duration::from_millis(999)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 3);
+    now += Duration::from_secs(1);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    control.healthy(&agent_id);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: false,
+        }
+    );
+    drop(supervisor);
+    let (mut supervisor, recovered) =
+        Supervisor::recover(registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovered, TickReport::default());
+    assert!(supervisor.snapshot(&agent_id).expect("snapshot").active);
+    let recovered_snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
+    assert_eq!(
+        (
+            recovered_snapshot.active,
+            recovered_snapshot.restart_attempt(),
+            recovered_snapshot.restart_pending()
+        ),
+        (true, 3, false)
+    );
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: false,
+        }
+    );
+    now += Duration::from_millis(1);
+    control.crash(&agent_id);
+    let budget_fault = SupervisorError::RestartBudgetExhausted(agent_id.clone()).to_string();
+    assert_eq!(
+        supervisor.tick(now),
+        TickReport {
+            faults: vec![AgentFault {
+                agent_id: agent_id.clone(),
+                message: budget_fault.clone(),
+            }],
+        }
+    );
+    let snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
+    assert!(!snapshot.active);
+    assert ! (snapshot . events . iter () . any (| event | matches ! (& event . kind , SupervisorEventKind :: DriverFault (message) if message == & budget_fault)));
+    assert!(snapshot.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartBudgetExhausted { attempts: 3 }
+    )));
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: false,
+        }
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    assert_eq!(
+        supervisor.tick(now + Duration::from_secs(10)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    let journal_path = run_root.join("supervisor-restart-budget.json");
+    let exhausted_bytes = std::fs::read(&journal_path)?;
+    let exhausted_record: serde_json::Value =
+        serde_json::from_slice(&exhausted_bytes).expect("canonical restart record");
+    assert_eq!(exhausted_record["schema_version"], 2);
+    let assert_spent_claim = |supervisor: &mut Supervisor<FakeDriver>, claim_at: Instant| {
+        assert_eq!(std::fs::read(&journal_path)?, exhausted_bytes);
+        assert!(
+            matches ! (supervisor . restart (& agent_id , claim_at) , Err (SupervisorError :: RestartBudgetExhausted (ref actual)) if actual == & agent_id)
+        );
+        assert_eq!(std::fs::read(&journal_path)?, exhausted_bytes);
+        Ok::<(), SupervisorError>(())
+    };
+    drop(supervisor);
+    let after_exhaustion = now + Duration::from_secs(10);
+    let (mut supervisor, recovered) = Supervisor::recover(
+        registry.clone(),
+        control.driver(),
+        config(),
+        after_exhaustion,
+    )?;
+    assert_eq!(recovered, TickReport::default());
+    assert!(!supervisor.snapshot(&agent_id).expect("snapshot").active);
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: false,
+        }
+    );
+    assert_spent_claim(&mut supervisor, after_exhaustion + Duration::from_secs(1))?;
+    assert_eq!(
+        supervisor.tick(after_exhaustion + Duration::from_secs(1)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    drop(supervisor);
+    let (mut supervisor, recovered) = Supervisor::recover(
+        registry,
+        control.driver(),
+        config(),
+        after_exhaustion + Duration::from_secs(2),
+    )?;
+    assert_eq!(recovered, TickReport::default());
+    assert!(
+        !supervisor
+            .snapshot(&agent_id)
+            .expect("snapshot after repeated post-exhaustion recovery")
+            .active
+    );
+    assert_eq!(
+        persisted_restart_budget(&run_root)?,
+        RestartBudgetProjection {
+            attempts: 3,
+            pending: false,
+        }
+    );
+    assert_spent_claim(&mut supervisor, after_exhaustion + Duration::from_secs(3))?;
+    assert_eq!(
+        supervisor.tick(after_exhaustion + Duration::from_secs(3)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    Ok(())
+}

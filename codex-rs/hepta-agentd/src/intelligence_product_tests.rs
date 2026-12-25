@@ -1403,3 +1403,6 @@ mod prepared_integrity;
 
 #[path = "intelligence_product_observability_tests.rs"]
 mod observability;
+
+#[path = "intelligence_product_source16d_evaluation_tests.rs"]
+mod source16d_evaluation;

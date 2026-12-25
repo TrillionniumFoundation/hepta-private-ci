@@ -729,3 +729,6 @@ fn omitted_cognitive_read_evidence_fails_closed() {
             if item == "context.memory.read"
     ));
 }
+
+#[path = "vertical_source16d_tests.rs"]
+mod source16d;

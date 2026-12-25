@@ -203,7 +203,7 @@ async fn external_goal_set_defers_once_until_exact_cleanup_owner_finishes() -> a
         // Capture the registered owner before scheduling any other turn.
         let finish = test
             .codex
-            .pending_admission_fence_completion()
+            .pending_normal_turn_finish_completion(&initial)
             .context("held idle callback must retain its finish owner")?;
         let goal = LiveGoal::install(&test).await?;
         // This public external-set entry point must defer too, even without a
@@ -292,7 +292,7 @@ async fn automatic_goal_rechecks_generation_after_queued_turn_finishes() -> anyh
         // Capture the registered owner before scheduling any other turn.
         let finish = test
             .codex
-            .pending_admission_fence_completion()
+            .pending_normal_turn_finish_completion(&initial)
             .context("held idle callback must retain its finish owner")?;
         let goal = LiveGoal::install(&test).await?;
         goal.set_active(&test).await?;
@@ -378,7 +378,7 @@ async fn deferred_goal_does_not_submit_after_loaded_thread_replacement() -> anyh
         // Capture the registered owner before scheduling any other turn.
         let finish = test
             .codex
-            .pending_admission_fence_completion()
+            .pending_normal_turn_finish_completion(&initial)
             .context("held idle callback must retain its finish owner")?;
         let goal = LiveGoal::install(&test).await?;
         goal.set_active(&test).await?;

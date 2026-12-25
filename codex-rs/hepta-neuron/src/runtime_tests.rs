@@ -983,3 +983,6 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     ));
     assert_eq!(model.calls, 1);
 }
+
+#[path = "runtime_product_composition_tests.rs"]
+mod product_composition_tests;

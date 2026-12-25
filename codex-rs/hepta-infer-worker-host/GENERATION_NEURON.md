@@ -6,6 +6,21 @@
 `InferenceControlModelPort` verifies that receipt before exposing a model output.
 No executor, authority source, policy selector or daemon activation is added.
 
+## Explicit source compatibility profile
+
+The Current adapter remains `generation_driver::neuron` with its existing
+`model_worker` interface. The preserved Source16d adapter is
+`generation_driver_source16d::neuron`, enabled by
+`legacy-local-model-boundary`, and uses `model_worker_source16d`.
+The latter retains the original mandatory normalizer identity and generation
+fence after an unknown physical outcome. Both original adapter test sets remain
+registered against their own worker types. Their shared projection formulas do
+not make their manifest, loading or retry policies interchangeable.
+
+The Source profile preserves the original calibration inputs and rejection
+requirements. Its registration adds no new calibration measurement, production
+activation or passing quality result.
+
 ## State and request identity
 
 The registered profile accepts hidden width 96. Every generation state preserves

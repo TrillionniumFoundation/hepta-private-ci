@@ -522,3 +522,7 @@ fn digest32(value: Vec<u8>) -> Result<Digest32, AuthBusRecoveryError> {
 #[cfg(test)]
 #[path = "authbus_recovery_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "authbus_retirement_pq_tests.rs"]
+mod pq_retirement_tests;

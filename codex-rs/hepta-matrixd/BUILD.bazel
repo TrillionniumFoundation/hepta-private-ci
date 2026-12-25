@@ -1,4 +1,9 @@
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
+load("@rules_rust//rust:defs.bzl", "rust_test")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-matrixd",
@@ -10,6 +15,23 @@ codex_rust_crate(
             "src/bin/*.rs",
         ],
     ) + ["//apps/hepta-ui-shared:chat_transport.rs"],
+    opt_in_binary_features = {
+        "source16d-v1": ["codex-hepta-matrixd-source16d-v1"],
+        "real-synapse-e2e": ["codex-hepta-matrixd-source16d-v1-qualified"],
+    },
+    opt_in_feature_dependency_replacements = {
+        "source16d-v1": {
+            "//codex-rs/hepta-matrix-sdk": "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-source16d-v1",
+        },
+        "real-synapse-e2e": {
+            "//codex-rs/hepta-matrix-sdk": "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-source16d-v1-qualified",
+        },
+    },
+    opt_in_feature_extra_features = {"real-synapse-e2e": ["source16d-v1"]},
+    unit_test_dependency_replacements = {
+        "//codex-rs/hepta-matrix-sdk": "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-source16d-v1",
+    },
+    unit_test_features = ["source16d-v1"],
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
@@ -23,4 +45,41 @@ exports_files(
         "tests/real_synapse_e2e.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+# No missing-fixture skip is added. This manual target compiles both feature gates
+# and the SDK failpoint variant; real Synapse qualification remains explicit.
+_SOURCE_E2E_REPLACEMENTS = {
+    "//codex-rs/hepta-matrix-sdk": "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-source16d-v1-qualified",
+}
+
+rust_test(
+    name = "hepta-matrixd-source16d-real-synapse-e2e-test",
+    srcs = ["tests/source16d_v1/real_synapse_e2e.rs"] + glob(["tests/fixtures/source16d_v1/linux_qualification/**/*.rs"]),
+    aliases = crate_aliases(
+        DEP_DATA.get(native.package_name()),
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+        replacements = _SOURCE_E2E_REPLACEMENTS,
+    ),
+    compile_data = glob(["tests/fixtures/source16d_v1/**"]),
+    crate_features = [
+        "real-synapse-e2e",
+        "source16d-v1",
+    ],
+    crate_name = "source16d_real_synapse_e2e",
+    crate_root = "tests/source16d_v1/real_synapse_e2e.rs",
+    data = glob(["tests/fixtures/source16d_v1/**"]),
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": native.package_name()},
+    rustc_flags = [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    deps = rust_test_dependencies(
+        _SOURCE_E2E_REPLACEMENTS,
+        normal_dev = True,
+    ) + [":hepta-matrixd-real-synapse-e2e-lib"],
 )

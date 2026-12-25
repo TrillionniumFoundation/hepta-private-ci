@@ -299,6 +299,12 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
                 .count(),
             index + 1
         );
+        let queued = supervisor.snapshot(&agent_id).expect("queued snapshot");
+        assert!(queued.events.iter().any(|event| matches!(
+            &event.kind,
+            SupervisorEventKind::AutomaticRestartQueued { attempt }
+                if *attempt == expected_attempt
+        )));
         assert_eq!(control.spawn_count(&agent_id), index + 1);
 
         assert_eq!(
@@ -338,6 +344,10 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
     assert!(!snapshot.active);
     assert!(snapshot.events.iter().any(|event| matches!(
         &event.kind, SupervisorEventKind::DriverFault(message) if message == &budget_fault
+    )));
+    assert!(snapshot.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartBudgetExhausted { attempts: 3 }
     )));
     assert_eq!(
         snapshot

@@ -1,9 +1,13 @@
 # Original App composition for a fixed external workspace
 
-`native-presentation` adds an observation-only composition mode to the existing
+`native-presentation` adds an external-workspace composition mode to the existing
 Robrix-derived Makepad `App`. It is a candidate Linux development interface. It
 does not install a `NativeHost`, a Chat owner, a signer or an Objective writer.
-The original `PresentationCommand::RequestSend` still returns `SendUnavailable`.
+An unattached `PresentationCommand::RequestSend` retains its original refusal.
+The separately installed current Objective port is described below.
+An independently authenticated host may opt into the bounded `poll_chat`,
+`request_send` and `request_interrupt` port. The default remains unavailable;
+socket connectivity and runtime health never enable these controls.
 
 The intended caller is Desktop's existing Session projection. That caller moves
 its one `DraftBook`, reducer and Bridge into a `NativeChatComposition`; the
@@ -42,20 +46,70 @@ three-slot Desktop UI.
 The original App owns exactly one `ImeRouter`. Event dispatch, pointer gating,
 composing state, focus synchronization and adaptive-layout holding remain in
 the original modules. The client does not normalize keys in parallel or install
-another input route. Native IME, accessibility and mobile acceptance still need
-their own implementation and device tests.
+another input route. Native IME and mobile acceptance require their own device
+tests. On Linux, the composition includes an AccessKit Unix adapter for AT-SPI.
+It walks the SDK's active widget visitor after Draw, so cached inactive layout
+branches are omitted. Text fields, original buttons, room choices and labels are
+projected with their actual focus, enabled state and clipped bounds. Caret and
+selection offsets follow the same pinned SDK grapheme segmentation as TextInput.
+Assistive actions enter a bounded mailbox, then use original widget actions or
+TextInput edits on the UI thread. The current RoomKey and IME guard are checked
+again; stale node identities cannot act on a different room. This bridge still
+requires real AT-SPI/Orca execution against the selected binary.
 
-The original native editor visibly reports rejected over-limit/NUL edits and
-keeps the last valid text. After composition ends, its current reconciliation
-resets the editor state when the widget text differs from that valid draft.
-Selection/undo preservation therefore differs from Desktop's egui transaction
-rollback. This interface does not claim that those editing behaviors are equal.
+The original native editor snapshots the SDK's complete valid editor state before
+input. A rejected over-limit/NUL edit restores that text, selection and undo
+history as one transaction. A checkpoint is never retained across a room or
+principal epoch; it is never taken from active IME preedit. The original focus,
+composition and adaptive-layout router remains the sole event path.
+
+`ComposerTransaction::edit` ignores a `Changed` action while the actual SDK
+editor is composing. The preview stays in the editor and does not publish an
+`Edit` command, change the workspace draft/title, replace its saved editor
+checkpoint, or trigger rejection rollback. After the SDK ends composition,
+commit and cancellation use the ordinary room-fenced edit transaction. A
+cancelled preview leaves the committed workspace draft intact; the completed
+editor state can then become the next checkpoint. The composer transaction
+tests draw a real SDK editor, establish its focus, and dispatch actual SDK
+preview/commit/cancel events. They verify this publication boundary and editor
+state preservation; physical IME and platform focus acceptance remain separate
+window tests.
+
+The host's advertised chat availability is bound to the exact rendered room.
+Original Send/Stop widgets emit typed intents after IME dispatch; the receiver
+revalidates the room and capability before queuing host work. The host must still
+revalidate its authenticated scope and original signed envelope at dispatch.
+The signed-input limit is separate from the larger local-draft limit. No
+optimistic transcript, runtime owner or signing key is introduced in the UI.
+
+## Composer ownership in the combined interface
+
+The current authenticated Objective port and the original text-host port are
+distinct interfaces. Installing an Objective port still requires the exact
+existing session, window, presentation epoch, room and draft binding. While
+that port is installed for the current room, the shared Send button, Cancel and
+Refresh use that Objective owner. Original text-host polling, Send/Stop,
+history and approval dispatch are fenced for that room, so a host advertisement
+cannot replace its owner. Removing the Objective binding restores the original
+text-host routing rules; it does not authorize a host or create an envelope.
+
+With no Objective binding, the optional original host retains its existing
+default-refusing text, interruption, history and approval callbacks. Notes has
+its separate explicit capabilities and callbacks in both modes and still uses
+the same draft. Its room/epoch, visibility, composition, bounded-input and
+receiver checks remain required. Neither a displayed capability nor a queued
+callback proves a persisted effect.
+
+The App continues polling the current Objective port outside Draw and closes
+it before calling the native composition's client cleanup. Cleanup remains
+once-only. Both ports operate on the same stable workspace; an embedding must
+not substitute a new workspace with coincident room identifiers.
 
 ## Original lifecycle, two launch modes
 
 `run_native` retains the existing `NativeHost` mode. Its owner, draw witness,
 invalidation and safe-close callbacks remain in `native_host/render.rs`.
-`run_native_presentation` selects the new observation-only mode. Both call the
+`run_native_presentation` selects the external-workspace mode. Both call the
 same original `app::app_main` through `native_launch` and share its thread-local
 admission guard. Reentry on that thread cannot replace a pending launch. This
 is not a cross-thread lock or proof of the operating system's permitted UI
@@ -86,6 +140,55 @@ IME session, device authority, admitted chat or completed external operations.
 
 ## Console through the existing widgets
 
+### Finite Notes controls beside the original composer
+
+An embedding may return `Some(NativeNotesView { status, can_write, can_refresh,
+can_cancel })` from `NativeChatComposition::notes_view`. The default returns
+`None`, which hides the Notes panel and refuses all Notes actions. The optional
+panel uses the same original RoomScreen and the sole `ChatWorkspace` draft;
+there is no second editor, transcript, operation ledger or generic tool runner.
+Its explicit buttons are **写入笔记**, **核对结果** and **取消笔记任务**. Status is a
+bounded host projection (at most 4096 UTF-8 bytes), never optimistic saved text.
+The host puts a compact human-readable state first; technical target/revision
+details wrap inside an 88-pixel-high scroll area. Notes actions and the sole
+composer remain outside that area so a long status cannot push them downward.
+
+The original widget dispatch and presentation receiver both check the exact
+rendered `RoomKey`, current presentation epoch and active room. Notes actions
+also require the Conversations tab, closed navigation and inactive composition.
+Write requires a nonempty original draft within the original signed-text limit
+and rejects `InputLimit`; readback needs no new draft. Each action respects its
+separate advertised capability. Authenticated model-chat Send availability does
+not grant Notes availability or vice versa.
+
+The callbacks are `request_write_note(RoomKey)`,
+`request_notes_refresh(RoomKey)` and `request_notes_cancel(RoomKey)`, each
+returning `Result<(), String>` with a refusing default. Implementations must
+recheck current room/epoch, composition, closed-client state and original owner
+availability before queuing the existing finite Notes path. Write reads the
+same original draft without clearing it. Refresh queries the retained original
+identity; cancellation uses the existing owner and is not a rollback guarantee.
+All callbacks remain nonblocking and create no signing key or new authority.
+A callback error is a local presentation notice and cannot settle an operation.
+
+The source guide describes an external Desktop embedding through its existing
+`ObjectivePanel` and Objective bridge. This repository's scanned composition
+implementations are the library and its fixtures; that description is not proof
+of a registered production Desktop caller here. Any embedding must retain its
+original conversation draft and context. Fresh document observations may show the exact target,
+revision, bounded digest and pending-receipt/freshness state; observing a run's
+terminal status alone is not an exact persisted application receipt or durable
+original-writer result. Independent readback and crash recovery keep their
+original operation and incarnation identities.
+
+The existing native AccessKit visitor discovers these visible button/label
+widgets and preserves the same room/IME action fences; no parallel accessibility
+or input pipeline is added. Focused control tests cover missing/unavailable
+hosts, IME composition, hidden/stale rooms and epochs, draft bounds and unchanged
+default callback refusal. Actual connected Notes effects, persisted readback,
+pixel layout and assistive-technology operation need their separate full host
+and real-window gates.
+
 `poll_console` runs outside Draw and without a live mutable workspace borrow.
 It must be nonblocking: consume already received responses, apply the existing
 reducer and freshness rules, and return a view. Desktop keeps host task/context
@@ -115,7 +218,9 @@ The omitted notice texts are restored byte-for-byte from
 `b30915a2498bfd98342ac1826f278b47c8855133`. All 15 match the current catalog's
 existing lengths and SHA-256 digests. The already-present CJK OFL is unchanged.
 `apps/hepta-native/resources/NOTICE_SOURCE.json` records each original Git blob,
-digest and disposition. No old native runtime, owner, backend lock, build script
+digest and disposition. Prepare their original `notices/` paths with the
+[offline packaging command](../../../hepta-native/README.md#native-packaging-notices).
+No old native runtime, owner, backend lock, build script
 or qualification receipt is imported.
 
 The old asset generator expects 30 assets including excluded artwork; its build
@@ -136,16 +241,15 @@ independent acceptance gates.
 
 ## Verification and remaining gates
 
-The original archived recipe at incoming commit
-`6e571e5d49fb508f1325f7a588c947040f1fb667` used Rust 1.95.0 and separate
-source-head/base-merge lanes. That recipe is historical source, not an active
-workflow in this integration. Current explicit qualification uses Rust 1.99.0
-with the locked graph and preserves both complete library command vectors:
-headless `--no-default-features --features native-presentation` and the UI
-package with `--features ui,native-host,native-presentation`. Clippy still uses
-warnings denied. Each actual run must record its source/tree, lock, tool
-versions and raw output. No passing result is asserted by this document.
-Default headless tests alone do not cover this feature.
+The product workflow retains its existing source/base-merge browser lanes. The
+separate `native-presentation` job runs both source-head and base-merge with the
+current Rust 1.99.0 and normally generated locked Cargo graph. It explicitly tests the headless
+`--no-default-features --features native-presentation` and the Linux package
+with `--features ui,native-host,native-presentation`, then runs Clippy with
+warnings denied. Both complete library command vectors also specify the
+standalone `rust/.config/nextest.toml`; neither selection is reduced. The job
+records source/tree, lock, tool versions and raw output. Default headless tests
+alone do not cover this feature.
 
 The normal command vectors are retained in the hash-checked fixture
 `test/fixtures/native-composition-commands.6e571e5d.json`, with original workflow

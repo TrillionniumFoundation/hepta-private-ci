@@ -9067,7 +9067,8 @@ where
         )),
         attestation_provider: None,
         time_provider: Arc::new(crate::current_time::SystemTimeProvider),
-        model_client: ModelClient::new(
+        model_client: ModelClient::new_for_config(
+            config.as_ref(),
             Some(Arc::clone(&auth_manager)),
             AgentIdentityAuthPolicy::JwtOnly,
             thread_id,
@@ -9177,6 +9178,22 @@ where
     ));
     session.mark_mcp_runtime_dirty();
     (session, turn_context, rx_event)
+}
+
+#[cfg(feature = "source16d-client-v1")]
+pub(crate) async fn make_source16d_session_and_context_with_rx() -> (
+    Arc<Session>,
+    Arc<TurnContext>,
+    async_channel::Receiver<Event>,
+) {
+    make_session_and_context_with_auth_and_config_and_rx(
+        CodexAuth::from_api_key("Test API Key"),
+        Vec::new(),
+        |config| {
+            config.source16d_client_v1 = true;
+        },
+    )
+    .await
 }
 
 pub(crate) async fn make_session_and_context_with_dynamic_tools_and_rx(

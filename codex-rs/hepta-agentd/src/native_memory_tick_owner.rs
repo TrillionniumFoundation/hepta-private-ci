@@ -86,6 +86,7 @@ pub(crate) struct NativeShadowHostBinding {
     pub key: MemoryCellKeyV1,
     pub claim: MemoryCellSourceClaimV1,
     pub model: NativeMemoryModelConfigV1,
+    pub process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
     pub dispatches: Arc<AtomicU64>,
     pub lifecycle: Arc<NativeMemoryLifecycle>,
     pub cancellation: tokio_util::sync::CancellationToken,
@@ -393,7 +394,8 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                     handle.clone(),
                     Arc::clone(&owner.host.dispatches),
                     owner.host.cancellation.clone(),
-                )?;
+                )?
+                .with_process_profile(owner.host.process_profile);
                 model.bind_tick(
                     &input,
                     &state.runtime.model_request(&input).map_err(reject)?,

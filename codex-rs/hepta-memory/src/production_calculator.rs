@@ -44,6 +44,10 @@ mod previous;
 mod retire;
 pub use previous::ProductionCalculatorRecoveryTarget;
 
+#[path = "production_calculator_legacy.rs"]
+mod legacy;
+pub(crate) use legacy::legacy_terminal_receipt;
+
 /// A narrowed, already inherited observation capability. Implementations may
 /// carry only readback, exact operation observation and terminal receipt ACKs.
 pub trait CalculatorRecoveryChannel: Send + Sync {

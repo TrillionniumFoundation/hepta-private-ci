@@ -23,6 +23,7 @@ use codex_hepta_contracts::ProviderEffectKey;
 use codex_hepta_contracts::ProviderEffectLookup;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_contracts::VerifiedUseToken;
 use codex_hepta_operations::OperationIntentV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -45,6 +46,10 @@ use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::EffectDispatchStart;
 use crate::effect_dispatch_wire::EffectWireRetention;
+
+#[path = "authorized_effect_source16d.rs"]
+mod source16d;
+pub use source16d::AuthorizedEffectDispatchRequest;
 
 const MAX_AUTHORIZED_EFFECT_DEPENDENCIES: usize = 128;
 const MAX_EFFECT_ID_BYTES: usize = 256;
@@ -303,11 +308,33 @@ pub struct AuthorizedEffectRequest<'a> {
 }
 
 /// Registered effect-owner adapter. This synchronous boundary is intentional:
-/// `FinalUseAuthority::with_verified_use` holds the current revocation fence
+/// `FinalUseAuthority::with_verified_effect` holds an active-effect fence
 /// through the final check and the actual dispatch call. Drivers must impose
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Bind an owner-authenticated presentation to the actual consumed claim.
+    /// This runs after durable store waits and before the final-use
+    /// boundary. Implementations may reject, but cannot replace the claim.
+    fn prepare_claim(
+        &mut self,
+        _token: &VerifiedUseToken,
+    ) -> Result<(), AuthorizedEffectDriverError> {
+        Ok(())
+    }
+
+    /// Return the exact provider occurrence key used by physical dispatch.
+    /// This pure local step runs before the final-use nonce and durable attempt
+    /// are consumed, so recovery never reconstructs provider identity from
+    /// mutable process configuration.
+    fn recovery_key(
+        &self,
+        intent: &AuthorizedEffectIntent,
+    ) -> Result<ProviderEffectKey, AuthorizedEffectDriverError> {
+        ProviderEffectKey::for_operation(&intent.destination_id, &intent.run_id, &intent.step_id)
+            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)
+    }
+
     /// Return the provider occurrence key to pin before consuming final use.
     /// Internal drivers without a provider status owner can leave it absent.
     fn provider_effect_key(
@@ -972,9 +999,12 @@ impl AutomationStore {
             wire_payload,
             binding: expected_binding,
         };
-        let provider = match authority
-            .with_verified_effect(token, expected_binding, || driver.dispatch(&request))
-        {
+        let entered = match driver.prepare_claim(&token) {
+            Ok(()) => authority
+                .with_verified_effect(token, expected_binding, || driver.dispatch(&request)),
+            Err(error) => Ok(Err(error)),
+        };
+        let provider = match entered {
             Ok(Ok(receipt)) => receipt,
             Ok(Err(error)) => {
                 let proof = no_contact_digest(&durable, "driver_before_provider_contact");
@@ -1080,6 +1110,29 @@ impl AutomationStore {
         signed_grant: &SignedFinalUseGrant,
         expected_binding: &FinalUseBinding,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_async_with_profile(
+            authority,
+            driver,
+            request,
+            signed_grant,
+            expected_binding,
+            source16d::AsyncDispatchProfile::Current,
+        )
+        .await
+    }
+
+    /// Dispatch grouped inputs through the existing async final-use boundary.
+    async fn execute_authorized_taskflow_effect_async_with_profile<
+        D: AsyncAuthorizedEffectDriver,
+    >(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        profile: source16d::AsyncDispatchProfile,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         let AuthorizedEffectExecutionRequest {
             intent,
             wire_payload,
@@ -1087,9 +1140,21 @@ impl AutomationStore {
             command_id,
             now_ms,
         } = request;
-        let provider_intent = self
-            .taskflow_provider_effect_intent(intent, wire_payload)
-            .await?;
+        let (provider_intent, retained_wire_payload) = match profile {
+            source16d::AsyncDispatchProfile::Current => (
+                self.taskflow_provider_effect_intent(intent, wire_payload)
+                    .await?,
+                None,
+            ),
+            source16d::AsyncDispatchProfile::Source16d => {
+                source16d::validate_wire(intent, wire_payload)?;
+                (
+                    self.source16d_taskflow_provider_effect_intent(intent, wire_payload)
+                        .await?,
+                    Some(wire_payload),
+                )
+            }
+        };
         let operation_intent = intent.operation_intent_v1()?;
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
@@ -1158,7 +1223,7 @@ impl AutomationStore {
             .map_err(AuthorizedEffectError::FinalUse)?;
         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
         let start = self
-            .begin_effect_dispatch_attempt(
+            .begin_effect_dispatch_attempt_with_retained_wire(
                 &intent.run_id,
                 &intent.step_id,
                 intent.attempt,
@@ -1173,6 +1238,7 @@ impl AutomationStore {
                 command_id,
                 fence,
                 now_ms,
+                retained_wire_payload,
             )
             .await?;
         let durable = match start {

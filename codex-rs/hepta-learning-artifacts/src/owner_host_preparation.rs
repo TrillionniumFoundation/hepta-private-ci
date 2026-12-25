@@ -6,6 +6,7 @@ use codex_hepta_types::StableId;
 use super::ArtifactOwnerHostError;
 use super::LearningArtifactOwnerHost;
 use super::checkpoint_from_snapshot;
+use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactPublicationTransactionV1;
 use crate::ArtifactRegistry;
 use crate::DatasetWithdrawalRegistry;
@@ -20,7 +21,11 @@ impl LearningArtifactOwnerHost {
     pub(super) fn require_original_publication_checkpoint(
         &self,
         transaction: &ArtifactPublicationTransactionV1,
+        phase: ArtifactPublicationPhaseV1,
     ) -> Result<(), ArtifactOwnerHostError> {
+        if transaction.phase() != phase {
+            return Err(ArtifactOwnerHostError::CheckpointMismatch);
+        }
         let original = self
             .read_original_publication_checkpoints_through(
                 &transaction.intent().operation_id,

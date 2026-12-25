@@ -1,16 +1,18 @@
 use super::NativeChatComposition;
 use super::OwnedComposition;
 use super::bounded_console;
+use super::chat_controls::ChatIntent;
+use super::chat_controls::Controls;
 use crate::native_launch::LaunchMode;
 use crate::native_launch::RunOutcome;
+use crate::presentation::RoomKey;
 use hepta_control_core::chat::WorkspaceTab;
 use makepad_widgets::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
 /// Run the original App with the caller's sole draft/state owner. This Linux
-/// mode creates neither a NativeHost witness nor sending authority. An explicit
-/// host-installed Objective port keeps its original independent owner checks.
+/// development mode is neither a NativeHost witness nor production chat send.
 /// Resources are configured before the original script registers/loads them.
 #[cfg(target_os = "linux")]
 pub fn run_native_presentation(
@@ -31,6 +33,8 @@ pub(crate) struct RendererPresentation {
     closed: bool,
     checked_resources: bool,
     failed: bool,
+    #[cfg(target_os = "linux")]
+    accessibility: Option<super::accessibility::NativeAccessibility>,
 }
 
 impl RendererPresentation {
@@ -40,6 +44,10 @@ impl RendererPresentation {
         // Completion signals are coalesced by the SDK. The bounded timer also
         // reevaluates age when the session is silent; it never renews a sample.
         self.timer = cx.start_interval(0.25);
+        #[cfg(target_os = "linux")]
+        {
+            self.accessibility = Some(super::accessibility::NativeAccessibility::new());
+        }
     }
 
     pub(crate) fn before_event(
@@ -57,6 +65,10 @@ impl RendererPresentation {
         let window_closed =
             matches!(event, Event::WindowClosed(closed) if Some(closed.window_id) == window_id);
         if shutting_down || window_closed {
+            #[cfg(target_os = "linux")]
+            {
+                self.accessibility = None;
+            }
             composition.exit();
             self.closed = true;
             cx.stop_timer(self.timer);
@@ -65,6 +77,10 @@ impl RendererPresentation {
                 outcome.borrow_mut().exited = true;
             }
             return false;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(accessibility) = &mut self.accessibility {
+            accessibility.before_event(cx, ui, event, composition.inner.workspace_mut());
         }
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.checked_resources = false;
@@ -112,8 +128,106 @@ impl RendererPresentation {
         event: &Event,
         composition: &mut OwnedComposition,
     ) {
+        #[cfg(target_os = "linux")]
+        if matches!(event, Event::Draw(_))
+            && !self.closed
+            && let Some(accessibility) = &mut self.accessibility
+        {
+            accessibility.after_draw(cx, ui, composition.inner.workspace());
+        }
         if self.closed || matches!(event, Event::Draw(_)) {
             return;
+        }
+        if let Event::Actions(actions) = event {
+            for action in actions.iter() {
+                let controls = cx.global::<Controls>().clone();
+                let result = match action.as_widget_action().cast::<ChatIntent>() {
+                    ChatIntent::Submit(room)
+                        if controls.permits_submit(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_send(room)
+                    }
+                    ChatIntent::Interrupt(room)
+                        if controls.permits_interrupt(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_interrupt(room)
+                    }
+                    ChatIntent::EarlierHistory(room)
+                        if controls
+                            .permits_earlier_history(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_earlier_history(room)
+                    }
+                    ChatIntent::LatestHistory(room)
+                        if controls.permits_latest_history(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_latest_history(room)
+                    }
+                    ChatIntent::WriteNote(room)
+                        if controls.permits_write_note(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_write_note(room)
+                    }
+                    ChatIntent::NotesRefresh(room)
+                        if controls.permits_notes_refresh(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_notes_refresh(room)
+                    }
+                    ChatIntent::NotesCancel(room)
+                        if controls.permits_notes_cancel(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_notes_cancel(room)
+                    }
+                    ChatIntent::Approval(room, id, decision)
+                        if controls.permits_approval(
+                            room,
+                            &id,
+                            decision,
+                            composition.inner.workspace(),
+                        ) =>
+                    {
+                        composition.inner.request_approval(room, &id, decision)
+                    }
+                    _ => continue,
+                };
+                if let Err(error) = result {
+                    composition.inner.workspace_mut().presentation_note = Some(error);
+                }
+            }
+        }
+        let availability = super::poll_original_chat(composition.inner.as_mut());
+        let approval = if super::original_chat_controls_enabled(composition.inner.workspace()) {
+            composition.inner.pending_approval()
+        } else {
+            None
+        };
+        let mut notes = composition.inner.notes_view();
+        if let Some(notes) = &mut notes {
+            // Bounded display text is not a transcript or an effect receipt.
+            let mut end = notes.status.len().min(4096);
+            while !notes.status.is_char_boundary(end) {
+                end -= 1;
+            }
+            notes.status.truncate(end);
+        }
+        let workspace = composition.inner.workspace();
+        let controls = Controls {
+            room: Some(RoomKey {
+                epoch: workspace.presentation_epoch(),
+                local_id: workspace.active_id(),
+            }),
+            availability,
+            approval,
+            notes,
+        };
+        if *cx.global::<Controls>() != controls {
+            *cx.global::<Controls>() = controls;
+            ui.redraw(cx);
+        }
+        if matches!(event, Event::Signal) || self.timer.is_event(event).is_some() {
+            // Timeline deltas need a repaint even while capabilities remain
+            // unchanged. This uses the existing bounded poll/signal cadence.
+            ui.redraw(cx);
         }
         // Inspect refresh only after the original ImeRouter/widget dispatch.
         // No second key/IME pipeline is installed by the Desktop adapter.

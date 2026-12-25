@@ -24,15 +24,18 @@ runs:
         mkdir -p "$bazelisk_directory"
         download="$(mktemp "${bazelisk_directory}/bazelisk.XXXXXX")"
         trap 'rm -f "$download"' EXIT
-        curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+        curl --fail --location --silent --show-error --retry 3 --retry-delay 2 \
+          --connect-timeout 20 --max-time 180 \
           --proto '=https' --proto-redir '=https' \
           --output "$download" \
           https://github.com/bazelbuild/bazelisk/releases/download/v1.28.1/bazelisk-darwin-amd64
         printf '%s  %s\n' \
           023225736cea5dc88f2b0807d5b1af4eb0f69a4ed45e3994b2c18c263bc80e48 \
           "$download" | shasum -a 256 --check
-        chmod +x "$download"
+        chmod 755 "$download"
         mv "$download" "${bazelisk_directory}/bazel"
+        # Both entrypoint names resolve to the same verified release bytes.
+        ln -sfn "${bazelisk_directory}/bazel" "${bazelisk_directory}/bazelisk"
         printf '%s\n' "$bazelisk_directory" >> "$GITHUB_PATH"
 
     - name: Set up Bazel

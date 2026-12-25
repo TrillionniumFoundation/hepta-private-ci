@@ -123,9 +123,7 @@ common:remote --jobs=800
 common:ci --remote_download_minimal
 common:ci --keep_going
 common:ci --verbose_failures
-common:ci --build_metadata=REPO_URL=https://github.com/openai/codex.git
 common:ci --build_metadata=ROLE=CI
-common:ci --build_metadata=VISIBILITY=PUBLIC
 # rules_rust derives debug level from Bazel toolchain/compilation-mode settings,
 # not Cargo profiles. Keep CI Rust actions explicit and lean.
 common:ci --@rules_rust//rust/settings:extra_rustc_flag=-Cdebuginfo=0
@@ -218,6 +216,10 @@ common:ci-linux-native --extra_execution_platforms=//:rbe
 common:ci-macos --config=ci-bazel
 common:ci-macos --build_metadata=TAG_os=macos
 common:ci-macos --strategy=TestRunner=darwin-sandbox,local
+# Bound client analysis and action concurrency on macOS runners. Large RBE
+# defaults exhausted native threads while traversing the analysis graph.
+common:ci-macos --jobs=30
+common:ci-macos --loading_phase_threads=4
 
 # Keep CI's Darwin test policy when build actions run on the hosted Mac.
 common:ci-macos-native --config=ci-macos

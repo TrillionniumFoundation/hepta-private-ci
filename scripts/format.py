@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import io
 import os
+import runpy
+import tarfile
 import shlex
 import subprocess
 import sys
@@ -71,6 +73,348 @@ class FormatterResult:
     returncode: int
 
 
+ORIGINAL_EVIDENCE_PREFIX = "qualification/memory-cell-mem8-ci-followup"
+AUDIT_ORIGINAL_EVIDENCE_PREFIX = "AUDIT/2026-10-20-agent-continuation"
+RELOCATED_READER_EVIDENCE_PREFIX = (
+    "qualification/main-consolidation/historical-continuations/"
+    "continuation-20261021/research/reader-2969/source"
+)
+SEALED_READER_RUST = (
+    f"{RELOCATED_READER_EVIDENCE_PREFIX}/codex-rs/hepta-ndu/src/recursive.rs"
+)
+RAW_EVIDENCE_RESTORER = "qa/repository-consolidation/20261115/restore_raw_evidence.py"
+PREFORMAT_RESEARCH_EVIDENCE_PREFIX = "research/rrsnn_v4/hepta"
+RELOCATED_BROKER_EVIDENCE_PREFIX = (
+    "qualification/main-consolidation/historical-continuations/"
+    "continuation-20261021/os/broker-review"
+)
+ORIGINAL_EVIDENCE_FILES = {
+    "qualification/memory-cell-mem8-ci-followup/pending-model-wire-cache/model_list.rs": (
+        "1136589db852ba45ce9bee975dd10fcf7a48a24c832aca5c0b8019db5a987177",
+        14469,
+    ),
+    "qualification/memory-cell-mem8-ci-followup/v17/memory-coverage-diagnostic-preparation/cognitive_runtime_tests.rs": (
+        "5ecb8bce0adb6d0151eb1ed23405489757354482f70b1b33d1232b35afc85d3c",
+        17873,
+    ),
+    f"{RELOCATED_BROKER_EVIDENCE_PREFIX}/broker-original.rs": (
+        "bbde2c304566567b9bd12e6214bcf0d52a3f96f3dc889352e14926072617aba5",
+        37712,
+    ),
+    f"{RELOCATED_BROKER_EVIDENCE_PREFIX}/session-identity.rs": (
+        "d815d6235357a57fc40a8fca5b710e46dfd0d273f93bcadd8a61026a59777231",
+        3802,
+    ),
+    f"{RELOCATED_BROKER_EVIDENCE_PREFIX}/session_admission_repro.rs": (
+        "00c6368be54a58ada1fda01d74294c78cd7d415ed24d25f70de295ff7876f87a",
+        1796,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal.rs": (
+        "cfd1d6a58f8e8e878b4ada517af6d9770d6fcf69efabd88afcb41056fdc29ca2",
+        26123,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs": (
+        "c6fdee03df0c9dc6455c2a108c836fb0022415cc0b52e33e7b775dd9b3113268",
+        10566,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_cli.rs": (
+        "db150bdc03c882bd08224cf6ff746afbfa25ffc89fdce9de5389251d9874cbff",
+        25235,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner.rs": (
+        "8a7736079fe7a346081efba412d5653b046cb55bda54b400edc2ff7419844a36",
+        59043,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs": (
+        "31335055c1f3ebf5a92b32c2e6ef754432d27058035c83e33230f9a1a2e7b358",
+        34984,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/group.rs": (
+        "5c680358e812b46e5c78b4b2f94f52d020dfedd87f7da5011f14f1696006790b",
+        13547,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/shadow_system2.rs": (
+        "8c795ae8f3aeac7aac03f2964a814eb2cd349005a751fd52cdf39035918f339f",
+        13845,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2695/codex-rs/hepta-neuron/src/shared_encoder.rs": (
+        "10ff449054491168612e3d0700f7dd82b56818b2125b744a22a47fbd7b934bc6",
+        9741,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": (
+        "511322c003983900d5e4e2c971dc51a334fd3efa2f223f814fcafe3ed9adb73e",
+        9057,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs": (
+        "da730741b87b34a0896594ab65b3226b93cbcf9c57b27d7f1c44d32f94b6c4c5",
+        12242,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs": (
+        "d455220de2b728faa2e06b497da87000b41cf28b2f8cd9953d5af84ee70b0d44",
+        8146,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/product_runner.rs": (
+        "15e82c5fb2b58ec0fffbb74e2b05be75ede0f3d0e21603b95e047edd6ca9fcf4",
+        36095,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs": (
+        "0749241ab62235eac257ccf244aebc3e6be3eabbb9eafc667f4c02dde648eb3c",
+        27089,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence/src/cell_ndu_selection.rs": (
+        "657fc27ef2086ceaf14f292c4aef81db2b7bf92761acff5ecf277de71dc4e456",
+        25839,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-neuron/src/data_plane.rs": (
+        "56b7ce6462f357e9659f6688ac3efca804805c61be89d92e18191fc6c00275f7",
+        36052,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2734/codex-rs/hepta-supervisor/src/cell_split.rs": (
+        "a597c6e5bf42d1f03e4c3a0cf421e2869dcaa944383cff97578887b941576c41",
+        91281,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": (
+        "86e3f2be9c9b40b1d7d01f9364dcffd06dd1c65b1f644e165314d21d5db19758",
+        6596,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs": (
+        "2e196c3ee20db3bf7b296442f2b4dec9bae03d2f925691656f13319449ee8fc0",
+        9578,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": (
+        "805d7a1ac669ba802a936603192204ff1b5724ef821cfbe4e7375d10458b0097",
+        19061,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/metrics.rs": (
+        "5de92b54cfbe9038e1fb46f18f3c854a84370ef9009e4af0e2fffefbc8895650",
+        13601,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/runtime.rs": (
+        "cb86aa9c25494ad58f86be5930ad7289c020f5b3d9a09aa8170f48cf10f2d202",
+        21630,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/model.rs": (
+        "9765d311fa215a7c3c9a9cbb23d8d016a3df67567248fd9b2da151bc942992e9",
+        7617,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/scheduler.rs": (
+        "94292337b0c78ece37e6811599ff0c7807228e01315c31164a1587435f3833f9",
+        10594,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/hepta/sources/996/codex-rs/hepta-memory/src/cognitive_store.rs": (
+        "ef1b54636a57ce15830e6ea19c117d9eea23f7a93a06ce3e5cce6a6378ff6bdc",
+        70512,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/pr210/ui/broker/src/lib.rs": (
+        "82931bd6f7512754296224eab7c6a29394a5989a0775f8bf0d041a77dbb7496f",
+        36961,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/device/misc/hepta_control.rs": (
+        "3a2dd825cbe6c09db0b3cce6f5cc58c6c9b0c7b817b2b28766e3470a3283f5f5",
+        9456,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/fs/fs_impls/cgroupfs/controller/cpu.rs": (
+        "b78cf58b0dabd34b3055748d4fc8a7e59ce37d90d092b32b72e06fee8814c4d0",
+        42658,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/libs/os-control/src/native.rs": (
+        "1967c2db5c7292127a5cb4a76c3448a9764710b4c44ebeb40a610dba6e16fd81",
+        8844,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/services/hepta-os/src/client.rs": (
+        "8669dc6c1e48c43108f3c2e1f8602e7602ac45e3e74239f638cdf92a3a99f5e8",
+        14515,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/services/hepta-os/src/lib.rs": (
+        "3904ceed5853d3ea930ea329faa78f5611ee6cf5f90178919a8f2d8db7c39162",
+        7492,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/p5_inventory/organ/source/services/hepta-os/src/objective/mod.rs": (
+        "4475f5267ed20fbc97fdfe82fe6300f80574e75f6f2da5679f21c213b94b7f09",
+        17623,
+    ),
+    f"{AUDIT_ORIGINAL_EVIDENCE_PREFIX}/ui_p0/upstream-web-network.rs": (
+        "24dffe35dba1218adaa6d9ab9a12f51631f796e8d9f31114ecb973db34417b14",
+        16476,
+    ),
+    # The sealed continuation manifest preserves this fourth historical Rust file.
+    SEALED_READER_RUST: (
+        "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+        5219,
+    ),
+    # bootstrap_format_supersession.json keeps the tested preformat source distinct.
+    f"{PREFORMAT_RESEARCH_EVIDENCE_PREFIX}/bootstrap_runtime_preformat.rs": (
+        "df98ccc5ca1d7c87f4e1ab5bf99aca9b3190b2bab4e00e758c0caeed6d2aa154",
+        18942,
+    ),
+}
+
+
+ORIGINAL_EVIDENCE_ARCHIVE = (
+    "qualification/hcsn_ci_readbacks/engineering_repairs_20261126_0198a7/windows_diagnostics/WINDOWS_DIAGNOSTICS_10.tar.xz",
+    "e223e68e3cb672c45ed08a83e10ae4c641f80d03ed71169f0ed55741b0da3f02",
+    419528,
+)
+
+ORIGINAL_EVIDENCE_ARCHIVE_MEMBERS = {
+    "AUDIT/2026-10-20-agent-continuation/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+    "AUDIT/2026-10-20-agent-continuation/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/cell_p0/sources/2909/codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_cli.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_cli.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2684/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/group.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/group.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/shadow_system2.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-ndu/src/shadow_system2.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-neuron/src/shared_encoder.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-neuron/src/shared_encoder.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/product_runner.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence/src/cell_ndu_selection.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-intelligence/src/cell_ndu_selection.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-neuron/src/data_plane.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-neuron/src/data_plane.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-supervisor/src/cell_split.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2734/codex-rs/hepta-supervisor/src/cell_split.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/metrics.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/metrics.rs",
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/runtime.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2918/codex-rs/hepta-neuron/src/runtime.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/model.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/model.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/scheduler.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/1311/codex-rs/hepta-automation/src/scheduler.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/996/codex-rs/hepta-memory/src/cognitive_store.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/hepta/sources/996/codex-rs/hepta-memory/src/cognitive_store.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/pr210/ui/broker/src/lib.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/pr210/ui/broker/src/lib.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/device/misc/hepta_control.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/device/misc/hepta_control.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/fs/fs_impls/cgroupfs/controller/cpu.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/kernel/asterinas/kernel/core/src/fs/fs_impls/cgroupfs/controller/cpu.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/libs/os-control/src/native.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/libs/os-control/src/native.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/client.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/client.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/lib.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/lib.rs",
+    "AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/objective/mod.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/p5_inventory/organ/source/services/hepta-os/src/objective/mod.rs",
+    "AUDIT/2026-10-20-agent-continuation/ui_p0/upstream-web-network.rs": "windows_candidate_10/source/AUDIT/2026-10-20-agent-continuation/ui_p0/upstream-web-network.rs",
+    "research/rrsnn_v4/hepta/bootstrap_runtime_preformat.rs": "windows_candidate_10/source/research/rrsnn_v4/hepta/bootstrap_runtime_preformat.rs",
+}
+
+
+def _read_original_evidence_archive() -> dict[str, bytes]:
+    """Read only the fixed historical members; never extract or execute them."""
+    relative, expected_sha256, expected_size = ORIGINAL_EVIDENCE_ARCHIVE
+    raw = _frozen_snapshot_bytes(relative, expected_sha256, expected_size)
+    wanted = {
+        member: logical
+        for logical, member in ORIGINAL_EVIDENCE_ARCHIVE_MEMBERS.items()
+        if logical in ORIGINAL_EVIDENCE_FILES
+    }
+    if len(wanted) != sum(
+        logical in ORIGINAL_EVIDENCE_FILES
+        for logical in ORIGINAL_EVIDENCE_ARCHIVE_MEMBERS
+    ):
+        raise ValueError("duplicate original evidence archive member")
+    for member in wanted:
+        path = Path(member)
+        if (
+            path.is_absolute()
+            or ".." in path.parts
+            or "\\" in member
+            or path.as_posix() != member
+        ):
+            raise ValueError("original evidence archive member is not canonical")
+    found = {}
+    count = 0
+    expanded = 0
+    seen = set()
+    try:
+        with tarfile.open(fileobj=io.BytesIO(raw), mode="r|*") as archive:
+            for member in archive:
+                count += 1
+                expanded += member.size
+                if count > 100000 or expanded > 128 * 1024 * 1024:
+                    raise ValueError("original evidence archive exceeds bounds")
+                if member.name in seen:
+                    raise ValueError("duplicate original evidence archive entry")
+                seen.add(member.name)
+                if member.name not in wanted:
+                    continue
+                logical = wanted[member.name]
+                digest, size = ORIGINAL_EVIDENCE_FILES[logical]
+                if not member.isfile() or member.mode != 0o644 or member.size != size:
+                    raise ValueError("original evidence archive member changed")
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise ValueError("original evidence archive member missing")
+                with stream:
+                    data = stream.read(size + 1)
+                if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+                    raise ValueError("original evidence bytes changed")
+                found[logical] = data
+    except (tarfile.TarError, OSError) as error:
+        raise ValueError(f"cannot verify original evidence archive: {error}") from error
+    if set(found) != set(wanted.values()):
+        raise ValueError("original evidence archive member missing")
+    return found
+
+
+def verified_original_evidence_paths() -> frozenset[str]:
+    """Validate exact archived source bytes before any full or scoped format."""
+    root = REPO_ROOT.resolve()
+    prefixes = (
+        Path(ORIGINAL_EVIDENCE_PREFIX),
+        Path(RELOCATED_BROKER_EVIDENCE_PREFIX),
+        Path(AUDIT_ORIGINAL_EVIDENCE_PREFIX),
+        Path(RELOCATED_READER_EVIDENCE_PREFIX),
+        Path(PREFORMAT_RESEARCH_EVIDENCE_PREFIX),
+    )
+    archived = None
+    for relative, (expected_sha256, expected_size) in ORIGINAL_EVIDENCE_FILES.items():
+        path = Path(relative)
+        prefix = next(
+            (candidate for candidate in prefixes if path.is_relative_to(candidate)),
+            None,
+        )
+        if (
+            path.is_absolute()
+            or ".." in path.parts
+            or "\\" in relative
+            or path.as_posix() != relative
+            or prefix is None
+        ):
+            raise ValueError(
+                f"original evidence path escapes its fixed prefix: {relative!r}"
+            )
+        source = root / path
+        try:
+            if relative in ORIGINAL_EVIDENCE_ARCHIVE_MEMBERS:
+                if archived is None:
+                    archived = _read_original_evidence_archive()
+                # Validate the retained member even if the old logical copy is
+                # present. A restored copy must independently keep its bytes.
+                if relative not in archived:
+                    raise ValueError("original evidence archive member missing")
+                if not source.exists() and not source.is_symlink():
+                    continue
+            if relative == SEALED_READER_RUST and not source.exists():
+                # That exact historical Rust record can be stored in the
+                # registered gzip archive; the original size and hash still apply.
+                storage = runpy.run_path(str(root / RAW_EVIDENCE_RESTORER))
+                storage["read_verified"](root, relative, expected_size, expected_sha256)
+                continue
+            resolved = source.resolve(strict=True)
+            if not resolved.is_relative_to(root / prefix) or any(
+                parent.is_symlink()
+                for parent in (source, *source.parents)
+                if parent.is_relative_to(root)
+            ):
+                raise ValueError(
+                    f"original evidence path escapes or aliases: {relative!r}"
+                )
+            if not source.is_file() or source.stat().st_size != expected_size:
+                raise ValueError(f"original evidence bytes changed: {relative!r}")
+            if hashlib.sha256(source.read_bytes()).hexdigest() != expected_sha256:
+                raise ValueError(f"original evidence bytes changed: {relative!r}")
+        except (KeyError, OSError) as error:
+            raise ValueError(
+                f"cannot verify original evidence {relative!r}: {error}"
+            ) from error
+    return frozenset(ORIGINAL_EVIDENCE_FILES)
+
+
 def verified_verbatim_fixture_paths() -> frozenset[str]:
     """Identify exact test-input bytes, rejecting drift before any formatter runs."""
     root = REPO_ROOT.resolve()
@@ -106,7 +450,7 @@ def verified_verbatim_fixture_paths() -> frozenset[str]:
             raise ValueError(
                 f"cannot verify verbatim fixture {relative!r}: {error}"
             ) from error
-    return frozenset(VERBATIM_FIXTURES)
+    return frozenset(VERBATIM_FIXTURES) | verified_original_evidence_paths()
 
 
 # This checkpoint records a partial, immutable view of an older Rust tree.
@@ -444,19 +788,30 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
     return FormatterGroup("Rust", (command,))
 
 
-def is_starlark_path(path: str | Path) -> bool:
-    name = Path(path).name
+def is_starlark_file(path: Path) -> bool:
+    name = path.name
+    # BUILD.json and similar metadata are retained execution records, not
+    # Starlark sources. Keep them out of both full and changed-file formatting.
+    # Retain the current document/lock boundary while accepting BUILD.fixture.
+    if path.suffix in {".json", ".md", ".txt", ".lock"}:
+        return False
     return (
-        name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}
+        name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+        or name.startswith(("BUILD.", "WORKSPACE."))
         or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
         or ".bzl." in name
         or ".sky." in name
     )
 
 
+def is_starlark_path(path: str | Path) -> bool:
+    return is_starlark_file(Path(path))
+
+
 def buildifier_formatter_group(
     *, check: bool, paths: list[str] | None = None
 ) -> FormatterGroup:
+    verbatim = verified_verbatim_fixture_paths()
     repository_files = (
         [os.fsencode(path) for path in paths]
         if paths is not None
@@ -470,7 +825,7 @@ def buildifier_formatter_group(
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        if is_starlark_path(path):
+        if path.as_posix() not in verbatim and is_starlark_file(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 

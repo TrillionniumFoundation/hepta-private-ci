@@ -55,10 +55,20 @@ WORKFLOW_REFERENCE_SCRIPTS = (
 WORKFLOW_REFERENCE_RE = re.compile(
     r"(?<![A-Za-z0-9_.-])(?P<path>\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml)(?![A-Za-z0-9_.-])"
 )
+WORKFLOW_LOCAL_PREFIX_RE = re.compile(
+    r"""(?:^|(?<=[\s"'`(<\[{]))(?P<prefix>(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)+)\Z""",
+    re.ASCII,
+)
 WORKFLOW_REPOSITORY_PREFIX_RE = re.compile(
     r"""(?:\A|(?<=[\s"'`]))[(\[<]?"""
-    r"(?P<repository>[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
-    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/\Z"
+    r"(?:https://github\.com/(?P<url_repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/"
+    r"(?:blob/[A-Za-z0-9_][A-Za-z0-9_.-]*/)?"
+    r"|(?P<repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/)\Z",
+    re.IGNORECASE | re.ASCII,
 )
 FILES = {
     "current": "docs/CURRENT.json",
@@ -473,9 +483,10 @@ def verify_exact_workflow_references() -> None:
     verifier scripts listed above are scanned explicitly so their identity
     bindings cannot silently drift.
 
-    A complete owner/repository-qualified identity belongs to that repository.
-    Only explicit foreign identities are outside this local existence check;
-    relative paths, URLs and unrecognized prefixes keep the local check.
+    Complete owner/repository identities and explicit GitHub URLs belong to
+    that repository. Valid local vendor paths retain their complete identity.
+    Local, relative and unrecognized references still require their local file
+    or the existing per-document, per-source archived-byte identity.
     """
 
     archived = archived_workflow_references()
@@ -498,12 +509,21 @@ def verify_exact_workflow_references() -> None:
         except (OSError, UnicodeDecodeError):
             continue
         for match in WORKFLOW_REFERENCE_RE.finditer(text):
-            qualified = WORKFLOW_REPOSITORY_PREFIX_RE.search(
-                text, max(0, match.start() - 143), match.start()
-            )
-            if qualified and qualified["repository"].casefold() != REPO.casefold():
-                continue
             workflow = match.group("path")
+            local = WORKFLOW_LOCAL_PREFIX_RE.search(text, 0, match.start())
+            directory = local.group("prefix") if local else ""
+            # A vendored workflow has its own complete local path. It cannot
+            # borrow an unrelated root workflow with the same basename.
+            if directory.startswith(("codex-rs/third_party/", "vendor/")):
+                workflow = directory + workflow
+            else:
+                qualified = WORKFLOW_REPOSITORY_PREFIX_RE.search(text, 0, match.start())
+                if qualified is not None:
+                    repository = qualified.group("repository") or qualified.group(
+                        "url_repository"
+                    )
+                    if repository.casefold().removesuffix(".git") != REPO.casefold():
+                        continue
             if not (ROOT / workflow).is_file() and workflow not in archived.get(
                 path.relative_to(ROOT).as_posix(), set()
             ):
@@ -703,6 +723,11 @@ def canonical_git_path(value, label):
     normalized = "/".join(parts)
     need(normalized == value, label + " normalization mismatch")
     return normalized
+
+
+def canonical_repository_path(value, label):
+    """Retain the source API for the same literal Git-path validation."""
+    return canonical_git_path(value, label)
 
 
 def canonical_exact_path(value, label):
@@ -2260,6 +2285,26 @@ def self_test():
         "ordinary development does not activate a historical external lease",
     )
     cases.append("ordinary_development_reports_touch_without_lease_activation")
+
+    for profile in ("development", "qualification"):
+        literal_paths = validate_path_leases(
+            fixture_registry,
+            fixture_packages,
+            fixture_reach,
+            fixture_reach,
+            {
+                ".github/workflows/[s]hared.yml",
+                ".github/workflows/shared*.yml",
+                "third_party/Symbol List%3A {}!.snippet",
+            },
+            profile=profile,
+        )
+        need(
+            literal_paths["touchedLeaseCount"] == 0
+            and literal_paths["externallyAttestedLeaseCount"] == 0,
+            "literal Git filenames must not expand into leased paths",
+        )
+        cases.append("literal_git_paths_do_not_expand_" + profile)
 
     def cloned(value):
         return json.loads(json.dumps(value))

@@ -325,21 +325,24 @@ async fn native_request_handles_remote_proxy_config_for_platform() {
         .expect("HTTP proxy scheme")
         .parse()
         .expect("HTTP proxy address");
-    let mut stream = tokio::net::TcpStream::connect(proxy_addr)
-        .await
-        .expect("connect to executor proxy");
-    // Use an IP literal from a documentation range so this allowlist check does not depend on DNS,
-    // which can consume the same two-second budget as the response timeout.
-    stream
-        .write_all(b"CONNECT 198.51.100.1:443 HTTP/1.1\r\nHost: 198.51.100.1:443\r\n\r\n")
-        .await
-        .expect("write CONNECT request");
-    let mut response = [0_u8; 256];
-    let response_len = timeout(Duration::from_secs(2), stream.read(&mut response))
-        .await
-        .expect("proxy response timeout")
-        .expect("read proxy response");
-    assert!(String::from_utf8_lossy(&response[..response_len]).starts_with("HTTP/1.1 403"));
+    // Cover both parent fixtures: non-public documentation space and a public
+    // unlisted literal. Neither case requires an external DNS lookup.
+    for target in ["198.51.100.1", "93.184.216.34"] {
+        let mut stream = tokio::net::TcpStream::connect(proxy_addr)
+            .await
+            .expect("connect to executor proxy");
+        let request = format!("CONNECT {target}:443 HTTP/1.1\r\nHost: {target}:443\r\n\r\n");
+        stream
+            .write_all(request.as_bytes())
+            .await
+            .expect("write CONNECT request");
+        let mut response = [0_u8; 256];
+        let response_len = timeout(Duration::from_secs(2), stream.read(&mut response))
+            .await
+            .expect("proxy response timeout")
+            .expect("read proxy response");
+        assert!(String::from_utf8_lossy(&response[..response_len]).starts_with("HTTP/1.1 403"));
+    }
 
     prepared
         .network_proxy_handle

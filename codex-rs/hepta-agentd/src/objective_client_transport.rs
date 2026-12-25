@@ -1,6 +1,13 @@
 //! Exact bounded frames and kernel-authenticated control replies.
 
 use super::*;
+use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
+use crate::AGENTD_OVERLOAD_RETRY_AFTER_MS;
+use crate::MAX_CONTROL_FRAME_BYTES;
+use tokio::io::AsyncBufReadExt;
+use tokio::io::AsyncReadExt;
+use tokio::io::AsyncWriteExt;
+use tokio::io::BufReader;
 
 impl<C: ObjectiveSenderCheckpoint> AgentdObjectiveClient<C> {
     pub(super) async fn send_method(

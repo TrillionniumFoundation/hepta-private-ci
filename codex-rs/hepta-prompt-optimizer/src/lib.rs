@@ -339,3 +339,6 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+/// Explicit Source16d verification and historical compatibility surfaces.
+pub mod source16d_v1;

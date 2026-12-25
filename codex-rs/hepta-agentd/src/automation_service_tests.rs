@@ -499,3 +499,7 @@ async fn production_constructor_never_resumes_a_draining_owner() {
     assert!(!fixture.state.is_fenced().expect("host fence"));
     fixture.store.close().await;
 }
+
+// Preserve the original single FixedInterval in-flight cancellation scenario as well.
+#[path = "automation_service_source16d_tests.rs"]
+mod source16d_tests;

@@ -120,11 +120,11 @@ fn terminal_records_keep_their_existing_diagnostic_with_a_lease() -> anyhow::Res
     let (intent, transaction) = tests::unresolved_state(dir.path());
     write_intent(
         dir.path(),
-        &intent.with_status(SignedIntentStatus::Aborted)?,
+        &intent.with_status(SignedIntentStatus::Committed)?,
     )?;
     write_release_transaction(
         dir.path(),
-        &transaction.with_phase(ReleaseTransactionPhase::Aborted)?,
+        &transaction.with_phase(ReleaseTransactionPhase::Committed)?,
     )?;
     let context = RecoveryDiagnosticContext::default();
     let baseline = diagnose_recovery(dir.path(), &context);
@@ -170,5 +170,118 @@ fn unsigned_transaction_keeps_its_existing_diagnostic_with_a_lease() -> anyhow::
     let before = run_snapshot(dir.path())?;
     assert_eq!(diagnose_recovery(dir.path(), &context), baseline);
     assert_eq!(run_snapshot(dir.path())?, before);
+    Ok(())
+}
+
+#[test]
+fn historical_pending_records_remain_actionable_without_external_observation() -> anyhow::Result<()>
+{
+    let dir = tempfile::tempdir()?;
+    tests::unresolved_state(dir.path());
+    let before = run_snapshot(dir.path())?;
+    let pending = diagnose_recovery(dir.path(), &RecoveryDiagnosticContext::default());
+    assert!(pending.recovery_required);
+    assert!(pending.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::ReleaseStateAmbiguity
+            && blocker.operator_action == RecoveryOperatorAction::ReconcileFleetReleaseCas
+    }));
+    let changed_epoch = diagnose_recovery(
+        dir.path(),
+        &RecoveryDiagnosticContext {
+            current_authority_epoch: Some(12),
+            ..RecoveryDiagnosticContext::default()
+        },
+    );
+    assert!(changed_epoch.recovery_required);
+    assert!(changed_epoch.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::AuthorityEpochChange
+            && blocker.operator_action
+                == RecoveryOperatorAction::ReissueDecisionFromCurrentAuthorityEpoch
+    }));
+    assert_eq!(run_snapshot(dir.path())?, before);
+    Ok(())
+}
+
+#[test]
+fn historical_missing_or_foreign_transaction_remains_actionable() -> anyhow::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let (intent, _) = tests::unresolved_state(dir.path());
+    write_intent(dir.path(), &intent.with_status(SignedIntentStatus::Queued)?)?;
+    std::fs::remove_file(
+        dir.path()
+            .join(crate::release_transaction::RELEASE_TRANSACTION_FILE),
+    )?;
+    let before_missing = run_snapshot(dir.path())?;
+    let missing = diagnose_recovery(dir.path(), &RecoveryDiagnosticContext::default());
+    assert!(missing.recovery_required);
+    assert!(missing.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::IntentMismatch
+            && blocker.operator_action
+                == RecoveryOperatorAction::InspectExactIntentAndTransactionDigests
+    }));
+    assert_eq!(run_snapshot(dir.path())?, before_missing);
+    let foreign_agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")?;
+    let foreign = DurableReleaseTransaction::new(
+        foreign_agent.to_string(),
+        ReleaseTransactionKind::Upgrade,
+        intent.source_release.clone(),
+        intent.target_release.clone(),
+        Some(intent.source_release.clone()),
+        /*source_binding*/ None,
+        /*target_binding*/ None,
+        /*expected_release_state_generation*/ 4,
+        intent.expected_lifecycle_generation,
+    )?
+    .with_authority(intent.grant_sha256.clone(), intent.authority_epoch)?
+    .with_phase(ReleaseTransactionPhase::Draining)?;
+    write_release_transaction(dir.path(), &foreign)?;
+    let before_foreign = run_snapshot(dir.path())?;
+    let mismatched = diagnose_recovery(dir.path(), &RecoveryDiagnosticContext::default());
+    assert!(mismatched.recovery_required);
+    assert!(mismatched.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::IntentMismatch
+            && blocker.operator_action
+                == RecoveryOperatorAction::InspectExactIntentAndTransactionDigests
+    }));
+    assert_eq!(run_snapshot(dir.path())?, before_foreign);
+    Ok(())
+}
+
+#[test]
+fn legacy_aborted_label_keeps_recovery_and_process_lease_observation() -> anyhow::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let (intent, transaction) = tests::unresolved_state(dir.path());
+    write_intent(
+        dir.path(),
+        &intent.with_status(SignedIntentStatus::Aborted)?,
+    )?;
+    write_release_transaction(
+        dir.path(),
+        &transaction.with_phase(ReleaseTransactionPhase::Aborted)?,
+    )?;
+    let before = run_snapshot(dir.path())?;
+    let legacy = diagnose_recovery(dir.path(), &RecoveryDiagnosticContext::default());
+    assert!(legacy.recovery_required);
+    assert_eq!(legacy.intent_status, Some(SignedIntentStatus::Aborted));
+    assert!(legacy.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::IntentMismatch
+            && blocker.operator_action
+                == RecoveryOperatorAction::InspectExactIntentAndTransactionDigests
+    }));
+    assert_eq!(run_snapshot(dir.path())?, before);
+    write_lease(dir.path(), &ordinary_lease(&intent)?)?;
+    let before_lease = run_snapshot(dir.path())?;
+    let with_lease = diagnose_recovery(dir.path(), &RecoveryDiagnosticContext::default());
+    assert!(with_lease.recovery_required);
+    assert!(with_lease.blockers.iter().any(|blocker| {
+        blocker.kind == RecoveryBlockerKind::ProcessAmbiguity
+            && blocker.operator_action == RecoveryOperatorAction::FenceExactProcessAndObserveExit
+    }));
+    let mut without_process = with_lease;
+    without_process
+        .blockers
+        .retain(|blocker| blocker.kind != RecoveryBlockerKind::ProcessAmbiguity);
+    assert_eq!(without_process, legacy);
+    assert_eq!(run_snapshot(dir.path())?, before_lease);
     Ok(())
 }

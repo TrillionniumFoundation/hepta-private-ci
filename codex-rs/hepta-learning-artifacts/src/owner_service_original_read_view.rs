@@ -9,6 +9,7 @@ use super::*;
 impl LearningArtifactOwnerService {
     /// Open the current service, then publish its authenticated withdrawal
     /// snapshot for original physical readers. This opens no second writer.
+    #[cfg(target_os = "linux")]
     pub fn open_with_original_read_view(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
@@ -17,12 +18,14 @@ impl LearningArtifactOwnerService {
 
     /// Keep complete V2 provenance while enabling the explicit physical profile.
     /// The same existing writer and independently authenticated startup cut remain.
+    #[cfg(target_os = "linux")]
     pub fn open_with_complete_provenance_and_original_read_view(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
         Self::enable_original_read_view(Self::open_with_complete_provenance(config)?)
     }
 
+    #[cfg(target_os = "linux")]
     fn enable_original_read_view(
         mut service: Self,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {

@@ -8,18 +8,37 @@ load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies
 codex_rust_crate(
     name = "hepta-bellman-operator",
     crate_name = "codex_hepta_bellman_operator",
+    integration_test_extra_srcs = {
+        "tests/final_use_v3.rs": ["tests/cases/owner_training.rs"],
+        "tests/final_use_source16d.rs": ["tests/cases/owner_training.rs"],
+        "tests/source16d_compatibility.rs": [
+            "tests/cases/source16d_owner_training.rs",
+            "tests/cases/source16d_sensor_core_v2.rs",
+        ],
+    },
     integration_test_dependency_replacements = {
+        "hepta-bellman-operator-final_use_source16d-test": {
+            "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+        },
+        "hepta-bellman-operator-source16d_compatibility-test": {
+            "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+        },
         "hepta-bellman-operator-final_use_v3-test": {
             "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
         },
     },
     integration_test_library_targets = {
+        "hepta-bellman-operator-final_use_source16d-test": ":hepta-bellman-operator-test-lib",
+        "hepta-bellman-operator-source16d_compatibility-test": ":hepta-bellman-operator-test-lib",
         "hepta-bellman-operator-final_use_v3-test": ":hepta-bellman-operator-test-lib",
     },
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     },
-    unit_test_features = ["qualification-unverified-input"],
+    unit_test_features = [
+        "compatibility-api",
+        "qualification-unverified-input",
+    ],
 )
 
 # Explicit Eval host production dependency identity.

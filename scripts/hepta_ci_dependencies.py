@@ -693,6 +693,34 @@ def plan(
     )
 
 
+def deterministic_shard(selected: dict, index: int, count: int) -> dict:
+    """Partition the complete exact-graph set without dropping any native test."""
+    if (
+        type(index) is not int
+        or type(count) is not int
+        or not 1 <= count <= 4
+        or not 0 <= index < count
+    ):
+        raise ValueError("invalid bounded Cargo impact shard")
+    packages = selected["packages"]
+    if packages != sorted(set(packages)):
+        raise ValueError("noncanonical full Cargo impact package list")
+    if selected["full_workspace"] and count != 1:
+        raise ValueError("full workspace fallback cannot be silently sharded")
+    parts = [packages[i::count] for i in range(count)]
+    if sorted(p for part in parts for p in part) != packages:
+        raise ValueError("Cargo impact shards lost or duplicated packages")
+    return {
+        "index": index,
+        "count": count,
+        "packages": parts[index],
+        "full_selected_packages": len(packages),
+        "coverage_digest": hashlib.sha256(
+            json.dumps(packages, separators=(",", ":")).encode("utf-8")
+        ).hexdigest(),
+    }
+
+
 def execution_shard(selected: dict, index: int, count: int) -> dict:
     """Partition exact Cargo owners without narrowing a full-workspace fallback."""
     if not 1 <= count <= 4 or not 0 <= index < count:
@@ -715,8 +743,16 @@ def execution_shard(selected: dict, index: int, count: int) -> dict:
     }
 
 
-def execution_command(selected: dict, action: str) -> list[str] | None:
-    """Apply one exact-revision impact plan to each native check."""
+def execution_command(
+    selected: dict, action: str, *, shard: dict | None = None
+) -> list[str] | None:
+    """Apply one exact-revision impact plan to each native check.
+
+    An explicit bounded shard retains the original Source call contract. The
+    normal whole-workspace fallback remains intact on its first execution shard.
+    """
+    if shard is not None:
+        selected = {**selected, "packages": shard["packages"]}
     if action == "plan" or not selected["packages"]:
         return None
     packages = []
@@ -757,7 +793,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             *features,
             "--",
             "-D",
-            "clippy::correctness",
+            "warnings",
         ]
     raise ValueError("unknown native check")
 
@@ -797,7 +833,11 @@ def main() -> None:
     git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
     selected = plan(args.root, args.base, args.tested, force_full=args.full)
     try:
-        shard = execution_shard(selected, args.shard_index, args.shard_count)
+        shard = (
+            execution_shard(selected, args.shard_index, args.shard_count)
+            if selected["full_workspace"]
+            else deterministic_shard(selected, args.shard_index, args.shard_count)
+        )
     except ValueError as error:
         parser.error(str(error))
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}

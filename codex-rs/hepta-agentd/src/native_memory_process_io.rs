@@ -406,6 +406,10 @@ fn read_pipe(reader: &mut impl Read, output: &mut Vec<u8>) -> std::io::Result<Re
     }
 }
 
+#[cfg(unix)]
+#[path = "native_memory_process_source16d_io.rs"]
+pub(super) mod source16d;
+
 #[cfg(all(test, windows))]
 #[path = "native_memory_process_windows_tests.rs"]
 mod tests;

@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-head-refit.seal-review.v1",
+  "reviewed_candidate_protocol_sha256": "2d29a29cdac8374b792d36f8f34d0c5d775af6d9d17efb743ca2a703ff40d641",
+  "runner_sha256": "6401e9ab93d83e413ee425e366e0e51c8262d1f4c3b99f953a5e5760367ac345",
+  "synthetic_qualification_sha256": "3e079dcdbb3378e103fa0d83e38838c048d4a491733886c9fce012d3c39e3b74",
+  "review": "Root read the complete protocol, runner, archive helper, synthetic qualifier and saved qualification. The fit uses only fixed fit features/labels, original statistics, original prior, lambda=1 and unchanged Newton. All five outcomes and solver statuses remain visible.",
+  "change": "Only protocol.status changes from candidate_before_new_fitting to sealed_before_new_fitting. Candidate bytes are retained as PROTOCOL_CANDIDATE.json.",
+  "guard_scope": "Saved synthetic qualification predates sealing and tests candidate rejection. Re-running qualify_candidate.py against the sealed protocol is not the recorded qualification.",
+  "authorization": "One scientific execution per registered seed after this sealed snapshot is published; root supplies verified commit and protocol digest.",
+  "reviewed_at_utc": "2026-12-23T04:33:40Z",
+  "development_already_exposed": true,
+  "independent_test": false,
+  "no_new_real_fitting_at_seal": true,
+  "sealed_protocol_sha256": "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+  "revision": {
+    "reason": "Before publication and any real fit, source review found a partial-artifact head could lag an accepted Newton trial. Retain the latest accepted trial, falling back to the latest recorded state.",
+    "scientific_objective_or_schedule_changed": false,
+    "original_seal": "SEAL_REVIEW_V1.json",
+    "historical_runner": "run_seed_candidate_v1.py.txt",
+    "partial_qualification_sha256": "4bb80333100672ab142c20e630fe07783573a0cb63f16ea79c20881666751f98",
+    "root_reviewed_at_utc": "2026-12-23T04:37:55.934442+00:00"
+  }
+}

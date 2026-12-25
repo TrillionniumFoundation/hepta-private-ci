@@ -38,6 +38,7 @@ codex_rust_crate(
         "@crates//:opentelemetry_sdk",
     ],
     extra_binaries = [
+        "//codex-rs/test-binary-support:codex-test-helper",
         "//codex-rs/bwrap:bwrap",
     ],
     integration_compile_data_extra = [

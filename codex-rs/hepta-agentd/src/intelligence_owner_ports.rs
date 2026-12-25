@@ -1,5 +1,6 @@
 //! Real owner implementations; instrumentation is a separate delegating adapter.
 
+use super::evaluation_profile::EvaluationSessionV1;
 use super::*;
 
 pub(super) struct AgentdOwnerPortsV1 {
@@ -17,14 +18,14 @@ pub(super) struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_session: Option<EvaluationSessionV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     pub(super) fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_session: Option<EvaluationSessionV1>,
     ) -> Self {
         Self {
             objective_envelope: Some(value.objective_envelope),

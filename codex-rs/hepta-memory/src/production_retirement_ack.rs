@@ -223,21 +223,35 @@ impl ProductionDurableWriter {
             let (outcome, receipt) =
                 terminal_journal::application_terminal_observation(&request, &event_payload)
                     .or_else(|error| {
-                        if request.topic != crate::NOTES_REPLACE_TOPIC_V1 {
-                            return Err(error);
+                        // Source-era application observations are data only.
+                        // New retirement still requires the original envelope.
+                        match request.topic.as_str() {
+                            crate::NOTES_REPLACE_TOPIC_V1 | crate::NOTES_FENCE_TOPIC_V1 => {
+                                let legacy = crate::production_notes::legacy_terminal_receipt(
+                                    &request.topic,
+                                    &request.operation_semantic_sha256,
+                                    &request.operation_subject_id,
+                                    request.operation_policy_generation,
+                                    &request.payload_json,
+                                    &event_payload,
+                                )
+                                .map_err(ProductionWriterError::Invalid)?;
+                                Ok((legacy.outcome(), legacy.as_str().to_string()))
+                            }
+                            crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+                                let legacy = crate::production_calculator::legacy_terminal_receipt(
+                                    &request.topic,
+                                    &request.operation_semantic_sha256,
+                                    &request.operation_subject_id,
+                                    request.operation_policy_generation,
+                                    &request.payload_json,
+                                    &event_payload,
+                                )
+                                .map_err(ProductionWriterError::Invalid)?;
+                                Ok((legacy.outcome(), legacy.as_str().to_string()))
+                            }
+                            _ => Err(error),
                         }
-                        // Source-era raw Notes observations retain application
-                        // evidence, not a historical final-use grant binding.
-                        let legacy = crate::production_notes::legacy_terminal_receipt(
-                            &request.topic,
-                            &request.operation_semantic_sha256,
-                            &request.operation_subject_id,
-                            request.operation_policy_generation,
-                            &request.payload_json,
-                            &event_payload,
-                        )
-                        .map_err(ProductionWriterError::Invalid)?;
-                        Ok((legacy.outcome(), legacy.as_str().to_string()))
                     })?;
             if outcome != expected {
                 return Err(ProductionWriterError::Invalid(

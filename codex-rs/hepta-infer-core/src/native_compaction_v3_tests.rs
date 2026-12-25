@@ -1,32 +1,13 @@
 use super::*;
 
-// Inspect the owned descriptor so Windows byte-range locking does not require
-// a separately opened read handle. Restore the actual cursor before returning.
-fn held_journal_bytes(control: &DurableInferenceControl) -> std::io::Result<Vec<u8>> {
-    use std::io::Read;
-    use std::io::Seek;
-    use std::io::SeekFrom;
-    let mut file = &control.file;
-    let position = file.stream_position()?;
-    file.rewind()?;
-    let mut bytes = Vec::new();
-    let read = file.read_to_end(&mut bytes);
-    let restored = file.seek(SeekFrom::Start(position));
-    read?;
-    restored?;
-    Ok(bytes)
-}
+use crate::durable_control::tests::held_journal_bytes;
 
 #[test]
-fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() {
+fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() -> TestResult<()> {
     let path = path("checkpoint-v3");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     control
-        .reserve_native_prepared_v2(
-            prepared_request().unwrap(),
-            /*maximum_in_flight*/ 1,
-            input(),
-        )
+        .reserve_native_prepared_v2(prepared_request()?, /*maximum_in_flight*/ 1, input()?)
         .unwrap();
     let (_, token) = control
         .dispatch_native_with_pre_effect_abort("r1", dispatch())
@@ -37,7 +18,7 @@ fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() 
     drop(control);
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&dispatching));
-    assert_eq!(dispatching.prepared_input_v2, Some(input()));
+    assert_eq!(dispatching.prepared_input_v2, Some(input()?));
     assert_eq!(
         control.dispatch_native("r1", dispatch()),
         Err(Error::InvalidTransition)
@@ -46,7 +27,7 @@ fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() 
         control.stop_native_before_dispatch("r1", "not a recovered proof".into()),
         Err(Error::InvalidTransition)
     );
-    let mut observed = output(NativeRunStatus::Indeterminate, /*tokens*/ None);
+    let mut observed = output(NativeRunStatus::Indeterminate, None);
     observed.owner_authority = NativeOwnerAuthority::Lost {
         reason: "owner fenced".into(),
     };
@@ -54,29 +35,26 @@ fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() 
     observed.status = NativeRunStatus::Completed;
     observed.boundary_status = NativeBoundaryStatus::Quarantined;
     observed.terminal_observed = true;
-    observed.codex_terminal_correlation_digest = Some("d".repeat(/*n*/ 64));
+    observed.codex_terminal_correlation_digest = Some("d".repeat(64));
     let expected = control.settle_native("r1", observed.clone()).unwrap();
     control.compact_journal().unwrap();
     drop(control);
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&expected));
-    assert_eq!(expected.prepared_input_v2, Some(input()));
+    assert_eq!(expected.prepared_input_v2, Some(input()?));
     assert_eq!(expected.dispatch, dispatching.dispatch);
     assert!(!expected.observation.as_ref().unwrap().succeeded());
     observed.owner_authority = NativeOwnerAuthority::ObservedReady;
     assert_eq!(control.settle_native("r1", observed), Err(Error::Conflict));
+    Ok(())
 }
 
 #[test]
-fn checkpoint_v3_rejects_changed_snapshot_and_wrong_version_without_repair() {
+fn checkpoint_v3_rejects_changed_snapshot_and_wrong_version_without_repair() -> TestResult<()> {
     let path = path("checkpoint-v3-corruption");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     control
-        .reserve_native_prepared_v2(
-            prepared_request().unwrap(),
-            /*maximum_in_flight*/ 1,
-            input(),
-        )
+        .reserve_native_prepared_v2(prepared_request()?, /*maximum_in_flight*/ 1, input()?)
         .unwrap();
     control.compact_journal().unwrap();
     drop(control);
@@ -95,16 +73,17 @@ fn checkpoint_v3_rejects_changed_snapshot_and_wrong_version_without_repair() {
     let restored = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(
         restored.native_record("r1").unwrap().prepared_input_v2,
-        Some(input())
+        Some(input()?)
     );
+    Ok(())
 }
 
 #[test]
-fn legacy_checkpoint_without_prepared_input_remains_digest_only() {
+fn legacy_checkpoint_without_prepared_input_remains_digest_only() -> TestResult<()> {
     let path = path("checkpoint-v1-digest-only");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     let expected = control
-        .reserve_native(prepared_request().unwrap(), /*maximum_in_flight*/ 1)
+        .reserve_native(prepared_request()?, /*maximum_in_flight*/ 1)
         .unwrap();
     control.compact_journal().unwrap();
     drop(control);
@@ -113,14 +92,10 @@ fn legacy_checkpoint_without_prepared_input_remains_digest_only() {
     std::fs::write(&path, &legacy).unwrap();
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&expected));
-    let bytes = held_journal_bytes(&control).unwrap();
+    let bytes = held_journal_bytes(&control.file)?;
     assert_eq!(
         control
-            .reserve_native_prepared_v2(
-                prepared_request().unwrap(),
-                /*maximum_in_flight*/ 1,
-                input()
-            )
+            .reserve_native_prepared_v2(prepared_request()?, /*maximum_in_flight*/ 1, input()?)
             .unwrap(),
         expected
     );
@@ -131,5 +106,6 @@ fn legacy_checkpoint_without_prepared_input_remains_digest_only() {
             .prepared_input_v2
             .is_none()
     );
-    assert_eq!(held_journal_bytes(&control).unwrap(), bytes);
+    assert_eq!(held_journal_bytes(&control.file)?, bytes);
+    Ok(())
 }

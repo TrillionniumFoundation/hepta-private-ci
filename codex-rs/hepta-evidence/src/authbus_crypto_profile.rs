@@ -134,3 +134,7 @@ pub(crate) async fn verify_schema(pool: &SqlitePool) -> Result<(), EvidenceError
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "authbus_crypto_profile_tests.rs"]
+mod tests;

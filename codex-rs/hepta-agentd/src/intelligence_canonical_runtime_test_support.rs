@@ -133,6 +133,21 @@ fn fresh_inputs(
 }
 
 pub(super) async fn runtime_fixture(body_generation: u64, drain_on_build: bool) -> RuntimeFixture {
+    runtime_fixture_with_evaluation_profile(body_generation, drain_on_build, false).await
+}
+
+pub(super) async fn runtime_source16d_evaluation_fixture(
+    body_generation: u64,
+    drain_on_build: bool,
+) -> RuntimeFixture {
+    runtime_fixture_with_evaluation_profile(body_generation, drain_on_build, true).await
+}
+
+async fn runtime_fixture_with_evaluation_profile(
+    body_generation: u64,
+    drain_on_build: bool,
+    source16d_evaluation: bool,
+) -> RuntimeFixture {
     // The independent replay checkpoint requires a private owner directory.
     let directory = tempfile::Builder::new()
         .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
@@ -266,6 +281,13 @@ pub(super) async fn runtime_fixture(body_generation: u64, drain_on_build: bool) 
 
     let now = wall_clock_ms().expect("clock");
     let (value, trust) = fresh_inputs(body_generation, now);
+    let (value, trust, source_signed) = if source16d_evaluation {
+        let (value, trust, signed) =
+            crate::intelligence_product::tests::source16d_evaluation::rebind_fixture(value, now);
+        (value, trust, Some(signed))
+    } else {
+        (value, trust, None)
+    };
     // Construct this test issuer's Objective scope without exposing the
     // current owner's private scope helper as a production API.
     let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
@@ -366,7 +388,20 @@ pub(super) async fn runtime_fixture(body_generation: u64, drain_on_build: bool) 
         drain_on_build: drain_on_build.then_some(registry),
     });
     assert!(state.intelligence_product.set(Arc::new(runner)).is_ok());
-    assert!(state.intelligence_invocation.set(provider.clone()).is_ok());
+    let registered = match source_signed {
+        None => crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Current(
+            provider.clone(),
+        ),
+        Some(signed) => {
+            crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Source16d(
+                Arc::new(Source16dInvocationProvider {
+                    current_fixture: Arc::clone(&provider),
+                    signed: Mutex::new(Some(signed)),
+                }),
+            )
+        }
+    };
+    assert!(state.intelligence_invocation.set(registered).is_ok());
     RuntimeFixture {
         _directory: directory,
         state,
@@ -384,4 +419,32 @@ pub(super) fn run_state(
         .state
         .run_observation_for_tests(fixture.record.snapshot.run_id.as_str())
         .expect("owner-local coordinator observation")
+}
+
+struct Source16dInvocationProvider {
+    current_fixture: Arc<InvocationProvider>,
+    signed: Mutex<Option<crate::intelligence_evaluation_source16d_v1::AgentdSignedEvaluationV1>>,
+}
+
+impl crate::AgentdSource16dEvaluationInvocationProviderV1 for Source16dInvocationProvider {
+    fn build(
+        &self,
+        identity: &crate::AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdSource16dEvaluationInvocationV1, crate::AgentdError> {
+        let invocation = crate::AgentdIntelligenceInvocationProviderV1::build(
+            self.current_fixture.as_ref(),
+            identity,
+            record,
+        )?;
+        let signed = self
+            .signed
+            .lock()
+            .map_err(|_| crate::AgentdError::Invalid("source fixture lock".to_string()))?
+            .take()
+            .ok_or_else(|| {
+                crate::AgentdError::Invalid("source fixture already consumed".to_string())
+            })?;
+        crate::AgentdSource16dEvaluationInvocationV1::new(invocation, signed)
+    }
 }

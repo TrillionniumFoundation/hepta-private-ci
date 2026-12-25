@@ -760,6 +760,8 @@ fn live_image_loss_rejects_cached_reads_retries_and_new_writes() {
 #[cfg(unix)]
 #[test]
 fn missing_symlink_and_fifo_live_images_poison_without_blocking() {
+    use std::os::unix::fs::FileTypeExt;
+
     for damage in 0..3 {
         let root = must(TempRoot::new("live-image-kind"));
         let store = must(NduProjectionStoreV1::open(&root.0));
@@ -792,6 +794,13 @@ fn missing_symlink_and_fifo_live_images_poison_without_blocking() {
                     )
                     .expect("fifo image");
                 }
+                assert!(
+                    fs::symlink_metadata(&path)
+                        .expect("stat fifo image")
+                        .file_type()
+                        .is_fifo(),
+                    "replacement must be a FIFO"
+                );
             }
         }
         assert!(store.entries().is_err());

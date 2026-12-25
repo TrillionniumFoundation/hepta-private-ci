@@ -117,9 +117,49 @@ async fn original_checkpoint_refusal_prevents_transport_and_recovery_keeps_unkno
     assert_eq!(fixture.starts.load(Ordering::SeqCst), 0);
     drop(client);
     *fixture.probes.checkpoint.mode.lock().unwrap() = CheckpointMode::Accept;
+    // A recovered client here still uses the same permanently fenced owner.
+    // Read acknowledgement settles the retained evidence without reopening it.
+    let sender = fixture.take_attachment()?.original_sender;
+    let ticket = sender.recover_pending(fixture.original.clone()).await?;
+    assert_eq!(
+        ticket.request().exact_original(),
+        fixture.original.exact_original()
+    );
+    let snapshot = sender.snapshot_acknowledged(&ticket).await?;
+    assert!(snapshot.observations.is_empty());
+    assert!(!snapshot.locally_cancelled);
+    assert!(matches!(
+        sender.mark_send_started(&ticket).await,
+        Err(ObjectiveSenderError::SendPermissionUnavailable)
+    ));
+    let retained = sender
+        .retained_page(ObjectiveSenderRetainedPosition::Beginning)
+        .await?;
+    assert_eq!(retained.requests.len(), 1);
+    assert!(retained.next.is_none());
+    assert_eq!(
+        retained.requests[0].exact_original(),
+        fixture.original.exact_original()
+    );
     let mut recovered = fixture.client(ObjectiveClientMode::Recovered)?;
     assert!(matches!(
-        recovered.refresh().await?.latest,
+        recovered.refresh().await,
+        Err(AgentdObjectiveClientError::Owner(
+            ObjectiveSenderError::Writer(
+                codex_hepta_memory::ProductionWriterError::CheckpointFenced
+            )
+        ))
+    ));
+    // Preserve the original Unknown assertion through the actual read-only
+    // control endpoint. The original refresh also writes retained history.
+    assert!(matches!(
+        fixture
+            .transport()?
+            .objective_admission(crate::ObjectiveAdmissionQuery {
+                request: serde_json::from_slice(fixture.original.exact_original())?,
+                anchor: None,
+            })
+            .await?,
         ObjectiveAdmissionOutcome::Unknown { .. }
     ));
     assert_eq!(fixture.starts.load(Ordering::SeqCst), 0);
@@ -127,12 +167,28 @@ async fn original_checkpoint_refusal_prevents_transport_and_recovery_keeps_unkno
     assert!(matches!(
         competing.submit_once().await,
         Err(AgentdObjectiveClientError::Owner(
-            ObjectiveSenderError::AlreadyRetained
+            ObjectiveSenderError::Writer(
+                codex_hepta_memory::ProductionWriterError::CheckpointFenced
+            )
         ))
     ));
     assert_eq!(fixture.starts.load(Ordering::SeqCst), 0);
     drop(competing);
     drop(recovered);
+    let after = sender.snapshot_acknowledged(&ticket).await?;
+    assert!(after.observations.is_empty());
+    assert!(!after.locally_cancelled);
+    let retained_after = sender
+        .retained_page(ObjectiveSenderRetainedPosition::Beginning)
+        .await?;
+    assert_eq!(retained_after.requests.len(), 1);
+    assert!(retained_after.next.is_none());
+    assert_eq!(
+        retained_after.requests[0].exact_original(),
+        fixture.original.exact_original()
+    );
+    drop(ticket);
+    drop(sender);
     fixture.finish().await
 }
 

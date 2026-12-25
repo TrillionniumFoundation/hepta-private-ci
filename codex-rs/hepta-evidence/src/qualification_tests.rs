@@ -1692,3 +1692,241 @@ async fn live_append_revalidates_warm_history_without_consuming_replay() {
         3
     );
 }
+
+// These boundary tests exercise the original Source checks at the public
+// Current qualification entry point; neither profile is an authority fallback.
+fn qualification_pq_fixture() -> (
+    IssuerRegistration,
+    codex_hepta_contracts::pq_auth::PqNativeSigningKey,
+) {
+    use codex_hepta_authbus::AuthBusVerifyingKey;
+    use codex_hepta_contracts::pq_auth::PqNativeSigningKey;
+    use codex_hepta_contracts::pq_auth::ml_dsa_65_key_id_from_spki;
+
+    let seed = [113; 32];
+    let spki = PqNativeSigningKey::public_spki_from_seed(&seed.into());
+    let key = PqNativeSigningKey::from_owned_seed(
+        seed.into(),
+        ml_dsa_65_key_id_from_spki(&spki).expect("PQ key identity"),
+    )
+    .expect("PQ signing fixture");
+    let issuer = IssuerRegistration {
+        issuer_id: StableId::new("issuer:qualification-pq-boundary").expect("issuer"),
+        key_epoch: Generation::new(1).expect("epoch"),
+        verifying_key: AuthBusVerifyingKey::from_pq_spki(&spki).expect("verifying key"),
+        revoked: false,
+    };
+    (issuer, key)
+}
+
+fn qualification_pq_signed(
+    envelope: &QualificationEvidenceEnvelopeV1,
+    issuer: &IssuerRegistration,
+    key: &codex_hepta_contracts::pq_auth::PqNativeSigningKey,
+    sequence: u64,
+    expires_at_ms: u64,
+) -> SignedMessage {
+    let bytes = crate::canonical::canonical_json(envelope).expect("canonical envelope");
+    let claims = SignedMessageClaims {
+        issuer_id: issuer.issuer_id.clone(),
+        key_epoch: issuer.key_epoch,
+        message_id: StableId::new(format!(
+            "evidence-message:{}:{sequence}",
+            envelope.evidence_id
+        ))
+        .expect("message id"),
+        subject_id: qualification_subject(&envelope.candidate, envelope.issuer_role)
+            .expect("qualification subject"),
+        scope_digest: qualification_append_scope_digest(),
+        payload_digest: Digest32::of_bytes(&bytes),
+        sequence,
+        expires_at_ms,
+    };
+    let signature = key
+        .sign_exact_message(
+            &claims.signing_bytes_for(codex_hepta_authbus::AuthBusAlgorithm::MlDsa65V2),
+        )
+        .expect("genuine PQ signature");
+    SignedMessage {
+        claims,
+        signature: signature.into(),
+    }
+}
+
+async fn qualification_and_replay_counts(store: &HeptaEvidenceStore) -> (i64, i64) {
+    let receipts = sqlx::query_scalar("SELECT COUNT(*) FROM qualification_evidence")
+        .fetch_one(&store.pool)
+        .await
+        .expect("receipt count");
+    let replay = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_replay_sequences")
+        .fetch_one(&store.pool)
+        .await
+        .expect("replay count");
+    (receipts, replay)
+}
+
+#[tokio::test]
+async fn qualification_pq_admission_requires_the_pinned_issuer_before_replay_or_insert() {
+    let temp = TempDir::new().expect("temp");
+    let store = HeptaEvidenceStore::open(&config(&temp))
+        .await
+        .expect("open");
+    store
+        .bind_authbus_profile(codex_hepta_authbus::AuthBusAlgorithm::MlDsa65V2)
+        .await
+        .expect("PQ profile");
+    let (issuer, key) = qualification_pq_fixture();
+    let envelope = evidence(
+        "evidence:pq-pin-boundary",
+        candidate('b'),
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        now_ms(),
+        None,
+        json!({"passed": true}),
+    );
+    let message =
+        qualification_pq_signed(&envelope, &issuer, &key, 1, now_ms().saturating_add(60_000));
+    let before = store
+        .authbus_replay_frontier_digest()
+        .await
+        .expect("frontier");
+    let pending_before = store
+        .pending_authbus_restore_checkpoint()
+        .await
+        .expect("pending");
+    assert!(matches!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &message, &envelope)
+            .await,
+        Err(EvidenceError::InvalidRecord(_))
+    ));
+    assert_eq!(qualification_and_replay_counts(&store).await, (0, 0));
+    assert_eq!(
+        store.authbus_replay_frontier_digest().await.unwrap(),
+        before
+    );
+    assert_eq!(
+        store.pending_authbus_restore_checkpoint().await.unwrap(),
+        pending_before
+    );
+
+    store
+        .pin_authbus_issuer(&issuer)
+        .await
+        .expect("pin actual issuer");
+    assert_eq!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &message, &envelope)
+            .await
+            .expect("same signed message remains admissible after pin"),
+        envelope.evidence_id
+    );
+    assert_eq!(qualification_and_replay_counts(&store).await, (1, 1));
+}
+
+#[tokio::test]
+async fn qualification_pq_deadline_bound_rejects_without_consuming_the_signed_sequence() {
+    let temp = TempDir::new().expect("temp");
+    let store = HeptaEvidenceStore::open(&config(&temp))
+        .await
+        .expect("open");
+    store
+        .bind_authbus_profile(codex_hepta_authbus::AuthBusAlgorithm::MlDsa65V2)
+        .await
+        .expect("PQ profile");
+    let (issuer, key) = qualification_pq_fixture();
+    store.pin_authbus_issuer(&issuer).await.expect("pin");
+    let envelope = evidence(
+        "evidence:pq-deadline-boundary",
+        candidate('b'),
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        now_ms(),
+        None,
+        json!({"passed": true}),
+    );
+    let overlong = qualification_pq_signed(
+        &envelope,
+        &issuer,
+        &key,
+        1,
+        now_ms().saturating_add(600_000),
+    );
+    let before = store
+        .authbus_replay_frontier_digest()
+        .await
+        .expect("frontier");
+    assert!(matches!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &overlong, &envelope)
+            .await,
+        Err(EvidenceError::InvalidRecord(_))
+    ));
+    assert_eq!(qualification_and_replay_counts(&store).await, (0, 0));
+    assert_eq!(
+        store.authbus_replay_frontier_digest().await.unwrap(),
+        before
+    );
+    let bounded =
+        qualification_pq_signed(&envelope, &issuer, &key, 1, now_ms().saturating_add(60_000));
+    assert_eq!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &bounded, &envelope)
+            .await
+            .expect("bounded message can use the rejected sequence"),
+        envelope.evidence_id
+    );
+    assert_eq!(qualification_and_replay_counts(&store).await, (1, 1));
+}
+
+#[tokio::test]
+async fn qualification_verify1_payload_validation_precedes_replay_and_receipt_insertion() {
+    let temp = TempDir::new().expect("temp");
+    let store = HeptaEvidenceStore::open(&config(&temp))
+        .await
+        .expect("open");
+    let (issuer, key) = issuer("issuer:verify1-validation-boundary", 114);
+    let mut envelope = evidence(
+        "evidence:verify1-validation-boundary",
+        candidate('b'),
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        now_ms(),
+        None,
+        json!({"payload_type": "hepta.verify1.report"}),
+    );
+    let message = signed(&envelope, &issuer, &key, 1, now_ms().saturating_add(60_000));
+    let before = store
+        .authbus_replay_frontier_digest()
+        .await
+        .expect("frontier");
+    assert!(matches!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &message, &envelope)
+            .await,
+        Err(EvidenceError::InvalidRecord(_))
+    ));
+    assert_eq!(qualification_and_replay_counts(&store).await, (0, 0));
+    assert_eq!(
+        store.authbus_replay_frontier_digest().await.unwrap(),
+        before
+    );
+
+    envelope.payload = json!({"passed": true});
+    let message = signed(&envelope, &issuer, &key, 1, now_ms().saturating_add(60_000));
+    assert_eq!(
+        store
+            .qualification()
+            .append_receipt(&issuer, &message, &envelope)
+            .await
+            .expect("rejection did not consume replay or evidence identity"),
+        envelope.evidence_id
+    );
+    assert_eq!(qualification_and_replay_counts(&store).await, (1, 1));
+}

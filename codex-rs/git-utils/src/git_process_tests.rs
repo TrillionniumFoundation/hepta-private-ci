@@ -261,3 +261,6 @@ fn run_git_process_fixture() -> std::io::Result<()> {
     }
     Ok(())
 }
+
+#[path = "git_process_source16d_tests.rs"]
+mod source16d;

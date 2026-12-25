@@ -4,6 +4,7 @@ use crate::config::CognitiveRetrievalApplication;
 use crate::retrieval_executor::RetrievalBlockingKind;
 use crate::retrieval_executor::RetrievalExecutor;
 use crate::retrieval_executor::RetrievalRequestWork;
+#[cfg(test)]
 use crate::retrieval_executor::RetrievalWorkClass;
 use std::collections::BTreeMap;
 use std::time::SystemTime;
@@ -95,10 +96,12 @@ pub(crate) async fn read(
         body_generation,
         query,
         limit,
-        ranker,
-        /*current_retrieval*/ None,
-        /*learning_sink*/ None,
-        /*request_id*/ None,
+        ContextReadOptions {
+            ranker,
+            current_retrieval: None,
+            learning_sink: None,
+            request_id: None,
+        },
         &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
@@ -121,28 +124,43 @@ pub(crate) async fn read_with_retrieval_context(
         body_generation,
         query,
         limit,
-        ranker,
-        current_retrieval,
-        /*learning_sink*/ None,
-        /*request_id*/ None,
+        ContextReadOptions {
+            ranker,
+            current_retrieval,
+            learning_sink: None,
+            request_id: None,
+        },
         &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
     .map(|(response, _cut)| response)
 }
 
+/// Borrowed options for the original test-only compatibility read wrappers.
+#[cfg(test)]
+pub(super) struct ContextReadOptions<'a> {
+    ranker: Option<&'a std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    current_retrieval: Option<&'a std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&'a std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+}
+
+#[cfg(test)]
 pub(super) async fn read_with_retrieval_context_and_learning(
     store: &CognitiveStore,
     owner: &AgentId,
     body_generation: u64,
     query: &str,
     limit: u16,
-    ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
-    current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-    learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
-    request_id: Option<u64>,
+    options: ContextReadOptions<'_>,
     execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
+    let ContextReadOptions {
+        ranker,
+        current_retrieval,
+        learning_sink,
+        request_id,
+    } = options;
     let executor = RetrievalExecutor::new();
     let request = executor.begin(RetrievalWorkClass::Delivery);
     let work = ContextReadExecution {
@@ -565,8 +583,10 @@ pub(super) async fn read_with_application_and_learning(
     }
     // Recheck after the awaited providers, before recording a retrieval preparation.
     revalidate_owner_cut(store, owner, &cut, scheduling).await?;
-    // An append may outlive a cancelled waiter. It records preparation only;
-    // the outer context wrapper still checks its owner cut and plan lease.
+    // An append may outlive a cancelled waiter. Current records preparation
+    // only; the explicit legacy profile records tag-9 historical evidence,
+    // which cannot become a native-delivery receipt. The outer wrapper still
+    // checks its owner cut and plan lease.
     if let Some(sink) = learning_sink {
         let assignment =
             pending_assignment.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
@@ -621,7 +641,7 @@ pub(super) async fn read_with_application_and_learning(
         let owner = owner.clone();
         executor
             .run(request_work, RetrievalBlockingKind::Ledger, move |_| {
-                sink.append_preparation(
+                sink.append_context_evidence(
                     crate::cognitive_retrieval_learning::RetrievalPreparationRequestV1 {
                         owner: &owner,
                         body_generation,

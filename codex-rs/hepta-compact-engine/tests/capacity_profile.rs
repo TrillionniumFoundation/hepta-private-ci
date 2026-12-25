@@ -374,3 +374,7 @@ fn revision(value: u64) -> Revision {
 
 #[path = "capacity_profile/history_tests.rs"]
 mod history_tests;
+
+// Run the complete original Source16d capacity cohort under the original Cargo/Bazel test target.
+#[path = "capacity_profile/source16d_tests.rs"]
+mod source16d_tests;

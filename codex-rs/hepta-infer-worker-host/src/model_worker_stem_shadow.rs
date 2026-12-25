@@ -35,13 +35,37 @@ use sha2::Sha256;
 
 use super::Error;
 
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const MAX_SHADOW_BATCH: usize = 32;
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const MAX_REQUEST_BYTES: usize = 128 * 1024;
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const MAX_RESULT_BYTES: usize = 2 * 1024 * 1024;
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const MAX_SHADOW_RUNTIME: Duration = Duration::from_secs(/*secs*/ 120);
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const Q24_LIMIT: i64 = 8 * (1 << 24);
 
 #[derive(Clone, Debug)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct PinnedShadowStemConfig {
     pub python_executable: PathBuf,
     pub reviewed_script: PathBuf,
@@ -53,6 +77,10 @@ pub(crate) struct PinnedShadowStemConfig {
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct ShadowStemInput {
     pub question: String,
     pub options: Vec<String>,
@@ -61,6 +89,10 @@ pub(crate) struct ShadowStemInput {
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct ShadowStemCellRequest {
     pub scope_id: String,
     pub principal_id: String,
@@ -72,6 +104,10 @@ pub(crate) struct ShadowStemCellRequest {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct CheckedShadowStemRow {
     pub scope_id: String,
     pub principal_id: String,
@@ -85,6 +121,10 @@ pub(crate) struct CheckedShadowStemRow {
 }
 
 #[derive(Clone, Debug)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct CheckedShadowStemBatch {
     pub pipeline_digest: Digest32,
     pub rows: Vec<CheckedShadowStemRow>,
@@ -96,6 +136,10 @@ pub(crate) struct CheckedShadowStemBatch {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 struct RawShadowBatch {
     mode: String,
     actual_pretrained_forward_calls: usize,
@@ -107,6 +151,10 @@ struct RawShadowBatch {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 struct RawShadowRow {
     scope_id: String,
     principal_id: String,
@@ -121,10 +169,18 @@ struct RawShadowRow {
     authority: String,
 }
 
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 fn sha256_hex(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 fn checked_regular_file(path: &PathBuf, expected_sha256: &str) -> Result<(), Error> {
     super::validate_digest(expected_sha256, "pinned artifact")?;
     if !path.is_absolute() {
@@ -147,12 +203,20 @@ fn checked_regular_file(path: &PathBuf, expected_sha256: &str) -> Result<(), Err
 /// preserve_order, changing a map's serialized bytes across targets and OSes.
 /// A typed struct serializes fields in declaration order with either feature.
 #[derive(Serialize)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 struct CanonicalJointInput<'a> {
     options: &'a [String],
     question: &'a str,
     state: &'a str,
 }
 
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 fn input_hash(input: &ShadowStemInput) -> Result<String, Error> {
     // Match Python canonical_bytes: sorted keys, compact JSON, UTF-8. This
     // exact identity is a scope-fenced feature-cache key, not an authority.
@@ -171,6 +235,10 @@ fn input_hash(input: &ShadowStemInput) -> Result<String, Error> {
 ///
 /// This seam is deliberately private to the Worker crate. The caller cannot
 /// infer permission, persistence, model signature or NDU from the result.
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) fn run_pinned_shadow_stem_batch(
     config: &PinnedShadowStemConfig,
     requests: &[ShadowStemCellRequest],
@@ -387,11 +455,19 @@ pub(crate) fn run_pinned_shadow_stem_batch(
     })
 }
 
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 const MAX_SHADOW_SNAPSHOT_TTL_MS: u64 = 5 * 60 * 1000;
 
 /// An independently reviewed, immutable Stem pipeline identity. These are
 /// digest *claims* for shadow staging, not signed Artifact CAS observations.
 #[derive(Clone, Copy, Debug)]
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) struct ShadowSnapshotPipeline {
     pub encoder_digest: Digest32,
     pub tokenizer_digest: Digest32,
@@ -409,6 +485,10 @@ pub(crate) struct ShadowSnapshotPipeline {
 /// epoch/generation fences and retained-reader charges. It does not expose an
 /// independent Clone owner. Temporary row buffers are bounded by 32 x 512 Q24
 /// values; O(cache_entries) staging is not a production 4096-Cell transaction.
+#[allow(
+    dead_code,
+    reason = "Retained private shadow qualification bridge; no production owner is installed."
+)]
 pub(crate) fn stage_shadow_feature_snapshots(
     cache: &mut SharedFeatureCacheV2,
     batch: &CheckedShadowStemBatch,

@@ -306,3 +306,6 @@ fn real_terminal_projection_cannot_supply_missing_neuron_acknowledgement() -> Re
     );
     Ok(())
 }
+
+#[path = "generation_plasticity_rejection/source16d.rs"]
+mod source16d;

@@ -1,15 +1,38 @@
 //! Preserve the original canonical preparation window while observing actual work.
 
+use super::evaluation_profile::EvaluationEvidenceV1;
+use super::evaluation_profile::EvaluationInputV1;
+use super::evaluation_profile::EvaluationSessionV1;
 use super::*;
 
 impl AgentdIntelligenceProductRunnerV1 {
     pub(super) async fn prepare_with_run_fence(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        generation: u64,
+        fence_digest: String,
+        run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_with_run_fence_profile(
+            request,
+            inputs,
+            generation,
+            fence_digest,
+            run_start,
+            EvaluationInputV1::Current,
+        )
+        .await
+    }
+
+    pub(super) async fn prepare_with_run_fence_profile(
+        &self,
+        request: CanonicalIntelligenceRunRequestV1,
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
         run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+        profile: EvaluationInputV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -58,7 +81,19 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
         // Reject an untrusted signed input before admitting any blocking work.
         // Its current-owner file read belongs to the same bounded worker below.
-        let signed_evaluation = match inputs.signed_evaluation.take() {
+        let evidence = match profile {
+            EvaluationInputV1::Current => inputs
+                .signed_evaluation
+                .take()
+                .map(|signed| EvaluationEvidenceV1::Current(Box::new(signed))),
+            EvaluationInputV1::Source16d(signed) => {
+                if inputs.signed_evaluation.is_some() {
+                    return Err(AgentdIntelligenceProductError::MixedEvaluationProfile);
+                }
+                Some(EvaluationEvidenceV1::Source16d(signed))
+            }
+        };
+        let signed_evaluation = match evidence {
             None => None,
             Some(signed) => {
                 let trust = self
@@ -108,11 +143,25 @@ impl AgentdIntelligenceProductRunnerV1 {
                             .current(&owner_id)
                             .inspect_err(|error| worker_telemetry.record_canonical_error(error))
                             .map_err(AgentdIntelligenceProductError::Canonical)?;
-                        Some(AgentdEvaluationSessionV1 {
-                            run_id: request.run_id.clone(),
-                            current_owner,
-                            trust,
-                            signed,
+                        Some(match signed {
+                            EvaluationEvidenceV1::Current(signed) => {
+                                EvaluationSessionV1::Current(Box::new(AgentdEvaluationSessionV1 {
+                                    run_id: request.run_id.clone(),
+                                    current_owner,
+                                    trust,
+                                    signed: *signed,
+                                }))
+                            }
+                            EvaluationEvidenceV1::Source16d(signed) => {
+                                EvaluationSessionV1::Source16d(Box::new(
+                                    crate::intelligence_evaluation_source16d_v1::AgentdEvaluationSessionV1 {
+                                        run_id: request.run_id.clone(),
+                                        current_owner,
+                                        trust,
+                                        signed: *signed,
+                                    },
+                                ))
+                            }
                         })
                     }
                 };

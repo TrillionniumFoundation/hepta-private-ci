@@ -27,6 +27,7 @@ use codex_protocol::protocol::HookRunStatus;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
 use core_test_support::PathExt;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::hooks::trust_discovered_hooks;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -551,20 +552,32 @@ async fn run_mcp_permission_request_hook_test(outcome: PermissionRequestHookOutc
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn hepta_feature_disables_mcp_tool_hooks_before_transport() -> Result<()> {
-    run_governed_mcp_tool_hook_guard_test(/*enable_hepta*/ true, /*active_policy*/ false).await
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ true, /*active_policy*/ false, /*allow_model_hidden*/ false,
+    )
+    .await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn active_tool_policy_disables_mcp_tool_hooks_before_transport() -> Result<()> {
-    run_governed_mcp_tool_hook_guard_test(/*enable_hepta*/ false, /*active_policy*/ true).await
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ false, /*active_policy*/ true, /*allow_model_hidden*/ false,
+    )
+    .await
 }
 
 async fn run_governed_mcp_tool_hook_guard_test(
     enable_hepta: bool,
     active_policy: bool,
+    allow_model_hidden: bool,
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
+    let server_name = if allow_model_hidden {
+        RMCP_SERVER
+    } else {
+        NOTES_SERVER
+    };
     let server = start_mock_server().await;
     let response = mount_sse_once(
         &server,
@@ -580,9 +593,19 @@ async fn run_governed_mcp_tool_hook_guard_test(
     let marker_file_env = marker_file.to_string_lossy().into_owned();
     let rmcp_test_server_bin = stdio_server_bin()?;
     let mut builder = test_codex()
-        .with_pre_build_hook(|home| {
-            write_thread_hint_mcp_tool_hook(home, NOTES_SERVER)
+        .with_pre_build_hook(move |home| {
+            write_thread_hint_mcp_tool_hook(home, server_name)
                 .expect("write governed MCP tool hook fixture");
+            if allow_model_hidden {
+                let path = home.join("hooks.json");
+                let mut hooks: Value = serde_json::from_str(
+                    &fs::read_to_string(&path).expect("read governed hook fixture"),
+                )
+                .expect("parse governed hook fixture");
+                hooks["hooks"]["UserPromptSubmit"][0]["hooks"][0]["allow_model_hidden"] =
+                    json!(true);
+                fs::write(path, hooks.to_string()).expect("write explicit hook permission");
+            }
         })
         .with_config(move |config| {
             enable_hooks_and_rmcp_server(
@@ -591,7 +614,7 @@ async fn run_governed_mcp_tool_hook_guard_test(
                 AppToolApproval::Prompt,
                 /*prefix_mcp_tool_names*/ true,
             );
-            configure_thread_hint_server(config, NOTES_SERVER, marker_file_env);
+            configure_thread_hint_server(config, server_name, marker_file_env);
             if enable_hepta {
                 config
                     .features
@@ -605,7 +628,7 @@ async fn run_governed_mcp_tool_hook_guard_test(
         builder = builder.with_extensions(Arc::new(extensions.build()));
     }
     let test = builder.build(&server).await?;
-    wait_for_mcp_server(&test.codex, NOTES_SERVER).await?;
+    wait_for_mcp_server(&test.codex, server_name).await?;
 
     test.codex
         .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
@@ -1055,7 +1078,7 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let call_id = "pretooluse-rmcp-echo";
     let arguments = json!({ "message": RMCP_ECHO_MESSAGE }).to_string();
     let responses = mount_sse_sequence(
@@ -1077,7 +1100,8 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
 
     let block_reason = "blocked mcp pre hook";
     let rmcp_test_server_bin = stdio_server_bin()?;
-    let test = test_codex()
+    let test = server
+        .test_codex()
         .with_pre_build_hook(move |home| {
             write_pre_tool_use_hook(home, block_reason)
                 .expect("failed to write MCP pre tool use hook fixture");
@@ -1364,4 +1388,88 @@ async fn post_tool_use_records_mcp_tool_payload_and_context(
     call_mock.single_request();
 
     Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn mcp_tool_hook_passes_thread_metadata_to_model_hidden_tools() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let response = mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-1"),
+            ev_assistant_message("msg-1", "thread context received"),
+            ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let rmcp_test_server_bin = stdio_server_bin()?;
+    let test = test_codex()
+        .with_pre_build_hook(|home| {
+            let hooks = json!({
+                "hooks": {
+                    "UserPromptSubmit": [{
+                        "hooks": [{
+                            "type": "mcp_tool",
+                            "server": RMCP_SERVER,
+                            "tool": "thread_hint",
+                            "allow_model_hidden": true,
+                            "input": {},
+                            "timeout": 5,
+                        }],
+                    }],
+                },
+            });
+            fs::write(home.join("hooks.json"), hooks.to_string())
+                .expect("write model-hidden MCP tool hook config");
+        })
+        .with_config(move |config| {
+            enable_hooks_and_rmcp_server(
+                config,
+                rmcp_test_server_bin,
+                AppToolApproval::Prompt,
+                /*prefix_mcp_tool_names*/ true,
+            );
+        })
+        .build(&server)
+        .await?;
+    wait_for_mcp_server(&test.codex, RMCP_SERVER).await?;
+
+    test.submit_turn("load thread context").await?;
+
+    let request = response.single_request();
+    let expected_context = format!(
+        "manual history hint for thread {}\nunstructured notes/thread_hint fixture result",
+        test.session_configured.thread_id,
+    );
+    assert!(
+        request
+            .message_input_texts("developer")
+            .contains(&expected_context)
+    );
+    assert!(
+        request
+            .tool_by_name(RMCP_PREFIXED_NAMESPACE, "thread_hint")
+            .is_none(),
+        "the hook tool must remain hidden from the model"
+    );
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn hepta_feature_disables_explicit_model_hidden_hooks_before_transport() -> Result<()> {
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ true, /*active_policy*/ false, /*allow_model_hidden*/ true,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn active_tool_policy_disables_explicit_model_hidden_hooks_before_transport() -> Result<()> {
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ false, /*active_policy*/ true, /*allow_model_hidden*/ true,
+    )
+    .await
 }

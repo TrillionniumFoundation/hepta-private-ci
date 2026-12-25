@@ -34,7 +34,7 @@
       "designOperation": "build_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4aad3d6a32771deb3d57616a346567df3c98ab77"
+      "sourceBlob": "4e04513cbe257336ff45a5274ad6540840019f08"
     },
     {
       "operation": "cognitivesnapshotkeyv1",
@@ -49,7 +49,7 @@
       "designOperation": "cognitivesnapshotkeyv1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "79018c3229af7e98452154fd50d9aa6c70393b41"
+      "sourceBlob": "4e4f2fa40b6809c4482087cd1a2ebf921ebdc51b"
     },
     {
       "operation": "modalityspanrefv1",
@@ -245,7 +245,7 @@
       "designOperation": "canonical_wire_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+      "sourceBlob": "d82db87f34fef3c021096afb246f280403c41e6c"
     },
     {
       "operation": "memory_cell_manifest_v1",
@@ -421,11 +421,11 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
-      "object": "57b77218397a49969375c8b7b43bb5ccfecef151"
+      "object": "f5617b8a391f83692b670114d90a2c8c7b7854ba"
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
-      "object": "74703cfc8a593ce71f3fbc96daa50de990ad23ce"
+      "object": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c"
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
@@ -437,7 +437,7 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
-      "object": "79018c3229af7e98452154fd50d9aa6c70393b41"
+      "object": "4e4f2fa40b6809c4482087cd1a2ebf921ebdc51b"
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
@@ -445,7 +445,7 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
-      "object": "4aad3d6a32771deb3d57616a346567df3c98ab77"
+      "object": "4e04513cbe257336ff45a5274ad6540840019f08"
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
@@ -461,11 +461,2408 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
-      "object": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+      "object": "d82db87f34fef3c021096afb246f280403c41e6c"
     },
     {
       "path": "docs/modules/cognitive.types/TECHNICAL.md",
       "object": "4b2036f93f14883eb402e983781025500dcb89f2"
     }
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+        "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "cognitive.types",
+      "owner": "cognitive-platform",
+      "deputy": "kernel-contracts",
+      "technicalGuide": "docs/modules/cognitive.types/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "build_snapshot",
+          "nativeSymbol": "build_snapshot",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/lib_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_snapshot",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "4aad3d6a32771deb3d57616a346567df3c98ab77"
+        },
+        {
+          "operation": "cognitivesnapshotkeyv1",
+          "nativeSymbol": "CognitiveSnapshotKeyV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "cognitivesnapshotkeyv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "79018c3229af7e98452154fd50d9aa6c70393b41"
+        },
+        {
+          "operation": "modalityspanrefv1",
+          "nativeSymbol": "ModalitySpanRefV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "modalityspanrefv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4"
+        },
+        {
+          "operation": "memoryeventv1",
+          "nativeSymbol": "MemoryEventV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memoryeventv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4"
+        },
+        {
+          "operation": "crossmodalbindingv1",
+          "nativeSymbol": "CrossModalBindingV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "crossmodalbindingv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4"
+        },
+        {
+          "operation": "engramnodev1",
+          "nativeSymbol": "EngramNodeV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "engramnodev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "synapsev1",
+          "nativeSymbol": "SynapseV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "synapsev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "memorycuev1",
+          "nativeSymbol": "MemoryCueV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memorycuev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "recallpacketv1",
+          "nativeSymbol": "RecallPacketV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "recallpacketv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "outcomesignalv1",
+          "nativeSymbol": "OutcomeSignalV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "outcomesignalv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "replayselectionreceiptv1",
+          "nativeSymbol": "ReplaySelectionReceiptV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "replayselectionreceiptv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "plasticitybatchv1",
+          "nativeSymbol": "PlasticityBatchV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "plasticitybatchv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "topologyproposalv1",
+          "nativeSymbol": "TopologyProposalV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "topologyproposalv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "forgetpropagationreceiptv1",
+          "nativeSymbol": "ForgetPropagationReceiptV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "forgetpropagationreceiptv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "operation": "canonical_wire_v1",
+          "nativeSymbol": "CognitiveContractV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/wire.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "canonical_wire_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+        },
+        {
+          "operation": "memory_cell_manifest_v1",
+          "nativeSymbol": "MemoryCellManifestV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+          "state": "source_implemented_shadow_only_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memory_cell_manifest_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+        },
+        {
+          "operation": "memory_cell_tick_input_v1",
+          "nativeSymbol": "MemoryCellTickInputV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+          "state": "source_implemented_shadow_only_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memory_cell_tick_input_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+        },
+        {
+          "operation": "memory_cell_tick_receipt_v1",
+          "nativeSymbol": "MemoryCellTickReceiptV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+          "state": "source_implemented_shadow_only_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memory_cell_tick_receipt_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+        },
+        {
+          "operation": "memory_cell_split_proposal_v1",
+          "nativeSymbol": "MemoryCellSplitProposalV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+          "state": "source_implemented_shadow_only_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memory_cell_split_proposal_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Run exact-head package/all-target/strict-clippy and deterministic synthetic-merge qualification for this exact candidate.",
+        "Migrate registered consumers through explicit canonical V1 adapters; registry projection alone is not native consumer convergence.",
+        "Bind authenticated production consumers to the exact registered V1 wire schemas before changing product-composition claims."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "sourceBaseSemantics": "legacy_registry_baseline_only_not_exact_head_evidence",
+      "nativeConsumerState": "registry_bound_shadow_migration",
+      "authenticatedProductCompositionState": "not_composed",
+      "canonicalTypeSource": "codex-rs/hepta-cognitive-types",
+      "canonicalWire": {
+        "version": 1,
+        "encoding": "canonical_json_utf8_sorted_object_keys_integer_only",
+        "implementation": "codex-rs/hepta-cognitive-types/src/wire.rs",
+        "denyUnknownCriticalFields": true
+      },
+      "portSchemaBindings": {
+        "ModulePort::cognitive.types::cognitive.read": [
+          "ModalitySpanRefV1",
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::cognitive.store": [
+          "ModalitySpanRefV1",
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::knowledge.graph": [
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "EngramNodeV1",
+          "SynapseV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::learning.ledger": [
+          "MemoryEventV1",
+          "RecallPacketV1",
+          "OutcomeSignalV1",
+          "ReplaySelectionReceiptV1"
+        ]
+      },
+      "exactCandidateIdentitySource": "exact_head_and_synthetic_merge_ci_receipts",
+      "portLocalTypeBindings": {
+        "ModulePort::cognitive.types::cognitive.store": [
+          "MemoryAdmissionCandidateV1",
+          "MemoryWriteIntentV1",
+          "MemoryWriteReceiptV1"
+        ]
+      },
+      "registeredConsumerTargets": [
+        "cognitive.read",
+        "cognitive.store",
+        "memory.retrieval",
+        "compact.engine",
+        "intelligence.control"
+      ],
+      "legacyConsumerSurfacesPresent": [
+        "cognitive.read: MemoryRecord/CognitiveSnapshot compatibility surface",
+        "cognitive.store: MemoryRecord and Lane C local write contracts",
+        "memory.retrieval: generation_bound::RecallPacketV1 compatibility contract",
+        "compact.engine: MemoryRecord and Lane C compaction surface",
+        "intelligence.control: CognitiveSnapshot compatibility surface"
+      ],
+      "canonicalConsumerConvergenceProved": false,
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-cognitive-types",
+        "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+        "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+        "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/lib.rs",
+        "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/wire.rs",
+        "docs/modules/cognitive.types/TECHNICAL.md"
+      ],
+      "sourceObjects": [
+        {
+          "path": "codex-rs/hepta-cognitive-types",
+          "object": "b516a56c284823d29c86be68a56e482d64bdf691"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+          "object": "57b77218397a49969375c8b7b43bb5ccfecef151"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+          "object": "74703cfc8a593ce71f3fbc96daa50de990ad23ce"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "object": "11ba9e3062dd5e9bb99224c98dab7148421c25a4"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "object": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+          "object": "79018c3229af7e98452154fd50d9aa6c70393b41"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+          "object": "c871a5b67d0db30bf6e63800469e1731ae06cddb"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+          "object": "4aad3d6a32771deb3d57616a346567df3c98ab77"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+          "object": "4eaf9dd6f761035c79b9a0a2b20c7e8dbfd002ec"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+          "object": "287ff5a36fa5db91da998b63644649dcfd66058f"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+          "object": "49fa72cc1e100553d4ec80427ecbd27db808f034"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+          "object": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+        },
+        {
+          "path": "docs/modules/cognitive.types/TECHNICAL.md",
+          "object": "4b2036f93f14883eb402e983781025500dcb89f2"
+        }
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "cognitive.types",
+      "owner": "cognitive-platform",
+      "deputy": "kernel-contracts",
+      "technicalGuide": "docs/modules/cognitive.types/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "build_snapshot",
+          "nativeSymbol": "build_snapshot",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/lib_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_snapshot",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "cognitivesnapshotkeyv1",
+          "nativeSymbol": "CognitiveSnapshotKeyV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "cognitivesnapshotkeyv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "modalityspanrefv1",
+          "nativeSymbol": "ModalitySpanRefV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "modalityspanrefv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "memoryeventv1",
+          "nativeSymbol": "MemoryEventV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memoryeventv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "crossmodalbindingv1",
+          "nativeSymbol": "CrossModalBindingV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "crossmodalbindingv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "engramnodev1",
+          "nativeSymbol": "EngramNodeV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "engramnodev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "synapsev1",
+          "nativeSymbol": "SynapseV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "synapsev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "memorycuev1",
+          "nativeSymbol": "MemoryCueV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "memorycuev1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "recallpacketv1",
+          "nativeSymbol": "RecallPacketV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "recallpacketv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "outcomesignalv1",
+          "nativeSymbol": "OutcomeSignalV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "outcomesignalv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "replayselectionreceiptv1",
+          "nativeSymbol": "ReplaySelectionReceiptV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "replayselectionreceiptv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "plasticitybatchv1",
+          "nativeSymbol": "PlasticityBatchV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "plasticitybatchv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "topologyproposalv1",
+          "nativeSymbol": "TopologyProposalV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "topologyproposalv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "forgetpropagationreceiptv1",
+          "nativeSymbol": "ForgetPropagationReceiptV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "forgetpropagationreceiptv1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "canonical_wire_v1",
+          "nativeSymbol": "CognitiveContractV1",
+          "sourcePath": "codex-rs/hepta-cognitive-types/src/wire.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "canonical_wire_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Run exact-head package/all-target/strict-clippy and deterministic synthetic-merge qualification for this exact candidate.",
+        "Migrate registered consumers through explicit canonical V1 adapters; registry projection alone is not native consumer convergence.",
+        "Bind authenticated production consumers to the exact registered V1 wire schemas before changing product-composition claims."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "sourceBaseSemantics": "legacy_registry_baseline_only_not_exact_head_evidence",
+      "nativeConsumerState": "registry_bound_shadow_migration",
+      "authenticatedProductCompositionState": "not_composed",
+      "canonicalTypeSource": "codex-rs/hepta-cognitive-types",
+      "canonicalWire": {
+        "version": 1,
+        "encoding": "canonical_json_utf8_sorted_object_keys_integer_only",
+        "implementation": "codex-rs/hepta-cognitive-types/src/wire.rs",
+        "denyUnknownCriticalFields": true
+      },
+      "portSchemaBindings": {
+        "ModulePort::cognitive.types::cognitive.read": [
+          "ModalitySpanRefV1",
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::cognitive.store": [
+          "ModalitySpanRefV1",
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::knowledge.graph": [
+          "MemoryEventV1",
+          "CrossModalBindingV1",
+          "EngramNodeV1",
+          "SynapseV1",
+          "ForgetPropagationReceiptV1"
+        ],
+        "ModulePort::cognitive.types::learning.ledger": [
+          "MemoryEventV1",
+          "RecallPacketV1",
+          "OutcomeSignalV1",
+          "ReplaySelectionReceiptV1"
+        ]
+      },
+      "exactCandidateIdentitySource": "exact_head_and_synthetic_merge_ci_receipts",
+      "portLocalTypeBindings": {
+        "ModulePort::cognitive.types::cognitive.store": [
+          "MemoryAdmissionCandidateV1",
+          "MemoryWriteIntentV1",
+          "MemoryWriteReceiptV1"
+        ]
+      },
+      "registeredConsumerTargets": [
+        "cognitive.read",
+        "cognitive.store",
+        "memory.retrieval",
+        "compact.engine",
+        "intelligence.control"
+      ],
+      "legacyConsumerSurfacesPresent": [
+        "cognitive.read: MemoryRecord/CognitiveSnapshot compatibility surface",
+        "cognitive.store: MemoryRecord and Lane C local write contracts",
+        "memory.retrieval: generation_bound::RecallPacketV1 compatibility contract",
+        "compact.engine: MemoryRecord and Lane C compaction surface",
+        "intelligence.control: CognitiveSnapshot compatibility surface"
+      ],
+      "canonicalConsumerConvergenceProved": false
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current contracts and MemoryCell projection remain intact. Explicit Source contract/adapter and memory snapshot nominal definitions do not alias a different current schema.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "build_snapshot",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/lib.rs",
+        "originalNativeSymbol": "build_snapshot",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+            "mode": "100644",
+            "blob": "4e04513cbe257336ff45a5274ad6540840019f08",
+            "sha256": "081021dad038d44db133d73079ce078d362567ce3204516b1a2823b46c8dee79",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+                "mode": "100644",
+                "blob": "4eaf9dd6f761035c79b9a0a2b20c7e8dbfd002ec",
+                "sha256": "5a39388ec6e13a652c39b54a3e83c39d45259a107064b160b03f78a9b608294a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+            "mode": "100644",
+            "blob": "4e04513cbe257336ff45a5274ad6540840019f08",
+            "sha256": "081021dad038d44db133d73079ce078d362567ce3204516b1a2823b46c8dee79",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "cognitivesnapshotkeyv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+        "originalNativeSymbol": "CognitiveSnapshotKeyV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+            "mode": "100644",
+            "blob": "4e4f2fa40b6809c4482087cd1a2ebf921ebdc51b",
+            "sha256": "31f50d4ee4a533ea8ad2ec2b59193d2d9594bcb31a87eb856279a694e2290623",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveSnapshotKeyV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+                "mode": "100644",
+                "blob": "c871a5b67d0db30bf6e63800469e1731ae06cddb",
+                "sha256": "c5bd417470869a284c4f5b1ecf455f1f0ba72c84c1629debeba1e9cc9d6c7f8a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+            "mode": "100644",
+            "blob": "4e4f2fa40b6809c4482087cd1a2ebf921ebdc51b",
+            "sha256": "31f50d4ee4a533ea8ad2ec2b59193d2d9594bcb31a87eb856279a694e2290623",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveSnapshotKeyV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "modalityspanrefv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "ModalitySpanRefV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ModalitySpanRefV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ModalitySpanRefV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "memoryeventv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "MemoryEventV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryEventV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryEventV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "crossmodalbindingv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "CrossModalBindingV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CrossModalBindingV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CrossModalBindingV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 5,
+        "operation": "engramnodev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "EngramNodeV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "EngramNodeV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "EngramNodeV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 6,
+        "operation": "synapsev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "SynapseV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SynapseV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SynapseV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 7,
+        "operation": "memorycuev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "MemoryCueV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCueV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCueV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 8,
+        "operation": "recallpacketv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "RecallPacketV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "RecallPacketV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "RecallPacketV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 9,
+        "operation": "outcomesignalv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "OutcomeSignalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "OutcomeSignalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "OutcomeSignalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 10,
+        "operation": "replayselectionreceiptv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "ReplaySelectionReceiptV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ReplaySelectionReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ReplaySelectionReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 11,
+        "operation": "plasticitybatchv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "PlasticityBatchV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlasticityBatchV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlasticityBatchV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 12,
+        "operation": "topologyproposalv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "TopologyProposalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "TopologyProposalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "TopologyProposalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 13,
+        "operation": "forgetpropagationreceiptv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "ForgetPropagationReceiptV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ForgetPropagationReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ForgetPropagationReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 14,
+        "operation": "canonical_wire_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/wire.rs",
+        "originalNativeSymbol": "CognitiveContractV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+            "mode": "100644",
+            "blob": "d82db87f34fef3c021096afb246f280403c41e6c",
+            "sha256": "d41ef8bfe899b7327a77d3c75102244f05ed872cd15402fe1570267749f0ac1b",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveContractV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+                "mode": "100644",
+                "blob": "f5617b8a391f83692b670114d90a2c8c7b7854ba",
+                "sha256": "ec02763f2702640254d827b3db0671e5faf1f2ad988bad13b4a68d0c43a98cf8",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+            "mode": "100644",
+            "blob": "d82db87f34fef3c021096afb246f280403c41e6c",
+            "sha256": "d41ef8bfe899b7327a77d3c75102244f05ed872cd15402fe1570267749f0ac1b",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveContractV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 15,
+        "operation": "memory_cell_manifest_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+        "originalNativeSymbol": "MemoryCellManifestV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellManifestV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+                "mode": "100644",
+                "blob": "49fa72cc1e100553d4ec80427ecbd27db808f034",
+                "sha256": "4bcea25fc51b21a9e814f4315aabb6eea0f4ea89387d1dad29fd4b4be1f43794",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellManifestV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 16,
+        "operation": "memory_cell_tick_input_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+        "originalNativeSymbol": "MemoryCellTickInputV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellTickInputV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+                "mode": "100644",
+                "blob": "49fa72cc1e100553d4ec80427ecbd27db808f034",
+                "sha256": "4bcea25fc51b21a9e814f4315aabb6eea0f4ea89387d1dad29fd4b4be1f43794",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellTickInputV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 17,
+        "operation": "memory_cell_tick_receipt_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+        "originalNativeSymbol": "MemoryCellTickReceiptV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellTickReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+                "mode": "100644",
+                "blob": "49fa72cc1e100553d4ec80427ecbd27db808f034",
+                "sha256": "4bcea25fc51b21a9e814f4315aabb6eea0f4ea89387d1dad29fd4b4be1f43794",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellTickReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 18,
+        "operation": "memory_cell_split_proposal_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+        "originalNativeSymbol": "MemoryCellSplitProposalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellSplitProposalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+                "mode": "100644",
+                "blob": "49fa72cc1e100553d4ec80427ecbd27db808f034",
+                "sha256": "4bcea25fc51b21a9e814f4315aabb6eea0f4ea89387d1dad29fd4b4be1f43794",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+            "mode": "100644",
+            "blob": "287ff5a36fa5db91da998b63644649dcfd66058f",
+            "sha256": "309a63176acfc02afb7f1be06a880d349e84508210394689c9a6607c1df56d42",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCellSplitProposalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "build_snapshot",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/lib.rs",
+        "originalNativeSymbol": "build_snapshot",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+            "mode": "100644",
+            "blob": "4e04513cbe257336ff45a5274ad6540840019f08",
+            "sha256": "081021dad038d44db133d73079ce078d362567ce3204516b1a2823b46c8dee79",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_snapshot",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+                "mode": "100644",
+                "blob": "4eaf9dd6f761035c79b9a0a2b20c7e8dbfd002ec",
+                "sha256": "5a39388ec6e13a652c39b54a3e83c39d45259a107064b160b03f78a9b608294a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "cognitivesnapshotkeyv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+        "originalNativeSymbol": "CognitiveSnapshotKeyV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+            "mode": "100644",
+            "blob": "4e4f2fa40b6809c4482087cd1a2ebf921ebdc51b",
+            "sha256": "31f50d4ee4a533ea8ad2ec2b59193d2d9594bcb31a87eb856279a694e2290623",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveSnapshotKeyV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+                "mode": "100644",
+                "blob": "c871a5b67d0db30bf6e63800469e1731ae06cddb",
+                "sha256": "c5bd417470869a284c4f5b1ecf455f1f0ba72c84c1629debeba1e9cc9d6c7f8a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "modalityspanrefv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "ModalitySpanRefV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ModalitySpanRefV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "memoryeventv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "MemoryEventV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryEventV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "crossmodalbindingv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "originalNativeSymbol": "CrossModalBindingV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+            "mode": "100644",
+            "blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+            "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CrossModalBindingV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 5,
+        "operation": "engramnodev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "EngramNodeV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "EngramNodeV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 6,
+        "operation": "synapsev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "SynapseV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SynapseV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 7,
+        "operation": "memorycuev1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "MemoryCueV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "MemoryCueV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 8,
+        "operation": "recallpacketv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "RecallPacketV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "RecallPacketV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 9,
+        "operation": "outcomesignalv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "OutcomeSignalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "OutcomeSignalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 10,
+        "operation": "replayselectionreceiptv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "ReplaySelectionReceiptV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ReplaySelectionReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 11,
+        "operation": "plasticitybatchv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "PlasticityBatchV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PlasticityBatchV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 12,
+        "operation": "topologyproposalv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "TopologyProposalV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "TopologyProposalV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 13,
+        "operation": "forgetpropagationreceiptv1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "originalNativeSymbol": "ForgetPropagationReceiptV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+            "mode": "100644",
+            "blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+            "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "ForgetPropagationReceiptV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 14,
+        "operation": "canonical_wire_v1",
+        "originalSourcePath": "codex-rs/hepta-cognitive-types/src/wire.rs",
+        "originalNativeSymbol": "CognitiveContractV1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+            "mode": "100644",
+            "blob": "d82db87f34fef3c021096afb246f280403c41e6c",
+            "sha256": "d41ef8bfe899b7327a77d3c75102244f05ed872cd15402fe1570267749f0ac1b",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "CognitiveContractV1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+                "mode": "100644",
+                "blob": "5fed0b578c8e6a3409c3f97ac8d218c46e7f181c",
+                "sha256": "008d7d1ee73116b5d2caffdff7791485bb2c2b000afb9ee84b6b78f3cebdb28a",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+                "mode": "100644",
+                "blob": "f5617b8a391f83692b670114d90a2c8c7b7854ba",
+                "sha256": "ec02763f2702640254d827b3db0671e5faf1f2ad988bad13b4a68d0c43a98cf8",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
   ]
 }

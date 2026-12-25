@@ -1,10 +1,15 @@
 #![cfg(target_os = "windows")]
 
+// Retained elevated case names identify the original tests. Their positive
+// I/O and lifecycle stage now uses the explicit ordinary fixture after checking
+// the real production entry's typed refusal. This does not qualify a sandbox.
+
 #[path = "acl_setup_tests.rs"]
 mod acl_setup_tests;
 
 use super::WindowsSandboxSessionRequest;
-use super::spawn_windows_sandbox_session_elevated_for_permission_profile;
+use super::lifecycle_fixture::assert_elevated_refused_then_capture_lifecycle;
+use super::lifecycle_fixture::assert_elevated_refused_then_spawn_lifecycle;
 use super::spawn_windows_sandbox_session_for_level;
 use super::spawn_windows_sandbox_session_legacy;
 use crate::ElevatedSandboxProfileCaptureRequest;
@@ -15,7 +20,6 @@ use crate::ipc_framed::read_frame;
 use crate::legacy_admission_tests::LegacySessionCase;
 use crate::legacy_admission_tests::assert_legacy_session_refused;
 use crate::run_windows_sandbox_capture;
-use crate::run_windows_sandbox_capture_for_permission_profile_elevated;
 use anyhow::Context;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
@@ -419,7 +423,7 @@ fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
             "CODEX_ELEVATED_TEST".to_string(),
             "ELEVATED-ENV-OK".to_string(),
         )]);
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+        let spawned = assert_elevated_refused_then_spawn_lifecycle(
             &permission_profile,
             workspace_roots_for(cwd.as_path()).as_slice(),
             codex_home.path(),
@@ -699,8 +703,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     );
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = run_windows_sandbox_capture_for_permission_profile_elevated(
-        ElevatedSandboxProfileCaptureRequest {
+    let result =
+        assert_elevated_refused_then_capture_lifecycle(ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
@@ -722,9 +726,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
             write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
-        },
-    )
-    .expect("run elevated capture powershell");
+        })
+        .expect("run elevated capture powershell");
     let _capture_diagnostics = FailureOnlyDiagnostics {
         emit: || {
             print_capture_failure(
@@ -846,8 +849,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let started_at = Instant::now();
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = run_windows_sandbox_capture_for_permission_profile_elevated(
-        ElevatedSandboxProfileCaptureRequest {
+    let result =
+        assert_elevated_refused_then_capture_lifecycle(ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
@@ -869,9 +872,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
             write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
-        },
-    )
-    .expect("run elevated capture powershell with cancellation");
+        })
+        .expect("run elevated capture powershell with cancellation");
     let _capture_diagnostics = FailureOnlyDiagnostics {
         emit: || {
             print_capture_failure(
@@ -956,7 +958,7 @@ async fn assert_elevated_tty_descendant_lifecycle(
     let parent_command =
         start_powershell_child(pwsh, workspace.path(), &child_command, &parent_tail);
     let permission_profile = PermissionProfile::workspace_write();
-    let mut spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+    let mut spawned = assert_elevated_refused_then_spawn_lifecycle(
         &permission_profile,
         workspace_roots_for(workspace.path()).as_slice(),
         codex_home.path(),

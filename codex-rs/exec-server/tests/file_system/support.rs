@@ -32,6 +32,8 @@ use crate::common::exec_server::test_codex_helper_paths;
 
 pub(crate) struct FileSystemContext {
     pub(crate) file_system: Arc<dyn ExecutorFileSystem>,
+    #[cfg(unix)]
+    pub(crate) remote_stable_handle_authorized_read: Option<bool>,
     _helper_paths: Option<TestCodexHelperPaths>,
     _server: Option<ExecServerHarness>,
 }
@@ -79,6 +81,8 @@ pub(crate) async fn create_file_system_context(
             )?;
             Ok(FileSystemContext {
                 file_system: Arc::new(LocalFileSystem::with_runtime_paths(runtime_paths)),
+                #[cfg(unix)]
+                remote_stable_handle_authorized_read: None,
                 _helper_paths: Some(helper_paths),
                 _server: None,
             })
@@ -87,8 +91,14 @@ pub(crate) async fn create_file_system_context(
             let server = exec_server().await?;
             let environment =
                 Environment::create_for_tests(Some(server.websocket_url().to_string()))?;
+            #[cfg(unix)]
+            let info = environment.info().await?;
             Ok(FileSystemContext {
                 file_system: environment.get_filesystem(),
+                #[cfg(unix)]
+                remote_stable_handle_authorized_read: Some(
+                    info.capabilities.stable_handle_authorized_read,
+                ),
                 _helper_paths: None,
                 _server: Some(server),
             })
@@ -102,6 +112,21 @@ pub(crate) fn is_unsupported_restricted_token_host<T>(result: &std::io::Result<T
         err.to_string()
             .contains("windows sandbox failed: CreateRestrictedToken failed: 87")
     })
+}
+
+#[cfg(windows)]
+pub(crate) fn assert_legacy_windows_sandbox_unavailable<T>(result: &std::io::Result<T>) {
+    let error = result
+        .as_ref()
+        .err()
+        .expect("legacy Windows sandbox admission must refuse the request");
+    assert_eq!(error.kind(), std::io::ErrorKind::Other);
+    assert!(
+        error.to_string().ends_with(
+            "windows sandbox failed: legacy Windows sandbox isolation is unavailable: ambient parent FILE_DELETE_CHILD can bypass deletion boundaries; no qualified replacement preserves this read policy"
+        ),
+        "unexpected filesystem error: {error}"
+    );
 }
 
 pub(crate) fn absolute_path(path: std::path::PathBuf) -> AbsolutePathBuf {
@@ -143,8 +168,7 @@ pub(crate) fn workspace_write_sandbox(
     writable_root: std::path::PathBuf,
 ) -> FileSystemSandboxContext {
     let writable_root = absolute_path(writable_root);
-    // Keep the runtime policy aligned with the legacy workspace-write projection used by the
-    // unelevated restricted-token preflight.
+    // Keep the workspace-write policy while exercising legacy admission refusal.
     let policy = FileSystemSandboxPolicy::restricted(vec![
         FileSystemSandboxEntry::new(
             FileSystemPath::Special {
@@ -170,8 +194,7 @@ pub(crate) fn workspace_write_sandbox(
 
 fn sandbox_context(mut entries: Vec<FileSystemSandboxEntry>) -> FileSystemSandboxContext {
     if cfg!(windows) {
-        // Restricted-token sandboxing cannot enforce read restrictions, so leave the root
-        // readable while exercising the requested write restrictions.
+        // Preserve the readable-root policy used by the legacy refusal assertions.
         entries.push(FileSystemSandboxEntry::new(
             FileSystemPath::Special {
                 value: FileSystemSpecialPath::Root,

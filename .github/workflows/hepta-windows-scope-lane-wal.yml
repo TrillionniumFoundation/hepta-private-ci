@@ -1,6 +1,26 @@
 name: Hepta Windows scope-lane WAL recovery
 
 on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-control-plane/src/scope_lane_wal.rs"
+      - "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs"
+      - "codex-rs/hepta-control-plane/src/scope_lane_wal_source16d_tests.rs"
+      - "codex-rs/hepta-control-plane/Cargo.toml"
+      - "codex-rs/hepta-control-plane/src/lib.rs"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/rust-toolchain.toml"
+      - "codex-rs/Cargo.lock"
+      - ".github/workflows/hepta-windows-scope-lane-wal.yml"
+      - "codex-rs/utils/path-utils/**"
+      - "codex-rs/network-proxy/**"
+      - "codex-rs/.config/nextest.toml"
+      - ".github/actions/setup-ci/**"
+      - ".github/scripts/run_windows_private_state.py"
+      - ".github/scripts/test_windows_private_state_gate.py"
+      - "scripts/run-nextest.py"
+      - "scripts/just-shell.py"
+      - "justfile"
   workflow_call:
   workflow_dispatch:
 
@@ -8,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: hepta-windows-scope-wal-${{ github.event.pull_request.number || github.ref }}
+  group: hepta-windows-scope-wal-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,12 +40,12 @@ jobs:
         include:
           - runner: windows-latest
             target: x86_64-pc-windows-msvc
-            nextest: 0.9.103
+            nextest: 0.9.146
           - runner: windows-11-arm
             target: aarch64-pc-windows-msvc
-            nextest: 0.9.111
+            nextest: 0.9.146
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 40
+    timeout-minutes: 70
     defaults:
       run:
         working-directory: codex-rs
@@ -79,12 +99,30 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           cargo metadata --locked --no-deps --format-version 1 > /dev/null
 
+      - name: Verify original x64 Cargo identity and metadata
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: bash
+        working-directory: .
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          rustc --version
+          cargo metadata --manifest-path codex-rs/Cargo.toml --locked --no-deps --format-version 1 > /dev/null
       - name: Run native Windows scope-lane WAL recovery
         run: >-
           just test --locked --target ${{ matrix.target }}
           --lib -p codex-hepta-control-plane scope_lane_wal
           --test-threads 1 --retries 0 --no-tests fail
 
+      - name: Run original x64 Cargo scope-lane WAL crash recovery
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: bash
+        working-directory: .
+        run: |
+          set -euo pipefail
+          cargo test --manifest-path codex-rs/Cargo.toml --locked --lib -p codex-hepta-control-plane scope_lane_wal -- --test-threads=1
       - name: Verify native private-state gate failure semantics
         run: python ../.github/scripts/test_windows_private_state_gate.py
 
@@ -107,9 +145,24 @@ jobs:
       - name: Check control-plane source formatting
         run: cargo fmt --package codex-hepta-control-plane -- --check
 
+      - name: Check original x64 control-plane formatting invocation
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: bash
+        working-directory: .
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-control-plane -- --check
       - name: Confirm checkout unchanged
         if: always() && !cancelled()
         run: |
           set -euo pipefail
           git diff --exit-code HEAD --
           git diff --cached --exit-code HEAD --
+      - name: Confirm original x64 checkout remains unchanged
+        if: always() && matrix.target == 'x86_64-pc-windows-msvc'
+        shell: bash
+        working-directory: .
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          git diff --cached --exit-code

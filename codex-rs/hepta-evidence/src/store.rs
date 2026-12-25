@@ -18,6 +18,7 @@ use sqlx::Transaction;
 
 use crate::EvidenceError;
 use crate::canonical::canonical_json;
+use crate::execution_complete_v1::verify_execution_prepared_rows;
 use crate::governance_store::decode_decision_row;
 use crate::governance_store::decode_receipt_row;
 use crate::governance_store::ensure_decision;
@@ -78,6 +79,10 @@ impl HeptaEvidenceStore {
             .await
             .map_err(classify_sqlx_error)?;
         if let Err(error) = verify_quick_check(&pool).await {
+            pool.close().await;
+            return Err(error);
+        }
+        if let Err(error) = verify_recorded_migrations_before_apply(&pool).await {
             pool.close().await;
             return Err(error);
         }
@@ -341,6 +346,54 @@ impl HeptaEvidenceStore {
     }
 }
 
+// Validate every already-recorded identity before SQLx can apply any missing
+// migration. A supported version number alone does not identify a migration:
+// an older AuthBus lineage also used slot 16 for different SQL.
+async fn verify_recorded_migrations_before_apply(pool: &SqlitePool) -> Result<(), EvidenceError> {
+    let ledger_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema
+         WHERE type = 'table' AND name = '_sqlx_migrations'",
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(classify_sqlx_error)?;
+    if ledger_count == 0 {
+        return Ok(());
+    }
+
+    let rows = sqlx::query(
+        "SELECT version, description, success, checksum
+         FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(classify_sqlx_error)?;
+    for row in rows {
+        let version: i64 = row.try_get("version").map_err(classify_sqlx_error)?;
+        let description: String = row.try_get("description").map_err(classify_sqlx_error)?;
+        let success: bool = row.try_get("success").map_err(classify_sqlx_error)?;
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(classify_sqlx_error)?;
+        let Some(migration) = MIGRATOR
+            .migrations
+            .iter()
+            .find(|migration| migration.version == version)
+        else {
+            return Err(EvidenceError::Corrupt(format!(
+                "evidence migration ledger entry {version} is not part of the current lineage"
+            )));
+        };
+        if description != migration.description.as_ref()
+            || !success
+            || checksum.as_slice() != migration.checksum.as_ref()
+        {
+            return Err(EvidenceError::Corrupt(format!(
+                "evidence migration ledger entry {version} does not match the current lineage"
+            )));
+        }
+    }
+    Ok(())
+}
+
 async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
     verify_current_migration_ledger(pool).await?;
     verify_schema_manifest(pool).await?;
@@ -348,6 +401,7 @@ async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
     verify_provider_host_bindings(pool).await?;
     verify_provider_ephemeral_input_projection(pool).await?;
     verify_provider_effect_rows(pool).await?;
+    verify_execution_prepared_rows(pool).await?;
     verify_qualification_evidence_rows(pool).await?;
     verify_foreign_keys(pool).await
 }

@@ -26,6 +26,14 @@ def smoke_step():
     return textwrap.dedent(script), overrides
 
 
+def pin_step():
+    workflow = (ROOT / ".github/workflows/v8-canary.yml").read_text()
+    step = workflow.split("      - name: Pin installed Cargo binary\n", 1)[1].split(
+        "\n      - name:", 1
+    )[0]
+    return textwrap.dedent(step.split("        run: |\n", 1)[1])
+
+
 class V8SmokeToolchainTests(unittest.TestCase):
     def invoke(
         self,
@@ -37,6 +45,8 @@ class V8SmokeToolchainTests(unittest.TestCase):
         exit_code=0,
         workspace_channel="1.99.0",
         seed_target_cache=False,
+        cargo_channel=None,
+        rustc_channel=None,
     ):
         with TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -91,8 +101,11 @@ class V8SmokeToolchainTests(unittest.TestCase):
             cargo.write_text(
                 f"#!{sys.executable}\n"
                 "import json,os,pathlib,sys\n"
+                "if sys.argv[1:] == ['--version']:\n"
+                "    print('cargo ' + os.environ['SPY_CARGO_CHANNEL'] + ' (fixture)')\n"
+                "    sys.exit(0)\n"
                 "keys=('RUSTUP_TOOLCHAIN','CARGO_TARGET_DIR','RUSTY_V8_ARCHIVE',"
-                "'RUSTY_V8_SRC_BINDING_PATH')\n"
+                "'RUSTY_V8_SRC_BINDING_PATH','RUSTC','RUSTY_V8_EXPECT_SANDBOX')\n"
                 "record={'args':sys.argv[1:],'cwd':os.getcwd(),"
                 "'env':{k:os.environ.get(k) for k in keys}}\n"
                 "target=pathlib.Path(os.environ['CARGO_TARGET_DIR'])\n"
@@ -104,6 +117,14 @@ class V8SmokeToolchainTests(unittest.TestCase):
                 "sys.exit(int(os.environ['SPY_EXIT']))\n"
             )
             cargo.chmod(0o755)
+            rustc = binary_dir / "rustc"
+            rustc.write_text(
+                f"#!{sys.executable}\n"
+                "import os,sys\n"
+                "assert sys.argv[1:] == ['--version']\n"
+                "print('rustc ' + os.environ['SPY_RUSTC_CHANNEL'] + ' (fixture)')\n"
+            )
+            rustc.chmod(0o755)
             script, overrides = smoke_step()
             env = dict(
                 os.environ,
@@ -113,6 +134,9 @@ class V8SmokeToolchainTests(unittest.TestCase):
                 RUNNER_TEMP=str(temporary),
                 GITHUB_WORKSPACE=str(root),
                 CARGO_WORKSPACE_TOOLCHAIN=str(cargo),
+                RUSTC_WORKSPACE_TOOLCHAIN=str(rustc),
+                SPY_CARGO_CHANNEL=cargo_channel or workspace_channel,
+                SPY_RUSTC_CHANNEL=rustc_channel or workspace_channel,
                 RUSTUP_TOOLCHAIN="1.91.0",
                 SPY_DEPENDENCY=str(dependency),
                 SPY_OUTPUT=str(output),
@@ -203,6 +227,106 @@ class V8SmokeToolchainTests(unittest.TestCase):
                 self.assertTrue(record["other_compiler_cache_preserved"])
                 self.assertEqual(record["env"]["RUSTUP_TOOLCHAIN"], channel)
                 self.assertEqual(record["dependency_toolchain"], channel)
+
+    def test_actual_shell_rejects_mismatched_cargo_before_invoking_smoke(self):
+        result, record = self.invoke(
+            "x86_64-unknown-linux-gnu", "x86_64", "true", cargo_channel="1.91.0"
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIsNone(record)
+        self.assertIn("differ from workspace", result.stdout)
+
+    def test_actual_shell_rejects_mismatched_rustc_before_invoking_smoke(self):
+        result, record = self.invoke(
+            "x86_64-unknown-linux-gnu", "x86_64", "false", rustc_channel="1.91.0"
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIsNone(record)
+        self.assertIn("differ from workspace", result.stdout)
+
+    def test_actual_shell_rejects_unpinned_workspace_channel(self):
+        result, record = self.invoke(
+            "x86_64-unknown-linux-gnu", "x86_64", "true", workspace_channel="stable"
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIsNone(record)
+        self.assertIn("explicit stable workspace toolchain version", result.stdout)
+
+    def test_actual_shell_binds_the_matching_compiler_and_exact_sandbox_expectation(
+        self,
+    ):
+        for sandbox in ("false", "true"):
+            with self.subTest(sandbox=sandbox):
+                result, record = self.invoke(
+                    "x86_64-unknown-linux-gnu", "x86_64", sandbox
+                )
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertTrue(record["env"]["RUSTC"].endswith("/rustc"))
+                self.assertEqual(record["env"]["RUSTY_V8_EXPECT_SANDBOX"], sandbox)
+
+    def invoke_pin(self, *, missing=None):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "codex-rs").mkdir()
+            binary_dir = root / "bin"
+            binary_dir.mkdir()
+            tools = {name: binary_dir / name for name in ("cargo", "rustc")}
+            for name, path in tools.items():
+                if name != missing:
+                    path.write_text("#!/bin/sh\nexit 0\n")
+                    path.chmod(0o755)
+            rustup = binary_dir / "rustup"
+            rustup.write_text(
+                f"#!{sys.executable}\n"
+                "import os,sys\n"
+                "args=sys.argv[1:]\n"
+                "if args == ['show','active-toolchain']:\n"
+                "    assert 'RUSTUP_TOOLCHAIN' not in os.environ\n"
+                "    print('1.99.0-fixture-host (workspace override)')\n"
+                "else:\n"
+                "    assert args[:3] == ['which','--toolchain','1.99.0-fixture-host']\n"
+                "    assert len(args) == 4 and args[3] in ('cargo','rustc')\n"
+                "    print(os.environ['PIN_' + args[3].upper()])\n"
+            )
+            rustup.chmod(0o755)
+            output = root / "environment"
+            env = dict(
+                os.environ,
+                PATH=f"{binary_dir}{os.pathsep}{os.environ['PATH']}",
+                GITHUB_ENV=str(output),
+                RUSTUP_TOOLCHAIN="1.91.0",
+                PIN_CARGO=str(tools["cargo"]),
+                PIN_RUSTC=str(tools["rustc"]),
+            )
+            result = subprocess.run(
+                ["bash", "--noprofile", "--norc", "-c", pin_step()],
+                cwd=root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            observed = output.read_text() if output.exists() else ""
+            expected = (
+                f"CARGO_WORKSPACE_TOOLCHAIN={tools['cargo']}\n"
+                f"RUSTC_WORKSPACE_TOOLCHAIN={tools['rustc']}\n"
+            )
+            return result, observed, expected
+
+    def test_pin_publishes_both_executables_from_the_exact_workspace_toolchain(self):
+        result, observed, expected = self.invoke_pin()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(observed, expected)
+
+    def test_pin_rejects_missing_cargo_without_publishing_environment(self):
+        result, observed, _ = self.invoke_pin(missing="cargo")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(observed, "")
+
+    def test_pin_rejects_missing_rustc_without_publishing_environment(self):
+        result, observed, _ = self.invoke_pin(missing="rustc")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(observed, "")
 
 
 if __name__ == "__main__":

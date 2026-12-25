@@ -37,6 +37,7 @@ pub struct AgentdNativeMemoryRegistrationV1 {
     ndu: Arc<Mutex<NduAuthenticatedOwnerV1>>,
     clock: Arc<dyn NativeMemoryTickClockV1>,
     host: OnceLock<Arc<AgentdNativeMemoryHostV1>>,
+    process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
 }
 
 /// Installed factory bound to one live runtime. A later ObjectiveStart can be
@@ -45,6 +46,7 @@ pub struct AgentdNativeMemoryHostV1 {
     context: Arc<AgentdNativeMemoryContextHostV1>,
     writer: Arc<AgentdProductionWriterHost>,
     pub(crate) lifecycle: Arc<NativeMemoryFactoryLifecycle>,
+    process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
 }
 
 /// One source and pinned decoder supplied by the embedding host. The factory
@@ -65,7 +67,22 @@ impl AgentdNativeMemoryRegistrationV1 {
             ndu,
             clock,
             host: OnceLock::new(),
+            process_profile: crate::native_memory_process::NativeMemoryProcessProfile::Current,
         }
+    }
+
+    /// Explicit original process policy: a private receipt directory, an allowlisted
+    /// worker environment, and owned Unix group cleanup. This grants no admission,
+    /// read, model result or delivery authority. Unsupported platforms refuse before
+    /// process I/O; the ordinary constructor retains the current platform behavior.
+    pub fn new_source16d_process_v1(
+        ndu: Arc<Mutex<NduAuthenticatedOwnerV1>>,
+        clock: Arc<dyn NativeMemoryTickClockV1>,
+    ) -> Self {
+        let mut registration = Self::new(ndu, clock);
+        registration.process_profile =
+            crate::native_memory_process::NativeMemoryProcessProfile::Source16d;
+        registration
     }
 
     pub fn host(&self) -> Result<Arc<AgentdNativeMemoryHostV1>, NativeMemoryError> {
@@ -122,6 +139,7 @@ impl AgentdNativeMemoryRegistrationV1 {
                 context,
                 writer,
                 lifecycle,
+                process_profile: self.process_profile,
             }))
             .map_err(|_| reject("native memory registration was already installed"))?;
         Ok(lifetime)
@@ -212,6 +230,7 @@ impl AgentdNativeMemoryHostV1 {
         let writer = Arc::clone(&self.writer);
         let lifecycle = Arc::clone(&self.lifecycle);
         let signed_grant = signed_grant.clone();
+        let process_profile = self.process_profile;
         let (sender, receiver) = oneshot::channel();
         permit.begin_admission();
         self.lifecycle.submit_enrollment(permit, async move {
@@ -219,11 +238,12 @@ impl AgentdNativeMemoryHostV1 {
                 let context = prepared.authorize(&signed_grant)?;
                 let cancellation = host_context.cancellation.child_token();
                 let pending = cancellation.clone().drop_guard();
-                let cell = AgentdNativeMemoryCell::from_registered_source(
+                let cell = AgentdNativeMemoryCell::from_registered_source_with_process_profile(
                     writer.writer(),
                     source,
                     &query,
                     cancellation,
+                    process_profile,
                 )
                 .await?;
                 let owner = match format {

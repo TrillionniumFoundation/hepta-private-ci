@@ -337,3 +337,58 @@ fn memoized_shared_descendants_preserve_graph_depth_limit() {
         }
     }
 }
+
+#[test]
+fn memoized_shared_tail_cannot_hide_excessive_graph_depth() {
+    // The first legal route has 64 edges; the second has 65. A cache hit on
+    // the shared tail must not make the second route pass the depth bound.
+    let mut nodes = BTreeMap::new();
+    for index in 0..64 {
+        let next = index + 1;
+        let node = if index == 63 {
+            terminal(1.0)
+        } else {
+            SngrGraphNodeShadowV1::Chance {
+                outcomes: vec![chance(&format!("a-{next:02}"), /*probability*/ 1.0)],
+            }
+        };
+        nodes.insert(format!("a-{index:02}"), node);
+    }
+    nodes.insert(
+        "z-long".to_owned(),
+        SngrGraphNodeShadowV1::Chance {
+            outcomes: vec![chance("a-00", /*probability*/ 1.0)],
+        },
+    );
+    nodes.insert(
+        "z-root".to_owned(),
+        SngrGraphNodeShadowV1::Chance {
+            outcomes: vec![
+                chance("a-00", /*probability*/ 0.5),
+                chance("z-long", /*probability*/ 0.5),
+            ],
+        },
+    );
+    let graph = SngrGraphShadowV1 {
+        root: "z-root".to_owned(),
+        nodes,
+        legal_actions: BTreeSet::new(),
+    };
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::Depth)
+    );
+}
+
+#[test]
+fn unused_legal_action_mask_cannot_exceed_graph_resource_bound() {
+    let graph = SngrGraphShadowV1 {
+        root: "root".to_owned(),
+        nodes: BTreeMap::from([("root".to_owned(), terminal(0.0))]),
+        legal_actions: (0..1025).map(|index| format!("unused-{index}")).collect(),
+    };
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::GraphSize)
+    );
+}

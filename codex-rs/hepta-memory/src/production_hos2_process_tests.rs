@@ -261,3 +261,6 @@ async fn killed_owner_recovers_proof_boundaries_without_resending_unknown_d() ->
     }
     Ok(())
 }
+
+#[path = "production_hos2_process_source16d_tests.rs"]
+mod source16d_tests;

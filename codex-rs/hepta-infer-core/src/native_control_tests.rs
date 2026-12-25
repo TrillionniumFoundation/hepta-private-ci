@@ -773,14 +773,12 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
     std::fs::remove_file(location).unwrap();
 }
 
-#[cfg(feature = "qualification-owned-file-read")]
 #[path = "native_prepared_input_v2_tests.rs"]
 mod prepared_input_v2;
 
 #[path = "native_incremental_tests.rs"]
 mod incremental;
 
-#[cfg(feature = "qualification-owned-file-read")]
 #[path = "native_usage_tests.rs"]
 mod usage;
 
@@ -1137,3 +1135,76 @@ fn unsafe_dispatch_rejection_reconciles_to_terminal_after_reopen() {
 
 #[path = "native_growth_tests.rs"]
 mod growth;
+
+#[test]
+fn journal_byte_budget_source_preflight_rejects_before_append_and_replay_checks_actual_bytes() {
+    use std::io::Write;
+    let path = path("byte-budget");
+    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    start(&mut control, "r1");
+    let mut observed = output(NativeRunStatus::Completed, Some(0));
+    observed.output = "x".repeat(1024 * 1024);
+    control.settle_native("r1", observed.clone()).unwrap();
+    let amount = super::super::MAX_JOURNAL_BYTES - control.file.metadata().unwrap().len();
+    let padding = vec![b'\n'; 1024 * 1024];
+    let mut remaining = amount;
+    while remaining > 0 {
+        let bytes = remaining.min(padding.len() as u64) as usize;
+        control.file.write_all(&padding[..bytes]).unwrap();
+        remaining -= bytes as u64;
+    }
+    control.file.flush().unwrap();
+    control.file.sync_all().unwrap();
+    control.journal_bytes = control.file.metadata().unwrap().len();
+    for tokens in 0..128 {
+        observed.observed_output_tokens = Some(tokens);
+        let before = control.native_record("r1").unwrap().clone();
+        let bytes_before = std::fs::metadata(&path).unwrap().len();
+        let frame = format!(
+            "{JOURNAL_PREFIX}{}\n",
+            serde_json::to_string(&Event::Observe {
+                protected_output: None,
+                request_id: "r1".to_string(),
+                output: observed.clone(),
+            })
+            .unwrap()
+        );
+        // Preserve the source nonmutating capacity preflight. The separate
+        // current case also checks rejection through the real append API.
+        match control.ensure_append_capacity(&frame, control.generation.reserved_bytes().unwrap()) {
+            Ok(_) => continue,
+            Err(error) => {
+                assert_eq!(error, Error::CapacityExceeded);
+                assert_eq!(control.native_record("r1"), Some(&before));
+                assert_eq!(std::fs::metadata(&path).unwrap().len(), bytes_before);
+                assert!(bytes_before > super::super::MAX_JOURNAL_BYTES / 2);
+                break;
+            }
+        }
+    }
+    let expected = control.native_record("r1").unwrap().clone();
+    drop(control);
+    let control = DurableInferenceControl::open(&path, 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&expected));
+    drop(control);
+    // A syntactically valid extra observation still exceeds the total budget.
+    let event = Event::Observe {
+        protected_output: None,
+        request_id: "r1".to_string(),
+        output: observed,
+    };
+    let json = serde_json::to_string(&event).unwrap();
+    let mut file = std::fs::OpenOptions::new()
+        .append(true)
+        .open(&path)
+        .unwrap();
+    writeln!(file, "{JOURNAL_PREFIX}{json}").unwrap();
+    drop(file);
+    let oversized_bytes = std::fs::metadata(&path).unwrap().len();
+    assert!(matches!(
+        DurableInferenceControl::open(&path, 8),
+        Err(Error::CapacityExceeded)
+    ));
+    assert_eq!(std::fs::metadata(&path).unwrap().len(), oversized_bytes);
+    std::fs::remove_file(path).unwrap();
+}

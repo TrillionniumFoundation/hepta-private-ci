@@ -146,6 +146,7 @@ impl LearningArtifactOwnerService {
                 .original_preparation_fenced
                 .load(std::sync::atomic::Ordering::Acquire)
             && self.original_preparation_active.is_none()
+            && (!self.is_source16d_profile() || self.require_original_withdrawal().is_ok())
     }
 
     /// True only when this owner actually uses and has synchronized the local

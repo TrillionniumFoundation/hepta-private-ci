@@ -204,7 +204,11 @@ fn exact_exit_survives_cleanup_failure_without_repolling_or_resignalling() -> Re
             // is retryable. Keep that outcome on the retained runtime owner.
             assert_eq!(
                 (
-                    slot.restart_exhausted,
+                    !crate::restart_budget::restart_available(
+                        run_root,
+                        config.restart_max_attempts,
+                        config.restart_window,
+                    )?,
                     slot.restart_attempt,
                     slot.restart_pending,
                     slot.restart_not_before,
@@ -296,7 +300,11 @@ fn exact_exit_survives_cleanup_failure_without_repolling_or_resignalling() -> Re
         // and it is not reported repeatedly after the owner retires.
         supervisor.tick_slot(&agent, &mut slot, now)?;
         if let Some(bytes) = exhausted_budget_bytes {
-            assert!(slot.restart_exhausted);
+            assert!(!crate::restart_budget::restart_available(
+                run_root,
+                config.restart_max_attempts,
+                config.restart_window,
+            )?);
             assert_eq!(
                 std::fs::read(run_root.join("supervisor-restart-budget.json"))?,
                 bytes

@@ -216,7 +216,7 @@ async fn configure(
         .await
         .map_err(string)?,
     );
-    let registration = Arc::new(AgentdNativeMemoryRegistrationV1::new(
+    let registration = Arc::new(AgentdNativeMemoryRegistrationV1::new_source16d_process_v1(
         Arc::clone(&ndu),
         clock,
     ));

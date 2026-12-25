@@ -344,6 +344,10 @@ impl AuthenticatedFederationFrameV1 {
         &self.mac
     }
 
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Keep the established field-for-field wire reconstruction signature."
+    )]
     pub(crate) fn from_decoded_parts(
         sender_peer_id: StableId,
         receiver_peer_id: StableId,

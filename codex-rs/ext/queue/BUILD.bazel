@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
     name = "queue",
@@ -17,4 +18,9 @@ exports_files(
         "tests/queue_service.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+source16d_client_qualification_library(
+    name = "queue",
+    crate_name = "codex_queue_extension",
 )

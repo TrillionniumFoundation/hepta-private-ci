@@ -76,7 +76,7 @@ pub fn withdraw_learning_dataset_v1(
         &[artifacts::ArtifactEvent],
         u64,
     ) -> Result<artifacts::LearningArtifactPublishRequestV1, String>,
-) -> Result<HostLearningWithdrawalReceiptV1, HostLearningWithdrawalErrorV1> {
+) -> Result<HostLearningWithdrawalReceiptV1, Box<HostLearningWithdrawalErrorV1>> {
     withdraw_with_clock(writer, owner, intent, publication, wall_clock_millis)
 }
 
@@ -94,7 +94,7 @@ pub fn recover_learning_dataset_withdrawal_v1(
         &[artifacts::ArtifactEvent],
         u64,
     ) -> Result<artifacts::LearningArtifactPublishRequestV1, String>,
-) -> Result<HostLearningWithdrawalReceiptV1, HostLearningWithdrawalErrorV1> {
+) -> Result<HostLearningWithdrawalReceiptV1, Box<HostLearningWithdrawalErrorV1>> {
     withdraw_mode_with_clock(
         writer,
         owner,
@@ -115,7 +115,7 @@ fn withdraw_with_clock(
         u64,
     ) -> Result<artifacts::LearningArtifactPublishRequestV1, String>,
     clock: impl FnMut() -> Result<u64, String>,
-) -> Result<HostLearningWithdrawalReceiptV1, HostLearningWithdrawalErrorV1> {
+) -> Result<HostLearningWithdrawalReceiptV1, Box<HostLearningWithdrawalErrorV1>> {
     withdraw_mode_with_clock(
         writer,
         owner,
@@ -137,7 +137,7 @@ fn withdraw_mode_with_clock(
         u64,
     ) -> Result<artifacts::LearningArtifactPublishRequestV1, String>,
     mut clock: impl FnMut() -> Result<u64, String>,
-) -> Result<HostLearningWithdrawalReceiptV1, HostLearningWithdrawalErrorV1> {
+) -> Result<HostLearningWithdrawalReceiptV1, Box<HostLearningWithdrawalErrorV1>> {
     let mut phase = HostLearningWithdrawalPhaseV1::RejectedBeforeFence;
     let mut source_ack = None;
     let mut publication_request = None;
@@ -297,14 +297,16 @@ fn withdraw_mode_with_clock(
             current_ineligible_artifacts: targets,
         })
     })();
-    outcome.map_err(|detail| HostLearningWithdrawalErrorV1 {
-        phase,
-        source_ack,
-        publication_request,
-        state_changes,
-        withdrawal_frontier,
-        publication_ack,
-        detail,
+    outcome.map_err(|detail| {
+        Box::new(HostLearningWithdrawalErrorV1 {
+            phase,
+            source_ack,
+            publication_request,
+            state_changes,
+            withdrawal_frontier,
+            publication_ack,
+            detail,
+        })
     })
 }
 

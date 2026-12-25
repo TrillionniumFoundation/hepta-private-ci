@@ -49,7 +49,7 @@ end-to-end evidence remain required. The native gateway's read-only
 session or mutation APIs. Neither frontend supplies FinalUse authority or writes
 the authoritative operation store.
 
-## Robrix source restoration proposal and current boundary
+## Retained Robrix restoration checkpoint
 
 The reviewed original source at `85c03628f108290a02ae1ee48a6b5711352cbc38`
 adds a separate Rust/Makepad renderer under `rust/robrix-ui`. Its bounded
@@ -88,7 +88,7 @@ inventory or a current pass receipt. Physical IME, assistive technology,
 native packaging, authenticated backend composition and production acceptance
 remain separate obligations.
 
-## CI and package follow-up
+## Historical CI and package checkpoint
 
 [CI_BOUNDARY.md](CI_BOUNDARY.md) retains the restoration checkpoint selectors and historical assertions. The current manual command additions are listed below. At that checkpoint the compatibility test command selected the same three JavaScript files as Lane B; the existing test glob is retained. The original Robrix Rust command is named `test:robrix:rust`; historical mixed diagnostics are not silently included in that compatibility selector. The old product-foundation workflow remains inactive, with its bytes retained as a hashed text fixture. The normal independent UI lock update retained serde 1.0.230, serde_json 1.0.157 and the exact Makepad revision. The backend update added only the three gateway dependency edges while preserving all 1530 resolved package identities and checksums. Both complete locked metadata commands passed for that recorded checkpoint. This is not a validation receipt for the new composition; its compilation and UI acceptance require fresh evidence.
 
@@ -118,9 +118,10 @@ a network failure record is never successful response completion.
 The optional font-diagnostic comparison remains a separate profile. Its
 bundled baseline removes inherited product launch options; its fixed arm uses
 the pinned executable. A baseline observation is not product acceptance.
-The retired automatic UI workflow remains only in original Git history; this
-change does not activate it, download a browser or select these mixed diagnostic
-tests in the compatibility command.
+That earlier restoration did not activate its automatic UI recipe or download
+a browser. Its mixed diagnostic cases remain outside the compatibility command.
+The later Source16d workflow described below is a separate, explicitly retained
+execution plan; no old browser result qualifies it.
 
 This is source restoration, not a new browser, Windows, native or production
 qualification. Previous browser-regression descriptions and CI results remain
@@ -131,8 +132,9 @@ checks as current acceptance evidence.
 
 Stable host commands use Rust 1.99.0. The WASM packager independently retains
 `nightly-2026-10-02` and its exact compiler, SDK, source and resource guards.
-The archived automatic UI workflow remains inactive; no command below is a pass
-receipt or a new browser/native/product qualification.
+The earlier archived UI recipe remains a historical fixture. The Source16d
+product workflow described below retains its source/merge execution plan;
+no command below is a pass receipt or a new browser/native/product qualification.
 
 From this application directory:
 
@@ -201,7 +203,6 @@ See [MAIN_INTEGRATION.md](MAIN_INTEGRATION.md) for historical selection and curr
 Makepad/Robrix provenance. Historical source descriptions in the imported
 workspace describe that earlier branch, not qualification of this product tree.
 
-
 ## Robrix build and resource preparation
 
 From this application directory:
@@ -234,7 +235,6 @@ byte-bounded with atomic writes; the 60-second timeout is per socket operation,
 not a whole-transfer deadline. Each desktop invocation retains its own staged
 resource tree for the child lifetime. Direct unprepared native Cargo builds
 fail a missing/length diagnostic; the supported wrapper verifies full hashes.
-
 
 ### Historical fixture provenance
 
@@ -343,3 +343,56 @@ honest missing-owner browser tests. It creates no SQL/HMAC fixture or owner.
   its own anchored reader. The new status view requires current source/merge
   browser captures. Physical IME/accessibility, native product closure, installed
   packaging and room caret/selection retention remain open.
+
+## Source16d native ports and product workflow
+
+The combined source retains `.github/workflows/ui-product-foundation.yml` from
+Source16d, including its separate source-head/base-merge browser and native
+presentation lanes, complete original Rust library selections, strict Clippy,
+fresh JUnit/receipt checks and read-only lock-generation evidence. Stable UI
+consumers explicitly install and verify Rust 1.99.0. The independent WASM
+nightly remains unchanged, and gateway builds read the canonical backend
+toolchain instead of inheriting the UI pin.
+
+The native library commands use the standalone UI manifest and its explicit
+nextest configuration; no original test filter or minimum is reduced. Package
+`npm test` still selects the existing JavaScript compatibility contracts,
+`test:tooling` discovers the full MJS suite, and `test:python` discovers every
+Python tool regression. The retained 85c/6e571 recipes and their hash-bound
+tests remain historical records, separate from the active Source16d assertions.
+
+The optional native presentation now retains the source's authenticated-host
+chat, interruption, history, approval and finite Notes callback interfaces,
+original IME edit transactions, native resource registration and Linux
+AccessKit bridge. The default callbacks remain unavailable. The renderer
+contains no independent signer, runtime owner or grant issuer. The exact
+Source16d port implementation and its fixtures do not establish a production
+Desktop or Root/Agentd composition in this repository.
+
+## Composer ownership in the combined interface
+
+The current authenticated Objective port and the original text-host port are
+distinct interfaces. Installing an Objective port still requires the exact
+existing session, window, presentation epoch, room and draft binding. While
+that port is installed for the current room, the shared Send button, Cancel and
+Refresh use that Objective owner. Original text-host polling, Send/Stop,
+history and approval dispatch are fenced for that room, so a host advertisement
+cannot replace its owner. Removing the Objective binding restores the original
+text-host routing rules; it does not authorize a host or create an envelope.
+
+With no Objective binding, the optional original host retains its existing
+default-refusing text, interruption, history and approval callbacks. Notes has
+its separate explicit capabilities and callbacks in both modes and still uses
+the same draft. Its room/epoch, visibility, composition, bounded-input and
+receiver checks remain required. Neither a displayed capability nor a queued
+callback proves a persisted effect.
+
+The App continues polling the current Objective port outside Draw and closes
+it before calling the native composition's client cleanup. Cleanup remains
+once-only. Both ports operate on the same stable workspace; an embedding must
+not substitute a new workspace with coincident room identifiers.
+
+See [NATIVE_COMPOSITION.md](rust/robrix-ui/NATIVE_COMPOSITION.md) for
+the exact owner routing and resource contract. Source-bound host tests, real
+browser pixels, native window/IME, AT-SPI and connected owner acceptance each
+retain their own gates. This source union does not transfer historical passes.

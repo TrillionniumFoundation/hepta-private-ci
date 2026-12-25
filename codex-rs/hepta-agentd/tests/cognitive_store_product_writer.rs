@@ -266,6 +266,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         /*lease_generation*/ 1,
     )
     .await?;
+    assert_eq!(host.recovered_source_anchor(), Some(&expected));
     let recovered_anchor = host.writer().recovery_anchor().await?;
     assert_eq!(recovered_anchor, expected);
     assert_eq!(host.writer().generation(), 1);

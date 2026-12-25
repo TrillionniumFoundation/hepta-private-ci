@@ -473,7 +473,11 @@ impl ProductQualificationReceiptV1 {
     }
 }
 
-#[cfg(any(test, feature = "qualification-file-observation"))]
+#[cfg(any(
+    test,
+    feature = "qualification-file-observation",
+    feature = "qualification-owned-file-read"
+))]
 #[path = "product_runner_file_observation.rs"]
 mod file_observation;
 
@@ -536,6 +540,43 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         >,
     {
         crate::evaluate_paired_full_information_v1(
+            &mut self.holdout,
+            plan,
+            manifest,
+            provider,
+            generator_plan,
+            verifier,
+            evaluator_attest,
+            sink,
+            now,
+        )
+    }
+
+    /// Explicit Source16d paired release through the same original owner.
+    /// The owner is checked before and after the provider callback.
+    #[allow(clippy::too_many_arguments)]
+    pub fn evaluate_original_paired_profile_source16d_v1<P, E, F>(
+        &mut self,
+        plan: &crate::FrozenPairedPlanV1,
+        manifest: &crate::PairedManifestV1,
+        provider: &mut P,
+        generator_plan: &codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+        verifier: &LearningEvidenceVerifierV1,
+        evaluator_attest: F,
+        sink: &mut E,
+        now: u64,
+    ) -> Result<crate::PublishedPairedEvaluationV1, crate::PairedEvaluationError>
+    where
+        P: crate::PairedFinalHoldoutProviderV1,
+        E: crate::PairedEvaluationEvidenceSinkV1,
+        F: FnOnce(
+            &crate::PairedEvaluationReceiptV1,
+        ) -> Result<
+            codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+            codex_hepta_learning_ledger::SignedEvidenceError,
+        >,
+    {
+        crate::evaluate_original_paired_full_information_source16d_v1(
             &mut self.holdout,
             plan,
             manifest,
@@ -1376,7 +1417,19 @@ impl fmt::Display for ProductEvaluationError {
         write!(formatter, "{self:?}")
     }
 }
-impl StdError for ProductEvaluationError {}
+impl StdError for ProductEvaluationError {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::Binding(_) | Self::Integrity(_) => None,
+            Self::Frozen(error) => Some(error),
+            Self::Temporal(error) => Some(error),
+            Self::Holdout(error) => Some(error),
+            Self::Provider(error) => Some(error),
+            Self::Signed(error) => Some(error),
+            Self::Sink(error) => Some(error),
+        }
+    }
+}
 
 impl From<EvaluationClosureError> for ProductEvaluationError {
     fn from(value: EvaluationClosureError) -> Self {

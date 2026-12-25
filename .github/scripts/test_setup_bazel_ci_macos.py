@@ -109,8 +109,13 @@ class MacosBazeliskInstallerTest(unittest.TestCase):
             ["existing path", str(self.destination)],
         )
         self.assertEqual(
-            sorted(path.name for path in self.destination.iterdir()), ["bazel"]
+            sorted(path.name for path in self.destination.iterdir()),
+            ["bazel", "bazelisk"],
         )
+        alias = self.destination / "bazelisk"
+        self.assertEqual(alias.read_bytes(), FIXTURE_BYTES)
+        if os.name != "nt":
+            self.assertTrue(alias.is_symlink())
         arguments = self.arguments.read_text(encoding="utf-8").splitlines()
         self.assertEqual(arguments[-1], ASSET_URL)
         self.assertIn("--proto", arguments)
@@ -118,6 +123,23 @@ class MacosBazeliskInstallerTest(unittest.TestCase):
         self.assertEqual(arguments.count("=https"), 2)
         self.assertEqual(arguments[arguments.index("--connect-timeout") + 1], "20")
         self.assertEqual(arguments[arguments.index("--max-time") + 1], "180")
+
+    def test_repeated_verified_install_preserves_both_launcher_names(self) -> None:
+        for _ in range(2):
+            result = self.run_installer()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((self.destination / "bazel").read_bytes(), FIXTURE_BYTES)
+            self.assertEqual(
+                (self.destination / "bazelisk").read_bytes(), FIXTURE_BYTES
+            )
+        self.assertEqual(
+            sorted(path.name for path in self.destination.iterdir()),
+            ["bazel", "bazelisk"],
+        )
+        self.assertEqual(
+            self.path_file.read_text().splitlines(),
+            [str(self.destination), str(self.destination)],
+        )
 
     def test_checksum_failure_keeps_existing_binary_and_does_not_publish_path(
         self,

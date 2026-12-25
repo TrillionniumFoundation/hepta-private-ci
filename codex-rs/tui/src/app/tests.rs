@@ -10,6 +10,8 @@ mod background_exit_tests;
 mod connector_policy;
 #[path = "tests/key_chords.rs"]
 mod key_chords;
+#[path = "tests/live_thread_source16d_tests.rs"]
+mod live_thread_source16d_tests;
 #[path = "tests/mcp_startup.rs"]
 mod mcp_startup;
 mod model_catalog;

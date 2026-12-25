@@ -86,12 +86,21 @@ mod current_reader;
 #[path = "owner_observation.rs"]
 pub(crate) mod owner_observation;
 
+#[path = "owner_head_source.rs"]
+mod head_source;
+pub use head_source::ArtifactHeadSigningConfigV1;
+pub use head_source::UntrustedArtifactRegistryDurableV1;
+pub use head_source::decode_artifact_head_bytes_v1;
+pub use head_source::encode_artifact_head_bytes_v1;
+
 #[path = "owner_host_preparation.rs"]
 mod original_preparation;
 #[path = "owner_host_readback.rs"]
 mod original_readback;
 #[path = "owner_host_registry_durable.rs"]
 mod original_registry_durable;
+#[path = "owner_service_durable_inputs.rs"]
+mod source16d_durable_inputs;
 pub use original_readback::OriginalArtifactPublicationReadbackErrorV1;
 pub use original_readback::OriginalArtifactPublicationReadbackV1;
 pub use original_registry_durable::OriginalArtifactRegistryDurableV1;
@@ -134,7 +143,6 @@ use current_reader::ArtifactOwnerStoreReader;
 #[cfg(target_os = "linux")]
 #[path = "owner_original_reader.rs"]
 mod original_reader;
-#[cfg(target_os = "linux")]
 #[path = "owner_withdrawal_frontier.rs"]
 mod withdrawal_frontier;
 #[cfg(target_os = "linux")]
@@ -717,12 +725,26 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
-        self.require_original_publication_checkpoint(transaction)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
             manifest.artifact_id, manifest.bytes_digest
         ));
+        if transaction.phase() == ArtifactPublicationPhaseV1::PayloadDurable {
+            // A retry of the exact persisted payload phase still reports its
+            // original physical custody failure before the phase refusal.
+            // This branch only opens read-only metadata: it never syncs,
+            // rewrites bytes, or advances the transaction.
+            self.require_original_publication_checkpoint(
+                transaction,
+                ArtifactPublicationPhaseV1::PayloadDurable,
+            )?;
+            let _payload = open_owner_file(&self.root.join(&relative))?;
+        }
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::Prepared,
+        )?;
         let (digest, length) = match write_candidate_payload_beneath(
             &self.root,
             &relative,
@@ -773,7 +795,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
-        self.require_original_publication_checkpoint(transaction)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::PayloadDurable,
+        )?;
         if registry.records().last().is_some_and(|record| {
             matches!(
                 &record.event,
@@ -840,7 +865,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
-        self.require_original_publication_checkpoint(transaction)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::RegistryDurable,
+        )?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -957,7 +985,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
-        self.require_original_publication_checkpoint(transaction)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::WitnessDurable,
+        )?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
@@ -1993,6 +2024,112 @@ mod tests {
     }
 
     #[test]
+    fn owner_host_resumes_legacy_payload_under_renewed_writer_lease() {
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope = withdrawal_scope();
+        let scope_digest = scope.digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            20,
+        )
+        .fixture("original owner");
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
+        let (registry, mut transaction) = deterministic_publication(&owner, &withdrawals, 20);
+        let payload_relative = owner
+            .ensure_payload_durable(&mut transaction, &registry, b"payload", 20)
+            .fixture("original payload is durable");
+        let payload =
+            fs::read(directory.path().join(&payload_relative)).fixture("original payload bytes");
+        assert_eq!(payload.as_slice(), b"payload");
+        let snapshot = transaction.snapshot();
+        let original_checkpoint = owner
+            .read_original_publication_checkpoint(&snapshot.intent.operation_id)
+            .fixture("read original payload checkpoint")
+            .fixture("original payload checkpoint exists");
+        assert_eq!(
+            original_checkpoint.phase,
+            ArtifactPublicationPhaseV1::PayloadDurable
+        );
+        assert_eq!(
+            original_checkpoint.original_writer_lease_digest,
+            owner.writer_lease_digest()
+        );
+        drop(owner);
+
+        let mut renewed = lease(&key, scope_digest);
+        renewed.lease_id = id("renewed-writer-lease");
+        renewed.lease_generation = 2;
+        renewed.issued_at = 21;
+        renewed.signature = key.sign(&renewed.signing_bytes()).to_bytes();
+        let reopened = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            renewed,
+            22,
+        )
+        .fixture("original host reopens under a renewed valid lease");
+        assert_ne!(
+            reopened.writer_lease_digest(),
+            original_checkpoint.original_writer_lease_digest
+        );
+        let mut resumed = reopened
+            .resume_publication(snapshot, 22)
+            .fixture("exact legacy snapshot resumes under renewed lease");
+        assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
+        assert_eq!(
+            reopened
+                .read_original_publication_checkpoint(&resumed.intent().operation_id)
+                .fixture("reread original checkpoint")
+                .fixture("original checkpoint remains"),
+            original_checkpoint
+        );
+        assert!(
+            fs::read_dir(directory.path().join("registries"))
+                .fixture("registry directory")
+                .next()
+                .is_none()
+        );
+
+        let binding = digest("binding");
+        let receipt = reopened
+            .ensure_registry_durable(&mut resumed, &registry, &withdrawals, binding, 22)
+            .fixture("resumed legacy publication durably writes registry");
+        assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::RegistryDurable);
+        let registry_path = directory.path().join("registries").join(format!(
+            "{}-{}.snapshot",
+            receipt.head_digest, receipt.file_digest
+        ));
+        assert_eq!(
+            fs::read(&registry_path).fixture("persisted registry bytes"),
+            encode_snapshot(&registry, binding).fixture("expected registry bytes")
+        );
+        let persisted = read_registry_snapshot(
+            File::open(&registry_path).fixture("open persisted registry"),
+            receipt,
+        )
+        .fixture("read and authenticate persisted registry");
+        assert_eq!(persisted.snapshot(), registry.snapshot());
+        let advanced = reopened
+            .read_original_publication_checkpoint(&resumed.intent().operation_id)
+            .fixture("read advanced checkpoint")
+            .fixture("advanced checkpoint exists");
+        assert_eq!(advanced.phase, ArtifactPublicationPhaseV1::RegistryDurable);
+        assert_eq!(advanced.registry_receipt, Some(receipt));
+        assert_eq!(
+            advanced.original_writer_lease_digest,
+            reopened.writer_lease_digest()
+        );
+        assert_eq!(
+            fs::read(directory.path().join(payload_relative))
+                .fixture("payload after registry write"),
+            payload
+        );
+    }
+
+    #[test]
     fn owner_host_exclusively_fences_writer_lease() {
         let directory = artifact_test_dir();
         let key = signer();
@@ -2582,3 +2719,89 @@ mod open_tests;
 #[cfg(all(test, windows))]
 #[path = "owner_recovered_sync_tests.rs"]
 mod recovered_sync_tests;
+
+#[cfg(test)]
+#[path = "owner_head_source_union_tests.rs"]
+mod head_source_union_tests;
+
+// Original profile preflight retains the source error and signature contracts.
+// The current writer verifier still checks its retained descriptor identity.
+impl LearningArtifactOwnerHost {
+    pub(crate) fn check_current_writer(&self, now: u64) -> Result<(), ArtifactOwnerHostError> {
+        self.require_current_writer(now).map(|_| ())
+    }
+
+    pub(crate) fn check_acknowledged_head(
+        &self,
+        checkpoint: &ArtifactOwnerPublicationCheckpointV1,
+        signed: &SignedCurrentArtifactHeadV1,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let now = checkpoint
+            .acknowledged_at
+            .ok_or(ArtifactOwnerHostError::CheckpointMismatch)?;
+        let witness = checkpoint
+            .witness_receipt
+            .ok_or(ArtifactOwnerHostError::CheckpointMismatch)?;
+        let registry = checkpoint
+            .registry_receipt
+            .ok_or(ArtifactOwnerHostError::CheckpointMismatch)?;
+        if signed.binding != registry.binding || signed.witness.head_digest != registry.head_digest
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: self.verifier.trust.registry_id.clone(),
+            minimum_generation: self.verifier.trust.minimum_registry_generation,
+            expected_predecessor_head_digest: checkpoint.expected_registry_predecessor_head,
+            minimum_authority_epoch: self.verifier.trust.minimum_authority_epoch,
+            now,
+        };
+        let verified = self
+            .verifier
+            .verify_signed_head(signed, &requirement, false)?;
+        if verified.witness_digest != witness.witness_digest {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn verify_live_publication_head(
+        &self,
+        signed: &SignedCurrentArtifactHeadV1,
+        expected_predecessor: Digest32,
+        now: u64,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let trust = &self.verifier.trust;
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: trust.registry_id.clone(),
+            minimum_generation: trust.minimum_registry_generation,
+            expected_predecessor_head_digest: expected_predecessor,
+            minimum_authority_epoch: trust.minimum_authority_epoch,
+            now,
+        };
+        self.verifier
+            .verify_signed_head(signed, &requirement, true)
+            .map(|_| ())
+    }
+}
+
+impl LearningArtifactOwnerHost {
+    pub(crate) fn require_recovery_prepared_checkpoint(
+        &self,
+        transaction: &ArtifactPublicationTransactionV1,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let checkpoint =
+            checkpoint_from_snapshot(&transaction.snapshot(), self.verified_lease.lease_digest);
+        let existing = read_small_record(
+            &self.checkpoint_path(
+                &checkpoint.operation_id,
+                ArtifactPublicationPhaseV1::Prepared,
+            ),
+            MAX_SMALL_RECORD_BYTES,
+        )?;
+        if existing != encode_checkpoint(&checkpoint) {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
+        Ok(())
+    }
+}

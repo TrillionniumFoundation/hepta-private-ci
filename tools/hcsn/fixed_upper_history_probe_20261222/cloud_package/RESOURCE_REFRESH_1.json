@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-resource-observation.v1",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "evaluate",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 44.17240591603331,
+  "raw_stdout_sha256": "92a4d0a0b72d578f6496ad95e8b0ddbd6f5730b7c09050c4629705937e654f8c",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "read_only": true,
+  "result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T03:33:35.865375+00:00",
+          "observed_at": "2026-12-23T03:33:33.755797+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T03:33:36.251629+00:00",
+          "observed_at": "2026-12-23T03:33:33.756139+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T03:33:35.664429+00:00",
+          "observed_at": "2026-12-23T03:33:33.756302+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-23T03:33:55.494588+00:00",
+          "observed_at": "2026-12-23T03:33:33.756485+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 1,
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-23T03:33:56.124626+00:00",
+          "observed_at": "2026-12-23T03:33:33.756599+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 1,
+          "authenticated": true,
+          "blockers": [
+            "RESOURCE_NOT_ELIGIBLE",
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-23T03:34:17.745426+00:00",
+          "observed_at": "2026-12-23T03:33:33.756793+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": null,
+            "eligible": false
+          }
+        }
+      ],
+      "elapsed_seconds": 43.991,
+      "observed_at": "2026-12-23T03:34:17.745979+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  }
+}

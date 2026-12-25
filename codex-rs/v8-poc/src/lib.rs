@@ -24,14 +24,20 @@ pub fn linked_v8_has_sandbox() -> bool {
 }
 
 #[cfg(test)]
+static V8_TEST_INIT: std::sync::Once = std::sync::Once::new();
+
+#[cfg(test)]
+#[path = "source16d_tests.rs"]
+mod source16d_tests;
+
+#[cfg(test)]
 mod tests {
     use pretty_assertions::assert_eq;
-    use std::sync::Once;
 
     use super::bazel_target;
 
     fn initialize_v8() {
-        static INIT: Once = Once::new();
+        use crate::V8_TEST_INIT as INIT;
 
         INIT.call_once(|| {
             v8::V8::initialize_platform(v8::new_default_platform(0, false).make_shared());

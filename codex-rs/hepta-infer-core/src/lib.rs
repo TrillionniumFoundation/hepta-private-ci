@@ -7,9 +7,15 @@
 /// Reusable state machine; does not install a second runtime owner.
 pub mod cell_batch;
 pub mod cell_worker;
+/// Source V1 settlement and retirement evidence profile.
+/// Distinct from the current execution-authority profile in `control_contracts`.
+pub mod control_contract;
 pub mod control_contracts;
 pub mod durable_control;
 mod generation_step;
+/// Explicit standalone checkpoint/archive generation utility retained from the source.
+/// Existing durable-control owners and their locking/recovery path remain separate.
+pub mod journal_generation;
 pub mod microbatch;
 mod neuron_feature;
 pub mod pinned_projection_v1;

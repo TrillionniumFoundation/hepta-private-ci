@@ -47,6 +47,9 @@ pub enum CellQ24TrainingOwnerErrorV1 {
     Witness(#[from] WitnessStoreError),
     #[error("Q24 training: {0}")]
     Training(#[from] CellQ24TrainingErrorV1),
+    #[cfg(target_os = "linux")]
+    #[error("original live training source: {0}")]
+    Source(#[from] crate::OriginalCellQ24TrainingSourceErrorV1),
 }
 
 type Error = CellQ24TrainingOwnerErrorV1;
@@ -61,10 +64,18 @@ pub use observation::CellQ24TrainingObservationV2;
 mod result_data;
 #[path = "cell_composed_q24_training_work.rs"]
 mod work;
+pub(crate) use work::OriginalQ24TrainingWorkDataV1;
+pub(crate) use work::OriginalQ24TrainingWorkObservedV1;
+#[cfg(test)]
+pub(crate) use work::original_q24_work_contract;
 
 #[cfg(test)]
 #[path = "cell_composed_q24_training_owner_test_support.rs"]
 mod test_support;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_training_source_owner.rs"]
+mod source;
 
 /// Owns one exact frozen Dataset cut and its bounded native optimizer. Transfer
 /// exclusive file ownership; writable duplicate descriptors are not supported.
@@ -76,6 +87,8 @@ pub struct CellQ24TrainingOwnerV1<W: AnchorWitnessStore> {
     batch: CellQ24TrainingBatchV1,
     rule: CellQ24SgdRuleV1,
     key: ProductEvaluationExecutionKeyV1,
+    #[cfg(target_os = "linux")]
+    source: Option<std::sync::Arc<crate::OriginalCellQ24TrainingSourceV1>>,
     fenced: bool,
 }
 
@@ -172,6 +185,20 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         source: &impl OriginalQ24DatasetReadV1,
     ) -> Result<CellQ24TrainingOutcomeV1, Error> {
         self.require_current_with_source(source)?;
+        #[cfg(target_os = "linux")]
+        if self.source.is_some() {
+            self.require_live_source_if_captured()?;
+            // The original source/evidence reads can block. Revalidate the
+            // locked native journal before using any cached operation state.
+            self.require_current_with_source(source)?;
+            match self.journal.readback(&self.key) {
+                Ok(state) => return self.decode_state(state),
+                Err(ProductEvaluationExecutionStoreErrorV1::Missing) => {
+                    self.require_captured_work_deadline()?;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
         let before = anchor(self.journal.anchor());
         match self.journal.claim(&self.key)? {
             ProductEvaluationExecutionClaimV1::Existing(state) => return self.decode_state(state),
@@ -187,7 +214,11 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         // Validate exactly the bytes that will be persisted, using the same
         // reconstruction as cold readback, before committing a terminal result.
         self.decode(&payload)?;
+        #[cfg(target_os = "linux")]
+        self.require_live_source_if_captured()?;
         self.require_current_with_source(source)?;
+        #[cfg(target_os = "linux")]
+        self.require_captured_work_deadline()?;
         let before = anchor(self.journal.anchor());
         self.journal.complete(&self.key, &payload)?;
         self.anchor_append(before)?;
@@ -223,6 +254,12 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
     }
 
     fn require_current(&mut self) -> Result<(), Error> {
+        #[cfg(target_os = "linux")]
+        if self.source.as_ref().is_some_and(|source| {
+            crate::OriginalCellQ24TrainingSourceV1::source_operation_fenced(source)
+        }) {
+            self.fenced = true;
+        }
         if self.fenced {
             return Err(Error::CommitUncertain);
         }
@@ -281,7 +318,7 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             optimizer,
         )
         .map_err(CellQ24TrainingErrorV1::from)?;
-        let error_limit = u128::from(self.batch.rows()) * (16_u128 * (1 << 24)).pow(/*exp*/ 2);
+        let error_limit = u128::from(self.batch.rows()) * (16_u128 * (1 << 24)).pow(2);
         if metrics.batch_digest != self.batch.digest()
             || metrics.optimizer_rule != optimizer
             || metrics.update_rule != update_rule
@@ -295,7 +332,7 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
                     .request
                     .budget
                     .maximum_training_milliseconds
-                    .saturating_mul(/*rhs*/ 1_000)
+                    .saturating_mul(1_000)
             || bytes.len() != length
         {
             return Err(Error::Binding("original training metrics or result length"));

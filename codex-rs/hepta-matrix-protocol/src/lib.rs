@@ -1376,3 +1376,7 @@ mod tests {
         assert!(revision_one.as_str().starts_with("hepta-v1-"));
     }
 }
+
+/// Source16d sync observations retain their original mutation contract.
+#[doc(hidden)]
+pub mod source16d_v1;

@@ -297,6 +297,11 @@ impl ScopeLaneWalV1 {
 
 /// File-backed incremental WAL. The file lock prevents concurrent writers;
 /// every successful append reaches `sync_all` before the projection advances.
+///
+/// The caller must own a trusted parent and validate the run-root lineage.
+/// Unix rejects a final-component symlink and multiple hard links. Windows
+/// provides the owner lock and durable-write protocol, but does not validate
+/// reparse points, aliases, or the parent namespace.
 pub struct ScopeLaneFileWalV1 {
     file: LockedFile,
     wal: ScopeLaneWalV1,
@@ -764,3 +769,7 @@ impl From<std::io::Error> for ScopeLaneWalError {
 #[cfg(test)]
 #[path = "scope_lane_wal_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "scope_lane_wal_source16d_tests.rs"]
+mod source16d_tests;

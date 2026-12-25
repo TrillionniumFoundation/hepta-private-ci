@@ -382,3 +382,7 @@ pub(crate) fn read_file_bytes(file: &std::fs::File) -> std::io::Result<Vec<u8>> 
     restore?;
     Ok(bytes)
 }
+
+// Preserve the Source16d explicit executable/readiness contract independently.
+#[path = "test_support_source16d_v1.rs"]
+pub mod source16d_v1;

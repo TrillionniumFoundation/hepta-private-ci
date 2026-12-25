@@ -1,5 +1,6 @@
 use std::time::Duration;
 
+use anyhow::Context;
 use anyhow::Error;
 use anyhow::Result;
 use app_test_support::ChatGptAuthFixture;
@@ -16,15 +17,17 @@ use codex_app_server_protocol::ModelUpgradeInfo;
 use codex_app_server_protocol::ReasoningEffortOption;
 use codex_app_server_protocol::RequestId;
 use codex_config::types::AuthCredentialsStoreMode;
+use codex_models_manager::cache::ModelsCacheEntry;
 use codex_protocol::openai_models::MODEL_SPECIALTY_CYBER;
 use codex_protocol::openai_models::ModelInfo;
 use codex_protocol::openai_models::ModelPreset;
 use codex_protocol::openai_models::ModelsResponse;
-use core_test_support::fs_wait::wait_for_matching_file;
-use core_test_support::responses::mount_models_once_with_delay;
+use core_test_support::responses::mount_models_once;
 use pretty_assertions::assert_eq;
 use serde_json::json;
+use tokio::time::Instant;
 use tokio::time::timeout;
+use tokio::time::timeout_at;
 use wiremock::MockServer;
 
 const DEFAULT_TIMEOUT: Duration = Duration::from_secs(10);
@@ -196,12 +199,19 @@ async fn list_models_uses_chatgpt_remote_catalog_as_source_of_truth() -> Result<
             }))
         })
         .collect::<Result<Vec<_>, _>>()?;
-    let models_mock = mount_models_once_with_delay(
+    // The endpoint decodes ModelsResponse's legacy base instructions into
+    // model_messages before the manager writes its cache. Compare that wire
+    // round trip, while keeping the original raw catalog for response assertions.
+    let expected_cache_models =
+        serde_json::from_value::<ModelsResponse>(serde_json::to_value(ModelsResponse {
+            models: remote_models.clone(),
+        })?)?
+        .models;
+    let models_mock = mount_models_once(
         &server,
         ModelsResponse {
             models: remote_models.clone(),
         },
-        Duration::from_millis(750),
     )
     .await;
 
@@ -224,31 +234,50 @@ openai_base_url = "{server_uri}/v1"
         AuthCredentialsStoreMode::File,
     )?;
 
+    let models_refresh_started_at = codex_utils_time::Timestamp::now();
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized()
         .await?;
-    // The startup worker fetches the catalog before we exercise model/list.
-    // Wait for a complete cache entry, not just the file's creation.
+    // Startup also refreshes this manager. Observe its completed real cache write
+    // before the foreground lookup, so the one-response mock has one fetch owner.
+    // The barrier and original RPC share the same absolute ten-second deadline.
+    let deadline = Instant::now() + DEFAULT_TIMEOUT;
     let cache_path = codex_home.path().join("models_cache.json");
-    wait_for_matching_file(codex_home.path(), DEFAULT_TIMEOUT, move |path| {
-        path == cache_path
-            && std::fs::read(path)
-                .is_ok_and(|bytes| serde_json::from_slice::<ModelsResponse>(&bytes).is_ok())
+    let client_version = codex_models_manager::client_version_to_whole();
+    let response = timeout_at(deadline, async {
+        loop {
+            match tokio::fs::read(&cache_path).await {
+                Ok(contents) => {
+                    // The writer uses fs::write; presence alone can expose partial JSON.
+                    if let Ok(cache) = serde_json::from_slice::<ModelsCacheEntry>(&contents)
+                        && cache.client_version.as_deref() == Some(client_version.as_str())
+                        && cache.models == expected_cache_models
+                        && cache.fetched_at >= models_refresh_started_at
+                        && cache.fetched_at <= codex_utils_time::Timestamp::now()
+                    {
+                        break;
+                    }
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(error.into()),
+            }
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+        let request_id = mcp
+            .send_list_models_request(ModelListParams {
+                limit: Some(100),
+                cursor: None,
+                include_hidden: None,
+            })
+            .await?;
+        mcp.read_stream_until_response_message(RequestId::Integer(request_id))
+            .await
     })
-    .await?;
-    let request_id = mcp
-        .send_list_models_request(ModelListParams {
-            limit: Some(100),
-            cursor: None,
-            include_hidden: None,
-        })
-        .await?;
-    let response = mcp
-        .read_stream_until_response_message(RequestId::Integer(request_id))
-        .await?;
+    .await
+    .context("startup model cache and foreground model/list exceeded the shared deadline")??;
     assert_eq!(
         response.result["data"][0]["upgradeInfo"]["retirementAt"],
         json!(1_893_456_000)

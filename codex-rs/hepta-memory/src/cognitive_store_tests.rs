@@ -1010,7 +1010,7 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
     pool.close().await;
     drop(pool);
 
-    let migrated = CognitiveStore::open(&agent_layout)
+    let migrated = migration_history::open_current_v22_fixture(&agent_layout)
         .await
         .expect("v2 fixture migrates through v3 and verifies");
     assert_eq!(
@@ -1199,3 +1199,9 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         "the reserved terminal revision cannot be reopened as an active grant"
     );
 }
+
+#[path = "cognitive_store_migration_history_tests.rs"]
+mod migration_history;
+
+#[path = "cognitive_store_source16d_migration_tests.rs"]
+mod source16d_migration;

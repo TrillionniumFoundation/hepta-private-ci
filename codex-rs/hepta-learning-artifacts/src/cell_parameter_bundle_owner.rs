@@ -239,6 +239,34 @@ impl CellParameterBundleOwnerV1 {
         })
     }
 
+    /// Reconcile the original source16d append receipt, including its stored disposition.
+    /// This explicit historical profile accepts only the exact append evidence; it never
+    /// appends a new record or grants authority. The current repeated-replay API is retained.
+    pub fn replay_source16d_receipt(
+        &self,
+        receipt: &CellParameterBundleReceiptV1,
+    ) -> Result<CellParameterBundleReceiptV1, CellParameterBundleErrorV1> {
+        let stored = self
+            .receipts
+            .get(&receipt.operation_id)
+            .ok_or(CellParameterBundleErrorV1::ReceiptMismatch)?;
+        if stored.operation_id != receipt.operation_id
+            || stored.disposition != receipt.disposition
+            || stored.sequence != receipt.sequence
+            || stored.bundle_id != receipt.bundle_id
+            || stored.bundle_digest != receipt.bundle_digest
+            || stored.predecessor_head_digest != receipt.predecessor_head_digest
+            || stored.head_digest != receipt.head_digest
+            || stored.authority != receipt.authority
+        {
+            return Err(CellParameterBundleErrorV1::ReceiptMismatch);
+        }
+        Ok(CellParameterBundleReceiptV1 {
+            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+            ..stored.clone()
+        })
+    }
+
     /// Create a fresh successor that restores an old immutable bundle.  The
     /// old record is never resurrected as the current CAS head.
     pub fn rollback_to_old_bundle(

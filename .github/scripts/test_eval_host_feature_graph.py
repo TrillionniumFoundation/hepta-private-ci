@@ -7,6 +7,7 @@ contracts. Native compilation and Bazel analysis remain separate gates.
 import ast
 import copy
 from pathlib import Path
+from types import SimpleNamespace
 import tomllib
 import unittest
 
@@ -446,6 +447,129 @@ class EvalHostFeatureGraphTests(unittest.TestCase):
         self.assertEqual(
             ledger["hepta-learning-ledger-qualification-lib"]["crate_features"],
             ["qualification-legacy-write", "qualification-state-observation"],
+        )
+
+    def test_declared_features_and_library_root_reach_each_generated_variant(self):
+        targets = self.fixture(crate_features=["declared"], crate_root="src/owned.rs")
+        for name in ("probe", "probe-test-lib", "probe-host-lib"):
+            self.assertEqual(targets[name]["crate_root"], "src/owned.rs")
+        for name in ("ordinary", "ordinary-bin-unit-tests-bin"):
+            self.assertEqual(targets[name]["crate_features"], ["declared"])
+        for name in ("probe-host-lib", "host-tool", "host-tool-bin-unit-tests-bin"):
+            self.assertEqual(targets[name]["crate_features"], ["declared", "host"])
+        self.assertEqual(
+            targets["probe-test-lib"]["crate_features"], ["declared", "qualification"]
+        )
+
+    def test_extra_sources_reach_only_the_declared_test_compilations(self):
+        kwargs = {
+            "unit_test_extra_srcs": ["src/qualification_support.rs"],
+            "integration_test_extra_srcs": {
+                "tests/lifecycle.rs": ["support/lifecycle.rs"]
+            },
+        }
+        direct = self.fixture(**kwargs)
+        wrapped = self.fixture(integration_test_use_workspace_launcher=True, **kwargs)
+        self.assertIn("src/qualification_support.rs", direct["probe-test-lib"]["srcs"])
+        self.assertNotIn("src/qualification_support.rs", direct["probe"]["srcs"])
+        self.assertNotIn(
+            "src/qualification_support.rs", direct["probe-host-lib"]["srcs"]
+        )
+        for targets, name in (
+            (direct, "probe-lifecycle-test"),
+            (direct, "probe-lifecycle-test-windows-cross-bin"),
+            (wrapped, "probe-lifecycle-test-bin"),
+            (wrapped, "probe-lifecycle-test-windows-cross-bin"),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(
+                    targets[name]["srcs"],
+                    ["tests/lifecycle.rs", "support/lifecycle.rs"],
+                )
+
+    def test_unit_retry_override_preserves_the_integration_retry_contract(self):
+        targets = self.fixture(
+            unit_test_flaky=False,
+            test_shard_counts={
+                "probe-unit-tests": 2,
+                "ordinary-bin-unit-tests": 2,
+                "host-tool-bin-unit-tests": 2,
+                "probe-lifecycle-test": 2,
+            },
+        )
+        for name in (
+            "probe-unit-tests",
+            "ordinary-bin-unit-tests",
+            "host-tool-bin-unit-tests",
+        ):
+            self.assertFalse(targets[name]["flaky"])
+            self.assertEqual(targets[name]["shard_count"], 2)
+        self.assertTrue(targets["probe-lifecycle-test"]["flaky"])
+        self.assertTrue(targets["probe-lifecycle-test-windows-cross"]["flaky"])
+
+    def test_integration_replacement_precedence_and_own_library_conflict(self):
+        own = "//codex-rs/probe:probe"
+        kwargs = {
+            "integration_test_use_unit_test_dependencies": True,
+            "integration_test_dependency_replacements_by_test": {
+                "lifecycle": {"//deps:normal": "//deps:stem"}
+            },
+            "integration_test_dependency_replacements": {
+                "probe-lifecycle-test": {
+                    "//deps:normal": "//deps:target",
+                    own: "//deps:own-test",
+                }
+            },
+            "integration_test_library_targets": {
+                "probe-lifecycle-test": "//deps:own-test"
+            },
+        }
+        targets = self.fixture(**kwargs)
+        for name in ("probe-lifecycle-test", "probe-lifecycle-test-windows-cross-bin"):
+            attributes = targets[name]
+            self.assertIn("//deps:target", attributes["deps"])
+            self.assertNotIn("//deps:stem", attributes["deps"])
+            self.assertNotIn("//deps:qualification", attributes["deps"])
+            self.assertIn("//deps:own-test", attributes["deps"])
+            self.assertNotIn("probe-test-lib", attributes["deps"])
+            self.assertEqual(attributes["aliases"][Label("//deps:target")], "normal")
+        self.assertIn("//deps:qualification", targets["probe-test-lib"]["deps"])
+        self.assertIn("//deps:normal", targets["probe"]["deps"])
+        kwargs["integration_test_library_targets"] = {
+            "probe-lifecycle-test": "//deps:different-own-test"
+        }
+        with self.assertRaisesRegex(ValueError, "conflicting integration own-library"):
+            self.fixture(**kwargs)
+
+    def test_windows_staging_requires_both_declared_helpers(self):
+        module = ast.parse((ROOT / "defs.bzl").read_text(encoding="utf-8"))
+        module.body = [
+            node
+            for node in module.body
+            if isinstance(node, ast.FunctionDef)
+            and node.name == "_windows_sandbox_bundle_setup"
+        ]
+        self.assertEqual(len(module.body), 1)
+        scope = {}
+        exec(compile(module, str(ROOT / "defs.bzl"), "exec"), scope)
+        setup = scope["_windows_sandbox_bundle_setup"]
+        runner = "CARGO_BIN_EXE_codex-command-runner"
+        installer = "CARGO_BIN_EXE_codex-windows-sandbox-setup"
+        for helpers in ({}, {"runner": runner}, {"setup": installer}):
+            with self.subTest(helpers=helpers):
+                self.assertEqual(
+                    setup(SimpleNamespace(attr=SimpleNamespace(runfile_env=helpers))),
+                    "",
+                )
+        self.assertEqual(
+            setup(
+                SimpleNamespace(
+                    attr=SimpleNamespace(
+                        runfile_env={"runner": runner, "setup": installer}
+                    )
+                )
+            ),
+            "call :stage_windows_sandbox_helpers\nif errorlevel 1 exit /b 1",
         )
 
 

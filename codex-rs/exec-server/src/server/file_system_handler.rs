@@ -18,7 +18,6 @@ use crate::WriteFileOptions;
 use crate::authorized_read_error::AuthorizedReadFailure;
 use crate::file_read::FileReadHandleManager;
 use crate::local_file_system::LocalFileSystem;
-use crate::local_file_system::stable_handle_authorized_read_available;
 use crate::protocol::FS_READ_DIRECTORY_METHOD;
 use crate::protocol::FS_WRITE_FILE_METHOD;
 use crate::protocol::FsCanonicalizeParams;
@@ -47,6 +46,7 @@ use crate::protocol::FsWalkParams;
 use crate::protocol::FsWalkResponse;
 use crate::protocol::FsWriteFileParams;
 use crate::protocol::FsWriteFileResponse;
+use crate::rpc::AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE;
 use crate::rpc::internal_error;
 use crate::rpc::invalid_request;
 use crate::rpc::not_found;
@@ -195,9 +195,11 @@ impl FileSystemHandler {
                         .to_string(),
                 )
             })?;
-        // This RPC promises stable-handle authorization. Do not dispatch to
-        // a generic streaming fallback on platforms that cannot provide it.
-        if !stable_handle_authorized_read_available() {
+        // The generic ExecutorFileSystem default is not a stable-handle
+        // authorized-read implementation. Without the required Linux or macOS
+        // kernel primitives, reject before reaching that fallback.
+        // Keep this in lockstep with EnvironmentInfo's advertised capability.
+        if !crate::local_file_system::stable_handle_authorized_read_available() {
             return Err(internal_error(
                 "bounded authorized file reads are unsupported".to_string(),
             ));
@@ -376,14 +378,22 @@ fn validate_file_read_handle_id(handle_id: &str) -> Result<(), JSONRPCErrorError
     Ok(())
 }
 
-fn map_authorized_read_fs_error(err: io::Error) -> JSONRPCErrorError {
-    // Only LocalFileSystem's stable authorized-read implementation reaches
-    // this mapper. Its InvalidData is exclusively the overflow-sentinel
-    // rejection; OS access errors are already redacted to other kinds.
-    if let Some(failure) = AuthorizedReadFailure::from_io_kind(err.kind()) {
-        return failure.rpc_error();
+fn map_authorized_read_fs_error(error: io::Error) -> JSONRPCErrorError {
+    match AuthorizedReadFailure::from_io_kind(error.kind()) {
+        Some(AuthorizedReadFailure::PermissionDenied) => {
+            AuthorizedReadFailure::PermissionDenied.rpc_error()
+        }
+        Some(AuthorizedReadFailure::BoundExceeded)
+            if error.to_string() == "authorized file read exceeds bound" =>
+        {
+            JSONRPCErrorError {
+                code: AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+                data: None,
+                message: "authorized file read exceeds bound".to_string(),
+            }
+        }
+        _ => map_fs_error(error),
     }
-    map_fs_error(err)
 }
 
 fn map_fs_error(err: io::Error) -> JSONRPCErrorError {
@@ -420,10 +430,23 @@ mod tests {
                 AuthorizedReadFailure::BoundExceeded,
             ),
         ] {
-            let classified = map_authorized_read_fs_error(io::Error::new(kind, "secret path"));
-            assert_eq!(classified, failure.rpc_error());
+            // The real Linux/macOS overflow producer uses this exact sentinel.
+            // Unrelated InvalidData must retain the generic filesystem error contract.
+            let (message, expected) = match failure {
+                AuthorizedReadFailure::PermissionDenied => ("secret path", failure.rpc_error()),
+                AuthorizedReadFailure::BoundExceeded => (
+                    "authorized file read exceeds bound",
+                    JSONRPCErrorError {
+                        code: AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+                        data: None,
+                        message: "authorized file read exceeds bound".to_string(),
+                    },
+                ),
+            };
+            let classified = map_authorized_read_fs_error(io::Error::new(kind, message));
+            assert_eq!(classified, expected);
             let generic = map_fs_error(io::Error::new(kind, "generic message"));
-            assert_eq!(generic.code, classified.code);
+            assert_eq!(generic.code, failure.rpc_error().code);
             assert_eq!(generic.data, None);
             assert_eq!(generic.message, "generic message");
         }
@@ -435,6 +458,41 @@ mod tests {
             assert_eq!(
                 map_authorized_read_fs_error(io::Error::new(kind, "existing error")),
                 map_fs_error(io::Error::new(kind, "existing error"))
+            );
+        }
+    }
+
+    #[test]
+    fn authorized_read_classification_preserves_generic_errors_and_dedicated_bound_code() {
+        let denied = map_authorized_read_fs_error(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "secret path",
+        ));
+        assert_eq!(denied, AuthorizedReadFailure::PermissionDenied.rpc_error());
+        let generic = map_fs_error(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "generic message",
+        ));
+        assert_eq!(generic.code, denied.code);
+        assert_eq!(generic.data, None);
+        assert_eq!(generic.message, "generic message");
+
+        let bounded = map_authorized_read_fs_error(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "authorized file read exceeds bound",
+        ));
+        assert_eq!(bounded.code, AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE);
+        assert_eq!(bounded.data, None);
+        assert_eq!(bounded.message, "authorized file read exceeds bound");
+        for kind in [
+            io::ErrorKind::InvalidData,
+            io::ErrorKind::InvalidInput,
+            io::ErrorKind::NotFound,
+            io::ErrorKind::Other,
+        ] {
+            assert_eq!(
+                map_authorized_read_fs_error(io::Error::new(kind, "existing error")),
+                map_fs_error(io::Error::new(kind, "existing error")),
             );
         }
     }

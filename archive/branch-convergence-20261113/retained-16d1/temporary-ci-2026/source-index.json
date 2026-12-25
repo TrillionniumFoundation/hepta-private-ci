@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-retained-source-inputs-v1",
+  "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+  "current_parent": "beaa1060ea8ec2b69f2f17cc8b028a7c46c1fcf5",
+  "kind": "inert one-time workflow definitions",
+  "entries": [
+    {
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "original_path": ".github/workflows/hepta-app-server-schema-refresh.yml",
+      "retained_path": "archive/branch-convergence-20261113/retained-16d1/originals/.github/workflows/hepta-app-server-schema-refresh.yml",
+      "source_blob": "cc56a706dc71583569b8fec0edf89b9d325b2752",
+      "source_mode": "100644",
+      "sha256": "54f5e6178e80c287b72503f0915358b306098c64f50007d49a0f4f35ec909221",
+      "bytes": 7799
+    },
+    {
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "original_path": ".github/workflows/hepta-bazel-lock-evidence.yml",
+      "retained_path": "archive/branch-convergence-20261113/retained-16d1/originals/.github/workflows/hepta-bazel-lock-evidence.yml",
+      "source_blob": "e86c5626db43072de4464c24c14f4c061bf4b78b",
+      "source_mode": "100644",
+      "sha256": "e5e8a7233ff2e0736cfdd10dcfced25d9a670675d83298707966adc3fe61694f",
+      "bytes": 2175
+    },
+    {
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "original_path": ".github/workflows/maintenance-storage-reclaim.yml",
+      "retained_path": "archive/branch-convergence-20261113/retained-16d1/originals/.github/workflows/maintenance-storage-reclaim.yml",
+      "source_blob": "9b80714029381f7d285ae70ec3eb59b0d2a912e1",
+      "source_mode": "100644",
+      "sha256": "02a5bc5571cc8aa79df34b521dba4b9212f3e6822548737e551a119134ba46a5",
+      "bytes": 5926
+    }
+  ],
+  "policy": "Keep Current absence of these three one-time entrypoints; retain complete Source definitions, including their exact branch/commit restrictions and deleted-push guard. No archived action or inline program is invoked.",
+  "limits": {
+    "source_preservation_only": true,
+    "old_jobs_replayed": false,
+    "runtime_qualification": false,
+    "archive_is_not_active_ci_coverage": true
+  },
+  "decisions": [
+    {
+      "original_path": ".github/workflows/hepta-app-server-schema-refresh.yml",
+      "reason": "Source labels this temporary evidence for one historical PR branch. Its changed exact branch restriction is preserved; it is not a main-wide CI gate."
+    },
+    {
+      "original_path": ".github/workflows/hepta-bazel-lock-evidence.yml",
+      "reason": "Source always checks out and requires the exact frozen 1ead6fff candidate, requires a nonempty generated patch, and emits a historically named artifact. It cannot qualify the present candidate and is preserved as historical evidence logic."
+    },
+    {
+      "original_path": ".github/workflows/maintenance-storage-reclaim.yml",
+      "reason": "Source labels this a one-time dated maintenance branch operation and includes a manual delete API. Preserve its full algorithm and added deleted-push rejection as inert history; do not automatically reactivate a historical maintenance writer."
+    }
+  ]
+}

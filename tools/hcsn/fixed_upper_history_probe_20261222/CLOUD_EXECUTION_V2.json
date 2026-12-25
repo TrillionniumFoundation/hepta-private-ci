@@ -1,0 +1,1513 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-probe-cloud-execution.v1",
+  "transport_generation": 2,
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "status": "one_scientific_result_verified_release_pending_no_other_ready_colab_accounts",
+  "draft": true,
+  "final_ready": false,
+  "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+  "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+  "package": {
+    "manifest_sha256": "dde53eb89c5a0a1957a768d10c091216a4f76c3e4969693faf148766d009175b",
+    "schema": "hepta.hcsn.fixed-H.history-probe-cloud-package.v1",
+    "commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+    "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+    "bundle_sha256": "3ae956c2cda2b910071db46e8d5adabb172f7562fa0cead1e4de5db89748d578",
+    "bundle_bytes": 67790,
+    "files": {
+      "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+        "bytes": 15492,
+        "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+      },
+      "tools/hcsn/fixed_upper_cost_20261222/coupled.py": {
+        "bytes": 11405,
+        "sha256": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb"
+      },
+      "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": {
+        "bytes": 12285,
+        "sha256": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93"
+      },
+      "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": {
+        "bytes": 10351,
+        "sha256": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/prepare.py": {
+        "bytes": 5706,
+        "sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/readout.py": {
+        "bytes": 7365,
+        "sha256": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/run_seed.py": {
+        "bytes": 16355,
+        "sha256": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/PROTOCOL.json": {
+        "bytes": 3914,
+        "sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+      },
+      "tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py": {
+        "bytes": 18206,
+        "sha256": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e"
+      },
+      "tools/hcsn/fixed_upper_history_probe_20261222/PROTOCOL.json": {
+        "bytes": 9445,
+        "sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673"
+      },
+      "data/DATA.npz": {
+        "bytes": 130554,
+        "sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c"
+      },
+      "data/DATA_MANIFEST.json": {
+        "bytes": 7289,
+        "sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737"
+      }
+    },
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "entry_sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+    "tasks": [
+      {
+        "seed": 11,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+        "account": "qiqian",
+        "source": "seed_11.py",
+        "source_sha256": "3a3aefa3ccfd37edbd9d17ab655c70df017f1d8b1924bb222a2ba93ad7dd51de",
+        "source_bytes": 97379,
+        "artifact": "HISTORY_SEED_11.zip"
+      },
+      {
+        "seed": 29,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v2",
+        "account": "qiqian",
+        "source": "seed_29.py",
+        "source_sha256": "aa47ba6f0e560d3c27fdc5dfaa6327043d0e409669088c37425ba1e1853dae60",
+        "source_bytes": 97379,
+        "artifact": "HISTORY_SEED_29.zip"
+      },
+      {
+        "seed": 47,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v2",
+        "account": "qiqian",
+        "source": "seed_47.py",
+        "source_sha256": "07b55a527f5959bbbbb4b071cbad479bd85fdedbf9eda1a26834b94e7d9c3104",
+        "source_bytes": 97379,
+        "artifact": "HISTORY_SEED_47.zip"
+      },
+      {
+        "seed": 71,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v2",
+        "account": "qiqian",
+        "source": "seed_71.py",
+        "source_sha256": "bd7b005b812bba2a6da48f8ea5aa463eb31b413682cf81a9411e4cc50daa57b7",
+        "source_bytes": 97379,
+        "artifact": "HISTORY_SEED_71.zip"
+      },
+      {
+        "seed": 101,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v2",
+        "account": "qiqian",
+        "source": "seed_101.py",
+        "source_sha256": "f2354c90539d658e0876df3660e7a0cc22201b980d69cfe64c0e7c406a388997",
+        "source_bytes": 97380,
+        "artifact": "HISTORY_SEED_101.zip"
+      }
+    ]
+  },
+  "route": {
+    "provider": "colab",
+    "account": "qiqian",
+    "accelerator": "cpu",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "threads": 1,
+    "serial": true,
+    "scientific_wall_limit_seconds": 600
+  },
+  "tasks": [
+    {
+      "seed": 11,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+      "account": "qiqian",
+      "source": "seed_11.py",
+      "source_sha256": "3a3aefa3ccfd37edbd9d17ab655c70df017f1d8b1924bb222a2ba93ad7dd51de",
+      "source_bytes": 97379,
+      "artifact": "HISTORY_SEED_11.zip",
+      "state": "artifact_verified_in_canonical_repo_release_pending",
+      "operations": [
+        {
+          "operation": "native_plan",
+          "host": "rog",
+          "job_id": "1a2a0fec827-d253-f1c2",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-native-plan-s11-20261222-v2",
+          "created_unix_ms": 1797997381671,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 12.207162345992401,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2315,
+            "stdout_sha256": "c6d50bf515de74a5d946cbe539f1d202974fcfe1c86004e16a843ff907b01d50",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-plan-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0ff2312-d253-f1d2",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-native-execute-s11-20261222-v2",
+          "created_unix_ms": 1797997404946,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 106.54790189908817,
+            "router_state": "RECONCILIATION_REQUIRED",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "unknown",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 7896,
+            "stdout_sha256": "c4679cb1012a58545efc01f91b6721143f48c76fda87b342ec45fae1a1d20172",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-execute-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_inspect",
+          "host": "rog",
+          "job_id": "1a2a10103b2-d253-f212",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-inspect-reconcile1-s11-20261222-v2",
+          "created_unix_ms": 1797997527986,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "inspect",
+            "exit_code": 0,
+            "elapsed_seconds": 68.68431995506398,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "unknown",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8438,
+            "stdout_sha256": "659a01fd23a8b88c22d86b1c1098b0e4389b6129014bd5372054b55aa107e19d",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-inspect-reconcile1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a10258fd-d253-f249",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-native-collect-s11-20261222-v2",
+          "created_unix_ms": 1797997615357,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 56.124625355005264,
+            "router_state": "RELEASE_PENDING",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "unknown",
+              "run": "unknown",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs",
+              "files": [
+                {
+                  "bytes": 779600,
+                  "name": "HISTORY_SEED_11.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/artifacts/HISTORY_SEED_11.zip",
+                  "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 386,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stdout.log",
+                  "sha256": "54deadfd68cc6cb82966588540946418ee58d3b18d73b53f78540f5a1f74eab9"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10081,
+            "stdout_sha256": "1c796ad95fa9132b92aa5b16d8fc5016beb7a0ba4a1ef617e53aa3ed55ef02dc",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a1040c00-d253-f286",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-collect-release-reconcile1-s11-20261222-v2",
+          "created_unix_ms": 1797997726721,
+          "cleanup_reconciliation_only": true,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 21.469208794878796,
+            "router_state": "RELEASE_PENDING",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "unknown",
+              "run": "unknown",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs",
+              "files": [
+                {
+                  "bytes": 779600,
+                  "name": "HISTORY_SEED_11.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/artifacts/HISTORY_SEED_11.zip",
+                  "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 386,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stdout.log",
+                  "sha256": "54deadfd68cc6cb82966588540946418ee58d3b18d73b53f78540f5a1f74eab9"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10176,
+            "stdout_sha256": "e238589a3c23fcd3644c32d6b5556046cc2ceb26db93c8d830e9597260b6fab6",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a10cb514-d253-f3ae",
+          "idempotency_key": "hcsn-c0011f66-fixedh-history-probe-collect-release-reconcile2-s11-20261222-v2",
+          "created_unix_ms": 1797998294292,
+          "cleanup_reconciliation_only": true,
+          "sequence": 2,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+            "seed": 11,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 12.844447344075888,
+            "router_state": "RELEASE_PENDING",
+            "provider": "colab",
+            "account": "qiqian",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "unknown",
+              "run": "unknown",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs",
+              "files": [
+                {
+                  "bytes": 779600,
+                  "name": "HISTORY_SEED_11.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/artifacts/HISTORY_SEED_11.zip",
+                  "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 386,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/logs/stdout.log",
+                  "sha256": "54deadfd68cc6cb82966588540946418ee58d3b18d73b53f78540f5a1f74eab9"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10271,
+            "stdout_sha256": "d83ca5988aaef05215e32759505d830fc75cff1d3643529171555a43e8807df8",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts/hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile2",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        }
+      ],
+      "resource_released": false,
+      "scientific_submit_attempts": 1,
+      "native_execute_invocations": 1,
+      "remote_artifact": {
+        "bytes": 779600,
+        "name": "HISTORY_SEED_11.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4aab5e9504bb398306da1c55769e1f38d570204646ffab6b1c82192b1a1d7465/outputs/artifacts/HISTORY_SEED_11.zip",
+        "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17"
+      },
+      "release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_11.zip",
+        "bytes": 779600,
+        "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17",
+        "canonical_host": "rog"
+      },
+      "scientific_timing": {
+        "wall_seconds": 39.44036316400002,
+        "cpu_seconds": 39.094848330000005
+      },
+      "scientific_status": "completed",
+      "body_bp_calls": 0,
+      "independent_audit": {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/AUDIT_AFTER_HISTORY_SEED_11.json",
+        "sha256": "d719d1308c1470c51ed7e060500b7f1f012ec2b55728d6858a1978f84511d808",
+        "bytes": 82406,
+        "checks": 1077,
+        "errors": 0
+      },
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": null,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "3a3aefa3ccfd37edbd9d17ab655c70df017f1d8b1924bb222a2ba93ad7dd51de",
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "scientific_phases": {
+        "hcsn_fit_history": {
+          "wall_seconds": 12.530693459999839,
+          "cpu_seconds": 12.404332534
+        },
+        "reservoir_fit_history": {
+          "wall_seconds": 0.0061784009999428235,
+          "cpu_seconds": 0.000828165999999797
+        },
+        "fit_standardization": {
+          "wall_seconds": 0.0007086030000209576,
+          "cpu_seconds": 0.0007101149999986234
+        },
+        "hcsn_last6_optimization": {
+          "wall_seconds": 0.01306219800017061,
+          "cpu_seconds": 0.007169591999998559
+        },
+        "hcsn_history48_optimization": {
+          "wall_seconds": 0.990837430000056,
+          "cpu_seconds": 0.9860905809999991
+        },
+        "reservoir_last6_optimization": {
+          "wall_seconds": 0.0061921779999920545,
+          "cpu_seconds": 0.0059947000000004635
+        },
+        "reservoir_history48_optimization": {
+          "wall_seconds": 0.8674928650000311,
+          "cpu_seconds": 0.8669374770000005
+        },
+        "input_flat40_optimization": {
+          "wall_seconds": 0.954813225999942,
+          "cpu_seconds": 0.921168441999999
+        },
+        "hcsn_development_history": {
+          "wall_seconds": 24.04882447199998,
+          "cpu_seconds": 23.885288078000002
+        },
+        "reservoir_development_history": {
+          "wall_seconds": 0.0005353359999844542,
+          "cpu_seconds": 0.000536308000000929
+        },
+        "endpoint_scoring": {
+          "wall_seconds": 0.002183514999842373,
+          "cpu_seconds": 0.0021860439999983328
+        }
+      },
+      "work_counts": {
+        "hcsn_fit_history": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 22089,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7363,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "reservoir_fit_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        },
+        "hcsn_development_history": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 44115,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14705,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "reservoir_development_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        }
+      },
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/collected/HISTORY_SEED_11.zip"
+    },
+    {
+      "seed": 29,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v2",
+      "account": "qiqian",
+      "source": "seed_29.py",
+      "source_sha256": "aa47ba6f0e560d3c27fdc5dfaa6327043d0e409669088c37425ba1e1853dae60",
+      "source_bytes": 97379,
+      "artifact": "HISTORY_SEED_29.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 47,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v2",
+      "account": "qiqian",
+      "source": "seed_47.py",
+      "source_sha256": "07b55a527f5959bbbbb4b071cbad479bd85fdedbf9eda1a26834b94e7d9c3104",
+      "source_bytes": 97379,
+      "artifact": "HISTORY_SEED_47.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 71,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v2",
+      "account": "qiqian",
+      "source": "seed_71.py",
+      "source_sha256": "bd7b005b812bba2a6da48f8ea5aa463eb31b413682cf81a9411e4cc50daa57b7",
+      "source_bytes": 97379,
+      "artifact": "HISTORY_SEED_71.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    },
+    {
+      "seed": 101,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v2",
+      "account": "qiqian",
+      "source": "seed_101.py",
+      "source_sha256": "f2354c90539d658e0876df3660e7a0cc22201b980d69cfe64c0e7c406a388997",
+      "source_bytes": 97380,
+      "artifact": "HISTORY_SEED_101.zip",
+      "state": "not_submitted",
+      "operations": [],
+      "resource_released": false,
+      "scientific_submit_attempts": null
+    }
+  ],
+  "accounting": {
+    "monetary_cost": null,
+    "monetary_cost_status": "not reported by provider adapter; no currency cost inferred",
+    "prior_unexecuted_generation": {
+      "command_wall_seconds": {
+        "plan": 11.781854374101385,
+        "execute": 120.15252360515296,
+        "inspect": 0.2537234870251268
+      },
+      "resource_observation_wall_seconds": 62.63342026108876,
+      "scientific_fitting_performed": false
+    },
+    "additional_resource_observation_seconds": 168.62741396878846,
+    "collected_seed_count": 1,
+    "released_seed_count": 0,
+    "completed_seed_count": 1,
+    "scientific_process_wall_seconds": 39.44036316400002,
+    "scientific_process_cpu_seconds": 39.094848330000005,
+    "per_operation_receipt_accounting": [
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-1.result.json",
+        "operation": "collect",
+        "elapsed_seconds": 56.124625355005264,
+        "exit_code": 0,
+        "router_state": "RELEASE_PENDING"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile1.result.json",
+        "operation": "collect",
+        "elapsed_seconds": 21.469208794878796,
+        "exit_code": 0,
+        "router_state": "RELEASE_PENDING"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile2.result.json",
+        "operation": "collect",
+        "elapsed_seconds": 12.844447344075888,
+        "exit_code": 0,
+        "router_state": "RELEASE_PENDING"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-execute-1.result.json",
+        "operation": "execute",
+        "elapsed_seconds": 106.54790189908817,
+        "exit_code": 0,
+        "router_state": "RECONCILIATION_REQUIRED"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-inspect-reconcile1.result.json",
+        "operation": "inspect",
+        "elapsed_seconds": 68.68431995506398,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL"
+      },
+      {
+        "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-plan-1.result.json",
+        "operation": "plan",
+        "elapsed_seconds": 12.207162345992401,
+        "exit_code": 0,
+        "router_state": "PLANNED"
+      }
+    ],
+    "operation_wall_seconds": {
+      "plan": 12.207162345992401,
+      "execute": 106.54790189908817,
+      "inspect": 68.68431995506398,
+      "collect": 90.43828149395995
+    },
+    "timing_relationship": "Scientific timing is contained in execute command timing; command sums exclude inter-command waiting and must not be added to scientific timing."
+  },
+  "prior_generation": {
+    "retired": true,
+    "path": "CLOUD_EXECUTION_V1_RETIRED.json",
+    "sha256": "c7be39d7dc43679a31d7b98ad72b15742e5125213b0e1a791c644eef75c0008a",
+    "science_runs": 0
+  },
+  "raw_receipts_retained_on_rog": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/receipts",
+  "original_pilot_scientific_package_unchanged": true,
+  "automatic_scientific_retry": false,
+  "other_task_runtime_touched": false,
+  "root_authorization": {
+    "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+    "manifest_sent_before_dispatch": true,
+    "all_five_first_scientific_dispatches_authorized": true
+  },
+  "release_recovery_observations": [
+    {
+      "path": "DIRECT_OWNED_RELEASE_RECONCILE_1.json",
+      "job_id": "1a2a105c0ff-d253-f2c8",
+      "schema": "hepta.hcsn.owned-release-reconciliation.v1",
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "reconcile",
+        "--key",
+        "hc-4aab5e9504bb398306da1c55769e1f38d5702046"
+      ],
+      "expected_provision_key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+      "exit_code": 2,
+      "elapsed_seconds": 21.141515445895493,
+      "stdout_bytes": 63,
+      "stdout_sha256": "07d9113cf71dc3ad068255e5b080b9d94bc4c2cbced18e2fb34964cde51ed14f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_result": {
+        "error_code": "BOOTSTRAP_OPERATION_FAILED",
+        "status": "blocked"
+      },
+      "stderr_preview": "",
+      "scientific_dispatch_performed": false
+    },
+    {
+      "path": "OWNED_RELEASE_INVENTORY_1.json",
+      "job_id": "1a2a1079967-d253-f315",
+      "schema": "hepta.hcsn.release-inventory-observation.v1",
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "inventory"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 75.5059534329921,
+      "stdout_sha256": "48a6cc18a14c771ceeaf4cebdcc339fe651e7e6e4fa1e5e609f2bf81c54cc0f6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "observed",
+      "error_code": null,
+      "top_keys": [
+        "account",
+        "assignments",
+        "consumption",
+        "eligibility",
+        "observed_at",
+        "status",
+        "subscription"
+      ],
+      "assignments_status": "unavailable",
+      "runtime_count": null,
+      "runtime_record_keys": [],
+      "eligible_status": "available",
+      "read_only": true,
+      "resource_released_claimed": false
+    },
+    {
+      "path": "OTHER_COLAB_READINESS_1.json",
+      "job_id": "1a2a1090c5c-d253-f34e",
+      "schema": "hepta.hcsn.independent-colab-slot-observation.v1",
+      "read_only": true,
+      "qiqian_owned_allocation_untouched": true,
+      "records": [
+        {
+          "account": "sunfo",
+          "argv": [
+            "/home/qian-qi/.local/bin/hepta-compute",
+            "evaluate",
+            "--provider",
+            "colab",
+            "--account",
+            "sunfo",
+            "--accelerator",
+            "cpu",
+            "--timeout",
+            "600",
+            "--json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 28.56388953793794,
+          "stdout_sha256": "aefa1d506848be3fcef88def145fbffff54b9d966e07ff3c464217476028b532",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result": {
+            "ok": true,
+            "result": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "sunfo",
+                  "authenticated": false,
+                  "blockers": [
+                    "BOOTSTRAP_OPERATION_FAILED"
+                  ],
+                  "completed_at": "2026-12-23T03:54:43.440048+00:00",
+                  "observed_at": "2026-12-23T03:54:14.982211+00:00",
+                  "provider": "colab",
+                  "ready": false,
+                  "resource": {
+                    "accelerator": "cpu"
+                  }
+                }
+              ],
+              "elapsed_seconds": 28.458,
+              "observed_at": "2026-12-23T03:54:43.440250+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            }
+          }
+        },
+        {
+          "account": "tomas",
+          "argv": [
+            "/home/qian-qi/.local/bin/hepta-compute",
+            "evaluate",
+            "--provider",
+            "colab",
+            "--account",
+            "tomas",
+            "--accelerator",
+            "cpu",
+            "--timeout",
+            "600",
+            "--json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 43.41605555196293,
+          "stdout_sha256": "5a9f7343665bff5b8700182f03c61e1302ee364d37a215bf249d746be5c2289c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result": {
+            "ok": true,
+            "result": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "tomas",
+                  "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+                  "active_runtime_count": null,
+                  "allocation_blockers": [],
+                  "authenticated": true,
+                  "blockers": [
+                    "ASSIGNMENTS_UNKNOWN"
+                  ],
+                  "completed_at": "2026-12-23T03:54:58.294938+00:00",
+                  "observed_at": "2026-12-23T03:54:14.981136+00:00",
+                  "profile_binding_ready": true,
+                  "provider": "colab",
+                  "ready": false,
+                  "resource": {
+                    "accelerator": "cpu",
+                    "eligibility_evidence": "public_runtime_specs_eligible_true",
+                    "eligible": true
+                  }
+                }
+              ],
+              "elapsed_seconds": 43.314,
+              "observed_at": "2026-12-23T03:54:58.295192+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "v3_candidate": {
+    "path": "tools/hcsn/fixed_upper_history_probe_20261222/transport_v3_candidate/REVISION_REVIEW.json",
+    "review_sha256": "19172e64069e8852b1d215d82cfb3200cb5208ad05e4a7d92ff148ff24a9cdc2",
+    "scientific_settings_unchanged": true,
+    "remaining_seed_dispatches": 0,
+    "fit_authorization_pending": true
+  },
+  "release_recovery_policy": {
+    "state": "paused_per_root_instruction",
+    "reason": "No new readiness or state-changing evidence; preserve pending original allocation and avoid repeating identical failed cleanup observations.",
+    "no_scientific_resubmission": true,
+    "no_other_allocations_touched": true
+  },
+  "rog_scientific_queue": {
+    "phase_first": true,
+    "phase_commit": "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+    "history_must_wait_for_all_five_phase_terminal": true,
+    "coordination_confirmed_with": "/root/temporal_implementation"
+  },
+  "frozen_embedded_package_verified": true,
+  "current_checkout_comparison": {
+    "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+      "current_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+      "runtime_frozen_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "tools/hcsn/fixed_upper_cost_20261222/coupled.py": {
+      "current_sha256": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+      "runtime_frozen_sha256": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb"
+    },
+    "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": {
+      "current_sha256": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+      "runtime_frozen_sha256": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93"
+    },
+    "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": {
+      "current_sha256": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+      "runtime_frozen_sha256": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7"
+    },
+    "tools/hcsn/fixed_upper_pilot_20261222/prepare.py": {
+      "current_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+      "runtime_frozen_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c"
+    },
+    "tools/hcsn/fixed_upper_pilot_20261222/readout.py": {
+      "current_sha256": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+      "runtime_frozen_sha256": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+    },
+    "tools/hcsn/fixed_upper_pilot_20261222/run_seed.py": {
+      "current_sha256": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e",
+      "runtime_frozen_sha256": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e"
+    },
+    "tools/hcsn/fixed_upper_pilot_20261222/PROTOCOL.json": {
+      "current_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+      "runtime_frozen_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+    },
+    "tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py": {
+      "current_sha256": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e",
+      "runtime_frozen_sha256": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e"
+    },
+    "tools/hcsn/fixed_upper_history_probe_20261222/PROTOCOL.json": {
+      "current_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+      "runtime_frozen_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673"
+    },
+    "data/DATA.npz": {
+      "current_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+      "runtime_frozen_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c"
+    },
+    "data/DATA_MANIFEST.json": {
+      "current_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+      "runtime_frozen_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737"
+    }
+  },
+  "historical_record_scope": "Runtime source identity is the immutable embedded v2 package. Current repository protocol may advance to a separately sealed generation; that does not alter this retained run.",
+  "published_receipt_index": [
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-1.result.json",
+      "original_sha256": "a3c3fb0de27caa48e0dee191cfefce5829f7e948a999e8e7efdf7a458566351b",
+      "published_sha256": "a3c3fb0de27caa48e0dee191cfefce5829f7e948a999e8e7efdf7a458566351b",
+      "bytes": 4362
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-1.started.json",
+      "original_sha256": "f3b7717f22a4ca2f222f87bb792982ed4569718cc7c20b3af6869cdd70da07db",
+      "published_sha256": "f3b7717f22a4ca2f222f87bb792982ed4569718cc7c20b3af6869cdd70da07db",
+      "bytes": 660
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile1.result.json",
+      "original_sha256": "d4ef1c7eb87a20f70d0df1ea3ee36b9c72862b87ecac3a625f17e6918b0d5e1c",
+      "published_sha256": "d4ef1c7eb87a20f70d0df1ea3ee36b9c72862b87ecac3a625f17e6918b0d5e1c",
+      "bytes": 4379
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile1.started.json",
+      "original_sha256": "3c89399611c82042f95444b8e4f5cc6f9359d3d02258bdce607e06419c543612",
+      "published_sha256": "3c89399611c82042f95444b8e4f5cc6f9359d3d02258bdce607e06419c543612",
+      "bytes": 715
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile2.result.json",
+      "original_sha256": "a79d879f0c0a50729c28af120984b0b79fb7884f8405c81a5e68360d114eeab7",
+      "published_sha256": "a79d879f0c0a50729c28af120984b0b79fb7884f8405c81a5e68360d114eeab7",
+      "bytes": 4379
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-collect-release_reconcile2.started.json",
+      "original_sha256": "6f882260d67838c7f13a7a38f973c6c4090a734a8c312150e9cb8a64e89b6c03",
+      "published_sha256": "6f882260d67838c7f13a7a38f973c6c4090a734a8c312150e9cb8a64e89b6c03",
+      "bytes": 720
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-execute-1.result.json",
+      "original_sha256": "fcb3f4ce6e77953cb39d7dc2b0a0b1e9434285b4d78da47b559125be6e599bea",
+      "published_sha256": "fcb3f4ce6e77953cb39d7dc2b0a0b1e9434285b4d78da47b559125be6e599bea",
+      "bytes": 2951
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-execute-1.started.json",
+      "original_sha256": "a5f4a1b1a86157a9b8c0839844727ed033089fc75771bc35551926d550ec027c",
+      "published_sha256": "a5f4a1b1a86157a9b8c0839844727ed033089fc75771bc35551926d550ec027c",
+      "bytes": 591
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-inspect-reconcile1.result.json",
+      "original_sha256": "8a880db04fc0efbf6e88986bfd3d32261cbf48051b21193d073c48d21a265b3d",
+      "published_sha256": "8a880db04fc0efbf6e88986bfd3d32261cbf48051b21193d073c48d21a265b3d",
+      "bytes": 3139
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-inspect-reconcile1.started.json",
+      "original_sha256": "90a2dadde43b0655487455c0152335805abb6999c148af03edde2a1808dc807a",
+      "published_sha256": "90a2dadde43b0655487455c0152335805abb6999c148af03edde2a1808dc807a",
+      "bytes": 623
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-plan-1.result.json",
+      "original_sha256": "f3c14ab2926c9c058a14ac7b535842f6f8a33a23ad391df0693a1b8afbf97d57",
+      "published_sha256": "f3c14ab2926c9c058a14ac7b535842f6f8a33a23ad391df0693a1b8afbf97d57",
+      "bytes": 1100
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2-native-plan-1.started.json",
+      "original_sha256": "b30065ca0da80e5d5e66372817eebbe711b2ff3080b57a532d03871f4fcef8d8",
+      "published_sha256": "b30065ca0da80e5d5e66372817eebbe711b2ff3080b57a532d03871f4fcef8d8",
+      "bytes": 985
+    }
+  ],
+  "publication_scope": "Sanitized operation summaries and start receipts only; raw responses and runtime endpoints retained privately in task staging."
+}

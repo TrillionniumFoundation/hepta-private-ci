@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}::${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: ${{ github.workflow }}::${{ github.event.pull_request.head.repo.full_name || github.repository }}::${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 permissions:
@@ -49,6 +49,9 @@ jobs:
 
       - name: Verify V8 range selection regressions
         run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_canary_changes.py' -v
+
+      - name: Verify pinned V8 smoke toolchain regressions
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_smoke_toolchain.py' -v
 
       - name: Detect V8 canary changes
         id: changes
@@ -206,13 +209,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rustup_home="${RUSTUP_HOME:-${HOME}/.rustup}"
-          cargo_bin="$(find "${rustup_home}/toolchains" -path '*/1.99.0-*/bin/cargo' -type f -print -quit)"
-          if [[ -z "${cargo_bin}" || ! -x "${cargo_bin}" ]]; then
-            echo "Rust 1.99.0 Cargo binary is not installed under ${rustup_home}." >&2
+          cd codex-rs
+          workspace_toolchain="$(env -u RUSTUP_TOOLCHAIN rustup show active-toolchain)"
+          workspace_toolchain="${workspace_toolchain%% *}"
+          cargo_bin="$(rustup which --toolchain "${workspace_toolchain}" cargo)"
+          rustc_bin="$(rustup which --toolchain "${workspace_toolchain}" rustc)"
+          if [[ ! -x "${cargo_bin}" || ! -x "${rustc_bin}" ]]; then
+            echo "The workspace Cargo and rustc executables must both be installed." >&2
             exit 1
           fi
-          echo "CARGO_WORKSPACE_TOOLCHAIN=${cargo_bin}" >> "${GITHUB_ENV}"
+          printf '%s\n' "CARGO_WORKSPACE_TOOLCHAIN=${cargo_bin}" "RUSTC_WORKSPACE_TOOLCHAIN=${rustc_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
         timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 300 || 30 }}
@@ -329,22 +335,30 @@ jobs:
 
           (
             cd codex-rs
-            # Use the workspace compiler even inside a registry crate's source tree.
+            # Resolve the workspace pin without inheriting a registry crate override.
             workspace_toolchain="$(env -u RUSTUP_TOOLCHAIN rustup show active-toolchain)"
-            cargo_version="$("${CARGO_WORKSPACE_TOOLCHAIN}" --version)"
-            rustc_version="$(RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" rustc --version)"
-            if [[ "${cargo_version}" != "cargo 1.99.0 "* || "${rustc_version}" != "rustc 1.99.0 "* ]]; then
-              printf 'Cargo/rustc toolchains differ from pinned 1.99.0: %s / %s\n' "${cargo_version}" "${rustc_version}" >&2
+            workspace_toolchain="${workspace_toolchain%% *}"
+            workspace_version="${workspace_toolchain%%-*}"
+            if [[ ! "${workspace_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "The V8 smoke requires an explicit stable workspace toolchain version." >&2
+              exit 1
+            fi
+            cargo_version="$("${CARGO_WORKSPACE_TOOLCHAIN:?workspace Cargo was not pinned}" --version)"
+            rustc_version="$("${RUSTC_WORKSPACE_TOOLCHAIN:?workspace rustc was not pinned}" --version)"
+            if [[ "${cargo_version}" != "cargo ${workspace_version} "* || "${rustc_version}" != "rustc ${workspace_version} "* ]]; then
+              printf 'Cargo/rustc toolchains differ from workspace %s: %s / %s\n' "${workspace_version}" "${cargo_version}" "${rustc_version}" >&2
               exit 1
             fi
             # Isolate compiler artifacts and clear only this disposable smoke target.
             smoke_target_dir="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}-rustc-${workspace_toolchain%% *}"
             rm -rf -- "${smoke_target_dir}"
             mkdir -p -- "${smoke_target_dir}"
-            RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" \
+            RUSTUP_TOOLCHAIN="${workspace_toolchain}" \
+            RUSTC="${RUSTC_WORKSPACE_TOOLCHAIN}" \
             CARGO_TARGET_DIR="${smoke_target_dir}" \
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
             RUSTY_V8_SRC_BINDING_PATH="${GITHUB_WORKSPACE}/${binding}" \
+            RUSTY_V8_EXPECT_SANDBOX="${SANDBOX}" \
             "${CARGO_WORKSPACE_TOOLCHAIN}" "${cargo_args[@]}"
           )
 

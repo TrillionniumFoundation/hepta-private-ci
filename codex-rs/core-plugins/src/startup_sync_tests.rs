@@ -1676,3 +1676,7 @@ fn curated_repo_archive_fixtures_cover_stored_and_deflated_entries() {
         }
     }
 }
+
+// Preserve the source branch's original fixtures and assertions against this production implementation.
+#[path = "startup_sync_source16d_tests.rs"]
+mod source16d_original;

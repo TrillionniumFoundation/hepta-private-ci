@@ -82,7 +82,6 @@ use crate::responses::output_value_to_text;
 use crate::responses::start_mock_server;
 use crate::streaming_sse::StreamingSseServer;
 use crate::test_environment;
-use crate::wait_for_event;
 use crate::wait_for_event_match;
 use crate::wait_for_event_with_timeout;
 use wiremock::Match;
@@ -399,6 +398,7 @@ pub struct TestCodexBuilder {
     cloud_config_bundle: Option<CloudConfigBundleLoader>,
     user_shell_override: Option<Shell>,
     exec_server_url: Option<String>,
+    resume_environments: Option<Vec<TurnEnvironmentSelection>>,
     extensions: Arc<ExtensionRegistry<Config>>,
     user_instructions_provider: Option<Arc<dyn UserInstructionsProvider>>,
     supports_openai_form_elicitation: bool,
@@ -414,6 +414,19 @@ pub struct TestCodexBuilder {
 struct ResumeTestThread {
     rollout_path: PathBuf,
     environments: Option<Vec<TurnEnvironmentSelection>>,
+}
+
+// Only fresh default homes are created here; explicit fixture homes remain caller-owned.
+fn new_private_codex_home() -> std::io::Result<TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir()
+    }
+    #[cfg(not(unix))]
+    tempfile::tempdir()
 }
 
 impl TestCodexBuilder {
@@ -533,6 +546,12 @@ impl TestCodexBuilder {
         self
     }
 
+    /// Reconstruct the persisted target-native selections for cold recovery.
+    pub fn with_resume_environments(mut self, environments: Vec<TurnEnvironmentSelection>) -> Self {
+        self.resume_environments = Some(environments);
+        self
+    }
+
     pub fn with_extensions(mut self, extensions: Arc<ExtensionRegistry<Config>>) -> Self {
         self.extensions = extensions;
         self
@@ -572,7 +591,7 @@ impl TestCodexBuilder {
     pub async fn build(&mut self, server: &wiremock::MockServer) -> anyhow::Result<TestCodex> {
         let home = match self.home.clone() {
             Some(home) => home,
-            None => Arc::new(TempDir::new()?),
+            None => Arc::new(new_private_codex_home()?),
         };
         let base_url = format!("{}/v1", server.uri());
         let test_env = TestEnv::local().await?;
@@ -598,7 +617,7 @@ impl TestCodexBuilder {
     ) -> anyhow::Result<TestCodex> {
         let home = match self.home.clone() {
             Some(home) => home,
-            None => Arc::new(TempDir::new()?),
+            None => Arc::new(new_private_codex_home()?),
         };
         let base_url = format!("{}/v1", server.uri());
         let test_env = if self.host_command_hook_cwd {
@@ -617,11 +636,20 @@ impl TestCodexBuilder {
         &mut self,
         server: &wiremock::MockServer,
     ) -> anyhow::Result<TestCodex> {
+        self.build_with_remote_and_local_env_at_uri(&server.uri())
+            .await
+    }
+
+    /// Preserve both execution domains when using an explicitly selected streaming endpoint.
+    pub async fn build_with_remote_and_local_env_at_uri(
+        &mut self,
+        server_uri: &str,
+    ) -> anyhow::Result<TestCodex> {
         let home = match self.home.clone() {
             Some(home) => home,
-            None => Arc::new(TempDir::new()?),
+            None => Arc::new(new_private_codex_home()?),
         };
-        let base_url = format!("{}/v1", server.uri());
+        let base_url = format!("{server_uri}/v1");
         let test_env = if self.host_command_hook_cwd {
             test_env_with_host_command_hook_cwd().await?
         } else {
@@ -641,7 +669,7 @@ impl TestCodexBuilder {
         let base_url = server.uri();
         let home = match self.home.clone() {
             Some(home) => home,
-            None => Arc::new(TempDir::new()?),
+            None => Arc::new(new_private_codex_home()?),
         };
         let test_env = TestEnv::local().await?;
         Box::pin(self.build_with_home_and_base_url(
@@ -661,7 +689,7 @@ impl TestCodexBuilder {
         let base_url = format!("{}/v1", server.uri());
         let home = match self.home.clone() {
             Some(home) => home,
-            None => Arc::new(TempDir::new()?),
+            None => Arc::new(new_private_codex_home()?),
         };
         let base_url_clone = base_url.clone();
         self.config_mutators.push(Box::new(move |config| {
@@ -762,7 +790,7 @@ impl TestCodexBuilder {
         #[cfg(not(target_os = "linux"))]
         let codex_linux_sandbox_exe = None;
         let local_runtime_paths = codex_exec_server::ExecServerRuntimePaths::new(
-            std::env::current_exe()?,
+            crate::test_binary_helper_exe()?,
             codex_linux_sandbox_exe,
         )?;
         let environment_manager = Arc::new(if include_local_environment {
@@ -798,7 +826,7 @@ impl TestCodexBuilder {
 
     async fn build_from_config(
         &mut self,
-        config: Config,
+        mut config: Config,
         cwd: Arc<TempDir>,
         home: Arc<TempDir>,
         resume_from: Option<ResumeTestThread>,
@@ -806,7 +834,7 @@ impl TestCodexBuilder {
         environment_manager: Arc<codex_exec_server::EnvironmentManager>,
     ) -> anyhow::Result<TestCodex> {
         let auth = self.auth.clone();
-        let state_db = codex_core::init_state_db(&config).await;
+        let state_db = codex_core::init_state_db(&mut config).await;
         let thread_store = thread_store_from_config(&config, state_db.clone());
         let thread_store = match &self.thread_store_wrapper {
             Some(wrapper) => wrapper(thread_store),
@@ -876,6 +904,10 @@ impl TestCodexBuilder {
 
         let new_conversation = match (resume_from, user_shell_override) {
             (Some(resume), Some(user_shell_override)) => {
+                anyhow::ensure!(
+                    self.resume_environments.is_none(),
+                    "explicit resume environments cannot be combined with a user shell override"
+                );
                 let auth_manager = codex_core::test_support::auth_manager_from_auth_with_home(
                     auth,
                     config.codex_home.to_path_buf(),
@@ -892,7 +924,14 @@ impl TestCodexBuilder {
                 )
                 .await?
             }
-            (Some(resume), None) => {
+            (Some(mut resume), None) => {
+                if let Some(environments) = self.resume_environments.take() {
+                    anyhow::ensure!(
+                        resume.environments.is_none(),
+                        "explicit resume environments cannot replace a retained same-environment fixture"
+                    );
+                    resume.environments = Some(environments);
+                }
                 let auth_manager = codex_core::test_support::auth_manager_from_auth_with_home(
                     auth,
                     config.codex_home.to_path_buf(),
@@ -1136,7 +1175,18 @@ impl TestCodex {
             }]))
             .await?;
 
-        wait_for_event(&self.codex, |ev| matches!(ev, EventMsg::TurnComplete(_))).await;
+        tokio::time::timeout(Duration::from_secs(10), async {
+            let turn_id = wait_for_event_match(&self.codex, |event| match event {
+                EventMsg::TurnComplete(event) => Some(event.turn_id.clone()),
+                _ => None,
+            })
+            .await;
+            if let Some(completion) = self.codex.pending_normal_turn_finish_completion(&turn_id) {
+                completion.await;
+            }
+        })
+        .await
+        .context("text turn completion and finish owner exceeded the original event budget")?;
         Ok(())
     }
 
@@ -1229,7 +1279,7 @@ impl TestCodex {
         .await
     }
 
-    async fn submit_turn_with_permission_profile_context(
+    pub async fn submit_turn_with_permission_profile_context(
         &self,
         prompt: &str,
         approval_policy: AskForApproval,
@@ -1303,15 +1353,25 @@ impl TestCodex {
             _ => None,
         })
         .await;
-        wait_for_event_with_timeout(
-            &self.codex,
-            |event| match event {
-                EventMsg::TurnComplete(event) => event.turn_id == turn_id,
-                _ => false,
-            },
-            SUBMIT_TURN_COMPLETE_TIMEOUT,
-        )
-        .await;
+        tokio::time::timeout(SUBMIT_TURN_COMPLETE_TIMEOUT, async {
+            wait_for_event_with_timeout(
+                &self.codex,
+                |event| match event {
+                    EventMsg::TurnComplete(event) => event.turn_id == turn_id,
+                    _ => false,
+                },
+                SUBMIT_TURN_COMPLETE_TIMEOUT,
+            )
+            .await;
+            // TurnComplete precedes the finish owner's post-terminal work.
+            // Observe that exact owner before the fixture starts another turn;
+            // this grants no admission authority and shares the original budget.
+            if let Some(completion) = self.codex.pending_normal_turn_finish_completion(&turn_id) {
+                completion.await;
+            }
+        })
+        .await
+        .context("turn completion and its finish owner exceeded the original fixture budget")?;
         Ok(())
     }
 }
@@ -1563,6 +1623,7 @@ pub fn test_codex() -> TestCodexBuilder {
         cloud_config_bundle: None,
         user_shell_override: None,
         exec_server_url: None,
+        resume_environments: None,
         extensions: empty_extension_registry(),
         user_instructions_provider: None,
         supports_openai_form_elicitation: false,

@@ -45,6 +45,7 @@ pub enum SngrGraphNodeShadowV1 {
 pub struct SngrGraphShadowV1 {
     pub root: String,
     pub nodes: BTreeMap<String, SngrGraphNodeShadowV1>,
+    /// The mask is bounded by the same maximum count as the graph's edges.
     pub legal_actions: BTreeSet<String>,
 }
 
@@ -101,7 +102,9 @@ fn validate_name(name: &str) -> Result<(), SngrGraphShadowError> {
 }
 
 fn validate_shape(graph: &SngrGraphShadowV1) -> Result<(), SngrGraphShadowError> {
-    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len()) {
+    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len())
+        || graph.legal_actions.len() > MAX_SNG_GRAPH_EDGES
+    {
         return Err(SngrGraphShadowError::GraphSize);
     }
     validate_name(&graph.root)?;
@@ -181,12 +184,13 @@ fn successors(node: &SngrGraphNodeShadowV1) -> Vec<&str> {
     }
 }
 
+#[derive(Clone, Copy)]
 enum Visit {
     Active,
-    Complete { remaining_depth: usize },
+    Complete { height: usize },
 }
 
-fn validate_depth(
+fn check_cycle(
     graph: &SngrGraphShadowV1,
     id: &str,
     state: &mut BTreeMap<String, Visit>,
@@ -195,13 +199,15 @@ fn validate_depth(
     if depth > MAX_SNG_GRAPH_DEPTH {
         return Err(SngrGraphShadowError::Depth);
     }
-    match state.get(id) {
+    match state.get(id).copied() {
         Some(Visit::Active) => return Err(SngrGraphShadowError::Cycle),
-        Some(Visit::Complete { remaining_depth }) => {
-            if depth + remaining_depth > MAX_SNG_GRAPH_DEPTH {
+        Some(Visit::Complete { height }) => {
+            // A shared tail may have been visited through a shorter prefix.
+            // Validate its full remaining height even when it is cached.
+            if depth.saturating_add(height) > MAX_SNG_GRAPH_DEPTH {
                 return Err(SngrGraphShadowError::Depth);
             }
-            return Ok(*remaining_depth);
+            return Ok(height);
         }
         None => {}
     }
@@ -210,12 +216,16 @@ fn validate_depth(
         .nodes
         .get(id)
         .ok_or(SngrGraphShadowError::MissingSuccessor)?;
-    let mut remaining_depth = 0;
+    let mut height = 0;
     for next in successors(node) {
-        remaining_depth = remaining_depth.max(1 + validate_depth(graph, next, state, depth + 1)?);
+        let child_height = check_cycle(graph, next, state, depth + 1)?;
+        height = height.max(child_height + 1);
     }
-    state.insert(id.to_owned(), Visit::Complete { remaining_depth });
-    Ok(remaining_depth)
+    if depth.saturating_add(height) > MAX_SNG_GRAPH_DEPTH {
+        return Err(SngrGraphShadowError::Depth);
+    }
+    state.insert(id.to_owned(), Visit::Complete { height });
+    Ok(height)
 }
 
 fn score(
@@ -299,7 +309,7 @@ pub fn evaluate_sngr_graph_shadow(
     validate_shape(graph)?;
     let mut states = BTreeMap::new();
     for id in graph.nodes.keys() {
-        validate_depth(graph, id, &mut states, /*depth*/ 0)?;
+        check_cycle(graph, id, &mut states, 0)?;
     }
     let mut values = BTreeMap::new();
     let mut choices = BTreeMap::new();
@@ -307,7 +317,7 @@ pub fn evaluate_sngr_graph_shadow(
     let root_utility = score(
         graph,
         &graph.root,
-        /*depth*/ 0,
+        0,
         &mut values,
         &mut choices,
         &mut cache_hits,

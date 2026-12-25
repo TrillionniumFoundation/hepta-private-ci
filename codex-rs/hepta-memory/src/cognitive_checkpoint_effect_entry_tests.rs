@@ -559,3 +559,6 @@ async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispa
     transaction.rollback().await.unwrap();
     assert_eq!(entry.channel.calls.load(Ordering::SeqCst), 0);
 }
+
+#[path = "cognitive_checkpoint_effect_entry_source16d_tests.rs"]
+mod source16d_tests;

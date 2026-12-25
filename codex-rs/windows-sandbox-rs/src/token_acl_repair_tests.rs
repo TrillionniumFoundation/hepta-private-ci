@@ -199,7 +199,12 @@ fn partial_delete_deny_is_repaired_before_native_workspace_writes() -> Result<()
     // SAFETY: the owned base token and validated capability SID are live; the
     // resulting token is immediately owned and closed after both impersonations.
     let token = OwnedToken(unsafe {
-        create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()])?
+        // Preserve the original owned-object WRITE_RESTRICTED mechanism only;
+        // the public legacy constructor remains unavailable for production.
+        super::super::mechanism_fixture::workspace_token_for_owned_objects(
+            base.0,
+            &[capability.as_ptr()],
+        )?
     });
     {
         // SAFETY: token remains owned throughout this impersonation scope.
@@ -298,7 +303,12 @@ fn workspace_capabilities_gate_write_access_under_broad_identity_aces() -> Resul
     std::fs::write(outside.join("keep.txt"), "outside")?;
     // SAFETY: the owned base token and both accepted capability SIDs stay live.
     let token = OwnedToken(unsafe {
-        create_workspace_write_token_with_caps_from(base.0, &[cap_a.as_ptr(), cap_b.as_ptr()])?
+        // Preserve the original owned-object WRITE_RESTRICTED mechanism only;
+        // the public legacy constructor remains unavailable for production.
+        super::super::mechanism_fixture::workspace_token_for_owned_objects(
+            base.0,
+            &[cap_a.as_ptr(), cap_b.as_ptr()],
+        )?
     });
     observe_fixture_dacl("write_isolation_broad_parent", fixture.path());
     observe_fixture_dacl("write_isolation_outside_parent", &outside);

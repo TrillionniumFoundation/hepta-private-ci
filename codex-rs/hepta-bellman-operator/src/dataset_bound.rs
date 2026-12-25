@@ -14,12 +14,14 @@ use codex_hepta_learning_ledger::verify_dataset_snapshot_receipt_v3;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use crate::JointWorldModelV1;
 use crate::StrictLearnedOperatorError;
 use crate::TabularOperatorArtifactV1;
 use crate::TabularOperatorPlanV1;
 use crate::TabularWorldModelV1;
 use crate::WorldModelError;
 use crate::WorldModelSampleV1;
+use crate::fit_joint_transition_model;
 use crate::fit_tabular_operator_strict_v2;
 use crate::fit_transition_model;
 
@@ -101,6 +103,15 @@ pub fn fit_transition_model_verified_v2(
     verified: VerifiedWorldModelDatasetV2,
 ) -> Result<TabularWorldModelV1, OperatorDatasetBindingError> {
     fit_transition_model(verified.model_id, verified.dataset_digest, verified.samples)
+        .map_err(OperatorDatasetBindingError::WorldModel)
+}
+
+/// Fit a paired law using the existing frozen evidence-membership admission.
+/// Membership does not independently authenticate caller-supplied outcome values.
+pub fn fit_joint_transition_model_verified_v1(
+    verified: VerifiedWorldModelDatasetV2,
+) -> Result<JointWorldModelV1, OperatorDatasetBindingError> {
+    fit_joint_transition_model(verified.model_id, verified.dataset_digest, verified.samples)
         .map_err(OperatorDatasetBindingError::WorldModel)
 }
 

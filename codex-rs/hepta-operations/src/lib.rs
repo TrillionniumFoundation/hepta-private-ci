@@ -19,6 +19,7 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_split_receipt_gate;
 mod destination_dedupe;
 mod dispatcher;
 mod durable_model;
@@ -61,6 +62,18 @@ pub use split_receipt_gate::SplitReceiptErrorV1;
 pub use split_receipt_gate::SplitReceiptGateV1;
 pub use split_receipt_gate::SplitStageReceiptV1;
 pub use split_receipt_gate::SplitStageV1;
+
+/// Deterministic cell-split sequencing reference model retained from the source.
+///
+/// Its receipt flag is a caller assertion, not independent authentication or
+/// execution authority. Product entry must use its actual owner and verifier;
+/// this reference model neither dispatches effects nor grants activation.
+pub mod reference_cell_split {
+    pub use crate::cell_split_receipt_gate::CellSplitReceiptGate;
+    pub use crate::cell_split_receipt_gate::SplitGateError;
+    pub use crate::cell_split_receipt_gate::SplitStep;
+    pub use crate::cell_split_receipt_gate::VerifiedSplitReceipt;
+}
 
 /// Isolated SQLite source-owner machinery for migration, crash and adversarial
 /// qualification. This namespace is deliberately separate from the canonical

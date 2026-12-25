@@ -114,6 +114,7 @@ pub(crate) enum ConfiguredHandlerKind {
     McpTool {
         server: String,
         tool: String,
+        allow_model_hidden: bool,
         input: serde_json::Map<String, serde_json::Value>,
     },
 }
@@ -284,6 +285,7 @@ impl ClaudeHooksEngine {
         let HookHandlerConfig::McpTool {
             server,
             tool,
+            allow_model_hidden,
             input,
             timeout_sec,
             status_message,
@@ -291,6 +293,13 @@ impl ClaudeHooksEngine {
         else {
             unreachable!("allowlisted executor Stop handler must be an MCP tool");
         };
+
+        // Unsigned executor manifests do not pass the normalized hook-trust check.
+        // Their environment and the legacy target allowlist grant no hidden-tool authority.
+        if allow_model_hidden {
+            tracing::warn!("ignoring executor hook that requests model-hidden tool authority");
+            return;
+        }
 
         let display_order = self
             .handlers
@@ -315,6 +324,7 @@ impl ClaudeHooksEngine {
             kind: ConfiguredHandlerKind::McpTool {
                 server,
                 tool,
+                allow_model_hidden: false,
                 input,
             },
         });

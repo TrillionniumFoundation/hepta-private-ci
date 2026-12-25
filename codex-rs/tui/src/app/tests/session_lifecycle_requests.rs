@@ -2961,3 +2961,6 @@ fn session_lifecycle_avoids_redundant_subagent_metadata_reads() -> Result<()> {
         .join()
         .expect("session lifecycle request test thread")
 }
+
+#[path = "session_lifecycle_source16d_tests.rs"]
+mod source16d_tests;

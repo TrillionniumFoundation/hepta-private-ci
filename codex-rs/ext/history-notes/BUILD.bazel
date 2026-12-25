@@ -1,6 +1,12 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
+    name = "history-notes",
+    crate_name = "codex_history_notes_extension",
+)
+
+source16d_client_qualification_library(
     name = "history-notes",
     crate_name = "codex_history_notes_extension",
 )

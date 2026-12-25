@@ -26,10 +26,14 @@ use crate::SessionIngress;
 use crate::SessionTransport;
 use crate::cognitive_context::CognitiveContextError;
 use crate::dev_native_record_diagnostics::DevNativeRecordStage;
+use crate::episodic_import::EpisodicImportIngress;
 
 use super::AgentdState;
 use super::poisoned_state;
 use super::run_error;
+
+#[path = "state_run_reconciliation.rs"]
+mod run_reconciliation;
 
 const AUTOMATION_UNAVAILABLE_CODE: &str = "automation_unavailable";
 const AUTOMATION_UNAVAILABLE_MESSAGE: &str =
@@ -122,6 +126,82 @@ impl AgentdState {
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
         let payload = match method {
+            crate::AgentdMethod::Q24OriginalInitialTaskProgress { request } => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalInitialTaskProgress(
+                        AgentdState::read_original_q24_initial_task_progress(self, &request)
+                            .await?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    let _ = request;
+                    return Err(AgentdError::Protocol(
+                        "original Initial task progress unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::OriginalQ24TerminalAcceptance {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::OriginalQ24TerminalAcceptance {
+                        data: AgentdState::read_original_q24_terminal_acceptance(self)?,
+                    }
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original terminal acceptance unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::OriginalQ24CompletedHistory {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::OriginalQ24CompletedHistory {
+                        data: AgentdState::read_original_q24_completed_history(self)?,
+                    }
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original completed history unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Q24OriginalTaskObservation {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalTaskObservation(
+                        self.read_original_q24_control_task()?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original Q24 task observation unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Q24OriginalTerminalOutcome { request } => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalTerminalOutcome(
+                        self.submit_original_q24_control_outcome(&request)?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    let _ = request;
+                    return Err(AgentdError::Protocol(
+                        "original Q24 Outcome owner unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Generation { request } => {
+                AgentdPayload::Generation(self.generation_control(request).await?)
+            }
             crate::AgentdMethod::MemoryCellReadStart { request } => {
                 self.native_memory_control(NativeMemoryOperation::Start(request))
                     .await?
@@ -188,10 +268,60 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
+                #[cfg(target_os = "linux")]
+                if self.original_q24_completed_history.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_COMPLETED_HISTORY_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                #[cfg(target_os = "linux")]
+                if self.original_q24_outcome_control.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_ORIGINAL_TASK_OBSERVATION_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_ORIGINAL_OUTCOME_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.generation_control_enabled()? {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_GENERATION_CONTROL_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.episodic_snapshot_import.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::EPISODIC_SNAPSHOT_IMPORT_CAPABILITY,
                             /*major*/ 1,
                             /*minor*/ 0,
                         )
@@ -387,6 +517,9 @@ impl AgentdState {
                     crate::evidence_host::verify(self, request).await?,
                 )
             }
+            crate::AgentdMethod::EpisodicSnapshotImport { snapshot_json } => {
+                self.import_episodic_snapshot(&snapshot_json).await?
+            }
             crate::AgentdMethod::CognitiveContext { query, limit } => {
                 require_cognitive_control_ready(
                     lifecycle,
@@ -406,6 +539,14 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
+                let source = self
+                    .episodic_snapshot_import
+                    .get()
+                    .map(EpisodicImportIngress::source_read)
+                    .transpose()?;
+                if let Some(source) = &source {
+                    source.revalidate_native().await?;
+                }
                 crate::control::record_phase(crate::control::ControlPhase::CognitiveRead);
                 let result = crate::cognitive_context::read_with_retrieval_application_and_learning_and_execution(
                     &self.context_plans,
@@ -426,6 +567,12 @@ impl AgentdState {
                     execution,
                 )
                 .await;
+                if result.is_ok()
+                    && let Some(source) = source
+                {
+                    source.revalidate_native().await?;
+                    source.revalidate()?;
+                }
                 crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
                 self.refresh_generation_async().await?;
                 {
@@ -495,6 +642,14 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
+                let source = self
+                    .episodic_snapshot_import
+                    .get()
+                    .map(EpisodicImportIngress::source_read)
+                    .transpose()?;
+                if let Some(source) = &source {
+                    source.revalidate_native().await?;
+                }
                 crate::control::record_phase(crate::control::ControlPhase::CognitiveRevalidate);
                 let result =
                     crate::cognitive_context::revalidate_with_retrieval_context_and_execution(
@@ -512,6 +667,12 @@ impl AgentdState {
                         execution,
                     )
                     .await;
+                if result.is_ok()
+                    && let Some(source) = source
+                {
+                    source.revalidate_native().await?;
+                    source.revalidate()?;
+                }
                 crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
                 self.refresh_generation_async().await?;
                 {
@@ -635,18 +796,7 @@ impl AgentdState {
                 run_id,
                 expected_revision,
                 reason,
-            } => {
-                require_run_reconciliation_ready(lifecycle, fenced)?;
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let (disposition, receipt) = runs
-                    .cancel_run(now_ms()?, &run_id, expected_revision, &reason)
-                    .map_err(run_error)?;
-                self.observe_intelligence_receipt(&receipt);
-                AgentdPayload::RunCancellation(crate::AgentRunCancellation {
-                    disposition: wire_cancellation_disposition(disposition),
-                    receipt: wire_run_receipt(receipt),
-                })
-            }
+            } => self.run_cancellation_payload(run_id, expected_revision, reason)?,
             crate::AgentdMethod::RunObserveTerminal {
                 run_id,
                 expected_revision,
@@ -666,16 +816,18 @@ impl AgentdState {
                 self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
-            crate::AgentdMethod::RunStatus { run_id } => {
-                require_run_reconciliation_ready(lifecycle, fenced)?;
-                let runs = self.runs.lock().map_err(poisoned_state)?;
-                let run = runs.run(&run_id);
-                if let Some(receipt) = &run {
-                    self.observe_intelligence_receipt(receipt);
-                }
-                AgentdPayload::RunStatus {
-                    run: run.map(wire_run_receipt),
-                }
+            crate::AgentdMethod::RunStatus { run_id } => self.run_status_payload(run_id)?,
+            crate::AgentdMethod::RunMarkBoundDispatched { binding } => {
+                self.run_mark_bound_dispatched_payload(binding)?
+            }
+            crate::AgentdMethod::RunCancelBound { binding, reason } => {
+                self.run_cancel_bound_payload(binding, reason)?
+            }
+            crate::AgentdMethod::RunObserveBoundTerminal { observation } => {
+                self.run_observe_bound_terminal_payload(observation)?
+            }
+            crate::AgentdMethod::RunReconciliationState { run_id } => {
+                self.run_reconciliation_state_payload(run_id)?
             }
             crate::AgentdMethod::RunReleaseClosed {
                 run_id,
@@ -767,7 +919,7 @@ impl AgentdState {
                         store,
                         &intent,
                         &wire_payload,
-                        &signed_grant,
+                        signed_grant.as_ref(),
                         &command_id,
                         now_ms()?,
                     )
@@ -1327,7 +1479,7 @@ fn cognitive_control_unavailable() -> AgentdPayload {
     }
 }
 
-fn require_cognitive_control_ready(
+pub(super) fn require_cognitive_control_ready(
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
     critical_stores_ready: bool,

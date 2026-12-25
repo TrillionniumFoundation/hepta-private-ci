@@ -161,6 +161,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 pub(crate) async fn read_with_retrieval_context_and_learning_and_execution(
     context_plans: &ContextPlanningHostV1,
     store: &CognitiveStore,

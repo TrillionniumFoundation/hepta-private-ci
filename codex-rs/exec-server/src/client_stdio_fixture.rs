@@ -52,7 +52,8 @@ fn run_fixture() -> anyhow::Result<()> {
         "expected the initialize request"
     );
     let id = request.get("id").context("initialize request has no id")?;
-    let response = json!({"id": id, "result": {"sessionId": "stdio-test"}});
+    let response =
+        json!({"id": id, "result": {"sessionId": "stdio-test", "processExitObservation": true}});
     let mut output = io::stdout().lock();
     writeln!(output, "{response}").context("write the initialize reply")?;
     output.flush().context("flush the initialize reply")?;

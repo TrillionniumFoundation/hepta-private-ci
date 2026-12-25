@@ -1,7 +1,7 @@
 mod common;
 
 use std::collections::HashMap;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
@@ -400,7 +400,7 @@ async fn shell_snapshot_v2_capture_failure_falls_back_and_retries(
         "zsh" => ("/bin/zsh".to_string(), ".zshrc"),
         name => anyhow::bail!("unsupported test shell {name}"),
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let shell_path = if shell_name == "bash" {
         // Keep the login invocation and fixture .bashrc while preventing
         // the host's system profiles from adding unrelated sandbox output.
@@ -762,7 +762,7 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
         );
     };
     phase("context-begin");
-    let context = create_process_context(/*use_remote*/ true)
+    let mut context = create_process_context(/*use_remote*/ true)
         .await
         .context("start the remote exec-server fixture")?;
     phase("context-ready");
@@ -832,8 +832,14 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     } else {
         "read-loop-error"
     });
-    let (output, exit_code, closed) =
-        result.context("read the child from the remote process journal")?;
+    let (output, exit_code, closed) = result.with_context(|| {
+        let server_status = context
+            ._server
+            .as_mut()
+            .map(ExecServerHarness::child_status)
+            .unwrap_or_else(|| "no remote server".to_string());
+        format!("read the child from the remote process journal; exec-server {server_status}")
+    })?;
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
     assert!(
@@ -920,8 +926,29 @@ async fn collect_process_output_from_events(
     let mut stdout = String::new();
     let mut stderr = String::new();
     let mut exit_code = None;
+    let mut events_seen = 0_usize;
     loop {
-        match timeout(Duration::from_secs(2), events.recv()).await?? {
+        let event = timeout(Duration::from_secs(2), events.recv())
+            .await
+            .with_context(|| {
+                let phase = if exit_code.is_some() {
+                    "waiting for Closed after Exited"
+                } else if events_seen == 0 {
+                    "waiting for first event"
+                } else {
+                    "waiting for output or Exited"
+                };
+                let process_id = session.process_id();
+                let stdout_len = stdout.len();
+                let stderr_len = stderr.len();
+                let stderr_prefix: String = stderr.chars().take(/*n*/ 2048).collect();
+                format!(
+                    "process {process_id}: {phase}; events_seen={events_seen}; exit_code={exit_code:?}; stdout_len={stdout_len}; stderr_len={stderr_len}; stderr_prefix={stderr_prefix:?}"
+                )
+            })?
+            .context("process event subscription closed or lagged")?;
+        events_seen += 1;
+        match event {
             ExecProcessEvent::Output(chunk) => match chunk.stream {
                 ExecOutputStream::Stdout | ExecOutputStream::Pty => {
                     stdout.push_str(&String::from_utf8_lossy(&chunk.chunk.into_inner()));
@@ -1289,7 +1316,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
     // Capability-only tokens must opt into the isolated desktop.
     sandbox.windows_sandbox_private_desktop = true;
 
-    let session = match context
+    let error = match context
         .backend
         .start(ExecParams {
             process_id: ProcessId::from("proc-windows-sandbox-stdin"),
@@ -1304,7 +1331,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
                     blocked_file.display()
                 ),
             ],
-            cwd,
+            cwd: cwd.clone(),
             shell_snapshot: None,
             env_policy: /*env_policy*/ None,
             env: Default::default(),
@@ -1318,9 +1345,52 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         })
         .await
     {
-        Ok(session) => session,
-        Err(err) => return Err(err.into()),
+        Ok(_) => anyhow::bail!(
+            "unqualified legacy sandbox unexpectedly admitted the original stdin request"
+        ),
+        Err(error) => error,
     };
+
+    assert!(
+        error
+            .to_string()
+            .contains("legacy Windows sandbox isolation is unavailable"),
+        "unexpected original sandbox refusal: {error}"
+    );
+    assert!(
+        !blocked_file.exists(),
+        "refusal must precede child creation"
+    );
+
+    // Preserve the original stdin/output/exit mechanics in the existing ordinary
+    // process route. No sandbox permission is requested or granted in this stage.
+    // The old simultaneous successful-launch/write-denial contract has no
+    // qualified backend in either parent; it is preserved in the merge evidence.
+    let session = context
+        .backend
+        .start(ExecParams {
+            process_id: ProcessId::from("proc-windows-ordinary-stdin"),
+            argv: vec![
+                r"C:\Windows\System32\cmd.exe".to_string(),
+                "/D".to_string(),
+                "/V:ON".to_string(),
+                "/S".to_string(),
+                "/C".to_string(),
+                "set /P line= & echo from-stdin:!line!".to_string(),
+            ],
+            cwd,
+            shell_snapshot: None,
+            env_policy: None,
+            env: Default::default(),
+            tty: false,
+            pipe_stdin: true,
+            arg0: None,
+            sandbox: None,
+            enforce_managed_network: false,
+            managed_network: None,
+            network_proxy: None,
+        })
+        .await?;
 
     let write_response = session.process.write(b"hello\n".to_vec()).await?;
     assert_eq!(write_response.status, WriteStatus::Accepted);
@@ -1779,4 +1849,63 @@ async fn exec_process_signal_terminates_on_windows(use_remote: bool) -> Result<(
 #[serial_test::serial(remote_exec_server)]
 async fn exec_process_preserves_queued_events_before_subscribe(use_remote: bool) -> Result<()> {
     assert_exec_process_preserves_queued_events_before_subscribe(use_remote).await
+}
+
+async fn assert_remote_windows_sandbox_rejects_unqualified_legacy_policy() -> Result<()> {
+    let context = create_process_context(/*use_remote*/ true).await?;
+    let workspace = TempDir::new()?;
+    let unexpected_child = workspace.path().join("unexpected-child.txt");
+    let cwd = PathUri::from_host_native_path(workspace.path())?;
+    let mut sandbox = FileSystemSandboxContext::from_legacy_sandbox_policy(
+        SandboxPolicy::new_read_only_policy(),
+        cwd.clone(),
+    )?;
+    // Exercise the unavailable legacy backend and verify refusal before child creation.
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
+
+    let error = match context
+        .backend
+        .start(ExecParams {
+            process_id: ProcessId::from("proc-windows-unqualified-legacy-sandbox"),
+            argv: vec![
+                r"C:\Windows\System32\cmd.exe".to_string(),
+                "/D".to_string(),
+                "/S".to_string(),
+                "/C".to_string(),
+                format!("echo launched > \"{}\"", unexpected_child.display()),
+            ],
+            cwd,
+            shell_snapshot: None,
+            env_policy: /*env_policy*/ None,
+            env: Default::default(),
+            tty: false,
+            pipe_stdin: false,
+            arg0: None,
+            sandbox: Some(sandbox),
+            enforce_managed_network: false,
+            managed_network: None,
+            network_proxy: None,
+        })
+        .await
+    {
+        Ok(_) => {
+            anyhow::bail!("unqualified legacy Windows sandbox unexpectedly admitted a process")
+        }
+        Err(error) => error,
+    };
+    assert!(
+        error
+            .to_string()
+            .contains("legacy Windows sandbox isolation is unavailable"),
+        "unexpected rejection: {error}"
+    );
+    assert!(!unexpected_child.exists());
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[cfg_attr(not(windows), ignore = "Windows-only exec-server sandbox process test")]
+#[serial_test::serial(remote_exec_server)]
+async fn remote_windows_sandbox_rejects_unqualified_legacy_policy() -> Result<()> {
+    assert_remote_windows_sandbox_rejects_unqualified_legacy_policy().await
 }

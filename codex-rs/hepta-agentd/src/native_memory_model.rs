@@ -35,6 +35,7 @@ pub(crate) struct NativeMemoryModelPort {
     attempted: bool,
     failure: Option<String>,
     terminal: NativeMemoryProcessTerminal,
+    process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
     dispatches: Arc<AtomicU64>,
     cancellation: tokio_util::sync::CancellationToken,
 }
@@ -97,9 +98,18 @@ impl NativeMemoryModelPort {
             attempted: false,
             failure: None,
             terminal: NativeMemoryProcessTerminal::NotStarted,
+            process_profile: crate::native_memory_process::NativeMemoryProcessProfile::Current,
             dispatches,
             cancellation,
         })
+    }
+
+    pub(crate) fn with_process_profile(
+        mut self,
+        profile: crate::native_memory_process::NativeMemoryProcessProfile,
+    ) -> Self {
+        self.process_profile = profile;
+        self
     }
 
     /// Preserve the registered model tuple and source admission while binding
@@ -202,19 +212,24 @@ impl NativeMemoryModelPort {
         // It neither consumes another grant nor replays the admitted read.
         current_guard(self.admission.query())?;
         self.attempted = true;
-        let output =
-            native_memory_process::execute(&self.config, input, &self.cancellation, || {
+        let output = native_memory_process::execute_with_profile(
+            self.process_profile,
+            &self.config,
+            input,
+            &self.cancellation,
+            || {
                 current_guard(self.admission.query())?;
                 if self.cancellation.is_cancelled() {
                     return Err("native owner is closed".to_string());
                 }
                 self.dispatches.fetch_add(/*val*/ 1, Ordering::SeqCst);
                 Ok(())
-            })
-            .map_err(|error| {
-                self.terminal = error.terminal;
-                error.message
-            })?;
+            },
+        )
+        .map_err(|error| {
+            self.terminal = error.terminal;
+            error.message
+        })?;
         self.terminal = NativeMemoryProcessTerminal::Joined;
         let execution: NativeMemoryExecutionV1 =
             serde_json::from_slice(&output).map_err(|e| reject(e.to_string()))?;

@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import signal
+import stat
 from pathlib import Path
 import shutil
 import subprocess
@@ -264,6 +265,9 @@ UNREVIEWED_ENVIRONMENT_KEYS = frozenset(
         "GIT_CONFIG_GLOBAL",
         "GIT_CONFIG_SYSTEM",
         "GIT_CONFIG_NOSYSTEM",
+        "GIT_NAMESPACE",
+        "GIT_REPLACE_REF_BASE",
+        "GIT_GRAFT_FILE",
         "PYTHONPATH",
         "PYTHONHOME",
         "PYTHONSTARTUP",
@@ -311,6 +315,125 @@ def unreviewed_environment_keys(environment: dict[str, str] | None = None) -> li
     )
 
 
+MAX_PROOF_SOURCE_BYTES = 8 * 1024 * 1024
+
+# Only runnable hook entry-point basenames have Git hook semantics. Fresh git
+# init creates executable *.sample files; those samples never run as hooks.
+GIT_ACTIVE_HOOK_NAMES = frozenset(
+    {
+        "applypatch-msg",
+        "pre-applypatch",
+        "post-applypatch",
+        "pre-commit",
+        "pre-merge-commit",
+        "prepare-commit-msg",
+        "commit-msg",
+        "post-commit",
+        "pre-rebase",
+        "post-checkout",
+        "post-merge",
+        "pre-push",
+        "pre-receive",
+        "update",
+        "proc-receive",
+        "post-receive",
+        "post-update",
+        "push-to-checkout",
+        "pre-auto-gc",
+        "post-rewrite",
+        "sendemail-validate",
+        "fsmonitor-watchman",
+        "post-index-change",
+        "reference-transaction",
+        "p4-changelist",
+        "p4-prepare-changelist",
+        "p4-post-changelist",
+    }
+)
+
+
+def committed_regular_file(repo_root: Path, relative: str) -> bool:
+    """Bind a required file to bytes and regular-file mode in the exact HEAD.
+
+    Git status can omit ignored files and paths flagged assume-unchanged or
+    skip-worktree. Existence and a clean status alone never attest source bytes.
+    """
+    relative_path = Path(relative)
+    if relative_path.is_absolute() or ".." in relative_path.parts:
+        return False
+    cursor = repo_root
+    for component in relative_path.parts:
+        cursor = cursor / component
+        if cursor.is_symlink():
+            return False
+    path = repo_root / relative_path
+    if unreviewed_environment_keys() or not path.is_file() or path.is_symlink():
+        return False
+    try:
+        if path.stat().st_size > MAX_PROOF_SOURCE_BYTES:
+            return False
+        row = subprocess.run(
+            [
+                "git",
+                "--no-replace-objects",
+                "-C",
+                str(repo_root),
+                "ls-tree",
+                "HEAD",
+                "--",
+                relative,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10,
+        ).stdout.strip()
+        metadata, separator, found = row.partition("\t")
+        fields = metadata.split()
+        if (
+            not separator
+            or found != relative
+            or len(fields) != 3
+            or fields[0] not in ("100644", "100755")
+            or fields[1] != "blob"
+        ):
+            return False
+        length = subprocess.run(
+            [
+                "git",
+                "--no-replace-objects",
+                "-C",
+                str(repo_root),
+                "cat-file",
+                "-s",
+                fields[2],
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10,
+        ).stdout.strip()
+        if int(length) > MAX_PROOF_SOURCE_BYTES:
+            return False
+        committed = subprocess.run(
+            [
+                "git",
+                "--no-replace-objects",
+                "-C",
+                str(repo_root),
+                "cat-file",
+                "blob",
+                fields[2],
+            ],
+            capture_output=True,
+            check=True,
+            timeout=10,
+        ).stdout
+        return path.read_bytes() == committed
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def git_snapshot(path: Path) -> dict[str, Any]:
     if not path.is_dir():
         return {
@@ -329,7 +452,7 @@ def git_snapshot(path: Path) -> dict[str, Any]:
 
     def cmd(*args: str) -> str:
         return subprocess.run(
-            ["git", "-C", str(path), *args],
+            ["git", "--no-replace-objects", "-C", str(path), *args],
             capture_output=True,
             text=True,
             check=True,
@@ -345,6 +468,55 @@ def git_snapshot(path: Path) -> dict[str, Any]:
             for name in cmd("config", "--list", "--name-only", "-z").split("\0")
             if name
         }
+        # A clean Git index does not show executables in .git/hooks. A local
+        # qualification command may itself perform Git writes, which can run
+        # an active hook. Refuse executable hooks and an unreviewed custom
+        # hooksPath before any status/cargo/test subprocess is started.
+        if "core.hookspath" in config_names:
+            return {
+                "usable": False,
+                "path": str(path),
+                "reason": "unreviewed executable Git hooks path",
+            }
+        hooks_location = cmd("rev-parse", "--git-path", "hooks")
+        if not hooks_location:
+            return {
+                "usable": False,
+                "path": str(path),
+                "reason": "Git hooks path unavailable",
+            }
+        hooks = Path(hooks_location)
+        if not hooks.is_absolute():
+            hooks = path / hooks
+        try:
+            if hooks.is_symlink() or (hooks.exists() and not hooks.is_dir()):
+                return {
+                    "usable": False,
+                    "path": str(path),
+                    "reason": "unreviewed executable Git hooks path",
+                }
+            if hooks.is_dir():
+                active_hooks = []
+                for entry in hooks.iterdir():
+                    if entry.name not in GIT_ACTIVE_HOOK_NAMES:
+                        continue
+                    mode = entry.lstat().st_mode
+                    if stat.S_ISLNK(mode) or (stat.S_ISREG(mode) and mode & 0o111):
+                        active_hooks.append(entry.name)
+                if active_hooks:
+                    return {
+                        "usable": False,
+                        "path": str(path),
+                        "reason": "unreviewed executable Git hooks",
+                        "blocked_git_hook_names": sorted(active_hooks),
+                    }
+        except OSError:
+            return {
+                "usable": False,
+                "path": str(path),
+                "reason": "Git hooks inventory unavailable",
+            }
+
         executable_git_config = {
             name
             for name in config_names
@@ -366,13 +538,30 @@ def git_snapshot(path: Path) -> dict[str, Any]:
             # status; refusing it would make ordinary source CI inoperable.
             # check-attr evaluates tracked paths without running filter code.
             tracked = subprocess.run(
-                ["git", "-C", str(path), "ls-files", "--cached", "-z"],
+                [
+                    "git",
+                    "--no-replace-objects",
+                    "-C",
+                    str(path),
+                    "ls-files",
+                    "--cached",
+                    "-z",
+                ],
                 capture_output=True,
                 check=True,
                 timeout=20,
             ).stdout
             attributes = subprocess.run(
-                ["git", "-C", str(path), "check-attr", "-z", "--stdin", "filter"],
+                [
+                    "git",
+                    "--no-replace-objects",
+                    "-C",
+                    str(path),
+                    "check-attr",
+                    "-z",
+                    "--stdin",
+                    "filter",
+                ],
                 input=tracked,
                 capture_output=True,
                 check=True,
@@ -395,6 +584,15 @@ def git_snapshot(path: Path) -> dict[str, Any]:
                 "reason": "unreviewed executable Git configuration",
                 "path": str(path),
                 "blocked_git_config_keys": sorted(executable_git_config),
+            }
+        # Replacement refs are untracked Git metadata. With a replaced blob,
+        # even 'git status' can look clean while cat-file reads attacker bytes.
+        # Fail the whole snapshot before any build/test is permitted.
+        if cmd("for-each-ref", "--format=%(refname)", "refs/replace"):
+            return {
+                "usable": False,
+                "path": str(path),
+                "reason": "unreviewed Git object replacement refs",
             }
         # Git's linked worktrees use a .git *file*, not a directory. Verify the
         # canonical top level instead of testing a filesystem suffix.
@@ -425,6 +623,16 @@ MAX_CHECK_LOG_BYTES = 64 * 1024 * 1024
 CHECK_POLL_SECONDS = 0.05
 
 
+def _set_kernel_file_output_cap() -> None:
+    """Run in a POSIX check child before exec, not in the parent process."""
+    import resource
+
+    resource.setrlimit(
+        resource.RLIMIT_FSIZE, (MAX_CHECK_LOG_BYTES, MAX_CHECK_LOG_BYTES)
+    )
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+
 def _stop_check_process_group(child: subprocess.Popen[bytes]) -> None:
     """Kill workers as one owner group, including descendants after launcher exit."""
     try:
@@ -440,6 +648,16 @@ def _stop_check_process_group(child: subprocess.Popen[bytes]) -> None:
         raise RuntimeError("local check descendants escaped cleanup") from exc
 
 
+def _has_isolated_process_groups() -> bool:
+    """Only POSIX start_new_session + killpg is currently implemented.
+
+    On Windows, killing the launcher alone does not fence orphan descendants.
+    Until a real Job Object owner is implemented, refuse execution instead of
+    emitting a misleading PASS_LOCAL for an unfenced process tree.
+    """
+    return os.name == "posix"
+
+
 def run_check(
     argv: list[str], cwd: Path, timeout: int, log_path: Path
 ) -> dict[str, Any]:
@@ -450,6 +668,8 @@ def run_check(
             "status": "BLOCKED_UNREVIEWED_ENVIRONMENT",
             "blocked_environment_keys": overrides,
         }
+    if not _has_isolated_process_groups():
+        return {"argv": argv, "status": "BLOCKED_PROCESS_ISOLATION_UNAVAILABLE"}
     if not shutil.which(argv[0]):
         return {"argv": argv, "status": "BLOCKED_TOOL_MISSING", "tool": argv[0]}
     if not cwd.is_dir():
@@ -469,13 +689,14 @@ def run_check(
                 stderr=subprocess.STDOUT,
                 env=os.environ.copy(),
                 start_new_session=(os.name == "posix"),
+                preexec_fn=_set_kernel_file_output_cap if os.name == "posix" else None,
             )
             blocked = None
             code = None
             try:
                 while True:
                     code = child.poll()
-                    if os.fstat(out.fileno()).st_size > MAX_CHECK_LOG_BYTES:
+                    if os.fstat(out.fileno()).st_size >= MAX_CHECK_LOG_BYTES:
                         blocked = "BLOCKED_OUTPUT_LIMIT"
                         break
                     if code is not None:
@@ -497,14 +718,32 @@ def run_check(
             except BaseException:
                 _stop_check_process_group(child)
                 raise
+            # Include the parent's exit receipt in the budget as well.
+            if blocked is None:
+                exit_line = f"\nHEPTA_LOCAL_GATE_EXIT: {code}\n".encode("utf-8")
+                if (
+                    os.fstat(out.fileno()).st_size + len(exit_line)
+                    > MAX_CHECK_LOG_BYTES
+                ):
+                    blocked = "BLOCKED_OUTPUT_LIMIT"
+                    _stop_check_process_group(child)
             if blocked is not None:
+                # The refusal marker is part of the file budget. Truncating
+                # to MAX_CHECK_LOG_BYTES *before* appending the marker breaks
+                # the strict bound for exactly the oversized-output case.
+                trailer = ("\nHEPTA_LOCAL_GATE: " + blocked + "\n").encode("utf-8")
                 out.flush()
-                if os.fstat(out.fileno()).st_size > MAX_CHECK_LOG_BYTES:
-                    os.ftruncate(out.fileno(), MAX_CHECK_LOG_BYTES)
+                body_budget = MAX_CHECK_LOG_BYTES - len(trailer)
+                if body_budget < 0:
+                    raise RuntimeError(
+                        "local check output cap cannot hold denial trailer"
+                    )
+                if os.fstat(out.fileno()).st_size > body_budget:
+                    os.ftruncate(out.fileno(), body_budget)
                 out.seek(0, os.SEEK_END)
-                out.write(("\nHEPTA_LOCAL_GATE: " + blocked + "\n").encode("utf-8"))
+                out.write(trailer)
             else:
-                out.write(f"\nHEPTA_LOCAL_GATE_EXIT: {code}\n".encode("utf-8"))
+                out.write(exit_line)
             out.flush()
             os.fsync(out.fileno())
         digest = hashlib.sha256()
@@ -521,7 +760,7 @@ def run_check(
         if blocked is None:
             result["exit_code"] = code
         return result
-    except (OSError, RuntimeError) as exc:
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
         return {
             "argv": argv,
             "status": "BLOCKED_SYSTEM",
@@ -587,15 +826,15 @@ def main() -> int:
         missing = []
         for name, rel in spec["required"]:
             path = roots[name] / rel
-            exists = path.is_file()
+            exists = committed_regular_file(roots[name], rel)
             stage_result["files"].append({"path": f"{name}/{rel}", "present": exists})
             if not exists:
                 missing.append(f"{name}/{rel}")
         stage_result["missing_files"] = missing
-        if missing:
-            stage_result["status"] = "BLOCKED_SOURCE_NOT_PRESENT"
-        elif blocked_environment_keys:
+        if blocked_environment_keys:
             stage_result["status"] = "BLOCKED_UNREVIEWED_ENVIRONMENT"
+        elif missing:
+            stage_result["status"] = "BLOCKED_SOURCE_NOT_PRESENT"
         elif not all(
             report["sources"][name]["usable"] and before_checks[name]["usable"]
             for name in source_names

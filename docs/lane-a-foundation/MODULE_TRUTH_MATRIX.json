@@ -267,12 +267,7 @@
         "atomic SQLite OperationIntentV1 and source outbox owner",
         "bounded durable dispatch attempts expiry renewal backoff and takeover",
         "full semantic final-use dispatch destination CAS and independent terminal reconciliation",
-        "explicit Agentd daemon lifecycle composition with observer-only reconciler and fail-closed default",
-        "atomic durable operation ledger and source outbox co-commit",
-        "bounded leased outbox claims with generation fencing and crash-reopen takeover",
-        "final-use authority dispatch admission with indeterminate recovery and terminal reconciliation",
-        "destination-owner transaction dedupe primitive with immutable apply receipts",
-        "bounded retention tombstones and backlog metrics"
+        "explicit Agentd daemon lifecycle composition with observer-only reconciler and fail-closed default"
       ],
       "targetOnlyCapabilities": [
         "external production authority/grant enrollment and selected-host activation",
@@ -360,8 +355,6 @@
         {
           "path": "codex-rs/hepta-operations/src/lib.rs",
           "mustContain": [
-            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
-            "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
             "pub use model::OperationIntentV1;"
           ]
         },
@@ -696,5 +689,7 @@
         }
       ]
     }
-  ]
+  ],
+  "coverageScope": "product_current_capabilities",
+  "productOperationsOwner": "codex-rs/hepta-memory"
 }

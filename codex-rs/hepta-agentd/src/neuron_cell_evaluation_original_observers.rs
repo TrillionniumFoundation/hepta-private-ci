@@ -3,6 +3,11 @@
 //! cost record can be supplied through this boundary. The enclosing Root host
 //! retains the original file locks and its durable refusal attempt throughout.
 
+#![expect(
+    dead_code,
+    reason = "Retain the private Current merge-history implementation; live Source16d callers use their separate receipt domain"
+)]
+
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 

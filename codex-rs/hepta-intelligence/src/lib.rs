@@ -381,3 +381,63 @@ mod vertical_tests;
 #[cfg(test)]
 #[path = "plasticity_product_tests.rs"]
 mod plasticity_product_tests;
+
+// Retained Source16d capabilities use explicit nominal profiles where protocols differ.
+mod cell_ndu_selection;
+#[cfg(test)]
+mod directory_test_support;
+mod generation_episode;
+#[cfg(test)]
+pub(crate) mod generation_episode_test_support;
+mod learning_decision;
+mod learning_decision_types;
+
+pub use cell_ndu_selection::CellNduCandidateEvidenceV1;
+pub use cell_ndu_selection::CellNduEvaluationReceiptV1;
+pub use cell_ndu_selection::CellNduEvaluationRequestV1;
+pub use cell_ndu_selection::CellNduExecutionReceiptV1;
+pub use cell_ndu_selection::CellNduSelectionDecisionV1;
+pub use cell_ndu_selection::CellNduSelectionErrorV1;
+pub use cell_ndu_selection::CellSelectionTokenV1;
+pub use cell_ndu_selection::evaluate_cell_ndu_v1;
+pub use cell_ndu_selection::execute_cell_ndu_v1;
+pub use cell_ndu_selection::select_cell_ndu_v1;
+
+pub use generation_episode::FrozenGenerationEpisodeInputV1;
+pub use generation_episode::FrozenGenerationEpisodeV1;
+pub use generation_episode::GenerationEpisodeErrorV1;
+pub use generation_episode::GenerationEpisodeEvidenceV1;
+pub use generation_episode::append_generation_outcome_credit_v1;
+pub use generation_episode::append_generation_outcome_v1;
+
+pub use learning_decision::complete_authenticated_learning_decision_v1;
+pub use learning_decision::learning_decision_inventory_v1;
+pub use learning_decision::learning_decision_plan_digest_v1;
+pub use learning_decision::learning_decision_signing_payload_v1;
+
+pub use learning_decision_types::LearningAttemptPhaseV1;
+pub use learning_decision_types::LearningAttemptStatusV1;
+pub use learning_decision_types::LearningAttemptV1;
+pub use learning_decision_types::LearningCandidateResultV1;
+pub use learning_decision_types::LearningCycleDispositionV1;
+pub use learning_decision_types::LearningDecisionAttestationsV1;
+pub use learning_decision_types::LearningDecisionErrorV1;
+pub use learning_decision_types::LearningDecisionInputV1;
+pub use learning_decision_types::LearningDecisionPinsV1;
+pub use learning_decision_types::LearningDecisionPlanV1;
+pub use learning_decision_types::LearningDecisionReceiptV1;
+pub use learning_decision_types::LearningDecisionSummaryV1;
+pub use learning_decision_types::LearningStopV1;
+
+pub mod evaluated_shadow_source16d_v1;
+pub mod intuition_qualification_source16d_v1;
+pub mod neuron_runtime_source16d_v1;
+pub mod plasticity_product_source16d_v1;
+pub mod prompt_source16d_v1;
+
+// Original independently authenticated Source16d V3 compiler, with its own nominal outputs.
+#[path = "prompt_delivery_v3.rs"]
+pub mod authenticated_prompt_source16d_v1;
+
+// Explicit Source16d numeric receipts retain their own admission types.
+pub mod ndu_stochastic_source16d_v1;

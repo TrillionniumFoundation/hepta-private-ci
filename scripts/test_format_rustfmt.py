@@ -9,6 +9,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from format_test_support import copy_formatter_archive_fixture
+from format_test_support import read_formatter_fixture_bytes
+
 
 SPEC = importlib.util.spec_from_file_location(
     "repo_format_rustfmt_target", Path(__file__).with_name("format.py")
@@ -28,6 +31,7 @@ class RealRustfmtTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="formatter space' ")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
+        archive_members = FMT._read_original_evidence_archive()
         # The isolated repository exercises the same immutable fixture admission
         # as the real checkout. Preserve the original bytes and all hash checks.
         for relative in (
@@ -35,7 +39,10 @@ class RealRustfmtTests(unittest.TestCase):
         ):
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
+            target.write_bytes(
+                read_formatter_fixture_bytes(FMT, relative, archive_members)
+            )
+        copy_formatter_archive_fixture(FMT, self.root)
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)

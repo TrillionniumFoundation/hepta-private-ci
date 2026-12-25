@@ -38,6 +38,9 @@ mod unsupported_platform;
 #[cfg(unix)]
 #[path = "cognitive_store_bootstrap_crash_tests.rs"]
 mod bootstrap_crash;
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_tests.rs"]
+mod windows;
 
 #[cfg(windows)]
 #[path = "cognitive_store_recovery_windows_fixture.rs"]

@@ -63,3 +63,31 @@ python3 -m unittest discover -s qa/ndu-grounded-generation -p 'test_*.py' -v
 The fixtures use local synthetic records and small generated JPEGs. Synthetic
 trust-root substitution is confined to unit tests; the production historical
 SHA-256 constants are unchanged.
+
+## Explicit Source16d research checkers
+
+The Current default entry points remain `capability_gate.py` and
+`cohort_firewall.py`, with the existing bounded evidence reads, journal row
+limit, input checks, and fixed historical pins.
+
+The imported Source16d experiment and audit modules use the explicit
+`capability_gate_source16d_v1.py` and `cohort_firewall_source16d_v1.py`
+entry points. They retain the original 128 MiB capability-evidence boundary
+and the requirement that a historical exclusion wrapper include its original
+integer `image_id`. These are separate input contracts. Source callers and
+tests name these modules directly; the default checkers do not fall back to
+them. The Source16d reference is in [SOURCE16D_V1.md](SOURCE16D_V1.md); its
+updated checker commands and original unresolved scientific gates are in
+[V2_GATES.md](V2_GATES.md).
+
+Both original test collections remain executable in the complete unit suite:
+
+```bash
+python -m unittest discover -s qa/ndu-grounded-generation -p 'test_*.py' -v
+```
+
+The Source16d checker test files end in `_source16d_v1.py`. Their original
+fixtures and assertions use the corresponding explicit module and CLI paths.
+The legacy collector remains outside the Current default checkers' dependency
+closure. Unit results do not establish the still-open scientific gates or
+execute historical data acquisition and model experiments.

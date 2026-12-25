@@ -28,4 +28,16 @@ pub trait AgentdCircuitTaskInvocationProviderV1: Send + Sync {
         record: &RunStartRecordV1,
         receipt: &CircuitTaskReceiptV1,
     ) -> Result<(), AgentdError>;
+
+    /// Learning is separate from durable task completion. Ordinary providers
+    /// explicitly have no Q24 ledger capability. The selected original
+    /// learning profile decides whether its own older stage contract applies.
+    fn observe_learning(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+        _trace: &codex_hepta_automation::CircuitCommittedTraceV2,
+    ) -> crate::CircuitTaskLearningReadinessV1 {
+        crate::CircuitTaskLearningReadinessV1::NonLearning
+    }
 }

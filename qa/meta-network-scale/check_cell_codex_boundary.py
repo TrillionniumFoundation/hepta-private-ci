@@ -12,6 +12,7 @@ import tomllib
 from typing import Any
 
 CELL_CRATES = (
+    "hepta-types",
     "hepta-neuron",
     "hepta-intuition",
     "hepta-ndu",
@@ -133,7 +134,7 @@ def check_cargo_configuration_sources(root: Path) -> list[str]:
     violations: list[str] = []
     workspace_root = root / "codex-rs"
     # hepta-types has a separate pure-contract check in the current gate.
-    configuration_crates = ("hepta-types", *CELL_CRATES)
+    configuration_crates = CELL_CRATES
     directories = (root, workspace_root, *(workspace_root / name for name in configuration_crates))
     for directory in directories:
         cargo_dir = directory / ".cargo"
@@ -222,6 +223,166 @@ def check_cargo_configuration_sources(root: Path) -> list[str]:
     return violations
 
 
+PURE_NATIVE_EXPORTS = (
+    "EXECUTION_CONTRACT_VERSION_V1",
+    "CellExecutionIntentV1",
+    "CodexTurnBindingV1",
+    "ExecutionContractError",
+    "ExecutionIntentKindV1",
+    "ExecutionReceiptV1",
+    "ExecutionStatusV1",
+    "FinalPayloadDigestV1",
+    "GenerationFenceWitnessV1",
+    "NativeExecutionAdapter",
+    "RecoveryDispositionV1",
+    "RuntimeExecutionError",
+    "RuntimeReceiptV1",
+    "RuntimeToolIntentV1",
+    "ToolOutcomeV1",
+)
+
+
+def check_native_facade_exports(facade_source: str) -> list[str]:
+    """Source-only ABI custody guard; Rust compilation remains mandatory."""
+    import re
+
+    violations: list[str] = []
+    for name in PURE_NATIVE_EXPORTS:
+        expected = rf"(?m)^[ \t]*pub[ \t]+use[ \t]+codex_hepta_types[ \t]*::[ \t]*{re.escape(name)}[ \t]*;[ \t]*(?://.*)?$"
+        if not re.search(expected, facade_source):
+            violations.append(
+                f"hepta-codex-adapter: missing direct pure ABI re-export {name}"
+            )
+
+    protected_names = "|".join(re.escape(name) for name in PURE_NATIVE_EXPORTS)
+    local_definition = (
+        rf"\b(?:pub(?:\s*\([^)]*\))?\s+)?"
+        rf"(?:struct|enum|trait|type|union|const|static)\s+"
+        rf"(?:{protected_names})\b"
+    )
+    if re.search(local_definition, facade_source):
+        violations.append("hepta-codex-adapter: duplicate execution contract definition")
+    return violations
+
+
+
+def check_foundation_manifest(manifest: dict[str, Any]) -> list[str]:
+    """The authority-free Cell contract crate can depend only on pinned sha2.
+
+    A non-Codex runtime such as tokio/rmcp/reqwest could bypass the normal
+    codex-* denylist without this strict foundational dependency check.
+    """
+    violations: list[str] = []
+    dependencies = manifest.get("dependencies")
+    if dependencies != {"sha2": {"workspace": True}}:
+        violations.append(
+            "hepta-types: foundation dependencies must be exactly sha2 (workspace = true)"
+        )
+    for key in ("dev-dependencies", "build-dependencies"):
+        if manifest.get(key):
+            violations.append(f"hepta-types: unreviewed {key} dependencies")
+    targets = manifest.get("target")
+    if isinstance(targets, dict):
+        for target, configuration in targets.items():
+            if isinstance(configuration, dict):
+                for key in DEPENDENCY_SECTIONS:
+                    if configuration.get(key):
+                        violations.append(
+                            f"hepta-types: target.{target}.{key} may not add dependencies"
+                        )
+    return violations
+
+
+def check_foundation_build_boundary(
+    manifest: dict[str, Any], crate_root: Path, crate: str = "hepta-types"
+) -> list[str]:
+    """Deny compile-time effects even without extra Cargo dependencies.
+
+    Cargo automatically executes an adjacent build.rs unless explicitly disabled.
+    An imported contract crate cannot become an authority path by adding a build
+    script, proc macro or custom native linking declaration.
+    """
+    violations: list[str] = []
+    package = manifest.get("package")
+    package = package if isinstance(package, dict) else {}
+    if "build" in package and package["build"] is not False:
+        violations.append(f"{crate}: explicit build script is forbidden")
+    if "links" in package:
+        violations.append(f"{crate}: native linking declaration is forbidden")
+
+    lib = manifest.get("lib")
+    lib = lib if isinstance(lib, dict) else {}
+    if lib.get("proc-macro") is True:
+        violations.append(f"{crate}: proc-macro entry point is forbidden")
+
+    implicit_build = crate_root / "build.rs"
+    if implicit_build.is_symlink() or implicit_build.exists():
+        violations.append(f"{crate}: implicit build.rs is forbidden")
+    return violations
+
+
+
+def check_foundation_manifest_current_profile(
+    manifest: dict[str, Any], workspace_deps: dict[str, Any]
+) -> list[str]:
+    """Retain the original sha2 guard and the reviewed Current dev-only helper.
+
+    The strict original predicate remains unchanged. Only a correctly named
+    pretty_assertions entry in a development table is removed from its input.
+    Production/build declarations and unresolved or renamed aliases remain
+    visible to the original rejection path.
+    """
+    import copy
+
+    normalized = copy.deepcopy(manifest)
+
+    def retain_current_development(value: Any) -> None:
+        if not isinstance(value, dict):
+            return
+        development = value.get("dev-dependencies")
+        if isinstance(development, dict) and "pretty_assertions" in development:
+            entry = development["pretty_assertions"]
+            package = entry.get("package", "pretty_assertions") if isinstance(entry, dict) else "pretty_assertions"
+            permitted = package == "pretty_assertions"
+            if isinstance(entry, dict) and entry.get("workspace") is True:
+                inherited = workspace_deps.get("pretty_assertions")
+                inherited_package = inherited.get("package", "pretty_assertions") if isinstance(inherited, dict) else "pretty_assertions"
+                permitted = permitted and inherited is not None and inherited_package == "pretty_assertions"
+            if permitted:
+                del development["pretty_assertions"]
+                if not development:
+                    del value["dev-dependencies"]
+        for child in value.values():
+            if isinstance(child, dict):
+                retain_current_development(child)
+
+    retain_current_development(normalized)
+    return check_foundation_manifest(normalized)
+
+
+def check_foundation_source_profile(root: Path) -> list[str]:
+    """Bind the strict foundation predicate to the current workspace input."""
+    try:
+        manifest = tomllib.loads((root / "codex-rs/hepta-types/Cargo.toml").read_text(encoding="utf-8"))
+        workspace = tomllib.loads((root / "codex-rs/Cargo.toml").read_text(encoding="utf-8"))
+        workspace_deps = workspace["workspace"]["dependencies"]
+        if not isinstance(workspace_deps, dict):
+            raise ValueError("workspace.dependencies must be a table")
+    except (OSError, UnicodeError, tomllib.TOMLDecodeError, KeyError, TypeError, ValueError) as exc:
+        return [f"hepta-types: cannot validate foundation source profile: {exc}"]
+    return check_foundation_manifest_current_profile(manifest, workspace_deps)
+
+
+def check_native_facade_source(root: Path) -> list[str]:
+    """Run the original complete ABI predicate on the live facade source."""
+    facade = root / "codex-rs/hepta-codex-adapter/src/execution_contract.rs"
+    try:
+        text = facade.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [f"hepta-codex-adapter: cannot read compatibility facade: {exc}"]
+    return check_native_facade_exports(text)
+
+
 def check_workspace(root: Path) -> list[str]:
     violations: list[str] = []
     workspace_file = root / "codex-rs" / "Cargo.toml"
@@ -245,6 +406,7 @@ def check_workspace(root: Path) -> list[str]:
         if package_name != f"codex-{name}":
             violations.append(f"{name}: crate identity differs from expected codex-{name}")
         violations.extend(check_manifest(manifest, name, workspace_deps))
+        violations.extend(check_foundation_build_boundary(manifest, manifest_file.parent, name))
     return violations
 
 
@@ -341,6 +503,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     violations = check_workspace(args.root)
     violations.extend(check_pure_cell_contract(args.root))
+    violations.extend(check_foundation_source_profile(args.root))
+    violations.extend(check_native_facade_source(args.root))
     for violation in violations:
         print(violation, file=sys.stderr)
     if violations:

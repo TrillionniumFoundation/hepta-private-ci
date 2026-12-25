@@ -7,4 +7,19 @@ codex_rust_crate(
     deps_extra = [
         "@crates//:similar",
     ],
+    lib_data_extra = ["//codex-rs/test-binary-support:codex-test-helper"],
+    opt_in_binary_features = {
+        "source16d-client-v1": [],
+    },
+    opt_in_feature_dependency_replacements = {
+        "source16d-client-v1": {
+            "//codex-rs/core:core": "//codex-rs/core:core-source16d-client-v1",
+        },
+    },
+)
+
+alias(
+    name = "common-source16d-client-v1",
+    actual = ":common-source16d-client-v1-lib",
+    visibility = ["//codex-rs/core:__pkg__"],
 )

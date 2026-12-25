@@ -27,6 +27,7 @@ pub(super) fn binding(f: &Fixture) -> NativeShadowHostBinding {
         key: f.admission.query().key.clone(),
         claim: f.claim.clone(),
         model: f.config.clone(),
+        process_profile: crate::native_memory_process::NativeMemoryProcessProfile::Current,
         dispatches: Arc::new(AtomicU64::new(0)),
         lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
         cancellation,

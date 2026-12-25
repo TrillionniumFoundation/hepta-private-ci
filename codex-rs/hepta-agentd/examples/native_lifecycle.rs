@@ -731,7 +731,7 @@ mod unix {
         ensure!(
             witness.owner_agent_id == agent_id && witness.state == AutomationTaskState::Disabled
         );
-        ensure!(client.automation_list(16).await? == [witness.clone()]);
+        ensure!(client.automation_list(16).await?.as_slice() == std::slice::from_ref(&witness));
         let first_stores = stores(&fixture.layout).await?;
         stage(
             "original_store_witness",

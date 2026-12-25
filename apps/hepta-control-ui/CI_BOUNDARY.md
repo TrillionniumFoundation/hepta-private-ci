@@ -1,10 +1,31 @@
 # UI test and CI boundaries
 
-## Current reviewed functional union
+## Combined Source16d execution plan
 
-This section describes the current source candidate. The sections below retain
-earlier integration checkpoints, including their original source identities and
-results. Those historical results do not qualify this later source tree.
+The combined candidate retains the Source16d product workflow's independent
+source-head/base-merge browser and native-presentation lanes, original full
+test selections, minimum counts, strict Clippy, fresh JUnit checks and artifact
+identity. Stable UI commands use the actually verified Rust 1.99.0; the independent
+WASM nightly and backend toolchain reader remain separate. Both complete native
+library commands explicitly select the standalone UI nextest configuration.
+
+The current package command graph is authoritative: `npm test` retains the
+three JavaScript compatibility files, `test:tooling` runs `test/*.test.mjs`,
+and `test:python` discovers `test_*.py`. `npm run check` composes the full package
+sequence. These declarations and the new workflow do not constitute browser,
+native-window, physical-input, accessibility or connected-owner acceptance.
+
+Current historical 85c/6e571 test classes and fixture hashes remain unchanged.
+Additional Source16d classes inspect the live workflow. Original native tests
+remain registered, with added mixed-owner tests verifying that an installed
+Objective owner keeps the shared Send path while Notes retains its own explicit
+callback boundary. No Source or Current test is disabled to combine the APIs.
+
+## Earlier reviewed functional-union checkpoint
+
+The following paragraphs record the earlier functional-union checkpoint and
+its then-selected commands. Their original source identities and results remain
+historical and do not qualify this combined source tree.
 
 `npm test` retains the existing three compatibility test files. `test:tooling`
 now explicitly selects the two normal owner-response helper suites, browser

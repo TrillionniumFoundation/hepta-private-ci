@@ -1,9 +1,8 @@
 # Hepta HMI session attachment
 
-Status: source prepared, not activated. Cargo compilation, authored socket tests,
-Clippy, formatting and Bazel lock regeneration have not run on this source.
-The configured project Codex cloud environment is not currently accessible from
-this session. No substitute runtime or physical audio acceptance is claimed.
+Status: source and loopback tests verified; not activated. The pinned Cargo
+adapter suite and example compile on Linux. The loopback tests are not
+qualification of an owner deployment or a physical audio device.
 
 `hmi::HmiConnectionV1` attaches an existing authenticated channel owner to an
 exact App Server thread. It never creates a thread, conversation database, model

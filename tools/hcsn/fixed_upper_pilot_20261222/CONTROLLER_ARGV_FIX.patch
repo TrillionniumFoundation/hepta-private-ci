@@ -1,0 +1,26 @@
+--- a/tools/hcsn/fixed_upper_pilot_20261222/cloud_control.py
++++ b/tools/hcsn/fixed_upper_pilot_20261222/cloud_control.py
+@@ -231,11 +231,11 @@
+     require(not args.receipts.is_symlink(), "receipt directory cannot be a symlink")
+     suffix = args.action if args.action in ("plan", "execute") else args.action + "-" + str(time.time_ns())
+     stem = args.receipts / (task["request_id"] + "-" + suffix)
+-    argv = [str(ENTRY), args.action, "--request-id", task["request_id"], "--json"]
++    argv = [str(ENTRY), args.action, "--request-id", task["request_id"]]
+     if args.action == "plan":
+         argv += ["--provider", "colab", "--account", task["account"], "--accelerator", "cpu",
+                  "--timeout", "600", "--source", str(source.resolve()), "--artifact", task["artifact"],
+-                 "--colab-resource-profile", PROFILE]
++                 "--colab-resource-profile", PROFILE, "--json"]
+     elif args.action == "collect":
+         argv += ["--max-bytes", "33554432"]
+     new_json(stem.with_suffix(".started.json"), {
+@@ -257,7 +257,8 @@
+         payload = None
+     record = record_from(payload, task["request_id"]) or {}
+     release = record.get("receipts", {}).get("release", {})
+-    summary = {"request_id": task["request_id"], "action": args.action, "account": task["account"],
++    summary = {"request_id": task["request_id"], "action": args.action,
++               "requested_account": task["account"], "account": record.get("account"),
+                "exit_code": code, "elapsed_seconds": time.monotonic() - started,
+                "router_state": record.get("state"), "outcome": record.get("outcome"),
+                "release_phase": release.get("phase"), "release_blocker": record.get("release_blocker"),

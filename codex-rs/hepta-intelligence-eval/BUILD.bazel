@@ -1,7 +1,7 @@
 load("@crates//:data.bzl", "DEP_DATA")
 load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
-load("//:defs.bzl", "codex_rust_crate")
+load("//:defs.bzl", "codex_rust_crate", "hepta_dev_rustc_flags")
 load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
@@ -31,10 +31,14 @@ codex_rust_crate(
     opt_in_feature_deps = {
         "fixed-calibration-host": _CALIBRATION_HOST_DEPS,
     },
+    rustc_flags_extra = hepta_dev_rustc_flags(1),
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     },
-    unit_test_features = ["qualification-file-observation"],
+    unit_test_features = [
+        "qualification-file-observation",
+        "qualification-owned-file-read",
+    ],
 )
 
 # The dedicated command and explicit production alias share the macro's one
@@ -69,6 +73,7 @@ rust_library(
     crate_features = [
         "fixed-calibration-host",
         "qualification-file-observation",
+        "qualification-owned-file-read",
     ],
     crate_name = "codex_hepta_intelligence_eval",
     crate_root = "src/lib.rs",
@@ -92,6 +97,7 @@ rust_test(
     crate_features = [
         "fixed-calibration-host",
         "qualification-file-observation",
+        "qualification-owned-file-read",
     ],
     data = ["//:tools/hepta_encode_paired_plan_inputs.py"],
     rustc_flags = [

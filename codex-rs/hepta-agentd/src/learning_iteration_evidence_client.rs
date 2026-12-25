@@ -233,3 +233,94 @@ fn unavailable() -> Error {
 #[cfg(test)]
 #[path = "learning_iteration_evidence_tests.rs"]
 mod tests;
+
+// The original verifier-backed client remains an explicit nominal profile.
+// Current constructors and reads retain ActivatedLearningTrustV1 unchanged.
+#[path = "learning_iteration_evidence_source16d.rs"]
+pub(crate) mod source16d;
+pub use source16d::AuthenticatedCellLearningEvaluationV1;
+pub use source16d::CellLearningEvaluationReadbackErrorV1;
+pub use source16d::CellLearningEvaluationReadbackRequestV1;
+pub use source16d::LearningIterationEvidenceClientV1 as Source16dLearningIterationEvidenceClientV1;
+pub(crate) use source16d::OriginalCandidateOperationEvidence;
+pub use source16d::OriginalCellQ24CandidateReadbackClientV1;
+pub use source16d::OriginalCellQ24CandidateReadbackErrorV1;
+pub use source16d::OriginalCellQ24CandidateStageOwnersV1;
+pub use source16d::OriginalCellQ24CandidateStageStreamsV1;
+pub use source16d::OriginalCellQ24DatasetCommandReadbackV1;
+pub use source16d::OriginalCellQ24MaterialCommandClientV1;
+pub use source16d::OriginalCellQ24MaterialCommandErrorV1;
+pub use source16d::OriginalCellQ24MaterialCommandOwnerV1;
+pub use source16d::OriginalCellQ24MaterialCommandReceiptV1;
+pub use source16d::OriginalCellQ24MaterialEvidenceErrorV1;
+pub use source16d::OriginalCellQ24MaterialEvidenceOwnerV1;
+pub use source16d::OriginalCellQ24MaterialEvidenceRoleV1;
+pub use source16d::OriginalCellQ24MaterialSourceConnectionV1;
+pub use source16d::OriginalCellQ24MaterialSourceErrorV1;
+pub use source16d::OriginalCellQ24ModelCommandClientV1;
+pub use source16d::OriginalCellQ24ModelCommandConnectionV1;
+pub use source16d::OriginalCellQ24ModelCommandErrorV1;
+pub use source16d::OriginalCellQ24ModelCommandHostV1;
+pub use source16d::OriginalCellQ24ModelCommandReceiptV1;
+pub(crate) use source16d::OriginalCellQ24ModelReadCompletionV1;
+pub(crate) use source16d::OriginalCellQ24ModelReadV1;
+pub use source16d::OriginalCellQ24NoUpdatePeerStreamV1;
+pub use source16d::OriginalCellQ24NoUpdateStageOwnersV1;
+pub use source16d::OriginalCellQ24NoUpdateStageStreamsV1;
+pub use source16d::OriginalCellQ24NoUpdateTaskStreamV1;
+pub use source16d::OriginalCellQ24RemoteMaterialClientV1;
+pub use source16d::OriginalCellQ24TrainingBootstrapConfigV1;
+pub use source16d::OriginalCellQ24TrainingBootstrapConfigV2;
+pub use source16d::OriginalCellQ24TrainingBootstrapCustodyV1;
+pub use source16d::OriginalCellQ24TrainingBootstrapErrorV1;
+pub use source16d::OriginalCellQ24TrainingBootstrapOwnerV1;
+pub use source16d::OriginalCellQ24TrainingCommandClientV1;
+pub use source16d::OriginalCellQ24TrainingCommandConnectionErrorV1;
+pub use source16d::OriginalCellQ24TrainingCommandConnectionV1;
+pub use source16d::OriginalCellQ24TrainingCommandContextV1;
+pub use source16d::OriginalCellQ24TrainingCommandErrorV1;
+pub use source16d::OriginalCellQ24TrainingCommandOwnerV1;
+pub use source16d::OriginalCellQ24TrainingCommandReceiptV1;
+pub use source16d::OriginalCellQ24TrainingReadbackConnectionV1;
+pub use source16d::OriginalCircuitCandidateNextUseCommandClientV1;
+pub use source16d::OriginalCircuitCandidateNextUseCommandContextV1;
+pub use source16d::OriginalCircuitCandidateNextUseCommandErrorV1;
+pub use source16d::OriginalCircuitCandidateNextUseCommandOwnerV1;
+pub use source16d::OriginalCircuitCandidateNextUseCommandReceiptV1;
+pub use source16d::OriginalCircuitModelSelectionCommandClientV1;
+pub use source16d::OriginalCircuitModelSelectionCommandErrorV1;
+pub use source16d::OriginalCircuitModelSelectionCommandOwnerV1;
+pub use source16d::OriginalCircuitModelSelectionCommandReceiptV1;
+pub use source16d::OriginalCircuitNextUseCommandClientV1;
+pub use source16d::OriginalCircuitNextUseCommandContextV1;
+pub use source16d::OriginalCircuitNextUseCommandErrorV1;
+pub use source16d::OriginalCircuitNextUseCommandOwnerV1;
+pub use source16d::OriginalCircuitNextUseCommandReceiptV1;
+pub use source16d::OriginalCircuitSelectionCommandClientV1;
+pub use source16d::OriginalCircuitSelectionCommandContextV1;
+pub use source16d::OriginalCircuitSelectionCommandErrorV1;
+pub use source16d::OriginalCircuitSelectionCommandOwnerV1;
+pub use source16d::OriginalCircuitSelectionCommandReceiptV1;
+pub use source16d::OriginalCircuitSelectionReadbackConnectionV1;
+pub use source16d::read_cell_learning_evaluation_v1;
+
+#[cfg(test)]
+pub(crate) use source16d::command_test_support;
+#[cfg(test)]
+pub(crate) use source16d::fixture_original_receipt_client;
+#[cfg(test)]
+pub(crate) use source16d::fixture_original_receipt_client_until_close;
+#[cfg(test)]
+pub(crate) use source16d::fixture_original_receipt_sequence_until_close;
+#[cfg(test)]
+pub(crate) use source16d::next_use_command_test_support;
+#[cfg(test)]
+pub(crate) use source16d::original_bootstrap_test_ports;
+#[cfg(test)]
+pub(crate) use source16d::original_material_bootstrap_test_ports;
+#[cfg(test)]
+pub(crate) use source16d::original_readback_test_ports;
+#[cfg(test)]
+pub(crate) use source16d::retained_version_dataset_fixture;
+#[cfg(test)]
+pub(crate) use source16d::selection_command_test_support;

@@ -152,14 +152,15 @@ test("opens, observes, reconciles indeterminate action, and closes", async () =>
   const { host } = await preparedHost();
   const effect = await host.navigateOrAct(operation());
   assert.equal(effect.status, "indeterminate");
-  await assert.rejects(
-    host.closeProfile({
-      profileId: "profile.1",
-      principalId: "principal.1",
-      generation: 1,
-    }),
-    /requiring reconciliation/,
-  );
+  const fenced = await host.closeProfile({
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+  });
+  assert.equal(fenced.kind, "BrowserProfileFencedV1");
+  assert.equal(fenced.executionStopped, true);
+  assert.equal(fenced.retired, false);
+  assert.equal(fenced.unresolvedOperationCount, 1);
   const terminal = await host.reconcileOperation(operation());
   assert.equal(terminal.status, "succeeded");
   assert.equal(terminal.terminalObserved, true);
@@ -219,7 +220,7 @@ test("reconciliation and cleanup remain available after grant and deadline expir
   now = 20_000;
   await assert.rejects(
     host.navigateOrAct(operation({ operationId: "operation.new" })),
-    /profile grant has expired/,
+    /profile grant has expired|execution is fenced/,
   );
   const terminal = await host.reconcileOperation(operation());
   assert.equal(terminal.status, "succeeded");
@@ -229,6 +230,50 @@ test("reconciliation and cleanup remain available after grant and deadline expir
     generation: 1,
   });
   assert.equal(closed.terminalObserved, true);
+});
+
+test("physical profile lease fences and stops the worker at expiry", async () => {
+  let now = 1_000;
+  let scheduled = null;
+  const fakeDriver = driver();
+  const host = new BrowserProfileHost({
+    driver: fakeDriver,
+    authority: authority(),
+    journal: new MemoryBrowserOperationJournal(),
+    clock: () => now,
+    setTimer(callback, delayMs) {
+      scheduled = { callback, delayMs };
+      return scheduled;
+    },
+    clearTimer(handle) {
+      if (scheduled === handle) scheduled = null;
+    },
+    driverCallTimeoutMs: 50,
+  });
+  await host.openProfile(input());
+  assert.equal(scheduled.delayMs, 9_000);
+  now = 10_000;
+  const callback = scheduled.callback;
+  callback();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(fakeDriver.stopCalls, 1);
+  await assert.rejects(
+    host.admitEffectGrant({
+      profileId: "profile.1",
+      principalId: "principal.1",
+      generation: 1,
+      effectGrant: effectGrant({ grantDigest: "6".repeat(64) }),
+    }),
+    /expired|fenced/,
+  );
+  const result = await host.closeProfile({
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+  });
+  assert.equal(result.executionStopped, true);
+  assert.equal(result.retired, true);
+  assert.equal(fakeDriver.stopCalls, 1);
 });
 
 test("typed action bytes are bound to final payload digest and destination", async () => {
@@ -313,17 +358,27 @@ test("durable intent and local dispatch occur inside the final-use fence", async
 });
 
 test("profile serialization prevents close racing an in-flight effect", async () => {
+  const events = [];
   let release;
   const gate = new Promise((resolve) => {
     release = resolve;
   });
   const fakeDriver = driver({
     dispatchImpl: async () => {
+      events.push("dispatch-start");
       await gate;
+      events.push("dispatch-settled");
       return { terminalObserved: false };
     },
   });
-  const { host } = await preparedHost({ driver: fakeDriver });
+  const stop = fakeDriver.stop.bind(fakeDriver);
+  fakeDriver.stop = async (...args) => {
+    events.push("stop-start");
+    const result = await stop(...args);
+    events.push("stop-settled");
+    return result;
+  };
+  const { host, journal } = await preparedHost({ driver: fakeDriver });
   const effect = host.navigateOrAct(operation());
   const close = host.closeProfile({
     profileId: "profile.1",
@@ -334,8 +389,39 @@ test("profile serialization prevents close racing an in-flight effect", async ()
   assert.equal(fakeDriver.stopCalls, 0);
   release();
   await effect;
-  await assert.rejects(close, /requiring reconciliation/);
-  assert.equal(fakeDriver.stopCalls, 0);
+  const fenced = await close;
+  assert.deepEqual(events, [
+    "dispatch-start",
+    "dispatch-settled",
+    "stop-start",
+    "stop-settled",
+  ]);
+  assert.equal(fakeDriver.stopCalls, 1);
+  assert.equal(fenced.kind, "BrowserProfileFencedV1");
+  assert.equal(fenced.executionStopped, true);
+  assert.equal(fenced.retired, false);
+  assert.equal(fenced.unresolvedOperationCount, 1);
+  const retained = await journal.getOperation("profile.1", 1, "operation.1");
+  assert.equal(retained.terminalObserved, false);
+  const replay = await host.navigateOrAct(operation());
+  assert.equal(replay.status, "indeterminate");
+  assert.equal(fakeDriver.dispatchCalls, 1);
+  await assert.rejects(
+    host.navigateOrAct(operation({ operationId: "operation.new" })),
+    /fenced/,
+  );
+  await assert.rejects(host.openProfile(input()), /already open/);
+  const terminal = await host.reconcileOperation(operation());
+  assert.equal(terminal.terminalObserved, true);
+  const retired = await host.closeProfile({
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+  });
+  assert.equal(retired.kind, "BrowserProfileClosedV1");
+  assert.equal(retired.retired, true);
+  assert.equal(fakeDriver.stopCalls, 1);
+  assert.equal(fakeDriver.dispatchCalls, 1);
 });
 
 test("driver timeout aborts dispatch and preserves an indeterminate operation", async () => {
@@ -488,4 +574,120 @@ test("effect grants can be admitted after profile open without widening final-us
   });
   const result = await host.navigateOrAct(operation());
   assert.equal(result.status, "indeterminate");
+});
+
+test("lease expiry stops execution while retaining the original unresolved identity", async () => {
+  let now = 1_000;
+  const timers = new Map();
+  let nextTimer = 0;
+  const fakeDriver = driver();
+  const journal = new MemoryBrowserOperationJournal();
+  const host = new BrowserProfileHost({
+    driver: fakeDriver,
+    authority: authority(),
+    journal,
+    clock: () => now,
+    setTimer(callback, delayMs) {
+      const handle = ++nextTimer;
+      timers.set(handle, { callback, delayMs });
+      return handle;
+    },
+    clearTimer(handle) {
+      timers.delete(handle);
+    },
+    driverCallTimeoutMs: 50,
+  });
+  await host.openProfile(input());
+  await host.observePage({
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+    observationBudget: 2048,
+  });
+  const original = await host.navigateOrAct(operation());
+  assert.equal(original.terminalObserved, false);
+  assert.equal(timers.size, 1);
+  const [timerId, timer] = [...timers.entries()][0];
+  assert.equal(timer.delayMs, 9_000);
+  timers.delete(timerId);
+  now = 10_000;
+  timer.callback();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(fakeDriver.stopCalls, 1);
+  await assert.rejects(
+    host.navigateOrAct(operation({ operationId: "operation.after-expiry" })),
+    /expired|fenced/,
+  );
+  const replay = await host.navigateOrAct(operation());
+  assert.equal(replay.semanticDigest, original.semanticDigest);
+  assert.equal(replay.terminalObserved, false);
+  assert.equal(fakeDriver.dispatchCalls, 1);
+  assert.equal(
+    (await journal.getOperation("profile.1", 1, "operation.1"))
+      .terminalObserved,
+    false,
+  );
+  await assert.rejects(
+    host.openProfile(input({ expiresAtMs: 20_000 })),
+    /already open/,
+  );
+  const terminal = await host.reconcileOperation(operation());
+  assert.equal(terminal.terminalObserved, true);
+  const closed = await host.closeProfile({
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+  });
+  assert.equal(closed.retired, true);
+  assert.equal(closed.stopReason, "profile_expired");
+  assert.equal(fakeDriver.stopCalls, 1);
+});
+
+test("unconfirmed stop fences new effects and retry cannot retire unresolved operations", async () => {
+  const fakeDriver = driver();
+  const originalStop = fakeDriver.stop.bind(fakeDriver);
+  let first = true;
+  fakeDriver.stop = async (...args) => {
+    const stopped = await originalStop(...args);
+    if (first) {
+      first = false;
+      return { stopped: false };
+    }
+    return stopped;
+  };
+  const { host, journal } = await preparedHost({ driver: fakeDriver });
+  const original = await host.navigateOrAct(operation());
+  const closeInput = {
+    profileId: "profile.1",
+    principalId: "principal.1",
+    generation: 1,
+  };
+  await assert.rejects(
+    host.closeProfile(closeInput),
+    /did not observe profile stop/,
+  );
+  await assert.rejects(
+    host.navigateOrAct(
+      operation({ operationId: "operation.after-failed-stop" }),
+    ),
+    /fenced/,
+  );
+  const replay = await host.navigateOrAct(operation());
+  assert.equal(replay.semanticDigest, original.semanticDigest);
+  assert.equal(replay.terminalObserved, false);
+  assert.equal(
+    (await journal.getOperation("profile.1", 1, "operation.1"))
+      .terminalObserved,
+    false,
+  );
+  assert.equal(fakeDriver.dispatchCalls, 1);
+  const fenced = await host.closeProfile(closeInput);
+  assert.equal(fenced.executionStopped, true);
+  assert.equal(fenced.retired, false);
+  assert.equal(fenced.unresolvedOperationCount, 1);
+  assert.equal(fakeDriver.stopCalls, 2);
+  const terminal = await host.reconcileOperation(operation());
+  assert.equal(terminal.terminalObserved, true);
+  assert.equal((await host.closeProfile(closeInput)).retired, true);
+  assert.equal(fakeDriver.stopCalls, 2);
 });

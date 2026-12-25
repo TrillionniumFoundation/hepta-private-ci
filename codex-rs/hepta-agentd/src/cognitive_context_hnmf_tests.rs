@@ -491,3 +491,6 @@ async fn owner_drift_during_hnmf_wrapper_validation_fails_closed() {
         "owner drift must fail publication: {result:?}"
     );
 }
+
+#[path = "cognitive_context_hnmf_source16d_tests.rs"]
+mod source_callbacks;

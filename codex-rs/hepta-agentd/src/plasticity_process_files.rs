@@ -15,7 +15,7 @@ enum Access {
     ReadWrite,
 }
 
-pub(super) fn read_bounded(path: &Path, maximum: u64, label: &str) -> Result<Vec<u8>, AgentdError> {
+pub(crate) fn read_bounded(path: &Path, maximum: u64, label: &str) -> Result<Vec<u8>, AgentdError> {
     let file = open_existing_read(path, label)?;
     let metadata = file.metadata()?;
     if metadata.len() == 0 || metadata.len() > maximum {
@@ -36,11 +36,11 @@ pub(super) fn read_bounded(path: &Path, maximum: u64, label: &str) -> Result<Vec
     Ok(bytes)
 }
 
-pub(super) fn open_existing_read(path: &Path, label: &str) -> Result<File, AgentdError> {
+pub(crate) fn open_existing_read(path: &Path, label: &str) -> Result<File, AgentdError> {
     open_existing(path, label, Access::ReadOnly)
 }
 
-pub(super) fn open_existing_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
+pub(crate) fn open_existing_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
     open_existing(path, label, Access::ReadWrite)
 }
 

@@ -109,6 +109,36 @@ mod weight_edit;
 mod weight_edit_barrier;
 mod witness;
 
+#[cfg(target_os = "linux")]
+mod cell_joint_generation;
+#[cfg(target_os = "linux")]
+mod cell_joint_observed;
+#[cfg(target_os = "linux")]
+mod cell_joint_process;
+#[cfg(target_os = "linux")]
+mod cell_joint_protocol;
+mod cell_population_registry;
+mod cell_roles;
+#[cfg(target_os = "linux")]
+mod cell_v13_assets;
+#[cfg(target_os = "linux")]
+mod cell_v13_generation;
+#[cfg(target_os = "linux")]
+mod cell_v13_process;
+#[cfg(target_os = "linux")]
+mod cell_v13_protocol;
+mod data_plane;
+pub mod event_metrics;
+mod gated_journal_v3;
+pub mod legacy_numerics_v1;
+mod perception;
+mod perception_encoder;
+mod perception_proposal;
+mod perception_source;
+#[cfg(test)]
+mod perception_test_support;
+mod shadow_candidates;
+
 pub use associative_memory::ASSOCIATIVE_MEMORY_ADDRESS_PROFILE_V1;
 pub use associative_memory::ASSOCIATIVE_MEMORY_NUMERIC_PROFILE_V1;
 pub use associative_memory::AssociativeMemoryAbstentionV1;
@@ -631,6 +661,110 @@ pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
 #[cfg(target_os = "linux")]
 pub use witness::read_original_file as observe_original_file_anchor_v1;
+
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationCommandV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationDeliveryContractV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationInputV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationActionV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationCommandV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationInputV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationModalityV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationSamplerV1;
+pub use cell_population_registry::CellActiveInstanceV1;
+pub use cell_population_registry::CellExpertVersionV1;
+pub use cell_population_registry::CellInstanceDispositionV1;
+pub use cell_population_registry::CellInstanceV1;
+pub use cell_population_registry::CellPopulationCensusV1;
+pub use cell_population_registry::CellPopulationErrorV1;
+pub use cell_population_registry::CellPopulationLimitsV1;
+pub use cell_population_registry::CellPopulationV1;
+pub use cell_roles::CellCapabilityContractV1;
+pub use cell_roles::CellCapabilityErrorV1;
+pub use cell_roles::CellFunctionalRoleV1;
+pub use cell_roles::DeterministicCellSupportV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationAssetFileV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13LearningClosureV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13TaskInputV1;
+pub use codex_hepta_infer_core::NeuronFeatureObservationV1;
+pub use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+pub use codex_hepta_infer_core::NeuronFeatureRequestV1;
+pub use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
+pub use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
+pub use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+pub use data_plane::BatchReceiptV1;
+pub use data_plane::CompatibleModelIndexV1;
+pub use data_plane::DataPlaneError;
+pub use data_plane::FeatureSnapshotCacheV1;
+pub use data_plane::FeatureSnapshotIdentityV1;
+pub use data_plane::FeatureSnapshotLineageV1;
+pub use data_plane::FeatureSnapshotScopeV1;
+pub use data_plane::FeatureSnapshotV1;
+pub use data_plane::HeadExecutionOutputV1;
+pub use data_plane::HeadExecutionRequestV1;
+pub use data_plane::LightweightHeadV1;
+pub use data_plane::MAX_MICROBATCH_REQUESTS_V1;
+pub use data_plane::MicrobatchPlanV1;
+pub use data_plane::NEURON_WIRE_MAX_FEATURES_V1;
+pub use data_plane::NEURON_WIRE_MAX_OUTPUTS_V1;
+pub use data_plane::ReferenceBackendBatchV1;
+pub use data_plane::RetiredIdRegistryV1;
+pub use data_plane::plan_microbatch_v1;
+pub use diagonal_ssm_shadow::PreparedDiagonalSsmConfigV1;
+pub use event_metrics::MetricsCommitReceiptV1;
+pub use event_metrics::MetricsError;
+pub use event_metrics::NeuronMetricEventV1;
+pub use gated_journal_v3::GatedJournalErrorV3;
+pub use gated_journal_v3::GatedSparseJournalV3;
+pub use gated_sparse_v3::PreparedGatedSparseConfigV3;
+pub use low_rank_min_gru_shadow::PreparedLowRankMinGruConfigV1;
+pub use perception::PerceptionEncoderBindingV1;
+pub use perception::PerceptionLatentV1;
+pub use perception::PerceptionObservationV1;
+pub use perception::PerceptionRepresentationV1;
+pub use perception_encoder::PerceptionCellEncoderV1;
+pub use perception_proposal::PerceptionObservationProposalV1;
+pub use perception_proposal::PerceptionObservationTargetV1;
+pub use perception_proposal::PerceptionProposalAssessmentV1;
+pub use perception_proposal::PerceptionProposalDispositionV1;
+pub use perception_proposal::PerceptionProposalErrorV1;
+pub use perception_proposal::PerceptionProposalPolicyV1;
+pub use perception_source::PerceptionActorSourceV1;
+pub use perception_source::PerceptionCoordinatesV1;
+pub use perception_source::PerceptionErrorV1;
+pub use perception_source::PerceptionEvidenceV1;
+pub use perception_source::PerceptionSourceLayoutV1;
+pub use perception_source::PerceptionSourcePinV1;
+pub use plasticity::accumulate_temporal_credit_q24_online_prefix;
+pub use population_v2::PreparedPopulationSparseConfigV2;
+pub use shadow_candidates::ShadowCellCandidateErrorV1;
+pub use shadow_candidates::ShadowCellCandidateKindV1;
+pub use shadow_candidates::ShadowCellCandidatePayloadsV1;
+pub use shadow_candidates::ShadowCellCandidateSetV1;
+pub use shadow_candidates::ShadowCellCandidateV1;
+pub use shadow_candidates::propose_shadow_cell_candidates_v1;
 
 const MAX_FEATURES: usize = 4_096;
 

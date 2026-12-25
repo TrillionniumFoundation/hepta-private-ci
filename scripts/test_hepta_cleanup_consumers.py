@@ -122,8 +122,6 @@ class CleanupConsumerTests(unittest.TestCase):
             "workflow=openai/fence/",
             "prefix(openai/fence/",
             "base/[openai/fence/",
-            "https://github.com/openai/fence/",
-            "https://github.com/openai/fence/blob/main/",
             "https://example.invalid/?signer=openai/fence/",
             "https://example.invalid/(openai/fence/",
             "https://example.invalid/#(openai/fence/",
@@ -155,6 +153,23 @@ class CleanupConsumerTests(unittest.TestCase):
         ):
             with self.subTest(existing=local):
                 self.verify_reference_text(f'"{foreign}", "{local}"', existing=True)
+
+    def test_explicit_foreign_github_urls_keep_their_repository(self):
+        # Source URL recognition intentionally supersedes these two old
+        # unrecognized-prefix cases; an adjacent local reference still fails.
+        for prefix in (
+            "https://github.com/openai/fence/",
+            "https://github.com/openai/fence/blob/main/",
+        ):
+            with self.subTest(prefix=prefix):
+                foreign = prefix + ".github/workflows/missing.yml"
+                self.verify_reference_text(foreign)
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
+                    self.verify_reference_text(
+                        foreign + ' ".github/workflows/missing.yml"'
+                    )
 
     def check_history(
         self, text, name=FIXTURE_NAME, wrong_count=False, copied_name="copied.txt"
@@ -626,6 +641,75 @@ class HistoricalWorkflowReferenceTests(unittest.TestCase):
                         SystemExit, "archive parser source binding"
                     ):
                         self.verify_archive(fixture)
+
+
+class SourceWorkflowReferenceTests(unittest.TestCase):
+    def test_exact_workflow_reference_must_exist(self):
+        with tempfile.TemporaryDirectory(
+            prefix="hepta-workflow-reference-"
+        ) as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "scripts").mkdir()
+            for relative in VERIFIER.WORKFLOW_REFERENCE_SCRIPTS:
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("", encoding="utf-8")
+            for reference in (
+                ".github/workflows/missing.yml",
+                "./.github/workflows/missing.yml",
+                "../.github/workflows/missing.yml",
+                f"{VERIFIER.REPO}/.github/workflows/missing.yml",
+                f"{VERIFIER.REPO.lower()}/.github/workflows/missing.yml",
+                f"https://github.com/{VERIFIER.REPO}/blob/main/.github/workflows/missing.yml",
+                "prefix/openai/fence/.github/workflows/missing.yml",
+                "unknown:openai/fence/.github/workflows/missing.yml",
+                "https://unknown.invalid/openai/fence/.github/workflows/missing.yml",
+                "https://github.com/openai/fence/blob/../.github/workflows/missing.yml",
+                f"{VERIFIER.REPO.lower()}.git/.github/workflows/missing.yml",
+            ):
+                with self.subTest(reference=reference):
+                    (root / "docs/reference.md").write_text(
+                        f"`{reference}`\n", encoding="utf-8"
+                    )
+                    with patch.object(VERIFIER, "ROOT", root):
+                        with self.assertRaisesRegex(
+                            SystemExit, "stale exact workflow references"
+                        ):
+                            VERIFIER.verify_exact_workflow_references()
+
+    def test_foreign_signer_workflow_is_not_a_local_path(self):
+        with tempfile.TemporaryDirectory(
+            prefix="hepta-workflow-reference-"
+        ) as directory:
+            root = Path(directory)
+            target = root / "qualification/report.json"
+            target.parent.mkdir()
+            for relative in VERIFIER.WORKFLOW_REFERENCE_SCRIPTS:
+                source = root / relative
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_text("", encoding="utf-8")
+            for reference in (
+                "openai/fence/.github/workflows/release.yml",
+                "https://github.com/openai/fence/.github/workflows/release.yml",
+                "https://github.com/openai/fence/blob/64acdc94f531728494efbdf2d8f05faa26e90f7a/.github/workflows/release.yml",
+            ):
+                with self.subTest(reference=reference):
+                    target.write_text(
+                        '{"signer_workflow":"' + reference + '"}\n',
+                        encoding="utf-8",
+                    )
+                    with patch.object(VERIFIER, "ROOT", root):
+                        VERIFIER.verify_exact_workflow_references()
+            (root / "docs").mkdir()
+            (root / "docs/reference.md").write_text(
+                "`.github/workflows/release.yml`\n", encoding="utf-8"
+            )
+            with patch.object(VERIFIER, "ROOT", root):
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
+                    VERIFIER.verify_exact_workflow_references()
 
 
 if __name__ == "__main__":

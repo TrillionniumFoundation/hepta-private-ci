@@ -24,3 +24,9 @@ incremental = false
 [profile.test]
 debug = 0
 incremental = false
+
+[patch.crates-io]
+accesskit = { path = "../../../codex-rs/third_party/accesskit-0.17.1/common" }
+accesskit_consumer = { path = "../../../codex-rs/third_party/accesskit-0.17.1/consumer" }
+accesskit_atspi_common = { path = "../../../codex-rs/third_party/accesskit-0.17.1/platforms/atspi-common" }
+accesskit_unix = { path = "../../../codex-rs/third_party/accesskit-0.17.1/platforms/unix" }

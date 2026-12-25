@@ -190,6 +190,64 @@ class LiteralModuleScopeContract(unittest.TestCase):
                 noise = "mod nested {" * depth + "}" * depth
                 self.assertEqual(self.parsed(noise + TOP_LEVEL)[1], expected_opaque)
 
+    def test_real_bellman_field_lint_keeps_all_three_literal_module_edges(self):
+        relative = "codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs"
+        directory = "codex-rs/hepta-bellman-operator/src/authoritative/"
+        tracked = {
+            directory + "row_commitment.rs",
+            directory + "owner_dataset_tests.rs",
+            directory + "dataset_bound_tests.rs",
+        }
+        self.assertEqual(
+            ci.module_source_inputs(
+                relative, (ROOT / relative).read_text(encoding="utf-8"), tracked
+            ),
+            (tracked, False),
+        )
+
+    def test_conditional_field_lints_do_not_change_literal_module_ownership(self):
+        for attribute in (
+            '#[cfg_attr(not(feature = "qualification-unverified-input"), expect(dead_code, reason = "retains immutable rows"))]',
+            "#[cfg_attr(any(test, unix), allow(dead_code), deny(unused),)]",
+            "#[cfg_attr(test, warn(clippy::all), forbid(unsafe_code))]",
+            "#[r#cfg_attr(test, r#expect(dead_code))]",
+        ):
+            with self.subTest(attribute=attribute):
+                text = "struct Rows { " + attribute + " samples: Vec<u8> };\n"
+                self.assertEqual(self.parsed(TOP_LEVEL + text), ({TARGET}, False))
+
+    def test_conditional_module_or_inner_lints_keep_conservative_fallback(self):
+        for text in (
+            "#[cfg_attr(test, expect(dead_code))]\n" + TOP_LEVEL,
+            "#![cfg_attr(test, allow(warnings))]\n" + TOP_LEVEL,
+        ):
+            with self.subTest(text=text):
+                self.assertTrue(self.parsed(text)[1])
+
+    def test_conditional_nonlint_or_nested_payload_keeps_conservative_fallback(self):
+        for attribute in (
+            '#[cfg_attr(test, path = "elsewhere.rs")]',
+            "#[cfg_attr(test, unknown_rewriter(dead_code))]",
+            "#[cfg_attr(test, allow(dead_code), unknown_rewriter)]",
+            "#[cfg_attr(test, cfg_attr(unix, allow(dead_code)))]",
+            "#[cfg_attr(test, allow(dead_code),)] #[cfg_attr(test, unknown)]",
+        ):
+            with self.subTest(attribute=attribute):
+                text = "struct Rows { " + attribute + " samples: Vec<u8> };\n"
+                self.assertTrue(self.parsed(TOP_LEVEL + text)[1])
+
+    def test_incomplete_conditional_lint_payload_keeps_conservative_fallback(self):
+        for attribute in (
+            "#[cfg_attr(test)]",
+            "#[cfg_attr(test,)]",
+            "#[cfg_attr(test,,allow(dead_code))]",
+            "#[cfg_attr(test, allow(dead_code) deny(unused))]",
+            "#[cfg_attr(test, allow(dead_code)]",
+        ):
+            with self.subTest(attribute=attribute):
+                text = "struct Rows { " + attribute + " samples: Vec<u8> };\n"
+                self.assertTrue(self.parsed(TOP_LEVEL + text)[1])
+
 
 class ExactTreeScopeContract(unittest.TestCase):
     def setUp(self):

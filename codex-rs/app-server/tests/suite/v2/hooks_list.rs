@@ -774,6 +774,7 @@ async fn hooks_list_shows_discovered_plugin_mcp_tool_hook() -> Result<()> {
         group: codex_config::MatcherGroup {
             matcher: Some("Bash".to_string()),
             hooks: vec![codex_config::HookHandlerConfig::McpTool {
+                allow_model_hidden: false,
                 server: "security".to_string(),
                 tool: "inspect".to_string(),
                 input: serde_json::from_value(serde_json::json!({

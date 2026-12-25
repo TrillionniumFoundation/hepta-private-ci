@@ -559,6 +559,10 @@ mod tests {
             definition.content_digest().expect("definition").to_string(),
             "0d16969ec7f6d655496f68bedfdd2bd9c6f71b8dee66001407dff261ac0a829d"
         );
+        assert_eq!(
+            definition.content_digest().expect("definition"),
+            definition.content_digest().expect("repeat")
+        );
     }
 
     #[test]

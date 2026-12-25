@@ -20,7 +20,7 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         let journal =
             LockedFileProductEvaluationExecutionStoreV1::create(file, key.binding_digest)?;
         witness
-            .compare_and_swap(/*expected*/ None, anchor(journal.anchor()))
+            .compare_and_swap(None, anchor(journal.anchor()))
             .map_err(|_| Error::CommitUncertain)?;
         Ok(Self {
             journal,
@@ -29,6 +29,8 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             batch,
             rule,
             key,
+            #[cfg(target_os = "linux")]
+            source: None,
             fenced: false,
         })
     }
@@ -46,7 +48,7 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             .ok_or(Error::Binding("original training witness"))?;
         let sequence = minimum
             .sequence
-            .checked_sub(/*rhs*/ 1)
+            .checked_sub(1)
             .ok_or(Error::Binding("training witness sequence"))?;
         let journal = LockedFileProductEvaluationExecutionStoreV1::recover(
             file,
@@ -69,6 +71,8 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
             batch,
             rule,
             key,
+            #[cfg(target_os = "linux")]
+            source: None,
             fenced: false,
         })
     }

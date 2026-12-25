@@ -49,9 +49,11 @@ impl CalculatorRetirementPermit {
 }
 
 impl ProductionDurableWriter {
-    /// Return the original application receipt from the current typed journal.
-    /// No permit, event, dispatch or retirement is created. A nonterminal
-    /// operation is None; a malformed or untyped terminal observation is an error.
+    /// Return the original application receipt from the verified journal.
+    /// Exact source-era raw Calculator observations remain readable after
+    /// validation against the immutable original operation. No permit, event,
+    /// dispatch or retirement is created. A nonterminal operation is None;
+    /// malformed or foreign terminal evidence is an error.
     pub async fn retained_calculator_terminal_receipt(
         &self,
         operation_id: &str,

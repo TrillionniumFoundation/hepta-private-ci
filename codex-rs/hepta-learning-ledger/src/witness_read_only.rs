@@ -39,7 +39,7 @@ pub(crate) fn inspect_ordinary_witness(
             return Err(DurableLedgerError::InvalidAnchor);
         }
         validate_advance(frontier, next)?;
-        if encode_frontier(next)? != frame {
+        if encode_frontier(next)? != frame.as_slice() {
             return Err(DurableLedgerError::Corrupt);
         }
         frontier = next;

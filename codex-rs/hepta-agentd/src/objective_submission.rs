@@ -23,7 +23,11 @@ struct FiniteNotesExecution;
 
 impl ObjectiveExecutionProfile for FullObjectiveExecution {
     fn require_ready(agentd: &AgentdState) -> Result<(), AgentdError> {
-        authbus_ingress::require_ready(agentd)
+        if agentd.circuit_task_enabled() {
+            authbus_ingress::require_objective_ready(agentd)
+        } else {
+            authbus_ingress::require_ready(agentd)
+        }
     }
 
     async fn execute<'a>(
@@ -409,6 +413,10 @@ impl ObjectiveRuntimeHost {
                 }
             }
         }
+
+        #[cfg(target_os = "linux")]
+        self.retain_original_run_start_before_execution(agentd, &record, &published)
+            .await?;
 
         let disposition = P::execute(agentd, &record).await?;
 

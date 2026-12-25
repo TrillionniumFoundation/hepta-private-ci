@@ -56,12 +56,14 @@ pub use paired_data::PairedObservationV1;
 pub use paired_data::PairedSourceCaseV1;
 pub use paired_data::PairedStatisticsV1;
 pub use paired_data::PairedVersionV1;
+pub use paired_runner::OriginalPairedFinalHoldoutConsumptionV1;
 pub use paired_runner::PairedEvaluationError;
 pub use paired_runner::PairedEvaluationEvidenceSinkV1;
 pub use paired_runner::PairedEvaluationReceiptV1;
 pub use paired_runner::PairedFinalHoldoutProviderV1;
 pub use paired_runner::PublishedPairedEvaluationV1;
 pub use paired_runner::SignedPairedEvaluationV1;
+pub use paired_runner::evaluate_original_paired_full_information_source16d_v1;
 pub use paired_runner::evaluate_paired_full_information_v1;
 pub use paired_runner::paired_evaluation_signing_payload_v1;
 pub use paired_runner::paired_observation_signing_payload_v1;
@@ -200,6 +202,9 @@ pub use closure::freeze_cross_fold_plan_v2;
 #[cfg(feature = "trusted-inprocess-eval")]
 pub mod trusted_inprocess {
     use super::*;
+
+    // Original signed V1 compatibility is explicit in this nondefault profile.
+    pub use super::signed_evaluation::decide_with_signed_evidence_v1;
 
     /// Legacy threshold comparator retained only for bounded compatibility tests.
     #[deprecated(
@@ -358,7 +363,7 @@ pub use sequential::estimate_sequential;
 pub use signed_evaluation::SignedEvaluationDecisionV1;
 pub use signed_evaluation::SignedEvaluationError;
 pub use signed_evaluation::SignedEvaluationEvidenceV1;
-#[cfg(any(test, feature = "trusted-inprocess-eval"))]
+#[cfg(test)]
 pub(crate) use signed_evaluation::decide_with_signed_evidence_v1;
 pub use signed_evaluation::decide_with_signed_evidence_v2;
 pub use signed_evaluation::evaluation_signing_payload_v1;
@@ -596,6 +601,8 @@ pub use structural_comparison::StructuralComparisonErrorV1;
 pub use structural_comparison::StructuralComparisonObservationV1;
 pub use structural_comparison::StructuralMutationKindV1;
 pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::source16d_v1 as source16d_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_digest_v1;
 pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
 pub use structural_comparison::structural_comparison_signing_payload_v1;
 
@@ -826,3 +833,15 @@ pub use fixed_parameter_preparation_review::FixedParameterEvaluationSourceV1;
 pub use paired_review_transport::encode_paired_review_publication_v1;
 #[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
 pub use self_iteration_role_input::read_self_iteration_role_input_v1;
+
+/// Explicit Source16d Product plans, original persisted execution keys and V4
+/// qualification receipts. These nominal types are separate from the default
+/// Current exact-cohort and canonical-product admission interfaces.
+#[path = "product_source16d_v1/mod.rs"]
+pub mod product_source16d_v1;
+
+/// Original Source16d selection wire identity and its explicit citation consumer.
+/// Current canonical product and rollback admission remain the default API.
+#[path = "self_evolution_source16d_v1/mod.rs"]
+pub mod self_evolution_source16d_v1;
+pub use self_evolution_source16d_v1::selection_signing_payload_v2;

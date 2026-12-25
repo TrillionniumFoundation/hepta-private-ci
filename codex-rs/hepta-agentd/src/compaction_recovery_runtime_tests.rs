@@ -166,7 +166,7 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
     )?);
     owner.reconcile_once(state.as_ref()).await?;
     let cancellation = CancellationToken::new();
-    let writer_lock = Arc::new(file);
+    let writer_lock = file;
     let weak_lock = Arc::downgrade(&writer_lock);
     let mut tasks = RuntimeTasks::new(cancellation.clone(), Duration::from_secs(3))?;
     tasks.spawn_required(
@@ -181,8 +181,8 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
     tasks.run_until(async { Ok(()) }).await?;
     assert_eq!(tasks.active_count(), 0);
     assert!(
-        weak_lock.upgrade().is_none(),
-        "joined shutdown releases its file owner"
+        weak_lock.upgrade().is_some(),
+        "joined tasks leave the external fixture owners holding the original file Arc"
     );
     assert_eq!(
         fixture
@@ -193,6 +193,12 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
         LocalOutcomeState::Queued
     );
     assert_eq!(fixture.writer.writer().recovery_anchor().await?, before);
+    drop(fixture.compaction);
+    drop(fixture.writer);
+    assert!(
+        weak_lock.upgrade().is_none(),
+        "joined shutdown releases its file owner"
+    );
     Ok(())
 }
 
@@ -264,43 +270,46 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             ..Arg0DispatchPaths::default()
         },
     )));
-    let observe = async {
-        loop {
-            // Startup can inspect only the next 256 rows (through sequence512).
-            // Sequence513 therefore proves the supervised periodic owner ran.
-            if let Some((round, last, high)) = fixture.cursor().await?
-                && high == 513
-                && (round > 1 || (round == 1 && last == 513))
-                && let Ok(health) = client.health().await
-            {
-                if health.ready {
-                    break;
+    // Drop the completed observation future before releasing its borrowed owners.
+    {
+        let observe = async {
+            loop {
+                // Startup can inspect only the next 256 rows (through sequence512).
+                // Sequence513 therefore proves the supervised periodic owner ran.
+                if let Some((round, last, high)) = fixture.cursor().await?
+                    && high == 513
+                    && (round > 1 || (round == 1 && last == 513))
+                    && let Ok(health) = client.health().await
+                {
+                    if health.ready {
+                        break;
+                    }
+                    // Follow the real owner protocol: only a fully initialized
+                    // Starting process may be promoted, and the next observation
+                    // must still satisfy the original serving-ready predicate.
+                    if health.promotion_ready {
+                        assert_eq!(health.lifecycle, AgentLifecycle::Starting);
+                        let promoted = lifecycle_registry.compare_and_transition(
+                            &identity.agent_id,
+                            identity.spawn_generation,
+                            AgentLifecycle::Running,
+                        )?;
+                        assert_eq!(promoted.lifecycle, AgentLifecycle::Running);
+                        assert_eq!(promoted.generation, identity.spawn_generation + 1);
+                    }
                 }
-                // Follow the real owner protocol: only a fully initialized
-                // Starting process may be promoted, and the next observation
-                // must still satisfy the original serving-ready predicate.
-                if health.promotion_ready {
-                    assert_eq!(health.lifecycle, AgentLifecycle::Starting);
-                    let promoted = lifecycle_registry.compare_and_transition(
-                        &identity.agent_id,
-                        identity.spawn_generation,
-                        AgentLifecycle::Running,
-                    )?;
-                    assert_eq!(promoted.lifecycle, AgentLifecycle::Running);
-                    assert_eq!(promoted.generation, identity.spawn_generation + 1);
-                }
+                sleep(Duration::from_millis(10)).await;
             }
-            sleep(Duration::from_millis(10)).await;
-        }
-        Result::<()>::Ok(())
-    };
-    tokio::pin!(observe);
-    timeout(Duration::from_secs(20), async {
-        tokio::select! {
-            result = &mut running.0 => anyhow::bail!("runtime ended before durable progress/readiness: {result:?}"),
-            observed = &mut observe => observed,
-        }
-    }).await.context("waiting for durable periodic recovery and runtime readiness")??;
+            Result::<()>::Ok(())
+        };
+        tokio::pin!(observe);
+        timeout(Duration::from_secs(20), async {
+            tokio::select! {
+                result = &mut running.0 => anyhow::bail!("runtime ended before durable progress/readiness: {result:?}"),
+                observed = &mut observe => observed,
+            }
+        }).await.context("waiting for durable periodic recovery and runtime readiness")??;
+    }
     let unchanged: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM compaction_publication_admissions_v2
          WHERE owner_id = ? AND state = 'reserved'
@@ -331,6 +340,12 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
         .read(true)
         .write(true)
         .open(lock_path)?;
+    assert!(
+        released.try_lock().is_err(),
+        "retained external fixture owners still hold the original process lock"
+    );
+    drop(fixture.compaction);
+    drop(fixture.writer);
     released.try_lock()?;
     assert!(running.0.is_finished());
     Ok(())

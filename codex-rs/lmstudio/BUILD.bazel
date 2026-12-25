@@ -1,6 +1,12 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
+    name = "lmstudio",
+    crate_name = "codex_lmstudio",
+)
+
+source16d_client_qualification_library(
     name = "lmstudio",
     crate_name = "codex_lmstudio",
 )

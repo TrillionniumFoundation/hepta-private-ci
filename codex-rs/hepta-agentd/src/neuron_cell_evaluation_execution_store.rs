@@ -235,3 +235,7 @@ fn witnessed(physical: ProductEvaluationExecutionAnchorV1) -> Result<JournalAnch
 #[cfg(all(test, target_os = "linux"))]
 #[path = "neuron_cell_evaluation_execution_store_tests.rs"]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "neuron_cell_evaluation_source16d/execution_store_tests.rs"]
+mod source16d_tests;

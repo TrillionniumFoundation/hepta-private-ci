@@ -17,6 +17,118 @@ from scripts import run_hepta_local_closeout as mod
 
 
 class LocalCloseoutTests(unittest.TestCase):
+    def test_symlinked_required_file_blocks_stage_despite_mocked_green_checks(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            roots = {"hepta": base / "hepta", "runtime": base / "runtime"}
+            for path in roots.values():
+                path.mkdir()
+                subprocess.run(["git", "init", "-q", str(path)], check=True)
+            for stage in mod.STAGES.values():
+                for repo, rel in stage["required"]:
+                    path = roots[repo] / rel
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("tracked regular", encoding="utf-8")
+            target = roots["hepta"] / mod.STAGES["P0"]["required"][0][1]
+            target.unlink()
+            external = base / "external.rs"
+            external.write_text("unreviewed", encoding="utf-8")
+            target.symlink_to(external)
+            for path in roots.values():
+                subprocess.run(["git", "-C", str(path), "add", "."], check=True)
+                subprocess.run(
+                    [
+                        "git",
+                        "-C",
+                        str(path),
+                        "-c",
+                        "user.name=LocalTest",
+                        "-c",
+                        "user.email=local@example.invalid",
+                        "commit",
+                        "-qm",
+                        "baseline",
+                    ],
+                    check=True,
+                )
+            with (
+                patch.object(
+                    mod, "run_check", return_value={"status": "PASS_LOCAL"}
+                ) as mocked,
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "run",
+                        "--hepta",
+                        str(roots["hepta"]),
+                        "--runtime",
+                        str(roots["runtime"]),
+                        "--report-dir",
+                        str(base / "results"),
+                        "--execute-checks",
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                code = mod.main()
+            self.assertEqual(code, 2)
+            report = json.loads(
+                next((base / "results").glob("run-*/acceptance.json")).read_text()
+            )
+            self.assertEqual(
+                report["stages"]["P0"]["status"], "BLOCKED_SOURCE_NOT_PRESENT"
+            )
+            self.assertEqual(report["stages"]["P0"]["checks"], [])
+            self.assertFalse(report["stages"]["P0"]["files"][0]["present"])
+            self.assertFalse(report["production_qualified"])
+            for blocked_stage in ("P0", "P3"):
+                self.assertEqual(report["stages"][blocked_stage]["checks"], [])
+                self.assertFalse(
+                    any(
+                        call.args[3].name.startswith(blocked_stage.lower() + "-")
+                        for call in mocked.call_args_list
+                    )
+                )
+
+    def test_required_source_rejects_symlinked_parent_and_unsafe_paths(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            source = base / "repo"
+            source.mkdir()
+            subprocess.run(["git", "init", "-q", str(source)], check=True)
+            (source / "src").mkdir()
+            (source / "src/module.rs").write_bytes(b"committed bytes\n")
+            subprocess.run(
+                ["git", "-C", str(source), "add", "src/module.rs"], check=True
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-qm",
+                    "baseline",
+                ],
+                check=True,
+            )
+            self.assertTrue(mod.committed_regular_file(source, "src/module.rs"))
+            outside = base / "outside"
+            (source / "src").rename(outside)
+            (source / "src").symlink_to(outside, target_is_directory=True)
+            self.assertFalse(mod.committed_regular_file(source, "src/module.rs"))
+            self.assertFalse(
+                mod.committed_regular_file(source, "../outside/module.rs")
+            )
+            self.assertFalse(
+                mod.committed_regular_file(source, str(outside / "module.rs"))
+            )
+
     def test_unmounted_checkout_is_not_a_source(self):
         with tempfile.TemporaryDirectory() as root:
             result = mod.git_snapshot(Path(root) / "not-mount")
@@ -717,6 +829,308 @@ class LocalCloseoutTests(unittest.TestCase):
             self.assertEqual(result["blocked_environment_keys"], ["RUSTFLAGS"])
             self.assertFalse(location.exists())
             invoked.assert_not_called()
+
+    @unittest.skipUnless(os.name == "posix", "POSIX executable hooks fixture")
+    def test_clean_source_refuses_executable_default_git_hook(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            src = base / "checkout"
+            subprocess.run(["git", "init", "-q", str(src)], check=True)
+            (src / "source.rs").write_text("pub fn source() {}\n")
+            subprocess.run(["git", "-C", str(src), "add", "source.rs"], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-qm",
+                    "base",
+                ],
+                check=True,
+            )
+            hooks = src / ".git" / "hooks"
+            script = hooks / "pre-commit"
+            marker = base / "hook-invoked"
+            script.write_text(
+                '#!/bin/sh\nprintf ran > "' + str(marker) + '"\n',
+                encoding="utf-8",
+            )
+            script.chmod(0o700)
+            self.assertEqual(
+                subprocess.run(
+                    ["git", "-C", str(src), "status", "--porcelain=v1"],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                ).stdout.strip(),
+                "",
+            )
+            proof = mod.git_snapshot(src)
+            self.assertFalse(proof["usable"], proof)
+            self.assertEqual(proof["reason"], "unreviewed executable Git hooks")
+            self.assertEqual(proof["blocked_git_hook_names"], ["pre-commit"])
+            self.assertFalse(marker.exists(), "source preflight ran a Git hook")
+            script.rename(hooks / "pre-commit.sample")
+            self.assertTrue(mod.git_snapshot(src)["usable"])
+
+    @unittest.skipUnless(os.name == "posix", "POSIX executable hooks fixture")
+    def test_custom_hooks_path_and_linked_hooks_directory_are_rejected(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            src = base / "checkout"
+            subprocess.run(["git", "init", "-q", str(src)], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "--allow-empty",
+                    "-qm",
+                    "baseline",
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "config",
+                    "core.hooksPath",
+                    str(base / "outside-hooks"),
+                ],
+                check=True,
+            )
+            proof = mod.git_snapshot(src)
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["reason"], "unreviewed executable Git hooks path")
+            subprocess.run(
+                ["git", "-C", str(src), "config", "--unset", "core.hooksPath"],
+                check=True,
+            )
+            hook_dir = src / ".git" / "hooks"
+            hook_dir.rename(src / ".git" / "hooks-original")
+            hook_dir.symlink_to(base, target_is_directory=True)
+            proof = mod.git_snapshot(src)
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["reason"], "unreviewed executable Git hooks path")
+
+    def test_posix_kernel_log_cap_is_enforced_before_parent_poll(self):
+        if os.name != "posix":
+            self.skipTest("POSIX RLIMIT_FSIZE only")
+        with tempfile.TemporaryDirectory() as root:
+            marker = Path(root) / "kernel-limit-observed"
+            source = (
+                "import os, signal, errno\n"
+                "from pathlib import Path\n"
+                "signal.signal(signal.SIGXFSZ, signal.SIG_IGN)\n"
+                "try:\n"
+                "    while True: os.write(1, b'x' * 16384)\n"
+                "except OSError as error:\n"
+                f"    Path({str(marker)!r}).write_text(str(error.errno))\n"
+            )
+            with (
+                patch.object(mod, "MAX_CHECK_LOG_BYTES", 128 * 1024),
+                patch.object(mod, "CHECK_POLL_SECONDS", 0.5),
+            ):
+                receipt = mod.run_check(
+                    [sys.executable, "-c", source],
+                    Path(root),
+                    5,
+                    Path(root) / "kernel-fsize.log",
+                )
+            self.assertEqual(receipt["status"], "BLOCKED_OUTPUT_LIMIT")
+            self.assertEqual(marker.read_text(), "27")  # errno.EFBIG
+            self.assertLessEqual(
+                (Path(root) / "kernel-fsize.log").stat().st_size, 128 * 1024 + 80
+            )
+
+    def test_nonposix_without_job_object_cannot_execute_local_gate(self):
+        # A launcher can exit zero while its descendants continue running on
+        # Windows. Refuse to certify that as a completed local gate until the
+        # execution owner has a whole-process-tree kill/reap primitive.
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.object(mod, "_has_isolated_process_groups", return_value=False),
+            patch.object(mod.subprocess, "Popen") as spawned,
+        ):
+            location = Path(root) / "no-unfenced-windows-check.log"
+            receipt = mod.run_check(
+                [sys.executable, "-c", "print('fake pass')"],
+                Path(root),
+                5,
+                location,
+            )
+            self.assertEqual(receipt["status"], "BLOCKED_PROCESS_ISOLATION_UNAVAILABLE")
+            self.assertFalse(location.exists())
+            spawned.assert_not_called()
+
+    def test_local_git_replace_ref_cannot_launder_uncommitted_source(self):
+        # A local replace ref is not visible in porcelain status. Without
+        # --no-replace-objects, cat-file returns a substituted blob from HEAD.
+        with tempfile.TemporaryDirectory() as root:
+            source = Path(root)
+            target = source / "tracked.rs"
+            subprocess.run(["git", "init", "-q", str(source)], check=True)
+            target.write_bytes(b"frozen original\\n")
+            subprocess.run(["git", "-C", str(source), "add", "tracked.rs"], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-qm",
+                    "baseline",
+                ],
+                check=True,
+            )
+            old_oid = subprocess.run(
+                ["git", "-C", str(source), "rev-parse", "HEAD:tracked.rs"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            malicious = b"unreviewed replacement\\n"
+            new_oid = (
+                subprocess.run(
+                    ["git", "-C", str(source), "hash-object", "-w", "--stdin"],
+                    input=malicious,
+                    check=True,
+                    capture_output=True,
+                )
+                .stdout.decode()
+                .strip()
+            )
+            subprocess.run(
+                ["git", "-C", str(source), "replace", old_oid, new_oid], check=True
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "update-index",
+                    "--assume-unchanged",
+                    "tracked.rs",
+                ],
+                check=True,
+            )
+            target.write_bytes(malicious)
+            self.assertEqual(
+                subprocess.run(
+                    ["git", "-C", str(source), "status", "--porcelain=v1"],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                ).stdout.strip(),
+                "",
+            )
+            # The vulnerable command would accept the altered bytes as HEAD.
+            substituted = subprocess.run(
+                ["git", "-C", str(source), "cat-file", "blob", old_oid],
+                check=True,
+                capture_output=True,
+            ).stdout
+            self.assertEqual(substituted, malicious)
+            proof = mod.git_snapshot(source)
+            self.assertFalse(proof["usable"], proof)
+            self.assertEqual(proof["reason"], "unreviewed Git object replacement refs")
+            self.assertFalse(mod.committed_regular_file(source, "tracked.rs"))
+
+    def test_required_source_must_be_exact_tracked_regular_head_bytes(self):
+        with tempfile.TemporaryDirectory() as root:
+            source = Path(root)
+            subprocess.run(["git", "init", "-q", str(source)], check=True)
+            (source / ".gitignore").write_text("ignored.rs\n")
+            (source / "tracked.rs").write_bytes(b"committed bytes\n")
+            (source / "ignored.rs").write_bytes(b"untracked ignored payload")
+            (source / "symlink.rs").symlink_to(source / "tracked.rs")
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "add",
+                    ".gitignore",
+                    "tracked.rs",
+                    "symlink.rs",
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-qm",
+                    "baseline",
+                ],
+                check=True,
+            )
+            self.assertTrue(mod.git_snapshot(source)["clean"])
+            self.assertTrue(mod.committed_regular_file(source, "tracked.rs"))
+            self.assertFalse(mod.committed_regular_file(source, "ignored.rs"))
+            self.assertFalse(mod.committed_regular_file(source, "symlink.rs"))
+            # Git can intentionally hide dirty bytes from porcelain status.
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(source),
+                    "update-index",
+                    "--assume-unchanged",
+                    "tracked.rs",
+                ],
+                check=True,
+            )
+            (source / "tracked.rs").write_bytes(b"tampered after HEAD")
+            self.assertTrue(mod.git_snapshot(source)["clean"])
+            self.assertFalse(mod.committed_regular_file(source, "tracked.rs"))
+
+    def test_output_cap_includes_terminal_blocker_receipt(self):
+        # A child hitting RLIMIT_FSIZE fills the log to the exact budget.
+        # The refusal marker must not grow the finalized file beyond that cap.
+        with tempfile.TemporaryDirectory() as root:
+            log_path = Path(root) / "bounded.log"
+            cap = 4096
+            with patch.object(mod, "MAX_CHECK_LOG_BYTES", cap):
+                result = mod.run_check(
+                    [
+                        sys.executable,
+                        "-c",
+                        "import sys; sys.stdout.write('x' * 262144); sys.stdout.flush()",
+                    ],
+                    Path(root),
+                    10,
+                    log_path,
+                )
+            self.assertEqual(result["status"], "BLOCKED_OUTPUT_LIMIT", result)
+            data = log_path.read_bytes()
+            self.assertLessEqual(len(data), cap)
+            self.assertTrue(
+                data.endswith(b"\nHEPTA_LOCAL_GATE: BLOCKED_OUTPUT_LIMIT\n"),
+                "the denial trailer must survive truncation",
+            )
 
 
 if __name__ == "__main__":

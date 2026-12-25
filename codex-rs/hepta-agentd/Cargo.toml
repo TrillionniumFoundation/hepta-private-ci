@@ -11,6 +11,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+composition-model-driver-qualification = ["codex-hepta-infer-worker-host/composition-model-driver-qualification"]
 # Agentd is the named Hepta product host for scoped cognitive mutations. This
 # default is local to the Agentd crate; ordinary Codex/App Server binaries do
 # not enable HeptaCognitiveWrite by default.
@@ -28,6 +29,9 @@ qualification-legacy-learning-write = ["codex-hepta-learning-ledger/qualificatio
 # four-owner CellSplit coordinator. No default serving or release authority.
 cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance"]
 
+# Isolated SQLite host qualification; ordinary Agentd never selects this owner.
+qualification-standalone-operations = []
+
 [[bin]]
 name = "codex-hepta-agentd"
 path = "src/main.rs"
@@ -43,6 +47,21 @@ name = "hepta-dev-memory-owner"
 path = "src/bin/hepta-dev-memory-owner.rs"
 test = false
 
+[[bin]]
+name = "hepta-authority-host"
+path = "src/bin/hepta-authority-host.rs"
+test = false
+
+[[bin]]
+name = "hepta-notes-thread-seed"
+path = "src/bin/hepta-notes-thread-seed.rs"
+test = false
+
+[[bin]]
+name = "hepta-g2-native-owner"
+path = "src/bin/hepta-g2-native-owner.rs"
+test = false
+
 [[example]]
 name = "h4_persistent_writer"
 path = "examples/h4_persistent_writer.rs"
@@ -51,6 +70,11 @@ required-features = ["qualification-cognitive-write"]
 [[example]]
 name = "native_memory_daemon"
 path = "examples/native_memory_daemon.rs"
+required-features = ["qualification-cognitive-write"]
+
+[[example]]
+name = "native_memory_shadow"
+path = "examples/native_memory_shadow.rs"
 required-features = ["qualification-cognitive-write"]
 
 [lints]
@@ -66,6 +90,7 @@ codex-app-server-protocol = { workspace = true }
 codex-arg0 = { workspace = true }
 codex-config = { workspace = true }
 codex-features = { workspace = true }
+codex-execution-core = { workspace = true }
 codex-history = { workspace = true }
 codex-hepta-agent-components = { workspace = true }
 codex-hepta-agent-protocol = { workspace = true }
@@ -80,6 +105,7 @@ codex-hepta-authbus = { path = "../hepta-authbus" }
 codex-hepta-evidence = { workspace = true }
 codex-hepta-contracts = { workspace = true }
 codex-hepta-codex-adapter = { workspace = true }
+codex-hepta-prompt-extension = { workspace = true }
 codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-prompt-optimizer = { path = "../hepta-prompt-optimizer" }
 codex-hepta-cognitive-read = { path = "../hepta-cognitive-read" }
@@ -87,6 +113,7 @@ codex-hepta-cognitive-store = { path = "../hepta-cognitive-store" }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-fleet = { workspace = true }
+codex-hepta-supervisor = { workspace = true }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-neuron = { path = "../hepta-neuron" }
@@ -98,10 +125,12 @@ codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-hepta-memory-extension = { workspace = true }
 codex-hepta-operations = { workspace = true }
 codex-hepta-paths = { workspace = true }
+codex-mcp = { workspace = true }
 codex-model-provider = { workspace = true }
 codex-otel = { workspace = true }
 codex-hepta-plasticity = { path = "../hepta-plasticity" }
 codex-protocol = { workspace = true }
+codex-rmcp-client = { workspace = true }
 codex-uds = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
 codex-utils-cli = { workspace = true }
@@ -119,6 +148,7 @@ tokio = { workspace = true, features = [
     "io-util",
     "macros",
     "net",
+    "process",
     "rt-multi-thread",
     "signal",
     "sync",
@@ -147,11 +177,13 @@ windows-sys = { version = "0.52", features = [
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
+codex-extension-api = { workspace = true }
+codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read"] }
 codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
 insta = { workspace = true }
 codex-hepta-operations = { workspace = true }
-codex-hepta-infer-core = { path = "../hepta-infer-core" }
-codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["qualification-file-observation"] }
+codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
+codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["qualification-owned-file-read", "qualification-file-observation"] }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write", "qualification-state-observation"] }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 app_test_support = { workspace = true }
@@ -164,3 +196,13 @@ pretty_assertions = { workspace = true }
 sqlx = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }
+
+[[test]]
+name = "generation_neuron_calibration"
+path = "tests/generation_neuron_calibration.rs"
+required-features = ["composition-model-driver-qualification"]
+
+[[test]]
+name = "generation_plasticity_rejection"
+path = "tests/generation_plasticity_rejection.rs"
+required-features = ["composition-model-driver-qualification"]

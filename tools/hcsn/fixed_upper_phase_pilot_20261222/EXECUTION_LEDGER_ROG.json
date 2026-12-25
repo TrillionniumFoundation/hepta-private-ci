@@ -1,0 +1,431 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-pilot.execution-ledger.v1",
+  "status": "all_five_terminal_and_independently_audited",
+  "frozen_commit": "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+  "protocol_sha256": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+    "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+    "fixed_upper_phase_pilot_20261222/PROTOCOL.json": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+    "fixed_upper_phase_pilot_20261222/run_seed.py": "ca69a31573ab403ba7345e7a03f2d456d58dd00c03d8558103ec6e11a9138920"
+  },
+  "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+  "data_manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+  "environment": {
+    "id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1",
+    "route": "rog",
+    "host": "rog",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "limits": {
+    "durable_timeout_seconds": 600,
+    "science_budget_seconds": 555,
+    "packaging_reserve_seconds": 45,
+    "blas_threads": 1,
+    "cpu_quota_percent": 100
+  },
+  "created_utc": "2026-12-23T04:01:58.337265+00:00",
+  "scientific_projection_sha256": "aaf8e1d383b18ea5972f6ad580f4691e67e752a24c8bd9c74b0eb1caf03a0c04",
+  "history_training_exclusion_during_phase_runs": true,
+  "scientific_retries_allowed": false,
+  "jobs": [
+    {
+      "seed": 11,
+      "state": "audited",
+      "scientific_submissions": 1,
+      "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s11-v1",
+      "out_dir": "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_11",
+      "prepared_utc": "2026-12-23T04:03:11.269142+00:00",
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/run_seed.py",
+        "--seed",
+        "11",
+        "--data",
+        "tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_11",
+        "--protocol-sha256",
+        "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "--frozen-commit",
+        "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "--execution-route",
+        "rog",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "job_id": "1a2a11159d6-d253-f449",
+      "submitted_utc": "2026-12-23T04:03:35.155853+00:00",
+      "terminal_utc": "2026-12-23T04:03:55.877285+00:00",
+      "durable_status": {
+        "at_unix_ms": 1797998606234,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11159d6-d253-f449",
+        "launch_nonce": "1a4e9fd6cf5aa46886d6237bddfc6dc4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 136,
+            "stored": 136
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result_status": "completed",
+      "artifact": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_11.zip",
+      "artifact_sha256": "664a83f2e87855c108c288beaa277e4a4195e56786cf906ea36bd0ece1f0ff0f",
+      "artifact_bytes": 1545152,
+      "compute_envelope": {
+        "wall_seconds": 6.936367808142677,
+        "cpu_seconds": 6.912244792
+      },
+      "audit_path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_AFTER_PHASE_SEED_11_CORRECTED.json",
+      "audit_sha256": "2d71c7fed3dfea7ede98cde25251eb24087d1d4642c80b5acffbde38e44fc8f0",
+      "audit_checks": 1942,
+      "audited_utc": "2026-12-23T04:06:44.118417+00:00"
+    },
+    {
+      "seed": 29,
+      "state": "audited",
+      "scientific_submissions": 1,
+      "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s29-v1",
+      "out_dir": "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_29",
+      "prepared_utc": "2026-12-23T04:06:51.747622+00:00",
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/run_seed.py",
+        "--seed",
+        "29",
+        "--data",
+        "tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_29",
+        "--protocol-sha256",
+        "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "--frozen-commit",
+        "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "--execution-route",
+        "rog",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "job_id": "1a2a114b1fb-d253-f4ce",
+      "submitted_utc": "2026-12-23T04:07:00.770976+00:00",
+      "terminal_utc": "2026-12-23T04:07:13.097827+00:00",
+      "durable_status": {
+        "at_unix_ms": 1797998825759,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a114b1fb-d253-f4ce",
+        "launch_nonce": "d22f599f580c78a7e1af8c23a9ad48fc",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 136,
+            "stored": 136
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result_status": "completed",
+      "artifact": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_29.zip",
+      "artifact_sha256": "d71513fc1d9ae836041dc27f82a6337d46214d6601354ccc97adfbd19d2b8314",
+      "artifact_bytes": 1621473,
+      "compute_envelope": {
+        "wall_seconds": 7.143533723894507,
+        "cpu_seconds": 7.129742609
+      },
+      "audit_path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_AFTER_PHASE_SEED_29.json",
+      "audit_sha256": "0414cf9ada65b88873f29e7b78a7e422980faf1e5b00b7f579307d94e355b2d2",
+      "audit_checks": 1934,
+      "audited_utc": "2026-12-23T04:07:23.875564+00:00"
+    },
+    {
+      "seed": 47,
+      "state": "audited",
+      "scientific_submissions": 1,
+      "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s47-v1",
+      "out_dir": "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_47",
+      "prepared_utc": "2026-12-23T04:07:30.044933+00:00",
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/run_seed.py",
+        "--seed",
+        "47",
+        "--data",
+        "tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_47",
+        "--protocol-sha256",
+        "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "--frozen-commit",
+        "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "--execution-route",
+        "rog",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "job_id": "1a2a115451b-d253-f4ed",
+      "submitted_utc": "2026-12-23T04:07:38.072627+00:00",
+      "terminal_utc": "2026-12-23T04:07:49.680937+00:00",
+      "durable_status": {
+        "at_unix_ms": 1797998863270,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a115451b-d253-f4ed",
+        "launch_nonce": "15d843e42f311fe8765bed58a99c76b8",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 136,
+            "stored": 136
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result_status": "completed",
+      "artifact": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_47.zip",
+      "artifact_sha256": "6f799c6907e80b104d5db2ceb640a636e759afa42e62946cee7955fda47967cb",
+      "artifact_bytes": 1474475,
+      "compute_envelope": {
+        "wall_seconds": 6.954181360080838,
+        "cpu_seconds": 6.938436423
+      },
+      "audit_path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_AFTER_PHASE_SEED_47.json",
+      "audit_sha256": "3bc5e709b59d5026a9f88eccee0e22dcae31f6a0543879529b3d172d7956938a",
+      "audit_checks": 1910,
+      "audited_utc": "2026-12-23T04:08:13.764685+00:00"
+    },
+    {
+      "seed": 71,
+      "state": "audited",
+      "scientific_submissions": 1,
+      "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s71-v1",
+      "out_dir": "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_71",
+      "prepared_utc": "2026-12-23T04:08:22.742334+00:00",
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/run_seed.py",
+        "--seed",
+        "71",
+        "--data",
+        "tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_71",
+        "--protocol-sha256",
+        "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "--frozen-commit",
+        "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "--execution-route",
+        "rog",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "job_id": "1a2a1161f08-d253-f514",
+      "submitted_utc": "2026-12-23T04:08:36.711381+00:00",
+      "terminal_utc": "2026-12-23T04:09:10.365147+00:00",
+      "durable_status": {
+        "at_unix_ms": 1797998920649,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a1161f08-d253-f514",
+        "launch_nonce": "11d36d88d1caf457d7f954f6c6dcbe0c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 136,
+            "stored": 136
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result_status": "completed",
+      "artifact": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_71.zip",
+      "artifact_sha256": "463f169a1abe1ed5d235ae9b10ed7bf9d28a816cff0f4ad9ddfa425c37eace0b",
+      "artifact_bytes": 1489802,
+      "compute_envelope": {
+        "wall_seconds": 6.90412523993291,
+        "cpu_seconds": 6.8791375210000005
+      },
+      "audit_path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_AFTER_PHASE_SEED_71.json",
+      "audit_sha256": "06484461177dd845c7bed0de2c95d2d266afc415fd106121813a7ae47106b5d4",
+      "audit_checks": 1910,
+      "audited_utc": "2026-12-23T04:09:25.550481+00:00"
+    },
+    {
+      "seed": 101,
+      "state": "audited",
+      "scientific_submissions": 1,
+      "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s101-v1",
+      "out_dir": "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_101",
+      "prepared_utc": "2026-12-23T04:09:35.186352+00:00",
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/run_seed.py",
+        "--seed",
+        "101",
+        "--data",
+        "tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_pilot_20261222/runs_rog_20261222_v1/SEED_101",
+        "--protocol-sha256",
+        "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "--frozen-commit",
+        "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "--execution-route",
+        "rog",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "job_id": "1a2a1172f41-d253-f546",
+      "submitted_utc": "2026-12-23T04:09:43.723359+00:00",
+      "terminal_utc": "2026-12-23T04:09:54.150440+00:00",
+      "durable_status": {
+        "at_unix_ms": 1797998989319,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a1172f41-d253-f546",
+        "launch_nonce": "38ad41dca8dafa8a60a09ab0ed8c52c8",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 137,
+            "stored": 137
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result_status": "completed",
+      "artifact": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_101.zip",
+      "artifact_sha256": "277ed3fbce8f5c8487481c61ec248c90d8e244419514b10bced5d54c3857d113",
+      "artifact_bytes": 1601594,
+      "compute_envelope": {
+        "wall_seconds": 7.49430981092155,
+        "cpu_seconds": 7.471436932
+      },
+      "audit_path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_FIVE_PHASE_SEEDS_FINAL_ROG.json",
+      "audit_sha256": "b9c7c09e82a086662eb49cc24199164ef79cbcdd697d5fd40092edf27994bc03",
+      "audit_checks": 1910,
+      "audited_utc": "2026-12-23T04:10:08.432653+00:00"
+    }
+  ]
+}

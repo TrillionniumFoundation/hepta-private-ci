@@ -133,6 +133,40 @@ def render_proof_namespaces(manifest: dict[str, Any]) -> str:
     return "\n".join(rows)
 
 
+def render_consolidation_guide(manifest: dict[str, Any]) -> str:
+    """Retain the incoming guide without changing Current qualification facts."""
+    guide = manifest.get("source16dConsolidation")
+    if guide is None:
+        return ""
+    if not isinstance(guide, dict) or guide.get("schema") != "hepta.source16d-document-consolidation.v1":
+        raise ValueError("invalid source consolidation guide")
+    text = guide.get("sourceText")
+    notes = guide.get("routeNotes")
+    if not isinstance(text, str) or not isinstance(notes, str):
+        raise ValueError("missing source consolidation text")
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if digest != guide.get("sourceSha256"):
+        raise ValueError("source consolidation guide digest mismatch")
+    if guide.get("sourceCommit") != "16d1daa65192b152b232d3536f0a87d1fea7b11f" or guide.get("sourcePath") != "docs/modules/context.compiler/TECHNICAL.md":
+        raise ValueError("source consolidation guide identity mismatch")
+    if guide.get("qualification") != "historical-source-navigation-only":
+        raise ValueError("source consolidation guide is not runtime qualification")
+    fence = "~~~~~"
+    while any(line.startswith(fence) for line in text.splitlines()):
+        fence += "~"
+    tick = chr(96)
+    return (
+        "\n## 18. Source16d consolidation and current routes\n\n"
+        + notes + "\n\n### Retained incoming parent guide\n\n"
+        "The following fenced text is the complete guide from Source commit\n"
+        + tick + guide["sourceCommit"] + tick + ", at " + tick + guide["sourcePath"] + tick + ".\n"
+        + "Its original UTF-8 bytes have SHA-256 " + tick + digest + tick + ". The fence marks an\n"
+        "unaltered historical parent, including its original status, branch names and\n"
+        "commands; the current route decisions above govern the consolidated code.\n\n"
+        + fence + "markdown\n" + text + ("" if text.endswith("\n") else "\n") + fence + "\n"
+    )
+
+
 def render_technical(manifest: dict[str, Any], digest: str) -> str:
     surface = "\n".join(f"- `{entry}`" for entry in manifest["publicSurface"])
     roots = "\n".join(f"- `{entry}`" for entry in manifest["sourceRoots"])
@@ -352,7 +386,7 @@ prove that the current candidate passed execution qualification. Product composi
 `{manifest["status"]["v2ProviderClosure"]}`, and current-head qualification remains
 `{manifest["status"]["currentHeadQualification"]}`. The source record grants no deployment,
 external-effect, activation or release authority.
-"""
+""" + render_consolidation_guide(manifest)
 
 
 def contract_map(manifest: dict[str, Any], digest: str) -> dict[str, Any]:
@@ -407,6 +441,9 @@ def contract_map(manifest: dict[str, Any], digest: str) -> dict[str, Any]:
         "qualification": manifest["qualification"],
         "knownOpenItems": manifest["knownOpenItems"],
     }
+
+
+SOURCE_16D_DOSSIER_ADDENDUM = "\n## 10. Native V2 contract and original source verification cases\n\nThe design inherited from source commit\n`16d1daa65192b152b232d3536f0a87d1fea7b11f` remains part of this dossier.\nIts operation descriptions are contracts, not a claim that every conceptual name\nis a native function or that a source test has run on the combined head.\nThe current generated truth matrix and exact-head qualification requirements above\nremain in force.\n\nThe compiler owns no authoritative store or model-call handle. Admission records\nbind item role, content, source generation, request scope, secret classification,\nverifier identity and expiry. Verified snapshots retain the complete cumulative\nrevocation frontier; successors cannot reset that frontier. Mandatory instruction,\nschema and evidence groups are non-tradable floors. If a floor, exact serialized\npayload or final provider request cannot fit, the applicable API refuses instead\nof treating approximate registered costs as exact-tokenizer evidence.\n\n- CTX-01: a well-formed admission record is insufficient unless the configured verifier accepts it; role/content/source/generation, request scope and secret classification cannot be rewritten after verification, cross-scope reuse is rejected, and a verifier-authenticated secret admission is rejected before compilation.\n- CTX-02: a tiny context budget preserves mandatory fields or explicitly refuses compilation; final serializer framing overhead is also checked against the real token budget.\n- CTX-03: compile-to-attach and attach-to-pre-dispatch revocation changes fail closed against a newer verified snapshot; snapshot scope/authority domain cannot drift, successor snapshots cannot remove a previously revoked admission, snapshot epoch/time cannot roll back, and admission is expired when `observed_unix_ms >= expires_unix_ms`.\n- CTX-04: actual selected bytes must match compiled content digests, the final payload is tokenized after serialization, and provider invocation evidence whose `ephemeral_input_sha256` differs from that exact payload cannot receive a delivered receipt.\n- CTX-05: canonical mandatory-group definitions are digest-bound even when two policies happen to select the same item set.\n- CTX-06: a delivered receipt requires a valid canonical provider invocation/terminal receipt, independent provider-evidence verification, exact provider/model identity, exact payload binding, and provider-owned `ephemeral_input_witness_sha256` authenticated against the current pre-dispatch preparation. `Delivered` does not mean exactly-once external execution.\n- CTX-07: revocation ids, mandatory references and raw candidate/realization bytes exceeding their native ceilings fail closed before packing or serialization.\n\nThese seven original oracles are retained with the source test suite. They are\nsource-level consistency checks, not measurements of the pilot target or a new\nindependent provider-owner qualification. Pilot capacities and latency targets\nremain unmeasured until a target-host receipt records them. Native bounded arrays,\nbyte limits and checked arithmetic continue to enforce their declared ceilings.\n\n## 11. Distinct proof formats in the 16d source union\n\nCargo and Bazel use `src/lib.rs`; the removed `src/root.rs` was a wrapper.\nThe public contracts below have separate byte layouts and receipt identities:\n\n| Entry or namespace | Actual role and preserved boundary |\n|---|---|\n| Crate-root provider-request APIs | Preserve `CanonicalSerializedContextV2`, exact final request coverage, duplicate-realization rejection and detailed final-token-budget errors. |\n| `provider_bound` | Preserve the current canonical-payload proof format and its existing Intelligence and Agentd callers. |\n| `qualified_codec` | Preserve the current explicitly identified serializer/tokenizer codec contract. |\n| `provider_bundle_v2` | Preserve the incoming canonical-bundle format, including its additional per-item content-digest field and original tokenizer, successor and receipt identities. It is not the root request format even where a textual format tag is shared. |\n| `provider_request_compat_v2` | Preserve the source attachment-first error order and legacy `InvalidTokenCount` result for over-budget requests. Successful preparation delegates to the current validator; the root API retains its detailed budget error. |\n| `CanonicalContextSourceV3` | A sealed, borrowed metadata view over validated root V2 canonical bytes. It is not a new payload format, a raw-byte decoder, delivery evidence or dispatch authority. |\n\nNo format is an interchangeable alias for another. The V3 constructor validates\nthe compilation and profile before bounded parsing; its original wrong-format,\nordering, overflow, content and redacted-Debug cases remain registered.\nThe source grouped `ContextDeliveryRequestV2` enters through\n`observe_delivery_request_v2`, which delegates to the current independently\nverified delivery observation. The compiler still performs no provider effect.\n\nThe incoming 54 direct test items and one complete property-test macro are\npreserved, including eight bundle cases, nine V3 cases, four compatibility error\ncases, 25 grouped-delivery cases and three delivery-evidence cases. This is a\nstatic source mapping for the merge. The original combined package, strict checks\nand concrete host acceptance must still complete for the actual final head.\n\n## 12. Recovery, adapter ownership and acceptance\n\n`ContextDeliveryPreparationV2::reopen_canonical_archive` is registered through\nthe existing preparation-archive module. It rejects unknown fields, a wrong\nschema, invalid identities and mismatched restaged attachment, serialization or\nprofile. A reopened archive remains historical preparation evidence with deny-all\nauthority; it does not renew admission or manufacture a current provider receipt.\n\nAdmission, tokenizer, serializer and delivery-verifier implementations remain\nexplicit host trust boundaries. The runtime/provider owner consumes its own\ncurrent final-use authority immediately before physical dispatch and preserves\nauthenticated exact-attempt evidence for the independent verifier. A consistent\n`Delivered` receipt is not a claim of exactly-once external execution.\n\nRollback restores compatible profiles and invalidates stale compiled state.\nImmediate revocation and stop, all applicable external gates, operator acceptance,\nindependent activation, promotion and release remain separate requirements.\nNeither this generator nor the static union review accepts its own product release.\n"
 
 
 def render_dossier(manifest: dict[str, Any], digest: str) -> str:
@@ -482,6 +519,7 @@ The workflow records failures instead of deleting or rewriting them and uploads 
 The core design is complete and materially stronger than the prior trusted-serializer/registered-
 count path. Product release remains blocked on host exact-tokenizer composition, sole-path durable
 V2 terminal accounting and an all-green receipt for the exact reviewed SHA.
+{SOURCE_16D_DOSSIER_ADDENDUM.rstrip()}
 """
 
 

@@ -42,6 +42,8 @@ pub(crate) struct ConfigManager {
     cloud_config_bundle: Arc<RwLock<CloudConfigBundleLoader>>,
     arg0_paths: Arg0DispatchPaths,
     thread_config_loader: Arc<dyn ThreadConfigLoader>,
+    #[cfg(feature = "source16d-client-v1")]
+    source16d_client_v1: bool,
 }
 
 impl ConfigManager {
@@ -64,7 +66,17 @@ impl ConfigManager {
             cloud_config_bundle: Arc::new(RwLock::new(cloud_config_bundle)),
             arg0_paths,
             thread_config_loader,
+            #[cfg(feature = "source16d-client-v1")]
+            source16d_client_v1: false,
         }
+    }
+
+    /// Carry the embedding's immutable qualification selection across thread reloads.
+    /// The value is never read from TOML, request overrides, or shared process state.
+    #[cfg(feature = "source16d-client-v1")]
+    pub(crate) fn with_source16d_client_v1(mut self, enabled: bool) -> Self {
+        self.source16d_client_v1 = enabled;
+        self
     }
 
     pub(crate) fn codex_home(&self) -> &Path {
@@ -182,6 +194,10 @@ impl ConfigManager {
         self.apply_runtime_feature_enablement(&mut config);
         self.apply_required_feature_states(&mut config)?;
         self.apply_arg0_paths(&mut config);
+        #[cfg(feature = "source16d-client-v1")]
+        {
+            config.source16d_client_v1 = self.source16d_client_v1;
+        }
         Ok(config)
     }
 
@@ -199,6 +215,10 @@ impl ConfigManager {
         self.apply_runtime_feature_enablement(&mut config);
         self.apply_required_feature_states(&mut config)?;
         self.apply_arg0_paths(&mut config);
+        #[cfg(feature = "source16d-client-v1")]
+        {
+            config.source16d_client_v1 = self.source16d_client_v1;
+        }
         Ok(config)
     }
 
@@ -271,6 +291,10 @@ impl ConfigManager {
         self.apply_runtime_feature_enablement(&mut config);
         self.apply_required_feature_states(&mut config)?;
         self.apply_arg0_paths(&mut config);
+        #[cfg(feature = "source16d-client-v1")]
+        {
+            config.source16d_client_v1 = self.source16d_client_v1;
+        }
         Ok(config)
     }
 
@@ -415,3 +439,7 @@ pub(crate) fn apply_runtime_feature_enablement(
 #[cfg(test)]
 #[path = "config_manager_feature_constraints_tests.rs"]
 mod feature_constraints_tests;
+
+#[cfg(all(test, feature = "source16d-client-v1"))]
+#[path = "config_manager_source16d_qualification_tests.rs"]
+mod source16d_qualification_tests;

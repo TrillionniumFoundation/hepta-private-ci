@@ -20,9 +20,18 @@ use tokio_util::sync::CancellationToken;
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> anyhow::Result<()> {
     let fixture_started = Instant::now();
-    let temp = tempfile::Builder::new()
-        .prefix("hsup-metrics-")
-        .tempdir_in("/tmp")?;
+    let mut temporary = tempfile::Builder::new();
+    temporary.prefix("hsup-metrics-");
+    let temp = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+        let socket_tmp = std::path::PathBuf::from(socket_tmp);
+        anyhow::ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+        );
+        temporary.tempdir_in(socket_tmp.canonicalize()?)?
+    } else {
+        temporary.tempdir_in("/tmp")?
+    };
     let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
     let registry = FleetRegistry::initialize(root.clone())?;
     let mut agents = Vec::new();
@@ -43,6 +52,11 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
         fixture_started.elapsed()
     );
     let socket = registry.layout().supervisor_socket().to_path_buf();
+    anyhow::ensure!(
+        socket.as_os_str().len() < 104,
+        "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+        socket.display()
+    );
     let metrics = temp.path().join("supervisor-lock-metrics.json");
     let cancellation = CancellationToken::new();
     let _cancel_on_exit = cancellation.clone().drop_guard();

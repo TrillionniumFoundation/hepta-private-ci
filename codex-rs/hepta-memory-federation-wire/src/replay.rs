@@ -124,6 +124,10 @@ impl ReplayCacheV1 {
     /// call whose clock regresses, even after the original nonce has expired
     /// and been purged. Per-credential capacity prevents one directional peer
     /// credential from consuming the entire host-wide replay budget.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the public admission signature for existing callers."
+    )]
     pub fn admit(
         &mut self,
         sender_peer_id: &StableId,

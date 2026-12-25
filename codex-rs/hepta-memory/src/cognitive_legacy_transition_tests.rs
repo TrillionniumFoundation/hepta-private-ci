@@ -283,6 +283,12 @@ impl CognitiveCheckpointTransport for Peer {
 }
 
 #[derive(Clone, Copy)]
+enum OriginalFamily {
+    Arm,
+    Source16d,
+}
+
+#[derive(Clone, Copy)]
 enum LeaseFixture {
     Active,
     Missing,
@@ -300,6 +306,7 @@ struct Fixture {
     original_local_rows: LocalRows,
     original_files: Vec<(String, Option<Vec<u8>>)>,
     original_lease: Option<crate::LocalLease>,
+    original_retained_image: Option<(PathBuf, Vec<u8>)>,
     _temp: tempfile::TempDir,
 }
 
@@ -354,7 +361,19 @@ async fn local_rows(pool: &SqlitePool) -> LocalRows {
 
 impl Fixture {
     async fn new(prefix: i64, lease: LeaseFixture, corrupt_ledger: bool) -> Self {
-        let (temp, layout, pool) = fixture(prefix, /*suffix*/ 249).await;
+        Self::new_for(OriginalFamily::Arm, prefix, lease, corrupt_ledger).await
+    }
+
+    async fn new_for(
+        family: OriginalFamily,
+        prefix: i64,
+        lease: LeaseFixture,
+        corrupt_ledger: bool,
+    ) -> Self {
+        let (temp, layout, pool) = match family {
+            OriginalFamily::Arm => fixture(prefix, /*suffix*/ 249).await,
+            OriginalFamily::Source16d => source16d_fixture(prefix, /*suffix*/ 249).await,
+        };
         let owner = layout.agent_id().clone();
         let authority = grant(&owner, b"test-only-current-legacy-grant");
         let raw_store = CognitiveStore {
@@ -413,11 +432,38 @@ impl Fixture {
         let original_business = business(&pool).await;
         let original_local_rows = local_rows(&pool).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
-        let prefix = legacy_lineage::LegacyPrefix::from_schema_digest(match prefix {
-            18 => "e846e183f76661fea81aaf57c135d0cc7b7dab28a68edba836927f39274ea865",
-            19 => "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb",
-            20 => "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
-            21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
+        let prefix = legacy_lineage::LegacyPrefix::from_schema_digest(match (family, prefix) {
+            (OriginalFamily::Arm, 18) => {
+                "e846e183f76661fea81aaf57c135d0cc7b7dab28a68edba836927f39274ea865"
+            }
+            (OriginalFamily::Arm, 19) => {
+                "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb"
+            }
+            (OriginalFamily::Arm, 20) => {
+                "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d"
+            }
+            (OriginalFamily::Arm, 21) => {
+                "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44"
+            }
+            (OriginalFamily::Arm, 22) => {
+                "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
+            }
+            (OriginalFamily::Source16d, 16) => {
+                "c448a01d9749d7c409bb9c384ceaa7245ef6aca0eda722ac3ec8b2501602bed0"
+            }
+            (OriginalFamily::Source16d, 17) => {
+                "55a697816bedf97c5fa3ef36a4d9d39d98f6f572d825a38541afe62e19203773"
+            }
+            (OriginalFamily::Source16d, 18) => {
+                "efe57698e8999796cd0aa95a279ba85ef5ed05a823d016fb8cefd0d36d7dd46d"
+            }
+            (OriginalFamily::Source16d, 19) => {
+                "4e2fbe096bc4f6c936a932fe279d47b6709da9468499358f34df48ae6cc1c025"
+            }
+            (OriginalFamily::Source16d, 20) => {
+                "bd1b427a9f23ee9f9ce0afa19d304869f0d50197fd9acaffe6aaabc67e442e08"
+            }
+            (_, 23) => "32a44894d12d39f2bd34e66692a16bc8b15bf2ddb44d368e2705034528c4bc83",
             _ => unreachable!(),
         })
         .unwrap();
@@ -476,6 +522,16 @@ impl Fixture {
             root: layout.cognitive_root().to_path_buf(),
             verifier: Arc::clone(&verifier),
         });
+        let original_retained_image = if prefix.is_complete() {
+            let path = layout.cognitive_root().join(format!(
+                ".hepta-legacy-current-{}.sqlite3",
+                original.head.last_current.state_digest.as_str(),
+            ));
+            std::fs::copy(layout.cognitive_root().join(COGNITIVE_DB_FILENAME), &path).unwrap();
+            Some((path.clone(), std::fs::read(path).unwrap()))
+        } else {
+            None
+        };
         let original_files = source_files(&layout);
         Self {
             layout,
@@ -488,6 +544,7 @@ impl Fixture {
             original_local_rows,
             original_files,
             original_lease,
+            original_retained_image,
             _temp: temp,
         }
     }
@@ -525,7 +582,10 @@ impl Fixture {
             &after[..self.original_ledger.len()],
             self.original_ledger.as_slice()
         );
-        assert_eq!(after.len(), 22);
+        assert_eq!(after.len(), 23);
+        if let Some((path, bytes)) = &self.original_retained_image {
+            assert_eq!(&std::fs::read(path).unwrap(), bytes);
+        }
         assert_eq!(business(&store.pool).await, self.original_business);
         assert_eq!(local_rows(&store.pool).await, self.original_local_rows);
         assert_eq!(
@@ -862,4 +922,284 @@ async fn legacy_current_cancellation_after_publication_keeps_exact_resume_image(
     );
     drop(coordinator);
     store.close().await;
+}
+
+#[tokio::test]
+async fn source16d_current_transition_preserves_all_five_original_prefixes_and_exact_lease() {
+    for prefix in 16..=20 {
+        let fixture = Fixture::new_for(
+            OriginalFamily::Source16d,
+            prefix,
+            LeaseFixture::Active,
+            false,
+        )
+        .await;
+        let (store, coordinator) = fixture.admit(fixture.original.clone(), 7).await.unwrap();
+        fixture.assert_completed(&store).await;
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::BeginWrites),
+            1
+        );
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::PreparePublication),
+            1
+        );
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+            1
+        );
+        let current = fixture.peer.receipt();
+        drop(coordinator);
+        store.close().await;
+        let (reopened, coordinator) = fixture.admit(current, 7).await.unwrap();
+        fixture.assert_completed(&reopened).await;
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+            1
+        );
+        drop(coordinator);
+        reopened.close().await;
+    }
+}
+
+#[tokio::test]
+async fn completed_arm22_retained_artifact_upgrades_without_falling_back_to_active() {
+    let fixture = Fixture::new_for(OriginalFamily::Arm, 22, LeaseFixture::Active, false).await;
+    assert!(
+        fixture
+            .original_retained_image
+            .as_ref()
+            .unwrap()
+            .0
+            .is_file()
+    );
+    assert_eq!(
+        fixture.original.head.last_current.schema_digest.as_str(),
+        "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
+    );
+    let (store, coordinator) = fixture.admit(fixture.original.clone(), 7).await.unwrap();
+    fixture.assert_completed(&store).await;
+    assert_eq!(
+        fixture
+            .peer
+            .mutation_count(CognitiveCheckpointCommand::BeginWrites),
+        1
+    );
+    assert_eq!(
+        fixture
+            .peer
+            .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+        1
+    );
+    drop(coordinator);
+    store.close().await;
+}
+
+#[tokio::test]
+async fn completed_lineages_require_the_exact_retained_artifact_not_the_active_database() {
+    for (family, version) in [
+        (OriginalFamily::Arm, 22),
+        (OriginalFamily::Arm, 23),
+        (OriginalFamily::Source16d, 23),
+    ] {
+        let fixture = Fixture::new_for(family, version, LeaseFixture::Active, false).await;
+        let path = &fixture.original_retained_image.as_ref().unwrap().0;
+        assert!(path.is_file());
+        std::fs::remove_file(path).unwrap();
+        // The original active database still has the same valid schema,
+        // ledger, owner and data. Completed custody must not fall back to it.
+        assert!(
+            fixture
+                .layout
+                .cognitive_root()
+                .join(COGNITIVE_DB_FILENAME)
+                .is_file()
+        );
+        assert!(fixture.admit(fixture.original.clone(), 7).await.is_err());
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::BeginWrites),
+            0
+        );
+        assert!(
+            !fixture
+                .layout
+                .cognitive_root()
+                .join(COGNITIVE_ACTIVE_DB_POINTER)
+                .exists()
+        );
+        fixture.assert_source_untouched();
+    }
+}
+
+#[tokio::test]
+async fn completed_same_schema_lineage_substitution_cannot_satisfy_the_original_current_cut() {
+    for (original_family, substitute_family) in [
+        (OriginalFamily::Arm, OriginalFamily::Source16d),
+        (OriginalFamily::Source16d, OriginalFamily::Arm),
+    ] {
+        let fixture = Fixture::new_for(original_family, 23, LeaseFixture::Active, false).await;
+        let substitute = Fixture::new_for(substitute_family, 23, LeaseFixture::Active, false).await;
+        assert_eq!(
+            fixture.original.head.last_current.schema_digest,
+            substitute.original.head.last_current.schema_digest
+        );
+        assert_ne!(fixture.original_ledger, substitute.original_ledger);
+        let path = &fixture.original_retained_image.as_ref().unwrap().0;
+        let config = SqliteConfig::from_sqlite_home(
+            AbsolutePathBuf::try_from(fixture.layout.cognitive_root().to_path_buf()).unwrap(),
+        );
+        let pool = config.open_durable_evidence_pool(path).await.unwrap();
+        let before_schema = schema(&pool).await;
+        let before_business = business(&pool).await;
+        let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
+        sqlx::query("DELETE FROM _sqlx_migrations")
+            .execute(&mut *transaction)
+            .await
+            .unwrap();
+        for row in &substitute.original_ledger {
+            sqlx::query("INSERT INTO _sqlx_migrations(version, description, installed_on, success, checksum, execution_time) VALUES(?, ?, ?, ?, ?, ?)")
+                .bind(row.0).bind(&row.1).bind(&row.2).bind(row.3).bind(&row.4).bind(row.5)
+                .execute(&mut *transaction).await.unwrap();
+        }
+        transaction.commit().await.unwrap();
+        assert_eq!(schema(&pool).await, before_schema);
+        assert_eq!(business(&pool).await, before_business);
+        let mut transaction = pool.begin().await.unwrap();
+        let recognized = legacy_lineage::recognize(&mut transaction)
+            .await
+            .unwrap()
+            .unwrap();
+        assert!(recognized.is_current_schema());
+        transaction.rollback().await.unwrap();
+        pool.close().await;
+        let substituted_bytes = std::fs::read(path).unwrap();
+        assert!(fixture.admit(fixture.original.clone(), 7).await.is_err());
+        assert_eq!(
+            fixture
+                .peer
+                .mutation_count(CognitiveCheckpointCommand::BeginWrites),
+            0
+        );
+        assert_eq!(std::fs::read(path).unwrap(), substituted_bytes);
+        assert!(
+            !fixture
+                .layout
+                .cognitive_root()
+                .join(COGNITIVE_ACTIVE_DB_POINTER)
+                .exists()
+        );
+        fixture.assert_source_untouched();
+    }
+}
+
+#[tokio::test]
+async fn source16d_lost_current_ack_resumes_the_original_retained_image_and_lease() {
+    let fixture =
+        Fixture::new_for(OriginalFamily::Source16d, 20, LeaseFixture::Active, false).await;
+    fixture.peer.fail(Failure::LostCurrentAck);
+    assert!(matches!(
+        fixture.admit(fixture.original.clone(), 7).await,
+        Err(CognitiveRecoveryError::Indeterminate(_))
+    ));
+    let current = fixture.peer.receipt();
+    assert_eq!(current.head.phase, CognitiveCheckpointPhase::Current);
+    assert_ne!(
+        current.head.last_current,
+        fixture.original.head.last_current
+    );
+    assert!(
+        !fixture
+            .layout
+            .cognitive_root()
+            .join(COGNITIVE_ACTIVE_DB_POINTER)
+            .exists()
+    );
+    fixture.assert_source_untouched();
+    fixture.peer.fail(Failure::None);
+    let (store, coordinator) = fixture.admit(current, 7).await.unwrap();
+    fixture.assert_completed(&store).await;
+    assert_eq!(
+        fixture
+            .peer
+            .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+        1
+    );
+    drop(coordinator);
+    store.close().await;
+}
+
+#[tokio::test]
+async fn source16d_cancellation_after_publication_preserves_the_exact_resume_image() {
+    let fixture = Arc::new(
+        Fixture::new_for(OriginalFamily::Source16d, 19, LeaseFixture::Active, false).await,
+    );
+    fixture.peer.fail(Failure::HoldCurrentAck);
+    let pending = {
+        let fixture = Arc::clone(&fixture);
+        tokio::spawn(async move { fixture.admit(fixture.original.clone(), 7).await })
+    };
+    tokio::time::timeout(Duration::from_secs(5), fixture.peer.published.notified())
+        .await
+        .unwrap();
+    pending.abort();
+    assert!(pending.await.is_err_and(|error| error.is_cancelled()));
+    let current = fixture.peer.receipt();
+    assert_eq!(current.head.phase, CognitiveCheckpointPhase::Current);
+    assert!(
+        !fixture
+            .layout
+            .cognitive_root()
+            .join(COGNITIVE_ACTIVE_DB_POINTER)
+            .exists()
+    );
+    fixture.assert_source_untouched();
+    fixture.peer.fail(Failure::None);
+    let (store, coordinator) = fixture.admit(current, 7).await.unwrap();
+    fixture.assert_completed(&store).await;
+    assert_eq!(
+        fixture
+            .peer
+            .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+        1
+    );
+    drop(coordinator);
+    store.close().await;
+}
+
+#[tokio::test]
+async fn source16d_unknown_dirty_or_publishing_does_not_fall_back_to_original() {
+    for failure in [Failure::LostDirtyAck, Failure::LostPrepareAck] {
+        let fixture =
+            Fixture::new_for(OriginalFamily::Source16d, 18, LeaseFixture::Active, false).await;
+        fixture.peer.fail(failure);
+        assert!(fixture.admit(fixture.original.clone(), 7).await.is_err());
+        assert_eq!(
+            fixture.peer.receipt().head.phase,
+            match failure {
+                Failure::LostDirtyAck => CognitiveCheckpointPhase::Dirty,
+                Failure::LostPrepareAck => CognitiveCheckpointPhase::Publishing,
+                _ => unreachable!(),
+            }
+        );
+        fixture.peer.fail(Failure::None);
+        assert!(fixture.admit(fixture.original.clone(), 7).await.is_err());
+        assert!(
+            !fixture
+                .layout
+                .cognitive_root()
+                .join(COGNITIVE_ACTIVE_DB_POINTER)
+                .exists()
+        );
+        fixture.assert_source_untouched();
+    }
 }

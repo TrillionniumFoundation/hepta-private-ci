@@ -18,13 +18,23 @@ use codex_hepta_learning_ledger::SignedEvidenceError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_learning_ledger::freeze_dataset_from_ledger;
+#[cfg(target_os = "linux")]
+use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::CellDecisionReceiptV1;
 use codex_hepta_types::Digest32;
+#[cfg(target_os = "linux")]
+use codex_hepta_types::StableId;
 
 use super::CellQ24TrainingBatchV1;
 use super::CellQ24TrainingSampleV1;
 use super::codec;
+#[cfg(target_os = "linux")]
+use crate::AgentdIdentity;
 use crate::CircuitTaskSourcePublicationV1;
+#[cfg(target_os = "linux")]
+use crate::CircuitTaskSourceReadbackV1;
+#[cfg(target_os = "linux")]
+use crate::PublishedCircuitCellOwnerV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum CellQ24DatasetErrorV1 {
@@ -103,6 +113,46 @@ pub fn cell_q24_dataset_run_snapshot_digest_v1(
 /// owner's current original publication.
 trait OriginalTask: Send + Sync {
     fn read(&self) -> Result<CircuitTaskSourcePublicationV1, Error>;
+
+    #[cfg(target_os = "linux")]
+    fn read_for_historical_receipt(
+        &self,
+        _receipt: &Arc<
+            crate::root_historical_task_read_client::OriginalHistoricalTaskReadReceiptV1,
+        >,
+    ) -> Result<CircuitTaskSourcePublicationV1, Error> {
+        Err(Error::Binding(
+            "task is not held by the original historical Root receipt",
+        ))
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_dataset_historical_ledger.rs"]
+mod historical_ledger;
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_dataset_operation.rs"]
+mod operation;
+#[cfg(target_os = "linux")]
+pub(crate) use operation::OriginalDatasetOperationV1;
+#[cfg(target_os = "linux")]
+#[path = "cell_q24_dataset_historical_task.rs"]
+mod historical_task;
+
+#[cfg(target_os = "linux")]
+struct TaskSource<W: AnchorWitnessStore> {
+    source: CircuitTaskSourceReadbackV1<W>,
+    identity: AgentdIdentity,
+    run_id: StableId,
+}
+
+#[cfg(target_os = "linux")]
+impl<W: AnchorWitnessStore + Send> OriginalTask for TaskSource<W> {
+    fn read(&self) -> Result<CircuitTaskSourcePublicationV1, Error> {
+        self.source
+            .read_run_publication(&self.identity, &self.run_id)
+            .map_err(|_| Error::Binding("original task source withdrawn or unavailable"))
+    }
 }
 
 /// Captured only from the original committed Cell and its sealed task source.
@@ -121,6 +171,33 @@ impl CellQ24DatasetTaskV1 {
         Ok(&self.publication)
     }
 
+    /// The original published Cell capability is currently installed on Linux.
+    #[cfg(target_os = "linux")]
+    pub fn capture(
+        source: CircuitTaskSourceReadbackV1<impl AnchorWitnessStore + Send + 'static>,
+        cell: &PublishedCircuitCellOwnerV1<impl AnchorWitnessStore>,
+        identity: AgentdIdentity,
+        run_id: StableId,
+    ) -> Result<Self, Error> {
+        let source = Arc::new(TaskSource {
+            source,
+            identity,
+            run_id,
+        });
+        let publication = source.read()?;
+        let decision = cell
+            .committed(&publication)
+            .map_err(|_| Error::Binding("original committed task decision"))?;
+        if source.read()? != publication {
+            return Err(Error::Binding("task source changed while capturing"));
+        }
+        Ok(Self {
+            source,
+            publication,
+            decision,
+        })
+    }
+
     fn require_current(&self) -> Result<(), Error> {
         // Historical execution expiry and an advanced model CURRENT do not
         // revoke completed experience. The original source's live withdrawal
@@ -135,6 +212,8 @@ impl CellQ24DatasetTaskV1 {
 #[derive(Clone)]
 pub(crate) enum OriginalDatasetLedgerV1 {
     Live(Arc<Mutex<LedgerWriter>>),
+    #[cfg(target_os = "linux")]
+    Historical(Arc<HistoricalDatasetLedgerV1>),
 }
 
 impl OriginalDatasetLedgerV1 {
@@ -142,6 +221,10 @@ impl OriginalDatasetLedgerV1 {
     pub(super) fn original_writer(&self) -> Result<&Arc<Mutex<LedgerWriter>>, Error> {
         match self {
             Self::Live(ledger) => Ok(ledger),
+            #[cfg(target_os = "linux")]
+            Self::Historical(_) => {
+                Err(Error::Binding("historical Dataset cannot provide a writer"))
+            }
         }
     }
 
@@ -149,8 +232,19 @@ impl OriginalDatasetLedgerV1 {
     pub(super) fn into_original_writer(self) -> Result<Arc<Mutex<LedgerWriter>>, Error> {
         match self {
             Self::Live(ledger) => Ok(ledger),
+            #[cfg(target_os = "linux")]
+            Self::Historical(_) => {
+                Err(Error::Binding("historical Dataset cannot provide a writer"))
+            }
         }
     }
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) struct HistoricalDatasetLedgerV1 {
+    receipt: Arc<crate::root_historical_task_read_client::OriginalHistoricalTaskReadReceiptV1>,
+    trust: Arc<crate::root_historical_task_read_client::OriginalHistoricalLearningTrustV1>,
+    tasks: Vec<CellQ24DatasetTaskV1>,
 }
 
 pub(super) struct OriginalDataset {
@@ -172,7 +266,11 @@ impl CellQ24TrainingBatchV1 {
             .source
             .as_ref()
             .ok_or(Error::Binding("original Dataset capability missing"))?;
-        let OriginalDatasetLedgerV1::Live(original) = &source.ledger;
+        let OriginalDatasetLedgerV1::Live(original) = &source.ledger else {
+            return Err(Error::Binding(
+                "historical Dataset has no original Ledger writer",
+            ));
+        };
         if !Arc::ptr_eq(original, ledger) {
             return Err(Error::Binding(
                 "original Dataset and producer Ledger differ",
@@ -225,6 +323,8 @@ impl OriginalDataset {
     fn materialize(&self) -> Result<CellQ24TrainingBatchV1, Error> {
         match &self.ledger {
             OriginalDatasetLedgerV1::Live(ledger) => self.materialize_live(ledger),
+            #[cfg(target_os = "linux")]
+            OriginalDatasetLedgerV1::Historical(ledger) => self.materialize_historical(ledger),
         }
     }
 

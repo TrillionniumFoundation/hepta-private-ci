@@ -1,4 +1,6 @@
 //! Closed pure projection of already read original Cell/Product material.
+#![cfg(test)]
+
 use codex_hepta_intelligence_eval::OriginalProductQualificationCommitmentsV1;
 
 use super::*;

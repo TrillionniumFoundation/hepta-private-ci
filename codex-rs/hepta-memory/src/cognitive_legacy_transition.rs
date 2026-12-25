@@ -49,8 +49,9 @@ impl CognitiveStore {
     /// Explicitly convert an independently authenticated original ARM Current,
     /// or resume its already authenticated completed Current after a crash.
     ///
-    /// This is not an ordinary-open fallback. Only exact original prefixes
-    /// 18..=21 and the approved append-only completed lineage are admitted.
+    /// This is not an ordinary-open fallback. Only exact original ARM prefixes
+    /// 18..=21, source16d prefixes 16..=20, and their approved append-only
+    /// continuations are admitted.
     /// All source bytes come through retained descriptor-bound copies. Original
     /// migration records keep their versions, descriptions, checksums and data.
     ///
@@ -168,11 +169,19 @@ impl CognitiveStore {
             let found = legacy_lineage::recognize(&mut transaction)
                 .await
                 .map_err(indeterminate)?;
-            if found != Some(prefix) {
-                return Err(CognitiveRecoveryError::AccessDenied(
-                    "source ledger is not the exact lineage identified by Current".to_string(),
-                ));
-            }
+            // Resolve shared completed schema identities only from the exact
+            // checked ledger inside this descriptor-bound copy. capture_legacy
+            // below binds every ledger byte to the authenticated Current cut.
+            let prefix = found
+                .filter(|found| {
+                    found.schema_digest() == expected.schema_digest.as_str()
+                        && found.is_complete() == prefix.is_complete()
+                })
+                .ok_or_else(|| {
+                    CognitiveRecoveryError::AccessDenied(
+                        "source ledger is not the exact lineage identified by Current".to_string(),
+                    )
+                })?;
             let observed = capture_legacy(&mut transaction, layout.agent_id(), prefix)
                 .await
                 .map_err(indeterminate)?;
@@ -187,8 +196,8 @@ impl CognitiveStore {
             load_lease_chain(&mut transaction, &binding.lease_id, layout.agent_id())
                 .await
                 .map_err(indeterminate)?;
-            if !prefix.is_complete() {
-                legacy_lineage::migrator()
+            if !prefix.is_current_schema() {
+                legacy_lineage::migrator_for(prefix)
                     .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
                     .await
                     .map_err(indeterminate)?;
@@ -286,7 +295,7 @@ impl CognitiveStore {
             if legacy_lineage::recognize(&mut transaction)
                 .await
                 .map_err(indeterminate)?
-                != Some(LegacyPrefix::Reconciled22)
+                != Some(prefix.completed_prefix())
                 || capture(&mut transaction, layout.agent_id())
                     .await
                     .map_err(indeterminate)?

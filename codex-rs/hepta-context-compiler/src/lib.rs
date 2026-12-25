@@ -395,3 +395,28 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod provider_bound_v3;
+/// Source canonical-bundle proofs with their original byte layout and receipt
+/// identities. These are not the canonical-payload proofs in `provider_bound`
+/// or the provider-request proofs at the crate root.
+pub mod provider_bundle_v2;
+pub use provider_bound_v3::CanonicalContextSourceFieldV3;
+pub use provider_bound_v3::CanonicalContextSourceSegmentV3;
+pub use provider_bound_v3::CanonicalContextSourceV3;
+pub use provider_bundle_v2::CanonicalContextBundleV2;
+pub use provider_bundle_v2::CanonicalContextFramingV2;
+pub use provider_bundle_v2::CanonicalContextSerializerV2;
+pub use provider_bundle_v2::MAX_TOKENIZER_VERSION_BYTES_V2;
+pub use provider_bundle_v2::ProviderBoundErrorV2;
+pub use provider_bundle_v2::ProviderTokenizerDescriptorV2;
+pub use provider_bundle_v2::prepare_delivery_with_successor_v2;
+pub use provider_bundle_v2::tokenize_provider_final_request_v2;
+pub use provider_request::source_v2_compat as provider_request_compat_v2;
+pub use v2::ContextDeliveryRequestV2;
+pub use v2::observe_delivery_request_v2;
+
+// Explicit Source16d product profile; the shared serializer API is unchanged.
+#[path = "product.rs"]
+pub mod source16d_product;
+pub mod source16d_serialization;

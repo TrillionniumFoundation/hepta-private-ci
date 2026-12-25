@@ -23,6 +23,9 @@ use codex_hepta_types::StableId;
 mod authenticated;
 mod dataset_bound;
 mod final_use;
+mod joint_action_table;
+mod joint_entropic;
+mod joint_world_model;
 mod owner_terminal;
 pub use owner_terminal::FrozenTerminalCellV1;
 pub use owner_terminal::TerminalCellError;
@@ -53,6 +56,7 @@ pub use authenticated::validate_applicability_with_signed_evidence_v2;
 pub use dataset_bound::OperatorDatasetBindingError;
 pub use dataset_bound::VerifiedTabularOperatorPlanV2;
 pub use dataset_bound::VerifiedWorldModelDatasetV2;
+pub use dataset_bound::fit_joint_transition_model_verified_v1;
 pub use dataset_bound::fit_tabular_operator_verified_v2;
 pub use dataset_bound::fit_transition_model_verified_v2;
 pub use dataset_bound::verify_tabular_operator_plan_v2;
@@ -73,6 +77,21 @@ pub use final_use::revalidate_tabular_candidate_for_publication_v3;
 pub use final_use::revalidate_world_model_candidate_for_publication_v3;
 pub use final_use::verify_tabular_operator_plan_v3;
 pub use final_use::verify_world_model_dataset_v3;
+pub use joint_action_table::JointActionTableError;
+pub use joint_action_table::JointEntropicActionTableV1;
+pub use joint_action_table::evaluate_joint_action_table_controlled_v1;
+pub use joint_entropic::FrozenJointEntropicTargetV1;
+pub use joint_entropic::JointEntropicError;
+pub use joint_entropic::JointEntropicEstimateV1;
+pub use joint_entropic::evaluate_joint_entropic;
+pub use joint_entropic::evaluate_joint_entropic_controlled_v1;
+pub use joint_world_model::JointSampleSourceV1;
+pub use joint_world_model::JointTransitionAtomV1;
+pub use joint_world_model::JointWorldModelPredictionV1;
+pub use joint_world_model::JointWorldModelV1;
+pub use joint_world_model::fit_joint_transition_model;
+pub use joint_world_model::fit_joint_transition_model_controlled_v1;
+pub use joint_world_model::predict_joint_transition;
 pub use learned::LearnedOperatorError;
 pub use learned::TabularOperatorArtifactV1;
 pub use learned::TabularOperatorCellV1;
@@ -352,3 +371,18 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+/// Source16d numerical and serialization profile, with its original optional
+/// compatibility API. Its types and artifact identities are separate from this
+/// crate's current profile; owner-bound final handoff still revalidates.
+pub mod legacy_source16d_v1;
+
+mod memory_training;
+pub use memory_training::FrozenMemoryTrainingV1;
+pub use memory_training::MemoryTensorCandidateV1;
+pub use memory_training::MemoryTrainingError;
+pub use memory_training::MemoryTrainingObservationV1;
+pub use memory_training::MemoryTrainingProfileV1;
+pub use memory_training::MemoryTrainingSourceV1;
+pub use memory_training::finish_memory_training_from_owner_v1;
+pub use memory_training::freeze_memory_training_from_owner_v1;

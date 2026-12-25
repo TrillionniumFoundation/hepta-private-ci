@@ -296,3 +296,6 @@ fn h7_envelope() -> anyhow::Result<H7SignedArtifactEnvelope> {
         )
         .context("H7 envelope")
 }
+
+#[path = "authority_distribution/source16d.rs"]
+mod source16d;

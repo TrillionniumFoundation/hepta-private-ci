@@ -113,6 +113,10 @@ impl<'a, D: MeteredNeuronFeatureDriver> WorkerNeuronControlPort<'a, D> {
     /// and Worker. The token is supplied by the configured authority's caller;
     /// the guarded dispatch revalidates it and the other current owners.
     /// A constructor error drops this token and never refunds its used nonce.
+    #[allow(
+        clippy::result_large_err,
+        reason = "Preserve the public constructor error and its retained dispatch observations."
+    )]
     pub fn from_current_assignment(
         owner: &'a mut DurableInferenceControl,
         worker: &'a mut InferenceWorker<D>,

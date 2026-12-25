@@ -1,17 +1,21 @@
 use std::path::PathBuf;
 
+#[cfg(target_os = "linux")]
+mod main_startup;
+
 #[cfg(not(target_os = "linux"))]
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
-#[cfg(target_os = "linux")]
-use codex_hepta_agentd::AgentdNotesProductionStartup;
 use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::LeasedMemoryRetrievalProviderV1;
+use codex_hepta_agentd::load_neuron_generation_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_agentd::load_retrieval_learning_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
+#[cfg(target_os = "linux")]
+use main_startup::AgentdStartup;
 use std::ffi::OsString;
 use std::sync::Arc;
 
@@ -19,8 +23,7 @@ fn main() -> anyhow::Result<()> {
     codex_arg0::arg0_dispatch_or_else_with_preflight(|| {
         let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
         #[cfg(target_os = "linux")]
-        let (startup, arguments) =
-            AgentdNotesProductionStartup::from_process_environment(arguments)?;
+        let (startup, arguments) = AgentdStartup::from_process_environment(arguments)?;
         #[cfg(not(target_os = "linux"))]
         let mut config = AgentdConfig::from_process_environment()?;
         #[cfg(target_os = "linux")]
@@ -32,7 +35,24 @@ fn main() -> anyhow::Result<()> {
         Ok(move |arg0_paths| async move {
             // Helper re-execs must reach arg0 dispatch before daemon-only flags.
             #[cfg(target_os = "linux")]
-            let (mut config, notes_launch) = startup.receive().await?;
+            let (mut config, production) = startup.receive().await?;
+            if matches!(
+                arguments.as_slice(),
+                [flag, profile] if flag == "--app-server-profile" && profile == "original-notes-seed"
+            ) {
+                #[cfg(target_os = "linux")]
+                {
+                    anyhow::ensure!(
+                        production.is_none(),
+                        "Notes seed-only startup cannot install a production attachment"
+                    );
+                    config = config.with_original_notes_seed_only()?;
+                    codex_hepta_agentd::run(config, arg0_paths).await?;
+                    return Ok(());
+                }
+                #[cfg(not(target_os = "linux"))]
+                anyhow::bail!("Original Notes thread seeding requires Linux");
+            }
             let mut args = arguments.into_iter();
             let mut authbus_trust = None;
             let mut dev_memory_owner_file = None;
@@ -45,6 +65,8 @@ fn main() -> anyhow::Result<()> {
             let mut intelligence_authority_initial_manifest_digest = None;
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+            let mut generation_descriptor: Option<PathBuf> = None;
+            let mut generation_descriptor_digest: Option<Digest32> = None;
             let mut retrieval_bootstrap_descriptor: Option<PathBuf> = None;
             let mut retrieval_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut retrieval_learning_descriptor: Option<PathBuf> = None;
@@ -55,6 +77,8 @@ fn main() -> anyhow::Result<()> {
             let mut automation_effect_host = None;
             let mut evidence_recovery_frontier = None;
             let mut evidence_recovery_frontier_trust = None;
+            let mut native_memory_bootstrap: Option<PathBuf> = None;
+            let mut native_memory_bootstrap_digest: Option<Digest32> = None;
             while let Some(flag) = args.next() {
                 let path = args
                     .next()
@@ -62,6 +86,27 @@ fn main() -> anyhow::Result<()> {
                 if flag == "--authbus-trust-file" {
                     anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                     authbus_trust = Some(path);
+                } else if flag == "--native-memory-bootstrap" {
+                    anyhow::ensure!(
+                        native_memory_bootstrap.is_none(),
+                        "duplicate --native-memory-bootstrap"
+                    );
+                    native_memory_bootstrap = Some(path.into());
+                } else if flag == "--native-memory-bootstrap-digest" {
+                    anyhow::ensure!(
+                        native_memory_bootstrap_digest.is_none(),
+                        "duplicate --native-memory-bootstrap-digest"
+                    );
+                    native_memory_bootstrap_digest = Some(
+                        path.into_string()
+                            .map_err(|_| {
+                                anyhow::anyhow!("native memory bootstrap digest must be UTF-8")
+                            })?
+                            .parse::<Digest32>()
+                            .map_err(|error| {
+                                anyhow::anyhow!("invalid native memory bootstrap digest: {error}")
+                            })?,
+                    );
                 } else if flag == "--dev-memory-owner-file" {
                     anyhow::ensure!(
                         dev_memory_owner_file.is_none(),
@@ -85,6 +130,24 @@ fn main() -> anyhow::Result<()> {
                     plasticity_bootstrap_descriptor_digest =
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
+                        })?);
+                } else if flag == "--neuron-generation-bootstrap-descriptor" {
+                    anyhow::ensure!(
+                        generation_descriptor.is_none(),
+                        "duplicate --neuron-generation-bootstrap-descriptor"
+                    );
+                    generation_descriptor = Some(path.into());
+                } else if flag == "--neuron-generation-bootstrap-descriptor-digest" {
+                    anyhow::ensure!(
+                        generation_descriptor_digest.is_none(),
+                        "duplicate --neuron-generation-bootstrap-descriptor-digest"
+                    );
+                    let value = path.into_string().map_err(|_| {
+                        anyhow::anyhow!("generation descriptor digest must be UTF-8")
+                    })?;
+                    generation_descriptor_digest =
+                        Some(value.parse::<Digest32>().map_err(|error| {
+                            anyhow::anyhow!("invalid generation descriptor digest: {error}")
                         })?);
                 } else if flag == "--retrieval-bootstrap-descriptor" {
                     anyhow::ensure!(
@@ -308,6 +371,46 @@ fn main() -> anyhow::Result<()> {
                 ),
             }
 
+            match (native_memory_bootstrap, native_memory_bootstrap_digest) {
+                (Some(path), Some(expected_digest)) => {
+                    #[cfg(target_os = "linux")]
+                    {
+                        config = codex_hepta_agentd::configure_native_memory_process_v1(
+                            config,
+                            &path,
+                            expected_digest,
+                        )
+                        .await?;
+                    }
+                    #[cfg(not(target_os = "linux"))]
+                    {
+                        let _ = (path, expected_digest);
+                        anyhow::bail!("native memory process bootstrap requires Linux");
+                    }
+                }
+                (None, None) => {}
+                _ => anyhow::bail!(
+                    "--native-memory-bootstrap and --native-memory-bootstrap-digest must be supplied together"
+                ),
+            }
+
+            match (generation_descriptor, generation_descriptor_digest) {
+                (Some(path), Some(expected_digest)) => {
+                    config.require_neuron_generation_profile()?;
+                    let (_handle, bootstrap) = load_neuron_generation_process_bootstrap_v1(
+                        &path,
+                        expected_digest,
+                        config.identity(),
+                    )?;
+                    config = config
+                        .with_neuron_generation_bootstrap(bootstrap.with_control_endpoint()?)?;
+                }
+                (None, None) => {}
+                _ => anyhow::bail!(
+                    "--neuron-generation-bootstrap-descriptor and its digest must be supplied together"
+                ),
+            }
+
             match (
                 retrieval_bootstrap_descriptor,
                 retrieval_bootstrap_descriptor_digest,
@@ -343,8 +446,8 @@ fn main() -> anyhow::Result<()> {
             }
 
             #[cfg(target_os = "linux")]
-            match notes_launch {
-                Some(launch) => launch.run(config).await?,
+            match production {
+                Some(launch) => launch.run(config, arg0_paths).await?,
                 None => codex_hepta_agentd::run(config, arg0_paths).await?,
             }
             #[cfg(not(target_os = "linux"))]

@@ -11,6 +11,10 @@ publish = false
 default = ["codex-hepta-agentd/default"]
 # This driver boundary is not part of the default product runtime.
 experimental-local-model = []
+# Keep the incoming model profiles explicit and opt-in.
+local-model-experimental = []
+legacy-local-model-boundary = []
+composition-model-driver-qualification = ["legacy-local-model-boundary"]
 
 [lib]
 name = "codex_hepta_infer_worker_host"
@@ -46,12 +50,13 @@ rustix = { workspace = true, features = ["process"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tempfile = { workspace = true }
-tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-util = { workspace = true }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
 codex-arg0 = { workspace = true }
 codex-utils-home-dir = { workspace = true }
 codex-hepta-fleet = { workspace = true }
@@ -65,3 +70,13 @@ codex-app-server-client = { workspace = true, features = ["test-support"] }
 
 [target.'cfg(windows)'.dev-dependencies]
 codex-utils-path = { workspace = true }
+
+[[test]]
+name = "generation_owner_source16d_execution"
+path = "tests/generation_owner_source16d_execution.rs"
+required-features = ["composition-model-driver-qualification"]
+
+[[example]]
+name = "memory_cell_owner"
+path = "examples/memory_cell_owner.rs"
+required-features = ["legacy-local-model-boundary"]

@@ -49,13 +49,13 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             self.operations_capability_map
         )
         flat_by_id = {
-            entry["capabilityId"]: entry
-            for entry in self.capability_map["entries"]
+            entry["capabilityId"]: entry for entry in self.capability_map["entries"]
         }
-        for capability_id, entry in standalone.items():
-            self.assertEqual(
-                flat_by_id[capability_id], {"module": "kernel.operations", **entry}
-            )
+        self.assertTrue(set(standalone).isdisjoint(flat_by_id))
+        self.assertEqual(len(mapped), 42)
+        self.assertEqual(
+            self.operations_capability_map["productCapabilityCoverageContribution"], 0
+        )
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(len(mapped), len(set(mapped)))
         self.assertCountEqual(mapped, declared)
@@ -74,7 +74,9 @@ class LaneAFoundationTruthTests(unittest.TestCase):
     ) -> None:
         for mutation in (
             lambda value: value["entries"].pop(),
-            lambda value: value["entries"][0].__setitem__("productionCaller", "unproven"),
+            lambda value: value["entries"][0].__setitem__(
+                "productionCaller", "unproven"
+            ),
             lambda value: value["entries"][0].__setitem__("activation", "activated"),
             lambda value: value["entries"][0].__setitem__("receiptStatus", "passed"),
         ):
@@ -84,25 +86,114 @@ class LaneAFoundationTruthTests(unittest.TestCase):
                 with self.assertRaises(verify.VerificationError):
                     verify.validate_operations_capability_map(value)
         value = deepcopy(self.capability_map)
-        standalone = next(
-            row for row in value["entries"]
-            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
+        product_index = next(
+            index
+            for index, row in enumerate(value["entries"])
+            if row["capabilityId"] == "kernel.operations.durable-owner.v1"
         )
-        standalone["durability"] = self.matrix["modules"][3]["states"]["durability"]
+        original_product = value["entries"][product_index]
+        standalone = {
+            "module": "kernel.operations",
+            **deepcopy(self.operations_capability_map["entries"][0]),
+        }
+        state = self.matrix["modules"][3]["states"]
+        standalone["summary"] = original_product["summary"]
+        standalone["durability"] = state["durability"]
+        standalone["activation"] = state["activation"]
+        value["entries"][product_index] = standalone
         with self.assertRaises(verify.VerificationError):
             verify.validate_capability_map(self.matrix, value)
 
-        renamed = deepcopy(self.capability_map)
-        standalone = next(
-            row for row in renamed["entries"]
-            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
-        )
-        standalone["capabilityId"] += ".unregistered"
-        state = self.matrix["modules"][3]["states"]
-        standalone["durability"] = state["durability"]
-        standalone["activation"] = state["activation"]
+        renamed = deepcopy(value)
+        renamed["entries"][product_index]["capabilityId"] += ".unregistered"
         with self.assertRaises(verify.VerificationError):
             verify.validate_capability_map(self.matrix, renamed)
+
+    def test_standalone_evidence_missing_extra_duplicate_or_reordered_is_rejected(
+        self,
+    ) -> None:
+        entries = self.operations_capability_map["entries"]
+        for invalid in (
+            entries[:-1],
+            [*entries, entries[0]],
+            [entries[0], entries[0], *entries[2:]],
+            [entries[1], entries[0], *entries[2:]],
+        ):
+            with self.subTest(ids=[row["capabilityId"] for row in invalid]):
+                value = deepcopy(self.operations_capability_map)
+                value["entries"] = invalid
+                value["entryCount"] = len(invalid)
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_operations_source_evidence(value)
+
+    def test_operations_owners_cannot_supply_each_others_evidence(self) -> None:
+        product = deepcopy(self.capability_map)
+        integrated = next(
+            row
+            for row in product["entries"]
+            if row["capabilityId"] == "kernel.operations.durable-owner.v1"
+        )
+        standalone = deepcopy(self.operations_capability_map)
+        original_product_anchors = integrated["sourceEvidence"]
+        integrated["sourceEvidence"] = standalone["entries"][0]["sourceEvidence"]
+        with self.assertRaisesRegex(verify.VerificationError, "product evidence owner"):
+            verify.validate_capability_map(self.matrix, product)
+        standalone["entries"][0]["sourceEvidence"] = original_product_anchors
+        with self.assertRaisesRegex(
+            verify.VerificationError, "standalone evidence owner"
+        ):
+            verify.validate_operations_source_evidence(standalone)
+
+    def test_standalone_scope_state_or_missing_anchors_cannot_grant_product_coverage(
+        self,
+    ) -> None:
+        for field, invalid in (
+            ("owner", "codex-rs/hepta-memory"),
+            ("role", "product_current_capabilities"),
+            ("productCapabilityCoverageContribution", 5),
+            ("productQualification", "passed"),
+        ):
+            with self.subTest(header=field):
+                value = deepcopy(self.operations_capability_map)
+                value[field] = invalid
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_operations_source_evidence(value)
+        for field, invalid in (
+            ("durability", "sqlite_wal_full_integrated_owner"),
+            ("activation", "product_activated"),
+            ("productionCaller", "agentd"),
+            ("sourceEvidence", []),
+            ("positiveTests", []),
+            ("negativeTests", []),
+        ):
+            with self.subTest(entry=field):
+                value = deepcopy(self.operations_capability_map)
+                value["entries"][0][field] = invalid
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_operations_source_evidence(value)
+
+    def test_protocol_missing_duplicate_reordered_or_cross_owner_is_rejected(
+        self,
+    ) -> None:
+        registry = verify.read_json(verify.PROTOCOL_REGISTRY_PATH)
+        rows = registry["protocols"]
+        for invalid in (
+            rows[:4] + rows[5:],
+            rows[:4] + [rows[3]] + rows[5:],
+            rows[:3] + [rows[4], rows[3]] + rows[5:],
+        ):
+            with self.subTest(ids=[row["protocolId"] for row in invalid]):
+                value = deepcopy(registry)
+                value["protocols"] = invalid
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_protocol_registry(value)
+        for index in (3, 4):
+            for field in ("owner", "scope", "source"):
+                with self.subTest(index=index, field=field):
+                    value = deepcopy(registry)
+                    value["protocols"][index][field] = rows[7 - index][field]
+                    with self.assertRaises(verify.VerificationError):
+                        verify.validate_protocol_registry(value)
 
     def test_operations_cannot_claim_unimplemented_durability(self) -> None:
         value = deepcopy(self.matrix)
@@ -180,6 +271,20 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             receipt["capabilityCoverage"],
             self.capability_map["entryCount"],
         )
+        standalone = receipt["standaloneOperationsSourceEvidence"]
+        self.assertEqual(
+            standalone["entryCount"], self.operations_capability_map["entryCount"]
+        )
+        self.assertEqual(standalone["productCapabilityCoverageContribution"], 0)
+        self.assertEqual(standalone["productQualification"], "not_granted")
+        self.assertEqual(standalone["owner"], "codex-rs/hepta-operations")
+        self.assertEqual(receipt["productOperationsOwner"], "codex-rs/hepta-memory")
+        self.assertEqual(
+            standalone["sha256"],
+            verify.hashlib.sha256(
+                verify.canonical(self.operations_capability_map)
+            ).hexdigest(),
+        )
         self.assertEqual(
             receipt["currentImplementationTruth"], "source_and_test_anchored"
         )
@@ -221,13 +326,40 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         store = (ROOT / "codex-rs/hepta-operations/src/durable_store.rs").read_text(
             encoding="utf-8"
         )
+        dispatch = (
+            ROOT / "codex-rs/hepta-operations/src/durable_dispatch.rs"
+        ).read_text(encoding="utf-8")
         tests = (
             ROOT / "codex-rs/hepta-operations/src/durable_store_tests.rs"
         ).read_text(encoding="utf-8")
         self.assertIn('begin_with("BEGIN IMMEDIATE")', store)
         self.assertIn("recover_expired_leases_tx", store)
         self.assertIn("authority.claim(signed, &binding)?", store)
-        self.assertIn(".with_verified_effect(token, &self.binding", store)
+        self.assertIn(
+            "self.execute_authorized_in_transaction(authorized, effect)", store
+        )
+        self.assertIn(
+            "Arc::ptr_eq(&self.dispatch_owner, &authorized.dispatch_owner)", dispatch
+        )
+        ordered = (
+            'begin_with("BEGIN IMMEDIATE")',
+            "ensure_clock_not_behind(&mut tx, entry_now).await?",
+            "require_current_lease(&mut tx, &claim, entry_now).await?",
+            "operation.intent != claim.intent || operation.writer_fence != claim.fence",
+            "operation.state != DurableOperationState::Dispatching",
+            "let token = authorized",
+            "let authority: &FinalUseAuthority = &authorized.authority;",
+            ".with_dispatch_boundary(token, &authorized.binding, || {",
+            "validate_claim_snapshot(&status, &claim, admitted_at)?",
+            "Ok((admitted_at, effect(&operation.intent)))",
+            "let (admitted_at, observation) = match entry",
+            "tx.commit().await.map_err(sqlx_error)?",
+        )
+        cursor = 0
+        for marker in ordered:
+            found = dispatch.find(marker, cursor)
+            self.assertGreaterEqual(found, 0, marker)
+            cursor = found + len(marker)
         self.assertIn(
             "crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable",
             tests,
@@ -249,6 +381,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
+        verify.validate_protocol_registry(registry)
         self.assertEqual(registry["schemaVersion"], 1)
         self.assertEqual(registry["lane"], "LANE-A-FOUNDATION")
         self.assertEqual(registry["authority"], "none")
@@ -268,7 +401,12 @@ class LaneAFoundationTruthTests(unittest.TestCase):
                 ("secrets.heptabao", "hepta.secrets.heptabao.kv-v2-read.v1"),
             ],
         )
+        self.assertEqual(
+            [(row["module"], row["protocolId"]) for row in registry["protocols"]],
+            verify.PROTOCOL_IDENTITIES,
+        )
         self.assertEqual(len(registry["protocols"]), 8)
+        self.assertEqual(len({row["protocolId"] for row in registry["protocols"]}), 8)
         self.assertEqual(
             {row["module"] for row in registry["protocols"]},
             set(verify.EXPECTED_MODULES),
@@ -297,6 +435,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             [
                 "codex-rs/hepta-operations/src/durable_model.rs",
                 "codex-rs/hepta-operations/src/durable_store.rs",
+                "codex-rs/hepta-operations/src/durable_dispatch.rs",
                 "codex-rs/hepta-operations/src/dispatcher.rs",
                 "codex-rs/hepta-operations/src/destination_dedupe.rs",
                 "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
@@ -333,6 +472,11 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             "transport acknowledgement is not terminality and lost acknowledgement reconciles through an independent destination observer",
         ):
             self.assertIn(invariant, product_operations["invariants"])
+
+        self.assertEqual(operations["owner"], "codex-rs/hepta-operations")
+        self.assertEqual(operations["scope"], "standalone_source_evidence")
+        self.assertEqual(product_operations["owner"], "codex-rs/hepta-memory")
+        self.assertEqual(product_operations["scope"], "product_current_contract")
 
     def test_native_observation_manifest_binds_current_candidate_blobs(self) -> None:
         bindings = json.loads(

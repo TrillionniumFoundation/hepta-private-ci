@@ -69,7 +69,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.matrix.restart_attempt = matrix_attempts;
         slot.matrix.restart_window_started_at = matrix_started;
         slot.matrix.restart_window_started_unix_millis = matrix_wall;
-        slot.matrix.retry_at = None;
+        slot.matrix.retry_at = if matrix_attempts > 0 && !matrix_exhausted {
+            Some(crate::runtime::deadline(
+                now,
+                crate::restart_policy::restart_delay(matrix_attempts),
+            )?)
+        } else {
+            None
+        };
         slot.matrix.restart_after_exit = false;
         slot.matrix.restart_exhausted = matrix_exhausted;
         slot.matrix.configured = slot

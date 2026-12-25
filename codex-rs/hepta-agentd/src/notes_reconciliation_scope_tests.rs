@@ -226,15 +226,24 @@ async fn finite_notes_reconciler_excludes_device_grants_dispatch_and_observation
     );
     assert_eq!(host.writer().recovery_anchor().await?, anchor);
     let cancellation = CancellationToken::new();
-    let worker = tokio::spawn(crate::runtime::run_notes_operation_reconciler(
-        host.clone(),
-        AgentdNotesObjectiveConfig {
-            profile_digest: Digest32::of_bytes(b"scope.fixture"),
-            target,
-        },
-        Duration::from_millis(/*millis*/ 10),
-        cancellation.clone(),
-    ));
+    let completed_cycle = Arc::new(tokio::sync::Notify::new());
+    let worker = tokio::spawn(
+        crate::runtime::production_operation_reconciler::DESTINATION_OBSERVER_RENDEZVOUS.scope(
+            (
+                completed_cycle.clone(),
+                Arc::new(tokio::sync::Notify::new()),
+            ),
+            crate::runtime::run_notes_operation_reconciler(
+                host.clone(),
+                AgentdNotesObjectiveConfig {
+                    profile_digest: Digest32::of_bytes(b"scope.fixture"),
+                    target,
+                },
+                Duration::from_millis(/*millis*/ 10),
+                cancellation.clone(),
+            ),
+        ),
+    );
     let result: Result<(), Box<dyn Error>> = async {
         let deadline = Instant::now() + Duration::from_secs(/*secs*/ 10);
         while host.writer().status(&notes.occurrence_key).await? != LocalOutcomeState::Committed {
@@ -243,6 +252,14 @@ async fn finite_notes_reconciler_excludes_device_grants_dispatch_and_observation
             }
             tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
         }
+        // Keep the same absolute deadline. The next original cancellation now
+        // drops a quiescent observer, after its retirement ACK and rollback,
+        // so this scope test can continue using the same legitimate owner.
+        tokio::time::timeout_at(
+            tokio::time::Instant::from_std(deadline),
+            completed_cycle.notified(),
+        )
+        .await?;
         Ok(())
     }
     .await;

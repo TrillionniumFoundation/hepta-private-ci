@@ -1,0 +1,151 @@
+{
+  "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+  "seed": 11,
+  "operation": "collect",
+  "exit_code": 0,
+  "elapsed_seconds": 12.844447344075888,
+  "router_state": "RELEASE_PENDING",
+  "provider": "colab",
+  "account": "qiqian",
+  "error": null,
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "adapter_job_id": "115a0a8e-0bb0-4d90-bf08-a8422a9271d1",
+  "effect_statuses": {
+    "allocate": "confirmed",
+    "bind": "confirmed",
+    "release": "unknown",
+    "run": "unknown",
+    "submit_local": "confirmed"
+  },
+  "receipt_fields": {
+    "allocate": [
+      "actual_spec",
+      "endpoint",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "bind": [
+      "actual_spec",
+      "bound_resource_contract_sha256",
+      "endpoint",
+      "kernel_id",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "profile_hash",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "observation": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "run": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "submit_local": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ]
+  },
+  "allocation": {
+    "key": "hc-4aab5e9504bb398306da1c55769e1f38d5702046",
+    "phase": "runtime_ready",
+    "owned_runtime": true,
+    "runtime_submit_attempts": 1
+  },
+  "allocation_endpoint_present": true,
+  "release": {
+    "key": null,
+    "phase": null,
+    "owned_runtime": null,
+    "runtime_submit_attempts": null
+  },
+  "release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+  "outputs": {
+    "directory": "/REDACTED_LOCAL_PATH",
+    "files": [
+      {
+        "bytes": 779600,
+        "name": "HISTORY_SEED_11.zip",
+        "path": "/REDACTED_LOCAL_PATH",
+        "sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "complete": true,
+        "path": "/REDACTED_LOCAL_PATH",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 386,
+        "complete": true,
+        "path": "/REDACTED_LOCAL_PATH",
+        "sha256": "54deadfd68cc6cb82966588540946418ee58d3b18d73b53f78540f5a1f74eab9"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "stdout_bytes": 10271,
+  "stdout_sha256": "d83ca5988aaef05215e32759505d830fc75cff1d3643529171555a43e8807df8",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_response_retained_at": "/REDACTED_LOCAL_PATH",
+  "automatic_retry": false
+}

@@ -30,8 +30,12 @@ use tokio_util::task::AbortOnDropHandle;
 async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     const LARGE_TRANSFER_TIMEOUT: Duration = Duration::from_secs(90);
 
-    let relay = RelayTest::new().await?;
-    let mut destination = common::exec_server::exec_server().await?;
+    let relay = RelayTest::new()
+        .await
+        .context("create forwarding relay fixture")?;
+    let mut destination = common::exec_server::exec_server()
+        .await
+        .context("start forwarding destination")?;
     let (shutdown_tx, shutdown_rx) = tokio::sync::oneshot::channel();
     let forwarder = AbortOnDropHandle::new(tokio::spawn(
         codex_exec_server::run_remote_environment_forward_until_shutdown(
@@ -42,7 +46,12 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             },
         ),
     ));
-    let mut connection = relay.connect().await?;
+    let mut connection = relay.connect().await.with_context(|| {
+        format!(
+            "connect forwarding relay; destination {}",
+            destination.child_status()
+        )
+    })?;
     let client = &connection.client;
 
     for (process_id, expected_output, expected_exit) in [
@@ -83,7 +92,18 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             }),
         )
         .await
-        .with_context(|| format!("start forwarded process {process_id:?}"))??;
+        .with_context(|| {
+            format!(
+                "forwarded exec {process_id:?} exceeded {TEST_TIMEOUT:?}; destination {}",
+                destination.child_status()
+            )
+        })?
+        .with_context(|| {
+            format!(
+                "forwarded exec {process_id:?} failed; destination {}",
+                destination.child_status()
+            )
+        })?;
         let (output, exit_code) = timeout(TEST_TIMEOUT, async {
             let mut output = Vec::new();
             let mut after_seq = None;
@@ -108,7 +128,18 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             }
         })
         .await
-        .with_context(|| format!("read forwarded process {process_id:?}"))??;
+        .with_context(|| {
+            format!(
+                "forwarded output/exit {process_id:?} exceeded {TEST_TIMEOUT:?}; destination {}",
+                destination.child_status()
+            )
+        })?
+        .with_context(|| {
+            format!(
+                "read forwarded output/exit {process_id:?} failed; destination {}",
+                destination.child_status()
+            )
+        })?;
         assert_eq!(
             (String::from_utf8(output)?.replace("\r\n", "\n"), exit_code),
             (format!("{expected_output}\n"), Some(expected_exit))
@@ -131,14 +162,20 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     .await;
     match write_result {
         Ok(result) => {
-            result?;
+            result.with_context(|| {
+                format!(
+                    "forwarded 13 MiB file write failed; destination {}",
+                    destination.child_status()
+                )
+            })?;
         }
         Err(error) => {
             let forwarder_finished = forwarder.is_finished();
             let relay = connection.write_timeout_diagnostics();
             return Err(error).with_context(|| {
                 format!(
-                    "forwarded 13 MiB file write should finish; forwarder_finished={forwarder_finished}; {relay}"
+                    "forwarded 13 MiB file write exceeded {LARGE_TRANSFER_TIMEOUT:?}; destination {}; forwarder_finished={forwarder_finished}; {relay}",
+                    destination.child_status()
                 )
             });
         }
@@ -153,15 +190,36 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
         }),
     )
     .await
-    .context("read the forwarded large file")??;
+    .with_context(|| {
+        format!(
+            "read back forwarded file exceeded {LARGE_TRANSFER_TIMEOUT:?}; destination {}",
+            destination.child_status()
+        )
+    })?
+    .with_context(|| {
+        format!(
+            "read back forwarded file failed; destination {}",
+            destination.child_status()
+        )
+    })?;
     assert_eq!(STANDARD.decode(read_response.data_base64)?, contents);
     connection.assert_encrypted()?;
     connection.close().await;
     let _ = shutdown_tx.send(());
     timeout(TEST_TIMEOUT, forwarder)
         .await
-        .context("shut down the forwarder")???;
-    destination.shutdown().await?;
+        .with_context(|| {
+            format!(
+                "forwarder shutdown exceeded {TEST_TIMEOUT:?}; destination {}",
+                destination.child_status()
+            )
+        })?
+        .context("join forwarding task")?
+        .context("forwarding task failed during shutdown")?;
+    destination
+        .shutdown()
+        .await
+        .context("stop forwarding destination")?;
     Ok(())
 }
 

@@ -335,6 +335,50 @@ class ScopeTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 select([path])
 
+    def test_required_workflow_concurrency_is_scoped_by_source_repository(self):
+        # Branch names are not globally unique: two forks can both use "fix".
+        # Keep repositories isolated; exact-source PR lanes also bind PR and SHA.
+        root = Path(__file__).resolve().parents[2]
+        workflows = (
+            "blocking-ci.yml",
+            "v8-canary.yml",
+            "automation-taskflow-focused.yml",
+            "hepta-architecture-convergence.yml",
+        )
+        source_identities = {
+            "blocking-ci.yml": (
+                "${{ github.event.pull_request.number || github.ref_name }}::"
+                "${{ github.event.pull_request.head.sha || 'main' }}"
+            ),
+            "hepta-architecture-convergence.yml": (
+                "${{ github.event.pull_request.number || github.ref_name }}::"
+                "${{ github.event.pull_request.head.sha || 'manual' }}"
+            ),
+        }
+        for name in workflows:
+            with self.subTest(workflow=name):
+                content = (root / ".github" / "workflows" / name).read_text(
+                    encoding="utf-8"
+                )
+                keys = [
+                    line.strip()
+                    for line in content.splitlines()
+                    if line.startswith("  group: ")
+                ]
+                self.assertEqual(len(keys), 1)
+                key = keys[0]
+                self.assertIn(
+                    "::${{ github.event.pull_request.head.repo.full_name || github.repository }}::",
+                    key,
+                )
+                self.assertIn(
+                    source_identities.get(
+                        name,
+                        "${{ github.event.pull_request.head.ref || github.ref_name }}",
+                    ),
+                    key,
+                )
+
     def test_commit_id_validation_precedes_subprocess(self):
         with patch("subprocess.run") as run, self.assertRaises(ValueError):
             changed_paths("--output=/tmp/file", "a" * 40)
@@ -354,6 +398,8 @@ class ScopeTests(unittest.TestCase):
                 )
 
             git("init", "-q")
+            # Finish Git maintenance before the fixture removes its repository.
+            git("config", "maintenance.autoDetach", "false")
             git("config", "user.name", "Scope Test")
             git("config", "user.email", "scope@localhost")
             old = root / "codex-rs/hepta-infer-core/src/old.rs"
@@ -422,6 +468,55 @@ class ScopeTests(unittest.TestCase):
         self.assertIn("--minimum-tests 30", owner_line)
         self.assertIn("just test --locked -p codex-hepta-control-plane", owner_line)
         self.assertIn("--lib ndu_publication --retries 0 --test-threads 1", owner_line)
+
+
+class CliCrateRootRegressionTests(unittest.TestCase):
+    def test_both_cli_binaries_have_explicit_query_depth_roots(self):
+        import tomllib
+
+        repository_root = Path(__file__).resolve().parents[2]
+        cli_root = repository_root / "codex-rs" / "cli"
+        manifest = tomllib.loads((cli_root / "Cargo.toml").read_text())
+        self.assertIs(manifest["package"]["autobins"], False)
+        binaries = {entry["name"]: entry["path"] for entry in manifest["bin"]}
+        # Cargo selects main.rs explicitly for the codex binary.
+        # Both binaries must own their recursion limit before including the
+        # shared implementation, which must never become a separate binary.
+        self.assertEqual(binaries["codex"], "src/main.rs")
+        self.assertEqual(binaries["hepta"], "src/hepta.rs")
+        self.assertNotIn("src/main_impl.rs", binaries.values())
+        implementation = (cli_root / "src/main_impl.rs").read_text()
+        self.assertNotRegex(implementation, r"(?m)^#!\[recursion_limit\b")
+        for name in ("codex", "hepta"):
+            with self.subTest(binary=name):
+                source = (cli_root / binaries[name]).read_text()
+                self.assertTrue(source.startswith('#![recursion_limit = "256"]\n'))
+                self.assertRegex(source, r'(?m)^include!\("main_impl\.rs"\);$')
+
+
+class MergedScopeInputsTests(unittest.TestCase):
+    def test_original_caller_parts_keep_the_same_canonical_contract_scope(self):
+        for path in (
+            "scripts/hepta_callers_manifest_parts/part-0000.toml.gz",
+            "scripts/hepta_callers_manifest_parts/part-0042.toml.gz",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(select([path]), select(["CALLERS.toml"]))
+        self.assertTrue(select(["scripts/hepta_caller_manifest.py"])["full_repo"])
+        for path in (
+            "scripts/hepta_callers_manifest_parts/part-0.toml.gz",
+            "scripts/hepta_callers_manifest_parts/part-0000.py",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(select([path])["full_repo"])
+
+    def test_restored_source_wal_tests_require_the_real_windows_lane(self):
+        scope = select(
+            ["codex-rs/hepta-control-plane/src/scope_lane_wal_source16d_tests.rs"]
+        )
+        self.assertTrue(scope["native"])
+        self.assertTrue(scope["windows_wal"])
+        self.assertFalse(scope["full_repo"])
 
 
 if __name__ == "__main__":

@@ -340,7 +340,7 @@ class LocalEncoder:
         try:
             self.reconciled_tied_aliases = reconcile_loading_report(self.loaded, info, covered)
         except MissingTensorError as exc:
-            raise InputError("unproven saved-tensor omission: " + str(exc)) from exc
+            raise InputError("incomplete model load; unproven saved-tensor omission: " + str(exc)) from exc
         if any(k not in covered and (v.data_ptr(), tuple(v.shape)) not in pointers for k, v in state.items()):
             raise InputError("unverified loaded tensor")
         verify_snapshot(root, manifest)

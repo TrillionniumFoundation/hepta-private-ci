@@ -9,7 +9,9 @@
 // Compatibility exports of the sole server-side extension implementation.
 use codex_hepta_prompt_extension as runtime_prompt;
 mod execution_contract;
+mod execution_core;
 mod wire;
+pub use execution_core::canonical_codex_intent_v1;
 
 /// Owner-bound, bounded HMI attachment to an existing App Server thread.
 pub mod hmi;
@@ -40,6 +42,7 @@ pub use wire::CODEX_OPERATION_INTENT_WIRE_PRODUCER_V2;
 
 pub use execution_contract::CellExecutionIntentV1;
 pub use execution_contract::CodexTurnBindingV1;
+pub use execution_contract::EXECUTION_CONTRACT_VERSION_V1;
 pub use execution_contract::ExecutionContractError;
 pub use execution_contract::ExecutionIntentKindV1;
 pub use execution_contract::ExecutionReceiptV1;

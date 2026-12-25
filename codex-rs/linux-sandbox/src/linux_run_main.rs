@@ -8,7 +8,6 @@ use std::io::Read;
 use std::os::fd::AsRawFd;
 use std::os::fd::FromRawFd;
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -27,6 +26,7 @@ use crate::landlock::apply_permission_profile_to_current_thread;
 use crate::launcher::BwrapCommandRole;
 use crate::launcher::exec_bwrap;
 use crate::launcher::preferred_bwrap_supports_argv0;
+use crate::namespace_lifetime::InnerParentLifetime;
 use crate::parent_lifecycle::ParentLiveness;
 use crate::proxy_routing::activate_proxy_routes_in_netns;
 use crate::proxy_routing::prepare_host_proxy_route_spec;
@@ -132,6 +132,10 @@ pub struct LandlockCommand {
     #[arg(long = "parent-liveness", hide = true)]
     pub parent_liveness: Option<String>,
 
+    /// Internal observing endpoint of the outer supervisor's lifetime channel.
+    #[arg(long = "parent-lifetime-fd", hide = true)]
+    pub parent_lifetime_fd: Option<libc::c_int>,
+
     /// Internal compatibility flag.
     ///
     /// By default, restricted-network sandboxing uses isolated networking.
@@ -175,6 +179,7 @@ pub fn run_main() -> ! {
         apply_seccomp_then_exec,
         launcher_pidfd,
         parent_liveness,
+        parent_lifetime_fd,
         allow_network_for_proxy,
         proxy_route_spec,
         verify_fd_mounts,
@@ -187,6 +192,9 @@ pub fn run_main() -> ! {
     }
     if !apply_seccomp_then_exec && !verify_fd_mounts.is_empty() {
         panic!("--verify-fd-mount is only supported in the inner sandbox stage");
+    }
+    if !apply_seccomp_then_exec && parent_lifetime_fd.is_some() {
+        panic!("--parent-lifetime-fd is only supported in the inner sandbox stage");
     }
     if !apply_seccomp_then_exec && parent_liveness.is_some() {
         panic!("--parent-liveness is only supported in the inner sandbox stage");
@@ -235,6 +243,10 @@ pub fn run_main() -> ! {
             panic!("Linux sandbox retained effective or permitted capabilities");
         }
 
+        // Protect private supervisor descriptors from same-user /proc access.
+        // The capability rejection above remains the first admission boundary.
+        codex_process_hardening::disable_process_dumping()
+            .unwrap_or_else(|err| panic!("failed to protect inner sandbox owner: {err}"));
         let launcher_pidfd = launcher_pidfd
             .filter(|fd| *fd > libc::STDERR_FILENO)
             .unwrap_or_else(|| panic!("inner sandbox stage requires its launcher lifetime handle"));
@@ -249,6 +261,13 @@ pub fn run_main() -> ! {
             .unwrap_or_else(|| panic!("inner sandbox stage requires original-parent custody"));
         let original_parent = ParentLiveness::from_inherited(parent_liveness)
             .unwrap_or_else(|error| panic!("invalid original sandbox parent custody: {error}"));
+
+        let lifetime_fd = parent_lifetime_fd
+            .unwrap_or_else(|| panic!("inner sandbox requires its outer owner lifetime channel"));
+        // SAFETY: this private argument identifies the endpoint inherited across
+        // exec from the outer supervisor. It has no existing Rust File owner.
+        let parent_lifetime = unsafe { InnerParentLifetime::inherit(lifetime_fd) }
+            .unwrap_or_else(|err| panic!("invalid outer sandbox owner: {err}"));
 
         if allow_network_for_proxy {
             let spec = proxy_route_spec
@@ -283,12 +302,16 @@ pub fn run_main() -> ! {
         }
 
         if command_pid == 0 {
+            drop(parent_lifetime);
             reset_forwarded_signal_handlers_to_default();
             signal_mask.restore();
             exec_or_panic(command);
         }
 
         let signal_forwarders = install_bwrap_signal_forwarders(command_pid);
+        parent_lifetime
+            .start()
+            .unwrap_or_else(|err| panic!("failed to watch outer sandbox owner: {err}"));
         signal_mask.restore();
         loop {
             let mut status = 0;
@@ -593,22 +616,15 @@ fn resolve_true_command() -> String {
 }
 
 fn run_or_exec_bwrap(bwrap_args: crate::bwrap::BwrapArgs) -> ! {
-    if bwrap_args.synthetic_mount_targets.is_empty()
-        && bwrap_args.protected_create_targets.is_empty()
-    {
-        exec_bwrap(
-            bwrap_args.args,
-            bwrap_args.preserved_files,
-            BwrapCommandRole::SandboxReaper,
-        );
-    }
+    // Keep the existing outer supervisor alive even when mount cleanup is not
+    // needed: it owns the only peer of the inner namespace lifetime channel.
     run_bwrap_in_child_with_synthetic_mount_cleanup(bwrap_args);
 }
 
 fn run_bwrap_in_child_with_synthetic_mount_cleanup(bwrap_args: crate::bwrap::BwrapArgs) -> ! {
     let crate::bwrap::BwrapArgs {
-        args,
-        preserved_files,
+        mut args,
+        mut preserved_files,
         synthetic_mount_targets,
         protected_create_targets,
     } = bwrap_args;
@@ -617,6 +633,17 @@ fn run_bwrap_in_child_with_synthetic_mount_cleanup(bwrap_args: crate::bwrap::Bwr
     let protected_create_registrations =
         register_protected_create_targets(&protected_create_targets);
     let exec_start_pipe = create_exec_start_pipe(!protected_create_targets.is_empty());
+    // The no-proc fallback can expose host /proc. Protect the sole owner peer
+    // before creating it; neither this supervisor nor inner PID 1 execs a user
+    // command after hardening. User command exec keeps its normal Linux rules.
+    codex_process_hardening::disable_process_dumping()
+        .unwrap_or_else(|err| panic!("failed to protect outer sandbox owner: {err}"));
+    // Host proxy helpers are already started. No later child may retain the
+    // owner peer; only the observing endpoint crosses the bwrap exec.
+    let (lifetime_reader, lifetime_owner) = crate::namespace_lifetime::channel()
+        .unwrap_or_else(|err| panic!("failed to create sandbox lifetime channel: {err}"));
+    crate::namespace_lifetime::attach_reader_argument(&mut args, &lifetime_reader)
+        .unwrap_or_else(|err| panic!("failed to bind sandbox lifetime channel: {err}"));
     let parent_pid = unsafe { libc::getpid() };
     let pid = unsafe { libc::fork() };
     if pid < 0 {
@@ -625,6 +652,8 @@ fn run_bwrap_in_child_with_synthetic_mount_cleanup(bwrap_args: crate::bwrap::Bwr
     }
 
     if pid == 0 {
+        drop(lifetime_owner);
+        preserved_files.push(lifetime_reader);
         reset_forwarded_signal_handlers_to_default();
         setup_signal_mask.restore();
         let setpgid_res = unsafe { libc::setpgid(0, 0) };
@@ -637,6 +666,7 @@ fn run_bwrap_in_child_with_synthetic_mount_cleanup(bwrap_args: crate::bwrap::Bwr
         exec_bwrap(args, preserved_files, BwrapCommandRole::SandboxReaper);
     }
 
+    drop(lifetime_reader);
     close_child_exec_start_read(exec_start_pipe[0]);
     let protected_create_monitor = ProtectedCreateMonitor::start(&protected_create_targets);
     let signal_forwarders = install_bwrap_signal_forwarders(pid);
@@ -1275,10 +1305,26 @@ fn make_directory_tree_writable(path: &Path) -> std::io::Result<()> {
         return Ok(());
     }
 
-    let directory = OpenOptions::new()
-        .read(true)
-        .custom_flags(libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW)
-        .open(path)?;
+    let c_path = CString::new(path.as_os_str().as_bytes())
+        .map_err(|err| std::io::Error::new(std::io::ErrorKind::InvalidInput, err))?;
+    // OpenOptions masks O_PATH out of custom_flags on musl because it is part of O_ACCMODE.
+    let directory = loop {
+        // SAFETY: c_path is NUL-terminated, and these flags do not require a mode argument.
+        let fd = unsafe {
+            libc::open(
+                c_path.as_ptr(),
+                libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC,
+            )
+        };
+        if fd >= 0 {
+            // SAFETY: open returned a new descriptor, which is now owned exclusively by this File.
+            break unsafe { File::from_raw_fd(fd) };
+        }
+        let err = std::io::Error::last_os_error();
+        if err.kind() != std::io::ErrorKind::Interrupted {
+            return Err(err);
+        }
+    };
     let directory_path = PathBuf::from(format!("/proc/self/fd/{}", directory.as_raw_fd()));
     fs::set_permissions(&directory_path, fs::Permissions::from_mode(0o700))?;
     for entry in fs::read_dir(directory_path)? {

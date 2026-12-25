@@ -33,12 +33,17 @@ use crate::native_memory_types::NativeMemoryModelConfigV1;
 pub(crate) mod lifecycle;
 use lifecycle::NativeMemoryLifecycle;
 
+#[cfg(feature = "qualification-cognitive-write")]
+#[path = "native_memory_qualification.rs"]
+mod qualification;
+
 pub struct AgentdNativeMemoryCell {
     pub(crate) writer: Arc<ProductionDurableWriter>,
     access: CognitiveAccess,
     key: MemoryCellKeyV1,
     claim: MemoryCellSourceClaimV1,
     config: NativeMemoryModelConfigV1,
+    process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
     jobs: Mutex<BTreeMap<String, (MemoryCellQueryV1, MemoryCellReadSnapshot)>>,
     pub(crate) lifecycle: Arc<NativeMemoryLifecycle>,
     dispatches: Arc<AtomicU64>,
@@ -150,6 +155,7 @@ impl AgentdProductionWriterHost {
             key,
             claim,
             config,
+            process_profile: crate::native_memory_process::NativeMemoryProcessProfile::Current,
             jobs: Mutex::new(BTreeMap::new()),
             lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
             dispatches: Arc::new(AtomicU64::new(/*v*/ 0)),
@@ -159,11 +165,29 @@ impl AgentdProductionWriterHost {
 }
 
 impl AgentdNativeMemoryCell {
+    #[cfg(test)]
     pub(crate) async fn from_registered_source(
         writer: Arc<ProductionDurableWriter>,
         source: crate::NativeMemorySourceConfigV1,
         query: &MemoryCellQueryV1,
         cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<Arc<Self>, NativeMemoryError> {
+        Self::from_registered_source_with_process_profile(
+            writer,
+            source,
+            query,
+            cancellation,
+            crate::native_memory_process::NativeMemoryProcessProfile::Current,
+        )
+        .await
+    }
+
+    pub(crate) async fn from_registered_source_with_process_profile(
+        writer: Arc<ProductionDurableWriter>,
+        source: crate::NativeMemorySourceConfigV1,
+        query: &MemoryCellQueryV1,
+        cancellation: tokio_util::sync::CancellationToken,
+        process_profile: crate::native_memory_process::NativeMemoryProcessProfile,
     ) -> Result<Arc<Self>, NativeMemoryError> {
         use std::io::Read;
         let crate::NativeMemorySourceConfigV1 {
@@ -214,6 +238,7 @@ impl AgentdNativeMemoryCell {
             key,
             claim,
             config,
+            process_profile,
             jobs: Mutex::new(BTreeMap::new()),
             lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
             dispatches: Arc::new(AtomicU64::new(/*v*/ 0)),
@@ -276,6 +301,7 @@ impl AgentdNativeMemoryCell {
             key: self.key.clone(),
             claim: self.claim.clone(),
             model: self.config.clone(),
+            process_profile: self.process_profile,
             dispatches: Arc::clone(&self.dispatches),
             lifecycle: Arc::clone(&self.lifecycle),
             cancellation: self.cancellation.clone(),
@@ -402,7 +428,8 @@ impl AgentdNativeMemoryCell {
             tokio::runtime::Handle::current(),
             Arc::clone(&self.dispatches),
             self.cancellation.clone(),
-        )?;
+        )?
+        .with_process_profile(self.process_profile);
         let execution = tokio::task::spawn_blocking(move || -> Result<_, NativeMemoryError> {
             let request = model.request();
             // Call the actual pre-existing trait boundary, not a fixture port.

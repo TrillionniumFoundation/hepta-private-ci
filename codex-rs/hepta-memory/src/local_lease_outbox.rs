@@ -48,6 +48,10 @@ mod notes_pre_entry;
 #[path = "local_notes_fence.rs"]
 mod notes_fence;
 
+#[cfg(test)]
+#[path = "local_notes_legacy_test_support.rs"]
+pub(crate) mod notes_legacy_test_support;
+
 #[path = "local_retained_operation.rs"]
 mod retained_operation;
 

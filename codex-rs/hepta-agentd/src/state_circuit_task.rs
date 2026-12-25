@@ -6,6 +6,7 @@ use std::sync::atomic::Ordering;
 
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_learning_ledger::RunStartRecordV1;
+use codex_hepta_types::StableId;
 
 use super::AgentdState;
 use super::poisoned_state;
@@ -21,7 +22,78 @@ impl Drop for AdmittedTask {
     }
 }
 
+pub use crate::circuit_task_invocation::AgentdCircuitTaskInvocationProviderV1;
+
 impl AgentdState {
+    /// Enable completion delivery only for the explicit learning bootstrap's
+    /// sources. Ordinary tasks cannot fill a learning queue by default.
+    #[cfg(test)]
+    pub(crate) fn attach_circuit_learning_source(
+        &self,
+        source_run_id: StableId,
+    ) -> Result<(), AgentdError> {
+        self.attach_circuit_learning_sources(vec![source_run_id])
+    }
+
+    #[cfg(test)]
+    pub(crate) fn attach_circuit_learning_sources(
+        &self,
+        sources: Vec<StableId>,
+    ) -> Result<(), AgentdError> {
+        self.attach_circuit_learning_delivery(
+            sources,
+            crate::learning_iteration::CircuitLearningSourceV1::HostStageOwners,
+        )
+    }
+
+    pub(crate) fn attach_circuit_learning_delivery(
+        &self,
+        sources: Vec<StableId>,
+        origin: crate::learning_iteration::CircuitLearningSourceV1,
+    ) -> Result<(), AgentdError> {
+        if sources.is_empty()
+            || sources.len() > crate::learning_iteration::MAX_REGISTERED_CIRCUIT_LEARNING
+            || sources
+                .iter()
+                .enumerate()
+                .any(|(index, source)| sources[..index].contains(source))
+        {
+            return Err(AgentdError::Invalid(
+                "Circuit learning source registry differs".into(),
+            ));
+        }
+        self.circuit_learning_source
+            .set(
+                crate::circuit_task_learning::RegisteredCircuitLearningSourcesV1 {
+                    sources,
+                    origin,
+                    #[cfg(target_os = "linux")]
+                    retained_source: None,
+                },
+            )
+            .map_err(|_| AgentdError::Invalid("Circuit learning source already attached".into()))
+    }
+
+    #[cfg(test)]
+    pub(crate) fn circuit_learning_source(&self) -> Option<&StableId> {
+        self.circuit_learning_sources().first()
+    }
+
+    pub(crate) fn circuit_learning_sources(&self) -> &[StableId] {
+        self.circuit_learning_source
+            .get()
+            .map(|registry| registry.sources.as_slice())
+            .unwrap_or_default()
+    }
+
+    pub(crate) fn circuit_learning_origin(
+        &self,
+        source: &StableId,
+    ) -> Option<crate::learning_iteration::CircuitLearningSourceV1> {
+        let registry = self.circuit_learning_source.get()?;
+        registry.sources.contains(source).then_some(registry.origin)
+    }
+
     pub(crate) fn circuit_task_enabled(&self) -> bool {
         self.circuit_task.get().is_some() || self.circuit_task_invocation.get().is_some()
     }
@@ -129,6 +201,20 @@ impl AgentdState {
         }
         self.require_current_run_start(record)?;
         provider.publish_result(self.identity(), record, &receipt)?;
+        self.require_current_run_start(record)?;
+        // Task/source publication is already committed. Learning may await
+        // independent business observation or original-owner reconciliation.
+        // Never turn that state into another task execution or a reward label.
+        let readiness = self.observe_circuit_learning(record, receipt.trace()).await;
+        if let Err(error) = self
+            .enqueue_original_circuit_learning(record, receipt.trace(), readiness)
+            .await
+        {
+            eprintln!(
+                "committed task learning publication remains pending (run_id={}, task_committed=true, learning_error={error})",
+                record.snapshot.run_id
+            );
+        }
         self.require_current_run_start(record)?;
         Ok(Some(receipt))
     }

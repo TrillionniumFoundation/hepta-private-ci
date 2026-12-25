@@ -1,13 +1,19 @@
-load("@rules_rust//cargo/private:cargo_build_script_wrapper.bzl", "cargo_build_script")
-load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 load("@crates//:data.bzl", "DEP_DATA")
 load("@crates//:defs.bzl", "RESOLVED_PLATFORMS", "all_crate_deps")
+load("@rules_rust//cargo/private:cargo_build_script_wrapper.bzl", "cargo_build_script")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
 load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 
 codex_rust_crate(
     name = "hepta-supervisor",
+    binary_compile_data_extra = {
+        "hepta-supervisor-paired-fixture": [
+            "tests/paired_process/agent_fixture.rs",
+            "tests/paired_process/agent_fixture_tests.rs",
+        ],
+    },
     binary_rustc_flags_extra = {
         "hepta-supervisor-paired-fixture": select({
             "@platforms//os:linux": [
@@ -29,6 +35,8 @@ codex_rust_crate(
     # behavior explicit in Bazel; no sibling binary receives the link option.
     build_script_enabled = False,
     crate_name = "codex_hepta_supervisor",
+    # Keep the private paired-process strip tool in non-Windows runfiles.
+    extra_binaries_non_windows = ["@llvm-project//llvm:llvm-strip"],
     integration_compile_data_extra = glob(
         ["src/bin/paired_fixture_support/**/*.rs"],
         allow_empty = False,
@@ -48,7 +56,10 @@ codex_rust_crate(
             "hepta-supervisor-production-caller",
         ],
     },
-    test_data_extra = glob(["fixtures/robrix-control-v2/**"], allow_empty = False),
+    test_data_extra = glob(
+        ["fixtures/robrix-control-v2/**"],
+        allow_empty = False,
+    ),
     unit_test_features = ["qualification"],
 )
 
@@ -60,9 +71,13 @@ _CRATE_DATA = DEP_DATA[package_name()]
 cargo_build_script(
     name = "hepta-supervisor-build-script",
     srcs = ["build.rs"],
-    aliases = crate_aliases(_CRATE_DATA, RESOLVED_PLATFORMS, build = True),
-    deps = all_crate_deps(build = True),
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        build = True,
+    ),
     version = "0.0.0",
+    deps = all_crate_deps(build = True),
 )
 
 _LIB_SOURCES = glob(
@@ -79,7 +94,6 @@ _UNIX_ONLY = select({
     "@platforms//os:windows": ["@platforms//:incompatible"],
     "//conditions:default": [],
 })
-
 
 rust_library(
     name = "hepta-supervisor-qualification-lib",

@@ -7,6 +7,7 @@ codex_rust_crate(
         "migrations/**",
         "legacy_migrations/**",
     ]) + [
+        "tests/fixtures/android-bound-text-v1.json",
         "tests/fixtures/notes-document-state-v1.json",
         "tests/fixtures/notes-model-v1.json",
         "tests/fixtures/notes-recovery-v1.json",
@@ -14,6 +15,8 @@ codex_rust_crate(
         "tests/fixtures/notes-target-v1.json",
     ],
     crate_name = "codex_hepta_memory",
+    test_shard_counts = {"hepta-memory-unit-tests": 4},
+    unit_test_flaky = False,
     # SQLite fanout tests open many independent stores within the retrieval budget.
     unit_test_args = select({
         "@platforms//os:macos": ["--test-threads=1"],
@@ -35,6 +38,7 @@ qualification_lease_clock_library(
         "migrations/**",
         "legacy_migrations/**",
     ]) + [
+        "tests/fixtures/android-bound-text-v1.json",
         "tests/fixtures/notes-document-state-v1.json",
         "tests/fixtures/notes-model-v1.json",
         "tests/fixtures/notes-recovery-v1.json",

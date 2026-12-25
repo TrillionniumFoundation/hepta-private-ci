@@ -131,6 +131,7 @@ use crate::feedback_tags;
 use crate::model_provider_policy::ModelProviderPolicyBegin;
 use crate::model_provider_policy::ModelProviderPolicyContext;
 use crate::model_provider_policy::ProviderAttemptOwner;
+use crate::model_provider_policy::ProviderClientProfile;
 use crate::model_provider_policy::ProviderResponseTerminal;
 use crate::model_provider_policy::ProviderRoutingHint;
 use crate::model_provider_policy::ProviderWireSemantic;
@@ -140,10 +141,7 @@ use crate::model_provider_policy::begin_model_provider_policy;
 use crate::model_provider_policy::has_active_model_provider_policy;
 use crate::model_provider_policy::logical_compaction_request;
 use crate::model_provider_policy::logical_responses_request;
-use crate::model_provider_policy::prepare_model_provider_attempt;
-use crate::model_provider_policy::prepare_model_provider_policy;
 use crate::model_provider_policy::provider_websocket_wire_payload;
-use crate::model_provider_policy::resolve_ephemeral_model_input;
 use crate::model_provider_policy::responses_lite_from_http_header;
 use crate::model_provider_policy::responses_lite_from_ws_metadata;
 use crate::responses_metadata::CodexResponsesMetadata;
@@ -263,6 +261,7 @@ use transport::ModelApiTransport;
 /// configuration is per turn and is passed explicitly to streaming/unary methods.
 #[derive(Debug)]
 struct ModelClientState {
+    provider_client_profile: ProviderClientProfile,
     thread_id: ThreadId,
     provider: SharedModelProvider,
     auth_env_telemetry: AuthEnvTelemetry,
@@ -395,6 +394,75 @@ struct WebsocketConnectionIdentity {
 }
 
 impl WebsocketConnectionIdentity {
+    fn from_provider_for_profile(
+        profile: ProviderClientProfile,
+        provider: &ApiProvider,
+        beta_features_header: Option<&str>,
+        responses_metadata: &CodexResponsesMetadata,
+        auth_headers: &ApiHeaderMap,
+    ) -> std::result::Result<Self, ApiError> {
+        match profile {
+            ProviderClientProfile::Current => Self::from_provider(
+                provider,
+                beta_features_header,
+                responses_metadata,
+                auth_headers,
+            ),
+            #[cfg(feature = "source16d-client-v1")]
+            ProviderClientProfile::Source16dV1 => Self::from_provider_source16d_v1(
+                provider,
+                beta_features_header,
+                responses_metadata,
+                auth_headers,
+            ),
+        }
+    }
+
+    #[cfg(feature = "source16d-client-v1")]
+    fn from_provider_source16d_v1(
+        provider: &ApiProvider,
+        beta_features_header: Option<&str>,
+        responses_metadata: &CodexResponsesMetadata,
+        auth_headers: &ApiHeaderMap,
+    ) -> std::result::Result<Self, ApiError> {
+        // Model flags, Git enrichment and tool inventory accompany each request.
+        // Normalize only this connection-comparison copy: the physical request
+        // and cold-recovery fingerprint retain every original metadata field.
+        let mut connection_metadata = responses_metadata.clone();
+        if matches!(
+            connection_metadata.request_kind,
+            Some(CodexResponsesRequestKind::Compaction(_))
+        ) {
+            connection_metadata.request_kind = Some(CodexResponsesRequestKind::Turn);
+        }
+        connection_metadata.node_repl_auto_review_required = None;
+        connection_metadata.node_repl_disabled = None;
+        connection_metadata.workspaces.clear();
+        connection_metadata.tool_namespaces_info = None;
+        let compatibility_projection_json = serde_json::to_vec(
+            &connection_metadata.websocket_connection_compatibility_projection(),
+        )
+        .map_err(|error| {
+            ApiError::Stream(format!(
+                "failed to bind websocket compatibility identity: {error}"
+            ))
+        })?;
+        Ok(Self {
+            provider_name: provider.name.clone(),
+            base_url: provider.base_url.clone(),
+            query_params: provider
+                .query_params
+                .clone()
+                .unwrap_or_default()
+                .into_iter()
+                .collect(),
+            headers: provider.headers.clone(),
+            beta_features_header: beta_features_header.map(str::to_string),
+            compatibility_projection_json,
+            auth_headers: auth_headers.clone(),
+        })
+    }
+
     fn from_provider(
         provider: &ApiProvider,
         beta_features_header: Option<&str>,
@@ -455,6 +523,21 @@ impl AdmittedProviderAttempt {
         Self {
             owner: ProviderAttemptOwner::new(lease, dispatch.clone()),
             dispatch,
+        }
+    }
+
+    fn new_for_profile(
+        profile: ProviderClientProfile,
+        lease: Box<dyn codex_extension_api::ModelProviderAttemptLease>,
+        dispatch: RequestDispatchMetadata,
+    ) -> Self {
+        match profile {
+            ProviderClientProfile::Current => Self::new(lease, dispatch),
+            #[cfg(feature = "source16d-client-v1")]
+            ProviderClientProfile::Source16dV1 => Self {
+                owner: ProviderAttemptOwner::new_source16d_v1(lease, dispatch.clone()),
+                dispatch,
+            },
         }
     }
 
@@ -651,6 +734,7 @@ impl ModelClient {
         let include_attestation = model_provider.supports_attestation();
         Self {
             state: Arc::new(ModelClientState {
+                provider_client_profile: ProviderClientProfile::Current,
                 thread_id,
                 provider: model_provider,
                 auth_env_telemetry,
@@ -673,6 +757,117 @@ impl ModelClient {
             http_client_factory,
             first_party_test_transport: None,
         }
+    }
+
+    /// Creates a fresh client with the explicit historical Source16d contract.
+    #[cfg(feature = "source16d-client-v1")]
+    #[allow(clippy::too_many_arguments)]
+    pub fn new_source16d_v1(
+        auth_manager: Option<Arc<AuthManager>>,
+        agent_identity_policy: AgentIdentityAuthPolicy,
+        thread_id: ThreadId,
+        provider_info: ModelProviderInfo,
+        session_source: SessionSource,
+        originator: String,
+        model_verbosity: Option<VerbosityConfig>,
+        content_item_kinds_enabled: bool,
+        enable_request_compression: bool,
+        include_timing_metrics: bool,
+        beta_features_header: Option<String>,
+        concurrent_reasoning_summaries_enabled: bool,
+        attestation_provider: Option<Arc<dyn AttestationProvider>>,
+        http_client_factory: HttpClientFactory,
+    ) -> Self {
+        let model_provider = create_model_provider(provider_info, auth_manager);
+        let codex_api_key_env_enabled = model_provider
+            .auth_manager()
+            .as_ref()
+            .is_some_and(|manager| manager.codex_api_key_env_enabled());
+        let auth_env_telemetry =
+            collect_auth_env_telemetry(model_provider.info(), codex_api_key_env_enabled);
+        let include_attestation = model_provider.supports_attestation();
+        Self {
+            state: Arc::new(ModelClientState {
+                provider_client_profile: ProviderClientProfile::Source16dV1,
+                thread_id,
+                provider: model_provider,
+                auth_env_telemetry,
+                session_source,
+                originator,
+                model_verbosity,
+                content_item_kinds_enabled,
+                enable_request_compression,
+                include_timing_metrics,
+                beta_features_header,
+                concurrent_reasoning_summaries_enabled,
+                include_attestation,
+                attestation_provider,
+                disable_websockets: AtomicBool::new(false),
+                agent_identity_session_fallback: AgentIdentitySessionFallback::default(),
+                cached_websocket_session: StdMutex::new(WebsocketSession::default()),
+            }),
+            agent_identity_policy,
+            prompt_cache_key_override: None,
+            http_client_factory,
+            first_party_test_transport: None,
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn new_for_config(
+        config: &crate::config::Config,
+        auth_manager: Option<Arc<AuthManager>>,
+        agent_identity_policy: AgentIdentityAuthPolicy,
+        thread_id: ThreadId,
+        provider_info: ModelProviderInfo,
+        session_source: SessionSource,
+        originator: String,
+        model_verbosity: Option<VerbosityConfig>,
+        content_item_kinds_enabled: bool,
+        enable_request_compression: bool,
+        include_timing_metrics: bool,
+        beta_features_header: Option<String>,
+        concurrent_reasoning_summaries_enabled: bool,
+        attestation_provider: Option<Arc<dyn AttestationProvider>>,
+        http_client_factory: HttpClientFactory,
+    ) -> Self {
+        #[cfg(feature = "source16d-client-v1")]
+        if config.source16d_client_v1 {
+            return Self::new_source16d_v1(
+                auth_manager,
+                agent_identity_policy,
+                thread_id,
+                provider_info,
+                session_source,
+                originator,
+                model_verbosity,
+                content_item_kinds_enabled,
+                enable_request_compression,
+                include_timing_metrics,
+                beta_features_header,
+                concurrent_reasoning_summaries_enabled,
+                attestation_provider,
+                http_client_factory,
+            );
+        }
+        #[cfg(not(feature = "source16d-client-v1"))]
+        let _ = config;
+        Self::new(
+            auth_manager,
+            agent_identity_policy,
+            thread_id,
+            provider_info,
+            session_source,
+            originator,
+            model_verbosity,
+            content_item_kinds_enabled,
+            enable_request_compression,
+            include_timing_metrics,
+            beta_features_header,
+            concurrent_reasoning_summaries_enabled,
+            attestation_provider,
+            http_client_factory,
+        )
     }
 
     pub(crate) fn with_first_party_test_transport(
@@ -906,18 +1101,21 @@ impl ModelClient {
         for retry_index in 0..=retry_config.max_attempts {
             let wire_semantic =
                 ProviderWireSemantic::new(&payload, routing_hint.as_ref(), responses_lite);
-            let prepared = prepare_model_provider_policy(
-                provider_policy_context,
-                provider_id.as_str(),
-                model.as_str(),
-                ModelProviderTransport::Http,
-                endpoint.as_str(),
-                &logical_request,
-                &wire_semantic,
-                /*previous_response_id*/ None,
-                /*generate*/ true,
-            )
-            .map_err(|error| trace_compaction_policy_error(&trace_attempt, error))?;
+            let prepared = self
+                .state
+                .provider_client_profile
+                .prepare_policy(
+                    provider_policy_context,
+                    provider_id.as_str(),
+                    model.as_str(),
+                    ModelProviderTransport::Http,
+                    endpoint.as_str(),
+                    &logical_request,
+                    &wire_semantic,
+                    /*previous_response_id*/ None,
+                    /*generate*/ true,
+                )
+                .map_err(|error| trace_compaction_policy_error(&trace_attempt, error))?;
             let mut admitted_provider_attempt = match begin_model_provider_policy(
                 provider_policy_context.registry,
                 prepared.invocation_input(provider_policy_context),
@@ -928,7 +1126,11 @@ impl ModelClient {
                 ModelProviderPolicyBegin::NoPolicy => None,
                 ModelProviderPolicyBegin::Allow { lease } => {
                     let dispatch = provider_http_dispatch_metadata(&extra_headers);
-                    Some(AdmittedProviderAttempt::new(lease, dispatch))
+                    Some(AdmittedProviderAttempt::new_for_profile(
+                        self.state.provider_client_profile,
+                        lease,
+                        dispatch,
+                    ))
                 }
                 ModelProviderPolicyBegin::Block {
                     reason_code,
@@ -1478,7 +1680,8 @@ impl ModelClient {
         // Bind the handshake to the same header-only authentication snapshot.
         // A reused snapshot does not query the original provider again.
         let api_auth = Arc::new(WebsocketAuthSnapshot::capture(api_auth.as_ref()));
-        let identity = WebsocketConnectionIdentity::from_provider(
+        let identity = WebsocketConnectionIdentity::from_provider_for_profile(
+            self.state.provider_client_profile,
             &api_provider,
             self.state.beta_features_header.as_deref(),
             responses_metadata,
@@ -1839,7 +2042,8 @@ impl ModelClientSession {
         // Capture once for this reuse decision; a reconnect receives the
         // frozen provider rather than consulting the mutable source again.
         let api_auth = Arc::new(WebsocketAuthSnapshot::capture(api_auth.as_ref()));
-        let desired_identity = WebsocketConnectionIdentity::from_provider(
+        let desired_identity = WebsocketConnectionIdentity::from_provider_for_profile(
+            self.client.state.provider_client_profile,
             &api_provider,
             self.client.state.beta_features_header.as_deref(),
             responses_metadata,
@@ -2017,36 +2221,41 @@ impl ModelClientSession {
                 .map_err(model_provider_policy_error)?;
                 let base_logical_request = logical_responses_request(&request);
                 let endpoint = client_setup.api_provider.url_for_path(RESPONSES_ENDPOINT);
-                let attempt = prepare_model_provider_attempt(
-                    context,
-                    client_setup.api_provider.name.as_str(),
-                    request.model.as_str(),
-                    ModelProviderTransport::Http,
-                    endpoint.as_str(),
-                    &base_logical_request,
-                    /*previous_response_id*/ None,
-                    /*generate*/ true,
-                )
-                .map_err(model_provider_policy_error)?;
+                let attempt = self
+                    .client
+                    .state
+                    .provider_client_profile
+                    .prepare_attempt(
+                        context,
+                        client_setup.api_provider.name.as_str(),
+                        request.model.as_str(),
+                        ModelProviderTransport::Http,
+                        endpoint.as_str(),
+                        &base_logical_request,
+                        /*previous_response_id*/ None,
+                        /*generate*/ true,
+                    )
+                    .map_err(model_provider_policy_error)?;
                 let model_context_window = model_info.resolved_context_window().map(|window| {
                     window.saturating_mul(model_info.effective_context_window_percent) / 100
                 });
-                let ephemeral_input = resolve_ephemeral_model_input(
-                    context,
-                    &attempt,
-                    &active_policies,
-                    model_context_window,
-                )
-                .await
-                .map_err(model_provider_policy_error)?;
+                let ephemeral_input = attempt
+                    .resolve_ephemeral_input(context, &active_policies, model_context_window)
+                    .await
+                    .map_err(model_provider_policy_error)?;
                 let ephemeral_binding = ephemeral_input.map(|prepared| {
                     let (mut item, binding, final_use_guard) = prepared.into_parts();
                     // Newly rendered fragments follow the same provider metadata
                     // policy as the base request before its wire binding is finalized.
-                    self.client.prepare_response_items_for_request(
-                        std::slice::from_mut(&mut item),
-                        &client_setup.api_provider,
-                    );
+                    if matches!(
+                        self.client.state.provider_client_profile,
+                        ProviderClientProfile::Current
+                    ) {
+                        self.client.prepare_response_items_for_request(
+                            std::slice::from_mut(&mut item),
+                            &client_setup.api_provider,
+                        );
+                    }
                     ephemeral_final_use_guard = final_use_guard;
                     let request = effective_request.get_or_insert_with(|| request.clone());
                     request.prompt_cache_key = None;
@@ -2109,7 +2318,11 @@ impl ModelClientSession {
                     ModelProviderPolicyBegin::NoPolicy => None,
                     ModelProviderPolicyBegin::Allow { lease } => {
                         let dispatch = provider_http_dispatch_metadata(&options.extra_headers);
-                        Some(AdmittedProviderAttempt::new(lease, dispatch))
+                        Some(AdmittedProviderAttempt::new_for_profile(
+                            self.client.state.provider_client_profile,
+                            lease,
+                            dispatch,
+                        ))
                     }
                     ModelProviderPolicyBegin::Block {
                         reason_code,
@@ -2137,18 +2350,22 @@ impl ModelClientSession {
                 let wire_semantic =
                     ProviderWireSemantic::new(&request, routing_hint.as_ref(), responses_lite);
                 let endpoint = client_setup.api_provider.url_for_path(RESPONSES_ENDPOINT);
-                let prepared = prepare_model_provider_policy(
-                    context,
-                    client_setup.api_provider.name.as_str(),
-                    request.model.as_str(),
-                    ModelProviderTransport::Http,
-                    endpoint.as_str(),
-                    &logical_request,
-                    &wire_semantic,
-                    /*previous_response_id*/ None,
-                    /*generate*/ true,
-                )
-                .map_err(model_provider_policy_error)?;
+                let prepared = self
+                    .client
+                    .state
+                    .provider_client_profile
+                    .prepare_policy(
+                        context,
+                        client_setup.api_provider.name.as_str(),
+                        request.model.as_str(),
+                        ModelProviderTransport::Http,
+                        endpoint.as_str(),
+                        &logical_request,
+                        &wire_semantic,
+                        /*previous_response_id*/ None,
+                        /*generate*/ true,
+                    )
+                    .map_err(model_provider_policy_error)?;
                 let compatibility = responses_metadata.turn_recovery_compatibility_projection();
                 match prepared.turn_recovery_fingerprint(
                     &client_setup.api_provider.headers,
@@ -2591,18 +2808,22 @@ impl ModelClientSession {
                                 format!("failed to build provider WebSocket endpoint: {error}"),
                             ))
                         })?;
-                    let prepared = prepare_model_provider_policy(
-                        context,
-                        client_setup.api_provider.name.as_str(),
-                        request.model.as_str(),
-                        ModelProviderTransport::WebSocket,
-                        endpoint.as_str(),
-                        logical_request,
-                        &wire_semantic,
-                        previous_response_id_for_policy.as_deref(),
-                        !warmup,
-                    )
-                    .map_err(model_provider_policy_error)?;
+                    let prepared = self
+                        .client
+                        .state
+                        .provider_client_profile
+                        .prepare_policy(
+                            context,
+                            client_setup.api_provider.name.as_str(),
+                            request.model.as_str(),
+                            ModelProviderTransport::WebSocket,
+                            endpoint.as_str(),
+                            logical_request,
+                            &wire_semantic,
+                            previous_response_id_for_policy.as_deref(),
+                            !warmup,
+                        )
+                        .map_err(model_provider_policy_error)?;
                     if let Some(checkpoint) = turn_recovery_checkpoint {
                         let compatibility =
                             responses_metadata.turn_recovery_compatibility_projection();
@@ -2629,9 +2850,13 @@ impl ModelClientSession {
                     .map_err(model_provider_policy_error)?
                     {
                         ModelProviderPolicyBegin::NoPolicy => None,
-                        ModelProviderPolicyBegin::Allow { lease } => Some(
-                            AdmittedProviderAttempt::new(lease, RequestDispatchMetadata::new()),
-                        ),
+                        ModelProviderPolicyBegin::Allow { lease } => {
+                            Some(AdmittedProviderAttempt::new_for_profile(
+                                self.client.state.provider_client_profile,
+                                lease,
+                                RequestDispatchMetadata::new(),
+                            ))
+                        }
                         ModelProviderPolicyBegin::Block {
                             reason_code,
                             message,
@@ -4032,3 +4257,12 @@ mod tests;
 #[cfg(test)]
 #[path = "client_provider_policy_tests.rs"]
 mod provider_policy_tests;
+
+#[cfg(test)]
+#[cfg(feature = "source16d-client-v1")]
+#[path = "client_source16d_v1_tests.rs"]
+mod source16d_v1_tests;
+
+#[cfg(all(test, feature = "source16d-client-v1"))]
+#[path = "client_source16d_v1_provider_policy_tests.rs"]
+mod source16d_v1_provider_policy_tests;

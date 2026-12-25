@@ -74,6 +74,12 @@ impl OriginalArtifactRegistryDurableV1 {
     pub fn observed_unix_millis(&self) -> u64 {
         self.observed_unix_millis
     }
+    // Retained physical-parent eligibility constrains native HEAD issuance.
+    // This is not a constructor, renewal, or public custody capability.
+    pub(super) fn provenance_eligible_until(&self) -> Option<u64> {
+        self.provenance_eligible_until
+    }
+
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
     }

@@ -58,6 +58,10 @@ struct NeuronFeatureTimeAnchorV1 {
 }
 
 impl CurrentNeuronFeatureAssignmentV1 {
+    #[allow(
+        clippy::result_large_err,
+        reason = "Keep the public dispatch error and its complete journal and effect observations."
+    )]
     pub fn read<D: ModelDriver>(
         owner: &DurableInferenceControl,
         worker: &InferenceWorker<D>,
@@ -170,6 +174,10 @@ pub enum NeuronFeatureDispatchCauseV1 {
 }
 
 #[derive(Debug)]
+#[allow(
+    clippy::large_enum_variant,
+    reason = "Preserve the public by-value journal record in uncertain dispatch outcomes."
+)]
 pub enum NeuronFeatureJournalOutcomeV1 {
     Unchanged,
     Persisted(NeuronFeatureRecordV1),
@@ -298,6 +306,10 @@ fn retain_unresolved(
 /// No production metered Driver is installed by this API. The embedding host
 /// must provide an actual approved producer; a fixture count, feature width or
 /// an unrelated Native AppServer/Memory receipt cannot satisfy that contract.
+#[allow(
+    clippy::result_large_err,
+    reason = "Preserve the public dispatch error, including the same-call effect witness."
+)]
 pub fn dispatch_neuron_feature_with_current_owners<D: MeteredNeuronFeatureDriver>(
     owner: &mut DurableInferenceControl,
     worker: &mut InferenceWorker<D>,
@@ -342,6 +354,11 @@ pub fn dispatch_neuron_feature_with_current_owners<D: MeteredNeuronFeatureDriver
     }
 }
 
+#[allow(
+    clippy::result_large_err,
+    clippy::too_many_arguments,
+    reason = "Retain the explicit current-owner borrows and the complete dispatch error."
+)]
 fn run_inside_effect<D: MeteredNeuronFeatureDriver>(
     owner: &mut DurableInferenceControl,
     worker: &mut InferenceWorker<D>,

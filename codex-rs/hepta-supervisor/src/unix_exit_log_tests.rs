@@ -48,6 +48,10 @@ fn exited_child_with_delayed_capture(
             #[cfg(target_os = "macos")]
             UnixProcessHandle::OwnedChild(child) => child.try_wait(),
             UnixProcessHandle::Adopted(_) => panic!("the fixture must own a real child"),
+            #[cfg(target_os = "linux")]
+            UnixProcessHandle::Precreated(_) => {
+                panic!("the fixture must own a real child")
+            }
         }
         .expect("reap fixture child");
         if let Some(status) = status {

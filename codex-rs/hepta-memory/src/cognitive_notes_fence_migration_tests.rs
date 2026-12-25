@@ -22,16 +22,16 @@ async fn notes_fence_migration_retains_original_rows_and_only_adds_typed_termina
             .bind(sequence)
             .bind(event_id)
             .bind(kind)
-            .bind("a".repeat(/*n*/ 64))
-            .bind("b".repeat(/*n*/ 64))
-            .bind("c".repeat(/*n*/ 64))
+            .bind("a".repeat(64))
+            .bind("b".repeat(64))
+            .bind("c".repeat(64))
             .execute(&pool)
             .await?;
     }
     sqlx::query("INSERT INTO cognitive_local_outbox VALUES ('original-lease', 1, 'original-outbox', 'original-admission', 'original-operation', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2d17', 1, 'original-fence', 'trill.notes.replace.v1', '{}', ?, ?, ?, 'queued', 1)")
-        .bind("a".repeat(/*n*/ 64))
-        .bind("b".repeat(/*n*/ 64))
-        .bind("c".repeat(/*n*/ 64))
+        .bind("a".repeat(64))
+        .bind("b".repeat(64))
+        .bind("c".repeat(64))
         .execute(&pool)
         .await?;
     let original: Vec<(String, String, String, String)> = sqlx::query_as(
@@ -71,15 +71,15 @@ async fn notes_fence_migration_retains_original_rows_and_only_adds_typed_termina
     assert_eq!(retained_admission, "original-admission");
 
     sqlx::query("INSERT INTO cognitive_local_events VALUES ('original-lease', 3, 'typed-fence-terminal', 'original-operation', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2d17', 1, 'original-fence', 'notes_fence_excluded', '{}', ?, ?, ?, 1)")
-        .bind("a".repeat(/*n*/ 64))
-        .bind("c".repeat(/*n*/ 64))
-        .bind("d".repeat(/*n*/ 64))
+        .bind("a".repeat(64))
+        .bind("c".repeat(64))
+        .bind("d".repeat(64))
         .execute(&pool)
         .await?;
     assert!(sqlx::query("INSERT INTO cognitive_local_events VALUES ('original-lease', 4, 'unknown-terminal', 'original-operation', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2d17', 1, 'original-fence', 'untyped_exclusion', '{}', ?, ?, ?, 1)")
-        .bind("a".repeat(/*n*/ 64))
-        .bind("d".repeat(/*n*/ 64))
-        .bind("e".repeat(/*n*/ 64))
+        .bind("a".repeat(64))
+        .bind("d".repeat(64))
+        .bind("e".repeat(64))
         .execute(&pool)
         .await
         .is_err());

@@ -281,6 +281,139 @@ missing = { workspace = true }
                         self.assertIn("non-pure dependency codex-core", errors[0])
 
 
+    def test_native_facade_requires_every_direct_pure_reexport(self):
+        canonical = "".join(
+            f"pub use codex_hepta_types::{name};\n"
+            for name in checker.PURE_NATIVE_EXPORTS
+        )
+        self.assertEqual(checker.check_native_facade_exports(canonical), [])
+        for name in checker.PURE_NATIVE_EXPORTS:
+            with self.subTest(name=name):
+                removed = canonical.replace(
+                    f"pub use codex_hepta_types::{name};\n", ""
+                )
+                errors = checker.check_native_facade_exports(removed)
+                self.assertTrue(any(name in err for err in errors), errors)
+
+
+    def test_native_facade_rejects_private_alias_and_shadowed_struct(self):
+        canonical = "".join(
+            f"pub use codex_hepta_types::{name};\n"
+            for name in checker.PURE_NATIVE_EXPORTS
+        )
+        for injection in (
+            "pub type RuntimeToolIntentV1 = u32;\n",
+            "pub(crate) struct GenerationFenceWitnessV1;\n",
+            "enum ToolOutcomeV1 { Unreviewed }\n",
+            "pub const EXECUTION_CONTRACT_VERSION_V1: u8 = 255;\n",
+        ):
+            with self.subTest(injection=injection):
+                errors = checker.check_native_facade_exports(canonical + injection)
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("duplicate execution contract", errors[0])
+
+
+    def test_native_facade_rejects_wrong_module_and_renamed_exports(self):
+        canonical = "".join(
+            f"pub use codex_hepta_types::{name};\n"
+            for name in checker.PURE_NATIVE_EXPORTS
+        )
+        spoofed = canonical.replace(
+            "pub use codex_hepta_types::RuntimeReceiptV1;",
+            "pub use codex_core::RuntimeReceiptV1;",
+        )
+        errors = checker.check_native_facade_exports(spoofed)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("RuntimeReceiptV1", errors[0])
+
+
+    def test_foundation_rejects_non_codex_runtime_and_renamed_dependency(self):
+        allowed = {"dependencies": {"sha2": {"workspace": True}}}
+        self.assertEqual(checker.check_foundation_manifest(allowed), [])
+        for package in ("tokio", "rmcp", "reqwest", "codex-core"):
+            variant = {
+                "dependencies": {
+                    "sha2": {"workspace": True},
+                    "alias": {"package": package, "version": "1"},
+                }
+            }
+            errors = checker.check_foundation_manifest(variant)
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn("exactly sha2", errors[0])
+
+
+    def test_foundation_rejects_build_dev_target_dependency_injection(self):
+        allowed = {"dependencies": {"sha2": {"workspace": True}}}
+        variants = (
+            dict(allowed, **{"build-dependencies": {"rust_helper": {"version": "1"}}}),
+            dict(allowed, **{"dev-dependencies": {"codex-core": {"version": "1"}}}),
+            dict(allowed, target={"cfg(unix)": {"dependencies": {"tokio": {"version": "1"}}}}),
+            {"dependencies": {"sha2": {"workspace": True, "features": ["asm"]}}},
+        )
+        for variant in variants:
+            self.assertTrue(checker.check_foundation_manifest(variant), variant)
+
+
+    def test_foundation_rejects_explicit_build_proc_macro_and_native_links(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.assertEqual(checker.check_foundation_build_boundary({}, root), [])
+            for declaration in (
+                {"package": {"build": "scripts/build.rs"}},
+                {"package": {"build": True}},
+                {"package": {"links": "native"}},
+                {"lib": {"proc-macro": True}},
+            ):
+                errors = checker.check_foundation_build_boundary(declaration, root)
+                self.assertEqual(len(errors), 1, declaration)
+            self.assertEqual(
+                checker.check_foundation_build_boundary({"package": {"build": False}}, root),
+                [],
+            )
+
+
+    def test_foundation_rejects_implicit_build_rs_even_without_build_dependencies(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            script = root / "build.rs"
+            script.write_text("fn main() {}\\n", encoding="utf-8")
+            self.assertTrue(checker.check_foundation_build_boundary({}, root))
+            script.unlink()
+            if hasattr(Path, "symlink_to"):
+                script.symlink_to(root / "absent.rs")
+                self.assertTrue(checker.check_foundation_build_boundary({}, root))
+
+
+    def test_implicit_build_script_on_any_cell_crate_is_denied(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in checker.CELL_CRATES:
+                crate_root = root / name
+                crate_root.mkdir()
+                self.assertEqual(
+                    checker.check_foundation_build_boundary({}, crate_root, name), []
+                )
+                script = crate_root / "build.rs"
+                script.write_text("fn main() {}\\n", encoding="utf-8")
+                violations = checker.check_foundation_build_boundary({}, crate_root, name)
+                self.assertEqual(
+                    violations, [f"{name}: implicit build.rs is forbidden"]
+                )
+
+
+    def test_ci_monitors_implicit_scripts_for_every_cell_owner(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "hepta-cell-codex-boundary.yml"
+        ).read_text(encoding="utf-8")
+        watched = workflow.partition("  workflow_dispatch:")[0]
+        for name in checker.CELL_CRATES:
+            self.assertIn(f'      - "codex-rs/{name}/build.rs"', watched)
+
+
+
 class CargoConfigurationSourceTests(unittest.TestCase):
     """A manifest-pinned Cell dependency must not be rebound through Cargo config."""
 
@@ -550,6 +683,184 @@ rustflags = ["-C", "link-arg=-Wl,--stack,8388608"]
                 errors = checker.check_cargo_configuration_sources(self.root)
                 self.assertEqual(len(errors), 1, errors)
                 self.assertIn(f"unreviewed build environment {key!r}", errors[0])
+
+
+
+
+class Original4719BoundaryTests(unittest.TestCase):
+    def test_pure_contract_rejects_renamed_target_dependency_and_codex_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "codex-rs/hepta-types/src").mkdir(parents=True)
+            (root / "codex-rs/hepta-codex-adapter/src").mkdir(parents=True)
+            (root / "codex-rs/Cargo.toml").write_text(
+                '[workspace]\n[workspace.dependencies]\nsha2 = "0.10"\n', encoding="utf-8"
+            )
+            manifest = root / "codex-rs/hepta-types/Cargo.toml"
+            manifest.write_text(
+                '[package]\nname = "codex-hepta-types"\n'
+                '[dependencies]\nsha2 = { workspace = true }\n'
+                '[target."cfg(unix)".build-dependencies]\n'
+                'innocent = { package = "codex-core", version = "1" }\n',
+                encoding="utf-8",
+            )
+            (root / "codex-rs/hepta-types/src/execution_contract.rs").write_text(
+                'use codex_core::Codex;\npub trait NativeExecutionAdapter {}\n',
+                encoding="utf-8",
+            )
+            (root / "codex-rs/hepta-codex-adapter/src/execution_contract.rs").write_text(
+                "".join(f"pub use codex_hepta_types::{name};\n" for name in checker.PURE_NATIVE_EXPORTS), encoding="utf-8"
+            )
+            errors = checker.check_pure_cell_contract(root)
+            self.assertEqual(len(errors), 2, errors)
+            self.assertTrue(any("non-pure dependency" in error for error in errors))
+            self.assertTrue(any("imports a Codex crate" in error for error in errors))
+
+
+    def test_codex_facade_cannot_create_second_contract_definition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "codex-rs/hepta-types/src").mkdir(parents=True)
+            (root / "codex-rs/hepta-codex-adapter/src").mkdir(parents=True)
+            (root / "codex-rs/Cargo.toml").write_text(
+                '[workspace]\n[workspace.dependencies]\nsha2 = "0.10"\n', encoding="utf-8"
+            )
+            (root / "codex-rs/hepta-types/Cargo.toml").write_text(
+                '[package]\nname = "codex-hepta-types"\n'
+                '[dependencies]\nsha2 = { workspace = true }\n',
+                encoding="utf-8",
+            )
+            (root / "codex-rs/hepta-types/src/execution_contract.rs").write_text(
+                'pub trait NativeExecutionAdapter {}\n', encoding="utf-8"
+            )
+            (root / "codex-rs/hepta-codex-adapter/src/execution_contract.rs").write_text(
+                "".join(f"pub use codex_hepta_types::{name};\n" for name in checker.PURE_NATIVE_EXPORTS) + 'pub struct RuntimeReceiptV1 {}\n',
+                encoding="utf-8",
+            )
+            errors = checker.check_pure_cell_contract(root)
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn("duplicate execution contract", errors[0])
+
+
+
+class Original55cBoundaryTests(unittest.TestCase):
+    def test_identity_mismatch_fails_even_with_allowed_dependencies(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "codex-rs").mkdir()
+            (root / "codex-rs" / "Cargo.toml").write_text(
+                "[workspace]\n[workspace.dependencies]\nsha2 = \"0.10\"\n", encoding="utf-8"
+            )
+            for name in checker.CELL_CRATES:
+                target = root / "codex-rs" / name
+                target.mkdir(parents=True)
+                (target / "Cargo.toml").write_text(
+                    (
+                        f'[package]\nname = "codex-{name}"\n'
+                        + ('[dependencies]\nsha2 = { workspace = true }\n' if name == "hepta-types" else "")
+                    ),
+                    encoding="utf-8",
+                )
+            self.assertEqual(checker.check_workspace(root), [])
+            (root / "codex-rs" / checker.CELL_CRATES[0] / "Cargo.toml").write_text(
+                '[package]\nname = "codex-core"\n', encoding="utf-8"
+            )
+            self.assertEqual(len(checker.check_workspace(root)), 1)
+
+
+
+class OrdinaryBoundaryIntegrationTests(unittest.TestCase):
+    def test_current_development_profile_preserves_only_reviewed_exception(self):
+        original = {"dependencies": {"sha2": {"workspace": True}}}
+        for declaration in ("1", {"workspace": True}):
+            for target in (False, True):
+                with self.subTest(declaration=declaration, target=target):
+                    import copy
+                    value = copy.deepcopy(original)
+                    table = {"pretty_assertions": declaration}
+                    if target:
+                        value["target"] = {"cfg(unix)": {"dev-dependencies": table}}
+                    else:
+                        value["dev-dependencies"] = table
+                    before = copy.deepcopy(value)
+                    self.assertTrue(checker.check_foundation_manifest(value))
+                    self.assertEqual(
+                        checker.check_foundation_manifest_current_profile(
+                            value, {"pretty_assertions": "1"}
+                        ), []
+                    )
+                    self.assertEqual(value, before)
+
+    def test_current_development_profile_rejects_renames_and_effect_tables(self):
+        allowed = {"dependencies": {"sha2": {"workspace": True}}}
+        for member, workspace in (
+            ({"workspace": True}, {}),
+            ({"workspace": True}, {"pretty_assertions": {"package": "codex-core"}}),
+            ({"package": "codex-core", "version": "1"}, {"pretty_assertions": "1"}),
+        ):
+            value = dict(allowed, **{"dev-dependencies": {"pretty_assertions": member}})
+            self.assertTrue(checker.check_foundation_manifest_current_profile(value, workspace))
+        for section in ("dependencies", "build-dependencies"):
+            value = dict(allowed)
+            value[section] = dict(value.get(section, {}), pretty_assertions="1")
+            self.assertTrue(
+                checker.check_foundation_manifest_current_profile(
+                    value, {"pretty_assertions": "1"}
+                )
+            )
+        for section in ("dependencies", "build-dependencies"):
+            value = dict(allowed, target={"cfg(unix)": {section: {"pretty_assertions": "1"}}})
+            self.assertTrue(checker.check_foundation_manifest_current_profile(value, {"pretty_assertions": "1"}))
+
+    def test_original_cli_reaches_abi_and_every_build_guard(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "codex-rs").mkdir()
+            (root / "codex-rs/Cargo.toml").write_text(
+                '[workspace]\n[workspace.dependencies]\nsha2 = "0.10"\npretty_assertions = "1"\n',
+                encoding="utf-8",
+            )
+            for name in checker.CELL_CRATES:
+                folder = root / "codex-rs" / name
+                folder.mkdir()
+                dependency = (
+                    '[dependencies]\nsha2 = { workspace = true }\n'
+                    '[dev-dependencies]\npretty_assertions = { workspace = true }\n'
+                    if name == "hepta-types" else ""
+                )
+                (folder / "Cargo.toml").write_text(
+                    f'[package]\nname = "codex-{name}"\n' + dependency,
+                    encoding="utf-8",
+                )
+            pure = root / "codex-rs/hepta-types/src/execution_contract.rs"
+            pure.parent.mkdir()
+            pure.write_text("pub trait NativeExecutionAdapter {}\n", encoding="utf-8")
+            facade = root / "codex-rs/hepta-codex-adapter/src/execution_contract.rs"
+            facade.parent.mkdir(parents=True)
+            canonical = "".join(f"pub use codex_hepta_types::{name};\n" for name in checker.PURE_NATIVE_EXPORTS)
+            facade.write_text(canonical, encoding="utf-8")
+            def cli():
+                output, errors = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                    result = checker.main(["--root", str(root)])
+                return result, errors.getvalue()
+            self.assertEqual(cli(), (0, ""))
+            facade.write_text(canonical.replace("pub use codex_hepta_types::EXECUTION_CONTRACT_VERSION_V1;\n", ""), encoding="utf-8")
+            result, error = cli()
+            self.assertEqual(result, 1)
+            self.assertIn("missing direct pure ABI re-export EXECUTION_CONTRACT_VERSION_V1", error)
+            facade.write_text(canonical, encoding="utf-8")
+            self.assertEqual(len(checker.CELL_CRATES), 7)
+            for name in checker.CELL_CRATES:
+                with self.subTest(crate=name):
+                    build = root / "codex-rs" / name / "build.rs"
+                    build.write_text("fn main() {}\n", encoding="utf-8")
+                    result, error = cli()
+                    self.assertEqual(result, 1)
+                    self.assertIn(f"{name}: implicit build.rs is forbidden", error)
+                    build.unlink()
 
 
 if __name__ == "__main__":

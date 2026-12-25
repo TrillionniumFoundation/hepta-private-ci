@@ -1138,3 +1138,7 @@ const fn context_delivery_disposition_code(value: ContextDeliveryDispositionV1) 
 #[cfg(test)]
 #[path = "lane_c_tests.rs"]
 mod tests;
+
+/// Original Source16d checkpoint encoding, distinct from the Current public checkpoint.
+#[path = "lane_c_source16d_checkpoint.rs"]
+pub mod source16d_checkpoint;

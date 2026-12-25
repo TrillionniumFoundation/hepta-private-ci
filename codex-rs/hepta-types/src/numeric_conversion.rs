@@ -146,10 +146,12 @@ pub fn rescale_signal(
     Ok((output, receipt))
 }
 
-/// Production-admission variant. Both native numeric-profile semantics and
-/// the shared normalization definition must be present in the exact immutable
-/// registry generation supplied by the caller. Authentication of that registry
-/// belongs to the product owner, not to platform.types.
+/// Registry validation variant retaining the original arithmetic receipt.
+/// Both native numeric-profile semantics and the shared normalization definition
+/// must be present in the exact immutable registry generation supplied by the
+/// caller. Authentication of that registry belongs to the product owner, not to
+/// platform.types. Callers that need explicit registry evidence use
+/// `numeric_registry_v2::rescale_signal_registered_receipt_v1` or V2.
 pub fn rescale_signal_registered(
     source: &NumericSignalV1,
     target: &NumericSignalSchemaV1,

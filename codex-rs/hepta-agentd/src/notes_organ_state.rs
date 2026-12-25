@@ -1,17 +1,12 @@
 //! Finite Notes readiness and the original run observation/cancellation seam.
 
-#[cfg(target_os = "linux")]
 use super::control::now_ms;
-#[cfg(target_os = "linux")]
 use super::control::require_run_reconciliation_ready;
-#[cfg(target_os = "linux")]
 use super::control::wire_cancellation_disposition;
-#[cfg(target_os = "linux")]
 use super::control::wire_run_receipt;
 use super::*;
 #[cfg(target_os = "linux")]
 use crate::AgentdMethod;
-#[cfg(target_os = "linux")]
 use crate::AgentdPayload;
 #[cfg(target_os = "linux")]
 use crate::AgentdResponse;
@@ -29,7 +24,6 @@ impl AgentdState {
             && !runtime.fenced)
     }
 
-    #[cfg(target_os = "linux")]
     pub(super) fn run_cancellation_payload(
         &self,
         run_id: String,
@@ -39,12 +33,11 @@ impl AgentdState {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         require_run_reconciliation_ready(runtime.lifecycle, runtime.fenced)?;
         drop(runtime);
-        let (disposition, receipt) = self
-            .runs
-            .lock()
-            .map_err(poisoned_state)?
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let (disposition, receipt) = runs
             .cancel_run(now_ms()?, &run_id, expected_revision, &reason)
             .map_err(run_error)?;
+        self.observe_intelligence_receipt(&receipt);
         Ok(AgentdPayload::RunCancellation(
             crate::AgentRunCancellation {
                 disposition: wire_cancellation_disposition(disposition),
@@ -53,18 +46,18 @@ impl AgentdState {
         ))
     }
 
-    #[cfg(target_os = "linux")]
     pub(super) fn run_status_payload(&self, run_id: String) -> Result<AgentdPayload, AgentdError> {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         require_run_reconciliation_ready(runtime.lifecycle, runtime.fenced)?;
         drop(runtime);
-        let run = self
-            .runs
-            .lock()
-            .map_err(poisoned_state)?
-            .run(&run_id)
-            .map(wire_run_receipt);
-        Ok(AgentdPayload::RunStatus { run })
+        let runs = self.runs.lock().map_err(poisoned_state)?;
+        let run = runs.run(&run_id);
+        if let Some(receipt) = &run {
+            self.observe_intelligence_receipt(receipt);
+        }
+        Ok(AgentdPayload::RunStatus {
+            run: run.map(wire_run_receipt),
+        })
     }
 
     #[cfg(target_os = "linux")]

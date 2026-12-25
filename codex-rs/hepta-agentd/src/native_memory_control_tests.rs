@@ -13,6 +13,13 @@ use tokio_util::sync::CancellationToken;
 
 #[tokio::test]
 async fn native_memory_control_socket_requires_explicit_owner_and_generation() {
+    // Keep the real Unix control socket within Darwin's SUN_LEN bound.
+    #[cfg(target_os = "macos")]
+    let temp = tempfile::Builder::new()
+        .prefix("agentd-native-")
+        .tempdir_in("/tmp")
+        .unwrap();
+    #[cfg(not(target_os = "macos"))]
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path().canonicalize().unwrap();
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).unwrap();
@@ -31,16 +38,12 @@ async fn native_memory_control_socket_requires_explicit_owner_and_generation() {
         )
         .unwrap();
     registry
-        .compare_and_transition(
-            &owner,
-            /*expected_generation*/ 0,
-            AgentLifecycle::Starting,
-        )
+        .compare_and_transition(&owner, 0, AgentLifecycle::Starting)
         .unwrap();
     let config = crate::AgentdConfig::load(
         root.join("fleet"),
         owner.clone(),
-        /*spawn_generation*/ 1,
+        1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -49,24 +52,36 @@ async fn native_memory_control_socket_requires_explicit_owner_and_generation() {
     .unwrap();
     let (identity, state_registry, _guard) = config.into_parts();
     let socket = identity.control_socket.clone();
-    let state =
-        Arc::new(crate::AgentdState::new(identity, state_registry, /*event_capacity*/ 16).unwrap());
+    let state = Arc::new(crate::AgentdState::new(identity, state_registry, 16).unwrap());
     state.mark_runtime_prerequisites_ready().unwrap();
     registry
-        .compare_and_transition(
-            &owner,
-            /*expected_generation*/ 1,
-            AgentLifecycle::Running,
-        )
+        .compare_and_transition(&owner, 1, AgentLifecycle::Running)
         .unwrap();
     state.mark_app_server_ready().unwrap();
     let cancellation = CancellationToken::new();
-    let server = crate::AgentdControlServer::bind(socket.clone(), state, cancellation.clone())
-        .await
-        .unwrap();
+    let server =
+        crate::AgentdControlServer::bind(socket.clone(), Arc::clone(&state), cancellation.clone())
+            .await
+            .unwrap();
+    #[cfg(windows)]
+    {
+        assert!(
+            !socket.exists(),
+            "the pipe must not create a filesystem rendezvous"
+        );
+        assert!(
+            crate::AgentdControlServer::bind(
+                socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await
+            .is_err(),
+            "a second server must not replace the live pipe owner"
+        );
+    }
     let serving = tokio::spawn(server.run());
-    let client =
-        crate::AgentdClient::new(socket.clone(), owner.clone(), /*spawn_generation*/ 1).unwrap();
+    let client = crate::AgentdClient::new(socket.clone(), owner.clone(), 1).unwrap();
     let ingress = MemoryCellReadIngress {
         invocation_id: "socket:missing-model".to_string(),
         role: MemoryCellRole::Procedural,
@@ -95,8 +110,15 @@ async fn native_memory_control_socket_requires_explicit_owner_and_generation() {
             .iter()
             .any(|c| c.id == "memory.cell.native")
     );
-    let stale = crate::AgentdClient::new(socket, owner, /*spawn_generation*/ 2).unwrap();
+    let stale = crate::AgentdClient::new(socket.clone(), owner, 2).unwrap();
     assert!(stale.memory_cell_read_start(ingress).await.is_err());
+    #[cfg(windows)]
+    std::fs::write(&socket, b"independent path after pipe admission").unwrap();
     cancellation.cancel();
     serving.await.unwrap().unwrap();
+    #[cfg(windows)]
+    assert_eq!(
+        std::fs::read(&socket).unwrap(),
+        b"independent path after pipe admission"
+    );
 }

@@ -37,6 +37,10 @@ type Source = DurableCircuitTaskSourceV1<FileAnchorWitnessStore>;
 #[path = "circuit_task_source_history_tests.rs"]
 mod history;
 
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_source_data_tests.rs"]
+pub(crate) mod data;
+
 fn source_bytes<W: AnchorWitnessStore>(
     owner: &DurableCircuitTaskSourceV1<W>,
 ) -> anyhow::Result<Vec<u8>> {
@@ -598,6 +602,8 @@ fn ordinary_source_withdrawal_and_uncertain_withdrawal_survive_reopen() -> anyho
                 .is_err()
         );
         assert_eq!(source_bytes(&reopened)?, bytes);
+        drop(reopened);
+        assert_eq!(fs::read(root.path().join("source-journal"))?, bytes);
     }
     Ok(())
 }
@@ -645,6 +651,8 @@ fn ordinary_source_lost_admission_ack_remains_pending_and_completed_ack_is_read_
         }
         assert!(recovered.read_publication(&identity, &record("A")).is_err());
         assert_eq!(source_bytes(&recovered)?, bytes);
+        drop(recovered);
+        assert_eq!(fs::read(root.path().join("source-journal"))?, bytes);
     }
     Ok(())
 }

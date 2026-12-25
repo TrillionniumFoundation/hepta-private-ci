@@ -3,6 +3,7 @@ use std::fs::File;
 use std::fs::OpenOptions;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Duration;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -43,6 +44,9 @@ use crate::durable_model::standalone_semantic_digest;
 use crate::schema_manifest::verify_source_schema;
 use crate::sqlite::open_durable_pool;
 
+#[path = "durable_dispatch.rs"]
+mod dispatch;
+
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const OPERATION_SELECT: &str = r#"
@@ -67,6 +71,8 @@ WHERE destination = ? AND scope_id = ? AND operation_id = ?
 
 const RECOVERY_UNKNOWN_DIGEST_DOMAIN: &[u8] =
     b"hepta.kernel.operations.recovery-unknown-effect.v1\0";
+const AUTHORITY_REJECTED_DIGEST_DOMAIN: &[u8] =
+    b"hepta.kernel.operations.final-use-rejected-before-effect.v1\0";
 const ACK_LOST_DIGEST_DOMAIN: &[u8] = b"hepta.kernel.operations.ack-lost.v1\0";
 const OWNER_HANDOFF_UNKNOWN_DIGEST_DOMAIN: &[u8] =
     b"hepta.kernel.operations.owner-handoff-unknown-effect.v1\0";
@@ -75,6 +81,7 @@ const OWNER_HANDOFF_UNKNOWN_DIGEST_DOMAIN: &[u8] =
 pub struct StandaloneSqliteOperationStore {
     pub(crate) pool: SqlitePool,
     path: PathBuf,
+    dispatch_owner: Arc<()>,
 }
 
 impl StandaloneSqliteOperationStore {
@@ -97,6 +104,7 @@ impl StandaloneSqliteOperationStore {
         let store = Self {
             pool,
             path: path.to_path_buf(),
+            dispatch_owner: Arc::new(()),
         };
         store.recover_expired_leases().await?;
         Ok(store)
@@ -445,6 +453,7 @@ impl StandaloneSqliteOperationStore {
             .map_err(sqlx_error)?;
         let now = now_millis()?;
         let status = require_current_lease(&mut tx, claim, now).await?;
+        ensure_clock_not_behind(&mut tx, now).await?;
         let fence = status
             .fence
             .checked_add(1)
@@ -545,6 +554,7 @@ impl StandaloneSqliteOperationStore {
             binding,
             claim: claim.clone(),
             token: Some(token),
+            dispatch_owner: Arc::clone(&self.dispatch_owner),
         })
     }
 
@@ -553,98 +563,23 @@ impl StandaloneSqliteOperationStore {
     /// transaction through classification so owner handoff cannot interleave
     /// an earlier owner's effect with a newer owner's settlement.
     ///
+    /// The callback is the bounded local entry itself. It must not block on a
+    /// remote completion or re-enter this store or the final-use authority.
     /// Async providers must make their entry synchronous (such as enqueuing
     /// to an owner runtime) and reconcile later uncertainty via terminal proof.
+    /// The callback must not wait for remote completion, re-enter this store
+    /// or the FinalUse owner, or return deferred effect work. An uncertain
+    /// commit never refunds the nonce or erases the earlier committed
+    /// dispatching crash boundary.
+    /// The admitted lease clock is retained for the result write: expiry after
+    /// an observed entry cannot erase that effect while the writer is held.
     pub async fn execute_authorized<T>(
         &self,
         authorized: StandaloneAuthorizedDispatch,
         effect: impl FnOnce(&OperationIntentV1) -> DispatchEffect<T>,
     ) -> Result<T, DurableOperationError> {
-        let claim = authorized.claim.clone();
-        let mut tx = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
+        self.execute_authorized_in_transaction(authorized, effect)
             .await
-            .map_err(sqlx_error)?;
-        let entry_now = now_millis()?;
-        ensure_clock_not_behind(&mut tx, entry_now).await?;
-        require_current_lease(&mut tx, &claim, entry_now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state != DurableOperationState::Dispatching {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "effect_entry",
-            });
-        }
-
-        let entered = authorized.enter(effect);
-        let settled_at = now_millis()?;
-        if settled_at < entry_now {
-            return Err(DurableOperationError::ClockRollback);
-        }
-        let result = match entered {
-            Err(error) => {
-                release_not_dispatched_tx(&mut tx, &claim, /*retry_ms*/ 0, settled_at).await?;
-                Err(error)
-            }
-            Ok(DispatchEffect::Dispatched {
-                value,
-                dispatch_digest,
-                acknowledgement_digest,
-            }) => {
-                if dispatch_digest.is_zero()
-                    || acknowledgement_digest.is_some_and(Digest32::is_zero)
-                {
-                    mark_indeterminate_tx(
-                        &mut tx,
-                        &claim,
-                        operation,
-                        Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN),
-                        settled_at,
-                    )
-                    .await?;
-                    Err(DurableOperationError::Invalid("dispatch evidence digest"))
-                } else {
-                    let dispatched =
-                        record_dispatch_tx(&mut tx, &claim, dispatch_digest, settled_at).await?;
-                    if let Some(acknowledgement) = acknowledgement_digest {
-                        acknowledge_outbox_tx(&mut tx, &claim, acknowledgement, settled_at).await?;
-                    } else {
-                        mark_indeterminate_tx(
-                            &mut tx,
-                            &claim,
-                            dispatched,
-                            Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN),
-                            settled_at,
-                        )
-                        .await?;
-                    }
-                    Ok(value)
-                }
-            }
-            Ok(DispatchEffect::NotDispatched {
-                value,
-                reason_digest,
-                retry_after,
-            }) => {
-                let retry_ms = validated_retry_ms(reason_digest, retry_after)?;
-                release_not_dispatched_tx(&mut tx, &claim, retry_ms, settled_at).await?;
-                Ok(value)
-            }
-            Ok(DispatchEffect::Indeterminate {
-                value,
-                reason_digest,
-            }) => {
-                mark_indeterminate_tx(&mut tx, &claim, operation, reason_digest, settled_at)
-                    .await?;
-                Ok(value)
-            }
-        };
-        tx.commit().await.map_err(sqlx_error)?;
-        result
     }
 
     pub async fn record_dispatch(
@@ -1331,6 +1266,7 @@ pub struct StandaloneAuthorizedDispatch {
     binding: FinalUseBinding,
     claim: DispatchClaim,
     token: Option<VerifiedUseToken>,
+    dispatch_owner: Arc<()>,
 }
 
 impl StandaloneAuthorizedDispatch {
@@ -1340,18 +1276,6 @@ impl StandaloneAuthorizedDispatch {
 
     pub fn binding(&self) -> &FinalUseBinding {
         &self.binding
-    }
-
-    fn enter<T>(
-        mut self,
-        effect: impl FnOnce(&OperationIntentV1) -> DispatchEffect<T>,
-    ) -> Result<DispatchEffect<T>, DurableOperationError> {
-        let token = self.token.take().ok_or(DurableOperationError::Unavailable(
-            "final-use token already consumed".to_owned(),
-        ))?;
-        self.authority
-            .with_verified_effect(token, &self.binding, || effect(&self.claim.intent))
-            .map_err(DurableOperationError::Authority)
     }
 }
 
@@ -1571,26 +1495,30 @@ async fn require_current_lease(
     )
     .await?
     .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    validate_claim_snapshot(&status, claim, now)?;
+    Ok(status)
+}
+
+fn validate_claim_snapshot(
+    status: &OutboxStatusV1,
+    claim: &DispatchClaim,
+    now: i64,
+) -> Result<(), DurableOperationError> {
     if status.updated_at_unix_ms > to_u64(now)? {
         return Err(DurableOperationError::ClockRollback);
     }
     if status.state != DurableOutboxState::Leased
         || status.worker_id.as_ref() != Some(&claim.worker_id)
         || status.fence != claim.fence
+        || status.intent != claim.intent
         || status.intent.owner_generation != claim.owner_generation
-        || status
-            .lease_until_unix_ms
-            .is_none_or(|until| until <= to_u64(now).unwrap_or(u64::MAX))
+        || status.attempts != claim.attempts
+        || status.lease_until_unix_ms != Some(claim.expires_at_unix_ms)
+        || claim.expires_at_unix_ms <= to_u64(now)?
     {
         return Err(DurableOperationError::StaleLease);
     }
-    // A valid lease must still name the exact durable operation it owns.
-    if status.intent != claim.intent {
-        return Err(DurableOperationError::Conflict(
-            claim.intent.operation_id.clone(),
-        ));
-    }
-    Ok(status)
+    Ok(())
 }
 
 async fn recover_expired_leases_tx(

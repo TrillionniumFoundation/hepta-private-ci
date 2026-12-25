@@ -1293,3 +1293,8 @@ mod tests;
 
 /// Generic UI conversations, separate from Matrix message ingress and Hepta execution plans.
 pub mod chat;
+
+/// Original Source16d Matrix owner, storage and control semantics.
+/// Explicit opt-in; the default Matrix daemon retains its Current contract.
+#[cfg(feature = "source16d-v1")]
+pub mod source16d_v1;

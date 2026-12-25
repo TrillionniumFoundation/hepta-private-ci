@@ -279,3 +279,53 @@ fn missing_drain_socket_retains_connect_context_without_acknowledging() -> TestR
     )?);
     Ok(())
 }
+
+use super::interpret_agent_drain_response;
+
+#[test]
+fn disconnected_drain_transport_does_not_abort_polling_or_acknowledge_drain() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(!interpret_agent_drain_response(
+        &identity,
+        17,
+        Err(std::io::Error::from_raw_os_error(libc::ENOTCONN)),
+    )?);
+    let response = acknowledgement(&identity);
+    assert!(interpret_agent_drain_response(
+        &identity,
+        17,
+        Ok(frame(&response)?),
+    )?);
+    Ok(())
+}
+
+#[test]
+fn drain_permission_failure_still_propagates() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(
+        interpret_agent_drain_response(
+            &identity,
+            17,
+            Err(std::io::ErrorKind::PermissionDenied.into()),
+        )
+        .is_err()
+    );
+    Ok(())
+}
+
+#[test]
+fn malformed_or_wrong_generation_drain_frames_still_reject_source16d() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(exchange(&identity, b"not-json\n".to_vec())?.is_err());
+    assert!(exchange(&identity, b"{}".to_vec())?.is_err());
+    let mut response = acknowledgement(&identity);
+    response.current_generation = 8;
+    assert!(exchange(&identity, frame(&response)?)?.is_err());
+    response.current_generation = 9;
+    response.request_id = 16;
+    assert!(exchange(&identity, frame(&response)?)?.is_err());
+    Ok(())
+}

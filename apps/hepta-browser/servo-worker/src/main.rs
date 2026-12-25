@@ -1,4 +1,3 @@
-use std::cell::Cell;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::collections::HashSet;
@@ -76,10 +75,17 @@ impl EventLoopWaker for Waker {
     }
 }
 
+#[derive(Clone, Debug, Default)]
+struct PageSignals {
+    revision: u64,
+    url: Option<String>,
+    overflowed: bool,
+}
+
 struct Delegate {
     frame_ready: Arc<AtomicBool>,
     allowed_origins: HashSet<String>,
-    load_revision: Rc<Cell<u64>>,
+    page_signals: Rc<RefCell<PageSignals>>,
 }
 
 impl WebViewDelegate for Delegate {
@@ -87,10 +93,18 @@ impl WebViewDelegate for Delegate {
         self.frame_ready.store(true, Ordering::Release);
     }
 
+    fn notify_url_changed(&self, _webview: WebView, url: Url) {
+        self.page_signals.borrow_mut().url = Some(url.to_string());
+    }
+
     fn notify_load_status_changed(&self, _webview: WebView, status: LoadStatus) {
-        if status == LoadStatus::Started {
-            self.load_revision
-                .set(self.load_revision.get().saturating_add(1));
+        if !matches!(status, LoadStatus::Started) {
+            return;
+        }
+        let mut signals = self.page_signals.borrow_mut();
+        match signals.revision.checked_add(1) {
+            Some(revision) if revision <= MAX_SAFE_INTEGER => signals.revision = revision,
+            _ => signals.overflowed = true,
         }
     }
 
@@ -109,90 +123,181 @@ impl WebViewDelegate for Delegate {
     }
 }
 
-#[derive(Clone)]
-struct StoredOperation {
-    payload_digest: String,
-    terminal: Option<(String, String)>,
-    pending_navigation: Option<PendingNavigation>,
-}
-
-#[derive(Clone)]
-struct PendingNavigation {
-    page_generation: u64,
-    load_revision: u64,
-    target: Url,
-}
-
-#[derive(Debug, PartialEq, Eq)]
-enum NavigationObservation {
-    Waiting,
-    MatchingDocument,
-    Superseded,
-    DifferentDocument,
-}
-
-impl PendingNavigation {
-    fn observe(
-        &self,
-        current_generation: u64,
-        load_revision: u64,
-        current_document: Option<&Url>,
-        complete: bool,
-    ) -> NavigationObservation {
-        if current_generation > self.page_generation || load_revision > self.load_revision {
-            NavigationObservation::Superseded
-        } else if current_generation < self.page_generation
-            || load_revision < self.load_revision
-            || !complete
-        {
-            NavigationObservation::Waiting
-        } else if current_document == Some(&self.target) {
-            NavigationObservation::MatchingDocument
-        } else {
-            NavigationObservation::DifferentDocument
-        }
-    }
-}
-
+#[derive(Clone, Debug, Eq, PartialEq)]
 struct DocumentIdentity {
-    url: Url,
-    origin: String,
     page_generation: u64,
-    digest: String,
+    document_digest: String,
+    url: String,
+    origin: String,
 }
 
 impl DocumentIdentity {
-    fn new(url: Url, page_generation: u64, load_revision: u64) -> Option<Self> {
-        let origin = origin(&url)?;
-        let digest = sha256_hex(format!("{url}\0{page_generation}\0{load_revision}").as_bytes());
+    fn from_url(page_generation: u64, url: &Url) -> Option<Self> {
+        let origin = origin(url)?;
+        let canonical_url = url.to_string();
+        let document_digest = sha256_hex(
+            format!("hepta.browser.document.v1\0{page_generation}\0{canonical_url}\0{origin}")
+                .as_bytes(),
+        );
         Some(Self {
-            url,
-            origin,
             page_generation,
-            digest,
+            document_digest,
+            url: canonical_url,
+            origin,
         })
-    }
-
-    fn matches(&self, payload: &Value) -> bool {
-        payload.get("pageGeneration").and_then(Value::as_u64) == Some(self.page_generation)
-            && payload.get("documentDigest").and_then(Value::as_str) == Some(self.digest.as_str())
     }
 }
 
-// Only the private initial state may navigate without an observed document.
-fn navigation_source_matches(
-    page_generation: u64,
-    document: Option<&DocumentIdentity>,
-    payload: &Value,
-) -> bool {
-    match document {
-        Some(document) => document.matches(payload),
-        None => {
-            page_generation == 0
-                && payload.get("pageGeneration").and_then(Value::as_u64) == Some(0)
-                && payload.get("documentDigest").is_some_and(Value::is_null)
+#[derive(Clone, Debug, Eq, PartialEq)]
+enum OperationBinding {
+    Navigate {
+        source_page_generation: u64,
+        source_document_digest: Option<String>,
+        target_page_generation: u64,
+        target_url: String,
+    },
+    DocumentAction {
+        source: DocumentIdentity,
+        action: String,
+    },
+    Rejected {
+        action: String,
+        reason: String,
+    },
+}
+
+impl OperationBinding {
+    fn digest_material(&self) -> String {
+        match self {
+            Self::Navigate {
+                source_page_generation,
+                source_document_digest,
+                target_page_generation,
+                target_url,
+            } => format!(
+                "navigate\0{source_page_generation}\0{}\0{target_page_generation}\0{target_url}",
+                source_document_digest.as_deref().unwrap_or("<bootstrap>"),
+            ),
+            Self::DocumentAction { source, action } => format!(
+                "document\0{action}\0{}\0{}\0{}",
+                source.page_generation, source.document_digest, source.url,
+            ),
+            Self::Rejected { action, reason } => format!("rejected\0{action}\0{reason}"),
         }
     }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+struct TerminalReceipt {
+    status: String,
+    outcome_digest: String,
+    reason: String,
+    observed_page_generation: u64,
+    observed_document_digest: Option<String>,
+}
+
+#[derive(Clone)]
+struct StoredOperation {
+    payload_digest: String,
+    binding: OperationBinding,
+    terminal: Option<TerminalReceipt>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum NavigationDecision {
+    Indeterminate,
+    Succeeded,
+    FailedSuperseded,
+    FailedTargetMismatch,
+}
+
+fn navigation_decision(
+    current_page_generation: u64,
+    current_url: Option<&str>,
+    load_complete: bool,
+    target_page_generation: u64,
+    target_url: &str,
+) -> NavigationDecision {
+    if current_page_generation > target_page_generation {
+        return NavigationDecision::FailedSuperseded;
+    }
+    if current_page_generation < target_page_generation || !load_complete {
+        return NavigationDecision::Indeterminate;
+    }
+    if current_url != Some(target_url) {
+        return NavigationDecision::FailedTargetMismatch;
+    }
+    NavigationDecision::Succeeded
+}
+
+fn source_document_matches(
+    current: Option<&DocumentIdentity>,
+    page_generation: u64,
+    document_digest: Option<&str>,
+) -> bool {
+    match (current, page_generation, document_digest) {
+        (None, 0, None) => true,
+        (Some(current), generation, Some(digest)) => {
+            generation == current.page_generation && digest == current.document_digest.as_str()
+        }
+        _ => false,
+    }
+}
+
+fn advanced_page_generation(
+    page_generation: u64,
+    seen_signal_revision: u64,
+    signals: &PageSignals,
+) -> Result<u64, String> {
+    if signals.overflowed || signals.revision > MAX_SAFE_INTEGER {
+        return Err("page signal revision exhausted".to_string());
+    }
+    if signals.revision < seen_signal_revision {
+        return Err("page signal revision regressed".to_string());
+    }
+    page_generation
+        .checked_add(signals.revision - seen_signal_revision)
+        .filter(|value| *value <= MAX_SAFE_INTEGER)
+        .ok_or_else(|| "page generation exhausted".to_string())
+}
+
+fn navigation_destination_rejection(
+    allowed_origins: &HashSet<String>,
+    target_origin: &str,
+    payload: &Value,
+) -> Option<&'static str> {
+    if !allowed_origins.contains(target_origin) {
+        Some("origin_not_allowed")
+    } else if payload.get("destinationOrigin").and_then(Value::as_str) != Some(target_origin) {
+        Some("destination_origin_does_not_match_navigation")
+    } else {
+        None
+    }
+}
+
+fn admit_document_identity(
+    current_page_generation: u64,
+    current_document: Option<&DocumentIdentity>,
+    payload: &Value,
+    allow_bootstrap: bool,
+) -> Result<Option<DocumentIdentity>, String> {
+    let page_generation = non_negative_u64_field(payload, "pageGeneration")?;
+    let document_digest = optional_string_field(payload, "documentDigest")?;
+    if page_generation == 0 {
+        if !allow_bootstrap || document_digest.is_some() {
+            return Err("bootstrap document identity is not permitted for this action".to_string());
+        }
+        if current_page_generation != 0 || current_document.is_some() {
+            return Err("bootstrap navigation raced a live document".to_string());
+        }
+        return Ok(None);
+    }
+    let document_digest = document_digest
+        .ok_or_else(|| "documentDigest is required for a live document".to_string())?;
+    if !source_document_matches(current_document, page_generation, Some(document_digest)) {
+        return Err("source document identity is stale".to_string());
+    }
+    Ok(current_document.cloned())
 }
 
 struct Browser {
@@ -201,9 +306,11 @@ struct Browser {
     webview: WebView,
     frame_ready: Arc<AtomicBool>,
     allowed_origins: HashSet<String>,
+    page_signals: Rc<RefCell<PageSignals>>,
+    seen_signal_revision: u64,
+    seen_url: Option<String>,
     page_generation: u64,
-    load_revision: Rc<Cell<u64>>,
-    requested_load_revision: u64,
+    document: Option<DocumentIdentity>,
     operations: HashMap<String, StoredOperation>,
 }
 
@@ -221,11 +328,11 @@ impl Browser {
             .build();
         servo.setup_logging();
         let frame_ready = Arc::new(AtomicBool::new(false));
-        let load_revision = Rc::new(Cell::new(0));
+        let page_signals = Rc::new(RefCell::new(PageSignals::default()));
         let delegate = Rc::new(Delegate {
             frame_ready: frame_ready.clone(),
             allowed_origins: allowed_origins.clone(),
-            load_revision: load_revision.clone(),
+            page_signals: page_signals.clone(),
         });
         let webview = WebViewBuilder::new(&servo, context.clone())
             .url(Url::parse("about:blank").expect("literal about:blank is valid"))
@@ -237,23 +344,30 @@ impl Browser {
             webview,
             frame_ready,
             allowed_origins,
+            page_signals,
+            seen_signal_revision: 0,
+            seen_url: None,
             page_generation: 0,
-            load_revision,
-            requested_load_revision: 0,
+            document: None,
             operations: HashMap::new(),
         };
+        browser.pump_raw();
         let deadline = Instant::now() + Duration::from_secs(5);
-        while !browser.current_load_is_complete() {
-            browser.pump();
-            if Instant::now() >= deadline && !browser.current_load_is_complete() {
+        while browser.webview.load_status() != LoadStatus::Complete {
+            browser.pump_raw();
+            if Instant::now() >= deadline && browser.webview.load_status() != LoadStatus::Complete {
                 return Err("initial WebView document did not finish loading".to_string());
             }
             thread::sleep(Duration::from_millis(2));
         }
+        // Initial about:blank loading is not an authorized page generation.
+        let initial = browser.page_signals.borrow().clone();
+        browser.seen_signal_revision = initial.revision;
+        browser.seen_url = initial.url;
         Ok(browser)
     }
 
-    fn pump(&mut self) {
+    fn pump_raw(&mut self) {
         self.servo.spin_event_loop();
         if self.frame_ready.swap(false, Ordering::AcqRel) {
             self.webview.paint();
@@ -261,46 +375,64 @@ impl Browser {
         }
     }
 
-    fn current_url(&self) -> Result<Url, String> {
-        self.webview
-            .url()
-            .ok_or_else(|| "WebView has no current URL".to_string())
+    fn pump(&mut self) -> Result<(), String> {
+        self.pump_raw();
+        self.sync_document_identity()
     }
 
-    fn current_load_is_complete(&self) -> bool {
-        self.load_revision.get() >= self.requested_load_revision
-            && self.webview.load_status() == LoadStatus::Complete
-    }
-
-    fn current_document(&self) -> Result<DocumentIdentity, String> {
-        if self.page_generation == 0 || !self.current_load_is_complete() {
-            return Err("no authorized web document has been loaded".to_string());
+    fn sync_document_identity(&mut self) -> Result<(), String> {
+        let signals = self.page_signals.borrow().clone();
+        let revision_advanced = signals.revision > self.seen_signal_revision;
+        self.page_generation =
+            advanced_page_generation(self.page_generation, self.seen_signal_revision, &signals)?;
+        if revision_advanced {
+            self.seen_signal_revision = signals.revision;
         }
-        DocumentIdentity::new(
-            self.current_url()?,
-            self.page_generation,
-            self.load_revision.get(),
-        )
-        .ok_or_else(|| "current document has no HTTP(S) origin".to_string())
+        let url_changed = signals.url != self.seen_url;
+        if url_changed {
+            self.seen_url = signals.url.clone();
+        }
+        if self.page_generation == 0 {
+            self.document = None;
+        } else if revision_advanced || url_changed {
+            self.document = signals
+                .url
+                .as_deref()
+                .and_then(|value| Url::parse(value).ok())
+                .and_then(|url| DocumentIdentity::from_url(self.page_generation, &url));
+        }
+        Ok(())
     }
 
     fn observe(&mut self) -> Result<Value, String> {
-        self.pump();
-        let document = self.current_document()?;
+        self.pump()?;
+        if self.webview.load_status() != LoadStatus::Complete {
+            return Err("current document has not reached load-complete".to_string());
+        }
+        let document = self
+            .document
+            .as_ref()
+            .ok_or_else(|| "no authorized web document has been loaded".to_string())?;
         Ok(json!({
             "pageGeneration": document.page_generation,
-            "documentDigest": document.digest,
+            "documentDigest": document.document_digest,
             "origin": document.origin,
         }))
     }
 
     fn dispatch(&mut self, frame: &Frame) -> Result<Value, String> {
-        let operation_id = string_field(&frame.payload, "operationId")?;
-        if let Some(prior) = self.operations.get(operation_id) {
+        self.pump()?;
+        let operation_id = string_field(&frame.payload, "operationId")?.to_string();
+        if let Some(prior) = self.operations.get(&operation_id) {
             if prior.payload_digest != frame.payload_digest {
                 return Err("operation identity was reused with changed worker payload".to_string());
             }
-            return Ok(stored_receipt(prior));
+            return Ok(operation_receipt(
+                &operation_id,
+                prior,
+                self.page_generation,
+                self.document.as_ref(),
+            ));
         }
         let action = frame
             .payload
@@ -310,150 +442,230 @@ impl Browser {
         let kind = action
             .get("kind")
             .and_then(Value::as_str)
-            .ok_or_else(|| "typedAction.kind must be a string".to_string())?;
-        let (receipt, pending_navigation) = match kind {
-            "navigate" => self.navigate(action, &frame.payload)?,
-            "click" => (
-                self.fixed_script(fixed_click(action)?, kind, &frame.payload)?,
-                None,
-            ),
-            "type" => (
-                self.fixed_script(fixed_type(action)?, kind, &frame.payload)?,
-                None,
-            ),
-            "focus" => (
-                self.fixed_script(fixed_focus(action)?, kind, &frame.payload)?,
-                None,
-            ),
-            "scroll" => (
-                self.fixed_script(fixed_scroll(action)?, kind, &frame.payload)?,
-                None,
-            ),
-            "wait" => (self.wait(action)?, None),
-            "credential" | "upload" | "download" => {
-                (failed(kind, "capability_not_connected"), None)
+            .ok_or_else(|| "typedAction.kind must be a string".to_string())?
+            .to_string();
+        let allow_bootstrap = kind == "navigate";
+        let source = match self.admit_source_document(&frame.payload, allow_bootstrap) {
+            Ok(source) => source,
+            Err(reason) => {
+                self.operations.insert(
+                    operation_id.clone(),
+                    StoredOperation {
+                        payload_digest: frame.payload_digest.clone(),
+                        binding: OperationBinding::Rejected {
+                            action: kind,
+                            reason: reason.clone(),
+                        },
+                        terminal: None,
+                    },
+                );
+                return self.finish_operation(&operation_id, "failed", &reason);
             }
-            _ => return Err("typedAction.kind is not registered by worker".to_string()),
         };
+
+        if kind == "navigate" {
+            let target = action
+                .get("url")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "navigate.url must be a string".to_string())?;
+            let url =
+                Url::parse(target).map_err(|error| format!("navigate URL invalid: {error}"))?;
+            let target_origin =
+                origin(&url).ok_or_else(|| "navigate URL must use HTTP(S)".to_string())?;
+            let rejection = navigation_destination_rejection(
+                &self.allowed_origins,
+                &target_origin,
+                &frame.payload,
+            )
+            .or_else(|| {
+                (self.webview.load_status() != LoadStatus::Complete)
+                    .then_some("navigation_in_progress")
+            });
+            if let Some(reason) = rejection {
+                self.operations.insert(
+                    operation_id.clone(),
+                    StoredOperation {
+                        payload_digest: frame.payload_digest.clone(),
+                        binding: OperationBinding::Rejected {
+                            action: kind,
+                            reason: reason.to_string(),
+                        },
+                        terminal: None,
+                    },
+                );
+                return self.finish_operation(&operation_id, "failed", reason);
+            }
+            let target_page_generation = self
+                .page_generation
+                .checked_add(1)
+                .filter(|value| *value <= MAX_SAFE_INTEGER)
+                .ok_or_else(|| "page generation exhausted".to_string())?;
+            self.operations.insert(
+                operation_id.clone(),
+                StoredOperation {
+                    payload_digest: frame.payload_digest.clone(),
+                    binding: OperationBinding::Navigate {
+                        source_page_generation: source
+                            .as_ref()
+                            .map_or(0, |value| value.page_generation),
+                        source_document_digest: source
+                            .as_ref()
+                            .map(|value| value.document_digest.clone()),
+                        target_page_generation,
+                        target_url: url.to_string(),
+                    },
+                    terminal: None,
+                },
+            );
+            self.webview.load(url);
+            self.pump()?;
+            return self.settle_navigation(&operation_id);
+        }
+
+        let source =
+            source.ok_or_else(|| "document action cannot use bootstrap identity".to_string())?;
+        let destination_origin = string_field(&frame.payload, "destinationOrigin")?;
+        if destination_origin != source.origin {
+            self.operations.insert(
+                operation_id.clone(),
+                StoredOperation {
+                    payload_digest: frame.payload_digest.clone(),
+                    binding: OperationBinding::Rejected {
+                        action: kind,
+                        reason: "destination_origin_does_not_match_current_document".to_string(),
+                    },
+                    terminal: None,
+                },
+            );
+            return self.finish_operation(
+                &operation_id,
+                "failed",
+                "destination_origin_does_not_match_current_document",
+            );
+        }
+        if kind != "wait" && self.webview.load_status() != LoadStatus::Complete {
+            self.operations.insert(
+                operation_id.clone(),
+                StoredOperation {
+                    payload_digest: frame.payload_digest.clone(),
+                    binding: OperationBinding::Rejected {
+                        action: kind,
+                        reason: "no_loaded_document".to_string(),
+                    },
+                    terminal: None,
+                },
+            );
+            return self.finish_operation(&operation_id, "failed", "no_loaded_document");
+        }
         self.operations.insert(
-            operation_id.to_string(),
+            operation_id.clone(),
             StoredOperation {
                 payload_digest: frame.payload_digest.clone(),
-                terminal: terminal_outcome(&receipt),
-                pending_navigation,
+                binding: OperationBinding::DocumentAction {
+                    source: source.clone(),
+                    action: kind.clone(),
+                },
+                terminal: None,
             },
         );
-        Ok(receipt)
-    }
-
-    fn navigate(
-        &mut self,
-        action: &Map<String, Value>,
-        payload: &Value,
-    ) -> Result<(Value, Option<PendingNavigation>), String> {
-        let target = action
-            .get("url")
-            .and_then(Value::as_str)
-            .ok_or_else(|| "navigate.url must be a string".to_string())?;
-        let url = Url::parse(target).map_err(|error| format!("navigate URL invalid: {error}"))?;
-        let target_origin =
-            origin(&url).ok_or_else(|| "navigate URL must use HTTP(S)".to_string())?;
-        if !self.allowed_origins.contains(&target_origin) {
-            return Ok((failed("navigate", "origin_not_allowed"), None));
-        }
-        if payload.get("destinationOrigin").and_then(Value::as_str) != Some(target_origin.as_str())
-        {
-            return Ok((
-                failed("navigate", "destination_origin_does_not_match_navigation"),
-                None,
-            ));
-        }
-        self.pump();
-        if !self.current_load_is_complete() {
-            return Ok((failed("navigate", "navigation_in_progress"), None));
-        }
-        let document = self
-            .current_document()
-            .ok()
-            .filter(|document| self.allowed_origins.contains(&document.origin));
-        if !navigation_source_matches(self.page_generation, document.as_ref(), payload) {
-            return Ok((
-                failed("navigate", "source_document_identity_mismatch"),
-                None,
-            ));
-        }
-        let load_revision = self
-            .load_revision
-            .get()
-            .checked_add(1)
-            .ok_or_else(|| "load revision exhausted".to_string())?;
-        self.page_generation = self
-            .page_generation
-            .checked_add(1)
-            .ok_or_else(|| "page generation exhausted".to_string())?;
-        let navigation = PendingNavigation {
-            page_generation: self.page_generation,
-            load_revision,
-            target: url.clone(),
-        };
-        self.requested_load_revision = load_revision;
-        self.webview.load(url);
-        self.pump();
-        let receipt = self.observe_navigation(&navigation);
-        let pending = terminal_outcome(&receipt).is_none().then_some(navigation);
-        Ok((receipt, pending))
-    }
-
-    fn observe_navigation(&self, navigation: &PendingNavigation) -> Value {
-        let observed = self.current_url().ok();
-        match navigation.observe(
-            self.page_generation,
-            self.load_revision.get(),
-            observed.as_ref(),
-            self.webview.load_status() == LoadStatus::Complete,
-        ) {
-            NavigationObservation::Waiting => json!({"terminalObserved": false}),
-            NavigationObservation::MatchingDocument => {
-                succeeded("navigate", &self.outcome_digest("navigate"))
+        match kind.as_str() {
+            "click" => self.execute_fixed_action(
+                &operation_id,
+                &source,
+                fixed_click(action, &source.url)?,
+                "click",
+            ),
+            "type" => self.execute_fixed_action(
+                &operation_id,
+                &source,
+                fixed_type(action, &source.url)?,
+                "type",
+            ),
+            "focus" => self.execute_fixed_action(
+                &operation_id,
+                &source,
+                fixed_focus(action, &source.url)?,
+                "focus",
+            ),
+            "scroll" => self.execute_fixed_action(
+                &operation_id,
+                &source,
+                fixed_scroll(action, &source.url)?,
+                "scroll",
+            ),
+            "wait" => self.wait(&operation_id, &source, action),
+            "credential" | "upload" | "download" => {
+                self.finish_operation(&operation_id, "failed", "capability_not_connected")
             }
-            NavigationObservation::Superseded => failed("navigate", "navigation_superseded"),
-            NavigationObservation::DifferentDocument => failed("navigate", "target_not_observed"),
+            _ => Err("typedAction.kind is not registered by worker".to_string()),
         }
     }
 
-    fn fixed_script(
+    fn admit_source_document(
+        &self,
+        payload: &Value,
+        allow_bootstrap: bool,
+    ) -> Result<Option<DocumentIdentity>, String> {
+        let document = admit_document_identity(
+            self.page_generation,
+            self.document.as_ref(),
+            payload,
+            allow_bootstrap,
+        )?;
+        if document
+            .as_ref()
+            .is_some_and(|document| !self.allowed_origins.contains(&document.origin))
+        {
+            return Err("source_document_origin_not_allowed".to_string());
+        }
+        Ok(document)
+    }
+    fn execute_fixed_action(
         &mut self,
+        operation_id: &str,
+        source: &DocumentIdentity,
         script: String,
         action: &str,
-        payload: &Value,
     ) -> Result<Value, String> {
-        self.pump();
-        let Ok(document) = self.current_document() else {
-            return Ok(failed(action, "no_loaded_document"));
-        };
-        if !document.matches(payload) {
-            return Ok(failed(action, "source_document_identity_mismatch"));
+        if !source_document_matches(
+            self.document.as_ref(),
+            source.page_generation,
+            Some(&source.document_digest),
+        ) {
+            return self.finish_operation(
+                operation_id,
+                "failed",
+                "source_document_changed_before_action",
+            );
         }
-        if payload.get("destinationOrigin").and_then(Value::as_str)
-            != Some(document.origin.as_str())
-            || !self.allowed_origins.contains(&document.origin)
-        {
-            return Ok(failed(
-                action,
-                "destination_origin_does_not_match_current_document",
-            ));
+        let matched = self.evaluate_bool(script, Duration::from_secs(5))?;
+        self.pump()?;
+        if !source_document_matches(
+            self.document.as_ref(),
+            source.page_generation,
+            Some(&source.document_digest),
+        ) {
+            return self.finish_operation(
+                operation_id,
+                "failed",
+                "source_document_changed_during_action",
+            );
         }
-        let script = bind_fixed_script(&script, &document.url)?;
-        if self.evaluate_bool(script, Duration::from_secs(5))? {
-            Ok(succeeded(action, &self.outcome_digest(action)))
+        if matched {
+            self.finish_operation(operation_id, "succeeded", action)
         } else {
-            Ok(failed(action, "target_not_found_or_not_actionable"))
+            self.finish_operation(operation_id, "failed", "target_not_found_or_not_actionable")
         }
     }
 
-    fn wait(&mut self, action: &Map<String, Value>) -> Result<Value, String> {
+    fn wait(
+        &mut self,
+        operation_id: &str,
+        source: &DocumentIdentity,
+        action: &Map<String, Value>,
+    ) -> Result<Value, String> {
         if action.get("condition").and_then(Value::as_str) != Some("load-complete") {
-            return Ok(failed("wait", "condition_not_registered"));
+            return self.finish_operation(operation_id, "failed", "condition_not_registered");
         }
         let timeout_ms = action
             .get("timeoutMs")
@@ -462,12 +674,27 @@ impl Browser {
             .min(120_000);
         let deadline = Instant::now() + Duration::from_millis(timeout_ms);
         loop {
-            self.pump();
-            if self.current_load_is_complete() {
-                return Ok(succeeded("wait", &self.outcome_digest("wait")));
+            self.pump()?;
+            if !source_document_matches(
+                self.document.as_ref(),
+                source.page_generation,
+                Some(&source.document_digest),
+            ) {
+                return self.finish_operation(
+                    operation_id,
+                    "failed",
+                    "source_document_changed_during_wait",
+                );
+            }
+            if self.webview.load_status() == LoadStatus::Complete {
+                return self.finish_operation(operation_id, "succeeded", "wait_load_complete");
             }
             if Instant::now() >= deadline {
-                return Ok(failed("wait", "load_not_complete_before_timeout"));
+                return self.finish_operation(
+                    operation_id,
+                    "failed",
+                    "load_not_complete_before_timeout",
+                );
             }
             thread::sleep(Duration::from_millis(2));
         }
@@ -481,7 +708,7 @@ impl Browser {
         });
         let deadline = Instant::now() + timeout;
         loop {
-            self.pump();
+            self.pump()?;
             if let Some(value) = result.borrow_mut().take() {
                 return match value {
                     Ok(JSValue::Boolean(value)) => Ok(value),
@@ -497,47 +724,194 @@ impl Browser {
     }
 
     fn reconcile(&mut self, frame: &Frame) -> Result<Value, String> {
-        let operation_id = string_field(&frame.payload, "operationId")?;
+        self.pump()?;
+        let operation_id = string_field(&frame.payload, "operationId")?.to_string();
         let prior = self
             .operations
-            .get(operation_id)
+            .get(&operation_id)
             .cloned()
             .ok_or_else(|| "operation is unknown to worker".to_string())?;
         if prior.payload_digest != frame.payload_digest {
             return Err("reconciliation payload drifted from dispatch".to_string());
         }
-        let Some(navigation) = prior.pending_navigation.as_ref() else {
-            return Ok(stored_receipt(&prior));
-        };
-        self.pump();
-        let receipt = self.observe_navigation(navigation);
-        if let Some(terminal) = terminal_outcome(&receipt) {
-            let stored = self
-                .operations
-                .get_mut(operation_id)
-                .ok_or_else(|| "operation disappeared during reconciliation".to_string())?;
-            stored.terminal = Some(terminal);
-            stored.pending_navigation = None;
+        if prior.terminal.is_some() {
+            return Ok(operation_receipt(
+                &operation_id,
+                &prior,
+                self.page_generation,
+                self.document.as_ref(),
+            ));
         }
-        Ok(receipt)
+        match prior.binding {
+            OperationBinding::Navigate { .. } => self.settle_navigation(&operation_id),
+            OperationBinding::DocumentAction { ref source, .. } => {
+                if !source_document_matches(
+                    self.document.as_ref(),
+                    source.page_generation,
+                    Some(&source.document_digest),
+                ) {
+                    self.finish_operation(
+                        &operation_id,
+                        "failed",
+                        "source_document_changed_before_terminal_observation",
+                    )
+                } else {
+                    Ok(operation_receipt(
+                        &operation_id,
+                        &prior,
+                        self.page_generation,
+                        self.document.as_ref(),
+                    ))
+                }
+            }
+            OperationBinding::Rejected { ref reason, .. } => {
+                self.finish_operation(&operation_id, "failed", reason)
+            }
+        }
     }
 
-    fn outcome_digest(&self, action: &str) -> String {
-        let url = self
-            .webview
-            .url()
-            .map(|value| value.to_string())
-            .unwrap_or_else(|| "<none>".to_string());
-        sha256_hex(
+    fn settle_navigation(&mut self, operation_id: &str) -> Result<Value, String> {
+        self.pump()?;
+        let prior = self
+            .operations
+            .get(operation_id)
+            .cloned()
+            .ok_or_else(|| "operation is unknown to worker".to_string())?;
+        let (target_page_generation, target_url) = match &prior.binding {
+            OperationBinding::Navigate {
+                target_page_generation,
+                target_url,
+                ..
+            } => (*target_page_generation, target_url.as_str()),
+            _ => return Err("operation is not a navigation".to_string()),
+        };
+        let decision = navigation_decision(
+            self.page_generation,
+            self.document.as_ref().map(|value| value.url.as_str()),
+            self.webview.load_status() == LoadStatus::Complete,
+            target_page_generation,
+            target_url,
+        );
+        match decision {
+            NavigationDecision::Indeterminate => Ok(operation_receipt(
+                operation_id,
+                &prior,
+                self.page_generation,
+                self.document.as_ref(),
+            )),
+            NavigationDecision::Succeeded => {
+                self.finish_operation(operation_id, "succeeded", "navigation_target_complete")
+            }
+            NavigationDecision::FailedSuperseded => self.finish_operation(
+                operation_id,
+                "failed",
+                "navigation_superseded_by_newer_document",
+            ),
+            NavigationDecision::FailedTargetMismatch => self.finish_operation(
+                operation_id,
+                "failed",
+                "navigation_completed_at_different_document",
+            ),
+        }
+    }
+
+    fn finish_operation(
+        &mut self,
+        operation_id: &str,
+        status: &str,
+        reason: &str,
+    ) -> Result<Value, String> {
+        let prior = self
+            .operations
+            .get(operation_id)
+            .cloned()
+            .ok_or_else(|| "operation is unknown to worker".to_string())?;
+        if prior.terminal.is_some() {
+            return Ok(operation_receipt(
+                operation_id,
+                &prior,
+                self.page_generation,
+                self.document.as_ref(),
+            ));
+        }
+        let observed_document_digest = self
+            .document
+            .as_ref()
+            .map(|value| value.document_digest.clone());
+        let outcome_digest = sha256_hex(
             format!(
-                "{}\0{}\0{:?}\0{}",
-                action,
-                url,
-                self.webview.load_status(),
-                self.page_generation
+                "hepta.browser.operation-outcome.v1\0{operation_id}\0{}\0{}\0{status}\0{reason}\0{}\0{}",
+                prior.payload_digest,
+                prior.binding.digest_material(),
+                self.page_generation,
+                observed_document_digest.as_deref().unwrap_or("<none>"),
             )
             .as_bytes(),
-        )
+        );
+        let terminal = TerminalReceipt {
+            status: status.to_string(),
+            outcome_digest,
+            reason: reason.to_string(),
+            observed_page_generation: self.page_generation,
+            observed_document_digest,
+        };
+        self.operations
+            .get_mut(operation_id)
+            .expect("operation exists while terminal receipt is stored")
+            .terminal = Some(terminal);
+        let stored = self
+            .operations
+            .get(operation_id)
+            .expect("operation exists after terminal receipt is stored");
+        Ok(operation_receipt(
+            operation_id,
+            stored,
+            self.page_generation,
+            self.document.as_ref(),
+        ))
+    }
+}
+
+fn operation_receipt(
+    operation_id: &str,
+    stored: &StoredOperation,
+    current_page_generation: u64,
+    current_document: Option<&DocumentIdentity>,
+) -> Value {
+    match &stored.terminal {
+        Some(terminal) => json!({
+            "terminalObserved": true,
+            "status": terminal.status,
+            "outcomeDigest": terminal.outcome_digest,
+            "terminalReason": terminal.reason,
+            "operationId": operation_id,
+            "operationPayloadDigest": stored.payload_digest,
+            "observedPageGeneration": terminal.observed_page_generation,
+            "observedDocumentDigest": terminal.observed_document_digest,
+        }),
+        None => json!({
+            "terminalObserved": false,
+            "operationId": operation_id,
+            "operationPayloadDigest": stored.payload_digest,
+            "observedPageGeneration": current_page_generation,
+            "observedDocumentDigest": current_document.map(|value| value.document_digest.clone()),
+        }),
+    }
+}
+
+fn non_negative_u64_field(value: &Value, name: &str) -> Result<u64, String> {
+    value
+        .get(name)
+        .and_then(Value::as_u64)
+        .filter(|number| *number <= MAX_SAFE_INTEGER)
+        .ok_or_else(|| format!("{name} must be a non-negative safe integer"))
+}
+
+fn optional_string_field<'a>(value: &'a Value, name: &str) -> Result<Option<&'a str>, String> {
+    match value.get(name) {
+        Some(Value::Null) => Ok(None),
+        Some(Value::String(text)) => Ok(Some(text)),
+        _ => Err(format!("{name} must be a string or null")),
     }
 }
 
@@ -569,7 +943,7 @@ fn run() -> Result<(), String> {
         match receiver.recv_timeout(Duration::from_millis(5)) {
             Ok(HostEvent::Wake) | Err(mpsc::RecvTimeoutError::Timeout) => {
                 if let Some(browser) = browser.as_mut() {
-                    browser.pump();
+                    browser.pump()?;
                 }
             }
             Err(mpsc::RecvTimeoutError::Disconnected) | Ok(HostEvent::Eof) => return Ok(()),
@@ -790,75 +1164,32 @@ fn origin(url: &Url) -> Option<String> {
     matches!(url.scheme(), "http" | "https").then(|| url.origin().ascii_serialization())
 }
 
-fn terminal_outcome(receipt: &Value) -> Option<(String, String)> {
-    if receipt.get("terminalObserved").and_then(Value::as_bool) != Some(true) {
-        return None;
-    }
-    let status = receipt.get("status")?.as_str()?;
-    let digest = receipt.get("outcomeDigest")?.as_str()?;
-    Some((status.to_owned(), digest.to_owned()))
-}
-
-fn stored_receipt(value: &StoredOperation) -> Value {
-    match &value.terminal {
-        Some((status, outcome)) => json!({
-            "terminalObserved": true,
-            "status": status,
-            "outcomeDigest": outcome,
-        }),
-        None => json!({"terminalObserved": false}),
-    }
-}
-
-fn succeeded(action: &str, digest: &str) -> Value {
-    json!({
-        "terminalObserved": true,
-        "status": "succeeded",
-        "outcomeDigest": digest,
-        "action": action,
-    })
-}
-
-fn failed(action: &str, reason: &str) -> Value {
-    json!({
-        "terminalObserved": true,
-        "status": "failed",
-        "outcomeDigest": sha256_hex(format!("failed\0{action}\0{reason}").as_bytes()),
-        "action": action,
-    })
-}
-
-fn bind_fixed_script(script: &str, expected_url: &Url) -> Result<String, String> {
-    let expected_url =
-        serde_json::to_string(expected_url.as_str()).map_err(|error| error.to_string())?;
-    Ok(format!(
-        "(()=>{{if(location.href!=={expected_url})return false;return {script};}})()"
-    ))
-}
-
-fn fixed_click(action: &Map<String, Value>) -> Result<String, String> {
+fn fixed_click(action: &Map<String, Value>, expected_url: &str) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
+    let expected_url = serde_json::to_string(expected_url).map_err(|error| error.to_string())?;
     Ok(format!(
-        "(()=>{{const e=document.querySelector({selector});if(!e)return false;e.click();return true;}})()"
+        "(()=>{{if(location.href!=={expected_url})return false;const e=document.querySelector({selector});if(!e)return false;e.click();return true;}})()"
     ))
 }
 
-fn fixed_focus(action: &Map<String, Value>) -> Result<String, String> {
+fn fixed_focus(action: &Map<String, Value>, expected_url: &str) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
+    let expected_url = serde_json::to_string(expected_url).map_err(|error| error.to_string())?;
     Ok(format!(
-        "(()=>{{const e=document.querySelector({selector});if(!e)return false;e.focus();return true;}})()"
+        "(()=>{{if(location.href!=={expected_url})return false;const e=document.querySelector({selector});if(!e)return false;e.focus();return true;}})()"
     ))
 }
 
-fn fixed_type(action: &Map<String, Value>) -> Result<String, String> {
+fn fixed_type(action: &Map<String, Value>, expected_url: &str) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
     let text = json_string(action, "text")?;
+    let expected_url = serde_json::to_string(expected_url).map_err(|error| error.to_string())?;
     Ok(format!(
-        "(()=>{{const e=document.querySelector({selector});if(!e||!(\"value\" in e))return false;e.focus();e.value={text};e.dispatchEvent(new Event(\"input\",{{bubbles:true}}));e.dispatchEvent(new Event(\"change\",{{bubbles:true}}));return true;}})()"
+        "(()=>{{if(location.href!=={expected_url})return false;const e=document.querySelector({selector});if(!e||!(\"value\" in e))return false;e.focus();e.value={text};e.dispatchEvent(new Event(\"input\",{{bubbles:true}}));e.dispatchEvent(new Event(\"change\",{{bubbles:true}}));return true;}})()"
     ))
 }
 
-fn fixed_scroll(action: &Map<String, Value>) -> Result<String, String> {
+fn fixed_scroll(action: &Map<String, Value>, expected_url: &str) -> Result<String, String> {
     let x = action
         .get("deltaX")
         .and_then(Value::as_i64)
@@ -867,7 +1198,10 @@ fn fixed_scroll(action: &Map<String, Value>) -> Result<String, String> {
         .get("deltaY")
         .and_then(Value::as_i64)
         .ok_or_else(|| "scroll.deltaY must be an integer".to_string())?;
-    Ok(format!("(()=>{{window.scrollBy({x},{y});return true;}})()"))
+    let expected_url = serde_json::to_string(expected_url).map_err(|error| error.to_string())?;
+    Ok(format!(
+        "(()=>{{if(location.href!=={expected_url})return false;window.scrollBy({x},{y});return true;}})()"
+    ))
 }
 
 fn json_string(action: &Map<String, Value>, name: &str) -> Result<String, String> {
@@ -974,31 +1308,161 @@ fn is_digest(value: &str) -> bool {
 }
 
 #[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn document(page_generation: u64, url: &str) -> DocumentIdentity {
+        DocumentIdentity::from_url(page_generation, &Url::parse(url).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn navigation_terminality_binds_exact_target_generation_and_url() {
+        assert_eq!(
+            navigation_decision(
+                2,
+                Some("https://example.com/b"),
+                true,
+                2,
+                "https://example.com/b"
+            ),
+            NavigationDecision::Succeeded,
+        );
+        assert_eq!(
+            navigation_decision(
+                1,
+                Some("https://example.com/a"),
+                true,
+                2,
+                "https://example.com/b"
+            ),
+            NavigationDecision::Indeterminate,
+        );
+        assert_eq!(
+            navigation_decision(
+                2,
+                Some("https://example.com/b"),
+                false,
+                2,
+                "https://example.com/b"
+            ),
+            NavigationDecision::Indeterminate,
+        );
+        assert_eq!(
+            navigation_decision(
+                2,
+                Some("https://example.com/redirect"),
+                true,
+                2,
+                "https://example.com/b"
+            ),
+            NavigationDecision::FailedTargetMismatch,
+        );
+    }
+
+    #[test]
+    fn newer_navigation_cannot_complete_an_older_operation() {
+        assert_eq!(
+            navigation_decision(
+                3,
+                Some("https://example.com/b"),
+                false,
+                2,
+                "https://example.com/a"
+            ),
+            NavigationDecision::FailedSuperseded,
+        );
+        assert_eq!(
+            navigation_decision(
+                3,
+                Some("https://example.com/b"),
+                true,
+                2,
+                "https://example.com/a"
+            ),
+            NavigationDecision::FailedSuperseded,
+        );
+    }
+
+    #[test]
+    fn document_actions_require_the_exact_observed_document_identity() {
+        let first = document(7, "https://example.com/a");
+        let second = document(8, "https://example.com/b");
+        assert!(source_document_matches(
+            Some(&first),
+            first.page_generation,
+            Some(&first.document_digest),
+        ));
+        assert!(!source_document_matches(
+            Some(&second),
+            first.page_generation,
+            Some(&first.document_digest),
+        ));
+        assert!(!source_document_matches(
+            Some(&first),
+            first.page_generation,
+            Some(&second.document_digest),
+        ));
+    }
+
+    #[test]
+    fn fixed_action_templates_recheck_the_observed_url() {
+        let mut click = Map::new();
+        click.insert("selector".to_string(), Value::String("#submit".to_string()));
+        let script = fixed_click(&click, "https://example.com/form").unwrap();
+        assert!(script.contains("location.href!==\"https://example.com/form\""));
+    }
+}
+
+#[cfg(test)]
 mod navigation_tests {
-    use super::DocumentIdentity;
-    use super::NavigationObservation;
-    use super::PendingNavigation;
-    use super::bind_fixed_script;
-    use super::fixed_click;
-    use super::fixed_focus;
-    use super::fixed_scroll;
-    use super::fixed_type;
-    use super::navigation_source_matches;
-    use serde_json::json;
-    use url::Url;
+    use super::*;
+
+    fn generation_after_load(generation: u64, previous_revision: u64, revision: u64) -> u64 {
+        advanced_page_generation(
+            generation,
+            previous_revision,
+            &PageSignals {
+                revision,
+                url: Some("https://example.test/form".to_string()),
+                overflowed: false,
+            },
+        )
+        .expect("monotonic load revision")
+    }
 
     #[test]
     fn fixed_actions_bind_the_observed_document_and_load_revision() {
         let url = Url::parse("https://example.test/form").expect("test URL");
-        let document = DocumentIdentity::new(url.clone(), 3, 8).expect("HTTP document");
-        let binding = json!({"pageGeneration": 3, "documentDigest": document.digest});
-        assert!(document.matches(&binding));
+        let document = DocumentIdentity::from_url(3, &url).expect("HTTP document");
+        let binding = json!({"pageGeneration": 3, "documentDigest": document.document_digest});
+        assert!(admit_document_identity(3, Some(&document), &binding, false).is_ok());
         assert!(
-            !document.matches(&json!({"pageGeneration": 2, "documentDigest": document.digest}))
+            admit_document_identity(
+                3,
+                Some(&document),
+                &json!({"pageGeneration": 2, "documentDigest": document.document_digest}),
+                false,
+            )
+            .is_err()
         );
-        assert!(!document.matches(&json!({"pageGeneration": 3, "documentDigest": null})));
-        let reloaded = DocumentIdentity::new(url, 3, 9).expect("reloaded document");
-        assert!(!reloaded.matches(&binding));
+        assert!(
+            admit_document_identity(
+                3,
+                Some(&document),
+                &json!({"pageGeneration": 3, "documentDigest": null}),
+                false,
+            )
+            .is_err()
+        );
+        // Source16d derives the document generation from physical load-start
+        // revisions. The old independent (generation=3, revision=8 -> 9)
+        // reload is represented by generation 4, including at the same URL.
+        let reloaded_generation = generation_after_load(3, 8, 9);
+        let reloaded =
+            DocumentIdentity::from_url(reloaded_generation, &url).expect("reloaded document");
+        assert!(
+            admit_document_identity(reloaded_generation, Some(&reloaded), &binding, false).is_err()
+        );
     }
 
     #[test]
@@ -1006,13 +1470,28 @@ mod navigation_tests {
         let url = Url::parse("https://example.test/form?name=%22quote%22").expect("test URL");
         let action = json!({"selector": "#submit", "text": "value", "deltaX": 0, "deltaY": 10});
         let action = action.as_object().expect("test action");
-        for template in [fixed_click, fixed_focus, fixed_type, fixed_scroll] {
-            let script = template(action).expect("valid fixed action");
-            let bound = bind_fixed_script(&script, &url).expect("bound script");
+        type Template = fn(&Map<String, Value>, &str) -> Result<String, String>;
+        let templates: [(Template, &str); 4] = [
+            (
+                fixed_click,
+                "const e=document.querySelector(\"#submit\");if(!e)return false;e.click();return true;",
+            ),
+            (
+                fixed_focus,
+                "const e=document.querySelector(\"#submit\");if(!e)return false;e.focus();return true;",
+            ),
+            (
+                fixed_type,
+                "const e=document.querySelector(\"#submit\");if(!e||!(\"value\" in e))return false;e.focus();e.value=\"value\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true;",
+            ),
+            (fixed_scroll, "window.scrollBy(0,10);return true;"),
+        ];
+        for (template, body) in templates {
+            let script = template(action, url.as_str()).expect("valid fixed action");
             assert_eq!(
-                bound,
+                script,
                 format!(
-                    "(()=>{{if(location.href!==\"https://example.test/form?name=%22quote%22\")return false;return {script};}})()"
+                    "(()=>{{if(location.href!==\"https://example.test/form?name=%22quote%22\")return false;{body}}})()"
                 ),
             );
         }
@@ -1021,65 +1500,117 @@ mod navigation_tests {
     #[test]
     fn navigation_requires_the_observed_source_except_at_bootstrap() {
         let url = Url::parse("https://example.test/form").expect("test URL");
-        let old = DocumentIdentity::new(url.clone(), 3, 8).expect("HTTP document");
-        let current = DocumentIdentity::new(url, 3, 9).expect("reloaded document");
+        let old = DocumentIdentity::from_url(3, &url).expect("HTTP document");
+        let current_generation = generation_after_load(3, 8, 9);
+        let current =
+            DocumentIdentity::from_url(current_generation, &url).expect("reloaded document");
         let bootstrap = json!({"pageGeneration":0,"documentDigest":null});
-        assert!(navigation_source_matches(0, None, &bootstrap));
-        assert!(!navigation_source_matches(
-            0,
-            None,
-            &json!({"pageGeneration":0})
-        ));
-        assert!(!navigation_source_matches(3, Some(&current), &bootstrap));
-        assert!(!navigation_source_matches(3, None, &bootstrap));
-        assert!(!navigation_source_matches(
-            3,
-            Some(&current),
-            &json!({"pageGeneration":3,"documentDigest":old.digest}),
-        ));
-        assert!(navigation_source_matches(
-            3,
-            Some(&current),
-            &json!({"pageGeneration":3,"documentDigest":current.digest}),
-        ));
+        assert!(admit_document_identity(0, None, &bootstrap, true).is_ok());
+        assert!(admit_document_identity(0, None, &json!({"pageGeneration":0}), true).is_err());
+        assert!(
+            admit_document_identity(current_generation, Some(&current), &bootstrap, true).is_err()
+        );
+        assert!(admit_document_identity(current_generation, None, &bootstrap, true).is_err());
+        assert!(
+            admit_document_identity(
+                current_generation,
+                Some(&current),
+                &json!({"pageGeneration":current_generation,"documentDigest":old.document_digest}),
+                true,
+            )
+            .is_err()
+        );
+        assert!(
+            admit_document_identity(
+                current_generation,
+                Some(&current),
+                &json!({"pageGeneration":current_generation,"documentDigest":current.document_digest}),
+                true,
+            )
+            .is_ok()
+        );
     }
 
     #[test]
     fn completion_requires_the_exact_generation_and_document() {
         let target = Url::parse("https://example.test/requested").expect("test target URL");
         let other = Url::parse("https://example.test/other").expect("other test URL");
-        let navigation = PendingNavigation {
-            page_generation: 3,
-            load_revision: 8,
-            target: target.clone(),
-        };
         assert_eq!(
-            navigation.observe(3, 8, Some(&target), false),
-            NavigationObservation::Waiting
+            navigation_decision(3, Some(target.as_str()), false, 3, target.as_str()),
+            NavigationDecision::Indeterminate,
         );
         assert_eq!(
-            navigation.observe(2, 8, Some(&target), true),
-            NavigationObservation::Waiting
+            navigation_decision(2, Some(target.as_str()), true, 3, target.as_str()),
+            NavigationDecision::Indeterminate,
+        );
+        // A still-unseen load-start revision cannot complete the requested
+        // target. This preserves the old independent load_revision=7 case.
+        assert_eq!(
+            navigation_decision(
+                generation_after_load(2, 7, 7),
+                Some(target.as_str()),
+                true,
+                3,
+                target.as_str(),
+            ),
+            NavigationDecision::Indeterminate,
         );
         assert_eq!(
-            navigation.observe(3, 7, Some(&target), true),
-            NavigationObservation::Waiting
+            navigation_decision(3, Some(target.as_str()), true, 3, target.as_str()),
+            NavigationDecision::Succeeded,
         );
         assert_eq!(
-            navigation.observe(3, 8, Some(&target), true),
-            NavigationObservation::MatchingDocument
+            navigation_decision(3, Some(other.as_str()), true, 3, target.as_str()),
+            NavigationDecision::FailedTargetMismatch,
         );
         assert_eq!(
-            navigation.observe(3, 8, Some(&other), true),
-            NavigationObservation::DifferentDocument
+            navigation_decision(4, Some(target.as_str()), true, 3, target.as_str()),
+            NavigationDecision::FailedSuperseded,
+        );
+        // A later physical load start supersedes the operation even if the
+        // observed URL is unchanged, preserving old load_revision=9 coverage.
+        assert_eq!(
+            navigation_decision(
+                generation_after_load(3, 8, 9),
+                Some(target.as_str()),
+                true,
+                3,
+                target.as_str(),
+            ),
+            NavigationDecision::FailedSuperseded,
+        );
+    }
+
+    #[test]
+    fn navigation_destination_binds_the_allowlist_and_declared_origin() {
+        let allowed = HashSet::from(["https://example.test".to_string()]);
+        assert_eq!(
+            navigation_destination_rejection(
+                &allowed,
+                "https://example.test",
+                &json!({"destinationOrigin":"https://example.test"}),
+            ),
+            None,
         );
         assert_eq!(
-            navigation.observe(4, 8, Some(&target), true),
-            NavigationObservation::Superseded
+            navigation_destination_rejection(
+                &allowed,
+                "https://example.test",
+                &json!({"destinationOrigin":"https://different.test"}),
+            ),
+            Some("destination_origin_does_not_match_navigation"),
         );
         assert_eq!(
-            navigation.observe(3, 9, Some(&target), true),
-            NavigationObservation::Superseded
+            navigation_destination_rejection(
+                &allowed,
+                "https://different.test",
+                &json!({"destinationOrigin":"https://different.test"}),
+            ),
+            Some("origin_not_allowed"),
+        );
+        assert_eq!(
+            navigation_destination_rejection(&allowed, "https://example.test", &json!({})),
+            Some("destination_origin_does_not_match_navigation"),
         );
     }
 }

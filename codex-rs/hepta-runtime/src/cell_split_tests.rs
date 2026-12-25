@@ -401,6 +401,49 @@ fn an_existing_writer_does_not_recreate_a_missing_journal() {
 }
 
 #[test]
+fn two_concurrent_journal_writers_cannot_both_prepare() {
+    let directory = tempdir().expect("tempdir");
+    let path = directory.path().join("cell-split-concurrent.journal");
+    let parent = parent();
+    let plan = plan(&parent);
+    let mut first = CellSplitMigrationOwnerV1::create_persistent(
+        &path,
+        plan.clone(),
+        digest("handoff"),
+        parent,
+        children(),
+    )
+    .expect("first owner");
+    let mut second = CellSplitMigrationOwnerV1::reopen_persistent(
+        &path,
+        plan.clone(),
+        digest("handoff"),
+        children(),
+    )
+    .expect("second owner");
+    let barrier = std::sync::Barrier::new(2);
+    let results = std::thread::scope(|scope| {
+        let first_result = scope.spawn(|| {
+            barrier.wait();
+            first.snapshot(generation(7))
+        });
+        let second_result = scope.spawn(|| {
+            barrier.wait();
+            second.snapshot(generation(7))
+        });
+        [
+            first_result.join().expect("first writer"),
+            second_result.join().expect("second writer"),
+        ]
+    });
+    assert_eq!(results.iter().filter(|result| result.is_ok()).count(), 1);
+    let reopened =
+        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
+            .expect("reopen");
+    assert!(reopened.is_quarantined());
+}
+
+#[test]
 fn stale_writer_and_immutable_weight_bindings_are_rejected() {
     let parent = parent();
     let mut stale_plan = plan(&parent);

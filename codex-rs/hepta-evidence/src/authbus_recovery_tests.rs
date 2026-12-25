@@ -451,3 +451,193 @@ async fn isolated_issuer_retirement_proof_keeps_the_replay_tombstone() {
         Err(AuthBusAdmissionError::Authentication(Error::Revoked))
     ));
 }
+
+// This original Source rejection case selects its Unix-only owner explicitly.
+// Evidence observations stay in the Current store; no Source retirement proof is converted.
+async fn fixture_for_profile(
+    store: &HeptaEvidenceStore,
+    algorithm: AuthBusAlgorithm,
+) -> (IssuerRegistration, SignedMessage) {
+    let (_, mut issuer, mut message) = fixture(1);
+    if algorithm == AuthBusAlgorithm::MlDsa65V2 {
+        let spki = PqNativeSigningKey::public_spki_from_seed(&[97; 32].into());
+        let key = PqNativeSigningKey::from_owned_seed(
+            [97; 32].into(),
+            ml_dsa_65_key_id_from_spki(&spki).unwrap(),
+        )
+        .unwrap();
+        issuer.verifying_key = AuthBusVerifyingKey::from_pq_spki(&spki).unwrap();
+        message.claims.expires_at_ms = now_millis().unwrap() as u64 + 60_000;
+        message.signature = key
+            .sign_exact_message(&message.claims.signing_bytes_for(algorithm))
+            .unwrap()
+            .into();
+        store.bind_authbus_profile(algorithm).await.unwrap();
+        store.pin_authbus_issuer(&issuer).await.unwrap();
+    }
+    (issuer, message)
+}
+
+#[tokio::test]
+async fn rejected_authority_owner_leaves_replay_and_retirement_state_unchanged() {
+    use codex_hepta_authbus::source16d_v1::AuthBusAuthorityError;
+    use codex_hepta_authbus::source16d_v1::AuthBusAuthorityOwner;
+
+    for algorithm in [AuthBusAlgorithm::Ed25519V1, AuthBusAlgorithm::MlDsa65V2] {
+        let evidence = TempDir::new().unwrap();
+        let store = HeptaEvidenceStore::open(&config(&evidence)).await.unwrap();
+        let (issuer, message) = fixture_for_profile(&store, algorithm).await;
+        admit(&store, &issuer, &message).await.unwrap();
+        let checkpoint = initialize(&store, 1).await;
+
+        let database_root = TempDir::new().unwrap();
+        let checkpoint_root = TempDir::new().unwrap();
+        let database = database_root
+            .path()
+            .canonicalize()
+            .unwrap()
+            .join("authority.sqlite");
+        // Unix must reject shared parents; unsupported platforms must reject
+        // even when the database and checkpoint have separate parents.
+        let checkpoint_parent = if cfg!(unix) {
+            database.parent().unwrap().to_path_buf()
+        } else {
+            checkpoint_root.path().canonicalize().unwrap()
+        };
+        let owner_checkpoint = checkpoint_parent.join("checkpoint.json");
+        let result = match algorithm {
+            AuthBusAlgorithm::Ed25519V1 => {
+                AuthBusAuthorityOwner::bootstrap_new(&database, owner_checkpoint, "retirement-test")
+                    .await
+            }
+            AuthBusAlgorithm::MlDsa65V2 => {
+                AuthBusAuthorityOwner::bootstrap_new_pq(
+                    &database,
+                    owner_checkpoint,
+                    "retirement-test",
+                )
+                .await
+            }
+        };
+
+        assert!(matches!(
+            result,
+            Err(AuthBusAuthorityError::UnsafeCheckpoint)
+        ));
+        assert_eq!(std::fs::read_dir(database_root.path()).unwrap().count(), 0);
+        assert_eq!(
+            std::fs::read_dir(checkpoint_root.path()).unwrap().count(),
+            0
+        );
+        assert_eq!(
+            store.authbus_replay_frontier_digest().await.unwrap(),
+            checkpoint.digest
+        );
+        assert_eq!(
+            store.pending_authbus_restore_checkpoint().await.unwrap(),
+            None
+        );
+    }
+}
+
+// Retain the original Unix fixture and all assertions against the Current
+// typed retirement producer consumed by this Evidence API. This does not
+// convert a Source owner receipt or claim old authority-store byte compatibility.
+#[cfg(unix)]
+mod source_original_retirement_fixture {
+    use super::*;
+    #[cfg(unix)]
+    use std::os::unix::fs::PermissionsExt;
+
+    // Successful owner-backed retirement uses the documented Unix checkpoint hardening.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resurrection() {
+        let temp = TempDir::new().unwrap();
+        let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
+        let mut external = initialize(&store, 1).await;
+        let (key, issuer, message) = fixture(1);
+        admit(&store, &issuer, &message).await.unwrap();
+        let pending = store
+            .pending_authbus_restore_checkpoint()
+            .await
+            .unwrap()
+            .unwrap();
+        store
+            .advance_authbus_restore_checkpoint(external.generation, pending)
+            .await
+            .unwrap();
+        external = pending;
+
+        // Bootstrap the real owner with independently retained private parents.
+        let authority_directories = &mut tempfile::Builder::new();
+        #[cfg(unix)]
+        authority_directories.permissions(std::fs::Permissions::from_mode(0o700));
+        let authority_database = authority_directories.tempdir().unwrap();
+        let authority_checkpoint = authority_directories.tempdir().unwrap();
+        let database_path = authority_database
+            .path()
+            .canonicalize()
+            .unwrap()
+            .join("authbus-authority.sqlite");
+        let checkpoint_path = authority_checkpoint
+            .path()
+            .canonicalize()
+            .unwrap()
+            .join("authbus-checkpoint.json");
+        let authority = AuthBusAuthorityOwner::bootstrap_new(
+            &database_path,
+            checkpoint_path,
+            "evidence-retirement",
+        )
+        .await
+        .unwrap();
+        authority
+            .admin()
+            .enroll_issuer(
+                IssuerPurpose::Message,
+                IssuerSpec {
+                    issuer_id: issuer.issuer_id.clone(),
+                    key_epoch: issuer.key_epoch,
+                    verifying_key: key.verifying_key().into(),
+                },
+            )
+            .await
+            .unwrap();
+        authority
+            .admin()
+            .revoke_issuer(
+                IssuerPurpose::Message,
+                &issuer.issuer_id,
+                issuer.key_epoch,
+                1,
+            )
+            .await
+            .unwrap();
+        let retirement = authority
+            .admin()
+            .retire_issuer_epoch(
+                IssuerPurpose::Message,
+                &issuer.issuer_id,
+                issuer.key_epoch,
+                2,
+            )
+            .await
+            .unwrap();
+
+        let retirement_pending = store
+            .retire_authbus_replay_epoch(&retirement, external)
+            .await
+            .unwrap();
+        store
+            .advance_authbus_restore_checkpoint(external.generation, retirement_pending)
+            .await
+            .unwrap();
+
+        let (_, stale_registration, replacement) = fixture(2);
+        assert!(matches!(
+            admit(&store, &stale_registration, &replacement).await,
+            Err(AuthBusAdmissionError::Authentication(Error::Revoked))
+        ));
+    }
+}

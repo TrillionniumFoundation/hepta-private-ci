@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
     name = "exec",
@@ -7,4 +8,10 @@ codex_rust_crate(
         "exec-all-test": 8,
     },
     test_tags = ["no-sandbox"],
+)
+
+source16d_client_qualification_library(
+    name = "exec",
+    crate_features = ["source16d-client-v1"],
+    crate_name = "codex_exec",
 )

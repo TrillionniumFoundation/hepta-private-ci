@@ -146,6 +146,8 @@ pub enum TemporalCreditError {
     FutureAction,
     FutureFeedback,
     FeedbackBeforeAction,
+    /// The online training input contains a receipt not yet visible at cutoff.
+    FutureFeedbackNotAvailable,
     FrozenEvaluationLeak,
     OwnerOrModelDrift,
     SourceOrCheckpointDrift,
@@ -198,6 +200,34 @@ fn decay_power_q24(mut base: i64, mut exponent: u64) -> Result<i64, TemporalCred
         }
     }
     Ok(result)
+}
+
+/// Online/prefix-safe numerical research comparator.
+///
+/// Callers constructing a training-time proposal may pass ONLY feedback that
+/// was already available at the cutoff sequence. The retrospective comparator
+/// below intentionally accepts future receipts for censoring diagnostics and
+/// reports withheld_future_feedback_count; that retrospective transcript
+/// depends on the presence and metadata of future receipts even though its
+/// numerical deltas do not. It MUST NOT be used as an online decision input.
+///
+/// This is only a declared availability fence. The actual owner must
+/// authenticate arrival time, action/source/feedback receipts and snapshot
+/// provenance. Successful return never grants adopt/update authority.
+pub fn accumulate_temporal_credit_q24_online_prefix(
+    actions: &[TemporalEligibilityActionV1],
+    feedback: &[TemporalFeedbackV1],
+    parameter_groups: &[ParameterGroupMapV1],
+    contract: TemporalCreditContractV1,
+    arm: TemporalCreditArmV1,
+) -> Result<TemporalCreditReceiptV1, TemporalCreditError> {
+    if feedback
+        .iter()
+        .any(|receipt| receipt.available_sequence > contract.cutoff_sequence)
+    {
+        return Err(TemporalCreditError::FutureFeedbackNotAvailable);
+    }
+    accumulate_temporal_credit_q24(actions, feedback, parameter_groups, contract, arm)
 }
 
 /// Pure read-only reference. Group order and action/feedback order are canonical.
@@ -277,8 +307,8 @@ pub(super) fn accumulate_credit_with_decay(
         }
     }
 
-    // Keep unvalidated projection buffers borrowed while sorting groups.
-    let mut groups: Vec<_> = parameter_groups.iter().collect();
+    // Nested projection dimensions are untrusted until validation below.
+    let mut groups = parameter_groups.iter().collect::<Vec<_>>();
     groups.sort_by(|left, right| left.group_id.cmp(&right.group_id));
     let mut seen_groups = BTreeSet::new();
     for group in &groups {
@@ -292,7 +322,8 @@ pub(super) fn accumulate_credit_with_decay(
         return Err(TemporalCreditError::InvalidGroup);
     }
 
-    let mut feedback_sorted: Vec<_> = feedback.iter().collect();
+    // Sort references so an invalid modulator is rejected without copying it.
+    let mut feedback_sorted = feedback.iter().collect::<Vec<_>>();
     feedback_sorted.sort_by(|a, b| {
         a.action_id
             .cmp(&b.action_id)
@@ -435,7 +466,7 @@ pub(super) fn accumulate_credit_with_decay(
         TemporalCreditArmV1::Scalar => 2,
         TemporalCreditArmV1::NoEligibility => 3,
     });
-    canonical.extend_from_slice(group_map_digest(&groups).as_array());
+    canonical.extend_from_slice(group_map_digest(groups.iter().copied()).as_array());
     canonical.extend_from_slice(&(by_id.len() as u64).to_be_bytes());
     for action in by_id.values() {
         push_id(&mut canonical, &action.action_id);

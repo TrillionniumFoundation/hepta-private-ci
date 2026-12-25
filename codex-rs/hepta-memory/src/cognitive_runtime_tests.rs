@@ -530,3 +530,6 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
     assert_eq!(coverage.truncated_peers, 1, "{coverage:?}");
     assert_eq!(coverage.omitted_peer_candidates, 0, "{coverage:?}");
 }
+
+#[path = "cognitive_runtime_source16d_tests.rs"]
+mod source16d_tests;
