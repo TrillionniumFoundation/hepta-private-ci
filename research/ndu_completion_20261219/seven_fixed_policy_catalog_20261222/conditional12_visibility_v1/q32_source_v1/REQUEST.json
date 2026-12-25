@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.visibility32.fixed-js-request.v1",
+  "status": "source_only_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "entry": "runVisibility32FixedPacket",
+  "source_binding": {
+    "bytes": 7948,
+    "sha256": "a694646df1ec9de78aae7ef40f1c095f94b936a5e04c1faf3cd209432a682ce5",
+    "blob": "eeaf1288ef8f4b2674e343ceb6e7f9e154a3276a"
+  },
+  "source_load_order": [
+    "seven_lp_identity.js",
+    "seven_lp_exact.js",
+    "seven_lp_catalog.js",
+    "conditional12_work.js",
+    "conditional12_exact.js",
+    "visibility12_builder.js",
+    "visibility12_packet.js",
+    "conditional12_weights.js",
+    "visibility32_selection.js",
+    "root_visibility32.js",
+    "visibility32_qualification.js",
+    "run_visibility32.js"
+  ],
+  "arguments": [
+    {
+      "argument": "packetText",
+      "name": "WORD_PACKET.json",
+      "blob": "493c4c1d436bff24cc8be24116631b55a6403b06",
+      "bytes": 1123530,
+      "sha256": "a3dba7b0ed8bd997f1501904e830c0f9f8d628208486cbc26d4a3de97fd471d2"
+    },
+    {
+      "argument": "expectedText",
+      "name": "EXPECTED_PLAN.json",
+      "blob": "099d4616a8ea5f4f460f2bbec2e3bc1d2fe29884",
+      "bytes": 23781,
+      "sha256": "1aa39e6a671f8de5c4b243038d2e1cb0a759459ddbc0909dab31c16425f8eb1c"
+    },
+    {
+      "argument": "featureText",
+      "name": "FEATURE.json",
+      "blob": "8aa18800bd13c6842820e41bd46f61ea40ec7464",
+      "bytes": 31736,
+      "sha256": "9eb180178edc000d92eeac359163cddc219b8a6e77ba0dabba47b318f9877124"
+    },
+    {
+      "argument": "bindingText",
+      "name": "FEATURE_ACTUAL_BINDING.json",
+      "blob": "a3659379cec0b24285dcc15aa1024d23e17e54f0",
+      "bytes": 867,
+      "sha256": "b07a3da4847e74e97ef4bb7817e2dedfd7bf714c6151a16ca1c3b82c58298ef7"
+    },
+    {
+      "argument": "optimumText",
+      "name": "CONDITIONAL12_RESULT.json",
+      "blob": "8adf1acb20b44f3489c851974d643c7820c24d8d",
+      "bytes": 67269,
+      "sha256": "dbaa22e4d9810a89d978d3c6a524fca8bb27443784197e17795cefd888517d92"
+    },
+    {
+      "argument": "bundleText",
+      "name": "WHOLE_POLICY_BUNDLES.json",
+      "blob": "1e7024adee17390751516b93acf9e4b3218b6124",
+      "bytes": 8474,
+      "sha256": "536aabaa35c9d3cf68c38637782c20be1c0a1a0e2ddba7ee63328724589265fe"
+    }
+  ],
+  "sequence": [
+    "verify all pinned source and input bytes",
+    "load 12 frozen JS texts without invoking old solvers or qualifiers",
+    "runVisibility32FixedPacket once: new12 qualification then fixed-table admission and three direct verification passes",
+    "save complete returned result/text and exact source/input identities; do not adopt a policy automatically"
+  ],
+  "expected_numerical_work": {
+    "new_LP_searches": 0,
+    "new_determinants": 0,
+    "new_model": 0,
+    "new_AD": 0,
+    "new_RNG": 0,
+    "new_log": 0,
+    "new_exp": 0,
+    "qualification_cases": 12,
+    "actual_full_verification_rows": 9258,
+    "actual_convex_coordinate_checks": 14
+  },
+  "limits": {
+    "qualification_work_ms": 20000,
+    "actual_shared_work_ms": 20000,
+    "combined_output_bytes": 2097152,
+    "integer_bits_per_12D_work": 65536,
+    "unchanged_work_caps_blob": "cd7e65a18b53409cc3cf377960a12fd1c027b0a7",
+    "data_inputs_total_bytes": 1255657
+  },
+  "execution_provider": "Root-controlled functions.exec V8 or explicitly recorded equivalent; no Node/H identity is claimed",
+  "H_request": null,
+  "actual_result": null,
+  "actual_qualification": null,
+  "deployment": "source-only input-byte selector and conditional external whole-policy callback; no model runtime or cloud action"
+}

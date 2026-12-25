@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.visibility32.semantic-case-plan.v1",
+  "source_only": true,
+  "execute_count": 12,
+  "cases": [
+    {
+      "name": "Q01_nonvertex_feasible_without_optimality",
+      "expected": "非顶点给定权重返回可行，目标15/2、ratio31/40、pixel−1/4；basis与dual均null，26行。"
+    },
+    {
+      "name": "Q02_floor_safe_ceiling_rejected",
+      "expected": "1/3的Q32 floor=1431655765、余1，floor通过；ceil仅pixel hard row5失败；微小比例floor0不自动宣称额外收益。"
+    },
+    {
+      "name": "Q03_raw_MAC_is_independent",
+      "expected": "单改raw行：matrix通过但raw失败；仍检查两条ratio。"
+    },
+    {
+      "name": "Q04_weight_and_ratio_domains",
+      "expected": "坏simplex、非法比例、129bit参数分别指定拒绝。"
+    },
+    {
+      "name": "Q05_failure_work_and_canonical_certificate",
+      "expected": "exact_rows=0保留第1行失败尝试；canonical decimal先拒01，未作BigInt。"
+    },
+    {
+      "name": "D01_state0_has_no_ticket",
+      "expected": "公开负零bit归state0；ticket为null、只调用mean、无外部ticket消费。"
+    },
+    {
+      "name": "D02_state0_ticket_rejection_consumes_request",
+      "expected": "state0提供ticket拒绝并消耗请求；随后重试拒绝。"
+    },
+    {
+      "name": "D03_state1_exact_ticket_boundaries",
+      "expected": "state1 tickets0/2选full，3/2^32−1选mean；每次只消费一个外部ticket。"
+    },
+    {
+      "name": "D04_only_public_F32_bit_is_admitted",
+      "expected": "0.5/NaN visibility、错误字节长度、普通Array均拒绝。"
+    },
+    {
+      "name": "D05_input_snapshot_and_complete_bundle",
+      "expected": "创建后改调用方x不改已捕获state；完整gen/actor一起传递，payload和policy均冻结。"
+    },
+    {
+      "name": "D06_continuation_failure_is_single_use",
+      "expected": "一次回调抛错保留选中policy和异常，再调用拒绝。"
+    },
+    {
+      "name": "D07_bad_ticket_and_forged_admission_rejected",
+      "expected": "越界ticket和伪cap拒绝；坏actual binding不发cap且保留完整失败结果。"
+    }
+  ],
+  "hand_expected_inventory": {
+    "direct_work_instances": 10,
+    "rejected_admission_work_instances": 1,
+    "fixed_small_matrix_constructions": 6,
+    "small_BigInt_primitives_per_construction_upper": 512,
+    "returned_weights_results": 4,
+    "weights_feasible": 2,
+    "weights_not_feasible": 2,
+    "complete_weight_rows": 104,
+    "failed_row_attempts": 1,
+    "designated_exception_records": 15,
+    "selector_constructor_attempts": 13,
+    "selector_successes": 9,
+    "selector_dispatch_attempts": 11,
+    "selected_whole_policy_callbacks": 7,
+    "callback_returns": 6,
+    "callback_throws": 1,
+    "valid_external_tickets_consumed": 6,
+    "rejected_feature_with_bounded_copy": 2,
+    "rejected_feature_before_copy": 2
+  },
+  "caps": {
+    "direct_work_instances": 16,
+    "successful_selectors": 16,
+    "shared_ms": 20000,
+    "result_bytes": 2097152
+  },
+  "no_replay": [
+    "old conditional28",
+    "builder4",
+    "feature8",
+    "constant Q32 cases",
+    "old LP",
+    "models",
+    "AD"
+  ],
+  "actual": null
+}
