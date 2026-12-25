@@ -73,9 +73,10 @@ try:
         readback = check.read(SIZE+1)
         after = os.fstat(check.fileno())
     result["readback_bytes"] = len(readback)
-    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before == after
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and all(getattr(before,k)==getattr(after,k) for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns","st_mode","st_nlink"))
          and len(readback) == SIZE and hashlib.sha256(readback).hexdigest() == SHA,
          "whole_readback_and_stable_single_link")
+    deadline()
     os.link(partial, OUT/NAME, follow_symlinks=False)
     partial.unlink()
     result.update(complete=True, path=str(OUT/NAME), actual_sha256=SHA)
