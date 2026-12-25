@@ -1,6 +1,51 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V39 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V40 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V40 当前增量：低成本训练的实际差距与已定位的执行修复
+
+### 已完成的固定训练与资格
+
+原 selected-leaf 十二项资格、公共 shape/预算八项资格均已真实通过；二者分别保留原核与修订核的来源。[十二项实际](root_moment_eta5_training_20261222/selected_leaf_tests_actual_v1/ROOT_REVIEW.json)，[shape 八项实际](root_moment_eta5_training_20261222/selected_leaf_shape_budget_actual_v1/ROOT_REVIEW.json)。
+
+固定1103的一叶分层训练已完成600次更新和600次反向，复用两组完整树对照的18份初始参数和同一600×64批次。602次形状门、34次初末全量评分及14个运行时文件的首末身份均闭合。H 1a2ac72ed75-d253-24f75 返回0，完整持久终态、双EOF；原始主结果、fit结果和清单已全文核收并发表f9986ea2。[实际训练](root_moment_eta5_training_20261222/selected_leaf_training_actual_v1/ROOT_REVIEW.json)。
+
+| 同一训练域端点 | root moment | 根CE eta=5 | quality | utility | policy期望MAC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原起点 | 0.180286262879 | 0.342641868407 | 0.818017196008 | 0.781823662542 | 7238.706693 |
+| 完整树 root600 | 0.142164686517 | 0.390153825837 | 0.844559469737 | 0.808633571407 | 7185.179666 |
+| 一叶分层 root600 | 0.171162041180 | 0.353028912388 | 0.825527949469 | 0.788969414982 | 7311.706897 |
+
+一叶训练的选中前向线性MAC为1258291200；加上已支付初末评分1393707392，总计2651998592，相比完整树同范围26216696192减少89.8843%。当前600步效用仍明显落后。单次fit壁钟分别为10.9532与12.5034秒，包含初末评分和保存、排除setup；这些单次测量不足以建立稳定速度比。表内CE由完整训练moment按普通binary64导出；物理q+、外部域和全局最优仍须各自验证。模型、优化器和完整日志的原件已由native清单固定，Root当前全文核收范围为三个主原件。
+
+已冻结的下一资格是公共形状核上的context-baseline包装：保持p与reward两条梯度，基线和proposal停止梯度，允许合法负随机估计。理论明确标量方差与梯度方差的最优baseline不同，并给出两类增方差反例。十项资格及固定一叶/两叶600步后继正在接续；截至本页尚未取得该新资格或新训练的实际结果。
+
+### 同一分布的改进条件
+
+外部三组固定候选共1536个顶点的净moment增量下端均严格为正；线性凸组合据此覆盖各自固定集合内的每个同一μ，NDU均下降。9301的law项有利、reward项不利并占优；该分解保持原评价范围。[完整顶点重放](usps_external_fixed_pairs_20261222/moment_decomposition_actual_v1/ROOT_EXACT_VERTEX_REPLAY.json)。
+
+新推导区分最坏绝对moment hε(m)与同μ的最坏增量 hε(m−mb)，其中hε(z)=(1−ε)mean(z)+εmax(z)。前者改善不保证后者非正。已完成13个精确有理数核对，并给出保留1078 uniform-root主目标、对固定训练512集合加同μ约束的原始—对偶接口。其无偏条件要求使用抽样前固定的权重；有限dual cap仍需最终硬门核验。[推导与设计](root_moment_eta5_training_20261222/same_mu_robust_training_design_v1/SAME_MU_ROBUST_TRAINING_ZH.md)，发表29f122b9。
+
+### Rust执行与音频接线
+
+v3暴露的positive owner目录正例已按原store契约修正，生产owner/store契约保持。v4真实Cargo中六个explicit_profile测试全部通过，包括该正例；随后验证脚本把Python tuple与持久JSON数组直接比较，导致整轮退出1、framework完成数0。原失败和完整原命令均保留在527df251；后续四borrow、四worker integration、三memory尚未运行。[v4实际及六项原生通过](generation_worker_observed_path_20261222/revision_04_actual/ROOT_REVIEW.json)。
+
+修复候选按原writer格式重建完整receipt字节，再逐字比较并拒绝非有限值，stdout仍逐字相等。八个真实子进程回归源已冻结；独立v5将继承原17项和原资源上限。现阶段不以源码审阅或六项原生通过替代整轮执行结果。
+
+音频owner字段五项Python资格已实际通过。[实际字段资格](omni_audio_owner_completion_bridge_20261222/field_fixture_actual_v1/ROOT_REVIEW.json)。Root已完整读取音频completion与artifact两个Rust核；八项Rust资格及真实ModelDriver生命周期接线继续推进。原音频模型源码已全文按固定SHA读回，用于核对真实history、占位前缀和算子窗口关系。内存接口区分当前驻留观测、完成后的保守峰值及事前硬上界，继续沿原grant与实际owner收尾。
+
+### 当前继续推进的具体项
+
+| 项目 | 已取得的证据 | 下一闭合条件 |
+| --- | --- | --- |
+| 低成本NDU训练 | 一叶600步实际、完整树对照、20项分立采样资格 | CV十项实际与固定两arm效果/成本比较 |
+| 全局训练目标 | 根聚合、同μ支持函数与13个反例/恒等式 | 约束指标/dual源码、实际硬门、独立域协议 |
+| worker路径 | 六项真实profile通过、tuple序列化首错定位 | 字节比较八项实际与v5完整17项 |
+| 音频真实输出 | 字段五项实际、冻结模型与validator源码 | driver生命周期、观察内存profile、Rust与真实生成实际 |
+| HIA执行闭包 | 原同image局部执行与已发表证明 | 新caller尾段/真实callee消费及完整调用关系 |
+| 固定物理ray端点 | old/sharp两H已完成 | 原六summary/admission完整核收与发表 |
+
+上述工作并行接续，原失败、负结果、不可见进程观测和未完成项保持。Checkpoint104的完整恢复包已推送；当前没有每小时续研任务。
 
 ## V39 当前增量：根矩配对训练、正常接线与真实剩余项
 
