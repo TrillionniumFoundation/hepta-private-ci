@@ -5,6 +5,7 @@
 use std::fs::File;
 
 use codex_hepta_agentd::AgentdCellParameterErrorV1;
+use codex_hepta_agentd::AgentdCellParameterNextUseV1;
 use codex_hepta_agentd::AgentdCellParameterReaderV1;
 use codex_hepta_agentd::AgentdCellScoringPortV1;
 use codex_hepta_agentd::AgentdCellStageCompletionV1;
@@ -34,6 +35,7 @@ use crate::SequenceReaderHostV2;
 use crate::SequenceReaderPlanContextV1;
 use crate::SequenceReaderProviderV1;
 use crate::neuron_microbatch::NeuronHostResourceSampleV1;
+use crate::sequence_reader_provider_v1::SequenceParameterSourceV1;
 
 /// Explicit host-selected original owners. The definition must be the one
 /// already committed in the population table. The clock must retain its
@@ -68,7 +70,7 @@ pub struct AgentdSequenceCellStageV1<W: AnchorWitnessStore, K, S> {
     step: CellStepInputV1,
     clock_micros: K,
     scorer: S,
-    parameters: Option<AgentdCellParameterReaderV1>,
+    parameters: Option<SequenceParameterSourceV1>,
 }
 
 impl<W: AnchorWitnessStore, K, S> AgentdSequenceCellStageV1<W, K, S> {
@@ -150,7 +152,25 @@ impl<W: AnchorWitnessStore, K, S> AgentdSequenceCellStageV1<W, K, S> {
             ));
         }
         let mut stage = Self::new(owners)?;
-        stage.parameters = Some(parameters);
+        stage.parameters = Some(SequenceParameterSourceV1::Origin(Box::new(parameters)));
+        Ok(stage)
+    }
+
+    pub(crate) fn new_with_next_use_parameters(
+        owners: AgentdSequenceCellOwnersV1<W, K, S>,
+        parameters: AgentdCellParameterNextUseV1,
+    ) -> Result<Self, CellSequenceBridgeErrorV1> {
+        if parameters.origin().definition() != &owners.definition
+            || parameters.target_use_scope() != &owners.step.scope
+        {
+            return Err(CellSequenceBridgeErrorV1::Cell(
+                CellExecutionError::ScopeMismatch,
+            ));
+        }
+        // Self::new also checks the target run's actual population snapshot,
+        // version vector, source frontier and target-scoped Reader context.
+        let mut stage = Self::new(owners)?;
+        stage.parameters = Some(SequenceParameterSourceV1::NextUse(Box::new(parameters)));
         Ok(stage)
     }
 }

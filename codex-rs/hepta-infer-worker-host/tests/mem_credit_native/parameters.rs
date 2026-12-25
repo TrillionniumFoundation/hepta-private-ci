@@ -129,7 +129,7 @@ fn reference(manifest: &LearningArtifactManifestV2) -> Result<CasArtifactRefV1> 
         encoded_size_bytes: manifest.encoded_size_bytes,
     })
 }
-fn append(
+pub(super) fn append(
     parameters: &Arc<Mutex<CellParameterBundleOwnerV1>>,
     scope: &CellScopeV1,
     definition: &CellDefinitionV1,

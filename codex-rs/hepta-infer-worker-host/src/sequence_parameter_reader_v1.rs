@@ -5,6 +5,7 @@ use std::fs::File;
 use std::sync::Arc;
 
 use codex_hepta_agentd::AgentdCellParameterErrorV1;
+use codex_hepta_agentd::AgentdCellParameterNextUseV1;
 use codex_hepta_agentd::AgentdCellParameterReaderV1;
 use codex_hepta_agentd::AgentdSequenceParameterLayoutV1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -62,23 +63,82 @@ pub struct AgentdSequenceParameterStageOwnersV1<W: AnchorWitnessStore, K, S> {
 pub struct PreparedSequenceParameterCellV1 {
     provider: SequenceReaderProviderV1,
     readout: CellSequenceReadoutV1,
-    parameters: AgentdCellParameterReaderV1,
+    parameters: SequenceParameterSourceV1,
+}
+
+/// Both modes retain the original reader. A cross-task selection additionally
+/// checks its target-bound signature and original clock at every refresh.
+pub(crate) enum SequenceParameterSourceV1 {
+    Origin(Box<AgentdCellParameterReaderV1>),
+    NextUse(Box<AgentdCellParameterNextUseV1>),
+}
+
+impl SequenceParameterSourceV1 {
+    fn origin(&self) -> &AgentdCellParameterReaderV1 {
+        match self {
+            Self::Origin(origin) => origin,
+            Self::NextUse(next) => next.origin(),
+        }
+    }
+
+    pub(crate) fn require_current(&mut self) -> Result<(), AgentdCellParameterErrorV1> {
+        match self {
+            Self::Origin(origin) => origin.require_current(),
+            Self::NextUse(next) => next.require_current(),
+        }
+    }
 }
 
 impl PreparedSequenceParameterCellV1 {
     pub fn bind(
-        mut parameters: AgentdCellParameterReaderV1,
+        parameters: AgentdCellParameterReaderV1,
         sequence: Arc<ImmutableFeatureSequenceV3>,
         runtime: SequenceReaderRuntimeV1,
         config: SequenceReaderHostConfigV1,
         drive_index: usize,
     ) -> Result<Self, SequenceParameterErrorV1> {
+        Self::bind_parameters(
+            SequenceParameterSourceV1::Origin(Box::new(parameters)),
+            sequence,
+            runtime,
+            config,
+            drive_index,
+        )
+    }
+
+    /// Reuse exact original-owner bytes under a separately signed target task.
+    /// Stage construction still requires that task's actual published run and
+    /// managed execution path; this method issues no RunStart or FinalUse.
+    pub fn bind_next_use(
+        parameters: AgentdCellParameterNextUseV1,
+        sequence: Arc<ImmutableFeatureSequenceV3>,
+        runtime: SequenceReaderRuntimeV1,
+        config: SequenceReaderHostConfigV1,
+        drive_index: usize,
+    ) -> Result<Self, SequenceParameterErrorV1> {
+        Self::bind_parameters(
+            SequenceParameterSourceV1::NextUse(Box::new(parameters)),
+            sequence,
+            runtime,
+            config,
+            drive_index,
+        )
+    }
+
+    fn bind_parameters(
+        mut parameters: SequenceParameterSourceV1,
+        sequence: Arc<ImmutableFeatureSequenceV3>,
+        runtime: SequenceReaderRuntimeV1,
+        config: SequenceReaderHostConfigV1,
+        drive_index: usize,
+    ) -> Result<Self, SequenceParameterErrorV1> {
+        let origin = parameters.origin();
         let artifact = LoadedSequenceHeadV1::decode(
-            parameters.head_bytes(),
-            parameters.bundle().head.artifact.content_digest,
+            origin.head_bytes(),
+            origin.bundle().head.artifact.content_digest,
         )
         .map_err(SequenceParameterErrorV1::Artifact)?;
-        let d = parameters.definition();
+        let d = origin.definition();
         if artifact.head().cell_id() != &d.cell_id {
             return Err(SequenceParameterErrorV1::Binding);
         }
@@ -94,7 +154,7 @@ impl PreparedSequenceParameterCellV1 {
         )
         .map_err(SequenceParameterErrorV1::Provider)?;
         let actual = reader.runtime();
-        let c = &parameters.compatibility().components;
+        let c = &origin.compatibility().components;
         let layout = AgentdSequenceParameterLayoutV1 {
             weights_digest: provider.artifact.head().digest(),
             input_width: provider.sequence.shape().1 as u64,
@@ -110,7 +170,7 @@ impl PreparedSequenceParameterCellV1 {
             ],
         };
         if layout
-            .composition_digest(parameters.bundle(), c.output_schema, c.state_schema)
+            .composition_digest(origin.bundle(), c.output_schema, c.state_schema)
             .map_err(SequenceParameterErrorV1::Parameter)?
             != c.composition
             || c.encoder != source.base.encoder_digest
@@ -148,7 +208,7 @@ impl PreparedSequenceParameterCellV1 {
     ) -> Result<AgentdSequenceCellStageV1<W, K, S>, SequenceParameterErrorV1> {
         let ordinary = AgentdSequenceCellOwnersV1 {
             run: owners.run,
-            definition: self.parameters.definition().clone(),
+            definition: self.parameters.origin().definition().clone(),
             provider: self.provider,
             readout: self.readout,
             host: owners.host,
@@ -160,7 +220,14 @@ impl PreparedSequenceParameterCellV1 {
             clock_micros: owners.clock_micros,
             scorer: owners.scorer,
         };
-        AgentdSequenceCellStageV1::new_with_parameters(ordinary, self.parameters)
-            .map_err(SequenceParameterErrorV1::Cell)
+        match self.parameters {
+            SequenceParameterSourceV1::Origin(origin) => {
+                AgentdSequenceCellStageV1::new_with_parameters(ordinary, *origin)
+            }
+            SequenceParameterSourceV1::NextUse(next) => {
+                AgentdSequenceCellStageV1::new_with_next_use_parameters(ordinary, *next)
+            }
+        }
+        .map_err(SequenceParameterErrorV1::Cell)
     }
 }

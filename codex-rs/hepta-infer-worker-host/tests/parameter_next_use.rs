@@ -8,6 +8,10 @@ mod definition;
 #[path = "mem_credit_native/parameters.rs"]
 mod parameters;
 
+#[cfg(target_os = "linux")]
+#[path = "parameter_next_use/ordinary.rs"]
+mod ordinary;
+
 use codex_hepta_agentd::AgentdCellParameterErrorV1;
 use codex_hepta_agentd::AgentdCellParameterNextUseV1;
 use codex_hepta_agentd::AgentdCellParameterOwnersV1;
