@@ -1,0 +1,288 @@
+--- run_saved_law.py
++++ run_reward_law.py
+@@ -1,4 +1,4 @@
+-"""Eight new fixed examples, then one saved-law pass shared by two fixed folds."""
++"""Two separate stages: twelve fixed arithmetic cases or six existing canonical-law folds."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -10,20 +10,19 @@
+ import time
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1")
+-SOURCE = ROOT / "saved_execution_source_v2"
+-OUTPUT = ROOT / "saved_law_run_v2"
++ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
++SOURCE = ROOT / "canonical_reward_source_v1"
++OUTPUT = None
++STAGE = None
+ OUTPUT_CAP = 32 << 20
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ WRITES = dict(reserved_bytes=0, returned_bytes=0, files={}, attempts=[], cleanup_errors=[])
+ FINAL_DEADLINE = float("inf")
+-SNAPSHOTS = {name + ".law_snapshot.npz" for name in
+-             ("initial_baseline", "mean600", "full_root600")}
+ 
+ 
+ def file_limit(name):
+-    return (16 << 20) if name == "LAW_RESULT.json" else (6 << 20) if name == "RESULT.json" else 65536
++    return (16 << 20) if name == "REWARD_RESULT.json" else (6 << 20) if name == "RESULT.json" else 65536
+ 
+ 
+ def need(ok, why):
+@@ -93,83 +92,106 @@
+     return (json.dumps(value, sort_keys=True, allow_nan=False) + "\n").encode()
+ 
+ def input_rows(plan, auth):
+-    rows = dict(plan["fixed_input_files"])
+-    for name in ("initial_baseline", "mean600", "full_root600"):
+-        for prefix, suffix in (("snapshot:", ".law_snapshot.npz"), ("captured:", ".P1078.npz")):
+-            key = prefix + name + (".P1078" if prefix == "captured:" else "")
+-            rows[key] = dict(path=plan["capture_output_root"] + "/" + name + suffix,
+-                             **auth["capture"]["artifacts"][name + suffix])
+-    for stage in ("qualification", "capture"):
+-        for role, filename in (("result", "RESULT.json"), ("manifest", "MANIFEST.json")):
+-            rows[stage + "." + role] = dict(path=plan[stage + "_output_root"] + "/" + filename,
+-                                           **auth[stage][role])
+-    need(len(rows) == 18 and auth["input_paths"] == {n: r["path"] for n, r in rows.items()},
+-         "exact_eighteen_fixed_saved_inputs")
++    if STAGE == "qualification":
++        need(auth["qualification"] is None, "qualification_has_no_prior_self_receipt")
++        return {}
++    q = auth["qualification"]
++    need(type(q) is dict and set(q) == {"actual_H", "result", "manifest"},
++         "new_actual_qualification_required")
++    rows = {n: dict(r) for n, r in plan["data_files"].items()}
++    prior = plan["canonical"]
++    for name, p in prior["artifacts"].items():
++        if name.startswith("LAW_"):
++            rows[name] = dict(path=prior["output"] + "/" + name, **p)
++    for role, output, record in (("canonical", prior["output"], prior),
++                                ("qualification", plan["outputs"]["qualification"], q)):
++        for kind, filename in (("result", "RESULT.json"), ("manifest", "MANIFEST.json")):
++            rows[role + "." + kind] = dict(path=output + "/" + filename, **record[kind])
++    need(len(rows) == 12, "two_real_data_six_laws_and_four_receipts")
+     return rows
+ 
+ 
+ def input_limit(name):
+-    if name.startswith("snapshot:"): return 24 << 20
++    if name.startswith("LAW_"): return 2 << 20
+     if name.endswith(".result"): return 6 << 20
+     if name.endswith(".manifest"): return 65536
+     return 512 << 10
+ 
+ 
+ def main():
+-    global FINAL_DEADLINE
+-    start = time.monotonic(); FINAL_DEADLINE = start + 840
++    global FINAL_DEADLINE, OUTPUT, STAGE
++    start = time.monotonic(); FINAL_DEADLINE = start + 280
+     parser = argparse.ArgumentParser(__doc__)
++    parser.add_argument("--stage", choices=("qualification", "fold"), required=True)
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+-    need(Path(__file__).resolve() == SOURCE / "run_saved_law.py", "fixed_source_root")
+-    need(args.authorization == ROOT / "AUTH_saved_law_v2.json"
++    STAGE = args.stage
++    OUTPUT = ROOT / ("canonical_reward_qualification_v1" if STAGE == "qualification"
++                     else "canonical_reward_fold_v1")
++    need(Path(__file__).resolve() == SOURCE / "run_reward_law.py", "fixed_source_root")
++    need(args.authorization == ROOT / ("AUTH_canonical_reward_" + STAGE + "_v1.json")
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin))
+-    need(auth["schema"] == "hepta.internal-soft-law.saved-authorization.v1"
+-         and auth["source_root"] == str(SOURCE) and auth["output"] == str(OUTPUT)
+-         and auth["source_review_complete"] is True and auth["capture_result_review_complete"] is True
+-         and auth["automatic_retry"] is False
+-         and auth["work_seconds"] == 720 and auth["final_seconds"] == 840
+-         and auth["output_bytes"] == OUTPUT_CAP
++    need(auth["schema"] == "hepta.canonical-reward.authorization.v1"
++         and auth["stage"] == STAGE and auth["source_root"] == str(SOURCE)
++         and auth["output"] == str(OUTPUT) and auth["source_review_complete"] is True
++         and auth["automatic_retry"] is False and auth["work_seconds"] == 240
++         and auth["final_seconds"] == 280 and auth["output_bytes"] == OUTPUT_CAP
+          and type(auth["source_publication"]) is str and len(auth["source_publication"]) == 40
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_saved_stage_authorization")
++    if STAGE == "fold":
++        need(auth["canonical_result_review_complete"] is True
++             and auth["qualification_result_review_complete"] is True, "Root_prior_result_reviews")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.internal-soft-law.saved-owner-result.v1", source_revision=2,
+-        output=str(OUTPUT), passed=False, first_error=None, final_errors=[], outputs={},
++    record = dict(schema="hepta.canonical-reward.owner-result.v1", source_revision=1,
++        stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[], outputs={},
+         source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+-        current_epoch=None, admission=None, study=None, conditional_cases=None, evaluation=None,
+-        authorization=auth, authorization_pin=auth_pin, runtime_preflight_status="not_started",
+-        post_numeric_serialization_scope="JSON serialization/readback follows the numeric after-snapshot; no model or new law calculation there.",
+-        new_model_calls=0, new_updates=0, new_reverse_calls=0, new_exp_calls=0,
+-        new_log_calls=0, new_random_draws=0, old_qualifications_replayed=0,
+-        LP_replayed=0, physical_accepted=False)
++        current_epoch=None, canonical_admission=None, qualification_admission=None,
++        study=None, checks=None, authorization=auth, authorization_pin=auth_pin,
++        runtime_preflight_status="not_started",
++        post_numeric_serialization_scope="JSON serialization/readback follows the inherited numeric after-snapshot; no reward calculation there.",
++        new_network_forwards=0, new_updates=0, new_reverse_calls=0, new_log_calls=0,
++        new_random_draws=0, old_qualifications_replayed=0, LP_replayed=0,
++        reward_moment_exp_calls=None, network_nonlinear_cost="inherited saved path counts, not zero",
++        physical_accepted=None, old_30_and_3234_gate_transfer=None)
+     sources, input_paths, expected_inputs = {}, {}, {}
+-    epoch, study, evaluator, evaluation = None, None, None, None
++    epoch, study, report = None, None, None
+     try:
+         freeze_raw = checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"])
+         manifest_raw = checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"])
+         freeze, manifest = json.loads(freeze_raw), json.loads(manifest_raw)
+-        need(freeze["schema"] == "hepta.internal-soft-law.saved-execution-freeze.v1"
+-             and manifest["schema"] == "hepta.internal-soft-law.saved-execution-manifest.v1"
++        need(freeze["schema"] == "hepta.canonical-reward.execution-freeze.v1"
++             and manifest["schema"] == "hepta.canonical-reward.execution-manifest.v1"
+              and freeze["source_root"] == manifest["source_root"] == str(SOURCE), "fixed_execution_freeze")
+         sources = freeze["files"]
+-        need(len(sources) == 30 and all("/" not in n and "\\" not in n for n in sources)
++        need(len(sources) == 23 and all("/" not in n and "\\" not in n for n in sources)
+              and set(sources) == set(manifest["files"]), "bounded_flat_source_set")
+         need(all({k: manifest["files"][n][k] for k in ("bytes", "sha256")} == p for n, p in sources.items()),
+              "source_manifest_freeze_join")
+         source_raw = {name: checked(SOURCE / name, p) for name, p in sources.items()}
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+-        plan, inputs = json.loads(source_raw["CONSUMER_PLAN.json"]), json.loads(source_raw["INPUT_PLAN.json"])
+-        need(plan["schema"] == "hepta.internal-soft-law.saved-consumer-plan.v1"
+-             and plan["source_root"] == str(SOURCE) and plan["output"] == str(OUTPUT)
+-             and auth["profile"] == plan["profile"]
+-             and inputs["current_runtime_history"] == plan["current_system"], "fixed_saved_consumer_plan")
++        plan, inputs = json.loads(source_raw["EXECUTION_PLAN.json"]), json.loads(source_raw["INPUT_PLAN.json"])
++        core = json.loads(source_raw["REWARD_CORE_PLAN.json"])
++        core_mf = json.loads(source_raw["REWARD_CORE_SOURCE_MANIFEST.json"])
++        need(plan["schema"] == "hepta.canonical-reward.execution-plan.v1"
++             and plan["source_root"] == str(SOURCE) and plan["outputs"][STAGE] == str(OUTPUT)
++             and auth["profile"] == plan["profile"] == core["profile"]
++             and plan["qualification"] == core["qualification"]
++             and plan["per_law_normal"] == core["per_law_full_support_normal"]
++             and inputs["current_runtime_history"] == plan["current_system"], "fixed_reward_stage_plan")
++        for row in core_mf["files"]:
++            if row["name"].endswith(".py"):
++                need(sources[row["name"]] == {k: row[k] for k in ("bytes", "sha256")},
++                     "unchanged_reward_core")
++        need(sources["interval_math.py"] == {k: core_mf["runtime_dependency"][k]
++                                            for k in ("bytes", "sha256")}, "unchanged_interval_math")
+         record["profile"] = plan
+         rows = input_rows(plan, auth)
++        need(auth["input_paths"] == {n: r["path"] for n, r in rows.items()}, "fixed_stage_input_paths")
+         input_paths = {n: Path(row["path"]) for n, row in rows.items()}
+         expected_inputs = {n: {k: r[k] for k in ("bytes", "sha256")} for n, r in rows.items()}
+         input_raw = {n: checked(p, expected_inputs[n], cap=input_limit(n)) for n, p in input_paths.items()}
+@@ -191,7 +213,7 @@
+         sys.path[:] = [str(SOURCE), str(venv / "lib/python3.14/site-packages"), "/usr/lib/python314.zip",
+                        "/usr/lib/python3.14", "/usr/lib/python3.14/lib-dynload"]
+         from rescore_runtime import Epoch
+-        epoch = Epoch(SOURCE, OUTPUT, historical, plan["current_system"], start + 720, start + 840)
++        epoch = Epoch(SOURCE, OUTPUT, historical, plan["current_system"], start + 240, start + 280)
+         record["current_epoch"] = epoch.obs
+         record["runtime_preflight_status"] = "started_in_this_H"
+         epoch.preflight()
+@@ -202,9 +224,9 @@
+         import numpy as np
+         import torch
+         import encodings.cp437
+-        import law_saved_study as study
+-        import law_capture_admission as admission
+-        import evaluate_saved_law as evaluator
++        import reward_law_study as study
++        import reward_law_inputs as admission
++        import canonical_reward_cases as cases
+         need(sys.version_info[:3] == (3, 14, 4) and np.__version__ == "2.3.5"
+              and torch.__version__ == "2.14.0+cpu" and torch.version.cuda is None and torch.version.hip is None,
+              "fixed_CPU_package_versions")
+@@ -215,26 +237,24 @@
+         torch.set_num_threads(2); torch.set_num_interop_threads(1)
+         torch.use_deterministic_algorithms(True)
+         need(torch.get_default_device().type == "cpu" and rounding() == 0, "CPU_RNE")
+-        original_sources = admission.original_sources(source_raw["CAPTURE_SOURCE_FREEZE.json"],
+-            source_raw["CAPTURE_SOURCE_MANIFEST.json"], pin, plan)
+-        record["admission"] = admission.admit(input_raw["qualification.result"],
+-            input_raw["qualification.manifest"], input_raw["capture.result"], input_raw["capture.manifest"],
+-            auth, original_sources, inputs, plan)
+-        need(json.loads(input_raw["capture.result"])["profile"]
+-             == json.loads(source_raw["CAPTURE_EXECUTION_PLAN.json"]), "unchanged_capture_execution_profile")
+-        need(list(study.cases.NAMES) == plan["conditional_case_names"], "fixed_eight_new_case_names")
+-        record["conditional_cases"], record["study"] = study.new_cases(), study.new_record()
+-        def checkpoint():
+-            need(time.monotonic() < start + 720, "saved_preparation_work_deadline")
+-        scientific = {n: raw for n, raw in input_raw.items() if n not in
+-                      ("qualification.result", "qualification.manifest", "capture.result", "capture.manifest")}
+-        snapshots = {n: p for n, p in expected_inputs.items() if n.startswith("snapshot:")}
+-        prepared = study.prepare(scientific, inputs, snapshots, record["study"], pin, checkpoint)
++        prepared = None
++        if STAGE == "fold":
++            record["qualification_admission"] = admission.admit_qualification(
++                input_raw["qualification.result"], input_raw["qualification.manifest"],
++                auth, plan, sources)
++            record["canonical_admission"] = admission.admit_canonical(
++                input_raw["canonical.result"], input_raw["canonical.manifest"], source_raw, plan, inputs)
++            report = study.new_record()
++            prepared = admission.prepare_targets(input_raw, inputs, plan, report, pin, start + 240)
++        else:
++            record["checks"] = cases.new_case_record()
+         epoch.snapshot("before")
+-        study.run_cases(record["conditional_cases"], start + 720)
+-        evaluation = evaluator.new_run_record()
+-        study.run(prepared, source_raw["FEATURE.json"], source_raw["CONDITIONAL_Q32_RESULT.json"],
+-                  start + 720, record["study"], evaluation)
++        need(time.monotonic() < start + 240, "reward_work_deadline")
++        if STAGE == "qualification":
++            cases.run_cases(start + 240, record=record["checks"])
++            admission.case_gate(record["checks"], plan["qualification"])
++        else:
++            study.run(input_raw, prepared, plan, report, start + 240)
+         need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1
+              and torch.are_deterministic_algorithms_enabled() and rounding() == 0, "numeric_settings_after")
+     except BaseException:
+@@ -254,15 +274,20 @@
+     final(lambda: checked(args.authorization, auth_pin))
+     final(lambda: checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"]))
+     final(lambda: checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"]))
+-    if evaluator is not None and evaluation is not None:
+-        final(lambda: put("LAW_RESULT.json", evaluator.encode_record(evaluation)))
+-    if study is not None:
+-        record["evaluation"] = study.evaluation_summary(evaluation)
++    if report is not None:
++        final(lambda: put("REWARD_RESULT.json", json_bytes(report)))
++        final(lambda: record.__setitem__("study", study.summary(report)))
++    counts = (record["checks"]["interval_delta"] if record["checks"] is not None else
++              {} if report is None else report["interval_delta"])
++    record["reward_moment_exp_calls"] = counts.get("exp_interval_calls", 0)
+     record["outputs"] = dict(WRITES["files"])
+-    stage_complete = (record["conditional_cases"] is not None and record["conditional_cases"]["passed"] is True
+-        and record["study"] is not None and record["study"]["complete"] is True
+-        and evaluation is not None and evaluation["table_law_evaluated"] is True
+-        and evaluation["conditional_catalog"]["complete"] is True and set(record["outputs"]) == {"LAW_RESULT.json"})
++    stage_complete = ((STAGE == "qualification" and record["checks"] is not None
++        and record["checks"]["passed"] is True and record["checks"]["completed"] is True
++        and record["reward_moment_exp_calls"] == 6 and not record["outputs"]) or
++        (STAGE == "fold" and report is not None and report["passed"] is True
++        and report["completed"] is True and record["reward_moment_exp_calls"] == 1920
++        and record["qualification_admission"] is not None and record["canonical_admission"] is not None
++        and set(record["outputs"]) == {"REWARD_RESULT.json"}))
+     success = (record["first_error"] is None and not record["final_errors"]
+         and record["source_before"] == record["source_after"] == sources
+         and record["input_before"] == record["input_after"] == expected_inputs
+@@ -280,8 +305,9 @@
+         put("MANIFEST.json", json_bytes(dict(WRITES["files"])))
+         need(time.monotonic() < FINAL_DEADLINE, "post_output_deadline")
+         print(json.dumps(dict(passed=record["passed"], files=WRITES["files"],
+-              cases_completed=None if record["conditional_cases"] is None else record["conditional_cases"]["cases_completed"],
+-              law_rows_completed=None if evaluation is None else evaluation["law"]["rows_completed"],
++              stage=STAGE, reward_moment_exp_calls=record["reward_moment_exp_calls"],
++              cases_completed=None if record["checks"] is None else len(record["checks"]["cases"]),
++              groups_completed=None if report is None or report["totals"] is None else report["totals"]["score_completed"],
+               read_calls=IO["reads"], returned_bytes=IO["returned_bytes"],
+               readback_calls=READBACK["reads"], readback_bytes=READBACK["returned_bytes"],
+               wall_before_stdout=time.monotonic()-start)), flush=True)
