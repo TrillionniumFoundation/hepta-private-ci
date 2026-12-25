@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.selected-context-baseline.tests-request.v1",
+  "source_only": true,
+  "executed": false,
+  "actual_H": null,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1/source_v1/run_tests.py",
+      "566f2377a94d6944b5a2944fa6fa3839ccb7097c79ec5b176b88153a33bda274"
+    ],
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-context-baseline-ten-tests-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1/run_v1",
+  "source_freeze": {
+    "bytes": 1181,
+    "sha256": "566f2377a94d6944b5a2944fa6fa3839ccb7097c79ec5b176b88153a33bda274",
+    "lines": 1,
+    "blob": "ab564c0bf6bd22754f59a71f96ba35f1fbc41cfd"
+  },
+  "work_seconds": 150,
+  "final_post_stdout_seconds": 170,
+  "expected_test_names": [
+    "test_01_zero_baseline_preserves_values_and_eighteen_gradients",
+    "test_02_complete_proposal_weighted_value_and_gradient_match_root",
+    "test_03_signed_estimate_and_partial_reduction_cost_are_retained",
+    "test_04_mean_baseline_is_not_a_variance_optimum",
+    "test_05_invalid_baselines_reject_before_any_selected_forward",
+    "test_06_duplicate_two_draws_preserve_value_and_record_higher_cost",
+    "test_07_context_weighted_batches_preserve_the_same_fixed_objective",
+    "test_08_original_dynamic_and_budget_rejections_remain_effective",
+    "test_09_no_full_tree_or_hidden_rng_and_original_default_is_unchanged",
+    "test_10_fixed_sixteen_draw_full_gradient_variance_is_reported"
+  ],
+  "expected_testsRun": 10,
+  "expected_failures": 0,
+  "expected_errors": 0,
+  "expected_skipped": 0,
+  "expected_expectedFailures": 0,
+  "expected_unexpectedSuccesses": 0,
+  "expected_registered_work": {
+    "cv_calls": 33,
+    "cv_completed": 24,
+    "cv_rejected": 9,
+    "selected_started": 27,
+    "selected_completed": 24,
+    "standalone_core_calls": 1,
+    "standalone_core_completed": 1,
+    "reducer_units": 1,
+    "scalar_units": 1,
+    "reverse_calls": 40,
+    "reference_calls": 4,
+    "cv_attempted_mac": 3126592,
+    "cv_returned_mac": 3126592,
+    "standalone_core_attempted_mac": 32768,
+    "standalone_core_returned_mac": 32768,
+    "reference_returned_mac": 2585728,
+    "cv_moment_exp": 465,
+    "standalone_core_moment_exp": 5,
+    "reference_moment_exp": 640,
+    "cv_scalar_attempted": 2092,
+    "cv_scalar_returned": 2092,
+    "unit_scalar_attempted": 30,
+    "unit_scalar_returned": 29,
+    "variance_gradient_values": 463072,
+    "variance_sample_sets_started": 16,
+    "variance_sample_sets_returned": 16,
+    "variance_statistics_scalar_attempted": 1852288,
+    "variance_statistics_scalar_returned": 1852288
+  },
+  "output_files": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "result_byte_cap": 4194304,
+  "manifest_fixed_construction_max_bytes": 512,
+  "acceptance": [
+    "Actual integer exit_code 0; complete/durable/terminal_confirmed true; both complete EOF streams; no timeout/cancel.",
+    "RESULT passed; exactly10 named tests; no failure/error/skip; complete matching work counts and partial ledger retention.",
+    "Whole source bytes and fourteen critical identities before/after; two original output files and actual SHA/streams.",
+    "The observed raw/CV variance ordering is unrestricted and must be preserved."
+  ],
+  "scope": "Fixed synthetic semantics/cost qualification only; zero optimizer/training/checkpoint/external input or new full-tree production path.",
+  "bounds_note": "Inherited150/170 cooperative checks and SIGALRM; H180 remains the hard bound for non-returning native work. Post-RESULT failure is overall failure.",
+  "prohibited": [
+    "automatic retry",
+    "Torch/NumPy installation",
+    "703-file or installed-tree requalification",
+    "old fit mutation",
+    "choosing a favorable variance seed or hiding negative signed losses"
+  ]
+}
