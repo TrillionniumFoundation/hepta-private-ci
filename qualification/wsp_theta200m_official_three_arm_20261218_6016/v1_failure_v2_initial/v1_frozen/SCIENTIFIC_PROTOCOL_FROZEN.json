@@ -1,0 +1,170 @@
+{
+  "assets_qualified_sha256": "7fc00d490e05910e00e2b09414981955c5e218ec1dcaf48bdb284a62f1dc7fb8",
+  "cgroup_memory_max_bytes": 21474836480,
+  "cpu_quota_percent": 200,
+  "device_name": "AMD Radeon 8060S Graphics",
+  "environment_qualified_sha256": "af18cc94259dbb54c8d5e976819fa801d230fddb420a014b0162f60d3029f327",
+  "exact_expected_counts": {
+    "latent_adam_step_started_and_returned_each": 500,
+    "latent_backward_started_and_returned_each": 500,
+    "latent_optimizers": 50,
+    "task_examples": 30000,
+    "task_forward_started_and_returned_each": 120,
+    "theta_decoder_forward_started_and_returned_each": 600,
+    "theta_encoder_forward_started_and_returned_each": 50
+  },
+  "expected_counts_from_prequalified_W": {
+    "latent_adam_steps": "10W",
+    "latent_backward": "10W",
+    "task_examples": 30000,
+    "task_forward": 120,
+    "theta_decoder_forward": "12W",
+    "theta_encoder_forward": "W"
+  },
+  "hip_version": "7.15.26333",
+  "host_mem_available_floor_bytes": 25769803776,
+  "launcher_sha256": "51d9f06d6201a16aec7f225dc413a841d3b17589941576505b3edcb363a930dd",
+  "memory_limit_scope": "Cgroup memory plus PyTorch allocator cap; UMA reported 100 GiB is not physical free memory. Driver non-allocator memory not independently capped by torch fraction.",
+  "method": {
+    "amp": false,
+    "arms": [
+      "original",
+      "decoded_baseline",
+      "latent_adam_step10"
+    ],
+    "decoded_token_loss_device": "cpu",
+    "examples_per_arm": 10000,
+    "fixed_final": true,
+    "gradient_free": false,
+    "latent_lr": 0.05,
+    "latent_steps_per_window": 10,
+    "loader_process_start": "spawn",
+    "official_notebook_batches": 8,
+    "optimizer": "torch.optim.Adam([z], lr=0.05), remaining defaults unchanged",
+    "pipeline_encode_decode_batch": 1,
+    "seed": 0,
+    "source_modified": false,
+    "target": "official model_00 epoch_100",
+    "target_constructor": {
+      "img_size": 32,
+      "name": "vit_small_patch16_224",
+      "num_classes": 10,
+      "patch_size": 4
+    },
+    "target_dtype": "float32",
+    "task_batch_size": 256,
+    "task_split": "CIFAR10 test",
+    "task_workers": 2,
+    "tf32": false,
+    "theta_dtype": "float32",
+    "total_examples": 30000,
+    "windows_per_refinement_batch": 1
+  },
+  "new_scientific_execution_started": false,
+  "official_source_files": [
+    {
+      "bytes": 486,
+      "path": "official/src/theta/__init__.py",
+      "sha256": "eb6087d487a877e593b4bc13edfac7234eeacf9692e0e2cefd357244cf599821"
+    },
+    {
+      "bytes": 1509,
+      "path": "official/src/theta/configuration.py",
+      "sha256": "08d3d53eaddecf2c6d7a376894756bd2499b6b02873bfaaee4f723e9e3ee9f67"
+    },
+    {
+      "bytes": 3595,
+      "path": "official/src/theta/lape.py",
+      "sha256": "46190bc89de48f5652969455ed5576fb031ead733664bc0e9166223e9c2a51d0"
+    },
+    {
+      "bytes": 2569,
+      "path": "official/src/theta/modeling.py",
+      "sha256": "8e3799de97435e8a3097a90f316e9b858473767f9bca9cc124c79059da0fa22c"
+    },
+    {
+      "bytes": 9692,
+      "path": "official/src/theta/pipeline_weight_space.py",
+      "sha256": "fd55862ffbb0b21128714137b700e05e7eac95de625c3fd0551d873604316f85"
+    },
+    {
+      "bytes": 2515,
+      "path": "official/src/theta/prompt.py",
+      "sha256": "dd540a024f46761b64a4282e516c9009d73b02b031ff29dc86ee598a336fcf2d"
+    },
+    {
+      "bytes": 0,
+      "path": "official/src/theta/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6841,
+      "path": "official/src/theta/tokenizer.py",
+      "sha256": "b5500466502eb8691ea34357bafb6da3812c78a5ddf9b2fae00ec4c1bfaa998c"
+    },
+    {
+      "bytes": 3025,
+      "path": "official/src/theta/windowing.py",
+      "sha256": "547384dec00fb947a4b6be29392089b7db239323e1729ebca9430d69e44be07d"
+    },
+    {
+      "bytes": 136,
+      "path": "official/src/theta/model/__init__.py",
+      "sha256": "00cbda81e2df28894918421c6d61c36af73fb40e51253586ba754040d2707fbd"
+    },
+    {
+      "bytes": 9522,
+      "path": "official/src/theta/model/autoencoder.py",
+      "sha256": "e4471032462cfdebb41e16a2f0c50c6f8bda64e97d5a69c70d03b0e121d4ec72"
+    },
+    {
+      "bytes": 2766,
+      "path": "official/src/theta/model/conditioning.py",
+      "sha256": "3e40a8fca2abc74da1608191af6dc8ad94921b0f910db02ff44c48b8ecefee64"
+    },
+    {
+      "bytes": 5736,
+      "path": "official/src/theta/model/gpt_transformer.py",
+      "sha256": "bee71c3f4b1e4b602816536414740eea12ed8ea6618f8977f06988e4d77cbb7a"
+    },
+    {
+      "bytes": 1808,
+      "path": "official/src/theta/model/position.py",
+      "sha256": "87cc72d87f6e72da4937c8d4e6243dbfb48c128e977beb9add3e73c26f50335e"
+    },
+    {
+      "bytes": 479,
+      "path": "official/src/theta/model/sampler.py",
+      "sha256": "447422afc1a3282e753db99b85a8b13957ecb219677c779b247752f04b60802b"
+    },
+    {
+      "bytes": 1748,
+      "path": "official/src/theta/model/transformer.py",
+      "sha256": "f00d10d840eb21b2145c32c99cf99059d88371afb3b229b1160a46cd0b32030a"
+    }
+  ],
+  "outer_wait_seconds": 2420,
+  "per_process_cpu_soft_hard_seconds": [
+    1800,
+    1810
+  ],
+  "python": "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/venv/bin/python",
+  "pytorch_allocator_cap_bytes": 12884901888,
+  "qualification_history": "Original preparation v1 installed/downloaded once then rejected an incorrect LAPE-F32 qualification premise before models/CIFAR extraction. The separate v2 accepted the original F16 LAPE, verified unchanged assets, and performed the first CIFAR extraction. Both original outcomes retained.",
+  "qualification_result_sha256": "675ecc142e0be5e95b920c90b9c0b30150056dbb819dc41c8bf1804440b0ac71",
+  "qualified_lape_storage_dtype": "F16",
+  "qualified_target_numel": 21342346,
+  "qualified_theta_numel": 216199808,
+  "qualified_windows": 50,
+  "root_execution_review_binding": "Separate argv SHA after protocol freeze; avoids a self-referential hash cycle.",
+  "schema": "hepta.theta200m.official-notebook-three-arm.v1",
+  "source_commit": "e389fc60f3961e72bec04a58a647c07d8971f879",
+  "status": "FROZEN_SCIENCE",
+  "task_root": "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1",
+  "torch_version": "2.13.0+rocm10.0.0",
+  "unit": "hepta-theta200m-three-arm-20261218-v1",
+  "unit_stop_grace_seconds": 5,
+  "unit_wall_seconds": 2400,
+  "worker_sha256": "e578ef3169268f8f52bfdcc35943807cf946618bf70b63a11e8e0717b2fe45f8",
+  "worker_unchanged_from_peer_review": true
+}

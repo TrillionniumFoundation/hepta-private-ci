@@ -1,0 +1,37 @@
+--- v1_actual_failed
++++ v2_explicit_missing_outcomes
+@@ -24,14 +24,14 @@
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+     signal.alarm(8)
+     wall, cpu = time.monotonic(), time.process_time()
+-    protocol = json.loads((ROOT / "AUDIT_PROTOCOL_FROZEN.json").read_bytes())
++    protocol = json.loads((ROOT / "AUDIT_PROTOCOL_V2_FROZEN.json").read_bytes())
+     assert fingerprint(Path(__file__).read_bytes()) == protocol["audit_source"]
+     raw = {}
+     for row in protocol["inputs"]:
+         data = (ROOT / "source" / row["path"]).read_bytes()
+         assert fingerprint(data) == {k: row[k] for k in ("bytes", "sha256")}
+         raw[row["path"]] = data
+-    output = ROOT / "records_actual_once"
++    output = ROOT / "records_actual_v2"
+     output.mkdir(mode=0o700)
+     sessions = list(csv.DictReader(io.StringIO(raw["submission_analysis/inventory.csv"].decode())))
+     parameters = list(csv.DictReader(io.StringIO(raw["submission_analysis/candidate_parameters.csv"].decode())))
+@@ -39,7 +39,7 @@
+     assert len(by_id) == len(sessions)
+     for row in sessions:
+         for field in ("accepted_on_validation", "accepted_and_positive_test_gain_and_retention"):
+-            assert row[field] in ("True", "False")
++            assert row[field] in (("True", "False") if field == "accepted_on_validation" else ("True", "False", ""))
+         assert row["accepted_and_positive_test_gain_and_retention"] != "True" or row["accepted_on_validation"] == "True"
+     for row in parameters:
+         assert row["session_id"] in by_id
+@@ -71,6 +71,8 @@
+         "completed": True,
+         "counts": counts,
+         "parameter_table_rows": len(parameters),
++        "outcome_label_counts": {field: dict(Counter(row[field] for row in sessions)) for field in ("accepted_on_validation", "accepted_and_positive_test_gain_and_retention")},
++        "missing_test_outcome_statuses": dict(Counter(row["status"] for row in sessions if row["accepted_and_positive_test_gain_and_retention"] == "")),
+         "accepted_final_rows": len(accepted_final),
+         "accepted_categories": dict(sorted(Counter(row["category"] for row in accepted_final).items())),
+         "grouped_sessions": groups,

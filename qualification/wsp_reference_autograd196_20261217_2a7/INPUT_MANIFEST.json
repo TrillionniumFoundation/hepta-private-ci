@@ -1,0 +1,530 @@
+{
+  "scope": "Existing design only; trainer may read train/ exclusively; v2 weights evaluation-only after BP freeze; no QCQP coefficient files",
+  "files": [
+    {
+      "path": "eval/original_sources/joint_deploy.py",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/source/original_sources/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "path": "eval/original_sources/joint_task.py",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/source/original_sources/joint_task.py",
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    {
+      "path": "eval/original_sources/legacy_task.py",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/source/original_sources/legacy_task.py",
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    {
+      "path": "eval/reference_values/old_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/old_00_exact_values.json.gz",
+      "bytes": 4739,
+      "sha256": "0f6677e001d062fbff2626ff09c27eddaf75c759447ca6c5bdb000b27b1914cb"
+    },
+    {
+      "path": "eval/reference_values/train_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_00_exact_values.json.gz",
+      "bytes": 3075,
+      "sha256": "b38652146f2c69cba1f501a9b7d60e0e5c05f94171468acea5a7527b7f64e277"
+    },
+    {
+      "path": "eval/reference_values/train_01.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_01_exact_values.json.gz",
+      "bytes": 28119,
+      "sha256": "8d0af8d4004b30cb27211cf46734717837324a9d0be27f008e3be7bb42c9f637"
+    },
+    {
+      "path": "eval/reference_values/train_02.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_02_exact_values.json.gz",
+      "bytes": 6726,
+      "sha256": "52ed15ee30bce1cb57075fb2ad412a46cc8f338b64de277794a2ea9b99e8e6de"
+    },
+    {
+      "path": "eval/reference_values/train_03.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_03_exact_values.json.gz",
+      "bytes": 8774,
+      "sha256": "c6e40c79c9f33744da8eb46a461458e587d1b3a2cdad5361fa59308c3c3385e5"
+    },
+    {
+      "path": "eval/reference_values/train_04.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_04_exact_values.json.gz",
+      "bytes": 4646,
+      "sha256": "c0c62e3d803e8894ea96960d4cfb48c2350877b4dd18f198597bb5bacd21d8ea"
+    },
+    {
+      "path": "eval/reference_values/train_05.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_05_exact_values.json.gz",
+      "bytes": 9718,
+      "sha256": "b5a99d41889c42720bf245dedeb23bd289e7361e2538dd965eb69fdc9b563ca0"
+    },
+    {
+      "path": "eval/reference_values/train_06.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_06_exact_values.json.gz",
+      "bytes": 11159,
+      "sha256": "73bd321b801d947fae20e8ab9739bc6aae28cc6e177cf68d05a8aaa2747c31e5"
+    },
+    {
+      "path": "eval/reference_values/train_07.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_07_exact_values.json.gz",
+      "bytes": 8303,
+      "sha256": "7976e054219311c304806508abeb9dec0130efcf18196795b97499e78fa5ed91"
+    },
+    {
+      "path": "eval/reference_values/train_08.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_08_exact_values.json.gz",
+      "bytes": 1249,
+      "sha256": "c84d092ff5ab54e33f04f02542348532698383a106c40c3b88815c0853786a35"
+    },
+    {
+      "path": "eval/reference_values/train_09.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_09_exact_values.json.gz",
+      "bytes": 8496,
+      "sha256": "99e204c683adb03921ab729080902f36b262d479e6a3e664a7a0143039737eef"
+    },
+    {
+      "path": "eval/reference_values/train_10.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_10_exact_values.json.gz",
+      "bytes": 2349,
+      "sha256": "467ad63fd968b5a3a007b44cf2f21ca689cd4c33e8867e8926d538d575fa7293"
+    },
+    {
+      "path": "eval/reference_values/train_11.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_11_exact_values.json.gz",
+      "bytes": 1790,
+      "sha256": "ef0f0e8f2d78fb5abadfd30f8d0ed54bb59ec94877c16ee4cb686a837e74b3b7"
+    },
+    {
+      "path": "eval/reference_values/train_12.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_12_exact_values.json.gz",
+      "bytes": 1353,
+      "sha256": "da284db840bc4421b15ee6acbb95d9fdd08ab98015e0753b0bc3554e2a6222cb"
+    },
+    {
+      "path": "eval/reference_values/train_13.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_13_exact_values.json.gz",
+      "bytes": 2956,
+      "sha256": "c47f4754411ee4facdbf92a9b58d89e5706404b94d5b10c793769a16a3e00f25"
+    },
+    {
+      "path": "eval/reference_values/train_14.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_14_exact_values.json.gz",
+      "bytes": 6270,
+      "sha256": "98587aaeb40efbc4f56622ce65c39577cb09953b19aa552cce6609d8100f4737"
+    },
+    {
+      "path": "eval/reference_values/train_15.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/train_15_exact_values.json.gz",
+      "bytes": 4903,
+      "sha256": "7a2d27e9e02ebf0ad88ec3c76cab557c3d63ad4439c90ad8a19f53e0b6f264ae"
+    },
+    {
+      "path": "eval/reference_values/validation_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_00_exact_values.json.gz",
+      "bytes": 4375,
+      "sha256": "38cf1caf2e65b89cc1ba1de3a5273e926275dc53cd685b9fdf5d1d8c40576318"
+    },
+    {
+      "path": "eval/reference_values/validation_01.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_01_exact_values.json.gz",
+      "bytes": 7045,
+      "sha256": "29ad30fd55ed25455db15d7625b2f8e7cf6b466cd400183ad3fc322deec040ac"
+    },
+    {
+      "path": "eval/reference_values/validation_02.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_02_exact_values.json.gz",
+      "bytes": 5641,
+      "sha256": "c87318751e6aef8fcff7a7380d9833216f8506cb3d17e4e3f3581aaf4388f05b"
+    },
+    {
+      "path": "eval/reference_values/validation_03.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_03_exact_values.json.gz",
+      "bytes": 8775,
+      "sha256": "80d89812f238305a35316d13faa415cd3650b0f07ba9a4e87853e302bae8eb2a"
+    },
+    {
+      "path": "eval/reference_values/validation_04.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_04_exact_values.json.gz",
+      "bytes": 5683,
+      "sha256": "71641354b19f71223b63ef0cc0e87e1761dcbca3c52455497f03ddea05c40dda"
+    },
+    {
+      "path": "eval/reference_values/validation_05.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_05_exact_values.json.gz",
+      "bytes": 9421,
+      "sha256": "8491e19f9b1251382e0f4b2abbf44b7d501d936c7f2adbe02024310c9885e653"
+    },
+    {
+      "path": "eval/reference_values/validation_06.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_06_exact_values.json.gz",
+      "bytes": 7343,
+      "sha256": "6a7cf2784f0a96946ec9487370d77fc30171cf120afaed674fd52d7f83552278"
+    },
+    {
+      "path": "eval/reference_values/validation_07.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_07_exact_values.json.gz",
+      "bytes": 20841,
+      "sha256": "5538374a1517b7cd78da2b9784aa5aad1685b85ee600ba3807c0d5e8a43ff82f"
+    },
+    {
+      "path": "eval/reference_values/validation_08.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_08_exact_values.json.gz",
+      "bytes": 12361,
+      "sha256": "19d1f2a75b5c5d6253c8ebeea1dbf4cbe61edf04c23b894417e6b99e71b1e221"
+    },
+    {
+      "path": "eval/reference_values/validation_09.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_09_exact_values.json.gz",
+      "bytes": 3867,
+      "sha256": "48bc36d54c4b803c620cbeff53a9b72ad8d46258b51e8c4f77252475b273abf2"
+    },
+    {
+      "path": "eval/reference_values/validation_10.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_10_exact_values.json.gz",
+      "bytes": 3120,
+      "sha256": "80262c4e6a13d343828184ff6083b2f22152f49e2fde3c427947041b56ff7c6e"
+    },
+    {
+      "path": "eval/reference_values/validation_11.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_11_exact_values.json.gz",
+      "bytes": 1480,
+      "sha256": "d0c0f5ec38c5c9651859645ad2a94da9f932f1cf4a6aca9f3ba2b3db3ae3d0d3"
+    },
+    {
+      "path": "eval/reference_values/validation_12.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_12_exact_values.json.gz",
+      "bytes": 9024,
+      "sha256": "227d555ac4a9bde90fc8b378020396ee237ea26c38e7f1f16d0af7e803cce76e"
+    },
+    {
+      "path": "eval/reference_values/validation_13.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_13_exact_values.json.gz",
+      "bytes": 4191,
+      "sha256": "0b1204bf99bb7aa54715d3652dd2aff9dfa8bce57ccdc3cfb62d55818b436fe9"
+    },
+    {
+      "path": "eval/reference_values/validation_14.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_14_exact_values.json.gz",
+      "bytes": 4560,
+      "sha256": "92674a11be689222957d2f46dae51fb2ae72338a4aaab7e379c3a96f1f8071ac"
+    },
+    {
+      "path": "eval/reference_values/validation_15.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/reference/validation_15_exact_values.json.gz",
+      "bytes": 1657,
+      "sha256": "45a179d1fbc32d7dee1a9b4c98add3a241823142d3e2663a6aa6ee12496cb8cc"
+    },
+    {
+      "path": "eval/v2.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/output/CANDIDATE_FROZEN_PRIVATE.json.gz",
+      "bytes": 162015,
+      "sha256": "323f5703c86a6e51b6cdd945630d4e1627364ce6cc60effcf26ceda04af5de31"
+    },
+    {
+      "path": "eval/world_order.json",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/results/design33/PRE_SOLVER_RECEIPT.json",
+      "bytes": 3818,
+      "sha256": "a13e63e7a3aad6da8ab0d100a51bbcda9388dcf9dcde6a2395a3c3d3140b81c6"
+    },
+    {
+      "path": "eval/worlds/old_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/old_00_inputs.json.gz",
+      "bytes": 9385,
+      "sha256": "9fb615df35aefefc6bee1c24ea99f0a823695eb2e123b5fd308f682c26e35260"
+    },
+    {
+      "path": "eval/worlds/train_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_00_inputs.json.gz",
+      "bytes": 6430,
+      "sha256": "df9359a031d1118c3764c344e403f098c12678266373a44a7cd55457665ce1b5"
+    },
+    {
+      "path": "eval/worlds/train_01.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_01_inputs.json.gz",
+      "bytes": 21814,
+      "sha256": "49cc2286245f2e03010a7eb419b39f1af6fa4dcb244de385602625779d96d2ed"
+    },
+    {
+      "path": "eval/worlds/train_02.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_02_inputs.json.gz",
+      "bytes": 9763,
+      "sha256": "a17dd5f0bd814140dbead930fe932ce1cf573507af3f61d1ca8e38b41a71c8c6"
+    },
+    {
+      "path": "eval/worlds/train_03.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_03_inputs.json.gz",
+      "bytes": 16694,
+      "sha256": "dbc2d80d83dde7a72161e607651fd4b037fb0e6311da18d278f28c4585aea4f0"
+    },
+    {
+      "path": "eval/worlds/train_04.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_04_inputs.json.gz",
+      "bytes": 9199,
+      "sha256": "7e222397e172534c55c072ec75c5e13cf9b70633e3f9db070aeb1d690200da18"
+    },
+    {
+      "path": "eval/worlds/train_05.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_05_inputs.json.gz",
+      "bytes": 13288,
+      "sha256": "40dc80ca1b34f62daff8ae14794802f3ba0bdeef218f6fbeca5dd8e121d6e580"
+    },
+    {
+      "path": "eval/worlds/train_06.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_06_inputs.json.gz",
+      "bytes": 20938,
+      "sha256": "3cb3cc4187bf211cd5d2ffad31f14e9aa9f481e6212d7918484d0412f1e20984"
+    },
+    {
+      "path": "eval/worlds/train_07.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_07_inputs.json.gz",
+      "bytes": 9972,
+      "sha256": "f9f118b5931dd7f1e57854c8b02893d08b9fe9657cd6a95c60bc84fc6b67206f"
+    },
+    {
+      "path": "eval/worlds/train_08.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_08_inputs.json.gz",
+      "bytes": 6193,
+      "sha256": "5a523511d75e22f0020ae8509a75e2077bd1bb7e78af8187752dfac0f379eba7"
+    },
+    {
+      "path": "eval/worlds/train_09.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_09_inputs.json.gz",
+      "bytes": 12295,
+      "sha256": "f5310a56eb6c404461c7502a066382e2d4b1f00082e4ada854a0c08dcf2345ea"
+    },
+    {
+      "path": "eval/worlds/train_10.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_10_inputs.json.gz",
+      "bytes": 6147,
+      "sha256": "11883bd76cef772ad847d63ce319984eddfff15f472cf07baed28713234e29d6"
+    },
+    {
+      "path": "eval/worlds/train_11.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_11_inputs.json.gz",
+      "bytes": 9528,
+      "sha256": "95c8fe8dcea35a1b727a12587e2fc7ba9cde8767dd4afe0f5c49a605b408def3"
+    },
+    {
+      "path": "eval/worlds/train_12.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_12_inputs.json.gz",
+      "bytes": 5826,
+      "sha256": "8d5cd182ebcee73d90341c1a67b577633d3c66a58e92b266c7d9440fcbeeae64"
+    },
+    {
+      "path": "eval/worlds/train_13.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_13_inputs.json.gz",
+      "bytes": 12055,
+      "sha256": "dd3ab5ca489647645190deadac06778925e11d323f171bc3afc770173d933f64"
+    },
+    {
+      "path": "eval/worlds/train_14.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_14_inputs.json.gz",
+      "bytes": 12906,
+      "sha256": "3d91d7544a7ea16f95ba7747a4d00975bca48387e4a6c65e1a3351821970cddc"
+    },
+    {
+      "path": "eval/worlds/train_15.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/train_15_inputs.json.gz",
+      "bytes": 10881,
+      "sha256": "93988eeff0a2f0c2beba9782dcbc5f1e724ee0a4e683670889db75f071410d4a"
+    },
+    {
+      "path": "eval/worlds/validation_00.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_00_inputs.json.gz",
+      "bytes": 9404,
+      "sha256": "154b82b04da5e0a1134a630254fdf0aea5190264fd7c5dc03e139bd4311ce324"
+    },
+    {
+      "path": "eval/worlds/validation_01.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_01_inputs.json.gz",
+      "bytes": 11398,
+      "sha256": "90a77cc98ebce6786978f9374e1c0d74f52f684c4ae8d71551f78c4ac620f15d"
+    },
+    {
+      "path": "eval/worlds/validation_02.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_02_inputs.json.gz",
+      "bytes": 12652,
+      "sha256": "bcdc5a1197794e6252241497eeb7e77be1b9741b06ba13613b263bfe77e87d3e"
+    },
+    {
+      "path": "eval/worlds/validation_03.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_03_inputs.json.gz",
+      "bytes": 13335,
+      "sha256": "94137463e182a4f104dce8d8b94c0fe13d6cb931bceb4a46921e9d70175b1270"
+    },
+    {
+      "path": "eval/worlds/validation_04.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_04_inputs.json.gz",
+      "bytes": 9645,
+      "sha256": "a0695844691944193520b81c5842af88be42dade9d4ee1b7c22d7778bbfef35d"
+    },
+    {
+      "path": "eval/worlds/validation_05.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_05_inputs.json.gz",
+      "bytes": 13659,
+      "sha256": "95d2e92973adec7b6d3eb39aa04696f5c74ba4720233a59d089c8c84f9fb8185"
+    },
+    {
+      "path": "eval/worlds/validation_06.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_06_inputs.json.gz",
+      "bytes": 13649,
+      "sha256": "f0f81f6ed63cc65547f96eed3dcdc1c236f447bfae4b5ff74f8affa5159d2e28"
+    },
+    {
+      "path": "eval/worlds/validation_07.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_07_inputs.json.gz",
+      "bytes": 23869,
+      "sha256": "98c9c621f9f3b5da56ed89c1ede11427f6e5754aa9617dc14f6ea3a71b1c040d"
+    },
+    {
+      "path": "eval/worlds/validation_08.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_08_inputs.json.gz",
+      "bytes": 12748,
+      "sha256": "d4dad78680c93dbf1ef21b712416ddc1a4407c03d8133ff12a37cb8be01f62d8"
+    },
+    {
+      "path": "eval/worlds/validation_09.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_09_inputs.json.gz",
+      "bytes": 16961,
+      "sha256": "9853d0a2102680d44761cbf6aa80a633a46aaedbac1ff73d92ec3e42d33ee9f2"
+    },
+    {
+      "path": "eval/worlds/validation_10.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_10_inputs.json.gz",
+      "bytes": 12836,
+      "sha256": "0e83e007771d82318784d459b3d9c2baf0d4d7a5485fc9c376b19cbf81aadd39"
+    },
+    {
+      "path": "eval/worlds/validation_11.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_11_inputs.json.gz",
+      "bytes": 9148,
+      "sha256": "1f054a7289fc44053ca2cef692121fb9009d22cf288db05d9234bf89664ad88d"
+    },
+    {
+      "path": "eval/worlds/validation_12.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_12_inputs.json.gz",
+      "bytes": 16578,
+      "sha256": "42d8ea92002ab98bdd710069c70b3fc343d9cde38d4613603752d70a171e2afa"
+    },
+    {
+      "path": "eval/worlds/validation_13.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_13_inputs.json.gz",
+      "bytes": 8959,
+      "sha256": "3cfb08bbca3953df8b962d7a5dbfcd8883474a6e6d380fbae480df340ae1a462"
+    },
+    {
+      "path": "eval/worlds/validation_14.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_14_inputs.json.gz",
+      "bytes": 21769,
+      "sha256": "c5383023db3650d1e2ab6631519b23b89482e77292c7b8135ec7d41a6968c8f0"
+    },
+    {
+      "path": "eval/worlds/validation_15.json.gz",
+      "role": "eval",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/worlds/validation_15_inputs.json.gz",
+      "bytes": 9386,
+      "sha256": "15b8060907493e3cc5ed337b9f3aceb79a37aa52126e2a89b8aa28ac9b64f753"
+    },
+    {
+      "path": "train/groups.json",
+      "role": "train",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/reconstructed_precheck/REFERENCE_GROUP_CHOICES_PRIVATE.json",
+      "bytes": 485234,
+      "sha256": "b0fa23fbca2fae477e6fbd2b7c9ff7049b18f455c521ed3adc00fcdd3e80b75b"
+    },
+    {
+      "path": "train/parent.json.gz",
+      "role": "train",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/private/source/private/fit_53_A.json.gz",
+      "bytes": 162370,
+      "sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd"
+    },
+    {
+      "path": "train/reference.json.gz",
+      "role": "train",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/factorial_safeset_v1/closest_highest/PRIVATE_CANDIDATE_BEFORE_REPLAY.json.gz",
+      "bytes": 162021,
+      "sha256": "b7a831c5cf7f0e76c0e4cbe87735ca7af134d35451d1aa9ebf9245cf94656870"
+    },
+    {
+      "path": "train/representations.npz",
+      "role": "train",
+      "origin": "/tmp/hepta-reference-value-solve-2a7-v1/inputs/base/diagnostics_v1/DESIGN_REPRESENTATIONS.npz",
+      "bytes": 4775005,
+      "sha256": "070c323ee8fe7afcd1d3bbfb664ffb5fb46a5d4aa1fdc81875d87ab876b99235"
+    }
+  ]
+}

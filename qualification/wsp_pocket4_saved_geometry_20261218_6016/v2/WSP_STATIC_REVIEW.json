@@ -1,0 +1,81 @@
+{
+  "all_other_function_AST_identical": true,
+  "analysis_script_executed": false,
+  "archived_source_executed": false,
+  "calibrator_vertex_evaluations": 0,
+  "disposition": "APPROVED exact v2 byte-pinned input-identity repair; mathematics and frozen budget unchanged.",
+  "draft_protocol": {
+    "bytes": 3874,
+    "sha256": "2e238658298ee76ba61f2c7f08ef46b1a1b0bc74b0e76efb45a5c1d9064dd93c"
+  },
+  "function_AST_changed": [
+    "analyze"
+  ],
+  "identity_diagnosis": "Original projection lost source SPEC integral-float types. Full manifest preserves 0.0 and 1.0 and exact original profile digests. No type guessing or gate bypass in v2.",
+  "inputs": [
+    {
+      "bytes": 262636,
+      "input": "activations",
+      "sha256": "4bb776ed55739053563278e44349ab3c827a7be1a82d5cdf41795d666a0c8f07"
+    },
+    {
+      "bytes": 219353,
+      "input": "calibration_manifest",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    {
+      "bytes": 10137,
+      "input": "calibration_source",
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    },
+    {
+      "bytes": 114312,
+      "input": "forward_result",
+      "sha256": "3d5791c5edbbe465b772639a14ddc4d8681a650fdb55dbb90cef35bddbaae435"
+    },
+    {
+      "bytes": 45688,
+      "input": "head_basis",
+      "sha256": "d9cca78cbede9d1ed9925eb75cb012a67e32fbe4be396049f154e5c791df22f5"
+    }
+  ],
+  "model_forwards": 0,
+  "no_new_mathematical_claims": true,
+  "optimizer_or_solver_calls": 0,
+  "prior_mathematical_review_sha256": "4cdd4b4ab04bbaf83f4638976aa043794aa8eb2761b6a6cc0f0f8a00c0d62498",
+  "profiles": [
+    {
+      "digest_verified": true,
+      "endpoint": "current",
+      "profile_id": "8090d993d55edf69e86639f053f02c78325e3f0e01f4351a76ba85ea89a9ec3c",
+      "source_SPEC_constant_types_preserved": true
+    },
+    {
+      "digest_verified": true,
+      "endpoint": "same_rows_parent",
+      "profile_id": "7b4c03a37896cb65f23f225e3a36093321261980f8d49ccc6f0f22f87b8794ed",
+      "source_SPEC_constant_types_preserved": true
+    }
+  ],
+  "reviewer": "wsp_literature",
+  "saved_dot_products_evaluated": 0,
+  "schema": "hepta.saved-pocket4-geometry-static-review.wsp.v2",
+  "source_edits": 0,
+  "source_reviewed_diff": "Only analyze: replace projection by complete original manifest, bind its actual bytes/size directly, extract same profiles, change output schema to v2.",
+  "unchanged_protocol_fields": [
+    "budget",
+    "cross_python_calibration_reconstruction",
+    "current_adapter_sha256",
+    "current_manifest_sha256",
+    "fixed_counts",
+    "parent_adapter_sha256",
+    "scope"
+  ],
+  "v1_counts_all_zero": true,
+  "v1_original_failure_preserved": true,
+  "v1_result_sha256": "2d63e43609ccea41d9d930e4f9fe257f816bdd157595f8a40a98b30c78e3be86",
+  "worker": {
+    "bytes": 14438,
+    "sha256": "33fad3eacde4d84c0d37a8d3c4cf0a05c051954cabc9e85f4eb2a5e2d84e3fab"
+  }
+}

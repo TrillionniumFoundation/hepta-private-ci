@@ -1,0 +1,158 @@
+--- original_paired_case_driver.py
++++ current_pre_paired_case_driver.py
+@@ -90,20 +90,37 @@
+              np.ascontiguousarray(b, dtype=np.float64))
+             for w, b in network.layers(net)]
+ 
+-def compare_fold_reference(np, network, control, net, reference):
+-    need(canonical_pre(net["pre"]) == canonical_pre(reference["pre"]),
+-         "fold-specific pre differs from the qualified corresponding fold")
++def observe_historical_fold(np, network, control, fields, net, reference, sink, fold, counts):
++    """Observation after current model capture; historical equality is not this new domain gate."""
++    current_pre, reference_pre = canonical_pre(net["pre"]), canonical_pre(reference["pre"])
++    prefix = "fold_%d/history" % fold
++    sink._put(prefix + "/current_pre.json", current_pre)
++    sink._put(prefix + "/reference_pre.json", reference_pre)
++    current_words = fields.weight_words(np, network, net)
++    reference_words = fields.weight_words(np, network, reference)
++    sink.json(prefix + "/current_weight_words.json", current_words)
++    sink.json(prefix + "/reference_weight_words.json", reference_words)
++    pre = fields.pre_fields(current_pre, reference_pre)
++    weights = fields.compare_weight_words(current_words, reference_words)
++    sink.json(prefix + "/pre_comparison.json", pre)
++    sink.json(prefix + "/weight_comparison.json", weights)
++    add(counts, "historical_pre_nodes_compared", pre["nodes_compared"])
++    add(counts, "historical_weight_slots_compared", weights["compared_slots"])
++    add(counts, "historical_fold_observations_completed")
+     now = matrix_layers(np, network, net)
+     old = matrix_layers(np, network, reference)
+-    need(control.shape_signature(now) == control.shape_signature(old),
+-         "fold architecture changed")
+-    rows = []
+-    for index, ((w, b), (rw, rb)) in enumerate(zip(now, old)):
+-        rows.append({"layer": index, "W_all_bytes_equal": w.tobytes() == rw.tobytes(),
+-                     "b_all_bytes_equal": b.tobytes() == rb.tobytes()})
+-    return rows
+-
+-def run_case(np, rounds, network, control, binding, sink, profile_gate):
++    architecture_same = control.shape_signature(now) == control.shape_signature(old)
++    relation = {"historical_pre_bytes_equal": current_pre == reference_pre,
++                "historical_weights_shapes_words_equal": weights["all_array_shapes_and_words_equal"],
++                "architecture_same_as_original_fold": architecture_same,
++                "all_different_pre_paths": pre["different_node_paths"],
++                "full_fields_words_preserved_before_architecture_gate": True,
++                "historical_reference_is_not_used_to_select_current_parameters": True}
++    sink.json(prefix + "/RELATION.json", relation)
++    need(architecture_same, "fixed original fold architecture must remain unchanged")
++    return relation, current_pre
++
++def run_case(np, rounds, network, control, fields, binding, sink, profile_gate):
+     """Run one frozen case only; outer entry still owns final success/collection."""
+     counts, costs, errors = {}, Costs(), []
+     state = {"science_body_completed": False, "paper_exact_reproduction": False,
+@@ -111,18 +128,21 @@
+              "new_agent_generation_calls": 0, "historical_agent_cost": None,
+              "historical_agent_cost_status": "unmeasured_not_zero",
+              "counts": counts, "folds": [], "fits": [], "metrics": {},
++             "new_question_current_pre_shared_by_both_arms": True,
++             "original_historical_reproduction_passed": False,
++             "historical_gate_failure_is_not_removed": True,
+              "arm_completion": {k: {"predictions_complete": False,
+                                     "metrics_and_oof_preserved": False,
+                                     "completed_within_cold_cap": False}
+                                 for k in ("W", "G")}}
+     t_cpu, t_wall = time.process_time_ns(), time.monotonic_ns()
+     try:
+-        need(binding["schema"] == "corewsp-paired-control-bound-case-v1", "binding")
++        need(binding["schema"] == "corewsp-credit-currentpre-bound-case-v1", "binding")
+         need(binding["ready_for_science"] is True, "SOURCE_ONLY or unbound request")
+         need(binding["synthetic_qualification_passed"] is True, "gradient gate")
+         profile_gate()
+         ordinal = binding["case_ordinal"]
+-        need(ordinal in (0, 1, 2), "case ordinal")
++        need(ordinal == 1, "only fixed Credit-g ordinal")
+         short, name, n = CASES[ordinal]
+         need(binding["case_id"] == short, "case identity")
+         refs = binding["reference_fold_models"]
+@@ -159,21 +179,24 @@
+                 net, size, official_wall = rounds.run_build(build, tx, ty)
+                 add(counts, "run_build_completed")
+                 add(counts, "build_train_row_visits", len(ty))
++                # Capture the complete current model before loading/comparing history.
++                net = sink.model("fold_%d/written_model.npz" % fold, net, network)
++                add(counts, "model_storage_readbacks")
++                add(counts, "current_models_captured_before_history")
+                 reference = network.from_npz(refs[fold])
+                 add(counts, "reference_models_loaded")
+-                byte_relation = compare_fold_reference(
+-                    np, network, control, net, reference)
++                byte_relation, frozen_pre = observe_historical_fold(
++                    np, network, control, fields, net, reference, sink, fold, counts)
+                 signature = control.shape_signature(matrix_layers(np, network, net))
+-                net = sink.model("fold_%d/written_model.npz" % fold, net, network)
+-                add(counts, "model_storage_readbacks")
+                 prepared.append({"fold": fold, "net": net, "shape": signature,
+                                  "tx": tx, "ty": ty.astype(np.float64),
+-                                 "hx": hx, "held": held, "positions": positions})
++                                 "hx": hx, "held": held, "positions": positions,
++                                 "frozen_current_pre": frozen_pre})
+                 state["folds"].append(
+                     {"fold": fold, "train_rows": len(tx), "heldout_rows": len(hx),
+                      "size": size, "official_build_wall_seconds": official_wall,
+-                     "reference_weight_bytes": byte_relation,
+-                     "pre_exact_and_shapes_equal": True})
++                     "historical_relation": byte_relation,
++                     "shared_current_pre_fixed_before_any_arm": True})
+                 sink.event("build_completed", fold=fold)
+                 costs.check()
+         written_oof = np.empty(n, dtype=np.float64)
+@@ -203,6 +226,9 @@
+ 
+         with costs.phase("W"):
+             for item in prepared:
++                need(canonical_pre(item["net"]["pre"]) == item["frozen_current_pre"],
++                     "W consumes the saved current pre")
++                add(counts, "W_current_pre_identity_checks")
+                 add(counts, "official_written_forward_started")
+                 score = network.forward(item["net"], item["hx"])
+                 checked_array(np, score, (len(item["hx"]),), "written score")
+@@ -219,6 +245,9 @@
+         with costs.phase("G"):
+             for item in prepared:
+                 fold = item["fold"]
++                need(canonical_pre(item["net"]["pre"]) == item["frozen_current_pre"],
++                     "G consumes the same saved current pre as W")
++                add(counts, "G_current_pre_identity_checks")
+                 add(counts, "explicit_train_phi_started")
+                 z = network.preprocess(item["net"], item["tx"])
+                 add(counts, "explicit_train_phi_completed")
+@@ -300,6 +329,10 @@
+             "task_load_completed": 1, "program_load_completed": 1,
+             "run_build_completed": 5, "reference_models_loaded": 5,
+             "model_storage_readbacks": 20,
++            "current_models_captured_before_history": 5,
++            "historical_fold_observations_completed": 5,
++            "W_current_pre_identity_checks": 5,
++            "G_current_pre_identity_checks": 5,
+             "initializations_completed": 15, "fits_completed": 15,
+             "optimizer_updates_completed": 15000, "backward_completed": 15000,
+             "adam_step_kernel_completed": 15000,
+@@ -327,7 +360,7 @@
+         costs.check()
+         profile_gate()
+         state["science_body_completed"] = True
+-        state["status"] = "FIXED_SUPPLEMENTAL_CONTROL_BODY_COMPLETED"
++        state["status"] = "FIXED_CREDIT_CURRENT_PRE_CONTROL_BODY_COMPLETED"
+     except Exception as error:
+         errors.append({"type": type(error).__name__, "message": str(error)})
+         state["status"] = "UNQUALIFIED_PRESERVED_PREFIX"
+@@ -338,6 +371,9 @@
+         state["scientific_success_not_claimed_without_entry_parent_archive"] = True
+         state["scope"] = {
+             "same_public_development_fixtures": True, "new_holdout": False,
++            "current_pre_is_shared_per_fold": True,
++            "historical_pre_equality_is_reported_not_claimed": True,
++            "historical_failed_request_is_not_reclassified": True,
+             "fresh6_access": False, "hyperparameter_search": False,
+             "early_stop": False, "best_iterate_selection": False,
+             "paper_trainer_exact_reproduction": False,

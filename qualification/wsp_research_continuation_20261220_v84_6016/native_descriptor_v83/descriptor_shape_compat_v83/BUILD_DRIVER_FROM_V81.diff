@@ -1,0 +1,59 @@
+--- v81/build_and_qualify_once.py
++++ v83/build_and_qualify_once.py
+@@ -1,12 +1,13 @@
+-"""Build the fixed audit-name overlay and run only six metadata unit cases.
++"""Build the descriptor-shape fix and run sixteen bounded admission cases.
+ 
+ This is software qualification only. It does not launch the runtime server,
+-read a model, call HIA/native parameter tools, install, or change old configs.
++read a trained checkpoint, call HIA/native tools, install, or change old configs.
++Four cases use a small synthetic safetensors descriptor through the real parser.
+ """
+ from pathlib import Path
+ import hashlib,json,os,stat,subprocess,sys,time
+ 
+-ROOT=Path('/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81')
++ROOT=Path('/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83')
+ GIT='/usr/bin/git'
+ CARGO='/home/qian-qi/.cargo/bin/cargo'
+ RUSTC='/home/qian-qi/.cargo/bin/rustc'
+@@ -39,11 +40,11 @@
+     protocol_raw=read(ROOT/'BUILD_PROTOCOL_FROZEN.json',131072)
+     need(sha(protocol_raw)==sys.argv[1],'PROTOCOL_CHANGED')
+     protocol=json.loads(protocol_raw)
+-    need(protocol['schema']=='hepta-audit-canonical-name-build-qualification-v1','PROTOCOL_SCHEMA')
++    need(protocol['schema']=='hepta-descriptor-shape-build-qualification-v1','PROTOCOL_SCHEMA')
+     need(protocol['base_commit']==COMMIT and protocol['base_tree']==TREE,'BASE_SOURCE_CHANGED')
+     prior_failure=read(Path(protocol['prior_failed_build']['result_path']),65536)
+     need(sha(prior_failure)==protocol['prior_failed_build']['result_sha256'],'PRIOR_FAILURE_CHANGED')
+-    for key in ['prior_qualified_build','prior_native_failure']:
++    for key in ['prior_qualified_build','prior_native_failure','prior_audit_qualified_build','prior_audit_tests','prior_descriptor_failure']:
+         prior=protocol[key]
+         need(sha(read(Path(prior['result_path']),65536))==prior['result_sha256'],'PRIOR_RECORD_CHANGED')
+     need(os.geteuid()!=0,'UNPRIVILEGED_PERMISSION_QUALIFICATION_REQUIRED')
+@@ -119,12 +120,12 @@
+         # Normal offline build: missing dependency cache is a preserved failure,
+         # never a hidden online retry or source substitution.
+         run('finite_tests',[CARGO,'test','--locked','--offline','--jobs','2','--lib',
+-            'cohort3072_name_compat_tests::','--','--test-threads=1'],source)
++            'mcp::weight_artifact::cohort3072_v1::tests::','--','--test-threads=1'],source)
+         test_output=(result_dir/'finite_tests.stdout').read_text()
+         observed=[line.split(' ... ')[0][5:] for line in test_output.splitlines()
+-            if line.startswith('test ') and 'cohort3072_name_compat_tests::' in line and line.endswith(' ... ok')]
+-        need(sorted(observed)==sorted(protocol['exact_test_names']),'EXACT_SIX_AUDIT_TESTS_NOT_CONFIRMED')
+-        need('6 passed; 0 failed;' in test_output,'TEST_SUMMARY_NOT_CONFIRMED')
++            if line.startswith('test ') and 'mcp::weight_artifact::cohort3072_v1::tests::' in line and line.endswith(' ... ok')]
++        need(sorted(observed)==sorted(protocol['exact_test_names']),'EXACT_SIXTEEN_DESCRIPTOR_TESTS_NOT_CONFIRMED')
++        need('16 passed; 0 failed;' in test_output,'TEST_SUMMARY_NOT_CONFIRMED')
+         run('native_binary',[CARGO,'build','--locked','--offline','--jobs','2','--bin','hepta-runtime'],source)
+         for pin in source_pins:
+             need(sha(read(source/pin['source_path'],1048576))==pin['sha256'],'BUILT_SOURCE_CHANGED')
+@@ -142,7 +143,7 @@
+         release=ROOT/'qualified-build';release.mkdir(mode=0o700)
+         delivered=release/'hepta-runtime';save(delivered,raw);delivered.chmod(0o700)
+         need(read(delivered,512*1024*1024)==raw,'DELIVERED_BINARY_READBACK_FAILED')
+-        terminal.update({'status':'BUILD_AND_FINITE_TESTS_COMPLETED','tests_passed':6,
++        terminal.update({'status':'BUILD_AND_FINITE_TESTS_COMPLETED','tests_passed':16,
+             'tests_failed':0,'candidate_source_unchanged':True,
+             'binary':{'path':str(delivered),'bytes':len(raw),'sha256':sha(raw)},
+             'build_profile':'dev opt0 debug0 incremental0 default features; locked offline; two jobs'})

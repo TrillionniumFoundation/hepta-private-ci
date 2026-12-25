@@ -1,0 +1,42 @@
+--- v3/hia_provider.rs
++++ v4/hia_provider.rs
+@@ -294,7 +294,31 @@
+ 	roots.iter().any(|root| Path::new(path).starts_with(root))
+ }
+ 
++
++/// The explicit 61325 build selects the installed legacy ABI. Future producer,
++/// helper and selected-release fields have no corresponding worker flags there.
++/// The default and c703 build branches keep their prior profile semantics.
++fn validate_legacy_61325_profile(config: &RuntimeConfig) -> Result<()> {
++    if !hia_contract::LEGACY_61325_CONTRACT_SELECTED { return Ok(()); }
++    if config.hia_worker_terminal.is_some() {
++        bail!("legacy61325 build cannot select a terminal release profile");
++    }
++    let Some(profile) = &config.hia_worker else { return Ok(()); };
++    let value = serde_json::to_value(profile)?;
++    let fields = value.as_object().context("legacy HIA profile must be an object")?;
++    const LEGACY_FIELDS: &[&str] = &[
++        "host", "python_executable", "working_directory", "state_root",
++        "artifact_roots", "worker_sha256", "backend_sha256", "catalog_sha256",
++        "timeout_seconds", "memory_max_bytes",
++    ];
++    if fields.keys().any(|field| !LEGACY_FIELDS.contains(&field.as_str())) {
++        bail!("legacy61325 build refuses profile fields outside the installed legacy worker ABI");
++    }
++    Ok(())
++}
++
+ pub(super) fn validate_profile(config: &RuntimeConfig) -> Result<()> {
++    validate_legacy_61325_profile(config)?;
+ 	let Some(profile) = &config.hia_worker else {
+ 		return Ok(());
+ 	};
+@@ -2459,3 +2483,7 @@
+ #[cfg(test)]
+ #[path = "hia_slot_status_provider_tests.rs"]
+ mod slot_status_tests;
++
++#[cfg(all(test, hia_legacy_61325_contract))]
++#[path = "hia_legacy_61325_contract_v1_tests.rs"]
++mod legacy_61325_contract_v1_tests;

@@ -1,0 +1,19 @@
+--- run_once.before_as_inheritance_fix.py
++++ run_once.current_source_only.py
+@@ -35,7 +35,7 @@
+     e=json.loads(raw);L=e["limits"]
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_NOFILE,(128,128))
+     resource.setrlimit(resource.RLIMIT_CPU,tuple(L["parent_cpu_before"]))
+-    resource.setrlimit(resource.RLIMIT_AS,(L["parent_as_bytes"],L["parent_as_bytes"]))
++    resource.setrlimit(resource.RLIMIT_AS,tuple(L["parent_as_before"]))
+     os.sched_setaffinity(0,{e["cpu"]});os.nice(10)
+     root=Path(e["execution_root"]);claim=Path(e["claim"])
+     if root.exists() or claim.exists():raise RuntimeError("no replay of existing claim/execution")
+@@ -79,6 +79,7 @@
+                  stdout=out,stderr=err,start_new_session=True,preexec_fn=limits)
+             rec["child_pid"]=child.pid
+             resource.setrlimit(resource.RLIMIT_CPU,tuple(L["parent_cpu_after"]))
++            resource.setrlimit(resource.RLIMIT_AS,tuple(L["parent_as_after"]))
+             dump(control/"CHILD_STARTED.json",{"pid":child.pid,"objective_key":e["objective_key"]})
+             killed=False
+             while True:

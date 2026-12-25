@@ -1,0 +1,21 @@
+{
+  "schema": "fit53-fresh128-independent-review-attempt.v1",
+  "checker_sha256": "0f5eecade6b00b3a70ee2e456718ff409470df0c55ecd8bcb6e4f44cdb5688a7",
+  "initial": {
+    "chunk_id": "24a702",
+    "wall_time_seconds": 1.000773188,
+    "session_id": 73030,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "chunk_id": "b5760b",
+    "wall_time_seconds": 0.000030245,
+    "exit_code": 1,
+    "original_token_count": 128,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/wsp77_fresh128_independent_result_review/verify_retained_results.py\", line 190, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/tmp/wsp77_fresh128_independent_result_review/verify_retained_results.py\", line 126, in main\n    need(value_words==result[\"value_cost\"][\"state_updates\"]==14*states,\"saved exact values vs reported updates\")\n                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'state_updates'\n"
+  },
+  "cause": "Reviewer schema assumption used value_cost.state_updates/passes; actual retained RESULT fields are fresh_value_updates/fresh_value_passes. Failure occurred after archive parsing/validation and before final review receipt. This is an audit script error, not a scientific rerun or model failure.",
+  "scientific_inputs_modified": false,
+  "actor_or_generator_executed": false
+}

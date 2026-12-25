@@ -1,0 +1,14 @@
+{
+  "status": "FAILED_READONLY_DIAGNOSTIC",
+  "error": "AssertionError in saved_core.word: strict Python int/float checker rejected numpy.float64 stored score.",
+  "where": "state_fact chosen score margins in first selected saved world",
+  "original_tool_exit_code": 1,
+  "original_wall_seconds": 0.116550801,
+  "new_Actor": 0,
+  "new_policy_value_DP": 0,
+  "new_model": 0,
+  "new_world_or_entropy": 0,
+  "new_training_or_solver": 0,
+  "scientific_protocol_unchanged": true,
+  "repair": "Convert an already finite binary64 NumPy scalar to Python float without numerical change before exact Fraction conversion. No threshold or candidate change."
+}

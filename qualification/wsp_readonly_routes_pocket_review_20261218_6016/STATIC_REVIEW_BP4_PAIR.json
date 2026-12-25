@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.wsp.peer_static_review.v1",
+  "reviewer": "/root/wsp_literature",
+  "scope": "Read-only source/protocol review; no compiler, optimizer, Actor, DP, or remote execution.",
+  "root": "/tmp/wsp601614-local-bp4-centered-repair-20261218",
+  "files": [
+    {
+      "path": "launch_pair.py",
+      "sha256": "89380ff4752add47d56abd0c95e19a2040127f9a21f5817029686f3b40a171a4"
+    },
+    {
+      "path": "source/run_endpoint.py",
+      "sha256": "0bf080199e0dbc6eade0e8e9b4676f69891e7329de588552ab8fbb52397af28a"
+    },
+    {
+      "path": "source/plan_autograd.py",
+      "sha256": "219141542765d05152318da46bf0331038779230c2f6193f5edc4f34a042823d"
+    },
+    {
+      "path": "source/actor_capture.py",
+      "sha256": "437bd8b5679ed56d0be1759b9004d360857cf82741092ae8a5ed17224b8bcc9d"
+    },
+    {
+      "path": "source/verify_full161.py",
+      "sha256": "26003a8a438be77ae65a07de04cd2966142a2f7d90ebfd316880be304ca909de"
+    },
+    {
+      "path": "source/repair_io.py",
+      "sha256": "60ceaf41e1db197cd5984056161095e47b925e1154d0588afbcf76535b662afe"
+    },
+    {
+      "path": "source/plan_direct.py",
+      "sha256": "cfab431c58d900e6978283faa1795aa7f03e3efe47358d289edace90ea0678b2"
+    },
+    {
+      "path": "source/environment_profile.py",
+      "sha256": "7a4a3b7544c2adfef604af7a6b47ae222b564b62c4bece6e3009a3c81c24bd9e"
+    },
+    {
+      "path": "source/robust_inner.py",
+      "sha256": "d89c9fc90982a5217c62ac32df98d5ff2d565fbf7cdf39e2e89bd6081124bf61"
+    },
+    {
+      "path": "protocols_review_01/direct.json",
+      "sha256": "e58843aa41bb2ee0bb7916bd0e2a3207d209749e338ba0e239fec1961a280562"
+    },
+    {
+      "path": "protocols_review_01/autograd2048.json",
+      "sha256": "4d032f3e2ac336f647728c79d664b3bb17dcb28100a31bf4efc36233ad7f52e0"
+    }
+  ],
+  "blocking_findings": [],
+  "checked": [
+    "Both protocols freeze before first scientific execution; direct and autograd start from the same deployed BP4 Q147 with fixed Belief/body and the same protected closure, constraints, and inward F32 box.",
+    "Absolute-Q formulation, exact rational saved-score difference, E32+E64(old)+E64(new) reserve, target margin and first-argmax tie semantics are coherent under the declared IEEE profile.",
+    "Single-halfspace closed projection is a minimum-norm solution of the stated robust-inner problem only if all other rows/box pass; it is not discrete-F32 or general NDU global optimality.",
+    "Both finite final F32 checkpoints are frozen before original Actor/DP auditing; autograd never consumes the direct endpoint, and only step 2048 is eligible.",
+    "Planning and auditing use separate processes. Original deterministic/thread profile is established before checking it. Passive tanh capture returns the original object.",
+    "Full saved graph gates bind 71433 states, 1387 closure actions, 322 law/root values and exact baseline/reference replay; non-target roots must equal BP4 and target improvement must equal the frozen counterfactual.",
+    "No native Actor claim is supported by this Python original-Actor audit."
+  ],
+  "reporting_corrections": [
+    {
+      "item": "CPU limits",
+      "actual_soft_hard_seconds": [
+        [
+          220,
+          230
+        ],
+        [
+          180,
+          190
+        ]
+      ],
+      "resolution": "Report soft and hard values explicitly. Worker has no SIGXCPU handler. Do not describe 220/180 as RLIMIT hard limits; no source mutation or rerun requested."
+    },
+    {
+      "item": "Autograd constraint forwards",
+      "derived_count": 2088,
+      "derivation": "2048 optimizer-step forwards + 32 trace forwards + 8 lambda-update forwards",
+      "resolution": "Label as source/trace-derived count. Planning Actor_calls=0 does not mean training head/constraint forward count is zero."
+    }
+  ],
+  "historical_adam": {
+    "source_sha256": "fff37e2cc7f6952b51ad5147269e959e01fdcfce5790c9163203c2e73586e7d4",
+    "protocol_sha256": "b9908e6b5b702836e787316c2d07e22ca7945b97657f35cbfedfe7418c194b78",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "stages": 8,
+    "steps_per_stage": 256,
+    "rho": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000,
+      1000000
+    ],
+    "random_draws": 0,
+    "precision": "FP64",
+    "threads": 1,
+    "qualification": "New 147-coordinate fixed-B/BP4-centered linear and box-constrained task is an explicit adaptation, not the old nonlinear 196-head R-centered optimization problem."
+  }
+}

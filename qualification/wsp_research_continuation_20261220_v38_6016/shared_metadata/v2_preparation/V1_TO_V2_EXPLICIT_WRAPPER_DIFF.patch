@@ -1,0 +1,84 @@
+--- failed_v1/admit_shared_native.py
++++ bounded_wrapper_v2/admit_shared_native.py
+@@ -18,7 +18,7 @@
+ import traceback
+ import zipfile
+ 
+-KEY = "wsp601614-q147-shared-native-metadata-20261220-v1"
++KEY = "wsp601614-q147-shared-native-metadata-20261220-v2"
+ COMMON_KEY = "wsp601614-q147-same939b-common-20261220-v1"
+ CPU0, WALL0 = time.process_time(), time.monotonic()
+ COUNTS = {"shared_decodes_started": 0, "shared_decodes_returned": 0,
+@@ -518,21 +518,19 @@
+          "actual exact decoder bytes before call")
+     need(sys.getprofile() is None, "no inherited call profiler")
+     entry_count = 0
+-    def observed(frame, event_kind, _):
++    def decode_once():
+         nonlocal entry_count
+-        if event_kind == "call" and frame.f_code.co_filename == str(ROOT / "shared_rows.py") \
+-                and frame.f_code.co_name == "decode_shared_rows":
+-            entry_count += 1
+-            need(entry_count == 1, "one actual byte decoder entry")
+-    sys.setprofile(observed)
+-    COUNTS["shared_decodes_started"] += 1
+-    try:
+-        decoded = decoder.decode_shared_rows(
++        need(entry_count == 0, "single explicit byte decoder wrapper invocation")
++        entry_count += 1
++        COUNTS["shared_decodes_started"] += 1
++        event("decoder_call_intent", {"wrapper_invocations": entry_count})
++        value = decoder.decode_shared_rows(
+             {name: raw[name] for name in decoder.SIZES}, expectations, target="native")
+-    finally:
+-        sys.setprofile(None)
+-    COUNTS["shared_decodes_returned"] += 1
+-    need(entry_count == 1, "observed one decoder entry")
++        COUNTS["shared_decodes_returned"] += 1
++        event("decoder_call_returned", {"wrapper_invocations": entry_count})
++        return value
++    decoded = decode_once()
++    need(entry_count == 1, "one explicit wrapper and returned decoder call")
+     metadata = decoded["metadata"]
+     need(metadata["total_rows"] == 13459 and metadata["dimension"] == 147
+          and metadata["active_rows"] == 13165 and metadata["box_rows"] == 294
+@@ -579,6 +577,7 @@
+         "upstream_original_local_manifest": p["original_local_manifest_pin"],
+         "upstream_recorded_denial_attempts": p["upstream_recorded_denial_attempts"],
+         "official_cloud_attestation_claimed": False,
++        "prior_byte_admission_attempt": p["prior_attempt"],
+         "original_dense_files_byte_verified": dense,
+         "complete_exact_archive_metadata": contract_meta_pin,
+         "decoder_pin": p["decoder_pin"],
+@@ -651,6 +650,14 @@
+          "complete reviewed byte-gate source closure")
+     need(pin(stable_read(Path(sys.executable).resolve(), 32 << 20)) == p["python_pin"],
+          "actual pinned metadata interpreter")
++    need(p["prior_attempt"]["key"] == "wsp601614-q147-shared-native-metadata-20261220-v1"
++         and p["prior_attempt"]["exit_code"] == 152
++         and p["prior_attempt"]["decoder_entries_lower_upper"] == [0, 1]
++         and p["prior_attempt"]["decoder_returns_lower_upper"] == [0, 1]
++         and p["prior_attempt"]["cumulative_decoder_entries_upper_including_this_attempt"] == 2,
++         "prior unknown decoder completion preserved; this version adds at most one")
++    for item in p["prior_attempt"]["original_evidence"]:
++        pinned(item, 262144)
+     p["_sha256"] = sha(protocol_raw)
+     claim, output = Path(p["claim_root"]), Path(p["output_root"])
+     need(claim.is_absolute() and output.is_absolute()
+@@ -688,6 +695,8 @@
+         admission, names = run_admission(raw, p)
+         for role, item in p["inputs"].items():
+             need(pin(pinned(item, 4 << 20)) == PINS[role], "original input unchanged")
++        for item in p["prior_attempt"]["original_evidence"]:
++            pinned(item, 262144)
+         need(pin(stable_read(Path(__file__).resolve(), 262144)) == p["worker_pin"]
+              and pin(stable_read(ROOT / "shared_rows.py", 262144)) == p["decoder_pin"],
+              "source unchanged after byte decoding")
+@@ -725,6 +734,7 @@
+                   "cost_scope": "snapshot through terminal construction; not final process wait4",
+                   "no_new_numeric_compilation_model_solver_Actor_DP_native": True,
+                   "subsequent_native_sweep_authorized": False, "automatic_retry": False}
++        result["prior_byte_admission_attempt"] = p["prior_attempt"]
+         receipt = canonical(result)
+         if owned:
+             new_file(output / "RESULT.json", receipt, 65536)

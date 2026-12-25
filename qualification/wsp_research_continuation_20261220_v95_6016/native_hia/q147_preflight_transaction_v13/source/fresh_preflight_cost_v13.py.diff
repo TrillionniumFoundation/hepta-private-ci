@@ -1,0 +1,145 @@
+--- V11/fresh_quality_cost_v11.py
++++ V13/fresh_preflight_cost_v13.py
+@@ -15,7 +15,8 @@
+ import time
+ from owner_metadata_v2 import OwnerRejected, wire
+ from paged_owner import PagedF32Owner
+-from quality_contract_v11 import FIXED_COST
++from preflight_transaction_contract_v13 import FIXED_COST
++from whole_f64_joint_owner_v1 import actual_need, after_dispatch
+ 
+ NS = 1000000
+ SCHEMA = FIXED_COST['schema']
+@@ -158,12 +159,14 @@
+         count = len(pages)
+         calls = len(edits) if mode == 'scalar' else count
+         # Reserve both forward and complete inverse before the first effect.
+-        native_cpu_ns = 2*count*math.ceil(self.policy['per_page_wall_ms']/1000)*1000000000
+-        require(2*count <= self.policy['max_pages'] and 2*calls <= self.policy['max_native_calls'],
++        native_cpu_ns = (2*count*math.ceil(self.policy['per_page_wall_ms']/1000)
++                         + math.ceil(self.policy['preflight_wall_cap_ms']/1000))*1000000000
++        require(2*count <= self.policy['max_pages'] and 2*calls+1 <= self.policy['max_native_calls'],
+                 'E_WSP_COST_PREFLIGHT', 'complete write set plus inverse exceeds page/call contract')
+         require(native_cpu_ns+(self.policy['max_host_cpu_ms']+self.policy['quality_cpu_cap_ms'])*NS <= self.policy['max_total_cpu_ms']*NS,
+                 'E_WSP_COST_PREFLIGHT', 'native plus fresh-child hard CPU caps and host budget exceed total CPU contract')
+-        require(2*count*self.policy['per_page_wall_ms']+self.policy['quality_wall_cap_ms']
++        require(2*count*self.policy['per_page_wall_ms']+self.policy['preflight_wall_cap_ms']
++                +self.policy['quality_wall_cap_ms']
+                 +self.policy['quality_kill_grace_ms']+self.policy['quality_tail_reserve_ms']
+                 <= self.policy['max_total_wall_ms'],
+                 'E_WSP_COST_PREFLIGHT', 'complete native/quality/termination/tail reservation exceeds total wall contract')
+@@ -193,12 +196,15 @@
+                         'E_WSP_COST_UNKNOWN', 'original cost reservation remains active or unknown')
+                 require(not self.db.execute('SELECT 1 FROM cost_transactions WHERE stage_key=?', (stage,)).fetchone(),
+                         'E_WSP_REQUEST_CONFLICT', 'cost key is already retained')
+-                body = {'schema': 'hepta.wsp.transaction-cost-owner.v1', 'stage_key': stage,
++                body = {'schema': 'hepta.wsp.native-preflight-transaction-cost-owner.v13', 'stage_key': stage,
+                     'contract_id': self.contract_id, 'request_sha256': sha256(wire(request)).hexdigest(),
+                     'parent_head_sha256': sha256(wire(expected)).hexdigest(), 'parent_artifact': expected['artifact'],
+                     'lease_sha256': sha256(wire(lease)).hexdigest(), 'mode': mode,
+                     'planned_forward_pages': plan[0], 'planned_forward_calls': plan[1],
+                     'planned_native_cpu_cap_ns': plan[2],
++                    'preflight_binding': self.native_preflight.binding,
++                    'preflight_calls_charged': 0, 'preflight_passed': None,
++                    'preflight_result_artifact': None,
+                     'planned_quality_cpu_cap_ns': self.policy['quality_cpu_cap_ms']*NS,
+                     'quality_cpu_charged_ns': 0, 'quality_calls': [], 'boot_id': boot,
+                     'started_monotonic_ns': now, 'deadline_monotonic_ns': now+self.policy['max_total_wall_ms']*NS,
+@@ -285,6 +291,85 @@
+                 signal.signal(sig, handler)
+             signal.pthread_sigmask(signal.SIG_SETMASK, original_mask)
+ 
++
++    def _preflight(self, before, edits, scope):
++        """One actual norm call, charged in the original whole transaction."""
++        self._checkpoint()
++        bound = self.native_preflight.bind_request(before, edits, scope)
++        stage = self._phase['stage']
++        self.db.execute('BEGIN IMMEDIATE')
++        try:
++            body = self._body(stage)
++            require(body['phase'] == 'running' and body['phase_kind'] == 'forward'
++                    and body['current_operation'] == self._phase['key']
++                    and body['pages_charged'] == body['native_calls_charged'] == 0
++                    and body['preflight_calls_charged'] == 0 and not body['calls']
++                    and not body['quality_calls']
++                    and wire(bound['binding']) == wire(body['preflight_binding']),
++                    'E_V13_PREFLIGHT_REPLAY', 'one preflight under the original whole reservation')
++            cap = self.policy['preflight_wall_cap_ms']
++            required = (cap + 2*body['planned_forward_pages']*self.policy['per_page_wall_ms']
++                        + self.policy['quality_wall_cap_ms'] + self.policy['quality_kill_grace_ms']
++                        + self.policy['quality_tail_reserve_ms'])
++            require(body['deadline_monotonic_ns']-self._now() >= required*NS,
++                    'E_V13_PREFLIGHT_RESERVE', 'full preflight/forward/fresh/inverse wall still reserved')
++            cpu_cap = math.ceil(cap/1000)*1000000000
++            require(self.policy['max_preflight_calls'] == 1
++                    and cpu_cap <= body['planned_native_cpu_cap_ns'],
++                    'E_V13_PREFLIGHT_RESERVE', 'fixed separate native cap')
++            body['preflight_calls_charged'] = 1
++            body['native_calls_charged'] = 1
++            body['native_cpu_charged_ns'] += cpu_cap
++            body['calls'].append({
++                'sequence': 0, 'phase': 'preflight', 'operation': self._phase['key'],
++                'planned_native_calls': 1, 'parameter_pages': 0,
++                'timeout_ms_upper_bound': cap, 'native_cpu_cap_charged_ns': cpu_cap,
++                'input': bound['input'], 'binding_sha256': sha256(wire(bound['binding'])).hexdigest(),
++                'outcome': 'intent', 'actual_cpu_ns': None, 'actual_native_calls': None})
++            self._save(body)
++            self.db.execute('COMMIT')
++        except BaseException:
++            self.db.execute('ROLLBACK')
++            raise
++        log_before = len(self.backend.log)
++        with self.backend.limited(cap):
++            result = self.native_preflight.invoke_once()
++        self._checkpoint()
++        actual_need(len(self.backend.log) == log_before+1, 'one actual native preflight receipt')
++        native = self.backend.log[-1]
++        actual_need(native.get('native_calls') == 1 and native.get('termination_confirmed') is True
++                    and native.get('status') == 'returned'
++                    and wire(result['binding']) == wire(bound['binding'])
++                    and result['complete_image'] == bound['input']
++                    and type(result['gate']['passed']) is bool,
++                    'same owner complete preflight result')
++        raw = wire(result)
++        artifact = after_dispatch(self.backend.put, raw, 'wsp-v13-actual-native-preflight',
++            {'stage_key': stage, 'binding_sha256': sha256(wire(bound['binding'])).hexdigest()})
++        actual_need(after_dispatch(self.backend.read, artifact) == raw, 'full retained native preflight record')
++        self.db.execute('BEGIN IMMEDIATE')
++        try:
++            body = self._body(stage)
++            call = body['calls'][0]
++            require(call['outcome'] == 'intent' and call['phase'] == 'preflight'
++                    and body['current_operation'] == self._phase['key'],
++                    'E_V13_PREFLIGHT_RECEIPT', 'original preflight intent retained once')
++            call.update(outcome='complete', actual_cpu_ns=native.get('child_cpu_ns'),
++                        actual_native_calls=1, native_receipt=native, preflight_artifact=artifact)
++            body['preflight_passed'] = result['gate']['passed']
++            body['preflight_result_artifact'] = artifact
++            self._save(body)
++            self.db.execute('COMMIT')
++        except BaseException:
++            self.db.execute('ROLLBACK')
++            raise
++        if result['gate']['passed'] is not True:
++            raise OwnerRejected('E_V13_NATIVE_PREFLIGHT_REJECTED',
++                                'actual preflight rejected before parameter or quality dispatch')
++        return {'artifact': artifact, 'gate': result['gate'],
++                'complete_input': bound['input'], 'center_binding': 'host-original-E6',
++                'native_call_charged_in_same_owner': True}
++
+     def _page(self, mode, lease, before, edits):
+         self._checkpoint()
+         stage = self._phase['stage']
+@@ -294,6 +379,11 @@
+             require(body['phase'] == 'running' and body['current_operation'] == self._phase['key']
+                     and body['mode'] == mode and body['lease_sha256'] == sha256(wire(lease)).hexdigest(),
+                     'E_WSP_COST_BINDING', 'native invocation changed cost phase or code lease')
++            require(body['preflight_calls_charged'] == 1 and body['preflight_passed'] is True
++                    and body['calls'][0]['phase'] == 'preflight'
++                    and body['calls'][0]['outcome'] == 'complete'
++                    and body['preflight_result_artifact'] is not None,
++                    'E_V13_PREFLIGHT_REQUIRED', 'same transaction actual native preflight before any parameter page')
+             calls = len(edits) if mode == 'scalar' else 1
+             remaining_ms = (body['deadline_monotonic_ns']-self._now())//NS
+             cap = min(self.policy['per_page_wall_ms'], remaining_ms-self.policy['cleanup_reserve_ms'])

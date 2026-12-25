@@ -1,0 +1,110 @@
+{
+  "schema": "heldout128-current-resource-decision-v1",
+  "status": "EXECUTION_BACKEND_SELECTED",
+  "backend": "desktop_cpu_fallback",
+  "execution_root": "/tmp/wsp2a7-fit53-matched161-heldout128-v1",
+  "request_id": "wsp2a7-fit53-matched161-heldout128-v1",
+  "scientific_launches_before_freeze": 0,
+  "current_cloud_availability_checked": true,
+  "single_owner_no_cross_backend_retry": true,
+  "cloud_evaluation_job": {
+    "host": "rog",
+    "id": "1a287a8f73f-774e-45dc",
+    "source": "active hepta-compute evaluate --accelerator cpu --timeout 300 --json"
+  },
+  "observed_at": "2026-12-18T05:38:52.921782+00:00",
+  "observed_candidates": [
+    {
+      "account": "qiqian",
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "completed_at": "2026-12-18T05:38:51.394482+00:00",
+      "observed_at": "2026-12-18T05:38:48.642521+00:00",
+      "provider": "kaggle",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "sunfo",
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "completed_at": "2026-12-18T05:38:52.921389+00:00",
+      "observed_at": "2026-12-18T05:38:48.642849+00:00",
+      "provider": "kaggle",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "tomas",
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "completed_at": "2026-12-18T05:38:51.379952+00:00",
+      "observed_at": "2026-12-18T05:38:48.643051+00:00",
+      "provider": "kaggle",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "qiqian",
+      "authenticated": false,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "completed_at": "2026-12-18T05:38:51.703539+00:00",
+      "observed_at": "2026-12-18T05:38:48.643326+00:00",
+      "provider": "colab",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "sunfo",
+      "authenticated": false,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "completed_at": "2026-12-18T05:38:51.699541+00:00",
+      "observed_at": "2026-12-18T05:38:48.643493+00:00",
+      "provider": "colab",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "tomas",
+      "authenticated": false,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "completed_at": "2026-12-18T05:38:51.700379+00:00",
+      "observed_at": "2026-12-18T05:38:48.643695+00:00",
+      "provider": "colab",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    }
+  ],
+  "provider_plan_calls": 0,
+  "provider_execute_calls": 0,
+  "colab_source_cap": 262144,
+  "measured_best_complete_input_and_draft_source_base85_bytes": 513690,
+  "measurement_excludes_final_profile_protocol_bootstrap": true,
+  "interpretation": "Current six configured entrances returned ready=false. Kaggle HTTP_ERROR and Colab AUTH_KEYRING_LOCKED are retained verbatim; not a claim of global service failure or exhausted quota.",
+  "authorization": "Root explicitly accepted current observation and authorized desktop fallback preparation; final protocol review precedes the sole entropy draw.",
+  "execution_description": "One desktop CPU fallback using the actual frozen numerical profile and guarded original Actor; at most300s/1.5GiB, four fixed endpoints, zero provider plan/execute. No credential bypass, no new training and no cross-backend retry."
+}

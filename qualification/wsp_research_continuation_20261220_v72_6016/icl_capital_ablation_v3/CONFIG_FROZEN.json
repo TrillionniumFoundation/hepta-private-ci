@@ -1,0 +1,738 @@
+{
+  "artifacts": [
+    "CLOUD_PROCESS.json",
+    "CLOUD_STDOUT.bin",
+    "CLOUD_STDERR.bin",
+    "RESULT.json",
+    "FAILURE.json",
+    "COSTS.json",
+    "PROTOCOL.json",
+    "RUNTIME.json",
+    "INSTALL.json",
+    "PIP_REPORT.json",
+    "PIP_STDOUT.bin",
+    "PIP_STDERR.bin",
+    "DOWNLOADS.jsonl",
+    "SOURCE_EVIDENCE.zip",
+    "MODULES_BEFORE.json",
+    "MODULES_AFTER.json",
+    "MODEL_BEFORE.json",
+    "MODEL_STATES.jsonl",
+    "MODEL_FINAL.json",
+    "EDIT.jsonl",
+    "EDIT_SLICES.bin",
+    "DECODE_LENGTH.json",
+    "WIKITEXT.jsonl",
+    "GENERATIONS_00.jsonl",
+    "GENERATIONS_01.jsonl",
+    "GENERATIONS_02.jsonl",
+    "GENERATIONS_03.jsonl",
+    "FORWARDS.jsonl",
+    "RESTORATION.json",
+    "TRAINING.jsonl",
+    "TRAINING_STATE.bin",
+    "OUTPUT_INDEX.json"
+  ],
+  "dataset_metadata_base64": "eyJfaWQiOiI2MjFmZmRkMjM2NDY4ZDcwOWYxODIwMGQiLCJpZCI6IlNhbGVzZm9yY2Uvd2lraXRleHQiLCJhdXRob3IiOiJTYWxlc2ZvcmNlIiwic2hhIjoiYjA4NjAxZTA0MzI2Yzc5ZGZkZDMyZDYyNWFlZTcxZDIzMmQ2ODVjMyIsImxhc3RNb2RpZmllZCI6IjIwMjQtMDEtMDRUMTY6NDk6MTguMDAwWiIsInByaXZhdGUiOmZhbHNlLCJnYXRlZCI6ZmFsc2UsImRpc2FibGVkIjpmYWxzZSwidGFncyI6WyJ0YXNrX2NhdGVnb3JpZXM6dGV4dC1nZW5lcmF0aW9uIiwidGFza19jYXRlZ29yaWVzOmZpbGwtbWFzayIsInRhc2tfaWRzOmxhbmd1YWdlLW1vZGVsaW5nIiwidGFza19pZHM6bWFza2VkLWxhbmd1YWdlLW1vZGVsaW5nIiwiYW5ub3RhdGlvbnNfY3JlYXRvcnM6bm8tYW5ub3RhdGlvbiIsImxhbmd1YWdlX2NyZWF0b3JzOmNyb3dkc291cmNlZCIsIm11bHRpbGluZ3VhbGl0eTptb25vbGluZ3VhbCIsInNvdXJjZV9kYXRhc2V0czpvcmlnaW5hbCIsImxhbmd1YWdlOmVuIiwibGljZW5zZTpjYy1ieS1zYS0zLjAiLCJsaWNlbnNlOmdmZGwiLCJzaXplX2NhdGVnb3JpZXM6MU08bjwxME0iLCJmb3JtYXQ6cGFycXVldCIsIm1vZGFsaXR5OnRleHQiLCJsaWJyYXJ5OmRhdGFzZXRzIiwibGlicmFyeTpkYXNrIiwibGlicmFyeTpwb2xhcnMiLCJsaWJyYXJ5Om1sY3JvaXNzYW50IiwiYXJ4aXY6MTYwOS4wNzg0MyIsInJlZ2lvbjp1cyJdLCJkZXNjcmlwdGlvbiI6IlxuXHRcblx0XHRcblx0XG5cdFxuXHRcdERhdGFzZXQgQ2FyZCBmb3IgXCJ3aWtpdGV4dFwiXG5cdFxuXG5cblx0XG5cdFx0XG5cdFxuXHRcblx0XHREYXRhc2V0IFN1bW1hcnlcblx0XG5cbiBUaGUgV2lraVRleHQgbGFuZ3VhZ2UgbW9kZWxpbmcgZGF0YXNldCBpcyBhIGNvbGxlY3Rpb24gb2Ygb3ZlciAxMDAgbWlsbGlvbiB0b2tlbnMgZXh0cmFjdGVkIGZyb20gdGhlIHNldCBvZiB2ZXJpZmllZFxuIEdvb2QgYW5kIEZlYXR1cmVkIGFydGljbGVzIG9uIFdpa2lwZWRpYS4gVGhlIGRhdGFzZXQgaXMgYXZhaWxhYmxlIHVuZGVyIHRoZSBDcmVhdGl2ZSBDb21tb25zIEF0dHJpYnV0aW9uLVNoYXJlQWxpa2UgTGljZW5zZS5cbkNvbXBhcmVkIHRvIHRoZSBwcmVwcm9jZXNzZWQgdmVyc2lvbiBvZiBQZW5uIFRyZWViYW5rIChQVEIpLCBXaWtpVGV4dC0yIGlzIG92ZXIgMiB0aW1lcyBsYXJnZXIgYW5kIFdpa2lUZXh0LTEwMyBpcyBvdmVyXG4xMTAgdGltZXMgbGFyZ2VyLiBUaGUgV2lraVRleHQgZGF0YXNldCBhbHNvIGZlYXR1cmVzIGEgZmFy4oCmIFNlZSB0aGUgZnVsbCBkZXNjcmlwdGlvbiBvbiB0aGUgZGF0YXNldCBwYWdlOiBodHRwczovL2h1Z2dpbmdmYWNlLmNvL2RhdGFzZXRzL1NhbGVzZm9yY2Uvd2lraXRleHQuIiwicGFwZXJzd2l0aGNvZGVfaWQiOiJ3aWtpdGV4dC0yIiwiZG93bmxvYWRzIjo0MzQ5MjAxLCJsaWtlcyI6ODkyLCJjYXJkRGF0YSI6eyJhbm5vdGF0aW9uc19jcmVhdG9ycyI6WyJuby1hbm5vdGF0aW9uIl0sImxhbmd1YWdlX2NyZWF0b3JzIjpbImNyb3dkc291cmNlZCJdLCJsYW5ndWFnZSI6WyJlbiJdLCJsaWNlbnNlIjpbImNjLWJ5LXNhLTMuMCIsImdmZGwiXSwibXVsdGlsaW5ndWFsaXR5IjpbIm1vbm9saW5ndWFsIl0sInNpemVfY2F0ZWdvcmllcyI6WyIxTTxuPDEwTSJdLCJzb3VyY2VfZGF0YXNldHMiOlsib3JpZ2luYWwiXSwidGFza19jYXRlZ29yaWVzIjpbInRleHQtZ2VuZXJhdGlvbiIsImZpbGwtbWFzayJdLCJ0YXNrX2lkcyI6WyJsYW5ndWFnZS1tb2RlbGluZyIsIm1hc2tlZC1sYW5ndWFnZS1tb2RlbGluZyJdLCJwYXBlcnN3aXRoY29kZV9pZCI6Indpa2l0ZXh0LTIiLCJwcmV0dHlfbmFtZSI6Ildpa2lUZXh0IiwiZGF0YXNldF9pbmZvIjpbeyJjb25maWdfbmFtZSI6Indpa2l0ZXh0LTEwMy1yYXctdjEiLCJmZWF0dXJlcyI6W3sibmFtZSI6InRleHQiLCJkdHlwZSI6InN0cmluZyJ9XSwic3BsaXRzIjpbeyJuYW1lIjoidGVzdCIsIm51bV9ieXRlcyI6MTMwNTA4OCwibnVtX2V4YW1wbGVzIjo0MzU4fSx7Im5hbWUiOiJ0cmFpbiIsIm51bV9ieXRlcyI6NTQ2NTAwOTQ5LCJudW1fZXhhbXBsZXMiOjE4MDEzNTB9LHsibmFtZSI6InZhbGlkYXRpb24iLCJudW1fYnl0ZXMiOjExNTkyODgsIm51bV9leGFtcGxlcyI6Mzc2MH1dLCJkb3dubG9hZF9zaXplIjozMTU0NjYzOTcsImRhdGFzZXRfc2l6ZSI6NTQ4OTY1MzI1fSx7ImNvbmZpZ19uYW1lIjoid2lraXRleHQtMTAzLXYxIiwiZmVhdHVyZXMiOlt7Im5hbWUiOiJ0ZXh0IiwiZHR5cGUiOiJzdHJpbmcifV0sInNwbGl0cyI6W3sibmFtZSI6InRlc3QiLCJudW1fYnl0ZXMiOjEyOTU1NzUsIm51bV9leGFtcGxlcyI6NDM1OH0seyJuYW1lIjoidHJhaW4iLCJudW1fYnl0ZXMiOjU0NTE0MTkxNSwibnVtX2V4YW1wbGVzIjoxODAxMzUwfSx7Im5hbWUiOiJ2YWxpZGF0aW9uIiwibnVtX2J5dGVzIjoxMTU0NzUxLCJudW1fZXhhbXBsZXMiOjM3NjB9XSwiZG93bmxvYWRfc2l6ZSI6MzEzMDkzODM4LCJkYXRhc2V0X3NpemUiOjU0NzU5MjI0MX0seyJjb25maWdfbmFtZSI6Indpa2l0ZXh0LTItcmF3LXYxIiwiZmVhdHVyZXMiOlt7Im5hbWUiOiJ0ZXh0IiwiZHR5cGUiOiJzdHJpbmcifV0sInNwbGl0cyI6W3sibmFtZSI6InRlc3QiLCJudW1fYnl0ZXMiOjEzMDUwODgsIm51bV9leGFtcGxlcyI6NDM1OH0seyJuYW1lIjoidHJhaW4iLCJudW1fYnl0ZXMiOjExMDYxNzE3LCJudW1fZXhhbXBsZXMiOjM2NzE4fSx7Im5hbWUiOiJ2YWxpZGF0aW9uIiwibnVtX2J5dGVzIjoxMTU5Mjg4LCJudW1fZXhhbXBsZXMiOjM3NjB9XSwiZG93bmxvYWRfc2l6ZSI6Nzc0NzM2MiwiZGF0YXNldF9zaXplIjoxMzUyNjA5M30seyJjb25maWdfbmFtZSI6Indpa2l0ZXh0LTItdjEiLCJmZWF0dXJlcyI6W3sibmFtZSI6InRleHQiLCJkdHlwZSI6InN0cmluZyJ9XSwic3BsaXRzIjpbeyJuYW1lIjoidGVzdCIsIm51bV9ieXRlcyI6MTI3MDk0NywibnVtX2V4YW1wbGVzIjo0MzU4fSx7Im5hbWUiOiJ0cmFpbiIsIm51bV9ieXRlcyI6MTA5MTgxMTgsIm51bV9leGFtcGxlcyI6MzY3MTh9LHsibmFtZSI6InZhbGlkYXRpb24iLCJudW1fYnl0ZXMiOjExMzQxMjMsIm51bV9leGFtcGxlcyI6Mzc2MH1dLCJkb3dubG9hZF9zaXplIjo3MzcxMjgyLCJkYXRhc2V0X3NpemUiOjEzMzIzMTg4fV0sImNvbmZpZ3MiOlt7ImNvbmZpZ19uYW1lIjoid2lraXRleHQtMTAzLXJhdy12MSIsImRhdGFfZmlsZXMiOlt7InNwbGl0IjoidGVzdCIsInBhdGgiOiJ3aWtpdGV4dC0xMDMtcmF3LXYxL3Rlc3QtKiJ9LHsic3BsaXQiOiJ0cmFpbiIsInBhdGgiOiJ3aWtpdGV4dC0xMDMtcmF3LXYxL3RyYWluLSoifSx7InNwbGl0IjoidmFsaWRhdGlvbiIsInBhdGgiOiJ3aWtpdGV4dC0xMDMtcmF3LXYxL3ZhbGlkYXRpb24tKiJ9XX0seyJjb25maWdfbmFtZSI6Indpa2l0ZXh0LTEwMy12MSIsImRhdGFfZmlsZXMiOlt7InNwbGl0IjoidGVzdCIsInBhdGgiOiJ3aWtpdGV4dC0xMDMtdjEvdGVzdC0qIn0seyJzcGxpdCI6InRyYWluIiwicGF0aCI6Indpa2l0ZXh0LTEwMy12MS90cmFpbi0qIn0seyJzcGxpdCI6InZhbGlkYXRpb24iLCJwYXRoIjoid2lraXRleHQtMTAzLXYxL3ZhbGlkYXRpb24tKiJ9XX0seyJjb25maWdfbmFtZSI6Indpa2l0ZXh0LTItcmF3LXYxIiwiZGF0YV9maWxlcyI6W3sic3BsaXQiOiJ0ZXN0IiwicGF0aCI6Indpa2l0ZXh0LTItcmF3LXYxL3Rlc3QtKiJ9LHsic3BsaXQiOiJ0cmFpbiIsInBhdGgiOiJ3aWtpdGV4dC0yLXJhdy12MS90cmFpbi0qIn0seyJzcGxpdCI6InZhbGlkYXRpb24iLCJwYXRoIjoid2lraXRleHQtMi1yYXctdjEvdmFsaWRhdGlvbi0qIn1dfSx7ImNvbmZpZ19uYW1lIjoid2lraXRleHQtMi12MSIsImRhdGFfZmlsZXMiOlt7InNwbGl0IjoidGVzdCIsInBhdGgiOiJ3aWtpdGV4dC0yLXYxL3Rlc3QtKiJ9LHsic3BsaXQiOiJ0cmFpbiIsInBhdGgiOiJ3aWtpdGV4dC0yLXYxL3RyYWluLSoifSx7InNwbGl0IjoidmFsaWRhdGlvbiIsInBhdGgiOiJ3aWtpdGV4dC0yLXYxL3ZhbGlkYXRpb24tKiJ9XX1dfSwic2libGluZ3MiOlt7InJmaWxlbmFtZSI6Ii5naXRhdHRyaWJ1dGVzIiwiYmxvYklkIjoiOTU3YjI1NzljNmVmMjA5OTVhMDllZmQ5YTE3ZjhmZDkwNjA2ZjVlZCIsInNpemUiOjExNzR9LHsicmZpbGVuYW1lIjoiUkVBRE1FLm1kIiwiYmxvYklkIjoiMmE0ZmVjMmJjOGRmNzZjOWQ0ZGExYzhlODg2NWI2MjVlYjIyMWM3NiIsInNpemUiOjEwNDY0fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTEwMy1yYXctdjEvdGVzdC0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiNmJhNThjYjI1MTRlNTgxNmFhNDAxZjg0MWMzNGEwZTNhNmI3MjdiNCIsInNpemUiOjczMjYxMCwibGZzIjp7InNoYTI1NiI6IjVmMWJlYTA2Nzg2OWQwNDg0OWMwZjk3NWEyYjI5YzRmZjQ3ZDg2N2Y0ODRmNTAxMGVhNWU4NjFlYWIyNDZkOTEiLCJzaXplIjo3MzI2MTAsInBvaW50ZXJTaXplIjoxMzF9fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTEwMy1yYXctdjEvdHJhaW4tMDAwMDAtb2YtMDAwMDIucGFycXVldCIsImJsb2JJZCI6IjE4MDZhZmU0M2Y2ZTRhYmI2ZjUwM2RmM2NkMDg2MzhiY2U4MDZkNDkiLCJzaXplIjoxNTY5ODc4MDgsImxmcyI6eyJzaGEyNTYiOiI3NGRhMzYwZjIzODI2MDQ1YjNlNmFjNjM3NTQxMWZkYjE1ZjAwMzAzMGFhNzRmMjU5NmVkMDhiODU3Y2I5MjEyIiwic2l6ZSI6MTU2OTg3ODA4LCJwb2ludGVyU2l6ZSI6MTM0fX0seyJyZmlsZW5hbWUiOiJ3aWtpdGV4dC0xMDMtcmF3LXYxL3RyYWluLTAwMDAxLW9mLTAwMDAyLnBhcnF1ZXQiLCJibG9iSWQiOiIyYjQ5NGM1MGM1OGZmZjkzNDNiN2FmNjFjMmY3M2M1MjliY2M1NjI5Iiwic2l6ZSI6MTU3MDg4NzcwLCJsZnMiOnsic2hhMjU2IjoiYmEwOTBhYzMwZGJmNTQ2MWU4ZGNiZGQxYTFiOGU2ZjNjZjljMmM3NTZkNjRmMGMxMjIwNDUwYWNkNTE0ZjcyMCIsInNpemUiOjE1NzA4ODc3MCwicG9pbnRlclNpemUiOjEzNH19LHsicmZpbGVuYW1lIjoid2lraXRleHQtMTAzLXJhdy12MS92YWxpZGF0aW9uLTAwMDAwLW9mLTAwMDAxLnBhcnF1ZXQiLCJibG9iSWQiOiI0MWM1NDU3ZDJkZjllOGY5OGEwNjI5ZmUwMDM5ZGU0OWVkYmJhMzg3Iiwic2l6ZSI6NjU3MjA5LCJsZnMiOnsic2hhMjU2IjoiMjA0OTI5YjdmZjlkNjE4NDk1M2Y4NjdkZWRiODYwZTQwYWE2OWMwNzhmYzFlNTRiM2JhYWE4ZmIyODUxMWM0YyIsInNpemUiOjY1NzIwOSwicG9pbnRlclNpemUiOjEzMX19LHsicmZpbGVuYW1lIjoid2lraXRleHQtMTAzLXYxL3Rlc3QtMDAwMDAtb2YtMDAwMDEucGFycXVldCIsImJsb2JJZCI6ImM2MTg5NDYyYTI0NjM5ZjU3NzExYTI2ZGE1NWFiNTIzNzhhNjRhNTQiLCJzaXplIjo3MjE3MzUsImxmcyI6eyJzaGEyNTYiOiJhYmRmYzlmODNiMTEwM2I1MDI5MjQwNzI0NjBkNGM5MmYyNzdjOWI0OWMzMTNjZWYzZTQ4Y2ZjZjc0MjhlMTI1Iiwic2l6ZSI6NzIxNzM1LCJwb2ludGVyU2l6ZSI6MTMxfX0seyJyZmlsZW5hbWUiOiJ3aWtpdGV4dC0xMDMtdjEvdHJhaW4tMDAwMDAtb2YtMDAwMDIucGFycXVldCIsImJsb2JJZCI6ImMzZGIwY2Q1MTNjNGI5NTQwMmUyNTYyYjM0NzcxMDMxN2ZiNDdhNTQiLCJzaXplIjoxNTU3ODgzMjcsImxmcyI6eyJzaGEyNTYiOiJjMmVjY2E4YzMyNTBlNzk1MThlNDVkMTI1ZjNhOWE3NTdkODAxNGY2YjJkODQzNWM2MDJiZTg3YzFmNzllYzNiIiwic2l6ZSI6MTU1Nzg4MzI3LCJwb2ludGVyU2l6ZSI6MTM0fX0seyJyZmlsZW5hbWUiOiJ3aWtpdGV4dC0xMDMtdjEvdHJhaW4tMDAwMDEtb2YtMDAwMDIucGFycXVldCIsImJsb2JJZCI6ImIyOGEyMTQ3NTM2NDAwMzgyN2E5ZWFlY2QwNmY1Y2E0MGE0NDFmMmUiLCJzaXplIjoxNTU5Mjg2NzAsImxmcyI6eyJzaGEyNTYiOiI3MjBmMjUwMzU1MWYzM2MyNWJiODIyYWFkNzRkNjk5ZmVlNGQ1MzMxYTczNzNkMGMyNjJmMWJmYjAxMzU0ZmNmIiwic2l6ZSI6MTU1OTI4NjcwLCJwb2ludGVyU2l6ZSI6MTM0fX0seyJyZmlsZW5hbWUiOiJ3aWtpdGV4dC0xMDMtdjEvdmFsaWRhdGlvbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiNjQ0NjQ3ZWJmZTgwMTc5ZGM4Y2U0MTg1YzFlMDExMTZkYTQyZmExZSIsInNpemUiOjY1NTEwNiwibGZzIjp7InNoYTI1NiI6ImE1ODYxMjVhZGFiMDZmMTE1MDE4YzQzNTA3YWMyNjdlYTcwODUwY2U2MjE4Y2JiOTZlMDhiYjNiNGRiMDg5OWIiLCJzaXplIjo2NTUxMDYsInBvaW50ZXJTaXplIjoxMzF9fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTItcmF3LXYxL3Rlc3QtMDAwMDAtb2YtMDAwMDEucGFycXVldCIsImJsb2JJZCI6IjZiYTU4Y2IyNTE0ZTU4MTZhYTQwMWY4NDFjMzRhMGUzYTZiNzI3YjQiLCJzaXplIjo3MzI2MTAsImxmcyI6eyJzaGEyNTYiOiI1ZjFiZWEwNjc4NjlkMDQ4NDljMGY5NzVhMmIyOWM0ZmY0N2Q4NjdmNDg0ZjUwMTBlYTVlODYxZWFiMjQ2ZDkxIiwic2l6ZSI6NzMyNjEwLCJwb2ludGVyU2l6ZSI6MTMxfX0seyJyZmlsZW5hbWUiOiJ3aWtpdGV4dC0yLXJhdy12MS90cmFpbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiZjBjZTRiYzEzODczZjllNzQ2NzFhMmZiZjg3NGY1NGY4NTExMGZjMSIsInNpemUiOjYzNTc1NDMsImxmcyI6eyJzaGEyNTYiOiJlODM4ODliYWFiYzQ5NzA3NTUwNmY5MTk3NWJlNWZhYzBkNDVjNTI5MGI2YjIwNTgyYzhjZDFlODUzZDBjOWY3Iiwic2l6ZSI6NjM1NzU0MywicG9pbnRlclNpemUiOjEzMn19LHsicmZpbGVuYW1lIjoid2lraXRleHQtMi1yYXctdjEvdmFsaWRhdGlvbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiNDFjNTQ1N2QyZGY5ZThmOThhMDYyOWZlMDAzOWRlNDllZGJiYTM4NyIsInNpemUiOjY1NzIwOSwibGZzIjp7InNoYTI1NiI6IjIwNDkyOWI3ZmY5ZDYxODQ5NTNmODY3ZGVkYjg2MGU0MGFhNjljMDc4ZmMxZTU0YjNiYWFhOGZiMjg1MTFjNGMiLCJzaXplIjo2NTcyMDksInBvaW50ZXJTaXplIjoxMzF9fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTItdjEvdGVzdC0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiODkwYmQ4NDA2ZGViNWYwODRlYzE5ZmEzYTZhOGYwYzg1MzQ0OTU5NyIsInNpemUiOjY4NTQzMCwibGZzIjp7InNoYTI1NiI6ImU2YjM5MTNkYTcxNGI2M2E2MGE1NzE2OThiMjBmZjE1NDQxZmIwMTU3ODNlYTFiNTI4NWY3MDdkNGYyZjAwYTkiLCJzaXplIjo2ODU0MzAsInBvaW50ZXJTaXplIjoxMzF9fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTItdjEvdHJhaW4tMDAwMDAtb2YtMDAwMDEucGFycXVldCIsImJsb2JJZCI6IjJkNTNiMmViMGU3NDBiZTI1OTVlMzEwYTE0NjgzZjI4YTQyM2E4ZDkiLCJzaXplIjo2MDY4MTE0LCJsZnMiOnsic2hhMjU2IjoiZGZjMjdlNDM2MGM2MzlkYzFmYmExZTQwM2JmZmZkNTNhZjRhNWM3NWQ1MzYzYjU3MjRkNDliZjEyZDA3Y2NlNiIsInNpemUiOjYwNjgxMTQsInBvaW50ZXJTaXplIjoxMzJ9fSx7InJmaWxlbmFtZSI6Indpa2l0ZXh0LTItdjEvdmFsaWRhdGlvbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0IiwiYmxvYklkIjoiODk2YThiZDJiYjgxMmQzNDA3NTcxZDEyY2ZlOGI4Y2Y1YTgxYTliOSIsInNpemUiOjYxNzczOCwibGZzIjp7InNoYTI1NiI6IjcxN2RlOWEwYzFjMGIwYjFkZmRkOGYxZTZhZDhhMzBlY2U2MThiYmRlODFmNWRhODIwNzI3NzU0N2QzMjQyMTUiLCJzaXplIjo2MTc3MzgsInBvaW50ZXJTaXplIjoxMzF9fV0sImNyZWF0ZWRBdCI6IjIwMjItMDMtMDJUMjM6Mjk6MjIuMDAwWiIsInVzZWRTdG9yYWdlIjoxMTY2NzU0NTUzNywiaGFzaEFsZ29yaXRobSI6InNoYTEiLCJzdG9yYWdlVmVyc2lvbiI6MX0=",
+  "dependency_versions": {
+    "huggingface-hub": "0.36.0",
+    "pyarrow": "22.0.0",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "key": "wsp601614-icl-capital-sparse-ablation-20261220-v3",
+  "model_metadata_base64": "eyJfaWQiOiI2NmU2Y2ZlYjY5OThjM2Q4NmMxNGUxNjMiLCJpZCI6IlF3ZW4vUXdlbjIuNS0wLjVCIiwicHJpdmF0ZSI6ZmFsc2UsInBpcGVsaW5lX3RhZyI6InRleHQtZ2VuZXJhdGlvbiIsImxpYnJhcnlfbmFtZSI6InRyYW5zZm9ybWVycyIsInRhZ3MiOlsidHJhbnNmb3JtZXJzIiwic2FmZXRlbnNvcnMiLCJxd2VuMiIsInRleHQtZ2VuZXJhdGlvbiIsImNvbnZlcnNhdGlvbmFsIiwiZW4iLCJhcnhpdjoyNDA3LjEwNjcxIiwibGljZW5zZTphcGFjaGUtMi4wIiwiZXZhbC1yZXN1bHRzIiwidGV4dC1nZW5lcmF0aW9uLWluZmVyZW5jZSIsImVuZHBvaW50c19jb21wYXRpYmxlIiwiZGVwbG95OmF6dXJlIiwicmVnaW9uOnVzIl0sImRvd25sb2FkcyI6MTIwMTU2NiwibGlrZXMiOjQ5MywibW9kZWxJZCI6IlF3ZW4vUXdlbjIuNS0wLjVCIiwiYXV0aG9yIjoiUXdlbiIsInNoYSI6IjA2MGRiNjQ5OWYzMmZhZjhiOTg0NzdiMGEyNjk2OWVmN2Q4Yjk5ODciLCJsYXN0TW9kaWZpZWQiOiIyMDI0LTA5LTI1VDEyOjMyOjM2LjAwMFoiLCJnYXRlZCI6ZmFsc2UsImRpc2FibGVkIjpmYWxzZSwid2lkZ2V0RGF0YSI6W3sidGV4dCI6IkhpLCB3aGF0IGNhbiB5b3UgaGVscCBtZSB3aXRoPyJ9LHsidGV4dCI6IldoYXQgaXMgODQgKiAzIC8gMj8ifSx7InRleHQiOiJUZWxsIG1lIGFuIGludGVyZXN0aW5nIGZhY3QgYWJvdXQgdGhlIHVuaXZlcnNlISJ9LHsidGV4dCI6IkV4cGxhaW4gcXVhbnR1bSBjb21wdXRpbmcgaW4gc2ltcGxlIHRlcm1zLiJ9XSwibW9kZWwtaW5kZXgiOm51bGwsImNvbmZpZyI6eyJhcmNoaXRlY3R1cmVzIjpbIlF3ZW4yRm9yQ2F1c2FsTE0iXSwibW9kZWxfdHlwZSI6InF3ZW4yIiwidG9rZW5pemVyX2NvbmZpZyI6eyJib3NfdG9rZW4iOm51bGwsImVvc190b2tlbiI6Ijx8ZW5kb2Z0ZXh0fD4iLCJ1bmtfdG9rZW4iOm51bGwsInBhZF90b2tlbiI6Ijx8ZW5kb2Z0ZXh0fD4iLCJjaGF0X3RlbXBsYXRlIjoieyUtIGlmIHRvb2xzICV9XG4gICAge3stICc8fGltX3N0YXJ0fD5zeXN0ZW1cXG4nIH19XG4gICAgeyUtIGlmIG1lc3NhZ2VzWzBdWydyb2xlJ10gPT0gJ3N5c3RlbScgJX1cbiAgICAgICAge3stIG1lc3NhZ2VzWzBdWydjb250ZW50J10gfX1cbiAgICB7JS0gZWxzZSAlfVxuICAgICAgICB7ey0gJ1lvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudC4nIH19XG4gICAgeyUtIGVuZGlmICV9XG4gICAge3stIFwiXFxuXFxuIyBUb29sc1xcblxcbllvdSBtYXkgY2FsbCBvbmUgb3IgbW9yZSBmdW5jdGlvbnMgdG8gYXNzaXN0IHdpdGggdGhlIHVzZXIgcXVlcnkuXFxuXFxuWW91IGFyZSBwcm92aWRlZCB3aXRoIGZ1bmN0aW9uIHNpZ25hdHVyZXMgd2l0aGluIDx0b29scz48L3Rvb2xzPiBYTUwgdGFnczpcXG48dG9vbHM+XCIgfX1cbiAgICB7JS0gZm9yIHRvb2wgaW4gdG9vbHMgJX1cbiAgICAgICAge3stIFwiXFxuXCIgfX1cbiAgICAgICAge3stIHRvb2wgfCB0b2pzb24gfX1cbiAgICB7JS0gZW5kZm9yICV9XG4gICAge3stIFwiXFxuPC90b29scz5cXG5cXG5Gb3IgZWFjaCBmdW5jdGlvbiBjYWxsLCByZXR1cm4gYSBqc29uIG9iamVjdCB3aXRoIGZ1bmN0aW9uIG5hbWUgYW5kIGFyZ3VtZW50cyB3aXRoaW4gPHRvb2xfY2FsbD48L3Rvb2xfY2FsbD4gWE1MIHRhZ3M6XFxuPHRvb2xfY2FsbD5cXG57XFxcIm5hbWVcXFwiOiA8ZnVuY3Rpb24tbmFtZT4sIFxcXCJhcmd1bWVudHNcXFwiOiA8YXJncy1qc29uLW9iamVjdD59XFxuPC90b29sX2NhbGw+PHxpbV9lbmR8PlxcblwiIH19XG57JS0gZWxzZSAlfVxuICAgIHslLSBpZiBtZXNzYWdlc1swXVsncm9sZSddID09ICdzeXN0ZW0nICV9XG4gICAgICAgIHt7LSAnPHxpbV9zdGFydHw+c3lzdGVtXFxuJyArIG1lc3NhZ2VzWzBdWydjb250ZW50J10gKyAnPHxpbV9lbmR8PlxcbicgfX1cbiAgICB7JS0gZWxzZSAlfVxuICAgICAgICB7ey0gJzx8aW1fc3RhcnR8PnN5c3RlbVxcbllvdSBhcmUgYSBoZWxwZnVsIGFzc2lzdGFudC48fGltX2VuZHw+XFxuJyB9fVxuICAgIHslLSBlbmRpZiAlfVxueyUtIGVuZGlmICV9XG57JS0gZm9yIG1lc3NhZ2UgaW4gbWVzc2FnZXMgJX1cbiAgICB7JS0gaWYgKG1lc3NhZ2Uucm9sZSA9PSBcInVzZXJcIikgb3IgKG1lc3NhZ2Uucm9sZSA9PSBcInN5c3RlbVwiIGFuZCBub3QgbG9vcC5maXJzdCkgb3IgKG1lc3NhZ2Uucm9sZSA9PSBcImFzc2lzdGFudFwiIGFuZCBub3QgbWVzc2FnZS50b29sX2NhbGxzKSAlfVxuICAgICAgICB7ey0gJzx8aW1fc3RhcnR8PicgKyBtZXNzYWdlLnJvbGUgKyAnXFxuJyArIG1lc3NhZ2UuY29udGVudCArICc8fGltX2VuZHw+JyArICdcXG4nIH19XG4gICAgeyUtIGVsaWYgbWVzc2FnZS5yb2xlID09IFwiYXNzaXN0YW50XCIgJX1cbiAgICAgICAge3stICc8fGltX3N0YXJ0fD4nICsgbWVzc2FnZS5yb2xlIH19XG4gICAgICAgIHslLSBpZiBtZXNzYWdlLmNvbnRlbnQgJX1cbiAgICAgICAgICAgIHt7LSAnXFxuJyArIG1lc3NhZ2UuY29udGVudCB9fVxuICAgICAgICB7JS0gZW5kaWYgJX1cbiAgICAgICAgeyUtIGZvciB0b29sX2NhbGwgaW4gbWVzc2FnZS50b29sX2NhbGxzICV9XG4gICAgICAgICAgICB7JS0gaWYgdG9vbF9jYWxsLmZ1bmN0aW9uIGlzIGRlZmluZWQgJX1cbiAgICAgICAgICAgICAgICB7JS0gc2V0IHRvb2xfY2FsbCA9IHRvb2xfY2FsbC5mdW5jdGlvbiAlfVxuICAgICAgICAgICAgeyUtIGVuZGlmICV9XG4gICAgICAgICAgICB7ey0gJ1xcbjx0b29sX2NhbGw+XFxue1wibmFtZVwiOiBcIicgfX1cbiAgICAgICAgICAgIHt7LSB0b29sX2NhbGwubmFtZSB9fVxuICAgICAgICAgICAge3stICdcIiwgXCJhcmd1bWVudHNcIjogJyB9fVxuICAgICAgICAgICAge3stIHRvb2xfY2FsbC5hcmd1bWVudHMgfCB0b2pzb24gfX1cbiAgICAgICAgICAgIHt7LSAnfVxcbjwvdG9vbF9jYWxsPicgfX1cbiAgICAgICAgeyUtIGVuZGZvciAlfVxuICAgICAgICB7ey0gJzx8aW1fZW5kfD5cXG4nIH19XG4gICAgeyUtIGVsaWYgbWVzc2FnZS5yb2xlID09IFwidG9vbFwiICV9XG4gICAgICAgIHslLSBpZiAobG9vcC5pbmRleDAgPT0gMCkgb3IgKG1lc3NhZ2VzW2xvb3AuaW5kZXgwIC0gMV0ucm9sZSAhPSBcInRvb2xcIikgJX1cbiAgICAgICAgICAgIHt7LSAnPHxpbV9zdGFydHw+dXNlcicgfX1cbiAgICAgICAgeyUtIGVuZGlmICV9XG4gICAgICAgIHt7LSAnXFxuPHRvb2xfcmVzcG9uc2U+XFxuJyB9fVxuICAgICAgICB7ey0gbWVzc2FnZS5jb250ZW50IH19XG4gICAgICAgIHt7LSAnXFxuPC90b29sX3Jlc3BvbnNlPicgfX1cbiAgICAgICAgeyUtIGlmIGxvb3AubGFzdCBvciAobWVzc2FnZXNbbG9vcC5pbmRleDAgKyAxXS5yb2xlICE9IFwidG9vbFwiKSAlfVxuICAgICAgICAgICAge3stICc8fGltX2VuZHw+XFxuJyB9fVxuICAgICAgICB7JS0gZW5kaWYgJX1cbiAgICB7JS0gZW5kaWYgJX1cbnslLSBlbmRmb3IgJX1cbnslLSBpZiBhZGRfZ2VuZXJhdGlvbl9wcm9tcHQgJX1cbiAgICB7ey0gJzx8aW1fc3RhcnR8PmFzc2lzdGFudFxcbicgfX1cbnslLSBlbmRpZiAlfVxuIn19LCJjYXJkRGF0YSI6eyJsaWNlbnNlIjoiYXBhY2hlLTIuMCIsImxpY2Vuc2VfbGluayI6Imh0dHBzOi8vaHVnZ2luZ2ZhY2UuY28vUXdlbi9Rd2VuMi41LTAuNUIvYmxvYi9tYWluL0xJQ0VOU0UiLCJsYW5ndWFnZSI6WyJlbiJdLCJwaXBlbGluZV90YWciOiJ0ZXh0LWdlbmVyYXRpb24iLCJsaWJyYXJ5X25hbWUiOiJ0cmFuc2Zvcm1lcnMifSwidHJhbnNmb3JtZXJzSW5mbyI6eyJhdXRvX21vZGVsIjoiQXV0b01vZGVsRm9yQ2F1c2FsTE0iLCJwaXBlbGluZV90YWciOiJ0ZXh0LWdlbmVyYXRpb24iLCJwcm9jZXNzb3IiOiJBdXRvVG9rZW5pemVyIn0sInNpYmxpbmdzIjpbeyJyZmlsZW5hbWUiOiIuZ2l0YXR0cmlidXRlcyIsImJsb2JJZCI6ImE2MzQ0YWFjOGMwOTI1M2IzYjYzMGZiNzc2YWU5NDQ3OGFhMDI3NWIiLCJzaXplIjoxNTE5fSx7InJmaWxlbmFtZSI6IkxJQ0VOU0UiLCJibG9iSWQiOiI2NjM0YzhjYzMxMzNiMzg0OGVjNzRiOWYyNzVhY2FhYTFlYTYxOGFiIiwic2l6ZSI6MTEzNDN9LHsicmZpbGVuYW1lIjoiUkVBRE1FLm1kIiwiYmxvYklkIjoiMmQyMmI1MjNmODk2OGU0MmZjNmI4MDVlNjU2MTMzZmE4M2Y3NzFhYiIsInNpemUiOjM4NTB9LHsicmZpbGVuYW1lIjoiY29uZmlnLmpzb24iLCJibG9iSWQiOiIxNDE1MDYyMzdiOTAyMmM0YWIzZTAxNzM0Y2ZhZmI5MzEwYjU3ZDJkIiwic2l6ZSI6NjgxfSx7InJmaWxlbmFtZSI6ImdlbmVyYXRpb25fY29uZmlnLmpzb24iLCJibG9iSWQiOiJjYmJiMzEzMzAzNGUxOTI1MjdlNTMyMWI0YzY3OTE1NGU0ODE5YWI4Iiwic2l6ZSI6MTM4fSx7InJmaWxlbmFtZSI6Im1lcmdlcy50eHQiLCJibG9iSWQiOiIyMDAyNGJmZTdjODM5OThlOWFlYWY5OGEwY2Q2YTJjZTYzMDZjMmYwIiwic2l6ZSI6MTY3MTgzOX0seyJyZmlsZW5hbWUiOiJtb2RlbC5zYWZldGVuc29ycyIsImJsb2JJZCI6IjgzMTRiMmQyZGE5NDAzNWExMTNiNGI2ZWRjMGI1YzM0ZmZjMzVkYmQiLCJzaXplIjo5ODgwOTc4MjQsImxmcyI6eyJzaGEyNTYiOiI4OGMxNDI1NTc4MjBjY2FkNTViYjU5NzU2YmZjZmNmODkxZGU5Y2M2MjAyODE2YmQzNDY0NDUxODhhMGVkMzQyIiwic2l6ZSI6OTg4MDk3ODI0LCJwb2ludGVyU2l6ZSI6MTM0fX0seyJyZmlsZW5hbWUiOiJ0b2tlbml6ZXIuanNvbiIsImJsb2JJZCI6IjQ0MzkwOWE2MWQ0MjlkZmYyMzAxMGU1YmRkZDI4ZmY1MzBlZGRhMDAiLCJzaXplIjo3MDMxNjQ1fSx7InJmaWxlbmFtZSI6InRva2VuaXplcl9jb25maWcuanNvbiIsImJsb2JJZCI6ImJhN2U0YzU2MzdiOTczMmRhZGNkNjYyODZjZTQ4MzM0ZThiMzFlOWUiLCJzaXplIjo3MjI4fSx7InJmaWxlbmFtZSI6InZvY2FiLmpzb24iLCJibG9iSWQiOiI0NzgzZmUxMGFjM2FkY2UxNWFjOGYzNThlZjU0NjI3Mzk4NTJjNTY5Iiwic2l6ZSI6Mjc3NjgzM31dLCJzcGFjZXMiOlsicGxpbnktdGhlLXByb21wdGVyL29ibGl0ZXJhdHVzIiwiZ2FsaWxhaS1ncm91cC9wcmhfZGVtbyIsIlN0ZXZlZWVlZWVlbi9TcGVlY2hMTE0tUGxheWJvb2siLCJmbGF2aW9qb3NodWEvSmFib3Rib3QtTXVsdGlfbW9kZWwtT2JsaXRlcmF0ZWQiLCJkcXkwOC9JbmZvTGVuczEiLCJmcm9temlyby9TTE1fUmVncmVzc2lvbl9MaW5lIiwiQWxleFdvcnRlZ2EvYWN0aXZhdGlvbi1vcmFjbGUiLCJoZi1za2lsbHMvbGxtLXRyYWluZXIiLCJhdGxhc2lhL0F0bGFzZXQtQXJlbmEiLCJzdGFubGV5LTAwL3NsbS10ZXN0aW5nIiwiVW5pdmVyc2FsQ29tcHV0aW5nUmVzZWFyY2gvY2xtaSIsIlRob3VwaC9kYW5ib29ydS10by1lNjIxLXF3ZW4yLjUtMC41Yi1kZW1vIiwiYmVuY2gtbGFicy9ibG9nIiwic2hlbmd6aS9Rd2VuLVF3ZW4yLjUtMC41QiIsImR1bWJvcmR1bWJlci9vYmxpdGVyYXR1cyIsIktvZGFjb2RhL29ibGl0ZXJhdHVzIiwiQ29sYXBpZy9Rd2VuLVF3ZW4yLjUtMC41QiIsImplcnduZy9sbG0tcHJvamVjdC0xIiwiYW56aXpkYW91ZGEwL29wZW5haWJveCIsImhpa2VmcHMvb3BlbmVudi1uaWZ0eTUwMC1zdG9jay1hZ2VudC1ybCIsIkFzYWRJc21haWwvdGVybmFyeS1xdWFudC1kZW1vIiwiS2F2aXlhLU0vbWV0YS1hZ2VudC1neW0iLCJBbGV4V29ydGVnYS90cmFuc2Zvcm1lci14cmF5Iiwid29wL0Nvc21vcy1UMi1DaGF0IiwicmFwYWNpb3VzL0FJQVBJIiwiMjAyM2FhMDUwNzkvQ0FJX0dycDc5X0Fzc2cyIiwicGh4ZGV2L3F3ZW4tcHN5Y2hvbG9neSIsIlJpYW5MaS9teS1sbGFtYTItZmluZXR1bmUiLCJyYWh1bDdzdGFyL1F3ZW4tVHJhaW5pbmciLCJ4ZGdoZ2pnaGNoZy9Rd2VuLVRyYWluaW5nIiwidGhlamFnc3R1ZGlvL2RpZmZ1c2lvbkdQVCIsInNhdHlhbXNob3JyZi9ib2RoLWxsbS1hbHBoYSIsIkFyaXlhbi1Qcm8vcmFnLWxhdGVuY3ktb3B0aW1pemF0aW9uIiwiZGhsYWsvbGxtLXZyYW0tY2FsYyIsImRyb21lcm8xNDUyMS9vYmxpdGVyYXR1cyIsInJiaW5ycy9vYmxpdGVyYXR1cyIsImtpY2ZrL29ibGl0ZXJhdHVzIiwiYWFhaG1ldC9vYmxpdGVyYXR1cyIsIkRlYWRtb24vb2JsaXRlcmF0dXMiLCJOZ2l4ZGV2L29ibGl0ZXJhdHVzIiwiYXZpY2hhdWhhbi9hcGktZGVidWctZW52IiwiYXRvbWljMjQvcGxhbmV0YXJ5LXJvdmVyLW5hdmlnYXRpb24iLCJKeW8tSy9EYXJrSG9yc2UiLCJOZWVsQW5pR2FtZXIvQ2xhc3NfT2ZfTGVhcm5lcnMiLCJyaXRod2lrLXJhdmlrdW1hci9PcGVuRW52LUR5bmFtaWMtR3VhcmRyYWlscyIsInpwZW5jdC9sbG0tcHJvYmFiaWxpdHktaW5zcGVjdG9yIiwic2ltcmFudGFud2FyOTc3L2Jpbm9jdWxhcnMtZGV0ZWN0b3IiLCJ3b3AvQ29zbW9zLVQtODBNLURFTU8iLCJ3b3Avc2VydmVyLWJhY2tlbmQiLCJidWlsZC1zbWFsbC1oYWNrYXRob24vb25lLXJlZC1wYXBlcmNsaXAiLCJHaXJsei9Ub2tlblRyYWNlIiwiSWJyYWhpbS1TYWxpbTEvRmluYW5jZS1BbmFseXN0LUFJIiwibWljaGxlYS9IYWxsdWNpbmF0aW9uRGV0ZWN0aW9uIiwiUmF2aWNoYW5kcmFuSi9vYmxpdGVyYXR1cyIsIlMtRHJlYW1lci9vYmxpdGVyYXR1cyIsIkFsYW5hU2t5L2FzZ2FhcmQiLCJtYXJjaGthbWFsNTEvb2JsaXRlcmF0dXMiLCJnOTg4Njc0ODkvTFVDQSIsIjB4U29qYWxTZWMvb2JsaXRlcmF0dXMiLCJreXdwY20vU3BlZWNoTExNLVBsYXlib29rIiwiaHVnZ2luZy1hcHBzL2tldi1kZWNpc2lvbi1tb2RlbC1kZW1vIiwiSGFybWFpbjEvZmx1aWQtdGVuc29ycy1wYXBlcjIiLCJLcmlzaEJha3NoaS9sYXRlbnQtbGVucy1leHBsYWluZWQiLCJlZGRpZWJlZS9xd2VuLW5ldXJvbi1pbnNwZWN0b3IiLCJ1bmRlcndhdGVyNDUvQmxhY2tCZXJyeS0xIiwiT2JpbmRpRy9raXN3YWhpbGkiLCJobWIveWFwZGVtbyIsImlteGlla2UvUXdlbi1Rd2VuMi41LTAuNUIiLCJEZW1vc3RoZW5lLU9SL0NoYXRHUFRfUGxheWdyb3VuZCIsInNwYXduOTkvYmVhbS1zZWFyY2gtZGVtbyIsIlRLZ3VtaS9ndW1pZ3VtaSIsIkV4cGVyaW1lbnRyL01pUXdlbjEiLCJtdXN0YWZpajQ4L2ZpbmVfdHVuZWRfcXdlbjIuNS0wLjVCIiwic2Fpc2gtc2hldHR5L1F3ZW4tMi41LTAuNUItR1JQTy1STC1EZW1vIiwibmlyYm8vRmluZXR1bmUtVGVzdCIsImx1bm92aWFuL1F3ZW4tUXdlbjIuNS0wLjVCIiwiSG9hbmdQaHVjNzY3OC9Rd2VuLVF3ZW4yLjUtMC41QiIsIkpvc2VBVkMvQWRhLUlBIiwiWndvdW5kcy9Cb29sZWFuX1NlYXJjaF9RdWVyeV9Nb2RlbCIsImptZWRpbmE4ODgvUkFHX2N2X2phbSIsInR1YW5kdW5naGNtdXQvTXVsdGlwbGUtQ2hhdGJvdHMiLCJ0b2tzdWl0ZS90b2tlbml6ZXItY29tcGFyaXNvbiIsImF0b3JvamFlbi9NaXNvZ3lueURldGVjdG9yIiwiQmFvTG9jVG93bi9Ub2tlbi1Db3VudGVyIiwicml0ZXNoa29rYW0vUmVzQUkiLCJ0b2tzdWl0ZS9xdWljay10b2tlbml6ZXItYWNjdXJhY3kiLCJ3ZWxsd2lzaGVyb2ZpbmRpYS9BeXVydmVkYVNGVCIsInVuZmlsdHJkZnJlZWRvbS9wcm9tcHR3aXphcmQtcXdlbi10cmFpbmluZyIsImxpbGJhYmxvL2h1bWlnZW5jZSIsIkRpbGVlcGt1bWFyNDYvc3FsLWxsYW1hLWFwcC12MiIsIkRpbGVlcGt1bWFyNDYvc3FsLWxsYW1hLWFwcCIsIm5nY2FuaC9wcm9wb3NhbC1mZWVkYmFjay1xd2VuIiwiY2FieWxvY2svbGxtLW5ldHdvcmstc3BhY2UiLCJIRkNoZXd5L0xsYW1hLTNfSFBMQ19NZXRob2RfRGV2ZWxvcG1lbnRfX1Ryb3VibGVzaG9vdGluZyIsImx1dngxMTMyNzQvZ3VhcmRyYWlsIiwieW91cnBhcnRuZXIvZGVtby1uaW5hLWJpby1lbmhhbmNlciIsInR2a2Fpbi90b2tlbml6ZXIiLCJsaW5jYXJsL2FwcCIsInByYWp3YWw0NjQ4L3ByYWp3YWwtbXVsdGltb2RlbC1hcHAiLCJHbmFvaDEzMjQvZGVtby1xd2VuLTIuNSJdLCJjcmVhdGVkQXQiOiIyMDI0LTA5LTE1VDEyOjE1OjM5LjAwMFoiLCJzYWZldGVuc29ycyI6eyJwYXJhbWV0ZXJzIjp7IkJGMTYiOjQ5NDAzMjc2OH0sInRvdGFsIjo0OTQwMzI3NjgsInRvdGFsRmlsZVNpemUiOjk4ODA5NzgyNH0sInVzZWRTdG9yYWdlIjo5ODgwOTc4MjQsImhhc2hBbGdvcml0aG0iOiJzaGExIiwic3RvcmFnZVZlcnNpb24iOjF9",
+  "protocol": {
+    "artifacts": [
+      "CLOUD_PROCESS.json",
+      "CLOUD_STDOUT.bin",
+      "CLOUD_STDERR.bin",
+      "RESULT.json",
+      "FAILURE.json",
+      "COSTS.json",
+      "PROTOCOL.json",
+      "RUNTIME.json",
+      "INSTALL.json",
+      "PIP_REPORT.json",
+      "PIP_STDOUT.bin",
+      "PIP_STDERR.bin",
+      "DOWNLOADS.jsonl",
+      "SOURCE_EVIDENCE.zip",
+      "MODULES_BEFORE.json",
+      "MODULES_AFTER.json",
+      "MODEL_BEFORE.json",
+      "MODEL_STATES.jsonl",
+      "MODEL_FINAL.json",
+      "EDIT.jsonl",
+      "EDIT_SLICES.bin",
+      "DECODE_LENGTH.json",
+      "WIKITEXT.jsonl",
+      "GENERATIONS_00.jsonl",
+      "GENERATIONS_01.jsonl",
+      "GENERATIONS_02.jsonl",
+      "GENERATIONS_03.jsonl",
+      "FORWARDS.jsonl",
+      "RESTORATION.json",
+      "TRAINING.jsonl",
+      "TRAINING_STATE.bin",
+      "OUTPUT_INDEX.json"
+    ],
+    "author_commit": "82a218c340b4ba32b5f224d552100090cd70a69e",
+    "author_repository": "y3nk0/weight-space-programming-study",
+    "author_source_pins": [
+      {
+        "bytes": 6307,
+        "git_blob": "3b9bb36ed36f5cc3806db9371c713346175ba761",
+        "path": "author/README.md",
+        "sha256": "a432d2d6286a85a561065bbd8a7d90c062192b264c66fc270e6776a21642c095"
+      },
+      {
+        "bytes": 1097,
+        "git_blob": "fd947ef5951d7b309beecc9bf4253e4720d8fb1f",
+        "path": "author/LICENSE",
+        "sha256": "c28e4edd890980e0d7c21b55cb72ddfc459f725b7289835bd47ed7ef5c8af5bc"
+      },
+      {
+        "bytes": 15602,
+        "git_blob": "78046d1d248c61ed318e22cdd317961c2cb984ef",
+        "path": "author/wsp/common.py",
+        "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88"
+      },
+      {
+        "bytes": 28102,
+        "git_blob": "4701dda7d9755503b6419bf6f70e2419d083bb31",
+        "path": "author/wsp/tasks.py",
+        "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640"
+      },
+      {
+        "bytes": 56519,
+        "git_blob": "d77a2dfbeaeb6a6da3cf5e37d85dedef6bdae019",
+        "path": "author/edit_demo.py",
+        "sha256": "3cc2e79aa7d39da74e177388f3a52a7e2b1a17772a54d5b097d7f3191d636e6a"
+      },
+      {
+        "bytes": 3756,
+        "git_blob": "e7e23ba62159e68eb8c29e3cc363f2a188f6869b",
+        "path": "author/runs/capital_fable_s2/run.json",
+        "sha256": "da9a75bbac663d1a455db27bbb9da1bbec963c3a37ff226ea5702fad66ba6e9f"
+      },
+      {
+        "bytes": 35197,
+        "git_blob": "40b099c4a39306074112799f0b5e0c8e077deeab",
+        "path": "author/runs/capital_fable_s2/delta.pt",
+        "sha256": "a3e7c84384a2e6f5a5d4bac214b1ee95fc579ce522e11f62e33cbdde27a07106"
+      },
+      {
+        "bytes": 23679,
+        "git_blob": "ee9169587504daa67208b4d8383efad47197424a",
+        "path": "author/results/v2/capital_fable_s2.json",
+        "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6"
+      },
+      {
+        "bytes": 58,
+        "git_blob": "2c6cd662d53fe436dbb6200c3ea2d1a0b97890f4",
+        "path": "author/requirements.txt",
+        "sha256": "a89af5dfa24a6d618488bdad5c1a49017e1a3fa6ec8ff3c31a89b81a3ff9aa88"
+      }
+    ],
+    "bounds": {
+      "artifact_bytes_max": 4194304,
+      "artifacts_max": 32,
+      "collection_bytes_max": 33554432,
+      "dependency_install_attempts": 1,
+      "disk_available_before_download_bytes": 3221225472,
+      "full_manifest_jsonl_max_line_bytes": 131072,
+      "generation_shard_max_bytes": 4194304,
+      "generation_shards": 4,
+      "gpu_peak_allocated_observed_max_bytes": 10737418240,
+      "gpu_peak_reserved_observed_max_bytes": 12884901888,
+      "host_peak_rss_observed_max_bytes": 12884901888,
+      "individual_public_GET_wall_seconds": 180,
+      "memory_enforcement": "cooperative before/after operations and terminal acceptance, not cgroup or instantaneous OOM prevention; restoration attempted before terminal memory rejection",
+      "new_cloud_resource_profile_or_budget_extension": false,
+      "original_model_download_attempts_max": 1,
+      "outer_interrupt_grace": 5,
+      "outer_worker_deadline": 585,
+      "pip_wall_seconds": 100,
+      "provider_cloud_wall_seconds": 600,
+      "public_resource_GET_attempts_max": 19,
+      "public_resource_GET_completed_bytes_if_all_complete": 1000510922,
+      "public_resource_bytes_exclude": "PyPI wheels, controller traffic and provider internal transport; these are not falsely claimed as measured",
+      "runtime_hash_bytes_each_pass_max": 8589934592,
+      "runtime_hash_files_max": 8192,
+      "source_bytes_max": 262144,
+      "worker_evidence_bytes_max": 25165824,
+      "worker_new_work_wall": 530,
+      "worker_restoration_wall_limit": 580
+    },
+    "comparison_scope": {
+      "all_arms_restored_even_if_quality_improves": true,
+      "author_results_and_all_114_evaluation_rows_already_exposed": true,
+      "fixed_subset_interactions_are_descriptive_exposed_sample_finite_differences": true,
+      "historical_author_44_pass_search_not_replayed": true,
+      "no_Hepta_trading_return_or_automatic_circuit_understanding_claim": true,
+      "one_fixed_traditional_training_recipe_not_best_possible_training": true,
+      "original_author_support_and_patch_preselected_by_historical_search": true,
+      "per_arm_quality_and_all_failures_reported": true,
+      "quality_improvement_is_not_execution_success_condition": true,
+      "total_discovery_cost_matched": false
+    },
+    "counts": {
+      "actual_dense_activation_backward_and_temporary_full_gradient_costs_are_not_2688_only": true,
+      "additional_allowed_tensor_restored_copy_hash_bytes": 261488640,
+      "additional_allowed_tensor_restored_copy_hashes": 15,
+      "additional_training_tokenizer_calls": 32,
+      "all_backward_upper_bound_including_toy": 34,
+      "all_model_forward_upper_bound_including_toy": 1551,
+      "arms": 9,
+      "attention_mask_slots_scope": "passed masks only; PPL does not pass a mask; not attention FLOPs or total attention work",
+      "attention_mask_slots_upper_bound": 2807064,
+      "full_parameter_hash_passes_absolute_bound": 22,
+      "functional_dense_weight_copy_bytes": 1778122752,
+      "functional_weight_materializations": 34,
+      "generate_batches": 180,
+      "generation_root_forward_upper_bound": 1440,
+      "generation_sequences": 5130,
+      "input_token_slots_upper_bound": 437958,
+      "parameters_hashed_per_full_pass": 494032768,
+      "ppl_root_forwards": 72,
+      "root_forward_sequence_rows_upper_bound": 41688,
+      "source_runtime_identity_hashing_and_evidence_writes_are_additional_costs": true,
+      "successful_edit_slice_bytes": 215040,
+      "successful_full_parameter_hash_passes": 20,
+      "successful_full_parameter_hash_raw_bytes": 39522621440,
+      "successful_training_state_bytes": 2064384,
+      "target_backward_calls": 32,
+      "target_optimizer_steps": 32,
+      "target_root_forward_upper_bound": 1548,
+      "teacher_forward_decomposition": {
+        "actual_original_baseline": 1,
+        "committed_final": 1,
+        "fixed_training": 32,
+        "functional_final": 1,
+        "functional_initial": 1
+      },
+      "teacher_root_forwards": 36,
+      "toy_CPU_backward_calls": 2,
+      "toy_CPU_model_forwards": 3,
+      "toy_optimizer_steps": 0,
+      "training_gradient_support_coordinates": 2688,
+      "training_optimizer_moment_coordinates": 5376
+    },
+    "decoding": {
+      "batch_size": 32,
+      "do_sample": false,
+      "length_function_reused_from_V2": "frozen original canonical answer lengths, not a new dev parameter choice",
+      "length_items": 160,
+      "length_tokenizer_calls": 160,
+      "max_new_tokens": "max(6,min(16,longest canonical answer token count+2))",
+      "max_new_tokens_required": 8,
+      "new_searches": 0,
+      "no_task_module_import": true,
+      "num_beams": 1,
+      "padded_prompt_tokens_max": 64,
+      "padding_side": "left",
+      "prompt_bytes_max": 4096,
+      "scorer": "exact selected normalize/is_correct AST from pinned author common.py"
+    },
+    "environment": {
+      "CPU_cgroup_or_RLIMIT_AS_claim": false,
+      "TF32": false,
+      "accelerator": "T4",
+      "attention": "sdpa",
+      "automatic_compile": false,
+      "cache": "original None/dynamic only",
+      "compatibility_or_OOM_fallbacks": 0,
+      "declared_pip_children_max": 1,
+      "dependency_install": "one official PyPI only-binary no-deps target install, no retries; actual wheels/hashes reported",
+      "dependency_versions": {
+        "huggingface-hub": "0.36.0",
+        "pyarrow": "22.0.0",
+        "safetensors": "0.7.0",
+        "tokenizers": "0.22.1",
+        "transformers": "4.57.3"
+      },
+      "deterministic_algorithms": true,
+      "different_numerical_runtime_policy": "record failure and stop; no compatibility retraining/fallback",
+      "new_worker_processes_max": 1,
+      "observed_V2_cuda_required": "13.0",
+      "observed_V2_numpy_required": "2.4.6",
+      "observed_V2_torch_required": "2.14.1+cu130",
+      "prefill_chunks": false,
+      "private_cpu_process_profile": false,
+      "private_input_flag": false,
+      "provider": "normal public Colab",
+      "provider_numpy_and_base_dependencies": "reuse actual NumPy>=1.17,<3; all import incompatibilities terminal",
+      "provider_torch": "reuse >=2.6, actual CUDA/runtime identities recorded; never reinstall",
+      "thread_counts": 1,
+      "wall_seconds": 600
+    },
+    "model": {
+      "commit": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "device": "cuda:0",
+      "gpu_name_must_contain": "T4",
+      "hidden": 896,
+      "intermediate": 4864,
+      "layers": 24,
+      "loaded_dtype": "float32",
+      "metadata": {
+        "bytes": 8004,
+        "sha256": "1615b2ef52dacc11045277ad3677c8c504387e6dc7a026e563f348010830fa70"
+      },
+      "repo": "Qwen/Qwen2.5-0.5B",
+      "unique_parameters": 494032768
+    },
+    "patch": {
+      "application": "one sparse in-place addition per declared tensor, exactly as author",
+      "layer": 14,
+      "load": "torch.load(weights_only=True,map_location=cpu)",
+      "restore": "assign saved original words; never subtract delta",
+      "run": "capital_fable_s2",
+      "scalars": 2688,
+      "scalars_per_tensor": 896,
+      "tensors": 3,
+      "unit": 4234
+    },
+    "preparation_status": "FROZEN_SOURCE_PROPOSAL_NO_TARGET_EXECUTION",
+    "public_objects": [
+      {
+        "bytes": 6307,
+        "git_blob": "3b9bb36ed36f5cc3806db9371c713346175ba761",
+        "local": "author/README.md",
+        "sha256": "a432d2d6286a85a561065bbd8a7d90c062192b264c66fc270e6776a21642c095",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/README.md"
+      },
+      {
+        "bytes": 1097,
+        "git_blob": "fd947ef5951d7b309beecc9bf4253e4720d8fb1f",
+        "local": "author/LICENSE",
+        "sha256": "c28e4edd890980e0d7c21b55cb72ddfc459f725b7289835bd47ed7ef5c8af5bc",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/LICENSE"
+      },
+      {
+        "bytes": 15602,
+        "git_blob": "78046d1d248c61ed318e22cdd317961c2cb984ef",
+        "local": "author/wsp/common.py",
+        "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/wsp/common.py"
+      },
+      {
+        "bytes": 28102,
+        "git_blob": "4701dda7d9755503b6419bf6f70e2419d083bb31",
+        "local": "author/wsp/tasks.py",
+        "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/wsp/tasks.py"
+      },
+      {
+        "bytes": 56519,
+        "git_blob": "d77a2dfbeaeb6a6da3cf5e37d85dedef6bdae019",
+        "local": "author/edit_demo.py",
+        "sha256": "3cc2e79aa7d39da74e177388f3a52a7e2b1a17772a54d5b097d7f3191d636e6a",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/edit_demo.py"
+      },
+      {
+        "bytes": 3756,
+        "git_blob": "e7e23ba62159e68eb8c29e3cc363f2a188f6869b",
+        "local": "author/runs/capital_fable_s2/run.json",
+        "sha256": "da9a75bbac663d1a455db27bbb9da1bbec963c3a37ff226ea5702fad66ba6e9f",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/runs/capital_fable_s2/run.json"
+      },
+      {
+        "bytes": 35197,
+        "git_blob": "40b099c4a39306074112799f0b5e0c8e077deeab",
+        "local": "author/runs/capital_fable_s2/delta.pt",
+        "sha256": "a3e7c84384a2e6f5a5d4bac214b1ee95fc579ce522e11f62e33cbdde27a07106",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/runs/capital_fable_s2/delta.pt"
+      },
+      {
+        "bytes": 23679,
+        "git_blob": "ee9169587504daa67208b4d8383efad47197424a",
+        "local": "author/results/v2/capital_fable_s2.json",
+        "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/results/v2/capital_fable_s2.json"
+      },
+      {
+        "bytes": 58,
+        "git_blob": "2c6cd662d53fe436dbb6200c3ea2d1a0b97890f4",
+        "local": "author/requirements.txt",
+        "sha256": "a89af5dfa24a6d618488bdad5c1a49017e1a3fa6ec8ff3c31a89b81a3ff9aa88",
+        "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/requirements.txt"
+      },
+      {
+        "bytes": 11343,
+        "git_blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "local": "model/LICENSE",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/LICENSE?download=true"
+      },
+      {
+        "bytes": 681,
+        "git_blob": "141506237b9022c4ab3e01734cfafb9310b57d2d",
+        "local": "model/config.json",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json?download=true"
+      },
+      {
+        "bytes": 138,
+        "git_blob": "cbbb3133034e192527e5321b4c679154e4819ab8",
+        "local": "model/generation_config.json",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/generation_config.json?download=true"
+      },
+      {
+        "bytes": 1671839,
+        "git_blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "local": "model/merges.txt",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/merges.txt?download=true"
+      },
+      {
+        "bytes": 988097824,
+        "local": "model/model.safetensors",
+        "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/model.safetensors?download=true"
+      },
+      {
+        "bytes": 7031645,
+        "git_blob": "443909a61d429dff23010e5bddd28ff530edda00",
+        "local": "model/tokenizer.json",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer.json?download=true"
+      },
+      {
+        "bytes": 7228,
+        "git_blob": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e",
+        "local": "model/tokenizer_config.json",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer_config.json?download=true"
+      },
+      {
+        "bytes": 2776833,
+        "git_blob": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "local": "model/vocab.json",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/vocab.json?download=true"
+      },
+      {
+        "bytes": 10464,
+        "git_blob": "2a4fec2bc8df76c9d4da1c8e8865b625eb221c76",
+        "local": "dataset/README.md",
+        "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?download=true"
+      },
+      {
+        "bytes": 732610,
+        "local": "dataset/test.parquet",
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+        "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet?download=true"
+      }
+    ],
+    "requested_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+    "requested_resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "same_support_definition": {
+      "base_model_parameter_requires_grad": false,
+      "coordinate_count_each": 896,
+      "evaluation": "copy trained vector values into original model support; same architecture and parameter count",
+      "gradient_leaf_coordinates": 2688,
+      "gradient_leaf_tensors": 3,
+      "gradient_parameterization": "replace exact selected coordinates with three FP32 leaf vectors via out-of-place index_copy; torch.func.functional_call",
+      "layer": 14,
+      "maximum_coordinate_support": 2688,
+      "optimization_starts_at": "original FP32 slice values, not the full author patch",
+      "outside_support_proof": "full per-tensor hashes; restore only allowed selected words in read-only copies and compare whole hashes; inactive subset tensors must match fully",
+      "per_arm_restore": "copy saved original words, then full hash plus 114 raw/token generation rechecks",
+      "tensor_order": [
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "unit": 4234
+    },
+    "schedule": {
+      "PPL_arms_only": [
+        "subset_000",
+        "subset_111",
+        "adam32_lr001"
+      ],
+      "arms": [
+        "subset_000",
+        "subset_001",
+        "subset_010",
+        "subset_011",
+        "subset_100",
+        "subset_101",
+        "subset_110",
+        "subset_111",
+        "adam32_lr001"
+      ],
+      "evaluation_rows_each_format_each_arm": 114,
+      "no_arm_or_format_selection": true,
+      "no_new_16shot_generation": true,
+      "no_train_or_dev_generation": true,
+      "restore_generation_format": "train",
+      "restore_generation_rows_each_arm": 114,
+      "subset_bits_order": "gate,up,down; lexicographic 000 through 111",
+      "zero_shot_formats": [
+        "train",
+        "qa",
+        "arrow",
+        "word_answer"
+      ]
+    },
+    "schema": "same-support-eight-subset-one-fixed-gradient-v1",
+    "scientific_key": "wsp601614-icl-capital-sparse-ablation-20261220-v3",
+    "secondary_scoring": {
+      "eight_subset_interactions": "integer Mobius finite differences of paired correctness, denominator114; computed from saved rows, no extra model calls",
+      "first_line_exact": "author normalization, equality with any accepted alias, no prefix acceptance",
+      "primary": "unchanged exact pinned author normalize/is_correct",
+      "status": "predeclared descriptive secondary output audit, no selection or primary replacement",
+      "whole_generation_exact": "same Unicode/case/end-punctuation/quote normalization, without first-line truncation; preserve internal whitespace/newlines"
+    },
+    "split": {
+      "bytes": 11115,
+      "dev": 30,
+      "seed": 2,
+      "sha256": "4c589714bd54769929d0af4f7a58fc3e22a3eaf011b1b2d55f5aeb5266896e87",
+      "test": 114,
+      "train": 16
+    },
+    "templates": [
+      "train",
+      "qa",
+      "arrow",
+      "word_answer"
+    ],
+    "training": {
+      "amsgrad": false,
+      "batch_size": 16,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "capturable": false,
+      "clip_error_if_nonfinite": true,
+      "clip_global_l2_norm": 1.0,
+      "clip_norm_type": 2.0,
+      "data": "the exact frozen train16 in original order, each canonical first answer",
+      "decoupled_weight_decay": false,
+      "dev_or_test_for_training_or_selection": false,
+      "differentiable": false,
+      "dtype": "torch.float32",
+      "eps": 1e-08,
+      "extra_EOS_or_newline_target": false,
+      "foreach": false,
+      "functional_original_and_final_commit_logits_and_loss_bitwise_checks": true,
+      "fused": false,
+      "gradient_norm_and_delta_norm_matching_to_author_patch": false,
+      "hyperparameter_candidates": 1,
+      "lr": 0.01,
+      "maximize": false,
+      "mean_weighting": "mean over all supervised answer tokens in the 16-row batch, not equal per-example weighting",
+      "model_mode": "eval, dropout disabled; grad enabled only for functional training forwards/backward",
+      "objective": "native causal-LM shifted token mean cross-entropy, prompt and right-padding labels=-100; answer tokens only",
+      "optimizer": "torch.optim.Adam",
+      "prompt_template": "Input: {x}\nOutput:",
+      "saved_each_step": [
+        "parameter_before",
+        "gradient_before_clip",
+        "gradient_used",
+        "parameter_after",
+        "Adam_first_moment",
+        "Adam_second_moment"
+      ],
+      "scheduler_or_early_stopping": false,
+      "seed": 0,
+      "steps": 32,
+      "target_string": "one leading ASCII space + canonical first answer",
+      "tokenization": "tokenize full prompt+target with add_special_tokens=False; prefix token IDs must equal separately tokenized prompt exactly",
+      "trainable_scalar_coordinates": 2688,
+      "training_examples_presented": 512,
+      "use_cache": false,
+      "weight_decay": 0
+    },
+    "wikitext": {
+      "aggregation": "author Python sum(float(loss)), then torch.exp(torch.tensor(mean))",
+      "commit": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "conditions": [
+        "subset_000",
+        "subset_111",
+        "adam32_lr001"
+      ],
+      "config": "wikitext-2-raw-v1",
+      "join": "two newlines between nonblank rows; first 400000 characters",
+      "metadata": {
+        "bytes": 7757,
+        "sha256": "8463b86f81bb6a7451683419e6bb92b290f2d162e5b3597266dc001f296eb067"
+      },
+      "parquet_rows": 4358,
+      "repo": "Salesforce/wikitext",
+      "scored_tokens_per_window": 511,
+      "split": "test",
+      "token_prefix": 12288,
+      "window_tokens": 512,
+      "windows_per_condition": 24
+    },
+    "worker_sources": {
+      "icl_replay_base.py": {
+        "bytes": 39555,
+        "sha256": "d3f95a19b9f9b59f2032fa34bc4f61f92e74c66d0004eb57456cdb47df4abf4f"
+      },
+      "icl_replay_worker.py": {
+        "bytes": 53294,
+        "sha256": "e5c7153a69349e98eb836fc0bf5e74ee554c229df59444c718bb8bed0954ef7b"
+      },
+      "public_support.py": {
+        "bytes": 16563,
+        "sha256": "57860db69e80d63688445cd2aced935487257523d6e4ca0cde883e43c7021318"
+      },
+      "sparse_support.py": {
+        "bytes": 8035,
+        "sha256": "b9643248428157b4d42812f84e7b4217727a172989a8f3429d73365ef2d35cda"
+      }
+    },
+    "zero_operations": {
+      "automatic_scientific_retries": 0,
+      "dev_selection": 0,
+      "hyperparameter_search": 0,
+      "new_editor_calls": 0,
+      "new_patch_search": 0
+    }
+  },
+  "public_objects": [
+    {
+      "bytes": 6307,
+      "git_blob": "3b9bb36ed36f5cc3806db9371c713346175ba761",
+      "local": "author/README.md",
+      "sha256": "a432d2d6286a85a561065bbd8a7d90c062192b264c66fc270e6776a21642c095",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/README.md"
+    },
+    {
+      "bytes": 1097,
+      "git_blob": "fd947ef5951d7b309beecc9bf4253e4720d8fb1f",
+      "local": "author/LICENSE",
+      "sha256": "c28e4edd890980e0d7c21b55cb72ddfc459f725b7289835bd47ed7ef5c8af5bc",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/LICENSE"
+    },
+    {
+      "bytes": 15602,
+      "git_blob": "78046d1d248c61ed318e22cdd317961c2cb984ef",
+      "local": "author/wsp/common.py",
+      "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/wsp/common.py"
+    },
+    {
+      "bytes": 28102,
+      "git_blob": "4701dda7d9755503b6419bf6f70e2419d083bb31",
+      "local": "author/wsp/tasks.py",
+      "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/wsp/tasks.py"
+    },
+    {
+      "bytes": 56519,
+      "git_blob": "d77a2dfbeaeb6a6da3cf5e37d85dedef6bdae019",
+      "local": "author/edit_demo.py",
+      "sha256": "3cc2e79aa7d39da74e177388f3a52a7e2b1a17772a54d5b097d7f3191d636e6a",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/edit_demo.py"
+    },
+    {
+      "bytes": 3756,
+      "git_blob": "e7e23ba62159e68eb8c29e3cc363f2a188f6869b",
+      "local": "author/runs/capital_fable_s2/run.json",
+      "sha256": "da9a75bbac663d1a455db27bbb9da1bbec963c3a37ff226ea5702fad66ba6e9f",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/runs/capital_fable_s2/run.json"
+    },
+    {
+      "bytes": 35197,
+      "git_blob": "40b099c4a39306074112799f0b5e0c8e077deeab",
+      "local": "author/runs/capital_fable_s2/delta.pt",
+      "sha256": "a3e7c84384a2e6f5a5d4bac214b1ee95fc579ce522e11f62e33cbdde27a07106",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/runs/capital_fable_s2/delta.pt"
+    },
+    {
+      "bytes": 23679,
+      "git_blob": "ee9169587504daa67208b4d8383efad47197424a",
+      "local": "author/results/v2/capital_fable_s2.json",
+      "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/results/v2/capital_fable_s2.json"
+    },
+    {
+      "bytes": 58,
+      "git_blob": "2c6cd662d53fe436dbb6200c3ea2d1a0b97890f4",
+      "local": "author/requirements.txt",
+      "sha256": "a89af5dfa24a6d618488bdad5c1a49017e1a3fa6ec8ff3c31a89b81a3ff9aa88",
+      "url": "https://raw.githubusercontent.com/y3nk0/weight-space-programming-study/82a218c340b4ba32b5f224d552100090cd70a69e/requirements.txt"
+    },
+    {
+      "bytes": 11343,
+      "git_blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "local": "model/LICENSE",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/LICENSE?download=true"
+    },
+    {
+      "bytes": 681,
+      "git_blob": "141506237b9022c4ab3e01734cfafb9310b57d2d",
+      "local": "model/config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json?download=true"
+    },
+    {
+      "bytes": 138,
+      "git_blob": "cbbb3133034e192527e5321b4c679154e4819ab8",
+      "local": "model/generation_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/generation_config.json?download=true"
+    },
+    {
+      "bytes": 1671839,
+      "git_blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "local": "model/merges.txt",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/merges.txt?download=true"
+    },
+    {
+      "bytes": 988097824,
+      "local": "model/model.safetensors",
+      "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/model.safetensors?download=true"
+    },
+    {
+      "bytes": 7031645,
+      "git_blob": "443909a61d429dff23010e5bddd28ff530edda00",
+      "local": "model/tokenizer.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer.json?download=true"
+    },
+    {
+      "bytes": 7228,
+      "git_blob": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e",
+      "local": "model/tokenizer_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer_config.json?download=true"
+    },
+    {
+      "bytes": 2776833,
+      "git_blob": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "local": "model/vocab.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/vocab.json?download=true"
+    },
+    {
+      "bytes": 10464,
+      "git_blob": "2a4fec2bc8df76c9d4da1c8e8865b625eb221c76",
+      "local": "dataset/README.md",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?download=true"
+    },
+    {
+      "bytes": 732610,
+      "local": "dataset/test.parquet",
+      "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet?download=true"
+    }
+  ],
+  "split_base64": "ewogICJhdXRob3JfZ2l0X2NvbW1pdCI6ICI4MmEyMThjMzQwYjRiYTMyYjVmMjI0ZDU1MjEwMDA5MGNkNzBhNjllIiwKICAiZGVyaXZhdGlvbiI6ICJsaXRlcmFsIENBUElUQUwgQVNUOyBhdXRob3IgZ2V0X3NwbGl0IGRlZHVwL3NodWZmbGUgc2VlZDI7IG5vIGltcG9ydCBvZiBhdXRob3IgdGFza3MgbW9kdWxlIG9yIFNTVDIgbmV0d29yayBzaWRlIGVmZmVjdCIsCiAgImRldiI6IFsKICAgIFsKICAgICAgIk1vemFtYmlxdWUiLAogICAgICBbCiAgICAgICAgIk1hcHV0byIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkluZG9uZXNpYSIsCiAgICAgIFsKICAgICAgICAiSmFrYXJ0YSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNvbG9tYmlhIiwKICAgICAgWwogICAgICAgICJCb2dvdGEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJQYW5hbWEiLAogICAgICBbCiAgICAgICAgIlBhbmFtYSBDaXR5IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiR3JlZWNlIiwKICAgICAgWwogICAgICAgICJBdGhlbnMiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJQb3J0dWdhbCIsCiAgICAgIFsKICAgICAgICAiTGlzYm9uIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiR2VvcmdpYSIsCiAgICAgIFsKICAgICAgICAiVGJpbGlzaSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNvbWFsaWEiLAogICAgICBbCiAgICAgICAgIk1vZ2FkaXNodSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJlbGFydXMiLAogICAgICBbCiAgICAgICAgIk1pbnNrIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRXN0b25pYSIsCiAgICAgIFsKICAgICAgICAiVGFsbGlubiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNvc3RhIFJpY2EiLAogICAgICBbCiAgICAgICAgIlNhbiBKb3NlIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiSGFpdGkiLAogICAgICBbCiAgICAgICAgIlBvcnQtYXUtUHJpbmNlIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTmVwYWwiLAogICAgICBbCiAgICAgICAgIkthdGhtYW5kdSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk5ldyBaZWFsYW5kIiwKICAgICAgWwogICAgICAgICJXZWxsaW5ndG9uIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTGlieWEiLAogICAgICBbCiAgICAgICAgIlRyaXBvbGkiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJHZXJtYW55IiwKICAgICAgWwogICAgICAgICJCZXJsaW4iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJOaWNhcmFndWEiLAogICAgICBbCiAgICAgICAgIk1hbmFndWEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJBdXN0cmFsaWEiLAogICAgICBbCiAgICAgICAgIkNhbmJlcnJhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVHJpbmlkYWQgYW5kIFRvYmFnbyIsCiAgICAgIFsKICAgICAgICAiUG9ydCBvZiBTcGFpbiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk1hbHRhIiwKICAgICAgWwogICAgICAgICJWYWxsZXR0YSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJ1cmtpbmEgRmFzbyIsCiAgICAgIFsKICAgICAgICAiT3VhZ2Fkb3Vnb3UiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJJdGFseSIsCiAgICAgIFsKICAgICAgICAiUm9tZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNvdXRoIEtvcmVhIiwKICAgICAgWwogICAgICAgICJTZW91bCIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJvc25pYSBhbmQgSGVyemVnb3ZpbmEiLAogICAgICBbCiAgICAgICAgIlNhcmFqZXZvIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQXJnZW50aW5hIiwKICAgICAgWwogICAgICAgICJCdWVub3MgQWlyZXMiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJQZXJ1IiwKICAgICAgWwogICAgICAgICJMaW1hIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiU3VkYW4iLAogICAgICBbCiAgICAgICAgIktoYXJ0b3VtIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiUnVzc2lhIiwKICAgICAgWwogICAgICAgICJNb3Njb3ciCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJTeXJpYSIsCiAgICAgIFsKICAgICAgICAiRGFtYXNjdXMiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJTdXJpbmFtZSIsCiAgICAgIFsKICAgICAgICAiUGFyYW1hcmlibyIKICAgICAgXQogICAgXQogIF0sCiAgInNlZWQiOiAyLAogICJ0YXNrIjogImNhcGl0YWwiLAogICJ0ZXN0IjogWwogICAgWwogICAgICAiTGllY2h0ZW5zdGVpbiIsCiAgICAgIFsKICAgICAgICAiVmFkdXoiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJWYXRpY2FuIENpdHkiLAogICAgICBbCiAgICAgICAgIlZhdGljYW4gQ2l0eSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNhdWRpIEFyYWJpYSIsCiAgICAgIFsKICAgICAgICAiUml5YWRoIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTmlnZXIiLAogICAgICBbCiAgICAgICAgIk5pYW1leSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkN5cHJ1cyIsCiAgICAgIFsKICAgICAgICAiTmljb3NpYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk5vcndheSIsCiAgICAgIFsKICAgICAgICAiT3NsbyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIklzcmFlbCIsCiAgICAgIFsKICAgICAgICAiSmVydXNhbGVtIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiU3BhaW4iLAogICAgICBbCiAgICAgICAgIk1hZHJpZCIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlVuaXRlZCBTdGF0ZXMiLAogICAgICBbCiAgICAgICAgIldhc2hpbmd0b24iLAogICAgICAgICJXYXNoaW5ndG9uLCBELkMuIiwKICAgICAgICAiV2FzaGluZ3RvbiBELkMuIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVHVuaXNpYSIsCiAgICAgIFsKICAgICAgICAiVHVuaXMiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCcmF6aWwiLAogICAgICBbCiAgICAgICAgIkJyYXNpbGlhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTGF0dmlhIiwKICAgICAgWwogICAgICAgICJSaWdhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRnJhbmNlIiwKICAgICAgWwogICAgICAgICJQYXJpcyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNyb2F0aWEiLAogICAgICBbCiAgICAgICAgIlphZ3JlYiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlN3ZWRlbiIsCiAgICAgIFsKICAgICAgICAiU3RvY2tob2xtIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiU2VyYmlhIiwKICAgICAgWwogICAgICAgICJCZWxncmFkZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNvdXRoIEFmcmljYSIsCiAgICAgIFsKICAgICAgICAiUHJldG9yaWEiLAogICAgICAgICJDYXBlIFRvd24iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJUb2dvIiwKICAgICAgWwogICAgICAgICJMb21lIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRmlqaSIsCiAgICAgIFsKICAgICAgICAiU3V2YSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNhbWJvZGlhIiwKICAgICAgWwogICAgICAgICJQaG5vbSBQZW5oIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiSWNlbGFuZCIsCiAgICAgIFsKICAgICAgICAiUmV5a2phdmlrIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTWFsYXlzaWEiLAogICAgICBbCiAgICAgICAgIkt1YWxhIEx1bXB1ciIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkdhYm9uIiwKICAgICAgWwogICAgICAgICJMaWJyZXZpbGxlIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiWmFtYmlhIiwKICAgICAgWwogICAgICAgICJMdXNha2EiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJVa3JhaW5lIiwKICAgICAgWwogICAgICAgICJLeWl2IiwKICAgICAgICAiS2lldiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkh1bmdhcnkiLAogICAgICBbCiAgICAgICAgIkJ1ZGFwZXN0IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQXplcmJhaWphbiIsCiAgICAgIFsKICAgICAgICAiQmFrdSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk1vbmFjbyIsCiAgICAgIFsKICAgICAgICAiTW9uYWNvIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVHVya2V5IiwKICAgICAgWwogICAgICAgICJBbmthcmEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJBZmdoYW5pc3RhbiIsCiAgICAgIFsKICAgICAgICAiS2FidWwiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCZWxnaXVtIiwKICAgICAgWwogICAgICAgICJCcnVzc2VscyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkxlYmFub24iLAogICAgICBbCiAgICAgICAgIkJlaXJ1dCIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk1vbnRlbmVncm8iLAogICAgICBbCiAgICAgICAgIlBvZGdvcmljYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkFuZG9ycmEiLAogICAgICBbCiAgICAgICAgIkFuZG9ycmEgbGEgVmVsbGEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJFdGhpb3BpYSIsCiAgICAgIFsKICAgICAgICAiQWRkaXMgQWJhYmEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJOb3J0aCBLb3JlYSIsCiAgICAgIFsKICAgICAgICAiUHlvbmd5YW5nIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVHVya21lbmlzdGFuIiwKICAgICAgWwogICAgICAgICJBc2hnYWJhdCIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkFybWVuaWEiLAogICAgICBbCiAgICAgICAgIlllcmV2YW4iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJNYWxhd2kiLAogICAgICBbCiAgICAgICAgIkxpbG9uZ3dlIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiU2xvdmFraWEiLAogICAgICBbCiAgICAgICAgIkJyYXRpc2xhdmEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJTZW5lZ2FsIiwKICAgICAgWwogICAgICAgICJEYWthciIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkRvbWluaWNhbiBSZXB1YmxpYyIsCiAgICAgIFsKICAgICAgICAiU2FudG8gRG9taW5nbyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlVuaXRlZCBLaW5nZG9tIiwKICAgICAgWwogICAgICAgICJMb25kb24iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJOb3J0aCBNYWNlZG9uaWEiLAogICAgICBbCiAgICAgICAgIlNrb3BqZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNyaSBMYW5rYSIsCiAgICAgIFsKICAgICAgICAiQ29sb21ibyIsCiAgICAgICAgIlNyaSBKYXlhd2FyZGVuZXB1cmEgS290dGUiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJSd2FuZGEiLAogICAgICBbCiAgICAgICAgIktpZ2FsaSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkd1eWFuYSIsCiAgICAgIFsKICAgICAgICAiR2VvcmdldG93biIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkF1c3RyaWEiLAogICAgICBbCiAgICAgICAgIlZpZW5uYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkpvcmRhbiIsCiAgICAgIFsKICAgICAgICAiQW1tYW4iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJTd2l0emVybGFuZCIsCiAgICAgIFsKICAgICAgICAiQmVybiIsCiAgICAgICAgIkJlcm5lIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiSXJhbiIsCiAgICAgIFsKICAgICAgICAiVGVocmFuIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiUWF0YXIiLAogICAgICBbCiAgICAgICAgIkRvaGEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCb3Rzd2FuYSIsCiAgICAgIFsKICAgICAgICAiR2Fib3JvbmUiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJQYXB1YSBOZXcgR3VpbmVhIiwKICAgICAgWwogICAgICAgICJQb3J0IE1vcmVzYnkiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJLeXJneXpzdGFuIiwKICAgICAgWwogICAgICAgICJCaXNoa2VrIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVXpiZWtpc3RhbiIsCiAgICAgIFsKICAgICAgICAiVGFzaGtlbnQiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJaaW1iYWJ3ZSIsCiAgICAgIFsKICAgICAgICAiSGFyYXJlIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiUGFyYWd1YXkiLAogICAgICBbCiAgICAgICAgIkFzdW5jaW9uIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiUGFraXN0YW4iLAogICAgICBbCiAgICAgICAgIklzbGFtYWJhZCIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlVuaXRlZCBBcmFiIEVtaXJhdGVzIiwKICAgICAgWwogICAgICAgICJBYnUgRGhhYmkiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCZWxpemUiLAogICAgICBbCiAgICAgICAgIkJlbG1vcGFuIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQmVuaW4iLAogICAgICBbCiAgICAgICAgIlBvcnRvLU5vdm8iLAogICAgICAgICJDb3Rvbm91IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTGl0aHVhbmlhIiwKICAgICAgWwogICAgICAgICJWaWxuaXVzIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiWWVtZW4iLAogICAgICBbCiAgICAgICAgIlNhbmFhIiwKICAgICAgICAiU2FuYSdhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQ2FtZXJvb24iLAogICAgICBbCiAgICAgICAgIllhb3VuZGUiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJHdWluZWEiLAogICAgICBbCiAgICAgICAgIkNvbmFrcnkiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJSb21hbmlhIiwKICAgICAgWwogICAgICAgICJCdWNoYXJlc3QiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCb2xpdmlhIiwKICAgICAgWwogICAgICAgICJMYSBQYXoiLAogICAgICAgICJTdWNyZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlRhbnphbmlhIiwKICAgICAgWwogICAgICAgICJEb2RvbWEiLAogICAgICAgICJEYXIgZXMgU2FsYWFtIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiSG9uZHVyYXMiLAogICAgICBbCiAgICAgICAgIlRlZ3VjaWdhbHBhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTWFkYWdhc2NhciIsCiAgICAgIFsKICAgICAgICAiQW50YW5hbmFyaXZvIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiT21hbiIsCiAgICAgIFsKICAgICAgICAiTXVzY2F0IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiU2FuIE1hcmlubyIsCiAgICAgIFsKICAgICAgICAiU2FuIE1hcmlubyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNsb3ZlbmlhIiwKICAgICAgWwogICAgICAgICJManVibGphbmEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJNb2xkb3ZhIiwKICAgICAgWwogICAgICAgICJDaGlzaW5hdSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkl2b3J5IENvYXN0IiwKICAgICAgWwogICAgICAgICJZYW1vdXNzb3Vrcm8iLAogICAgICAgICJBYmlkamFuIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQWxnZXJpYSIsCiAgICAgIFsKICAgICAgICAiQWxnaWVycyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk1hbGkiLAogICAgICBbCiAgICAgICAgIkJhbWFrbyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkN6ZWNoIFJlcHVibGljIiwKICAgICAgWwogICAgICAgICJQcmFndWUiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJNZXhpY28iLAogICAgICBbCiAgICAgICAgIk1leGljbyBDaXR5IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVGhhaWxhbmQiLAogICAgICBbCiAgICAgICAgIkJhbmdrb2siCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJBbGJhbmlhIiwKICAgICAgWwogICAgICAgICJUaXJhbmEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJCcnVuZWkiLAogICAgICBbCiAgICAgICAgIkJhbmRhciBTZXJpIEJlZ2F3YW4iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJKYXBhbiIsCiAgICAgIFsKICAgICAgICAiVG9reW8iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJJcmVsYW5kIiwKICAgICAgWwogICAgICAgICJEdWJsaW4iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJOZXRoZXJsYW5kcyIsCiAgICAgIFsKICAgICAgICAiQW1zdGVyZGFtIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTW9yb2NjbyIsCiAgICAgIFsKICAgICAgICAiUmFiYXQiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJOaWdlcmlhIiwKICAgICAgWwogICAgICAgICJBYnVqYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk15YW5tYXIiLAogICAgICBbCiAgICAgICAgIk5heXB5aWRhdyIsCiAgICAgICAgIllhbmdvbiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkphbWFpY2EiLAogICAgICBbCiAgICAgICAgIktpbmdzdG9uIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRGVubWFyayIsCiAgICAgIFsKICAgICAgICAiQ29wZW5oYWdlbiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkx1eGVtYm91cmciLAogICAgICBbCiAgICAgICAgIkx1eGVtYm91cmciCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJFY3VhZG9yIiwKICAgICAgWwogICAgICAgICJRdWl0byIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNoaW5hIiwKICAgICAgWwogICAgICAgICJCZWlqaW5nIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRWwgU2FsdmFkb3IiLAogICAgICBbCiAgICAgICAgIlNhbiBTYWx2YWRvciIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJ1bGdhcmlhIiwKICAgICAgWwogICAgICAgICJTb2ZpYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIk5hbWliaWEiLAogICAgICBbCiAgICAgICAgIldpbmRob2VrIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiS3V3YWl0IiwKICAgICAgWwogICAgICAgICJLdXdhaXQgQ2l0eSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlNpZXJyYSBMZW9uZSIsCiAgICAgIFsKICAgICAgICAiRnJlZXRvd24iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJVcnVndWF5IiwKICAgICAgWwogICAgICAgICJNb250ZXZpZGVvIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQmFocmFpbiIsCiAgICAgIFsKICAgICAgICAiTWFuYW1hIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiR3VhdGVtYWxhIiwKICAgICAgWwogICAgICAgICJHdWF0ZW1hbGEgQ2l0eSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkxhb3MiLAogICAgICBbCiAgICAgICAgIlZpZW50aWFuZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIktlbnlhIiwKICAgICAgWwogICAgICAgICJOYWlyb2JpIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQmFoYW1hcyIsCiAgICAgIFsKICAgICAgICAiTmFzc2F1IgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRWd5cHQiLAogICAgICBbCiAgICAgICAgIkNhaXJvIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVWdhbmRhIiwKICAgICAgWwogICAgICAgICJLYW1wYWxhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiUG9sYW5kIiwKICAgICAgWwogICAgICAgICJXYXJzYXciCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJGaW5sYW5kIiwKICAgICAgWwogICAgICAgICJIZWxzaW5raSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkdoYW5hIiwKICAgICAgWwogICAgICAgICJBY2NyYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIlZlbmV6dWVsYSIsCiAgICAgIFsKICAgICAgICAiQ2FyYWNhcyIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJhbmdsYWRlc2giLAogICAgICBbCiAgICAgICAgIkRoYWthIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVmlldG5hbSIsCiAgICAgIFsKICAgICAgICAiSGFub2kiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJDaGlsZSIsCiAgICAgIFsKICAgICAgICAiU2FudGlhZ28iCiAgICAgIF0KICAgIF0KICBdLAogICJ0cmFpbiI6IFsKICAgIFsKICAgICAgIk1hdXJpdGFuaWEiLAogICAgICBbCiAgICAgICAgIk5vdWFrY2hvdHQiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJUYWppa2lzdGFuIiwKICAgICAgWwogICAgICAgICJEdXNoYW5iZSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNoYWQiLAogICAgICBbCiAgICAgICAgIk4nRGphbWVuYSIsCiAgICAgICAgIk5kamFtZW5hIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiS2F6YWtoc3RhbiIsCiAgICAgIFsKICAgICAgICAiQXN0YW5hIiwKICAgICAgICAiTnVyLVN1bHRhbiIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkNhbmFkYSIsCiAgICAgIFsKICAgICAgICAiT3R0YXdhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQmFyYmFkb3MiLAogICAgICBbCiAgICAgICAgIkJyaWRnZXRvd24iCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJBbmdvbGEiLAogICAgICBbCiAgICAgICAgIkx1YW5kYSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIkJodXRhbiIsCiAgICAgIFsKICAgICAgICAiVGhpbXBodSIKICAgICAgXQogICAgXSwKICAgIFsKICAgICAgIklyYXEiLAogICAgICBbCiAgICAgICAgIkJhZ2hkYWQiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJJbmRpYSIsCiAgICAgIFsKICAgICAgICAiTmV3IERlbGhpIiwKICAgICAgICAiRGVsaGkiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJQaGlsaXBwaW5lcyIsCiAgICAgIFsKICAgICAgICAiTWFuaWxhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiRXJpdHJlYSIsCiAgICAgIFsKICAgICAgICAiQXNtYXJhIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiTGliZXJpYSIsCiAgICAgIFsKICAgICAgICAiTW9ucm92aWEiCiAgICAgIF0KICAgIF0sCiAgICBbCiAgICAgICJNb25nb2xpYSIsCiAgICAgIFsKICAgICAgICAiVWxhYW5iYWF0YXIiLAogICAgICAgICJVbGFuIEJhdG9yIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiQ3ViYSIsCiAgICAgIFsKICAgICAgICAiSGF2YW5hIgogICAgICBdCiAgICBdLAogICAgWwogICAgICAiVGFpd2FuIiwKICAgICAgWwogICAgICAgICJUYWlwZWkiCiAgICAgIF0KICAgIF0KICBdCn0K",
+  "worker_sources": {
+    "icl_replay_base.py": {
+      "bytes": 39555,
+      "sha256": "d3f95a19b9f9b59f2032fa34bc4f61f92e74c66d0004eb57456cdb47df4abf4f"
+    },
+    "icl_replay_worker.py": {
+      "bytes": 53294,
+      "sha256": "e5c7153a69349e98eb836fc0bf5e74ee554c229df59444c718bb8bed0954ef7b"
+    },
+    "public_support.py": {
+      "bytes": 16563,
+      "sha256": "57860db69e80d63688445cd2aced935487257523d6e4ca0cde883e43c7021318"
+    },
+    "sparse_support.py": {
+      "bytes": 8035,
+      "sha256": "b9643248428157b4d42812f84e7b4217727a172989a8f3429d73365ef2d35cda"
+    }
+  }
+}

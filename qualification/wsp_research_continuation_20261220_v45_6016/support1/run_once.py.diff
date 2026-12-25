@@ -1,0 +1,106 @@
+--- prior_actual_segment_run_once.py
++++ run_once.py
+@@ -1,4 +1,4 @@
+-"""One finite local analytic-segment and unique stored-posterior diagnostic.
++"""One finite local complete support<=1 family and unique stored-posterior diagnostic.
+ 
+ Parent: stdlib byte verification, one Popen, process limits, original streams,
+ artifact pins. No scientific/numerical import, retry, cloud SDK, or cloud write.
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+-ENVELOPE_SHA256="53009cf8dad1f74a934f50cf07fa13dc7db12aa250038b3ed08c8f5fbea1d988"
++ENVELOPE_SHA256="387b8821ab7c4016de3ebfb6fa10260ec18f530a9bd7c68061cd50e6fe77328f"
+ START=time.monotonic()
+ CPU_START=time.process_time()
+ CHILD=None
+@@ -77,7 +77,7 @@
+     raw=(HERE/"LOCAL_ENVELOPE_FROZEN.json").read_bytes()
+     need(sha(raw)==ENVELOPE_SHA256,"frozen envelope")
+     e=json.loads(raw)
+-    need(e["scientific_key"]=="wsp601614-q147-anchor-segment-rn32-original46686-20261220-v1"
++    need(e["scientific_key"]=="wsp601614-q147-onecoord-family-original46686-20261220-v1"
+          and e["maximum_scientific_child_launches"]==1 and e["automatic_retry"] is False,"one owning key")
+     root=Path(e["execution_root"])
+     need(root.is_absolute() and ".." not in root.parts and not root.exists(),"create-only execution root")
+@@ -87,7 +87,7 @@
+         "envelope_sha256":ENVELOPE_SHA256,"monotonic_ns":time.monotonic_ns(),"automatic_retry":False})
+     write(control/"LOCAL_ENVELOPE_FROZEN.json",raw)
+     write(control/"run_once.py",Path(__file__).read_bytes())
+-    result={"schema":"hepta.q147.anchor-segment-local-process-receipt.v1","scientific_key":e["scientific_key"],
++    result={"schema":"hepta.q147.one-coordinate-family-local-process-receipt.v1","scientific_key":e["scientific_key"],
+         "subprocess_launch_attempts":0,"scientific_child_launches":0,"child_exit_code":None,
+         "child_timed_out":False,"launch_error":None,"input_bytes_unchanged_after":False,
+         "official_Colab_attestation_claimed":False,"cloud_identity_replayed":False,
+@@ -98,40 +98,48 @@
+         interpreter=Path(sys.executable).resolve()
+         need(str(interpreter)==e["python_identity"]["path"],"same normal interpreter identity")
+         checked(interpreter,e["python_identity"],maximum=32<<20)
+-        need(all(name not in sys.modules for name in ("numpy","anchor_segment_worker","segment_binding","segment_plan","rational_f32",
+-            "freeze_segment_candidate","load_shared_problem","exact_shared_final")),"parent import isolation")
++        need(all(name not in sys.modules for name in ("numpy","one_coordinate_worker","coordinate_binding","linear_coordinate_families","f32_coordinate_interval","rational_f32",
++            "freeze_coordinate_candidate","load_shared_problem","exact_shared_final")),"parent import isolation")
+         input_check(e);entry=Path(e["entry"]["path"]);checked(entry,e["entry"])
+         prior={name:json.loads(checked(item["path"],item))
+                for name,item in e["prior_terminal_originals"].items()}
+-        process=prior["V_PROCESS_RECEIPT.json"]
+-        vresult=prior["V_RESULT.json"]
++        process=prior["BASE_PROCESS_RECEIPT.json"]
++        bresult=prior["BASE_RESULT.json"]
+         qresult=prior["RATIONAL_QUALIFICATION_RESULT.json"]
+         qterminal=prior["RATIONAL_QUALIFICATION_TERMINAL.json"]
+-        need(process["scientific_key"]==vresult["scientific_key"]==e["rejected_v_scientific_key"]
++        iresult=prior["INTERVAL_QUALIFICATION_RESULT.json"]
++        iterminal=prior["INTERVAL_QUALIFICATION_TERMINAL.json"]
++        need(process["scientific_key"]==bresult["scientific_key"]==e["rejected_baseline_scientific_key"]
+              and process["child_exit_code"]==0 and process["parent_exit_code"]==0
+              and process["scientific_child_launches"]==1 and process["child_timed_out"] is False
+              and process["launch_error"] is None and process["input_bytes_unchanged_after"] is True
+-             and vresult["scientific_completed"] is True and vresult["exit_code"]==0
+-             and vresult["status"]=="NATIVE_FINAL_RN32_ORIGINAL_CONTRACT_REJECTED"
++             and bresult["scientific_completed"] is True and bresult["exit_code"]==0
++             and bresult["status"]=="ANCHOR_SEGMENT_RATIONAL_RN32_ORIGINAL_CONTRACT_REJECTED"
+              and qresult["key"]==qterminal["key"]==e["arithmetic_qualification_key"]
+              and qresult["passed"] is True and qresult["exit_code"]==0
+              and qresult["scientific_executions"]==0 and qterminal["case_completed"]==25
+-             and qterminal["passed"] is True and qterminal["exit_code"]==0,
+-             "completed prior rejected endpoint and actual25 functional qualification")
++             and qterminal["passed"] is True and qterminal["exit_code"]==0
++             and iresult["key"]==iterminal["key"]==e["interval_qualification_key"]
++             and iresult["passed"] is True and iresult["exit_code"]==0
++             and iresult["scientific_executions"]==0 and iterminal["case_completed"]==18
++             and iterminal["passed"] is True and iterminal["exit_code"]==0,
++             "completed rejected baseline and actual25/18 functional qualifications")
+         protocol=json.loads((Path(e["input_root"])/"PROTOCOL_FROZEN.json").read_bytes())
+         need(protocol["scientific_key"]==e["scientific_key"]
+              and protocol["all_venues_combined_scientific_executions"]==1
+              and protocol["maximum_common_compilations"]==0
+-             and protocol["maximum_candidates"]==1 and protocol["maximum_RN32_coordinates"]==147
++             and protocol["maximum_candidates"]==1 and protocol["maximum_analytic_families"]==147
++             and protocol["maximum_implicit_parameter_hypotheses"]==147
++             and protocol["maximum_auxiliary_rational_roundings"]==588
++             and protocol["maximum_final_scalar_roundings"]==0
+              and protocol["all_original_constraint_checks_including_radius"]==46686
+              and protocol["resource"]==e["scientific_resource"]
+              and protocol["actual_private_input_bytes"]==e["actual_private_input_bytes"]
+              and protocol["collect_max_bytes"]==33554432
+-             and protocol["maximum_continuous_proposals"]==1
+-             and protocol["failed_candidate_allows_alternative_t"] is False
++             and protocol["failed_candidate_allows_alternative_family_or_support"] is False
+              and all(protocol[name]==0 for name in ("solver_calls","training_steps","native_target_calls",
+                 "native_projection_postcheck_calls","body_H_recomputations","Actor_calls","DP_calls",
+-                "witness_selection_calls","new_labels")),"reviewed unique-segment scientific contract")
++                "witness_selection_calls","new_labels")),"reviewed complete support<=1 scientific contract")
+         write(control/"LOCAL_INPUT_ATTESTATION_BEFORE.json",{"schema":"hepta.local-input-byte-attestation.v1",
+             "official_provider_attestation":False,"files":e["inputs"],"entry":e["entry"],
+             "protocol":e["scientific_protocol"],"complete_original_bytes_verified":True})
+@@ -207,7 +215,7 @@
+             supervisory_costs_separate_from_scientific_counts=True,
+             child_CPU_accounting_method="Popen.wait plus RUSAGE_CHILDREN delta; not explicit wait4",
+             upstream_negative_native_inner_RESULT_modified=False,
+-            prior_rejected_endpoint_RESULT_modified=False,qualified25_functional_cases_repeated=False)
++            prior_rejected_endpoint_RESULT_modified=False,qualified25_and18_functional_cases_repeated=False)
+         for name in ("stdout.log","stderr.log"):
+             path=control/name
+             if path.exists():

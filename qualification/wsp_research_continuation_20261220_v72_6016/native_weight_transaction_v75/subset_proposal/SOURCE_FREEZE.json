@@ -1,0 +1,68 @@
+{
+  "config_writes": 0,
+  "files": [
+    {
+      "bytes": 22497,
+      "path": "run_subset_once.py",
+      "sha256": "f751285bdb72d369d53727a5f99bff851019bd7d4aec378fd12de9cad1c2da28"
+    },
+    {
+      "bytes": 16364,
+      "path": "inputs/BASELINE_RANK4.safetensors",
+      "sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306"
+    },
+    {
+      "bytes": 16364,
+      "path": "inputs/FULL_CANDIDATE_REFERENCE.safetensors",
+      "sha256": "d439ed975b4f114675cc7d206ea80abf697ec631e6f1550525008a8159a547d3"
+    },
+    {
+      "bytes": 16364,
+      "path": "inputs/EXPECTED_SUBSET1024.safetensors",
+      "sha256": "fb817d3cf2bcc1d52200d55a382cc99750078933dde6f676faaebd5cd02f321d"
+    },
+    {
+      "bytes": 105653,
+      "path": "PATCH_REQUEST.json",
+      "sha256": "f30bf2eed582d5655c7a95cbd30bdb6eead154c42bbaf9916adf312b9f5d605c"
+    },
+    {
+      "bytes": 5867,
+      "path": "EXPECTED_TOOL_CONTRACTS.json",
+      "sha256": "6dc7f59382fcfeb7ff4a18ef76e790bb178fc405620bdf76e96aab4320a469f8"
+    },
+    {
+      "bytes": 5039,
+      "path": "PROTOCOL.json",
+      "sha256": "2408a89fa88298e10b986adbfb9e660c07ae2959174959d91041c9054cb31515"
+    }
+  ],
+  "native_process_launches": 0,
+  "parameter_tool_calls": 0,
+  "preparation_checks": [
+    "fixed original whole-file hashes",
+    "unchanged safetensors header and non-A bytes",
+    "1024 unique raw finite F32 words",
+    "same-layout complete subset SHA",
+    "source originals unchanged",
+    "AST parsing only"
+  ],
+  "preparation_source": {
+    "bytes": 12766,
+    "path": "prepare_source_only.py",
+    "sha256": "05acd20d62a7ebd975ef597ba10a2e0dbdee84bed42eeb2e9a32857b7e634267"
+  },
+  "protocol": {
+    "bytes": 5039,
+    "path": "PROTOCOL.json",
+    "sha256": "2408a89fa88298e10b986adbfb9e660c07ae2959174959d91041c9054cb31515"
+  },
+  "schema": "hepta.rank4-native-subset-source-freeze.v1",
+  "scientific_calculations": 0,
+  "stager": {
+    "bytes": 254695,
+    "path": "STAGE_SOURCE_ONLY.py",
+    "sha256": "9129ca4f6cefb065ada929982304426971b1387ced790cf42772b19ed6b7e860"
+  },
+  "status": "SOURCE_ONLY_NOT_DISPATCHED"
+}

@@ -1,0 +1,52 @@
+{
+  "Belief49_bit_equal": true,
+  "body_bit_equal": true,
+  "frozen_body_words": 4128,
+  "full_parameter_words": 4324,
+  "inputs": {
+    "BP4": {
+      "archive_entry": "v2/output/FALLBACK_BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "candidate": {
+      "archive_entry": "v2/output/CANDIDATE_FROZEN.safetensors",
+      "sha256": "a9324c360dba72b18e30fd30175176ed5b7b85b1d3937fcec6e28005b44b8e9f"
+    }
+  },
+  "new_DP_calls": 0,
+  "new_forward_calls": 0,
+  "new_solver_calls": 0,
+  "rows": {
+    "Belief": {
+      "changed_words": 0,
+      "delta_l2": 0.0,
+      "delta_squared_exact": "0",
+      "maximum_absolute_change": 0.0,
+      "nonzero_real_differences": 0
+    },
+    "READ": {
+      "changed_words": 49,
+      "delta_l2": 0.03147154623407477,
+      "delta_squared_exact": "285480145994389/288230376151711744",
+      "maximum_absolute_change": 0.011454716324806213,
+      "nonzero_real_differences": 49
+    },
+    "REPAIR": {
+      "changed_words": 0,
+      "delta_l2": 0.0,
+      "delta_squared_exact": "0",
+      "maximum_absolute_change": 0.0,
+      "nonzero_real_differences": 0
+    },
+    "WAIT": {
+      "changed_words": 49,
+      "delta_l2": 0.0328438348568826,
+      "delta_squared_exact": "9949412715464733/9223372036854775808",
+      "maximum_absolute_change": 0.015072445385158062,
+      "nonzero_real_differences": 49
+    }
+  },
+  "schema": "hepta.q147.stored-word-diff.v1",
+  "scope": "Posthoc stored F32 word differences relative to BP4; no new quality or feasibility experiment.",
+  "total_changed_words": 98
+}

@@ -1,0 +1,86 @@
+    def read_request_identity(self, args):
+        binding = self.protocol["read_report_binding"]
+        body = {"schema": "hia-agent-worker-request-v1", "tool": "hia_read",
+                "arguments": args, "profile_sha256": binding["profile_sha256"],
+                "catalog_sha256": binding["catalog_sha256"]}
+        return sha(canonical(body))
+
+    def read_response(self, response, args):
+        need(set(response) == {"contract_version", "request_id", "result", "status"}
+             and response["contract_version"] == "hepta.hia.agent-native.v1"
+             and response["status"] == "completed"
+             and type(response["request_id"]) is str
+             and re.fullmatch("r-[0-9a-f]{64}", response["request_id"]),
+             "CLOSED_SUCCESSFUL_ORIGINAL_READ_RESPONSE")
+        result = response["result"]
+        need(type(result) is dict and set(result) == {"artifact", "content", "encoding", "next_cursor"}
+             and result["artifact"] == args["artifact"]
+             and type(result["content"]) is str
+             and result["encoding"] in {"utf8", "base64"}
+             and (result["next_cursor"] is None
+                  or (type(result["next_cursor"]) is str and 0 < len(result["next_cursor"]) <= 256)),
+             "CLOSED_READ_PAGE_AND_ORIGINAL_ARTIFACT")
+        self.verify.exact_ref(result["artifact"])
+        return result
+
+    def hia(self, label, tool, args, counter):
+        need(tool == "hia_read" and counter == "hia_read_page", "CONTINUATION_READ_ONLY_DOMAIN")
+        need(label not in self.first_hia, "NO_SECOND_FIRST_DOMAIN_CALL")
+        self.first_hia[label] = {"tool": tool, "arguments": copy.deepcopy(args)}
+        expected_request = self.read_request_identity(args)
+        pending = self.protocol["pending_read_operations"].get(label)
+        if pending is not None:
+            # The original read was already sent. Only its existing job is
+            # observed; no second hia_read request is issued for this page.
+            need(pending["intent"]["tool"] == tool
+                 and pending["intent"]["arguments"] == args
+                 and pending["intent"]["automatic_retry"] is False,
+                 "EXACT_PREVIOUSLY_ACCEPTED_READ_ARGUMENTS")
+            first = pending["accepted_reply"]
+            self.save(label + "_REUSED_ORIGINAL_ACCEPTANCE.json", pending)
+        else:
+            first = self.call(label, tool, args, 180, counter=counter)
+        if first["status"] == "completed":
+            need(pending is None, "PINNED_PENDING_READ_REQUIRES_ITS_ORIGINAL_JOB")
+            return self.read_response(first, args)
+        need(set(first) == {"contract_version", "request_id", "status", "operation"}
+             and first["contract_version"] == "hepta.hia.agent-native.v1"
+             and first["status"] == "accepted"
+             and first["request_id"] == "hia_" + expected_request,
+             "UNKNOWN_OR_REJECTED_READ_STOPS_WITHOUT_REISSUE")
+        operation = first["operation"]
+        need(type(operation) is dict
+             and set(operation) == {"host", "job_id", "request_sha256", "report_artifact"}
+             and operation["host"] == "x230"
+             and operation["request_sha256"] == expected_request
+             and operation["report_artifact"] is None
+             and type(operation["job_id"]) is str
+             and re.fullmatch("[A-Za-z0-9_-]{1,128}", operation["job_id"]),
+             "EXACT_ACCEPTED_READ_WORKER_BINDING")
+        job_id = operation["job_id"]
+        need(job_id not in self.read_jobs, "ONE_ORIGINAL_JOB_PER_READ_PAGE")
+        self.read_jobs[job_id] = {"operation": copy.deepcopy(operation),
+                                  "arguments": copy.deepcopy(args), "label": label}
+        status = self.wait_original(label, job_id)
+        logs = self.read_original_logs(label + "_WORKER", job_id, status, max_pages=4)
+        need(logs["stderr"] == b"", "ORIGINAL_READ_WORKER_NO_ERROR")
+        report = strict(logs["stdout"])
+        need(type(report) is dict and set(report) == {
+            "schema", "tool", "request_sha256", "profile_sha256", "catalog_sha256",
+            "worker_sha256", "backend_sha256", "complete", "response"},
+            "EXACT_LEGACY_READ_REPORT_FIELD_SET")
+        binding = self.protocol["read_report_binding"]
+        need(report["schema"] == "hia-agent-worker-report-v1"
+             and report["tool"] == "hia_read"
+             and report["complete"] is True
+             and report["request_sha256"] == expected_request
+             and all(report[name] == binding[name] for name in binding),
+             "FULL_ORIGINAL_READ_REPORT_MATCHES_REQUEST_PROFILE_AND_INSTALLATION")
+        observed = self.read_response(report["response"], args)
+        self.bound_jobs[label] = {"operation": operation, "status": status,
+                                  "worker_report_sha256": sha(logs["stdout"]),
+                                  "worker_report_bytes": len(logs["stdout"]),
+                                  "hia_read_reissued": False}
+        self.save(label + "_ORIGINAL_WORKER_READ_JOIN.json", self.bound_jobs[label])
+        return observed
+

@@ -1,0 +1,205 @@
+{
+  "NDU_or_DP_or_OOS_or_deployment_admission": false,
+  "automatic_retry": false,
+  "candidate_sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb",
+  "common_body_reuse_requires_all_non_B_checkpoint_bytes_equal": true,
+  "comparisons_per_model": 7582,
+  "counts_are_actual_calls_not_original_raw_world_Actor_calls": true,
+  "data_input_bytes": 2805156,
+  "files": {
+    "ACTOR_SOURCE": {
+      "bytes": 4445,
+      "name": "joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "BP4": {
+      "bytes": 17592,
+      "name": "BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "CANDIDATE": {
+      "bytes": 17592,
+      "name": "CANDIDATE_B49.safetensors",
+      "sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb"
+    },
+    "IDENTITIES": {
+      "bytes": 199502,
+      "name": "ROW_IDENTITIES.json",
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    "LABELS": {
+      "bytes": 2288,
+      "name": "LABELS.uint8",
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    "MASKS": {
+      "bytes": 13728,
+      "name": "MASKS.uint8",
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    "OLD_H": {
+      "bytes": 878592,
+      "name": "OLD_CURRENT_H48.f64le",
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    "R": {
+      "bytes": 17592,
+      "name": "R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "REFERENCE": {
+      "bytes": 97985,
+      "name": "REFERENCE_ORIGINAL_BYTES.json",
+      "sha256": "2afa94e64fc8864c193218138d7a4ec52dbdd5517dca9d0ad1323a2b315d3701"
+    },
+    "X85": {
+      "bytes": 1555840,
+      "name": "X85.f64le",
+      "sha256": "68a8ce70ef1aaf8937c26ba4182b24fb57bb50563756d7a3b381458867539abe"
+    }
+  },
+  "final_result_reserved_bytes": 131072,
+  "full_body_expression": "np.tanh(w1 @ x85+b1)",
+  "head_expression": "w2 @ h+b2; float(1/(1+np.exp(-np.clip(out[3],-700,700)))); [0.,*out[:3].tolist(),1-2*p,2*p-1]",
+  "historical_domain_counts": {
+    "design161": 1387,
+    "fresh128": 901
+  },
+  "internal_CPU_seconds": 39,
+  "internal_wall_seconds": 49,
+  "journal_record_bytes": 8,
+  "limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "affinity_count": 1,
+    "nice": 15,
+    "wall_seconds": 60
+  },
+  "maximum_F32_to_F64_storage_words": 4520,
+  "maximum_argmax_internal_comparisons": 15164,
+  "maximum_argmax_rows": 4576,
+  "maximum_body_GEMV": 2288,
+  "maximum_clip_exp_sigmoid_each": 4576,
+  "maximum_collect_total_bytes": 8388608,
+  "maximum_entry_result_bytes": 65536,
+  "maximum_exact_full196_radius_checks": 1,
+  "maximum_heads_per_arm": 2288,
+  "maximum_independent_target_comparisons": 15164,
+  "maximum_journal_event_records": 86944,
+  "maximum_new_represent_public43_DP_world_labels_candidate_LP_backward_optimizer": 0,
+  "maximum_output_archive_bytes": 4194304,
+  "maximum_row_summary_bytes": 192,
+  "maximum_scalar_tanh_elements": 109824,
+  "maximum_scientific_executions_across_venues": 1,
+  "maximum_scientific_raw_output_bytes": 3670016,
+  "maximum_terminal_expressions": 9152,
+  "maximum_total_heads": 4576,
+  "maximum_vector_tanh": 2288,
+  "method": {
+    "bytes": 7573,
+    "name": "METHOD_FOR_REVIEW.md",
+    "sha256": "7d61a6835772226bf95ce9b9fc8f151e20de2625cd0a7cc95716ad49a0bd96b0"
+  },
+  "normal_private_runner_wall_seconds": 60,
+  "numeric_helper": {
+    "bytes": 4749,
+    "name": "exact_numeric.py",
+    "sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd"
+  },
+  "original_196_includes_four_biases": true,
+  "original_R_radius_squared": {
+    "denominator": "1",
+    "numerator": "16"
+  },
+  "original_historical_H_or_old_LP_replacement": false,
+  "planned_venue": "local_executor_finite_amendment_v1",
+  "private_protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+  "profile_helper": {
+    "bytes": 3055,
+    "name": "head_numeric_profile.py",
+    "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+  },
+  "runtime_guard": {
+    "bytes": 4566,
+    "name": "runtime_guard.py",
+    "sha256": "1d6ee5a6dca6d7bd4dfa540658c9167e0910d69b512bbdbe649114bad0cab94a"
+  },
+  "same50_positions": [
+    77,
+    121,
+    154,
+    310,
+    357,
+    420,
+    434,
+    448,
+    493,
+    506,
+    646,
+    761,
+    796,
+    876,
+    879,
+    909,
+    922,
+    963,
+    1003,
+    1014,
+    1033,
+    1138,
+    1141,
+    1190,
+    1192,
+    1240,
+    1262,
+    1384,
+    1401,
+    1560,
+    1637,
+    1652,
+    1747,
+    2067,
+    2080,
+    2103,
+    2117,
+    2131,
+    2138,
+    2189,
+    2191,
+    2192,
+    2197,
+    2203,
+    2219,
+    2222,
+    2246,
+    2263,
+    2275,
+    2277
+  ],
+  "schema": "hepta.belief49-paired2288.v1",
+  "scientific_key": "wsp601614-belief49-paired2288-20261220-v1",
+  "states": 2288,
+  "worker": {
+    "bytes": 27042,
+    "name": "paired2288.py",
+    "sha256": "cb734bcd02197d2ad8e27bf56b99c93a2c9064d2f49d513f7d581b85eaf02a16"
+  }
+}

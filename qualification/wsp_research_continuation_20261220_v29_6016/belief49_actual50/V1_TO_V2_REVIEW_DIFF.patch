@@ -1,0 +1,254 @@
+--- unexecuted_v1/inputs16/head50_candidate.py
++++ unexecuted_v2/inputs16/head50_candidate.py
+@@ -5,10 +5,10 @@
+ CPU0=time.process_time();WALL0=time.monotonic()
+ KEY="wsp601614-belief49-head50-colab-20261220-v1"
+ CANDIDATE_SHA="b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb"
+-ROWS=(77,121,154,310,357,420,434,448,493,506,646,761,796,876,879,909,922,963,1003,1014,1033,1138,1141,1190,1192,1240,1262,1384,1401,1560,1637,1652,1747,2067,2080,2103,2117,2138,2189,2191,2192,2197,2203,2219,2222,2246,2263,2275,2277)
++ROWS=(77,121,154,310,357,420,434,448,493,506,646,761,796,876,879,909,922,963,1003,1014,1033,1138,1141,1190,1192,1240,1262,1384,1401,1560,1637,1652,1747,2067,2080,2103,2117,2131,2138,2189,2191,2192,2197,2203,2219,2222,2246,2263,2275,2277)
+ THREADS=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS")
+ ROLES={"CANDIDATE","BP4","R","H50","HEAD_ROWS","Q6","HEAD_RESULT","B49_RESULT","B49_PROTOCOL","OLD_PROFILE","ACTOR_SOURCE"}
+-COUNTS={x:0 for x in ("candidate_checkpoints_read","exact_full196_radius_checks","original_score_words_verified",
++COUNTS={x:0 for x in ("candidate_checkpoints_read","exact_full196_radius_checks","F32_to_F64_storage_words_verified","original_score_words_verified",
+ "row_heads_started","row_heads_completed","clip_started","clip_completed","exp_started","exp_completed",
+ "sigmoid_started","sigmoid_completed","terminal_expressions_started","terminal_expressions_completed",
+ "argmax_rows_started","argmax_rows_completed","argmax_comparisons","target_comparisons_started","target_comparisons_completed",
+@@ -51,7 +51,8 @@
+  need(p["scientific_key"]==KEY and p["schema"]=="hepta.belief49-candidate-actual50.v1","protocol identity")
+  need(p["frozen_state_positions"]==list(ROWS) and p["candidate_sha256"]==CANDIDATE_SHA,"fixed candidate and50")
+  need(p["maximum_candidate_head_calls"]==50 and p["maximum_actual_sigmoid_calls"]==50 and
+- p["maximum_new_LP_calls"]==0 and p["maximum_new_candidates"]==0 and p["target_comparisons"]==190,"finite counts")
++ p["maximum_new_LP_calls"]==0 and p["maximum_new_candidates"]==0 and p["target_comparisons"]==190 and
++ p["required_exact_F32_to_F64_storage_words"]==196,"finite counts")
+  need(p["automatic_retry"] is False and p["original_radius_squared"]=={"numerator":"16","denominator":"1"},"frozen radius")
+  names={x["name"] for x in p["files"].values()}|{p[x]["name"] for x in ("worker","numeric_helper","profile_helper","method")}|{"PROTOCOL_FROZEN.json"}
+  need(len(names)==16 and {x.name for x in root.iterdir()}==names,"exact16 input/source members")
+@@ -148,6 +149,16 @@
+  "full196_L2_to_original_R_squared":clean(norm),"original_R4_norm_gate_passed":True,
+  "candidate_sha256":CANDIDATE_SHA,"old_ideal_posterior_recomputed":False,"original50_baseline_heads_recomputed":False,
+  "original_baseline_target_matches":46,"planned_target_comparisons":190}
++def exact_f32_lift_bytes(raw):
++ need(len(raw)==4,"one original F32 storage word")
++ word=int.from_bytes(raw,"little");sign=(word>>31)<<63;exponent=(word>>23)&255;fraction=word&0x7fffff
++ need(exponent!=255,"finite original F32 word")
++ if exponent:lift=sign|((exponent+896)<<52)|(fraction<<29)
++ elif not fraction:lift=sign
++ else:
++  k=fraction.bit_length()-1
++  lift=sign|((k-149+1023)<<52)|((fraction-(1<<k))<<(52-k))
++ return lift.to_bytes(8,"little")
+ def layout(a):
+  return {"shape":list(a.shape),"strides":list(a.strides),"dtype":str(a.dtype),
+  "C_CONTIGUOUS":bool(a.flags.c_contiguous),"ALIGNED":bool(a.flags.aligned),"OWNDATA":bool(a.flags.owndata)}
+@@ -188,8 +199,14 @@
+    need(all(math.isfinite(x) for x in v),"finite F32 head words")
+    n[name]=np.array(v,dtype=np.float64).reshape(shape).copy(order="C")
+    need(n[name].flags.owndata and n[name].flags.c_contiguous and n[name].flags.aligned,"original owned C head layout")
++   actual_array=n[name].tobytes(order="C")
++   need(len(actual_array)==2*len(b),"exact promoted array extent")
++   for i in range(len(b)//4):
++    need(actual_array[8*i:8*(i+1)]==exact_f32_lift_bytes(b[4*i:4*(i+1)]),"actual F32 to F64 word including signed zero/subnormal")
++    COUNTS["F32_to_F64_storage_words_verified"]+=1
++  need(COUNTS["F32_to_F64_storage_words_verified"]==196,"all196 actual parameter promotions exact")
+   output.once("HEAD_ARRAY_PROVENANCE.json",{"W2":layout(n["w2"]),"b2":layout(n["b2"]),
+-  "same_F32_to_F64_promotion_and_row_GEMV_as_original":True,"candidate_sha256":CANDIDATE_SHA,"body_executed":False})
++  "same_F32_to_F64_promotion_and_row_GEMV_as_original":True,"all196_actual_promoted_words_match_integer_lift":True,"candidate_sha256":CANDIDATE_SHA,"body_executed":False})
+   for k,r in enumerate(rows):
+    pos=ROWS[k];budget("candidate row "+str(pos));guard.check()
+    raw_h=d["H50"][384*k:384*(k+1)];raw_old=d["Q6"][48*k:48*(k+1)]
+--- unexecuted_v1/inputs16/METHOD_FOR_REVIEW.md
++++ unexecuted_v2/inputs16/METHOD_FOR_REVIEW.md
+@@ -43,7 +43,7 @@
+ q = [0., *out[:3].tolist(), 1 - 2*p, 2*p - 1]
+ ```
+ 
+-W2 为 4×48，b2 为 4；保存的 F32 精确提升到 binary64。H 为原始 binary64 行复制，原字一致。没有 H 乘算或 first-layer 调用。
++W2 为 4×48，b2 为 4。v2 在两块实际 np.float64 数组构造完成后，逐 8 字节比较其 196 个词与原 F32 位字的纯整数精确提升结果；该映射包括 ±0 及所有有限 F32 次正规数，不进行任何新的舍入或浮点探针。通过才称本次参数提升精确，否则在任何 head 之前拒绝。该门不证明全域 DAZ/FTZ 控制，也不改变既定 NumPy 加载路径。H 为原始 binary64 行复制，原字一致。没有 H 乘算或 first-layer 调用。
+ 
+ 为保存调用 journal，clip、exp、除法表达式被拆成临时值；算子、输入类型和执行顺序保持上述公式。两条 terminal 分别记开始/完成，使用同一个已转 Python float 的 p。禁止把理想 sigmoid 或存储 p 的单调变换替代这里的 np.exp。
+ 
+@@ -60,6 +60,7 @@
+ |---|---:|
+ | 唯一候选 checkpoint | 1 个既有文件；新生成 0 |
+ | 精确全 196 维半径复核 | 1 |
++| 实际 F64 参数数组与整数 F32 提升的原字核对 | 196 字 |
+ | 四输出逐行 head | 50 |
+ | np.clip | 50 |
+ | np.exp | 50 |
+@@ -120,3 +121,9 @@
+ 候选 Q0..3 可能因新执行镜像与旧 executor 不同而出现原字差异；200 个字全部保留比较。即使全部 50 行目标通过，也只报告本次已观测 profile 下的有限结果，并与已存旧 46/50 作有来源限制的描述。未做同新平台的 BP4 重执行，不宣称匹配平台的因果质量增益。
+ 
+ 该 50 行是已曝光、有原目标的有限集合，不是 OOS。full2288、完整 Actor、NDU、交易收益、实际部署资格始终 false。本步不改候选、不增加第二 arm、不重复旧 unknown joint Q+B 任务。失败保全并保持零部署。若成功，下一步只能另行冻结同一候选在原完整保护集上的验证，未经审查不得启动。
++
++## 9. 未执行 v1 与 v2 的边界
++
++v1 完整准备原件及 Library 记录保留，未进行 plan/execute/head。Root 的纯 AST 审查发现 v1 worker 的 ROWS 字面量误漏原状态 2131，只有 49 项，协议及 HEAD_ROWS 均仍是正确 50 项；原输入门会在 head 之前拒绝。v2 从冻结原协议恢复准确 50 项，并在准备阶段纯 AST/JSON 读取中断言 literal_ROWS==protocol50==HEAD_ROWS50，不重筛状态或标签。
++
++v2 同时补充上述 196 个存储字比较及对应计数、方法与协议绑定；11 数据输入、候选 SHA、科学 key、50 状态、模型调用预算、资源封套均保持。所有准备版本合计仅允许一次科学执行。该修订没有运行任何新数值测试。
+--- unexecuted_v1/inputs16/PROTOCOL_FROZEN.json
++++ unexecuted_v2/inputs16/PROTOCOL_FROZEN.json
+@@ -18,6 +18,7 @@
+   "candidate_non_B_Q0_to_Q3_word_comparisons": 200,
+   "candidate_origin_complete_Library": "libfile_fde3_f-661d1abb19048191b4360cd0c2475b83_8da960a3c0b48191a74898256d846263",
+   "candidate_sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb",
++  "combined_revision_maximum_scientific_executions": 1,
+   "controller_timeout_for_IO_only_seconds": 600,
+   "data_input_bytes": 323063,
+   "dependency_installation_in_scientific_process": false,
+@@ -176,9 +177,9 @@
+   "maximum_scientific_executions": 1,
+   "maximum_total_output_bytes": 8388608,
+   "method": {
+-    "bytes": 9091,
++    "bytes": 10255,
+     "name": "METHOD_FOR_REVIEW.md",
+-    "sha256": "c0056717a1ffd00fa8261bf35fb82af85e6406b4eaae1ea97683318fad636843"
++    "sha256": "6f8bfc32c3ce4dd7e2795d3f59cc7e9f91b79984da2d107dfd84d9e04b65a0d1"
+   },
+   "native_extra_process_thread_network_denials": true,
+   "new_H_Actor_DP_labels_world_training_or_logit_enclosure_calls": 0,
+@@ -195,13 +196,15 @@
+     "numerator": "16"
+   },
+   "original_score_words_verified": 300,
+-  "preparation_revision": 1,
++  "preparation_revision": 2,
++  "previous_unexecuted_v1_protocol_sha256": "4cb20824a6cb0fcb406ada41af0b2acd432765adfa3fae9029226dda466f8910",
+   "profile_helper": {
+     "bytes": 3055,
+     "name": "head_numeric_profile.py",
+     "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+   },
+   "radius_scope": "all original196 head parameters including four biases",
++  "required_exact_F32_to_F64_storage_words": 196,
+   "runtime_existing_dependencies": [
+     "numpy",
+     "threadpoolctl",
+@@ -215,9 +218,16 @@
+   "scipy_SDK_imports_denied": true,
+   "target_comparisons": 190,
+   "threadpool_libc_inventory": "RTLD_NOLOAD already loaded libc handle; original threadpool_info and native thread-count queries unchanged",
++  "v1_scientific_executions": 0,
++  "v1_static_literal_discrepancy": {
++    "literal_count": 49,
++    "omitted_original_state": 2131,
++    "protocol_count": 50,
++    "v1_not_executed": true
++  },
+   "worker": {
+-    "bytes": 22308,
++    "bytes": 23329,
+     "name": "head50_candidate.py",
+-    "sha256": "bd0661e2017beffced69b02a79a32e83d046d14df97015765cc447bb31340efb"
++    "sha256": "c3866a7194f7a7bbf80eca936cd4e0243980aceed088eda76c0cd1d061fd4ae3"
+   }
+ }
+--- unexecuted_v1/READY_FOR_REVIEW.json
++++ unexecuted_v2/READY_FOR_REVIEW.json
+@@ -75,9 +75,9 @@
+     }
+   },
+   "input_package": {
+-    "bytes": 174986,
++    "bytes": 176129,
+     "name": "SOURCE_AND_INPUTS16.private.zip",
+-    "sha256": "faa76f2b78e1539d91abb76beafa8f383506b261b3746a8e43ea27023c38f3ba"
++    "sha256": "b3109ec76583fd33c4fa1bc7ae8275ddd9ce79606adfeb1878ce1270910c476f"
+   },
+   "inputs16_manifest": {
+     "B49_ORIGIN_PROTOCOL.json": {
+@@ -117,12 +117,12 @@
+       "sha256": "ffec84ee8c2f86df0200e11f4b4fe84d390a2353190b6dd7eed002cde3266827"
+     },
+     "METHOD_FOR_REVIEW.md": {
+-      "bytes": 9091,
+-      "sha256": "c0056717a1ffd00fa8261bf35fb82af85e6406b4eaae1ea97683318fad636843"
++      "bytes": 10255,
++      "sha256": "6f8bfc32c3ce4dd7e2795d3f59cc7e9f91b79984da2d107dfd84d9e04b65a0d1"
+     },
+     "PROTOCOL_FROZEN.json": {
+-      "bytes": 6167,
+-      "sha256": "4cb20824a6cb0fcb406ada41af0b2acd432765adfa3fae9029226dda466f8910"
++      "bytes": 6576,
++      "sha256": "e77d762e06f7def538d7551855b328c0756dad110f229e6a8a7395ff54408f93"
+     },
+     "R.safetensors": {
+       "bytes": 17592,
+@@ -133,8 +133,8 @@
+       "sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd"
+     },
+     "head50_candidate.py": {
+-      "bytes": 22308,
+-      "sha256": "bd0661e2017beffced69b02a79a32e83d046d14df97015765cc447bb31340efb"
++      "bytes": 23329,
++      "sha256": "c3866a7194f7a7bbf80eca936cd4e0243980aceed088eda76c0cd1d061fd4ae3"
+     },
+     "head_numeric_profile.py": {
+       "bytes": 3055,
+@@ -150,6 +150,7 @@
+     "argmax_internal_comparisons": 190,
+     "candidate_heads": 50,
+     "clip": 50,
++    "exact_F32_to_F64_storage_words": 196,
+     "exp": 50,
+     "full196_exact_norm": 1,
+     "sigmoid": 50,
+@@ -157,9 +158,9 @@
+     "terminals": 100
+   },
+   "normal_colab_inline_source": {
+-    "bytes": 246884,
++    "bytes": 248409,
+     "name": "INLINE_COLAB_PROGRAM.py",
+-    "sha256": "e26422d12c946d3d12d3997c94f1beac7974aac32a0e08d63fd2a83fab482419"
++    "sha256": "7922038bedba2337527c83bdae665bd76a3301ed39f6c9f70024065527fad459"
+   },
+   "normal_collect": {
+     "args": [
+@@ -211,11 +212,11 @@
+   },
+   "package16_all_bytes_verified": true,
+   "preparation_only_no_science": true,
+-  "preparation_root": "/tmp/wsp601614-belief49-candidate-head50-preparation-20261220-v1",
++  "preparation_root": "/tmp/wsp601614-belief49-candidate-head50-preparation-20261220-v2",
+   "protocol": {
+-    "bytes": 6167,
++    "bytes": 6576,
+     "name": "PROTOCOL_FROZEN.json",
+-    "sha256": "4cb20824a6cb0fcb406ada41af0b2acd432765adfa3fae9029226dda466f8910"
++    "sha256": "e77d762e06f7def538d7551855b328c0756dad110f229e6a8a7395ff54408f93"
+   },
+   "remote_TMPDIR": "/home/qian-qi/wsp601614-belief49-head50-inline-preparation-20261220-v1/tmp",
+   "remote_cwd": "/home/qian-qi/wsp601614-belief49-head50-inline-preparation-20261220-v1",
+@@ -226,9 +227,9 @@
+   "source_AST_only_not_imported_or_run": true,
+   "sources": {
+     "method": {
+-      "bytes": 9091,
++      "bytes": 10255,
+       "name": "METHOD_FOR_REVIEW.md",
+-      "sha256": "c0056717a1ffd00fa8261bf35fb82af85e6406b4eaae1ea97683318fad636843"
++      "sha256": "6f8bfc32c3ce4dd7e2795d3f59cc7e9f91b79984da2d107dfd84d9e04b65a0d1"
+     },
+     "numeric_helper": {
+       "bytes": 4749,
+@@ -241,14 +242,16 @@
+       "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+     },
+     "worker": {
+-      "bytes": 22308,
++      "bytes": 23329,
+       "name": "head50_candidate.py",
+-      "sha256": "bd0661e2017beffced69b02a79a32e83d046d14df97015765cc447bb31340efb"
++      "sha256": "c3866a7194f7a7bbf80eca936cd4e0243980aceed088eda76c0cd1d061fd4ae3"
+     }
+   },
++  "static_frozen50_literal_check": "STATIC_SOURCE_IDENTITY_CHECK.json",
+   "supervisor": {
+     "bytes": 11437,
+     "name": "colab_supervisor.py",
+     "sha256": "e0b0ee4948cddd4a74ed3d063cd04036b910afe5a06d8e044bd2d8b29b332bc3"
+-  }
++  },
++  "v1_not_executed": true
+ }

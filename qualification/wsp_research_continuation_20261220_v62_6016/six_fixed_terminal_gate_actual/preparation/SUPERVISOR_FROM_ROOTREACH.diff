@@ -1,0 +1,140 @@
+--- rootreach/run_once.py
++++ six_gate/run_once.py
+@@ -1,13 +1,13 @@
+-"""Bounded one-child supervisor for the source-bound all177 original-root reachability."""
++"""Bounded one-child supervisor for the source-bound six saved-row fixed-terminal comparison."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-all177-original-root-reachability-20261221-v1"
++KEY="wsp601614-six-root-fixed-terminal-gate-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+ def pin(b):return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+ def encoded(x):return (json.dumps(x,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+-def create(path,raw,cap=96*MIB):
++def create(path,raw,cap=12*MIB):
+     need(type(raw) is bytes and len(raw)<=cap,"bounded new file")
+     fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+     try:
+@@ -56,8 +56,8 @@
+ def interrupt(signum,frame):raise TimeoutError("parent resource signal "+str(signum))
+ def child_limits():
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    resource.setrlimit(resource.RLIMIT_CPU,(30,31))
+-    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
++    resource.setrlimit(resource.RLIMIT_CPU,(3,4))
++    resource.setrlimit(resource.RLIMIT_AS,(256*MIB,256*MIB))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(MIB,MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+     os.sched_setaffinity(0,{0})
+@@ -72,7 +72,7 @@
+              "owned unique output file")
+         need(st.st_size<=MIB,"one-MiB scientific/stream file cap")
+         raw=p.read_bytes();need(len(raw)==st.st_size,"stable output extent")
+-        total+=len(raw);need(total<=68*MIB and len(result)<2052,"raw prefix envelope")
++        total+=len(raw);need(total<=4*MIB and len(result)<68,"raw prefix envelope")
+         result.append({"relative_path":str(p.relative_to(root)),**pin(raw)})
+     return result,total
+ def qualify_scientific_files(work,result,retained):
+@@ -112,26 +112,26 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="all177-reachability-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="six-fixed-terminal-local-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+-    need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard_after_spawn":10,
+-        "parent_cpu_hard_until_spawn":35,"parent_wall_seconds":90,"parent_AS_bytes":536870912,
+-        "child_cpu_soft":30,"child_cpu_hard":31,"child_wall_seconds":45,
+-        "child_AS_bytes":536870912,"child_FSIZE_bytes":1048576,"child_NOFILE":64,
+-        "worker_alarm_seconds":40,"cooperative_cpu_seconds":28,
+-        "raw_work_bytes":71303168,"archive_bytes":100663296,"minimum_free_bytes":201326592,
++    need(env["limits"]=={"parent_cpu_soft":4,"parent_cpu_hard_after_spawn":6,
++        "parent_cpu_hard_until_spawn":6,"parent_wall_seconds":20,"parent_AS_bytes":268435456,
++        "child_cpu_soft":3,"child_cpu_hard":4,"child_wall_seconds":10,
++        "child_AS_bytes":268435456,"child_FSIZE_bytes":1048576,"child_NOFILE":64,
++        "worker_alarm_seconds":8,"cooperative_cpu_seconds":2,
++        "raw_work_bytes":4194304,"archive_bytes":12582912,"minimum_free_bytes":67108864,
+         "affinity":[0],"nice":15},"literal independent resource envelope")
+     need(0 in os.sched_getaffinity(0),"required available CPU0")
+     start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+     start_usage=usage(resource.getrusage(resource.RUSAGE_SELF))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    resource.setrlimit(resource.RLIMIT_CPU,(8,35))
+-    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(96*MIB,96*MIB))
++    resource.setrlimit(resource.RLIMIT_CPU,(4,6))
++    resource.setrlimit(resource.RLIMIT_AS,(256*MIB,256*MIB))
++    resource.setrlimit(resource.RLIMIT_FSIZE,(12*MIB,12*MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(96,96))
+     signal.signal(signal.SIGALRM,interrupt);signal.signal(signal.SIGXCPU,interrupt)
+-    signal.alarm(90)
++    signal.alarm(20)
+     root=Path(env["execution_root"]);claim=Path(env["claim_path"])
+     need(root.is_absolute() and root.parent.resolve()==root.parent and not root.exists(),
+          "new exact execution root")
+@@ -146,7 +146,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None;manifest_qualified=False
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "new_independent_boolean_root_reachability":True,"automatic_retry":False,
++        "new_independent_saved_word_comparison":True,"automatic_retry":False,
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     directory_fd=os.open(claim.parent,os.O_RDONLY|os.O_DIRECTORY)
+@@ -196,21 +196,21 @@
+                 "OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"},
+                 stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+                 close_fds=True,start_new_session=True,preexec_fn=child_limits)
+-            resource.setrlimit(resource.RLIMIT_CPU,(8,10))
++            resource.setrlimit(resource.RLIMIT_CPU,(4,6))
+             create(control/"CHILD_STARTED.json",encoded({
+                 "pid":proc.pid,"monotonic_ns":time.monotonic_ns(),
+                 "launch_attempts":launch_attempts}),MIB)
+         except BaseException:
+             unknown=True;raise
+         finally:
+-            resource.setrlimit(resource.RLIMIT_CPU,(8,10))
++            resource.setrlimit(resource.RLIMIT_CPU,(4,6))
+             os.close(stdout);os.close(stderr)
+         while True:
+             pid,status,rusage=os.wait4(proc.pid,os.WNOHANG)
+             if pid:
+                 returncode=os.waitstatus_to_exitcode(status)
+                 proc.returncode=returncode;waited=usage(rusage);break
+-            if time.monotonic_ns()-started>=45000000000:
++            if time.monotonic_ns()-started>=10000000000:
+                 timeout=True
+                 os.killpg(proc.pid,signal.SIGKILL)
+                 pid,status,rusage=os.wait4(proc.pid,0)
+@@ -253,8 +253,8 @@
+                        "message":str(exc)[:4000]})
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and manifest_qualified and ending and not errors)
+-    receipt={"schema":"all177-reachability-local-process-v1","scientific_key":KEY,
+-        "new_independent_boolean_root_reachability":True,"archive_profile_is_not_cloud_attestation":True,
++    receipt={"schema":"six-fixed-terminal-local-process-v1","scientific_key":KEY,
++        "new_independent_saved_word_comparison":True,"archive_profile_is_not_cloud_attestation":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,
+@@ -276,7 +276,7 @@
+             need(not p.is_symlink(),"archive regular sources only")
+             if p.is_file():
+                 b=p.read_bytes();manifest.append({"name":str(p.relative_to(root)),**pin(b)})
+-        need(len(manifest)<=4096 and sum(x["bytes"] for x in manifest)<=88*MIB,
++        need(len(manifest)<=256 and sum(x["bytes"] for x in manifest)<=11*MIB,
+              "complete raw+frozen archive input bound")
+         create(root/"OUTPUT_MANIFEST.json",encoded({"files":manifest,
+             "self_excluded":True,"archive_excluded":True}),MIB)
+@@ -287,7 +287,7 @@
+                     "unchanged archive input")
+                 z.writestr(item["name"],raw)
+             z.writestr("OUTPUT_MANIFEST.json",(root/"OUTPUT_MANIFEST.json").read_bytes())
+-        raw=target.read_bytes();need(len(raw)<=96*MIB,"archive size cap")
++        raw=target.read_bytes();need(len(raw)<=12*MIB,"archive size cap")
+         archive=pin(raw)
+         with zipfile.ZipFile(target,"r") as z:
+             expected={x["name"]:x for x in manifest}

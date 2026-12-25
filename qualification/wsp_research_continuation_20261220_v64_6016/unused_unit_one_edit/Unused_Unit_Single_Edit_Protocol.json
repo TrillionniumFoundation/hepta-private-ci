@@ -1,0 +1,43 @@
+{
+  "schema": "wsp_unused_unit_single_edit_design_v1",
+  "status": "FROZEN_DESIGN_NO_SCIENCE",
+  "source_commit": "e715f507416315e7fb7b8b4b0f06beec2a093b93",
+  "task": "river_tomorrow",
+  "variant": "named",
+  "seed": 0,
+  "train_rows": 32,
+  "test_rows": 2172,
+  "base": "sole A from frozen author reconstruction, exact artifact digest to be bound before consuming train activations",
+  "architecture": [
+    10,
+    18,
+    8,
+    2
+  ],
+  "support": [
+    "W[1][7,:]",
+    "b[1][7]",
+    "W[2][:,7]"
+  ],
+  "maximum_changed_values": 21,
+  "target": "first originally misclassified training row in frozen split order; zero errors means no edit and no solver",
+  "protection": "every originally correct training row",
+  "direction": "s=+1 for target label1, else -1; outgoing weights [-s/2,s/2]",
+  "target_margin": "2^-20",
+  "proposal": "one highs-ds LP minimizing L-infinity radius of 19 incoming+bias values, radius<=4",
+  "guard": "protected class0 has weak original margin cap; protected class1 cap subtracts min(half its original positive margin,2^-20)",
+  "options": {
+    "time_limit": 2,
+    "maxiter": 500,
+    "primal_feasibility_tolerance": 1e-9,
+    "dual_feasibility_tolerance": 1e-9
+  },
+  "storage": "19 values RN32 once and exact F64 lifts; outgoing ±0.5 exact; all other words unchanged",
+  "rejection": "any target/retention/storage/domain failure rejects the one candidate; no clipping, neighbor repair, retry or test-based selection",
+  "test": "same2172 only after candidate frozen; report all paired regressions; no new-holdout claim",
+  "scope": "separate label-using Hepta direct-edit adaptation, not original author method or strict WeightCode protocol; existing three arms unchanged",
+  "execution": "not authorized by this design alone; complete source/runtime/finite request still required",
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_LLM_calls": 0
+}

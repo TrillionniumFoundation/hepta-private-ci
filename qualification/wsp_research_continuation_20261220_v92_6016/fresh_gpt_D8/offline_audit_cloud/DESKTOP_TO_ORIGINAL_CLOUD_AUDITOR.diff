@@ -1,0 +1,174 @@
+--- frozen_D8L1_auditor
++++ original_cloud_D8_auditor
+@@ -22,20 +22,21 @@
+ import traceback
+ import unicodedata
+ import zipfile
++from urllib.parse import urlparse
+ 
+ MASKS = tuple(f"{i:03b}" for i in range(8))
+ FORMATS = ("train", "qa", "arrow", "word_answer")
+ METRICS = ("correct", "strict_firstline_exact", "strict_fullgeneration_exact")
+ NAMES = tuple("model.layers.14.mlp." + x + ".weight" for x in ("gate_proj", "up_proj", "down_proj"))
+-CONFIG_SHA = "904178b5850a77e7d8e9fbb165c57c218a1e982b1bd0cf1d08109a5c1ec6dc21"
++CONFIG_SHA = "de51a96717f056341f8de1d815f9021fa25c084612fab49ed879c070ea5a4119"
+ ORIGINAL_SHA = "28ee975e5e73e078b21a9737d9ecb1951b54c0c2b2f922ca574b775a0392fb28"
+ CANDIDATE_SHA = "7f03680a8a0df0ee91f5879b36d06cbc2c784bf6905e9e29b3093ff0ffbd817c"
+ PROGRAM_SHA = "f3958eaf0aa5bfa3d5ae54afc6871fa24fdff07b9cb09438ca001d9321addd2c"
+ PARENT_SHA = "391f1d1d5d2e6930719cf3bd8f7c24799837b15403a725b3560179a500475ca1"
+ TOKENS_SHA = "e5b415a06d3dbcd724d9e571490f6191fef1d0c43f065a7792c951a6f75de73f"
+ TEXT_SHA = "076d33efc4476dcc417a2bb249c0bc950bb54bbb471d73f69c15cef0010b53d0"
+-COMMON_SHA = "16f80621b96a7515f3513f770b67d1258bb14174130be8469388239035b6d5ff"
+-KEY = "wsp601614-e3-capital-eight-subsets-rtx4060-20261220-d8l1"
++COMMON_SHA = "4393fb3c1283ef4a7154514daae5ea2b1182cd7ef96e1409f60e93179740e505"
++KEY = "wsp601614-e3-capital-eight-subsets-20261220-d8"
+ MIB = 1024**2
+ 
+ def need(condition, reason):
+@@ -152,12 +153,13 @@
+         self.check(sha(oldraw)==CONFIG_SHA and sha(newraw)==self.bound_sha,"frozen and actual config identities")
+         self.input_pins.update(frozen_config=pin(oldraw),actual_bound_config=pin(newraw));self.hash_bytes+=len(oldraw)+len(newraw)
+         old,cfg=load_json(oldraw),load_json(newraw);self.cfg=cfg
+-        self.check(cfg["key"]==KEY and cfg["phase"]=="D","D8L1 scientific identity")
++        self.check(cfg==old and self.bound_sha==CONFIG_SHA and cfg["key"]==KEY and cfg["phase"]=="D","exact original-cloud scientific config identity")
+         for name in ("artifacts","inputs","public_objects","dependency_versions"):
+             self.check(cfg[name]==old[name],"unchanged config: "+name)
+         for name in ("WikiText","arms","data","factorial","fixed_candidate","generation","model","restoration","scoring","support","target_bounds"):
+             self.check(cfg["protocol"][name]==old["protocol"][name],"unchanged science: "+name)
+-        sources=dict(old["worker_sources"]);sources["worker_common.py"]={"bytes":33183,"sha256":COMMON_SHA}
++        sources=dict(old["worker_sources"])
++        self.check(sources["worker_common.py"]=={"bytes":25804,"sha256":COMMON_SHA},"original-cloud common source")
+         self.check(cfg["worker_sources"]==sources,"six exact reviewed sources")
+         self.input_raw={}
+         for name,p in cfg["inputs"].items():
+@@ -207,28 +209,66 @@
+                 if "sha256" in p:self.check(sha(raw)==p["sha256"],"public archived SHA: "+n)
+                 if "git_blob" in p:self.check(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==p["git_blob"],"public archived Git identity: "+n)
+ 
+-    def cached_preparation(self):
++    def declared_preparation(self):
+         records=self.lines("DOWNLOADS.jsonl",20);objects=self.cfg["public_objects"]
+-        self.check(len(records)==20 and len(objects)==10,"ten saved cache verification pairs")
++        self.check(len(records)==20 and len(objects)==10,"ten complete original-cloud public GET pairs")
+         for i,p in enumerate(objects):
+             a,b=records[2*i:2*i+2]
+-            need(a["event"]=="EXISTING_CACHE_VERIFY_BEGIN" and b["event"]=="EXISTING_CACHE_VERIFY_RETURN" and
+-                a["local"]==b["local"]==p["local"] and a["expected"]==p and a["GET_calls"]==b["GET_calls"]==0 and
+-                b["bytes"]==p["bytes"] and b["wall_seconds"]>=0,"cache verification saved pair")
++            need(a["event"]=="BEGIN" and b["event"]=="RETURN" and
++                a["ordinal"]==b["ordinal"]==i+1 and a["url"]==b["url"]==p["url"] and
++                a["local"]==b["local"]==p["local"] and a["expected"]==b["expected"]==p and
++                a["attempts"]==b["attempts"]==1 and a["automatic_retries"]==b["automatic_retries"]==0 and
++                b["status"]==200 and b["bytes"]==p["bytes"] and b["wall_seconds"]>=0,
++                "saved single-attempt public GET pair")
+             for field in ("sha256","git_blob"):
+-                if field in p:need(b[field]==p[field],"saved cache object identity")
+-        self.check(self.costs["cached_input_verification"]=={"files_started":10,"files_returned":10,
+-            "hashed_bytes":1000340605,"network_GET_calls":0,"package_install_calls":0} and self.costs["downloads"] is None,
+-            "one complete existing cache with zero science network/install")
+-        setup=self.costs["private_setup_reference"];install=self.j("INSTALL.json");local=self.cfg["local_environment"]
+-        self.check(setup["environment_spec"]==local["environment_spec"] and setup["environment_ready"]==local["environment_ready"] and
+-            setup["separate_from_science_worker_wall"] is True and setup["must_include_in_total_task_cost"] is True and
+-            isinstance(setup["costs"],dict),"actual setup identity and cumulative costs retained separately")
+-        self.check(install["schema"]=="wsp-D8L1-existing-install-verification-v1" and install["passed"] is True and
+-            install["install_child_intent_by_science_worker"]==0 and install["global_environment_modified"] is False and
+-            install["private_setup"]==setup and len(install["installed_versions"])==46,"preinstalled private environment verification scope")
+-        for name,value in self.cfg["dependency_versions"].items():need(install["installed_versions"][name]==value,"saved installed scientific dependency")
+-        need(install["installed_versions"]["cuda-toolkit"]=="13.0.3.0","exact retained CUDA metadata spelling")
++                if field in p:need(b[field]==p[field],"saved public object identity")
++        self.check(self.costs["downloads"]=={"attempts":10,"completed":10,"completed_bytes":1000340605},
++            "ten complete original-cloud public objects")
++        self.check("cached_input_verification" not in self.costs and "private_setup_reference" not in self.costs,
++            "cloud accounting does not borrow desktop cached-preparation semantics")
++        install=self.j("INSTALL.json");report=self.j("PIP_REPORT.json");packages=self.cfg["dependency_versions"]
++        self.check(install["passed"] is True and install["returncode"]==0 and install["install_child_intent"]==1 and
++            install["global_environment_modified"] is False and install["dependency_resolution"] is False and
++            install["automatic_retries"]==0 and install["provider_torch_numpy_preserved"] is True and
++            install["versions_from_report"]==packages,"one successful isolated five-package install")
++        command=install["command"];target=install["target"]
++        self.check(isinstance(command,list) and len(command)>22 and command[0]==self.j("RUNTIME.json")["executable"] and
++            Path(target).name=="deps" and Path(target).is_absolute(),"retained interpreter and isolated dependency target")
++        base=["-m","pip","--isolated","--disable-pip-version-check","install","--no-input","--no-deps",
++            "--no-cache-dir","--only-binary=:all:","--progress-bar","off","--index-url","https://pypi.org/simple",
++            "--retries","0","--timeout","30","--target",target,"--report"]
++        need(command[1:1+len(base)]==base,"fixed isolated install flags")
++        report_path=command[1+len(base)]
++        need(Path(report_path).is_absolute() and Path(report_path).name=="PIP_REPORT.json","retained pip report destination")
++        suffix=command[2+len(base):];resume_disabled=suffix[:2]==["--resume-retries","0"]
++        if resume_disabled:suffix=suffix[2:]
++        need(suffix==[name+"=="+value for name,value in sorted(packages.items())],"exact five declared package versions")
++        installed=report["install"];observed={};wheels=[]
++        self.check(isinstance(installed,list) and len(installed)==5,"exact five wheel report rows")
++        for item in installed:
++            name=item["metadata"]["name"].lower().replace("_","-");version=item["metadata"]["version"]
++            need(name not in observed,"no duplicate wheel package")
++            observed[name]=version;download=item["download_info"];url=download["url"];u=urlparse(url)
++            digest=download["archive_info"]["hashes"]["sha256"]
++            need(u.scheme=="https" and u.hostname=="files.pythonhosted.org" and url.endswith(".whl") and
++                isinstance(digest,str) and len(digest)==64 and all(c in "0123456789abcdef" for c in digest),
++                "official wheel source and full SHA256")
++            wheels.append({"name":name,"version":version,"url":url,"sha256":digest})
++        self.check(observed==packages,"independent exact five package report join")
++        child=install["waited_child_rusage_delta"]
++        self.check(install["wall_seconds"]>=0 and install["supervisor_cpu_seconds"]>=0 and
++            child["user"]>=0 and child["system"]>=0,"saved install resource accounting")
++        self.preparation_summary={"public_GET_attempts":10,"public_object_payload_bytes":1000340605,
++            "public_GET_wall_seconds_sum":sum(records[2*i+1]["wall_seconds"] for i in range(10)),
++            "pip_child_intents":1,"pip_wall_seconds":install["wall_seconds"],
++            "pip_supervisor_CPU_within_worker_own_CPU":install["supervisor_cpu_seconds"],
++            "pip_waited_child_CPU_excluded_from_worker_own_CPU":child,
++            "pip_version":install["pip_version"],"pip_resume_retries_explicit_zero":resume_disabled,
++            "pip_resume_branch_bound_by_archived_public_support_source":True,
++            "pip_HTTP_redirect_wire_and_download_byte_counts_not_measured":True,
++            "five_actual_wheels":wheels,"provider_Torch_NumPy_reinstalled":False,
++            "desktop_failed_setup_costs_are_separate_historical_costs_not_zero":True}
++
+ 
+     def words(self):
+         self.arm_words,self.budgets={},{}
+@@ -402,15 +442,14 @@
+         self.check(all(lookup.get(f["path"])==f for f in before["files"]),"loaded runtime byte measurements retained")
+         expected["runtime_completed_manifest_hashed_bytes"]=before["hashed_bytes"]+after["hashed_bytes"]
+         self.check(self.costs["operations"]==expected and self.result["operations"]==expected,"complete independent operation accounting")
+-        self.check(self.costs["cached_input_verification"]["network_GET_calls"]==0 and
+-            self.costs["cached_input_verification"]["package_install_calls"]==0,"science has no install/download")
+-        self.check(self.costs["worker_peak_rss_KiB"]*1024<=12*1024**3 and self.costs["gpu_peak_allocated_bytes"]<=4*1024**3 and
+-            self.costs["gpu_peak_reserved_bytes"]<=5*1024**3,"observed scientific memory bounds")
++        self.check(self.costs["worker_peak_rss_KiB"]*1024<=12*1024**3 and self.costs["gpu_peak_allocated_bytes"]<=10*1024**3 and
++            self.costs["gpu_peak_reserved_bytes"]<=12*1024**3,"observed scientific memory bounds")
+         runtime=self.j("RUNTIME.json")
+-        fixed={"device_name":"NVIDIA GeForce RTX 4060","torch":"2.14.1+cu130","cuda":"13.0","cudnn":92400,"numpy":"2.4.6",
+-            "compute_capability":[8,9],"dtype":"float32","attention":"sdpa","tf32":False,"threads":1,"interop_threads":1,
+-            "deterministic_algorithms":True,"exclusive_GPU_lease_established":False,"shared_device_timing":True}
+-        self.check(all(runtime[k]==v for k,v in fixed.items()),"frozen actual runtime and device scope")
++        fixed={"torch":"2.14.1+cu130","cuda":"13.0","numpy":"2.4.6",
++            "dtype":"float32","attention":"sdpa","tf32":False,"threads":1,"interop_threads":1,
++            "deterministic_algorithms":True,"numeric_version_precheck_before_downloads":True}
++        self.check(all(runtime[k]==v for k,v in fixed.items()) and "T4" in runtime["device_name"].upper() and
++            runtime["device_total_memory"]>=10*1024**3,"original-cloud numeric runtime and T4 scope")
+         self.operations=expected
+ 
+     def restoration(self):
+@@ -462,10 +501,10 @@
+     def run(self):
+         failure=None
+         try:
+-            self.inputs();self.source_zip();self.cached_preparation();self.words();self.manifests();self.generations()
++            self.inputs();self.source_zip();self.declared_preparation();self.words();self.manifests();self.generations()
+             self.wikitext();self.forwards_and_costs();self.restoration();self.factorial()
+         except Exception as e:failure={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()}
+-        result={"schema":"wsp-D8-independent-saved-output-audit-v1","complete":failure is None,"failure":failure,
++        result={"schema":"wsp-D8-original-cloud-independent-saved-output-audit-v1","complete":failure is None,"failure":failure,
+             "checks_completed":len(self.checks),"checks":self.checks,"input_pins":self.input_pins,"outputs":dict(self.outputs),
+             "own_cpu_seconds":time.process_time()-self.cpu,"wall_seconds":time.monotonic()-self.wall,
+             "peak_rss_KiB":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"initial_input_identity_hash_bytes":self.hash_bytes,
+@@ -478,7 +517,8 @@
+                 "Saved F32 PPL joined to saved losses/mean; no alternate-exp bitwise reproduction claim.",
+                 "Same 114 exposed countries in four formats; no blind test or production claim."]}
+         if failure is None:result.update(primary_scores=self.counts,strict_scores=self.strict_counts,budgets=self.budgets,
+-            PPL=self.ppl_summary,operations=self.operations,manifest_measurements=self.manifest_summary)
++            PPL=self.ppl_summary,operations=self.operations,manifest_measurements=self.manifest_summary,
++            cloud_preparation=self.preparation_summary)
+         self.write("RESULT.json",encoded(result))
+         fd=os.open(self.output,os.O_RDONLY|os.O_DIRECTORY)
+         try:os.fsync(fd)

@@ -1,0 +1,28 @@
+--- frozen_V93_and_unexecuted_R2/tokenizer_only_worker.py
++++ proposed_R2R1/tokenizer_only_worker.py
+@@ -1,5 +1,5 @@
+ """One bounded, no-model tokenizer qualification. Source review precedes invocation."""
+-import hashlib,importlib.abc,importlib.metadata,json,os,pathlib,resource,sys,time,traceback
++import hashlib,importlib.abc,importlib.machinery,importlib.metadata,json,os,pathlib,resource,sys,time,traceback
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def encoded(o):return (json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
+@@ -12,8 +12,16 @@
+ 
+ class NoTargetFrameworks(importlib.abc.MetaPathFinder):
+  def find_spec(self,fullname,path=None,target=None):
+-  if fullname.split('.')[0] in ('torch','tensorflow','jax','flax','accelerate'):
+-   raise ImportError('target/training framework forbidden in tokenizer-only qualification: '+fullname)
++  root=fullname.split('.')[0]
++  if root in ('torch','tensorflow','jax','flax','accelerate'):
++   if any(name.split('.')[0]==root for name in sys.modules):
++    raise ImportError('target/training framework already loaded: '+fullname)
++   if '.' in fullname:
++    raise ImportError('target/training framework nested name forbidden: '+fullname)
++   # Availability probes must observe absence normally. A real filesystem
++   # framework is rejected before any loader can execute it in this fixed venv.
++   if importlib.machinery.PathFinder.find_spec(fullname,path) is not None:
++    raise ImportError('target/training framework present but forbidden: '+fullname)
+   return None
+ 
+ def main():

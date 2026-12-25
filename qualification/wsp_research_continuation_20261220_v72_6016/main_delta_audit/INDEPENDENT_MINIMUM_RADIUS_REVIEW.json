@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.grouped-feature-minimum-radius.independent-static-review.v72",
+  "reviewed_source": {
+    "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/Grouped_Feature_Minimum_Edit_Radius_ZH.md",
+    "bytes": 4888,
+    "sha256": "21166244f357a1dfe85d90d8b37952a8637cc604827a71950c005140ae4a9250"
+  },
+  "reviewer": "/root/neuron_semantics_v72",
+  "method": "Complete mathematical text review, followed by inspection of the two editorial corrections; no numerical execution.",
+  "assumptions": [
+    "Finite nonempty groups G_i",
+    "rank A=98 and ker(A^T)=span(lambda)",
+    "All lambda_i>0 and sum lambda_i=1",
+    "g=lambda^T b>0",
+    "H fixed symmetric positive definite",
+    "Original q unconstrained",
+    "Every strict original group requires strict comparison for all members"
+  ],
+  "conclusions": {
+    "weighted_projection_identity": "PROVED_UNDER_STATED_ASSUMPTIONS",
+    "max_gamma_on_radius_ball": "rho*d",
+    "nonstrict_minimum_radius": "g/d for d>0",
+    "strict_radius": "rho>g/d; g/d is an unattained infimum",
+    "zero_distance": "d=0 iff 0 in K; no finite z resolves g>0",
+    "common_uniform_zero_means": "one simultaneous obstruction for all ten columns",
+    "storage_error_bound": "valid with per-group uniform epsilon_i"
+  },
+  "scope_limits": [
+    "No q radius or box",
+    "No full 18545-row feasibility",
+    "No machine floating-point or Actor correctness guarantee",
+    "No NDU or risk optimum guarantee",
+    "The original rank/certificate premises are accepted as bound prior facts, not recomputed here"
+  ],
+  "observed_text_corrections": [
+    "H explicitly symmetric positive definite",
+    "18545 described as original full constraint count"
+  ],
+  "blocking_issues": [],
+  "real_K_constructions": 0,
+  "real_d_computations": 0,
+  "scientific_feature_operations": 0,
+  "model_calls": 0,
+  "solver_calls": 0,
+  "protocol_changed": false
+}
+

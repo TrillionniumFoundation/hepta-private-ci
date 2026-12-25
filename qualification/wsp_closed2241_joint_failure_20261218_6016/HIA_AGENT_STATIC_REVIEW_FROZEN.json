@@ -1,0 +1,199 @@
+{
+  "actor_and_value_inheritance": [
+    "Candidate full checkpoint, planning result and stored proof are bound before any forward; body and Belief F32 words remain fixed.",
+    "Exactly one original Actor predict and one passive tanh observation are allowed per protected row. Candidate editable Q outputs may change; H, terminal scores, belief/logit/mass/bank must match the saved BP4 words.",
+    "All1387 old and854 new rows bind domain/world/local/global IDs, selected masks and fixed labels. Every selected continuation checks all positive successors in the frozen set separately for each law.",
+    "All289 roots are included, so the checked realized closed policies inherit previously saved target values for each fixed law. No new value DP, arbitrary-law-switching payoff claim or off-closure guarantee is made."
+  ],
+  "limits": [
+    "This review is static implementation and algebra checking, not a new numerical qualification.",
+    "Prior old direct planning=false is not rewritten.",
+    "The output cap is enforced by individual writes and final accounting; this is separate from the per-process address-space limit."
+  ],
+  "mathematics": [
+    "The combined m-block support uses sqrt(t_squared*m*||H||2_squared), preserving the common 147-dimensional ball instead of adding independent full-radius supports.",
+    "The inward rational t uses a lower rho and upper norms; its exact final square check implies the original stored full196 radius after one F32 cast.",
+    "The continuous reserve includes the actual saved old-dot error, cast error and candidate-dot error. The stored-word certificate instead uses actual exact F32 words and old+new dot errors, with no second cast reserve.",
+    "Earlier legal indices require strict margin; later indices are weak before the predeclared numerical reserve. Fully fixed terminal comparisons preserve legal exact ties.",
+    "Nonnegative clipped original SLSQP multipliers yield the stated quadratic Lagrangian lower bound. Upper bounds are admitted only for the same continuous inner domain; the executable stored gate and continuous optimality are kept separate.",
+    "The additional outer separator uses the full original R ball, relaxes strict ties and semantic margins, excludes cast reserve, and reuses the same nonnegative multipliers. Positive separation proves only this frozen-label/H/B/radius realization impossible."
+  ],
+  "protocol_sha256": "779e39aa0731bc1584ff58dc3b0ba1315658a237367514e6bf9ef38bd822fca5",
+  "resource_and_count_scope": [
+    "One SLSQP invocation and only its returned endpoint; no warm start projection, restart or intermediate checkpoint selection.",
+    "Planning180CPU/240wall and conditional audit60CPU/120wall, each512MiB; supervisor10CPU timer with inheritable hardCPU240 and390wall. Parent limits permit child limits; worker disables inherited profiling timer.",
+    "Original affinity0..47 is preserved for the numeric profile and all thread environment pins are checked. CPU limits count actual process CPU; there is no claim that48 cores are consumed.",
+    "Create-only execution root and source bytes, retained negative gate and no automatic retry. Scientific local execution, controls, optimizer, native calls, Actor and DP performed by this reviewer are all zero."
+  ],
+  "reviewed_utc": "2026-12-18T14:22:24.706477+00:00",
+  "schema": "hepta.closed2241.hia-agent-static-review.v1",
+  "source_and_declaration_pins_verified": [
+    {
+      "bytes": 2357,
+      "path": "source/actor_capture.py",
+      "sha256": "437bd8b5679ed56d0be1759b9004d360857cf82741092ae8a5ed17224b8bcc9d"
+    },
+    {
+      "bytes": 24910,
+      "path": "source/capture_hidden.py",
+      "sha256": "1df820bd1336daa002afba42b7fd9e625e758e8485b7105735a53be28be0b465"
+    },
+    {
+      "bytes": 4161,
+      "path": "source/common.py",
+      "sha256": "eff0bd00828c21a093569d0c12cd5a3f40c0af97503a4fbe0818b8db00cb625f"
+    },
+    {
+      "bytes": 4323,
+      "path": "source/expected_roots.py",
+      "sha256": "fe91625af88a6638d5f94bec22e5fda19139e0fd05ecbf904a5815b430bc24d4"
+    },
+    {
+      "bytes": 682,
+      "path": "source/f32_codec.py",
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    {
+      "bytes": 3887,
+      "path": "source/io2241.py",
+      "sha256": "852791d614aa5d91c82438d5299e46a420a8145312d3938db1c3b8e1316be8f9"
+    },
+    {
+      "bytes": 15872,
+      "path": "source/joint_inner.py",
+      "sha256": "0be54d68e9bad7c976310f7f2690feca401935cf883abd68bcd0cb44dde945c1"
+    },
+    {
+      "bytes": 1033,
+      "path": "source/limits.py",
+      "sha256": "1cadae7a22d099f109890500728f04cd88f2c66e896bb9fc23ace77eb66a1e88"
+    },
+    {
+      "bytes": 3045,
+      "path": "source/numeric_profile.py",
+      "sha256": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571"
+    },
+    {
+      "bytes": 5488,
+      "path": "source/original.py",
+      "sha256": "76932656db062610375356037a9dd131390ea1ec2ee8ab4022bc89e324eecc76"
+    },
+    {
+      "bytes": 8408,
+      "path": "source/plan_once.py",
+      "sha256": "24473ace481e695b464074c00d521bdd4888f487138f40672b82f2edb5038689"
+    },
+    {
+      "bytes": 4588,
+      "path": "source/stage_worker.py",
+      "sha256": "b13410ec6f616006408007524c5b670edce93cce2664ada421912136f56445b8"
+    },
+    {
+      "bytes": 5182,
+      "path": "source/tensor_io_source.py",
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    },
+    {
+      "bytes": 19614,
+      "path": "source/verify_closed2241.py",
+      "sha256": "ffb575986bdc974faef56522f178d36e729d4954b57263fdd258b5f38216a724"
+    },
+    {
+      "bytes": 7574,
+      "path": "launch_once.py",
+      "sha256": "8b529a982ca07cb1ec882858a15a21b4157fa2cee581451977a7f6cfd0ce7f46"
+    },
+    {
+      "bytes": 1666,
+      "path": "declarations/capture_execution_receipt.json",
+      "sha256": "07fe5823bc587888bcaed34c0494d3bcbde54fc8c0c24f94dfcc939eaa0f8cda"
+    },
+    {
+      "bytes": 31997,
+      "path": "declarations/capture_freeze.json",
+      "sha256": "08fffe3e7df96f2503349f04c1afb6ecaf4c856ebcedaad970da81bcb7456e1f"
+    },
+    {
+      "bytes": 6739,
+      "path": "declarations/capture_protocol.json",
+      "sha256": "de4da82212ad2ec16653598b3a0cffa1c267700d8be1b5e3645321fa0bf11de5"
+    },
+    {
+      "bytes": 2429,
+      "path": "declarations/capture_result.json",
+      "sha256": "18c201c9e023a4cc2fcb6dd1fc8a8b273dde027ec010053646026e1bee83dcbe"
+    },
+    {
+      "bytes": 338126,
+      "path": "declarations/expected_roots.json",
+      "sha256": "29b8a246cb008ff058c4dd5577504312c2ea34f669dfba6a2bdf081197348b75"
+    },
+    {
+      "bytes": 57025,
+      "path": "declarations/fresh_master.json",
+      "sha256": "041df162d51dc62d5928bba340c489f4a60d50646378750c14a09e1e1399d048"
+    },
+    {
+      "bytes": 1317967,
+      "path": "declarations/fresh_world_aggregates.json",
+      "sha256": "211b41dbfe357b4f566b676064aafc3effa960a2f98440d401a1bc77a274227f"
+    },
+    {
+      "bytes": 190949,
+      "path": "declarations/old_full161_target_result.json",
+      "sha256": "bfe021108810320a38763b5f988bbfd9b4498f49874aa10c1b688dc9436486cb"
+    },
+    {
+      "bytes": 452520,
+      "path": "declarations/old_master.json",
+      "sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585"
+    },
+    {
+      "bytes": 2470,
+      "path": "declarations/old_preflight_result.json",
+      "sha256": "ca6608780c6a7df8494e126652f581f0f311014d6b9351a5f82cb0c573a46e8d"
+    },
+    {
+      "bytes": 2530,
+      "path": "declarations/original_numeric_profile.json",
+      "sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+    },
+    {
+      "bytes": 2667,
+      "path": "declarations/preflight_result.json",
+      "sha256": "e69494e3ad4fa3f1bbf5a7c89778d74abd2b8fe6936ead610af12583fcadd369"
+    },
+    {
+      "bytes": 20093,
+      "path": "declarations/preflight_row_identities.npz",
+      "sha256": "4bde93eb365bbf2c05327705a58979ef9ded6c3d3dd2c0623c7f6e625dd70f3e"
+    },
+    {
+      "bytes": 206669,
+      "path": "declarations/selector.json",
+      "sha256": "9f628be4be25ebc2f578f7935942639d131e6b91c16077fc05b6c35921b8ad82"
+    },
+    {
+      "bytes": 531,
+      "path": "declarations/selector_execution_receipt.json",
+      "sha256": "de44ab2ed03cde3cf7b9a1e545bb1d063806e694696955a75e38e08e5f648615"
+    },
+    {
+      "bytes": 3859,
+      "path": "declarations/selector_protocol.json",
+      "sha256": "61b4db819a57f784f86fb458b97f899fb762394a4cc3d56f0512ae9ec2e373a9"
+    },
+    {
+      "bytes": 1494,
+      "path": "declarations/selector_result.json",
+      "sha256": "508aa72a4a48dc2fc8182f2ca70d88a5ac70ca545ce2c60115473f14a9d3f7f4"
+    },
+    {
+      "bytes": 81581,
+      "path": "declarations/viability_result.json",
+      "sha256": "de6b7be643115c4460f5897299710ac025395652760e7decad4c61c9ac928817"
+    }
+  ],
+  "substantive_blocker_found": false,
+  "timing": "before the proposed unique planning and Actor execution; no scientific source imported or invoked"
+}

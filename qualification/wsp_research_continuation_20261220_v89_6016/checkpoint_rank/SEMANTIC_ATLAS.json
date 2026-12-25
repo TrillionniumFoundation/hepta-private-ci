@@ -1,0 +1,272 @@
+{
+  "action_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+  "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+  "action_semantics": {
+    "0": "ACT",
+    "1": "ESCALATE",
+    "is_trade_permission": false,
+    "source": "resident_model_source.answer_targets and PROFILE"
+  },
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "counts": {
+    "header_tensors": 6,
+    "new_gradients": 0,
+    "new_model_forwards": 0,
+    "parameter_writes": 0,
+    "stored_factor_parameters": 2379,
+    "weight_values_decoded": 0
+  },
+  "current_profile": {
+    "action_cost_escalate": 0.5,
+    "action_cost_wrong": 3.0,
+    "action_head_trainable": true,
+    "action_target": "FROZEN_PARENT_ANSWER_CORRECTNESS_ACT_VS_ESCALATE",
+    "action_target_is_trade_permission": false,
+    "action_targets": {
+      "act_head.2": {
+        "cols": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "rank": 1,
+        "rows": [
+          0,
+          1
+        ]
+      }
+    },
+    "dtype": "float32",
+    "global_relative_limit": 0.0025,
+    "max_len": 1024,
+    "maximum_effective_coordinates": 3968,
+    "native_max_effective_deltas": 4096,
+    "organ_adapter": "FROZEN_IDENTITY",
+    "per_layer_relative_limit": 0.005,
+    "precision_policy": "EXPLICIT_FP32_RUNTIME_PROFILE",
+    "schema": "heptatrader.laya-resident-profile.v1",
+    "targets": {
+      "scorer.1": {
+        "rank": 2,
+        "rows": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "scorer.3": {
+        "rank": 1,
+        "rows": [
+          0
+        ]
+      }
+    }
+  },
+  "exact_source_findings": {
+    "detach_breaks_gradient_not_forward_dependence": true,
+    "encoder_trainable": false,
+    "isolated_rank4_loaded_into_production": false,
+    "price_changes_can_change_action_input": true,
+    "production_scorer1_profile_rank": 2
+  },
+  "forward_dependencies": [
+    [
+      "encoder_and_typed_head",
+      "scorer"
+    ],
+    [
+      "scorer",
+      "option_logits"
+    ],
+    [
+      "option_logits_detached_for_autograd",
+      "probability_features"
+    ],
+    [
+      "pooled_hidden",
+      "act_head"
+    ],
+    [
+      "probability_features",
+      "act_head"
+    ]
+  ],
+  "guard_meaning": "unbound means this adapter mapping does not establish the interface; not a repository-wide absence claim",
+  "schema": "wsp.pocket4.fixed-source-semantic-atlas.v1",
+  "scope": "human-reviewed mapping of exact source and stored tensor headers; no model execution or arbitrary-network interpretability claim",
+  "sources": [
+    {
+      "bytes": 11087,
+      "name": "model_source.py",
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+    },
+    {
+      "bytes": 4248,
+      "name": "resident_model_source.py",
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    {
+      "bytes": 49542,
+      "name": "common_source.py",
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+    },
+    {
+      "bytes": 219353,
+      "name": "current_manifest.json",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    {
+      "bytes": 15726,
+      "name": "parent_manifest.json",
+      "sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"
+    },
+    {
+      "bytes": 9988,
+      "name": "current_adapter.safetensors",
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    }
+  ],
+  "tensor_headers": {
+    "model.act_head.2.A": {
+      "data_offsets": [
+        0,
+        256
+      ],
+      "dtype": "F32",
+      "shape": [
+        1,
+        64
+      ]
+    },
+    "model.act_head.2.B": {
+      "data_offsets": [
+        256,
+        264
+      ],
+      "dtype": "F32",
+      "shape": [
+        2,
+        1
+      ]
+    },
+    "model.scorer.1.A": {
+      "data_offsets": [
+        264,
+        6408
+      ],
+      "dtype": "F32",
+      "shape": [
+        2,
+        768
+      ]
+    },
+    "model.scorer.1.B": {
+      "data_offsets": [
+        6408,
+        6440
+      ],
+      "dtype": "F32",
+      "shape": [
+        4,
+        2
+      ]
+    },
+    "model.scorer.3.A": {
+      "data_offsets": [
+        6440,
+        9512
+      ],
+      "dtype": "F32",
+      "shape": [
+        1,
+        768
+      ]
+    },
+    "model.scorer.3.B": {
+      "data_offsets": [
+        9512,
+        9516
+      ],
+      "dtype": "F32",
+      "shape": [
+        1,
+        1
+      ]
+    }
+  },
+  "unbound_semantic_targets": [
+    "first_passage_reset_parameters",
+    "call_put_payoff_pair",
+    "neuron_belief49_to_laya_adapter",
+    "continuation_Q_to_option_scorer",
+    "global_NDU_ObjectiveSpec"
+  ],
+  "weights_to_semantics": {
+    "model.act_head.2": "last ACT/ESCALATE readout on first64 of256 hidden coordinates",
+    "model.scorer.1": "four selected hidden linear rows before GELU, option marker scorer",
+    "model.scorer.3": "shared scalar option readout"
+  }
+}

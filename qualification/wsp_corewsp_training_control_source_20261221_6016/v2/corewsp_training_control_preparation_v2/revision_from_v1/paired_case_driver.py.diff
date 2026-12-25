@@ -1,0 +1,108 @@
+--- v1/paired_case_driver.py
++++ v2/paired_case_driver.py
+@@ -110,7 +110,11 @@
+              "final_parent_entry_closeout_required": True, "errors": errors,
+              "new_agent_generation_calls": 0, "historical_agent_cost": None,
+              "historical_agent_cost_status": "unmeasured_not_zero",
+-             "counts": counts, "folds": [], "fits": [], "metrics": {}}
++             "counts": counts, "folds": [], "fits": [], "metrics": {},
++             "arm_completion": {k: {"predictions_complete": False,
++                                    "metrics_and_oof_preserved": False,
++                                    "completed_within_cold_cap": False}
++                                for k in ("W", "G")}}
+     t_cpu, t_wall = time.process_time_ns(), time.monotonic_ns()
+     try:
+         need(binding["schema"] == "corewsp-paired-control-bound-case-v1", "binding")
+@@ -174,6 +178,29 @@
+                 costs.check()
+         written_oof = np.empty(n, dtype=np.float64)
+         gradient_oof = {seed: np.empty(n, dtype=np.float64) for seed in control.SEEDS}
++        def evaluate_complete_predictor(predictor, oof):
++            checked_array(np, oof, (n,), "complete OOF")
++            fa = []
++            for fold in range(5):
++                mask = folds == fold
++                add(counts, "official_auc_started")
++                value = rounds.auc(labels[mask], oof[mask])
++                add(counts, "official_auc_completed")
++                need(math.isfinite(value) and 0.0 <= value <= 1.0, "fold AUC")
++                fa.append(float(value))
++                costs.check()
++            add(counts, "official_auc_started")
++            pooled = rounds.auc(labels, oof)
++            add(counts, "official_auc_completed")
++            need(math.isfinite(pooled) and 0.0 <= pooled <= 1.0, "pooled AUC")
++            mean = float(np.mean(fa))
++            add(counts, "fold_means_completed")
++            state["metrics"][predictor] = {
++                "fold_auc": fa, "cv_auc": mean, "pooled_auc": float(pooled)}
++            sink.arrays("evaluation/" + predictor + "_oof.npz", {"logits": oof})
++            sink.json("evaluation/" + predictor + "_METRICS.json", state["metrics"][predictor])
++            costs.check()
++
+         with costs.phase("W"):
+             for item in prepared:
+                 add(counts, "official_written_forward_started")
+@@ -185,6 +212,10 @@
+                 sink.arrays("fold_%d/written_heldout.npz" % item["fold"],
+                             {"logits": score})
+                 costs.check()
++            state["arm_completion"]["W"]["predictions_complete"] = True
++            evaluate_complete_predictor("written", written_oof)
++            state["arm_completion"]["W"]["metrics_and_oof_preserved"] = True
++        state["arm_completion"]["W"]["completed_within_cold_cap"] = True
+         with costs.phase("G"):
+             for item in prepared:
+                 fold = item["fold"]
+@@ -248,31 +279,11 @@
+                     state["fits"].append(fit_record)
+                     sink.event("fit_completed", fold=fold, seed=seed)
+                     costs.check()
+-        predictors = [("W", "written", written_oof)]
+-        predictors += [("G", "seed_%d" % seed, gradient_oof[seed])
+-                       for seed in control.SEEDS]
+-        for phase, predictor, oof in predictors:
+-            with costs.phase(phase):
+-                checked_array(np, oof, (n,), "complete OOF")
+-                fa = []
+-                for fold in range(5):
+-                    mask = folds == fold
+-                    add(counts, "official_auc_started")
+-                    value = rounds.auc(labels[mask], oof[mask])
+-                    add(counts, "official_auc_completed")
+-                    need(math.isfinite(value) and 0.0 <= value <= 1.0, "fold AUC")
+-                    fa.append(float(value))
+-                    costs.check()
+-                add(counts, "official_auc_started")
+-                pooled = rounds.auc(labels, oof)
+-                add(counts, "official_auc_completed")
+-                need(math.isfinite(pooled) and 0.0 <= pooled <= 1.0, "pooled AUC")
+-                mean = float(np.mean(fa))
+-                add(counts, "fold_means_completed")
+-                state["metrics"][predictor] = {
+-                    "fold_auc": fa, "cv_auc": mean, "pooled_auc": float(pooled)}
+-                sink.arrays("evaluation/" + predictor + "_oof.npz", {"logits": oof})
+-                costs.check()
++        state["arm_completion"]["G"]["predictions_complete"] = True
++        with costs.phase("G"):
++            for seed in control.SEEDS:
++                evaluate_complete_predictor("seed_%d" % seed, gradient_oof[seed])
++            state["arm_completion"]["G"]["metrics_and_oof_preserved"] = True
+         with costs.phase("G"):
+             cv = [state["metrics"]["seed_%d" % s]["cv_auc"] for s in control.SEEDS]
+             pooled = [state["metrics"]["seed_%d" % s]["pooled_auc"]
+@@ -284,12 +295,14 @@
+                 "pooled_auc_range": [min(pooled), max(pooled)],
+                 "not_auc_of_averaged_predictions": True, "best_seed_selected": False}
+             add(counts, "seed_metric_summary_completed")
++        state["arm_completion"]["G"]["completed_within_cold_cap"] = True
+         expected = {
+             "task_load_completed": 1, "program_load_completed": 1,
+             "run_build_completed": 5, "reference_models_loaded": 5,
+             "model_storage_readbacks": 20,
+             "initializations_completed": 15, "fits_completed": 15,
+             "optimizer_updates_completed": 15000, "backward_completed": 15000,
++            "adam_step_kernel_completed": 15000,
+             "train_gradient_forward_completed": 15000,
+             "train_final_forward_completed": 15,
+             "heldout_internal_forward_completed": 15,

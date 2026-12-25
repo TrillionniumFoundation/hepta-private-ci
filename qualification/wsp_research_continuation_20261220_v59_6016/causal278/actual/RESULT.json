@@ -1,0 +1,342 @@
+{
+  "artifacts_before_result": {
+    "LOCAL_ADVANTAGE_independent.json": {
+      "bytes": 5776,
+      "sha256": "fb59f1d75322d5d5d5339816a8f1b4167c543675866632f1256cc3120e77e541"
+    },
+    "LOCAL_ADVANTAGE_learned.json": {
+      "bytes": 5732,
+      "sha256": "e8ebfa6a4e4d099d82a7145e85082050adc440a3f4b04491951b38674ef05f5b"
+    },
+    "NORMALIZATION_INTENT_independent.json": {
+      "bytes": 938,
+      "sha256": "cb611d4f66c78ea96792fc0ad4ef7b1195119846c7816d74706fdb70bea76f81"
+    },
+    "NORMALIZATION_INTENT_learned.json": {
+      "bytes": 911,
+      "sha256": "b6ac12564a5c90363076675f37ca1e1510ae9bfb134b46e921e3e0e753c9d49f"
+    },
+    "PREFLIGHT.json": {
+      "bytes": 3651,
+      "sha256": "55b6938a5c71b0daa32b72a932721a2fce6cbe8c218d588895a2c56ea982017c"
+    },
+    "RESTORED_ORIGINAL_R3_ACTIONS.u8": {
+      "bytes": 278,
+      "sha256": "62c71171c8f173164585d232c459670e3ae23c46961a17b6b4457b6e81073cea"
+    },
+    "STATE_POLICY_RESTORE_NEGATIVE_UNION.u8": {
+      "bytes": 278,
+      "sha256": "c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b"
+    }
+  },
+  "automatic_retry": false,
+  "changed_states": [
+    11,
+    14,
+    17,
+    20,
+    30,
+    43,
+    59,
+    73,
+    101,
+    114,
+    150,
+    153
+  ],
+  "completed_core_counts_derived_from_successful_original_loop_extent": true,
+  "counts": {
+    "all_action_edges_validated": 578,
+    "completed_core_continuation_rows": 450,
+    "completed_core_mass_additions": 578,
+    "completed_core_mass_divisions": 578,
+    "completed_core_stored_word_decodes": 5050,
+    "law_graphs_validated": 2,
+    "local_residual_rows": 556,
+    "new_Actor_forward_training_or_DP_calls": 0,
+    "new_state_policy_plans_written": 1,
+    "normalization_calls_completed": 2,
+    "normalization_calls_started": 2,
+    "rational_accumulations": 306,
+    "rational_products": 306,
+    "rational_subtractions": 556,
+    "saved_delta_values_decoded": 556,
+    "selected_policy_edges": 306,
+    "unchanged_action_zero_checks": 532
+  },
+  "counts_are_not_full_interpreter_or_bigint_instruction_counts": true,
+  "ending_full_inputs_and_source_passed": true,
+  "interrupted_core_call_partial_work_unmeasured": true,
+  "key": "wsp601614-saved278-local-advantage-20261220-v1",
+  "laws": {
+    "independent": {
+      "negative_advantage_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "negative_delta_states": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        11,
+        14,
+        17,
+        20
+      ],
+      "normalization_completed_edges": 289,
+      "positive_advantage_states": [
+        30,
+        43,
+        59,
+        73,
+        101,
+        114,
+        150,
+        153
+      ],
+      "unchanged_action_nonzero_advantage": []
+    },
+    "learned": {
+      "negative_advantage_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "negative_delta_states": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        11,
+        14,
+        17,
+        20
+      ],
+      "normalization_completed_edges": 289,
+      "positive_advantage_states": [
+        30,
+        43,
+        59,
+        73,
+        101,
+        114,
+        150,
+        153
+      ],
+      "unchanged_action_nonzero_advantage": []
+    }
+  },
+  "new_model_training_forward_or_DP_calls": 0,
+  "new_neural_weight_candidates": 0,
+  "original_values_and_deltas_not_recomputed": true,
+  "passed": true,
+  "process_cpu_ns_before_final_write": 151972985,
+  "restored_negative_union": [
+    11,
+    14,
+    17,
+    20
+  ],
+  "row_pages": [
+    {
+      "bytes": 42358,
+      "fsync_scope": "completed pages, not per-row power-loss durability",
+      "law": "learned",
+      "page_rows_max": 32,
+      "pages": [
+        {
+          "bytes": 6913,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 0,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_00.jsonl",
+          "sha256": "01e99870a87f0c153dcfde9de443ab2b76981dbdec7385c989a79b8b94cbf645"
+        },
+        {
+          "bytes": 4992,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 32,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_01.jsonl",
+          "sha256": "f56c986b8c5b1852e734632ede67db107c14a569856cdfa56c997008f0df579c"
+        },
+        {
+          "bytes": 4543,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 64,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_02.jsonl",
+          "sha256": "10c634f9e34a49acd6eb1b73ffac736700999a6b70b172d21728beba054d15ab"
+        },
+        {
+          "bytes": 4634,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 96,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_03.jsonl",
+          "sha256": "3e651325a857a325b4f4905dbbdfba5a5adad172b95ca72e1a280b3f3b32fd0b"
+        },
+        {
+          "bytes": 4638,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 128,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_04.jsonl",
+          "sha256": "835812d2d1ad45234bc62c8eba50b9b3a98283e2272d942d6de2153935c8fb74"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 160,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_05.jsonl",
+          "sha256": "b7dc8276df461cb70a2dd13a809247975a8bf9180a3471ca6e0c627a8f3cf11d"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 192,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_06.jsonl",
+          "sha256": "1bd505ab71eb1e0b79cf94596bca5eac3fe69d41fc4128889b8ce262a91764bd"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 224,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_07.jsonl",
+          "sha256": "0c30904a22c45a234731b9d3117d48928595bb1ed5e05d4108240a66dd88a326"
+        },
+        {
+          "bytes": 3102,
+          "closed": true,
+          "completed_rows": 22,
+          "first_state": 256,
+          "fsync_completed": true,
+          "name": "ADV_LEARNED_ROWS_08.jsonl",
+          "sha256": "e4ef62b40fb24fcaafa8e31b76dc6964ec2bb80b60778528027b7cff4f569638"
+        }
+      ],
+      "row_cap": 16384,
+      "rows": 278
+    },
+    {
+      "bytes": 42310,
+      "fsync_scope": "completed pages, not per-row power-loss durability",
+      "law": "independent",
+      "page_rows_max": 32,
+      "pages": [
+        {
+          "bytes": 6875,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 0,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_00.jsonl",
+          "sha256": "55bffe7aaaeaf6235d8bc7ddd1ddb54bf8d5cc3e5a7ad7a5d0392f057c972fff"
+        },
+        {
+          "bytes": 4982,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 32,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_01.jsonl",
+          "sha256": "c8616a56eedfded63cc660d5fe9e42b1b7e7a9534d07c934cb6c9cd5d1cb5cde"
+        },
+        {
+          "bytes": 4543,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 64,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_02.jsonl",
+          "sha256": "10c634f9e34a49acd6eb1b73ffac736700999a6b70b172d21728beba054d15ab"
+        },
+        {
+          "bytes": 4634,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 96,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_03.jsonl",
+          "sha256": "3e651325a857a325b4f4905dbbdfba5a5adad172b95ca72e1a280b3f3b32fd0b"
+        },
+        {
+          "bytes": 4638,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 128,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_04.jsonl",
+          "sha256": "835812d2d1ad45234bc62c8eba50b9b3a98283e2272d942d6de2153935c8fb74"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 160,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_05.jsonl",
+          "sha256": "b7dc8276df461cb70a2dd13a809247975a8bf9180a3471ca6e0c627a8f3cf11d"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 192,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_06.jsonl",
+          "sha256": "1bd505ab71eb1e0b79cf94596bca5eac3fe69d41fc4128889b8ce262a91764bd"
+        },
+        {
+          "bytes": 4512,
+          "closed": true,
+          "completed_rows": 32,
+          "first_state": 224,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_07.jsonl",
+          "sha256": "0c30904a22c45a234731b9d3117d48928595bb1ed5e05d4108240a66dd88a326"
+        },
+        {
+          "bytes": 3102,
+          "closed": true,
+          "completed_rows": 22,
+          "first_state": 256,
+          "fsync_completed": true,
+          "name": "ADV_INDEPENDENT_ROWS_08.jsonl",
+          "sha256": "e4ef62b40fb24fcaafa8e31b76dc6964ec2bb80b60778528027b7cff4f569638"
+        }
+      ],
+      "row_cap": 16384,
+      "rows": 278
+    }
+  ],
+  "scan_cpu_ns_before_final_write": 65748457,
+  "science_completed": true,
+  "source_scope": "one saved278 world, two original normalized laws, reference_r3 delta column",
+  "state_policy_plan": {
+    "bytes": 278,
+    "global_NDU_or_all177_claim": false,
+    "neural_weight_realization_or_new_value_DP": false,
+    "remaining_rows_keep_nonnegative_local_forcing_each_law": true,
+    "sha256": "c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b",
+    "sufficient_nonregression_conditional_on_pinned_prior_exact_values_and_fixed_common_laws": true
+  },
+  "wall_ns_before_final_write": 104513555
+}

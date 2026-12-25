@@ -1,0 +1,84 @@
+--- prior_immutable_source
++++ new_independent_diagnostic
+@@ -1,10 +1,10 @@
+-"""Conditional once-only Phase-I LP for frozen2272; no Q candidate is selected."""
++"""New explicitly authorized necessary-only LP after QP technical failure; no candidate."""
+ from pathlib import Path
+ from fractions import Fraction as F
+ import gzip,hashlib,io,json,math,os,resource,signal,sys,time,traceback,warnings
+ 
+ START=time.monotonic();CPU=time.process_time()
+-COUNTS={'new_LP_solver_calls':0,'completed_LP_returns':0,'new_Actor':0,'new_head_forward':0,
++COUNTS={'new_QP_solver_calls':0,'new_LP_solver_calls':0,'completed_LP_returns':0,'new_Actor':0,'new_head_forward':0,
+  'new_value_DP':0,'new_Boolean_DP':0,'new_backward':0,'new_native':0,'new_worlds':0,
+  'new_entropy':0,'new_weight_checkpoints':0,'intermediate_or_final_Q_selection':0,
+  'compiled_editable_rows':0,'exact_certificate_rows':0}
+@@ -48,7 +48,7 @@
+ 
+ need(len(sys.argv)==3,'protocol path and SHA')
+ raw=Path(sys.argv[1]).read_bytes();need(sha(raw)==sys.argv[2],'protocol identity');P=json.loads(raw)
+-OUT=Path(P['execution_root'])/'outer_output';need(OUT.is_dir() and not any(OUT.iterdir()),'empty sole output')
++OUT=Path(P['execution_root'])/'output';need(OUT.is_dir() and not any(OUT.iterdir()),'empty sole output')
+ signal.setitimer(signal.ITIMER_PROF,0)
+ resource.setrlimit(resource.RLIMIT_CPU,(60,60));resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))
+ resource.setrlimit(resource.RLIMIT_FSIZE,(16777216,16777216));os.sched_setaffinity(0,{0})
+@@ -62,27 +62,34 @@
+ from f32_codec import decode_f32
+ 
+ def run():
+-    need(P['schema']=='hepta.closed2272-convex-QP-and-conditional-outer.v1','new diagnostic protocol')
++    need(P['schema']=='hepta.closed2272-independent-necessary-outer-LP-once.v1','new diagnostic protocol')
+     for item in P['source_pins'].values():pinned(item)
+-    qroot=Path(P['execution_root'])/'qp_output'
+-    qmanifest_raw=(qroot/'OUTPUT_MANIFEST.json').read_bytes();qmanifest=json.loads(qmanifest_raw)
+-    need(qmanifest['protocol_sha256']==sha(raw),'same frozen QP protocol')
+-    for entry in qmanifest['files']:
+-        target=qroot/entry['path'];need(target.is_file() and not target.is_symlink() and target.parent==qroot,'flat original QP output')
+-        content=target.read_bytes();need((len(content),sha(content))==(entry['bytes'],entry['sha256']),'all QP output pins')
+-    prior=json.loads((qroot/'RESULT.json').read_bytes())
+-    receipt=json.loads((Path(P['execution_root'])/'QP_EXECUTION_RECEIPT.json').read_bytes())
+-    need(prior['status']=='COMPLETE_QUALIFIED_QP_ATTEMPT' and not prior['technical_failure'] and
+-         prior['conditional_outer_LP_eligible'] and not prior['stored_gate'] and not prior['infeasibility_proved'] and
+-         prior['counts']['explicit_QP_run_calls']==prior['counts']['completed_QP_returns']==1 and
+-         receipt['exit_code']==0 and receipt['protocol_sha256']==sha(raw),'predeclared conditional outer branch only')
+-    save('CONDITIONAL_BRANCH_BINDING.json',{'QP_result_sha256':sha((qroot/'RESULT.json').read_bytes()),
+-        'QP_output_manifest_sha256':sha(qmanifest_raw),'prior_numerical_candidate_not_used_as_LP_start':True,
+-        'same_frozen_labels_H_B_radius':True,'new_policy_or_candidate_selection':False})
+     expected=json.loads(pinned(P['numeric_profile']))
+     need(observe()==expected,'frozen LOCAL multiplier-search platform')
+     save('NUMERIC_PROFILE_BEFORE.json',expected)
+     inputs={name:pinned(item) for name,item in P['inputs'].items()}
++    previous=json.loads(inputs['previous_QP_result']);term=json.loads(inputs['previous_QP_termination'])
++    old_protocol=json.loads(inputs['previous_QP_protocol']);old_receipt=json.loads(inputs['previous_QP_receipt'])
++    old_model=json.loads(inputs['previous_QP_model_readback'])
++    need(previous['status']=='FAILED_CLOSED' and previous['technical_failure'] is True and
++         previous['conditional_outer_LP_eligible'] is False and previous['counts']['explicit_QP_run_calls']==1 and
++         previous['counts']['completed_QP_returns']==1 and previous['counts']['new_LP_solver_calls']==0 and
++         previous['counts']['new_weight_checkpoints']==0,'prior QP technical failure, no old conditional LP')
++    need(term['return_status']['integer']==-1 and term['model_status']['integer']==4 and
++         not term['solution_value_valid'] and not term['solution_dual_valid'],'exact original SolveError')
++    need(old_receipt['exit_code']==1 and old_receipt['error'] is None and
++         previous['protocol_sha256']==old_receipt['protocol_sha256']==sha(inputs['previous_QP_protocol'])==P['previous_QP_protocol_sha256'],
++         'actual prior immutable terminal and protocol')
++    need(old_model['every_nonzero_and_bound_exact'] and old_model['identity_Hessian_exact'],'original complete model readback preserved')
++    for role in P['same_problem_input_roles']:
++        a=old_protocol['inputs'][role];b=P['inputs'][role]
++        need((a['bytes'],a['sha256'])==(b['bytes'],b['sha256']),'unchanged actual2272 input '+role)
++    need(len(P['same_problem_input_roles'])==14,'all original physical/label/identity inputs preserved')
++    save('NEW_INDEPENDENT_DIAGNOSTIC_BINDING.json',{'previous_QP_result_sha256':sha(inputs['previous_QP_result']),
++        'previous_QP_protocol_sha256':P['previous_QP_protocol_sha256'],'old_conditional_LP_dispatches':0,
++        'reason':'Separately frozen necessary-only diagnostic explicitly authorized after native QP SolveError; not a retrospective old conditional branch.',
++        'all14_original_problem_inputs_same_bytes':True,'prior_QP_error_unchanged':True,
++        'no_QP_or_candidate_point_used_as_initialization':True})
+     with np.load(io.BytesIO(inputs['combined2272']),allow_pickle=False) as z:data={k:z[k].copy() for k in z.files}
+     with np.load(io.BytesIO(inputs['preflight_row_identities']),allow_pickle=False) as z:ids={k:z[k].copy() for k in z.files}
+     bp4={k:np.asarray(v,np.float64) for k,v in decode_f32(inputs['BP4']).items()}
+@@ -204,7 +211,7 @@
+       'counts':COUNTS.copy(),'LP_return':lp,'certificate':cert_pin,
+       'infeasibility_proved':separation>0,'exact_separation_margin':separation,
+       'selected_checkpoint_sha256':P['inputs']['BP4']['sha256'],'no_new_model_candidate':True,
+-      'prior2241_SLSQP_failure_and_proof_unchanged':True,'automatic_scientific_retry':False,
++      'prior2241_SLSQP_failure_and_proof_unchanged':True,'prior2272_QP_technical_failure_unchanged':True,'automatic_scientific_retry':False,
+       'new_policy_or_parameter_selection':False,'original_Actor_platform_equivalence_claim':False,
+       'CPU_seconds':time.process_time()-CPU,'wall_seconds':time.monotonic()-START,
+       'maxrss_KiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}

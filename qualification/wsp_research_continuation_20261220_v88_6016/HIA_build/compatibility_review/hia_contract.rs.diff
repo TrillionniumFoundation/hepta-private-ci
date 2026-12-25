@@ -1,0 +1,85 @@
+--- v3/hia_contract.rs
++++ v4/hia_contract.rs
+@@ -16,11 +16,17 @@
+ use std::collections::BTreeMap;
+ use std::sync::{Arc, OnceLock};
+ 
+-#[cfg(not(hia_c703_native_contract))]
++#[cfg(not(any(hia_c703_native_contract, hia_legacy_61325_contract)))]
+ pub(super) const CATALOG_BYTES: &[u8] = include_bytes!("hia_tool_catalog.json");
+ #[cfg(hia_c703_native_contract)]
+ pub(super) const CATALOG_BYTES: &[u8] = include_bytes!("hia_tool_catalog_c703_native_v1.json");
+ pub(super) const C703_CONTRACT_SELECTED: bool = cfg!(hia_c703_native_contract);
++#[cfg(hia_legacy_61325_contract)]
++pub(super) const CATALOG_BYTES: &[u8] = include_bytes!("hia_tool_catalog_legacy_61325_v1.json");
++pub(super) const LEGACY_61325_CONTRACT_SELECTED: bool = cfg!(hia_legacy_61325_contract);
++const LEGACY_61325_SHA256: &str = "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8";
++#[cfg(all(hia_c703_native_contract, hia_legacy_61325_contract))]
++compile_error!("HIA build contract selections must be mutually exclusive");
+ pub(super) const CONTRACT_VERSION: &str = "hepta.hia.agent-native.v1";
+ pub(super) const MAX_WORKER_BYTES: usize = 512 * 1024;
+ const LEGACY_TOOLS: &[&str] = &[
+@@ -36,9 +42,9 @@
+ 	"hia_adopt",
+ 	"hia_rollback",
+ ];
+-#[cfg(hia_c703_native_contract)]
++#[cfg(any(hia_c703_native_contract, hia_legacy_61325_contract))]
+ pub(super) const TOOLS: &[&str] = LEGACY_TOOLS;
+-#[cfg(not(hia_c703_native_contract))]
++#[cfg(not(any(hia_c703_native_contract, hia_legacy_61325_contract)))]
+ pub(super) const TOOLS: &[&str] = &[
+ 	"hia_describe",
+ 	"hia_artifact",
+@@ -116,7 +122,13 @@
+ 
+ fn catalog() -> &'static Catalog {
+ 	static CATALOG: OnceLock<Catalog> = OnceLock::new();
+-	CATALOG.get_or_init(|| parse_catalog(CATALOG_BYTES))
++	CATALOG.get_or_init(|| {
++		if LEGACY_61325_CONTRACT_SELECTED {
++			assert_eq!(CATALOG_BYTES.len(), 226542);
++			assert_eq!(sha256(CATALOG_BYTES), LEGACY_61325_SHA256);
++		}
++		parse_catalog(CATALOG_BYTES)
++	})
+ }
+ 
+ #[cfg(any(test, not(hia_c703_native_contract)))]
+@@ -182,6 +194,9 @@
+ 		if digest == catalog_sha256() {
+ 			return Ok(Self::current());
+ 		}
++		if LEGACY_61325_CONTRACT_SELECTED {
++			bail!("legacy61325 build cannot observe a different catalogue owner");
++		}
+ 		#[cfg(not(hia_c703_native_contract))]
+ 		if digest == RETAINED_EF881_SHA256 {
+ 			return Ok(Self {
+@@ -223,7 +238,7 @@
+ 	/// owner changes its catalogue identity, not its original capability set.
+ 	pub(crate) fn permits_typed_workspace_profiles(self) -> bool {
+ 		match self.kind {
+-			ContractKind::Current => true,
++			ContractKind::Current => !LEGACY_61325_CONTRACT_SELECTED,
+ 			#[cfg(not(hia_c703_native_contract))]
+ 			ContractKind::RetainedEcba => true,
+ 			#[cfg(not(hia_c703_native_contract))]
+@@ -241,7 +256,7 @@
+ 	/// This view cannot admit a new owner or authorize another process execution.
+ 	pub(crate) fn permits_complete_pipeline_profiles(self) -> bool {
+ 		match self.kind {
+-			ContractKind::Current => !C703_CONTRACT_SELECTED,
++			ContractKind::Current => !C703_CONTRACT_SELECTED && !LEGACY_61325_CONTRACT_SELECTED,
+ 			#[cfg(not(hia_c703_native_contract))]
+ 			ContractKind::Retained4a5 | ContractKind::RetainedEbe => true,
+ 			#[cfg(not(hia_c703_native_contract))]
+@@ -251,7 +266,7 @@
+ 
+ 	pub(crate) fn permits_scalar_call_profiles(self) -> bool {
+ 		match self.kind {
+-			ContractKind::Current => !C703_CONTRACT_SELECTED,
++			ContractKind::Current => !C703_CONTRACT_SELECTED && !LEGACY_61325_CONTRACT_SELECTED,
+ 			#[cfg(not(hia_c703_native_contract))]
+ 			ContractKind::RetainedEbe => true,
+ 			#[cfg(not(hia_c703_native_contract))]

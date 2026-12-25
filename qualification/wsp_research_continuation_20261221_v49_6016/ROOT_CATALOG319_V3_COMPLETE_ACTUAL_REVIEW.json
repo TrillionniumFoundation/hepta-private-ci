@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.root.catalog319-v3-complete-actual-byte-and-record-review.v1",
+  "original_archive_bytes": 2504351,
+  "original_archive_sha256": "99f4be8455e692662c2e55884ff63c4cdc3efada09a17204c1e7387582d144d3",
+  "members": 79,
+  "retained_manifest_entries": 44,
+  "scientific_manifest_entries": 35,
+  "all_actual_and_frozen_originals_verified": true,
+  "node_rows": [
+    {
+      "law": "independent",
+      "node": "catalog_all",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "independent",
+      "node": "pair_r3_native",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "independent",
+      "node": "singleton_adam",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "independent",
+      "node": "singleton_native",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "independent",
+      "node": "singleton_r3",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "learned",
+      "node": "catalog_all",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "learned",
+      "node": "pair_r3_native",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "learned",
+      "node": "singleton_adam",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "learned",
+      "node": "singleton_native",
+      "rows": 319,
+      "failures": 0
+    },
+    {
+      "law": "learned",
+      "node": "singleton_r3",
+      "rows": 319,
+      "failures": 0
+    }
+  ],
+  "saved_boolean_totals": {
+    "saved_value_enclosure_comparisons": 10208,
+    "child_monotonicity_comparisons": 5104,
+    "singleton_gold_equality_checks": 3828
+  },
+  "all_state_R3_equalities": 638,
+  "common_action_sets": 319,
+  "common_action_members": 403,
+  "set_size_distribution": {
+    "1": 270,
+    "2": 22,
+    "3": 23,
+    "5": 4
+  },
+  "all_negative_witnesses_retained": [
+    {
+      "law": "independent",
+      "arm": "adam_final",
+      "all_local_negative_states": [
+        24,
+        28,
+        33,
+        37,
+        48,
+        57,
+        59,
+        60,
+        62,
+        63,
+        66,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78,
+        79,
+        82,
+        85,
+        87,
+        88,
+        90,
+        91,
+        94,
+        96,
+        98,
+        99,
+        101,
+        102,
+        105,
+        106,
+        107,
+        110,
+        111,
+        114,
+        116,
+        117,
+        119,
+        120,
+        122
+      ],
+      "reachable_local_negative_states": [
+        122
+      ]
+    },
+    {
+      "law": "independent",
+      "arm": "native_final",
+      "all_local_negative_states": [
+        23
+      ],
+      "reachable_local_negative_states": [
+        23
+      ]
+    },
+    {
+      "law": "independent",
+      "arm": "reference_r3",
+      "all_local_negative_states": [],
+      "reachable_local_negative_states": []
+    },
+    {
+      "law": "learned",
+      "arm": "adam_final",
+      "all_local_negative_states": [
+        24,
+        28,
+        33,
+        37,
+        48,
+        57,
+        59,
+        60,
+        62,
+        63,
+        66,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78,
+        79,
+        82,
+        85,
+        87,
+        88,
+        90,
+        91,
+        94,
+        96,
+        98,
+        99,
+        101,
+        102,
+        105,
+        106,
+        107,
+        110,
+        111,
+        114,
+        116,
+        117,
+        119,
+        120,
+        122
+      ],
+      "reachable_local_negative_states": [
+        122
+      ]
+    },
+    {
+      "law": "learned",
+      "arm": "native_final",
+      "all_local_negative_states": [
+        23
+      ],
+      "reachable_local_negative_states": [
+        23
+      ]
+    },
+    {
+      "law": "learned",
+      "arm": "reference_r3",
+      "all_local_negative_states": [],
+      "reachable_local_negative_states": []
+    }
+  ],
+  "actual_budget": {
+    "counts": {
+      "action_extrema_comparisons": 232,
+      "advantage_baseline_backup_reuses": 638,
+      "advantage_entries_constructed": 2346,
+      "advantage_sign_checks": 2346,
+      "allowed_action_members_validated": 3306,
+      "allowed_state_sets_validated": 3190,
+      "ancestor_parent_edges_scanned": 332,
+      "ancestor_vertices_visited": 412,
+      "baseline_equality_checks": 638,
+      "bound_states_recomputed": 1050,
+      "catalog_action_sets_constructed": 1595,
+      "catalog_member_action_reads": 2552,
+      "changed_action_states": 222,
+      "child_bound_intents": 8,
+      "child_bounds_completed": 8,
+      "child_monotonicity_comparisons": 5104,
+      "child_subset_state_checks": 2552,
+      "common_safe_action_checks": 1173,
+      "common_safe_law_sign_checks": 2346,
+      "computed_bound_order_checks": 1050,
+      "full_bound_intents": 2,
+      "full_bounds_completed": 2,
+      "input_bytes_bound": 72463,
+      "input_files_bound": 12,
+      "json_objects_decoded": 9,
+      "policy_bfs_completed": 6,
+      "policy_bfs_intents": 6,
+      "policy_bfs_raw_edges_scanned": 56,
+      "policy_bfs_vertices_visited": 62,
+      "raw_law_edges_validated": 704,
+      "raw_law_graphs_validated": 2,
+      "raw_law_prepare_intents": 2,
+      "reverse_graph_action_scans": 3306,
+      "reverse_graph_raw_edge_scans": 2426,
+      "reverse_graph_state_scans": 3190,
+      "reverse_graph_unique_edges": 2426,
+      "reverse_graphs_built": 10,
+      "row_backup_edge_terms": 3212,
+      "row_backups_advantage": 1708,
+      "row_backups_baseline": 638,
+      "row_backups_bounds": 2332,
+      "row_backups_total": 4678,
+      "saved_actions_validated": 957,
+      "saved_policy_local_sign_checks": 1914,
+      "saved_value_enclosure_comparisons": 10208,
+      "saved_value_fraction_parses": 1914,
+      "singleton_gold_equality_checks": 3828
+    },
+    "max_stored_denominator_bits": 281,
+    "max_stored_numerator_bits": 277,
+    "timing_scope": "worker cooperative ledger, not parent waited-child rusage",
+    "worker_elapsed_wall_seconds": 0.1978278090027743,
+    "worker_process_cpu_seconds": 0.199297043
+  },
+  "waited_child_user_seconds": 0.30591999999999997,
+  "waited_child_system_seconds": 0.07500699999999999,
+  "Popen_wall_seconds": 0.40408567499980563,
+  "worker_pending_label_preserved": "entry_and_parent_ending_guards_pending",
+  "later_original_entry_and_parent_qualified": true,
+  "new_backups_BFS_Fraction_Actor_native_training_in_root_review": 0
+}

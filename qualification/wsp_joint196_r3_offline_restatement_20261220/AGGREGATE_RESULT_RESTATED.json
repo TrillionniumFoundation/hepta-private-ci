@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.joint196.r3.offline_result_restatement.v1",
+  "provenance": {
+    "kind": "new restatement of pre-offline observed outputs",
+    "original_bytes_recovered": false,
+    "original_source_or_manifest_reconstructed": false,
+    "experiment_rerun": false,
+    "current_original_hash_verification": false,
+    "original_private_ZIP_Library_status": "upload failed; not saved",
+    "scientific_source_commit": "a0555bae764a95c016500f6b67011e4c4ca72cb5",
+    "scope_details_and_all_previously_recorded_paths_SHA256": "R3_OFFLINE_RESULT_RESTATEMENT_ZH.md"
+  },
+  "observed_status": "reference_value_preserved_with_smaller_head_norm",
+  "design": {
+    "worlds": 33,
+    "world_ids": "old_00; train_00..15; validation_00..15",
+    "states": 13452,
+    "groups": 8202,
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "law_graphs": 66,
+    "state_law_values": 26904,
+    "comparison_constraints": 19943,
+    "total_constraints": 36348,
+    "independent_holdout": false
+  },
+  "parameters": {
+    "binary64_editable": 196,
+    "Q147": 147,
+    "Belief49": 49,
+    "distance_center": "original parent fit_53_A",
+    "reference": "factorial_safeset_v1/closest_highest",
+    "trust_and_ray_center": "reference",
+    "fixed_W1_charge_column_index": 3,
+    "fixed_W1_deleted_elements": 48,
+    "representation_deletion_preexisted_R3": true,
+    "other_W1_columns_and_b1_unchanged": true,
+    "F32_verified": false,
+    "does_not_resolve_093ed_fixed_BP4_HB_F32_Q147_R4_2288_infeasibility": true
+  },
+  "norms": {
+    "reference_head": 0.10591779845933509,
+    "candidate_head": 0.10584605417884294,
+    "head_reduction_percent": 0.06773581167257793,
+    "fixed_W1_deletion": 0.49292910014266234,
+    "reference_whole_network": 0.5041802036949955,
+    "candidate_whole_network": 0.5041651365898732,
+    "whole_network_reduction_percent": 0.0029884364780513807,
+    "candidate_Q147": 0.10459945215212797,
+    "candidate_Belief49": 0.016196968688777718,
+    "candidate_head_delta_from_reference": 0.0001225118356986844,
+    "reference_objective": 0.005609290015236163,
+    "candidate_objective": 0.005601693592615277,
+    "objective_decrease": 0.000007596422620886159,
+    "objective_decrease_percent": 0.13542574194332033
+  },
+  "proof": {
+    "alpha": 0.0023463601173733498,
+    "limiting_constraint": 17809,
+    "ideal_slack_fraction_minimum": 0.75,
+    "sqrt_outward_bits": 128,
+    "words_changed": 196,
+    "exact_constraints_pass": true,
+    "minimum_comparison_slack": 2.0347010246851478e-10,
+    "minimum_trust_slack": 0.9999812005046426,
+    "radius_slack": 15.98879661281477,
+    "negative_constraints": 0,
+    "F64_roundtrip_identical": true,
+    "all_actual_actions_reference_safe": true,
+    "optimality_claimed": false
+  },
+  "comparison": {
+    "reference": {
+      "changed_actions": 0,
+      "improved_state_law": 0,
+      "equal_state_law": 26904,
+      "negative_state_law": 0,
+      "improved_root_law": 0,
+      "negative_root_law": 0
+    },
+    "parent": {
+      "changed_actions": 156,
+      "improved_state_law": 608,
+      "equal_state_law": 26296,
+      "negative_state_law": 0,
+      "improved_root_law": 18,
+      "negative_root_law": 0
+    },
+    "v1": {
+      "changed_actions": 54,
+      "improved_state_law": 188,
+      "equal_state_law": 26684,
+      "negative_state_law": 32,
+      "improved_root_law": 4,
+      "negative_root_law": 0
+    }
+  },
+  "cost": {
+    "r1": {
+      "wall_seconds": 73.85257808899951,
+      "solver_calls": 0,
+      "Actor_calls": 0,
+      "status": "recompilation deadline failure"
+    },
+    "r2": {
+      "wall_seconds": 175.95548516500003,
+      "solver_calls": 1,
+      "Actor_calls": 0,
+      "solver_wall_seconds": 20.37159290799991,
+      "returncode": -9,
+      "own_timeout": false,
+      "SIGKILL_cause": "not established",
+      "partial_iterate_selected_as_R2_candidate": false
+    },
+    "r3": {
+      "supervisor_wall_seconds": 67.53498262300036,
+      "main_wall_seconds": 63.875654096999824,
+      "CPU_seconds": 62.212619128,
+      "maxrss_KiB": 199556,
+      "construction_wall_seconds": 22.856871276000675,
+      "independent_exact_check_wall_seconds": 27.426820896999743,
+      "candidate_count": 1,
+      "exact_checks": 1,
+      "Actor_calls": 13452,
+      "DAG_passes": 66,
+      "DAG_state_updates": 26904,
+      "V1_Bellman_substitution_rows": 26904,
+      "recompilation_calls": 0,
+      "solver_calls": 0,
+      "backward_calls": 0,
+      "new_worlds": 0,
+      "new_seeds": 0,
+      "test_worlds": 0
+    },
+    "cumulative_supervisor_wall_seconds": 317.3430458769999,
+    "cumulative_SLSQP_calls": 1,
+    "complete_cumulative_CPU_available": false,
+    "prior_SLSQP_analytic_Jacobians_used": true,
+    "equal_cost_training_comparison_completed": false
+  },
+  "recovery_calls": {
+    "solver": 0,
+    "model": 0,
+    "Actor": 0,
+    "DAG": 0,
+    "training": 0,
+    "new_scientific_verification": 0
+  },
+  "conclusions": {
+    "new_NDU_gain_over_reference": false,
+    "reference_actions_and_all_values_equal": true,
+    "current_Pocket4_checkpoint_identity_established": false,
+    "live_model_modified": false,
+    "all_project_blockers_closed": false
+  },
+  "original_private_archive": {
+    "previously_reported_path": "/workspace/scratch/4e1fca64878e/ndu_edit_theory/joint196_r3_deliverables_20261220/Hepta_Joint196_Analytic_Ray_20261220_R3_Private_Evidence.zip",
+    "previously_reported_bytes": 23396976,
+    "previously_reported_SHA256": "36b37500c7bd5ac54b82895366613cc4b5afe485d5cd16dc7abad9941d5cd51f",
+    "identity_is_historical_not_current_reverification": true,
+    "Library_saved": false,
+    "bytes_recovered": false
+  },
+  "missing_originals": [
+    "private evidence ZIP",
+    "frozen program bytes and manifests",
+    "candidate and direction arrays",
+    "compiled matrices",
+    "complete per-state outputs"
+  ],
+  "published_raw_content": {
+    "weights": false,
+    "matrices": false,
+    "labels": false,
+    "states": false,
+    "directions": false,
+    "per_state_values": false
+  }
+}

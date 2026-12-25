@@ -1,0 +1,49 @@
+"""Literal source-bound child. Official private limits precede this file."""
+import time
+CLOUD_START_WALL = time.monotonic()
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import sys
+
+SOURCE = __SOURCE_LITERAL__
+PARENT = __PARENT_LITERAL__
+CONFIG = __CONFIG_LITERAL__
+
+def need(ok, message):
+    if not ok: raise ValueError(message)
+
+def main():
+    need(CONFIG["phase"] in ("A", "B") and len(SOURCE) == 18 and len(PARENT) == 3,
+         "fixed literal scientific source closure")
+    work = Path(os.environ["HEPTA_PRIVATE_INPUT_ATTESTATION"]).resolve(strict=True).parent
+    root = work/("fkeep_v85_"+CONFIG["phase"]+"_source")
+    root.mkdir(mode=0o700, exist_ok=False)
+    sys.dont_write_bytecode = True
+    for name, value in sorted(SOURCE.items()):
+        raw, size, digest = value
+        need(type(raw) is bytes and len(raw) == size and hashlib.sha256(raw).hexdigest() == digest
+             and name.endswith(".py") and name == Path(name).name and name[:-3] not in sys.modules,
+             "all frozen scientific literal bytes and no stale module")
+        fd = os.open(str(root/name), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw); f.flush(); os.fsync(f.fileno())
+        fd = os.open(str(root/name), os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            st = os.fstat(fd)
+            need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and st.st_size == size,
+                 "actual frozen source extent")
+            got = bytearray()
+            while len(got) < size:
+                part = os.read(fd, min(65536, size-len(got)))
+                need(bool(part), "whole frozen source readback"); got.extend(part)
+            need(not os.read(fd, 1) and bytes(got) == raw, "same complete source bytes")
+        finally: os.close(fd)
+    sys.path.insert(0, str(root))
+    import admitted_entry
+    return admitted_entry.run(CONFIG, str(root), PARENT, __file__, CLOUD_START_WALL)
+
+if __name__ == "__main__":
+    raise SystemExit(main())

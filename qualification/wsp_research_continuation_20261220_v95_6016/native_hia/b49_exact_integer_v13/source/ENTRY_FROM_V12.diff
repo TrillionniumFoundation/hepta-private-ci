@@ -1,0 +1,138 @@
+--- V12/qualify_native_preflight_once_v12.py
++++ B49-V13/qualify_native_preflight_once_v13.py
+@@ -1,6 +1,6 @@
+ # Copyright 2026 TrillionniumFoundation
+ # SPDX-License-Identifier: Apache-2.0
+-"""One ordinary HIA authority and one fixed 25-case exact-integer qualification.
++"""One ordinary HIA authority and one fixed 13-case exact-integer qualification.
+ 
+ No parameter adoption, Actor, PMF, optimization, fault injection or installation.
+ The unchanged reference byte ABI must be actually selected; selection is checked,
+@@ -68,8 +68,8 @@
+     need(metadata.st_size <= 131072, "bounded protocol")
+     protocol_raw = checked_file(protocol_path, {"bytes": metadata.st_size, "sha256": sys.argv[2]})
+     protocol = json.loads(protocol_raw)
+-    need(protocol["schema"] == "hepta.wsp.q147-exact-native-preflight-live.v12"
+-         and protocol["case_count"] == 25 and protocol["native_call_cap"] == protocol["VM_case_cap"] == 50,
++    need(protocol["schema"] == "hepta.wsp.b49-exact-native-preflight-live.v13"
++         and protocol["case_count"] == 13 and protocol["native_call_cap"] == protocol["VM_case_cap"] == 26,
+          "exact new qualification scope")
+     root = protocol_path.parent
+     need(str(root) == protocol["remote_root"] and not (root / "run").exists()
+@@ -77,10 +77,10 @@
+     sys.dont_write_bytecode = True
+     sys.pycache_prefix = str(root / "forbidden-pycache")
+     limits = protocol["outer_process"]
+-    need(limits == {"wall_seconds": 660, "CPU_soft_seconds": 640, "CPU_hard_seconds": 650,
++    need(limits == {"wall_seconds": 360, "CPU_soft_seconds": 45, "CPU_hard_seconds": 46,
+          "memory_bytes": 1073741824, "file_bytes": 67108864, "nice": 15, "single_CPU": True},
+          "unchanged finite carrier limits")
+-    resource.setrlimit(resource.RLIMIT_CPU, (640, 650))
++    resource.setrlimit(resource.RLIMIT_CPU, (45, 46))
+     resource.setrlimit(resource.RLIMIT_AS, (1073741824, 1073741824))
+     resource.setrlimit(resource.RLIMIT_FSIZE, (67108864, 67108864))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+@@ -88,18 +88,18 @@
+     if os.getpriority(os.PRIO_PROCESS, 0) < 15:
+         os.setpriority(os.PRIO_PROCESS, 0, 15)
+     started, cpu = time.monotonic(), time.process_time()
+-    deadline = started + 660
++    deadline = started + 360
+     out = root / "run"
+     out.mkdir(mode=0o700)
+     cases_dir, captures = out / "cases", out / "captured-artifact-inputs"
+     cases_dir.mkdir(mode=0o700)
+     captures.mkdir(mode=0o700)
+     save(out / "INTENT.json", {"protocol": pin(protocol_raw), "new_authority": True,
+-        "case_count": 25, "native_call_cap": 50, "VM_case_cap": 50,
++        "case_count": 13, "native_call_cap": 26, "VM_case_cap": 26,
+         "retained_endpoint_order": protocol["retained_endpoint_order"],
+         "original_center": protocol["original_center"], "parameter_transactions": 0,
+         "fresh_Actor_calls": 0, "fresh_PMF_calls": 0, "prior_owner_adopted": False})
+-    report = {"schema": "hepta.wsp.q147-exact-native-preflight-result.v12", "completed": False,
++    report = {"schema": "hepta.wsp.b49-exact-native-preflight-result.v13", "completed": False,
+         "passed": False, "protocol": pin(protocol_raw), "new_authority": True,
+         "native_calls_confirmed": 0, "VM_cases_confirmed": 0,
+         "Actor_calls": 0, "PMF_calls": 0, "solver_calls": 0, "parameter_transactions": 0,
+@@ -134,8 +134,8 @@
+             env=git_env, timeout=10, capture_output=True)
+         need(clean.returncode == 0, "tracked compiler bytes differ")
+         sys.path[:0] = [str(root / "candidate"), str(compiler)]
+-        from qualification_binding_v12 import build_bound_cases, validate_wire_snapshots
+-        from qualification_observe_v12 import check_measurements
++        from qualification_binding_v13 import build_bound_cases, validate_wire_snapshots
++        from qualification_observe_v13 import check_measurements
+         from hepta.hia_agent_contract import installation_manifest
+         from hepta.hia_agent_service import HIAAgentService
+         from hepta import hia_native_byte_abi as byte_abi
+@@ -170,7 +170,7 @@
+             need(module is not None and Path(module.__file__).resolve() == root / "candidate" / (name + ".py"),
+                  "task module must be the exact frozen source: " + name)
+         workload = {"schema": "hepta.hia.agent.workload.v2",
+-            "foreign_buffer_exports": [{"function": protocol["entry"], "max_buffer_bytes": 70424}],
++            "foreign_buffer_exports": [{"function": protocol["entry"], "max_buffer_bytes": 8192}],
+             "cases": [{"function": protocol["entry"], "arguments": [{"bytes_hex": case["image"].hex()},
+                 {"byte_length": case["certificate_bytes"], "fill_byte": 165},
+                 {"byte_length": case["work_bytes"], "fill_byte": 90}],
+@@ -183,7 +183,7 @@
+         save(out / "SNAPSHOT_BOUNDARY.json", snapshot_binding)
+         save(out / "WHOLE_QUALIFICATION_RESERVATION.json", {
+             "protocol": pin(protocol_raw), "input_case_index": pin(wire(case_index)),
+-            "original_center": protocol["original_center"], "native_call_cap": 50, "VM_case_cap": 50,
++            "original_center": protocol["original_center"], "native_call_cap": 26, "VM_case_cap": 26,
+             "native_processes_max": 2, "reference_processes_max": 2,
+             "normal_HIA_budget": protocol["hia_budget"], "outer_process": limits,
+             "no_prior_owner_or_lease_reused": True, "no_counter_reset_or_retry": True})
+@@ -230,11 +230,11 @@
+ 
+         session = BoundedSession(ToolClient(call, journal=event), prefix=protocol["campaign"])
+         need(session.catalog_sha256 == protocol["installation"]["catalog_sha256"], "discovered catalog identity")
+-        need(deadline - time.monotonic() >= 610, "complete context plus cleanup reservation fits")
++        need(deadline - time.monotonic() >= 50, "complete context plus cleanup reservation fits")
+         session.freeze(workload, budget=protocol["hia_budget"])
+         save(out / "CONTEXT_REF.json", session.context)
+         programs, builds, receipts = {}, {}, []
+-        source_core = (root / "candidate/q147_exact_preflight_v12.core.json").read_bytes()
++        source_core = (root / "candidate/b49_exact_preflight_v13.core.json").read_bytes()
+         need(sha256(wire(json.loads(source_core))).hexdigest() == protocol["canonical_core_sha256"],
+              "frozen canonical Core bytes")
+         for role, source_name, source_format in protocol["import_order"]:
+@@ -256,13 +256,13 @@
+             save(out / (role + ".BUILD_RECEIPT.json"), build_raw)
+             build = json.loads(build_raw)
+             expected_signature = {protocol["entry"]: {"params": ["readbuf", "mutbuf", "mutbuf"],
+-                "returns": ["u32"], "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1", "max_buffer_bytes": 70424}}
++                "returns": ["u32"], "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1", "max_buffer_bytes": 8192}}
+             need(build["schema"] == "hepta.hia.agent.build.v1" and build["context"] == session.context
+                  and build["candidate"] == program and build["native_artifact"] == built["native_artifact"]
+                  and build["core_sha256"] == protocol["canonical_core_sha256"]
+                  and build["installation"] == protocol["installation"] and build["output_kind"] == "shared"
+                  and build["machine_plan"] is None and build["signatures"] == expected_signature
+-                 and build["foreign_buffer_exports"] == [[protocol["entry"], 70424]],
++                 and build["foreign_buffer_exports"] == [[protocol["entry"], 8192]],
+                  "actual build binds source, normal ABI, complete original installation and three loans")
+             native_raw = session.read(built["native_artifact"])
+             save(out / (role + ".native.so"), native_raw)
+@@ -300,10 +300,10 @@
+             for identity in protocol["retained_inputs"][endpoint].values():
+                 checked_file(identity["path"], identity)
+         need(time.monotonic() < deadline, "completion and original source readback within outer deadline")
+-        report.update(completed=True, passed=True, native_calls_confirmed=50, VM_cases_confirmed=50,
++        report.update(completed=True, passed=True, native_calls_confirmed=26, VM_cases_confirmed=26,
+             native_processes_confirmed=2, reference_processes_confirmed=2,
+-            public_boundary_cases=23, retained_original_center_cases=2,
+-            actual_certificate_oracle_matches=100, actual_all_readonly_inputs_unchanged=True,
++            public_boundary_cases=11, retained_original_center_cases=2,
++            actual_certificate_oracle_matches=52, actual_all_readonly_inputs_unchanged=True,
+             actual_three_loan_ABI_nonoverlap_passed=True, actual_VM_distinct_roots_three=True,
+             original_center=protocol["original_center"], origin_bindings=origins,
+             result_refs={name: evaluated[name] for name in observed},
+@@ -329,7 +329,7 @@
+         usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+         report["children_user_seconds"] = usage.ru_utime
+         report["children_system_seconds"] = usage.ru_stime
+-        if report["wall_seconds"] >= 660:
++        if report["wall_seconds"] >= 360:
+             report["completed"] = report["passed"] = False
+             report["late_completion"] = True
+         save(out / "RESULT.json", report)

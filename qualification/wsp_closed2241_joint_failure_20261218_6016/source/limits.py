@@ -1,0 +1,27 @@
+"""Fixed pre-generation finite work and owner limits."""
+ARM_ORDER=("A","B4","AXIS0","AXIS1","PG4_RAW","PG_ACCEPTED_A",
+           "PG_SUBSET1","PG_SUBSET2","PG_SUBSET3","PG_SUBSET4","PG_SUBSET5","PG_SUBSET6")
+SPLITS=("iid","ood")
+LAWS=("learned","independent")
+ALPHA="1/20"
+RADIUS="1/16"
+MAX_UNIQUE_MODELS=11
+WORLDS=32
+PER_SPLIT=16
+MAX_STATES_PER_WORLD=25000
+MAX_TOTAL_STATES=64000
+PREDICT_CAP=704000
+GRAPH_CAP=64
+VALUE_PASS_CAP=704
+VALUE_UPDATE_CAP=1408000
+RISK_PASS_CAP=704
+RISK_MIXTURE_TERM_CAP=88000000
+MAX_ROOT_MIXTURE_INPUT_TERMS=1026432
+OUTPUT_FILE_BYTES=32*1024**2
+OUTPUT_PHASE_BYTES=1536*1024**2
+RESOURCES={
+ "QUALIFY":{"AS":256*1024**2,"CPU":10,"science":12,"alarm":15,"wait":18,"reap":2,"reserve":32*1024**2},
+ "FREEZE":{"AS":512*1024**2,"CPU":20,"science":25,"alarm":30,"wait":33,"reap":2,"reserve":64*1024**2},
+ "ENTROPY":{"AS":256*1024**2,"CPU":5,"science":8,"alarm":10,"wait":13,"reap":2,"reserve":8*1024**2},
+ "EVALUATE":{"AS":2*1024**3,"CPU":499,"science":480,"alarm":510,"wait":540,"reap":5,"reserve":2*1024**3}
+}

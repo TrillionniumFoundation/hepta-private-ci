@@ -1,0 +1,741 @@
+{
+  "schema": "hepta.matched161.observed-stored-results.v1",
+  "status": "observed_original_outputs_pending_independent_saved_evidence_audit",
+  "scientific_job": {
+    "host": "desktop",
+    "job_id": "1a2874f4c5a-774e-42d7",
+    "request_digest": "f1e810620859ca769b23d01ebde834819a66d043becae7f099bab5e067da9ff5",
+    "request_key": "wsp2a7-matched161-bp-20261217-v2",
+    "git_freeze": "05cca2eb0c97b1ba7977b028580f51d25ce5eb7c",
+    "protocol_sha256": "b9908e6b5b702836e787316c2d07e22ca7945b97657f35cbfedfe7418c194b78",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "scope": {
+    "design_worlds": 161,
+    "states": 71433,
+    "laws": 2,
+    "root_law_pairs": 322,
+    "DESIGN128": "previously exposed 64 IID + 64 OOD worlds within the 161 design; original raw key new128",
+    "old33": 33,
+    "latest_heldout128_read_by_this_design_author": false,
+    "quality_is_design_data_only": true,
+    "full_network_training": false,
+    "parameters": 196,
+    "fixed_body": "initial robust R F32",
+    "initialization_each_round": "R",
+    "matching": "same information, target parameter family, root floor and candidate reachability loop; nonlinear constraint domain wider than conservative direct QCQP; realized counterexamples differ",
+    "directA3": "frozen before BP, evaluated on target platform only after all BP outputs and selection finalized"
+  },
+  "supervisor": {
+    "returncode": 0,
+    "stopped_by_budget": null,
+    "wall_seconds": 479.32025600783527,
+    "maximum_observed_accounted_group_cpu_seconds": 255.45,
+    "peak_sampled_group_rss_bytes": 970743808,
+    "sample_seconds": 0.1,
+    "receipt_sha256": "c2184433545d6f64d85121c3657df3612b0f2101cd48362eaddd28aecd636d1d"
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "record_sha256": "2963302ec999d4ac038fe395050e031c4beb422129c944b3156d5e5e1a4b2bb5",
+      "candidate_sha256": "4bbcf6e825cedb1830fb83f63a5ca068b485bfd6b3990d0b64136250a47bf2da",
+      "accumulated_states": 13,
+      "new_states": 13,
+      "constraints": {
+        "comparisons": 47,
+        "groups": 13,
+        "numerical_rows_nested": false,
+        "semantic_constraints_accumulate": true,
+        "states": 13,
+        "status": "compiled_semantic_choices",
+        "total_constraints": 74,
+        "witness_changes": []
+      },
+      "actual_margin": {
+        "comparisons": 47,
+        "minimum_exact": [
+          "0x2f47fbc66f2c9",
+          "0x40000000000000"
+        ],
+        "pass": true,
+        "unsafe_selected_states": []
+      },
+      "rounded_region": {
+        "groups": 13,
+        "head_l2_from_R": 0.31301849690075056,
+        "maximum_selected_group_belief_trust": 0.2378090415243137,
+        "objective_half_squared_norm_from_R": 0.04899028970100259,
+        "pass": true,
+        "radius_squared": 16,
+        "scope": "exact stored-word inequalities on this round selected alias groups",
+        "squared_norm_from_R": 0.09798057940200518,
+        "trust_radius": 1
+      },
+      "inner_compiler_diagnostic": {
+        "continuous_inner_primal_pass": true,
+        "diagnostic_only_not_primary_training_or_acceptance_gate": true,
+        "rounded_inner_primal_pass": true,
+        "solver_calls": 0,
+        "status": "completed",
+        "wider_actual_nonlinear_domain_not_claimed_identical_to_QCQP": true
+      },
+      "root_floor_pass": false,
+      "common_gate_pass": false,
+      "own_reach_negative_advantages": {
+        "independent": 232,
+        "learned": 230
+      },
+      "strata": {
+        "new128": {
+          "independent": {
+            "mean_root_delta_initial_robust": -0.12218130717314858,
+            "mean_root_delta_parent": -0.11260406034160149,
+            "root_below_floor": 70,
+            "root_below_initial_robust": 68,
+            "root_below_parent": 66,
+            "states_below_initial_robust": 10880,
+            "states_below_parent": 10362,
+            "worlds": 128
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": -0.1186150706658906,
+            "mean_root_delta_parent": -0.10860592989979892,
+            "root_below_floor": 70,
+            "root_below_initial_robust": 68,
+            "root_below_parent": 66,
+            "states_below_initial_robust": 10802,
+            "states_below_parent": 10283,
+            "worlds": 128
+          }
+        },
+        "old33": {
+          "independent": {
+            "mean_root_delta_initial_robust": -0.12206630385752205,
+            "mean_root_delta_parent": -0.07509587740773334,
+            "root_below_floor": 18,
+            "root_below_initial_robust": 18,
+            "root_below_parent": 15,
+            "states_below_initial_robust": 2690,
+            "states_below_parent": 2573,
+            "worlds": 33
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": -0.1215822168767196,
+            "mean_root_delta_parent": -0.07564091973293338,
+            "root_below_floor": 18,
+            "root_below_initial_robust": 18,
+            "root_below_parent": 15,
+            "states_below_initial_robust": 2654,
+            "states_below_parent": 2529,
+            "worlds": 33
+          }
+        }
+      },
+      "trainer": {
+        "cost": {
+          "Actor_calls": 0,
+          "completed_optimizer_steps": 2048,
+          "explicit_random_draws": 0,
+          "probe_autograd_backward_calls": 1,
+          "probe_head_forward_calls": 14,
+          "probe_numpy_forward_calls": 1,
+          "solver_calls": 0,
+          "training_backward_calls": 2048,
+          "training_head_forward_calls": 2089
+        },
+        "fixed_endpoint": {
+          "bytes": 1635,
+          "sha256": "12d27d6da82a196ee24a2f995d17d24e0a9dedc9d72ab18273ed5f8597af769f"
+        },
+        "objective": "minimum head change from initial robust R subject to fixed semantic score comparisons",
+        "status": "completed",
+        "steps": 2048,
+        "wall_seconds": 11.206857698969543
+      },
+      "trainer_process_elapsed_seconds": 41.785887334961444
+    },
+    {
+      "round": 2,
+      "record_sha256": "6e9434b1bffbfe9c770864611e4732529b0c5a2d0036a26c14b2ed4ff0dd9b33",
+      "candidate_sha256": "b0ca9656d7622ae0c32dab6856f1187a8cbfc349629ff34662b754774ccd2c93",
+      "accumulated_states": 245,
+      "new_states": 232,
+      "constraints": {
+        "comparisons": 881,
+        "groups": 245,
+        "numerical_rows_nested": false,
+        "semantic_constraints_accumulate": true,
+        "states": 245,
+        "status": "compiled_semantic_choices",
+        "total_constraints": 1372,
+        "witness_changes": []
+      },
+      "actual_margin": {
+        "comparisons": 881,
+        "minimum_exact": [
+          "0x26998c54e59",
+          "0x40000000000000"
+        ],
+        "pass": true,
+        "unsafe_selected_states": []
+      },
+      "rounded_region": {
+        "groups": 245,
+        "head_l2_from_R": 0.18492539242455133,
+        "maximum_selected_group_belief_trust": 0.13177624207689184,
+        "objective_half_squared_norm_from_R": 0.017098700381687156,
+        "pass": true,
+        "radius_squared": 16,
+        "scope": "exact stored-word inequalities on this round selected alias groups",
+        "squared_norm_from_R": 0.03419740076337431,
+        "trust_radius": 1
+      },
+      "inner_compiler_diagnostic": {
+        "continuous_inner_primal_pass": true,
+        "diagnostic_only_not_primary_training_or_acceptance_gate": true,
+        "rounded_inner_primal_pass": true,
+        "solver_calls": 0,
+        "status": "completed",
+        "wider_actual_nonlinear_domain_not_claimed_identical_to_QCQP": true
+      },
+      "root_floor_pass": false,
+      "common_gate_pass": false,
+      "own_reach_negative_advantages": {
+        "independent": 23,
+        "learned": 23
+      },
+      "strata": {
+        "new128": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.00908734547706144,
+            "mean_root_delta_parent": 0.018664592308608535,
+            "root_below_floor": 15,
+            "root_below_initial_robust": 15,
+            "root_below_parent": 10,
+            "states_below_initial_robust": 1054,
+            "states_below_parent": 993,
+            "worlds": 128
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.007966845826857223,
+            "mean_root_delta_parent": 0.017975986592948894,
+            "root_below_floor": 15,
+            "root_below_initial_robust": 15,
+            "root_below_parent": 10,
+            "states_below_initial_robust": 1045,
+            "states_below_parent": 972,
+            "worlds": 128
+          }
+        },
+        "old33": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.0015931529871185046,
+            "mean_root_delta_parent": 0.048563579436907214,
+            "root_below_floor": 3,
+            "root_below_initial_robust": 3,
+            "root_below_parent": 2,
+            "states_below_initial_robust": 285,
+            "states_below_parent": 186,
+            "worlds": 33
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.000037003564309140335,
+            "mean_root_delta_parent": 0.045978300708095374,
+            "root_below_floor": 3,
+            "root_below_initial_robust": 3,
+            "root_below_parent": 2,
+            "states_below_initial_robust": 282,
+            "states_below_parent": 185,
+            "worlds": 33
+          }
+        }
+      },
+      "trainer": {
+        "cost": {
+          "Actor_calls": 0,
+          "completed_optimizer_steps": 2048,
+          "explicit_random_draws": 0,
+          "probe_autograd_backward_calls": 1,
+          "probe_head_forward_calls": 14,
+          "probe_numpy_forward_calls": 1,
+          "solver_calls": 0,
+          "training_backward_calls": 2048,
+          "training_head_forward_calls": 2089
+        },
+        "fixed_endpoint": {
+          "bytes": 1639,
+          "sha256": "2e90ec39c0492146f0e3f2b0df2fe914e6d35a9aaaf121a46510168c5e589c76"
+        },
+        "objective": "minimum head change from initial robust R subject to fixed semantic score comparisons",
+        "status": "completed",
+        "steps": 2048,
+        "wall_seconds": 8.24266884708777
+      },
+      "trainer_process_elapsed_seconds": 34.71883181203157
+    },
+    {
+      "round": 3,
+      "record_sha256": "7d28b1b90a20dd4d4e69dcc30aaa4e2c4c17c0d7e894b3d1a55505b86df61e2e",
+      "candidate_sha256": "bfab93489152f9268a3970e4286c80b8674d3346d952db37ae88e4b984c17110",
+      "accumulated_states": 268,
+      "new_states": 23,
+      "constraints": {
+        "comparisons": 968,
+        "groups": 268,
+        "numerical_rows_nested": false,
+        "semantic_constraints_accumulate": true,
+        "states": 268,
+        "status": "compiled_semantic_choices",
+        "total_constraints": 1505,
+        "witness_changes": []
+      },
+      "actual_margin": {
+        "comparisons": 968,
+        "minimum_exact": [
+          "0x1bb5bcfb8f7",
+          "0x20000000000000"
+        ],
+        "pass": true,
+        "unsafe_selected_states": []
+      },
+      "rounded_region": {
+        "groups": 268,
+        "head_l2_from_R": 0.09199548586504194,
+        "maximum_selected_group_belief_trust": 0.06459721836207331,
+        "objective_half_squared_norm_from_R": 0.004231584709772566,
+        "pass": true,
+        "radius_squared": 16,
+        "scope": "exact stored-word inequalities on this round selected alias groups",
+        "squared_norm_from_R": 0.008463169419545133,
+        "trust_radius": 1
+      },
+      "inner_compiler_diagnostic": {
+        "continuous_inner_primal_pass": true,
+        "diagnostic_only_not_primary_training_or_acceptance_gate": true,
+        "rounded_inner_primal_pass": true,
+        "solver_calls": 0,
+        "status": "completed",
+        "wider_actual_nonlinear_domain_not_claimed_identical_to_QCQP": true
+      },
+      "root_floor_pass": false,
+      "common_gate_pass": false,
+      "own_reach_negative_advantages": {
+        "independent": 4,
+        "learned": 4
+      },
+      "strata": {
+        "new128": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.007525583570302217,
+            "mean_root_delta_parent": 0.017102830401849314,
+            "root_below_floor": 4,
+            "root_below_initial_robust": 4,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 936,
+            "states_below_parent": 753,
+            "worlds": 128
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.00840487957063776,
+            "mean_root_delta_parent": 0.018414020336729432,
+            "root_below_floor": 4,
+            "root_below_initial_robust": 4,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 918,
+            "states_below_parent": 729,
+            "worlds": 128
+          }
+        },
+        "old33": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.011960822730359894,
+            "mean_root_delta_parent": 0.0589312491801486,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 243,
+            "states_below_parent": 136,
+            "worlds": 33
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.011148295342923146,
+            "mean_root_delta_parent": 0.057089592486709376,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 242,
+            "states_below_parent": 135,
+            "worlds": 33
+          }
+        }
+      },
+      "trainer": {
+        "cost": {
+          "Actor_calls": 0,
+          "completed_optimizer_steps": 2048,
+          "explicit_random_draws": 0,
+          "probe_autograd_backward_calls": 1,
+          "probe_head_forward_calls": 14,
+          "probe_numpy_forward_calls": 1,
+          "solver_calls": 0,
+          "training_backward_calls": 2048,
+          "training_head_forward_calls": 2089
+        },
+        "fixed_endpoint": {
+          "bytes": 1642,
+          "sha256": "8390593693fc88ce2435d7d98ee78dbea0076f834885141273e56476a05211d8"
+        },
+        "objective": "minimum head change from initial robust R subject to fixed semantic score comparisons",
+        "status": "completed",
+        "steps": 2048,
+        "wall_seconds": 10.178075192961842
+      },
+      "trainer_process_elapsed_seconds": 37.69347718032077
+    },
+    {
+      "round": 4,
+      "record_sha256": "502b7701c8b47ee1d16303042f24b4637b9c1c5afd1772eff7ed582ca926fa7b",
+      "candidate_sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+      "accumulated_states": 272,
+      "new_states": 4,
+      "constraints": {
+        "comparisons": 981,
+        "groups": 272,
+        "numerical_rows_nested": false,
+        "semantic_constraints_accumulate": true,
+        "states": 272,
+        "status": "compiled_semantic_choices",
+        "total_constraints": 1526,
+        "witness_changes": []
+      },
+      "actual_margin": {
+        "comparisons": 981,
+        "minimum_exact": [
+          "0x80598f067b",
+          "0x20000000000000"
+        ],
+        "pass": true,
+        "unsafe_selected_states": []
+      },
+      "rounded_region": {
+        "groups": 272,
+        "head_l2_from_R": 0.10302046395488376,
+        "maximum_selected_group_belief_trust": 0.03977140876878683,
+        "objective_half_squared_norm_from_R": 0.005306607996739752,
+        "pass": true,
+        "radius_squared": 16,
+        "scope": "exact stored-word inequalities on this round selected alias groups",
+        "squared_norm_from_R": 0.010613215993479504,
+        "trust_radius": 1
+      },
+      "inner_compiler_diagnostic": {
+        "continuous_inner_primal_pass": true,
+        "diagnostic_only_not_primary_training_or_acceptance_gate": true,
+        "rounded_inner_primal_pass": true,
+        "solver_calls": 0,
+        "status": "completed",
+        "wider_actual_nonlinear_domain_not_claimed_identical_to_QCQP": true
+      },
+      "root_floor_pass": true,
+      "common_gate_pass": true,
+      "own_reach_negative_advantages": {
+        "independent": 0,
+        "learned": 0
+      },
+      "strata": {
+        "new128": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.010805474590470031,
+            "mean_root_delta_parent": 0.02038272142201713,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 393,
+            "states_below_parent": 464,
+            "worlds": 128
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.011360224237698785,
+            "mean_root_delta_parent": 0.021369365003790455,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 384,
+            "states_below_parent": 451,
+            "worlds": 128
+          }
+        },
+        "old33": {
+          "independent": {
+            "mean_root_delta_initial_robust": 0.012339610609147773,
+            "mean_root_delta_parent": 0.059310037058936484,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 173,
+            "states_below_parent": 108,
+            "worlds": 33
+          },
+          "learned": {
+            "mean_root_delta_initial_robust": 0.011527083221711023,
+            "mean_root_delta_parent": 0.05746838036549726,
+            "root_below_floor": 0,
+            "root_below_initial_robust": 0,
+            "root_below_parent": 0,
+            "states_below_initial_robust": 156,
+            "states_below_parent": 91,
+            "worlds": 33
+          }
+        }
+      },
+      "trainer": {
+        "cost": {
+          "Actor_calls": 0,
+          "completed_optimizer_steps": 2048,
+          "explicit_random_draws": 0,
+          "probe_autograd_backward_calls": 1,
+          "probe_head_forward_calls": 14,
+          "probe_numpy_forward_calls": 1,
+          "solver_calls": 0,
+          "training_backward_calls": 2048,
+          "training_head_forward_calls": 2089
+        },
+        "fixed_endpoint": {
+          "bytes": 1644,
+          "sha256": "ab060e7131a3ee4c9c51a92f409a433931c6c9fb3c662cdff49c7bea5b0e1532"
+        },
+        "objective": "minimum head change from initial robust R subject to fixed semantic score comparisons",
+        "status": "completed",
+        "steps": 2048,
+        "wall_seconds": 8.004540388006717
+      },
+      "trainer_process_elapsed_seconds": 32.46915570506826
+    }
+  ],
+  "final": {
+    "candidate": "candidate_04/CANDIDATE_FROZEN.safetensors",
+    "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+    "stop_rule": "first_common_gate_pass",
+    "bad_roots_per_law": [
+      88,
+      18,
+      4,
+      0
+    ],
+    "bad_roots_denominator_per_law": 161,
+    "bad_root_law_pairs": [
+      176,
+      36,
+      8,
+      0
+    ],
+    "bad_root_law_pairs_denominator": 322,
+    "no_all_state_dominance_claim": true
+  },
+  "comparison": {
+    "BP4_minus_A3_design128_mean_root": [
+      -0.0026583279791618855,
+      -0.0027955096859027945
+    ],
+    "BP4_minus_A3_old33_mean_root": [
+      0.012339610609147773,
+      0.011527083221711023
+    ],
+    "computed_from_reported_float_summaries": true,
+    "exact_reduction_pending": true
+  },
+  "same_platform_A3_and_migration": {
+    "A3": {
+      "BP_FINALIZATION_sha256": "95bdf51ab78204947848a93d3c2252be7a140bf44bed6e8eac024cbb01cb5e90",
+      "candidate_sha256": "932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2",
+      "cost": {
+        "candidate_actor_calls": 71433,
+        "fresh_value_passes": 322,
+        "fresh_value_updates": 142866
+      },
+      "quality": {
+        "all_161_by_2_root_floors_pass": true,
+        "old33_nonroot_regressions_are_reported_not_suppressed": true,
+        "strata": {
+          "new128": {
+            "independent": {
+              "mean_root_delta_initial_robust": 0.013463802569631917,
+              "mean_root_delta_parent": 0.02304104940117901,
+              "root_below_floor": 0,
+              "root_below_initial_robust": 0,
+              "root_below_parent": 0,
+              "states_below_initial_robust": 308,
+              "states_below_parent": 399
+            },
+            "learned": {
+              "mean_root_delta_initial_robust": 0.014155733923601579,
+              "mean_root_delta_parent": 0.02416487468969325,
+              "root_below_floor": 0,
+              "root_below_initial_robust": 0,
+              "root_below_parent": 0,
+              "states_below_initial_robust": 298,
+              "states_below_parent": 384
+            }
+          },
+          "old33": {
+            "independent": {
+              "mean_root_delta_initial_robust": 0,
+              "mean_root_delta_parent": 0.04697042644978871,
+              "root_below_floor": 0,
+              "root_below_initial_robust": 0,
+              "root_below_parent": 0,
+              "states_below_initial_robust": 130,
+              "states_below_parent": 50
+            },
+            "learned": {
+              "mean_root_delta_initial_robust": 0,
+              "mean_root_delta_parent": 0.04594129714378623,
+              "root_below_floor": 0,
+              "root_below_initial_robust": 0,
+              "root_below_parent": 0,
+              "states_below_initial_robust": 128,
+              "states_below_parent": 48
+            }
+          }
+        }
+      },
+      "same_target_platform_original_Actor_and_exact_known_laws": true,
+      "selection_or_training_effect": false,
+      "source_A3_selected_before_this_BP_experiment": true,
+      "status": "completed"
+    },
+    "driver_metrics": {
+      "all_input_and_source_pins_unchanged": true,
+      "children_cpu_seconds": 57.582136,
+      "finalized_BP_selection_unchanged_by_direct_A3_tail": true,
+      "peak_sampled_own_directory_bytes": 84605731,
+      "process_cpu_seconds": 197.45295874,
+      "wall_seconds": 478.4707469101995
+    },
+    "migration": {
+      "BP_design_author_and_training_inputs_remain_blinded_to_that_challenge": true,
+      "absolute_tolerance_exact": 9.094947017729282e-13,
+      "cached_P_R_values_verified_by_full_exact_Bellman_substitution": true,
+      "complete_policy_action_mismatches": {
+        "parent": 0,
+        "robust_f32": 0
+      },
+      "cost": {
+        "all_action_edges_validated": 155240,
+        "baseline_actor_calls": 142866,
+        "baseline_residual_rows": 285732,
+        "candidate_F32_roundings": 0,
+        "candidate_actor_calls": 0,
+        "completed_optimizer_steps": 0,
+        "direct_representation_calls": 71433,
+        "execution_source_and_truth_byte_reads": 12,
+        "hidden_extractions": 71433,
+        "law_graphs_validated": 322,
+        "new_alpha": 0,
+        "new_entropy": 0,
+        "new_worlds": 0,
+        "original_Actor_AST_loads": 1,
+        "original_context_loads": 1,
+        "original_definition_file_reads_by_loader": 7,
+        "probe_autograd_backward_calls": 0,
+        "probe_head_forward_calls": 0,
+        "probe_numpy_forward_calls": 0,
+        "solver_calls": 0,
+        "training_backward_calls": 0,
+        "training_cost_exactly_known": true,
+        "training_head_forward_calls": 0,
+        "training_process_attempts": 0,
+        "truth_NPZ_container_loads": 1
+      },
+      "field_statistics": {
+        "direct_bank": {
+          "different_words": 240310,
+          "maximum_float_absolute_difference": 5.551115123125783e-16,
+          "pass": true,
+          "words": 642897
+        },
+        "direct_mass": {
+          "different_words": 934216,
+          "maximum_float_absolute_difference": 1.6653345369377348e-16,
+          "pass": true,
+          "words": 2357289
+        },
+        "hidden49": {
+          "different_words": 1301850,
+          "maximum_float_absolute_difference": 4.718447854656915e-16,
+          "pass": true,
+          "words": 3500217
+        },
+        "parent_q": {
+          "different_words": 154967,
+          "maximum_float_absolute_difference": 8.881784197001252e-16,
+          "pass": true,
+          "words": 428598
+        },
+        "robust_bank": {
+          "different_words": 240310,
+          "maximum_float_absolute_difference": 5.551115123125783e-16,
+          "pass": true,
+          "words": 642897
+        },
+        "robust_belief": {
+          "different_words": 21263,
+          "maximum_float_absolute_difference": 3.3306690738754696e-16,
+          "pass": true,
+          "words": 71433
+        },
+        "robust_f32_q": {
+          "different_words": 154125,
+          "maximum_float_absolute_difference": 6.661338147750939e-16,
+          "pass": true,
+          "words": 428598
+        },
+        "robust_logit": {
+          "different_words": 43542,
+          "maximum_float_absolute_difference": 1.3322676295501878e-15,
+          "pass": true,
+          "words": 71433
+        },
+        "robust_mass": {
+          "different_words": 934216,
+          "maximum_float_absolute_difference": 1.6653345369377348e-16,
+          "pass": true,
+          "words": 2357289
+        }
+      },
+      "new_baseline_value_DP": 0,
+      "pass": true,
+      "root_had_seen_latest_challenge_results_before_approving_migration_gate": true,
+      "same_numerical_platform_as_direct_source_experiment": false,
+      "train_H49": "original source-platform frozen stored H49, not recomputed target H49"
+    },
+    "result_sha256": "51a73606a5408ad5b2d416fa4c52ad0893569e09467d254d17b27f4cd9150c5d",
+    "status": "completed"
+  },
+  "cost": {
+    "total_original_Actor_calls": 500031,
+    "baseline_Actor": 142866,
+    "BP_candidate_Actor": 285732,
+    "A3_Actor": 71433,
+    "total_fresh_value_passes": 1610,
+    "total_fresh_value_updates": 714330,
+    "completed_optimizer_steps": 8192,
+    "training_backward_calls": 8192,
+    "probe_backward_calls": 4,
+    "solver_calls": 0,
+    "new_worlds": 0,
+    "new_entropy": 0,
+    "new_alpha": 0
+  },
+  "limitations": [
+    "No newly sampled test results used here.",
+    "A3 evaluation timing is not direct optimizer training timing on this platform.",
+    "Norm and quality are distinct objectives; no across-all-subsets dominance.",
+    "Raw finite failed rounds retained.",
+    "Independent saved-value validation and complete private archive preservation are still pending."
+  ]
+}

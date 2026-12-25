@@ -1,0 +1,59 @@
+    def declared_preparation(self):
+        records=self.lines("DOWNLOADS.jsonl",20);objects=self.cfg["public_objects"]
+        self.check(len(records)==20 and len(objects)==10,"ten complete original-cloud public GET pairs")
+        for i,p in enumerate(objects):
+            a,b=records[2*i:2*i+2]
+            need(a["event"]=="BEGIN" and b["event"]=="RETURN" and
+                a["ordinal"]==b["ordinal"]==i+1 and a["url"]==b["url"]==p["url"] and
+                a["local"]==b["local"]==p["local"] and a["expected"]==b["expected"]==p and
+                a["attempts"]==b["attempts"]==1 and a["automatic_retries"]==b["automatic_retries"]==0 and
+                b["status"]==200 and b["bytes"]==p["bytes"] and b["wall_seconds"]>=0,
+                "saved single-attempt public GET pair")
+            for field in ("sha256","git_blob"):
+                if field in p:need(b[field]==p[field],"saved public object identity")
+        self.check(self.costs["downloads"]=={"attempts":10,"completed":10,"completed_bytes":1000340605},
+            "ten complete original-cloud public objects")
+        self.check("cached_input_verification" not in self.costs and "private_setup_reference" not in self.costs,
+            "cloud accounting does not borrow desktop cached-preparation semantics")
+        install=self.j("INSTALL.json");report=self.j("PIP_REPORT.json");packages=self.cfg["dependency_versions"]
+        self.check(install["passed"] is True and install["returncode"]==0 and install["install_child_intent"]==1 and
+            install["global_environment_modified"] is False and install["dependency_resolution"] is False and
+            install["automatic_retries"]==0 and install["provider_torch_numpy_preserved"] is True and
+            install["versions_from_report"]==packages,"one successful isolated five-package install")
+        command=install["command"];target=install["target"]
+        self.check(isinstance(command,list) and len(command)>22 and command[0]==self.j("RUNTIME.json")["executable"] and
+            Path(target).name=="deps" and Path(target).is_absolute(),"retained interpreter and isolated dependency target")
+        base=["-m","pip","--isolated","--disable-pip-version-check","install","--no-input","--no-deps",
+            "--no-cache-dir","--only-binary=:all:","--progress-bar","off","--index-url","https://pypi.org/simple",
+            "--retries","0","--timeout","30","--target",target,"--report"]
+        need(command[1:1+len(base)]==base,"fixed isolated install flags")
+        report_path=command[1+len(base)]
+        need(Path(report_path).is_absolute() and Path(report_path).name=="PIP_REPORT.json","retained pip report destination")
+        suffix=command[2+len(base):];resume_disabled=suffix[:2]==["--resume-retries","0"]
+        if resume_disabled:suffix=suffix[2:]
+        need(suffix==[name+"=="+value for name,value in sorted(packages.items())],"exact five declared package versions")
+        installed=report["install"];observed={};wheels=[]
+        self.check(isinstance(installed,list) and len(installed)==5,"exact five wheel report rows")
+        for item in installed:
+            name=item["metadata"]["name"].lower().replace("_","-");version=item["metadata"]["version"]
+            need(name not in observed,"no duplicate wheel package")
+            observed[name]=version;download=item["download_info"];url=download["url"];u=urlparse(url)
+            digest=download["archive_info"]["hashes"]["sha256"]
+            need(u.scheme=="https" and u.hostname=="files.pythonhosted.org" and url.endswith(".whl") and
+                isinstance(digest,str) and len(digest)==64 and all(c in "0123456789abcdef" for c in digest),
+                "official wheel source and full SHA256")
+            wheels.append({"name":name,"version":version,"url":url,"sha256":digest})
+        self.check(observed==packages,"independent exact five package report join")
+        child=install["waited_child_rusage_delta"]
+        self.check(install["wall_seconds"]>=0 and install["supervisor_cpu_seconds"]>=0 and
+            child["user"]>=0 and child["system"]>=0,"saved install resource accounting")
+        self.preparation_summary={"public_GET_attempts":10,"public_object_payload_bytes":1000340605,
+            "public_GET_wall_seconds_sum":sum(records[2*i+1]["wall_seconds"] for i in range(10)),
+            "pip_child_intents":1,"pip_wall_seconds":install["wall_seconds"],
+            "pip_supervisor_CPU_within_worker_own_CPU":install["supervisor_cpu_seconds"],
+            "pip_waited_child_CPU_excluded_from_worker_own_CPU":child,
+            "pip_version":install["pip_version"],"pip_resume_retries_explicit_zero":resume_disabled,
+            "pip_resume_branch_bound_by_archived_public_support_source":True,
+            "pip_HTTP_redirect_wire_and_download_byte_counts_not_measured":True,
+            "five_actual_wheels":wheels,"provider_Torch_NumPy_reinstalled":False,
+            "desktop_failed_setup_costs_are_separate_historical_costs_not_zero":True}

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta-river-month-domain-semantic-exclusion-v1",
+  "source_file": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/wsp_automl_replay_preparation_v1/official/bench/fresh_data/river_tomorrow.csv",
+  "csv_bytes": 197600,
+  "csv_sha256": "3d1087e98a62e2b931f2f1c01acca26452a31555faf5021b30b31fd36a437190",
+  "total_rows": 2204,
+  "only_month_field_consulted": true,
+  "labels_or_prediction_metrics_consulted": false,
+  "month_counts": {
+    "7": 391,
+    "8": 465,
+    "9": 454,
+    "10": 473,
+    "11": 421
+  },
+  "exact_integer_domain_checks": [
+    {
+      "month": 7,
+      "rows": 391,
+      "two_hinge_real_semantics": 1,
+      "July_to_September_indicator": 1,
+      "equal": true
+    },
+    {
+      "month": 8,
+      "rows": 465,
+      "two_hinge_real_semantics": 1,
+      "July_to_September_indicator": 1,
+      "equal": true
+    },
+    {
+      "month": 9,
+      "rows": 454,
+      "two_hinge_real_semantics": 1,
+      "July_to_September_indicator": 1,
+      "equal": true
+    },
+    {
+      "month": 10,
+      "rows": 473,
+      "two_hinge_real_semantics": 0,
+      "July_to_September_indicator": 0,
+      "equal": true
+    },
+    {
+      "month": 11,
+      "rows": 421,
+      "two_hinge_real_semantics": 0,
+      "July_to_September_indicator": 0,
+      "equal": true
+    }
+  ],
+  "all_present_months_match_comment": true,
+  "whole_year_equivalence_claimed": false,
+  "new_weight_candidates": 0,
+  "new_model_forward_calls": 0,
+  "new_training_calls": 0,
+  "scan_and_proof_CPU_ns": 11847242,
+  "conclusion": "The Jul-Sep comment does not establish an in-domain defect for this fixed July-November dataset; no seasonal-weight candidate is created."
+}

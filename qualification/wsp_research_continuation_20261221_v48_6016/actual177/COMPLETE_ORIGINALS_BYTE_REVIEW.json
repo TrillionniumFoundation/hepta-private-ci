@@ -1,0 +1,58 @@
+{
+  "all_8_parts_and_500_chunks_verified_during_reassembly": true,
+  "array_file_totals": {
+    "candidate_ACTIONS.u8": {
+      "bytes": 76984,
+      "files": 177
+    },
+    "candidate_FORWARD.f64le": {
+      "bytes": 30793600,
+      "files": 177
+    },
+    "candidate_H48.f64le": {
+      "bytes": 29561856,
+      "files": 177
+    }
+  },
+  "byte_audit_failure_history_preserved": [
+    {
+      "original_tool": "WHOLE_BYTE_AUDIT_FIRST_TOOL_ORIGINAL.json",
+      "phase": "after exact whole SHA, before member extraction",
+      "reason": "Initial checker omitted the original PARENT_ARCHIVE_MEMBERS.json extra ZIP member."
+    },
+    {
+      "original_tool": "WHOLE_MEMBER_AUDIT_FIRST_CONTINUATION_TOOL_ORIGINAL.json",
+      "phase": "after all2491 original work bytes were written and SHA checked",
+      "reason": "Initial schema assertion assumed integer zero; actual frozen partial_streams field is the empty object {}. Original data unchanged."
+    }
+  ],
+  "extra_original_parent_manifest_bytes": 899466,
+  "final_byte_review_cpu_seconds": 0.657201978,
+  "final_byte_review_wall_seconds": 0.6615381429983245,
+  "new_Actor_H_forward_native_solver_DP_calls": 0,
+  "original_job_id": "1a296f39714-d253-253e",
+  "original_parent_receipt": {
+    "bytes": 904893,
+    "path": "/home/agent/wsp601614-iid17-closure-recovery-20261220-v1/selected_actual/PROCESS_RECEIPT.json",
+    "sha256": "3e5b4eb8aa3c0e804b41222aee772d4b7e1cb66162600b1c2a37748755572fa1"
+  },
+  "original_request_digest": "f16dd71ce4e3187de1904977a8924744d3871b960d66f023c23f1feeb1e1c240",
+  "raw_work_bytes": 65741896,
+  "restored_work": "/home/agent/wsp601614-post177-recovery-20261220-v1/whole_original/restored_work",
+  "schema": "wsp.sole177.complete-original-byte-recovery.v3",
+  "scientific_manifest_bytes": 65350361,
+  "scientific_manifest_files": 2488,
+  "scientific_partial_streams": {},
+  "source_version": "66306:62458774:32723568:1797828992287473761:1797828992287473761",
+  "success": true,
+  "whole_archive": {
+    "bytes": 32723568,
+    "file_id": "file_00000000b02c82128f497f315d7ebb25",
+    "library_file_id": "libfile_fde3_f-b3b463228e248191b9cdd24172be2769_8da960a3c0b48191a74898256d846263",
+    "path": "/home/agent/wsp601614-post177-recovery-20261220-v1/whole_original/Hepta_Sole_E6_Fixed177_Complete_Original_OUTPUTS_20261220.private.zip",
+    "sha256": "9e88158d8df3ad057a1ebaccff02de5b23053913a139187c275e623b78a3adfe",
+    "version": 0
+  },
+  "work_members_verified": 2491,
+  "zip_members": 2492
+}

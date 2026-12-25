@@ -1,0 +1,191 @@
+{
+  "cases_recorded": 32,
+  "cpu_seconds": 0.274803188,
+  "error": null,
+  "identity": {
+    "pid": 5,
+    "proc_start_ticks": "1845983"
+  },
+  "key": "wsp601614-semantic-sidecar-finite-qualification-20261220-v81",
+  "max_rss_kib": 36992,
+  "model_quality_or_NDU_qualified": false,
+  "native_owner_verified": false,
+  "original_global_budget_evaluated": false,
+  "qualification_completed": true,
+  "request": {
+    "bytes": 4830,
+    "sha256": "dc9d7fce26dd7dfd28beb8aeb9c8dba1b52ef7b821e6632212daef1aece82a9a"
+  },
+  "result": {
+    "actual_parent_constructed": false,
+    "actual_parent_forward_calls": 0,
+    "cases": [
+      {
+        "name": "F32_normal_subnormal_negative_word_lifts",
+        "passed": true
+      },
+      {
+        "name": "RN64_normal_tie_to_even",
+        "passed": true
+      },
+      {
+        "name": "RN64_signed_subnormal_ties",
+        "passed": true
+      },
+      {
+        "name": "RN64_smallest_normal_boundary",
+        "passed": true
+      },
+      {
+        "name": "RN64_overflow_rejected",
+        "passed": true
+      },
+      {
+        "name": "JSON_decimal_public_binary64",
+        "passed": true
+      },
+      {
+        "name": "JSON_public_overflow_rejected",
+        "passed": true
+      },
+      {
+        "name": "ten_word_sidecar_raw_binding",
+        "passed": true
+      },
+      {
+        "name": "sidecar_wrong_full_hash_rejected",
+        "passed": true
+      },
+      {
+        "name": "sidecar_parent_binding_rejected",
+        "passed": true
+      },
+      {
+        "name": "sidecar_cannot_inject_words_field",
+        "passed": true
+      },
+      {
+        "name": "fixed_zero_7_3f800000_rejected",
+        "passed": true
+      },
+      {
+        "name": "fixed_zero_7_80000000_rejected",
+        "passed": true
+      },
+      {
+        "name": "fixed_zero_8_3f800000_rejected",
+        "passed": true
+      },
+      {
+        "name": "fixed_zero_8_80000000_rejected",
+        "passed": true
+      },
+      {
+        "name": "nonfinite_7f800000_rejected",
+        "passed": true
+      },
+      {
+        "name": "nonfinite_7fc00000_rejected",
+        "passed": true
+      },
+      {
+        "name": "bool_shape_rejected",
+        "passed": true
+      },
+      {
+        "name": "sidecar_trailing_byte_rejected",
+        "passed": true
+      },
+      {
+        "name": "five_exact_causal_taps",
+        "passed": true
+      },
+      {
+        "name": "legal_READ_structural_zero_taps",
+        "passed": true
+      },
+      {
+        "name": "observation_chronology_rejected",
+        "passed": true
+      },
+      {
+        "name": "zero_residual_exact_q_and_parent_fields",
+        "passed": true
+      },
+      {
+        "name": "head_major_exact_residual_and_unchanged_actions",
+        "passed": true
+      },
+      {
+        "name": "producer_snapshot_isolated",
+        "passed": true
+      },
+      {
+        "name": "synthetic_complete_world_binding",
+        "passed": true
+      },
+      {
+        "name": "world_state_truncation_rejected",
+        "passed": true
+      },
+      {
+        "name": "world_missing_comparison_rejected",
+        "passed": true
+      },
+      {
+        "name": "actual_loaded_four_source_closure",
+        "passed": true
+      },
+      {
+        "name": "wrong_program_closure_rejected",
+        "passed": true
+      },
+      {
+        "name": "parent_complete_bytes_and_extracted_global_dependencies",
+        "passed": true
+      },
+      {
+        "name": "wrapper_source_has_one_parent_predict_call",
+        "passed": true
+      }
+    ],
+    "failed": 0,
+    "full_binder_or_tap_table_calls": 0,
+    "model_quality_or_NDU_qualified": false,
+    "native_owner_verified": false,
+    "numpy_imported": false,
+    "original_global_budget_evaluated": false,
+    "passed": 32,
+    "program_receipt": {
+      "files": [
+        {
+          "bytes": 7728,
+          "name": "artifact_binding.py",
+          "sha256": "3f0c232f962464009927b2f9a1e3d605c83138b3f04aca9cf04aaa1ddcda884a"
+        },
+        {
+          "bytes": 5627,
+          "name": "exact_words.py",
+          "sha256": "058a33dc6dac8bf07dcf184fde393b3e8bf05dff5ecb222572aaf5085296420d"
+        },
+        {
+          "bytes": 12374,
+          "name": "semantic_policy.py",
+          "sha256": "b02b0d42f0bf23fcefd3a35e946676099bd336f204a203c6c59c52b883c16bdb"
+        },
+        {
+          "bytes": 3624,
+          "name": "semantic_taps.py",
+          "sha256": "8d7324054d6b9f718c4b323e7f1d0d835c7ab9d69238d78806f30f32eb439b52"
+        }
+      ],
+      "import_identity_checks": 46,
+      "literal_checks": 7,
+      "live_original_code_checks": 43,
+      "native_owner_verified": false,
+      "sha256": "9504b90af0e78a8972dc3d5948e1ade93d733e38467fa2e1d40e3f9248559e29"
+    },
+    "real_parameter_candidates_created": 0
+  },
+  "wall_seconds": 1.087454243
+}

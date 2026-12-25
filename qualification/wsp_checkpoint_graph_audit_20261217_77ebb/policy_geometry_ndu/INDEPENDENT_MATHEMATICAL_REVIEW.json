@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.policy_geometry.independent_mathematical_review.v1",
+  "reviewer": "neuron_code_audit",
+  "status": "PASS_AFTER_SCOPE_CORRECTION",
+  "source_path": "policy_geometry_ndu/Policy_Regions_And_Monotone_NDU_20261217_ZH.md",
+  "original_sha256": "78174feeb4dae175c5e3d7a149b5c3bc23b06b59c34bcbe53205e0eb83ad9e2e",
+  "final_sha256": "3617b9ab3d313bb9823141f7c00767f3eb45b2b6c27b4564bcc5c8595c26bf1c",
+  "final_bytes": 9423,
+  "performed": "Paper/source review only; no numerical experiment, model execution or new data.",
+  "corrections": [
+    {
+      "severity": "required",
+      "original_issue": "Empty intersection of parent-continuation safe-action sets was described as making simultaneous full-policy value preservation impossible.",
+      "resolution": "Final section 5 limits impossibility to the conservative one-step sufficient inequalities. It explicitly allows downstream improvements to compensate a negative local parent advantage.",
+      "checked": true
+    },
+    {
+      "severity": "wording_precision",
+      "original_issue": "Any tie was said to preclude a positive radius, including ties between losing actions.",
+      "resolution": "Final section 2 restricts this to a winning action tied with a competitor whose score difference changes with theta; ties among losing actions are explicitly excluded.",
+      "checked": true
+    }
+  ],
+  "verified_claims": [
+    "With fixed augmented hidden h, orthogonal Q/Belief blocks yield score-difference Lipschitz constants sqrt(2)||h||, sqrt(5)/2||h||, ||h||, ||h|| and ||h||/2 for the five listed cases.",
+    "If every strict winner margin remains positive under ||delta theta||<min gap/L, all actions remain identical. With the same fixed complete DAG, legal actions, rewards and transition law, identical actions imply identical full values by reverse topological induction.",
+    "For additive reward DAGs, delta=A_parent(pi_new)+P_new delta and root delta=sum_s d_new(s) A_parent(s,pi_new(s)); d_new is state-arrival probability because paths cannot revisit a DAG state. Edge-dependent costs may be absorbed into conditional expected reward.",
+    "Nonnegative local parent advantage at every state is sufficient, not necessary, for full-policy nondecrease. A future improvement can compensate a local negative advantage.",
+    "A fixed coordinatewise nondecreasing recursion Phi on the same finite DAG with fixed terminal boundary preserves the safe-action induction. This does not imply additive occupancy decomposition for nonlinear NDU.",
+    "The scalar Q32 monotonicity reference remains conditional on its previously verified arithmetic domain. Rounding, clipping and zero discount allow plateaus; only weak monotonicity is claimed."
+  ],
+  "boundaries": [
+    "Fixed-hidden, Euclidean 196-head geometry; no guarantee for changing shared representation or transitions.",
+    "Real-score Lipschitz constants do not certify full floating-point execution without implementation error bounds.",
+    "Current PRICE-only NDU and ACT invariance remain fixed-input dependency claims, not future transaction-distribution claims.",
+    "Section 6 external paper claims were not independently researched in this mathematical review."
+  ],
+  "remaining_blocking_findings": []
+}

@@ -1,0 +1,167 @@
+{
+  "cases": [
+    {
+      "cemetery_mass": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "first_hit_mass": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "frontier": [
+        {
+          "continuation_value_delta": {
+            "denominator": "1",
+            "numerator": "2"
+          },
+          "first_hit_mass": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "left_action": 0,
+          "right_action": 1,
+          "root_contribution": {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          "state": 2
+        },
+        {
+          "continuation_value_delta": {
+            "denominator": "1",
+            "numerator": "-2"
+          },
+          "first_hit_mass": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "left_action": 0,
+          "right_action": 1,
+          "root_contribution": {
+            "denominator": "1",
+            "numerator": "-1"
+          },
+          "state": 3
+        }
+      ],
+      "interpretation": "Fixed-policy value attribution; not unique weight causation.",
+      "left_root": {
+        "denominator": "20",
+        "numerator": "19"
+      },
+      "name": "reconvergence_and_cancellation",
+      "new_neural_forward": 0,
+      "new_optimizer": 0,
+      "new_policy_value_dp_in_attributor": 0,
+      "new_shared_prefix_mass_updates": 3,
+      "new_world_sampling": 0,
+      "reconstructed_delta": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "right_root": {
+        "denominator": "20",
+        "numerator": "19"
+      },
+      "root_delta": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "saved_bellman_substitutions": 10,
+      "shared_terminal_mass": {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    },
+    {
+      "cemetery_mass": {
+        "denominator": "24",
+        "numerator": "13"
+      },
+      "first_hit_mass": {
+        "denominator": "24",
+        "numerator": "11"
+      },
+      "frontier": [
+        {
+          "continuation_value_delta": {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          "first_hit_mass": {
+            "denominator": "3",
+            "numerator": "1"
+          },
+          "left_action": 0,
+          "right_action": 1,
+          "root_contribution": {
+            "denominator": "3",
+            "numerator": "1"
+          },
+          "state": 1
+        },
+        {
+          "continuation_value_delta": {
+            "denominator": "1",
+            "numerator": "2"
+          },
+          "first_hit_mass": {
+            "denominator": "8",
+            "numerator": "1"
+          },
+          "left_action": 0,
+          "right_action": 1,
+          "root_contribution": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "state": 3
+        }
+      ],
+      "interpretation": "Fixed-policy value attribution; not unique weight causation.",
+      "left_root": {
+        "denominator": "120",
+        "numerator": "41"
+      },
+      "name": "subprobability_prefix",
+      "new_neural_forward": 0,
+      "new_optimizer": 0,
+      "new_policy_value_dp_in_attributor": 0,
+      "new_shared_prefix_mass_updates": 3,
+      "new_world_sampling": 0,
+      "reconstructed_delta": {
+        "denominator": "12",
+        "numerator": "7"
+      },
+      "right_root": {
+        "denominator": "40",
+        "numerator": "37"
+      },
+      "root_delta": {
+        "denominator": "12",
+        "numerator": "7"
+      },
+      "saved_bellman_substitutions": 8,
+      "shared_terminal_mass": {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    }
+  ],
+  "counts": {
+    "actual_checkpoint_reads": 0,
+    "actual_model_forwards": 0,
+    "actual_policy_value_dp": 0,
+    "entropy": 0,
+    "new_world_sampling": 0,
+    "synthetic_cases": 2,
+    "toy_backward_value_dp": 4,
+    "toy_path_enumeration_roots": 4,
+    "toy_path_recursive_calls": 18
+  },
+  "schema": "hepta.saved-policy-first-divergence.synthetic-controls.v1",
+  "scope": "Fixed designed mathematical controls only; no new Hepta quality evidence.",
+  "source_sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94",
+  "status": "PASS_TWO_EXACT_SYNTHETIC_CONTROLS"
+}

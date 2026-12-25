@@ -1,0 +1,36 @@
+{
+  "files": {
+    "launcher": {
+      "bytes": 2305,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_calibration_alpha_envelope_20261218/launch_once.py",
+      "sha256": "57e84bdaa7d118583336eb4e266b2fa0035247de6171d4606c43f1a63014ddc3"
+    },
+    "protocol": {
+      "bytes": 2198,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_calibration_alpha_envelope_20261218/PROTOCOL_FROZEN.json",
+      "sha256": "7bb58517f188426830832c9d4251ebb4662db7df0bc63adb5d832599b3e76a4e"
+    },
+    "python_executable": {
+      "bytes": 13363368,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "worker": {
+      "bytes": 8402,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_calibration_alpha_envelope_20261218/alpha_envelope.py",
+      "sha256": "9011a39c1fcd86b26f105d535985aba60f67196da09abe8f0b9024a1bec4d6df"
+    }
+  },
+  "invocation": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/601614ff46a5/research_tmp/pocket4_calibration_alpha_envelope_20261218/launch_once.py"
+  ],
+  "maximum_worker_runs": 1,
+  "schema": "hepta.pocket4.calibration-alpha-envelope.execution.v1",
+  "scope_note": "The alpha interval is a relaxation of the original unique closed-form optimal alpha condition; it is not permission to freely deploy another profile.",
+  "timeout_action": "SIGKILL of original child process group, then collect original result; no retry",
+  "wall_hard_seconds": 15
+}

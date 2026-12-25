@@ -1,0 +1,29 @@
+--- 588f31/src/mcp/runtime/request_audit.rs
++++ v81/src/mcp/runtime/request_audit.rs
+@@ -323,9 +323,17 @@
+ fn valid_tool(value: &str) -> bool {
+ 	!value.is_empty()
+ 		&& value.len() <= 64
+-		&& value
++		&& (value
+ 			.bytes()
+ 			.all(|byte| byte.is_ascii_lowercase() || byte == b'_')
++			// These registered canonical names are the only digit-bearing additions.
++			// Admission and retained-record reads share this exact grammar.
++			|| matches!(
++				value,
++				"weight_cohort3072_patch_v1"
++					| "weight_cohort3072_restore_v1"
++					| "weight_cohort3072_status_v1"
++			))
+ }
+ 
+ fn new_id() -> Result<String> {
+@@ -2291,3 +2299,7 @@
+ #[cfg(all(test, unix))]
+ #[path = "request_archive_capacity_tests.rs"]
+ mod capacity_tests;
++
++#[cfg(all(test, unix))]
++#[path = "request_audit_cohort3072_name_tests.rs"]
++mod cohort3072_name_compat_tests;

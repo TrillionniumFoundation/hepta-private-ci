@@ -1,0 +1,125 @@
+{
+  "original_protocol": {
+    "bytes": 5334,
+    "sha256": "dc0f22abfd3b5fd08d16cf226b80a3c250db9bf02f2a3684792d6cafbd90d806"
+  },
+  "projection_removes_machine_paths_only": true,
+  "protocol": {
+    "AS_bytes": 805306368,
+    "A_result_sha256": "af47ff4ac7e17634d2174a19cfd6b5954e16224589430a63856f7f77d4482424",
+    "CPU_soft_hard": [
+      15,
+      16
+    ],
+    "automatic_retry": false,
+    "external_timeout_seconds": 35,
+    "input_byte_budget": 4194304,
+    "inputs": {
+      "A_ACCEPTANCE.json": {
+        "bytes": 530,
+        "sha256": "24b4de448ec0951eafe7b3b7cad8793f848d0fe5b9e47dd5665a01e73180454d"
+      },
+      "A_RESULT.json": {
+        "bytes": 6864,
+        "sha256": "af47ff4ac7e17634d2174a19cfd6b5954e16224589430a63856f7f77d4482424"
+      },
+      "axis": {
+        "bytes": 553248,
+        "sha256": "16b76a582473747eba76a7e3ce83e14f83c8dc740a0772bec5ae6bde72b0358b"
+      },
+      "hidden": {
+        "bytes": 474624,
+        "sha256": "4cc2b59d04708f75723c26972b8aa664d8d8ebc0deecad071d64eddf731bf54f"
+      },
+      "naive": {
+        "bytes": 1568,
+        "sha256": "b0fe4d986a25855e0f4b6a3476037379b6d47fa329c04b7e3fd8beb45dedc406"
+      },
+      "parent": {
+        "bytes": 1568,
+        "sha256": "f51f30195db1ed5d3fe5cc9903889ae67948ae2c33e58be3a71048ff49ee0033"
+      },
+      "producer_source": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "profile": {
+        "bytes": 1547,
+        "sha256": "184e362b2f4514bbf97f27f2ca5b90d91ed812b68c5f2e65012201d5be8beba8"
+      },
+      "robust": {
+        "bytes": 1568,
+        "sha256": "97e6c135453906497d866a6f4df9b7b0dd0ec19c2768edd7a12e8e1379bffdd9"
+      },
+      "scores": {
+        "bytes": 59328,
+        "sha256": "5d10071927b90722251e966aa9d00102a9dd1e6bb9904d593656c5b168cc4854"
+      }
+    },
+    "must_have_actual_exit_zero_final_stdout_and_matching_RESULT": true,
+    "naive_calls": 1236,
+    "negative_control_only": "naive",
+    "nice": 15,
+    "no_encoder_or_new_world_or_PMF_or_gradient_or_production_writes": true,
+    "original_parent_squared_radius": "7473634191514381335401/18889465931478580854784",
+    "output_file_cap": 4194304,
+    "output_total_cap": 8388608,
+    "parent_calls": 1236,
+    "producer_identities": {
+      "cached_out_AST_sha256": "72adaeb10c980443a8abc8bd3bb25cb8c079c80c8b8ac35664d24d81ed52f620",
+      "complete_cached_block_AST_sha256": "d729d06a242db342ba6dd422a93ac46d1d5f072ef7b26513d6648585539effc3",
+      "full_Q_and_sigmoid_AST_preserved": true,
+      "hidden_reconstruction": false,
+      "original_out_AST_sha256": "e1228b21d608a6279607a4b0f0bc84566e806fa9457aaea26bc9223cb3ae5793",
+      "original_predict_AST_sha256": "5b1ce4db576997beac13f131fb7b0de6c75af3627feada34b36ebf89dd75fac2",
+      "source_sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "resource_choice": "Original ROG profile for full saved parent Q6 reproduction; no claim Colab generally unavailable.",
+    "robust_calls": 1236,
+    "runtime_hash_cap_separate": 268435456,
+    "runtime_import_IO_not_in_hash_counter": true,
+    "schema": "root-b49-storage32-producer-frozen-v95",
+    "single_CPU": true,
+    "source_helper_AST_unchanged": {
+      "budget": true,
+      "need": true,
+      "read_bound": true,
+      "save": true,
+      "version": true
+    },
+    "sources": {
+      "PRODUCER_METHOD_PREFROZEN_ZH.md": {
+        "bytes": 2294,
+        "sha256": "a48e85352d91dcde0f313b3d4848bb257356ea8575ff3e2f46504d4cd22822ee"
+      },
+      "cached_program.py": {
+        "bytes": 5120,
+        "sha256": "6d2216dbdaa6ff685d496b1a99874f13a10ef77672490219c809eea63ad2b262"
+      },
+      "export_inputs.py": {
+        "bytes": 253,
+        "sha256": "9df4c4e7712c3353d59c74dbbacad8504c33072ae65e66ddc273e6d7b1ef0ce6"
+      },
+      "numeric_profile.py": {
+        "bytes": 3388,
+        "sha256": "a4217ef8e2b3802242cdc66ab446438d764a1c382bf698d02c92859e0f8ee6c8"
+      },
+      "validate_storage32_producer_once_v1.py": {
+        "bytes": 12044,
+        "sha256": "6b1bb858fc3c7c6a9a1343bf2fe6f9fe0af2e4b32fd199f8b20e167a92779611"
+      }
+    },
+    "storage_scope": "49 exact RN32 words widened to F64; protected147 original F64; original cached F64 head",
+    "thread_variables": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS",
+      "BLIS_NUM_THREADS"
+    ],
+    "total_head_calls": 3708,
+    "wall_alarm_seconds": 30
+  },
+  "reproduction_requires_same_private_original_inputs": true
+}

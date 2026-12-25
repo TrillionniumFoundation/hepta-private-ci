@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.pocket-parent-temporal-scope.static-review.v1",
+  "reviewer": "wsp_literature",
+  "status": "PASS_FOR_CONDITIONAL_SOURCE_BOUND_ROW_EXCLUSION_ONLY",
+  "report_sha256": "183c5dffa304d9f723d2c2b7daa946abf90567b89a0aca7b6e598f791d3161fc",
+  "worker_sha256": "19c0e5faf1bb40a12accb1940491ae75deb4def0e9e325ee5e529dc60580afaf",
+  "protocol_sha256": "2b684633d327f367776311cefee60883cc96dfe42850c9e7ea3c65541fafa31f",
+  "saved_result_sha256": "98f0429dae673a81247123feb87124081ab809261be19ecfc5b41e4b638b4877",
+  "inputs_read_and_byte_hashed": [
+    {"path": "inputs/parent_candidate.json", "bytes": 15726, "sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"},
+    {"path": "inputs/dataset.py", "bytes": 6958, "sha256": "c5e303be8d4aae6aa62f06fc8c571d6f497e2d46a3cf3a8f9687fea73b2a90b3"},
+    {"path": "inputs/train.py", "bytes": 9945, "sha256": "67fa9638278ec899afc7df6547539ffbae1f42df6619d6763362e2c7d5c4a7df"},
+    {"path": "inputs/OBSERVED_SAMPLE_INDEX.json", "bytes": 70409, "sha256": "3b9ca6b4b52dd285836f226d1bcc14c85cf37494fc045fb9e19c32ed480d8d0b"}
+  ],
+  "static_findings": [
+    "Both source byte hashes equal the original parent manifest source_sha256 entries. The later dataset source is not substituted.",
+    "rows_for_training rejects anchor + 1000*horizon > cutoff before constructing a row. HORIZONS is exactly (300, 900); hence every admitted row has anchor <= cutoff - 300000.",
+    "Deduplication, chronological sorting, last-64 truncation and adjacent minibatch slicing select only subsets. The 16 saved optimizer steps and 19 scored rows therefore do not bypass the original temporal predicate.",
+    "The metadata worker checks every saved anchor and supported horizon, checks unique sample_id values, and preserves both original ineligible-window flags. Its 62 exclusions and numerical summaries are saved results, not a new execution by this reviewer.",
+    "train.py uses digest(dataset) for dataset_id and separately sha_file(dataset_path) for the configuration file identity. The report correctly does not identify dataset_id as the raw file SHA.",
+    "The report makes the manifest/source execution assumption explicit and does not treat post-run source hashes as measured execution attestation.",
+    "The report preserves missing raw dataset bytes, upstream exposure and feature-collision limitations, analyst exposure, two-job sampling and the absence of independent future evaluation for the later child. Source-bound row exclusion does not imply any of these stronger properties."
+  ],
+  "blocking_findings": [],
+  "review_execution_counts": {
+    "original_metadata_worker_reruns": 0,
+    "training_selector_executions": 0,
+    "model_forwards": 0,
+    "backward_or_optimizer": 0,
+    "Actor_or_value_DP": 0,
+    "new_samples_or_weight_edits": 0
+  },
+  "scope": "Static review of the full report, original dataset/train sources, audit worker, protocol and saved result summary, plus byte-identity reads. No numerical audit script or model was executed."
+}

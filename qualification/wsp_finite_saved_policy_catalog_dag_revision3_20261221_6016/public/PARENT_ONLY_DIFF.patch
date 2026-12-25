@@ -1,0 +1,48 @@
+--- V2/run_once.py
++++ V3/run_once.py
+@@ -122,6 +122,19 @@
+          protocol["expected_child_profile"]["affinity"] == envelope["child_limits"]["affinity"] and
+          protocol["expected_child_profile"]["nice"] == envelope["child_limits"]["nice"],
+          "profile agrees with actual preexec limits")
++    # Check inherited hard limits before any new claim or Popen attempt.
++    for resource_name in ("cpu", "as", "fsize", "nofile"):
++        parent_pair = envelope["parent_limits"][resource_name]
++        child_pair = envelope["child_limits"][resource_name]
++        need(len(parent_pair) == len(child_pair) == 2 and
++             all(type(v) is int and v > 0 for v in parent_pair + child_pair) and
++             child_pair[0] <= child_pair[1] <= parent_pair[1],
++             "child hard limit must not exceed inherited parent hard: " + resource_name)
++    need(set(envelope["child_limits"]["affinity"]) <= set(envelope["parent_limits"]["affinity"]) and
++         envelope["child_limits"]["nice"] >= envelope["parent_limits"]["nice"],
++         "no affinity or priority expansion")
++    for pin in envelope["prior_failure_pins"]:
++        read_pin(pin)
+     need(str(Path(sys.executable).resolve()) == envelope["interpreter"]["path"],
+          "actual frozen interpreter path")
+     read_pin(envelope["interpreter"])
+@@ -131,6 +144,7 @@
+     frozen_pins = [envelope["protocol"], envelope["parent_source"], envelope["entry_source"]]
+     frozen_pins.extend(protocol["sources"])
+     frozen_pins.extend(protocol["inputs"].values())
++    frozen_pins.extend(envelope["prior_failure_pins"])
+     before_pins = []
+     for pin in frozen_pins:
+         read_pin(pin)
+@@ -207,7 +221,7 @@
+         receipt["child_usage_after"] = usage_dict(after)
+         receipt["waited_child_rusage_user_seconds"] = after.ru_utime - child_before.ru_utime
+         receipt["waited_child_rusage_system_seconds"] = after.ru_stime - child_before.ru_stime
+-        receipt["child_cpu_measurement"] = "Popen.wait plus RUSAGE_CHILDREN before/after delta; no explicit wait4 call"
++        receipt["child_cpu_measurement"] = "RUSAGE_CHILDREN before/after delta; Popen constructor may internally wait on preexec failure; external Popen.wait only after constructor returns; no explicit wait4 call"
+     try:
+         for pin in frozen_pins:
+             read_pin(pin)
+@@ -267,6 +281,8 @@
+             target.writestr("frozen/source/" + pin["module"] + ".py", read_pin(pin))
+         for name, pin in protocol["inputs"].items():
+             target.writestr("frozen/inputs/" + name, read_pin(pin))
++        for pin in envelope["prior_failure_pins"]:
++            target.writestr("frozen/prior/" + pin["name"], read_pin(pin))
+     archive_pin = file_pin(archive, envelope["retention_limits"]["archive_bytes"])
+     save_new(root / "ARCHIVE_RECEIPT.json", {"archive": {"path": "OUTPUTS.zip", **archive_pin},
+         "complete_original_inputs_and_sources_included": True,

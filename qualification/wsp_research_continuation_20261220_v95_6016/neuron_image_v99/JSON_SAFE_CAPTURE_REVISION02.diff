@@ -1,0 +1,28 @@
+--- revision01/diagnose_images.py
++++ revision02/diagnose_images.py
+@@ -151,8 +151,23 @@
+             if event == 'exception' and name in ('inventory', 'file_identity') and trace_state['first_exception'] is None:
+                 typ, exc, unused_tb = arg
+                 item = {'function': name, 'line_number': frame.f_lineno, 'error': err(exc)}
+-                for key in ('line', 'parts', 'path', 'major', 'minor'):
+-                    if key in loc: item[key] = loc[key]
++                for key in ('line', 'path'):
++                    if key in loc:
++                        item[key] = loc[key] if type(loc[key]) is str else {'unexpected_type': type(loc[key]).__name__}
++                for key in ('major', 'minor'):
++                    if key in loc:
++                        item[key] = loc[key] if type(loc[key]) is int else {'unexpected_type': type(loc[key]).__name__}
++                if 'parts' in loc:
++                    parts = loc['parts']
++                    if type(parts) is list and all(type(x) is str for x in parts):
++                        item['parts'] = parts
++                    elif type(parts) is list and all(type(x) is bytes for x in parts):
++                        # Before line parsing, this same original local holds raw
++                        # proc-read chunks. Never place bytes directly in JSON.
++                        item['parts_before_line_parse'] = [
++                            {'bytes': len(x), 'sha256': hashlib.sha256(x).hexdigest()} for x in parts]
++                    else:
++                        item['parts_unexpected_type'] = type(parts).__name__
+                 for key in ('info', 'before', 'after'):
+                     if key in loc and isinstance(loc[key], os.stat_result): item[key] = stat_record(loc[key])
+                 trace_state['first_exception'] = item

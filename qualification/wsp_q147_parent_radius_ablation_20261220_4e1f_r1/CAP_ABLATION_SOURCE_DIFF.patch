@@ -1,0 +1,60 @@
+--- reference_cap/q147_projection.py
++++ original_radius4/q147_projection.py
+@@ -18,8 +18,10 @@
+     raise ValueError('F64 inward square-root enclosure failed')
+ def compile_fixed(np,jc,p,theta0,selected):
+     parent=list(map(jc.frac,p['parent']));reference=list(map(jc.frac,p['reference']));base=list(map(jc.frac,theta0))
+-    cap2=sum(((a-b)**2 for a,b in zip(reference,parent)),F(0));bnorm2=sum(((a-b)**2 for a,b in zip(base[147:],parent[147:])),F(0));r2=cap2-bnorm2
+-    need(cap2==F(selected['total_head_cap_squared_exact']) and r2==F(selected['Q_radius_squared_exact']),'Screen norm cap binding changed')
++    reference_cap2=sum(((a-b)**2 for a,b in zip(reference,parent)),F(0));bnorm2=sum(((a-b)**2 for a,b in zip(base[147:],parent[147:])),F(0));reference_r2=reference_cap2-bnorm2
++    cap2=jc.HEAD_RADIUS_SQUARED;r2=cap2-bnorm2
++    need(reference_cap2==F(selected['total_head_cap_squared_exact']) and reference_r2==F(selected['Q_radius_squared_exact']),'Original screen/target norm identity changed')
++    need(cap2==F(16) and r2>0,'Original parent radius4 Q ball')
+     extra=selected['selected']['extra_comparisons'];specs=list(p['rows'])+extra;A=np.zeros((len(specs),147),dtype=np.float64);rhs=np.empty(len(specs));cache={};trust_min=F(1)
+     db=[a-b for a,b in zip(base[147:],reference[147:])]
+     for gi,center in enumerate(p['centers']):
+@@ -41,7 +43,7 @@
+     start_slack=A@x0-rhs;need(float(np.min(start_slack[:len(p['rows'])]))>=0,'Frozen R3 old-constraint linearization inconsistent')
+     need(float(np.linalg.norm(x0))<radius,'Inward ball excludes verified R3 start')
+     augmented=dict(p);augmented['rows']=specs
+-    info={'original_comparisons':len(p['rows']),'extra_comparisons':len(extra),'all_comparisons':len(specs),'zero_coefficient_rows':int(np.sum(zero)),'Q_radius_squared_exact':str(r2),'numeric_inward_radius':radius,'head_cap_squared_exact':str(cap2),'fixed_Belief_norm_squared_exact':str(bnorm2),'fixed_Belief_minimum_trust_slack_exact':str(trust_min),'R3_original_tightened_minimum_float_slack':float(np.min(start_slack[:len(p['rows'])])),'R3_extra_tightened_minimum_float_slack':float(np.min(start_slack[len(p['rows']):])),'rhs_upward_guard_exact':str(GUARD),'ball_shrink_exact':str(BALL_SHRINK)}
++    info={'original_comparisons':len(p['rows']),'extra_comparisons':len(extra),'all_comparisons':len(specs),'zero_coefficient_rows':int(np.sum(zero)),'Q_radius_squared_exact':str(r2),'numeric_inward_radius':radius,'head_cap_squared_exact':str(cap2),'reference_head_cap_squared_exact':str(reference_cap2),'additional_reference_head_cap_retained':False,'fixed_Belief_norm_squared_exact':str(bnorm2),'fixed_Belief_minimum_trust_slack_exact':str(trust_min),'R3_original_tightened_minimum_float_slack':float(np.min(start_slack[:len(p['rows'])])),'R3_extra_tightened_minimum_float_slack':float(np.min(start_slack[len(p['rows']):])),'rhs_upward_guard_exact':str(GUARD),'ball_shrink_exact':str(BALL_SHRINK)}
+     return A,rhs,norm2,radius,x0,augmented,info
+ def project_once(np,A,rhs,norm2,radius,x0,private,cost):
+     cost['geometric_projection_solver_calls']+=1
+--- reference_cap/run_value_construction.py
++++ original_radius4/run_value_construction.py
+@@ -88,6 +88,8 @@
+                        'reference_advantage_diagnostic_wall_seconds':7.24831290200018,
+                        'screen_wall_seconds':protocol['screen_wall_seconds_charged'],
+                        'numeric_profile_preparation_tool_wall_seconds':3.890955385}}
++    result['ablation']={'factor':'remove only additional reference total-head norm cap; retain original parent radius4','baseline_result_sha256':'302e2ad963fa8481a033c841ddd1af92b453c2196b9a3b1ff448f3b52c6df4da','same_target_same_path_same_R3_start':True,'previous_iterate_or_corrections_reused':False,'post_exposure_not_blind':True,'reference_norm_indicator_is_report_only':True}
++    result['history'].update(prior_Dykstra_constructor_calls_not_erased=1,prior_rejected_constructor_wall_seconds=56.7273213339995,prior_saved_weight_bound_wall_seconds=2.123200285001076,shared_screen_executed_again=False)
+     budget=Budget(360.0-protocol['screen_wall_seconds_charged']);phase='preflight';replay=None;exact=None;proposal=None
+     try:
+         budget.begin('preflight_and_runtime_binding',20)
+@@ -133,10 +135,10 @@
+             write_json(private/'EXACT_CHECK.private.json',exact)
+             result['exact_check']={k:v for k,v in exact.items() if k not in ('negative_constraint_indices',)}
+             result['exact_check']['negative_constraint_count']=len(exact['negative_constraint_indices'])
+-            budget.end('passed' if exact['primal_pass'] and exact['reference_objective_not_exceeded_exact'] else 'rejected')
+-            if not (exact['primal_pass'] and exact['reference_objective_not_exceeded_exact']):
++            budget.end('passed' if exact['primal_pass'] else 'rejected')
++            if not (exact['primal_pass']):
+                 result['status']='FROZEN_CANDIDATE_EXACT_GATE_REJECTED'
+-                result['blocker']='The unique saved F64 candidate failed the original exact constraints or reference-centered head norm cap; original Actor was not executed.'
++                result['blocker']='The unique saved F64 candidate failed the original exact comparisons, trust or parent radius4 constraints; original Actor was not executed.'
+             else:
+                 phase='one_original_Actor_and_66_law_validation';budget.begin(phase,90)
+                 replay=replay_once(np,args.r3_root,candidate,selected,p['centers'],private,cost)
+@@ -160,8 +162,8 @@
+         result['runtime']={'wall_seconds':wall,'cpu_seconds':time.process_time()-cpu,'max_rss_KiB_linux':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                            'screen_plus_constructor_wall_seconds':protocol['screen_wall_seconds_charged']+wall,'frozen_total_scientific_wall_budget_seconds':360,
+                            'stages':budget.rows,'whole_solve_closed_form_claimed':False,'new_solver_is_iterative_geometric_projection':True}
+-        result['history']['R1_R2_R3_diagnostic_screen_constructor_wall_seconds']=317.3430458769999+7.24831290200018+protocol['screen_wall_seconds_charged']+wall
+-        result['scope']='Exposed frozen Joint196 design only: 33 worlds, 13452 states, two fixed laws each. Q-only attribution is R3 to this candidate, with R3 Belief49 fixed. No fresh OOS, live Trader, frozen2288 repair, or newly defined global NDU claim.'
++        result['history']['all_recorded_scientific_event_wall_seconds']=317.3430458769999+7.24831290200018+protocol['screen_wall_seconds_charged']+56.7273213339995+2.123200285001076+wall
++        result['scope']='Exposed frozen Joint196 design only: 33 worlds, 13452 states, two fixed laws each. Q-only attribution is R3 to this candidate, with R3 Belief49 fixed. Post-exposure single-factor removal of the additional reference norm cap retains original parent radius4. No fresh OOS, live Trader, frozen2288 repair, or newly defined global NDU claim.'
+         result['failure_scope']='Any rejection concerns this one selected target, fixed Belief, conservative inequalities, path choice, head cap and budget; it is not global nonexistence.'
+         write_json(public/'RESULT.json',result)
+         print(json.dumps({'status':result['status'],'accepted':result['accepted'],'cost':cost,'wall_seconds':wall,'result_sha256':identity(public/'RESULT.json')['sha256']},sort_keys=True),flush=True)

@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v6 wsp_dependency_closure_v1
+exports(wsp_dependency_closure)
+fn wsp_dependency_closure(graph:u64,seeds:u8) -> (u8) effects(trap) entry(entry)
+block entry(graph:u64,seeds:u8)
+  initial:u64 = int.cast(seeds) {"mode":"wrap"}
+  zero_round:u64 = const() {"value":0}
+  jump outer(graph,initial,zero_round)
+block outer(g0:u64,seen0:u64,round0:u64)
+  limit0:u64 = const() {"value":8}
+  more0:bool = compare.lt(round0,limit0)
+  zero_index:u64 = const() {"value":0}
+  branch more0 inner(g0,seen0,seen0,zero_index,round0) finish(seen0)
+block inner(g1:u64,old1:u64,seen1:u64,index1:u64,round1:u64)
+  limit1:u64 = const() {"value":8}
+  more1:bool = compare.lt(index1,limit1)
+  branch more1 step(g1,old1,seen1,index1,round1) check(g1,old1,seen1,round1)
+block step(g2:u64,old2:u64,seen2:u64,index2:u64,round2:u64)
+  one2:u64 = const() {"value":1}
+  zero2:u64 = const() {"value":0}
+  eight2:u64 = const() {"value":8}
+  mask2:u64 = const() {"value":255}
+  bit2:u64 = int.shl.checked(one2,index2)
+  active_bits2:u64 = bit.and(old2,bit2)
+  active2:bool = compare.ne(active_bits2,zero2)
+  shift2:u64 = int.mul.checked(index2,eight2)
+  shifted2:u64 = int.shr.checked(g2,shift2)
+  row2:u64 = bit.and(shifted2,mask2)
+  add2:u64 = select(active2,row2,zero2)
+  next_seen2:u64 = bit.or(seen2,add2)
+  next_index2:u64 = int.add.checked(index2,one2)
+  jump inner(g2,old2,next_seen2,next_index2,round2)
+block check(g3:u64,old3:u64,seen3:u64,round3:u64)
+  same3:bool = compare.eq(old3,seen3)
+  one3:u64 = const() {"value":1}
+  next_round3:u64 = int.add.checked(round3,one3)
+  branch same3 finish(seen3) outer(g3,seen3,next_round3)
+block finish(seen4:u64)
+  answer4:u8 = int.cast(seen4) {"mode":"wrap"}
+  ret(answer4)
+end
+

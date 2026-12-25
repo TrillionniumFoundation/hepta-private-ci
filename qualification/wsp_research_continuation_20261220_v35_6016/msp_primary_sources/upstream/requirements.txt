@@ -1,0 +1,45 @@
+# Python packages imported by the code in this repository.
+#
+# The two-stage check also needs software that pip cannot install. It needs
+# Apptainer 1.5.3 or bubblewrap, and Linux user and network namespaces, so
+# that each candidate process runs in its own network namespace with loopback
+# only.
+#
+# Most Track B runs used a Python 3.11 environment with the versions pinned
+# below. B-G04, B-J04 and B-R04 name a second interpreter, a conda Python 3.13
+# with a CUDA 13 build of PyTorch. Its versions at run time are not recorded
+# in this release, and a comment in msp_bench/check/cold_worker.py refers to
+# PyTorch 2.11.
+
+torch==2.5.1
+torchvision==0.20.1
+transformers==5.3.0
+numpy==1.26.4
+scipy==1.17.1
+safetensors==0.7.0
+pillow==12.1.1
+
+# Read by msp_bench/check/settings.py, which is new in this release.
+PyYAML>=6.0
+
+# Imported by Track A task and preparation scripts that ran in separate task
+# environments. Their versions are not recorded in this release.
+huggingface_hub
+pyarrow
+open_clip_torch
+torchgeo
+tifffile
+fsspec
+aiohttp
+soundfile
+opencv-python-headless
+
+# Needed only by the figure scripts in figures/.
+matplotlib
+
+# Optional packages, left commented out. nvidia-ml-py is needed on the host
+# only to resolve MIG devices. chgnet 0.3.0 is needed only for the CHGNet
+# geometry exception in msp_bench/check/audit_zero_grad.py, which no
+# MSP-Bench v1 task uses.
+# nvidia-ml-py
+# chgnet==0.3.0

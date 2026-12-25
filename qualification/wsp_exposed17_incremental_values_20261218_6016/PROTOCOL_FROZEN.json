@@ -1,0 +1,95 @@
+{
+  "acceptance": "All 19160 exact rational reference equalities and all applicable root-disjoint-D invariance checks, plus all byte/shape/legal/DAG/resource gates",
+  "algorithm": "D is every complete policy action difference; A is reverse positive-support closure of D under the new fixed policy; original exact one-row backup only on A in descending fixed topological index; baseline Fraction reuse outside A",
+  "all_inputs_previously_exposed": true,
+  "baseline_arm": "matched_bp4_f32",
+  "baseline_semantics": "Original core stored binary64 words converted to exact Fraction, exact per-row probability renormalization, continuation fees inside the original expectation, terminal actions 0/4/5",
+  "counts_separate": [
+    "source/input hash checks",
+    "all action graph validation",
+    "positive support traversal",
+    "old/new action comparison",
+    "affected state backups",
+    "outside values reused",
+    "exact saved value comparisons"
+  ],
+  "expected_law_cases": 44,
+  "expected_reference_values": 19160,
+  "expected_unique_policies": 22,
+  "expected_worlds": 17,
+  "failed_run_policy": "Preserve all partial outputs and original exit. Do not run complete DP or tune/retry a scientific endpoint after any mismatch or budget failure.",
+  "input_file_bytes": 2500518,
+  "input_files": 86,
+  "input_manifest_sha256": "6b0f598ecd898b286580659e77ec6aef2e811e1d724ad60ad3fe5e837dc78522",
+  "known_source_reuse": "The original fixed_value_core.py prepare_law and _row are reused unchanged; original evaluate and verify_baseline are replaced by rejecting guards in memory. This tests incremental scheduling and reuse, not an independent rederivation of the one-step law.",
+  "law_order": [
+    "independent",
+    "learned"
+  ],
+  "limits": {
+    "parent_AS_bytes": 134217728,
+    "parent_CPU_soft_hard_seconds": [
+      2,
+      2
+    ],
+    "post_kill_collection_seconds": 2,
+    "wall_seconds_from_launcher_entry": 60,
+    "worker_AS_bytes": 268435456,
+    "worker_CPU_cores": 1,
+    "worker_CPU_soft_hard_seconds": [
+      30,
+      30
+    ],
+    "worker_FSIZE_bytes": 16777216,
+    "worker_NOFILE": 64
+  },
+  "maximum_incremental_state_backups": 19160,
+  "maximum_scientific_worker_launches": 1,
+  "native_value_execution_claim": false,
+  "new_Actor": 0,
+  "new_backward": 0,
+  "new_baseline_residual_passes": 0,
+  "new_entropy": 0,
+  "new_full_DP_calls": 0,
+  "new_head": 0,
+  "new_holdout_claim": false,
+  "new_model_forwards": 0,
+  "new_native": 0,
+  "new_optimizer": 0,
+  "new_policy_construction": 0,
+  "new_weight_edit": 0,
+  "new_worlds": 0,
+  "purpose": "Single independent incremental implementation replay against already saved exact graph-policy values; no new model quality or promotion",
+  "quality_or_promotion_claim": false,
+  "rational_bit_cap": 32768,
+  "read_order": "All bytes SHA checked before use; all 44 reconstructed vectors and affected overlays frozen before decoding the 44 new-policy reference value files",
+  "schema": "hepta.incremental17.protocol.v1",
+  "sources": [
+    {
+      "bytes": 21212,
+      "path": "source/incremental_worker.py",
+      "sha256": "9a373ea10f96f46a91983bdc875b40cf87d3325dff44911555461a0b39a32eee"
+    },
+    {
+      "bytes": 7538,
+      "path": "source/incremental_io.py",
+      "sha256": "30decf58c399192c446db750a15008a607cc05254db08a3247bf2dee7ec598ad"
+    },
+    {
+      "bytes": 4912,
+      "path": "source/fixed_value_core.py",
+      "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+    },
+    {
+      "bytes": 1504,
+      "path": "source/limit_bootstrap.py",
+      "sha256": "e59d7411e8919c0641de90068e2305df7e765050542ed5db8c699b1939493376"
+    },
+    {
+      "bytes": 7400,
+      "path": "launch_once.py",
+      "sha256": "3eff3f90954c7732f54178fb61ce5c23bb04db8efe16a7c827163a1f4d702828"
+    }
+  ],
+  "timed_full_DP_speedup_claim": false
+}

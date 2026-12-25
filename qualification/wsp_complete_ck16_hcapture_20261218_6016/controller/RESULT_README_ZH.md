@@ -1,0 +1,21 @@
+# 已完成：16行真实H捕获，版本化2288保护输入
+
+唯一冻结捕获成功退出。原BP4 Actor真实前向16次，每次被动观察原tanh，q、belief、logit、mass、bank共80个字段逐F64原字一致；保存BP4动作16次核对一致，原numeric profile通过。两个根复用已有H，无额外根前向。
+
+新输入共2288行：旧2272顺序及全部非标签数组原字保留，只把combined1599（iid17/root）由4改1、combined2043（iid60/root）由5改1，并在对应身份中把来源SQ改为COMPLETE_CK_V1；然后追加已冻结的16个不同状态。旧三根FORCED_WAIT_V3和旧31行保留。新combined文件933616B，SHA256 `02713e60d9a4bad094adbb36e48ae9fbbb96b82d47694303e12f4c68434200cd`。
+
+2288个H49+mask+固定terminal原字键全部唯一，无完全别名冲突。该结果不证明共享Q线性/预算/F32可行。新标签相对BP4仍21处不同，其中新增16行中2处不同；旧两根由终止改为BP4原WAIT后取消2处旧差异。所有新动作来自此前唯一完整C_K运行，本次未重新选策略。
+
+原2272输入和旧99行不可行证书不覆盖。其正支持中的两条旧根比较被替换，因此同证书不能直接应用于新标签；是否存在新的分离证据须另做已冻结问题的必要外域检查，不能把这里的无别名当成解。
+
+## 实际成本和验证
+
+整个原venv进程CPU2.24434495秒、wall5.495019334368408秒、RSS87736KiB；worker自身CPU2.1256281169999998秒、wall4.759729258716106秒。16Actor/16head/16原tanh捕获，0optimizer/backward/valueDP/BooleanDP/support traversal/native/weight write/world/entropy。另对两根进行10次旧字段比对，对原2272保存score做argmax分类用于计数；这些不是新前向。
+
+科学调用只有1次，无科学失败、未知重启或容差修复。随后纯归档初次PTY回执unknown，原session读取返回unknown identity、archive目录未见；按完全相同key/payload对账后，唯一原归档已完成exit0，CPU0.146820236秒、wall0.41355585865676403秒。原unknown回执保留，不能当作已经完成的首轮归档。
+
+完整原ZIP 1057876B，SHA256 `c7868951c1863349ff2f25831b39457e10ebd0a27207b33755484717877e57a9`，48成员/47内容全部逐SHA验证。固定版本读取共18请求：17成功块，1次Internal error保留后只按相同offset/version重新读取。没有因此重跑捕获。所有科学原件已逐字恢复，原16output、24source pins及两执行审阅均保留。
+
+RESULT原SHA `93eed023d65bf9284f0d6c6f55bf3160b0bcf4e25fd0fe833c179c29fdcca86a`；执行回执原SHA `089d9cc20d8c5fb29577c370cfb5deb67f620e435c1dc6ef883b6e778a3a9b65`。代码/协议/原回执维持执行时字节，不为了报告包装改写。
+
+本轮是已曝光闭包的真实输入采集和版本构建，未生成新权重，也不是泛化结果。下一步先检查新的必要外域是否仍能给出固定B/Q147、全196距R半径4的严格分离；必要松弛可行仍不代表实际F32候选已找到。

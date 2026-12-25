@@ -1,0 +1,12 @@
+--- v1_before_proof_schema_failure
++++ v2_exact_observed_storage_names
+@@ -115,7 +115,8 @@
+         assert lo == cursor
+         cursor = hi
+     assert cursor == len(body)
+-    return result
++    assert set(result) == {"network.w1", "network.b1", "network.w2", "network.b2"}
++    return {name.removeprefix("network."): value for name, value in result.items()}
+ 
+ 
+ def main():

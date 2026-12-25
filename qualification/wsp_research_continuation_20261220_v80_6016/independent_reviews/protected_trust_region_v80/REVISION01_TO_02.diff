@@ -1,0 +1,80 @@
+--- revision01/METHOD_BEFORE_EXECUTION_ZH.md
++++ revision02/METHOD_BEFORE_EXECUTION_ZH.md
+@@ -29,3 +29,5 @@
+ 
+ 最多2次SVD、1次4×4 solve、80次二分、2000梯度步、80次显式矩阵乘法且最多5亿标量乘积项、77,184次命名精确整数乘积/平方，其中3,456次用于固定其他层。标量操作、归约、LAPACK内部、转换和哈希只计实际时间，不冒充完整FLOPs。单核CPU40秒合作/45、46秒硬限，wall55秒合作/60秒alarm，1GiB AS、16MiB输出。单次执行，失败保留，不调目标/半径/秩。
+ 
++日志仅在显式标注的SVD开始/返回、solve开始与最终close执行fsync；普通MM意向是完整unbuffered写，精确项和PGD计数在内存及正常终态保留。硬终止不保证每项运算边界都有耐久记录。若E0达到或超过内缩design球，本计划停止，不据此断言原rho球不可行。2000步PGD是固定迭代预算参考，不自动标为充分收敛。
++
+--- revision01/build_protocol.py
++++ revision02/build_protocol.py
+@@ -20,6 +20,8 @@
+ write('local_entry.py',text)
+ q=json.loads((OLD/'PROTOCOL_FROZEN.json').read_bytes())
+ q['schema']='hepta.protected-response-trust-region-protocol.v80'
++q['pre_execution_revision']=2
++q['output']['journal_fsync']='explicit sync=True SVD begin/return and solve begin, plus final close; ordinary MM intents are complete unbuffered writes, not individually fsynced; exact arithmetic and PGD counters persist in normal final outputs, not at every operation'
+ q['key']='wsp601614-pocket4-protected-trust-region-workspace-v80'
+ q['norm_actual_root']=str(OLD/'actual')
+ q['execution']['task_pycache_prefix']=str(HERE/'unused_pycache')
+--- revision01/PROTOCOL_FROZEN.json
++++ revision02/PROTOCOL_FROZEN.json
+@@ -66,14 +66,14 @@
+       "sha256": "e24759b2dfe6a7ebe00455aee6d4a81f533ebf517aa8aec2010ad312c343e929"
+     },
+     {
+-      "bytes": 2943,
++      "bytes": 3342,
+       "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/protected_trust_region_v80/METHOD_BEFORE_EXECUTION_ZH.md",
+-      "sha256": "6bdfe7aec05a78157d574796184759197b45cf7f4d6468691316ded0ce0116ff"
+-    },
+-    {
+-      "bytes": 4067,
++      "sha256": "a7fd668a75cc718d945900ad9f5258f48b701d9cfb7203e33d10e2ad70e505f0"
++    },
++    {
++      "bytes": 4367,
+       "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/protected_trust_region_v80/build_protocol.py",
+-      "sha256": "5ce1088abb7088058de6834ff6193e0acd0921814c52ef7a4a598f9f2a1fad79"
++      "sha256": "054ccef84fc6a71a17d4eac5fc62aadba82842c75cf9d4ed73987f30f18f8d37"
+     },
+     {
+       "bytes": 9596,
+@@ -362,10 +362,11 @@
+     "hard_termination_can_leave_partial_evidence": true,
+     "journal_bytes": 1048576,
+     "journal_events": 2048,
+-    "journal_fsync": "each explicit operation boundary and final close",
++    "journal_fsync": "explicit sync=True SVD begin/return and solve begin, plus final close; ordinary MM intents are complete unbuffered writes, not individually fsynced; exact arithmetic and PGD counters persist in normal final outputs, not at every operation",
+     "nonjournal_file_count": 48,
+     "nonjournal_total_bytes": 16777216
+   },
++  "pre_execution_revision": 2,
+   "prior_rank_result": "/workspace/scratch/601614ff46a5/root_wsp_v72/rank4_workspace_v75/actual/RESULT.json",
+   "prior_rank_terminal": "/workspace/scratch/601614ff46a5/root_wsp_v72/rank4_workspace_v75/actual/TERMINAL.json",
+   "python_executable": {
+--- revision01/REQUEST_FROZEN.json
++++ revision02/REQUEST_FROZEN.json
+@@ -22,8 +22,8 @@
+   "new_full_model_calls": 0,
+   "outer_timeout_seconds": 65,
+   "protocol": {
+-    "bytes": 18206,
+-    "sha256": "84396053f7a4ba7a2dac9768bcb2cf0723af58585b105f17b4a133972a4af9d5"
++    "bytes": 18427,
++    "sha256": "7304cca31e312ea9af5dd75ca1e8d07c46cb23d70507f19a448ec8c816f4b604"
+   },
+   "retries": 0,
+   "source_review_required_before_execution": true,
+--- revision01/SOURCE_FREEZE.json
++++ revision02/SOURCE_FREEZE.json
+@@ -1,7 +1,7 @@
+ {
+   "protocol": {
+-    "bytes": 18206,
+-    "sha256": "84396053f7a4ba7a2dac9768bcb2cf0723af58585b105f17b4a133972a4af9d5"
++    "bytes": 18427,
++    "sha256": "7304cca31e312ea9af5dd75ca1e8d07c46cb23d70507f19a448ec8c816f4b604"
+   },
+   "schema": "hepta.protected-response-source-freeze.v80",
+   "science_calls": 0,

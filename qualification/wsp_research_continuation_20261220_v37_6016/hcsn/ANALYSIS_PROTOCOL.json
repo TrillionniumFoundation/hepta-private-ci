@@ -1,0 +1,29 @@
+{
+  "key": "wsp601614-hcsn-saved-checkpoints-analysis-20261220-v1",
+  "worker_path": "/workspace/scratch/601614ff46a5/research_resume21/analyze_hcsn_saved_checkpoints_v1.py",
+  "worker_sha256": "21a7567c6af4270107255fffb33a97debe10913010eadbe326dda60fd9e988ae",
+  "source_pins_sha256": "b059cd16ccc4ac69c3ed96caf41ccee6510a4c1df3e390086fdcc4457d3d34cf",
+  "maximum_executions": 1,
+  "cpu_seconds": [
+    10,
+    12
+  ],
+  "address_space_bytes": 268435456,
+  "alarm_seconds": 15,
+  "allowed_work": [
+    "decode two complete original166word checkpoints",
+    "read complete original two80step traces",
+    "saved FIFO equality and descriptive ranges",
+    "two saved-feature QVI head replays",
+    "96 saved-row shadow head replays and96 exact real linear predictions",
+    "fixed-direction exact MSE polynomial; no candidate selection"
+  ],
+  "prohibited_work": [
+    "new body/flow/state generation",
+    "new labels or holdout",
+    "optimizer or training",
+    "checkpoint creation or adoption",
+    "production writes"
+  ],
+  "compute_reason": "Small retained-byte CPU analysis while prioritized Colab common experiment is separately staged; no new model experiment"
+}

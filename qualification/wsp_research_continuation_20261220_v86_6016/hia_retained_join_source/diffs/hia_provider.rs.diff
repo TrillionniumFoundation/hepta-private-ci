@@ -1,0 +1,12 @@
+--- retained/hia_provider.rs
++++ candidate/hia_provider.rs
+@@ -17,6 +17,9 @@
+ use super::hia_contract::{self, sha256, ContractView, MAX_WORKER_BYTES};
+ use super::runtime::config::{runtime_config, valid_name, Platform, RuntimeConfig};
+ use super::runtime::jobs::ProcessStartParams;
++
++#[path = "hia_weight_origin_v1.rs"]
++pub(crate) mod weight_origin_v1;
+ 
+ const SELFHOST_SCALAR_SHARED_DELIVERY: &str = "selfhost-scalar-shared-v1";
+ const SELFHOST_SCALAR_SHARED_EXECUTION: &str = "selfhost-scalar-shared-execution-v1";

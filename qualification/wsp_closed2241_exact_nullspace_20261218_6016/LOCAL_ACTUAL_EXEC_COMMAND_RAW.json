@@ -1,0 +1,23 @@
+{
+  "initial_return": {
+    "chunk_id": "3254f6",
+    "wall_time_seconds": 1.000907466,
+    "session_id": 97485,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_return": {
+    "chunk_id": "a1e323",
+    "wall_time_seconds": 0.000023255,
+    "exit_code": 0,
+    "original_token_count": 650,
+    "output": "{\"automatic_scientific_retry\":false,\"both_proof_gates_passed\":true,\"captures\":{\"stderr\":{\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"stdout\":{\"bytes\":199697,\"sha256\":\"6c7599a4546672a1e9117af6af15cef8105e65ee4f6502ddeab1f7432344c8c6\"}},\"command\":[\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\",\"-I\",\"-S\",\"-c\",\"import os,resource,runpy,sys\\ncpu=int(sys.argv[1]);worker=sys.argv[2];witness=sys.argv[3];wsha=sys.argv[4];protocol=sys.argv[5];psha=sys.argv[6]\\nos.sched_setaffinity(0,{cpu})\\nresource.setrlimit(resource.RLIMIT_CPU,(45,45))\\nresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\\nresource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))\\nsys.argv=[worker,witness,wsha,protocol,psha]\\nrunpy.run_path(worker,run_name='__main__')\\n\",\"0\",\"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/solve_once.py\",\"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/WITNESS.private.json.gz\",\"55f6391e731fee5f4ee5d4e9dbaa5d9887cc848fd123f798d424d3be3585cf7b\",\"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/PROTOCOL_FROZEN.json\",\"d8d2cfa7aeb28cc23d28fad5c83f9b9f81177bd1cb1aa7b5b5601ced1a55c9c0\"],\"completed_utc\":\"2026-12-18T16:17:40.255977+00:00\",\"counts\":{\"Actor\":0,\"DP\":0,\"LP\":0,\"back_substitutions_completed\":1,\"back_substitutions_entered\":1,\"backward\":0,\"exact_linear_systems_entered\":1,\"forward_eliminations_completed\":1,\"forward_eliminations_entered\":1,\"model_forwards\":0,\"new_checkpoints\":0,\"new_policies\":0,\"pivots\":49},\"envelope_sha256\":\"2f6201078798d7a0299435dfc2548652a4599219656f3462b4fee9b60c9b6c6f\",\"ideal_real_head_infeasible_proved\":true,\"last_complete_event\":\"RESULT\",\"no_retry\":true,\"original_R4_F32_infeasible_reverified\":true,\"parent_CPU_seconds\":0.131985418,\"parent_collection_may_extend_beyond_worker_deadline\":true,\"pid\":2,\"protocol_sha256\":\"d8d2cfa7aeb28cc23d28fad5c83f9b9f81177bd1cb1aa7b5b5601ced1a55c9c0\",\"rank\":49,\"schema\":\"hepta.closed2241-exact-nullspace-local-once-intent.v1\",\"scientific_status\":\"BOTH_FIXED_SCOPE_CONTRADICTIONS_PROVED\",\"scientific_worker_not_yet_started\":true,\"selected_CPU\":0,\"started_utc\":\"2026-12-18T16:17:37.716229+00:00\",\"wall_seconds\":2.661080319001485,\"wall_timeout\":false,\"witness_sha256\":\"55f6391e731fee5f4ee5d4e9dbaa5d9887cc848fd123f798d424d3be3585cf7b\",\"worker_deadline_includes_preparation_and_wait\":true,\"worker_exit_code\":0,\"worker_sha256\":\"2d31c301feaeac1c4c419a4b5b795e364bcb70e7f56cdfed6eeca91f9645b22f\",\"worker_started\":true,\"worker_terminal\":true}\n"
+  },
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S /workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/launch_local_once.py /workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/LOCAL_EXECUTION_ENVELOPE_FROZEN.json 2f6201078798d7a0299435dfc2548652a4599219656f3462b4fee9b60c9b6c6f",
+    "workdir": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "authorization": "Root explicitly approved one original-argv preflight reentry after prior zero-Popen disk refusal; source/protocol/gates unchanged."
+}

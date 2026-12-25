@@ -1,0 +1,46 @@
+{
+  "checked_sources": [
+    {
+      "bytes": 12845,
+      "path": "/tmp/wsp2a7-fit53-provider/inputs/original_sources/joint_task.py",
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    {
+      "bytes": 12163,
+      "path": "/tmp/wsp2a7-fit53-provider/inputs/original_sources/legacy_task.py",
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    {
+      "bytes": 4445,
+      "path": "/tmp/wsp2a7-fit53-provider/inputs/original_sources/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    }
+  ],
+  "document_sha256": "306e183a0b8253d6ab1db9bb55d45c46f0a2596326606516db2416602a989614",
+  "findings": [
+    "The public36 inputs already include all six duration/reliability/read-price/read-delay schedules; public43 appends drive6 and prior. Missing raw future prices are not established as the failure cause.",
+    "Under read_delay in {1,2}, t<k<u and equal due imply k=t+1 and u=t+2.",
+    "The comparison fixes complete READ/WAIT macro prefixes from one common state; it is not a one-action replacement theorem.",
+    "Same exogenous latent path, due boundary, observation, failure and reliability can be coupled if action/pending has no feedback on those laws.",
+    "At due u, histories differ at most in source_tick and accumulated charges; successful observation content/time/reliability, budget, broken and pending are identical.",
+    "Future action/reward equality requires the common continuation to ignore source_tick and charges on every coupled reachable state.",
+    "For the frozen renewal Actor, source_tick is numerically absent from mass/bank/public features, and exact W1 charge-column deletion removes its remaining score input. This statement does not extend automatically to the GRU bank, which reads public features internally.",
+    "Real-valued reward-minus-cost gives pathwise utility difference price[t]-price[k]; it therefore gives expected dominance under either law satisfying these assumptions.",
+    "Binary64 guarantees require an error bound covering all later cost additions and the final reward-minus-charges subtraction; prefix cost equality alone is insufficient.",
+    "The theorem neither guarantees original parent continuation invariance nor compiles the macro into the fixed 196-head family. All changed intermediate actions still require complete validation."
+  ],
+  "new_Actor": 0,
+  "new_policy_DP": 0,
+  "new_solver": 0,
+  "new_worlds_or_entropy": 0,
+  "original_code_imported": false,
+  "review_type": "source inspection and algebra; not a proof-assistant mechanization",
+  "schema": "same-due-sensing-conditional-proof-independent-review-v1",
+  "scope_limits": [
+    "No claim of general wealth-dependent or nonlinear recursive NDU dominance",
+    "No global optimum, unseen-world guarantee, production deployment, new model candidate or direct weight realizability theorem",
+    "The three concrete exposed examples are cited from the saved mechanism phase; this review does not recompute their values"
+  ],
+  "source_binding_sha256": "d833df89a4b3ec150681ef258f3682546ca249622d6bfb7048819f49e3eabe7b",
+  "status": "PASS_CONDITIONAL_MATHEMATICAL_REVIEW"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "posthoc-fixed-policy-readonly-analysis-v1",
+  "status": "FROZEN_BEFORE_THIS_READONLY_ANALYSIS_AFTER_SCIENTIFIC_OUTCOMES",
+  "inputs": {
+    "SCIENTIFIC_OUTPUT_MANIFEST.json": "85e4315da6468614170057110cbe07ee58e48791323b022a755952f73b629572",
+    "run/RESULT.json": "c100b09f59a7c3b8132ec97f7f8e6e07432aedc95d6eebf19948d9c883be4dc1",
+    "run/WORLD_AGGREGATES.private.json": "ddf9a27da4070a06e33be2276be28e932a49a9272ffb29fd850faa42dd813baf"
+  },
+  "source": {
+    "saved_core.py": "2806da227450eb6027372a588518c5fb1b0f7126a0affc1d897329c968e17d88",
+    "diagnose_saved.py": "289993011a8b3618372db65864706bf1f3026c3f178c5cdd0363cb8e43d93a40"
+  },
+  "wall_seconds": 60,
+  "rss_bytes": 1073741824,
+  "selection": "All saved worlds where repair root<max(P,R) under either law OR repair root<BP under either law, fixed from already observed full panel results.",
+  "operations": [
+    "verify archive content SHA and complete fixed-policy legal argmax",
+    "direct saved Bellman substitution only",
+    "exact positive-root-occupancy of four existing policies",
+    "common-prefix first divergence of repair vs P/R/BP",
+    "exact root telescoping advantage decomposition using stored reference values",
+    "stored rewards, fee words and nominal read/repair/latency accounting with residual"
+  ],
+  "teacher": "For each world/law choose P if saved P root>saved R root else R; hold that complete value policy throughout world. No statewise envelope.",
+  "new_policy_or_weight_changes": false,
+  "new_Actor": 0,
+  "new_policy_value_DP": 0,
+  "new_world_or_entropy": 0,
+  "new_alpha": "0",
+  "limits": "No new model, hypothetical intervention, weight ablation, value recurrence, training, solver, candidate choice or feedback into current repair. Posthoc explanation only."
+}

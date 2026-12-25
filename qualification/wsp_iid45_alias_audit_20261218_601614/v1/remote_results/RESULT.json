@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "current_hidden_alias_rows_compared": 1,
+    "entropy": 0,
+    "fixed_hidden_rows_scanned": 71433,
+    "fixed_hidden_word_comparisons": 3500217,
+    "new_Actor": 0,
+    "new_head_forward": 0,
+    "new_optimizer": 0,
+    "new_policy_value_DP": 0,
+    "new_solver": 0,
+    "new_worlds": 0,
+    "saved_argmax_checks": 412,
+    "saved_worlds_loaded": 1
+  },
+  "cpu_seconds": 0.597575319,
+  "error": "ValueError('all original436 comparisons and981 constraints')",
+  "maxrss_linux_KiB": 106800,
+  "protocol_sha256": "060e62a8085f0e06fa92228486dabcdd3c42d9003ce5cfaa0a39656a6033bbbb",
+  "scope": "Exposed design161 representation diagnostic; independent of frozen Q147 solve and heldout128",
+  "status": "FAILED_PRESERVED",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/wsp601614-iid45-alias-20261218-v1/source/run_iid45_alias_audit.py\", line 163, in main\n    result = perform(reader, p, cost);code = 0\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/wsp601614-iid45-alias-20261218-v1/source/run_iid45_alias_audit.py\", line 121, in perform\n    requirement = constraints(payload, hidden, target_key, [r['global_state'] for r in aliases])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/wsp601614-iid45-alias-20261218-v1/source/alias_core.py\", line 65, in constraints\n    need(sorted(seen) == ids and count == payload['comparison_constraints'] == 436\n  File \"/tmp/wsp601614-iid45-alias-20261218-v1/source/alias_core.py\", line 8, in need\n    raise ValueError(label)\nValueError: all original436 comparisons and981 constraints\n",
+  "wall_seconds": 0.6400667391717434
+}

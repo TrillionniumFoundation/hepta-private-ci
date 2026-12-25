@@ -1,0 +1,78 @@
+{
+  "amendment": {
+    "reason": "Use already retained complete original manifest bytes; old JSON projection lost two SPEC integral-float types per profile. No numerical values or mathematics changed.",
+    "v1_counts": {
+      "backward_calls": 0,
+      "calibrator_vertex_evaluations": 0,
+      "encoder_calls": 0,
+      "exact_adapter_contrasts": 0,
+      "exact_affine_contrasts": 0,
+      "exact_representation_decompositions": 0,
+      "model_forwards": 0,
+      "new_candidates": 0,
+      "optimizer_steps": 0,
+      "saved_calibrated_output_reconstructions": 0,
+      "torch_head_calls": 0
+    },
+    "v1_protocol_sha256": "af0c23c77e850da97dc59e40c8acb9547ce935ef1bb90950d7b774763190788b",
+    "v1_result_sha256": "2d63e43609ccea41d9d930e4f9fe257f816bdd157595f8a40a98b30c78e3be86",
+    "v1_retained_unmodified": true
+  },
+  "budget": {
+    "AS_bytes": 268435456,
+    "cpu_cores": 1,
+    "cpu_hard_seconds": 15,
+    "one_analysis": true,
+    "wall_seconds": 30
+  },
+  "cross_python_calibration_reconstruction": {
+    "exact_match": "diagnostic only",
+    "max_abs_error_must_be_at_most": 9.094947017729282e-13,
+    "tolerance_fixed_before_first_run": true
+  },
+  "current_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "current_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "fixed_counts": {
+    "calibrator_vertex_evaluations": 14,
+    "exact_adapter_contrasts": 6,
+    "exact_affine_contrasts": 6,
+    "exact_representation_decompositions": 2,
+    "full_model_forwards": 0,
+    "new_candidates": 0,
+    "optimizer": 0,
+    "saved_calibrated_output_reconstructions": 2,
+    "torch_head_calls": 0
+  },
+  "inputs": {
+    "activations": {
+      "bytes": 262636,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/REAL_ACTIVATIONS.private.npz",
+      "sha256": "4bb776ed55739053563278e44349ab3c827a7be1a82d5cdf41795d666a0c8f07"
+    },
+    "calibration_manifest": {
+      "bytes": 219353,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_historical_independent_audit_20261218/device/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/candidates/c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286/artifact/candidate.json",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "calibration_source": {
+      "bytes": 10137,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_historical_independent_audit_20261218/sources/deployed_runtime/resident_price_calibration_v3.py",
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    },
+    "forward_result": {
+      "bytes": 114312,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/RESULT.json",
+      "sha256": "3d5791c5edbbe465b772639a14ddc4d8681a650fdb55dbb90cef35bddbaae435"
+    },
+    "head_basis": {
+      "bytes": 45688,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/HEAD_BASIS_AND_ADAPTERS.private.npz",
+      "sha256": "d9cca78cbede9d1ed9925eb75cb012a67e32fbe4be396049f154e5c791df22f5"
+    }
+  },
+  "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "review_state": "DRAFT_PENDING_STATIC_REVIEW",
+  "schema": "hepta.saved-pocket4-output-geometry-protocol.v2",
+  "scope": "Historical saved-data diagnostic. PRICE binary64 output bounds and original32-label structural limits; ACT exact-real BA geometry only, not equivalence to rounded merged norm_report or actual unmerged F32 candidate behavior. No labels selected or models created.",
+  "worker_sha256": "33fad3eacde4d84c0d37a8d3c4cf0a05c051954cabc9e85f4eb2a5e2d84e3fab"
+}

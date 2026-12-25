@@ -1,0 +1,563 @@
+{
+  "counts": {
+    "first_divergence_calls": 8,
+    "new_Actor": 0,
+    "new_backward": 0,
+    "new_entropy": 0,
+    "new_head_forward": 0,
+    "new_optimizer": 0,
+    "new_value_DP": 0,
+    "new_worlds": 0,
+    "occupancy_edge_updates": 420,
+    "occupancy_forward_passes": 40,
+    "raw_graph_edges": 4448,
+    "saved_Bellman_substitutions": 8264,
+    "saved_argmax_checks": 10330,
+    "saved_law_graphs_parsed": 8,
+    "saved_one_step_action_backups": 20,
+    "shared_prefix_edge_updates": 24,
+    "states_read": 2066,
+    "worlds_read": 4
+  },
+  "interpretation": "Display only; exact rational identities remain in output/RESULT.json.",
+  "source_result_sha256": "571faad31a7923eb9af40d3a33743983fc4efa255b03c7994bc4b9e99644473e",
+  "worlds": [
+    {
+      "changed_actions": [
+        176,
+        186,
+        198
+      ],
+      "edited_arm": "new_direct_f32",
+      "laws": {
+        "independent": {
+          "first_divergence": [],
+          "first_hit_mass": 0.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 176,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 186,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 198,
+              "tick": 5
+            }
+          ],
+          "root_delta": 0.0,
+          "support_counts": {
+            "matched_bp4_f32": 7,
+            "new_autograd_f32": 7,
+            "new_direct_f32": 7,
+            "parent": 7,
+            "robust_f32": 7
+          }
+        },
+        "learned": {
+          "first_divergence": [],
+          "first_hit_mass": 0.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 176,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 186,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 5,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 198,
+              "tick": 5
+            }
+          ],
+          "root_delta": 0.0,
+          "support_counts": {
+            "matched_bp4_f32": 7,
+            "new_autograd_f32": 7,
+            "new_direct_f32": 7,
+            "parent": 7,
+            "robust_f32": 7
+          }
+        }
+      },
+      "world": "iid_01"
+    },
+    {
+      "changed_actions": [
+        319,
+        327
+      ],
+      "edited_arm": "new_direct_f32",
+      "laws": {
+        "independent": {
+          "first_divergence": [],
+          "first_hit_mass": 0.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 2,
+              "edited_action": 5,
+              "gap": -0.22450052197800766,
+              "state": 319,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 2,
+              "edited_action": 5,
+              "gap": -0.22450052197800766,
+              "state": 327,
+              "tick": 5
+            }
+          ],
+          "root_delta": 0.0,
+          "support_counts": {
+            "matched_bp4_f32": 1,
+            "new_autograd_f32": 1,
+            "new_direct_f32": 1,
+            "parent": 1,
+            "robust_f32": 1
+          }
+        },
+        "learned": {
+          "first_divergence": [],
+          "first_hit_mass": 0.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 2,
+              "edited_action": 5,
+              "gap": -0.2808558780744041,
+              "state": 319,
+              "tick": 5
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 2,
+              "edited_action": 5,
+              "gap": -0.2808558780744041,
+              "state": 327,
+              "tick": 5
+            }
+          ],
+          "root_delta": 0.0,
+          "support_counts": {
+            "matched_bp4_f32": 1,
+            "new_autograd_f32": 1,
+            "new_direct_f32": 1,
+            "parent": 1,
+            "robust_f32": 1
+          }
+        }
+      },
+      "world": "ood_27"
+    },
+    {
+      "changed_actions": [
+        4,
+        30
+      ],
+      "edited_arm": "new_autograd_f32",
+      "laws": {
+        "independent": {
+          "first_divergence": [
+            {
+              "actions": [
+                2,
+                1
+              ],
+              "first_hit": 1.0,
+              "fixed_BP4_suffix": {
+                "action_effect": 0.21922765671771716,
+                "downstream_gap_after_right_action": 0.0
+              },
+              "fixed_edited_suffix": {
+                "action_effect": 0.21922765671771716,
+                "downstream_gap_after_left_action": 0.0
+              },
+              "root_contribution": 0.21922765671771716,
+              "root_gain_if_revert_one_action": -0.21922765671771716,
+              "state": 4,
+              "tick": 1
+            }
+          ],
+          "first_hit_mass": 1.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 30,
+              "tick": 3
+            }
+          ],
+          "root_delta": 0.21922765671771716,
+          "support_counts": {
+            "matched_bp4_f32": 35,
+            "new_autograd_f32": 17,
+            "new_direct_f32": 35,
+            "parent": 35,
+            "robust_f32": 35
+          }
+        },
+        "learned": {
+          "first_divergence": [
+            {
+              "actions": [
+                2,
+                1
+              ],
+              "first_hit": 1.0,
+              "fixed_BP4_suffix": {
+                "action_effect": 0.2215376343171471,
+                "downstream_gap_after_right_action": 0.0
+              },
+              "fixed_edited_suffix": {
+                "action_effect": 0.2215376343171471,
+                "downstream_gap_after_left_action": 0.0
+              },
+              "root_contribution": 0.2215376343171471,
+              "root_gain_if_revert_one_action": -0.2215376343171471,
+              "state": 4,
+              "tick": 1
+            }
+          ],
+          "first_hit_mass": 1.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.012500000000000011,
+              "state": 30,
+              "tick": 3
+            }
+          ],
+          "root_delta": 0.2215376343171471,
+          "support_counts": {
+            "matched_bp4_f32": 35,
+            "new_autograd_f32": 17,
+            "new_direct_f32": 35,
+            "parent": 35,
+            "robust_f32": 35
+          }
+        }
+      },
+      "world": "iid_10"
+    },
+    {
+      "changed_actions": [
+        56,
+        173
+      ],
+      "edited_arm": "new_autograd_f32",
+      "laws": {
+        "independent": {
+          "first_divergence": [
+            {
+              "actions": [
+                4,
+                1
+              ],
+              "first_hit": 1.0,
+              "fixed_BP4_suffix": {
+                "action_effect": -0.03,
+                "downstream_gap_after_right_action": 0.0
+              },
+              "fixed_edited_suffix": {
+                "action_effect": -0.03,
+                "downstream_gap_after_left_action": 0.0
+              },
+              "root_contribution": -0.03,
+              "root_gain_if_revert_one_action": 0.03,
+              "state": 173,
+              "tick": 5
+            }
+          ],
+          "first_hit_mass": 1.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 0,
+              "tick": 0
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 3,
+              "tick": 1
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 4,
+              "tick": 1
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 9,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 10,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.0016000000000000127,
+              "state": 11,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 12,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 24,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 25,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 29,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 56,
+              "tick": 4
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 66,
+              "tick": 4
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 173,
+              "tick": 5
+            }
+          ],
+          "root_delta": -0.03,
+          "support_counts": {
+            "matched_bp4_f32": 6,
+            "new_autograd_f32": 7,
+            "new_direct_f32": 6,
+            "parent": 7,
+            "robust_f32": 7
+          }
+        },
+        "learned": {
+          "first_divergence": [
+            {
+              "actions": [
+                4,
+                1
+              ],
+              "first_hit": 1.0,
+              "fixed_BP4_suffix": {
+                "action_effect": -0.03,
+                "downstream_gap_after_right_action": 0.0
+              },
+              "fixed_edited_suffix": {
+                "action_effect": -0.03,
+                "downstream_gap_after_left_action": 0.0
+              },
+              "root_contribution": -0.03,
+              "root_gain_if_revert_one_action": 0.03,
+              "state": 173,
+              "tick": 5
+            }
+          ],
+          "first_hit_mass": 1.0,
+          "negative_states": [
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 0,
+              "tick": 0
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 3,
+              "tick": 1
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 4,
+              "tick": 1
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 9,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 10,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.0016000000000000046,
+              "state": 11,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 12,
+              "tick": 2
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 24,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 3,
+              "edited_action": 3,
+              "gap": -0.010000000000000009,
+              "state": 25,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 29,
+              "tick": 3
+            },
+            {
+              "all_five_root_occupancies_zero": true,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.010000000000000009,
+              "state": 56,
+              "tick": 4
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 1,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 66,
+              "tick": 4
+            },
+            {
+              "all_five_root_occupancies_zero": false,
+              "base_action": 4,
+              "edited_action": 1,
+              "gap": -0.03,
+              "state": 173,
+              "tick": 5
+            }
+          ],
+          "root_delta": -0.03,
+          "support_counts": {
+            "matched_bp4_f32": 6,
+            "new_autograd_f32": 7,
+            "new_direct_f32": 6,
+            "parent": 7,
+            "robust_f32": 7
+          }
+        }
+      },
+      "world": "ood_56"
+    }
+  ]
+}
