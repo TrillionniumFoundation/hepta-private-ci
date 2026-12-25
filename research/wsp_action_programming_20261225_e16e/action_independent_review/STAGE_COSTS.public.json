@@ -1,0 +1,82 @@
+{
+  "candidate_counts": {
+    "adam": 8,
+    "direct": 10
+  },
+  "candidate_selected": null,
+  "date": "2026-12-25",
+  "excluded_shared_or_unallocated_costs": [
+    "common data preparation and constraint compilation",
+    "fit-process overhead outside individually timed arm loops",
+    "shared original 12-label evaluation",
+    "earlier cloud endpoint attempts and setup",
+    "later native admission or fresh confirmation",
+    "independent reviewer overhead"
+  ],
+  "fit_archive_identity": {
+    "bytes": 11159,
+    "sha256": "89222a8786150149a470e5462ef78d1073bd69056d704f96e7360a0acc2bc0f5"
+  },
+  "fit_only_adam_over_direct_CPU_ratio": 40.69155880998512,
+  "fit_three_arms_CPU_seconds": {
+    "adam": 2.570039994,
+    "direct": 0.06315904500000008
+  },
+  "new_fits": 0,
+  "new_ray_searches": 0,
+  "overall_40x_speedup_claim": false,
+  "same_full_path_NDU_algorithm": true,
+  "same_precompiled_surrogate_and_radius": true,
+  "schema": "paired-ray-reported-stage-costs-v1",
+  "scope": "Reported timed computational segments; not complete engineering end-to-end wall time, and not rerun by this reviewer.",
+  "stages": {
+    "adam_evaluation": {
+      "reported_CPU_seconds": 32.515813734000005,
+      "reported_wall_seconds": 32.77928531699945,
+      "source_identity": {
+        "bytes": 84594,
+        "sha256": "499b846c0143892a8b3d7081042cecd5b902fba9b8fe826025aa249121e9a17f"
+      }
+    },
+    "adam_search": {
+      "reported_CPU_seconds": 88.53528702999999,
+      "reported_wall_seconds": 89.15952583299986,
+      "source_identity": {
+        "bytes": 45733,
+        "sha256": "e12b304bfb63c4755c738b8b525a1186468266d289e324f784be81c4265f5344"
+      }
+    },
+    "direct_evaluation": {
+      "reported_CPU_seconds": 27.027082766,
+      "reported_wall_seconds": 27.335558239999955,
+      "source_identity": {
+        "bytes": 119448,
+        "sha256": "cc326ac8d0b11529733be9a734d5be6f5467e952cd0de186c5e60cd9c3ab54a9"
+      }
+    },
+    "direct_search": {
+      "reported_CPU_seconds": 113.355500454,
+      "reported_wall_seconds": 114.26547180799935,
+      "source_identity": {
+        "bytes": 55974,
+        "sha256": "b840f00b66ff5e28d68e49a617dc7e8ba816c56001d0b0309c5c975d8705ca0b"
+      }
+    },
+    "shared_original_evaluation": {
+      "reported_CPU_seconds": 37.252546026000005,
+      "reported_wall_seconds": 37.52599712300071,
+      "source_identity": {
+        "bytes": 88581,
+        "sha256": "416a5f26ea0a168abbf0cfc12dea1aabacc7ed8e5b23d124c83a6a4839fb6f6c"
+      }
+    }
+  },
+  "sum_direction_fit_plus_search_plus_F64_PMF_CPU_seconds": {
+    "adam": 123.621140758,
+    "direct": 140.445742265
+  },
+  "unique_selected_parameter_counts": {
+    "adam": 4,
+    "direct": 3
+  }
+}
