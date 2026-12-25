@@ -22,9 +22,13 @@
 | `joint_source_bundle/` | 根 K、η、159 参数与质量同包切换/整包回滚；53 owned、八个 SIGKILL 窗口 | 主44 complete/0 lease；独立UNKNOWN保留1 pending+1 root lease；0新模型，secondary退化保留 |
 | `law_mixture_robustness/` | 整回合隐藏law混合的共同η证明、临界secondary占比23.50855%、价格/比例矩形最坏增益 | 固定原续行；35/140/50/50精确代数，0新PMF/模型/策略选择 |
 | `act_head_real_noop/` | 原环境72行真实ACT缓存逐字节重现；40行ACT仍20/40，推荐全部升级处理 | 0 encoder/BP/编辑；原温度与5/6阈值固定，七数组独立字节审计，无交易收益结论 |
-
 | `wsp4vla_record_replay/` | 固定官方表格全重算；592条记录独立配对审计，发现平均保持可掩盖个体损失 | 0模型/机器人/Agent新实验；保留全部8设置，不分发上游源码或CSV |
 | `f32_mcp_independent_audit/` | 原42f MCP F32档案独立核对：261文件、5产物、8分页、2次调用与9988B逆补丁恢复 | 只读原日志和数据库副本；0新增native/模型，不覆盖新源码或质量 |
+
+| `act64_geometry/` | 真实72缓存的精确PRICE秩32/ACT秩35/合并秩36；固定B的64维预算族排除20个原raw错误修复 | 两预算中心分别保留；条件F32与理想PRICE/推荐明确分开，0新模型 |
+| `act_variable_factor_bound/` | 扩至全部有限64A+2B仍排除旧预算目标；必要层预算约183倍才能可能修复任一原raw错误 | 必要非充分；额外精确层门与原gate交集、有限IEEE条件；0候选/BP |
+| `two_law_terminal_structure/` | 437边中432势等式精确成立、5个终端汇合精确失败；独立重构及终端缺陷上下界设计 | 不改两种law、不把微小残差置零、不声称共同策略不可能；LP设计尚未当作运行结果 |
+| `pocket4_status/` | 12:44纽约只读刷新：RUNNING=0，当前段281失败/0quote，内存与窗口均不足 | 非原子三文件快照；未修改服务、权重或broker |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
@@ -33,7 +37,7 @@
 
 本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
-权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
+12:44纽约再次读取仍无新训练或有效quote，详见 pocket4_status。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
 
 公开 Git 保存程序、协议、摘要与获上游 MIT 授权的公开材料；私有 checkpoint、
 输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。
