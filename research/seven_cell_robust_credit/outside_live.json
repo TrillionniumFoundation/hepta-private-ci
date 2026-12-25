@@ -1,0 +1,524 @@
+{
+  "base": "03e25b65454e4bdd32c948ee8c91dc5273a90208",
+  "candidate": "ca29af08891e9dce5c7212374cf8ed0df4da0a4a",
+  "after": {
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "d6c8c499f9379b4799612b2f0ef7bf0edc4313cc205d53266f3f19b5e9ed8e73",
+    "codex-rs/hepta-neuron/src/cell_outside_series_tests.rs": "24b85342103cd4ec223c3bc8cd74afe6ef7c234e31e66cfa60c50454d535282b",
+    "codex-rs/hepta-neuron/src/cell_paired_native_tests.rs": "9b67af21b6823fe8cc516f6aba8197a3f9b3dea227a797920e1572da2d660a4f",
+    "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs": "68b895f4f0d1bc18f6ec0c9e43234dbbd2ff29491bcf36e920bf16676a459071"
+  },
+  "before": {
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "cbbb3abb0ce4496c9ae32c10461227919dece8f4597b5fdeffa89a91df351249",
+    "codex-rs/hepta-neuron/src/cell_outside_series_tests.rs": "83f0dc410257e78ad3feaa808638ba9b42972d78c519b4da10018eb232424167",
+    "codex-rs/hepta-neuron/src/cell_paired_native_tests.rs": "9b67af21b6823fe8cc516f6aba8197a3f9b3dea227a797920e1572da2d660a4f",
+    "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs": "e381f99670f41df3b1ceeeb1d7c4781575a071a7bccef7b5ae293b36d6bcf040"
+  },
+  "fix": 0,
+  "fmt": 0,
+  "inter": {
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "cbbb3abb0ce4496c9ae32c10461227919dece8f4597b5fdeffa89a91df351249",
+    "codex-rs/hepta-neuron/src/cell_outside_series_tests.rs": "83f0dc410257e78ad3feaa808638ba9b42972d78c519b4da10018eb232424167",
+    "codex-rs/hepta-neuron/src/cell_paired_native_tests.rs": "9b67af21b6823fe8cc516f6aba8197a3f9b3dea227a797920e1572da2d660a4f",
+    "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs": "e381f99670f41df3b1ceeeb1d7c4781575a071a7bccef7b5ae293b36d6bcf040"
+  },
+  "logs": {
+    "obsA": {
+      "sha256": "a29e5509f3081daeff07727d5167e201500f51264f99a77b95e7f04700c019c7",
+      "bytes": 178265,
+      "summary": "[  32.052s] 970 tests run: 970 passed, 8 skipped",
+      "passed": {
+        "codex-hepta-agentd": 340,
+        "codex-hepta-neuron": 440,
+        "codex-hepta-learning-artifacts": 190
+      },
+      "rolling_passed": true,
+      "rolling_failed": false
+    },
+    "obsLiveA": {
+      "sha256": "dadd1f1e21f22832db61817450c78d2108ee7677de0f3aebdc94f16b28077781",
+      "bytes": 178313,
+      "summary": "[  47.010s] 970 tests run: 970 passed (4 slow), 8 skipped",
+      "passed": {
+        "codex-hepta-agentd": 340,
+        "codex-hepta-neuron": 440,
+        "codex-hepta-learning-artifacts": 190
+      },
+      "rolling_passed": true,
+      "rolling_failed": false
+    },
+    "obsLiveB": {
+      "sha256": "4f24b4850e26247abb9b97c2929347c6e2552eb6f4a390ec9687b2863f9e40e0",
+      "bytes": 178313,
+      "summary": "[  50.727s] 970 tests run: 970 passed (4 slow), 8 skipped",
+      "passed": {
+        "codex-hepta-agentd": 340,
+        "codex-hepta-neuron": 440,
+        "codex-hepta-learning-artifacts": 190
+      },
+      "rolling_passed": true,
+      "rolling_failed": false
+    },
+    "obs_fix": {
+      "sha256": "7f60cb75d23b62826acd0704aa0a2d56bfabe7ddee71891989e4bffa94ed3a6e",
+      "bytes": 2856
+    },
+    "obs_fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "preformat": {
+    "authority": false,
+    "baseline": {
+      "baseline": {
+        "code": {
+          "agentd_hia.py": "0918eae60cf62a4c6e1148ad6ebdd4a89bc239c79dcfa8aa927a4cf55d584d3b",
+          "candidate_host.py": "9f2312735a36e1292bdf5bd5e5a2f6bbf8acefb72551440753a29649ce2f5854",
+          "candidate_peer.py": "9e169730943f839fbf53b1d63109ed243edcd3fc2db6b3804d1e09227fbe8160",
+          "pair_peer.py": "cc584b79690e92cd5b4d45b35182fdf823b41a6576ffe70d73385326b5c48312",
+          "price_peer.py": "c5c2f7e2ed9aecd34f5f0a8a128950da601f77fc498c6aa87115797cb71d4d42"
+        },
+        "detail_digest": "39033c97efc20fe35869381345ba4c289b69d751e4ef9d1170b9073c4271bf6a",
+        "fixture": true,
+        "loaded": 21,
+        "modes": {
+          "dynamic": {
+            "bought": 36,
+            "calls": {
+              "batch_cost": 475,
+              "control": 14,
+              "local_credit": 64,
+              "perceive": 251,
+              "predict": 640,
+              "rank_guard": 155,
+              "read_gate": 84,
+              "remember": 167,
+              "verify": 2
+            },
+            "paid": 487,
+            "rounds": 76,
+            "tasks": 84,
+            "wire": 1619
+          },
+          "fixed": {
+            "bought": 36,
+            "calls": {
+              "batch_cost": 475,
+              "control": 14,
+              "local_credit": 64,
+              "perceive": 251,
+              "predict": 640,
+              "rank_guard": 130,
+              "read_gate": 84,
+              "remember": 167,
+              "verify": 2
+            },
+            "paid": 515,
+            "rounds": 51,
+            "tasks": 84,
+            "wire": 1622
+          },
+          "full": {
+            "bought": 36,
+            "calls": {
+              "batch_cost": 475,
+              "control": 14,
+              "local_credit": 64,
+              "perceive": 251,
+              "predict": 640,
+              "rank_guard": 112,
+              "read_gate": 84,
+              "remember": 167,
+              "verify": 2
+            },
+            "paid": 560,
+            "rounds": 36,
+            "tasks": 84,
+            "wire": 1652
+          }
+        },
+        "orders": "b52a60b24705b94fc7b921dfa570d03e5b04d3faacfd4d32f031ce964e8a2978",
+        "package": "57c57185b3f57bd2cdd6ce5edbd71772c4aa33eaf0257f052b721b729131823e",
+        "pair": [
+          {
+            "exchange": "52f5ece924838084cb3db0a6ee0b73cffd9007cb38e3edca00cde45e92b57d54",
+            "register": 5,
+            "stage": 0,
+            "trace": 0
+          },
+          {
+            "exchange": "23972fde58fc0907b2c69e6a8e1e5f2c07a7ab14542f630717cdc543aa0c0691",
+            "register": 4,
+            "stage": 1,
+            "trace": 2
+          },
+          {
+            "exchange": "5458af63b9776c052f7bed68a77ce37b6823de97f4e9421b1554338d662a37ca",
+            "register": 15,
+            "stage": 2,
+            "trace": 0
+          },
+          {
+            "exchange": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "register": 0,
+            "stage": 3,
+            "trace": 0
+          }
+        ],
+        "predictions": "88fd13be5051539c2ab782e16d61bdd434a26effad1f4e686a2e674d929a5a8b",
+        "production": false,
+        "scores": {
+          "evaluate": 10,
+          "evaluate_accept": 5,
+          "evaluate_ties": 3,
+          "predict": 18,
+          "predict_accept": 15,
+          "predict_ties": 0,
+          "recover": 5,
+          "recover_accept": 4,
+          "recover_ties": 0
+        },
+        "shadow_checks": 2,
+        "text": 57894
+      },
+      "code": "bd0a60007c50ba8db2d8d1495712844382e0dc654e922b663eabb6496533edfa",
+      "credit": {
+        "1": {
+          "digest": "2432ff98b10976f9212ba6b4946e185631b1d988168cc62207a523046de7dfb9",
+          "project": 4,
+          "step": 3
+        },
+        "2": {
+          "digest": "007a78a7dfecb0803fe2d87628ae1dd3b2e6bcd49a2cf7bf84242a247e7f5080",
+          "project": 8,
+          "step": 56
+        }
+      },
+      "image": "a2b12628f5833af6bb76fd229ee59afc39b44b77b29c19adaa57a93ccdd08854",
+      "manifest": "8164d1dba2f179abd71b1915a989eace34db358f906ef95c64466dffe04b0d19"
+    },
+    "calls": {
+      "observations": 768,
+      "project": 24,
+      "register": 3096,
+      "step": 744,
+      "trace": 1536
+    },
+    "code": "05b2cb0d409ae0239c176797fa4350a781b724075f233099dd153d9a6ff7be99",
+    "feed": "9822640f004c5df9c9d3cf0fd6a68ccfde92bd1441174427575136781c4515e9",
+    "rows": [
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H1",
+        "protocol": "868aae4e083b7507f02fd9001a888949538c4b9a8aa7bc7ae46e4f31e1f5a5c3",
+        "state": "daa0bc24e2de2bdf7f3b0136428455282093d8583a0057a1a9bcb36f9aac14cd",
+        "training": "43f692564013b0abe72bff087f1ce1c0b8bab7757b32946d3fbad881e0711201"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H2",
+        "protocol": "7045a90177927418d1153df7592e23152f590bfb3085de240e1309a2e7dcb962",
+        "state": "551bc2f552f0437c3314006fbaea8b820ccbf72a0a42c656eb2d44bfa25256ed",
+        "training": "e22caeb6bb8a0c57955a5bc51b7529295c31ef5e35a246df0eaa40c333cbc80c"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H3",
+        "protocol": "818d0a42d0a6588170e1e72e743ef8f479d0919452dc07a48806a87114ddb9a1",
+        "state": "213e659bd9fb20618917a5ef137dfa5e5499107a167c1eb7dbd9a95110ca75cf",
+        "training": "10a129d71b87499fd112c488e66418c08a6b2df67d683d83aa717912702b0d1e"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H4",
+        "protocol": "185caedf46ec029168be7d66f657df5cf7b01e11254286328fdd6b46fd1495d0",
+        "state": "7684cd0b95770f40ed2fad4df060f2a1ca0cbe4e9b7b30ffe62735f033887190",
+        "training": "812d8f6740af8e47891e56ede23efb1099c02fa9a081cc375275345f28c10bf9"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H5",
+        "protocol": "25a8177cc3c574445ecdbc3d5b459a28679aafb69ee17fe880ec96d016ed691b",
+        "state": "5bbacc0ce31e62c0e18d626edc5a6604d0b5372c2978621192b9bd9a73be7de3",
+        "training": "a718b9fa2d3dae549361cd46764e8e397b754d469ab81e64ea4a97b6177c852f"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H6",
+        "protocol": "5512ca0c8790b12e4f9e62333c34536c363774b2ecfdca4d1fa7e91f36ae9707",
+        "state": "c3e74af781bed4f2684d79d7cb7f35cef620b55b75cca3c3ae01c9b574929f5c",
+        "training": "7bb68cb05c677db683d4963c4c943dd94debf7a0a69761456150298fbc42a680"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H7",
+        "protocol": "cf879087bf450bdc7d5ea9d268f8b67617125a13e48db738f35b123614efee5b",
+        "state": "e76b68445ec168429eb0af1484c5347d69acb1b2849703323e30fe846c80d569",
+        "training": "28b9fdbd2af47f94001119b11b0db91b8be2cf50b90c878d2dcace3c324334c6"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H8",
+        "protocol": "47bdc4c696b5ecc9617d308fff7057d87eb429cf9d47334b41ac55c4902a8477",
+        "state": "f6563cb8574b8ef517b0f90d2486eadb61acbd5d5b1e154c2a564867e1abb808",
+        "training": "29a66fbb7bd72ba2d35af60b1fb412e89f9b158ae9a0ac00307b87367bd6fcb0"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H9",
+        "protocol": "99109f7768c33a634469d9a4795a7b1baccc0588836796d4064768a750d1528f",
+        "state": "edb84aeef839461a911a61272aec33ae2d952cec250b318988ba33437986e066",
+        "training": "0013e3115848a1fd0ec120f44dc7395ebf73216c4c2124d7fcd18a9a82c599ae"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H10",
+        "protocol": "6712377ef03c76359997b84a692d9495775590142fdb6462671e0359f4953629",
+        "state": "ba6719eac27ffb587f81586a171f20d8b5e264979a6258e32915e3aa1ee2ca1a",
+        "training": "18af5d9b96fece68590f45548002404c96a0c1dbfec38449efe6d65c6070c066"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H11",
+        "protocol": "b09efc73395555b5a4e1af28e69340f2578495c4f6468b2a6c966de3e2038e33",
+        "state": "1c5c181caa2dcb91f1e62995c23d03ed6f663968b75b63f8aa315832221676b3",
+        "training": "984ba8b35a804dd1a21d1eeacb88f33b1ec26491c4ca76724bb835f33e14e0f4"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "H12",
+        "protocol": "2fb4b353041c7c83f69089145711222bced1e75c5484e6cb8420e68fbe5f8a06",
+        "state": "b94c0d077e12421df16110e684dcef0012bbc93ebdb649d5a39faa55568a8c2a",
+        "training": "0dd6182f6ebae51619046549b389fb546b4424768b9416b04d58006a7cdcc3fd"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W1",
+        "protocol": "67705fb65cfa64fa60fd37db2a7749f6a6a6feed3825020459076a4aff63b019",
+        "state": "f5b29c0f3d7a556ea1591e716c71b71b92f79710f5774349b5f2d165b1b3e2f0",
+        "training": "747b6f0c870f59a5caad2432f93f00a4fc9292adfe58035f414cacba92dc57c2"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W2",
+        "protocol": "952f8a5b071550e81e92d27511959c63b2fc1dd9a482036a5e531b972e0a2938",
+        "state": "e4f6df9e83412e3421eeb2bf10bca2f63bf3fc53222a710404340754ae039981",
+        "training": "f74fada51c4f40809ac2648fbb26c64f77cb93b399be7d2ef63114c4c502914c"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W3",
+        "protocol": "37e8bb6b55a2064ba557288150aba0142a9cd37c0d5ccacd20c675bd987a9b0d",
+        "state": "5fda2e7a2018dfcc610822e3b1244607b7c0bb9f4b94085a86c377692e5c64c2",
+        "training": "7de47f2c01bf23a7adead31ded99467bed4e8ed7c164bda1b1f3db755ae5db2f"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W4",
+        "protocol": "0db6fbde859667fda9f9739933778ec3506fe7b175f33aaf5bd6cd760a4a1771",
+        "state": "bf9b827f428c999476615a9fd26a9db289b5f1594e1dc936b5121902b4dea883",
+        "training": "2556750548dd4a2d8ec8d017918b44e86b9c1bd236e6f8e0f7aed8b9a11a8a46"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W5",
+        "protocol": "027497f5ad6c2d3da5a034c7c9943bcfc5c706f0e853dc607e732fb5b0627d67",
+        "state": "d3f1a0ba70ce9c32da566f37749a9e74929393334ccea4d0abf4ff319384ef29",
+        "training": "45e8b6369d3cc8fd4e79bbe2e51d893d0ddcdce7e6e36eb7298c70fba3fd78c1"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W6",
+        "protocol": "846c9ebf4c897aeb241d621ed4d77d5c795719cb2448a9c5cb608790ba8d18e7",
+        "state": "160060a646a4cced0e607a64cf1b0687a6d4b117d9a8fe0420c813f7198def28",
+        "training": "2a546b5c5bec681286184e532d295d0e0cdd9d98cd2d5b08168b27e4cfc969f3"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W7",
+        "protocol": "bc53a5118af8a8ef9bb41b0140ef6ba779cb25c9b8da81f3d4660d537cab7a2f",
+        "state": "0fd81bac1bc7f17b1f51bb29c8bfb69c76c3bc8126fff37e6ee1728591c12958",
+        "training": "452b7890cafbab8bfdb12b1183d844bb742f532cd138b994effd56176286730f"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W8",
+        "protocol": "81d85b83aa94c4f9f21de8b3f31933b95976b267daee89f8fad45e5b14b5a621",
+        "state": "66a9299e95c123287163dc02e8e9506e25f0c2c8b6e6b8f30716b1a3ca52e500",
+        "training": "15c86c10be3eebe66616df2a51e2d4313dad916b52cd10e37ba0c58c15d5bf0e"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W9",
+        "protocol": "e6d6ea888bb76339cd45938563d09f57c8429c868e4736f88a0518ba8432eb35",
+        "state": "2cca3e30490cb8ccace80fbd89d16ce9aedafd248899d2467bdabba9107ffd0e",
+        "training": "a5d89245e0b08fc74a37146d6978e34b97051a1e7f5daa1a931d0b0593323820"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W10",
+        "protocol": "d8e0a2465423ca6812effd14a00b95394783692167c81697e8fd05c27a324dc1",
+        "state": "4e0e3e7839b5f7c16a021a14839a6a31670a93d716e23cb07d9f8cf809a11543",
+        "training": "72dba02fe69755e3aff50519477fefa8a620eb0215f87703391fde6fd0c779c5"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W11",
+        "protocol": "e75edfa95423a45eb9923f94bd12d477101fe86c383b9ff4c68f7f9c7540fd33",
+        "state": "a52aa755b1eb0e15586f94a5e1db015eca5a1dabbb8cb3712b7298a85b2c3e2b",
+        "training": "595cd0f49f2555c222320e5dc143d09466b18876af37be797ab460219e3b46a8"
+      },
+      {
+        "calls": {
+          "observations": 32,
+          "project": 1,
+          "register": 129,
+          "step": 31,
+          "trace": 64
+        },
+        "key": "W12",
+        "protocol": "2948237fd77ec314d47192e64779b7d3ef490f8b39ffbf907f4811b5c002f8c0",
+        "state": "53162fd138a9f4c9c3d88ed2e69d245af31efcea9f947989fa703e9ddb741b0d",
+        "training": "bdde96c06fb4ba0035f24e73e1199a699f11bf527f8da8eaecc0bfccb25fcd0a"
+      }
+    ]
+  }
+}
