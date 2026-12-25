@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.joint.affine-member.read-identities.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_original_ref": "8977e83d89fc0b2e7e74c2ed6f025adb096f5dfc",
+  "existing_recovery_ref": "8f38e21f94aad4998029ab62bdd93347d897daac",
+  "full_read_inputs": [
+    {
+      "name": "JOINT_TRAINING_PARTS.json",
+      "blob_sha": "ed6ee2ac4268104aab3b86fb9d83d1c00de427dd",
+      "bytes": 2753,
+      "sha256": "c14e3622de3890f1894d024462abdaffa5f2ead89632886513e65f65503167a6",
+      "full_readback": "full_equal",
+      "candidate_execution": false
+    },
+    {
+      "name": "JOINT_TRAINING_ARCHIVE.json",
+      "blob_sha": "d7ab03cebc57c4b5d3bfcda4efd45454e91c39c9",
+      "bytes": 632529,
+      "sha256": "49001afdf14d165b534ed86af65e659a0eada44b3a932712cb661d5110f9665f",
+      "full_readback": "full_equal",
+      "candidate_execution": false
+    },
+    {
+      "name": "JOINT_MODEL_FREEZE.json",
+      "blob_sha": "a79808b7954ea1ffc6c93d5706679413c51b167a",
+      "bytes": 92488,
+      "sha256": "982ccd42b472072aa860e6c0d203fab72a740bd8bef120bc6e01197b1befa29c",
+      "full_readback": "full_equal",
+      "candidate_execution": false
+    },
+    {
+      "name": "recover_training_evidence.py",
+      "blob_sha": "3923a0c84f3a679b4c3e962e766768435a2479cc",
+      "bytes": 4870,
+      "sha256": "edc6a70e61e2c7d6a141b874cdb3a9411d05115bca425921e50c2881cd150aab",
+      "full_readback": "full_equal",
+      "candidate_execution": false
+    }
+  ],
+  "git_metadata": {
+    "directory_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/tools/hcsn/digital_joint_20261102/evidence?ref=8977e83d89fc0b2e7e74c2ed6f025adb096f5dfc",
+    "entries_observed": 22,
+    "ten_part_path_blob_bytes_join": true,
+    "body_downloaded": false,
+    "archive_decompressed": false,
+    "model_member_body_read": false
+  },
+  "historical_path": {
+    "value": "/workspace/scratch/9d953b0104b2/joint-formal_attempt2/fit_11/model_affine_markov/model.json",
+    "field": "admissions[\"11\"].models.affine_markov.model.path",
+    "source_blob": "a79808b7954ea1ffc6c93d5706679413c51b167a",
+    "current_host_checked": false,
+    "not_assumed_ROG": true
+  },
+  "scoped_exact_search": {
+    "queries": [
+      "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d",
+      "fit_11/model_affine_markov/model.json"
+    ],
+    "results": [
+      0,
+      0
+    ],
+    "not_a_global_absence_proof": true
+  },
+  "actual_actions": {
+    "H": 0,
+    "host_read": 0,
+    "host_write": 0,
+    "model": 0,
+    "training": 0,
+    "git_ref_write": 0
+  }
+}

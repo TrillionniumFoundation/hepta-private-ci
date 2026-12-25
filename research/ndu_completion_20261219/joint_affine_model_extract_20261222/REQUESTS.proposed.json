@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.joint.affine-member.request.v1",
+  "dispatchable": false,
+  "blocking": [
+    "Root full source review and normal publication",
+    "Create-only materialize exactly six SOURCE_MAP files and full readback; create approved AUTH with its actual SHA",
+    "Fixed output root and inputs directory both absent; access to the exact raw Git source is untested"
+  ],
+  "request": {
+    "host": "rog",
+    "argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/model_extract_source_v1/recover_affine_model.py",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1",
+    "env": {},
+    "timeout_seconds": 300,
+    "memory_MiB": 128,
+    "cpu_percent": 100,
+    "idempotency_key": "ndu-joint-affine-member-282018167c22-v1"
+  },
+  "source_map": {
+    "blob_sha": "23b79e5b375b678806d280145a2310f022c425c5",
+    "bytes": 2996,
+    "sha256": "d5104ccaeb13d88e5d563cbbee3125f93d0bb45fe598126db23cf406abfb7ffb"
+  },
+  "source_manifest": {
+    "blob_sha": "51ade595a7b4688a0d2e2cd82c497c171779db6c",
+    "bytes": 1105,
+    "sha256": "ce000fd82056cc2322f718ef669a0bcfecaff26f30c06bfd78fdf1bd2acb0c2d"
+  },
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "normal_output_root": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/model_extract_run_v1",
+  "normal_outputs": [
+    "joint_formal_attempt2_training.tar.gz",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "selected_member_output": "/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/inputs/fit_11/model_affine_markov/model.json",
+  "optional_failure": "FINALIZATION_FAILED.json",
+  "non_replay_scope": [
+    "No old archive recovery/calibration analysis rerun",
+    "No model generation, fit, export or NumPy inference",
+    "No due12 or Rust tests",
+    "No automatic retry, alternate URL, credential lookup or source fallback"
+  ],
+  "actual": {
+    "H": null,
+    "archive": null,
+    "model": null
+  }
+}
