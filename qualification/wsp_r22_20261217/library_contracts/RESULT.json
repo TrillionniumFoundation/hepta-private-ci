@@ -1,0 +1,1300 @@
+{
+  "schema": "hepta.wsp.r22.library_contract_result.v1",
+  "experiment_kind": "Synthetic primitive contract reproduction; not a model quality benchmark",
+  "protocol_sha256": "89a2e6f5cd1ea4aa8869c29120bbed5c0c6d9c4b86831a532a80fc02ca228acb",
+  "runner_sha256": "c958c189bcdce6783ecdf3b7b4c84aee50eb6430115cf7c0454f247590dfeb7b",
+  "source_manifest_sha256": "0e74b2319ea672b35bc8fdf102ca6ed7f48eff1b19b5593d83dc0767e91aaa40",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "linear_cases": [
+    {
+      "case": "axis_aligned_exact_kernel",
+      "keys": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "target": [
+        [
+          1
+        ]
+      ],
+      "protected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "arguments": {
+        "null_frac": 0.3333333333333333,
+        "ridge": 0
+      },
+      "exact_oracle": {
+        "protected_rank": 2,
+        "protected_kernel_dimension": 1,
+        "all_equalities_feasible": true,
+        "declared_rank_cap": null,
+        "equalities_and_rank_cap_feasible": true,
+        "minimum_frobenius_patch": [
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "minimum_squared_norm": "1"
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 9.999999828202988e-09,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 0.9999999900000002
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.0,
+        "delta_frobenius_norm": 1.0,
+        "bg_mean_output_norm": 0.0,
+        "exact_dyadic_protected_output_zero": true,
+        "exact_dyadic_protected_output": [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 9.999999828202988e-09,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 9.999999828202988e-09
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+    },
+    {
+      "case": "full_rank_low_variance_is_not_kernel",
+      "keys": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "target": [
+        [
+          1
+        ]
+      ],
+      "protected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0.001,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "arguments": {
+        "null_frac": 0.3333333333333333,
+        "ridge": 0
+      },
+      "exact_oracle": {
+        "protected_rank": 3,
+        "protected_kernel_dimension": 0,
+        "all_equalities_feasible": false,
+        "declared_rank_cap": null,
+        "equalities_and_rank_cap_feasible": false
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 9.999999828202988e-09,
+        "bg_mean_output_norm": 0.0003333333300000001,
+        "delta_frobenius_norm": 0.9999999900000002
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.0,
+        "delta_frobenius_norm": 1.0,
+        "bg_mean_output_norm": 0.0003333333333333333,
+        "exact_dyadic_protected_output_zero": false,
+        "exact_dyadic_protected_output": [
+          [
+            "0",
+            "1152921504606847/1152921504606846976",
+            "0"
+          ]
+        ]
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 9.999999828202988e-09,
+        "bg_mean_output_norm": 3.3333332296638096e-12,
+        "delta_frobenius_norm": 9.999999828202988e-09
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+    },
+    {
+      "case": "inconsistent_duplicate_edit_keys",
+      "keys": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "target": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "protected": [],
+      "arguments": {
+        "ridge": 0.01
+      },
+      "exact_oracle": {
+        "protected_rank": 0,
+        "protected_kernel_dimension": 3,
+        "all_equalities_feasible": false,
+        "declared_rank_cap": null,
+        "equalities_and_rank_cap_feasible": false
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 0.31626298657338947,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 1.492537313432834
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.31626298707719724,
+        "delta_frobenius_norm": 1.492537260055542,
+        "bg_mean_output_norm": 0.0,
+        "exact_dyadic_protected_output_zero": true
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 5.038077732777424e-10,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 5.337729191978724e-08
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          0.0,
+          0.0,
+          1.492537260055542
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "f8db9f677b63e9d8d6217ce81d3d61eeba808cf717bbbf499aa180a9c30688b8"
+    },
+    {
+      "case": "explicit_rank_truncation",
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0.5
+        ]
+      ],
+      "protected": [],
+      "arguments": {
+        "ridge": 0.01,
+        "max_rank": 1
+      },
+      "exact_oracle": {
+        "protected_rank": 0,
+        "protected_kernel_dimension": 2,
+        "all_equalities_feasible": true,
+        "declared_rank_cap": 1,
+        "equalities_and_rank_cap_feasible": false,
+        "minimum_frobenius_patch": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "minimum_squared_norm": "5/4"
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 0.4473012672505551,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 0.9900990099009901
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.4473012671983038,
+        "delta_frobenius_norm": 0.9900990128517151,
+        "bg_mean_output_norm": 0.0,
+        "exact_dyadic_protected_output_zero": true
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 5.225125887520221e-11,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 2.9507249976745697e-09
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          0.9900990128517151,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "5bc0c7a39b6e4c63f6f4f52feed14074d768d3f1ea6889a74d0d0309e4821d47"
+    },
+    {
+      "case": "stored_float32_diagnostics",
+      "keys": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          -1,
+          0.5
+        ]
+      ],
+      "target": [
+        [
+          0.2
+        ],
+        [
+          0.7
+        ]
+      ],
+      "protected": [],
+      "arguments": {
+        "ridge": 0.01
+      },
+      "exact_oracle": {
+        "protected_rank": 0,
+        "protected_kernel_dimension": 3,
+        "all_equalities_feasible": true,
+        "declared_rank_cap": null,
+        "equalities_and_rank_cap_feasible": true,
+        "minimum_frobenius_patch": [
+          [
+            "1369094286720630701/5134103575202365440",
+            "-10696049115004927/80220368362536960",
+            "17113678584007885/256705178760118272"
+          ]
+        ],
+        "minimum_squared_norm": "8632193527314149837156520770823821/92487787792651617133199465864232960"
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 0.0018278826783416243,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 0.30492429053926245
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.0018278884729966455,
+        "delta_frobenius_norm": 0.30492428869827265,
+        "bg_mean_output_norm": 0.0,
+        "exact_dyadic_protected_output_zero": true
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 5.794655021226433e-09,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 1.8409898050464335e-09
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          0.26617172360420227,
+          -0.13301587104797363,
+          0.06661991775035858
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "cb3584e7fe2acd9a6095a8fc5fe12cb5e54412d7a1750426852741eb9705c7e1"
+    },
+    {
+      "case": "non_axis_aligned_exact_kernel",
+      "keys": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "target": [
+        [
+          1
+        ]
+      ],
+      "protected": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "arguments": {
+        "null_frac": 0.6666666666666666,
+        "ridge": 0
+      },
+      "exact_oracle": {
+        "protected_rank": 1,
+        "protected_kernel_dimension": 2,
+        "all_equalities_feasible": true,
+        "declared_rank_cap": null,
+        "equalities_and_rank_cap_feasible": true,
+        "minimum_frobenius_patch": [
+          [
+            "1",
+            "-2/13",
+            "-3/13"
+          ]
+        ],
+        "minimum_squared_norm": "14/13"
+      },
+      "upstream_diagnostics": {
+        "edit_rel_err": 1.0769230840423916e-08,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 1.0377490321497826
+      },
+      "stored_patch_diagnostics": {
+        "edit_rel_err": 0.0,
+        "delta_frobenius_norm": 1.0377490444300892,
+        "bg_mean_output_norm": 2.2351741790771484e-08,
+        "exact_dyadic_protected_output_zero": false,
+        "exact_dyadic_protected_output": [
+          [
+            "-1/67108864",
+            "-1/33554432"
+          ]
+        ]
+      },
+      "diagnostic_absolute_differences": {
+        "edit_rel_err": 1.0769230840423916e-08,
+        "bg_mean_output_norm": 2.2351741790771484e-08,
+        "delta_frobenius_norm": 1.2280306549428133e-08
+      },
+      "patch_dtype": "float32",
+      "patch": [
+        [
+          1.0,
+          -0.1538461595773697,
+          -0.23076923191547394
+        ]
+      ],
+      "patch_little_endian_f32_sha256": "d1fd6abfc677f3dcff246faaae8fb326d7c6bcc7b9ad6d84da3fdfc3a3066aaf"
+    }
+  ],
+  "rank1_cases": {
+    "cases": [
+      {
+        "seed": 20261217,
+        "dense_f32_sha256": "4327ae3657b99b4f6cb99bc6fd024c40acf865908dfddcf59fda98cb4ab7a38c",
+        "factored_f32_sha256": "f898c1e2e32617c44abe62b022a5745030aacc39eae03ca93fa3a60909d9bf97",
+        "different_f32_words": 17,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 5.263484131493618e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": 6,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.9539124212380317,
+          "neg_discriminant_mean": -0.04608757876196831,
+          "bg_discriminant_mean": 0.12219709185915996,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.1109613540894867,
+          "delta_frobenius_norm": 7.786178112030029
+        },
+        "input_max_abs": 2.415071847062391,
+        "factor_u_norm": 10.419508865126721,
+        "factor_v_norm": 0.7472692270837527,
+        "synthetic_positive_mean_target_projection": 1.7819908529848911,
+        "surrogate_requested_projection_magnitude": 1.899865218680538,
+        "synthetic_background_mean_delta_norm": 1.140167383842761,
+        "synthetic_background_max_delta_norm": 1.8413289500631886
+      },
+      {
+        "seed": 20261218,
+        "dense_f32_sha256": "0756332ad4a9f195c1edee4b28d6b65cce1e812cae7db8dbc0df9c2747f0958a",
+        "factored_f32_sha256": "cca6f4c8bdb540215ca9f33a79039e4ca6c37e87d5a3be8e49f14a2c51d47d63",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.6903172686598493e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": 6,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.8130340398352225,
+          "neg_discriminant_mean": 0.8130340398352227,
+          "bg_discriminant_mean": 0.5462594190514718,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.3591784886965055,
+          "delta_frobenius_norm": 13.762441635131836
+        },
+        "input_max_abs": 2.9604519978145234,
+        "factor_u_norm": 8.206856437378322,
+        "factor_v_norm": 1.6769442715697882,
+        "synthetic_positive_mean_target_projection": 3.2900146354285043,
+        "surrogate_requested_projection_magnitude": 2.123260639826855,
+        "synthetic_background_mean_delta_norm": 4.561336565905837,
+        "synthetic_background_max_delta_norm": 12.64852604575422
+      },
+      {
+        "seed": 20261219,
+        "dense_f32_sha256": "00d80d09cd510514c03d64a103486bf6d9e7fec8ef729e93f52e3848a83a8a32",
+        "factored_f32_sha256": "44dcd07549a4aa7cdccfdf97461b6db535deef9e0333a185ef80e1cd74f0b79a",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 7.62939453125e-06,
+        "dense_factor_relative_frobenius_difference": 7.769917662618507e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": 6,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.4581192901497476,
+          "neg_discriminant_mean": -0.5418807098502525,
+          "bg_discriminant_mean": -0.04055737201345238,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.2271950777723197,
+          "delta_frobenius_norm": 100.42033386230469
+        },
+        "input_max_abs": 2.9281475092623297,
+        "factor_u_norm": 94.73284007258529,
+        "factor_v_norm": 1.0600371716736883,
+        "synthetic_positive_mean_target_projection": 1.7820044845920213,
+        "surrogate_requested_projection_magnitude": 2.004475569995088,
+        "synthetic_background_mean_delta_norm": 13.308562894927947,
+        "synthetic_background_max_delta_norm": 41.4004460202884
+      },
+      {
+        "seed": 20261220,
+        "dense_f32_sha256": "730a03afc701f68009cb37b3f4637b689060a468ed7da102276704d77be38857",
+        "factored_f32_sha256": "fdcf2e75f3f4a35c0b251be187953a625118636958d51c93372530ad5cefb043",
+        "different_f32_words": 20,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.806026273788651e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": 6,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.5934803372025196,
+          "neg_discriminant_mean": -0.40651966279748036,
+          "bg_discriminant_mean": 0.2162994669013594,
+          "active_pos_gates": 8,
+          "target_norm_used": 1.5626756960555397,
+          "delta_frobenius_norm": 14.179182052612305
+        },
+        "input_max_abs": 2.4461613677984078,
+        "factor_u_norm": 22.099771905102703,
+        "factor_v_norm": 0.6415985296441139,
+        "synthetic_positive_mean_target_projection": 0.6398846155643897,
+        "surrogate_requested_projection_magnitude": 1.4064081264499857,
+        "synthetic_background_mean_delta_norm": 0.5816694532693348,
+        "synthetic_background_max_delta_norm": 0.799393158298884
+      },
+      {
+        "seed": 20261221,
+        "dense_f32_sha256": "e464b119af73225b4b7ea1059ec70100744aa847cd92f94f3481d1ba88f5ef78",
+        "factored_f32_sha256": "46d14bebf634765ba93c00466c3b49a9775324ef5d12f3b27b68f861cde59abc",
+        "different_f32_words": 17,
+        "dense_factor_max_abs_difference": 9.5367431640625e-07,
+        "dense_factor_relative_frobenius_difference": 5.037310348378047e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.035257178114466,
+          "neg_discriminant_mean": 0.03525717811446599,
+          "bg_discriminant_mean": -0.1150748846129544,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.9815702190226503,
+          "delta_frobenius_norm": 24.176044464111328
+        },
+        "input_max_abs": 3.0145690797632954,
+        "factor_u_norm": 30.980473665671443,
+        "factor_v_norm": 0.7803639428385446,
+        "synthetic_positive_mean_target_projection": 3.070732559633818,
+        "surrogate_requested_projection_magnitude": 2.683413197120385,
+        "synthetic_background_mean_delta_norm": 2.842068463629356,
+        "synthetic_background_max_delta_norm": 6.72813771645615
+      },
+      {
+        "seed": 20261222,
+        "dense_f32_sha256": "22c452753eb92356038021637dc401199f62b22f2fc33c1c4a60d67640c42324",
+        "factored_f32_sha256": "35bcf62278a19164ac409426a7ac9ac7f75c21bc41d8334b1a31e019fcb75dfe",
+        "different_f32_words": 11,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 2.094878569901382e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.7525150488724723,
+          "neg_discriminant_mean": -0.24748495112752766,
+          "bg_discriminant_mean": -0.24950026581767745,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.686431687897395,
+          "delta_frobenius_norm": 17.266769409179688
+        },
+        "input_max_abs": 3.2918570988683613,
+        "factor_u_norm": 32.14590074837229,
+        "factor_v_norm": 0.5371374693948429,
+        "synthetic_positive_mean_target_projection": 0.3559806641469198,
+        "surrogate_requested_projection_magnitude": 2.4177885191076554,
+        "synthetic_background_mean_delta_norm": 2.1820860369475334,
+        "synthetic_background_max_delta_norm": 4.1331458551483085
+      },
+      {
+        "seed": 20261223,
+        "dense_f32_sha256": "a997b49b02f7e74ff5e54401840bde5d13059c8b75609ff7798fdc1709833f25",
+        "factored_f32_sha256": "0622fd9d693c08ef1db19a702ea86b63d562ad723ab2ba6d498c796db663aee2",
+        "different_f32_words": 13,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 7.083224719940751e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.8499032605796863,
+          "neg_discriminant_mean": 0.8499032605796865,
+          "bg_discriminant_mean": -0.1435264176382055,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.1177632938797175,
+          "delta_frobenius_norm": 28.915325164794922
+        },
+        "input_max_abs": 3.2661121458335893,
+        "factor_u_norm": 19.69179479912029,
+        "factor_v_norm": 1.4683945836745373,
+        "synthetic_positive_mean_target_projection": 3.087918700038704,
+        "surrogate_requested_projection_magnitude": 1.9059869644917458,
+        "synthetic_background_mean_delta_norm": 1.193283244138483,
+        "synthetic_background_max_delta_norm": 2.447077406344159
+      },
+      {
+        "seed": 20261224,
+        "dense_f32_sha256": "75df38131ed0f98bb79caea5dac5d4780327ab2086a6bf3a4f1560f2c8092ca6",
+        "factored_f32_sha256": "3b7b953827c88a2352b9edfa196c9c4e2e8ad28b35bd415d40744ed4c6e93fdf",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.490143544171653e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.336155778378206,
+          "neg_discriminant_mean": 0.33615577837820615,
+          "bg_discriminant_mean": -0.03628736242416516,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.675017140788296,
+          "delta_frobenius_norm": 21.002805709838867
+        },
+        "input_max_abs": 2.649025848752409,
+        "factor_u_norm": 22.434887596165552,
+        "factor_v_norm": 0.936167177375582,
+        "synthetic_positive_mean_target_projection": 3.805056512892209,
+        "surrogate_requested_projection_magnitude": 2.4075154267094665,
+        "synthetic_background_mean_delta_norm": 1.388648721131653,
+        "synthetic_background_max_delta_norm": 3.924156298998346
+      },
+      {
+        "seed": 20261225,
+        "dense_f32_sha256": "b5d6a87844fcc4d6f8765ec80912dac31a317e540bab1a90dba795c8ae0ddd4b",
+        "factored_f32_sha256": "a3601458e9ab831402ecfa1947cbc77a180af83edb180d0695443f36c682cd56",
+        "different_f32_words": 13,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 2.7104597828796213e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.222037113435138,
+          "neg_discriminant_mean": 0.22203711343513782,
+          "bg_discriminant_mean": -0.28347891018174204,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.772489053563102,
+          "delta_frobenius_norm": 12.39107608795166
+        },
+        "input_max_abs": 2.887858296030344,
+        "factor_u_norm": 13.430820658687578,
+        "factor_v_norm": 0.9225851420976277,
+        "synthetic_positive_mean_target_projection": 2.4037173417911943,
+        "surrogate_requested_projection_magnitude": 2.495240148206792,
+        "synthetic_background_mean_delta_norm": 1.7182673036846297,
+        "synthetic_background_max_delta_norm": 4.557074882767035
+      },
+      {
+        "seed": 20261226,
+        "dense_f32_sha256": "f8ee5bd6e6088ea54bddc52a4aff91e31de1c39c464e46f6e65793dbe8e0ef81",
+        "factored_f32_sha256": "96b85368509520e243bd48d581ed92dff9e88c79742a9410786e1456dbc7cf78",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 4.6789035065185635e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.3813568791095694,
+          "neg_discriminant_mean": 0.38135687910956956,
+          "bg_discriminant_mean": 0.08065649074222953,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.3396427696361024,
+          "delta_frobenius_norm": 13.694580078125
+        },
+        "input_max_abs": 2.4182466412512635,
+        "factor_u_norm": 9.78253234392088,
+        "factor_v_norm": 1.399901319787258,
+        "synthetic_positive_mean_target_projection": 3.36114233761339,
+        "surrogate_requested_projection_magnitude": 2.1056784926724923,
+        "synthetic_background_mean_delta_norm": 2.25070177510751,
+        "synthetic_background_max_delta_norm": 10.48448582693206
+      },
+      {
+        "seed": 20261227,
+        "dense_f32_sha256": "14bc7deb898dc323139466a53247b6c88106f198b94bacbd1973fb3343022472",
+        "factored_f32_sha256": "abb8b34e765512115b6305927e299d4a65f88898e3428d5f6517c618db0ae5f7",
+        "different_f32_words": 20,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 6.39203449247348e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.9959186244577041,
+          "neg_discriminant_mean": -0.004081375542296019,
+          "bg_discriminant_mean": -0.09942537297588057,
+          "active_pos_gates": 8,
+          "target_norm_used": 1.9684062196594572,
+          "delta_frobenius_norm": 5.229617595672607
+        },
+        "input_max_abs": 2.6688573302935374,
+        "factor_u_norm": 7.057189485588297,
+        "factor_v_norm": 0.7410340746950228,
+        "synthetic_positive_mean_target_projection": 0.9267643546249629,
+        "surrogate_requested_projection_magnitude": 1.7715655976935114,
+        "synthetic_background_mean_delta_norm": 0.12022191515171442,
+        "synthetic_background_max_delta_norm": 0.317008032974131
+      },
+      {
+        "seed": 20261228,
+        "dense_f32_sha256": "5aed0931eab60d8ddd64495cc0e0e4859ef851d8037519fcfdcb26997f1e2278",
+        "factored_f32_sha256": "e042007f28b440a43c0e15c3dde22ad5baf9463ca8bcf1fb65e41c43bdd774f5",
+        "different_f32_words": 22,
+        "dense_factor_max_abs_difference": 9.5367431640625e-07,
+        "dense_factor_relative_frobenius_difference": 5.4846983776442346e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.9062232707060376,
+          "neg_discriminant_mean": 0.9062232707060379,
+          "bg_discriminant_mean": 0.8502643013470966,
+          "active_pos_gates": 8,
+          "target_norm_used": 1.7807158796047626,
+          "delta_frobenius_norm": 23.828353881835938
+        },
+        "input_max_abs": 2.1307475177125315,
+        "factor_u_norm": 12.665982370974946,
+        "factor_v_norm": 1.8812875471024946,
+        "synthetic_positive_mean_target_projection": 1.4400742750556204,
+        "surrogate_requested_projection_magnitude": 1.6026442916442865,
+        "synthetic_background_mean_delta_norm": 2.6366925380280266,
+        "synthetic_background_max_delta_norm": 4.704731590935298
+      },
+      {
+        "seed": 20261229,
+        "dense_f32_sha256": "32c385624771170f8b3696465044c2332efb67c3a71a12ce8188f5105970b36a",
+        "factored_f32_sha256": "612ddec226a7b97a402109723d3686a19df8bf87de6fd3c08d33fcc5cae9d1c6",
+        "different_f32_words": 14,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 5.174322770641341e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.7477700744817138,
+          "neg_discriminant_mean": -0.25222992551828605,
+          "bg_discriminant_mean": -0.10590114400502877,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.4154550369073884,
+          "delta_frobenius_norm": 48.00078582763672
+        },
+        "input_max_abs": 2.7016028826053695,
+        "factor_u_norm": 52.49285571968529,
+        "factor_v_norm": 0.9144251546024392,
+        "synthetic_positive_mean_target_projection": 2.2777334738041954,
+        "surrogate_requested_projection_magnitude": 2.1739095332166496,
+        "synthetic_background_mean_delta_norm": 2.688206757086004,
+        "synthetic_background_max_delta_norm": 5.49848113733798
+      },
+      {
+        "seed": 20261230,
+        "dense_f32_sha256": "3926f81c767ac9ced281d0e2d61f2f0dfa48e0a6e91dd40bc5ac8523064b2571",
+        "factored_f32_sha256": "d2915847a0be6ab296ccff441b172a577aa71a8fbb27002c1634f59fa6d9eb6f",
+        "different_f32_words": 26,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.387913344435474e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.7819123127311851,
+          "neg_discriminant_mean": -0.21808768726881483,
+          "bg_discriminant_mean": 0.07118912296628999,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.740192555144283,
+          "delta_frobenius_norm": 13.743711471557617
+        },
+        "input_max_abs": 3.042859618353541,
+        "factor_u_norm": 21.519395185460148,
+        "factor_v_norm": 0.6386662495648772,
+        "synthetic_positive_mean_target_projection": 3.5672559781634376,
+        "surrogate_requested_projection_magnitude": 2.4661732996298547,
+        "synthetic_background_mean_delta_norm": 2.3374813131046217,
+        "synthetic_background_max_delta_norm": 7.379354261764487
+      },
+      {
+        "seed": 20261231,
+        "dense_f32_sha256": "50e2df2fecce4dd6e598e319819c40cd77705b8d6838d0a00c1b2dca982ea245",
+        "factored_f32_sha256": "a843f7fbf40d350c9b2e21c7d5e7f7ea41fde9d27eca420a2a29e49289d3bad9",
+        "different_f32_words": 16,
+        "dense_factor_max_abs_difference": 64.0,
+        "dense_factor_relative_frobenius_difference": 4.8514153391040555e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": -1248038.7229322465,
+          "neg_discriminant_mean": 1345571.8170094714,
+          "bg_discriminant_mean": -61100926.92126306,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.5086029212660974,
+          "delta_frobenius_norm": 2412729600.0
+        },
+        "input_max_abs": 2.405479645656484,
+        "factor_u_norm": 45.092127900602335,
+        "factor_v_norm": 53506672.023724325,
+        "synthetic_positive_mean_target_projection": 20348951.951043338,
+        "surrogate_requested_projection_magnitude": 2.2577426291394875,
+        "synthetic_background_mean_delta_norm": 1167082096.8887105,
+        "synthetic_background_max_delta_norm": 2528956777.589822
+      },
+      {
+        "seed": 20261232,
+        "dense_f32_sha256": "e57816cfbbb8b24de3253056769707fb8f50b3f463351e3722fc518086c35a00",
+        "factored_f32_sha256": "de1b087dee4ec510694469a090080a4d541875fe620b4e1e322776f7781b0745",
+        "different_f32_words": 20,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 2.7701127517548366e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.5129732288703832,
+          "neg_discriminant_mean": -0.4870267711296166,
+          "bg_discriminant_mean": 0.010420142953930797,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.301689092883359,
+          "delta_frobenius_norm": 95.09281158447266
+        },
+        "input_max_abs": 2.4882587164767735,
+        "factor_u_norm": 104.09161694755036,
+        "factor_v_norm": 0.9135491549624047,
+        "synthetic_positive_mean_target_projection": 3.3295174441579274,
+        "surrogate_requested_projection_magnitude": 2.071520183595023,
+        "synthetic_background_mean_delta_norm": 3.6884215104719433,
+        "synthetic_background_max_delta_norm": 8.231024064645345
+      },
+      {
+        "seed": 20261233,
+        "dense_f32_sha256": "ff9dbd6c9503002ea7ce074254b7e0269f95a39314ccb00617195174111a5a25",
+        "factored_f32_sha256": "72a1463ee5b93e18c8bcb3e7a6aae6db1b1efb2aee039b25c04929e7cd5ea20d",
+        "different_f32_words": 21,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 7.464210263340879e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.9614042529611642,
+          "neg_discriminant_mean": -0.03859574703883589,
+          "bg_discriminant_mean": 0.1951397776826521,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.238711415283428,
+          "delta_frobenius_norm": 13.362862586975098
+        },
+        "input_max_abs": 2.6416160807077165,
+        "factor_u_norm": 12.546610808977313,
+        "factor_v_norm": 1.0650575657663954,
+        "synthetic_positive_mean_target_projection": 0.4671535477345317,
+        "surrogate_requested_projection_magnitude": 2.0148402737550852,
+        "synthetic_background_mean_delta_norm": 0.2784500729890554,
+        "synthetic_background_max_delta_norm": 0.6318105604550992
+      },
+      {
+        "seed": 20261234,
+        "dense_f32_sha256": "6260925a5e922bc2fba3fc1ba7498676f728f81d9fb60f6f081fceecf684eb1f",
+        "factored_f32_sha256": "46d067138d143a52c50f6797de7cee4ea7492b9e5cd663ce4aa505ccb3a8fae1",
+        "different_f32_words": 13,
+        "dense_factor_max_abs_difference": 1.1920928955078125e-07,
+        "dense_factor_relative_frobenius_difference": 2.3445728412951954e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.0896554686768272,
+          "neg_discriminant_mean": 0.08965546867682708,
+          "bg_discriminant_mean": -0.5409926522096519,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.0043292565526736,
+          "delta_frobenius_norm": 6.803801536560059
+        },
+        "input_max_abs": 2.559285628414213,
+        "factor_u_norm": 6.419064637707979,
+        "factor_v_norm": 1.0599366182510508,
+        "synthetic_positive_mean_target_projection": 0.5418256191327471,
+        "surrogate_requested_projection_magnitude": 1.8038963308974063,
+        "synthetic_background_mean_delta_norm": 1.8432168164772458,
+        "synthetic_background_max_delta_norm": 9.20146652943529
+      },
+      {
+        "seed": 20261235,
+        "dense_f32_sha256": "6c9cca7a6105e170ab3d61627cc696027f7da8e8896f011aca792e9111386287",
+        "factored_f32_sha256": "ff7563f15ff70b546a4f276358bc6c82bb269d800419127e3c7c37407e864069",
+        "different_f32_words": 13,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 1.6919697895974383e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.872714856350976,
+          "neg_discriminant_mean": -0.12728514364902388,
+          "bg_discriminant_mean": -0.09628309261873036,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.9347840270440733,
+          "delta_frobenius_norm": 15.696235656738281
+        },
+        "input_max_abs": 3.003963646622831,
+        "factor_u_norm": 18.335453268123022,
+        "factor_v_norm": 0.8560593588170593,
+        "synthetic_positive_mean_target_projection": 1.900098898762411,
+        "surrogate_requested_projection_magnitude": 2.641305624339666,
+        "synthetic_background_mean_delta_norm": 1.0138650396327573,
+        "synthetic_background_max_delta_norm": 1.686110281405158
+      },
+      {
+        "seed": 20261236,
+        "dense_f32_sha256": "e5f6d8bae9e029d96adf9164fb970e2aba16804f833c43122beab8d3e01c128e",
+        "factored_f32_sha256": "26a5315b7c8981e5685f449b60be69bcdc7bf1e6d063df3430df8ae9077cef3e",
+        "different_f32_words": 13,
+        "dense_factor_max_abs_difference": 9.5367431640625e-07,
+        "dense_factor_relative_frobenius_difference": 5.8263746566099015e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.603408571152454,
+          "neg_discriminant_mean": 0.6034085711524536,
+          "bg_discriminant_mean": 0.01847177018781702,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.224779113954865,
+          "delta_frobenius_norm": 23.57948875427246
+        },
+        "input_max_abs": 2.5817981834968586,
+        "factor_u_norm": 16.43457799111867,
+        "factor_v_norm": 1.4347485956064898,
+        "synthetic_positive_mean_target_projection": 2.342702555662735,
+        "surrogate_requested_projection_magnitude": 2.0023012025593787,
+        "synthetic_background_mean_delta_norm": 1.5452048279210227,
+        "synthetic_background_max_delta_norm": 3.9488906002029407
+      },
+      {
+        "seed": 20261237,
+        "dense_f32_sha256": "49fe153c4a04b49edb2986c5622738899d9c491ced5e832b210aa26c3d5c1b68",
+        "factored_f32_sha256": "22dd69ae6bf033b7c0ccecc7f75f8b0b22681afc59eaef81dc5adc882b459fa9",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 8.095666304211089e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.6048594003942248,
+          "neg_discriminant_mean": -0.3951405996057752,
+          "bg_discriminant_mean": 0.12926815267574962,
+          "active_pos_gates": 8,
+          "target_norm_used": 3.1179371639406144,
+          "delta_frobenius_norm": 4.191238880157471
+        },
+        "input_max_abs": 3.761014390697005,
+        "factor_u_norm": 6.318326841414068,
+        "factor_v_norm": 0.663346293852923,
+        "synthetic_positive_mean_target_projection": 1.665877866454228,
+        "surrogate_requested_projection_magnitude": 2.806143447546553,
+        "synthetic_background_mean_delta_norm": 0.5318210423737201,
+        "synthetic_background_max_delta_norm": 2.2931472571578686
+      },
+      {
+        "seed": 20261238,
+        "dense_f32_sha256": "fd875a725ec19bd6634dbc5527d05e03e62172b8167689f2f88a1e55555c10a6",
+        "factored_f32_sha256": "a6c036e7ea7bc0fa91ff2e51341cf1bf69e1a68a6bc15a8e5f14c166782195fe",
+        "different_f32_words": 16,
+        "dense_factor_max_abs_difference": 1.1920928955078125e-07,
+        "dense_factor_relative_frobenius_difference": 4.588016021778059e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.2112602677826403,
+          "neg_discriminant_mean": 0.21126026778264004,
+          "bg_discriminant_mean": -0.1672409107600447,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.3499416358025553,
+          "delta_frobenius_norm": 3.9959704875946045
+        },
+        "input_max_abs": 2.361851649364807,
+        "factor_u_norm": 4.963309003296013,
+        "factor_v_norm": 0.8051020603204398,
+        "synthetic_positive_mean_target_projection": 2.9139869000090246,
+        "surrogate_requested_projection_magnitude": 2.1149474722223,
+        "synthetic_background_mean_delta_norm": 0.21338542878500608,
+        "synthetic_background_max_delta_norm": 0.41389673689918605
+      },
+      {
+        "seed": 20261239,
+        "dense_f32_sha256": "fc3e8462eaf665fa2975e176f9f2a600e6ce4ad7d0e3e8fd5a033dbfcf405fb3",
+        "factored_f32_sha256": "7bb97f6224d40fbdaf9e0061d476636c72ab45331aa23644cb98714ff713ba7e",
+        "different_f32_words": 21,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.047685570121792e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.3701740930369368,
+          "neg_discriminant_mean": 0.37017409303693694,
+          "bg_discriminant_mean": -0.24209618109571682,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.8702358798222503,
+          "delta_frobenius_norm": 17.064056396484375
+        },
+        "input_max_abs": 3.2267141548849447,
+        "factor_u_norm": 21.117298645025876,
+        "factor_v_norm": 0.8080606201028148,
+        "synthetic_positive_mean_target_projection": 0.9000427176240459,
+        "surrogate_requested_projection_magnitude": 2.583212291840025,
+        "synthetic_background_mean_delta_norm": 3.0168093323713605,
+        "synthetic_background_max_delta_norm": 5.275147370078885
+      },
+      {
+        "seed": 20261240,
+        "dense_f32_sha256": "e443c5d0b198fd269723a6939aabc7556de4509566718a1a0f2b65f63ac820cb",
+        "factored_f32_sha256": "4ae0927c9da0e9d40b68df4db1247154682a38f3c23b7f8ed10737b17856d172",
+        "different_f32_words": 20,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 5.246704211385476e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.4891243052576044,
+          "neg_discriminant_mean": 0.4891243052576044,
+          "bg_discriminant_mean": 0.2401850813375693,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.495422706472952,
+          "delta_frobenius_norm": 48.438072204589844
+        },
+        "input_max_abs": 2.560735006997204,
+        "factor_u_norm": 22.882486545117807,
+        "factor_v_norm": 2.1168185091898986,
+        "synthetic_positive_mean_target_projection": 1.475206026543008,
+        "surrogate_requested_projection_magnitude": 2.245880435825657,
+        "synthetic_background_mean_delta_norm": 3.4933098144428363,
+        "synthetic_background_max_delta_norm": 8.010799444314044
+      },
+      {
+        "seed": 20261241,
+        "dense_f32_sha256": "3185c0931768598adb3421fe91c61ebba60ca1e4d3071c94655278e73ab6bb24",
+        "factored_f32_sha256": "04e41f9ed4ef4156363a04cc93c52b5b9a897113d3adcdcf0341075a122854c8",
+        "different_f32_words": 15,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 6.16409816795531e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.3005172088914776,
+          "neg_discriminant_mean": 0.30051720889147754,
+          "bg_discriminant_mean": -0.12679484961053702,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.3188531356854876,
+          "delta_frobenius_norm": 12.29096794128418
+        },
+        "input_max_abs": 2.701200677412879,
+        "factor_u_norm": 11.975674415415522,
+        "factor_v_norm": 1.0263278086857635,
+        "synthetic_positive_mean_target_projection": 3.500083400629444,
+        "surrogate_requested_projection_magnitude": 2.086967822116939,
+        "synthetic_background_mean_delta_norm": 0.9041176216082064,
+        "synthetic_background_max_delta_norm": 2.250904990725685
+      },
+      {
+        "seed": 20261242,
+        "dense_f32_sha256": "e95cf4a4b752d5d549e7a6715132aa8810c67c81e5b2c6b9df627fd6bfb724ee",
+        "factored_f32_sha256": "2837ef94ba4ffc214da2fef54cef91310b55266064e9b591818c74c5b487391b",
+        "different_f32_words": 24,
+        "dense_factor_max_abs_difference": 1.1920928955078125e-07,
+        "dense_factor_relative_frobenius_difference": 5.30276842520871e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.8954940953296668,
+          "neg_discriminant_mean": -0.10450590467033327,
+          "bg_discriminant_mean": -0.014323959384371995,
+          "active_pos_gates": 8,
+          "target_norm_used": 1.8950388965792397,
+          "delta_frobenius_norm": 3.511195659637451
+        },
+        "input_max_abs": 3.9078990630368544,
+        "factor_u_norm": 5.7010614111061075,
+        "factor_v_norm": 0.6158845480740648,
+        "synthetic_positive_mean_target_projection": 1.1173930233371938,
+        "surrogate_requested_projection_magnitude": 1.7055350069213158,
+        "synthetic_background_mean_delta_norm": 0.7449219478892823,
+        "synthetic_background_max_delta_norm": 1.3368658296034996
+      },
+      {
+        "seed": 20261243,
+        "dense_f32_sha256": "0e271fe328e5f9dd6aad1c5c601a08f145e00af606528ce5321f1ae7ea1c53c0",
+        "factored_f32_sha256": "cc5ba48a8cf7491e7f5709e646e9431713c318040486689ca430f2eb551b36eb",
+        "different_f32_words": 22,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 5.351714342921859e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.449950214862115,
+          "neg_discriminant_mean": 0.4499502148621148,
+          "bg_discriminant_mean": -0.0932976588783958,
+          "active_pos_gates": 8,
+          "target_norm_used": 3.0455185065950063,
+          "delta_frobenius_norm": 45.885990142822266
+        },
+        "input_max_abs": 2.856894120114172,
+        "factor_u_norm": 37.85763207343921,
+        "factor_v_norm": 1.2120669939729063,
+        "synthetic_positive_mean_target_projection": 1.6033184276937358,
+        "surrogate_requested_projection_magnitude": 2.7409666559355057,
+        "synthetic_background_mean_delta_norm": 4.523826416618639,
+        "synthetic_background_max_delta_norm": 10.628525849078256
+      },
+      {
+        "seed": 20261244,
+        "dense_f32_sha256": "47dfac21ae73dca203972e72d324e0783b5f8decd0d60e5eec3e0bc80d6bb553",
+        "factored_f32_sha256": "fa37b119ae7ef6e57a17b836005dfc0eff2c097ce3ccb133bfb8586a54f39c10",
+        "different_f32_words": 16,
+        "dense_factor_max_abs_difference": 2.384185791015625e-07,
+        "dense_factor_relative_frobenius_difference": 3.486706371979514e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.8885891520327579,
+          "neg_discriminant_mean": -0.11141084796724213,
+          "bg_discriminant_mean": 0.15845386391391492,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.4783626766789038,
+          "delta_frobenius_norm": 12.722944259643555
+        },
+        "input_max_abs": 3.8500656317437567,
+        "factor_u_norm": 17.462968540706733,
+        "factor_v_norm": 0.7285671470754661,
+        "synthetic_positive_mean_target_projection": -0.21265173159152279,
+        "surrogate_requested_projection_magnitude": 2.2305264090110133,
+        "synthetic_background_mean_delta_norm": 1.7070766416742285,
+        "synthetic_background_max_delta_norm": 7.626493583791042
+      },
+      {
+        "seed": 20261245,
+        "dense_f32_sha256": "dc40c836bf5acfccf4bec4a5e79e2f24e7673118f4c360c18ebbf30138f762ec",
+        "factored_f32_sha256": "547d0e1f2cd4fac08fbbf0e55127017766fbbd4a51b579704c4653c230266c88",
+        "different_f32_words": 17,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.257604076041616e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.3956956662524216,
+          "neg_discriminant_mean": 0.3956956662524218,
+          "bg_discriminant_mean": 0.052055394584398375,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.13306914168282,
+          "delta_frobenius_norm": 12.55881118774414
+        },
+        "input_max_abs": 2.589469332204622,
+        "factor_u_norm": 8.547390372634998,
+        "factor_v_norm": 1.4693153752096169,
+        "synthetic_positive_mean_target_projection": 1.0699757096458775,
+        "surrogate_requested_projection_magnitude": 1.919762227514538,
+        "synthetic_background_mean_delta_norm": 1.3110436550935327,
+        "synthetic_background_max_delta_norm": 3.0477584754078575
+      },
+      {
+        "seed": 20261246,
+        "dense_f32_sha256": "802aca966e71973fb57f1523b3f7321ab9a118fc56acfc8592f7e880dc9b080f",
+        "factored_f32_sha256": "86db8439d95b090301a571e6968b32bd38c52b17266bc1bfa91d54f850833b84",
+        "different_f32_words": 21,
+        "dense_factor_max_abs_difference": 4.76837158203125e-07,
+        "dense_factor_relative_frobenius_difference": 5.999394131853751e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 0.9370277288166164,
+          "neg_discriminant_mean": -0.06297227118338353,
+          "bg_discriminant_mean": 0.1572529955041424,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.327387664614204,
+          "delta_frobenius_norm": 11.943700790405273
+        },
+        "input_max_abs": 2.6770759611216257,
+        "factor_u_norm": 17.435207505561866,
+        "factor_v_norm": 0.6850334737071411,
+        "synthetic_positive_mean_target_projection": 2.633313594382168,
+        "surrogate_requested_projection_magnitude": 2.0946488981527835,
+        "synthetic_background_mean_delta_norm": 2.0115386417492283,
+        "synthetic_background_max_delta_norm": 5.202077432046976
+      },
+      {
+        "seed": 20261247,
+        "dense_f32_sha256": "9942f071ab0673744a816bdf68e31f36d74812c9a35c0d1c388b0ad25a9b9e0c",
+        "factored_f32_sha256": "4afd31d42f8401025249b8c287108efbae63dc11a4dc1cded23e322cfdcbf215",
+        "different_f32_words": 20,
+        "dense_factor_max_abs_difference": 9.5367431640625e-07,
+        "dense_factor_relative_frobenius_difference": 4.855879532366786e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.0833028172664485,
+          "neg_discriminant_mean": 0.08330281726644825,
+          "bg_discriminant_mean": 0.2777373054493601,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.3385537791219466,
+          "delta_frobenius_norm": 35.623207092285156
+        },
+        "input_max_abs": 2.7037194465543157,
+        "factor_u_norm": 30.203005158140105,
+        "factor_v_norm": 1.179459027417477,
+        "synthetic_positive_mean_target_projection": 2.882311417716978,
+        "surrogate_requested_projection_magnitude": 2.104698401209752,
+        "synthetic_background_mean_delta_norm": 9.439117453232063,
+        "synthetic_background_max_delta_norm": 26.877223532911525
+      },
+      {
+        "seed": 20261248,
+        "dense_f32_sha256": "1a34a9d5f16b4fbbec7daf78396cb5804f6d0ac3bf8efcc944b039c5f7cc9735",
+        "factored_f32_sha256": "328c733ac4b5d597eeb5b19355849985fe74ca231f107ff5e41eb046f9c95221",
+        "different_f32_words": 18,
+        "dense_factor_max_abs_difference": 1.9073486328125e-06,
+        "dense_factor_relative_frobenius_difference": 7.955031953320786e-08,
+        "numerical_f32_rank": 1,
+        "exact_dyadic_rank": null,
+        "upstream_diagnostics": {
+          "pos_discriminant_mean": 1.5059446819353213,
+          "neg_discriminant_mean": 0.5059446819353214,
+          "bg_discriminant_mean": 0.003536214893982925,
+          "active_pos_gates": 8,
+          "target_norm_used": 2.6897798129184887,
+          "delta_frobenius_norm": 37.60044479370117
+        },
+        "input_max_abs": 2.91769674305779,
+        "factor_u_norm": 30.67381114147412,
+        "factor_v_norm": 1.225815951913135,
+        "synthetic_positive_mean_target_projection": 4.371880696202249,
+        "surrogate_requested_projection_magnitude": 2.42080183162664,
+        "synthetic_background_mean_delta_norm": 1.9947038331275726,
+        "synthetic_background_max_delta_norm": 7.552553333039138
+      }
+    ],
+    "n_cases": 32,
+    "dense_and_factored_differ_cases": 32,
+    "different_words_total": 569,
+    "total_words": 1536,
+    "max_relative_dense_factor_difference": 8.095666304211089e-08,
+    "exact_rank_evaluated_cases": 4,
+    "exact_rank_greater_than_one_cases": 4,
+    "numerical_rank_greater_than_one_cases": 0,
+    "nonpositive_true_swiglu_target_projection_cases": 1,
+    "finite_patch_norm_range": [
+      3.511195659637451,
+      2412729600.0
+    ],
+    "scope": "Moderate deterministic synthetic states; no trained network, task labels, gradient training or quality selection"
+  },
+  "verification_case": {
+    "upstream_report": {
+      "n_tensors": 1,
+      "total_nnz": 4,
+      "l0_fraction": 0.25,
+      "max_rank": 4,
+      "within_l0_budget": false,
+      "within_rank_budget": false,
+      "ok": true,
+      "warnings": [
+        "exceeds_both_l0_and_rank_budget"
+      ],
+      "tensors": [
+        {
+          "name": "weight",
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float32",
+          "nnz": 4,
+          "frobenius_norm": 4.0,
+          "rel_norm_to_base": 1.0,
+          "rank": 4,
+          "nonfinite": false
+        }
+      ],
+      "tensors_truncated": false
+    },
+    "explicit_and_budget_admissible": false,
+    "explicit_or_budget_admissible": false,
+    "interpretation": "ok is a finite/shape/nonzero diagnostic, not acceptance of a declared budget policy"
+  },
+  "quality_evaluation": null,
+  "ndu_evaluation": null,
+  "production_activation": false,
+  "all_declared_cases_retained": true,
+  "execution_seconds": 0.13067107100505382
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.wsp.r21.scan.recovery-followup.v1",
+  "supersedes_current_status_in": "cloud_recovery.json",
+  "original_request_ids_recovered": true,
+  "shard6": {
+    "original": "wsp-r18-c4e-d174d20fbf22b3d9-colab",
+    "existing_collected": "wsp-r20-recover-d174d20fbf22b3d9-colab",
+    "state": "COLLECTED",
+    "source_sha256": "d174d20fbf22b3d938c403669cdf3ba6c0ba5bdbd61d88f00199850fc5edba5b",
+    "result_sha256": "1c272254a779a8b918b456494a0345f1aa2af480b40b5838f276b722ac1a2112",
+    "params_sha256": "6b5a7b460a6df86fa7368469bb3af4c62f267c0129127b7928579401071c6219",
+    "local_result_complete": true,
+    "local_result_candidates": 8,
+    "local_result_device": "Tesla T4",
+    "local_full_params_verified": false,
+    "new_training_this_round": false,
+    "formal_collector_export_received": true
+  },
+  "shard7": {
+    "original": "wsp-r18-c4e-f9b56c509145e395-colab",
+    "original_state": "REJECTED",
+    "original_outcome": "ALLOCATION_ABSENCE_RECONCILED",
+    "original_request_replayed": false,
+    "new_request": "wsp-r21-recover-f9b56c509145e395-colab",
+    "state": "COLLECTED",
+    "source_sha256": "f9b56c509145e395a6368f57ffbabc0d1f7530172673197892cfb6f065384423",
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "T4",
+      "compute_succeeded": true,
+      "provider_terminal_state": "succeeded"
+    },
+    "artifacts": {
+      "params.npz": {
+        "sha256": "836b8fddfe51392f1949f1a7fd237084c7194d52c4c8e4a954ce8032aeb09241",
+        "size": 3003763
+      },
+      "result.json.gz": {
+        "sha256": "fe257fa1e2e9437a1cc0f0ad0a10226891fe81ff91d90399f8fc8d974f7aa433",
+        "size": 3706
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "sha256": "15d393fbb11d3ae6b98fb2095efd9465e2be5511165c30d54c6cdbfadb1e1780",
+        "size": 212
+      }
+    },
+    "effects": {
+      "allocate": {
+        "at": "2026-12-15T05:27:57.949783+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-15T05:28:15.740463+00:00",
+        "status": "confirmed"
+      },
+      "release": {
+        "at": "2026-12-15T05:38:00.111498+00:00",
+        "status": "confirmed"
+      },
+      "run": {
+        "at": "2026-12-15T05:28:36.823869+00:00",
+        "status": "unknown"
+      },
+      "submit_local": {
+        "at": "2026-12-15T05:28:35.959377+00:00",
+        "status": "confirmed"
+      }
+    },
+    "updated_at": "2026-12-15T05:38:11.303885+00:00",
+    "inspect_tool_sha256": "d6cfbb90381d32c90d8c0a2b87c6a0a9d016bf54c9f32cd7e2f94158a6f21911",
+    "local_artifact_bytes_read": false,
+    "fresh_normal_resource_evaluation": true,
+    "automatic_account_rotation": false,
+    "paid_purchase_performed": false,
+    "formal_collector_export_received": true,
+    "task_artifact_device": {
+      "device": "cuda",
+      "name": "Tesla T4"
+    }
+  },
+  "execute_helper": {
+    "retired_launch_unknown": "1a2782a9326-10ced-1c8c4",
+    "fence_sha256": "fb3b4267f1e07d461bfbc47fc2f71a49b0e5620100393c499af78666f78ca2a0",
+    "historical_execution_unknown_retained": true,
+    "reconciled_helper": "1a2782bd101-10ced-1c8d6",
+    "before_execute_state": "PLANNED",
+    "before_execute_effects_empty": true,
+    "helper_terminal": "succeeded",
+    "same_cloud_request_only": true
+  },
+  "collect_helper": {
+    "id": "1a27834863c-10ced-1c934",
+    "terminal": "succeeded",
+    "cloud_state": "COLLECTED"
+  },
+  "redactor_helper": {
+    "id": "1a2783a0bdf-10ced-1c96c",
+    "launch_state": "launched",
+    "terminal_not_retrieved": true,
+    "request_digest": "36b1cd6422c66e11906e289a7a6a270bb9decd77fedc36bd6d4878df8a297008",
+    "frozen_tools_sha256": "f9880019536f0d69feebf7eaec9681a1cf3c71a2ab530d1a77ddaf52cf271ac5",
+    "redactor_sha256": "0c4bfa3470c26d889ab3b34c04f6a9daeee3f825d331a0c1e42f10215b3a8e0c",
+    "export_files_received": true
+  },
+  "new_cloud_training_requests_this_round": 1,
+  "formal_local_comparison_candidates": 64,
+  "C_selection_frozen": true,
+  "F_predictions_evaluated_this_round": false,
+  "resume": "Complete the bounded final-reader environment preparation on ROG, preserving the same durable request identities. Run the unchanged reader against all eight original artifacts only after rechecking the committed freeze. Do not retrain any shard.",
+  "F_scope": "This flag denotes the new frozen-reader comparison. The published edit program uses unlabeled public grammar forwards, including old-F input commands.",
+  "complete_C": {
+    "candidate_count": 64,
+    "trajectory_count": 16,
+    "selection_sha256": "0428edde92b08778a655dc505c83fea8c1e412ec6a8235af779f84c5aa2997b5",
+    "freeze_commit": "8bc33a377165789463f9b27851df00e8dfda1d38",
+    "remote_exact_readback_verified": true,
+    "audit_sha256": "b36e27da68c6d135eee05f2a60b10c914b03e329e2def5b762814d7e0a33ffde",
+    "colab_6_export_sha256": "f2179cc1829c9fabfbf0da916d5dfec328bf26575dca4460c0853367c6194adf",
+    "colab_7_export_sha256": "17a7cbc129eb0eca34ee37c75cb2f5c95676165cc3dd959fbbdaa1019fadd9dc"
+  },
+  "control_failure_history": "Subsequent process/file reads and controller-local inventory timed out. A timeout does not determine remote execution."
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.wsp.budget-execution-status.v2",
+  "state": "SUCCEEDED_ACTUAL_CHECKPOINT_VERIFIED",
+  "stable_idempotency_key": "wsp-r21-parent-budget-9a6f4cbbf374",
+  "first_call_result": "MCP request timed out; no job_id or request_digest received",
+  "second_call": "Identical request reconciliation also returned MCP request timed out; no job_id or request_digest",
+  "launch_confirmed": true,
+  "completion_confirmed": true,
+  "new_result_claimed": true,
+  "lock_sha256": "9a6f4cbbf374577e73db9dd58465d17bd93ba9b7f2d6deac5c705b2ad5cf29e1",
+  "math_tests": 5,
+  "private_payload_excluded": true,
+  "exact_original_tool_request_local_sha256": "d2f379ba36650f40b21fd52f530df4a4838367760d99d926c6d191d064dc8225",
+  "exact_retry_requires_original_private_tool_request": true,
+  "private_request_file_role": "budget_process_request.json; payload intentionally excluded from public repository",
+  "reconstructing_or_repacking_request_for_retry_forbidden": true,
+  "pending_local_tool_cell": false,
+  "formal_attempts": 5,
+  "still_unknown": false,
+  "next_permitted_action": "Read and verify immutable completed artifacts; do not relaunch. Preselected m1 may undergo private native preview/reverse. No production adoption.",
+  "controller_local_identity_lookup": {
+    "tool": "h_process_list_page",
+    "host_filter": "configured source host",
+    "result": "MCP request timed out; no identities exposed",
+    "remote_process_effects": 0
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "operation": "original process_start",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 2,
+      "operation": "exact same request reconciliation",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 3,
+      "operation": "exact same request after temporary control recovery",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 4,
+      "operation": "exact preserved request after primary workspace recovery",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 5,
+      "operation": "exact preserved request reconciliation after control recovery",
+      "result": "authoritative succeeded receipt; existing identity reused",
+      "same_identity": true,
+      "job_id_received": true,
+      "request_digest_received": true,
+      "reused": true,
+      "retried_launch": false
+    }
+  ],
+  "original_restored_status_snapshot_sha256": "f4ce1fa2cd98cc3a4801e06be8ecd608f44e2a2d7d95b23de93ac9cb44b00726",
+  "history_note": "The four earlier responses were MCP timeouts. They were not four confirmed executions. The fifth identical request recovered one completed existing job; no new identity or retried launch.",
+  "latest_call_result": "Existing identity reused; authoritative state succeeded; exit_code 0; durable and complete output",
+  "job_id": "1a2784d229d-10ced-1c97f",
+  "official_request_digest": "67d32aa6d379bb8b8e156b3946d416399f399632c7b30fd721d445de350bff05",
+  "reused": true,
+  "retried_launch": false,
+  "authoritative_status": {
+    "at_unix_ms": 1797314662729,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2784d229d-10ced-1c97f",
+    "launch_nonce": "2c1390288fd42badbb5ca435ea6c585d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2747,
+        "stored": 2747
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.wsp.fullridge-public-verification.v1",
+  "verified": true,
+  "manifest_sha256": "1008baad5955e546b57725b0751632f0bfe645ac6cca364df549571680f326dc",
+  "public_files": 28,
+  "checks": [
+    "file hashes and sizes",
+    "frozen C choices",
+    "fixed prior control",
+    "confusion and daily sums",
+    "actual F32 norms",
+    "converged normal-equation residuals",
+    "CE convex gaps",
+    "all price-LoRA controls",
+    "fresh32 source scope and observed decision margins",
+    "fixed full-price-scorer parity, factor wiring and rollback",
+    "archive date scope"
+  ],
+  "interpretation": "Aggregate and artifact consistency only; no model replay, new market evidence, or directed-rounding proof.",
+  "SVD_lower_bound_scope": "retained-rank model; full-matrix finite-radius extension requires truncation-error control"
+}

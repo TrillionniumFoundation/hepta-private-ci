@@ -1,0 +1,143 @@
+{
+  "location_diagnostic": {
+    "job_id": "1a27825ed01-10ced-1c88e",
+    "result": {
+      "headers_only": true,
+      "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/05/05h_ticks.bi5",
+      "location_parts": {
+        "netloc": "datafeed.dukascopy.com",
+        "path": "/datafeed/EURUSD/2026/09/05/05h_ticks.bi5",
+        "query_present": false,
+        "scheme": "http"
+      },
+      "requested_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/05h_ticks.bi5",
+      "retry_after": null,
+      "status": 301
+    }
+  },
+  "manifest_sha256": "1c7a226f9767255bb128ebae5b8cb0faef2866eec4bd2b1b08abd116f32bc1ae",
+  "schema": "hepta.wsp.r21.stage0.transport.v1",
+  "scope": "only published stage0 88 raw BI5 identities; no quote decoding or stage1/stage2 access",
+  "transfer": {
+    "chunks": [
+      {
+        "chunk_sha256": "d665649cb52a423f44632b04eb1b673e458cb719b4976b765e55aea29a3b1c2b",
+        "eof": false,
+        "next_offset": 65536,
+        "offset": 0
+      },
+      {
+        "chunk_sha256": "3ef4e02788bc98c072fb738fa2ba213825fef1445115643725da56e4ee00b68d",
+        "eof": false,
+        "next_offset": 131072,
+        "offset": 65536
+      },
+      {
+        "chunk_sha256": "024aef36996623e1a6d6bde4049d2978504244ba79213b6d6517120fe74e40ba",
+        "eof": true,
+        "next_offset": 165119,
+        "offset": 131072
+      }
+    ],
+    "expected_bytes": 165119,
+    "expected_sha256": "92d526e351f6e0cf367a22718dc725285dccf8d9d2e2438f6772935313d20dd8",
+    "job_id": "1a2782b0995-10ced-1c8cb",
+    "remote_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_3d7fce5dbfebebc7.tar.gz",
+    "remote_version": "66306:40908501:165119:1797312505368102851:1797312505368102851",
+    "schema": "hepta.wsp.r21.binary-transfer.v1",
+    "transport": "h_binary_read; every continuation fixed expected_version; independent per-chunk and whole SHA256"
+  },
+  "v1": {
+    "exit_code": 2,
+    "job_id": "1a2781cbe2e-10ced-1c7fb",
+    "reason": "First uncached www request returned HTTP 301; no redirect followed.",
+    "receipt_sha256": "acd07e5019a774bc93a618ab102ef7910dd2ed300835aa73af0eaa767e41fd9d",
+    "source_sha256": "b64a61715a1d25d8c06ba6bffeb017bf05268d3d98abb74347e147025b166752",
+    "state": "failed"
+  },
+  "v2": {
+    "exit_code": 2,
+    "job_id": "1a27821636e-10ced-1c850",
+    "reason": "HTTP canonical Location was refused by the provisional HTTPS-only redirect rule; no redirect followed.",
+    "receipt_sha256": "81d885c194cdd497d4c750d939d00452e8a594f73c2ff15ca7e5a37c8f0b772d",
+    "source_sha256": "8909090acf87b22f4174bc3ca8f581392e93d3366cae4a3786f7d2cfc3bc1eca",
+    "state": "failed"
+  },
+  "v3": {
+    "fence_sha256": "f90cf2963e71e34bbefb518d0fff5b4c26dc493f76ff6e0075d1c9c465af5050",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_id": "1a27829a5c4-10ced-1c8b9",
+    "request_digest": "cba003350fab73df0692188f4fe077cbb9414f9edecceb0f22e1b4c7343b00ed",
+    "retirement": {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1797312399858,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 66306,
+        "inode": 85730560,
+        "uid": 1000
+      },
+      "fence_bytes": 825,
+      "fence_sha256": "f90cf2963e71e34bbefb518d0fff5b4c26dc493f76ff6e0075d1c9c465af5050",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a27829a5c4-10ced-1c8b9",
+      "job_id": "1a27829a5c4-10ced-1c8b9",
+      "launch_lock_identity": {
+        "device": 66306,
+        "inode": 85730561,
+        "uid": 1000
+      },
+      "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "original_request_must_not_be_replayed": true,
+      "request_digest": "cba003350fab73df0692188f4fe077cbb9414f9edecceb0f22e1b4c7343b00ed",
+      "retirement_observed_unix_ms": 1797312399859,
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v1",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a27829a5c4-10ced-1c8b9"
+    }
+  },
+  "v4": {
+    "exit_code": 2,
+    "idempotency_key": "wsp-r21-stage0-recover-ef7f2d66edc9-v4-after-fenced-v3",
+    "job_id": "1a2782b0995-10ced-1c8cb",
+    "output_durable": true,
+    "predecessor_job_id": "1a27829a5c4-10ced-1c8b9",
+    "request_digest": "cba003350fab73df0692188f4fe077cbb9414f9edecceb0f22e1b4c7343b00ed",
+    "result": {
+      "bundle_bytes": 165119,
+      "bundle_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_3d7fce5dbfebebc7.tar.gz",
+      "bundle_sha256": "92d526e351f6e0cf367a22718dc725285dccf8d9d2e2438f6772935313d20dd8",
+      "complete": false,
+      "failure": {
+        "message": "HTTP Error 503: Service Unavailable",
+        "observed": "2026-12-15T05:28:25.359463+00:00",
+        "path": "2026/09/05/12h_ticks.bi5",
+        "redirects": [
+          {
+            "followed": true,
+            "from": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/12h_ticks.bi5",
+            "https_upgrade": true,
+            "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/05/12h_ticks.bi5",
+            "provided_url": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/05/12h_ticks.bi5",
+            "status": 301,
+            "to": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/05/12h_ticks.bi5"
+          }
+        ],
+        "retry_after": null,
+        "status": 503,
+        "type": "HTTPError"
+      },
+      "receipt_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/recovery_3d7fce5dbfebebc7.json",
+      "receipt_sha256": "3d7fce5dbfebebc7d617270c0f0d467be7305d2d5a67c8d9555d45498d9cff48",
+      "verified_hours": 7
+    },
+    "source_sha256": "18d0bf5e84716aa80e08a5deae24d468411b6eafc6d9afb7eefb60d778fb84bb",
+    "state": "failed",
+    "terminal_publication_confirmed": true
+  }
+}

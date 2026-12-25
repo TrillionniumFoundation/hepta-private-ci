@@ -1,0 +1,7 @@
+# 独立只读审查
+
+审查者 /root/weight_space_literature 只读 analyze.py Git blob d471dc119ddadfc2b4eb6d14102030f367f8d4e5 与 DERIVATION.md blob cdc348b045b09f161bb478048e3d878344d4e1eb，全文SHA分别445e2f744562c81d4b851a1bddb97716537f4ff6cbc927b58cbbe105bf51d254、cb768980c2243c4436051f00db1dd74a35cbdf2f3ea0f740a69b59ce1742aa10。
+
+未发现exact affine/区间/sqrt实质方向错误。F32整数2^-149、乘加2^-298及bias左移149一致；按符号取端点正确；ReLU−1/2/GELU上包不依赖单调性；Ra²与full-parent/global外包一致；前64maxabs²和√2行差范数正确；sqrt_up的ceil网格同时检验前一格，可确证向外。实数Δ7、捕获k字、固定pooled/第一层、附加精确预算及physicalFP32不覆盖条件明确。各态全称外包覆盖共享候选，没有反向声称存在性。
+
+该审查没有读取实际NPZ/结果，也没有运行模型或数据，不代替输入身份或执行验证。

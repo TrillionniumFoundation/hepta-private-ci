@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.wsp.parent-budget-completion-receipt.v1",
+  "stable_idempotency_key": "wsp-r21-parent-budget-9a6f4cbbf374",
+  "exact_original_private_request_sha256": "d2f379ba36650f40b21fd52f530df4a4838367760d99d926c6d191d064dc8225",
+  "official_request_digest": "67d32aa6d379bb8b8e156b3946d416399f399632c7b30fd721d445de350bff05",
+  "job_id": "1a2784d229d-10ced-1c97f",
+  "created_unix_ms": 1797314650781,
+  "reused": true,
+  "retried_launch": false,
+  "status": {
+    "at_unix_ms": 1797314662729,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2784d229d-10ced-1c97f",
+    "launch_nonce": "2c1390288fd42badbb5ca435ea6c585d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2747,
+        "stored": 2747
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"phase\": \"capture\", \"returncode\": 0, \"seconds\": 3.12692277203314, \"stdout_tail\": \"{\\\"phase\\\": \\\"capture\\\", \\\"seconds\\\": 2.7047126600518823, \\\"complete\\\": true, \\\"source_within_profile\\\": true}\\n\", \"stderr_tail\": \"\\u001b[1;91mE-001h rocSHMEM\\u001b[0m Could not open libnuma. Returning\\t\\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\\u001b[0m\\n\"}\n{\"phase\": \"solve\", \"returncode\": 0, \"seconds\": 5.401761478045955, \"stdout_tail\": \"{\\\"phase\\\": \\\"solver\\\", \\\"seconds\\\": 5.095705267041922, \\\"complete\\\": true, \\\"all_four_profile_pass\\\": true, \\\"margins\\\": {\\\"all\\\": {\\\"inputs\\\": 935, \\\"labeled\\\": 834, \\\"real_linear_argmax_change_impossible\\\": 934, \\\"real_linear_not_excluded\\\": 1, \\\"fp32_argmax_change_impossible\\\": 930, \\\"fp32_not_excluded\\\": 5, \\\"currently_wrong_labeled\\\": 804, \\\"wrong_labels_certified_unrepairable_by_this_slice_fp32\\\": 802, \\\"all_class_pairs\\\": 19635, \\\"real_robust_pair_orders\\\": 19632, \\\"fp32_robust_pair_orders\\\": 19593}, \\\"B\\\": {\\\"inputs\\\": 224, \\\"labeled\\\": 200, \\\"real_linear_argmax_change_impossible\\\": 223, \\\"real_linear_not_excluded\\\": 1, \\\"fp32_argmax_change_impossible\\\": 222, \\\"fp32_not_excluded\\\": 2, \\\"currently_wrong_labeled\\\": 192, \\\"wrong_labels_certified_unrepairable_by_this_slice_fp32\\\": 192, \\\"all_class_pairs\\\": 4704, \\\"real_robust_pair_orders\\\": 4703, \\\"fp32_robust_pair_orders\\\": 4695}, \\\"C\\\": {\\\"inputs\\\": 229, \\\"labeled\\\": 208, \\\"real_linear_argmax_change_impossible\\\": 229, \\\"real_linear_not_excluded\\\": 0, \\\"fp32_argmax_change_impossible\\\": 227, \\\"fp32_not_excluded\\\": 2, \\\"currently_wrong_labeled\\\": 203, \\\"wrong_labels_certified_unrepairable_by_this_slice_fp32\\\": 202, \\\"all_class_pairs\\\": 4809, \\\"real_robust_pair_orders\\\": 4809, \\\"fp32_robust_pair_orders\\\": 4798}, \\\"F\\\": {\\\"inputs\\\": 482, \\\"labeled\\\": 426, \\\"real_linear_argmax_change_impossible\\\": 482, \\\"real_linear_not_excluded\\\": 0, \\\"fp32_argmax_change_impossible\\\": 481, \\\"fp32_not_excluded\\\": 1, \\\"currently_wrong_labeled\\\": 409, \\\"wrong_labels_certified_unrepairable_by_this_slice_fp32\\\": 408, \\\"all_class_pairs\\\": 10122, \\\"real_robust_pair_orders\\\": 10120, \\\"fp32_robust_pair_orders\\\": 10100}}}\\n\", \"stderr_tail\": \"\"}\n{\"phase\": \"verify\", \"returncode\": 0, \"seconds\": 2.350628658896312, \"stdout_tail\": \"{\\\"phase\\\": \\\"verify\\\", \\\"seconds\\\": 1.9663256017956883, \\\"complete\\\": true, \\\"source_within_profile\\\": true}\\n\", \"stderr_tail\": \"\\u001b[1;91mE-001h rocSHMEM\\u001b[0m Could not open libnuma. Returning\\t\\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\\u001b[0m\\n\"}\n{\"phase\": \"complete\", \"seconds\": 10.880485452944413, \"bytes\": 82639, \"sha256\": \"dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55\", \"gzip_bytes\": 10231, \"gzip_sha256\": \"a6c5cef6adfbf6f589bd57c861f8f621b3142f63b81b2605302d27a0757d6bd2\", \"complete\": true}\n",
+  "stderr": "",
+  "artifact_readback": {
+    "public_json": {
+      "bytes": 82639,
+      "sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55"
+    },
+    "gzip": {
+      "bytes": 10231,
+      "sha256": "a6c5cef6adfbf6f589bd57c861f8f621b3142f63b81b2605302d27a0757d6bd2",
+      "version": "66306:33578289:10231:1797314662711159930:1797314662711159930",
+      "complete_chunk_sha256": "a6c5cef6adfbf6f589bd57c861f8f621b3142f63b81b2605302d27a0757d6bd2"
+    },
+    "preselected_m1": {
+      "bytes": 9988,
+      "sha256": "b108884bf1d49f80108be2beb8125babba8a38221735f2cf22a723e7d2bf625b",
+      "version": "66306:33578196:9988:1797314656185639280:1797314656185639280",
+      "local_readback_verified": true,
+      "private_parameter_file_excluded": true
+    }
+  },
+  "historical_response_timeouts": 4,
+  "production_writes": 0,
+  "broker_calls": 0,
+  "private_paths_and_packed_payload_excluded": true
+}

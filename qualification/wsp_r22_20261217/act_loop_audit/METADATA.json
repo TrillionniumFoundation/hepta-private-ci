@@ -1,0 +1,175 @@
+{
+  "action_head_trained": true,
+  "action_optimizer_admitted": true,
+  "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+  "action_profile": {
+    "action_distribution_scope": {
+      "execution_success_probability": false,
+      "future_original_observation_validation_required": true,
+      "gradient_population": "DISJOINT_LABEL_BALANCED_CLOSED_PARENT_CORRECTNESS_PAIRS",
+      "natural_population_correct_probability_calibrated": false,
+      "temperature_population": "FROZEN_SELECTED_CLOSED_PARENT_ROWS"
+    },
+    "action_gradient_target": "ACT_ADAPTER_ONLY_SEPARATE_OPTIMIZER",
+    "action_head_trade_permission": false,
+    "action_optimizer_admitted": true,
+    "action_refusal_reason": null,
+    "action_temperature_training_only": 2688.9150390625,
+    "batch_balance_strategy": "DISJOINT_ONE_ACT_ONE_ESCALATE_UNWEIGHTED_CE",
+    "labels": {
+      "ACT_correct": 20,
+      "ESCALATE_wrong": 20
+    },
+    "price_population_filtered_by_action_labels": false,
+    "profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+    "raw_pretrained_action_logit_interface_unchanged": true,
+    "schema": "heptatrader.laya-resident-action-v2-research.v1",
+    "train_cutoff_ms": 1792623155574,
+    "training_p90_abs_action_logit_margin": 2688.9150390625,
+    "training_row_ids_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+    "training_rows": 40
+  },
+  "action_update_steps": 80,
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "adapter_validation": {
+    "actual_factor_changed_counts": {
+      "model.act_head.2.A": null,
+      "model.act_head.2.B": 2
+    },
+    "applied_steps": 80,
+    "effective_changed_coordinates": 128,
+    "effective_delta_digest": "3b62b7dd049afe48f30d85e42f8cbca5d2b0cd1b957979111fc752f2fe8f1ae7",
+    "effective_max_absolute_change": 0.00029411466675810516,
+    "final_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "future_value_proven": false,
+    "gpu_inference_replayed": false,
+    "missing_parent_A_changed_count_claimed": false,
+    "missing_parent_action_effect": "ZERO_B_INITIALIZATION",
+    "model_or_trading_authority": false,
+    "parent_action_adapter_present": false,
+    "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "parent_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904",
+    "schema": "heptatrader.v5-act-adapter-change.v1"
+  },
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "configured_parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+  "input_pins": {
+    "candidate": {
+      "bytes": 219353,
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "closed_source": {
+      "bytes": 969972,
+      "sha256": "450f0903302ff5d187d888e32a8aac69bfe8cb00eeaaa8c523cb8c11d1e41e19"
+    },
+    "job": {
+      "bytes": 33745,
+      "sha256": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5"
+    }
+  },
+  "job_objective_schema": "heptatrader.laya-resident-objective.v8",
+  "model_forward_count": 0,
+  "new_labels_or_new_holdout": false,
+  "objective_schema": "heptatrader.laya-resident-objective.v8",
+  "observed_utc": "2026-12-17T09:52:29Z",
+  "optimizer_steps_started": 0,
+  "phase": {
+    "applied_steps": 80,
+    "attempted_steps": 80,
+    "encoder_parameters_unchanged": true,
+    "gradient_presentations": 160,
+    "price_parameters_unchanged": true,
+    "profile": {
+      "encoder_parameters_updated": false,
+      "epochs": 4,
+      "gradient_norm_cap": 1.0,
+      "loss_weight": 0.1,
+      "max_optimizer_steps": 80,
+      "max_pairs": 20,
+      "max_unique_rows": 40,
+      "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+      "price_parameters_updated": false,
+      "repeated_presentations_are_new_independent_rows": false
+    },
+    "repeated_presentations_are_new_independent_rows": false,
+    "rolled_back_steps": 0,
+    "schema": "heptatrader.laya-closed-action-phase.v1",
+    "unique_rows": 40
+  },
+  "phase_diagnostics": {
+    "action_optimizer_steps": 80,
+    "action_unique_rows": 40,
+    "measured_execution": {
+      "action_head_forward_calls": 80,
+      "encoder_forward_calls": 20,
+      "gpu_synchronized": true,
+      "wall_seconds": 26.224687003996223
+    },
+    "optimizer_scope": "ACT_ONLY_SEPARATE_FROM_PRICE",
+    "price_logits_cache_precedes_act_only_phase": true,
+    "price_optimizer_steps": 64,
+    "price_parameters_unchanged_during_act": true,
+    "price_unique_rows": 32
+  },
+  "production_writes": false,
+  "raw_input_rows_emitted": false,
+  "schema": "wsp.r22.source94.ACT-training-loop-metadata.v1",
+  "seconds": 0.008700976148247719,
+  "source": {
+    "all_closed_rows": 394,
+    "all_labels_mature_by_frozen_cutoff": true,
+    "all_original_prediction_files_reverified_in_this_metadata_job": false,
+    "calibration_rows": 40,
+    "closed_labels": {
+      "ACT_correct": 20,
+      "ESCALATE_wrong": 374
+    },
+    "disjoint_pairs": 20,
+    "labels_recomputed_from_stored_frozen_parent_probs_and_target": true,
+    "selected_gradient_rows": 40,
+    "selected_pair_balance_pass": true,
+    "source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+    "source_manifest": {
+      "action_abstention_counts": {
+        "NO_BALANCED_ACTION_TRAINING": 72
+      },
+      "action_abstentions": 72,
+      "action_training_two_class_supported": true,
+      "chronological_train_only": true,
+      "closed_plans_in_scope": 45,
+      "frozen_parent_correct_ACT": 20,
+      "frozen_parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "frozen_parent_wrong_ESCALATE": 374,
+      "manifest_id": "aba94ee63adff1e663cc485b5d683823109001a6dee7df9f3de876e13adfd484",
+      "model_or_trading_authority": false,
+      "no_pending_trial_outcomes_included": true,
+      "not_independent_future_evaluation": true,
+      "original_predictions_and_quotes_not_modified": true,
+      "pending_plans_excluded": 1,
+      "rows_digest": "1739bf5905213420584a7c03a3bbf7632b761397b7e580d20f162681bf46a6be",
+      "schema": "heptatrader.laya-v2-closed-parent-training-source.v1",
+      "training_cutoff_ms": 1792623155574,
+      "training_rows": 394
+    }
+  },
+  "source_files_written": false,
+  "step_summary": {
+    "all_gradient_digests_nonempty": true,
+    "exact_pair_order_matches_frozen_source": true,
+    "gradient_norm_before_clip": {
+      "first": 0.0002576155820861459,
+      "last": 0.0016612443141639233,
+      "max": 0.001709470641799271,
+      "min": 0.0002576155820861459
+    },
+    "loss": {
+      "first": 0.08009093999862671,
+      "last": 0.0803479552268982,
+      "max": 0.08195056021213531,
+      "min": 0.0800786018371582
+    },
+    "per_tensor_actual_gradients_not_stored_here": true,
+    "step_records_sha256": "bf32e2b95aca009aa4e5f3871125b73b6b2939bdbf6c1c23bee662ec7fcd2c9e",
+    "stored_gradient_digest_unique": 80
+  }
+}

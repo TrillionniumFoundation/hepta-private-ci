@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.r21.final64.finalwords_root_review.v2",
+  "status": "ROOT_APPROVED_FINALWORDS_FINAL64_ONCE",
+  "admission": {
+    "bytes": 14728,
+    "sha256": "d90fe80559abff76955c6f808d04b745a2fc286d55b4cd0c08eff9b737b91872"
+  },
+  "source_seal": {
+    "bytes": 4446,
+    "sha256": "7402d0927961f686df7fd6edd18f22b5b7b94b43523a01e8196c5594f305ec0f"
+  },
+  "plan": {
+    "bytes": 1426,
+    "sha256": "09520078f44f29bbbb79b9cea807725f43499b5a258ee7cb7ec9949bf0c978e5"
+  },
+  "selected_cpu_ids": [
+    0,
+    1
+  ],
+  "limits": {
+    "H_seconds": 1500,
+    "owner_seconds": 1460,
+    "owner_preflight_seconds": 30,
+    "worker_seconds": 1380,
+    "prevalidate_seconds": 120,
+    "reader_seconds": 1200,
+    "worker_finalize_seconds": 60,
+    "cleanup_seconds": 20,
+    "owner_finalize_seconds": 30,
+    "memory_bytes": 4294967296,
+    "address_space_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "cpu_soft_seconds": 2800,
+    "cpu_hard_seconds": 2801,
+    "threads": 2,
+    "file_bytes": 33554432,
+    "input_total_bytes": 67108864,
+    "source_total_bytes_max": 16777216,
+    "output_metadata_file_bytes": 4194304,
+    "minimum_free_disk_bytes": 268435456,
+    "maximum_owned_children": 64
+  },
+  "new_key": "wsp-r21-scan-final64-finalwords-20261216-5177-v2",
+  "original_formal_authoritatively_never_started": true,
+  "shared_original_F_gate_creation_approved": true,
+  "no_replay_or_download_fallback": true,
+  "numeric_profile_reviewed_as_new_actual_profile": true,
+  "production_mutation": false,
+  "explicit_257_final_word_materialization": true,
+  "original_delta_archive_still_missing": true,
+  "root_review_evidence": {
+    "exact_input_pin_comparisons": 28,
+    "total_input_bytes": 33438693,
+    "upstream": {
+      "bytes": 10484330,
+      "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "extra_untracked_files_are_not_import_authority": true,
+      "files": 558,
+      "regular_file_git_blob_table_sha256": "f85cc622021ae0568a3696fcb46d1ad960f88d7cb6beb380d81897c5b3cf6b8a"
+    },
+    "source_and_scoring_review": {
+      "reviewed_all_owner_worker_metadata_binding_materializer_and_reader": true,
+      "source_seal": {
+        "bytes": 4446,
+        "sha256": "7402d0927961f686df7fd6edd18f22b5b7b94b43523a01e8196c5594f305ec0f"
+      },
+      "shared_original_gate": true,
+      "exclusive_single_F_reader": true,
+      "source_or_scoring_changes": false,
+      "no_new_training_or_replay": true,
+      "actual_admission_still_required": true,
+      "scope": "Root reviewed full original source text; not an execution claim"
+    },
+    "management_proof": {
+      "bytes": 3608,
+      "sha256": "601113bca756e4dffc7f506a3f251211d27fa43a14ae63fc4b6f65954c144e94"
+    },
+    "inherited_admission_1CPU_512MiB_is_metadata_only": true,
+    "formal_execution_requires_2CPU_4GiB_ancestor_check": true,
+    "observed_thread_environment_not_independent_threadpool_query": true,
+    "known_F_dispatch_count_before_GO": 0,
+    "fresh_holdout_claimed": false,
+    "original_delta_recovered": false,
+    "approval_basis": "User-authorized actual checkpoint evaluation; retained original management and current gate, fixed 257 final words, unchanged scoring and once-only original F gate."
+  }
+}

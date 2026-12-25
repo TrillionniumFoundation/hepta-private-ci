@@ -1,0 +1,272 @@
+{
+  "schema": "hepta.wsp.source-offline-contract-probe.v1",
+  "passed": true,
+  "tests": [
+    {
+      "name": "observed_exit4_stderr_fingerprint",
+      "passed": true,
+      "detail": {
+        "exit_code": 4,
+        "reason_code": "SOCKET_CONNECT_FAILED",
+        "reason_origin": "STDERR_DIAGNOSTIC",
+        "stdout_chars": 0,
+        "stderr_chars": 22
+      }
+    },
+    {
+      "name": "observed_exit4_empty_stdout_preserves_socket_reason",
+      "passed": true,
+      "detail": {
+        "reason": "SOCKET_CONNECT_FAILED"
+      }
+    },
+    {
+      "name": "quote_shaped_stdout_cannot_override_failure_exit",
+      "passed": true,
+      "detail": {
+        "reason": "SOCKET_CONNECT_FAILED"
+      }
+    },
+    {
+      "name": "zero_exit_without_json_is_not_quote",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_TOOL_JSON_INVALID"
+      }
+    },
+    {
+      "name": "synthetic_fresh_authoritative_quote_accepted",
+      "passed": true
+    },
+    {
+      "name": "expiry_equality_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_STALE_OR_FUTURE"
+      }
+    },
+    {
+      "name": "future_observation_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_STALE_OR_FUTURE"
+      }
+    },
+    {
+      "name": "5000ms_old_quote_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_STALE_OR_FUTURE"
+      }
+    },
+    {
+      "name": "inactive_subscription_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_SUBSCRIPTION_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "non_authoritative_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_AUTHORITY"
+      }
+    },
+    {
+      "name": "wrong_source_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_AUTHORITY"
+      }
+    },
+    {
+      "name": "wrong_instrument_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_AUTHORITY"
+      }
+    },
+    {
+      "name": "stale_flag_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_AUTHORITY"
+      }
+    },
+    {
+      "name": "crossed_prices_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_NUMERIC"
+      }
+    },
+    {
+      "name": "boolean_price_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_NUMERIC"
+      }
+    },
+    {
+      "name": "nonfinite_price_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_NUMERIC"
+      }
+    },
+    {
+      "name": "duplicate_status_json_rejected",
+      "passed": true,
+      "detail": {
+        "reason": "QUOTE_TOOL_JSON_INVALID"
+      }
+    },
+    {
+      "name": "zero_exit_error_envelope_preserves_reason",
+      "passed": true,
+      "detail": {
+        "reason": "EXECUTION_EVENT_SERVICE_NOT_READY"
+      }
+    },
+    {
+      "name": "current_process_progress_does_not_establish_quote",
+      "passed": true
+    },
+    {
+      "name": "calendar_open_does_not_establish_quote",
+      "passed": true
+    },
+    {
+      "name": "fresh_heartbeat_cannot_refresh_historical_quote",
+      "passed": true
+    },
+    {
+      "name": "stale_progress_is_explicit",
+      "passed": true
+    },
+    {
+      "name": "actual_synthetic_quote_event_changes_health",
+      "passed": true
+    },
+    {
+      "name": "quote_expiry_not_bypassed_by_recent_progress",
+      "passed": true
+    },
+    {
+      "name": "synthetic_resources_and_fresh_source_satisfy_original_gate",
+      "passed": true
+    },
+    {
+      "name": "old_quote_blocks_even_with_current_status",
+      "passed": true,
+      "detail": [
+        "LATEST_SOURCE_QUOTE_NOT_FRESH"
+      ]
+    },
+    {
+      "name": "old_status_blocks_even_with_fresh_quote",
+      "passed": true,
+      "detail": [
+        "SOURCE_STATUS_STALE_OR_FUTURE"
+      ]
+    },
+    {
+      "name": "insufficient_probe_coverage_blocks",
+      "passed": true,
+      "detail": [
+        "SOURCE_CONTINUITY_NOT_READY"
+      ]
+    },
+    {
+      "name": "hold_state_blocks",
+      "passed": true,
+      "detail": [
+        "SOURCE_CONTINUITY_NOT_READY"
+      ]
+    },
+    {
+      "name": "changed_period_blocks",
+      "passed": true,
+      "detail": [
+        "SOURCE_PERIOD_OR_SCHEMA_UNBOUND"
+      ]
+    },
+    {
+      "name": "observed_source_denied_even_with_ample_memory",
+      "passed": true,
+      "detail": [
+        "LATEST_SOURCE_QUOTE_NOT_FRESH",
+        "SOURCE_CONTINUITY_NOT_READY"
+      ]
+    },
+    {
+      "name": "observed_hold_does_not_grant_live_proof",
+      "passed": true
+    }
+  ],
+  "test_count": 32,
+  "source_definitions": {
+    "shadow_source.py": {
+      "sha256": "d129a9520bbd9779e51d1174668e9dc949aa4ee4f48cd2e724c926596c3621c6",
+      "definitions": {
+        "strict": [
+          32,
+          39
+        ],
+        "valid_quote": [
+          41,
+          55
+        ],
+        "_native_error_reason": [
+          57,
+          70
+        ],
+        "native_quote_diagnostic": [
+          72,
+          104
+        ],
+        "parse_native_quote_reply": [
+          106,
+          139
+        ]
+      }
+    },
+    "feed_health.py": {
+      "sha256": "32d9f7d9908128a928fac7cfa613d48e50c8fc8ad9a58ee338a208a1bfdc7392",
+      "definitions": {
+        "CaptureHealth": [
+          74,
+          131
+        ],
+        "feed_status": [
+          134,
+          166
+        ]
+      }
+    },
+    "resident_resource_guard.py": {
+      "sha256": "ea7975279de41cbdbfe796844f0637322283437581d56b278a255deca4d797c5",
+      "definitions": {
+        "assess_resources": [
+          49,
+          69
+        ],
+        "assess": [
+          72,
+          89
+        ],
+        "preflight_source_health_hold": [
+          93,
+          121
+        ]
+      }
+    }
+  },
+  "observed_source_status_sha256": "ce2f6963465aad7c480f29ae47cb3329a1551030764ba60bf12224d0f704f53f",
+  "scope": "Pinned pure functions and actual recorded failure/status plus explicitly synthetic quotes. No service or broker recovery performed.",
+  "network_requests": 0,
+  "native_calls": 0,
+  "production_writes": 0,
+  "calendar_is_synthetic_and_not_authority": true
+}

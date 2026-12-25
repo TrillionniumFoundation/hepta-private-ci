@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.wsp.parent-budget-recovery.v2",
+  "state": "RECOVERED_SUCCEEDED_ACTUAL_RESULT",
+  "stable_idempotency_key": "wsp-r21-parent-budget-9a6f4cbbf374",
+  "original_exact_tool_request_sha256": "d2f379ba36650f40b21fd52f530df4a4838367760d99d926c6d191d064dc8225",
+  "original_request_preserved_in_session_store": true,
+  "request_repacked": false,
+  "formal_same_identity_process_start_calls": 5,
+  "responses": "Four historical MCP response timeouts; fifth identical request returned reused=true, retried_launch=false and completed succeeded receipt.",
+  "controller_local_identity_lookup": "One process_list_page also timed out without exposing identities",
+  "launch_confirmed": true,
+  "completion_confirmed": true,
+  "new_actual_checkpoint_results_available": true,
+  "only_frozen_public_sources_recovered": false,
+  "all_five_source_sha256_match_pre_offline_manifest": true,
+  "lock_sha256": "9a6f4cbbf374577e73db9dd58465d17bd93ba9b7f2d6deac5c705b2ad5cf29e1",
+  "mathematical_unit_tests_observed_before_offline": 5,
+  "original_test_stdout_not_recovered_from_store": false,
+  "test_success_is_not_actual_checkpoint_validation": true,
+  "private_host_paths_packed_request_weights_activations_excluded": true,
+  "primary_workspace_status": "restored; completed public result and preselected private candidate recovered with SHA verification",
+  "future_recovery": "Preserve original request and completed identity. Artifact reads are allowed; do not create another job to reproduce this run.",
+  "other_local_documents_not_byte_recovered": [],
+  "production_writes": 0,
+  "source_checkpoint_mutation": 0,
+  "broker_calls": 0,
+  "previous_three_response_timeouts_preserved": true,
+  "history": [
+    {
+      "attempt": 1,
+      "operation": "original process_start",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 2,
+      "operation": "exact same request reconciliation",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 3,
+      "operation": "exact same request after temporary control recovery",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 4,
+      "operation": "exact preserved request after primary workspace recovery",
+      "same_identity": true,
+      "result": "MCP request timed out",
+      "job_id_received": false,
+      "request_digest_received": false
+    },
+    {
+      "attempt": 5,
+      "operation": "exact preserved request reconciliation after control recovery",
+      "result": "authoritative succeeded receipt; existing identity reused",
+      "same_identity": true,
+      "job_id_received": true,
+      "request_digest_received": true,
+      "reused": true,
+      "retried_launch": false
+    }
+  ],
+  "original_test_stdout_recovered_from_restored_primary_and_preserved_in_store": true,
+  "original_ancillary_documents_recovered": [
+    "MATHEMATICS.md",
+    "README_ZH.md",
+    "test_math.txt",
+    "execution_status.json",
+    "PUBLIC_FILES.json"
+  ],
+  "original_11_file_snapshot_retained": true,
+  "previous_four_response_timeouts_preserved": true,
+  "job_id": "1a2784d229d-10ced-1c97f",
+  "official_request_digest": "67d32aa6d379bb8b8e156b3946d416399f399632c7b30fd721d445de350bff05",
+  "authoritative_exit_code": 0,
+  "actual_result_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55"
+}

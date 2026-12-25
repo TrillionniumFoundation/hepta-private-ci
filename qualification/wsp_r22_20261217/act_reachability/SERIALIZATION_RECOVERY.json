@@ -1,0 +1,14 @@
+{
+  "schema": "wsp.r22.act.JSON-scalar-recovery.v1",
+  "original_source_unchanged_sha256": "d7ba03b75883bd6cabbc3f7d0939df5dd27eb1fadd0bfbd1a2c3df11a06e2744",
+  "runner_sha256": "30bd1db19c7cedce43bc4964b2037b32c06867128a69260d7288565d124ed011",
+  "prior_attempt": {
+    "exit_code": 1,
+    "error": "TypeError: Object of type int64 is not JSON serializable",
+    "stage": "Final JSON serialization after all arithmetic; before creating result file",
+    "result_values_not_inspected_or_selected": true
+  },
+  "intervening_storage_failure": "Writing JSON runner to workspace failed at Avail=0, 100%; source and protocol restored byte-identically to an owned tmpfs directory; no other task files removed",
+  "change": "Only JSONEncoder.default maps numpy.bool_ -> bool and numpy.integer -> int; no numerical operations, parameters or inequalities modified",
+  "new_model_runs": 0
+}

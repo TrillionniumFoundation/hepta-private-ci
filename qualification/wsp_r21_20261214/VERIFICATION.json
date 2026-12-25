@@ -1,0 +1,32 @@
+{
+  "scope": "R21 additions only; not whole repository or production CI",
+  "unit_tests": {
+    "command": "python3 -B -m unittest -v test_diagnostics test_input_guard test_stage_gate",
+    "tests": 27,
+    "passed": 27,
+    "seconds": 0.662
+  },
+  "format": {
+    "command": "just fmt",
+    "cwd": "codex-rs",
+    "exit_code": 0,
+    "output": "No changed files need formatting. Use --all for a full repository check.",
+    "full_repository_format_performed": false,
+    "sparse_checkout_helper_restored_from_same_HEAD": true,
+    "restored_helpers_have_no_diff": true
+  },
+  "independent_integration": [
+    {
+      "path": "scan_audit/collector_postfix_results.json",
+      "sha256": "4a47e3b927fa81d49ec974d8884deb4caa09603331726944bf3aacc7dec31de0"
+    },
+    {
+      "path": "scan_audit/collector_lock_results.json",
+      "sha256": "a44f7c8fe5c42b1321eb7f008ecc9046ef586e059c50e873a6382a7adc97dbe4"
+    },
+    {
+      "path": "scan_audit/gate_identity_results.json",
+      "sha256": "a9bd71f58f20e53b1854278a3205dd85a445c7b8ac454dce64de734ae9bb8eb2"
+    }
+  ]
+}

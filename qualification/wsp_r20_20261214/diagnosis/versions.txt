@@ -1,0 +1,48 @@
+Anonymous version-diagnosis task. You can see only aggregate probes of a historical
+two-block PRICE graph with two authentic adapter revisions X and Y. Both revisions are
+legitimate. Age, smaller changes or closeness to historical scores never establish authority.
+A loaded copy could combine blocks from different revisions, use another LoRA basis, or be damaged.
+
+The assignment is to choose the minimal permitted intervention for each copy. Each layer is
+represented by two stored factors (A and B), but computes the product BA. Any invertible
+G gives the equivalent representation (GA, B inverse(G)). Transformation and storage in F32
+can also introduce genuine drift. dHX compares the loaded first product to X's first product
+by ||product-reference||F / ||reference||F. dHY, dRX and dRY do the analogous comparisons
+at hidden block H and terminal row R. rawH, rawR report the minimum combined relative factor
+distance to either version, independent for each layer. zX and zY are relative full logit
+drifts on the same early inputs. Pin is the externally authorized target; ? means it has not
+been supplied. The other statistics alone cannot authorize a version.
+
+Return a single JSON array matching table order. Each entry must be {"id":"<id>","ops":[...]}.
+BIND alone = missing version authorization, withhold all changes pending evidence.
+REJECT alone = an effective block does not uniquely match either known revision within 1e-5.
+Never edit only part of such a case. If any block is outside the family, closeness in output
+is insufficient. When bound and identified, KEEP alone = both effective blocks already match.
+Otherwise choose "H", "R" or both ["H","R"] to migrate only stale blocks into the bound
+revision, allowing the runtime to account for the current coordinate basis. Independent
+frozen-window verification will still be required before accepting any proposal.
+You may not use tools after reading this table. No reading other files or external data.
+
+id pin dHX dHY dRX dRY rawH rawR zX zY
+1A8D3C Y 3.5059e-08 0.93611 3.9679e-08 0.87724 1.2649 3.9216 1.5259e-11 0.0025562
+1E0A21 Y 8.268 3.6687e-08 4.0579e-08 0.87724 2.5261 1.6155 1.1196e-05 0.0025585
+32EEFE ? 8.268 2.8128e-08 6.7313 2.7418e-08 1.2649 4.2164 0.0025497 2.7511e-11
+38F819 ? 0 0.93611 0 0.87724 2388.2 143.12 0 0.0025562
+487820 X 8.268 3.3073e-07 6.7313 0 15.772 9.07 0.0025497 2.7027e-12
+4B3A74 Y 8.268 3.6687e-08 6.7313 3.0437e-08 2.5261 1.6155 0.0025497 9.3045e-11
+67D556 ? 4.7811e-07 0.93611 6.7313 0 9.419 9.07 0.002552 1.129e-05
+7DAB59 X 8.2682 0.00016039 6.7313 0 8075.2 4097 0.0025497 5.8928e-10
+8552D8 Y 8.4758 0.072788 6.7313 0 4.1345e+06 8193 0.0025498 3.4723e-07
+92049A X 8.268 0 0 0.87724 4037.9 143.12 1.1196e-05 0.0025585
+966528 X 0 0.93611 0 0.87724 2388.2 143.12 0 0.0025562
+9C806F X 0.13609 0.94123 0 0.87724 2.4455e+06 1138 5.0212e-08 0.0025562
+A3D188 Y 0.10467 0.93814 6.7313 0 1.4101 1.118 0.002552 1.1292e-05
+A97E35 ? 8.268 3.6687e-08 4.0579e-08 0.87724 2.5261 1.6155 1.1196e-05 0.0025585
+ABA38D Y 8.268 3.3073e-07 6.7313 0 15.772 9.07 0.0025497 2.7027e-12
+BC236C Y 0.00020096 0.93611 0 0.87724 4776.3 3847.1 1.5637e-10 0.0025562
+C48F90 X 3.5059e-08 0.93611 3.9679e-08 0.87724 1.2649 3.9216 1.5259e-11 0.0025562
+CCC358 Y 8.268 0 6.7313 0 0 0 0.0025497 0
+DA92FB X 0 0.93611 6.7313 0 0 0 0.002552 1.129e-05
+E192D7 X 2.525e-06 0.93611 0 0.87724 74.672 6.6432 1.5938e-12 0.0025562
+F27876 Y 8.2123 0.18114 0 0.87724 1.3885 1.118 1.1156e-05 0.0025585
+F33626 Y 0 0.93611 6.7313 0 2388.2 1025 0.002552 1.129e-05

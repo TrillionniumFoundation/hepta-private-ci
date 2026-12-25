@@ -1,0 +1,76 @@
+{
+  "schema": "wsp.r22.actual-execution-public-receipt.v1",
+  "host_role": "pocket4",
+  "job_id": "1a28374778f-774e-15ce",
+  "idempotency_key": "wsp-r22-source94-act-cached-inference-ef7f2d66edc9-v1",
+  "request_digest": "d14a7936e9de4f13c821e2dffe7eeae66337f9e856042de54d0dc8e5e66a1945",
+  "request_object_json_sha256": "a6a33cd84a68062b780100122869a6bcf1755faa3ae89ca880417b5db1851928",
+  "source_sha256": "09fe08ff58f3090fdb81dc2758d466cda360313653a9a54c37b83f16774c3182",
+  "created_unix_ms": 1797501777807,
+  "resource": {
+    "timeout_seconds": 90,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "authoritative_terminal_status": {
+    "at_unix_ms": 1797501792002,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28374778f-774e-15ce",
+    "launch_nonce": "8b28ba421b8d1ebd3d0bd9d1ebf04539",
+    "log_bytes": {
+      "stderr": {
+        "seen": 110,
+        "stored": 110
+      },
+      "stdout": {
+        "seen": 206,
+        "stored": 206
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_payload_and_private_host_paths_published": false,
+  "stdout": {
+    "bytes": 206,
+    "sha256": "e43c2acd7e6d2f97fa9c9cee8c8dcfe29000d8ad14f98dca8f145510246c6bae",
+    "eof": true
+  },
+  "stderr": {
+    "bytes": 110,
+    "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+    "eof": true,
+    "text": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n"
+  },
+  "result": {
+    "bytes": 9460,
+    "sha256": "5579670d5053c47395b0407953ba92e131a1208ddf70d8d87e534709096ee943"
+  },
+  "request_and_raw_tool_receipts_preserved_privately": true,
+  "no_retry_or_additional_model_execution": true,
+  "elapsed_seconds": 1.7414997899904847,
+  "peak_rss_bytes": 657555456,
+  "encoder_forwards": 0,
+  "full_model_forwards": 0,
+  "ACT_neural_head_forwards": 0
+}

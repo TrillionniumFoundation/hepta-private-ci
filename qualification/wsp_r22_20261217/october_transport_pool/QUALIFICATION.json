@@ -1,0 +1,18 @@
+{
+  "schema": "wsp.r22.stage0-pool-contract-qualification.v1",
+  "observed_utc": "2026-12-17 07:32:38 UTC",
+  "source_sha256": "bcd41aa5fd626741c4ba2109d3a73d8d4a7d844e3225f5624ef549ffbf501256",
+  "test_source_sha256": "b7d1d9cb9e1c702bb708384a8a93f8d3b9685136937f1d0453ba591782f09732",
+  "test_case_count": 9,
+  "exit_code": 0,
+  "passed": true,
+  "scope": "Mock connections only. No actual HTTP, stage data, model, DP or optimizer executed.",
+  "original_v3_tests_repeated": false,
+  "stdout_stderr": "test_http_503_records_retry_after_without_retry (__main__.TransportContracts.test_http_503_records_retry_after_without_retry) ... ok\ntest_illegal_host_hour_and_scheme_rejected_before_follow (__main__.TransportContracts.test_illegal_host_hour_and_scheme_rejected_before_follow) ... ok\ntest_large_redirect_body_is_closed_before_other_host (__main__.TransportContracts.test_large_redirect_body_is_closed_before_other_host) ... ok\ntest_proxy_rejects_with_zero_connection_objects_or_requests (__main__.TransportContracts.test_proxy_rejects_with_zero_connection_objects_or_requests) ... ok\ntest_redirect_loop_is_bounded_without_data_request_retry (__main__.TransportContracts.test_redirect_loop_is_bounded_without_data_request_retry) ... ok\ntest_reset_does_not_reconnect_or_reissue_request (__main__.TransportContracts.test_reset_does_not_reconnect_or_reissue_request) ... ok\ntest_server_close_reconnects_only_for_next_distinct_request (__main__.TransportContracts.test_server_close_reconnects_only_for_next_distinct_request) ... ok\ntest_two_hosts_reuse_sockets_and_preserve_verified_bytes (__main__.TransportContracts.test_two_hosts_reuse_sockets_and_preserve_verified_bytes) ... ok\ntest_wrong_length_and_hash_never_return_body (__main__.TransportContracts.test_wrong_length_and_hash_never_return_body) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.013s\n\nOK\n",
+  "earlier_draft_qualification": {
+    "source_sha256": "347983c22d0b4b8b3fcad2cbf549d003043c57b4d337be30bba2050242d26f1d",
+    "exit_code": 0,
+    "tests": 9,
+    "followup_change": "Record first missing hour before the create-only claim/proxy check; rerun applies to final source."
+  }
+}

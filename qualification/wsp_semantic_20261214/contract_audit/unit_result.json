@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.wsp.price-label-contract-probes.v1",
+  "complete": true,
+  "source_sha256": {
+    "data.py": "4872d45df535f787fbc92dfb6af0df5e5bb7570dd2bc636a6ed9dae7da172f9e",
+    "dataset.py": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+    "common.py": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "public_tick_contract.py": "55917dd1a1f158b9ef927d70b0c9f1f9d8d7065eddba0cf01f2307df7ad7a24d"
+  },
+  "synthetic_only": true,
+  "probes": 13,
+  "representative_classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "options": [
+    "0: return below -10 basis points",
+    "1: return at least -10 and below -3 basis points",
+    "2: return at least -3 and below -1 basis points",
+    "3: return at least -1 and below 1 basis point",
+    "4: return at least 1 and below 3 basis points",
+    "5: return at least 3 and below 10 basis points",
+    "6: return at least 10 basis points"
+  ],
+  "all_original_vs_offline_operational_labels_equal": true,
+  "boundary_disagreements": 4,
+  "records": [
+    {
+      "exact_move_bps": -12,
+      "original_target_scaled": -0.11999999999999789,
+      "original_bps_hex": "-0x1.7ffffffffff89p+3",
+      "training_class": 0,
+      "offline_operational_class": 0,
+      "exact_class": 0,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": -10,
+      "original_target_scaled": -0.10000000000000009,
+      "original_bps_hex": "-0x1.4000000000005p+3",
+      "training_class": 0,
+      "offline_operational_class": 0,
+      "exact_class": 1,
+      "binary64_boundary_disagreement": true
+    },
+    {
+      "exact_move_bps": -5,
+      "original_target_scaled": -0.04999999999999449,
+      "original_bps_hex": "-0x1.3fffffffffd94p+2",
+      "training_class": 1,
+      "offline_operational_class": 1,
+      "exact_class": 1,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": -3,
+      "original_target_scaled": -0.029999999999996696,
+      "original_bps_hex": "-0x1.7fffffffffd18p+1",
+      "training_class": 2,
+      "offline_operational_class": 2,
+      "exact_class": 2,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": -2,
+      "original_target_scaled": -0.019999999999997797,
+      "original_bps_hex": "-0x1.ffffffffffc20p+0",
+      "training_class": 2,
+      "offline_operational_class": 2,
+      "exact_class": 2,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": -1,
+      "original_target_scaled": -0.009999999999998899,
+      "original_bps_hex": "-0x1.ffffffffffc20p-1",
+      "training_class": 3,
+      "offline_operational_class": 3,
+      "exact_class": 3,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": 0,
+      "original_target_scaled": 0.0,
+      "original_bps_hex": "0x0.0p+0",
+      "training_class": 3,
+      "offline_operational_class": 3,
+      "exact_class": 3,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": 1,
+      "original_target_scaled": 0.009999999999998899,
+      "original_bps_hex": "0x1.ffffffffffc20p-1",
+      "training_class": 3,
+      "offline_operational_class": 3,
+      "exact_class": 4,
+      "binary64_boundary_disagreement": true
+    },
+    {
+      "exact_move_bps": 2,
+      "original_target_scaled": 0.019999999999997797,
+      "original_bps_hex": "0x1.ffffffffffc20p+0",
+      "training_class": 4,
+      "offline_operational_class": 4,
+      "exact_class": 4,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": 3,
+      "original_target_scaled": 0.029999999999996696,
+      "original_bps_hex": "0x1.7fffffffffd18p+1",
+      "training_class": 4,
+      "offline_operational_class": 4,
+      "exact_class": 5,
+      "binary64_boundary_disagreement": true
+    },
+    {
+      "exact_move_bps": 5,
+      "original_target_scaled": 0.04999999999999449,
+      "original_bps_hex": "0x1.3fffffffffd94p+2",
+      "training_class": 5,
+      "offline_operational_class": 5,
+      "exact_class": 5,
+      "binary64_boundary_disagreement": false
+    },
+    {
+      "exact_move_bps": 10,
+      "original_target_scaled": 0.09999999999998899,
+      "original_bps_hex": "0x1.3fffffffffd94p+3",
+      "training_class": 5,
+      "offline_operational_class": 5,
+      "exact_class": 6,
+      "binary64_boundary_disagreement": true
+    },
+    {
+      "exact_move_bps": 12,
+      "original_target_scaled": 0.12000000000000899,
+      "original_bps_hex": "0x1.80000000001fap+3",
+      "training_class": 6,
+      "offline_operational_class": 6,
+      "exact_class": 6,
+      "binary64_boundary_disagreement": false
+    }
+  ],
+  "scope": "Pinned source execution on constructed data; no claim about complete real tick reconstruction or model accuracy."
+}

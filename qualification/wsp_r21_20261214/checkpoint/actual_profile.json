@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.wsp.actual_profile_audit.v1",
+  "observed_at_utc": "2026-12-15T04:38:53.128Z",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "candidate_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "profile": {
+    "action_cost_escalate": 0.5,
+    "action_cost_wrong": 3,
+    "action_head_trainable": true,
+    "action_target": "FROZEN_PARENT_ANSWER_CORRECTNESS_ACT_VS_ESCALATE",
+    "action_target_is_trade_permission": false,
+    "action_targets": {
+      "act_head.2": {
+        "cols": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "rank": 1,
+        "rows": [
+          0,
+          1
+        ]
+      }
+    },
+    "dtype": "float32",
+    "global_relative_limit": 0.0025,
+    "max_len": 1024,
+    "maximum_effective_coordinates": 3968,
+    "native_max_effective_deltas": 4096,
+    "organ_adapter": "FROZEN_IDENTITY",
+    "per_layer_relative_limit": 0.005,
+    "precision_policy": "EXPLICIT_FP32_RUNTIME_PROFILE",
+    "schema": "heptatrader.laya-resident-profile.v1",
+    "targets": {
+      "scorer.1": {
+        "rank": 2,
+        "rows": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "scorer.3": {
+        "rank": 1,
+        "rows": [
+          0
+        ]
+      }
+    }
+  },
+  "tensor_mask": [
+    "model.act_head.2.A",
+    "model.act_head.2.B",
+    "model.scorer.1.A",
+    "model.scorer.1.B",
+    "model.scorer.3.A",
+    "model.scorer.3.B"
+  ],
+  "mapping": {
+    "scorer.1": {
+      "full_shape": [
+        768,
+        768
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 768
+      },
+      "rank": 2,
+      "effective_delta": "B @ A scattered onto selected output rows",
+      "scale": 1
+    },
+    "scorer.3": {
+      "full_shape": [
+        1,
+        768
+      ],
+      "rows": [
+        0
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 768
+      },
+      "rank": 1,
+      "effective_delta": "B @ A",
+      "scale": 1
+    },
+    "act_head.2": {
+      "full_shape": [
+        2,
+        256
+      ],
+      "rows": [
+        0,
+        1
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 64
+      },
+      "rank": 1,
+      "effective_delta": "B @ A scattered onto selected input columns",
+      "scale": 1
+    }
+  },
+  "action_semantics": "ACT versus ESCALATE; not Call/Put or BUY/SELL",
+  "training_source_sha256": {
+    "model": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "resident_model": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+  },
+  "scorer_full_sequence": [
+    "LayerNorm(768, eps=1e-5)",
+    "RowLoRALinear(768,768,rows=0..3,rank=2)",
+    "GELU(approximate=none)",
+    "RowLoRALinear(768,1,rows=0,rank=1)"
+  ],
+  "upstream_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "upstream_common_git_blob": "45b5e2a43d437cb50e4ac41320c4c18181749cda",
+  "legacy_training_cache_hook": "scorer input, before LayerNorm",
+  "r18_native_z_hook": "after scorer LayerNorm"
+}

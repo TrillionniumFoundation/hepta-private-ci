@@ -1,0 +1,108 @@
+{
+  "candidates": [
+    {
+      "arm": "original",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/original.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "8cad890aac49bd1a76a53f71c9224978e0594d4a62d65ad5a8c93b29bdc45cd7",
+      "changed_decoder_bit_words": 0,
+      "changed_decoder_numeric_values": 0,
+      "identity": {
+        "activation": "relu",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "a207e9e6a32bc53f4329b3e52190a2dcb9465c4fdc5ddefb9dc7a423254481e3"
+      },
+      "protected_encoder_words": 32
+    },
+    {
+      "arm": "official_direct",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_direct.npz",
+        "sha256": "5098d0f3503e124427d0fed2d525a06fd9c15b2b8b6d188d895013112d1cc48b"
+      },
+      "candidate_identity_sha256": "060626c5a1cc9d9d2ea0cc69a7e439f950fbf450b338a00b9ce219a043cc4f38",
+      "changed_decoder_bit_words": 32,
+      "changed_decoder_numeric_values": 32,
+      "identity": {
+        "activation": "relu",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "0330399391853d9f5081f83d27815ce22cd52d2cb40ca817eed6a240a78d0b4f"
+      },
+      "protected_encoder_words": 32
+    },
+    {
+      "arm": "official_lora",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_lora.npz",
+        "sha256": "b0552f12a0c81d7ae3f4f7a745103632485eeecf76e198d16c02512a5bfc80bb"
+      },
+      "candidate_identity_sha256": "9b41ec1384378030ae921e047240026cd4fe82d449046c0e6c3a0f06905882c1",
+      "changed_decoder_bit_words": 32,
+      "changed_decoder_numeric_values": 32,
+      "identity": {
+        "activation": "relu",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "6e4839fd3d1b1aeae53a56f8df9f11dab7abbcd32e894edfcec239a350672555"
+      },
+      "protected_encoder_words": 32
+    },
+    {
+      "arm": "architecture_identity",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/architecture_identity.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "38acd341f4efbe96cbd05a17f7e489704271fa415a28b9b6e6d6dcb83a2bfb3d",
+      "changed_decoder_bit_words": 0,
+      "changed_decoder_numeric_values": 0,
+      "identity": {
+        "activation": "identity",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "a207e9e6a32bc53f4329b3e52190a2dcb9465c4fdc5ddefb9dc7a423254481e3"
+      },
+      "protected_encoder_words": 32
+    },
+    {
+      "arm": "direct_delta_f32",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/direct_delta_f32.npz",
+        "sha256": "042e483cde6611a09286f225af75f6aa08a81b0747f891a89eebb597dcbf8ad6"
+      },
+      "candidate_identity_sha256": "0bbf36414ccf254d143278df3af9fc4a9f1d8d90f5003be8c58ad0f79192d842",
+      "changed_decoder_bit_words": 32,
+      "changed_decoder_numeric_values": 32,
+      "identity": {
+        "activation": "relu",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "e58c65eecaf145933836f6876eec75d23599faf96cad9afe2b2482446d686d30"
+      },
+      "protected_encoder_words": 32
+    },
+    {
+      "arm": "lora_delta_f32",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/lora_delta_f32.npz",
+        "sha256": "b47f06890aa3d5d8d140bc436360e10aa1cf8c0df26adcc6ab1c811415bb7e54"
+      },
+      "candidate_identity_sha256": "d7eed9134b325b8f9ac7e5ac9fc56750af55d4138299f126e76f352adbd7d9b7",
+      "changed_decoder_bit_words": 32,
+      "changed_decoder_numeric_values": 32,
+      "identity": {
+        "activation": "relu",
+        "model_source_sha256": "6df75a850b8b70b9c1028c01ee8768b45701f795281a468085909cc142869250",
+        "parameter_sha256": "1e8742a01eaf8f7178a78246485fb41f7fe03e30e471b5d6ea43462ca17eb256"
+      },
+      "protected_encoder_words": 32
+    }
+  ],
+  "schema": "msp-bw01-candidate-identities-v1",
+  "selection": "none"
+}

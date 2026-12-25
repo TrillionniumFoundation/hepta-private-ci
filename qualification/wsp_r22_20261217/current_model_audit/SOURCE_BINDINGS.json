@@ -1,0 +1,243 @@
+{
+  "absence_scope": "Only closed hash-bound frozen Laya graph; external research policy controllers separate",
+  "actual_ACT_dependency": [
+    "raw PRICE logits",
+    "detached softmax probabilities",
+    "top1 top1-minus-top2 normalized entropy k/255",
+    "pooled h concatenation",
+    "Linear772x256 GELU Linear256x2 ACT/ESCALATE"
+  ],
+  "analytic_components_inside_this_frozen_model_graph": {
+    "CallPut_value_dual_channel": false,
+    "ContinuationQ": false,
+    "FirstPassage": false,
+    "NDU_value_controller": false,
+    "Reset": false,
+    "explicit_Belief_update": false
+  },
+  "callchain": [
+    "resident_resource_guard.main verifies wrapper original_config and listed runtime/guard hashes",
+    "trainer imports Supervisor from original runtime learn path",
+    "Supervisor launches resident_launch train",
+    "resident_launch activates verified HIP runtime and imports Torch then resident_train.run_job",
+    "resident_train verifies configured parent/base and restores parent into ResidentDecisionCell",
+    "TradingDecisionCell forwards into pinned common DecisionModel"
+  ],
+  "candidate_adapter_file_count": 114,
+  "checkpoint_inventory_observed_utc": "2026-12-17T06:01:31.685130+00:00",
+  "checkpoints": {
+    "base_current": {
+      "bytes": 643835514,
+      "downloaded": false,
+      "exact_original_match": true,
+      "expected_original_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "model_execution": false,
+      "schema": "wsp.r22.current-base-identity.v1",
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "version": "66306:33440709:643835514:1791333288314559557:1791333288522579405"
+    },
+    "budget_direct_m1": {
+      "bytes": 9988,
+      "complete_local_readback_verified": true,
+      "sha256": "b108884bf1d49f80108be2beb8125babba8a38221735f2cf22a723e7d2bf625b"
+    },
+    "configured_parent": {
+      "bytes": 9572,
+      "complete_local_readback_verified": true,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    "old_four_training_states": {
+      "bytes": 163494,
+      "complete_local_readback_verified": true,
+      "sha256": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331"
+    },
+    "original_full_profile": {
+      "bytes": 2775150,
+      "complete_local_readback_verified": true,
+      "sha256": "50ec76539118f5e666b58d4387616c8a85261660a396d06ee915b8a3e153254e"
+    },
+    "parent_scorer1_first4": {
+      "bytes": 12288,
+      "complete_local_readback_verified": true,
+      "sha256": "34626e8002429816a0ed25d62edb1598867660fe81e0cce4092f5d35dedc22d4"
+    },
+    "profile_capture": {
+      "bytes": 3816,
+      "complete_local_readback_verified": true,
+      "sha256": "361291dda18c9b59bed89e774ddf8a751486401ea9d71212d9e5aac90287ed8f"
+    },
+    "source": {
+      "bytes": 9988,
+      "complete_local_readback_verified": true,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    }
+  },
+  "client_date": "2026-12-17",
+  "configured_trainer_runtime_release": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+  "current_feed_runtime_release": "cfd9bff500eac0332dfcba2d51db254ed48c419291ca55bbb909b3266c53ee71",
+  "guard_config_max_heavy_workers": 1,
+  "guard_config_trade_authority": false,
+  "individual_parameter_values_included": false,
+  "inventory_scope": "Known candidate root; mtime comparison only; no all-process or in-memory checkpoint assertion",
+  "known_pid_probe": [
+    {
+      "config_hashes": [
+        "7ecd7c2e7d1bb8e651b3139b2bfb83405675bbd64bd57fed1b3ae7155713b9a8"
+      ],
+      "cwd_release_id": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "module": "historical_training.resident_resource_guard",
+      "pid": 3209,
+      "service_units": [
+        "heptatrader-laya-evaluator.service"
+      ]
+    },
+    {
+      "config_hashes": [
+        "11bd8a4bfd3bf14a9e6eb28215bb3e4903f8fa1fd11fe825f3d5fff4038f0f51",
+        "d21ec23c5a3485e2e7a785f588b0ff589deba1d982541efc0d79127f4c0c5135"
+      ],
+      "cwd_release_id": "b6d69fd56b201431e9c34f186c1290b400a07feb99fa8aeb891d83e94675c021",
+      "module": "laya_cell.source_readiness",
+      "pid": 3214,
+      "service_units": [
+        "heptatrader-learning-source-health.service"
+      ]
+    },
+    {
+      "config_hashes": [
+        "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0"
+      ],
+      "cwd_release_id": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "module": "historical_training.resident_resource_guard",
+      "pid": 3298,
+      "service_units": [
+        "heptatrader-laya-trainer.service"
+      ]
+    },
+    {
+      "config_hashes": [],
+      "error": "FileNotFoundError",
+      "pid": 1152040
+    },
+    {
+      "config_hashes": [
+        "4428063fc149344022ff55e33bfabedac98e7ef5324cd2ccc64a6b6003259bf9"
+      ],
+      "cwd_release_id": "cfd9bff500eac0332dfcba2d51db254ed48c419291ca55bbb909b3266c53ee71",
+      "module": "laya_cell.resident_feed",
+      "pid": 2111034,
+      "service_units": [
+        "heptatrader-laya-feed.service"
+      ]
+    }
+  ],
+  "latest_adapter_is_original_source_by_mtime_only": true,
+  "new_capture": false,
+  "new_model_execution": false,
+  "optimizer_steps_by_this_audit": 0,
+  "process_snapshot_observed_utc": "2026-12-17T06:18:02.246324+00:00",
+  "production_writes": 0,
+  "raw_private_requests_included": false,
+  "schema": "wsp.r22.actual-source-bindings.v1",
+  "source_files": {
+    "Supervisor_resident.py": {
+      "complete_local_readback_verified": false,
+      "evidence": "original config full hash; actual relevant launch callsite hunks read; not a newly rehashed whole file",
+      "sha256": "d22c7401fc4f22e350eb38f2334f1f8f7db690e2ebd3d9091e2adb80c8a546c7"
+    },
+    "base_config": {
+      "bytes": 472,
+      "complete_local_readback_verified": false,
+      "local_text_added_single_final_newline": true,
+      "local_text_bytes": 473,
+      "local_text_sha256": "9a669a70961064c3c6cc76d2afb8bc5fb10dcd8349bb66e5f7b9b1afb74440d5",
+      "sha256": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+      "without_added_final_newline_matches_source_hash": true
+    },
+    "cfd_model.py": {
+      "bytes": 7591,
+      "complete_local_readback_verified": true,
+      "sha256": "bd6aaa54555d14d5cc0332fb77afbf450971dd4531772a5db7a50b0e708ae770"
+    },
+    "cfd_resident_model.py": {
+      "bytes": 3830,
+      "complete_local_readback_verified": true,
+      "sha256": "92757976d19b0c689ac5a39de73c692f97e37d93f81f529fb9e56ca5dc8eb935"
+    },
+    "evaluator_original_config": {
+      "bytes": 30132,
+      "complete_local_readback_verified": true,
+      "sha256": "eba10ebcc1abdfa047144bc9cf252c7a9720c9fc4b2f44d99b9d1787fdf59bb1"
+    },
+    "evaluator_wrapper": {
+      "bytes": 1952,
+      "complete_local_readback_verified": true,
+      "sha256": "7ecd7c2e7d1bb8e651b3139b2bfb83405675bbd64bd57fed1b3ae7155713b9a8"
+    },
+    "feed_config": {
+      "bytes": 16049,
+      "complete_local_readback_verified": true,
+      "sha256": "4428063fc149344022ff55e33bfabedac98e7ef5324cd2ccc64a6b6003259bf9"
+    },
+    "financial_value_profile.py": {
+      "bytes": 807,
+      "complete_local_readback_verified": true,
+      "sha256": "780a2bc4bb2954105bfe06fbae40903e4940e10325ab5f250b3cf4fb80672018"
+    },
+    "frozen_common.py": {
+      "bytes": 49542,
+      "complete_local_readback_verified": true,
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+    },
+    "frozen_model.py": {
+      "bytes": 11087,
+      "complete_local_readback_verified": true,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+    },
+    "frozen_resident_model.py": {
+      "bytes": 4248,
+      "complete_local_readback_verified": true,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    "guard": {
+      "bytes": 65558,
+      "complete_local_readback_verified": true,
+      "sha256": "2eb29494f25e7c94c7d9b109e36479e01044c5d5e846aee252634f97ebea1cc7"
+    },
+    "resident_feed.py": {
+      "bytes": 3958,
+      "complete_local_readback_verified": true,
+      "sha256": "8a4f2bcf460c82cbf7045edbe8e4770e7a543a00f53609c7b68deaee18f12e1c"
+    },
+    "resident_launch.py": {
+      "bytes": 9406,
+      "complete_local_readback_verified": true,
+      "sha256": "b4a2e36314138f6a909720180bac33e747ff1e277cfc76456b816c8f08e10760"
+    },
+    "resident_train.py": {
+      "bytes": 32959,
+      "complete_local_readback_verified": true,
+      "sha256": "cfea96538a918048fa76e6e117f08e932968aca9cf0ef93f4139031bd2bb745d"
+    },
+    "trainer_original_config": {
+      "bytes": 30426,
+      "complete_local_readback_verified": true,
+      "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527"
+    },
+    "trainer_wrapper": {
+      "bytes": 1952,
+      "complete_local_readback_verified": true,
+      "sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0"
+    }
+  },
+  "stage1_or_2_read": false,
+  "training_scope": {
+    "epochs_per_job": 4,
+    "jobs_restore_configured_parent_and_reinitialize_optimizer": true,
+    "max_optimizer_steps": 64,
+    "max_unique_rows": 32,
+    "objective": "v8 observed-future-300s-mid interval PRICE cross entropy and distinct closed ACT correctness phase",
+    "optimizer_continues_across_epochs": true,
+    "optimizer_running_now_proved": false
+  }
+}

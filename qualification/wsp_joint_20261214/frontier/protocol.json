@@ -1,0 +1,16 @@
+{
+  "experiment": "retrospective joint readout and control-response sweep",
+  "input": "R13 Y (previously inspected), identical archived 348 inputs, 360 slots",
+  "split": "first three days fit, next three choose, last three locked replay and explicitly separate oracle",
+  "methods": ["source","prior","direct_log_prior","direct_label","direct_gross","permuted","adam_ce","adam_gross","matched_random"],
+  "radii_effective_readout": [0.125,0.5,2.0],
+  "target": "readout logits projected off their per-example constant; log prior plus label surprise or clipped execution residual",
+  "prior": "Jeffreys smoothed over 7 classes, fit days only",
+  "support": "actual last PRICE LoRA A, 768 F32 elements. Record widened research budgets. No production profile inheritance.",
+  "controller": "four chronological slots, two rights, V fixed, clip(total) [-4,4], gamma=15/16. WAIT then Call then Put tie order. Interpolate decision values between B histogram and each model raw distribution after 1e-7 endpoint rounding.",
+  "envelope": "enumerate pairwise rational intersections including ties and every open interval, deduplicate action sequences",
+  "selection": "C robust over 3 lags x 4 fees; require no traded hole. Max worst NDU lower sum, then worst cash, then smaller mixing. Evaluate NLL separately. Explicitly allow a separate WAIT outside option.",
+  "lag_ms":[1,250,1000], "extra_fee_bp":[0,0.1,0.25,0.5],
+  "acceptance": "All stress scenarios strictly positive NDU and cash vs WAIT and full traded coverage. HIA independently requires nominal gains over WAIT and NLL improvement over histogram, paired coverage, any two days removed. No promotion.",
+  "controls": "compare to unchanged source, WAIT, histogram, matched perturbations, label permutation, source-only affine v8 diagnostic. Training on same visible rows for paired objectives."
+}

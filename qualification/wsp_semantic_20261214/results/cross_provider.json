@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.wsp.cross-provider-token-check.v1",
+  "scope": "500 teacher-forced answer suffixes; seven frozen weight arms",
+  "source_sha256": "ba432b2bf623cea72384f4c196d15551d5d8f95f6071120968dde4f06d8de6e1",
+  "left": {
+    "json_sha256": "39edd940a6e42428573ed09606ebcdab5914f67c5320b6ebb8c2c640d88f1c05",
+    "torch": "2.14.1+cu130",
+    "lib": "5.24.1",
+    "device": "Tesla T4"
+  },
+  "right": {
+    "json_sha256": "995f4c50b6ac1cfd8df0634643a9462a259186883d1c30cda549677fe60c95be",
+    "torch": "2.11.0+cu130",
+    "lib": "5.20.2",
+    "device": "Tesla T4"
+  },
+  "results": {
+    "base": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 13.017900804999982,
+      "right_seconds": 14.552849775999988
+    },
+    "edit": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 10.660991286000012,
+      "right_seconds": 10.815241850000007
+    },
+    "only15": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 10.81023442999998,
+      "right_seconds": 10.997254152000039
+    },
+    "only19": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 10.982565783999974,
+      "right_seconds": 11.183091106999996
+    },
+    "reverse": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 11.165952861999983,
+      "right_seconds": 11.385197919999996
+    },
+    "roll": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 11.344945539000037,
+      "right_seconds": 11.575312783000015
+    },
+    "restore": {
+      "identical_rows": 500,
+      "identical_scalars": 3000,
+      "max_absolute_difference": 0.0,
+      "left_seconds": 11.570259960000044,
+      "right_seconds": 11.857878009999979
+    }
+  },
+  "both_restored": true,
+  "all_rows_identical": true,
+  "free_generation_evaluated": false
+}

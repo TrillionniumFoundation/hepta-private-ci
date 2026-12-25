@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.wsp.restart-predicate-source-review.v1",
+  "repository": "TrillionniumFoundation/heptatrader",
+  "repository_visibility_observed": "private",
+  "inspected_source_commit": "f7fdb01d1bdeb1e23e0c9d730ddc408dd91ee006",
+  "declared_release_manifest_sha256": "6f70823eab97befc03f34f87e51498634754e504d54afebea2da6b357ee85beb",
+  "binding_scope": "Source commit is the release manifest's declared build source. This review did not reproduce the binary build or read runtime order records.",
+  "source_files": [
+    {
+      "path": "HeptaTrade/execution/ib_paper_fx_cash_restart_catchup.cpp",
+      "git_blob": "2c25816274a91aa33021b3b5a4d39cbd92aaa503",
+      "sha256": "ec1a2a010af230b3b166ac4c8c1926c53647eb92244a940267cdfca2f8f0e916",
+      "bytes": 13983
+    },
+    {
+      "path": "HeptaTrade/execution/ib_paper_execution_runtime_state.cpp",
+      "git_blob": "44ce2580409cb00cd8040b8f4285793c29c83950",
+      "sha256": "1f9801d0acac0b654cff244d9e58cf9569f60198145e9735032e522a834361ff",
+      "bytes": 25240
+    }
+  ],
+  "error_code": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+  "direct_error_branches": [
+    {
+      "id": "execution_correlation",
+      "file_index": 0,
+      "predicate_lines": [
+        194,
+        198
+      ],
+      "meaning": "A qualified execution supplies a nonempty venue correlation identifier inconsistent with its accepted submission."
+    },
+    {
+      "id": "execution_side",
+      "file_index": 0,
+      "predicate_lines": [
+        204,
+        209
+      ],
+      "meaning": "Normalized execution side differs from the submission or is neither BUY nor SELL."
+    },
+    {
+      "id": "execution_baseline",
+      "file_index": 0,
+      "predicate_lines": [
+        211,
+        216
+      ],
+      "meaning": "A full-quantity execution has no matching instrument baseline."
+    },
+    {
+      "id": "execution_arithmetic_or_limit",
+      "file_index": 0,
+      "predicate_lines": [
+        218,
+        226
+      ],
+      "meaning": "The prospective campaign delta is nonfinite, exceeds the configured gross-position limit plus 1e-6, or produces a nonfinite baseline-plus-delta."
+    },
+    {
+      "id": "accepted_lifecycle_incomplete",
+      "file_index": 0,
+      "predicate_lines": [
+        303,
+        309
+      ],
+      "meaning": "An accepted submission has neither a qualifying completed execution nor accepted durable zero-fill cancellation evidence."
+    },
+    {
+      "id": "post_update_baseline_validation",
+      "file_index": 1,
+      "predicate_lines": [
+        432,
+        440
+      ],
+      "meaning": "The catch-up evaluator succeeds but the resulting baseline map fails the caller's CASH-baseline validation."
+    }
+  ],
+  "upstream_contract": {
+    "caller": "IbPaperExecutionRuntimeComposition::CatchUpFxCashRestartCheckpointFromJournal",
+    "evaluator": "ApplyIbPaperFxCashRestartCatchUp",
+    "journal_window": "Events strictly after the maximum observation timestamp among initial baselines.",
+    "selected_sources": "The configured current agent tool and broker sources; separately handled crypto is excluded.",
+    "event_families": [
+      "place_sent",
+      "flatten_sent",
+      "broker_order_accepted",
+      "broker_execution",
+      "broker_order_status"
+    ],
+    "identity": "Submission, acceptance and execution must satisfy the stage-specific request/correlation, session, account/domain/instrument, service/connection epoch and quantity conditions.",
+    "ignored_execution_effect": "Some unmatched or invalid execution records are skipped before the direct guards; an accepted submission can then still fail the final lifecycle-completeness branch.",
+    "partial_execution_scope": "A partial-only callback does not close the declared one-shot restart lifecycle; the referenced source tests deliberately reject that case.",
+    "baseline_validation": "Exact CASH-contract coverage, matching identity and currency, finite values, positive observation timestamp, a well-formed SHA proof, and baseline plus campaign delta matching observed balance within 1e-6."
+  },
+  "limitations": [
+    "The aggregate error code alone cannot identify which branch occurred in the running service.",
+    "No account, order, journal event, credential, or configured risk-limit value was read by this review.",
+    "No guard, checkpoint, baseline, service state, or trading action was changed.",
+    "The directory-name commit candidate 12b68ec364bff4c44e182759f82e765c0fafb539 was not found by GitHub; source binding uses the actual manifest's f7fdb01d commit.",
+    "The source code is not copied into this public research artifact.",
+    "This source explanation does not establish the causal reason for the gateway readiness timeout or missing tool socket."
+  ]
+}

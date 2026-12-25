@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.wsp.frozen-v8-contract-replay.protocol.v1",
+  "objective": "Audit the original complete v8 price output and one previously frozen full-price-LoRA C winner under the same original calibration, without refitting or selection.",
+  "metadata_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "original_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "fixed_fullprice_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+  "frozen_calibration_source_sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+  "training_dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+  "forwards": "Original and fixed winner only, actual pinned RowLoRALinear and full price scorer from existing SHA-bound 935-row post-LN Z cache. No new encoder execution; prior independent raw-chain audit has 32 rows.",
+  "outputs": "C/F aggregate and daily NLL, Brier, confusion, prediction counts for raw and frozen-calibrated output; fixed original training prior and already defined B Jeffreys-.5 prior as controls.",
+  "quality_selection": "None. All historical partitions are already reused; report all declared comparisons regardless of outcome.",
+  "calibration": "Use the original dispatch/validate/apply functions unchanged. No new fit, no changed coefficient, mean, prior, label order or clipping.",
+  "identity_caveat": "The old calibration profile binds the original adapter. Applying it to the new fixed winner is a counterfactual and does not satisfy the deployment artifact binding.",
+  "training_lineage": "Verify candidate and dataset SHA, immutable job payload, selected 32 row identities and labels, raw-forward receipt digest and original training mean. Do not read new future labels or copy raw data into the publication.",
+  "resources": {"threads": 2, "memory_cap_GiB": 2, "nice": 10, "start_available_GiB": 3},
+  "source_writes": false,
+  "training": false,
+  "production_change": false
+}

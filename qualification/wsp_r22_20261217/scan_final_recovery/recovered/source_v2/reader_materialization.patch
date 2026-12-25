@@ -1,0 +1,27 @@
+--- read_final_original.py
++++ read_final_words.py
+@@ -2,7 +2,9 @@
+ 
+ The CLI requires the SHA-256 receipt independently obtained from inspect_arms.py
+ --freeze together with a directory of 0.npz through 7.npz and the reproduction's
+-public weight and delta directory. It aborts before F on missing or stale inputs.
++public weight directory. This explicit v2 replaces only child materialization
++with the retained 257 final F32 words. It does not recover the missing delta NPZ.
++F content, metric code, model order, selection and gates below remain unchanged.
+ """
+ import argparse
+ import hashlib
+@@ -65,10 +67,9 @@
+     inst = load_instance(d / "hf/weights/instances" / INSTANCE_ID)
+     base = inst.params
+     assert params_sha256(base) == chosen["base"]
+-    delta = sorted((root / "runs").glob("*/replay/run/out/deltas.npz"))[-1]
+-    with np.load(delta, allow_pickle=False) as f:
+-        direct = {k:(v.astype(np.float64) + (f[k] if k in f else 0)).astype(np.float32)
+-                  for k, v in base.items()}
++    from child_words import materialize
++    direct, _materialization = materialize(
++        base, chosen["base"], chosen["direct"], root / "PUBLIC_CHILD_ORIGINAL.json")
+     assert params_sha256(direct) == chosen["direct"] == CHILD_SHA256
+     models = {chosen["base"]:base, chosen["direct"]:direct}
+     labels = {"original":chosen["base"], "direct":chosen["direct"]}

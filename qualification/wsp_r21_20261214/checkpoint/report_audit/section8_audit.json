@@ -1,0 +1,120 @@
+{
+  "PCG_5630_iterations": 5630,
+  "PCG_F32_argmax_disagreements": 0,
+  "PCG_changed_numeric_words_separate_from_direct": 675,
+  "PCG_regularized_objective_difference": -4.547473508864641e-13,
+  "PCG_unregularized_MSE_difference": -9.339862216961592e-12,
+  "all_six_table_rows_match": true,
+  "candidate_identity_checks": {
+    "ce_r128_s67": {
+      "bit_only_equal_value_payload_indices": [],
+      "candidate_sha256": "37e42e43330040a590598fff9ce530e1404496fdce584e559561b9ee7a8ce273",
+      "changed_bit_words": 676,
+      "changed_numeric_words": 676,
+      "output_row_relative_l2_vs_configured_parent_F32": 307.36579121722986
+    },
+    "direct_m4_r128": {
+      "bit_only_equal_value_payload_indices": [],
+      "candidate_sha256": "e877c10853c07dd75aaa77b904c0ea2dc5a820ae6451aafaa29654dfba8c4dc4",
+      "changed_bit_words": 677,
+      "changed_numeric_words": 677,
+      "output_row_relative_l2_vs_configured_parent_F32": 307.36590495910957
+    }
+  },
+  "clarifications_recommended": [],
+  "clarifications_resolved": {
+    "per_sample_NLL_and_day_selection": true,
+    "regularized_objective_explicit": true,
+    "timing_boundaries_explicit": true
+  },
+  "corrections_required": [],
+  "costs": {
+    "APG4096_seconds_sum": 0.14187038270756602,
+    "CE_optimizer_seconds_sum": 0.18455105577595532,
+    "CE_shared_svd_seconds": 0.16576038813218474,
+    "CE_total_seconds": 1.8973146020434797,
+    "PCG_shared_gram_seconds": 0.01438546716235578,
+    "PCG_solve_seconds_sum": 0.3862628429196775,
+    "derived_shared_svd_seconds": 0.17278635199181736,
+    "derived_total_seconds": 3.224672214826569,
+    "direct_candidate_seconds_sum": 0.3233017746824771,
+    "main_shared_svd_seconds": 0.15943127404898405,
+    "main_total_seconds": 3.1182283801026642,
+    "scope_note": "Original timing boundaries retained. Direct grid has12 candidates; APG/PCG have3 fixed arms. Shared preprocessing is reported separately; direct timings include physical write/read/rollback and forward evaluation."
+  },
+  "new_data_or_experiment": false,
+  "new_process_seconds": 8.531450168928131,
+  "peak_RSS_MB_decimal": 187.322368,
+  "report_sha256": "188f832c25b7cdc8bcd858af736946496f9e9145a6a97d6815d666e46bf8af04",
+  "row_checks": [
+    {
+      "C_hits": 5,
+      "C_nll_day": 2.305589863752078,
+      "C_nll_row": 2.304437206843647,
+      "F_hits": 17,
+      "F_nll_day": 2.284818054304873,
+      "F_nll_row": 2.2894400072037073,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u5b9e\u9645 source",
+      "summary_key": "original"
+    },
+    {
+      "C_hits": 88,
+      "C_nll_day": 1.4298564085036936,
+      "C_nll_row": 1.4453044903477443,
+      "F_hits": 228,
+      "F_nll_day": 1.3257917869644977,
+      "F_nll_row": 1.294744631481825,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u56fa\u5b9a B \u96c6 Jeffreys \u5148\u9a8c",
+      "summary_key": "fixed_B_Jeffreys_prior"
+    },
+    {
+      "C_hits": 86,
+      "C_nll_day": 1.6009232095468202,
+      "C_nll_row": 1.611573516545736,
+      "F_hits": 221,
+      "F_nll_day": 1.5545589126170136,
+      "F_nll_row": 1.5063543582350356,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u76f4\u63a5\u89e3\uff0cm=4\u3001\u534a\u5f84128",
+      "summary_key": "direct_m4_r128"
+    },
+    {
+      "C_hits": 84,
+      "C_nll_day": 1.6338808869299895,
+      "C_nll_row": 1.643109178800705,
+      "F_hits": 215,
+      "F_nll_day": 1.6248580372673493,
+      "F_nll_row": 1.5830476116093442,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u540c\u76ee\u6807 APG\uff0c4,096\u6b65",
+      "summary_key": "APG4096_m4_r128"
+    },
+    {
+      "C_hits": 86,
+      "C_nll_day": 1.6009225455045955,
+      "C_nll_row": 1.611573033928722,
+      "F_hits": 221,
+      "F_nll_day": 1.5545603993780466,
+      "F_nll_row": 1.506355169051994,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u540c\u76ee\u6807 PCG \u6536\u655b\u68c0\u67e5",
+      "summary_key": "PCG_m4_r128"
+    },
+    {
+      "C_hits": 85,
+      "C_nll_day": 1.5236768604268882,
+      "C_nll_row": 1.538940997383438,
+      "F_hits": 207,
+      "F_nll_day": 1.5151471928195992,
+      "F_nll_row": 1.4535161834430432,
+      "all_reported_7_decimal_values_match_nll_row": true,
+      "report_method": "\u6309\u65e2\u5b9a C \u89c4\u5219\u9009\u62e9\u7684 CE",
+      "summary_key": "CE_selected"
+    }
+  ],
+  "schema": "hepta.wsp.report-section8-independent-audit.v1",
+  "summary_sha256": "79b277205c10f639501ba7d82451f8390b8a6d90b5510e53e61995d04ab6e16e",
+  "table_NLL_metric": "nll_row, not nll_day"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "wsp-r21-profile-reachability-execution-v1",
+  "status": "two_cache_analyses_completed",
+  "original_seven_files_modified": false,
+  "input_pins": {
+    "budget": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "snapshot": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+  },
+  "data_scope": {
+    "states": 4,
+    "classes_per_state": 7,
+    "all_states_previously_used_for_training": true,
+    "labels_available": false,
+    "new_holdout": false,
+    "source_weights_or_activations_published": false
+  },
+  "runs": [
+    {
+      "scope": "fixed_source_ACT",
+      "protocol_sha256": "59c9e5295c2f9d22c74cba16ea2b8930445025fac9050d524952be314a944f64",
+      "code_sha256": "1aff251677702fe6cfdc44f1fdef8fb31651647d3dd9cb0925ec3780143f674c",
+      "result_sha256": "0227b64ee6e6273b924592990bfd44207ed1562f5bf0f6af9689dad0b1fceb32",
+      "exit_code": 0,
+      "analysis_seconds": 0.014394230998732382,
+      "exec_response_wall_seconds": 0.162038223,
+      "analytic_GELU_coordinates": 112,
+      "totals": {
+        "hidden_only_reference": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        },
+        "joint_shared": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        },
+        "joint_triangle": {
+          "positive_all_winner_slacks": 3,
+          "positive_pair_slacks": 82
+        },
+        "output_only_reference": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        }
+      },
+      "encoder_or_layernorm_replayed": false,
+      "model_module_called": false,
+      "optimization_run": false,
+      "network_calls": 0,
+      "candidate_created": false,
+      "numerical_outward_rounding": false,
+      "certified_actual_fp32_stability_count": null,
+      "certified_exact_family_numeric_stability_count": null
+    },
+    {
+      "scope": "ACT_can_return_to_parent_outer_relaxation",
+      "protocol_sha256": "eb67a8905bc057b273cea455ca9d2361b1386329c37adc5504150f4bcd5a53ea",
+      "code_sha256": "f4b2f14f6693f57b23dc0ef4c00a8093d59c940a70da17164fa075f5a11ccdb2",
+      "result_sha256": "e51b74ce5fc0f47a977ec41ba9133c56710d42b54beb99fc8ea15e5e67b88d7d",
+      "exit_code": 0,
+      "analysis_seconds": 0.012580344999150839,
+      "exec_response_wall_seconds": 0.08326622,
+      "analytic_GELU_coordinates": 112,
+      "totals": {
+        "hidden_only_reference": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        },
+        "joint_shared": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        },
+        "joint_triangle": {
+          "positive_all_winner_slacks": 3,
+          "positive_pair_slacks": 82
+        },
+        "output_only_reference": {
+          "positive_all_winner_slacks": 4,
+          "positive_pair_slacks": 84
+        }
+      },
+      "encoder_or_layernorm_replayed": false,
+      "model_module_called": false,
+      "optimization_run": false,
+      "network_calls": 0,
+      "candidate_created": false,
+      "numerical_outward_rounding": false,
+      "certified_actual_fp32_stability_count": null,
+      "certified_exact_family_numeric_stability_count": null
+    }
+  ],
+  "interpretation": "Binary64 diagnostics for a merged-operator real surrogate on four old training states. No labels, accuracy, ACT outcomes or NDU were evaluated. Not a physical FP32 factor-family certificate.",
+  "unmerged_factor_gauge_covered": false,
+  "actual_parent_first4_merged_words_available": false,
+  "scope_document": "SCOPE_AND_RESULTS_ZH.md",
+  "independent_read_only_review": {
+    "reader": "weight_space_literature",
+    "original_files_read": 7,
+    "model_or_optimizer_executed": false,
+    "reported_mathematical_implementation_defect": false,
+    "scope_clarifications_preserved": true
+  }
+}

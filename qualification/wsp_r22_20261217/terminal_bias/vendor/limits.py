@@ -1,0 +1,21 @@
+"""Finite single-attempt runner limits; resource limits do not redefine scientific gates."""
+WORLD_COUNT=32
+TOTAL_STATES=15066
+MAX_ROLE_BYTES=16*1024*1024
+MAX_SOURCE_BYTES=1024*1024
+OUTPUT_FILE_BYTES=16*1024*1024
+OUTPUT_TOTAL_BYTES=128*1024*1024
+FREE_OUTPUT_BYTES=512*1024*1024
+THREAD_KEYS=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS")
+PHASES={
+ "QUALIFY":{"science_seconds":10,"cpu_seconds":10,"cpu_hard_seconds":11,
+    "alarm_seconds":13,"owner_wait_seconds":15,"owner_reap_seconds":2,
+    "outer_seconds":20,"memory_bytes":256*1024*1024},
+ "ACTUAL":{"science_seconds":240,"cpu_seconds":250,"cpu_hard_seconds":255,
+    "alarm_seconds":260,"owner_wait_seconds":270,"owner_reap_seconds":3,
+    "outer_seconds":280,"memory_bytes":1024*1024*1024}}
+ZERO_WORK=("original_full_Actor_calls","original_represent_calls","new_graphs",
+ "new_value_DP_calls","new_risk_DP_calls","new_occupancy_calls","new_worlds","new_seeds",
+ "gradient_updates","training_steps","solver_calls","native_calls","production_weight_writes",
+ "diagnostic_mode_selection","automatic_adoption","new_key_retries")

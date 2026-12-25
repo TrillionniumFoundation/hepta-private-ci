@@ -1,0 +1,88 @@
+{
+  "schema": "wsp.r22.source-capture-exact-parent-delta.v1",
+  "parent_source_sha256": "fa6513323e9d2101f2cad5952280b2a6ce9e73e25d3abcfc08aad4c4ea17bba8",
+  "new_source_sha256": "4e9f01ebc6ad1b83fb7c6d103d84cfcb3b04804dae35996b57787798f16dc3bf",
+  "exact_parent_bytes_recovered_by_reverse_patches": true,
+  "patch_count": 19,
+  "production_module_AST_unchanged": true,
+  "hook_mutates_return": false,
+  "no_dispatch_yet": true,
+  "patches": [
+    {
+      "before": "\"\"\"Observe the original four CPU parent forwards without changing model code.",
+      "after": "\"\"\"Observe four CPU source94a forwards without changing original model code."
+    },
+    {
+      "before": "PIN_PROTOCOL = \"b5752b7e4639c5ab6fd120f83a8085d4ada1b5f3bdfd9ca3a7f94b753b2cc141\"",
+      "after": "PIN_PROTOCOL = \"b6d9613aaa24b7fb2de6a683cf313765927a839d1d4bd23f5f678b3479783252\""
+    },
+    {
+      "before": "\"schema\": \"wsp.r22.act.four-state-capture-result.v1\",",
+      "after": "\"schema\": \"wsp.r22.act.latest-source-four-state-capture-result.v1\",\n    \"captured_model\": \"SOURCE_94A_LATEST_TRAINED_CANDIDATE_NOT_ASSERTED_DEPLOYED\",\n    \"source_sha256\": \"94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0\",\n    \"configured_parent_sha256\": \"52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73\","
+    },
+    {
+      "before": "    old_probabilities = np.array(feature_archive[\"parent_probs\"], copy=True)\n    feature_archive.close()",
+      "after": "    old_probabilities = np.array(feature_archive[\"parent_probs\"], copy=True)\n    old_source_probabilities = np.array(feature_archive[\"latest_probs\"], copy=True)\n    feature_archive.close()"
+    },
+    {
+      "before": "    old4_archive.close()\n    if (old_features.shape",
+      "after": "    old4_archive.close()\n    parent_act_receipt = json.loads(inputs[\"parent_act_receipt\"])\n    if (parent_act_receipt[\"accepted_capture\"] is not True\n            or parent_act_receipt[\"parent_ACT_B_zero\"] is not True\n            or parent_act_receipt[\"model_forward_count\"] != 4):\n        raise RuntimeError(\"PARENT_CAPTURE_STATUS\")\n    with np.load(io.BytesIO(inputs[\"parent_act_capture\"]), allow_pickle=False) as archive:\n        if set(archive.files) != set(parent_act_receipt[\"arrays\"]) or len(archive.files) != 27:\n            raise RuntimeError(\"PARENT_CAPTURE_ARRAY_SET\")\n        parent_act = {name: np.array(archive[name], copy=True) for name in archive.files}\n    for name, value in parent_act.items():\n        pin = parent_act_receipt[\"arrays\"][name]\n        if (list(value.shape) != pin[\"shape\"] or str(value.dtype) != pin[\"dtype\"]\n                or sha(value.tobytes(order=\"C\")) != pin[\"raw_c_order_sha256\"]\n                or not np.isfinite(value).all()):\n            raise RuntimeError(\"PARENT_CAPTURE_ARRAY_PIN_\" + name)\n    if (old_source_probabilities.shape != (32, 7)\n            or old_source_probabilities.dtype != np.float32):\n        raise RuntimeError(\"ORIGINAL_SOURCE_PROBABILITY_SHAPE\")\n    if (old_features.shape"
+    },
+    {
+      "before": "    complete_parent = cell.trainable_state()",
+      "after": "    complete_parent = {name: value.detach().clone()\n                       for name, value in cell.trainable_state().items()}"
+    },
+    {
+      "before": "    captured_rows = []\n    row_evidence = []",
+      "after": "    for name, value in complete_parent.items():\n        exact(array(value), parent_act[\"parent_factor__\" + name], \"complete_parent_\" + name)\n    for name, value in (\n            (\"act_first_weight\", cell.model.act_head[0].weight),\n            (\"act_first_bias\", cell.model.act_head[0].bias),\n            (\"act_final_base_weight\", cell.model.act_head[2].base.weight),\n            (\"act_final_base_bias\", cell.model.act_head[2].base.bias)):\n        exact(array(value), parent_act[name], name)\n    source = load_safetensors(inputs[\"source\"])\n    if set(source) != set(complete_parent):\n        raise RuntimeError(\"SOURCE_MASK_CHANGED\")\n    source_bytes = {name: array(value).tobytes() for name, value in source.items()}\n    if any(value.dtype != torch.float32 or value.shape != complete_parent[name].shape\n           for name, value in source.items()):\n        raise RuntimeError(\"SOURCE_FACTOR_SHAPE_DTYPE\")\n    if torch.count_nonzero(source[\"model.act_head.2.B\"]).item() != 2:\n        raise RuntimeError(\"SOURCE_ACTION_FACTORS_CHANGED\")\n    captured_rows = []\n    row_evidence = []"
+    },
+    {
+      "before": "            cell.restore_trainable(complete_parent)",
+      "after": "            cell.restore_trainable(source)"
+    },
+    {
+      "before": "cell.model.scorer[2].register_forward_hook(post(\"parent_hidden\"))",
+      "after": "cell.model.scorer[2].register_forward_hook(post(\"source_hidden\"))"
+    },
+    {
+      "before": "            if set(seen) != {\"features\", \"post_ln_z\", \"parent_hidden\", \"act_input\",",
+      "after": "            if set(seen) != {\"features\", \"post_ln_z\", \"source_hidden\", \"act_input\","
+    },
+    {
+      "before": "            observed[\"parent_logits\"] = array(price_logits).squeeze(0)\n            observed[\"parent_probs\"] = array(price_logits.softmax(-1)).squeeze(0)",
+      "after": "            observed[\"source_logits\"] = array(price_logits).squeeze(0)\n            observed[\"source_probs\"] = array(price_logits.softmax(-1)).squeeze(0)"
+    },
+    {
+      "before": "            exact(observed[\"parent_hidden\"], old_hidden[index], \"old_hidden_row_\" + str(index))\n            exact(observed[\"parent_probs\"], old_probabilities[index], \"old_probs_row_\" + str(index))\n            for name in (\"post_ln_z\", \"parent_hidden\", \"parent_logits\", \"parent_probs\"):\n                exact(observed[name], old4[name][index], \"snapshot4_\" + name + \"_\" + str(index))",
+      "after": "            exact(observed[\"source_hidden\"][:, :4], old4[\"source_hidden_first4\"][index],\n                  \"source_first4_hidden_\" + str(index))\n            exact(observed[\"source_hidden\"][:, 4:], old4[\"parent_hidden\"][index, :, 4:],\n                  \"unchanged_hidden764_\" + str(index))\n            exact(observed[\"source_probs\"], old_source_probabilities[index],\n                  \"old_source_probs_\" + str(index))\n            for name in (\"post_ln_z\", \"source_logits\", \"source_probs\"):\n                exact(observed[name], old4[name][index], \"snapshot4_\" + name + \"_\" + str(index))"
+    },
+    {
+      "before": "            observed[\"price_confidence_features\"] = observed[\"act_input\"][768:].copy()\n            captured_rows.append(observed)",
+      "after": "            observed[\"price_confidence_features\"] = observed[\"act_input\"][768:].copy()\n            exact(observed[\"pooled_h\"], parent_act[\"pooled_h\"][index], \"parent_pooled_\" + str(index))\n            exact(observed[\"act_input\"][771:], parent_act[\"act_input\"][index, 771:],\n                  \"fixed_marker_count_\" + str(index))\n            if (sha(array(batch[\"input_ids\"]).tobytes()) != parent_act_receipt[\"row_evidence\"][index][\"input_ids_sha256\"]\n                    or sha(array(batch[\"attention_mask\"]).tobytes()) != parent_act_receipt[\"row_evidence\"][index][\"attention_mask_sha256\"]):\n                raise RuntimeError(\"PARENT_TOKEN_OR_MASK_BYTES_CHANGED\")\n            captured_rows.append(observed)"
+    },
+    {
+      "before": "                \"exact_old_feature_parity\": True, \"exact_old_hidden_parity\": True,\n                \"exact_old_probability_parity\": True, \"exact_snapshot4_parity\": True})",
+      "after": "                \"exact_old_feature_parity\": True, \"exact_old_source_hidden_parity\": True,\n                \"exact_old_source_probability_parity\": True, \"exact_snapshot4_source_parity\": True,\n                \"exact_parent_pooled_parity\": True, \"exact_parent_token_mask_parity\": True,\n                \"exact_unchanged_hidden764\": True})"
+    },
+    {
+      "before": "    after_parent = cell.trainable_state()\n    if any(array(after_parent[name]).tobytes() != value for name, value in parent_bytes.items()):\n        raise RuntimeError(\"PARENT_FACTOR_CHANGED\")",
+      "after": "    after_source = cell.trainable_state()\n    if any(array(after_source[name]).tobytes() != value for name, value in source_bytes.items()):\n        raise RuntimeError(\"SOURCE_FACTOR_CHANGED\")\n    if any(array(complete_parent[name]).tobytes() != value for name, value in parent_bytes.items()):\n        raise RuntimeError(\"SAVED_PARENT_FACTOR_CHANGED\")"
+    },
+    {
+      "before": "    arrays.update({\"parent_factor__\" + name: array(value) for name, value in complete_parent.items()})",
+      "after": "    arrays.update({\"parent_factor__\" + name: array(value) for name, value in complete_parent.items()})\n    arrays.update({\"source_factor__\" + name: array(value) for name, value in source.items()})"
+    },
+    {
+      "before": "    write_new(\"act_snapshot_4.npz\", payload)",
+      "after": "    write_new(\"source_act_snapshot_4.npz\", payload)"
+    },
+    {
+      "before": "        parent_factors_unchanged=True, parent_ACT_B_zero=True,",
+      "after": "        source_factors_unchanged=True, saved_parent_factors_unchanged=True,\n        parent_ACT_B_zero=True, source_ACT_B_nonzero_count=2,\n        parent_capture_arrays_exact=True, frozen_ACT_first_and_base_final_parameters_exact=True,"
+    },
+    {
+      "before": "    REPORT.update(\n        accepted_capture=True, original_source_prefixes_verified=True,",
+      "after": "    def statistics(value):\n        z = np.asarray(value, dtype=np.float64)\n        return {\"min\": float(z.min()), \"max\": float(z.max()),\n                \"l2\": float(np.linalg.norm(z)), \"max_abs\": float(np.abs(z).max())}\n    def scale_row(context, index, identity):\n        V = arrays[\"act_first_weight\"].astype(np.float64)\n        v = arrays[\"act_first_bias\"].astype(np.float64)\n        pooled = context[\"pooled_h\"][index].astype(np.float64)\n        confidence = context[\"act_input\"][index, 768:].astype(np.float64)\n        p = V[:, :768] @ pooled\n        q = V[:, 768:771] @ confidence[:3]\n        k = V[:, 771] * confidence[3]\n        pre = context[\"act_pre\"][index].astype(np.float64)\n        logits = context[\"act_logits\"][index].astype(np.float64)\n        return {\"identity\": identity, \"state_index\": index,\n                \"pooled_768\": statistics(pooled), \"ACT_pre\": statistics(pre),\n                \"ACT_hidden\": statistics(context[\"act_hidden\"][index]),\n                \"ACT_hidden_first64\": statistics(context[\"act_hidden\"][index, :64]),\n                \"ACT_logits\": [float(x) for x in logits],\n                \"ACT_raw_logit_margin\": float(logits[0]-logits[1]),\n                \"ACT_raw_argmax\": int(np.argmax(logits)),\n                \"first_affine_pooled_contribution\": statistics(p),\n                \"first_affine_PRICE_confidence3_contribution\": statistics(q),\n                \"first_affine_marker_count_contribution\": statistics(k),\n                \"first_affine_bias\": statistics(v),\n                \"pooled_over_confidence_l2_ratio\": float(np.linalg.norm(p)/np.linalg.norm(q)),\n                \"F64_affine_vs_actual_pre_max_abs\": float(np.abs(p+q+k+v-pre).max()),\n                \"float64_diagnostic_not_outward_or_quality\": True}\n    diagnostics = []\n    for index in range(4):\n        cf = arrays[\"act_input\"][index, 768:771].astype(np.float64) - parent_act[\"act_input\"][index, 768:771].astype(np.float64)\n        pred = arrays[\"act_first_weight\"][:, 768:771].astype(np.float64) @ cf\n        actual = arrays[\"act_pre\"][index].astype(np.float64) - parent_act[\"act_pre\"][index].astype(np.float64)\n        diagnostics.append({\n            \"state_index\": index,\n            \"parent\": scale_row(parent_act, index, \"CONFIGURED_PARENT_52ADEC_ACT_B_ZERO\"),\n            \"source\": scale_row(arrays, index, \"SOURCE94A_ALL6_ACT_B_NONZERO\"),\n            \"PRICE_source_parent_probability_max_abs\": float(np.abs(arrays[\"source_probs\"][index].astype(np.float64)-parent_act[\"parent_probs\"][index].astype(np.float64)).max()),\n            \"PRICE_source_parent_logit_max_abs\": float(np.abs(arrays[\"source_logits\"][index].astype(np.float64)-parent_act[\"parent_logits\"][index].astype(np.float64)).max()),\n            \"confidence_three_change\": statistics(cf),\n            \"ACT_pre_actual_change\": statistics(actual),\n            \"ACT_pre_confidence_F64_prediction\": statistics(pred),\n            \"ACT_pre_delta_F64_prediction_residual_max_abs\": float(np.abs(actual-pred).max()),\n            \"ACT_hidden_change\": statistics(arrays[\"act_hidden\"][index].astype(np.float64)-parent_act[\"act_hidden\"][index].astype(np.float64)),\n            \"ACT_logits_change\": [float(x) for x in arrays[\"act_logits\"][index].astype(np.float64)-parent_act[\"act_logits\"][index].astype(np.float64)],\n            \"final_logit_change_has_both_hidden_and_ACT_weight_paths\": True,\n            \"no_action_correctness_NDU_or_holdout_claim\": True})\n    REPORT[\"layer_scale_and_coupling_diagnostics_F64\"] = diagnostics\n    REPORT[\"additional_Torch_or_model_head_forward_calls\"] = 0\n    REPORT.update(\n        accepted_capture=True, original_source_prefixes_verified=True,"
+    }
+  ]
+}

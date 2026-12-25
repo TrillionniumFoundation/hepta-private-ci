@@ -1,0 +1,26 @@
+{
+  "scope": "Exploratory follow-up after the declared ridge experiment. Reuses the same historical source and B/C/F split. No F-driven choice among families is permitted.",
+  "representation": [
+    "calendar_liquidity",
+    "native24",
+    "path65",
+    "haar44",
+    "signature25",
+    "rff64"
+  ],
+  "state": "All coordinates derive from the 24 quotes at or before the anchor. Haar uses linearly interpolated past observations on 32 normalized historical times. A second-order piecewise-linear signature uses time, centered log-midpoint and relative spread. Gaussian random Fourier encoding is fixed at seed 20261214 and uses only B normalization.",
+  "probability": "Same-slot empirical transitions from all B hourly episodes. Use a nonnegative row-normalized kernel on current state. Joint samples keep current realized payment and next state together. Missing current input is a separate state with waiting forced. Minimax missing payment value remains -4 when trading.",
+  "kernel_menu": [
+    "uniform",
+    "nearest4",
+    "nearest16",
+    "gaussian0.5",
+    "gaussian1",
+    "gaussian2"
+  ],
+  "target": "Both R18 original targets, robust clipped cash at max fee across 3 lags and nominal clipped cash at 250ms plus 0.10bp. Single exercise right, four ordered slots, discount 15/16, waiting terminal value zero.",
+  "bellman": "Backward recursion computes trade expectations, expected future optimal value and a waiting choice in the finite empirical Markov model. The fitted estimator is exact for the specified row-stochastic empirical law and reward convention.",
+  "selection": "Primary maximizes C total lower NDU over the finite menu including zero trading. Future performance cannot change the winner. Secondary maximizes C with the same representation selected by proper predictive error, to show objective alignment. Full C and first/last C halves are reported as a sensitivity.",
+  "controls": "Same kernel features and action operator for all comparisons. Ordinary and exact-feature-self-excluded kernels are separate empirical Markov laws. Self exclusion drops all exactly identical prototype inputs at every query, falling back to the original compatible support only if empty. It is not independent cross-validation. Record exact conditional weights, normalization and prefix constraints. Compare first-arrival and myopic execution, calendar/liquidity, and reversed or within-hour permuted payoff controls.",
+  "evaluation": "All fixed policies are replayed for 3 delays and 4 fee levels. No after-the-fact removal of missing or losing trades. Negative controls and F-optimal values are diagnostic, never candidate selection. Hourly forecasts and actions stay on the authorized source host. Only aggregates are exported."
+}

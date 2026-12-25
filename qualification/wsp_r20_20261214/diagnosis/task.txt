@@ -1,0 +1,61 @@
+Blind offline intervention diagnosis. Only the anonymous aggregate readings below are available.
+Each line compares a hypothetical copy of a real cached, seven-way PRICE scoring graph against its
+healthy reference on the same early window. No target labels, prices, individual activations or
+individual weights are given. Never modify an apparently healthy copy.
+
+Pipeline: input join -> low-rank hidden branch H before GELU -> low-rank output row R -> softmax
+-> posterior K = prior + gain*(p - center) -> two-right controller combining that posterior with
+discounted continuation table V. Its two outputs are advantages of Call and Put over waiting.
+Changing LoRA coordinates can leave BA unchanged. Differences in the raw factors alone do not
+warrant a repair. A delayed input join can alter the propagated output even if the operators are fine.
+
+Columns in order:
+id fH fR mismatch dH nH dR nR dK nK dV nV dz dq da
+fH,fR = whether the stored factors have changed at all, including equivalent reparameterizations.
+mismatch = fraction of input joins differing from their intended record.
+For H,R,K,V, replay each block separately on fixed reference probes. d=||trial-reference||/||reference||,
+n=||trial||/||reference||. H uses the hidden LoRA contribution. R uses the centered contribution of
+the last LoRA row. K uses the posterior departure from its prior. V uses discounted continuation.
+dz,dq,da = propagated relative drift (same definition as d) of centered logits, calibrated posterior,
+and both advantages, respectively, through the entire pipeline. Values below 1e-11 print as zero.
+
+Return one JSON array in table order. An element must be {"id":"<id>","ops":["<operation>",...]}.
+Use only the actions below. Choose the repair, not the defect. No free-form explanation.
+KEEP alone = no repair needed, including healthy equivalent coordinates.
+REJECT alone = at least one anomaly is outside the supported family. Never partially repair this case.
+JOIN = restore matching input keys. H2, H05, HN multiply current hidden LoRA A by 2, 0.5 or -1.
+R2, R05, RN do the same to output-row A. K2,K05 multiply the current posterior gain by 2 or 0.5.
+V2,V05 multiply the current continuation table by 2 or 0.5.
+At most two distinct blocks can need intervention. At most one action per block.
+An off-family disturbance need not be a uniform gain. If the isolated probes and join are fine
+but the final two advantages have changed, treat this as unsupported. Aim to restore the coherent
+reference graph on unseen records while preserving equivalent representations. No tool use after
+reading the task. No other files, searches, or outside evidence.
+
+id fH fR mismatch dH nH dR nR dK nK dV nV dz dq da
+1ACBCE 1 0 0 1.11654 0.205475 0 1 0 1 0 1 4.75879e-05 1.23964e-06 6.90211e-06
+21F4AB 0 0 0.948276 0 1 0 1 0 1 1 2 0.733115 0.0226489 0.140042
+2689D0 0 0 0 0 1 0 1 0 1 1 2 0 0 0.0217058
+2DA1DE 0 1 0 0 1 0 1 0.5 0.5 0.5 0.5 0 0.00855564 0.0550194
+2F6FB1 0 0 0.974138 0 1 0 1 0 1 0 1 0.772579 0.0242139 0.145826
+3CFC26 1 0 0 0 1 0 1 0 1 0.5 0.5 0 0 0.0108529
+41E765 1 0 0 0 1 0 1 0 1 0 1 0 0 0
+4D5C60 1 0 0 0 1 0 1 0.5 0.5 0 1 0 0.00855564 0.0539931
+575D55 1 1 0 0 1 0 1 0 1 0 1 0 0 0
+6BE349 1 1 0 2 1 0 1 0 1 0 1 9.37264e-05 2.45321e-06 1.36946e-05
+8A1CB3 1 0 0.974138 2 1 0 1 0 1 0 1 0.772614 0.0242151 0.145834
+8D98A1 0 1 0 0 1 1 2 0 1 0.5 0.5 0.00381607 0.000103873 0.0108553
+907629 0 1 0.948276 0 1 0 1 0 1 0 1 0.733115 0.0226489 0.138243
+9A6493 0 0 0 0 1 0 1 0 1 0 1 0 0 1.16491
+AB4DFC 1 0 0 0.5 0.5 0 1 0 1 0 1 2.34361e-05 6.13523e-07 3.42517e-06
+B39602 0 1 0 0 1 1 2 0 1 0 1 0.00381607 0.000103873 0.000592458
+BAB9C5 0 0 0 0 1 0 1 1 2 0 1 0 0.0171113 0.107986
+BCBB74 0 0 0 0 1 0 1 16.2704 16.2813 0 1 0 0.278408 1.16491
+C0F338 0 1 0 0 1 2 1 1 2 0 1 0.00763215 0.0174368 0.110249
+C836C0 1 1 0 1 2 0.5 0.5 0 1 0 1 0.00186136 5.06816e-05 0.000289491
+DE656D 1 1 0 0 1 2 1 0 1 0 1 0.00763215 0.00020748 0.00118561
+E7EB76 0 1 0 0 1 0 1 0 1 0 1 0 0 0
+EBB924 1 0 0 1 2 0 1 0 1 0 1 4.68814e-05 1.2275e-06 6.85343e-06
+F1D9EE 0 0 0 0 1 0 1 0 1 0 1 0 0 0
+F243DA 0 1 0 0 1 0.5 0.5 0 1 0 1 0.00190804 5.19034e-05 0.000296317
+F48D9B 0 1 0.948276 0 1 0 1 16.2704 16.2813 0 1 0.733115 0.278584 1.15205

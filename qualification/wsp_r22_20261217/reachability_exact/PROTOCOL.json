@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.wsp.cached-head-exact-reachability.protocol.v1",
+  "data_status": "Four previously exposed training snapshots. Earlier floating diagnostics and their outcomes are known; this is a numerical-proof refinement, not blinded validation.",
+  "scope": "Real merged-weight cached-head surrogate only. The physical adapter executes unmerged base(x)+B(Ax); this protocol does not bound that floating-point execution for arbitrary factor gauges.",
+  "inputs": {
+    "training_snapshot_4.npz": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+    "parent_scorer_1_first4.f32": "34626e8002429816a0ed25d62edb1598867660fe81e0cce4092f5d35dedc22d4",
+    "profile_capture.json": "361291dda18c9b59bed89e774ddf8a751486401ea9d71212d9e5aac90287ed8f",
+    "source.safetensors": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "parent.safetensors": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+  },
+  "parent_output_capture_sha256": "e24759b2dfe6a7ebe00455aee6d4a81f533ebf517aa8aec2010ad312c343e929",
+  "fixed": "Cached post-LayerNorm vectors, biases, and the 764 unedited cached hidden coordinates.",
+  "edit_family": "Arbitrary real perturbation of first four merged scorer.1 rows and whole merged scorer.3 output row satisfying the original layer/global Frobenius budgets. Rank and cross-layer joint-budget coupling are relaxed to give an outer bound.",
+  "budgets": {"layer_reciprocal": 200, "global_reciprocal": 400},
+  "budget_scenarios": ["source_ACT_fixed", "ACT_budget_relaxed_to_zero"],
+  "bounds": ["output_only", "hidden_only", "joint_triangle", "joint_shared"],
+  "constants": {"gelu_global_L": "5/4", "gelu_derivative_global_Lipschitz_M": "1"},
+  "arithmetic": {
+    "data_words": "Every finite F32 word converted exactly to a rational; all dot products, squares and comparisons use Fraction.",
+    "sqrt_grid_bits": 128,
+    "gelu_enclosure_grid_bits": 128,
+    "pi": "Machin identity 16 atan(1/5)-4 atan(1/239), alternating rational intervals with 64 and 16 terms.",
+    "gelu": "x/2 + x^2/sqrt(2*pi) times sum_n (-x^2/2)^n/(n!*(2*n+1)); exact alternating remainder after terms decrease.",
+    "gelu_series_remainder_target": "1/2^110",
+    "gelu_argument_absolute_cap": 16,
+    "gelu_max_terms": 2048,
+    "failure": "Reject unmet domain/convergence/identity conditions; retain failure without selecting new constants."
+  },
+  "fixed_winners": "All four saved source_logits argmax values, checked against all six rivals. Also retain all 84 pairwise margins.",
+  "qualification": ["Rational sqrt endpoint containment", "Machin pi enclosure", "GELU symmetry and endpoint cross-check diagnostics", "Exact factor-gauge zero-budget counterexample"],
+  "quality_labels_available": false,
+  "new_holdout_used": false,
+  "new_candidate": false,
+  "training_steps": 0,
+  "production_writes": 0,
+  "baseline": "CI 703814825165f50f01dff1cdce25e4a1a0a9c5e0 qualification/wsp_r21_20261214/checkpoint/profile_reachability"
+}

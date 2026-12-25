@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.wsp.r21.control-channel-followup.v1",
+  "recorded_at_utc": "2026-12-15T07:03:32Z",
+  "scope": "Transport observations only; these do not establish remote SSH failure, workload failure, absence, or completion.",
+  "rog_health_before_primary_reconnect": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "rog_health_after_primary_reconnect": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "scan_preflight": {
+    "state": "UNKNOWN",
+    "key": "wsp-r21-scan-final64-preflight-0428edde92b08778-ef7f2d66edc9",
+    "evidence": "scan_audit/final64/preflight_transport.json",
+    "formal_final_request_state": "PREPARED_NOT_SUBMITTED",
+    "formal_final_key": "wsp-r21-scan-final64-evaluate-0428edde92b08778-ef7f2d66edc9"
+  },
+  "october": {
+    "local_verified_fit_hours": 21,
+    "locked_fit_hours": 88,
+    "v5_terminal": "FAILED_EXIT_2",
+    "v6_submitted": false,
+    "backfill_06_13_create_only_write_state": "UNKNOWN",
+    "evidence": [
+      "october/recovery_evidence/v6_preflight_control_failure.json",
+      "october/recovery_evidence/v6_backfill13_reconciliation.json"
+    ]
+  },
+  "retry_rule": "After a successful control-channel response, reconcile the same original request/write identity before any dependent execution; do not substitute a new idempotency key for an unknown operation."
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.wsp.probability-transport-protocol.v1",
+  "created_utc": "2026-12-14T15:13:15Z",
+  "prior_result_sha256": "bc331250b754885ab4c8c8de1d3c08521b2bba96bd00a3d4dc6d8e0d521c4fc6",
+  "motivation": "Scalar positive-slope calibration reaches lambda0 for original; this does not exclude information in other probability-vector directions or negative correlations.",
+  "new_study_exploratory_after_previous_F_results": true,
+  "data": "Same frozen B200, C208, historical F426; F_later sensitivity excludes shared Nov19 date, not a new test.",
+  "models": [
+    "original",
+    "direct_m4_r128",
+    "CE_r128",
+    "fullprice"
+  ],
+  "new_model_selection": false,
+  "fit": "mu=mean_B p; J=(sum_B e_y pT + 1 muT)/(N+7); M=J diag(1/mu); q=M p",
+  "alpha": 1,
+  "normalize_raw": true,
+  "normalize_output_roundoff": true,
+  "original_adapter_modified": false,
+  "operator_scope": "49 extra after-softmax coefficients; separate research schema, not folded into shared final logit row or production profile.",
+  "controls": [
+    "same B200 scalar v3 numerical recipe",
+    "B Laplace1 prior",
+    "fixed B Jeffreys0.5 prior",
+    "raw scorer"
+  ],
+  "fit_only_B": true,
+  "all_four_reported": true,
+  "C_or_F_hyperparameter_tuning": false,
+  "future_NDU_phase": "Evaluate these fixed four output operators and scalar/raw/prior controls under the pinned native02 same-slot joint law and replay semantics. It is a separate experiment, not a new member or altered choice in the old31+2 menu.",
+  "source_sha256": "e36df29cd476178345a3ac2c50fe94ad7597227f55f6eda7846459e504b4f1cf",
+  "zero_mean_column_rule": "If mu_k=0, assign column k exactly the B Laplace1 prior; it is unidentifiable under J, never divide by zero."
+}

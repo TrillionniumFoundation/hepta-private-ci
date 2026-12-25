@@ -1,0 +1,72 @@
+{
+  "parent_absolute_lb": 0.030348353708256205,
+  "dense_f32_witness": {
+    "words": 769,
+    "raw_l2": 0.635974734729882,
+    "radius": 0.03034838497183362,
+    "shift": 0.030066071744692117,
+    "hash": "bb784f2d5e440f26559b0a0564b70ac2efcac769133bd33eefc10bd7baea1b49",
+    "aggregate": 0.030974000953479228
+  },
+  "parent_row_limit": 0.0020821878778443555,
+  "aggregate_induced_limit": 0.04860812152744429,
+  "fixed_B_upper": 0.00906388723920035,
+  "no_guard": {
+    "max_A": 5,
+    "mu": 0.0,
+    "lam": 12.0,
+    "cells": 16384,
+    "residual_floor": 0.06553911363877643,
+    "support_upper": 0.030070911037888705,
+    "required": 0.030348353708256205,
+    "gap_to_required": 0.00027744267036750037,
+    "necessary_radius": 0.04908146211644517
+  },
+  "top1_guard": {
+    "max_A": 6,
+    "mu": 1.9,
+    "lam": 11.0,
+    "cells": 16384,
+    "residual_floor": 0.07638489615463195,
+    "support_upper": 0.030120885604204582,
+    "required": 0.030348353708256205,
+    "gap_to_required": 0.000227468104051623,
+    "necessary_radius": 0.0490316970492261
+  },
+  "seven_word_lower": {
+    "max_A": 6,
+    "mu": 0.0,
+    "lam": 13.0,
+    "cells": 16384,
+    "residual_floor": 0.05726033057734004,
+    "support_upper": 0.03250756459544189,
+    "required": 0.030348353708256205,
+    "gap_to_required": -0.0021592108871856877,
+    "necessary_radius": 0.045061770805090794
+  },
+  "eight_word_top1_lower": {
+    "max_A": 7,
+    "mu": 1.9,
+    "lam": 12.0,
+    "cells": 16384,
+    "residual_floor": 0.0685149515988441,
+    "support_upper": 0.031454971858983063,
+    "required": 0.030348353708256205,
+    "gap_to_required": -0.0011066181507268583,
+    "necessary_radius": 0.046672402123442466
+  },
+  "method_roles": {
+    "radius": "absolute offset from the historical parent effective row",
+    "shift": "effective-row displacement from the archived source",
+    "external": "no word writes, external inverse temperatures",
+    "test": "retrospective, not blind"
+  },
+  "num_rows": 53,
+  "num_rollback": 49,
+  "top1_parent_margin": 0.002079648690919636,
+  "known": 226,
+  "flat": 0.6931471805599453,
+  "sparse_radius": 0.0486,
+  "factor_norm_limit": 1,
+  "chosen_on_validation": "keep33"
+}

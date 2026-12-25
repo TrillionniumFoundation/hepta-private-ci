@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.wsp.activation-cache-identity-audit.v1",
+  "observed_epoch": 1797309930.8722231,
+  "training_cache": {
+    "bytes": 1204749,
+    "sha256": "72aed869035adf187ae3e600908c6e413fd55e76f895691bcea735b2fa65e117",
+    "headers": [
+      {
+        "key": "features.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "parent_final_hidden.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "parent_probs.npy",
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 1024
+      },
+      {
+        "key": "latest_probs.npy",
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 1024
+      },
+      {
+        "key": "labels.npy",
+        "shape": [
+          32
+        ],
+        "dtype": "<i8",
+        "fortran_order": false,
+        "uncompressed_bytes": 384
+      }
+    ],
+    "manifest_sha256": "7c3cc980d387d5e2459e9931548abe503c6672c9cd7ea2e843e04651d19a0797",
+    "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "job_sha256": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5",
+    "scorer_state_sha256": "f91d2098bfe95a2edd4f0b03bee8bb0dd5ca09ad4451f393cbea4b7930fea58d",
+    "row_count": 32,
+    "scope": "ORIGINAL_ALREADY_USED_32_TRAINING_ROWS_NOT_HELDOUT",
+    "matching_actual_source_parent_base": true,
+    "selected_for_current_replay": true,
+    "anchor_min_ms": 1793744159683,
+    "anchor_max_ms": 1793768052663
+  },
+  "r18_cache": {
+    "bytes": 3444234,
+    "sha256": "37325479168cb13309fee9e10bba76af576fa21d7d99e436c11d5783e11fce71",
+    "headers": [
+      {
+        "key": "z.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "baseline_pre.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "candidate_pre.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "baseline_H.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "candidate_H.npy",
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 688256
+      },
+      {
+        "key": "baseline_logits.npy",
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 1024
+      },
+      {
+        "key": "candidate_logits.npy",
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "uncompressed_bytes": 1024
+      }
+    ],
+    "manifest_sha256": "3a57a7e0b7b4bc9532b390116496bfacce3c5857515ecea37b32efcae27c586c",
+    "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "model_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "candidate_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+    "rows": 32,
+    "scope": "Observed full price-scorer parity and fixed factor wiring interventions on 32 prior raw-chain rows; no labels, encoder rerun, quality selection or economic-gain claim.",
+    "matching_actual_source_base_trainer": true,
+    "scope_includes_previously_reported_B_C_F": true,
+    "selected_for_current_replay": false,
+    "reason": "Already published historical factor-wiring cache includes B/C/F; original 32 training cache chosen instead for current replay. Not an October stage payload."
+  },
+  "october_stage1_stage2_opened": false,
+  "unknown_final_numeric_arrays_opened": false
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "wsp.r22.current-trained-source-refresh.v1",
+  "observed": {
+    "candidate_inventory_utc": "2026-12-17T09:08:42.920140+00:00",
+    "user_unit_status_utc": "2026-12-17T09:10:54.140207+00:00",
+    "point_in_time_only": true
+  },
+  "scope": "Only previously known HeptaTrader learning candidate/control paths and named user services; no service/trading/model mutation",
+  "services": [
+    {
+      "unit": "heptatrader-laya-trainer.service",
+      "manager": "user",
+      "returncode": 0,
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": 3298
+    },
+    {
+      "unit": "heptatrader-laya-evaluator.service",
+      "manager": "user",
+      "returncode": 0,
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": 3209
+    },
+    {
+      "unit": "heptatrader-learning-source-health.service",
+      "manager": "user",
+      "returncode": 0,
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": 3214
+    },
+    {
+      "unit": "heptatrader-laya-feed.service",
+      "manager": "user",
+      "returncode": 0,
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": 2111034
+    }
+  ],
+  "roles": [
+    {
+      "pid": 3209,
+      "module": "historical_training.resident_resource_guard",
+      "release": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "exe_basename": "python3.14",
+      "state": "S (sleeping)",
+      "threads": "1"
+    },
+    {
+      "pid": 3214,
+      "module": "laya_cell.source_readiness",
+      "release": "b6d69fd56b201431e9c34f186c1290b400a07feb99fa8aeb891d83e94675c021",
+      "exe_basename": "python3.14",
+      "state": "S (sleeping)",
+      "threads": "1"
+    },
+    {
+      "pid": 3298,
+      "module": "historical_training.resident_resource_guard",
+      "release": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "exe_basename": "python3.14",
+      "state": "S (sleeping)",
+      "threads": "1"
+    },
+    {
+      "pid": 2111034,
+      "module": "laya_cell.resident_feed",
+      "release": "cfd9bff500eac0332dfcba2d51db254ed48c419291ca55bbb909b3266c53ee71",
+      "exe_basename": "python3.14",
+      "state": "S (sleeping)",
+      "threads": "1"
+    },
+    {
+      "pid": 2520246,
+      "module": "laya_cell.shadow_source",
+      "release": "cfd9bff500eac0332dfcba2d51db254ed48c419291ca55bbb909b3266c53ee71",
+      "exe_basename": "python3.14",
+      "state": "S (sleeping)",
+      "threads": "1"
+    }
+  ],
+  "controller": {
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "waiting_stage": "NEW_TRAINING_RESOURCE_PREFLIGHT",
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+    ],
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "worker_lease_acquired": false,
+    "pending_evaluations": 0,
+    "viable_pending_evaluations": 0,
+    "completed_candidates_without_forward_trial": 44,
+    "automatic_trading": false,
+    "automatic_promotion": "EVALUATION_AND_HANDOFF_ONLY_UNTIL_CANONICAL_OWNER",
+    "canonical_agentd_owner_connected": false,
+    "admit_new_worker": false,
+    "admission_reason": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "full_memory_psi": {
+      "avg10": 0.17,
+      "avg60": 0.36
+    },
+    "MemAvailable": 11193057280,
+    "source_check": "NOT_PERFORMED_FOR_STATUS"
+  },
+  "training_lineage": {
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true,
+    "optimizer_reset_between_epochs": false,
+    "episode_profile": {
+      "batch_order": "FROZEN_CAUSAL_PARENT_BALANCED_ORDER_REPEATED",
+      "batch_rows": 2,
+      "checkpoint_epochs": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checkpoint_selection": "FIXED_BUDGET_FINAL",
+      "epochs": 4,
+      "max_optimizer_steps": 64,
+      "max_unique_rows": 32,
+      "measurement_scope": "TRAINING_ONLY_NOT_FORWARD_EFFICACY",
+      "optimizer_state": "CONTINUOUS_WITHIN_EPISODE",
+      "schema": "heptatrader.laya-training-episode-profile.v1"
+    },
+    "auxiliary_action_phase": {
+      "encoder_parameters_updated": false,
+      "epochs": 4,
+      "gradient_norm_cap": 1,
+      "loss_weight": 0.1,
+      "max_optimizer_steps": 80,
+      "max_pairs": 20,
+      "max_unique_rows": 40,
+      "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+      "price_parameters_updated": false,
+      "repeated_presentations_are_new_independent_rows": false
+    }
+  },
+  "inventory": {
+    "adapters": 114,
+    "unique_adapter_sha256": 114,
+    "unstable_files": 0,
+    "inventory_canonical_sha256": "2f49e337d3030a301ed5d6e382294803abffa8c5bc075fd134f5f210ca6b90ae",
+    "latest_by_mtime_is_old_source94a": true,
+    "latest_adapter_bytes": 9988,
+    "latest_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "latest_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "candidate_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "training_job_sha256": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5",
+    "training_rows": 32,
+    "ordered_training_ids_sha256": "1d42ea525adf3f173454a0ac36ed2e9b2be3044701e0655c4f2b7d21aa6af7e8",
+    "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "runtime_release": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+    "base_revision": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+    "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7"
+  },
+  "role_qualification": {
+    "source94a": "Latest stable trained candidate in the bounded known candidate tree; not asserted activated production inference checkpoint",
+    "configured_parent": "resume-real-v3 artifact52adec; new ACT capture only represented this parent",
+    "service_active_is_not_optimizer_running": true,
+    "different_candidate_hashes_do_not_prove_unique_training_inputs_or_compute_efficiency": true
+  },
+  "provenance": {
+    "first_helper_source_sha256": "1911251eb9543583f176464b351a88875e1cf6e9de921effb14046b62dfafd09",
+    "first_raw_stdout_sha256": "caadfd756352b0feb17f92deed7a0a5e28323cf1858e0e62910858e0792e7d0f",
+    "user_raw_stdout_sha256": "11d98cade358b8e6577824f3f8604c90f6feaa4c95b9592c2ce3f26422873cb7",
+    "controller_file_sha256": "4a6508a5d534ae9e1ed93c21e0ac294e4d089f633e091fc92fc71b785769c089",
+    "original_system_manager_observation": "The initial system-manager queries returned inactive; they were for the wrong manager and are not user service state. The successful --user query above is the applicable evidence."
+  },
+  "exclusions": {
+    "model_loaded": false,
+    "new_training_started": false,
+    "broker_calls": false,
+    "service_mutations": false,
+    "production_writes": false
+  }
+}

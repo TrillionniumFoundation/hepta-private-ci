@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.wsp.accepted-history-replay-synthetic.v1",
+  "source_sha256": "17d330f106333445885b465eac151e136c739f4b992046d71acfc9dd0f3acf07",
+  "reference": "https://arxiv.org/html/2612.11933v1",
+  "scope": "Independent exact toy model; not an author-code or neural-benchmark reproduction.",
+  "arithmetic": "Fraction for state transitions; one explicitly specified binary32 example.",
+  "fixed_topology": true,
+  "examples": {
+    "disjoint_writes_state_dependent_read": {
+      "outcomes": [
+        {
+          "id": "B",
+          "outcome": "installed"
+        }
+      ],
+      "weights": [
+        "1",
+        "2"
+      ],
+      "owners": {
+        "1": "B"
+      },
+      "fresh_state_sha256": "34b6d9477ee4e8bf127607ba5ce6f4fa415c6914cbbe4d487c900c170c9781ab",
+      "replay_state_sha256": "34b6d9477ee4e8bf127607ba5ce6f4fa415c6914cbbe4d487c900c170c9781ab",
+      "stale_weights": [
+        "1",
+        "4"
+      ],
+      "stale_weight_mismatch": true,
+      "stale_owner_mismatch": false,
+      "disjoint_writes": true,
+      "same_argmax_stale_and_fresh": true
+    },
+    "ownership_sensitive_allocation": {
+      "outcomes": [
+        {
+          "id": "B",
+          "outcome": "installed"
+        },
+        {
+          "id": "C",
+          "outcome": "installed"
+        }
+      ],
+      "weights": [
+        "2",
+        "3",
+        "0"
+      ],
+      "owners": {
+        "0": "B",
+        "1": "C"
+      },
+      "fresh_state_sha256": "18ee540b11458e2f26947225eb9af66025f90d5cec695b1b6234deb43c5799eb",
+      "replay_state_sha256": "18ee540b11458e2f26947225eb9af66025f90d5cec695b1b6234deb43c5799eb",
+      "stale_weights": [
+        "0",
+        "2",
+        "3"
+      ],
+      "stale_weight_mismatch": true,
+      "stale_owner_mismatch": true
+    },
+    "formerly_accepted_now_refused": {
+      "outcomes": [
+        {
+          "id": "B",
+          "outcome": "limit"
+        }
+      ],
+      "weights": [
+        "1",
+        "0"
+      ],
+      "owners": {},
+      "fresh_state_sha256": "19b3d356b719a46a002927f953a5da45de44c63bb1990cc077ca19d3920a740d",
+      "replay_state_sha256": "19b3d356b719a46a002927f953a5da45de44c63bb1990cc077ca19d3920a740d",
+      "stale_weights": [
+        "1",
+        "1"
+      ],
+      "stale_weight_mismatch": true,
+      "stale_owner_mismatch": true
+    },
+    "historical_rejection_not_resurrected": {
+      "outcomes": [
+        {
+          "id": "B",
+          "outcome": "installed"
+        }
+      ],
+      "weights": [
+        "1",
+        "1"
+      ],
+      "owners": {
+        "1": "B"
+      },
+      "fresh_state_sha256": "db1181e6ec81f7199b36cfc3c97d51ff540cbb2584a377c7da8be572a3b5b5e5",
+      "replay_state_sha256": "db1181e6ec81f7199b36cfc3c97d51ff540cbb2584a377c7da8be572a3b5b5e5",
+      "stale_weights": [
+        "1",
+        "1"
+      ],
+      "stale_weight_mismatch": false,
+      "stale_owner_mismatch": false,
+      "accepted_survivors": [
+        "B"
+      ],
+      "explicit_new_resubmission_weights": [
+        "1",
+        "2"
+      ]
+    },
+    "readmit_raw_not_masked_effective_patch": {
+      "outcomes": [
+        {
+          "id": "B",
+          "outcome": "installed"
+        }
+      ],
+      "weights": [
+        "2",
+        "3"
+      ],
+      "owners": {
+        "0": "B",
+        "1": "B"
+      },
+      "fresh_state_sha256": "91b4f1c764e6407de19c44226558121eaf62f962752f3e05108dcc321df2bda0",
+      "replay_state_sha256": "91b4f1c764e6407de19c44226558121eaf62f962752f3e05108dcc321df2bda0",
+      "stale_weights": [
+        "0",
+        "3"
+      ],
+      "stale_weight_mismatch": true,
+      "stale_owner_mismatch": true,
+      "unchanged_raw_proposal": true
+    },
+    "exception_atomicity": {
+      "before_sha256": "09f9378380eecc388adbab66cb9d655e5274137d0213fe2da1296180f45e460c",
+      "after_sha256": "09f9378380eecc388adbab66cb9d655e5274137d0213fe2da1296180f45e460c",
+      "accepted_state_restored": true
+    },
+    "binary32_subtraction_is_not_rollback": {
+      "base_exact": "1/16777216",
+      "stored_after_addition": "1",
+      "stored_after_subtraction": "0",
+      "base_bytes_hex": "00008033",
+      "subtraction_bytes_hex": "00000000",
+      "immutable_base_rematerialization_bytes_hex": "00008033"
+    }
+  },
+  "exhaustive": {
+    "histories": 4680,
+    "attempted_submissions": 17580,
+    "accepted_submissions": 13374,
+    "removals": 13374,
+    "exact_matches": 13374,
+    "stale_weight_mismatches": 3373,
+    "stale_owner_mismatches": 2695,
+    "suffix_refusals": 510,
+    "nonfinal_removals": 8706,
+    "per_policy": {
+      "none": {
+        "removals": 4984,
+        "stale_weight_mismatches": 800,
+        "suffix_refusals": 130
+      },
+      "mask": {
+        "removals": 5204,
+        "stale_weight_mismatches": 1872,
+        "suffix_refusals": 300
+      },
+      "reject": {
+        "removals": 3186,
+        "stale_weight_mismatches": 701,
+        "suffix_refusals": 80
+      }
+    },
+    "canonical_check_sha256": "f0fe857f5780de6c4c8665ae88f69a9208cd459d18cf627205e6ea2ea691d95a",
+    "scope": "All length 1..4 submission sequences over five programs, three policies, two limits, one base. Only accepted requests survive."
+  },
+  "limitations": [
+    "No actual Hepta checkpoint was edited by this program.",
+    "No topology growth, external effects, nondeterministic editors, or process crash consistency is implemented.",
+    "Fresh reference and replay use the same deterministic installer but share no stored suffix updates.",
+    "Atomicity is for accepted in-memory state after ordinary Python exceptions; it does not undo external trades."
+  ]
+}

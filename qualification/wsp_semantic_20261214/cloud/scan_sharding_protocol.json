@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.wsp.scan-gradient-sharding.v1",
+  "parent_source_sha256": "e05060d935006420f960b737a42b4bdf70bb34a1c63c5611d4c5f22f7d2caa13",
+  "reason": "Actual T4 run reached 600-second provider profile limit; 13 C candidates complete, no final selection or F predictions. Original NumPy readout costs about 27 seconds per checkpoint. Use independent C-only shards within the permitted profile.",
+  "statistical_grid_changed": false,
+  "training_objective_changed": false,
+  "numpy_evaluator_batch": 64,
+  "candidate_count": 64,
+  "shard_count": 8,
+  "candidates_per_shard": 8,
+  "training_trajectories": 16,
+  "steps_per_trajectory": 300,
+  "published_program_reexecution": "Prior independent output compressed into exact sparse F32 patch; verify canonical child parameter hash in each shard. Avoid redoing 147 seconds of public program computation.",
+  "original_partial_run_reused_for_selection": false,
+  "partial_run_use": "Independent same-parameter/metric replication check after shard completion, never additional hyperparameter choices.",
+  "C_selection": "Per dataset and parameter scope, select across all 16 candidates plus original: old EM >= original - .005; maximize new EM, then old EM, then lower steps, then lower learning rate.",
+  "F_boundary": "No F predictions in C shards. After all eight complete and global C selections saved, evaluate four C-selected arms, four predeclared fixed lr .001/step300 arms, original, and the published program, deduplicating parameter identities.",
+  "F_evaluator": "Original NumPy forward and readout batch64. May use the existing authorized CPU reproduction host for this nontraining phase; all new gradient optimization uses HeptaRuntime GPU providers.",
+  "parameter_artifacts": "Only public WeightCode benchmark parameters. Save local C winner and predeclared primary; global optimum is among local winners under the same total ordering.",
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "patch_sha256": "b232a6ab2206e79807523c4f248b8c7c1e7c1ca72d521945c371c2ffb8191171",
+  "prior_incomplete_result_sha256": "ec06a94e2ccec7f8e033a48c8d3dfb80e74b8e20d2ae9e3a673c8c95267b5c9f",
+  "sources": {
+    "0": "1eab1651d73eca62c02b642e9df3c24a006bc0e66d4a8036374436ec0d1c3d5b",
+    "1": "97619a47d7362030c69edcc1083bac2bd5d18090636cbc98fa0e9f5c5a7ea1e9",
+    "2": "3ddd84e955572f133245fa675633dcff55c5db708dc52c9e1b1a722629b72031",
+    "3": "472db2c896676c4f741106ec4ba155dba61ff12d7d546d3e4f00383537b78735",
+    "4": "05fd682c6e36ca3c18516ae88fe940e2b41384854300633cc36080fb007bbe29",
+    "5": "d3975eead7e64f0b08d6a2b673321e9ec84c44af1f3ee8ee55eb93f581cc3f33",
+    "6": "d174d20fbf22b3d938c403669cdf3ba6c0ba5bdbd61d88f00199850fc5edba5b",
+    "7": "f9b56c509145e395a6368f57ffbabc0d1f7530172673197892cfb6f065384423"
+  }
+}

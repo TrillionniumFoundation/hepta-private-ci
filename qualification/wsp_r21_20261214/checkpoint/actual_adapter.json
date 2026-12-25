@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.wsp.r21.adapter-inspection.v1",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "source_bytes": 9988,
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "stored_parameters": 2379,
+  "tensors": {
+    "model.act_head.2.A": {
+      "shape": [
+        1,
+        64
+      ],
+      "stored_values": 64,
+      "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.09753384388265646,
+      "max_abs": 0.029471490532159805,
+      "mean": 0.004529156862304262
+    },
+    "model.act_head.2.B": {
+      "shape": [
+        2,
+        1
+      ],
+      "stored_values": 2,
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.014113333205028455,
+      "max_abs": 0.00997963361442089,
+      "mean": 0.0
+    },
+    "model.scorer.1.A": {
+      "shape": [
+        2,
+        768
+      ],
+      "stored_values": 1536,
+      "sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.46668151296783095,
+      "max_abs": 0.03811582922935486,
+      "mean": -0.00017944550601149226
+    },
+    "model.scorer.1.B": {
+      "shape": [
+        4,
+        2
+      ],
+      "stored_values": 8,
+      "sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.016919389069491992,
+      "max_abs": 0.007376534398645163,
+      "mean": 0.005062850832473487
+    },
+    "model.scorer.3.A": {
+      "shape": [
+        1,
+        768
+      ],
+      "stored_values": 768,
+      "sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.3129663226919341,
+      "max_abs": 0.041795581579208374,
+      "mean": -0.002117068350479201
+    },
+    "model.scorer.3.B": {
+      "shape": [
+        1,
+        1
+      ],
+      "stored_values": 1,
+      "sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+      "all_finite": true,
+      "zero_values": 0,
+      "l2_norm": 0.007111467886716127,
+      "max_abs": 0.007111467886716127,
+      "mean": 0.007111467886716127
+    }
+  },
+  "operators": {
+    "model.act_head.2": {
+      "unscaled_shape": [
+        2,
+        64
+      ],
+      "factor_rank_upper_bound": 1,
+      "unscaled_BA_frobenius": 0.0013765276374831568,
+      "singular_values": [
+        0.0013765276374831565,
+        1.5442406799755275e-19
+      ],
+      "numerical_rank_tolerance": 1.956163426773339e-17,
+      "numerical_rank": 1,
+      "unscaled_BA_f64_sha256": "8c3e07d1db705009d0c43ce3c88ec97e99755f5b31441c5bbd7224b2f35695ff",
+      "parent_factor_pair_present": false
+    },
+    "model.scorer.1": {
+      "unscaled_shape": [
+        4,
+        768
+      ],
+      "factor_rank_upper_bound": 2,
+      "unscaled_BA_frobenius": 0.006451160664110439,
+      "singular_values": [
+        0.006433286756147075,
+        0.0004798910577917805,
+        1.7609770487996722e-18,
+        1.6381681930810886e-19
+      ],
+      "numerical_rank_tolerance": 1.0970700411940712e-15,
+      "numerical_rank": 2,
+      "unscaled_BA_f64_sha256": "a1946b4769902bf4b95741938916e89b230e030ae17e86ee8e9493d697cdce9d",
+      "parent_factor_pair_present": true,
+      "parent_factor_rank": 2,
+      "parent_unscaled_BA_frobenius": 0.0007304054243212537,
+      "unscaled_operator_delta_frobenius": 0.006038992989792293,
+      "unscaled_operator_changed_values": 3072
+    },
+    "model.scorer.3": {
+      "unscaled_shape": [
+        1,
+        768
+      ],
+      "factor_rank_upper_bound": 1,
+      "unscaled_BA_frobenius": 0.002225649953447326,
+      "singular_values": [
+        0.002225649953447326
+      ],
+      "numerical_rank_tolerance": 3.7954065762403263e-16,
+      "numerical_rank": 1,
+      "unscaled_BA_f64_sha256": "96fd876e38dee5f3efb1b7f1fa1710e50abc957926918e2e01f1b1e117893e64",
+      "parent_factor_pair_present": true,
+      "parent_factor_rank": 1,
+      "parent_unscaled_BA_frobenius": 0.00029004993107274615,
+      "unscaled_operator_delta_frobenius": 0.0019524193524842236,
+      "unscaled_operator_changed_values": 768
+    }
+  },
+  "model_forward_evaluated": false,
+  "adapter_scale_verified": false,
+  "causal_salience_established": false,
+  "live_training_modified": false,
+  "interpretation": "B@A is invariant to invertible factor-basis changes; tensor magnitudes alone are not causal attribution."
+}
