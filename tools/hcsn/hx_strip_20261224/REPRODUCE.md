@@ -668,3 +668,22 @@ python "$src/restart_box.py" --save
 python "$src/check_restart_wire.py" --save
 )
 ```
+
+相变证明、发放计数与低精度消息。相位轨迹与漂移实验较长，归档默认复核其摘要、理论系数和数值控制。下面命令也重放原始轨迹。在源目录用同一环境运行短检查时可以不加 `--full`。
+
+```bash
+(
+cd "$out"
+python "$src/restart_phase_box.py" --save
+python "$src/restart_phase.py"
+python "$src/restart_drift.py"
+python "$src/restart_count.py" --save
+python "$src/check_restart_phase.py"
+python "$src/restart_precision.py"
+python "$src/check_restart_precision.py" --full
+python "$src/restart_log_box.py" --save
+python "$src/check_restart_log.py" --save
+python "$src/restart_fit.py" --save
+python "$src/restart_fit.py" --full
+)
+```
