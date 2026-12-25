@@ -1,0 +1,137 @@
+--- a/worker_proc_observation.py
++++ b/worker_proc_observation.py
+@@ -1,4 +1,4 @@
+-"""Two bounded current /proc associations, never a historical group-exit claim."""
++"""Exact-unit samples plus explicitly incomplete cwd diagnostics; fixed-copy gates remain mandatory."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,7 +9,9 @@
+ from byte_inputs import require, check_time, read_block, close_one, IO
+ from worker_cache_reuse import OLD_ROOT
+ 
+-UNIT = "hepta-runtime-job-1a2abe23064-d253-23c4a.service"
++UNITS = ("hepta-runtime-job-1a2abe23064-d253-23c4a.service",
++         "hepta-runtime-job-1a2ac34f445-d253-24746.service")
++ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192
+@@ -35,13 +37,64 @@
+         close_one(stream, primary)
+ 
+ 
++def cgroup_scope(raw, pid, row):
++    lines = [line.split(":", 2) for line in raw.decode("utf-8", "strict").splitlines()]
++    require(lines and all(len(x) == 3 and x[0].isdecimal() and x[2].startswith("/")
++                          for x in lines), "proc_cgroup_exact_format")
++    hits = [unit for unit in UNITS if any(unit in x[2].split("/") for x in lines)]
++    for unit in hits:
++        require(len(row["matches"]) < 64, "proc_match_record_cap")
++        row["matches"].append({"pid": pid, "kind": "exact_unit_cgroup", "unit": unit})
++    require(not hits, "no_current_exact_bound_unit")
++    return lines
++
++
++def cwd_diagnostic(path, pid, row, deadline):
++    check_time(deadline)
++    require(IO["read_calls"] < bio.READ_CALL_CAP and
++            CWD_CAP <= bio.READ_CAP - IO["read_bytes"], "proc_readlink_reservation")
++    IO["read_calls"] += 1
++    row["readlink_attempts"] += 1
++    try:
++        cwd = os.readlink(path)
++    except PermissionError as exc:
++        row["cwd_permission_denied"] += 1
++        row["cwd_coverage_complete"] = False
++        require(len(row["cwd_unknown"]) < 64, "proc_cwd_unknown_record_cap")
++        row["cwd_unknown"].append({"pid": pid, "uid_scope": UID,
++            "type": type(exc).__name__, "errno": exc.errno,
++            "returned_bytes": None, "bound_unit_cgroup_checked_absent": True})
++        return None
++    count = len(os.fsencode(cwd))
++    IO["read_bytes"] += count
++    row["readlink_returns"] += 1
++    row["readlink_bytes"] += count
++    require(count <= CWD_CAP and IO["read_bytes"] <= bio.READ_CAP,
++            "proc_readlink_returned_cap")
++    row["cwd_read"] += 1
++    return cwd
++
++
++def record_cwd_match(cwd, pid, row):
++    if cwd is None:
++        return
++    checked = cwd.removesuffix(" (deleted)")
++    for root in ROOTS:
++        if checked == str(root) or checked.startswith(str(root) + "/"):
++            require(len(row["matches"]) < 64, "proc_match_record_cap")
++            row["matches"].append({"pid": pid, "kind": "retained_root_cwd",
++                                   "root": str(root), "cwd": cwd})
++
++
+ def observe(label, deadline):
+     require(label in ("before_copy", "before_compile") and
+             label == ("before_copy" if len(OBSERVATIONS) == 0 else "before_compile") and
+             len(OBSERVATIONS) < 2, "two_ordered_current_observations")
+     row = {"label": label, "complete": False, "sampled_not_atomic": True,
+-           "historical_process_group_absent": False, "exact_unit": UNIT,
+-           "cwd_scope_uid": UID, "root": str(OLD_ROOT), "started_ns": time.monotonic_ns(),
++           "historical_process_group_absent": False, "exact_units": list(UNITS),
++           "cwd_scope_uid": UID, "roots": [str(p) for p in ROOTS], "started_ns": time.monotonic_ns(),
++           "cwd_coverage_complete": True, "cwd_permission_denied": 0, "cwd_unknown": [],
++           "fixed_snapshot_checks_required": True, "proves_no_retained_root_writer": False,
+            "directory_entries": 0, "pids_enumerated": 0, "cgroups_read": 0,
+            "cwd_read": 0, "other_uid_cwd_not_read": 0, "vanished": 0,
+            "readlink_attempts": 0, "readlink_returns": 0, "readlink_bytes": 0,
+@@ -77,43 +130,24 @@
+                 identity = (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid)
+                 raw = cgroup_bytes(path / "cgroup", local_deadline)
+                 row["cgroups_read"] += 1
+-                text = raw.decode("utf-8", "strict")
+-                lines = [line.split(":", 2) for line in text.splitlines()]
+-                require(lines and all(len(x) == 3 and x[0].isdecimal() and x[2].startswith("/")
+-                                      for x in lines), "proc_cgroup_exact_format")
+-                if any(UNIT in x[2].split("/") for x in lines):
+-                    require(len(row["matches"]) < 64, "proc_match_record_cap")
+-                    row["matches"].append({"pid": pid, "kind": "exact_unit_cgroup"})
+-                cwd = None
++                cgroup_scope(raw, pid, row)
++                cwd, cwd_state = None, "other_uid_not_read"
+                 if st.st_uid == UID:
+-                    require(IO["read_calls"] < bio.READ_CALL_CAP and
+-                            CWD_CAP <= bio.READ_CAP - IO["read_bytes"], "proc_readlink_reservation")
+-                    IO["read_calls"] += 1
+-                    row["readlink_attempts"] += 1
+-                    cwd = os.readlink(path / "cwd")
+-                    count = len(os.fsencode(cwd))
+-                    IO["read_bytes"] += count
+-                    row["readlink_returns"] += 1
+-                    row["readlink_bytes"] += count
+-                    require(count <= CWD_CAP and IO["read_bytes"] <= bio.READ_CAP,
+-                            "proc_readlink_returned_cap")
+-                    row["cwd_read"] += 1
+-                    checked = cwd.removesuffix(" (deleted)")
+-                    if checked == str(OLD_ROOT) or checked.startswith(str(OLD_ROOT) + "/"):
+-                        require(len(row["matches"]) < 64, "proc_match_record_cap")
+-                        row["matches"].append({"pid": pid, "kind": "retained_root_cwd", "cwd": cwd})
++                    cwd = cwd_diagnostic(path / "cwd", pid, row, local_deadline)
++                    cwd_state = "permission_unknown" if cwd is None else "read"
++                    record_cwd_match(cwd, pid, row)
+                 else:
+                     row["other_uid_cwd_not_read"] += 1
+                 after = path.lstat()
+                 require(identity == (after.st_dev, after.st_ino, after.st_mode,
+                                      after.st_uid, after.st_gid), "proc_observed_identity_stable")
+                 digest.update(json.dumps([pid, identity, sha256(raw).hexdigest(),
+-                    None if cwd is None else sha256(os.fsencode(cwd)).hexdigest()],
++                    cwd_state, None if cwd is None else sha256(os.fsencode(cwd)).hexdigest()],
+                     separators=(",", ":")).encode() + b"\n")
+                 require(len(row["matches"]) <= 64, "proc_match_record_cap")
+             except (FileNotFoundError, ProcessLookupError):
+                 row["vanished"] += 1
+-        require(not row["matches"], "no_current_matching_unit_or_same_uid_old_root_cwd")
++        require(not row["matches"], "no_observed_bound_unit_or_readable_same_uid_retained_root_match")
+         row.update(complete=True, identity_sha256=digest.hexdigest())
+     except BaseException as exc:
+         row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
