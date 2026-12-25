@@ -1,0 +1,357 @@
+hia-asm.v1 hepta.hia.program.v9 seven_cell_simplex_readout
+fn readout_simplex(rows:usize,features:usize,heads:usize,weights:readbuf,inputs:readbuf,outputs:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rows:usize,features:usize,heads:usize,weights:readbuf,inputs:readbuf,outputs:mutbuf)
+  one:usize = const() {"value":1}
+  max_rows:usize = const() {"value":1024}
+  max_features:usize = const() {"value":64}
+  max_heads:usize = const() {"value":16}
+  r_ok:bool = compare.le(rows,max_rows)
+  d_min:bool = compare.ge(features,one)
+  d_max:bool = compare.le(features,max_features)
+  h_min:bool = compare.ge(heads,one)
+  h_max:bool = compare.le(heads,max_heads)
+  d_ok:bool = bool.and(d_min,d_max)
+  h_ok:bool = bool.and(h_min,h_max)
+  dh_ok:bool = bool.and(d_ok,h_ok)
+  shape_ok:bool = bool.and(r_ok,dh_ok)
+  branch shape_ok sizes(rows,features,heads,weights,inputs,outputs) invalid_shape()
+block sizes(r0:usize,d0:usize,h0:usize,w0:readbuf,x0:readbuf,y0:mutbuf)
+  step0:usize = const() {"value":1}
+  width0:usize = const() {"value":8}
+  stride0:usize = int.add.checked(d0,step0)
+  nw0:usize = int.mul.checked(h0,stride0)
+  nx0:usize = int.mul.checked(r0,d0)
+  ny0:usize = int.mul.checked(r0,h0)
+  wb0:usize = int.mul.checked(nw0,width0)
+  xb0:usize = int.mul.checked(nx0,width0)
+  yb0:usize = int.mul.checked(ny0,width0)
+  wl0:usize = buffer.len(w0)
+  xl0:usize = buffer.len(x0)
+  yl0:usize = buffer.len(y0)
+  wok0:bool = compare.eq(wl0,wb0)
+  xok0:bool = compare.eq(xl0,xb0)
+  lengths_ok:bool = bool.and(wok0,xok0)
+  branch lengths_ok capacity(d0,h0,w0,x0,y0,ny0,yb0,yl0) invalid_shape()
+block capacity(d1:usize,h1:usize,w1:readbuf,x1:readbuf,y1:mutbuf,ny1:usize,yb1:usize,yl1:usize)
+  enough:bool = compare.ge(yl1,yb1)
+  branch enough validate_weights(d1,h1,w1,x1,y1,ny1) short_output()
+block validate_weights(d2:usize,h2:usize,w2:readbuf,x2:readbuf,y2:mutbuf,ny2:usize)
+  weight_limit:u64 = const() {"value":268435456}
+  weights_ok:bool = call(w2,weight_limit) {"function":"valid_words"}
+  branch weights_ok validate_inputs(d2,h2,w2,x2,y2,ny2) invalid_weight()
+block validate_inputs(d3:usize,h3:usize,w3:readbuf,x3:readbuf,y3:mutbuf,ny3:usize)
+  input_limit:u64 = const() {"value":33554432}
+  inputs_ok:bool = call(x3,input_limit) {"function":"valid_words"}
+  start:usize = const() {"value":0}
+  branch inputs_ok validate_simplex(d3,h3,w3,x3,y3,ny3,start) invalid_input()
+block validate_simplex(sd:usize,sh:usize,sw:readbuf,sx:readbuf,sy:mutbuf,sn:usize,si:usize)
+  simplex_ok:bool = call(sd,sh,sw) {"function":"valid_simplex"}
+  branch simplex_ok loop(sd,sh,sw,sx,sy,sn,si) invalid_simplex()
+block loop(d4:usize,h4:usize,w4:readbuf,x4:readbuf,y4:mutbuf,ny4:usize,k4:usize)
+  more:bool = compare.lt(k4,ny4)
+  branch more apply(d4,h4,w4,x4,y4,ny4,k4) prepare_joint(h4,y4,ny4)
+block apply(d5:usize,h5:usize,w5:readbuf,x5:readbuf,y5:mutbuf,ny5:usize,k5:usize)
+  row:usize = int.div.checked(k5,h5)
+  head:usize = int.rem.checked(k5,h5)
+  step5:usize = const() {"value":1}
+  width5:usize = const() {"value":8}
+  stride5:usize = int.add.checked(d5,step5)
+  wbase:usize = int.mul.checked(head,stride5)
+  xbase:usize = int.mul.checked(row,d5)
+  score:u64 = call(d5,w5,x5,wbase,xbase) {"function":"accumulate"}
+  target:usize = int.mul.checked(k5,width5)
+  _ = buffer.store.u64.le(y5,target,score)
+  next:usize = int.add.checked(k5,step5)
+  jump loop(d5,h5,w5,x5,y5,ny5,next)
+block prepare_joint(jh:usize,jy:mutbuf,jn:usize)
+  jzero:usize = const() {"value":0}
+  jump joint_loop(jh,jy,jn,jzero)
+block joint_loop(lh:usize,ly:mutbuf,ln:usize,li:usize)
+  lmore:bool = compare.lt(li,ln)
+  branch lmore joint_apply(lh,ly,ln,li) done()
+block joint_apply(ah:usize,ay:mutbuf,an:usize,ai:usize)
+  ignored:u32 = call(ah,ay,ai) {"function":"quantize_row"}
+  anext:usize = int.add.checked(ai,ah)
+  jump joint_loop(ah,ay,an,anext)
+block invalid_simplex()
+  simplex_status:u32 = const() {"value":5}
+  ret(simplex_status)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid_shape()
+  shape_status:u32 = const() {"value":1}
+  ret(shape_status)
+block short_output()
+  size_status:u32 = const() {"value":2}
+  ret(size_status)
+block invalid_weight()
+  weight_status:u32 = const() {"value":3}
+  ret(weight_status)
+block invalid_input()
+  input_status:u32 = const() {"value":4}
+  ret(input_status)
+end
+
+fn valid_words(buffer:readbuf,limit:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(buffer:readbuf,limit:u64)
+  length:usize = buffer.len(buffer)
+  start:usize = const() {"value":0}
+  jump loop(buffer,limit,length,start)
+block loop(b0:readbuf,l0:u64,n0:usize,i0:usize)
+  more:bool = compare.lt(i0,n0)
+  branch more check(b0,l0,n0,i0) valid()
+block check(b1:readbuf,l1:u64,n1:usize,i1:usize)
+  word:u64 = buffer.load.u64.le(b1,i1)
+  in_range:bool = compare.le(word,l1)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(i1,width)
+  branch in_range loop(b1,l1,n1,next) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn accumulate(features:usize,weights:readbuf,inputs:readbuf,wbase:usize,xbase:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(features:usize,weights:readbuf,inputs:readbuf,wbase:usize,xbase:usize)
+  width:usize = const() {"value":8}
+  bias_index:usize = int.add.checked(wbase,features)
+  bias_at:usize = int.mul.checked(bias_index,width)
+  bias_encoded:u64 = buffer.load.u64.le(weights,bias_at)
+  bias_unsigned:i64 = int.cast(bias_encoded) {"mode":"checked"}
+  weight_offset:i64 = const() {"value":134217728}
+  scale:i64 = const() {"value":16777216}
+  bias:i64 = int.sub.checked(bias_unsigned,weight_offset)
+  initial:i64 = int.mul.checked(bias,scale)
+  start:usize = const() {"value":0}
+  jump loop(features,weights,inputs,wbase,xbase,start,initial)
+block loop(d0:usize,w0:readbuf,x0:readbuf,wb0:usize,xb0:usize,i0:usize,s0:i64)
+  more:bool = compare.lt(i0,d0)
+  branch more multiply(d0,w0,x0,wb0,xb0,i0,s0) finish(s0)
+block multiply(d1:usize,w1:readbuf,x1:readbuf,wb1:usize,xb1:usize,i1:usize,s1:i64)
+  width1:usize = const() {"value":8}
+  wi1:usize = int.add.checked(wb1,i1)
+  xi1:usize = int.add.checked(xb1,i1)
+  wa1:usize = int.mul.checked(wi1,width1)
+  xa1:usize = int.mul.checked(xi1,width1)
+  we1:u64 = buffer.load.u64.le(w1,wa1)
+  xe1:u64 = buffer.load.u64.le(x1,xa1)
+  wu1:i64 = int.cast(we1) {"mode":"checked"}
+  xu1:i64 = int.cast(xe1) {"mode":"checked"}
+  wo1:i64 = const() {"value":134217728}
+  xo1:i64 = const() {"value":16777216}
+  wv1:i64 = int.sub.checked(wu1,wo1)
+  xv1:i64 = int.sub.checked(xu1,xo1)
+  product:i64 = int.mul.checked(wv1,xv1)
+  total:i64 = int.add.checked(s1,product)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i1,one)
+  jump loop(d1,w1,x1,wb1,xb1,next,total)
+block finish(value:i64)
+  result:u64 = int.cast(value) {"mode":"checked"}
+  ret(result)
+end
+
+fn column_sum(features:usize,heads:usize,weights:readbuf,column:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(features:usize,heads:usize,weights:readbuf,column:usize)
+  zero_index:usize = const() {"value":0}
+  zero_sum:i64 = const() {"value":0}
+  jump loop(features,heads,weights,column,zero_index,zero_sum)
+block loop(d:usize,h:usize,w:readbuf,c:usize,i:usize,s:i64)
+  more:bool = compare.lt(i,h)
+  branch more add(d,h,w,c,i,s) done(s)
+block add(d1:usize,h1:usize,w1:readbuf,c1:usize,i1:usize,s1:i64)
+  one:usize = const() {"value":1}
+  width:usize = const() {"value":8}
+  stride:usize = int.add.checked(d1,one)
+  base:usize = int.mul.checked(i1,stride)
+  index:usize = int.add.checked(base,c1)
+  offset:usize = int.mul.checked(index,width)
+  encoded:u64 = buffer.load.u64.le(w1,offset)
+  wide:i64 = int.cast(encoded) {"mode":"checked"}
+  origin:i64 = const() {"value":134217728}
+  value:i64 = int.sub.checked(wide,origin)
+  total:i64 = int.add.checked(s1,value)
+  next:usize = int.add.checked(i1,one)
+  jump loop(d1,h1,w1,c1,next,total)
+block done(answer:i64)
+  ret(answer)
+end
+
+fn head_nonnegative(features:usize,weights:readbuf,base:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(features:usize,weights:readbuf,base:usize)
+  width:usize = const() {"value":8}
+  bias_index:usize = int.add.checked(base,features)
+  bias_offset:usize = int.mul.checked(bias_index,width)
+  encoded_bias:u64 = buffer.load.u64.le(weights,bias_offset)
+  wide_bias:i64 = int.cast(encoded_bias) {"mode":"checked"}
+  origin:i64 = const() {"value":134217728}
+  bias:i64 = int.sub.checked(wide_bias,origin)
+  zero_index:usize = const() {"value":0}
+  jump loop(features,weights,base,zero_index,bias)
+block loop(d:usize,w:readbuf,b:usize,i:usize,m:i64)
+  more:bool = compare.lt(i,d)
+  branch more read(d,w,b,i,m) done(m)
+block read(d1:usize,w1:readbuf,b1:usize,i1:usize,m1:i64)
+  width1:usize = const() {"value":8}
+  index:usize = int.add.checked(b1,i1)
+  offset:usize = int.mul.checked(index,width1)
+  encoded:u64 = buffer.load.u64.le(w1,offset)
+  wide:i64 = int.cast(encoded) {"mode":"checked"}
+  origin1:i64 = const() {"value":134217728}
+  value:i64 = int.sub.checked(wide,origin1)
+  zero:i64 = const() {"value":0}
+  negative:bool = compare.lt(value,zero)
+  branch negative negate(d1,w1,b1,i1,m1,value) subtract(d1,w1,b1,i1,m1,value)
+block negate(d2:usize,w2:readbuf,b2:usize,i2:usize,m2:i64,v2:i64)
+  zero2:i64 = const() {"value":0}
+  absolute:i64 = int.sub.checked(zero2,v2)
+  jump subtract(d2,w2,b2,i2,m2,absolute)
+block subtract(d3:usize,w3:readbuf,b3:usize,i3:usize,m3:i64,a3:i64)
+  margin:i64 = int.sub.checked(m3,a3)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i3,one)
+  jump loop(d3,w3,b3,next,margin)
+block done(m4:i64)
+  zero4:i64 = const() {"value":0}
+  valid:bool = compare.ge(m4,zero4)
+  ret(valid)
+end
+
+fn valid_simplex(features:usize,heads:usize,weights:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(features:usize,heads:usize,weights:readbuf)
+  bias_sum:i64 = call(features,heads,weights,features) {"function":"column_sum"}
+  scale:i64 = const() {"value":16777216}
+  bias_ok:bool = compare.eq(bias_sum,scale)
+  zero:usize = const() {"value":0}
+  branch bias_ok head_loop(features,heads,weights,zero) invalid()
+block head_loop(d:usize,h:usize,w:readbuf,i:usize)
+  more:bool = compare.lt(i,h)
+  branch more head_check(d,h,w,i) columns(d,h,w)
+block head_check(d1:usize,h1:usize,w1:readbuf,i1:usize)
+  one:usize = const() {"value":1}
+  stride:usize = int.add.checked(d1,one)
+  base:usize = int.mul.checked(i1,stride)
+  head_ok:bool = call(d1,w1,base) {"function":"head_nonnegative"}
+  next:usize = int.add.checked(i1,one)
+  branch head_ok head_loop(d1,h1,w1,next) invalid()
+block columns(d2:usize,h2:usize,w2:readbuf)
+  zero2:usize = const() {"value":0}
+  jump column_loop(d2,h2,w2,zero2)
+block column_loop(d3:usize,h3:usize,w3:readbuf,c3:usize)
+  more3:bool = compare.lt(c3,d3)
+  branch more3 column_check(d3,h3,w3,c3) valid()
+block column_check(d4:usize,h4:usize,w4:readbuf,c4:usize)
+  total:i64 = call(d4,h4,w4,c4) {"function":"column_sum"}
+  zero4:i64 = const() {"value":0}
+  column_ok:bool = compare.eq(total,zero4)
+  one4:usize = const() {"value":1}
+  next4:usize = int.add.checked(c4,one4)
+  branch column_ok column_loop(d4,h4,w4,next4) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn mark_largest(heads:usize,outputs:mutbuf,base:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(heads:usize,outputs:mutbuf,base:usize)
+  zero:usize = const() {"value":0}
+  initial_remainder:u64 = const() {"value":0}
+  jump loop(heads,outputs,base,zero,heads,initial_remainder)
+block loop(h:usize,y:mutbuf,b:usize,i:usize,best:usize,rem:u64)
+  more:bool = compare.lt(i,h)
+  branch more inspect(h,y,b,i,best,rem) mark(y,b,best)
+block inspect(h1:usize,y1:mutbuf,b1:usize,i1:usize,best1:usize,rem1:u64)
+  width:usize = const() {"value":8}
+  index:usize = int.add.checked(b1,i1)
+  offset:usize = int.mul.checked(index,width)
+  value:u64 = buffer.load.u64.le(y1,offset)
+  flag:u64 = const() {"value":4611686018427387904}
+  available:bool = compare.lt(value,flag)
+  branch available consider(h1,y1,b1,i1,best1,rem1,value) advance(h1,y1,b1,i1,best1,rem1)
+block consider(h2:usize,y2:mutbuf,b2:usize,i2:usize,best2:usize,rem2:u64,v2:u64)
+  scale:u64 = const() {"value":16777216}
+  current:u64 = int.rem.checked(v2,scale)
+  first:bool = compare.eq(best2,h2)
+  greater:bool = compare.gt(current,rem2)
+  choose:bool = bool.or(first,greater)
+  branch choose advance(h2,y2,b2,i2,i2,current) advance(h2,y2,b2,i2,best2,rem2)
+block advance(h3:usize,y3:mutbuf,b3:usize,i3:usize,best3:usize,rem3:u64)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i3,one)
+  jump loop(h3,y3,b3,next,best3,rem3)
+block mark(y4:mutbuf,b4:usize,best4:usize)
+  width4:usize = const() {"value":8}
+  index4:usize = int.add.checked(b4,best4)
+  offset4:usize = int.mul.checked(index4,width4)
+  original:u64 = buffer.load.u64.le(y4,offset4)
+  flag4:u64 = const() {"value":4611686018427387904}
+  marked:u64 = int.add.checked(original,flag4)
+  _ = buffer.store.u64.le(y4,offset4,marked)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+
+fn quantize_row(heads:usize,outputs:mutbuf,base:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(heads:usize,outputs:mutbuf,base:usize)
+  zero:usize = const() {"value":0}
+  initial_sum:u64 = const() {"value":0}
+  jump sum_loop(heads,outputs,base,zero,initial_sum)
+block sum_loop(h:usize,y:mutbuf,b:usize,i:usize,s:u64)
+  more:bool = compare.lt(i,h)
+  branch more sum_step(h,y,b,i,s) allocate(h,y,b,s)
+block sum_step(h1:usize,y1:mutbuf,b1:usize,i1:usize,s1:u64)
+  width:usize = const() {"value":8}
+  index:usize = int.add.checked(b1,i1)
+  offset:usize = int.mul.checked(index,width)
+  value:u64 = buffer.load.u64.le(y1,offset)
+  scale:u64 = const() {"value":16777216}
+  quotient:u64 = int.div.checked(value,scale)
+  total:u64 = int.add.checked(s1,quotient)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i1,one)
+  jump sum_loop(h1,y1,b1,next,total)
+block allocate(h2:usize,y2:mutbuf,b2:usize,s2:u64)
+  scale2:u64 = const() {"value":16777216}
+  left:u64 = int.sub.checked(scale2,s2)
+  jump allocation_loop(h2,y2,b2,left)
+block allocation_loop(h3:usize,y3:mutbuf,b3:usize,left3:u64)
+  zero3:u64 = const() {"value":0}
+  pending:bool = compare.gt(left3,zero3)
+  branch pending allocation_step(h3,y3,b3,left3) prepare_finish(h3,y3,b3)
+block allocation_step(h4:usize,y4:mutbuf,b4:usize,left4:u64)
+  ignored:u32 = call(h4,y4,b4) {"function":"mark_largest"}
+  one4:u64 = const() {"value":1}
+  remaining:u64 = int.sub.checked(left4,one4)
+  jump allocation_loop(h4,y4,b4,remaining)
+block prepare_finish(h5:usize,y5:mutbuf,b5:usize)
+  zero5:usize = const() {"value":0}
+  jump finish_loop(h5,y5,b5,zero5)
+block finish_loop(h6:usize,y6:mutbuf,b6:usize,i6:usize)
+  more6:bool = compare.lt(i6,h6)
+  branch more6 finish_step(h6,y6,b6,i6) done()
+block finish_step(h7:usize,y7:mutbuf,b7:usize,i7:usize)
+  width7:usize = const() {"value":8}
+  index7:usize = int.add.checked(b7,i7)
+  offset7:usize = int.mul.checked(index7,width7)
+  marked7:u64 = buffer.load.u64.le(y7,offset7)
+  flag7:u64 = const() {"value":4611686018427387904}
+  scale7:u64 = const() {"value":16777216}
+  value7:u64 = int.rem.checked(marked7,flag7)
+  increment7:u64 = int.div.checked(marked7,flag7)
+  quotient7:u64 = int.div.checked(value7,scale7)
+  answer7:u64 = int.add.checked(quotient7,increment7)
+  _ = buffer.store.u64.le(y7,offset7,answer7)
+  one7:usize = const() {"value":1}
+  next7:usize = int.add.checked(i7,one7)
+  jump finish_loop(h7,y7,b7,next7)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

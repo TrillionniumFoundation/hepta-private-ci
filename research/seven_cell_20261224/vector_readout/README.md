@@ -85,8 +85,8 @@ python -B research/seven_cell_20261224/vector_readout/benchmark.py \
 `hepta/`、`docs/`和所需`examples/hia_bootstrap/`；安装包则使用原包的`hepta/_data/`布局。
 不得通过伪造marker跳过资源身份。基准另需NumPy。
 
-本目录只有research Python/HIA/Markdown变更；仓库formatter入口检查返回无适用格式化组。
-没有运行Rust workspace gate，不能把上述数值测试替代产品测试。
+以上原始数值切片只涉及 research Python/HIA/Markdown。当时仓库 formatter 检查无适用组，
+没有运行 Rust 门禁。后续实际 Rust 参数准入及两包验证另见本页末节，不能用数值测试替代。
 
 ## 任务数据实验
 
@@ -142,3 +142,53 @@ source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一
 [耦合稳定性](COUPLED_STABILITY_ZH.md)给出完整增益矩阵条件与两个固定数值系统：
 64次实际signed HIA调用、128个输出逐位匹配精确参考及逐步误差界。
 局部自反馈收缩和SignedWire参数合法不足以推出耦合稳定，实际七owner接线仍需单独验证。
+
+## 后续已实现的严格 simplex 数值接口
+
+新增 [readout_simplex.hepta](readout_simplex.hepta)，显式导出 `readout_simplex`。
+同样支持最多 1024×64×16，但它在任何输出写入前精确检查**量化后的完整模型**：
+每行 bias≥权重绝对值和、bias 总和等于 Q、每特征列权重总和为零。
+这些条件对完整输入盒上的仿射概率合法性充要。联合最大余数舍入保证所有返回行非负且总和精确等于 Q。
+
+| 导出 | 数值意义 | 最后一步 |
+|---|---|---|
+| `readout` | 独立 `[0,1]` score | 单头 nearest ties-to-even，然后 clip |
+| `readout_signed` | 有符号仿射量，完整原语可达 ±520Q | 单头 nearest ties-to-even，不 clip |
+| `readout_simplex` | 同一行各头组成精确 Q24 分布 | 最大余数联合分配，同余数按 head 下标优先 |
+
+[数学与独立源码审阅](SIMPLEX_AFFINE_THEORY_ZH.md)给出充要条件、无溢出部分和界、
+紧 L∞/L1 误差界、逐参数舍入反例和可行联合参数量化构造。
+实际实现复用输出空间暂存 Q48 accumulator，以 `2^62` 标记选中项；复杂度 `O(RHd+RH²)`。
+输出只在成功返回时是 Q24；独占借用期间不得并发观察中间值。
+
+首次本地构建成功，11/11 原生测试通过：96 组合法随机模型与双精确参考、最大形状、
+两个 16 头紧界、独立 nearest 丢失概率质量、三类模型约束拒绝、整批末输入拒绝、实际 ABI 与尾部保持。
+unittest 内部 0.855 秒、外层进程 0.952524 秒；ELF 为 31,816 bytes，
+SHA256 `2c30b1acf9b4bb37366ecad98bd3d11e1ee50a687f25a717c548ec855c56d1c0`。
+见[源文件清单](results/simplex_source_manifest.json)和[实际测试日志](results/simplex_tests_v1.stderr.txt)。
+
+```bash
+python -B research/seven_cell_20261224/vector_readout/build_simplex.py \
+  --compiler /path/to/Hepta \
+  --out /tmp/hepta-vector/readout_simplex.so \
+  --receipt /tmp/hepta-vector/simplex-build.json
+python -B research/seven_cell_20261224/vector_readout/test_simplex.py \
+  /tmp/hepta-vector/readout_simplex.so -v
+```
+
+严格概率合法性不表示统计校准或质量提升，也不替代 HCSN 约束学习 QP。
+这三个数值 profile 不互换参数语义；现有真实数据实验继续绑定各自冻结的原 profile。
+
+## 原 owner 上已实现的 Rust 参数准入与同步使用
+
+[接入审查及实现状态](NATIVE_INTEGRATION_PLAN_ZH.md)记录实际新增的
+`AffineParameterProfileV1`、`OwnedAffineParametersV1` 和原
+`AgentdCellParameterReaderV1::with_current_material`。
+它们核对原参数 CAS、source encoding、坐标单位、runtime composition 与 CURRENT，
+并在短同步回调前后使用原时钟重核、持续持有原 parameters→artifacts 两个 owner 锁。
+当前已验证切片不加载 native image，也不发放 source/FinalUse；实际 ordinary Reader 接缝与 image owner 仍需接入。
+
+原七文件版本已通过 scoped fix/fmt、targeted 17 项、agentd 401 项和 worker-host 197 项。
+**两个完整包合计 598 项通过，原配置 12 项跳过**；17 项 target 已包含在 401 中。
+原首轮缺少 `codex` 测试前置二进制的 3 项失败、收集器路径更正和后续完整通过均保存，
+详见[最终门禁](results/rust_final_gates.json)。这不是全 workspace gate 或默认产品激活。
