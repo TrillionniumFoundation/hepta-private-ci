@@ -463,6 +463,15 @@ async fn repo_ancestry_with_custom_session_marker_tracks_marker_creation() {
             .to_string_lossy()
     );
     for ancestor in cwd.ancestors() {
+        let marker_path = ancestor.join(&marker);
+        assert_eq!(
+            fs::symlink_metadata(&marker_path)
+                .err()
+                .map(|error| error.kind()),
+            Some(std::io::ErrorKind::NotFound),
+            "test marker must be absent at {}",
+            marker_path.display(),
+        );
         assert!(
             !ancestor.join(&marker).as_path().exists(),
             "fixture marker must be absent from every ancestor"

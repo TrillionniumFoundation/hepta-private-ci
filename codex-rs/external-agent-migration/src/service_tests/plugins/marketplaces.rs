@@ -536,6 +536,7 @@ async fn import_plugins_infers_external_official_marketplace_when_missing_from_s
             .args([
                 "--exact",
                 "service::tests::plugins::marketplaces::import_plugins_infers_external_official_marketplace_when_missing_from_settings",
+                "--nocapture",
             ])
             .env(LOCAL_FIXTURE, "1")
             .env("GIT_CONFIG_GLOBAL", &git_config)
@@ -545,11 +546,13 @@ async fn import_plugins_infers_external_official_marketplace_when_missing_from_s
             .env_remove("GIT_CONFIG_COUNT")
             .output()
             .expect("run isolated official marketplace import");
-        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stdout = String::from_utf8(output.stdout).expect("decode isolated import stdout");
+        print!("{stdout}");
+        eprint!("{}", String::from_utf8_lossy(&output.stderr));
+        assert!(output.status.success(), "isolated import assertions failed");
         assert!(
-            output.status.success() && stdout.contains("test result: ok. 1 passed;"),
-            "isolated import did not pass exactly once:\n{stdout}\n{}",
-            String::from_utf8_lossy(&output.stderr)
+            stdout.contains("test result: ok. 1 passed; 0 failed; 0 ignored;"),
+            "isolated import must execute the original test exactly once"
         );
         return;
     }

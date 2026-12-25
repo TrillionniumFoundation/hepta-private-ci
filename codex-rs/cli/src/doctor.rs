@@ -3967,89 +3967,137 @@ mod tests {
         assert_eq!(status, Ok("HTTP 405".to_string()));
     }
 
-    #[tokio::test]
-    async fn mcp_http_probe_falls_back_to_get_when_head_times_out() {
+    #[derive(Clone, Copy, Debug)]
+    enum McpProbeResponse {
+        RespondMethodNotAllowed,
+        HoldWithoutResponse,
+    }
+
+    async fn mcp_http_timeout_fixture(get_response: McpProbeResponse) -> Result<String, String> {
         use tokio::io::AsyncBufReadExt;
         use tokio::io::AsyncWriteExt;
         use tokio::io::BufReader;
-        use tokio::net::TcpListener;
 
-        let listener = TcpListener::bind("127.0.0.1:0")
+        let started_at = std::time::Instant::now();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
             .await
             .expect("bind test listener");
         let addr = listener.local_addr().expect("listener address");
+        let (release_tx, release_rx) = tokio::sync::oneshot::channel();
+        let mut observations = Vec::new();
+        let mut request_lines = Vec::new();
         let server = async {
-            let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
-            let mut head = BufReader::new(head_stream);
-            let mut request = String::new();
-            head.read_line(&mut request)
+            let mut streams = Vec::new();
+            for method in ["HEAD", "GET"] {
+                let (stream, _) = listener
+                    .accept()
+                    .await
+                    .map_err(|error| format!("accept {method} probe: {error}"))?;
+                observations.push((method, "accepted", started_at.elapsed().as_micros()));
+                let mut stream = BufReader::new(stream);
+                let mut request_line = String::new();
+                observations.push((
+                    method,
+                    "request_read_started",
+                    started_at.elapsed().as_micros(),
+                ));
+                stream
+                    .read_line(&mut request_line)
+                    .await
+                    .map_err(|error| format!("read {method} request line: {error}"))?;
+                observations.push((method, "request_arrived", started_at.elapsed().as_micros()));
+                loop {
+                    let mut header = String::new();
+                    let bytes = stream
+                        .read_line(&mut header)
+                        .await
+                        .map_err(|error| format!("read {method} request header: {error}"))?;
+                    if bytes == 0 {
+                        return Err("probe headers ended before their terminator".to_string());
+                    }
+                    if header == "\r\n" {
+                        break;
+                    }
+                }
+                observations.push((method, "headers_arrived", started_at.elapsed().as_micros()));
+                request_lines.push((method, request_line));
+                if method == "GET"
+                    && matches!(get_response, McpProbeResponse::RespondMethodNotAllowed)
+                {
+                    observations.push((
+                        method,
+                        "response_write_started",
+                        started_at.elapsed().as_micros(),
+                    ));
+                    stream
+                        .get_mut()
+                        .write_all(
+                            b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                        )
+                        .await
+                        .map_err(|error| format!("write response: {error}"))?;
+                    observations.push((method, "response_sent", started_at.elapsed().as_micros()));
+                } else {
+                    observations.push((method, "hold_started", started_at.elapsed().as_micros()));
+                }
+                streams.push((method, stream));
+            }
+            // Keep Current's real connections alive until both timed requests return.
+            release_rx
                 .await
-                .expect("read HEAD request");
-            assert!(request.starts_with("HEAD /mcp "), "{request:?}");
-
-            // Keep HEAD unanswered until the fallback has actually reached the server.
-            let (get_stream, _) = listener.accept().await.expect("accept GET probe request");
-            let mut get = BufReader::new(get_stream);
-            request.clear();
-            get.read_line(&mut request).await.expect("read GET request");
-            assert!(request.starts_with("GET /mcp "), "{request:?}");
-            get.get_mut()
-                .write_all(
-                    b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
-                )
-                .await
-                .expect("write response");
+                .map_err(|error| format!("client should finish both probes: {error}"))?;
+            for (method, stream) in streams {
+                if method == "HEAD"
+                    || matches!(get_response, McpProbeResponse::HoldWithoutResponse)
+                {
+                    observations.push((method, "hold_finished", started_at.elapsed().as_micros()));
+                }
+                drop(stream);
+                observations.push((method, "handler_returned", started_at.elapsed().as_micros()));
+            }
+            Ok::<(), String>(())
         };
-
         let url = format!("http://{addr}/mcp");
-        let (server_result, status) = tokio::join!(
-            tokio::time::timeout(Duration::from_secs(8), server),
-            mcp_http_probe_url_with_timeout(&url, Duration::from_secs(1)),
+        let client = async {
+            let client_started_at = started_at.elapsed().as_micros();
+            // This is Current's wall-clock functional probe budget. The independent
+            // source16d paused-time test still checks the original exact 10-ms cutoff.
+            let status = mcp_http_probe_url_with_timeout(&url, Duration::from_secs(1)).await;
+            let client_returned_at = started_at.elapsed().as_micros();
+            let release_result = release_tx.send(());
+            (status, client_started_at, client_returned_at, release_result)
+        };
+        let (server_result, (status, client_started_at, client_returned_at, release_result)) =
+            tokio::join!(tokio::time::timeout(Duration::from_secs(8), server), client);
+        // Emit the retained real I/O observations and errors before assertions unwind.
+        eprintln!(
+            "mcp_http_timeout_fixture get_response={get_response:?} client_started_us={client_started_at} client_returned_us={client_returned_at} server_result={server_result:?} observations={observations:?} request_lines={request_lines:?} release_result={release_result:?}"
         );
-        server_result.expect("both probe requests should reach the server");
+        server_result
+            .expect("both probe requests should reach the server")
+            .expect("probe request handlers should finish");
+        release_result.expect("server should hold both probes");
+        assert_eq!(
+            request_lines.len(),
+            2,
+            "both real probe requests must be observed"
+        );
+        for (method, request_line) in request_lines {
+            assert_eq!(request_line, format!("{method} /mcp HTTP/1.1\r\n"));
+        }
+        status
+    }
+
+    #[tokio::test]
+    async fn mcp_http_probe_falls_back_to_get_when_head_times_out() {
+        let status = mcp_http_timeout_fixture(McpProbeResponse::RespondMethodNotAllowed).await;
 
         assert_eq!(status, Ok("HTTP 405".to_string()));
     }
 
     #[tokio::test]
     async fn mcp_http_probe_reports_both_timeouts_when_get_is_also_held() {
-        use tokio::io::AsyncBufReadExt;
-        use tokio::io::BufReader;
-        use tokio::net::TcpListener;
-
-        let listener = TcpListener::bind("127.0.0.1:0")
-            .await
-            .expect("bind test listener");
-        let addr = listener.local_addr().expect("listener address");
-        let (release_tx, release_rx) = tokio::sync::oneshot::channel();
-        let server = async move {
-            let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
-            let mut head = BufReader::new(head_stream);
-            let mut request = String::new();
-            head.read_line(&mut request)
-                .await
-                .expect("read HEAD request");
-            assert!(request.starts_with("HEAD /mcp "), "{request:?}");
-
-            let (get_stream, _) = listener.accept().await.expect("accept GET probe request");
-            let mut get = BufReader::new(get_stream);
-            request.clear();
-            get.read_line(&mut request).await.expect("read GET request");
-            assert!(request.starts_with("GET /mcp "), "{request:?}");
-
-            // Hold both real connections until the two timed probes have returned.
-            release_rx.await.expect("client should finish both probes");
-            drop((head, get));
-        };
-        let url = format!("http://{addr}/mcp");
-        let client = async {
-            let status = mcp_http_probe_url_with_timeout(&url, Duration::from_secs(1)).await;
-            release_tx.send(()).expect("server should hold both probes");
-            status
-        };
-        let (server_result, status) =
-            tokio::join!(tokio::time::timeout(Duration::from_secs(8), server), client);
-        server_result.expect("both probe requests should reach the server");
+        let status = mcp_http_timeout_fixture(McpProbeResponse::HoldWithoutResponse).await;
 
         assert_eq!(
             status,
