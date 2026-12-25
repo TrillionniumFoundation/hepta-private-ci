@@ -17,6 +17,14 @@ ELF_SHA256 = "eb552ed77389de7c7258df948f460a843e450d350b4b0e9b7e35deeb9f2d1a6f"
 DEPTHS = (0, 16, 32, 64)
 REJECT = (1 << 32)-1
 
+# Linux x86-64 UAPI values, also checked against the execution host's
+# /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h. Some Python builds omit
+# these names even though the kernel supports the same fcntl operations.
+# A failed operation or missing seal remains an error; no unsealed fallback.
+LINUX_SEAL_CONSTANTS = {"F_ADD_SEALS": 1033, "F_GET_SEALS": 1034,
+                        "F_SEAL_SEAL": 1, "F_SEAL_SHRINK": 2,
+                        "F_SEAL_GROW": 4, "F_SEAL_WRITE": 8}
+
 
 class RetainedHiaBudget:
     def __init__(self, artifact):
@@ -28,6 +36,9 @@ class RetainedHiaBudget:
             raise ValueError("retained artifact requires Linux x86-64 SysV")
         if ctypes.sizeof(ctypes.c_void_p) != 8 or ctypes.sizeof(ctypes.c_uint32) != 4:
             raise ValueError("incompatible native scalar ABI")
+        for name, value in LINUX_SEAL_CONSTANTS.items():
+            if getattr(fcntl, name, value) != value:
+                raise ValueError("incompatible Linux file-sealing ABI")
         fd = os.memfd_create("hepta-verified-budget", os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
         try:
             offset = 0
@@ -36,9 +47,11 @@ class RetainedHiaBudget:
                 if written <= 0:
                     raise OSError("incomplete retained image write")
                 offset += written
-            seals = fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
-            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, seals)
-            if fcntl.fcntl(fd, fcntl.F_GET_SEALS) & seals != seals:
+            seals = (LINUX_SEAL_CONSTANTS["F_SEAL_WRITE"] | LINUX_SEAL_CONSTANTS["F_SEAL_GROW"]
+                     | LINUX_SEAL_CONSTANTS["F_SEAL_SHRINK"] | LINUX_SEAL_CONSTANTS["F_SEAL_SEAL"])
+            fcntl.fcntl(fd, LINUX_SEAL_CONSTANTS["F_ADD_SEALS"], seals)
+            self.actual_seals = fcntl.fcntl(fd, LINUX_SEAL_CONSTANTS["F_GET_SEALS"])
+            if self.actual_seals & seals != seals:
                 raise OSError("retained image is not sealed")
             self.library = ctypes.CDLL(f"/proc/self/fd/{fd}")
         finally:

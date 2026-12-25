@@ -1,0 +1,8 @@
+{
+  "schema": "hepta.hia-budget.live-inference-result.v1",
+  "status": "failed",
+  "error": "AttributeError(\"module 'fcntl' has no attribute 'F_SEAL_WRITE'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/source/experiments/multimodal_output_portfolio/hia_budget_20261225/verify_live_inference.py\", line 97, in main\n    native = RetainedHiaBudget(args.artifact)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta_ndu_29c21622cfa1/source/experiments/multimodal_output_portfolio/hia_budget_20261225/live_budget.py\", line 39, in __init__\n    seals = fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL\n            ^^^^^^^^^^^^^^^^^^\nAttributeError: module 'fcntl' has no attribute 'F_SEAL_WRITE'\n",
+  "wall_seconds": 0.001401009998517111,
+  "production_adopt": false
+}
