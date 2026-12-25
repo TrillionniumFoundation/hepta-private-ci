@@ -1,0 +1,85 @@
+--- a/assemble_successor.py
++++ b/assemble_external.py
+@@ -9,9 +9,9 @@
+ import traceback
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/assembly_review_v1")
++RUNTIME = Path("/home/qian-qi/.cache/ndu-usps-train-external-evaluation-runtime-282018167c22-v1")
++OLD = Path("/home/qian-qi/.cache/ndu-e96-robust-first-feasible-runtime-282018167c22-v2/frozen_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-robust-first-feasible-source-282018167c22-v1/assembly_review_v2")
+-RUNTIME = Path("/home/qian-qi/.cache/ndu-e96-robust-first-feasible-runtime-282018167c22-v2")
+-OLD = Path("/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1")
+ HELPER = OLD / "source/e96_qual_owner_io.py"
+ HELPER_PIN = dict(bytes=5778, sha256="656e704aa666710d5d0bca32b2fe8a92719f738d423d798911d85a451193a5e3")
+ 
+@@ -31,7 +31,7 @@
+     a = parser.parse_args()
+     wall, cpu = time.monotonic(), time.process_time_ns()
+     output, frozen, plan_path = RUNTIME/"assembly_v1", RUNTIME/"frozen_v1", RUNTIME/"SOURCE_PLAN.json"
++    record = dict(schema="ndu.external-fixed-three.byte-assembly.v1", passed=False,
+-    record = dict(schema="hepta.e96.robust-first-feasible.byte-assembly.v1", passed=False,
+         first_error=None, cleanup_failures=[], source_AST_calls=0, scientific_imports=0,
+         model_calls=0, old_artifacts_modified=False, source_freeze_created_here=False)
+     book = helper = None
+@@ -102,13 +102,17 @@
+         book.byte_cap, book.call_cap = 32 << 20, 768
+         spec, map_pin = book.json(SOURCE/"MATERIALIZATION_MAP.json", None, 1 << 20)
+         need(map_pin["sha256"] == a.map_sha256
++             and spec["schema"] == "ndu.external-fixed-three.materialization.v1"
+-             and spec["schema"] == "hepta.e96.robust-first-feasible.materialization.v1"
+              and spec["runtime_root"] == str(RUNTIME)
++             and spec["pre_metadata_files"] == len(spec["files"]) == 153
++             and spec["post_metadata_files"] == 155, "fixed_complete_successor_materialization")
++        need(spec["actual_external_input_binding_complete"] is True
++             and type(spec["files"]["EVALUATION_INPUTS.actual.json"]["bytes"]) is int
++             and 0 < spec["files"]["EVALUATION_INPUTS.actual.json"]["bytes"] <= 65536,
++             "actual_closed_external_index_and_cohort_binding_before_assembly")
+-             and spec["pre_metadata_files"] == len(spec["files"]) == 133
+-             and spec["post_metadata_files"] == 135, "fixed_complete_successor_materialization")
+         record["map"] = map_pin
++        need(set(spec["control_files"]) == {"assemble_external.py"}
++             and Path(__file__).resolve(strict=True) == SOURCE/"assemble_external.py",
+-        need(set(spec["control_files"]) == {"assemble_successor.py"}
+-             and Path(__file__).resolve(strict=True) == SOURCE/"assemble_successor.py",
+              "this_exact_byte_entry")
+         for name, pin in spec["control_files"].items():
+             book.read(SOURCE/name, pin)
+@@ -142,9 +146,9 @@
+         book.read(SOURCE/"MATERIALIZATION_MAP.json", map_pin)
+         for name, pin in spec["control_files"].items():
+             book.read(SOURCE/name, pin)
++        actual = helper.inventory(frozen, checkpoint, 8 << 20, 153)
++        need(actual["file_count"] == 153 and actual["files"] == {n:p["bytes"] for n,p in source_files.items()},
++             "whole_153_member_tree_after_readback")
+-        actual = helper.inventory(frozen, checkpoint, 8 << 20, 133)
+-        need(actual["file_count"] == 133 and actual["files"] == {n:p["bytes"] for n,p in source_files.items()},
+-             "whole_133_member_tree_after_readback")
+         science, locations = bodies["WORK_PLAN.proposed.json"], bodies["LOCATIONS.proposed.json"]
+         limits = dict(science["limits_proposed"], leader_wait_seconds=5,
+                       adopted_wait_seconds=5, prelaunch_seconds=30)
+@@ -152,8 +156,8 @@
+              "same_owned_locations_and_unchanged_science_caps")
+         source_plan = dict(schema="hepta.root-law-bias.source-plan.v1", files=source_files,
+             locations=locations, plan=dict(science=science), limits=dict(science=limits),
++            expected_post_metadata_files=155, byte_assembly_origin=dict(map=map_pin,
++                entry=spec["control_files"]["assemble_external.py"]))
+-            expected_post_metadata_files=135, byte_assembly_origin=dict(map=map_pin,
+-                entry=spec["control_files"]["assemble_successor.py"]))
+         raw = encoded(source_plan)
+         need(len(raw) <= 1 << 20, "bounded_complete_source_plan")
+         plan_pin = write(plan_path, raw)
+--- a/execution/prepare_identity.py
++++ b/execution/prepare_identity.py
+@@ -82,9 +82,9 @@
+                   "bounded_source_freeze_before_write")
+         boot.save(a.root / "SOURCE_FREEZE.json", frozen)
+         final_files = boot.inventory(a.root)
++        boot.need(len(final_files) == plan["expected_post_metadata_files"] == 155
+-        boot.need(len(final_files) == plan["expected_post_metadata_files"] == 135
+                   and sum(v["bytes"] for v in final_files.values()) <= 8 << 20,
++                  "complete_post_metadata_155_files_and_8MiB")
+-                  "complete_post_metadata_135_files_and_8MiB")
+         record.update(passed=True, source_freeze=boot.identity(a.root / "SOURCE_FREEZE.json"),
+                       runtime_extra=boot.identity(a.root / "execution/RUNTIME_EXTRA.json"),
+                       source_members=len(files), extra_runtime_members=len(extra["files"]))
