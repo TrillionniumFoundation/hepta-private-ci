@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.runtime.deployment-evidence.v1",
+  "as_of_date": "2026-12-25",
+  "controller_management": "macOS launchd",
+  "controller_service": "org.trillionnium.hepta.runtime-controller",
+  "configuration_sha256": "b6a943830d88d02c4dd9dcfe7233a3328bc3655e1dc18b27ed3cbff2b033ed69",
+  "current_worker_source_commit": "2598f4309791d3a023cd5df585ad26810b20c744",
+  "current_worker_source_clean": true,
+  "current_interpreter_release_commit": "321daf28ef230a532f0f382469a9f6fc4f4fa249",
+  "current_interpreter_probe": {
+    "exit_code": 0,
+    "version": "3.12.3"
+  },
+  "current_pins": {
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642",
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8"
+  },
+  "historical_request": {
+    "job_id": "1a1bf5c6f26-5e21-4b8",
+    "at_utc": "2026-11-09T08:11:17.011Z",
+    "terminal_publication_confirmed": true,
+    "state": "failed",
+    "exit_code": 127,
+    "reason": "interpreter executable missing at that historical launch",
+    "current_same_request_observation": "HIA_OBSERVATION_UNAVAILABLE",
+    "request_sha256": "ffceea963380ffceca3c71dc86cc2532605c26bd8a389fef07703e8e18b30180"
+  },
+  "current_default_manifest": {
+    "status": "completed",
+    "language_catalog": {
+      "id": "hepta.hia.program.v8",
+      "sha256": "1b2680291060df62d51179b38628fbbc9e7a1af30e17990e4e120502af2b5d32"
+    },
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8"
+  },
+  "current_explicit_v9": {
+    "status": "rejected",
+    "error": {
+      "code": "E_HIA_OPCODE",
+      "details_artifact": null,
+      "message": "catalog requires an exact primitive schema",
+      "phase": "admission",
+      "retry_action": "correct_input"
+    }
+  },
+  "interpretation_correction": "The default v8 manifest alone does not establish absence of v9. The explicit v9 admission rejection is the observed difference.",
+  "candidate_source_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "candidate_worker_test": "Independent local installation identity and full explicit-v9 worker request/report succeeded in isolated state; native buffer kernel separately compiled and tested on owned Colab CPU.",
+  "deployment_changed": false,
+  "shared_service_restarted": false,
+  "production_upgrade_claimed": false
+}

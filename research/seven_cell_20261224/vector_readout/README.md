@@ -114,3 +114,15 @@ SITE 31秒采样抖动与少数长间隔均保留，只复现原行窗口，不�
 [分支增量核对](branch_delta_review.json)补入robust-credit、native-gate和NDU多模态候选。
 已有CJ06及受控普通任务接线、局部预测/购买策略正结果，应复用而非重复实现。
 仍需解决默认生产接入、跨服务恢复、完整成本及跨域多代收益；本分支未改变这些默认行为。
+
+## 后续已实现的 signed 数值接口
+
+[SIGNED_PROFILE_ZH.md](SIGNED_PROFILE_ZH.md)给出另一个明确导出的 `readout_signed`，
+支持带正负号的预测残差及价值。原输入/参数域不变，输出不做概率裁剪，最大形状界为±520Q24。
+本地8项测试通过，包括96组随机矩阵与两种精确参考核对、正负ties-to-even、最大形状和实际ABI拒绝。
+原概率源码及已评分实验均未修改；此primitive尚无新的数据质量结果。
+
+[INTEGRATION_GAP_ZH.md](INTEGRATION_GAP_ZH.md)逐项核对真实参数owner、单标量Reader、
+source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一个累积产品。
+新向量权重需要新的composition；完整signed值域超出旧±8Q回执。
+[RUNTIME_ZH.md](RUNTIME_ZH.md)保存现网显式v9拒绝、隔离新版worker成功及资源生命周期证据。
