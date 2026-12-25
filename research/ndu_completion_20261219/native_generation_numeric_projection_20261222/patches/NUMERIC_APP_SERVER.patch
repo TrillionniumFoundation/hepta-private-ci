@@ -1,0 +1,37 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -101,6 +101,16 @@
+ pub use generation::NativeGenerationStepProviderV1;
+ pub use generation::NativeGenerationStepQueryV1;
+ pub use generation::NativeGenerationUseV1;
++pub use generation::NativeEncodedQueryV1;
++pub use generation::NativeProjectionContractV1;
++pub use generation::NativeProjectionEncoderV1;
++pub use generation::NativeProjectionWorkV1;
++pub use generation::NativeProjectionConsequenceModelV1;
++pub use generation::NativeProjectionCellPortV1;
++pub use generation::NativeProjectionCellReadbackV1;
++pub use generation::NativeProjectionHostFutureV1;
++pub use generation::NativeProjectionSourceFrameV1;
++pub use generation::NativeProjectionStepProviderV1;
+ 
+ #[path = "native_terminal_learning.rs"]
+ mod learning;
+@@ -742,6 +752,7 @@
+                 timeout(budget, gate.before_effect(
+                     authority_binding.clone(), record, unix_time_ms()?,
+                 )).await.map_err(|_| "native current NDU evaluation exceeded final-use deadline")??;
++                gate.persist_before_enter(control)?;
+                 Ok(())
+             }.await;
+             if let Err(error) = checked {
+@@ -871,7 +882,8 @@
+             let checked: Result<()> = (|| {
+                 let record = control.native_record(request_id)
+                     .ok_or("native final-use record disappeared before entry")?;
+-                gate.require_before_enter(&authority_binding, record, unix_time_ms()?)
++                gate.require_persisted_before_enter(&authority_binding, record, unix_time_ms()?,
++                    control.native_ndu_final_use(request_id)?)
+             })();
+             if let Err(error) = checked {
+                 let reason: String = format!("native per-step freshness denied at entry: {error}")

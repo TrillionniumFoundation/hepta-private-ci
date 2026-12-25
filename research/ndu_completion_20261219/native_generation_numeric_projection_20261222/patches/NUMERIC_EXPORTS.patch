@@ -1,0 +1,19 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation.rs
+@@ -34,6 +34,16 @@
+ pub use binding::NativeGenerationStepProviderV1;
+ pub use binding::NativeGenerationStepQueryV1;
+ pub use binding::NativeGenerationUseV1;
++pub use binding::NativeEncodedQueryV1;
++pub use binding::NativeProjectionContractV1;
++pub use binding::NativeProjectionEncoderV1;
++pub use binding::NativeProjectionWorkV1;
++pub use binding::NativeProjectionConsequenceModelV1;
++pub use binding::NativeProjectionCellPortV1;
++pub use binding::NativeProjectionCellReadbackV1;
++pub use binding::NativeProjectionHostFutureV1;
++pub use binding::NativeProjectionSourceFrameV1;
++pub use binding::NativeProjectionStepProviderV1;
+ 
+ #[path = "native_generation_exact_candidate.rs"]
+ mod exact_candidate;

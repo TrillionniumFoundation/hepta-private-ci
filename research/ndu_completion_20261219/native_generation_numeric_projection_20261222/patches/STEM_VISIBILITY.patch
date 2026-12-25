@@ -1,0 +1,11 @@
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs
+@@ -260,7 +260,7 @@
+ 
+     /// Physically performs a bounded, fixed-weight Q24 CPU forward. This is not
+     /// a mock return value. A failing source never increments the forward meter.
+-    fn encode(
++    pub(crate) fn encode(
+         &mut self,
+         input: &StemSourceSequenceV4,
+         now_ms: u64,
