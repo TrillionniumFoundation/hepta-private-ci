@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.general-recursive-ndu.fixed-check-plan.v1",
+  "status": "source_only_not_executed",
+  "intended_path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v1",
+  "entry_function": "runFiniteNduChecksV1(makeFiniteNduControlV1, makeNduRationalV1)",
+  "source_load_order": [
+    "ndu_exact_arithmetic_v1.js",
+    "finite_ndu_control_v1.js",
+    "finite_ndu_checks_v1.js"
+  ],
+  "allowed_execution": {
+    "owner": "root",
+    "method": "explicit once-only pure session JavaScript after full source review",
+    "H": false,
+    "host": false,
+    "network_inside_candidate": false,
+    "models": false,
+    "randomness": false
+  },
+  "source_author_actions": {
+    "source_static_review": true,
+    "immutable_blob_create_and_full_readback": true,
+    "candidate_parse": false,
+    "candidate_eval": false,
+    "qualification_run": false
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "expected": "return"
+    },
+    {
+      "id": "C02",
+      "expected": "return"
+    },
+    {
+      "id": "C03",
+      "expected": "return"
+    },
+    {
+      "id": "C04",
+      "expected": "return"
+    },
+    {
+      "id": "C05",
+      "expected": "return"
+    },
+    {
+      "id": "C06",
+      "expected": "return"
+    },
+    {
+      "id": "C07",
+      "expected": "return"
+    },
+    {
+      "id": "C08",
+      "expected": "return"
+    },
+    {
+      "id": "C09",
+      "expected": "return"
+    },
+    {
+      "id": "C10",
+      "expected": "return"
+    },
+    {
+      "id": "C11",
+      "expected": "return"
+    },
+    {
+      "id": "C12",
+      "expected": "return"
+    },
+    {
+      "id": "C13",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C14",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C15",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C16",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C17",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C18",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C19",
+      "expected": "specified_rejection"
+    },
+    {
+      "id": "C20",
+      "expected": "specified_rejection"
+    }
+  ],
+  "expected_api_vector": {
+    "requests": 22,
+    "complete": 14,
+    "rejected": 8,
+    "actions": 44,
+    "atoms": 56,
+    "states": 33,
+    "policies": 10,
+    "q32_products": 6,
+    "neural_units": 2
+  },
+  "expected_rejections": [
+    "nonmonotone_driver",
+    "covariance_floor",
+    "increment_not_centered",
+    "representation_incomplete",
+    "pathwise_budget",
+    "successor_budget_binding",
+    "work_limit_integer_ops",
+    "rational_not_canonical"
+  ],
+  "request_caps": {
+    "integer_ops": 2000000,
+    "gcd_steps": 1000000,
+    "rational_ops": 250000,
+    "comparisons": 250000,
+    "input_rationals": 4096,
+    "states": 8192,
+    "actions": 8192,
+    "atoms": 32768,
+    "neural_units": 65536,
+    "q32_products": 512,
+    "policies": 256,
+    "integer_bits": 4096,
+    "input_integer_bits": 256
+  },
+  "fixed_qualification_upper": {
+    "requests": 22,
+    "integer_ops": 44000000,
+    "gcd_steps": 22000000,
+    "rational_ops": 5500000,
+    "comparisons": 5500000,
+    "extra_tiny_bigint_assertions_outside_kernel": 2,
+    "extra_tiny_bigint_assertions_note": "Two fixed assertions outside the kernel: five BigInt arithmetic operations in total, including one constant shift; two decimal BigInt parses and one decimal formatting operation."
+  },
+  "fixed_structure": {
+    "nodes": 16,
+    "actions_per_node": 3,
+    "atoms_per_action": 4,
+    "relu_per_atom": 2,
+    "rank": 4,
+    "physical_integer_resource": 64,
+    "name_ascii_chars": 64,
+    "noise_dimension": [
+      0,
+      1
+    ]
+  },
+  "required_results": [
+    "All 20 records retain original order.",
+    "Every expected rejection matches its exact code.",
+    "All 22 API observations and work remain in qualification output.",
+    "Unexpected failure retains prefix and marks rest not_run.",
+    "No root hard gate or production continuous model is marked passed."
+  ],
+  "kernel_time_semantics": "Finite structural/operation caps; no claimed measured wall time and no host timer. Root owns actual scheduling.",
+  "qualified_scope": "Declared exact synthetic finite laws, scalar piecewise-affine driver, scalar designated noise plus explicit orthogonal residual, finite rectangular pure-action catalog.",
+  "actual": {
+    "run": null,
+    "result_pin": null,
+    "work": null
+  },
+  "publication_groups": [
+    {
+      "name": "proof_and_sources",
+      "files": [
+        "FINITE_RECURSIVE_NDU_ZH.md",
+        "REFERENCE_CONTRACT_ZH.md"
+      ]
+    },
+    {
+      "name": "definition_bindings",
+      "files": [
+        "SOURCE_BINDINGS.json"
+      ]
+    },
+    {
+      "name": "exact_reference",
+      "files": [
+        "ndu_exact_arithmetic_v1.js",
+        "finite_ndu_control_v1.js",
+        "finite_ndu_checks_v1.js"
+      ]
+    },
+    {
+      "name": "fixed_plan",
+      "files": [
+        "FIXED_CHECK_PLAN.json"
+      ]
+    },
+    {
+      "name": "delivery_metadata",
+      "files": [
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ]
+    }
+  ]
+}
