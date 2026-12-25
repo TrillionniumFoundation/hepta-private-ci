@@ -1,0 +1,154 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs
+@@ -30,6 +30,11 @@
+ use super::NativeGenerationStatusV1;
+ use super::NativeRunOutput;
+ use super::Result;
++use super::NativeGenerationNduPolicyV1;
++use super::NativeGenerationStepProviderV1;
++use super::NativeGenerationStepQueryV1;
++use super::NativeGenerationUseV1;
++use super::binding::NativeGenerationBindingSessionV1;
+ 
+ #[derive(Clone, Debug, PartialEq, Serialize)]
+ pub struct NativeGenerationStepV2 {
+@@ -74,6 +79,42 @@
+         profile: NativeGenerationProfileV2,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeGenerationRunOutputV2> {
++        self.run_generation_exact_inner(durable, admission, task, profile, None, cancellation).await
++    }
++
++    /// Current per-step NDU admission for the same native Refine/local Emit loop.
++    /// A local seal remains the original owner's observed-output completion.
++    pub async fn run_generation_exact_candidate_with_provider(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV2,
++        policy: &NativeGenerationNduPolicyV1,
++        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV2> {
++        let provider = provider.ok_or("native per-step provider is unavailable")?;
++        if policy.native_profile() != profile.digest() {
++            return Err("native per-step policy names a different exact-candidate profile".into());
++        }
++        let binding = NativeGenerationBindingSessionV1 {
++            policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
++        };
++        self.run_generation_exact_inner(
++            durable, admission, task, profile, Some(binding), cancellation,
++        ).await
++    }
++
++    async fn run_generation_exact_inner(
++        &self,
++        durable: &mut DurableInferenceControl,
++        admission: NativeGenerationAdmissionV1,
++        task: String,
++        profile: NativeGenerationProfileV2,
++        mut binding: Option<NativeGenerationBindingSessionV1<'_>>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeGenerationRunOutputV2> {
+         if task.is_empty()
+             || task.len() > super::super::MAX_PROMPT_BYTES
+             || admission.request.request_id.is_empty()
+@@ -112,6 +153,12 @@
+             // The namespace deliberately excludes all variable parameters.
+             // V2's full digest is already in each Refine's actual prompt.
+             let request_id = format!("ndu:{namespace}:{}", decision.version);
++            let query = if binding.is_some() {
++                Some(NativeGenerationStepQueryV1::new(
++                    &self.config, &profile, admission.request.maximum_in_flight,
++                    decision, request_id.clone(), &task, &previous, prompt.as_deref(),
++                )?)
++            } else { None };
+             control.begin(decision.before)?;
+             let mut step = NativeGenerationStepV2 {
+                 version: decision.version,
+@@ -126,8 +173,22 @@
+                 execution: None,
+             };
+             if decision.action == GenerationActionV1::Emit {
++                let local_gate: Result<Option<super::binding::NativeGenerationStepGateV1<'_>>> = async {
++                    match (binding.as_mut(), query) {
++                        (Some(binding), Some(query)) => {
++                            let source = candidate.as_ref()
++                                .ok_or("local completion has no successful refinement")?.1.clone();
++                            Ok(Some(binding.prepare(query, NativeGenerationUseV1::LocalSeal {
++                                now_ms: super::super::unix_time_ms()?, source,
++                            }).await?))
++                        }
++                        (None, None) => Ok(None),
++                        _ => Err("native local query/provider presence differs".into()),
++                    }
++                }.await;
+                 let mut commit_attempted = false;
+                 let sealed: Result<()> = (|| {
++                    let gate: Option<super::binding::NativeGenerationStepGateV1<'_>> = local_gate?;
+                     let (snapshot, latest) = candidate
+                         .as_ref()
+                         .ok_or("local completion has no successful refinement")?;
+@@ -177,16 +238,23 @@
+                         "value_bits": decision.value.to_bits(),
+                         "cost_units": decision.cost_units,
+                     }))?;
++                    let original_decision_digest = Digest32::of_parts(&[
++                        b"hepta.native-candidate.decision.v1\0", &decision_bytes,
++                    ]);
++                    let decision_digest = match gate.as_ref() {
++                        None => original_decision_digest,
++                        Some(gate) => Digest32::of_parts(&[
++                            b"hepta.native-candidate.current-ndu-decision.v1\0",
++                            original_decision_digest.as_array(),
++                            gate.local_binding_digest()?.as_array(),
++                        ]),
++                    };
+                     let binding = NativeCandidateBindingV1 {
+                         run_id: step.request_id.clone(),
+                         principal_id: self.config.agent_id.to_string(),
+                         session_id: config.session_id,
+                         decision_version: decision.version,
+-                        decision_digest: Digest32::of_parts(&[
+-                            b"hepta.native-candidate.decision.v1\0",
+-                            &decision_bytes,
+-                        ])
+-                        .to_string(),
++                        decision_digest: decision_digest.to_string(),
+                         task_digest: config.task_digest.to_string(),
+                         profile_digest: config.validator_digest.to_string(),
+                         source_request_id: source.request.request_id.clone(),
+@@ -233,19 +301,24 @@
+                 }
+                 break None;
+             }
+-            let execution = match self
+-                .run(
++            let execution = match async {
++                let mut gate = match (binding.as_mut(), query) {
++                    (Some(binding), Some(query)) => Some(binding.prepare(
++                        query, NativeGenerationUseV1::Admission { now_ms: super::super::unix_time_ms()? },
++                    ).await?),
++                    (None, None) => None,
++                    _ => return Err("native per-step query/provider presence differs".into()),
++                };
++                self.run_generation_native(
+                     durable,
+                     NativeAdmission {
+                         request_id: step.request_id.clone(),
+                         maximum_in_flight: admission.request.maximum_in_flight,
+                     },
+                     prompt.ok_or("refinement omitted its bound prompt")?,
+-                    /*context_query*/ None,
+-                    cancellation,
+-                )
+-                .await
+-            {
++                    gate.as_mut(), cancellation,
++                ).await
++            }.await {
+                 Ok(execution) => execution,
+                 Err(error) => {
+                     let reason = match durable.native_record(&step.request_id) {
