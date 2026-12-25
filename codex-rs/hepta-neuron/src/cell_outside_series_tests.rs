@@ -1,6 +1,7 @@
 //! Rolling observations arrive one at a time. The real optional peer supplies
 //! observations, MEM and temporal checks, and a read-only credit port.
-//! Selection and test targets are never sent to this fixture.
+//! The optional panel only releases evaluation outcomes after a prediction.
+//! Training always stops at the 32nd actual consumption.
 use super::*;
 use crate::PlasticityTrustRegionV1;
 use crate::TemporalCreditArmV1;
@@ -8,6 +9,8 @@ use crate::TemporalSplitV1;
 use crate::cell_forecast_socket_tests::CreditPeer;
 use pretty_assertions::assert_eq;
 
+#[path = "cell_outside_readout_tests.rs"]
+mod readout;
 const COUNT: usize = 32;
 const CAPACITY: usize = 256;
 const ADDRESS: &str = "HEPTA_TEST_OUTSIDE_SERIES";
@@ -62,7 +65,7 @@ fn store(owner: &mut Journal, port: &mut Port, value: i32, label: &str) -> CellM
     input
 }
 
-fn replay(mut port: Port, index: u8) -> Digest32 {
+fn replay(mut port: Port, index: u16) -> Digest32 {
     let fixture = Fixture::new();
     let mut journal = open_bound(&fixture, port.library_digest());
     let mut model = RecordedModel {
@@ -145,13 +148,59 @@ fn replay(mut port: Port, index: u8) -> Digest32 {
         ),
         (31, 1, 0)
     );
+    let fit = checked(journal.fit_temporal_readout(&batch, plan));
+    assert_eq!(fit.credit(), &expected);
+    let (before_loss, after_loss) = fit.training_loss_q48();
+    assert!(before_loss >= after_loss);
+    assert_eq!(
+        journal.fit_temporal_readout(
+            &batch,
+            CellTemporalForecastPlanV1 {
+                maximum_feedback_frames: 4,
+                ..plan
+            }
+        ),
+        Err(CellExecutionError::InvalidInput)
+    );
+    assert_eq!(
+        journal.fit_temporal_readout(
+            &batch,
+            CellTemporalForecastPlanV1 {
+                split: TemporalSplitV1::FrozenEvaluation,
+                ..plan
+            }
+        ),
+        Err(CellExecutionError::InvalidInput)
+    );
     let before = journal.head;
     drop(journal);
     let mut journal = open_bound(&fixture, port.library_digest());
     assert_eq!(journal.head, before);
     let restored = checked(journal.preview_temporal_forecast(&batch, plan, arm));
     assert_eq!(restored, expected);
-    if let Some(channel) = &mut port.peer {
+    assert_eq!(checked(journal.fit_temporal_readout(&batch, plan)), fit);
+    if let Some(channel) = &mut port.peer
+        && std::env::var_os(readout::PANEL).is_some()
+    {
+        readout::play(
+            &mut journal,
+            channel,
+            readout::Panel {
+                batch: &batch,
+                plan,
+                reference: &fit,
+                features: checked(
+                    model
+                        .features
+                        .last()
+                        .map(Vec::as_slice)
+                        .ok_or("observed inputs"),
+                ),
+                index,
+            },
+        );
+        assert_eq!(port.local.calls, 0);
+    } else if let Some(channel) = &mut port.peer {
         let mut credit = checked(CreditPeer::from_channel(checked(channel.try_clone()), b'C'));
         let agreed =
             checked(journal.preview_temporal_forecast_native(&batch, plan, arm, &mut credit));
@@ -177,7 +226,7 @@ fn replay(mut port: Port, index: u8) -> Digest32 {
 #[test]
 fn rolling_series_preserves_signed_history_and_rechecks_after_reopen() {
     let endpoint = std::env::var_os(ADDRESS);
-    let count = if endpoint.is_some() { 24 } else { 1 };
+    let (first, count) = readout::cases(endpoint.is_some());
     let mut digests = std::collections::BTreeSet::new();
     for index in 0..count {
         let peer = endpoint.as_ref().map(|address| {
@@ -185,7 +234,7 @@ fn rolling_series_preserves_signed_history_and_rechecks_after_reopen() {
             let limit = Some(Duration::from_secs(20));
             checked(stream.set_read_timeout(limit));
             checked(stream.set_write_timeout(limit));
-            checked(stream.write_all(&[index]));
+            checked(stream.write_all(&[index as u8]));
             stream
         });
         let port = Port {
@@ -194,6 +243,6 @@ fn rolling_series_preserves_signed_history_and_rechecks_after_reopen() {
             calls: 0,
             steps: 0,
         };
-        assert!(digests.insert(replay(port, index)));
+        assert!(digests.insert(replay(port, first + index)));
     }
 }

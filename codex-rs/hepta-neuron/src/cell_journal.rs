@@ -80,6 +80,10 @@ pub use temporal_use_history::CellTemporalMemUseV1;
 #[path = "cell_temporal_forecast.rs"]
 mod temporal_forecast;
 pub use temporal_forecast::CellTemporalForecastPlanV1;
+#[path = "cell_temporal_readout.rs"]
+mod temporal_readout;
+pub use temporal_readout::CellTemporalReadoutNativeV1;
+pub use temporal_readout::CellTemporalReadoutV1;
 
 #[path = "cell_split_profile.rs"]
 mod split;

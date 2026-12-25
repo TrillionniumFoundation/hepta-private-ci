@@ -2,6 +2,8 @@
 //! register is an internal prediction target, never an independent effect.
 //! Callers choose the training interval, but do not supply labels or features.
 
+use super::temporal_readout::Observation;
+use super::temporal_readout::choose;
 use super::*;
 use crate::CellTemporalForecastNativeV1;
 use crate::FrozenTemporalCreditProposalV1;
@@ -67,7 +69,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         plan: CellTemporalForecastPlanV1,
         arm: TemporalCreditArmV1,
     ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
-        self.preview_with_port(inputs, plan, arm, /*native*/ None)
+        self.forecast_rows(inputs, plan, arm, /*native*/ None)
+            .map(|(credit, _)| credit)
     }
 
     /// Additionally check all eligible contributions and the final projection
@@ -79,16 +82,46 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         arm: TemporalCreditArmV1,
         port: &mut impl CellTemporalForecastNativeV1,
     ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
-        self.preview_with_port(inputs, plan, arm, Some(port))
+        self.forecast_rows(inputs, plan, arm, Some(port))
+            .map(|(credit, _)| credit)
     }
 
-    fn preview_with_port(
+    /// Fit the correction magnitude on the eligible training rows only.
+    /// This does not certify the choice of interval or authorize adoption.
+    pub fn fit_temporal_readout(
+        &mut self,
+        inputs: &[&CellStepInputV1],
+        plan: CellTemporalForecastPlanV1,
+    ) -> Result<CellTemporalReadoutV1, CellExecutionError> {
+        let (proposal, rows) = self.forecast_rows(
+            inputs,
+            plan,
+            TemporalCreditArmV1::Routed,
+            /*native*/ None,
+        )?;
+        choose(proposal, &rows, /*port*/ None)
+    }
+
+    /// Also require native agreement for credit, final projection, and
+    /// every position scored by the discrete search. Never silently retry.
+    pub fn fit_temporal_readout_native(
+        &mut self,
+        inputs: &[&CellStepInputV1],
+        plan: CellTemporalForecastPlanV1,
+        port: &mut (impl CellTemporalForecastNativeV1 + CellTemporalReadoutNativeV1),
+    ) -> Result<CellTemporalReadoutV1, CellExecutionError> {
+        let (proposal, rows) =
+            self.forecast_rows(inputs, plan, TemporalCreditArmV1::Routed, Some(port))?;
+        choose(proposal, &rows, Some(port))
+    }
+
+    fn forecast_rows(
         &mut self,
         inputs: &[&CellStepInputV1],
         plan: CellTemporalForecastPlanV1,
         arm: TemporalCreditArmV1,
         native: Option<&mut dyn CellTemporalForecastNativeV1>,
-    ) -> Result<FrozenTemporalCreditProposalV1, CellExecutionError> {
+    ) -> Result<(FrozenTemporalCreditProposalV1, Vec<Observation>), CellExecutionError> {
         self.require_healthy()?;
         if inputs.len() > 64 {
             return Err(CellExecutionError::CapacityExceeded);
@@ -126,6 +159,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
             decay_q24: plan.decay_per_frame_q24,
             trust_region: plan.trust_region,
         };
+        let mut rows = Vec::with_capacity(history.len() - 1);
         let mut actions = Vec::with_capacity(history.len());
         let mut feedback = Vec::with_capacity(history.len() - 1);
         for (i, current) in history.iter().enumerate() {
@@ -163,6 +197,20 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
             if let Some(next) = history.get(i + 1) {
                 following(current, next)?;
                 let target = next.write.after.checkpoint.registers()?[1];
+                let residual = i64::from(target.value_q24)
+                    .checked_sub(predicted)
+                    .ok_or(CellExecutionError::InvalidInput)?;
+                let lag = next
+                    .commit_anchor
+                    .sequence
+                    .checked_sub(action.sequence)
+                    .ok_or(CellExecutionError::OperationConflict)?;
+                if lag <= contract.maximum_feedback_lag {
+                    rows.push(Observation {
+                        features: [register / 8, trace / 8],
+                        residual,
+                    });
+                }
                 // Negative gradient at zero of half the squared residual
                 // (prediction/16 + beta.dot(features/8) - next_value/16).
                 // Both projections truncate toward zero in Q24 before credit.
@@ -176,7 +224,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
                     generation: contract.generation,
                     available_sequence: next.commit_anchor.sequence,
                     split: plan.split,
-                    modulator_q24: vec![(i64::from(target.value_q24) - predicted) / 16],
+                    modulator_q24: vec![residual / 16],
                 });
             }
             actions.push(action);
@@ -193,6 +241,6 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
                 port, &actions, &feedback, contract, &proposal,
             )?;
         }
-        Ok(proposal)
+        Ok((proposal, rows))
     }
 }
