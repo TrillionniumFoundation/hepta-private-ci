@@ -780,3 +780,23 @@ python3 shield_round.py
 python3 shield_live.py dev "$DEBIT"
 python3 verify_shield.py
 ~~~
+
+## 38　匿名汇总特征与等额分配
+
+使用前述 GRID_ROOT 的训练、调参缓存，指纹见各次的 source 记录。公开资料采用 Cooke 等人 [GRID](https://doi.org/10.5281/zenodo.3625687) 的 CC BY 4.0 许可。所有打包脚本只写入私有数据目录。公开检查在当前目录执行。
+
+~~~
+python3 verify_pooled.py
+python3 verify_pooled_feedback.py
+python3 verify_timing_value.py
+~~~
+
+在新的工作副本和私有暂存目录复跑时保留三次原始回执、评分和程序摘要用于比对。先构造 pooled_public.py，再接入反馈和等额求值部分。构造脚本会在工作副本重写各自的 source 记录，逐项比对程序和数据指纹。
+
+~~~
+python3 pooled_data.py
+python3 pooled_prepare.py
+python3 timing_prepare.py
+~~~
+
+前两个程序各自放在独立空目录，由授权的 T4 运行环境调用。分别运行 python3 pooled_public.py 和 python3 pooled_feedback_public.py，结果都以排他创建方式写至各自的 results.json。收集后比对相同数组摘要、训练批次哈希、设备、参数和统计量。保持私有运行文件在授权环境内。第三次运行没有 GPU 成果，在新的工作副本将原 timing-cpu.json 另行留存，再用 python3 timing_cpu.py 调用上述 timing_public.py。两条本地求值路径在同一权重上比较。重跑会改变时间、运行时回执或舍入差异。原始文件和新运行分开保存。
