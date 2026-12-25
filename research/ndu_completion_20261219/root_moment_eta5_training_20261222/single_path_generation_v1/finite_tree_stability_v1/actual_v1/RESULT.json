@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.canonical-law.stability-margin-hand-replay.v1",
+  "original_review_blob": "fd55c42bb2e750860fbcf0fa47f730ec73597a36",
+  "original_pixel_id": 446,
+  "original_pixel_index": 346,
+  "gamma": {
+    "numerator": "13312691511326170770421377013403954898276410958139514862897117710518561604152375463",
+    "denominator": "66749594872528440074844428317798503581334516323645399060845050244444366430645017188217565216768"
+  },
+  "old_tree_quantization_bound": {
+    "numerator": "63",
+    "denominator": "9007199254740992"
+  },
+  "sharp_tree_quantization_bound": {
+    "numerator": "49",
+    "denominator": "9007199254740992"
+  },
+  "saved_pixel_range_upper": {
+    "numerator": "2500000000001",
+    "denominator": "2500000000000"
+  },
+  "two_Q52_profiles_and_two_policies_quantization_only": {
+    "numerator": "122500000000049",
+    "denominator": "5629499534213120000000000000"
+  },
+  "remaining_required_budget_for_all_other_terms": {
+    "numerator": "14477777763589716084767023217422871670398697116756927563612186839146942045380249235938377267",
+    "denominator": "81481439053379443450737827536375126442058735746637450025445617974175251990533468247335895040000000000000"
+  },
+  "one_ULP_counterexample": {
+    "old_words": [
+      "0x1.0000000000000p-2",
+      "0x1.8000000000000p-1",
+      "0x0.0p+0"
+    ],
+    "new_words": [
+      "0x1.0000000000001p-2",
+      "0x1.8000000000000p-1",
+      "0x0.0p+0"
+    ],
+    "old_counts": [
+      "1125899906842624",
+      "3377699720527872",
+      "0"
+    ],
+    "new_counts": [
+      "1125899906842625",
+      "3377699720527871",
+      "0"
+    ],
+    "TV": {
+      "numerator": "1",
+      "denominator": "4503599627370496"
+    }
+  },
+  "unknown_terms": {
+    "batch_to_single_all_P_C_nodes": null,
+    "all_P_C_output_difference": null,
+    "saved_scorer_residual": null,
+    "extra_root_and_sampler_cost": null,
+    "decoder_and_delivery_cost": null
+  },
+  "gamma_transferred_to_new_physical_model": false,
+  "scope": "Exact saved-fraction arithmetic only; no new model result or accuracy qualification."
+}
