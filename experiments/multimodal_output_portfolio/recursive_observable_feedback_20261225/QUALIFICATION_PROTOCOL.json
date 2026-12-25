@@ -1,0 +1,38 @@
+{
+  "profile": "hepta.finite-recursive-feedback.v1",
+  "entry_point": "verify_recursive_feedback.py",
+  "runtime": "Python 3.10+ standard library",
+  "decimal_precision": 70,
+  "budgets": [
+    1,
+    2,
+    3
+  ],
+  "priors": [
+    "1/5",
+    "1/2",
+    "4/5"
+  ],
+  "signal_accuracies": [
+    "1/2",
+    "4/5",
+    "1"
+  ],
+  "preferences": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "preference_transition_modes": [
+    "fixed",
+    "endogenous"
+  ],
+  "configurations": 162,
+  "complete_visible_policies_evaluated": 2484,
+  "root_independent_point_mass_cases": 36,
+  "root_independent_precision": 80,
+  "target_sampled_once": true,
+  "general_continuous_FBSDE_solver": false,
+  "natural_media_or_training": false,
+  "independent_review_completed": true
+}
