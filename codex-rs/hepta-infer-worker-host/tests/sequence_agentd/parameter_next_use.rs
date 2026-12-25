@@ -1,5 +1,6 @@
-//! Real ordinary Reader computation under fixture owners and independent keys.
+//! Real ordinary Reader computation under durable fixture owners and keys.
 //! No retained MEM candidate, deployed issuer, V3 qualification or RSI claim.
+//! Both parameter and target owner reopen are in this same test process.
 use super::*;
 use codex_hepta_infer_worker_host::AgentdSequenceParameterStageOwnersV1;
 use codex_hepta_infer_worker_host::PreparedSequenceParameterCellV1;
@@ -51,23 +52,25 @@ impl AgentdCellScoringPortV1 for Observer {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn selected_parameter_next_use_commits_and_replays_once() -> issuer::Result<()> {
+async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issuer::Result<()> {
     let directory = tempfile::tempdir()?;
     let expiry = wall_clock_ms().expect("actual wall clock") + 60_000;
     let (template, _) = signed::signed_fixture();
     let parameter_path = directory.path().join("parameter-artifacts");
-    let parameters = owned::OwnedParameters::new(&parameter_path, &template, expiry)?;
+    let parameter_owner_path = directory.path().join("parameter-owner");
+    let mut parameters = owned::OwnedParameters::new(&parameter_path, &parameter_owner_path, &template, expiry)?;
     let mut target = parameters.origin_scope.clone();
     target.run_id = template.request.run_id.clone();
     assert_ne!(target.run_id, parameters.origin_scope.run_id);
     // Sign once for this target; cold replay retains these exact selection bytes.
     let selection = parameters.select(&parameter_path, target.clone())?;
-    let original_parameter_head = parameters
-        .owners
-        .parameters
-        .lock()
-        .expect("original parameter owner")
-        .head_digest();
+    let (original_parameter_head, parameter_anchor) = {
+        let mut owner = parameters.parameters.lock().expect("original durable parameter owner");
+        let head = owner.owner().expect("original current core").head_digest();
+        let anchor = owner.current_anchor().expect("original witness").expect("acknowledged seed");
+        (head, anchor)
+    };
+    let parameter_files = parameter_bytes(&parameter_owner_path)?;
     let captured = Arc::new(Mutex::new(Vec::new()));
     let observed = Arc::new(Mutex::new(Vec::new()));
     let mut previous_context = None;
@@ -75,6 +78,13 @@ async fn selected_parameter_next_use_commits_and_replays_once() -> issuer::Resul
     let mut previous_policy = None;
     let record = live_record(&fixture());
     for attempt in 0..2 {
+        if attempt == 1 {
+            // Prior stages/readers were dropped at the loop boundary. Reopen
+            // the same parameter journal/witness using the original retained
+            // anchor; preserve the receipt, source bytes and signed selection.
+            parameters = parameters.reopen_parameters(&parameter_owner_path, parameter_anchor)?;
+            assert_eq!(parameter_bytes(&parameter_owner_path)?, parameter_files);
+        }
         let (value, trust) = signed::signed_fixture();
         let authority = directory.path().join("authority.json");
         write_authority_file(
@@ -252,14 +262,14 @@ async fn selected_parameter_next_use_commits_and_replays_once() -> issuer::Resul
             .completed_execution_count(),
             1
         );
-        let owner = parameters
-            .owners
-            .parameters
-            .lock()
-            .expect("original parameter owner");
+        let mut journal = parameters.parameters.lock().expect("original durable parameter owner");
+        let owner = journal.owner().expect("same current recovered core");
         assert_eq!(owner.head_digest(), original_parameter_head);
         assert_eq!(owner.current(), Some(&parameters.bundle));
         assert_eq!(owner.records().len(), 1);
+        assert_eq!(journal.current_anchor().expect("same witness"), Some(parameter_anchor));
+        drop(journal);
+        assert_eq!(parameter_bytes(&parameter_owner_path)?, parameter_files);
         previous_files = Some(original_bytes(directory.path()));
         previous_context = Some(context);
         previous_policy = Some(policy);
@@ -276,4 +286,8 @@ async fn selected_parameter_next_use_commits_and_replays_once() -> issuer::Resul
         ]
     );
     Ok(())
+}
+
+fn parameter_bytes(path: &std::path::Path) -> issuer::Result<[Vec<u8>; 2]> {
+    Ok([std::fs::read(path.join("journal"))?, std::fs::read(path.join("witness"))?])
 }
