@@ -280,7 +280,10 @@ def forecast_tensors(
         action not in {"PREPARE_ROI", "READ_ROI", "STOP"} and "READ_ROI" in legal
     )
     following_legal = tuple(
-        a for a in ACTIONS if (read_follows if a == "READ_ROI" else a in legal)
+        a
+        for a in ACTIONS
+        if (read_follows if a == "READ_ROI" else a in legal)
+        and not (a == "WRITE_TEXT" and action == "WRITE_TEXT")
     )
     if action == "STOP" or step + 1 >= 8:
         following_legal = ("STOP",)

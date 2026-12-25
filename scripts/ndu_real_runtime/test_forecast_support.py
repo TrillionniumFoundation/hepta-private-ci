@@ -93,6 +93,65 @@ class ForecastSupportTests(unittest.TestCase):
             _, following = self.forecast_both(x, legal, action, step=step)
             self.assertEqual(following, ("STOP",))
 
+    def test_text_commit_consumes_write_permission_in_both_planners(self):
+        packet = {
+            "requirements": {"image": True},
+            "initial_delivery": {"image": None},
+        }
+        host_state = {
+            "observation": {"kind": "overview", "bbox": [0, 0, 40, 40]},
+            "prepared_roi": None,
+            "text_committed": False,
+        }
+        legal = public_actions(packet, host_state)
+        host_state["text_committed"] = True
+        expected = public_actions(packet, host_state)
+        for mode in ("reset", "persistent"):
+            with self.subTest(memory_mode=mode):
+                x = torch.zeros(STATE_WIDTH)
+                plan = ControlPlan(particles=2, memory_mode=mode)
+                predictor = FittedPredictor(self.model, memory_mode=mode)
+                rows = predictor.forecast(
+                    PublicState(tuple(x.tolist()), 100.0, 1, legal),
+                    "WRITE_TEXT",
+                    plan.particles,
+                    forecast_seed(self.seed, 1, "WRITE_TEXT"),
+                )
+                following = rows[0].legal_actions
+                self.assertEqual([row.legal_actions for row in rows], [expected] * 2)
+                self.assertIn("STOP", following)
+                self.assertIn("PREPARE_ROI", following)
+                self.assertIn("RENDER_IMAGE", following)
+                self.assertEqual(rows[0].next_features[CONTENT_WIDTH + 4], 1.0)
+                differentiable = DifferentiablePlanner(
+                    self.model, plan, self.seed
+                ).forecast(x, "WRITE_TEXT", 1, x.new_tensor(100.0), legal)
+                self.assertEqual(differentiable[2], expected)
+                torch.testing.assert_close(
+                    torch.tensor([row.next_features for row in rows]),
+                    differentiable[0],
+                )
+                successor = PublicState(rows[0].next_features, 99.0, 2, following)
+                with self.assertRaisesRegex(
+                    ValueError, "outside current public support"
+                ):
+                    predictor.forecast(successor, "WRITE_TEXT", plan.particles, 3)
+                with self.assertRaisesRegex(
+                    ValueError, "outside current public support"
+                ):
+                    DifferentiablePlanner(self.model, plan, self.seed).forecast(
+                        torch.tensor(successor.features),
+                        "WRITE_TEXT",
+                        2,
+                        x.new_tensor(99.0),
+                        following,
+                    )
+                prepared = predictor.forecast(
+                    successor, "PREPARE_ROI", plan.particles, 5
+                )
+                self.assertIn("READ_ROI", prepared[0].legal_actions)
+                self.assertNotIn("WRITE_TEXT", prepared[0].legal_actions)
+
 
 if __name__ == "__main__":
     unittest.main()
