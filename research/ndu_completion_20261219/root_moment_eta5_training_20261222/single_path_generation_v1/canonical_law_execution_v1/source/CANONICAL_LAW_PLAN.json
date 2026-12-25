@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.canonical-single-path-law.fixed-pilot-plan.v1",
+  "status": "frozen_source_only_actual_H_null",
+  "scope": "New finite diagnostic law of the unchanged selected-path v2 operator. Old full-tree word failures remain failures.",
+  "case_order": [
+    "initial_baseline/1059",
+    "initial_baseline/205",
+    "mean600/1059",
+    "mean600/205",
+    "full_root600/1059",
+    "full_root600/205"
+  ],
+  "contexts": [
+    {
+      "identity": 1059,
+      "index": 0,
+      "pin": {
+        "bytes": 1024,
+        "sha256": "2754ea69a439621ada9a805b9ca7a79d779568133ab5aa37255fa90332e6f034"
+      }
+    },
+    {
+      "identity": 205,
+      "index": 1,
+      "pin": {
+        "bytes": 1024,
+        "sha256": "e385deb178104d54cef93b39df7918ef8c2b8171cba46b2d73dae1145609ed4c"
+      }
+    }
+  ],
+  "context_selection": "Same frozen original comparison indices 0 and 1; no labels, targets or future outputs used to choose routes or contexts.",
+  "root_tickets": "Per-policy diagnostic uses degenerate Q32 counts and ticket zero. No randomness or root-mixture physical claim.",
+  "per_case": {
+    "max_generate_calls": 320,
+    "max_internal_nodes": 141,
+    "max_positive_edges": 460,
+    "max_frontier_items": 461,
+    "max_internal_depth": 4,
+    "route_leaves_if_full_support": {
+      "STOP": 10,
+      "T": 100,
+      "TI": 100,
+      "I": 10,
+      "IT": 100
+    },
+    "network_reservation": {
+      "linear_mac": 4638720,
+      "linear_bias_add": 85120,
+      "tanh": 35840,
+      "sigmoid": 40960,
+      "softmax": 8320,
+      "add": 23680,
+      "sub": 62080,
+      "div": 61440,
+      "sort": 6400,
+      "gather": 640,
+      "copy": 327680,
+      "predicates": 6400000,
+      "float_export": 69760,
+      "scalar_flags": 1280,
+      "q52_calls": 1280,
+      "q52_ratio_reserved": 8320,
+      "q52_div_reserved": 8320
+    },
+    "full_support_route_account": {
+      "add": 16440,
+      "copy": 253810,
+      "div": 60480,
+      "float_export": 68570,
+      "gather": 630,
+      "linear_bias_add": 73690,
+      "linear_mac": 4029760,
+      "predicates": 5134370,
+      "q52_calls": 1250,
+      "q52_div_reserved": 8090,
+      "q52_ratio_reserved": 8090,
+      "scalar_flags": 1260,
+      "sigmoid": 33920,
+      "softmax": 8090,
+      "sort": 6300,
+      "sub": 61110,
+      "tanh": 31680
+    },
+    "full_support_account_basis": "Static frozen route arithmetic. Existing 30 observed route vectors agree; not a new execution.",
+    "extra_image_word_exports": 20480,
+    "extra_image_raw_bytes": 163840,
+    "full_support_aux": {
+      "operations": 3454,
+      "frontier_enqueues": 461,
+      "frontier_pops": 461,
+      "prefix_steps_reserved": 3810,
+      "node_observations": 1250,
+      "node_records": 141,
+      "word_checks_reserved": 157620,
+      "image_exports": 20480,
+      "result_leaves": 320,
+      "mass_multiplications_reserved": 1280,
+      "mass_shifts_reserved": 320,
+      "integer_ops_reserved": 568225
+    },
+    "failure_snapshot_max": {
+      "node_records": 141,
+      "leaf_records": 320,
+      "integer_ops_reserved": 4096,
+      "new_network_calls": 0,
+      "new_image_exports": 0
+    },
+    "integer_probability_denominator": "2^208",
+    "largest_mass_integer_bits": 209,
+    "output_json_reservation_bytes": 3145728
+  },
+  "six_cases": {
+    "max_generate_calls": 1920,
+    "network_reservation": {
+      "linear_mac": 27832320,
+      "linear_bias_add": 510720,
+      "tanh": 215040,
+      "sigmoid": 245760,
+      "softmax": 49920,
+      "add": 142080,
+      "sub": 372480,
+      "div": 368640,
+      "sort": 38400,
+      "gather": 3840,
+      "copy": 1966080,
+      "predicates": 38400000,
+      "float_export": 418560,
+      "scalar_flags": 7680,
+      "q52_calls": 7680,
+      "q52_ratio_reserved": 49920,
+      "q52_div_reserved": 49920
+    },
+    "full_support_linear_MAC": 24178560,
+    "extra_image_word_exports": 122880,
+    "extra_image_raw_bytes": 983040,
+    "output_json_reservation_bytes": 18874368,
+    "additional_index_and_result_reservation_bytes": 6291456
+  },
+  "proposed_outer_budget": {
+    "H_seconds": 300,
+    "cooperative_work_seconds": 240,
+    "final_seconds": 280,
+    "memory_bytes": 2147483648,
+    "cpu_percent": 200,
+    "status": "Thin inherited outer supplied separately; Root alone fills authorization and dispatches.",
+    "input_reader": "Eight original NPZs plus closed qualification/capture RESULT+MF and closed negative30 RESULT+MF+COMPARISONS; twice complete reads. Same original Reader/Epoch.",
+    "serialization": "Reserve actual serialized bytes and write/open/fsync/readback calls; at most 3 MiB per law plus work, 6 MiB for the ordinary outer result, and an explicit 32 MiB total including late failure metadata.",
+    "input_and_output_IO_final_counts": {
+      "runtime_payloads": 45,
+      "native_source_files": 47,
+      "ordinary_inputs": 15,
+      "named_double_reads": 126,
+      "read_cap": 192,
+      "byte_cap": 33554432,
+      "output_normal_files": 9,
+      "late_failure_files": 1,
+      "write_attempt_cap": 16,
+      "output_readback_cap": 16
+    },
+    "output_total_bytes": 33554432,
+    "additional_index_and_result_reservation_bytes": 6291456
+  },
+  "fixed_saved_30_comparison": {
+    "original_ref": "a6ad4baf1faf6abfd69644a462a44cc2eb580297",
+    "original_bytes": 1167204,
+    "original_sha256": "a004b9637faed6884f1ce3e598d23fc5878ecaaf7e9ad2576a4ed1c0798699b4",
+    "paths": "Same five original routes per fixed group, IDs/tokens/leaf indices unchanged.",
+    "new_model_calls": 0,
+    "new_full_tree_calls": 0,
+    "rule": "Project the complete new law onto those paths; compare exact words/counts to both the saved previous selected path and the saved previous batch-tree reference. Keep original 8/30 verdict separately; never overwrite it.",
+    "status": "Frozen saved-value consumer; original full-tree is not recomputed.",
+    "consumer": {
+      "blob_sha": "d04bfdc64304d62926f200a423d67df432c54a75",
+      "bytes": 10983,
+      "sha256": "dc46a1825eb9dceebfceafb161fa722e5bb5a452bda1924c1f83aa269685bf4b"
+    },
+    "compared_fields": [
+      "route/token/leaf",
+      "64 image words",
+      "96-word actor features",
+      "node probability words",
+      "node Q52 counts",
+      "exact Q52 leaf mass"
+    ],
+    "old_soft_mass_gate": "Preserved in original data but not recomputed or included in new projected-field acceptance.",
+    "caps": {
+      "groups": 6,
+      "paths": 30,
+      "word_pairs": 20000,
+      "character_checks_reserved": 1280000,
+      "scalar_pairs": 5000,
+      "mass_multiplications": 120,
+      "integer_operations_reserved": 150000,
+      "integer_bits": 417
+    },
+    "all_positive_projected_paths_static_work": {
+      "word_pairs": 15492,
+      "character_checks_reserved": 991488,
+      "scalar_pairs": 1584,
+      "mass_multiplications": 120,
+      "integer_operations_reserved": 116797
+    }
+  },
+  "new_training_updates": 0,
+  "new_reverse_calls": 0,
+  "new_full_tree_calls": 0,
+  "new_random_draws": 0,
+  "new_exp": 0,
+  "new_log": 0,
+  "new_CE": 0,
+  "new_LP": 0,
+  "unresolved": {
+    "full_P1078_and_C512_validation": null,
+    "true_physical_unit_pricing": null,
+    "root_ticket_generation_cost": null,
+    "decoder_cost": null,
+    "old_saved_gate_transfer": null,
+    "real_model_law_result": null,
+    "actual_source_runtime_data_admission": null
+  },
+  "next_step": "After the six fixed laws close, evaluate original scorer and certified moments on the new 320-leaf law, recomputing baseline and candidate. P/C expansion is separately fixed and paid.",
+  "core_plan": {
+    "blob_sha": "954dbe1ce6e66fb9193a91a5fa0c1eda748d1615",
+    "bytes": 6218,
+    "sha256": "5d2e0ecb48643f28f696b5b133ce2a68817cb868a8e4d4a727851030028103e6"
+  },
+  "policies": [
+    "initial_baseline",
+    "mean600",
+    "full_root600"
+  ],
+  "input_npzs": {
+    "train": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz",
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    },
+    "cohort": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+    },
+    "initial_generator": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/generator_1103.npz",
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    },
+    "initial_actor": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/actor_1103.npz",
+      "bytes": 13456,
+      "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"
+    },
+    "mean600_generator": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/generator.npz",
+      "bytes": 112482,
+      "sha256": "60d441a453a9c68b4c5f5a9016c9cd64056f336a6d7e24110355024b6887caef"
+    },
+    "mean600_actor": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/actor.npz",
+      "bytes": 7161,
+      "sha256": "30c9e548976938276908b8dc0e1f2e7e273f59be3e6655d3c0b411d84477f821"
+    },
+    "full_root600_generator": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/generator.npz",
+      "bytes": 112435,
+      "sha256": "c2bc4ccf0b19bbf11fb706d0feb8343da522d5b3c21059c1fd41a01703cc5f32"
+    },
+    "full_root600_actor": {
+      "path": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/actor.npz",
+      "bytes": 7149,
+      "sha256": "f863bd7d0785acc540621bf77c323fd1cc0990462a2e3c187809c0bc4d71724c"
+    }
+  },
+  "acceptance_scope": {
+    "selected_saved_fields_30_required": true,
+    "old_batch_reference_equality_required": false,
+    "old_strict_8_of_30_changed": false,
+    "global_or_P_C_guarantee": false,
+    "new_NDU_reward_or_CE_computed": false,
+    "actual_full_physical_budget_proved": false,
+    "require_six_new_laws_complete": true
+  }
+}
