@@ -1,0 +1,201 @@
+{
+  "base": "e4522dc575ebddcadbc98e17f74ce202b5aa1e90",
+  "candidate": "cc0502060516f976ca73a1e1383656e057af362e",
+  "after": {
+    "codex-rs/hepta-neuron/src/cell_forecast_native_tests.rs": "f05fa23b2654aca3520b2d2be2b3ec49b786599733d7fc60ba29ca520d75f76e",
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "b7ed17e198edd9d765974079dfdc8408154ab413b8e0928bf1d290ffff5e844b",
+    "codex-rs/hepta-neuron/src/cell_paired_forecast_tests.rs": "adf079bcbb885ed100d5d97a7eb52dfe0f7b1276f2874a4c24bf4ecabb56e163",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast.rs": "bc5f23e383b4eae8ff3b33a8b12db6148b4f524c7e10cea3100fc596f9f60e4a",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast_tests.rs": "de9e35b5cc4cd84936aa733585855accdbd5b49c3194e4a28bb992580ed32e6f",
+    "codex-rs/hepta-neuron/src/lib.rs": "7bd27393aa68d00d7d61076cce366feca06852f2ce03915c72fe6759f3e30398",
+    "codex-rs/hepta-neuron/src/plasticity.rs": "5704eb5fff5701205b63e090ceb974ebe3c1c529b47dcd7fd44c9aee5be42ea8",
+    "codex-rs/hepta-neuron/src/plasticity/forecast_native.rs": "1d264da8c85e930e5a6b5b8852ea752d33044ff5cc636d1456e46e2eecc7b25e",
+    "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs": "6e0c2acb69111c6a18e26bb443d34ffb018ca22021391728a71ee29ccababa37"
+  },
+  "before": {
+    "codex-rs/hepta-neuron/src/cell_forecast_native_tests.rs": "f4d717382bd368dd7c29eae27e99979e5210b49d7cd6a48c95b49f9f183a6de6",
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "dd75d6ccb2433b3d8e9543f2cb6fb3bf93c094fb1f6f6fca6b004ca2c7f11098",
+    "codex-rs/hepta-neuron/src/cell_paired_forecast_tests.rs": "0e290e1781dd840fbdb7a761fdb4489aac4bb63babe4ddf69033b7d4725e1fdd",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast.rs": "9b236642d9ca681d77552d42c3c4966a73056113c4e4dc891d671d2c1f91ee00",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast_tests.rs": "de9e35b5cc4cd84936aa733585855accdbd5b49c3194e4a28bb992580ed32e6f",
+    "codex-rs/hepta-neuron/src/lib.rs": "e33ab5b1619c791a10f381aaf9ad2b5c254afb6fdca2a032fef2340c58e05c0b",
+    "codex-rs/hepta-neuron/src/plasticity.rs": "5704eb5fff5701205b63e090ceb974ebe3c1c529b47dcd7fd44c9aee5be42ea8",
+    "codex-rs/hepta-neuron/src/plasticity/forecast_native.rs": "5c2bfe8704f887bf9bcd801b6e3e166362934d01977ca421db088af001518057",
+    "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs": "7abef73d2676496f1861a5d1c01b641fca220ce1aee0fe905ce8a36864a82e08"
+  },
+  "fix": 0,
+  "fmt": 0,
+  "inter": {
+    "codex-rs/hepta-neuron/src/cell_forecast_native_tests.rs": "f4d717382bd368dd7c29eae27e99979e5210b49d7cd6a48c95b49f9f183a6de6",
+    "codex-rs/hepta-neuron/src/cell_forecast_socket_tests.rs": "dd75d6ccb2433b3d8e9543f2cb6fb3bf93c094fb1f6f6fca6b004ca2c7f11098",
+    "codex-rs/hepta-neuron/src/cell_paired_forecast_tests.rs": "0e290e1781dd840fbdb7a761fdb4489aac4bb63babe4ddf69033b7d4725e1fdd",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast.rs": "9b236642d9ca681d77552d42c3c4966a73056113c4e4dc891d671d2c1f91ee00",
+    "codex-rs/hepta-neuron/src/cell_temporal_forecast_tests.rs": "de9e35b5cc4cd84936aa733585855accdbd5b49c3194e4a28bb992580ed32e6f",
+    "codex-rs/hepta-neuron/src/lib.rs": "e33ab5b1619c791a10f381aaf9ad2b5c254afb6fdca2a032fef2340c58e05c0b",
+    "codex-rs/hepta-neuron/src/plasticity.rs": "5704eb5fff5701205b63e090ceb974ebe3c1c529b47dcd7fd44c9aee5be42ea8",
+    "codex-rs/hepta-neuron/src/plasticity/forecast_native.rs": "5c2bfe8704f887bf9bcd801b6e3e166362934d01977ca421db088af001518057",
+    "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs": "7abef73d2676496f1861a5d1c01b641fca220ce1aee0fe905ce8a36864a82e08"
+  },
+  "logs": {
+    "natA": {
+      "sha256": "b45aaa127c194a32659c25d046ba65428636733e4b48773178757c9f64e7ed10",
+      "bytes": 178035,
+      "summary": "[  23.066s] 969 tests run: 969 passed, 8 skipped",
+      "passed": {
+        "codex-hepta-agentd": 340,
+        "codex-hepta-neuron": 439,
+        "codex-hepta-learning-artifacts": 190
+      },
+      "native_passed": true,
+      "native_failed": false
+    },
+    "nativeProofA": {
+      "sha256": "744123c3067a7e4fd5b9c41048fb71e6725d48980ea312237268b29a48a1c57e",
+      "bytes": 177580,
+      "summary": "[  24.480s] 969 tests run: 969 passed, 8 skipped",
+      "passed": {
+        "codex-hepta-agentd": 340,
+        "codex-hepta-neuron": 439,
+        "codex-hepta-learning-artifacts": 190
+      },
+      "native_passed": true,
+      "native_failed": false
+    },
+    "natForecast_fix": {
+      "sha256": "72cc9cdd2def12de24236b9c2458dce7f9bb7082255a6e65684c62076ca44a9c",
+      "bytes": 3349
+    },
+    "natForecast_fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "preformat": {
+    "baseline": {
+      "code": {
+        "agentd_hia.py": "0918eae60cf62a4c6e1148ad6ebdd4a89bc239c79dcfa8aa927a4cf55d584d3b",
+        "candidate_host.py": "9f2312735a36e1292bdf5bd5e5a2f6bbf8acefb72551440753a29649ce2f5854",
+        "candidate_peer.py": "9e169730943f839fbf53b1d63109ed243edcd3fc2db6b3804d1e09227fbe8160",
+        "pair_peer.py": "cc584b79690e92cd5b4d45b35182fdf823b41a6576ffe70d73385326b5c48312",
+        "price_peer.py": "c5c2f7e2ed9aecd34f5f0a8a128950da601f77fc498c6aa87115797cb71d4d42"
+      },
+      "detail_digest": "35d0ee9f73005a0d97d534fa8b828d117658f947a61823a8f9440197c515e9a9",
+      "fixture": true,
+      "loaded": 21,
+      "modes": {
+        "dynamic": {
+          "bought": 36,
+          "calls": {
+            "batch_cost": 475,
+            "control": 14,
+            "local_credit": 64,
+            "perceive": 251,
+            "predict": 640,
+            "rank_guard": 155,
+            "read_gate": 84,
+            "remember": 167,
+            "verify": 2
+          },
+          "paid": 487,
+          "rounds": 76,
+          "tasks": 84,
+          "wire": 1619
+        },
+        "fixed": {
+          "bought": 36,
+          "calls": {
+            "batch_cost": 475,
+            "control": 14,
+            "local_credit": 64,
+            "perceive": 251,
+            "predict": 640,
+            "rank_guard": 130,
+            "read_gate": 84,
+            "remember": 167,
+            "verify": 2
+          },
+          "paid": 515,
+          "rounds": 51,
+          "tasks": 84,
+          "wire": 1622
+        },
+        "full": {
+          "bought": 36,
+          "calls": {
+            "batch_cost": 475,
+            "control": 14,
+            "local_credit": 64,
+            "perceive": 251,
+            "predict": 640,
+            "rank_guard": 112,
+            "read_gate": 84,
+            "remember": 167,
+            "verify": 2
+          },
+          "paid": 560,
+          "rounds": 36,
+          "tasks": 84,
+          "wire": 1652
+        }
+      },
+      "orders": "b52a60b24705b94fc7b921dfa570d03e5b04d3faacfd4d32f031ce964e8a2978",
+      "package": "57c57185b3f57bd2cdd6ce5edbd71772c4aa33eaf0257f052b721b729131823e",
+      "pair": [
+        {
+          "exchange": "52f5ece924838084cb3db0a6ee0b73cffd9007cb38e3edca00cde45e92b57d54",
+          "register": 5,
+          "stage": 0,
+          "trace": 0
+        },
+        {
+          "exchange": "23972fde58fc0907b2c69e6a8e1e5f2c07a7ab14542f630717cdc543aa0c0691",
+          "register": 4,
+          "stage": 1,
+          "trace": 2
+        },
+        {
+          "exchange": "5458af63b9776c052f7bed68a77ce37b6823de97f4e9421b1554338d662a37ca",
+          "register": 15,
+          "stage": 2,
+          "trace": 0
+        },
+        {
+          "exchange": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "register": 0,
+          "stage": 3,
+          "trace": 0
+        }
+      ],
+      "predictions": "88fd13be5051539c2ab782e16d61bdd434a26effad1f4e686a2e674d929a5a8b",
+      "production": false,
+      "scores": {
+        "evaluate": 10,
+        "evaluate_accept": 5,
+        "evaluate_ties": 3,
+        "predict": 18,
+        "predict_accept": 15,
+        "predict_ties": 0,
+        "recover": 5,
+        "recover_accept": 4,
+        "recover_ties": 0
+      },
+      "shadow_checks": 2,
+      "text": 57894
+    },
+    "code": "bd0a60007c50ba8db2d8d1495712844382e0dc654e922b663eabb6496533edfa",
+    "credit": {
+      "1": {
+        "digest": "2432ff98b10976f9212ba6b4946e185631b1d988168cc62207a523046de7dfb9",
+        "project": 4,
+        "step": 3
+      },
+      "2": {
+        "digest": "007a78a7dfecb0803fe2d87628ae1dd3b2e6bcd49a2cf7bf84242a247e7f5080",
+        "project": 8,
+        "step": 56
+      }
+    },
+    "image": "a2b12628f5833af6bb76fd229ee59afc39b44b77b29c19adaa57a93ccdd08854",
+    "manifest": "8164d1dba2f179abd71b1915a989eace34db358f906ef95c64466dffe04b0d19"
+  }
+}
