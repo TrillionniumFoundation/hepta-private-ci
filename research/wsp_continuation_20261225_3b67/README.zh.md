@@ -145,3 +145,14 @@ RN64为960 Core+960 native观察；完整新事务q2为146 owned/4 Core/150 nati
 | [新world有限样本推导](FRESH_WORLD_NDU_CONFIDENCE.zh.md) | 共同η、paired功能差、3,030坐标与pooled交叉项的连接 | 新seed、world、真实候选和质量确认 |
 
 原Colab事件任务的输入包上传超时及UNKNOWN状态保留，正在核完整来源与正式恢复合同。旧Direct/Adam独立TEST失败、Pocket4无新forward收益的结论不变。合成资格不记为真实候选成功。
+
+## 第24节：真实事件扫描与共享偏置候选
+
+128个TRAIN世界的完整887区间事件扫描已完成，严格legal-action wire修复通过15方法/72调用及真实首world结构回归。预先固定R=1的半径选择产生真实32字节候选，TRAIN J从−0.13276769到−0.13108025；风险与调用下降，平均收益也下降，完整模型和独立留出验证继续。新留出入口16方法/40顶层合成资格已经在目标环境通过。
+
+- [原失败、CPU600来源与事件扫描](milestone24_evidence/README.zh.md)
+- [真实动作索引wire与语义合同](WSP_ACTION_SCHEMA_AND_SEMANTICS.zh.md)
+- [共享头可实现性、最小修改与预算下界](SHARED_HEAD_REALIZABILITY.zh.md)
+- [完整研究报告第24节](Hepta_WSP_Research_20261225_ZH.md)
+
+新候选与其机器实现、统计质量分别验证；已保存不利结果保持原样。
