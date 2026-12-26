@@ -24,3 +24,53 @@
       "bytes": 10723,
       "sha256": "6e5268016da2712c85b22a4cfc08aed42335c6e156d35e71805e1c09b07d724b",
       "full_readback_equal": true
+    },
+    {
+      "relative": "EVIDENCE.json",
+      "blob_sha": "e11d3a940243cd01459c48102fdc5c3d00a5da65",
+      "bytes": 13881,
+      "sha256": "e493a4c767ce64b4012f8249013937ed8c1782f9666e5bb2d83cbdfe2191f083",
+      "full_readback_equal": true
+    }
+  ],
+  "counts": {
+    "payloads": 2,
+    "payload_bytes": 24604,
+    "fetched_source_and_metadata_objects": 28,
+    "host_calls": 0,
+    "compiler_calls": 0,
+    "model_calls": 0,
+    "qualification_calls": 0,
+    "downloads": 0,
+    "normal_ref_writes": 0
+  },
+  "findings": [
+    "Recorded /dev/shm mount has no noexec; no claim of fresh execution qualification.",
+    "Latest tmpfs availability leaves 5,079,736,422 logical B above the unchanged 12 GiB floor after the original preparation payload, before physical metadata allocation.",
+    "Python 1 GiB write cap does not bound Cargo target; complete active root remains sampled at 12 GiB.",
+    "Historical MemAvailable is 7,752,343,552 B, below the original 8 GiB H cap; no reservation, peak RSS, cgroup or tmpfs charge sufficiency proven.",
+    "ROOT-only substitution fails the observer candidate exact allowed_roots and four-field projection contract; explicit two-path qualification policy mapping is required.",
+    "Root requested no large successor package until actual resource gap is resolved; original13 remains open."
+  ],
+  "preserved": {
+    "minimum_free_bytes": 12884901888,
+    "preparation_initial_free_with_full_remaining_write_cap": 13421772800,
+    "H_memory_max_bytes": 8589934592,
+    "original_preparation_H1": true,
+    "scientific_operation_set": "8 pure Rust + 4 ORT + 1 real Cell",
+    "Owner": "f63107c6786ada223029e7ea0a572b5ed796f783"
+  },
+  "future_actuals": {
+    "fresh_storage": null,
+    "compiler_peak": null,
+    "cgroup_memory": null,
+    "tmpfs_source": null,
+    "build": null,
+    "integration": null
+  },
+  "full_readback": {
+    "payloads": true,
+    "manifest": true,
+    "index_after_create_required": true
+  }
+}
