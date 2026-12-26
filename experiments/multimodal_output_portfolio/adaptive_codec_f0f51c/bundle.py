@@ -63,7 +63,9 @@ with tempfile.TemporaryDirectory() as d:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("entry", choices=["qualify", "natural", "learn"])
+    parser.add_argument(
+        "entry", choices=["qualify", "natural", "certificate", "verify_native"]
+    )
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     deps = {
@@ -75,6 +77,13 @@ if __name__ == "__main__":
             "memory_inputs",
             "memory_codec",
         ],
-        "learn": ["qvi_torch", "policy"],
+        "certificate": ["neural_media_codecs", "memory_inputs", "memory_codec"],
+        "verify_native": [
+            "neural_media_codecs",
+            "memory_codec",
+            "memory_inputs",
+            "qvi_torch",
+            "policy",
+        ],
     }
     pack(args.entry, deps[args.entry], args.destination)

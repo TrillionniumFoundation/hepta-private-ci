@@ -1,0 +1,20 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_output_admission
+fn choose(gain:u32,threshold:u32,budget:u32,reserve:u32,fee:u32,valid:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  copy:u8 = const 0
+  generate:u8 = const 1
+  refuse:u8 = const 2
+  accepted:bool = compare.eq(valid,generate)
+  positive:bool = compare.lt(threshold,gain)
+  b:u64 = int.cast(budget) {"mode":"checked"}
+  r:u64 = int.cast(reserve) {"mode":"checked"}
+  f:u64 = int.cast(fee) {"mode":"checked"}
+  need:u64 = int.add.checked(r,f)
+  no_delivery:bool = compare.lt(b,r)
+  over:bool = compare.lt(b,need)
+  preferred:u8 = select(positive,generate,copy)
+  admitted:u8 = select(over,copy,preferred)
+  deliverable:u8 = select(no_delivery,refuse,admitted)
+  result:u8 = select(accepted,deliverable,refuse)
+  ret(result)
+end
