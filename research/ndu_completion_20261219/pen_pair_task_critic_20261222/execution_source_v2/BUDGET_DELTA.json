@@ -4,3 +4,117 @@
   "old_plan_unchanged": true,
   "Root_approved_change": "science 48 MiB / including original Owner outputs 52 MiB; old 40 MiB retained",
   "before": {
+    "science_bytes": 41943040,
+    "metadata_model_bytes": 4194304,
+    "each_artifact_less_than": 4194304,
+    "normal_names": 31,
+    "max_names": 32
+  },
+  "after": {
+    "science_bytes": 50331648,
+    "science_plus_owner_bytes": 54525952,
+    "metadata_and_failure_reservation": 12582912,
+    "RESULT_cap": 6291456,
+    "normal_science_names": 30,
+    "max_science_names": 32,
+    "Owner_files": 8,
+    "Owner_original_files_cap": 4194304,
+    "normal_per_member_cap_sum": 47259232
+  },
+  "unchanged": {
+    "teacher_rows": 1280,
+    "test_rows": 1024,
+    "teacher_shards": 16,
+    "test_shards": 8,
+    "row_cap": 16384,
+    "raw_shard_cap_sum": 37748736,
+    "generator_updates": 0,
+    "candidates": 3,
+    "science_H_seconds": 600,
+    "science_work_seconds": 480,
+    "science_final_seconds": 540,
+    "science_memory_bytes": 2147483648,
+    "science_CPU_percent": 100
+  },
+  "necessary_changes": [
+    "Calibration saved within FIT rather than a seventh normal metadata file.",
+    "Complete actual numerical Epoch/Owner/raw partial observations require explicit metadata room.",
+    "RESULT max 6 MiB is ROG-only; no automatic cloud per-file compatibility.",
+    "Normal per-member cap sum leaves 3,072,416 bytes in the scientific aggregate; per-write shared cap remains authoritative on failure."
+  ],
+  "failure": "No overwrite, replay or cap growth. A late deadline/write cap failure may prevent a later diagnostic file; retain existing prefix and original H failure.",
+  "measurement_status": "New time/memory limits are bounded proposals; no observed sufficiency.",
+  "artifact_retention_v2": {
+    "parent_outer_index": "8d0d7beaf3ebd0cb0e0aa86e9672069548474483",
+    "parent_budget_blob": "0fbfb48679ac5da3a8f00c5dc8b02e7b2e7a6d5d",
+    "purpose": "Remove the science-stage lifetime dependency on Cargo target artifacts without changing scientific calls or Owner.",
+    "arithmetic": {
+      "copies": 2,
+      "copy_total": 16777216,
+      "added_full_read_passes": 3,
+      "added_read_bytes": 50331648,
+      "added_read_calls_max": 57,
+      "added_full_disk_samples": 2,
+      "existing_copy_source_reads_reused": true,
+      "owner_stdout": 35651584,
+      "owner_stderr": 35651584,
+      "owner_receipts": 4194304,
+      "owner_argv": 32768,
+      "owner_stdin": 0,
+      "result": 6291456,
+      "manifest": 65536,
+      "all_evidence_upper": 98664448,
+      "evidence_cap": 100663296,
+      "evidence_margin": 1998848,
+      "python_write_conservative_upper": 261105028,
+      "python_write_cap": 1073741824,
+      "python_write_margin": 812636796,
+      "manifest_entries_normal": 23,
+      "total_evidence_files_normal": 24,
+      "extra_binary_payload_peak_upper": 33554432,
+      "full_python_allocator_or_RSS_bound_claimed": false
+    },
+    "derivation": {
+      "added_read_passes": "For each retained copy: immediate full readback through original materialize, final full copy read, then MANIFEST full read. The initial Cargo artifact full read is reused and its original final read is unchanged.",
+      "normal_read_calls": "With two positive sizes S1+S2<=16 MiB, at most 17 full 1 MiB payload reads plus 2 EOF reads per pass; 3 passes <=57 calls on the fixed blocking regular-file complete-read path. Short reads consume the original global 200000-call gate and do not inherit this normal count.",
+      "extra_full_disk_walks": "One original Meter.sample before each of the two copies. Both consume the unchanged 96-sample cap and work deadline.",
+      "normal_evidence": "34 MiB stdout +34 MiB stderr +4 MiB accepted receipts +32768 B argv +6 MiB RESULT +16 MiB copies +65536 B MANIFEST =98664448 B; original96 MiB cap margin1998848 B.",
+      "normal_member_count": "4 Owner commands x5 files +RESULT +2 retained files =23 MANIFEST members;24 with MANIFEST itself.",
+      "python_write_upper": "2008452 B joined workspace +128 MiB vendor payload +24*1 MiB vendor checksum allowance +1 MiB config allowance +98664448 B evidence =261105028 B; conservatively counts all evidence even where stream writes belong to Owner.",
+      "copy_memory": "Chunks and joined raw bytes may coexist, at most2*S<=32 MiB binary payload. Python objects/allocator and Cargo RSS are not inferred.",
+      "source_change_bytes": 8977,
+      "source_first_last_full_read_delta_bytes": 17954
+    },
+    "failure_scope": [
+      "16 MiB is the aggregate cap for the two new preserved executable payloads, not an observed binary size; larger actual artifacts fail closed.",
+      "The source can retain a partial copy or only one complete copy. The attempt record, original source pin where available, work write record, first error and existing bytes remain; there is no unlink, overwrite, retry or rebuild.",
+      "An original Owner failed receipt can exceed the1 MiB accepted receipt limit before its validator rejects it. Therefore98664448 B is an accepted normal-output bound, not a claim that every failed prefix is pre-write limited to96 MiB.",
+      "The original1 GiB Python-write,8 GiB Reader,200000-call,2 GiB directory meter and all time/memory caps stay authoritative. Additional read/write/copy disk costs are nonzero and can exhaust them.",
+      "No actual RSS, filesystem capacity, compiler time or successful fit within the unchanged limits is asserted."
+    ],
+    "unchanged_profiles": {
+      "build": {
+        "H_seconds": 600,
+        "work_seconds": 540,
+        "final_seconds": 580,
+        "memory_bytes": 8589934592,
+        "cpu_percent": 200
+      },
+      "data": {
+        "H_seconds": 120,
+        "work_seconds": 90,
+        "final_seconds": 110,
+        "memory_bytes": 268435456,
+        "cpu_percent": 100
+      },
+      "science": {
+        "H_seconds": 600,
+        "work_seconds": 480,
+        "final_seconds": 540,
+        "memory_bytes": 2147483648,
+        "cpu_percent": 100
+      }
+    },
+    "science_48_and_52_MiB_unchanged": true
+  }
+}

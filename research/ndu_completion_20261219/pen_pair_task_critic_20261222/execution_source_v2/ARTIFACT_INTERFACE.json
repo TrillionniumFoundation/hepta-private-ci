@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.pen-pair.artifact-interface.v1",
+  "actual": null,
+  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and original source/runtime first/last pins. Execution completion and quality gain remain separate. Artifact retention v2 additionally requires the two independent owned executable files and exact original/copy/manifest joins; old v1 build results cannot satisfy the new source-freeze identity.",
+  "source": "run_pen_pair.py / pen_pair_science.py / pen_pair_verify.py / original pen_pair_critic.py",
+  "data": {
+    "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+    "manifest": "DATA_MANIFEST.json",
+    "entry_result": "ENTRY_RESULT.json",
+    "entry_manifest": "ENTRY_MANIFEST.json",
+    "receipt": "DATA_RECEIPT.json",
+    "data_sha256": "SHA256 of full original DATA_RECEIPT.json bytes; embeds exact split/member provenance",
+    "labels": "LABELS.json, never serialized into native inference stdin",
+    "inference": "INFERENCE.json: critic_fit[512][2][16], baseline_calibration[128][2][16], exposed_test[256][2][16]",
+    "actual_pins": null
+  },
+  "teacher": {
+    "names": [
+      "teacher_00.jsonl",
+      "teacher_01.jsonl",
+      "teacher_02.jsonl",
+      "teacher_03.jsonl",
+      "teacher_04.jsonl",
+      "teacher_05.jsonl",
+      "teacher_06.jsonl",
+      "teacher_07.jsonl",
+      "teacher_08.jsonl",
+      "teacher_09.jsonl",
+      "teacher_10.jsonl",
+      "teacher_11.jsonl",
+      "teacher_12.jsonl",
+      "teacher_13.jsonl",
+      "teacher_14.jsonl",
+      "teacher_15.jsonl"
+    ],
+    "rows_per_shard": 80,
+    "rows_total": 1280,
+    "global_digit_order": "flatten fit512 pairs then calibration128 pairs, pair-left then pair-right",
+    "schema": "hepta.pen-pair.native-row.v1",
+    "fields": [
+      "phase",
+      "index",
+      "input",
+      "receipt"
+    ],
+    "features": "receipt.completed[k].common_four: 96 u32 F32 bit patterns; k order 4,6,8, all equal",
+    "outputs": "receipt.completed[k].logits[10] u32 F32 bits; predicted_class and final_view with original paid operation receipts",
+    "pair_features": "rows[2*i].common_four concatenated with rows[2*i+1].common_four, shape [640,192] little-endian u32",
+    "pair_menu_classes": "menu(8,4)/(6,6)/(4,8) maps prefix indices (2,0)/(1,1)/(0,2)",
+    "actual_pins": null
+  },
+  "FIT": {
+    "name": "FIT.json",
+    "fields": [
+      "fit",
+      "artifact",
+      "calibration_baseline",
+      "calibration_fixed_sums",
+      "calibration_critic_proposals",
+      "calibration_proposals_used_to_refit",
+      "test_model_calls_before_freeze"
+    ],
+    "target_words": "fit.target_words: 3 little-endian binary64 words in hex for 1,fit exp(-2.5),fit exp(-5)",
+    "calibration_proposals": "128 pair/selected/score_words records; no refit",
+    "actual_pin": null
+  },
+  "critic": {
+    "name": "critic.bin",
+    "bytes": 7776,
+    "header": "8-byte PNPCR001 + modelSHA32 + dataReceiptSHA32",
+    "payload": "963 little-endian F64: mean192,scale192,three weights193",
+    "intercept_byte_offsets": [
+      4680,
+      6224,
+      7768
+    ],
+    "fit_attempts": 1,
+    "actual_pin": null
+  },
+  "test": {
+    "names": [
+      "test_00.jsonl",
+      "test_01.jsonl",
+      "test_02.jsonl",
+      "test_03.jsonl",
+      "test_04.jsonl",
+      "test_05.jsonl",
+      "test_06.jsonl",
+      "test_07.jsonl"
+    ],
+    "rows_per_shard": 128,
+    "rows_total": 1024,
+    "order": "for pair0..255, fixed arm0/1/2 then learned arm3",
+    "fields": [
+      "phase",
+      "index",
+      "arm",
+      "input",
+      "receipt"
+    ],
+    "receipt": "common_words[192],selected,estimated_moment_words[3] u64 F64 bits,critic_work[6],latest full original two-child portfolio,output_classes,class_comparisons,first_error,done",
+    "actual_pins": null
+  },
+  "QUALITY": {
+    "name": "QUALITY.json",
+    "schema": "hepta.pen-pair.saved-quality-gate.v1",
+    "fraction_wire": "{numerator: decimal integer string, denominator: positive decimal integer string}",
+    "fields": [
+      "fixed_baseline",
+      "learned_policy",
+      "contexts",
+      "epsilon",
+      "moment_vertices",
+      "worst_moment_delta_upper",
+      "per_output_error_support",
+      "baseline_root_moment",
+      "learned_root_moment",
+      "root_ratio",
+      "root_CE_gain_zero_log_bounds",
+      "quality_passed",
+      "actual_terminal_counts",
+      "actual_test_operations",
+      "per_operation_same_mu_support",
+      "certified_atoms",
+      "learned_choices",
+      "sequential_reference"
+    ],
+    "certified_atoms": "same original Account two calls (-5,2),(-5,1); full counter receipt in RESULT.exp_work",
+    "strict_quality": "all 256 moment upper bounds <0 and both output-error supports <=0 versus the frozen calibration baseline",
+    "cost_fields": "15 operation supports are reported independently; complete_physical_cost_passed stays null",
+    "actual_pin": null
+  },
+  "RESULT": {
+    "schema": "hepta.pen-pair.science-result.v1",
+    "manifest_schema": "hepta.pen-pair.science-manifest.v1",
+    "fields": [
+      "completed",
+      "first_error",
+      "cleanup_errors",
+      "qualification",
+      "teacher",
+      "test",
+      "fit_work",
+      "exp_work",
+      "numerical_epoch",
+      "inputs_before",
+      "inputs_after",
+      "output_work",
+      "work_summary",
+      "quality_passed",
+      "entry"
+    ],
+    "partial_scope": "parsed receipt prefix plus retained failed raw row; original Owner observations may include further drained stdout",
+    "actual_pins": null
+  },
+  "new_model_execution_for_consumers": false,
+  "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance.",
+  "compile": {
+    "schema": "hepta.pen-pair.compile-result.v1",
+    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/RESULT.json",
+    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/MANIFEST.json",
+    "original_artifacts": "artifacts[name] preserves Cargo path, full pin, metadata, compiler_artifact and build_finished; artifacts_after[name] rechecks those originals.",
+    "retained_artifacts": "artifacts[name].execution_artifact and execution_artifacts_after[name] identify the separate copy and exact full pin/metadata; artifact_retention retains reservations, attempts and partial failures.",
+    "names": [
+      "inference",
+      "wire_tests"
+    ],
+    "paths": {
+      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/inference",
+      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/wire_tests"
+    },
+    "manifest_members": [
+      "execution_artifacts/inference",
+      "execution_artifacts/wire_tests"
+    ],
+    "aggregate_bytes_cap": 16777216,
+    "required": "passed=true, complete source/compiler/vendor/original/copy first-last checks, two complete retained attempts, all four original Owner commands closed and all eight tests passed. Root still accepts the full H/EOF/RESULT/MANIFEST independently.",
+    "science_source": "Only the retained inference path/pin from the same new source-freeze build; the native target path is evidence, not the execution dependency.",
+    "actual_pins": null
+  }
+}
