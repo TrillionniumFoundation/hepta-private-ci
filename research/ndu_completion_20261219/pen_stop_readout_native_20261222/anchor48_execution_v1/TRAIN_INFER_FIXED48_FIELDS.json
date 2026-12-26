@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.pen.fixed48.train-infer-binding.v1",
+  "status": "source-only exact consumer-field binding; 0 new fit/model/candidate/H/host/ref",
+  "sources": {
+    "index": {
+      "blob": "5e5ed61d3a2ebb095cb2427901a0b704923c0120",
+      "bytes": 7934,
+      "sha256": "a0db2e7a14ef3442205afbf954cb2d2bf509fcc99b634c470d8e79f954eada83"
+    },
+    "exact_native": [
+      {
+        "name": "hepta-pen-pair-experiment.rs",
+        "blob": "068d8c9a6643b0af2de182d7ef848f8d1334b91c",
+        "bytes": 23095,
+        "sha256": "b475eea48ab2d2cb0767e364539c3ad77565c2cba8092e0a6bad3183d6fbfa29"
+      },
+      {
+        "name": "anchor48_entry.rs",
+        "blob": "8b7f2b3975f1e0fe12ddbb05f12c4c0e764a699d",
+        "bytes": 4982,
+        "sha256": "0fb4b0b9241362f03b8d74d8f37e64eabec549799f72f97303875d8c4a92a4b2"
+      }
+    ],
+    "remaining_core": "Use the six unchanged sources and plan in the index; this binding does not re-audit all core/checkpoint code.",
+    "training_producer": {
+      "blob": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea"
+    },
+    "resource_api": {
+      "blob": "635562abdc96db8c14b37da809784130e1961901",
+      "sha256": "a1406d615258f1a0fb691ec6baa7670c4455b0b7d42a2a7799726028e4011e74"
+    }
+  },
+  "training": {
+    "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "head_contract_sha256": "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479",
+    "fit": "Original fit pairs [0,256), 512 digits, stop4/6/8; three 48-to-10 ridge readouts; lambda=1; intercept unpenalized.",
+    "normalization": "Only the same decoder-fit subset; frozen with coefficients.",
+    "labels": "Original admitted PenDigits labels, not eight-row fixture predictions. No labels in the native request.",
