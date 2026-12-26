@@ -146,3 +146,9 @@ The primary selected-minus-E6 J difference is -0.0116370244, paired pointwise 95
 The four actual local stages used 42.206402698 CPU seconds. The test made 184,884 original prediction calls, including 1,152 uncached qualifications; the statistical unit remains 64 worlds. A separate read-only root audit checked all eight saved checkpoints, 4,321 protected words, exact radii, all 96 reported metrics, all 1,024 per-world call inequalities, selection and rollback, and the four input/output resource chains. It recomputed all 48 metric contrasts using the alternative VaR-plus-excess CVaR formula; the largest bootstrap difference was 4.44e-16. It generated no new worlds and ran no Actor or fitting.
 
 The [full v4 report](BIAS3_V4_RESULTS.zh.md), [all results](bias3_v4/results/RESULT.public.json), [independent audit](bias3_v4/review/V4_RESULT_AUDIT.json), and [native subsystem architecture](WSP_NATIVE_SUBSYSTEM_ARCHITECTURE.zh.md) retain the complete decisions and implementation boundaries. The full private archive contains every original phase bundle, checkpoint and payoff record; its manifest is retained in `bias3_v4/PRIVATE_ARCHIVE_MANIFEST.json`.
+
+## v5：全局 J 与分量不回退规则的预注册比较
+
+`bias3_v5/` 封存同一组五个原三偏置程序的两种选择合同，尚未运行新科学阶段。严格合同保留 v4 所有分量门；J 合同按原全局标量目标选择并报告全部分量。新16个selection与64个test世界、9个逻辑臂、双方各自的研究副本恢复、主要配对比较和统计方法均在测试前固定。原 v1–v4 结果不改。
+
+`pocket48_b_only/` 新增真实 ACT2 缓存的完整两 B 权重可行域证明：PRICE32字节门下仅400对可行F32词，全部不能改变ACT40动作。独立主审以另一舍入实现复核64个逐行区间边界及全部400对，0新模型、HIA或质量调用；私有最小复核包已保存Library。
