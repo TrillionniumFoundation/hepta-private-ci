@@ -12,6 +12,7 @@
 
 #![allow(unsafe_op_in_unsafe_fn)]
 
+mod child_exit;
 mod cwd_junction;
 mod process_observation;
 
@@ -32,7 +33,6 @@ use codex_windows_sandbox::Message;
 use codex_windows_sandbox::OutputPayload;
 use codex_windows_sandbox::OutputStream;
 use codex_windows_sandbox::PipeSpawnHandles;
-use codex_windows_sandbox::RUNNER_TERMINATION_WAIT_MS;
 use codex_windows_sandbox::ResizePayload;
 use codex_windows_sandbox::SpawnReady;
 use codex_windows_sandbox::SpawnRequest;
@@ -701,37 +701,43 @@ pub fn main() -> Result<()> {
     );
 
     let timeout = req.timeout_ms.map(|ms| ms as u32).unwrap_or(INFINITE);
-    let (timed_out, raw_exit) = {
-        // Borrow only this original PI while its owner still holds the handle.
-        let process = unsafe { BorrowedHandle::borrow_raw(pi.hProcess as _) };
-        match observe_process(process, timeout)? {
-            ProcessObservation::Exited(code) => {
-                if let Err(err) = job.preserve_descendants() {
-                    log_note(
-                        &format!("runner failed to preserve descendants after root exit: {err}"),
-                        log_dir,
-                    );
-                }
-                (false, code)
-            }
-            ProcessObservation::Pending => {
-                terminate_job_or_process(&job, pi.hProcess, log_dir);
-                match observe_process(process, RUNNER_TERMINATION_WAIT_MS)? {
-                    ProcessObservation::Exited(code) => (true, code),
-                    ProcessObservation::Pending => {
+    // Borrow only this original PI while its owner still holds the handle.
+    let process = unsafe { BorrowedHandle::borrow_raw(pi.hProcess as _) };
+    let observing_termination = std::cell::Cell::new(false);
+    let observed_exit = child_exit::observe_command_exit(
+        timeout,
+        |wait_ms| {
+            Ok(match observe_process(process, wait_ms)? {
+                ProcessObservation::Exited(code) => child_exit::NativeChildState::Exited(code as i32),
+                ProcessObservation::Pending => {
+                    if observing_termination.get() {
                         log_note(
                             "runner root process did not exit after termination",
                             log_dir,
                         );
-                        anyhow::bail!("runner root process did not exit after termination");
                     }
+                    child_exit::NativeChildState::Pending
                 }
-            }
-        }
-    };
-
+            })
+        },
+        || {
+            observing_termination.set(true);
+            terminate_job_or_process(&job, pi.hProcess, log_dir);
+        },
+    )?;
     // Keep the timeout UI code distinct from the actual observed root exit.
-    let exit_code = if timed_out { 128 + 64 } else { raw_exit as i32 };
+    let (timed_out, exit_code) = match observed_exit {
+        child_exit::CommandExit::Normal(code) => {
+            if let Err(err) = job.preserve_descendants() {
+                log_note(
+                    &format!("runner failed to preserve descendants after root exit: {err}"),
+                    log_dir,
+                );
+            }
+            (false, code)
+        }
+        child_exit::CommandExit::TimedOut => (true, 128 + 64),
+    };
     unsafe {
         if pi.hThread != 0 {
             CloseHandle(pi.hThread);

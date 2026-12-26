@@ -3,11 +3,6 @@ use std::io;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::BorrowedHandle;
 use windows_sys::Win32::Foundation::HANDLE;
-use windows_sys::Win32::Foundation::WAIT_FAILED;
-use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
-use windows_sys::Win32::Foundation::WAIT_TIMEOUT;
-use windows_sys::Win32::System::Threading::GetExitCodeProcess;
-use windows_sys::Win32::System::Threading::WaitForSingleObject;
 
 #[derive(Debug, Eq, PartialEq)]
 pub(super) enum ProcessObservation {
@@ -22,19 +17,19 @@ pub(super) fn observe_process(
     timeout_ms: u32,
 ) -> io::Result<ProcessObservation> {
     let process = process.as_raw_handle() as HANDLE;
-    match unsafe { WaitForSingleObject(process, timeout_ms) } {
-        WAIT_OBJECT_0 => {
-            let mut code = 0;
-            if unsafe { GetExitCodeProcess(process, &mut code) } == 0 {
-                return Err(io::Error::last_os_error());
-            }
-            Ok(ProcessObservation::Exited(code))
+    match super::child_exit::wait_for_native_child(process, timeout_ms) {
+        Ok(super::child_exit::NativeChildState::Pending) => Ok(ProcessObservation::Pending),
+        Ok(super::child_exit::NativeChildState::Exited(code)) => {
+            Ok(ProcessObservation::Exited(code as u32))
         }
-        WAIT_TIMEOUT => Ok(ProcessObservation::Pending),
-        WAIT_FAILED => Err(io::Error::last_os_error()),
-        result => Err(io::Error::other(format!(
-            "unexpected process wait result {result:#x}"
-        ))),
+        Err(error) => match error
+            .root_cause()
+            .downcast_ref::<io::Error>()
+            .and_then(io::Error::raw_os_error)
+        {
+            Some(code) => Err(io::Error::from_raw_os_error(code)),
+            None => Err(io::Error::other(error)),
+        },
     }
 }
 
