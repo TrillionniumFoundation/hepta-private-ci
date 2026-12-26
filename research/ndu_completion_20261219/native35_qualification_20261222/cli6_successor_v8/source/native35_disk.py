@@ -328,3 +328,65 @@ class WorkerDisk:
                      "completed_ns": None, "finished_ns": None, "wall_ns": None,
                      "deadline": deadline}
         try:
+            self.check_free(deadline, "complete_scan_begin")
+            old = self.base.sample(root, deadline, strict)
+            self.last["old_assets_bytes"] = old
+            total = old
+            for label, retained in RETAINED_ROOTS.items():
+                total += self.scan(retained, label, deadline, True, total)
+            active = 0
+            for label, generated in ACTIVE_ROOTS.items():
+                size = self.scan(generated, label, deadline, strict, total, active)
+                active += size
+                total += size
+            check_time(deadline)
+            self.check_free(deadline, "complete_scan_end")
+            completed = time.monotonic_ns()
+            self.last.update(aggregate_bytes=total, active_build_bytes=active,
+                             complete=True, completed_ns=completed)
+            self.samples_completed += 1
+            self.last_completed_ns = completed
+            self.last_completed_source = {"root": str(root), "complete": True,
+                "sample": self.samples_attempted, "started_ns": started,
+                "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+                "old_assets_bytes": old, "twenty_four_roots": [str(root),
+                    *(str(v) for v in RETAINED_ROOTS.values()),
+                    *(str(v) for v in ACTIVE_ROOTS.values())],
+                "scope": "complete twenty_four-root observation, sampled not atomic"}
+            return self.last["aggregate_bytes"]
+        except BaseException as exc:
+            self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+        finally:
+            self.last["finished_ns"] = time.monotonic_ns()
+            self.last["wall_ns"] = self.last["finished_ns"] - started
+            self.sample_wall_ns += self.last["wall_ns"]
+
+    def __call__(self, root):
+        return self.sample(root)
+
+    def report(self):
+        return {"schema": "hepta.native35.aggregate-disk-meter.v5", "sampled_not_atomic": True,
+                "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                "active_v6_plus_new_native35_and_short_tmp_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                "headroom_admission": self.headroom,
+                "free_space_sampling": {"root": str(RUN_ROOT), "root_identity": self.free_root_identity,
+                    "usable_free_definition": "statvfs.f_bavail * statvfs.f_frsize",
+                    "reserve_bytes": FREE_RESERVE, "interval_ns": FREE_INTERVAL_NS,
+                    "attempt_cap": FREE_SAMPLE_CAP, "attempted": self.free_attempted,
+                    "accepted": self.free_accepted, "statvfs_calls": self.free_statvfs_calls,
+                    "statvfs_returns": self.free_statvfs_returns, "lstat_calls": self.free_lstat_calls,
+                    "wall_ns": self.free_wall_ns, "maximum_completion_to_start_gap_ns": self.free_max_gap_ns,
+                    "minimum_observed_free_bytes": self.free_minimum_bytes, "last": self.free_last,
+                    "first_error": self.free_first_error,
+                    "scheduled_sampling_not_realtime_or_exclusive_reservation": True,
+                    "external_writers_and_filesystem_metadata_growth_not_bounded": True},
+                "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+                "retained_metadata": self.retained_metadata,
+                "peak_sum_bytes": self.peak, "last": self.last,
+                "samples_attempted": self.samples_attempted, "samples_completed": self.samples_completed,
+                "sample_wall_ns": self.sample_wall_ns, "last_completed_ns": self.last_completed_ns,
+                "last_completed_source": self.last_completed_source,
+                "active_license_identities": {k: self.license_identities.get(k) for k in ACTIVE_ROOTS},
+                "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
