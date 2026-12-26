@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.pen-dynamic.joint-v2.saved-diagnostic-plan.v1",
+  "status": "frozen_source_only_pending_Root_review_and_single_pure_execution",
+  "source_order": [
+    {
+      "filename": "diagnostic_identity.js",
+      "blob": "2793b0f2c47905718cc4ef9d4c6af03920c80526",
+      "bytes": 1998,
+      "sha256": "0485b091c8d603a2d13f1f2607f000f0c074c99bd85689e076f22de338ba4692",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "diagnose_joint_v2_saved.js",
+      "blob": "01f89d72caa8a59b37a8881c93c6b8ec211b7e12",
+      "bytes": 28198,
+      "sha256": "ce1439dcb35d316b3175d695f85813ea5a96a2c04b333e5a7dc66f7ffb353767",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "run_joint_v2_saved_diagnostic.js",
+      "blob": "0af7ba783af3f2a8c2a6295b600dbdf2fe310222",
+      "bytes": 370,
+      "sha256": "f759853fef1ee195fef66336ff3026e681edf9f7df7456fd3b41eed85eabaab7",
+      "full_readback_equal": true
+    }
+  ],
+  "entry": "runJointV2SavedDiagnostic(rawByName)",
+  "entry_invocations": 1,
+  "dispatcher": "Root only after review; no automatic retry or cap expansion",
+  "inputs_file": "INPUTS.json",
+  "inputs_are_preloaded": true,
+  "input_bytes": 1510050,
+  "input_byte_cap": 2097152,
+  "output_byte_cap": 2097152,
+  "final_size_field_reserve": 128,
+  "engine": "one pure V8 realm; BigInt plus typed-array/JSON standard operations; no native modules, host, filesystem or network calls",
+  "operation_caps": {
+    "guards": 2000000,
+    "rational": 1500000,
+    "arithmetic": 3000000,
+    "comparisons": 1000000,
+    "gcd_steps": 10000000,
+    "word_reads": 20000,
+    "projections": 512,
+    "decision_records": 256,
+    "head_records": 1024,
+    "truth_records": 448,
+    "gate_vertices": 64,
+    "hash_bytes": 4194304
+  },
+  "integer_limits": {
+    "reduced_numerator_or_denominator_bits": 4096,
+    "pre_reduction_intermediate_bits": 8193,
+    "raw_score_abs_bound": "18446744073709551616",
+    "Q": "4503599627370496",
+    "source_profile": "independent exact rational diagnostic, not an assertion that u64 implements the scientific profile"
+  },
+  "fixed_logical_work": {
+    "originals": 18,
+    "saved_HEADS_records": 1024,
+    "saved_HEADS_score_words": 10240,
+    "argmax_comparisons": 9216,
+    "saved_prediction_records": 256,
+    "raw_joint_score_words": 2048,
+    "target_words": 3,
+    "total_binary64_words": 12291,
+    "exact_simplex_Hamilton_projections": 512,
+    "identified_law_outcomes": 448,
+    "same_mu_vertices": 64,
+    "risk_outputs": 2,
+    "reconstructed_target_arrays": 3
+  },
+  "limitations": {
+    "logical_caps_are_not_physical_IO_or_memory_measurements": true,
+    "wall_time_actual": null,
+    "peak_memory_actual": null,
+    "new_confidence_bound": null,
+    "no_instruction_replay_of_original_fits": true
+  },
+  "acceptance": {
+    "diagnostic_complete": true,
+    "whole_input_pins_equal": true,
+    "original_H0_and_dual_EOF_join": true,
+    "original_failed_internal_gate_exact_join": true,
+    "original_quality_passed_must_remain": false,
+    "original_consumer_status": "internal_rejected_parked",
+    "new_candidate_adoption": false,
+    "all_64_signed_interval_vertices_equal": true,
+    "both_output_risk_supports_equal": true,
+    "missing_predictions_must_remain_missing": true
+  },
+  "failure": {
+    "preserve_complete_returned_error_and_work_prefix": true,
+    "first_error": "typed phase/name/message; no source mutation, no substituted input, no extra prediction",
+    "large_partial_results": "removed on failed output cap, retained compact prediction prefix",
+    "no_automatic_rerun": true
+  },
+  "output": {
+    "filename": "DIAGNOSTIC_RESULT.json",
+    "write_by": "Root's existing immutable result recording after the sole call",
+    "result_pin": null,
+    "H": null,
+    "new_fit": null,
+    "new_model": null,
+    "new_Calibration": null,
+    "UJI": null
+  },
+  "original_result": {
+    "ref": "58553e15fffe7a274609f3408f6513af2d0bd333",
+    "H": "1a2b3b236c1-d253-32d2c",
+    "exit_code": 0,
+    "status": "internal_rejected_parked",
+    "quality_passed": false,
+    "internal_n": 64,
+    "epsilon": {
+      "numerator": "1",
+      "denominator": "512"
+    },
+    "right_support": {
+      "numerator": "1",
+      "denominator": "512"
+    },
+    "left_support": {
+      "numerator": "-2555",
+      "denominator": "32768"
+    }
+  },
+  "preservation": [
+    "No modification of source or preregistration",
+    "No LABELS/legacy-test or UJI access",
+    "No new training or parameter selection",
+    "B64 is descriptive development data, not a new holdout"
+  ]
+}
