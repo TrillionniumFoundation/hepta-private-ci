@@ -249,3 +249,57 @@ def main():
                     if path.name=="execution_artifacts":
                         for child in sorted(path.iterdir()):
                             need(child.name in pen_pair_build.ARTIFACT_NAMES,"fixed_retained_manifest_member")
+                            p,_,meta=bio.read_file(child,final,pen_pair_build.ARTIFACT_COPY_CAP)
+                            observed=dict(path=str(child),pin=p,metadata=meta)
+                            need(observed==result["execution_artifacts_after"][child.name],
+                                 "retained_manifest_metadata_full_join")
+                            files["execution_artifacts/"+child.name]=p
+                        need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
+                             "compile_evidence_includes_retained_artifacts")
+                        continue
+                    need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
+                    continue
+                files[path.name]=bio.file_identity(path,final,32*1024**2)
+                need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,"compile_evidence_cap")
+            manifest=(json.dumps(dict(schema="hepta.pen-pair.compile-manifest.v1",files=files),
+                                 sort_keys=True,separators=(",",":"))+"\n").encode()
+            bio.write_new(out/"MANIFEST.json",manifest)
+            need(bio.raw_file(out/"MANIFEST.json",final,65536)==manifest,"compile_manifest_readback")
+            rp=pin(raw)
+        else: rp=None
+    else:
+        # DATA_RESULT is immutable. ENTRY_RESULT preserves all source-after/partial errors.
+        if out.exists():
+            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+            need(len(raw)<=1048576,"data_entry_result_cap")
+            bio.write_new(out/"ENTRY_RESULT.json",raw)
+            need(bio.raw_file(out/"ENTRY_RESULT.json",final,len(raw))==raw,"data_entry_result_readback")
+            files={}
+            allowed={"INFERENCE.json","LABELS.json","DATA_RECEIPT.json","DATA_RESULT.json",
+                     "DATA_MANIFEST.json","ENTRY_RESULT.json"}
+            for path in sorted(out.iterdir()):
+                need(path.name in allowed,"only_fixed_data_stage_files")
+                files[path.name]=bio.file_identity(path,final,1048576)
+            mr=(json.dumps(dict(schema="hepta.pen-pair.data-entry-manifest.v1",
+                files=files,passed=stage_pass),sort_keys=True,separators=(",",":"))+"\n").encode()
+            need(len(mr)<=65536,"data_entry_manifest_cap")
+            bio.write_new(out/"ENTRY_MANIFEST.json",mr)
+            need(bio.raw_file(out/"ENTRY_MANIFEST.json",final,len(mr))==mr,"data_entry_manifest_readback")
+            rp=pin(raw)
+        else: rp=None
+    summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+        science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
+        elapsed_before_stdout_seconds=time.monotonic()-START,
+        partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+    need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
+    print(summary,flush=True)
+    return 0 if stage_pass else 1
+if __name__=="__main__":
+    try: raise SystemExit(main())
+    except Exception as exc:
+        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
+            message=str(exc)[:2000]),first_error=LAST_RESULT.get("first_error"),
+            entry_error=LAST_RESULT.get("entry",{}).get("entry_error"),
+            phase=LAST_RESULT.get("phase"),output_work=LAST_RESULT.get("output_work"),
+            automatic_replay_allowed=False),sort_keys=True),flush=True)
+        raise SystemExit(1)
