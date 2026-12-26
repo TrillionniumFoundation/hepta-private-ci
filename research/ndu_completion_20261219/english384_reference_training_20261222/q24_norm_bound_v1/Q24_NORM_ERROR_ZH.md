@@ -193,3 +193,23 @@ delta_L1 numerator =
 
 attempt 在操作前计，超帽的那次操作不执行；completed 只在实际运算返回后计。报告保留 stage、已完成坐标/master/RNE 数、checked_blocks、partial geometry、完整工作计数。complete=true 在所有分数、min 和字段构造成功后才设置；catch 始终恢复 false 并清空 result。资格入口按固定顺序 first-unexpected-stop；预期拒绝是成功核验的边界案例，不重放或改源再跑。
 
+### 7.5 固定手算资格计划，尚未执行
+
+8 个接受例的最终有理上界如下。所有带“half-ULP”的 master 都为精确 F64 dyadic，export ties-to-even 逐字固定。
+
+| 例 | 构造 | 手算最终上界 | 首个最小界 |
+|---|---|---|---|
+| A01 | 全零 | 3/524288 | 实际系数 L1 |
+| A02 | 左右 unit，各一个 head half-ULP；32 control 与 bias half-ULP | 19/262144 | 实际系数 L1 |
+| A03 | 所有 feature/control=Q；801 master 均 half-ULP、export=0 | 201/131072 | 原 universal |
+| A04 | head 全为可表示 2^-9；control L1=1/2、bias=1/8 | 3/524288 | 实际系数 L1 |
+| A05 | 正负 half-ULP→even zero；bias 3/2 ULP→even two | 3/262144 | 实际系数 L1 |
+| A06 | 正负最小 subnormal、负零 bias | (3·2^1048+1)/2^1067 | 实际系数 L1 |
+| A07 | features/control=0；所有 master half-ULP | 1/131072 | geometry |
+| A08 | 左 unit feature；256 个 left half-ULP master | 19/524288 | 实际系数 L2 |
+
+A03 中每个 head 的 Cauchy 项精确等于192/Q，因此实际 L2 与 L1 界均等于原通用界。A08 的 head 误差 L2 为8/Q，得到64(8/Q+3/(2Q))=608/Q。A06 的 L1 为96/Q+128/2^1074，严格保留 subnormal 正贡献；粗 grid L2 外包更大，所以选 L1。这些都是解析值，不是运行 oracle 得出的预期。
+
+8 个拒绝例分别为：feature=Q+1；NaN master；错误 half-ULP export；head 每坐标合法但整体 L2 超限；control 每坐标合法但整体 L1 超限；integer work_limit=1；383-word 不完整向量；全零 SHA pin。每例固定首错 code/stage 与已完成前缀。16 个完整 canonical 输入和 hand expected 随 FIXTURES.json 冻结；没有生成随机样本或访问任何实际 data。
+
+固定入口预计16调用=8 complete+8指定拒绝，共104项检查。输出保存每个原 input_text/input_pin、expected、原 result 和计数，出第一项非预期差异即停止后续调用。两新 JS 仅做过语法编译检查，函数体调用数0；16/104实际结果仍为 null。Root 全读、冻结与授权之后才可执行一次，未授权前不运行。

@@ -1,0 +1,91 @@
+--- a/Q24_NORM_ERROR_ZH.md
++++ b/Q24_NORM_ERROR_ZH.md
+@@ -128,3 +128,88 @@
+ ## 固定源码依据
+ 
+ S1 frontend 88b674fb5da2102d04979affca2e7eb6fe9bddd9；S2 encoder 4d5bd376f006ffae458822005bc27584421a1874；S3 math b29f218ea73b73a065c147381ddf64ddbd823594；S4 fit adef4898506466d96e14e4b4e5393aa9f29d66eb；S5 reference a9ff8ae53ab5f0810d46d86fa5069b03a964a2df；S6 certificates 38cabc3b01a09a63b7ddb1f730f31d1e479de2db；S7 adapter 36c59192c5dd78a0634729e9301e4bd601cdd971；S8 exporter f60fdadfc5ea5aa283585f3f5026507b9ab64021；S9 NORMALIZATION 4630cb3779f55d82ee2f17c7c521ab7562836edf。仓库统一为 TrillionniumFoundation/hepta-private-ci。完整 bytes/SHA 与实际读取范围在 API 的 sources。所有 source/科学 actual 字段与原包独立；本包执行次数为0。
++
++## 7. 独立纯函数后继：实际 words、系数和失败前缀
++
++第1–6节保留父数学补充的原文和当时交付范围；第4节“仅给接口”、第6节“不新增测试族”描述父包。依本次新指令，本节实现该接口并新增独立16个手算算术案例，不改或重跑任何旧资格。
++
++本节为上述证明的 source-only 实施补充。父文不变；新模块没有导入或覆盖原 stable 24 文件。入口为 `q24NormExportBound(inputText)`，输入是完整、ASCII、canonical JSON，最多 65,536 字符。左右 384 个实际 feature words、32 controls，以及两路 384、control 32、bias 1 共 801 个实际 master/export 系数均完整提供；原 Q24 整数用十进制字符串，master 用原 16 位小写 little-endian F64 hex。action 和 work_limit 是有界安全整数。
++
++### 7.1 纯函数与来源接合的边界
++
++输入携带两 packet、state，以及六个 master/export 原件 pin。函数检查 pin 结构并在结果原样保留，**不读取原文件，也不声称这些 pin 已由本函数认证**。接到真实 pipeline 时，原 Reader 必须先核原字节、提取对应 words，并核原 readout 的 query=key=0、value=local、bias 及 clip/scale 等条件。当前函数定义的是这一固定 readout 的算术证书，不能用它给任意不同的 HEAD 程序背书。
++
++state pin 必须绑定实际 history、P、used/held/remaining、paid mask、completion、controls 和可见 packet。pure function 不判定真实动作可行性；未知 ε、α、F64 evaluator 舍入和物理费用始终为 null。源包的手算夹具使用显式合成 pin 形式，绝不冒充真实文件身份。
++
++### 7.2 完整 F64 解码与 RNE 核验
++
++令 D=2^1074。有限 F64 字的符号为 s、biased exponent 为 E、fraction 为 f，则
++
++```text
++normal:    K = (-1)^s (2^52+f) 2^(E-1),
++subnormal: K = (-1)^s f,
++value = K/D.
++```
++
++E=2047 直接拒绝；负零按原字计数，但其有理值为零。只将 11 位 E 转成 JavaScript Number，不把完整 F64 words 或大整数经 Number 重序列化。程序逐个核：
++
++- 两个 head 的每个 master |w|≤1/8，整块 Σw²≤1/64；实际 export 各坐标 |q|≤Q、整块 Σ|q|≤3Q。
++- control master L1≤1/2，实际 export L1≤Q/2；bias master≤1/8、export≤Q/8。
++- export 恰等于 K/(D/Q) 的带符号 nearest-even 整数；误差 E_i=q_i(D/Q)−K_i 满足 |E_i|≤D/(2Q)。
++
++这里的 E_i 为整数误差分子，不是 biased exponent E。所有比较使用精确整数。只有全部 801 个系数及四块门闭合，`all_coefficient_prerequisites` 才设为 true。无效 source/word、错误 RNE、坐标/范数越界及工作帽失败都返回 complete=false、result=null，不“自动退回”通用界。已计算的 geometry 仅保存在 partial，并明示未完成所有系数前件时不可用。
++
++### 7.3 实际系数 L2 外包的固定算式
++
++固定 G=2^48。对每侧 s，令 Es=ΣE_i²，Ns=Σp_i²。由 N5，
++
++```text
++H_s = Es Ns / 2^2196,
++k_s = ceil_sqrt( ceil(Es Ns / 2^2100) ),
++upper_sqrt(H_s) = k_s / 2^48.                                   (N8)
++```
++
++因为乘 G² 后的分母是 2^(2196−96)=2^2100，N8 的两个向上取整都不能反向。程序以右移加非零余数标记实现第一次 ceil，以整数二分和上下平方不等式核第二次 ceil。非零 subnormal 也不会被浮点 underflow 吞成零。
++
++使用共同分母 DQ=2^1098：
++
++```text
++delta_L2 numerator =
++ 64 [ (kL+kR) 2^1050
++      + Σcontrol |E_j| |C_j| + |E_bias| Q + 3D/2 ],
++delta_L1 numerator =
++ 64 [ Q Σall801 |E_i| + 3D/2 ].
++```
++
++两个分子各除 DQ。程序计算四个已证明有效的界：universal、geometry、actual_coefficient_l1、actual_coefficient_l2，全部精确比较后取最小；相等时按上述固定顺序保留首项。不通过前件或任何后期计量失败时，不能输出这一 min。
++
++### 7.4 极端范围和计量
++
++合法 feature 平方和 <2^57；几何 root <2^29、geometry numerator <2^42、denominator <2^51。所有系数 RNE 通过后 |E_i|≤2^1049，所以 Es≤384·2^2098。结合 Ns≤384·2^48，第一次 ceil 的参数最多为 147456·2^46<2^64；四个整数 root 每个至多 64 次二分，实际数学位长还可给更小迭代数。
++
++即使输入为最大有限 F64，解码 K 的位长也不超过 2098，随后在 master 坐标门拒绝；不会先对它进行不受限的平方。通过坐标门后的 head 部分平方和最多 2151 bits。系数误差/外包及分数交叉乘法均在 4096-bit 帽内。每个 Euclid 最多 4096 步、四次合计最多 16384；global instrumented integer attempts 最多 250000，调用者可给更小帽。固定计数包围可保守按每系数 64 个基本算术、每坐标/累加 16 个、root 和 gcd 固定帽合计，仍小于该默认帽。
++
++计数是显式包装的数据整数运算、结构访问和完成前缀，不是全部 JavaScript VM 指令、内存分配或物理 CPU 费用。固定常量构造、原 JSON parser、源码加载及数组/字符串开销另受源码、输入长度和固定循环界限制；本包没有实测 RSS/耗时，也没有 HIA/Rust 性能结论。
++
++attempt 在操作前计，超帽的那次操作不执行；completed 只在实际运算返回后计。报告保留 stage、已完成坐标/master/RNE 数、checked_blocks、partial geometry、完整工作计数。complete=true 在所有分数、min 和字段构造成功后才设置；catch 始终恢复 false 并清空 result。资格入口按固定顺序 first-unexpected-stop；预期拒绝是成功核验的边界案例，不重放或改源再跑。
++
++### 7.5 固定手算资格计划，尚未执行
++
++8 个接受例的最终有理上界如下。所有带“half-ULP”的 master 都为精确 F64 dyadic，export ties-to-even 逐字固定。
++
++| 例 | 构造 | 手算最终上界 | 首个最小界 |
++|---|---|---|---|
++| A01 | 全零 | 3/524288 | 实际系数 L1 |
++| A02 | 左右 unit，各一个 head half-ULP；32 control 与 bias half-ULP | 19/262144 | 实际系数 L1 |
++| A03 | 所有 feature/control=Q；801 master 均 half-ULP、export=0 | 201/131072 | 原 universal |
++| A04 | head 全为可表示 2^-9；control L1=1/2、bias=1/8 | 3/524288 | 实际系数 L1 |
++| A05 | 正负 half-ULP→even zero；bias 3/2 ULP→even two | 3/262144 | 实际系数 L1 |
++| A06 | 正负最小 subnormal、负零 bias | (3·2^1048+1)/2^1067 | 实际系数 L1 |
++| A07 | features/control=0；所有 master half-ULP | 1/131072 | geometry |
++| A08 | 左 unit feature；256 个 left half-ULP master | 19/524288 | 实际系数 L2 |
++
++A03 中每个 head 的 Cauchy 项精确等于192/Q，因此实际 L2 与 L1 界均等于原通用界。A08 的 head 误差 L2 为8/Q，得到64(8/Q+3/(2Q))=608/Q。A06 的 L1 为96/Q+128/2^1074，严格保留 subnormal 正贡献；粗 grid L2 外包更大，所以选 L1。这些都是解析值，不是运行 oracle 得出的预期。
++
++8 个拒绝例分别为：feature=Q+1；NaN master；错误 half-ULP export；head 每坐标合法但整体 L2 超限；control 每坐标合法但整体 L1 超限；integer work_limit=1；383-word 不完整向量；全零 SHA pin。每例固定首错 code/stage 与已完成前缀。16 个完整 canonical 输入和 hand expected 随 FIXTURES.json 冻结；没有生成随机样本或访问任何实际 data。
++
++固定入口预计16调用=8 complete+8指定拒绝，共104项检查。输出保存每个原 input_text/input_pin、expected、原 result 和计数，出第一项非预期差异即停止后续调用。两新 JS 仅做过语法编译检查，函数体调用数0；16/104实际结果仍为 null。Root 全读、冻结与授权之后才可执行一次，未授权前不运行。
