@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.pen-dynamic.joint-static-checks.v2",
+  "scope": "source bytes, explicit source call graph, exact patches and conservative resource algebra only",
+  "source_files": 23,
+  "Python_files": 16,
+  "native_files_including_freeze": 24,
+  "native_bytes": 296144,
+  "all_payload_source_hashes_recomputed": true,
+  "lexical": {
+    "bootstrap.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 83,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "byte_inputs.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 245,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_backoff_saved_inputs.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 371,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_constrained_backoff.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 157,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_dynamic_joint_checks_v2.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 85,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_dynamic_joint_v2.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 378,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_dynamic_two_stage.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 331,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_joint_saved_v2.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 304,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_numpy_epoch.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 419,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_pair_critic.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 193,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_pair_data.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 133,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_pair_transport.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 170,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_pair_verify.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 129,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "pen_stop_readout.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 303,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "recovered_runtime.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 201,
+      "tabs": false,
+      "ends_LF": true
+    },
+    "run_saved_joint_v2.py": {
+      "balanced_brackets_and_strings": true,
+      "lines": 425,
+      "tabs": false,
+      "ends_LF": true
+    }
+  },
+  "Python_parser_compile_run": false,
+  "candidate_run": false,
+  "fit_run": false,
+  "model_run": false,
+  "H_calls": 0,
+  "exact_deltas": {
+    "entry": {
+      "hunks": 12,
+      "added": 46,
+      "removed": 33,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "core": {
+      "hunks": 2,
+      "added": 463,
+      "removed": 0,
+      "source_files_created": 2
+    },
+    "consumer": {
+      "hunks": 1,
+      "added": 304,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  },
+  "codebindings_freeze_request_AUTH_join": true,
+  "qualification_expected": {
+    "cases": 8,
+    "assertions": 45,
+    "projection_calls": 15,
+    "projection_returns": 9,
+    "decision_calls": 3,
+    "actual": null
+  },
+  "IO_bound": {
+    "opens": 104,
+    "returned_bytes_upper": 47465080,
+    "full_nonshort_chunk_plus_EOF_calls_upper": 229,
+    "full_nonshort_requested_bytes_upper": 47465184
+  },
+  "input_domains": {
+    "saved_files_max": 13,
+    "internal_reject_files": 9,
+    "Bselected_rows": 512,
+    "optionalCALselected_rows": 256,
+    "source_projection_CAL_physically_present": true,
+    "parent_RESULT_oldCAL_physically_present": true,
+    "calibration_file_conditioned_on_internal_gate": true,
+    "tests_or_UJI_openable": false,
+    "only_training_first192Blabels_reach_fit": true
+  },
+  "freeze_boundary": "Both final suffix writes return exact pins after fsync/fullread before root-target predictions; root and bundle before internal labels; no postroot suffix refit.",
+  "caveats": [
+    "Static lexical checks are not Python grammar execution.",
+    "No new result, numerical runtime adequacy, learned risk confidence, native parity or HIA claim.",
+    "Source closure hashes unchanged dependencies; semantic incremental review targets new core/cases/consumer/entry plus original ridge/feature/gate/point helpers.",
+    "Original dynamic H0 with CAL false and older H1/QUALITY false remain distinct, retained evidence."
+  ],
+  "peer": {
+    "core": "requested; not prefilled passed",
+    "outer": "runtime_hia invited for incremental review; not prefilled passed"
+  }
+}

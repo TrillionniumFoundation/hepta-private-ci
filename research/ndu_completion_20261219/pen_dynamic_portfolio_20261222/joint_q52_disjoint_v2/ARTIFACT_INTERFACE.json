@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.pen-dynamic.joint-artifact-interface.v2",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_joint_run_v2",
+  "files": {
+    "QUALIFICATION.json": 65536,
+    "FAMILY.json": 16384,
+    "PROJECTION.json": 131072,
+    "J_STAGE64.bin": 18152,
+    "J_STAGE46.bin": 18152,
+    "J_STAGE44.bin": 18152,
+    "JOINT_DYNAMIC.bin": 54112,
+    "FIT.json": 4194304,
+    "INTERNAL_VALIDATION.json": 524288,
+    "CALIBRATION.json": 2097152,
+    "ADOPTION.json": 65536,
+    "RESULT.json": 12582912,
+    "MANIFEST.json": 65536
+  },
+  "binary": {
+    "J_STAGE64": {
+      "magic": "PNPJS002",
+      "stage": 64,
+      "bytes": 18152
+    },
+    "J_STAGE46": {
+      "magic": "PNPJS002",
+      "stage": 46,
+      "bytes": 18152
+    },
+    "J_STAGE44": {
+      "magic": "PNPJS002",
+      "stage": 44,
+      "bytes": 18152
+    },
+    "JOINT_DYNAMIC": {
+      "magic": "PNPJY002",
+      "bytes": 54112,
+      "stage_order": [
+        44,
+        64,
+        46
+      ]
+    }
+  },
+  "header": "magic8+modelSHA32+HEADSSHA32+DATAreceiptdigest32+PREREGdigest32+3actualTARGETword24=160bytes; stageadds little-u64stage; body224means224scales8x225F64LE",
+  "stage_validation": "finite parameters; scales>=1e-6; new stage magic/stage/header exact; selected Fraction score domain and integer guards remain mandatory at inference",
+  "RESULT_schema": "hepta.pen-dynamic.joint-saved-execution-result.v2",
+  "MANIFEST_schema": "hepta.pen-dynamic.joint-saved-execution-manifest.v2",
+  "Root_accept_execution": [
+    "originalH exit0 complete/durable/terminal+dualEOF,no timeout/cancel",
+    "full SOURCE/runtime/visited input/output first-last pins and metadata equal",
+    "RESULT.execution_passed true,first_error null,cleanup_errors empty",
+    "qualification passed and8cases/45checks/15projectioncalls9returns3decisions",
+    "candidate_fit_attempts=candidate_fit_returns=3; every ridge.completed; three exact domains128/128/64",
+    "fourstage freeze returns exactfullpins; work.fit_work.completed",
+    "internal_work.completed; no extraCALfile reads if internalfalse",
+    "MANIFEST wholefiles pins andactualH lateclosure both accepted; no RESULT-alone acceptance"
+  ],
+  "negative_complete_results": [
+    "internal_rejected_parked: CAL actual null, no later native authorization",
+    "CAL_rejected_parked: one complete negativeCAL; oldfailure untouched"
+  ],
+  "cal_adoption": "Requires internal passed and unchanged candidate_vs_static andcandidate_vs_anchor48 bothquality_passed. Even if true, no native/HIA/physical/population acceptance is supplied by this run.",
+  "qualification_does_not_train": true,
+  "historical_source_labels": "ALLOWED_PROJECTION contains already-exposed CAL labels and parentRESULT contains oldCAL work. No claimof unread/independent CAL; only fixed B first192 labels enter fitting.",
+  "native_requires_new_source_and_qualification": true,
+  "old_Native14_acceptance_not_reusable": true,
+  "physical": "oldPEN 12points+2paidheads remain; 66 adds2newF64heads vs1for84/48; newQ52critic/projection/load/validation/selection/return costs separately needed. This saved-only training performs0newheads/models.",
+  "actual": {
+    "H": null,
+    "qualification": null,
+    "fit": null,
+    "internal": null,
+    "CAL": null,
+    "HEADS_retrain": null,
+    "JOINT_DYNAMIC": null,
+    "native": null,
+    "HIA": null,
+    "UJI": null
+  },
+  "automatic_retry": false
+}
