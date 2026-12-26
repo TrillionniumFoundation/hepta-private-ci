@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.joint-exact-reference.execution-plan.v1",
+  "authorization": "Root explicitly authorized one pure V8 exact mathematical reference execution; no host/H/model/normal-ref actions",
+  "execution": {
+    "entry": "runJointExactFixed",
+    "source": {
+      "filename": "finite_joint_recursive.js",
+      "blob": "47fbe500367b4509fc7da250240c264bab60afc7",
+      "bytes": 18105,
+      "sha256": "75b5513b91bb2012bd3c8a748d97197fe4c1368c0849f5533b0b2f31f684a9a0",
+      "lines": 210
+    },
+    "driver": {
+      "filename": "fixed_entry.js",
+      "blob": "a604ec50d5be1b8c1e5c3be3de421521784e7cc9",
+      "bytes": 2879,
+      "sha256": "ec43f4fbcd087ed8ca1d19202acf163558cc03a3cac0a3865f9a50d3d9bef60a",
+      "lines": 38
+    },
+    "fixtures": {
+      "filename": "FIXTURES.json",
+      "blob": "54f39206ebec16b9cba36ce30be1027560d5bec3",
+      "bytes": 261455,
+      "sha256": "cc7969685c33b30a051fd5d73cc9069badd3462527ff93e320c378ba8ad8c9df",
+      "lines": 10846
+    },
+    "allowed_invocations": 1,
+    "planned_api_calls": 19,
+    "manual_expected_checks": 110,
+    "expected_accepts": 15,
+    "expected_rejects": 4,
+    "accepted_policy_tables": 28,
+    "policy_tables_before_late_rejection": 2,
+    "expected_total_completed_policy_tables": 30
+  },
+  "before": {
+    "freeze_all_sources_inputs_and_caps": true,
+    "verify_full_UTF8_bytes_and_SHA256": true,
+    "compile_syntax_only": true,
+    "fixture_builder_is_data_assembly_not_candidate_execution": true
+  },
+  "invocation": "Instantiate the two fixed pure JS functions from verified source bytes; JSON.parse frozen FIXTURES.json; call runJointExactFixed once with exact source/input hashes; serialize the complete returned object",
+  "after": {
+    "preserve_full_raw_result": true,
+    "save_result_as_immutable_blob": true,
+    "if_any_unexpected_failure": "Preserve first result and stop; no automatic retry, threshold adjustment, or silent replacement"
+  },
+  "caps_per_api": {
+    "worlds": 8,
+    "laws": 4,
+    "nodes": 64,
+    "actions": 128,
+    "atoms": 256,
+    "max_rank": 8,
+    "policy_tables": 256,
+    "integer_binary_calls": 1000000,
+    "rational_constructions": 200000,
+    "comparisons": 300000,
+    "guards": 200000,
+    "node_backups": 50000,
+    "forward_steps": 32768,
+    "max_checked_bits": 128
+  },
+  "aggregate_caps": {
+    "integer_binary_calls": 19000000,
+    "rational_constructions": 3800000,
+    "comparisons": 5700000,
+    "guards": 3800000,
+    "node_backups": 950000,
+    "forward_steps": 622592,
+    "max_checked_bits": 128
+  },
+  "expected_semantics": "All exact outputs are in FIXTURES.json before execution; they were obtained by displayed rational derivations, not candidate output",
+  "nonclaims": {
+    "physical_runtime_bound": false,
+    "empirical_generalization": false,
+    "infinite_convex_U": false,
+    "all_randomized_policies": false,
+    "ridge_global_optimization": false,
+    "continuous_BSDE_solver": false,
+    "HIA_translation": false
+  },
+  "resources": {
+    "host": 0,
+    "models": 0,
+    "PEN_or_UJI_reads": 0,
+    "random_samples": 0,
+    "network_dataset_downloads": 0,
+    "exp": 0,
+    "log": 0,
+    "physical_cost": null
+  },
+  "mathematical_sources": [
+    "6ee73294bbeb4660445915d815669e0af481ae0a",
+    "0c08d021fa58382a42ccebcbf6029b7ee8cdaf71"
+  ],
+  "predecessor_sources": [
+    {
+      "blob": "999bca3cfac2c65b248e839150098a2aa97bd50b",
+      "bytes": 16859,
+      "sha256": "53adefb28763d591eeadf8165af14c91177a5422030a66d50ae7e8539d9567ab",
+      "status": "pre-execution draft; syntax-only; never called"
+    },
+    {
+      "blob": "b89add20491cfe881eab870ef0765d811b454382",
+      "bytes": 17785,
+      "sha256": "7ccf9481153a7fc8cd362d5c25bf69848313d0912d9f15dd171e557e73616ffc",
+      "status": "pre-execution exact cursor/completion guards; never called"
+    }
+  ],
+  "final_source_delta": "Adds exact cursor/completion transition and shared per-world baseline validation before the first candidate execution; no change to root-law scope, driver, formulas, or thresholds",
+  "preexecution_actual": null
+}

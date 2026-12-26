@@ -9,3 +9,139 @@
   "representation": {
     "integer": "Signed base-10 strings; rational numerator/positive denominator strings; BigInt arithmetic",
     "rational_policy": "Normalize with gcd; check each arithmetic intermediate against 128 bits before reduction; overflow rejects",
+    "probabilities": "Derive conditional probabilities from complete finite latent-world catalogue and each fixed root law",
+    "zero_mass_version": "Uniform reference conditional law only at a zero-mass history; every structural atom remains admitted",
+    "terminal": "Explicit conditional terminal-assessment operator; fixed fixtures reveal the utility outcome before assessment",
+    "worlds": "1..8; structural supports partition parent support exactly",
+    "root_laws": "1..4 fixed rational probability vectors; same observable-history policy table used for all",
+    "reference_law": "Uniform full-support rho on all declared worlds"
+  },
+  "state": {
+    "exact_fields": [
+      "observable history",
+      "rank",
+      "world-support class",
+      "two cursors",
+      "used[3]",
+      "held[3]",
+      "remaining[3]",
+      "clock",
+      "paid mask",
+      "completed mask",
+      "capital[law][output]"
+    ],
+    "resource_order": [
+      "synthetic refine units",
+      "original paid Emit units",
+      "optional head units"
+    ],
+    "resource_conservation": "used + held + remaining = limit, componentwise",
+    "action_reservation": "reserve <= remaining; debit + release <= reserve on every structural atom",
+    "state_transition": "used'=used+debit; held'=held+reserve-debit-release; clock'=clock+dt",
+    "cursor_transition": "cursors'=cursors+advance; first resource debit equals sum(advance)",
+    "paid_transition": "paid bits cannot be repaid; second resource debit equals number of newly paid bits; only emit may add one bit",
+    "completion_transition": "completion bits cannot be completed twice, are monotone, and must be subsets of paid bits",
+    "success": "required paid and completed masks must both be present",
+    "head": "corresponding original side must already be paid",
+    "failure": "Terminal failure preserves the declared actual used/held/paid/completed prefix; it is not converted to a successful fallback",
+    "physical_price": null,
+    "synthetic_clock": "Exact declared rational time, not measured CPU or wall time",
+    "unmodelled_production_costs": "No inference that these three logical counters exhaust real loading, encoding, policy, decoder, I/O, or delivery costs"
+  },
+  "tree": {
+    "adjacent_ranks": true,
+    "maximum_rank": 8,
+    "maximum_nodes": 64,
+    "maximum_actions": 128,
+    "maximum_atoms": 256,
+    "action_count_per_node": "1..3",
+    "nonroot_parent": "Exactly one grouped incoming action in an observable history tree",
+    "history": "Exact parent history + action name + visible observation; duplicate history nodes reject",
+    "hidden_atoms": "Same observation in one action must enter the same child; full child support must equal the atom union",
+    "initial_state_binding": "Declared mathematical state only; this module does not authenticate an external machine state",
+    "resets": "This bounded reference does not implement cursor rollback or completion reset"
+  },
+  "operator": {
+    "box": [
+      "0",
+      "1"
+    ],
+    "driver": "f(y)=(y*y-y)/2 or f(y)=0",
+    "step": "F_tau(y)=y+tau*f(y); 0<=tau<=1; B_mu,a(v)=sum_i p_mu,i F_tau_i(v_child_i)",
+    "approximate": "Same joint kernel and terminal data; hat driver independently zero or quadratic",
+    "derivative_lower": "m_i=p_i*(1-tau_i/2)",
+    "derivative_upper": "M_i=p_i*(1+tau_i/2)",
+    "L": "sum_i M_i",
+    "uniform_defect": "d=sum_i p_i*abs(tau_i-hat_tau_i)/8; rational outer bound, not asserted tight with repeated children",
+    "scope": "A monotone nonlinear discrete y-only recursive utility; not the exact continuous-time BSDE flow or a general z/jump solver"
+  },
+  "risk": {
+    "shared_baseline": "Terminal baseline errors must agree for every world across all actions and leaves",
+    "terminal_capital": "C_v[mu,j] >= E_rho[N*mu(world)*(error_j-baseline_j) | history_v]",
+    "edge_capital": "sum_i p_rho,i C_child_i[mu,j] <= C_v[mu,j], for every admitted action and each of two outputs",
+    "root": "All root capitals <= 0",
+    "capital_search": "No optimization over unlisted capital allocations; the fixed capital-labelled action catalogue is the domain",
+    "utility_separation": "Two error risks are not inferred from the scalar recursive value",
+    "empirical_guarantee": false
+  },
+  "optimization": {
+    "policy": "Action at every observable nonterminal history; no root-law index input",
+    "exhaustive_maximum": 256,
+    "finite_robust": "max_pi min over explicitly listed root laws of V_mu^pi(root)",
+    "conditional_law": "Always Bayes conditional of the same chosen root law throughout one policy evaluation",
+    "independent_node_mu": "Computed only as a labelled incorrect-problem diagnostic",
+    "restricted_family": "Explicit finite subset of policy serials, not a fitted or optimized ridge parameter family",
+    "infinite_convex_U_solved": false,
+    "neural_global_optimum": false
+  },
+  "error_bounds": {
+    "terminal": "E=abs(critic-terminal assessment)",
+    "residual": "rho=abs(u-Bhat_pi(u_child))",
+    "J17": "E=rho+d_pi+L_pi*max_child E_child",
+    "actor_gap": "max_a Bhat_a(u_child)-Bhat_sigma(u_child), same complete admitted menu",
+    "ell": "Bhat_sigma(u_child)-u-d_sigma-L_sigma*max_child E_pi_child-E_pi_node",
+    "J19": "gLip=ell-L_sigma*max_child max(0,-gLip_child)",
+    "J20": "gSigned=ell+sum_i(m_i*max(g_child,0)+M_i*min(g_child,0))",
+    "J21": "new_critic_root-old_critic_root-E_new_root-E_old_root",
+    "J22": "Separate conditional supplied-moment algebra, positive moments <=1, finite-law U<0 gives eta5 CE lower -U/5; no exp/log generated",
+    "no_double_count": "Direct sigma residual does not additionally charge the actor gap",
+    "boxes": "All true values and every supplied critic node must be in the same invariant box"
+  },
+  "work_caps_per_api": {
+    "integer_binary_calls": 1000000,
+    "rationals": 200000,
+    "comparisons": 300000,
+    "guards": 200000,
+    "node_backups": 50000,
+    "forward_steps": 32768,
+    "max_checked_bits": 128
+  },
+  "counters_scope": "Logical checked arithmetic and structural loops; not every JavaScript instruction, memory allocation, or physical cost",
+  "result_failure": "complete remains false, first_error and completed policy-prefix records retained; no retry inside the module",
+  "fixed_execution": {
+    "function": "runJointExactFixed",
+    "calls": 19,
+    "manual_assertions": 110,
+    "expected_accepts": 15,
+    "expected_rejects": 4,
+    "source_only_preexecution": true,
+    "random_samples": 0,
+    "models": 0,
+    "host_jobs": 0,
+    "imports": 0,
+    "exp": 0,
+    "log": 0
+  },
+  "parents": [
+    {
+      "blob": "6ee73294bbeb4660445915d815669e0af481ae0a",
+      "bytes": 25796,
+      "sha256": "0a23c615e1327fe820454141d197d279d021ed28da4176e1e4ff0bafc2169dfc"
+    },
+    {
+      "blob": "0c08d021fa58382a42ccebcbf6029b7ee8cdaf71",
+      "bytes": 19181,
+      "sha256": "fd5ea048fc3db37741e1bd7089e3f18106c17e76163e46e5922f5945941f6758"
+    }
+  ]
+}
