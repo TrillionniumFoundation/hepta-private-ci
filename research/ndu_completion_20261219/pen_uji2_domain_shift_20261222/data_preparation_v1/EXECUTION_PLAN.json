@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.uji2.fixed-data-plan.v1",
+  "source_only": true,
+  "source_root": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/data_source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/data_run_v1",
+  "authority_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/AUTH_data_v1.json",
+  "source_names": [
+    "EXECUTION_PLAN.json",
+    "INPUTS.json",
+    "byte_inputs.py",
+    "pen_pair_data.py",
+    "run_uji_data.py",
+    "test_uji_pen_domain.py",
+    "uji_data_audit.py",
+    "uji_pen_domain.py"
+  ],
+  "source_core": {
+    "byte_inputs.py": {
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+    },
+    "pen_pair_data.py": {
+      "bytes": 6471,
+      "sha256": "d5880f22b60ac69efce5b1ef3bba325c18bf99efa1694611603b6d42a1fd8a37"
+    },
+    "uji_pen_domain.py": {
+      "bytes": 12668,
+      "sha256": "bf79e0da5ce62814fa3468608152b40ffd3ff96310db473502f6d069cd54ce51"
+    },
+    "test_uji_pen_domain.py": {
+      "bytes": 4293,
+      "sha256": "3fc269dd3f87e44ce1461273526dd755c138a9a59ba6cbb60d285197b3136a6d"
+    },
+    "uji_data_audit.py": {
+      "bytes": 15202,
+      "sha256": "c5e276f54e9901dfd3289c7f6f7264e1712c98390e0f2262f7b526271d8040bd"
+    },
+    "run_uji_data.py": {
+      "bytes": 20248,
+      "sha256": "9f596636f09d275be362202df40c27c19ffd0abaea37e9f7928e730b0ce167fa"
+    },
+    "INPUTS.json": {
+      "bytes": 3335,
+      "sha256": "20560d98621569ada0f0ba98ce1408d078aa64656252c9f622207a6a15786e00"
+    }
+  },
+  "limits": {
+    "H_seconds": 300,
+    "work_seconds": 240,
+    "final_seconds": 280,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100
+  },
+  "output_caps": {
+    "QUALIFICATION.json": 65536,
+    "INFERENCE.json": 65536,
+    "LABELS.json": 8192,
+    "DATA_RECEIPT.json": 1048576,
+    "PEN_INVENTORY.json": 4194304,
+    "COLLISIONS.json": 16777216,
+    "RUNTIME.json": 2097152,
+    "RESULT.json": 2097152,
+    "MANIFEST.json": 65536
+  },
+  "purpose": "One data-only admission with unchanged original 12 checks, whole UJI roster/pairing and complete collision evidence. No scientific acceptance.",
+  "stages": [
+    "Read approved AUTH and source freeze; bootstrap unchanged byte_inputs",
+    "Read all eight payloads plus freeze/AUTH with exact bytes/SHA/metadata; read six fixed existing inputs",
+    "Bind accepted UJI acquisition and original PEN DATA_RESULT/receipt/MF; import only frozen stdlib source modules",
+    "Create data_run_v1 only; observe complete loaded stdlib/Decimal files/maps before; run original 12 cases once",
+    "Expand both fixed ZIPs once; only four declared members are read, CRC/EOF/full SHA required",
+    "Call original UJI prepare once: all11640 roster, all400 tst digits, original 200 fixed pairs; save unchanged receipt/inference/labels",
+    "Read all7494+3498 PEN rows through unchanged _rows; rejoin1792 prior selected identities and preserve all10992",
+    "Second UJI grammar parse: all raw exact strokes; reuse selected400 transforms; transform other11240 at most once; record nonselected degenerate cases",
+    "Save complete or partial collision record; full source/input/runtime-after reads; create-only RESULT/MF and full output readback"
+  ],
+  "reuse": {
+    "domain_index": "b6378e05a1a490acb705bef524b3d34a23217bf0",
+    "acquisition_index": "df56388fd68c64998cc50cb692622c0a60c7921b",
+    "acquisition_actual": "811d1a3b2fd58120f0cc0d962ed4097767a26c90",
+    "PEN_data_actual": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "reader": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+    "owner": "Original H process supervisor; zero child Owner calls, same direct isolated stdlib process form as accepted acquisition/data. No new scheduler or subprocess."
+  },
+  "fixed_scope": {
+    "raw_UJI_records": 11640,
+    "UJI_writers": 60,
+    "session_repetitions": 2,
+    "characters_per_session": 97,
+    "tst_digit_writers": 20,
+    "tst_digit_sessions": 40,
+    "tst_digits": 400,
+    "pairs": 200,
+    "original_PEN_rows": 10992,
+    "PEN_tra": 7494,
+    "PEN_tes": 3498,
+    "pairing_profile": "UJI2-PEN8-D80-YUP-DRAWN-ARC-V1",
+    "raw_equality": "Exact little-endian stroke counts/int32 XY; ignores labels/writers/session for equality; SHA is report only",
+    "normalized_equality": "Exact all 16 bytes; dictionary keys are full bytes, not only hashes",
+    "PEN_matching": "All UJI convertible payloads versus every original PEN payload; no Cartesian expansion; row and prior exposure references retained",
+    "nonselected_degenerate": "Retain row as not_convertible only for the original positive_bbox_extent/positive_drawn_arc conditions; no invented coordinates",
+    "selected_degenerate": "Original prepare fails whole fixed domain; no replacement",
+    "sample_filtering_or_replacement": false
+  },
+  "qualification": {
+    "source": "test_uji_pen_domain.py",
+    "cases": 12,
+    "expected_returns": 8,
+    "expected_rejections": 4,
+    "original_case_names": [
+      "horizontal_rational_positions",
+      "vertical_explicit_y_flip",
+      "translation_scale_and_exact_endpoints",
+      "repeated_points_have_no_arc",
+      "pen_up_gap_has_no_interpolation",
+      "exact_arc_boundary_uses_preceding_segment",
+      "nearest_even_and_singleton_bbox",
+      "zero_extent",
+      "no_drawn_segment",
+      "literal_zero_is_not_capital_O",
+      "declared_point_count",
+      "coordinate_overflow"
+    ],
+    "geometry_attempts": 11,
+    "geometry_returns": 9,
+    "geometry_expected_rejects": 2,
+    "normal_sample_positions": 72,
+    "normal_quantized_coordinates": 144,
+    "normal_edge_checks": 14,
+    "normal_sqrt_calls": 12,
+    "parser_attempts": 3,
+    "parser_returns": 1,
+    "parser_expected_rejects": 2,
+    "actual": null
+  },
+  "budget": {
+    "observed_runtime_or_memory": null,
+    "application_plain_read_bytes_cap": 268435456,
+    "application_plain_read_calls_cap": 4096,
+    "source_each_cap": 1048576,
+    "source_flat_payloads": 8,
+    "AUTH_cap": 65536,
+    "freeze_cap": 65536,
+    "bootstrap_calls_cap": 4,
+    "bootstrap_current_reads": 3,
+    "external_inputs": 6,
+    "external_bytes_per_complete_pass": 4187419,
+    "external_full_passes": 2,
+    "external_bytes_two_passes": 8374838,
+    "member_read_reservations": 8,
+    "member_requested_bytes": 7874239,
+    "member_expanded_bytes": 7874231,
+    "uncompressed_members_written": 0,
+    "raw_coordinates_parse_passes": 2,
+    "raw_points_per_pass_cap": 2000000,
+    "selected_conversion_calls": 400,
+    "additional_conversion_attempts": 11240,
+    "aggregate_conversion_attempts": 11640,
+    "aggregate_edge_and_sqrt_calls_cap_each": 2000000,
+    "aggregate_positions_cap": 93120,
+    "aggregate_quantized_coordinates_cap": 186240,
+    "raw_equality_key_bytes_cap": 17825792,
+    "PEN_parsed_rows": 10992,
+    "PEN_previous_role_joins": 1792,
+    "runtime_snapshots": 2,
+    "runtime_files_per_snapshot_cap": 512,
+    "runtime_modules_cap": 512,
+    "runtime_mapped_paths_cap": 128,
+    "runtime_full_bytes_per_snapshot_cap": 67108864,
+    "proc_map_reads_cap": 4,
+    "proc_map_requested_bytes_cap": 524292,
+    "output_whole_write_cap": 29360128,
+    "output_per_file_caps_sum": 26419200,
+    "output_readback_plus_inventory_cap": 50675712,
+    "ordinary_read_call_conservative_bound": 2317,
+    "fsync": "Original writer flush+fsync(file)+fsync(parent) for each created file; one root fsync after mkdir. Python-level calls only, not total physical IO.",
+    "stdout_cap": 131072
+  },
+  "budget_delta_from_old_domain": {
+    "old_prepare_only_outputs_cap": 3145728,
+    "new_complete_data_plus_collision_runtime_cap": 29360128,
+    "additional_cap": 26214400,
+    "reason": "Original 3MiB did not implement mandatory all-UJI/PEN collision evidence. Added fixed16MiB collision,4MiB PEN inventory,2MiB runtime,2MiB RESULT with per-file gates; old input construction unchanged.",
+    "no_unmeasured_cost_zeroed": true

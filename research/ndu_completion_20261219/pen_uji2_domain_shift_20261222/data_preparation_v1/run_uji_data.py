@@ -352,3 +352,30 @@ def main():
         files["RESULT.json"]=result_pin
         manifest=dict(schema="hepta.uji2.data-manifest.v1",passed=record["passed"],
             scientific_evaluation_authorized=False,files=files,
+            output_completion={name:item["complete"] for name,item in outputs.items()},
+            source_freeze=pin(fr),authority=pin(ar))
+        manifest_pin=save(bio,"MANIFEST.json",manifest,final_deadline,book)["pin"]
+    summary=dict(passed=record["passed"],RESULT=result_pin,MANIFEST=manifest_pin,
+        first_error=record["first_error"],cleanup_errors=record["cleanup_errors"],
+        qualification_passed=record["qualification"] is not None,
+        full_records=record["preparation_work"].get("samples"),
+        selected_digits=record["preparation_work"].get("selected_digits"),
+        collision_summary=record["collision_summary"],IO_after_outputs=dict(bio.IO),
+        output_work=book,model_calls=0,HEADS_calls=0,risk_calls=0,fit_calls=0,
+        scientific_evaluation_authorized=False,automatic_retry=False,
+        elapsed_before_stdout_seconds=time.monotonic()-START)
+    raw=canonical(summary)
+    need(len(raw)<=131072,"bounded_final_stdout")
+    print(raw.decode("ascii"),end="",flush=True)
+    return 0 if record["passed"] else 1
+
+
+if __name__=="__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
+            message=str(exc)[:2000]),first_error=LAST.get("first_error"),
+            completed=LAST.get("completed"),automatic_retry=False,
+            model_calls=0,scientific_evaluation_authorized=False),sort_keys=True),flush=True)
+        raise SystemExit(1)
