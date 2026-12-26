@@ -1,7 +1,10 @@
 #[cfg(not(windows))]
 use std::fs::File;
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
+#[cfg(not(windows))]
 use std::io::Read;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::time::SystemTime;
@@ -9,6 +12,23 @@ use std::time::UNIX_EPOCH;
 
 use crate::QualificationError;
 
+#[cfg(windows)]
+#[path = "durable_windows_private.rs"]
+mod windows_private;
+#[cfg(windows)]
+pub(crate) use windows_private::create_or_verify_private_directory;
+#[cfg(windows)]
+pub(crate) use windows_private::create_private_directory;
+#[cfg(windows)]
+pub(crate) use windows_private::read_private_bounded;
+#[cfg(windows)]
+pub(crate) use windows_private::verify_private_directory;
+#[cfg(windows)]
+pub(crate) use windows_private::verify_private_regular;
+#[cfg(windows)]
+pub(crate) use windows_private::write_private_new;
+
+#[cfg(not(windows))]
 pub(crate) fn write_private_new(path: &Path, bytes: &[u8]) -> Result<(), QualificationError> {
     let mut options = OpenOptions::new();
     options.create_new(true).write(true);
@@ -29,6 +49,7 @@ pub(crate) fn write_private_new(path: &Path, bytes: &[u8]) -> Result<(), Qualifi
     )
 }
 
+#[cfg(not(windows))]
 pub(crate) fn read_private_bounded(
     path: &Path,
     max_bytes: usize,
@@ -55,6 +76,7 @@ pub(crate) fn read_private_bounded(
     Ok(bytes)
 }
 
+#[cfg(not(windows))]
 pub(crate) fn create_or_verify_private_directory(path: &Path) -> Result<(), QualificationError> {
     if !path.exists() {
         create_private_directory(path)?;
@@ -62,6 +84,7 @@ pub(crate) fn create_or_verify_private_directory(path: &Path) -> Result<(), Qual
     verify_private_directory(path)
 }
 
+#[cfg(not(windows))]
 pub(crate) fn create_private_directory(path: &Path) -> Result<(), QualificationError> {
     #[cfg(unix)]
     let builder = {
@@ -76,6 +99,7 @@ pub(crate) fn create_private_directory(path: &Path) -> Result<(), QualificationE
     verify_private_directory(path)
 }
 
+#[cfg(not(windows))]
 pub(crate) fn verify_private_directory(path: &Path) -> Result<(), QualificationError> {
     let metadata = std::fs::symlink_metadata(path)?;
     if metadata.file_type().is_symlink() || !metadata.is_dir() {
@@ -84,6 +108,7 @@ pub(crate) fn verify_private_directory(path: &Path) -> Result<(), QualificationE
     verify_private_mode(&metadata, "private directory")
 }
 
+#[cfg(not(windows))]
 pub(crate) fn verify_private_regular(path: &Path) -> Result<(), QualificationError> {
     let metadata = std::fs::symlink_metadata(path)?;
     if metadata.file_type().is_symlink() || !metadata.is_file() {
@@ -104,10 +129,16 @@ pub(crate) fn verify_private_tree(root: &Path) -> Result<(), QualificationError>
                 return Err(invalid("private runtime tree must not contain symlinks"));
             }
             if metadata.is_dir() {
+                #[cfg(not(windows))]
                 verify_private_mode(&metadata, "private runtime directory")?;
+                #[cfg(windows)]
+                verify_private_directory(&path)?;
                 pending.push(path);
             } else if metadata.is_file() {
+                #[cfg(not(windows))]
                 verify_private_mode(&metadata, "private runtime artifact")?;
+                #[cfg(windows)]
+                verify_private_regular(&path)?;
             } else {
                 return Err(invalid(
                     "private runtime tree must contain only directories and regular files",
@@ -151,6 +182,7 @@ pub(crate) fn same_file_snapshot(before: &std::fs::Metadata, after: &std::fs::Me
     }
 }
 
+#[cfg(not(windows))]
 fn verify_private_mode(
     _metadata: &std::fs::Metadata,
     _label: &str,

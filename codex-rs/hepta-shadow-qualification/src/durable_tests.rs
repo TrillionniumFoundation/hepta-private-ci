@@ -81,7 +81,9 @@ mod windows_directory_sync_tests {
     fn directory_flush_persists_a_private_artifact() -> Result<(), QualificationError> {
         let root = tempfile::tempdir()?;
         sync_directory(root.path())?;
-        let artifact = root.path().join("evidence.json");
+        let private = root.path().join("private");
+        crate::durable::create_private_directory(&private)?;
+        let artifact = private.join("evidence.json");
         write_private_new(&artifact, b"{}")?;
         assert_eq!(read_private_bounded(&artifact, /*max_bytes*/ 2)?, b"{}");
         Ok(())

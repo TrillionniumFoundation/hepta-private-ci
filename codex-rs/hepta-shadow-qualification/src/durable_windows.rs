@@ -21,10 +21,16 @@ pub(crate) fn sync_directory(path: &Path) -> io::Result<()> {
         .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
         .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
         .open(path)?;
-    let before = directory_identity(&directory)?;
+    sync_retained_directory(&directory)
+}
+
+// Also used after a private owner has already acquired and validated the exact
+// directory. Do not reopen its path between the private write and native flush.
+pub(crate) fn sync_retained_directory(directory: &File) -> io::Result<()> {
+    let before = directory_identity(directory)?;
     // FlushFileBuffers requires write access, including for a directory handle.
     directory.sync_all()?;
-    if directory_identity(&directory)? != before {
+    if directory_identity(directory)? != before {
         return Err(io::Error::other("synchronized directory identity changed"));
     }
     Ok(())
