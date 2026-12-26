@@ -429,3 +429,55 @@
   "restrictions": {
     "H": 0,
     "host": 0,
+    "candidate_execution": 0,
+    "ref_updates": 0,
+    "automatic_owner_or_scheduler_created": false
+  },
+  "author_preregistration": {
+    "name": "PREREG.json",
+    "blob": "dab823404988bd957ff40e6657cd9ce598668ec0",
+    "bytes": 2887,
+    "sha256": "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479",
+    "lines": 90,
+    "binding_sha256": "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479"
+  },
+  "implementation_sources": [
+    {
+      "name": "pen_stop_readout.py",
+      "blob": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea",
+      "lines": 303
+    },
+    {
+      "name": "pen_stop_readout_saved.py",
+      "blob": "976f06e895f1c72ef0c393eba28d6e83ebea25ca",
+      "bytes": 17910,
+      "sha256": "e3975111be8bf9a2f03fe4a8ca3f2a36a29f3cc9611a78130c2e3b6a76294eff",
+      "lines": 299
+    },
+    {
+      "name": "pen_stop_readout_cases.py",
+      "blob": "6b8795cfb5c50dc3880faf359777872e4e9b6129",
+      "bytes": 9919,
+      "sha256": "bc65d244f67c6195d0738c990323642866bc6ece01452890bb97ee7b6becb6cf",
+      "lines": 197
+    }
+  ],
+  "validation": {
+    "reuse_author_fixed_cases": 12,
+    "expected_rejections": 15,
+    "old_tests_rerun": false,
+    "proposed_new_checks_outside_author_cases": 0,
+    "actual_execution": null
+  },
+  "conditional_joint_identification": {
+    "hypothesis": "M,qL,qR are exact conditional expectations under the same frozen complete law and visible state",
+    "t": "exp(-5/2)",
+    "both_error_formula": "(M-t*t-t*(1-t)*(qL+qR))/((1-t)*(1-t))",
+    "necessary_sufficient_probabilities": "0<=qL,qR<=1; max(0,qL+qR-1)<=b<=min(qL,qR)",
+    "current_regression_scores_automatically_coherent": false,
+    "current_clipping_proves_probability_law": false,
+    "current_frozen_policy_changed": false
+  }
+}
