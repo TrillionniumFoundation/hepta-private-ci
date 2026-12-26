@@ -595,3 +595,24 @@
 +            def feature_after():
 +                result["feature_artifact_after"] = tests._artifact(result["artifact"], TREE, TARGET, FINAL)
 +            close_check("feature_artifact_after", feature_after)
+         if current_tree is not None:
+             def tree_after():
+                 bio.tree_identities(TREE, current_tree, FINAL)
+@@ -598,7 +654,7 @@
+     result["cache_snapshots"] = [] if inputs is None else inputs.CACHE_PASSES
+     result["install"] = None if install is None else install.STATE
+     result["original_overlay_replayed"] = False
+-    result["retained_native29_v3_passed"] = False
++    result["feature"] = None if tests is None else tests.FEATURE
+     result["tests"] = None if tests is None else tests.STATE
+     result["process_observations"] = [] if proc is None else proc.OBSERVATIONS
+     result["disk"] = None if meter is None else meter.report()
+@@ -606,8 +662,6 @@
+         sum(len(g["passed_names"]) for g in tests.STATE["groups"].values()))
+     result["passed"] = (result["passed"] and result["first_error"] is None and
+         result["passed_cases"] == result["expected_cases"] and result["tree_after_complete"] is True)
+-    if STAGE == "cli6" and not result["passed"]:
+-        result["CLI_AppServer_fixed_tests_passed"] = None
+     result["actual_owner_attempts"] = len(result["commands"])
+     result["actual_started_count"] = (None if any(c["receipt"] is None for c in result["commands"])
+         else sum(c["receipt"]["started"] is True for c in result["commands"]))
