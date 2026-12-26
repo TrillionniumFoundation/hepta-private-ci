@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.minilm.fixed-redirect-observation-delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "frozen_source_only",
+  "purpose": "One fixed-original-URL no-follow302 metadata observation before any successor download-origin change.",
+  "files": [
+    {
+      "name": "observe_redirect.py",
+      "bytes": 11853,
+      "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15",
+      "blob": "173f269cd8ae3628ee5b2c474f140d8409040f7f"
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "ceff9e7f6cbc4c1eca20959587cc24239086272b",
+      "bytes": 6573,
+      "sha256": "685fa3419462bda4bfd7b654e4d57257ecbba219e92bad16c190fd168f1fdbd5"
+    },
+    {
+      "name": "H_REQUEST.template.json",
+      "blob": "ab51a12abaf61a7f25650d29bb031b91cfc489cc",
+      "bytes": 981,
+      "sha256": "3bfe19019a800944448ff1e82c8e4254deb654efff4e1fe665d5a412dc33f9b5"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "blob": "170780fe654571b2d5e77a93a3abb66320e5b044",
+      "bytes": 249,
+      "sha256": "f7c8eee9863818f99188888a56d6945b992f35ea6d11fcd5fcb581c4a83addcc"
+    },
+    {
+      "name": "OFFICIAL_TRANSFER_NOTE.md",
+      "blob": "36d06b80e968e6173c611dbedf828ac91094ae0d",
+      "bytes": 2997,
+      "sha256": "65627a5a0d736b154d319d145692fb9082aeddd44c9b8d7465ab1e93e54dea45"
+    },
+    {
+      "name": "CONTINUATION_DELTA_MAP.json",
+      "blob": "f69132d898e78372fc8d69d8f610eb2b0eb4c18e",
+      "bytes": 12724,
+      "sha256": "73aada9d6c4289c945b0708201c29d1f74a87571c3411283ac366d7f96ef8cee"
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "blob": "01ab32851be7712fdfc517d158fc2d1720d5f22f",
+      "bytes": 3505,
+      "sha256": "d60732c1d9c2fe5e8f653b17089bdb1d587b854ecbccb96d2ff4795132fa7401"
+    },
+    {
+      "name": "SOURCE_MAP.json",
+      "blob": "97bfd25fc1a760a52bf5af4b97431f5cb3a59be0",
+      "bytes": 2216,
+      "sha256": "551bff9d0f4c8518f427dd9c5e1d7f29cc76eafd202470562dd00c184e173c05"
+    }
+  ],
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "f363243475740671b3c45afac43ee8410605c9f5",
+    "bytes": 1957,
+    "sha256": "e11c87189bce11a657e9beeef52e7f15786d7e7f01ffc44999cb404389c0d6a4"
+  },
+  "payload_files": 8,
+  "payload_bytes": 41098,
+  "materialization": {
+    "native_files": 1,
+    "native_bytes": 11853,
+    "path": "/home/qian-qi/.cache/ndu-minilm-redirect-observation-282018167c22-v1/source_v1/observe_redirect.py",
+    "Root_only": true,
+    "new_file_only": true,
+    "no_output_directory_creation": true
+  },
+  "request_file": "H_REQUEST.template.json",
+  "budget": {
+    "H_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "cooperative_work_seconds": 35,
+    "cooperative_final_seconds": 50,
+    "socket_timeout_seconds": 10,
+    "full_input_read_bytes": 33554432,
+    "input_read_calls": 256,
+    "stdout_JSON_bytes": 16384,
+    "HTTP_requests": 1,
+    "redirect_followups": 0,
+    "application_body_read_calls": 0,
+    "file_writes": 0,
+    "model_calls": 0
+  },
+  "prior_failure": {
+    "H": "1a2b2eb629b-d253-30850",
+    "actual_exit_code": 1,
+    "RESULT": {
+      "blob": "d4fbe6b848ec0eb49fde46adb44783985a73b610",
+      "bytes": 380539,
+      "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"
+    },
+    "MF": {
+      "blob": "09535c19b8c23d4c2f221bcbb8beebd09e5640a6",
+      "bytes": 15893,
+      "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"
+    },
+    "failed_stdout": {
+      "blob": "871d9886250540428b8ab0dd084a3a5f1cb19763",
+      "bytes": 3226,
+      "sha256": "f4b974f7c94688eb60818bf6b3729ce700c6221546f2d77c34443b37124596ff"
+    },
+    "verified_cause": "First302 Location failed fixed_https_origin before target metadata was written; one HTTP open, zero body reads/bytes, empty prefix.",
+    "scope": "Full3 raw originals read here; MF134 names/pins and fullRESULT embedded receipt joins inspected.132 other MF members not independently fetched here."
+  },
+  "continuation": {
+    "whole_reuse_objects": 22,
+    "whole_reuse_bytes": 49701002,
+    "current_new_fetch_indices": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "pending_body_bytes": 23513498,
+    "nominal_pending_primary_GETs": 47,
+    "nominal_pending_HTTP_open_ceiling": 235,
+    "actual_allowlist_choice": null,
+    "old_stage_remains_H1": true,
+    "old25success_consumer_unchanged": true,
+    "installer_and_observer_delta_map": "CONTINUATION_DELTA_MAP.json",
+    "code_status": "Continuation design only; executable successor transport awaits observed target and Root decision."
+  },
+  "official_sources": [
+    "https://huggingface.co/docs/hub/en/models-downloading",
+    "https://huggingface.co/.well-known/meta.json",
+    "https://huggingface.co/blog/migrating-the-hub-to-xet"
+  ],
+  "validation": {
+    "author_static_checks": 20,
+    "all_payloads_full_readback_twice": true,
+    "independent_peer": null,
+    "candidate_execution": false,
+    "H": 0,
+    "host": 0,
+    "download": 0,
+    "normal_ref": 0
+  },
+  "boundaries": [
+    "Only scheme/hostname/port/presence flags are printed for target identities. Query/path/fragment and rawLocation values stay hidden behind hashes.",
+    "The observed302 is current evidence; the old unrecorded target remains unknown.",
+    "No official-document hostname is automatically added to the downloader. No wildcard, credential, proxy or certificate-validation changes.",
+    "No application body reads does not imply zero TLS/header-buffer physical network traffic.",
+    "10s socket and35/50s cooperative checks do not establish a whole high-level call deadline. H60s is separately enforced by Root.",
+    "This diagnostic has its own H; it is not a successful acquisition Owner or a numerical runtime qualification."
+  ],
+  "actual": {
+    "source_publication": null,
+    "approval": null,
+    "H": null,
+    "request_digest": null,
+    "stdout": null,
+    "stderr": null,
+    "target_projection": null,
+    "download_authorized": false
+  }
+}
