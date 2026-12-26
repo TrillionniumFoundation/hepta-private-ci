@@ -65,3 +65,165 @@
     {
       "name": "raw full member:minilm_epoch.py",
       "passed": true
+    },
+    {
+      "name": "raw full member:rescore_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:qualification/memory-cell-v6/v6/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:qualification/memory-cell-v6/v6/encoder.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:qualification/memory-cell-v6/v6/minilm_text_frontend.py",
+      "passed": true
+    },
+    {
+      "name": "raw full member:qualification/memory-cell-v2/MODEL_SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "raw full member:NUMERIC_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "raw full member:OBSERVER_ROOT_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "raw full member:AUTH.template.json",
+      "passed": true
+    },
+    {
+      "name": "all four AUTH placeholders",
+      "passed": true
+    },
+    {
+      "name": "exact -c source args",
+      "passed": true
+    },
+    {
+      "name": "exact CONFIG stdin",
+      "passed": true
+    },
+    {
+      "name": "stdin max",
+      "passed": true
+    },
+    {
+      "name": "request H120 mem256",
+      "passed": true
+    },
+    {
+      "name": "strict typed AUTH equality",
+      "passed": true
+    },
+    {
+      "name": "compile only before mutation source order",
+      "passed": true
+    },
+    {
+      "name": "no deletion or subprocess",
+      "passed": true
+    },
+    {
+      "name": "three layers of no-symlink/open rules",
+      "passed": true,
+      "evidence": "Every explicit os.open includes O_NOFOLLOW|O_CLOEXEC and dir_fd=parent; writes additionally pass O_EXCL."
+    },
+    {
+      "name": "all directories populated before set checks",
+      "passed": true
+    },
+    {
+      "name": "two readbacks exact",
+      "passed": true
+    },
+    {
+      "name": "late close decides final success",
+      "passed": true
+    },
+    {
+      "name": "new root output never created",
+      "passed": true
+    },
+    {
+      "name": "source same pinned published-first core",
+      "passed": true
+    }
+  ],
+  "checks_passed": 39,
+  "expected_source_directory_entries": {
+    "": [
+      "AUTH.template.json",
+      "DATA_SPEC.json",
+      "HEAD_IDENTITIES.json",
+      "NORMALIZATION.json",
+      "NUMERIC_BINDING.json",
+      "OBSERVER_ROOT_REVIEW.json",
+      "REFERENCE_OBJECTIVE.json",
+      "SOURCE_FREEZE.json",
+      "bootstrap.py",
+      "english384_head_export.py",
+      "english_pair_fit.py",
+      "english_pair_math.py",
+      "english_pair_reference.py",
+      "minilm_epoch.py",
+      "minilm_start.py",
+      "qualification",
+      "recovered_runtime.py",
+      "render_english_pair_data.py",
+      "rescore_runtime.py",
+      "test_english384_head_export.py"
+    ],
+    "qualification": [
+      "memory-cell-v2",
+      "memory-cell-v6"
+    ],
+    "qualification/memory-cell-v2": [
+      "MODEL_SOURCE.json"
+    ],
+    "qualification/memory-cell-v6": [
+      "v6"
+    ],
+    "qualification/memory-cell-v6/v6": [
+      "__init__.py",
+      "encoder.py",
+      "minilm_text_frontend.py"
+    ]
+  },
+  "normal_structural_open_bound": 85,
+  "normal_structural_fsync_bound": 57,
+  "normal_peak_owned_fds": 9,
+  "hard_live_fds": 16,
+  "readback_target_count": 24,
+  "write_upper_bytes": 353864,
+  "mode_requirements": {
+    "directories": "0700",
+    "files": "0600"
+  },
+  "source_only": true,
+  "Python_compile": false,
+  "candidate_exec": false,
+  "host": false,
+  "H": false,
+  "model": false,
+  "normal_ref": false,
+  "limitations": [
+    "Python syntax/OS behavior not executed by author.",
+    "No guarantee of completing within caps; any exceeded cap fails and retains prefix.",
+    "Independent peer may still identify a concrete defect before Root dispatch."
+  ]
+}
