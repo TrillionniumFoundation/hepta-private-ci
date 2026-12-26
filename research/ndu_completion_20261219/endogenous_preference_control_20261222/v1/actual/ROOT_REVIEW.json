@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.root.endogenous-preference.actual-review.v1",
+  "user_date": "2026-12-22",
+  "accepted": true,
+  "source_publication": "99077646f9cea7fca5a1975b5cf51af9bb1b0f64",
+  "actual": {
+    "entry": 1,
+    "profile_started": 7,
+    "profile_returned": 7,
+    "complete": 6,
+    "rejected": 1,
+    "checks": 81,
+    "work": {
+      "integer": 17588,
+      "rational": 2745,
+      "gcd_iterations": 4560,
+      "comparisons": 814,
+      "guards": 27644,
+      "policies": 20,
+      "refines": 32,
+      "preference_steps": 32,
+      "preference_changes": 24,
+      "emits_started": 20,
+      "emits_completed": 16,
+      "backups": 104,
+      "nonlinear_backups": 66,
+      "terminal_worlds": 40,
+      "risk_terms": 160,
+      "capital_joins": 80,
+      "max_bits": 37
+    }
+  },
+  "result_pin": {
+    "bytes": 53423,
+    "sha256": "2611448c8d1d1903d3bf11a08881c503ceb81eca8e0df691133f8e4aae819887"
+  },
+  "dynamic": {
+    "mode": "profile",
+    "preference": "dynamic",
+    "baseline_serial": 1,
+    "selected_serial": 2,
+    "selected_program": [
+      "R",
+      "L"
+    ],
+    "baseline_values": [
+      "5913/16384",
+      "167265/262144"
+    ],
+    "selected_values": [
+      "6409/16384",
+      "174033/262144"
+    ],
+    "same_mu_gains": [
+      "31/1024",
+      "423/16384"
+    ],
+    "minimum_same_mu_gain": "423/16384",
+    "strict_same_mu_improvement": true,
+    "feasible_serials": [
+      1,
+      2
+    ],
+    "root_risk_limits": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/4",
+        "1/4"
+      ]
+    ],
+    "selected_risks": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/4",
+        "1/4"
+      ]
+    ],
+    "selected_final_state": {
+      "P": "0",
+      "H": [
+        1,
+        1
+      ],
+      "used": [
+        2,
+        2
+      ],
+      "held": [
+        0,
+        0
+      ],
+      "remaining": [
+        0,
+        0
+      ],
+      "paid": 3,
+      "done": 3,
+      "clock": "5/2"
+    },
+    "selected_P_path": [
+      "0",
+      "-1/4",
+      "0"
+    ],
+    "selected_terminal_kind": "success",
+    "selected_all_world_success": true,
+    "infinite_convex_U_solved": false,
+    "external_accuracy_improvement_claim": false,
+    "physical_price": null,
+    "optimality_scope": "Five fixed observable programs, declared dynamic/frozen preference law, two listed root laws; strict gains compare each same-law baseline."
+  },
+  "frozen": {
+    "mode": "profile",
+    "preference": "frozen_control",
+    "baseline_serial": 1,
+    "selected_serial": 1,
+    "selected_program": [
+      "L",
+      "R"
+    ],
+    "baseline_values": [
+      "385/1024",
+      "10665/16384"
+    ],
+    "selected_values": [
+      "385/1024",
+      "10665/16384"
+    ],
+    "same_mu_gains": [
+      "0",
+      "0"
+    ],
+    "minimum_same_mu_gain": "0",
+    "strict_same_mu_improvement": false,
+    "feasible_serials": [
+      1,
+      2
+    ],
+    "root_risk_limits": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/4",
+        "1/4"
+      ]
+    ],
+    "selected_risks": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/4",
+        "1/4"
+      ]
+    ],
+    "selected_final_state": {
+      "P": "0",
+      "H": [
+        1,
+        1
+      ],
+      "used": [
+        2,
+        2
+      ],
+      "held": [
+        0,
+        0
+      ],
+      "remaining": [
+        0,
+        0
+      ],
+      "paid": 3,
+      "done": 3,
+      "clock": "5/2"
+    },
+    "selected_P_path": [
+      "0",
+      "0",
+      "0"
+    ],
+    "selected_terminal_kind": "success",
+    "selected_all_world_success": true,
+    "infinite_convex_U_solved": false,
+    "external_accuracy_improvement_claim": false,
+    "physical_price": null,
+    "optimality_scope": "Five fixed observable programs, declared dynamic/frozen preference law, two listed root laws; strict gains compare each same-law baseline."
+  },
+  "boundaries": {
+    "paid_failure_preserved": true,
+    "deadline_without_unstarted_head": true,
+    "independent_worst_gap_rejected": true,
+    "insufficient_budget_rejected_before_enumeration": true,
+    "external_accuracy_gain": false,
+    "continuous_solver": false,
+    "global_NN_optimum": false,
+    "real_preference_learning": false,
+    "physical_cost": null
+  },
+  "method_terminology": "The displayed Phi is an explicit-in-continuation monotone backward recursion, not standard implicit backward Euler and not an exact continuous flow.",
+  "old_qualification_replays": 0
+}
