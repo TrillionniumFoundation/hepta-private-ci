@@ -25,7 +25,7 @@ use crate::native_terminal_outcome_relation_payload_v1;
 
 const MISMATCH: Error = Error::Rejected(LearningIterationError::ContextMismatch);
 
-pub(super) async fn history(
+pub(crate) async fn history(
     terminal: &SharedTerminalRuntimeHandleV1,
     capture: &Capture,
 ) -> Result<(), Error> {

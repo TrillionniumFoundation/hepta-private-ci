@@ -27,6 +27,11 @@ use crate::SignedDecisionReplayBindingV1;
 
 const INVALID: Error = Error::Binding("terminal learning operation");
 
+#[path = "learning_pair.rs"]
+mod pair;
+pub use pair::AgentdTerminalPairV1;
+pub use pair::AgentdTerminalProbeV1;
+
 /// An immutable, owner-returned snapshot. The caller supplies the signed
 /// freeze plan. The next stage requires a separate Generator attestation.
 pub struct AgentdTerminalDatasetV1 {

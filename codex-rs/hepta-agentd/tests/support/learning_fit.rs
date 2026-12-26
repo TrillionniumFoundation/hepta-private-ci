@@ -4,6 +4,8 @@
 use super::*;
 use codex_hepta_agentd::AgentdTerminalDatasetV1;
 use codex_hepta_agentd::AgentdTerminalFitV1;
+use codex_hepta_agentd::AgentdTerminalPairV1;
+use codex_hepta_agentd::AgentdTerminalProbeV1;
 use codex_hepta_agentd::DecisionReplayBindingV1;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
 use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
@@ -126,6 +128,7 @@ struct Fit {
     captures: Vec<Capture>,
     frozen: Option<AgentdTerminalDatasetV1>,
     fitted: Option<AgentdTerminalFitV1>,
+    pending: Option<Snapshot>,
     evaluation: Option<(LearningEvaluationDispositionV1, Digest32)>,
     used: Option<Capture>,
     storage: tempfile::TempDir,
@@ -141,6 +144,25 @@ fn persist(path: &Path, bytes: &[u8]) -> TestResult<Digest32> {
 }
 
 impl Fit {
+    async fn begin_pair(
+        &self,
+        left: (&str, &str),
+        right: (&str, &str),
+    ) -> TestResult<AgentdTerminalPairV1> {
+        let probe = |(name, action): (&str, &str)| AgentdTerminalProbeV1 {
+            run: fixture::id(&format!("{name}.episode")),
+            action: fixture::id(action),
+        };
+        Ok(AgentdTerminalPairV1::open(
+            &self.handle,
+            self.pending.as_ref().ok_or("evaluation not dispatched")?,
+            &self.profile,
+            probe(left),
+            probe(right),
+        )
+        .await?)
+    }
+
     async fn freeze(&mut self, snapshot: &Snapshot) -> TestResult<Obs> {
         let Reply::Snapshot(ledger) = self.handle.call(Request::Snapshot).await? else {
             return Err("snapshot".into());
@@ -399,6 +421,9 @@ impl AgentdLearningPortsV1 for Fit {
         assert_eq!(generation, 2);
         assert!(!self.dispatched.contains(&stage));
         self.dispatched.push(stage);
+        if stage == Stage::Evaluation {
+            self.pending = Some(snapshot.clone());
+        }
         self.respond(stage, snapshot).await.expect("real owner")
     }
 
@@ -584,6 +609,7 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
         captures: vec![a1, a2.clone()],
         frozen: None,
         fitted: None,
+        pending: None,
         evaluation: None,
         used: None,
         storage: tempfile::tempdir()?,
@@ -602,6 +628,17 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
         Ok(Progress::Pending(Stage::Evaluation))
     );
     let candidate_action = ports.read_candidate()?;
+    let left = ("b-proposal", candidate_action);
+    let right = ("b-parent", "abstain");
+    assert!(ports.begin_pair(left, left).await.is_err());
+    assert!(
+        ports
+            .begin_pair(("b-proposal", "other"), right)
+            .await
+            .is_err()
+    );
+    let window = ports.begin_pair(left, right).await?;
+    let wrong_action = ports.begin_pair(("b-proposal", "abstain"), right).await?;
     let b1 = trial(
         &mut host,
         &mut control,
@@ -612,6 +649,14 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
     )
     .await?;
     let b2 = trial(&mut host, &mut control, &server, "b-parent", "abstain", key).await?;
+    assert!(window.read_back(&b2, &b1).await.is_err());
+    assert!(window.read_back(&b1, &b1).await.is_err());
+    assert!(wrong_action.read_back(&b1, &b2).await.is_err());
+    let late = ports.begin_pair(left, right).await?;
+    assert!(late.read_back(&b1, &b2).await.is_err());
+    let mut changed = b1.clone();
+    changed.intent.outcome.value = Some(FixedQ32::from_raw(7));
+    assert!(window.read_back(&changed, &b2).await.is_err());
     let update = strictly_better(
         ScoreUse::Evaluate,
         b2.intent.outcome.value.ok_or("baseline")?,
@@ -622,14 +667,10 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
     } else {
         LearningEvaluationDispositionV1::NoUpdate
     };
-    ports.evaluation = Some((
-        disposition,
-        Digest32::of_parts(&[
-            b"terminal-held-out-v1",
-            b1.append.event_digest.as_array(),
-            b2.append.event_digest.as_array(),
-        ]),
-    ));
+    let decision = window.read_back(&b1, &b2).await?;
+    assert_eq!(decision.0, disposition);
+    assert_eq!(window.read_back(&b1, &b2).await?, decision);
+    ports.evaluation = Some(decision);
     assert_eq!(
         lane.drive(&mut ports).await,
         Ok(Progress::Pending(Stage::NextUse))

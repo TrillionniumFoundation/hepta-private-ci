@@ -25,6 +25,7 @@ use codex_hepta_types::Digest32;
 
 #[path = "learning_source.rs"]
 mod source;
+pub(crate) use source::history as confirm_terminal_history;
 
 /// Trusted host adapters route to the designated owner. Verify source-task
 /// authority, current generation at effect time, scope and evidence before

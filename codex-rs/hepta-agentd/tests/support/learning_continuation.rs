@@ -81,6 +81,7 @@ pub(super) async fn second_round(
         captures: history,
         frozen: None,
         fitted: None,
+        pending: None,
         evaluation: None,
         used: None,
         storage: tempfile::Builder::new()
@@ -167,6 +168,9 @@ pub(super) async fn second_round(
             (i64::from(hits) * FixedQ32::ONE.raw() + i64::from(count / 2)) / i64::from(count)
         );
     }
+    let window = ports
+        .begin_pair(("b2-proposal", proposal), ("b2-parent", parent_action))
+        .await?;
     let left = trial(
         host,
         control,
@@ -202,14 +206,9 @@ pub(super) async fn second_round(
     if !adopted {
         assert_eq!(left.intent.outcome.value, right.intent.outcome.value);
     }
-    ports.evaluation = Some((
-        measured,
-        Digest32::of_parts(&[
-            b"terminal-held-out-v1",
-            left.append.event_digest.as_array(),
-            right.append.event_digest.as_array(),
-        ]),
-    ));
+    let decision = window.read_back(&left, &right).await?;
+    assert_eq!(decision.0, measured);
+    ports.evaluation = Some(decision);
     assert_eq!(
         lane.drive(&mut ports).await,
         Ok(Progress::Pending(Stage::NextUse))

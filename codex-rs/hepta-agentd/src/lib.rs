@@ -254,6 +254,8 @@ pub use learning_runtime::AgentdLearningProgressV1;
 pub use learning_runtime::AgentdLearningRuntimeV1;
 pub use learning_terminal::AgentdTerminalDatasetV1;
 pub use learning_terminal::AgentdTerminalFitV1;
+pub use learning_terminal::AgentdTerminalPairV1;
+pub use learning_terminal::AgentdTerminalProbeV1;
 pub use learning_terminal::terminal_fit_rule_v1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
