@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.native26.exact-source-overlay.v1",
+  "parent": {
+    "files": 10494,
+    "bytes": 110737433,
+    "actual": null
+  },
+  "after": {
+    "files": 10502,
+    "bytes": 110811945,
+    "actual": null
+  },
+  "targets": [
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 8584,
+        "sha256": "17cc0aaa9ed546ea5a186e94d75b6318e3a03b36c452ac2fb8510cfabe84156c",
+        "blob": "88613a27347e55d210838fe7c9bf471751e5cc60"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_arithmetic.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 7916,
+        "sha256": "430edcf579de1f1d02e4a608037b181f3bbe9a9e16b78baadc37b8c8c6ecce6f",
+        "blob": "d2066d2e4b64dbd0793245949f976b129e02bd22"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_binding.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 5055,
+        "sha256": "f3a0b052c896ef87c8fd184ea696423a57e96b10eadceb7069710f82b67172f3",
+        "blob": "a38020bcd53d6b9ad43837c468ded80d35a6e625"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_driver.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 8998,
+        "sha256": "92a7a074dfd4a28456e4ba49f3341bc4f98b9dd9f0eaaf076ce94483b792669a",
+        "blob": "6ec284125d124afc9aa5a7f77803438cf8234942"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_control.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 11875,
+        "sha256": "190aba3476d0be1e1c09d9818ce81bae1626bb3e0618bffd28ed207a51a06a61",
+        "blob": "30651732ad86cde87e75fa58079b9bd35d18d8d5"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_test_support.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 6957,
+        "sha256": "64a9278e87da0dee8f35e33a0e463c99319a59bce25b5fea57f1343f04d7f2ea",
+        "blob": "8797fb73322f5216c2c3ff570791ffee008b2832"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_oracles.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 13989,
+        "sha256": "fa88e055e8572772b53ea2f6ce777e77f1e549eb1d0174966d5bee51700a4f4e",
+        "blob": "a749558bab586df9c76e071ec991adaf36e92e0b"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/finite_recursive_tests.rs",
+      "action": "create_new_exact",
+      "expected_before": null,
+      "candidate": {
+        "bytes": 10144,
+        "sha256": "3bffd00838c9a996017ef9ad28d65140893e528be9df5ebd62bde20b20a9e4d5",
+        "blob": "1224e79c46a83a22226d28f4b06ea88f0afcfacd"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "action": "apply_exact_insertions",
+      "expected_before": {
+        "mode": "100644",
+        "bytes": 470,
+        "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7"
+      },
+      "parent_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "candidate": {
+        "bytes": 580,
+        "sha256": "90e61f632c472f11c87cc61f461cc1a0d59356190fa25cc830617a3feb6ec5ff",
+        "blob": "4e2394992445a2b9e8876cba9bf9c07b25a1ff45"
+      },
+      "hunks": [
+        {
+          "old_start": 10,
+          "old_count": 6,
+          "new_start": 10,
+          "new_count": 10,
+          "before": "path = \"src/lib.rs\"\ndoctest = false\n\n[lints]\nworkspace = true\n\n",
+          "after": "path = \"src/lib.rs\"\ndoctest = false\n\n[features]\n# Explicit opt-in; the existing defaults and utility enum are unchanged.\nfinite-recursive-v1 = []\n\n[lints]\nworkspace = true\n\n",
+          "inserted_lines": 4
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "action": "apply_exact_insertions",
+      "expected_before": {
+        "mode": "100644",
+        "bytes": 11135,
+        "sha256": "d0298ea280a959ab0653f211985a35a5eb6a4abc3cd41b6a594df653b247d6a8"
+      },
+      "parent_blob": "2975bc94803bebec2e1ff1ebd2aeeb7f6f347814",
+      "candidate": {
+        "bytes": 12019,
+        "sha256": "0ea4d94faa0326771c649246b1cdfda7cd4df93c2317af1671c53cb74dafbd5e",
+        "blob": "a7ee07bd429bac056f63e493d9e1b1e6904a5c92"
+      },
+      "hunks": [
+        {
+          "old_start": 18,
+          "old_count": 6,
+          "new_start": 18,
+          "new_count": 8,
+          "before": "mod evaluator;\nmod feedback_generation;\nmod feedback_generation_protocol;\nmod fixed;\nmod generation_completion;\nmod generation_continuation_input;\n",
+          "after": "mod evaluator;\nmod feedback_generation;\nmod feedback_generation_protocol;\n#[cfg(feature = \"finite-recursive-v1\")]\nmod finite_recursive;\nmod fixed;\nmod generation_completion;\nmod generation_continuation_input;\n",
+          "inserted_lines": 2
+        },
+        {
+          "old_start": 77,
+          "old_count": 6,
+          "new_start": 79,
+          "new_count": 39,
+          "before": "pub use feedback_generation::FeedbackPhaseV1;\npub use feedback_generation::FeedbackSnapshotV1;\npub use feedback_generation_protocol::run_feedback_generation_protocol;\npub use fixed::mul_q32_ties_even;\npub use generation_completion::GenerationCompletionEvidenceV1;\npub use generation_completion::GenerationCompletionModelV1;\n",
+          "after": "pub use feedback_generation::FeedbackPhaseV1;\npub use feedback_generation::FeedbackSnapshotV1;\npub use feedback_generation_protocol::run_feedback_generation_protocol;\n#[cfg(feature = \"finite-recursive-v1\")]\npub use finite_recursive::{\n    FINITE_NDU_COMPONENT_LIMIT_V1,\n    FINITE_NDU_MAX_ACTIONS_V1,\n    FINITE_NDU_MAX_ATOMS_V1,\n    FINITE_NDU_MAX_STATES_V1,\n    FiniteNduActionV1,\n    FiniteNduAtomV1,\n    FiniteNduBoundsV1,\n    FiniteNduCheckV1,\n    FiniteNduContinuationV1,\n    FiniteNduDriverV1,\n    FiniteNduEnumerationV1,\n    FiniteNduErrorV1,\n    FiniteNduInformationV1,\n    FiniteNduLimitsV1,\n    FiniteNduModelV1,\n    FiniteNduNoiseV1,\n    FiniteNduProgressV1,\n    FiniteNduRationalV1,\n    FiniteNduReluV1,\n    FiniteNduRepresentationV1,\n    FiniteNduRunV1,\n    FiniteNduScopeV1,\n    FiniteNduSolutionV1,\n    FiniteNduStateV1,\n    FiniteNduStateValueV1,\n    FiniteNduStepV1,\n    FiniteNduValueV1,\n    FiniteNduWorkV1,\n    evaluate_finite_ndu_step_v1,\n    solve_finite_ndu_v1,\n};\npub use fixed::mul_q32_ties_even;\npub use generation_completion::GenerationCompletionEvidenceV1;\npub use generation_completion::GenerationCompletionModelV1;\n",
+          "inserted_lines": 33
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "new_files": 8,
+    "hook_targets": 2,
+    "hook_hunks": 3,
+    "inserted_lines": 39,
+    "deleted_lines": 0,
+    "targets": 10,
+    "target_bytes": 86117,
+    "parent_backup_bytes": 11605,
+    "net_tree_bytes": 74512
+  },
+  "base_hooks_blob": "806663ed2f1b3f9cd038fda8248588dfdc1c881f",
+  "all_outside_targets_unchanged": true
+}

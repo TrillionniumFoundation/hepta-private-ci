@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.finite-recursive-ndu.rust-test-plan.v1",
+  "source_only": true,
+  "base_commit": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+  "core_index": {
+    "file": "CORE_INDEX_FINAL.json",
+    "blob_sha": "986b3a7047681f007a8632c45df685ddb79a863b",
+    "bytes": 6101,
+    "sha256": "7d37bae73023251ea781fcb7f9be49b78ce5f69ccbfa68ed68530df0881aaa3b",
+    "lines": 180,
+    "readback_equal": true
+  },
+  "crate_package": "codex-hepta-ndu",
+  "library": "codex_hepta_ndu",
+  "feature": "finite-recursive-v1",
+  "new_dependencies": [],
+  "cargo_lock_change": false,
+  "execution_owner": "Root existing bounded native build/list/test owner; no new executor in this package",
+  "compile_template": {
+    "working_directory": "codex-rs",
+    "argv": [
+      "cargo",
+      "test",
+      "--package",
+      "codex-hepta-ndu",
+      "--lib",
+      "--features",
+      "finite-recursive-v1",
+      "--locked",
+      "--offline",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "actual_toolchain": null,
+    "actual_binary": null
+  },
+  "discovery": {
+    "binary_from": "actual Cargo compiler-artifact executable for codex_hepta_ndu lib tests",
+    "argv_suffix": [
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "prefix": "finite_recursive::tests::",
+    "required_exact_set": [
+      "finite_recursive::tests::c01_affine_zero_noise",
+      "finite_recursive::tests::c02_z_weights_keep_physical_law",
+      "finite_recursive::tests::c03_nonlinear_relu_all_slopes",
+      "finite_recursive::tests::c04_next_z_is_not_euler_z",
+      "finite_recursive::tests::c05_nonzero_orthogonal_residual",
+      "finite_recursive::tests::c06_noise_coordinate_conversion",
+      "finite_recursive::tests::c07_clip_order_changes_utility",
+      "finite_recursive::tests::c08_q32_positive_half_even",
+      "finite_recursive::tests::c09_q32_negative_half_even",
+      "finite_recursive::tests::c10_existing_ndu_gv001_arithmetic",
+      "finite_recursive::tests::c11_bellman_and_all_eight_maps",
+      "finite_recursive::tests::c12_clipping_only_weak_consistency",
+      "finite_recursive::tests::c13_reject_lipschitz_noncomparison",
+      "finite_recursive::tests::c14_reject_singular_designated_noise",
+      "finite_recursive::tests::c15_reject_uncentered_increment",
+      "finite_recursive::tests::c16_reject_false_full_representation",
+      "finite_recursive::tests::c17_expected_cost_cannot_hide_bad_branch",
+      "finite_recursive::tests::c18_reject_wrong_remaining_budget",
+      "finite_recursive::tests::c19_fail_before_unbudgeted_integer",
+      "finite_recursive::tests::c20_reject_noncanonical_fraction",
+      "finite_recursive::tests::p01_reject_result_outside_small_numeric_profile",
+      "finite_recursive::tests::p02_reject_limit_expansion_before_work",
+      "finite_recursive::tests::p03_encoding_budget_is_reserved_first",
+      "finite_recursive::tests::p04_failed_second_action_keeps_prefix_work",
+      "finite_recursive::tests::p05_bind_scope_and_all_coefficients",
+      "finite_recursive::tests::p06_oversized_law_rejected_before_hash_or_math"
+    ],
+    "required_count": 26
+  },
+  "run": {
+    "argv_suffix": [
+      "finite_recursive::tests::",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "required_test_count": 26,
+    "passed": 26,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out_old_tests": "not executed; exact nonnegative count observed rather than guessed"
+  },
+  "expected_shared20": {
+    "case_count": 20,
+    "semantic_observations": 22,
+    "new_finite_entry_calls": 16,
+    "old_recursive_q32_path_calls": 5,
+    "explicit_constructor_rejection": 1,
+    "complete": 14,
+    "rejected": 8,
+    "finite_actions": 44,
+    "finite_atoms": 56,
+    "finite_states": 33,
+    "enumerated_maps": 10,
+    "finite_relu_units": 2,
+    "old_q32_products": 6,
+    "integer_work": "Different checked-i128 algorithm; must retain actual counts, not copy JS counts."
+  },
+  "new_profile_cases": {
+    "count": 6,
+    "names": [
+      "finite_recursive::tests::p01_reject_result_outside_small_numeric_profile",
+      "finite_recursive::tests::p02_reject_limit_expansion_before_work",
+      "finite_recursive::tests::p03_encoding_budget_is_reserved_first",
+      "finite_recursive::tests::p04_failed_second_action_keeps_prefix_work",
+      "finite_recursive::tests::p05_bind_scope_and_all_coefficients",
+      "finite_recursive::tests::p06_oversized_law_rejected_before_hash_or_math"
+    ],
+    "new_finite_entry_calls": 10,
+    "entry_returns": 3,
+    "entry_rejections": 7,
+    "additional_explicit_constructor_rejection": 1,
+    "note": "p06 has two early shape rejections: oversized atom vector and oversized successor vector whose last index is out of range."
+  },
+  "per_entry_caps": {
+    "integer_ops": 4000000,
+    "rational_ops": 250000,
+    "actions": 4160,
+    "encoded_bytes": 131072,
+    "states": 16,
+    "actions_per_state": 3,
+    "atoms_per_action": 4,
+    "relu_per_atom": 2,
+    "rank": 4,
+    "budget_units": 64,
+    "state_maps": 256,
+    "reduced_integer_component_magnitude": "1152921504606846976"
+  },
+  "source_guarantees": {
+    "all_26_named_methods_explicit": true,
+    "no_empty_filter_success": true,
+    "no_new_model_or_training": true,
+    "no_js_kernel_rerun": true,
+    "no_owner_or_host_io_in_kernel": true,
+    "no_f64_admission_or_tolerance": true,
+    "physical_cost_not_machine_work": true
+  },
+  "failure": "Compile/list/name mismatch, failure, ignore, zero executed, timeout, or late source/runtime identity failure is failure. Keep actual stderr and partial work; no retry or numeric-profile widening is implicit.",
+  "actual": {
+    "compiled": false,
+    "tests_executed": false,
+    "H": null,
+    "binary_pin": null,
+    "result": null
+  },
+  "review_delta": {
+    "file": "CORE_REVIEW_DELTA.patch",
+    "blob_sha": "e7500ef1364ca87e36047f48aa778f37dfea1cfe",
+    "bytes": 1765,
+    "sha256": "e3faf1de98597f321c60e9d095729bf7c6db7ee5e86034aaaa5fc351ffde32cb",
+    "lines": 36,
+    "readback_equal": true
+  }
+}
