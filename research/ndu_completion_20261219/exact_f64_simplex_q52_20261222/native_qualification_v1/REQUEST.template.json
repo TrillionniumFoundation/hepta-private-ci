@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.q52-native.request-template.v1",
+  "dispatch_allowed": false,
+  "tool": "h.process_start",
+  "fixed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/source_v1/q52_start.py",
+      "831b87e4888fb6b44985d29794cf1b332f85ac3ffc60e9578e705f7e4179bef5",
+      "<ROOT_APPROVED_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/source_v1",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "",
+      "LD_PRELOAD": ""
+    },
+    "stdin": "",
+    "timeout_seconds": 300,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 0,
+    "idempotency_key": "ndu-exact-f64-q52-native-282018167c22-v1"
+  },
+  "Root_only_binding": {
+    "approved_AUTH": {
+      "path": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/AUTH_v1.json",
+      "blob": null,
+      "bytes": null,
+      "sha256": null
+    },
+    "source_publication": null,
+    "materialization": null
+  },
+  "binding_rule": "After complete Root review and create-only materialization, preserve all fixed fields; substitute only the approved AUTH whole SHA at args[7], retain the final exact request before one dispatch. Unknown transport result remains the same logical key; no new-key rerun or candidate expansion.",
+  "actual": null
+}

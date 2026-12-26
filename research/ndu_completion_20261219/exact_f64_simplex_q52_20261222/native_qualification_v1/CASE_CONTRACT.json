@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.q52-native.frozen-case-contract.v1",
+  "original_publication": {
+    "commit": "bfb4f4d0856112cc6f43d03a0e3edc9db559bebd",
+    "prefix": "research/ndu_completion_20261219/exact_f64_simplex_q52_20261222/v1/",
+    "index": {
+      "name": "INDEX.json",
+      "blob": "5360828057087e757fa6717bc8511d3eea91ba4f",
+      "bytes": 11699,
+      "sha256": "1df4cc8fe6f907f564d2b65b541b9e7bcc7468e89fc1ae93c105182714e8f2fb"
+    }
+  },
+  "original_binding": {
+    "candidate_blob": "a1f039c222864cb0cd2a5f24e6196b30d7069a9f",
+    "candidate_sha256": "fcfcdd7a2040749f4a49d8f33edde7d9f8ffd230a8815f93ba0c8c266f18019e",
+    "oracle_blob": "afddbea3e0581418b4a0616a12db9ac7862a2c45",
+    "oracle_sha256": "6415153017f721f84c3adad7811f3a95929d1d0f482778f1c4cdfa53290665ac",
+    "driver_blob": "11fab5c0ef095cc6d3ba808feb0106fff86e416e",
+    "driver_sha256": "1e6123972b2e8229e9114f396b31cebf58862e449fb3b796e527d406850871d8",
+    "fixtures_blob": "8c2e70d6e386a2ec3e52a80a37471a2ef8c3cf63",
+    "fixtures_sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266",
+    "proof_blob": "8aa4de84db3c1356008593c269e50746d07d190a",
+    "proof_sha256": "bf245813be99af4d66e3d59cd4c2ad3b3fd72a804c58fcd5fc2860a83951eb98",
+    "Rust_blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+    "Rust_sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+    "source_freeze_blob": "26ada8bcd9659e3d6c36303f6501dd37d90acc10",
+    "source_freeze_sha256": "fbbf0b90b4ebf9285c7b8880acc6d9ca39c4c67bccb0859d91bf7853629dafa9",
+    "preexecution_index": {
+      "filename": "PREEXECUTION_INDEX.json",
+      "blob": "1f58a72949463f1601631fbb53436b110f440da0",
+      "bytes": 7902,
+      "sha256": "b5b2c5a4c2279c04577bd743571822bf6203a43e8a0f4c8b3ce113f18868e071",
+      "lines": 198
+    }
+  },
+  "inputs": [
+    {
+      "name": "F64_WORD_FIXTURES.json",
+      "blob": "8c2e70d6e386a2ec3e52a80a37471a2ef8c3cf63",
+      "bytes": 16118,
+      "sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266"
+    },
+    {
+      "name": "ACTUAL_INPUT.json",
+      "blob": "174b29f74d80672f3525b9ebb7d7c23bd1fc2221",
+      "bytes": 18984,
+      "sha256": "c5f990eeab739c79b8dddc769212d9e2f4ecdfe7905d7da160679c38883c6125"
+    },
+    {
+      "name": "ACTUAL_RESULT.json",
+      "blob": "484ccbcd175f338316e697e55a38171f1cba1715",
+      "bytes": 139948,
+      "sha256": "d4efb8faa7d7c0bf90a350863c7fe12f1a0aed70c5c142b16b3b72ffd4ea1bd8"
+    }
+  ],
+  "Rust": {
+    "name": "exact_f64_q52_18limb.rs",
+    "blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+    "bytes": 12147,
+    "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38"
+  },
+  "case_mapping": [
+    {
+      "id": "C01_zero_uniform",
+      "input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C02_signed_zeros",
+      "input_words": [
+        "8000000000000000",
+        "0000000000000000",
+        "8000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C03_equal_one",
+      "input_words": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C04_equal_positive_bound",
+      "input_words": [
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C05_equal_negative_bound",
+      "input_words": [
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C06_extreme_single_vertex",
+      "input_words": [
+        "43f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_rho": 1,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C07_extreme_three_tie",
+      "input_words": [
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000",
+        "c3f0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1501199875790166",
+        "1501199875790165",
+        "1501199875790165",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C08_vertex_active_boundary",
+      "input_words": [
+        "3ff0000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
