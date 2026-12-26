@@ -893,13 +893,95 @@ class RuntimeBinaryTests(unittest.TestCase):
 
     def test_build_failure_is_propagated_before_tests(self):
         self.select("codex-rmcp-client")
-        for code, expected in ((23, 23), (-9, 137)):
+        for code, expected in ((7, 7), (101, 101), (-15, 143), (23, 23), (-9, 137)):
             with self.subTest(code=code):
                 self.build_code = code
                 status, result = self.dispatch()
                 self.assertEqual(status, expected)
                 self.assertNotIn("runtime_binary_artifacts", result)
                 self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+
+    def test_original_suite_nonzero_and_signal_exit_are_preserved(self):
+        self.select("codex-arg0")
+        original_native = self.native
+        for code, expected in ((100, 100), (-15, 143)):
+            with self.subTest(code=code):
+                def suite_exit(command, **kwargs):
+                    result = original_native(command, **kwargs)
+                    effective = (
+                        command[command.index("--") + 1 :]
+                        if command[0] == sys.executable
+                        else command
+                    )
+                    if effective[:2] == ["just", "test"]:
+                        return subprocess.CompletedProcess(effective, code, "")
+                    return result
+
+                output = self.root.parent / f"original-arg0-suite-{code}.json"
+                with patch.object(self, "native", side_effect=suite_exit):
+                    status, result = self.dispatch(record_output=output)
+                self.assertEqual(status, expected)
+                self.assertEqual(len(result["runtime_binary_artifacts"]), 1)
+                self.assertEqual(
+                    result["runtime_binary_artifacts"][0]["target"],
+                    "test_arg0_preflight",
+                )
+                self.assertEqual(
+                    result["test_binary_builds"],
+                    [[
+                        "cargo", "build", "--locked", "-p", "codex-arg0",
+                        "--bin", "test_arg0_preflight",
+                        "--message-format=json-render-diagnostics",
+                    ]],
+                )
+                state = json.loads(
+                    Path(str(output) + ".bindings.json").read_text()
+                )
+                self.assertEqual(state["build_exit_code"], 0)
+                self.assertEqual(state["test_exit_code"], expected)
+                self.assertEqual(state["exit_code"], expected)
+                self.assertEqual(state["status"], "failed")
+                self.assertEqual(
+                    state["command"], ["just", "test", "--locked", "-p", "codex-arg0"]
+                )
+                test_record = json.loads(
+                    Path(str(output) + ".test.json").read_text()
+                )
+                self.assertEqual(test_record["command_exit_code"], code)
+                self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_original_preparation_dispatch_error_is_not_success(self):
+        self.select("codex-arg0")
+        original_native = self.native
+
+        def cargo_absent(command, **kwargs):
+            if command[:2] == ["cargo", "build"]:
+                self.calls.append(command)
+                raise OSError("cargo absent")
+            return original_native(command, **kwargs)
+
+        diagnostics = io.StringIO()
+        with (
+            patch.object(self, "native", side_effect=cargo_absent),
+            contextlib.redirect_stderr(diagnostics),
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 2)
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertEqual(sum(cmd[:2] == ["cargo", "build"] for cmd in self.calls), 1)
+        self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+        self.assertEqual(
+            json.loads(diagnostics.getvalue()),
+            {
+                "kind": "runtime_binary_preparation",
+                "tested_sha": self.head,
+                "status": "failed",
+                "error_type": "OSError",
+                "error": "cargo absent",
+                "exit_code": 2,
+            },
+        )
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
 
     def test_dirty_preparation_stops_suite_without_hiding_build_exit(self):
         self.select("codex-rmcp-client")

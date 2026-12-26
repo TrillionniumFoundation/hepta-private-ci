@@ -874,6 +874,24 @@ def main() -> None:
                 artifacts = runtime.build_binaries(
                     args.root / WORKSPACE, binary_plan, args.record_output
                 )
+            except (OSError, subprocess.SubprocessError) as error:
+                preparation_failed = True
+                print(
+                    json.dumps(
+                        {
+                            "kind": "runtime_binary_preparation",
+                            "tested_sha": args.tested,
+                            "status": "failed",
+                            "error_type": type(error).__name__,
+                            "error": str(error),
+                            "exit_code": 2,
+                        },
+                        sort_keys=True,
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+                raise SystemExit(2) from error
             except BaseException as error:
                 preparation_failed = not isinstance(
                     error, SystemExit
