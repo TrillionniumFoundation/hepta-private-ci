@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.q52-connect.source-lineage.v1",
+  "ordinary_old_actual": "fbb9dacfbea6be2fd4c5f16727da9874cc98457a",
+  "ordinary_HIA_actual": "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
+  "Owner_original_actual": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+  "review_patch_only_not_an_inplace_host_edit": true,
+  "exact_parent_differences": [
+    {
+      "old_path": "byte_inputs.py",
+      "new_path": "byte_inputs.py",
+      "parent_blob": "9584e798c5291d6568656c158c4713c5f74c9f16",
+      "parent_bytes": 9459,
+      "parent_sha256": "7a156ac1477024e0336016e5c8e9595d9740b6fbc28a3ab4a16ed5339045871a",
+      "new_blob": "9801937bc567ce39feebaf238b6e357f19d41474",
+      "new_bytes": 9449,
+      "new_sha256": "f20612fbec59865e6845a22ba3c49ed47387034196cc423979393cd949bbb471",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old_path": "q52_start.py",
+      "new_path": "q52_start.py",
+      "parent_blob": "f9087c563c47e6400a37a4d5bb87e627ac584ef0",
+      "parent_bytes": 3635,
+      "parent_sha256": "cdf2946098d95c7ef6778b4a777ff400301262eb9beadabf0b00c5c6419457cb",
+      "new_blob": "411684b7e9cc420b81cc254014b29fd5e83581fb",
+      "new_bytes": 3631,
+      "new_sha256": "e4d40adebde6f899dd0ed232eceb6d3b605e75d2d3f75d884287af3a868611d6",
+      "hunks": 4,
+      "added": 4,
+      "removed": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old_path": "run_q52_native.py",
+      "new_path": "run_q52_connection.py",
+      "parent_blob": "7c0d0f2a982134c3d3b4dd677c88c6a6b71466f4",
+      "parent_bytes": 16192,
+      "parent_sha256": "63630dffed8af4b8ea120d7d32766bf3b3b81b940c8264b8400480e3fbf506d3",
+      "new_blob": "64c023e7972a0bf9f74fa25284415adab38f5c08",
+      "new_bytes": 19049,
+      "new_sha256": "2875dfabf11c63902cd26491b43c2e5751e89805180f9f42f4ffe7739cf458ea",
+      "hunks": 13,
+      "added": 71,
+      "removed": 30,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old_path": "q52_checks.py",
+      "new_path": "connection_checks.py",
+      "parent_blob": "f22fe658b74f8da0413e301fff89d18f37f63442",
+      "parent_bytes": 13663,
+      "parent_sha256": "f6074263d87fae64377a646cfeed689c467ac94a996fe930af559bb9b94e071b",
+      "new_blob": "62c5406ef2d7019e080ccb8711e94f0096937fc4",
+      "new_bytes": 22269,
+      "new_sha256": "9d28b14e1fd96912e891570a48fe45234f2ea39956bc2ff60fb6b794e099e398",
+      "hunks": 1,
+      "added": 335,
+      "removed": 205,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old_path": "q52_harness.rs",
+      "new_path": "q52_connection_harness.rs",
+      "parent_blob": "accb8a6501f1f27bfcc9f1ace3ad66ae7acfa1b8",
+      "parent_bytes": 6565,
+      "parent_sha256": "07768ee817e3741a522051cb209aeda5b5a5439f23aa068aeaf0068ac258fe34",
+      "new_blob": "0d11c934b694a0a59183972ae261400eb2737dbc",
+      "new_bytes": 9920,
+      "new_sha256": "e4695e2da17179e08f6a0cbe3e561a1815648938d518e5a88b0b891105c092cc",
+      "hunks": 2,
+      "added": 134,
+      "removed": 72,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old_path": "pen_portfolio_hia_native.rs",
+      "new_path": "q52_native_ffi.rs",
+      "parent_blob": "6cd73156c4478ddf872007bfd3acf42b746107a6",
+      "parent_bytes": 9968,
+      "parent_sha256": "dce859e8a4edeb2a9680c2fac38013f4bc0844041da2d351ba4661e363db685f",
+      "new_blob": "90a84233b766e31763133c40e97ec0593e1e2f07",
+      "new_bytes": 17269,
+      "new_sha256": "8b9f38c6671aadf23c4f05a70febf2af8540c85530bbf68c48755df4a8f66092",
+      "hunks": 1,
+      "added": 265,
+      "removed": 146,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "new_typed_input": {
+    "file": "saved_receipts.rs",
+    "origin_stdout_blob": "89283f3f00a65eecc5d9627f77445ea53d43155d",
+    "rule": "All original typed Receipt fields literal-preserved; runtime Python renderer must reproduce the whole Rust file before rustc."
+  },
+  "unchanged_semantic_cores": [
+    {
+      "name": "exact_f64_q52_18limb.rs",
+      "blob_sha": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+      "bytes": 12147,
+      "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "q52_joint_adapter.rs",
+      "blob_sha": "19d3219fdf583ec64495097f83b006218f129d57",
+      "bytes": 5084,
+      "sha256": "6d44d31f9f17422160babfb7c9fd427a83ee2a4bcf98c345e058995af24382f5",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "q52_disk.py",
+      "blob_sha": "81bdf0894354ca47aa20298ebd2c149420294996",
+      "bytes": 8441,
+      "sha256": "88674afe517f13f6979f6203a0d64fdb63f3efb5bfad9b9eccc143efc7664b8d",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "worker_checks.py",
+      "blob_sha": "2b0f8e47959d103a447870617065c793a73535dc",
+      "bytes": 15923,
+      "sha256": "ff3833f4d0a8a3ea1f814ff42ead796e0fb0f27f34fdb078b19af2a295d19701",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "owned_command.py",
+      "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "build_profile.py",
+      "blob_sha": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "encoding": "utf-8"
+    }
+  ],
+  "raw_original_identity_rule": "Compiler/Owner JSON and saved original/HIA files remain byte-identical. Original large ns/u64 JSON text is never reserialized through JS Number.",
+  "HIA_profile_contents": [
+    {
+      "name": "HIA_TARGET_PROFILE.json",
+      "blob_sha": "efa6014767a783360f1fc02ef87ee988f776d3a7",
+      "bytes": 256,
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "HIA_BACKEND_PROFILE.json",
+      "blob_sha": "18a4af739b79f0b30cc0fb1a58bedcda7563df02",
+      "bytes": 1843,
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+      "encoding": "utf-8"
+    }
+  ],
+  "new_code_actual": null
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.q52-connect.execution-plan.v1",
+  "status": "source-only; Root review/materialization/one execution still required",
+  "root": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1",
+  "source_root": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/run_v1",
+  "new_directory_policy": "Dedicated new root; source and AUTH create-only. run_v1 must be absent. Old native/HIA roots, inputs and outputs remain untouched.",
+  "originals": {
+    "Rust24_actual": "fbb9dacfbea6be2fd4c5f16727da9874cc98457a",
+    "HIA_actual": "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
+    "HIA_artifact": {
+      "blob_sha": "472f8973da76920a0236703e6ad0cbdf7001d8cc",
+      "bytes": 13728,
+      "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"
+    },
+    "adapter_blob": "19d3219fdf583ec64495097f83b006218f129d57",
+    "projection_types_blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+    "Owner7_blob": "f63107c6786ada223029e7ea0a572b5ed796f783"
+  },
+  "stages": [
+    {
+      "id": 1,
+      "name": "bootstrap",
+      "operations": [
+        "32 whole reads max in normal path: freeze,30 payloads,AUTH; exact flat set and pins",
+        "8 Python compile-only checks before imports; no payload execution in a materializer"
+      ],
+      "candidate_calls": 0
+    },
+    {
+      "id": 2,
+      "name": "admission",
+      "operations": [
+        "AUTH exact SHA/flags/freeze/path/limits; source before snapshot",
+        "15 original Owner runtime pins and full 97-path compiler snapshot match original raw profile",
+        "Five HIA actual JSON originals joined to the one exact ELF; explicitly verify appended-LF bridge",
+        "Old original stdout/RESULT/MF/Owner/H/Root review joined; render all typed Rust constants exactly"
+      ],
+      "candidate_calls": 0
+    },
+    {
+      "id": 3,
+      "name": "HIA_copy",
+      "operations": [
+        "create-only output build_inputs/libq52_four_mass.so",
+        "fsync + full readback and independent inode; never rebuild this ELF",
+        "rustc include_bytes reads this same file as the later held-FD loader"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "rustc_q52_connection",
+      "Owner_commands": 1,
+      "seconds": 120,
+      "operations": [
+        "Direct rustc only, no Cargo or package cache",
+        "fixed target x86_64-unknown-linux-gnu, edition2021, opt0, overflow-checks=yes, panic=unwind",
+        "retain independent nlink1 mode0755 harness, fsync and full byte readback"
+      ],
+      "projection_calls": 0,
+      "FFI_calls": 0
+    },
+    {
+      "id": 5,
+      "name": "connect24",
+      "Owner_commands": 1,
+      "seconds": 30,
+      "operations": [
+        "one retained executable, empty stdin and no arguments",
+        "3 bounded maps snapshots; original runtime/ELF identity and symbol mapping before FFI",
+        "24 unchanged projection Receipt inputs; safe adapter fresh receipt each",
+        "19 actual native HIA calls; all 5 original failures reject without callback",
+        "flush full before/after Receipt and intent/return lines; final explicit fd close"
+      ],
+      "projection_calls": 0,
+      "adapter_calls": 24,
+      "FFI_calls": 19
+    },
+    {
+      "id": 6,
+      "name": "independent_output_join",
+      "operations": [
+        "fixed 89-line parser compares all original Receipt fields, complete AdmissionReceipt, masses, loader work/maps and terminal",
+        "two complete Owner receipts and stdout/stderr/argv/stdin; EOF/wait/ECHILD/group absence required",
+        "all executable/HIA/source/runtime/compiler/AUTH first-last full bytes and metadata",
+        "output manifest covers all 16 non-MF members including 3 actual ELF files; normal17 outputs"
+      ],
+      "new_original_replays": 0
+    }
+  ],
+  "failure_semantics": [
+    "First failure retained; no replacement data, mock, native fallback or repeated logical H.",
+    "A signal/abort/kill may leave an intent without return. Its observed prefix and Owner streams are authoritative; it is not a successful rejected case.",
+    "Late close, whole-pin, manifest or terminal failure makes H nonzero or not accepted. A saved RESULT passed=true alone never overrides terminal/manifest failure.",
+    "Expected five adapter rejections arise solely from original incomplete Receipt inputs and still preserve all original work/prefix fields.",
+    "An Err native callback does not prove zero native execution. Ledger/Owner prefix retains the distinction."
+  ],
+  "finite_scope": [
+    "Native mass validation checks q00,q10,q01,q11 integer nonnegativity/range/sum only.",
+    "No proof of original F64 projection optimality is re-executed; original qualifications remain independently referenced.",
+    "Numeric coordinate labels need external task provenance; accepted masses are not portfolio weights w or preference parameters P.",
+    "No statistical calibration, per-output policy risk, model accuracy, physical-price or speed claim."
+  ],
+  "acceptance": {
+    "H_exit_code": 0,
+    "H_complete": true,
+    "H_durable": true,
+    "H_terminal_publication": true,
+    "stdout_EOF": true,
+    "stderr_EOF": true,
+    "RESULT_passed": true,
+    "RESULT_first_error": null,
+    "RESULT_cleanup_errors": [],
+    "Owner_count": 2,
+    "adapter_count": 24,
+    "actual_FFI": 19,
+    "old_incomplete_without_FFI": 5,
+    "no_FINALIZATION_FAILED": true,
+    "all_manifest_members_fullreadback": true,
+    "actual": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.q52-connect.resource-budget.v1",
+  "status": "Proposed bounded new qualification; no measured capacity, wall time, success or performance claim.",
+  "H_seconds": 300,
+  "work_seconds": 240,
+  "final_seconds": 285,
+  "H_memory_max_bytes": 1073741824,
+  "H_cpu_quota_percent": 100,
+  "child_commands": [
+    {
+      "id": "rustc_q52_connection",
+      "count": 1,
+      "seconds": 120,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576
+    },
+    {
+      "id": "connect24",
+      "count": 1,
+      "seconds": 30,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576
+    }
+  ],
+  "parent_delta": {
+    "old_native_source_files_including_freeze": 18,
+    "old_native_source_bytes": 374708,
+    "new_native_source_files_including_freeze": 31,
+    "new_native_source_bytes": 936872,
+    "source_byte_delta": 562164,
+    "old_harness_each_stream_cap": 524288,
+    "new_harness_each_stream_cap": 1048576,
+    "old_combined_Owner_streams_cap": 3145728,
+    "new_combined_Owner_streams_cap": 4194304,
+    "time_memory_cpu_reader_writer_disk_caps_changed": false,
+    "reason": "Preserve two full copies of every old Receipt and actual loader observations; original projection execution is removed, the new adapter/native ABI bridge added."
+  },
+  "profile": {
+    "paths": 97,
+    "unique_objects": 97,
+    "manifests": 5,
+    "fixed": 7,
+    "object_bytes_one_pass": 637943421,
+    "fixed_manifest_bytes_one_pass": 89083605,
+    "raw_original_bytes": 64682,
+    "ns_integrity": "Original profile is retained verbatim; Python's exact int JSON checks actual metadata. No JS Number reserialization."
+  },
+  "named_reader": {
+    "returned_bytes_plus_reserved_Owner_stdout_cap": 4294967296,
+    "read_calls_cap": 32768,
+    "max_request_each": 1048576,
+    "requested_byte_bound": 34359738368,
+    "known_complete_read_components_upper_bytes": {
+      "source_before_after": 1873744,
+      "compiler_snapshot_before_after": 1454054052,
+      "owner_runtime_before_after": 37936908,
+      "original_profile_parse": 64682,
+      "saved_originals_and_typed_constants_parse": 611565,
+      "HIA_five_originals_parse": 80626,
+      "HIA_ELF_source_and_copy_four_reads": 54912,
+      "owner_runtime_catalog_parse_twice": 5744,
+      "tool_plan_parse_twice": 27560,
+      "AUTH_twice_max": 131072,
+      "two_Owner_receipts_max": 2097152,
+      "two_Owner_complete_stream_pairs_max": 4194304,
+      "two_Owner_stdout_unmetered_reserved": 2097152,
+      "two_argv_jsons_max": 131072,
+      "retained_artifact_four_full_reads_max": 67108864,
+      "output_inventory_max": 134217728,
+      "output_readbacks_with_failed_marker_max": 3342336
+    },
+    "known_complete_read_sum_with_output_caps": 1708029473,
+    "bootstrap_separate_requested_cap": 16777216,
+    "bootstrap_opens_cap": 68,
+    "bootstrap_normal_opens": 32,
+    "bootstrap_requested_upper_with_max_AUTH": 1002440,
+    "scope": "Explicit original byte-reader calls and reserved Owner stdout readbacks only. Compiler/linker/OS implicit reads and physical I/O are not represented by this arithmetic. Arbitrary short reads are separately limited by read-call/request caps."
+  },
+  "writer": {
+    "byte_reader_write_cap": 67108864,
+    "Owner_direct_streams_cap": 4194304,
+    "rustc_child_output_accepted_executable_cap": 16777216,
+    "HIA_copy_bytes": 13728,
+    "scope": "Retained artifact and JSON/HIA copy writes use original byte writer. Owner direct streams are separately capped; sampled disk observes compiler temporary files without claiming an exact physical-write total."
+  },
+  "native_loader": {
+    "ELF_whole_reads": 3,
+    "ELF_size": 13728,
+    "ELF_compared_and_returned_bytes": 41184,
+    "ELF_read_calls_cap": 32,
+    "ELF_requested_bytes_cap": 41187,
+    "fd_opens": 1,
+    "fd_closes": 1,
+    "dlopen": 1,
+    "dlsym": 1,
+    "dlclose": 0,
+    "maps_observations": 3,
+    "maps_read_calls_cap": 96,
