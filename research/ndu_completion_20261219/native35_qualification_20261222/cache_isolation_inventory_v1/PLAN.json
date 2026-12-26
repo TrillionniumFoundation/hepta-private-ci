@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.native35.cache2268.inventory-plan.v1",
+  "state": "source_only; not invoked; actual_result=null",
+  "source": {
+    "name": "cache_inventory.py",
+    "blob": "14a84056979ffb039270f92d8e8e6b1918657e9c",
+    "bytes": 18632,
+    "sha256": "dfb9f331fa8f63dba8bfe952b0036064b068bd3bc9ef3dce35ea6eaf7b87599d",
+    "lines": 358
+  },
+  "root_only_actual_dispatch": true,
+  "actual_result": null,
+  "repair_authorized": false,
+  "fixed_inputs": [
+    {
+      "role": "v16_result",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/validation_run_v1/RESULT.json",
+      "bytes": 4740814,
+      "sha256": "e8c7ec7dd7b4eaa25925ef20bb49185c666533bb4c809aaf38f6641b0bd24348",
+      "source_of_pin": "Root exact original/result consumer; author has not re-read full native parent this turn"
+    },
+    {
+      "role": "cli6_v6_failure",
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json",
+      "bytes": 49350,
+      "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8",
+      "blob": "30ac7be50975fbc6a943d962668f4c18d4638931",
+      "source_of_pin": "author full read-only native read; full immutable readback; Root publication 9b5004288985f81155f23b6a9c472babdf3a42fc"
+    },
+    {
+      "role": "pairs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/CACHE_LINK_PAIRS.json",
+      "bytes": 6302,
+      "sha256": "d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a",
+      "blob": "1edeb7aa4d74ebcd32ccb784c437f5d44035567f"
+    },
+    {
+      "role": "worker_inputs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_inputs.py",
+      "bytes": 74347,
+      "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61",
+      "blob": "f1860766015f753fe5e80290c4bce1a5c77ebdc4"
+    },
+    {
+      "role": "byte_inputs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+      "blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5"
+    }
+  ],
+  "cache_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+  "projection": {
+    "parent_json_field": "new_cache_checks[-1].files",
+    "require_two_original_complete_snapshots": true,
+    "require_same_original_pins": true,
+    "original_names": 2268,
+    "original_payload_bytes": 343508292,
+    "aliases": 10,
+    "alias_payload_bytes": 77310790,
+    "distinct_fixed_names": 2278,
+    "full_cache_payload_bytes": 420819082,
+    "unexpected_names_walked_or_opened": 0,
+    "additional_root_stat_only_names": [
+      "config",
+      "config.toml",
+      "credentials",
+      "credentials.toml"
+    ]
+  },
+  "execution_order": [
+    "fixed interpreter flags",
+    "all five original full bytes + SHA + local before/fd/after metadata",
+    "exact parent schema/identity and full fixed manifest projection",
+    "compute complete anticipated calls and bytes from admitted manifest; reject over caps before cache reads",
+    "full read of 2268 names in original order then 10 exact aliases; bad nlink is recorded instead of aborting inventory",
+    "one final metadata sweep of all 2278 known names",
+    "four original config absence observations; root reopen/fd stamp match",
+    "full reread of five original input bytes with same run stamps",
+    "close all tracked fds",
+    "bounded complete JSON stdout; no cache or report file creates"
+  ],
+  "result_semantics": {
+    "inventory_complete": "all 2278 complete full-pin reads and final metadata stable; all five inputs stable twice; cleanup no errors",
+    "cache_original_gate_passes_now": "original link/content/config predicate evaluated on recorded sampled observations; false remains false; not the original guard execution",
+    "fixed_pair_integrity_now": "all ten fixed primary/alias names share each exact final nine-field stamp and nlink2",
+    "exit0": "only inventory complete; allowed with link gate false",
+    "gate_mismatch_is_preserved": true,
+    "stat_order": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "cross_run_metadata_drift": "diagnostic, not content identity or reason inference",
+    "new_first_pass_metadata": "never overwrite the saved V16 or CLI6 values"
+  },
+  "budgets": {
+    "H_timeout_seconds": 120,
+    "work_before_io_seconds": 100,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "opens_cap": 65536,
+    "closes_cap": 65536,
+    "metadata_calls_cap": 65536,
+    "read_calls_cap": 16384,
+    "requested_file_read_cap": 536870912,
+    "admitted_original_input_bytes_cap": 8388608,
+    "known_name_attempts_cap": 2278,
+    "final_name_stats_cap": 2278,
+    "stdout_bytes_cap": 8388608,
+    "stdout_calls_cap": 2048,
+    "cache_write_calls": 0,
+    "other_file_write_calls": 0,
+    "namespace_mutations": 0,
+    "models": 0,
+    "Cargo": 0,
