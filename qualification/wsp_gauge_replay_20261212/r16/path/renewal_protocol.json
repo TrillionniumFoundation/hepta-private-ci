@@ -1,0 +1,6 @@
+{
+  "hypothesis": "A zero-drift Brownian motion with conditional variance V over 300s and posterior inverse gamma(a=13.5,b=9+150 sum(dy^2/dt)) gives a closed-form predictive distribution for first passage and reset (one-bp steps). Continuous paths are a model assumption. Actual targets are discrete archived quotes.",
+  "proof": "The first hit has transform L=sech(sqrt(2s)). Symmetric iid excursion signs imply reset time with transform sum_{n>=2}2^(1-n) L^n = L^2/(2-L). Invert via S_theta survival at theta=pi/2 and pi/3. Independently verify by Student-t image series on every observed input, with explicit monotone tail bounds.",
+  "arms": "Fixed posterior, B-only empirical event frequencies with Jeffreys smoothing, and a single variance scale chosen on B by minimum mean three-class Brier for no-hit/hit-no-reset/reset. Scale grid 2^(j/4) for j=-16,...,8. Conditional first sign is equiprobable except empirical. Additionally score the 13 frozen stage models on the same first/reset targets. No decisions use this supplemental comparison.",
+  "stages": "Seal B-derived scale and all panel forecasts before C labels. No further fitting. Evaluate B,C,F only when their respective outcomes are released. Publish separate UTC dates, F calendar and freshness slices."
+}

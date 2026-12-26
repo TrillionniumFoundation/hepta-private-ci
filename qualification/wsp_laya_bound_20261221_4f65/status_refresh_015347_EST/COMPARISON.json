@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.pocket4.status-refresh-comparison.v1",
+  "new_observation": {
+    "new_york": "2026-12-21T01:53:47.105944-05:00",
+    "utc": "2026-12-21T06:53:47.105944+00:00"
+  },
+  "old_window_new_york": "2026-12-21 00:18–00:28 EST",
+  "old_candidate_inventory_time_utc": "2026-12-21T05:24:22.888443+00:00",
+  "trainer_admission_before": {
+    "at_ms": 1797830664102,
+    "admit_new_worker": false,
+    "reasons": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "full_memory_psi": {
+      "avg10": 0.28,
+      "avg60": 1.19
+    }
+  },
+  "trainer_admission_now": {
+    "at_ms": 1797836017453,
+    "admit_new_worker": true,
+    "reasons": [],
+    "full_memory_psi": {
+      "avg10": 0,
+      "avg60": 0
+    }
+  },
+  "guard_pids": [
+    3209,
+    3298
+  ],
+  "observed_non_guard_training_processes": [],
+  "readiness_counts_unchanged": true,
+  "readiness_reasons_unchanged": true,
+  "source_quote_timestamp_unchanged": true,
+  "candidate_count_before": 116,
+  "candidate_count_now": 116,
+  "latest_three_names_equal": true,
+  "latest_three_directory_mtime_equal_at_original_float_precision": true,
+  "checkpoint_bytes_read": 0,
+  "base_hash_recomputed": false,
+  "limits": [
+    "Instantaneous process snapshot cannot exclude earlier short-lived workers.",
+    "Unchanged directory metadata does not constitute a new weight-byte digest verification.",
+    "Evaluator admission timestamp is historical; fresh memory comes from trainer receipt and /proc observations."
+  ],
+  "trainer_admission_new_york": "2026-12-21T01:53:37.453000-05:00",
+  "readiness_new_york": "2026-12-21T01:53:31.104000-05:00",
+  "last_source_quote_new_york": "2026-11-03T23:59:12.990000-05:00",
+  "evaluator_admission_new_york": "2026-11-03T23:25:18.497000-05:00"
+}

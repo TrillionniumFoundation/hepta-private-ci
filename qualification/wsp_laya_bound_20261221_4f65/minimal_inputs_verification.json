@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.actual-laya-inputs-verification.v1",
+  "status": "PASS",
+  "all_members_verified": 106,
+  "archive_sha256": "57037a98ba78782371fa5219d4a9617bc8e93b0f9d6ee43070972676d8a318db",
+  "rows": 32,
+  "label_counts": {
+    "3": 9,
+    "2": 8,
+    "4": 5,
+    "5": 4,
+    "6": 1,
+    "1": 5
+  },
+  "fresh_holdout": false,
+  "latest_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "latest_adapter_tensors": {
+    "model.act_head.2.A": {
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "F32",
+      "numel": 64,
+      "min": -0.016147127375006676,
+      "max": 0.029471490532159805,
+      "l2": 0.09753384388265646
+    },
+    "model.act_head.2.B": {
+      "shape": [
+        2,
+        1
+      ],
+      "dtype": "F32",
+      "numel": 2,
+      "min": -0.00997963361442089,
+      "max": 0.00997963361442089,
+      "l2": 0.014113333205028455
+    },
+    "model.scorer.1.A": {
+      "shape": [
+        2,
+        768
+      ],
+      "dtype": "F32",
+      "numel": 1536,
+      "min": -0.03811582922935486,
+      "max": 0.03662294149398804,
+      "l2": 0.466681512967831
+    },
+    "model.scorer.1.B": {
+      "shape": [
+        4,
+        2
+      ],
+      "dtype": "F32",
+      "numel": 8,
+      "min": -0.0015187012031674385,
+      "max": 0.007376534398645163,
+      "l2": 0.016919389069491992
+    },
+    "model.scorer.3.A": {
+      "shape": [
+        1,
+        768
+      ],
+      "dtype": "F32",
+      "numel": 768,
+      "min": -0.041795581579208374,
+      "max": 0.03756873309612274,
+      "l2": 0.3129663226919341
+    },
+    "model.scorer.3.B": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "F32",
+      "numel": 1,
+      "min": 0.007111467886716127,
+      "max": 0.007111467886716127,
+      "l2": 0.007111467886716127
+    }
+  }
+}

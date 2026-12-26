@@ -1,0 +1,62 @@
+"""Executed by assembler with saved-receipt readers in scope."""
+m=read('pocket4_audit/runtime_lint_qualification/received/predecessor_terminal/RESULT.json')
+by['runtime_full_repaired_matrix_v1'].update(status='complete_nextest_and_release_pass_both_clippy_fail',
+ complete_eight_steps=m['steps'],terminal_result=pin('pocket4_audit/runtime_lint_qualification/received/predecessor_terminal/RESULT.json'),
+ parent_CPU_seconds=m['parent_cpu_seconds'],step_child_CPU_seconds=m['step_child_cpu_seconds'],wall_seconds=m['wall_seconds'],all_passed=False,release_terminal_known=True,
+ no_default_nextest_log_sha256='e2203956854009a132940b4cbfb60ae6a3ce76f049f274a87a6b92aa5532bc91')
+by['runtime_four_file_lint_overlay_preparation']['status']='preparation_complete_actual_cancelled_matrix_separate'
+for ident,rel,commit in [
+ ('native_full196_f64_exact_R4_functional','native_exact_r4_preparation','f4ee700263d81b9245150ecee1ba36d3fb380832'),
+ ('native_full196_R3_e6_artifact_interop','native_r4_actual_interop_preparation','285493065a23ac6dd5e54193cc827e3f08872f4b')]:
+ s=rel+'/native_execution_v1/LAUNCH_RESULT.json';x=read(s)
+ add(dict(id=ident,status='passed_native_execution_and_independent_postreview',result=pin(s),protocol_sha256=x['protocol_sha256'],
+  scientific_key=x['execution_key'],completed_utc=x['completed_utc'],actual_counters=x['worker_counters'],
+  wait4_child_CPU_seconds=x['wait4_usage']['CPU_seconds'],parent_CPU_seconds=x['launcher_own_usage']['CPU_seconds'],
+  disjoint_observed_CPU_seconds=x['wait4_usage']['CPU_seconds']+x['launcher_own_usage']['CPU_seconds'],
+  worker_reported_included_not_additional=x['worker_reported_self_plus_reaped_children_CPU_seconds'],
+  wall_seconds=x['launcher_total_wall_seconds'],git_commit=commit,deployment_admission=False,NDU_quality_admission=False))
+s='owner_inputs/laya_row_support_preparation/execution_v1/RESULT.json';x=read(s)
+add(dict(id='laya_row_support_conditional_localization',status=x['status'],result=pin(s),protocol_sha256=x['protocol_sha256'],
+ scientific_key=x['key'],counts=x['counts'],original_first4_global_excluded_reused=31,all_support_le4_global_excluded=23,
+ full768_outer_global_excluded=12,epsilon_tau_zero_not_verified=True,CPU_seconds=x['own_CPU_seconds'],
+ wall_seconds=x['wall_seconds_before_result_write'],independent_CPU_seconds=0.171104473,new_model_calls=0,new_candidates=0,new_training=0,
+ independent_result=pin('research_literature/laya_row_support_review/postexecution/execution_v1/RESULT.json'),
+ git_commit='627cc4d077fe1d90a06672feaabc5c08cb3058ee'))
+add(dict(id='pocket4_forward_source_inventory_0528_EST',status='BOUNDED_READ_ONLY_NO_USABLE_POST_CANDIDATE_WINDOW_IN_SELECTED_STATUS',
+ observed_at_utc='2026-12-21T10:28:16.608300+00:00',root_count=4,max_depth=2,
+ directory_caps={'input':1500,'evaluation':1500,'historical_offline_observed':248,'forward_trial_observed':13},
+ two_large_directories_truncated=True,result_sha256='755f5db4413ea23e22732c6b91430ccb87c792c441ec52788882c440d59e03f8',result_bytes=1061107,
+ CPU_seconds=0.035360042,wall_seconds=0.04500393779017031,retention_CPU_seconds=0.018020512,retention_wall_seconds=0.018030275824,
+ candidate_created_at_utc='2026-11-04T22:17:07.075+00:00',latest_source_quote_at_utc='2026-11-04T04:59:12.990+00:00',
+ usable=0,unusable=24,readiness='HOLD_NEW_FUSION_WINDOW',new_model_calls=0,new_labels=0,live_changes=0,
+ git_commit='627cc4d077fe1d90a06672feaabc5c08cb3058ee'))
+for ident,rel,indep_cpu,commit in [
+ ('q147_original_line_RN32_stored_image_exclusion','neuron_audit/e6_segment_rn32_enclosure_preparation',0.041705941,'9018f5d699dff7746be416b2fb6a274eb033ab8a'),
+ ('q147_singleton126_fixed_saved_multiplier_N0','neuron_audit/e6_singleton126_necessary_preparation',1.204664298,'fc7cf5bc3bd24454f112dde9c02299bcf9f9e5a0')]:
+ x=read(rel+'/execution_v1/RESULT_PUBLIC.json');p=read(rel+'/execution_v1/PARENT_RECEIPT.json')
+ add(dict(id=ident,status=x['status'],result=pin(rel+'/execution_v1/RESULT_PUBLIC.json'),parent=pin(rel+'/execution_v1/PARENT_RECEIPT.json'),
+  scientific_key=x['scientific_key'],counts=x['counts'],parent_CPU_seconds=p['parent_cpu_seconds'],
+  child_CPU_seconds=p['child_user_seconds_observed']+p['child_system_seconds_observed'],
+  disjoint_observed_CPU_seconds=p['parent_cpu_seconds']+p['child_user_seconds_observed']+p['child_system_seconds_observed'],
+  worker_CPU_included_not_additional=x['cpu_seconds'],entry_wall_seconds=p['elapsed_entry_to_receipt_seconds'],
+  independent_CPU_seconds=indep_cpu,new_model_calls=0,new_weight_candidates=0,solver_calls=0,native_head_calls=0,value_DP_calls=0,
+  git_commit=commit,no_whole_Q147_or_general_NDU_impossibility_claim=True))
+add(dict(id='runtime_four_file_lint_matrix_v1',status='cancelled_after_known_new_example_lint_failure',
+ actual_all_nextest_executed=1097,actual_all_nextest_passed=1096,actual_all_nextest_SIGTERM=1,all_nextest_skipped=47,all_nextest_not_run=1841,
+ source_changed=False,child_CPU_seconds=970.5861669999999,parent_CPU_seconds=1.884189314,wall_seconds=708.1494593489915,
+ complete_matrix_passed=False,cancelled=True,timeout=False,
+ result=pin('pocket4_audit/runtime_lint_qualification/post_cancel_capture/extracted/run/RESULT.json')))
+add(dict(id='runtime_five_file_strict_clippy_diagnostics_v1',status='both_strict_clippy_failed_second_example_large_enum',
+ protocol_sha256='284ce40cb9a8d3e3b1b28eb002af4a75563139088028952dda33bd71338bf6f8',child_CPU_seconds=144.169826,
+ parent_CPU_seconds=1.465040,wall_seconds=95.778141,complete_matrix_passed=False,source_changes=0,forced_lint_audit_run=False,
+ terminal_result_sha256='db87561cf33f6f6f00858f4fbf729c741736863234709f951ebfdfe1f2cc2211',terminal_result_bytes=3093))
+s='pocket4_audit/runtime_six_qualification/received_clippy_terminal/RESULT.json';x=read(s)
+add(dict(id='runtime_six_file_strict_clippy_and_forced_span_audit',status='passed_two_strict_configs_and_declared_spans',result=pin(s),
+ protocol_sha256=x['protocol_sha256'],all_child_CPU_seconds=x['observed_all_child_cpu_seconds'],parent_CPU_seconds=x['parent_cpu_seconds'],
+ wall_seconds=x['wall_entry_to_receipt_seconds'],complete_eight_gate_matrix=False,legacy_core8_unchanged=True,
+ unique_forced_lint_spans=3,raw_target_emissions=6,legacy_style_lints_structurally_eliminated=False))
+add(dict(id='runtime_final_six_file_required_eight_gate_matrix_v1',status='running_first_three_pass_all_nextest_in_progress_at_snapshot',
+ job='1a2983dd187-d253-33a2',protocol=pin('pocket4_audit/runtime_final_qualification/PROTOCOL_FROZEN.json'),
+ driver=pin('pocket4_audit/runtime_final_qualification/source/run_final_required_matrix.py'),
+ root_review=pin('owner_inputs/runtime_final_matrix_root_review/INDEPENDENT_REVIEW.json'),
+ complete_matrix_passed=False,retries=0,nextest_threads=1,RUST_MIN_STACK_set=False,future_results_not_inferred=True))
