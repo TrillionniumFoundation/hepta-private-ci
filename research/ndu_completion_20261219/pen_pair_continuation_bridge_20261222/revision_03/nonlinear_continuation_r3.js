@@ -171,3 +171,29 @@ function penNonlinearContinuationR3(raw) {
       out.records.push({state:s.id,terminal:null,critic:R.text(s.critic),
         incumbent:old.name,candidate_action:neo.name,rejected_resources:rejected,
         approximate_argmax:best.name,true_argmax:optimumName,
+        rho:R.text(rho),alpha:R.text(alpha),E:R.text(E),A:R.text(A),L:R.text(L),
+        critic_error:R.text(criticError),old:R.text(oldValue),candidate:R.text(newValue),
+        optimum:R.text(optimum),gain:R.text(gain),
+        actions:admitted.map(a=>({name:a.name,kind:a.kind,offset:R.text(a.offset),
+          coefficient:R.text(a.coefficient),approx_shift:R.text(a.approx_shift),
+          eta:R.text(a.eta),m:a.m.map(R.text),M:a.M.map(R.text),
+          box_image:a.box_image.map(R.text),critic_backup:R.text(a.value_q),
+          atoms:a.atoms.map(z=>({child:z.child,p:R.text(z.p),duration:R.text(z.duration),
+            cost:z.cost.map(R.text)}))}))});
+    }
+    const final=solved.get(root),gain=R.sub(final.candidate,final.old);
+    out.epoch=epoch;out.root=root;out.clock_unit=raw.clock_unit;out.deadline=R.text(deadline);
+    out.resource_names=resources;
+    out.summary={old:R.text(final.old),candidate:R.text(final.candidate),
+      optimum:R.text(final.optimum),critic_error_bound:R.text(final.E),
+      improvement_lower:R.text(final.L),gain:R.text(gain),
+      accept_in_explicit_finite_model:positive(final.L)};
+    out.caps={...R.caps,backup_attempts:512,integer_bits:4096};
+    out.complete=true;
+  }catch(error){
+    out.complete=false;
+    out.first_error={code:typeof error.code==="string"?error.code:"unexpected_reference_error",
+      message:String(error.message||error)};
+  }
+  return out;
+}

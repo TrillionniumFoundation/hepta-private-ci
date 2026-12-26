@@ -1,0 +1,318 @@
+{
+  "schema": "hepta.pen-nonlinear-fixed-inputs.r3",
+  "epoch": "NONLINEAR_FIXED_R3",
+  "models": [
+    {
+      "name": "F1_nonzero_residual_and_model_defect",
+      "model": {
+        "schema": "hepta.pen-nonlinear-continuation.model.r3",
+        "epoch": "NONLINEAR_FIXED_R3",
+        "clock_unit": "fixture_tick",
+        "deadline": "2",
+        "resource_names": [
+          "tick_units",
+          "paid_emit_units"
+        ],
+        "root": "Root",
+        "states": [
+          {
+            "id": "T",
+            "rank": 0,
+            "time": "2",
+            "budget": [
+              "0",
+              "0"
+            ],
+            "box": [
+              "0",
+              "1"
+            ],
+            "terminal": "0",
+            "critic": "0",
+            "incumbent": null,
+            "candidate": null,
+            "actions": []
+          },
+          {
+            "id": "S",
+            "rank": 1,
+            "time": "1",
+            "budget": [
+              "1",
+              "1"
+            ],
+            "box": [
+              "0",
+              "1"
+            ],
+            "terminal": null,
+            "critic": "1/16",
+            "incumbent": "off",
+            "candidate": "on",
+            "actions": [
+              {
+                "name": "off",
+                "kind": "constant",
+                "offset": "0",
+                "coefficient": "0",
+                "approx_shift": "1/64",
+                "atoms": [
+                  {
+                    "child": "T",
+                    "p": "1",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "on",
+                "kind": "constant",
+                "offset": "1",
+                "coefficient": "0",
+                "approx_shift": "0",
+                "atoms": [
+                  {
+                    "child": "T",
+                    "p": "1",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Root",
+            "rank": 2,
+            "time": "0",
+            "budget": [
+              "2",
+              "1"
+            ],
+            "box": [
+              "0",
+              "1"
+            ],
+            "terminal": null,
+            "critic": "81/2048",
+            "incumbent": "mix",
+            "candidate": "mix",
+            "actions": [
+              {
+                "name": "mix",
+                "kind": "mean_square",
+                "offset": "0",
+                "coefficient": "1/8",
+                "approx_shift": "1/128",
+                "atoms": [
+                  {
+                    "child": "S",
+                    "p": "1/2",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "0"
+                    ]
+                  },
+                  {
+                    "child": "T",
+                    "p": "1/2",
+                    "duration": "2",
+                    "cost": [
+                      "2",
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "F2_negative_L_requires_upper_derivative",
+      "model": {
+        "schema": "hepta.pen-nonlinear-continuation.model.r3",
+        "epoch": "NONLINEAR_FIXED_R3",
+        "clock_unit": "fixture_tick",
+        "deadline": "2",
+        "resource_names": [
+          "tick_units",
+          "paid_emit_units"
+        ],
+        "root": "Root",
+        "states": [
+          {
+            "id": "T",
+            "rank": 0,
+            "time": "2",
+            "budget": [
+              "0",
+              "0"
+            ],
+            "box": [
+              "0",
+              "2"
+            ],
+            "terminal": "0",
+            "critic": "0",
+            "incumbent": null,
+            "candidate": null,
+            "actions": []
+          },
+          {
+            "id": "S",
+            "rank": 1,
+            "time": "1",
+            "budget": [
+              "1",
+              "1"
+            ],
+            "box": [
+              "0",
+              "2"
+            ],
+            "terminal": null,
+            "critic": "2",
+            "incumbent": "high",
+            "candidate": "low",
+            "actions": [
+              {
+                "name": "high",
+                "kind": "constant",
+                "offset": "2",
+                "coefficient": "0",
+                "approx_shift": "0",
+                "atoms": [
+                  {
+                    "child": "T",
+                    "p": "1",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "low",
+                "kind": "constant",
+                "offset": "1",
+                "coefficient": "0",
+                "approx_shift": "0",
+                "atoms": [
+                  {
+                    "child": "T",
+                    "p": "1",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Root",
+            "rank": 2,
+            "time": "0",
+            "budget": [
+              "2",
+              "1"
+            ],
+            "box": [
+              "0",
+              "3"
+            ],
+            "terminal": null,
+            "critic": "3",
+            "incumbent": "grow",
+            "candidate": "grow",
+            "actions": [
+              {
+                "name": "grow",
+                "kind": "quadratic",
+                "offset": "0",
+                "coefficient": "1/4",
+                "approx_shift": "0",
+                "atoms": [
+                  {
+                    "child": "S",
+                    "p": "1",
+                    "duration": "1",
+                    "cost": [
+                      "1",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "F3_same_terminal_law_distinct_recursive_values",
+      "model": {
+        "schema": "hepta.pen-nonlinear-continuation.model.r3",
+        "epoch": "NONLINEAR_FIXED_R3",
+        "clock_unit": "fixture_tick",
+        "deadline": "2",
+        "resource_names": [
+          "tick_units",
+          "paid_emit_units"
+        ],
+        "root": "Root",
+        "states": [
+          {
+            "id": "T0",
+            "rank": 0,
+            "time": "2",
+            "budget": [
+              "0",
+              "0"
+            ],
+            "box": [
+              "0",
+              "1"
+            ],
+            "terminal": "0",
+            "critic": "0",
+            "incumbent": null,
+            "candidate": null,
+            "actions": []
+          },
+          {
+            "id": "Th",
+            "rank": 0,
+            "time": "2",
+            "budget": [
+              "0",
+              "0"
+            ],
+            "box": [
+              "0",
+              "1"
+            ],
+            "terminal": "1/2",
+            "critic": "1/2",
+            "incumbent": null,
+            "candidate": null,
+            "actions": []
+          },
+          {
+            "id": "T1",
+            "rank": 0,
+            "time": "2",
