@@ -1,0 +1,202 @@
+{
+  "schema": "cloud-readiness-release.plan.v1",
+  "state": "source_only_not_deployed_no_new_cloud_calls",
+  "source_qualification": {
+    "manifest_sha256": "03c0e44789470d493c7fe302f9bb62d76337087ca7139f9ef7a747dfb2062786",
+    "executor_manifest_sha256": "7afc92a9f07b453c3a7e9e42bc5c7d64b2d76d3a0640e94c3cfd0bca79b3415f",
+    "source_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source",
+    "output_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3",
+    "publication_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+    "normal_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+    "actual_commit_required_from_root_controls": true,
+    "actual_pass_required": true,
+    "currently_observed": "Actual v3 normal job succeeded0, 26 cases and 64 raw records; root source commit0353f9214a0a47deb42d509587ecbeafa4a1dd6e",
+    "evidence_snapshot": {
+      "schema": "cloud-readiness-release.private-evidence-snapshot.v1",
+      "source_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/source",
+      "output_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/first_offline_qualification_v3",
+      "publication_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/ROOT_ACTUAL_PUBLICATION.json",
+      "receipt_sha256": "1dd381baad143dc06d1a1780cfeeda0ad6f16999f973efc040942f530dbcc611",
+      "archive_sha256": "5e60e9fe2f48eb30ffacdc7ca8860d1c7f36e5e2ce8dc625c11c890285623c44",
+      "original_normal_job": "1a2b26b6f4b-d253-2f7c3",
+      "copy_only_no_qualification_replay": true
+    }
+  },
+  "qualification_does_not_prove_cloud_readiness": true,
+  "source_publication": {
+    "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/ROOT_ACTUAL_SOURCE_PUBLICATION.json",
+    "schema": "cloud-readiness-release.actual-publication.v1",
+    "git_prefix": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/normal_release_v2/source",
+    "required_before_candidate_build": true
+  },
+  "normal_entry": "/home/qian-qi/.local/bin/hepta-compute",
+  "candidate_build": {
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "script": "build_candidate.py",
+    "key": "ndu-cloud-readiness-release-build-29c21622-20261226-v2",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "provider_calls": 0,
+    "production_routing_writes": 0
+  },
+  "canonical_publication": {
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "script": "publish_candidate.py",
+    "key": "ndu-cloud-readiness-release-publish-29c21622-20261226-v2",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "new_directories": 4,
+    "provider_calls": 0,
+    "production_routing_writes": 0,
+    "source_only_sunfo_shadow_not_published": true
+  },
+  "activation": {
+    "script": "normal_operator.mjs",
+    "normal_tool": "h_binary_write",
+    "files": [
+      "colab_map",
+      "kaggle_wrapper",
+      "compute_wrapper"
+    ],
+    "per_invocation_max_production_cas_writes": 1,
+    "max_normal_calls_per_invocation": 48,
+    "maximum_decoded_write_bytes": 1048576,
+    "expected_version_required": true,
+    "unknown_policy": "stop; observe original path and durable intent only; no automatic retry, successor, rollback or credential access",
+    "transaction_scope": "one file at a time, three files are not an atomic transaction"
+  },
+  "restoration": {
+    "script": "normal_operator.mjs",
+    "normal_tool": "h_binary_write",
+    "files": [
+      "compute_wrapper",
+      "kaggle_wrapper",
+      "colab_map"
+    ],
+    "candidate_only_or_original_skip": true,
+    "require_known_original_activation_for_changed_target": true,
+    "third_party_content": "refuse; preserve; do not overwrite",
+    "immutable_new_release_directories": "retain unmodified"
+  },
+  "observations": [
+    {
+      "provider": "colab",
+      "account": "qiqian",
+      "accelerator": "T4",
+      "normal_key": "ndu-cloud-readiness-newrelease-qiqian-colab-29c21622-20261226-v2",
+      "script": "observe_readiness_once.py",
+      "command": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "20",
+        "--json"
+      ],
+      "normal_cli_invocations": 1,
+      "normal_provider_internal_launches": "not independently instrumented; preserve original response",
+      "requested_compute_timeout_seconds": 20,
+      "requested_timeout_is_not_network_deadline": true,
+      "child_local_wait_seconds": 210,
+      "local_termination_grace_seconds": 10,
+      "normal_outer_timeout_seconds": 270,
+      "cpu_quota_percent": 50,
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "max_stream_bytes": 16777216,
+      "max_output_total_bytes": 50331648,
+      "max_archive_bytes": 67108864,
+      "automatic_retry": false
+    },
+    {
+      "provider": "kaggle",
+      "account": "qiqian",
+      "accelerator": "T4",
+      "normal_key": "ndu-cloud-readiness-newrelease-qiqian-kaggle-29c21622-20261226-v2",
+      "script": "observe_readiness_once.py",
+      "command": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "20",
+        "--json"
+      ],
+      "normal_cli_invocations": 1,
+      "normal_provider_internal_launches": "not independently instrumented; preserve original response",
+      "requested_compute_timeout_seconds": 20,
+      "requested_timeout_is_not_network_deadline": true,
+      "child_local_wait_seconds": 210,
+      "local_termination_grace_seconds": 10,
+      "normal_outer_timeout_seconds": 270,
+      "cpu_quota_percent": 50,
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "max_stream_bytes": 16777216,
+      "max_output_total_bytes": 50331648,
+      "max_archive_bytes": 67108864,
+      "automatic_retry": false
+    }
+  ],
+  "execution_order": [
+    "actual v3 offline26 pass and full root source publication",
+    "one candidate build",
+    "one immutable canonical publication",
+    "three separate known normal CAS activation steps",
+    "one colab qiqian observation",
+    "one kaggle qiqian observation",
+    "root reads original outcomes",
+    "inverse normal CAS restoration when requested"
+  ],
+  "no_authentication_workarounds": true,
+  "no_raw_ssh": true,
+  "no_credentials_raw_reads_by_installer": true,
+  "normal_launcher_auth_scope": "Normal authorized OAuth/account implementation may read or refresh its own cache. No raw cache is inspected or rewritten by these scripts.",
+  "old_six_pair_result_preserved": {
+    "commit": "3cd48e7eee32c19e445c1b333c8e279f4b99df96",
+    "prefix": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/all_configured_t4_v1",
+    "ready": 0,
+    "configured_pairs": 6
+  },
+  "old_offline26_failure_preserved": {
+    "job_id": "1a2b22e97e2-d253-2f2dc",
+    "actual_case_rows": 11,
+    "passed_before_failure": 10,
+    "failed_case": "K03_os",
+    "raw_return_rows": 31,
+    "archive_sha256": "b3a14a3c4aa26e2b26ee39f6b4bfd65a82847075f60618cb6e897d046e2d1dac"
+  },
+  "freeze_not_training": true,
+  "private_work_root": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2",
+  "predecessor_source_manifest_sha256": "343f6b706cfb50376dd05d4244163a02184f49acaa83422058c25edff6011bb9",
+  "first_build_failure": {
+    "job_id": "1a2b2739c28-d253-2f875",
+    "reason": "Shared /home/qian-qi/work mode0775 rejected by unchanged strict ancestor permission check.",
+    "candidate_created": false,
+    "production_writes": 0
+  }
+}
