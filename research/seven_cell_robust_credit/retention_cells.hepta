@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 retention
+exports(retention_score)
+fn retention_score(candidate:u64,parent:u64,k:u64,removed:u64) -> (u64) effects(trap) entry(entry)
+block entry(candidate:u64,parent:u64,k:u64,removed:u64)
+  ceiling:u64 = const() {"value":111000000}
+  eight:u64 = const() {"value":8}
+  a:bool = compare.le(candidate,ceiling)
+  b:bool = compare.le(parent,ceiling)
+  c:bool = compare.le(k,eight)
+  d:bool = compare.le(removed,parent)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid bounds(candidate,parent,k,removed,ceiling) bad()
+block bounds(x:u64,y:u64,n:u64,r:u64,point:u64)
+  scale:u64 = const() {"value":3000000}
+  limit:u64 = int.mul.checked(n,scale)
+  ok:bool = compare.le(r,limit)
+  branch ok total(x,y,r,point) bad()
+block total(u:u64,v:u64,z:u64,m:u64)
+  floor:u64 = int.sub.checked(m,v)
+  head:u64 = int.add.checked(floor,u)
+  loss:u64 = int.add.checked(head,z)
+  ret(loss)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
