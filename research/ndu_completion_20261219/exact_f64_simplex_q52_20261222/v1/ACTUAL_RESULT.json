@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.exact-f64-simplex-q52.fixed-run.v1",
+  "passed": true,
+  "first_error": null,
+  "binding": {
+    "candidate_blob": "a1f039c222864cb0cd2a5f24e6196b30d7069a9f",
+    "candidate_sha256": "fcfcdd7a2040749f4a49d8f33edde7d9f8ffd230a8815f93ba0c8c266f18019e",
+    "oracle_blob": "afddbea3e0581418b4a0616a12db9ac7862a2c45",
+    "oracle_sha256": "6415153017f721f84c3adad7811f3a95929d1d0f482778f1c4cdfa53290665ac",
+    "driver_blob": "11fab5c0ef095cc6d3ba808feb0106fff86e416e",
+    "driver_sha256": "1e6123972b2e8229e9114f396b31cebf58862e449fb3b796e527d406850871d8",
+    "fixtures_blob": "8c2e70d6e386a2ec3e52a80a37471a2ef8c3cf63",
+    "fixtures_sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266",
+    "proof_blob": "8aa4de84db3c1356008593c269e50746d07d190a",
+    "proof_sha256": "bf245813be99af4d66e3d59cd4c2ad3b3fd72a804c58fcd5fc2860a83951eb98",
+    "Rust_blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+    "Rust_sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+    "source_freeze_blob": "26ada8bcd9659e3d6c36303f6501dd37d90acc10",
+    "source_freeze_sha256": "fbbf0b90b4ebf9285c7b8880acc6d9ca39c4c67bccb0859d91bf7853629dafa9",
+    "preexecution_index": {
+      "filename": "PREEXECUTION_INDEX.json",
+      "blob": "1f58a72949463f1601631fbb53436b110f440da0",
+      "bytes": 7902,
+      "sha256": "b5b2c5a4c2279c04577bd743571822bf6203a43e8a0f4c8b3ce113f18868e071",
+      "lines": 198
+    }
+  },
+  "candidate_started": 26,
+  "candidate_returned": 26,
+  "oracle_started": 26,
+  "oracle_returned": 26,
+  "checks": 275,
+  "candidate_accepts": 19,
+  "candidate_rejects": 7,
+  "oracle_accepts": 20,
+  "oracle_rejects": 6,
+  "candidate_work": {
+    "steps": 1521,
+    "decode_attempts": 77,
+    "decode_returns": 76,
+    "comparisons": 201,
+    "active_tests": 76,
+    "small_divisions": 76,
+    "hamilton_increments": 9,
+    "max_bits": 1141
+  },
+  "oracle_work": {
+    "steps": 6319,
+    "rationals": 1700,
+    "gcd_steps": 3131,
+    "comparisons": 1408,
+    "subsets": 300,
+    "max_result_bits": 1077,
+    "max_intermediate_bits": 2153
+  },
+  "comparison_products": 152,
+  "max_comparison_product_bits": 2151,
+  "records": [
+    {
+      "id": "C01_zero_uniform",
+      "candidate": {
+        "schema": "hepta.exact-f64-simplex-q52.result.v1",
+        "complete": true,
+        "first_error": null,
+        "phase": "complete",
+        "work": {
+          "steps": 79,
+          "decode_attempts": 4,
+          "decode_returns": 4,
+          "comparisons": 10,
+          "active_tests": 4,
+          "small_divisions": 4,
+          "hamilton_increments": 0,
+          "max_bits": 1127
+        },
+        "prefix": {
+          "words": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "decoded": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            {
+              "rank": 1,
+              "cell": 0,
+              "active": true,
+              "prefix_sum": "0"
+            },
+            {
+              "rank": 2,
+              "cell": 1,
+              "active": true,
+              "prefix_sum": "0"
+            },
+            {
+              "rank": 3,
+              "cell": 2,
+              "active": true,
+              "prefix_sum": "0"
+            },
