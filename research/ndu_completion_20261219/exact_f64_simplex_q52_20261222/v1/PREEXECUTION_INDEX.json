@@ -89,3 +89,110 @@
       "blob": "8aa4de84db3c1356008593c269e50746d07d190a",
       "bytes": 8182,
       "sha256": "bf245813be99af4d66e3d59cd4c2ad3b3fd72a804c58fcd5fc2860a83951eb98",
+      "lines": 104
+    },
+    {
+      "filename": "CONTRACT.json",
+      "blob": "b83fdabf80fa6cc2ccbc9b2f320f9a76f42939a3",
+      "bytes": 4971,
+      "sha256": "dcca4cf94e081dab1512438d9065dab9583b7fd625e4e913dbccee8e7c3af2c0",
+      "lines": 133
+    },
+    {
+      "filename": "EXECUTION_PLAN.json",
+      "blob": "b925e97ece684ac6070adf4ec03cf96ff06fbf66",
+      "bytes": 2916,
+      "sha256": "dc5f0f5703317ec2766f27aa9f642e51d5e764688465a064b8dc7e3df7a7dcc0",
+      "lines": 67
+    },
+    {
+      "filename": "UTF8_SHA256.js",
+      "blob": "d50575c66eb0150867fe8ff139816457a8e5eab8",
+      "bytes": 1742,
+      "sha256": "6ce60990ad592c1bda7be2d3ed14f54c2924a2455efdc3be06fafcd621b09691",
+      "lines": 9
+    }
+  ],
+  "mathematics": {
+    "exact_domain": "four finite binary64 values of magnitude<=2^64, signed zero and subnormals included",
+    "equality": "same Euclidean simplex projection and Hamilton Q52 as d3e163ff; not raw-Q52-first",
+    "D": "2^1074",
+    "signed_premax_bound": "absolute magnitude<2^1142",
+    "layout": "18 little-endian two's-complement u64 limbs",
+    "division": "four u64 divisions by rho<=4, dividend<=rho*2^52<=2^54; no GCD or multi-limb divide in candidate",
+    "oracle": "independent all15-active-subset KKT reduced-rational enumeration",
+    "decisive_case": "(0,0,2^-1074,-1) gives Hamilton extra unit to cell2; raw-Q52-first would give cell0"
+  },
+  "fixed_qualification": {
+    "authorized": true,
+    "authority": "Root explicit message following source freeze; only this fixed pure V8 run",
+    "source_freeze_pending_status": "Historical at freeze creation; superseded by this explicit Root authorization",
+    "entry": "runExactQ52Fixed",
+    "candidate_calls": 26,
+    "oracle_calls": 26,
+    "expected_candidate_accepts": 19,
+    "expected_candidate_rejects": 7,
+    "expected_oracle_accepts": 20,
+    "expected_oracle_rejects": 6,
+    "expected_checks": 275,
+    "expected_exact_cross_products": 152,
+    "total_candidate_step_cap": 106496,
+    "total_oracle_step_cap": 1300000,
+    "binding": {
+      "candidate_blob": "a1f039c222864cb0cd2a5f24e6196b30d7069a9f",
+      "candidate_sha256": "fcfcdd7a2040749f4a49d8f33edde7d9f8ffd230a8815f93ba0c8c266f18019e",
+      "oracle_blob": "afddbea3e0581418b4a0616a12db9ac7862a2c45",
+      "oracle_sha256": "6415153017f721f84c3adad7811f3a95929d1d0f482778f1c4cdfa53290665ac",
+      "driver_blob": "11fab5c0ef095cc6d3ba808feb0106fff86e416e",
+      "driver_sha256": "1e6123972b2e8229e9114f396b31cebf58862e449fb3b796e527d406850871d8",
+      "fixtures_blob": "8c2e70d6e386a2ec3e52a80a37471a2ef8c3cf63",
+      "fixtures_sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266",
+      "proof_blob": "8aa4de84db3c1356008593c269e50746d07d190a",
+      "proof_sha256": "bf245813be99af4d66e3d59cd4c2ad3b3fd72a804c58fcd5fc2860a83951eb98",
+      "Rust_blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+      "Rust_sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+      "source_freeze_blob": "26ada8bcd9659e3d6c36303f6501dd37d90acc10",
+      "source_freeze_sha256": "fbbf0b90b4ebf9285c7b8880acc6d9ca39c4c67bccb0859d91bf7853629dafa9"
+    },
+    "invocation_shape": "Verify all bytes/SHA; instantiate frozen three function sources and parse frozen fixtures; call runExactQ52Fixed once with this binding.",
+    "failure_rule": "Preserve complete first result and completed prefix; stop on unexpected failure; no source change/replay.",
+    "actual": null
+  },
+  "future_Rust_scope": {
+    "compiled": false,
+    "run": false,
+    "typed_word_cases": 24,
+    "wire_only": [
+      "C24_shape",
+      "C25_word_format"
+    ],
+    "rule": "Malformed JSON cases cannot inhabit [u64;4]; adapter must reject with0 native calls.",
+    "pending": [
+      "compile",
+      "native typed cases",
+      "original source bytes/endian binding",
+      "failure and total-cost accounting"
+    ]
+  },
+  "limits": {
+    "old19_NDU_replayed": 0,
+    "H_or_host": 0,
+    "models": 0,
+    "PEN_CAL_UJI_reads": 0,
+    "current_training_changed": false,
+    "normal_ref_writes": 0,
+    "HIA_runs": 0,
+    "performance_claim": false,
+    "explicit_counter_meaning": "Logical integer/limb work only, not physical performance"
+  },
+  "readback": {
+    "sources_and_peer_complete": true,
+    "index_and_manifest": "must be fully readback before dispatch"
+  },
+  "preserved_source_only_predecessor_docs": {
+    "proof": "f5b5ba231fd28acb53d042b497bd9119a3c11a97",
+    "contract": "a17e9ae67d5b4b1840ee620928289086185f43bc",
+    "plan": "92a8243111484b6b512e111256d5944293499fc3",
+    "note": "No execution between versions; final clarifies24 typed+2 wire cases and preauthorization status."
+  }
+}
