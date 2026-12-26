@@ -33,6 +33,8 @@ pub use heads::AgentdTerminalHeadV1;
 pub use heads::AgentdTerminalParentV1;
 #[path = "learning_pair.rs"]
 mod pair;
+#[path = "learning_price.rs"]
+mod price;
 pub use pair::AgentdTerminalPairV1;
 pub use pair::AgentdTerminalProbeV1;
 

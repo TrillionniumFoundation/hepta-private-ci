@@ -118,8 +118,10 @@ impl AgentdTerminalPairV1 {
         let Observation::Training { candidate, .. } = expected else {
             return Err(INVALID);
         };
+        let profile_id = frozen.request.evaluation_profile;
         if &proposal.fitted.observation != expected
-            || frozen.request.evaluation_profile != Self::model_evaluation_profile()
+            || (profile_id != Self::model_evaluation_profile()
+                && profile_id != Self::priced_model_profile())
         {
             return Err(INVALID);
         }
@@ -161,7 +163,7 @@ impl AgentdTerminalPairV1 {
                 run: second,
                 action: baseline,
             },
-            Self::model_evaluation_profile(),
+            profile_id,
         )
         .await
     }

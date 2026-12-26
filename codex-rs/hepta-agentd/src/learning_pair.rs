@@ -82,6 +82,7 @@ impl AgentdTerminalPairV1 {
         expected: Digest32,
     ) -> Result<Self, Error> {
         require_stage(frozen, Stage::Evaluation)?;
+        Self::check_scale(profile, expected)?;
         let request = &frozen.request;
         let Observation::Training { candidate, .. } =
             &frozen.receipts.last().ok_or(INVALID)?.observation
@@ -155,6 +156,11 @@ impl AgentdTerminalPairV1 {
         {
             return Err(INVALID);
         }
+        Self::check_scores(
+            self.unit,
+            (&self.proposal.action, proposed),
+            (&self.incumbent.action, baseline),
+        )?;
         let disposition = if proposed > baseline {
             Disposition::Qualified
         } else {
@@ -202,7 +208,6 @@ impl AgentdTerminalPairV1 {
             || outcome.observed_at.is_none()
             || outcome.correction_predecessor.is_some()
             || outcome.unit_profile_digest != self.unit
-            || (value != FixedQ32::ZERO && value != FixedQ32::ONE)
         {
             return Err(INVALID);
         }
