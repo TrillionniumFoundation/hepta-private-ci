@@ -136,6 +136,16 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         persist(&dir.join("cutover"), &cut)?;
         ports.read_candidate()?
     };
+    let frozen = ports.pending.clone().ok_or("missing pending use")?;
+    let use_window = window
+        .open_next_use(
+            &frozen,
+            &pairs,
+            fixture::id("c-cache-use.episode"),
+            &selected,
+        )
+        .await?;
+    assert_eq!(use_window.action().as_str(), chosen);
     let [next] = peer.ask(&format!("C {slot} {chosen}"))?;
     let used = trial(
         &mut host,
@@ -149,7 +159,20 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     let mut checkpoint = selected.clone();
     checkpoint.extend_from_slice(used.append.event_digest.as_array());
     persist(&dir.join("checkpoint"), &checkpoint)?;
-    ports.used = Some(used);
+    ports.used = Some(used.clone());
+    let receipt = ports
+        .respond(Stage::NextUse, &frozen)
+        .await?
+        .ok_or("missing observer receipt")?;
+    let saved = std::fs::read(dir.join("checkpoint"))?;
+    let change = if update {
+        Some(std::fs::read(dir.join("cutover"))?)
+    } else {
+        None
+    };
+    lane.confirm_panel_use(&use_window, &used, &saved, change.as_deref(), receipt)
+        .await
+        .map_err(|e| format!("panel use {e:?}"))?;
     let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
         return Err("next use did not complete".into());
     };

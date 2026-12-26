@@ -59,6 +59,14 @@ async fn exercise_panel(
     labels: &[&'static str],
     expected: LearningEvaluationDispositionV1,
 ) -> TestResult<()> {
+    exercise_use(labels, expected, false).await
+}
+
+async fn exercise_use(
+    labels: &[&'static str],
+    expected: LearningEvaluationDispositionV1,
+    mismatch: bool,
+) -> TestResult<()> {
     let plan = assignment(labels.len());
     let mut request = test_request(Scenario::Stable);
     request.evaluation_profile = Panel::evaluation_profile(&plan)?;
@@ -153,19 +161,126 @@ async fn exercise_panel(
         ports.read_candidate()?
     };
     assert_eq!(action, if update { "read" } else { "abstain" });
+    let next = ports.pending.clone().ok_or("missing use reservation")?;
+    let run = fixture::id("c-next-use.episode");
+    assert!(
+        window
+            .open_next_use(&next, &pairs, run.clone(), &selected[1..])
+            .await
+            .is_err()
+    );
+    assert!(
+        window
+            .open_next_use(&next, &pairs, plan[0].parent_run.clone(), &selected)
+            .await
+            .is_err()
+    );
+    assert!(
+        window
+            .open_next_use(
+                &next,
+                &pairs,
+                binding.request.source_run_id.clone(),
+                &selected
+            )
+            .await
+            .is_err()
+    );
+    assert!(
+        window
+            .open_next_use(&next, &changed, run.clone(), &selected)
+            .await
+            .is_err()
+    );
+    let use_window = window.open_next_use(&next, &pairs, run, &selected).await?;
+    assert_eq!(use_window.action().as_str(), action);
+    let executed = if mismatch {
+        if action == "abstain" {
+            "read"
+        } else {
+            "abstain"
+        }
+    } else {
+        action
+    };
     let c = trial(
         &mut host,
         &mut control,
         &server,
         "c-next-use",
-        action,
+        executed,
         "read",
     )
     .await?;
     let mut checkpoint = selected.clone();
     checkpoint.extend_from_slice(c.append.event_digest.as_array());
     persist(&directory.join("checkpoint"), &checkpoint)?;
-    ports.used = Some(c);
+    ports.used = Some(c.clone());
+    let observed = ports
+        .respond(Stage::NextUse, &next)
+        .await?
+        .ok_or("missing observer")?;
+    let bytes = std::fs::read(directory.join("checkpoint"))?;
+    let transition = if update {
+        Some(std::fs::read(directory.join("cutover"))?)
+    } else {
+        None
+    };
+    let proof = transition.as_deref();
+    let prior = std::fs::metadata(directory.join("payload"))?.len();
+    let mut bad = observed.clone();
+    bad.evidence_digest = fixture::digest("other-event");
+    assert!(
+        lane.confirm_panel_use(&use_window, &c, &bytes, proof, bad)
+            .await
+            .is_err()
+    );
+    assert!(
+        lane.confirm_panel_use(&use_window, &c, &bytes[1..], proof, observed.clone())
+            .await
+            .is_err()
+    );
+    assert!(
+        lane.confirm_panel_use(&use_window, &pairs[0][0], &bytes, proof, observed.clone())
+            .await
+            .is_err()
+    );
+    let other = if update { None } else { Some(bytes.as_slice()) };
+    assert!(
+        lane.confirm_panel_use(&use_window, &c, &bytes, other, observed.clone())
+            .await
+            .is_err()
+    );
+    assert_eq!(std::fs::metadata(directory.join("payload"))?.len(), prior);
+    if mismatch {
+        assert!(
+            lane.confirm_panel_use(&use_window, &c, &bytes, proof, observed)
+                .await
+                .is_err()
+        );
+        assert_eq!(std::fs::metadata(directory.join("payload"))?.len(), prior);
+        ports.used = None;
+        assert_eq!(
+            lane.drive(&mut ports).await,
+            Ok(Progress::Pending(Stage::NextUse))
+        );
+        assert_eq!(host.records().await?.len(), usize::from(turns) * 2);
+        host.shutdown().await;
+        return Ok(());
+    }
+    use_window
+        .verify_receipt(&c, &bytes, proof, &observed)
+        .await?;
+    assert_eq!(
+        lane.confirm_panel_use(&use_window, &c, &bytes, proof, observed.clone())
+            .await,
+        Ok(())
+    );
+    assert!(
+        lane.confirm_panel_use(&use_window, &c, &bytes, proof, observed)
+            .await
+            .is_err()
+    );
     let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
         return Err("missing durable use".into());
     };
@@ -237,6 +352,17 @@ async fn tied_panel_retains_parent_after_initial_wins() -> TestResult<()> {
         .run_until(exercise_panel(
             &["read", "read", "abstain", "abstain"],
             LearningEvaluationDispositionV1::NoUpdate,
+        ))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_next_use_of_another_action_keeps_the_journal_pending() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise_use(
+            &["read", "read", "read"],
+            LearningEvaluationDispositionV1::Qualified,
+            true,
         ))
         .await
 }

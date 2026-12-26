@@ -308,6 +308,7 @@ pub use learning_terminal::AgentdTerminalPairV1;
 pub use learning_terminal::AgentdTerminalPanelV1;
 pub use learning_terminal::AgentdTerminalParentV1;
 pub use learning_terminal::AgentdTerminalProbeV1;
+pub use learning_terminal::AgentdTerminalUseV1;
 pub use learning_terminal::terminal_fit_rule_v1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;

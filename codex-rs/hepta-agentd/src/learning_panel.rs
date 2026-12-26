@@ -22,6 +22,10 @@ use super::StableId;
 use crate::AgentdTerminalHeadV1;
 use crate::AgentdTerminalParentV1;
 
+#[path = "learning_panel_use.rs"]
+mod use_check;
+pub use use_check::AgentdTerminalUseV1;
+
 /// The independent assignment owner supplies the task commitment and both
 /// unique run IDs before the evaluation profile is frozen.
 #[derive(Clone)]
@@ -35,6 +39,7 @@ pub struct AgentdTerminalComparisonV1 {
 /// Qualification requires a strict win even if any one task label changes.
 pub struct AgentdTerminalPanelV1 {
     window: AgentdTerminalPairV1,
+    evaluation_head: Digest32,
     plan: Vec<AgentdTerminalComparisonV1>,
 }
 
@@ -106,7 +111,11 @@ impl AgentdTerminalPanelV1 {
             expected,
         )
         .await?;
-        Ok(Self { window, plan })
+        Ok(Self {
+            window,
+            plan,
+            evaluation_head: frozen.head_digest,
+        })
     }
 
     #[must_use]

@@ -28,6 +28,7 @@ use crate::NativeTerminalPhysicalStatusV1;
 mod panel;
 pub use panel::AgentdTerminalComparisonV1;
 pub use panel::AgentdTerminalPanelV1;
+pub use panel::AgentdTerminalUseV1;
 
 /// Predeclared run and action. The host is responsible for running the
 /// designated model and assigning the same held-out task to the two runs.

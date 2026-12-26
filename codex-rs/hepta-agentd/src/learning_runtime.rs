@@ -121,6 +121,27 @@ impl AgentdLearningHandleV1 {
         }
     }
 
+    /// Finish an already reserved panel use after comparing the observer's
+    /// receipt with the exact selected action, checkpoint and terminal ledger.
+    /// The journal owner checks the live operation again when acknowledging.
+    pub async fn confirm_panel_use(
+        &mut self,
+        pending: &crate::AgentdTerminalUseV1<'_>,
+        capture: &Capture,
+        checkpoint: &[u8],
+        cutover: Option<&[u8]>,
+        receipt: Receipt,
+    ) -> Result<(), Error> {
+        pending
+            .verify_receipt(capture, checkpoint, cutover, &receipt)
+            .await
+            .map_err(|_| Error::Rejected(LearningIterationError::ContextMismatch))?;
+        match self.submit(Command::Acknowledge(Box::new(receipt))).await? {
+            Outcome::Recorded => Ok(()),
+            Outcome::Reserved(..) => Err(Error::InvalidJournal),
+        }
+    }
+
     /// Advance this operation until completion or the first missing receipt.
     /// No background retries, no stage call after completion. Cancellation at
     /// any await point leaves the next call governed by the durable witness.

@@ -455,7 +455,7 @@ impl AgentdLearningPortsV1 for Fit {
         assert_eq!(generation, 2);
         assert!(!self.dispatched.contains(&stage));
         self.dispatched.push(stage);
-        if stage == Stage::Evaluation {
+        if matches!(stage, Stage::Evaluation | Stage::NextUse) {
             self.pending = Some(snapshot.clone());
         }
         self.respond(stage, snapshot).await.expect("real owner")

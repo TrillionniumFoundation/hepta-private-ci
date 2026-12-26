@@ -39,6 +39,7 @@ pub use pair::AgentdTerminalComparisonV1;
 pub use pair::AgentdTerminalPairV1;
 pub use pair::AgentdTerminalPanelV1;
 pub use pair::AgentdTerminalProbeV1;
+pub use pair::AgentdTerminalUseV1;
 
 /// An immutable, owner-returned snapshot. The caller supplies the signed
 /// freeze plan. The next stage requires a separate Generator attestation.
