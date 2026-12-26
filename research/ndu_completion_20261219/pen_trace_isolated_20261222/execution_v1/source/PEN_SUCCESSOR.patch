@@ -105,3 +105,447 @@
              "fixed_python_and_Root_pins")
 -        need(Path(__file__).resolve() == SOURCE / "run_golden_rust2.py" and
 +        need(Path(__file__).resolve() == SOURCE / "run_pen_trace.py" and
+             ROOT.resolve(strict=True) == ROOT, "canonical_fixed_runtime_paths")
+         fr, ar = boot(SOURCE / "SOURCE_FREEZE.json"), boot(AUTH_PATH)
+         need(pin(fr)["sha256"] == sys.argv[2] and pin(ar)["sha256"] == sys.argv[4],
+              "Root_fixed_freeze_authority")
+         freeze, authority = json.loads(fr), json.loads(ar)
+-        need(set(freeze["files"]) == SOURCE_NAMES, "six_exact_payloads")
++        need(set(freeze["files"]) == SOURCE_NAMES, "eight_exact_payloads")
+         for name, expected in freeze["files"].items():
+             boot(SOURCE / name, expected)
+-        plan = json.loads(boot(SOURCE / "GOLDEN_PLAN.json", freeze["files"]["GOLDEN_PLAN.json"]))
++        plan = json.loads(boot(SOURCE / "PEN_PLAN.json", freeze["files"]["PEN_PLAN.json"]))
+         paths = {"root": str(ROOT), "source_root": str(SOURCE), "output_root": str(OUTPUT),
+             "authority": str(AUTH_PATH), "workspace": str(OUTPUT / "workspace"),
+             "vendor": str(OUTPUT / "vendor"), "cargo_home": str(OUTPUT / "cargo_home"),
+-            "target": str(OUTPUT / "target"), "golden_dir": str(GOLDEN),
++            "target": str(OUTPUT / "target"),
+             "original_runtime_source": str(OLD_SOURCE)}
+-        need(freeze["schema"] == "hepta.joint-affine-golden.rust2-freeze.v1" and
+-            plan["schema"] == "hepta.joint-affine-golden.rust2-plan.v1" and
++        need(freeze["schema"] == "hepta.pen-trace.isolated-freeze.v1" and
++            plan["schema"] == "hepta.pen-trace.isolated-plan.v1" and
+             freeze["paths"] == plan["paths"] == paths and plan["limits"] == LIMITS and
+-            freeze["external_files"] == plan["external"] and len(plan["external"]) == 35,
++            freeze["external_files"] == plan["external"] and len(plan["external"]) == 31,
+             "all_current_roots_and_limits_same")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "paths", "limits",
+-            "producer_H", "source_publication", "Cargo_calls", "new_tests"} and
+-            authority["schema"] == "hepta.joint-affine-golden.rust2-authority.v1" and
++            "source_publication", "Cargo_calls", "new_tests"} and
++            authority["schema"] == "hepta.pen-trace.isolated-authority.v1" and
+             authority["approved"] is True and authority["source_freeze_sha256"] == sys.argv[2] and
+             authority["paths"] == paths and authority["limits"] == LIMITS and
+-            authority["producer_H"] == plan["producer_H"] and authority["Cargo_calls"] == 1 and
++            authority["Cargo_calls"] == 1 and
+             authority["new_tests"] == plan["names"] and type(authority["source_publication"]) is str and
+             len(authority["source_publication"]) == 40 and
+             set(authority["source_publication"]) <= set("0123456789abcdef"),
+@@ -223,12 +196,12 @@
+         bio = importlib.import_module("byte_inputs")
+         checks = importlib.import_module("worker_checks")
+         profile_module = importlib.import_module("build_profile")
+-        prep_module = importlib.import_module("golden_prepare")
+-        test_module = importlib.import_module("golden_checks")
++        prep_module = importlib.import_module("pen_prepare")
++        test_module = importlib.import_module("pen_checks")
+         for name in ("byte_inputs", "worker_checks", "build_profile", "owned_command"):
+             need(Path(sys.modules[name].__file__).resolve() == OLD_SOURCE / (name + ".py"),
+                  "original_import_path:" + name)
+-        for name in ("golden_prepare", "golden_checks"):
++        for name in ("pen_prepare", "pen_checks"):
+             need(Path(sys.modules[name].__file__).resolve() == SOURCE / (name + ".py"),
+                  "new_import_path:" + name)
+         need(bio.SOURCE == OLD_SOURCE and not checks.OBSERVED and not checks.RESERVATIONS and
+@@ -243,8 +216,9 @@
+             raw_inputs[path] = raw
+             result["inputs_before"][path] = observed
+         result["source_freeze"], result["authority"] = pin(fr), pin(ar)
+-        result["producer"] = admit_numpy(json.loads(raw_inputs[str(GOLDEN / "RESULT.json")]),
+-            json.loads(raw_inputs[str(GOLDEN / "MANIFEST.json")]), plan)
++        result["scope"] = {"PEN_source_index": plan["PEN_source_index"], "source_files": 178,
++            "source_bytes": 1930018, "new_tests": plan["names"], "trace_is_interruptible": False,
++            "physical_price": None, "untraced_forward_count_in_failed_case": None}
+         marker = pin((json.dumps(plan["workspace_after"], sort_keys=True, separators=(",", ":"),
+                                 allow_nan=False) + "\n").encode())["sha256"]
+         need(marker == plan["source_binding_digest"], "full_current_source_binding_marker")
+@@ -256,9 +230,8 @@
+         result["phases"][phase], phase = "completed", "prepare"
+         result["phases"][phase] = "started"
+         workspace, vendor_expected, config = prep_module.prepare(plan,
+-            raw_inputs[str(SOURCE / "ORIGINAL_WORKSPACE.b64")],
+-            raw_inputs[str(SOURCE / "joint_native_full_tests.rs")], raw_inputs,
+-            OUTPUT, WORK, preparation)
++            {name: raw_inputs[str(SOURCE / name)] for name in plan["source_bundles"]},
++            raw_inputs, OUTPUT, WORK, preparation)
+         result["ancestor_configs_before"] = no_ancestor_configs(workspace / "codex-rs", WORK)
+         result["phases"][phase], phase = "completed", "rust"
+         result["phases"][phase] = "started"
+@@ -272,9 +245,7 @@
+             "AR": "/usr/bin/x86_64-linux-gnu-ar",
+             "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": "/usr/bin/x86_64-linux-gnu-gcc-13",
+             "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": str(bio.ROOT / "empty_git_config"),
+-            "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1",
+-            "HEPTA_TASK_NATIVE_SOURCE_DIGEST": marker,
+-            "HEPTA_JOINT_AFFINE_GOLDEN_DIR": str(GOLDEN)}
++            "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
+         result["approved_environment"] = env
+         meter.sample(OUTPUT, WORK, strict=True)
+         test_module.run(plan, workspace, OUTPUT, env, current, WORK, meter)
+@@ -339,12 +310,17 @@
+             last_write=None if not preparation["writes"] else preparation["writes"][-1])
+         close_check("save_preparation", lambda: result.update(
+             preparation=put("PREPARATION.json", preparation)))
++    if test_module is not None:
++        close_check("save_complete_trace_prefix", lambda: result.update(
++            trace_records=put("TRACES.json", {"schema": "hepta.pen-native-trace.records.v1",
++                "records": test_module.TRACE_RECORDS, "complete": len(test_module.TRACE_RECORDS) == 9,
++                "raw_stdout_originals_retained": True})))
+     result["tests"] = None if test_module is None else test_module.OBSERVED
+     result["commands"] = [] if checks is None else checks.OBSERVED
+     result["owned_stdout_reservations"] = [] if checks is None else checks.RESERVATIONS
+     result["passed_cases"] = 0 if test_module is None else sum(
+         row["passed"] is True for row in test_module.OBSERVED["cases"])
+-    result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 2
++    result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 3
+     result["original_owner_metadata_reservation_bytes"] = OWNER_METADATA_RESERVED
+     result["IO_before_RESULT"] = None if bio is None else dict(bio.IO)
+     result["bootstrap_IO"] = BOOT
+
+--- a/pen_prepare.py
++++ b/pen_prepare.py
+@@ -1,4 +1,4 @@
+-"""Create-only original workspace and exact locked directory sources; no subprocess."""
++"""Create-only fixed PEN three-crate workspace and original locked sources; no subprocess."""
+ from pathlib import Path, PurePosixPath
+ from hashlib import sha256
+ import base64
+@@ -121,23 +121,52 @@
+     return files
+ 
+ 
+-def prepare(plan, archive_b64, candidate, archive_inputs, output, deadline, work):
+-    """All mutable paths are below a newly created output; archives remain read-only."""
+-    workspace, vendor, cargo_home = output / "workspace", output / "vendor", output / "cargo_home"
+-    for path in (workspace, vendor, cargo_home, output / "target", output / "tmp"):
+-        path.mkdir(mode=0o700)
+-        work["directories_created"] += 1
+-        sync_dir(path.parent)
+-    compact = archive_b64[:-1]
+-    bio.require(archive_b64.endswith(b"\n") and b"\n" not in compact and
+-        b"\r" not in compact, "canonical_original_archive_base64")
+-    compressed = base64.b64decode(compact, validate=True)
+-    bio.require(pin(compressed) == plan["original_archive"]["pin"], "original_compressed_archive")
+-    members = unpack(compressed, "original_workspace", None, work, deadline,
+-                     plan["original_archive"]["uncompressed"])
++def prepare(plan, bundles, archive_inputs, output, deadline, work):
++    """Full fixed bundle validation precedes create-only workspace and vendor writes."""
++    members = {}
++    bio.require(set(bundles) == set(plan["source_bundles"]) and len(bundles) == 4,
++                "four_fixed_source_bundles")
++    for label in sorted(bundles):
++        bio.check_time(deadline)
++        raw = bundles[label]
++        bio.require(pin(raw) == plan["source_bundles"][label] and len(raw) <= 1024 ** 2,
++                    "full_bundle_source_pin")
++        document = json.loads(raw)
++        bio.require(type(document) is dict and set(document) == {"schema", "files"} and
++                    document["schema"] == "hepta.pen-trace.source-bundle.v1" and
++                    type(document["files"]) is list, "fixed_bundle_schema")
++        observed = {"name": label, "pin": pin(raw), "files": 0, "bytes": 0, "complete": False}
++        work["source_bundles"].append(observed)
++        for row in document["files"]:
++            bio.check_time(deadline)
++            bio.require(type(row) is dict and set(row) == {"path", "encoding", "content", "mode"} and
++                        type(row["path"]) is str and type(row["content"]) is str and
++                        row["mode"] == "100644", "fixed_regular_source_member")
++            name, path = row["path"], PurePosixPath(row["path"])
++            bio.require(str(path) == name and not path.is_absolute() and len(path.parts) > 1 and
++                        path.parts[0] == "codex-rs" and name not in members and
++                        all(x not in ("", ".", "..", ".git") for x in path.parts) and
++                        "\0" not in name and "\\" not in name and len(name.encode()) <= 1024,
++                        "safe_unique_fixed_source_path")
++            if row["encoding"] == "utf-8":
++                payload = row["content"].encode("utf-8")
++            else:
++                bio.require(row["encoding"] == "base64", "only_binary_fixture_base64")
++                payload = base64.b64decode(row["content"], validate=True)
++                bio.require(base64.b64encode(payload).decode("ascii") == row["content"],
++                            "canonical_fixture_base64")
++            bio.require(name in plan["workspace_after"] and len(payload) <= 1024 ** 2 and
++                        {**pin(payload), "mode": row["mode"]} == plan["workspace_after"][name],
++                        "complete_fixed_source_member_pin")
++            members[name] = (payload, row["mode"])
++            observed["files"] += 1
++            observed["bytes"] += len(payload)
++            bio.require(len(members) <= 178, "finite_source_member_count")
++        observed["complete"] = True
+     observed = {name: {**pin(raw), "mode": mode} for name, (raw, mode) in members.items()}
+-    bio.require(observed == plan["workspace_before"] and len(observed) == 91 and
+-        sum(p["bytes"] for p in observed.values()) == 776975, "original_full_91_file_tree")
++    bio.require(observed == plan["workspace_after"] and len(observed) == 178 and
++                sum(p["bytes"] for p in observed.values()) == 1930018,
++                "complete_fixed_178_file_tree_before_writes")
+     lock = tomllib.loads(members["codex-rs/Cargo.lock"][0].decode("utf-8"))
+     registry = sorted((p["name"], p["version"], p["source"], p["checksum"])
+                       for p in lock["package"] if "source" in p)
+@@ -146,24 +175,16 @@
+         for r in plan["archives"])
+     bio.require(registry == expected_registry and len(registry) == 24,
+                 "all_original_locked_registry_dependencies")
+-    for name, (raw, mode) in members.items():
++    workspace, vendor, cargo_home = output / "workspace", output / "vendor", output / "cargo_home"
++    for path in (workspace, vendor, cargo_home, output / "target", output / "tmp"):
++        path.mkdir(mode=0o700)
++        work["directories_created"] += 1
++        sync_dir(path.parent)
++    for name in sorted(members):
++        raw, mode = members[name]
+         materialize(workspace / name, raw, mode, output, work, deadline)
+-    work["workspace_before"] = bio.tree_identities(workspace, plan["workspace_before"], deadline)
+-    target = workspace / plan["test_path"]
+-    original = members[plan["test_path"]][0]
+-    bio.require(pin(candidate) == plan["test_candidate"] and candidate.startswith(original),
+-                "only_original_tests_plus_exact_frozen_extension")
+-    backup = output / "original_tests.rs"
+-    bio.require(not backup.exists() and not backup.is_symlink(), "new_test_backup")
+-    os.rename(target, backup)
+-    work["original_test_backup"] = {"path": str(backup), "pin": pin(original)}
+-    sync_dir(target.parent)
+-    sync_dir(output)
+-    materialize(target, candidate, "100644", output, work, deadline)
+     work["workspace_after"] = bio.tree_identities(workspace, plan["workspace_after"], deadline)
+-    bio.require(len(work["workspace_after"]) == 91 and
+-        sum(p["bytes"] for p in work["workspace_after"].values()) == 784203,
+-        "exact_candidate_tree_count_and_bytes")
++    bio.require(work["workspace_after"] == observed, "prepared_source_tree_complete")
+     vendor_expected = {}
+     for spec in plan["archives"]:
+         bio.check_time(deadline)
+@@ -189,8 +210,8 @@
+         work["vendor_packages"].append({"name": spec["name"], "version": spec["version"],
+             "archive": spec["pin"], "source_files": len(sums), "checksum_file": pin(checksum)})
+     work["vendor_before"] = bio.tree_identities(vendor, vendor_expected, deadline)
+-    config = ('[net]\noffline = true\n[source.crates-io]\nreplace-with = "golden-locked-local"\n'
+-        '[source.golden-locked-local]\ndirectory = ' + json.dumps(str(vendor)) + '\n').encode()
++    config = ('[net]\noffline = true\n[source.crates-io]\nreplace-with = "pen-locked-local"\n'
++        '[source.pen-locked-local]\ndirectory = ' + json.dumps(str(vendor)) + '\n').encode()
+     work["cargo_config"] = materialize(cargo_home / "config.toml", config,
+                                       "100644", output, work, deadline)
+     work["prepared"] = True
+@@ -200,5 +221,5 @@
+ def new_work():
+     return {"prepared": False, "directories_created": 0, "inflated_bytes": 0,
+         "payload_bytes": 0, "tar_members": 0, "regular_members": 0, "archives": [],
+-        "writes": [], "vendor_packages": [], "workspace_before": None,
++        "writes": [], "vendor_packages": [], "source_bundles": [], "workspace_before": None,
+         "workspace_after": None, "vendor_before": None, "cargo_config": None}
+
+--- a/pen_checks.py
++++ b/pen_checks.py
+@@ -1,4 +1,4 @@
+-"""Use the retained original Owner for one real bin-test compile, list, and two exact runs."""
++"""Original Owner: one real PEN integration build, exact inventory and three isolated test runs."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,10 +10,11 @@
+ import worker_checks as checks
+ 
+ NAMES = (
+-    "tests::trained_fit11_affine_numpy_golden_covers_fourteen_public_states",
+-    "tests::affine_golden_rejects_empty_duplicate_wrong_family_and_changed_history",
++    "real_eight_rows_preserve_native_words_and_complete_state",
++    "invalid_input_preserves_original_error_and_zero_model_work",
++    "failed_decoder_keeps_completed_cells_and_attempted_logits",
+ )
+-ORIGINAL = "tests::numpy_and_torch_golden_conditional_states_match_all_three_rust_families"
++TRACE_RECORDS = []
+ OBSERVED = {"compile": "not_run", "listing": "not_run", "artifact": None,
+     "actual_list_names": [], "cases": [{"name": n, "status": "not_run",
+     "passed": False, "first_error": None} for n in NAMES]}
+@@ -83,7 +84,7 @@
+             raise
+ 
+     def report(self):
+-        return {"scope": "new independent GoldenRust2 output, workspace, local vendor and target only",
++        return {"scope": "new independent PEN trace output, workspace, local vendor and target only",
+             "old_workspace_target_cache_writes_requested": False,
+             "logical_path_bytes_count_hardlinks_each_time": True,
+             "aggregate_limit": self.aggregate_limit, "samples": self.samples}
+@@ -93,7 +94,7 @@
+     rows, finished = [], []
+     lines = stdout.splitlines()
+     bio.require(len(lines) <= 20000, "bounded_cargo_json_lines")
+-    crate = workspace / "codex-rs/digital-joint-native"
++    crate = workspace / "codex-rs/hepta-neuron"
+     for line in lines:
+         bio.check_time(deadline)
+         entry = json.loads(line)
+@@ -102,16 +103,16 @@
+         if entry.get("reason") != "compiler-artifact":
+             continue
+         item = entry["target"]
+-        if item["name"] != "hepta-digital-joint-native" or entry["profile"]["test"] is not True:
++        if item["name"] != "hcsn_pen_trace" or entry["profile"]["test"] is not True:
+             continue
+         bio.require(entry["manifest_path"] == str(crate / "Cargo.toml") and
+-            item["kind"] == ["bin"] and item["crate_types"] == ["bin"] and
+-            item["src_path"] == str(crate / "src/main.rs") and
++            item["kind"] == ["test"] and item["crate_types"] == ["bin"] and
++            item["src_path"] == str(crate / "tests/hcsn_pen_trace.rs") and
+             type(entry.get("executable")) is str and entry["executable"],
+-            "actual_original_generated_bin_test_target")
++            "actual_fixed_PEN_integration_test_target")
+         rows.append(entry)
+     bio.require(len(finished) == len(rows) == 1 and finished[0]["success"] is True,
+-                "one_successful_real_bin_test_build")
++                "one_successful_real_PEN_integration_build")
+     path = Path(rows[0]["executable"])
+     bio.require(str(path) in rows[0]["filenames"] and path.resolve(strict=True) == path and
+         path.is_relative_to(target) and os.access(path, os.X_OK), "new_target_executable")
+@@ -120,34 +121,122 @@
+             "compiler_artifact": rows[0], "build_finished": finished[0]}
+ 
+ 
++def trace_output(raw, row, index, plan, deadline):
++    """Retain full JSON traces; remove only their bytes from the Rust harness text."""
++    expected_ids = (plan["row_ids"], [], [65535])[index]
++    expected_model = plan["model"]["sha256"] if index == 0 else plan["negative_model"]["sha256"]
++    found, clean, summaries = [], [], []
++    for line in raw.decode("utf-8").splitlines(keepends=True):
++        bio.check_time(deadline)
++        at = line.find("{")
++        if at < 0:
++            clean.append(line)
++            continue
++        prefix, encoded = line[:at], line[at:].rstrip("\r\n")
++        bio.require(prefix in ("", "test " + row["name"] + " ... ") and
++                    len(encoded.encode()) <= 65536, "bounded_trace_line_and_exact_harness_prefix")
++        trace = json.loads(encoded)
++        bio.require(type(trace) is dict and trace.get("schema") == "hepta.pen-native-trace.v1" and
++                    len(found) < len(expected_ids) and trace["row_id"] == expected_ids[len(found)] and
++                    trace["model_sha256"] == expected_model and
++                    trace["rows_sha256"] == plan["rows"]["sha256"] and
++                    trace["model_duration_word"] == 1045220557 and
++                    trace["physical_price"] is trace["physical_wall_duration"] is None,
++                    "actual_trace_identity_and_scope")
++        count = 0
++        def word(value):
++            nonlocal count
++            bio.require(type(value) is int and 0 <= value <= 0xffffffff, "native_F32_word")
++            count += 1
++        def vector(values, size):
++            bio.require(type(values) is list and len(values) == size, "fixed_trace_vector")
++            for value in values:
++                word(value)
++        word(trace["model_duration_word"])
++        bio.require(type(trace["raw_points"]) is list and len(trace["raw_points"]) == 16 and
++                    all(type(v) is int and 0 <= v <= 100 for v in trace["raw_points"]) and
++                    type(trace["normalized"]) is list and len(trace["normalized"]) == 8,
++                    "complete_original_eight_input_points")
++        for values in trace["normalized"]:
++            vector(values, 2)
++        word(trace["decay"])
++        bio.require(type(trace["cells"]) is list and len(trace["cells"]) == 192,
++                    "complete_192_observed_cells")
++        for i, cell in enumerate(trace["cells"]):
++            bio.check_time(deadline)
++            bio.require(cell["point"] == i // 24 and cell["cell"] == i % 24, "exact_trace_cell_order")
++            vector(cell["before"], 4)
++            vector(cell["after"], 4)
++            for name in ("drive", "free", "phase", "shape"):
++                word(cell[name])
++            if cell["remainder"] is not None:
++                word(cell["remainder"])
++        vector(trace["features"], 48)
++        vector(trace["attempted_logits"], 10)
++        bio.require(trace["active_cell"] is None and
++                    trace["stage"] == ("Complete" if index == 0 else "Readout"),
++                    "actual_completed_or_negative_decoder_boundary")
++        if index == 0:
++            bio.require(trace["result"]["ok"] is True, "successful_original_row")
++            vector(trace["result"]["logits"], 10)
++        else:
++            bio.require(trace["result"] == {"ok": False, "error": "Arithmetic"},
++                        "original_expected_decoder_rejection")
++        work = trace["work"]
++        fixed = {"normalized_coordinates": 16, "cells_started": 192, "cells_completed": 192,
++                 "decay_f64_exp": 1, "projection_fma": 192, "table_fma": 384,
++                 "readout_fma": 480, "sigmoid_exp": 384, "shape_exp": 192}
++        bio.require(all(type(work[k]) is int and work[k] == v for k, v in fixed.items()) and
++                    type(work["hit_ln"]) is int and 0 <= work["hit_ln"] <= 192 and
++                    work["hit_ln"] == work["hit_exp"] == work["hit_expm1"],
++                    "actual_trace_model_work_accounting")
++        bio.require(len(TRACE_RECORDS) < 9 and
++                    count + sum(r["f32_words"] for r in OBSERVED.get("trace_records", [])) <= 23228,
++                    "finite_total_trace_export_words")
++        TRACE_RECORDS.append(trace)
++        summary = {"row_id": trace["row_id"], "model_sha256": trace["model_sha256"],
++                   "raw_JSON_pin": {"bytes": len(encoded.encode()), "sha256": sha256(encoded.encode()).hexdigest()},
++                   "f32_words": count, "work": work, "case": row["name"]}
++        OBSERVED.setdefault("trace_records", []).append(summary)
++        summaries.append(summary)
++        found.append(trace["row_id"])
++        clean.append(prefix)
++    row["trace_records"] = summaries
++    bio.require(found == expected_ids, "exact_case_trace_inventory")
++    return "".join(clean)
++
++
+ def run(plan, workspace, output, env, compiler, deadline, meter):
+     target = output / "target"
+     argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+         "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p",
+-        "hepta-digital-joint-native", "--no-run", "-j", "1", "--message-format=json"]
++        "codex-hepta-neuron", "--test", "hcsn_pen_trace", "--no-run",
++        "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu", "-j", "1", "--message-format=json"]
++    bio.require(plan["names"] == list(NAMES) and argv[1:] == plan["compile_argv"][1:],
++                "same_fixed_PEN_names_and_compile_profile")
+     OBSERVED["compile"] = "started"
+     streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+-        "compile_real_golden_rust2", deadline, 420, 16 * 1024 ** 2, meter)
++        "compile_real_pen_trace", deadline, 420, 16 * 1024 ** 2, meter)
+     artifact = select(streams["stdout"], workspace, target, deadline)
+     OBSERVED.update(compile="completed", artifact=artifact)
+     OBSERVED["listing"] = "started"
+     streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
+-        output, "golden_rust2_list", deadline, 10, 1024 ** 2, meter)
++        output, "pen_trace_list", deadline, 10, 1024 ** 2, meter)
+     text = streams["stdout"].decode("utf-8")
+     names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+     OBSERVED["actual_list_names"] = names
+-    bio.require(len(names) == 3 and set(names) == {ORIGINAL, *NAMES} and
++    bio.require(len(names) == 3 and set(names) == set(NAMES) and
+         re.search(r"(?m)^3 tests, 0 benchmarks$", text) is not None,
+-        "all_three_retained_names_no_empty_filter")
++        "exact_three_PEN_names_no_empty_filter")
+     OBSERVED["listing"] = "completed"
+     for index, row in enumerate(OBSERVED["cases"]):
+         row["status"] = "started"
+         try:
+             streams, item = checks.command([artifact["path"], row["name"], "--exact",
+                 "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+-                "golden_rust2_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+-            text = streams["stdout"].decode("utf-8")
+-            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\. ok$", text)
++                "pen_trace_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
++            text = trace_output(streams["stdout"], row, index, plan, deadline)
++            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+             row["actual_names"] = actual
+             row["summary_present"] = re.search(
+                 r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out;", text) is not None
+@@ -159,6 +248,9 @@
+             row["status"] = "incomplete"
+             row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+             raise
+-    bio.require(len(checks.OBSERVED) == 4 and all(c["complete"] is True for c in checks.OBSERVED),
+-                "exact_four_original_owner_commands")
++    bio.require(len(checks.OBSERVED) == 5 and all(c["complete"] is True for c in checks.OBSERVED),
++                "exact_five_original_owner_commands")
++    bio.require(len(TRACE_RECORDS) == 9 and
++                [r["row_id"] for r in TRACE_RECORDS] == plan["row_ids"] + [65535],
++                "all_nine_complete_native_trace_records")
+     return artifact
+
