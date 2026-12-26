@@ -419,3 +419,184 @@ def run():
         RESULT["root_presence"][row["path"]] = presence(row["path"], role=row["role"])
     for path in complete:
         old = prior["hash_files"][path]
+        row = dict(old)
+        row.update(content_read_this_run=False, content_observation_job_id=job["job_id"],
+                   current_attachment=None, current_attachment_complete=False)
+        RESULT["hash_files"][path] = row
+        need(old["path"] == path and old["expected"] == expected[path]
+             and old["before_after_same"] is True and type(old["before_metadata"]) is list
+             and len(old["before_metadata"]) == 9 and type(old["actual"]) is dict,
+             "retained_full_content_row")
+        actual = old["actual"]
+        pin_ok(actual)
+        need(actual["bytes"] == old["before_metadata"][6]
+             and type(actual.get("blob_sha")) is str and len(actual["blob_sha"]) == 40
+             and type(actual.get("sha256")) is str and len(actual["sha256"]) == 64
+             and old["matches"] == (actual["bytes"] == expected[path]["bytes"] and all(
+                 actual[k] == expected[path][k] for k in ("sha256", "blob_sha") if k in expected[path])),
+             "retained_full_hash_identity_and_comparison")
+        now = observed_metadata(path)
+        row["current_attachment"] = now
+        need(now["kind"] == "regular" and now["metadata"] == old["before_metadata"],
+             "historical_hash_full_stamp_drift_no_automatic_rehash")
+        if path in FINAL_STAMPS:
+            need(FINAL_STAMPS[path] == now, "same_repeated_current_path")
+        FINAL_STAMPS[path] = now
+        row["current_attachment_complete"] = True
+    for path in fresh:
+        hash_file(path, expected[path])
+        row = RESULT["hash_files"][path]
+        row["content_read_this_run"] = row["status"] in ("complete_match", "complete_byte_difference")
+        row["prior_status"] = prior["hash_files"].get(path, {}).get("status", "unvisited")
+        item = presence(path, role="new_hash_path_final_tracking")
+        row["current_attachment"] = item
+        if row["status"] in ("complete_match", "complete_byte_difference"):
+            need(item["exists"] is True and item["kind"] == "regular"
+                 and item["metadata"] == row["before_metadata"], "new_hash_metadata_reattachment")
+        elif row["status"] == "missing_at_this_fixed_path_or_parent":
+            need(item["exists"] is False, "new_missing_path_still_missing")
+        else:
+            need(row["status"] in ("nonregular_no_content_read", "size_outside_fixed_observation_cap")
+                 and item["exists"] is True, "fresh_path_has_complete_bounded_observation")
+    need(set(RESULT["hash_files"]) == set(expected), "all_116_paths_accounted")
+    for path, original in sorted(profile["rows"].items()):
+        if original["link_target"] is not None:
+            row = presence(path, role="original_compiler_named_alias")
+            row["original_link_target"] = original["link_target"]
+            row["link_text_matches"] = row.get("link_target") == original["link_target"]
+            RESULT.setdefault("original_aliases", {})[path] = row
+    for group in ("expected_runtime_metadata_only", "expected_model_metadata_only"):
+        selected = {}
+        for path, pin in sorted(spec[group].items()):
+            parts(path)
+            pin_ok(pin)
+            if path in RESULT["hash_files"]:
+                actual = RESULT["hash_files"][path]["actual"]
+                selected[path] = {"whole_hash_observation_ref": path, "expected": pin,
+                    "content_matches_this_runtime_pin": (actual["bytes"] == pin["bytes"]
+                        and actual["sha256"] == pin["sha256"]) if actual is not None else None}
+            else:
+                selected[path] = presence(path, expected=pin, role=group)
+        RESULT["metadata_only"][group] = selected
+    scheme = {k: sysconfig.get_path(k) for k in ("stdlib", "platstdlib", "purelib", "platlib")}
+    need(all(type(p) is str and p.startswith("/") for p in scheme.values()), "reported_python_scheme")
+    RESULT["python_scheme"] = dict(paths=scheme, SOABI=sysconfig.get_config_var("SOABI"),
+        EXT_SUFFIX=sysconfig.get_config_var("EXT_SUFFIX"), platform=sysconfig.get_platform(),
+        package_imports=0, coverage="Only reported purelib/platlib; other venvs and user sites remain unsearched")
+    packages = {}
+    for base in sorted(set(scheme[k] for k in ("purelib", "platlib"))):
+        for name in spec["packages_to_inspect"]:
+            for suffix in (name, name+"/__init__.py"):
+                path = base.rstrip("/")+"/"+suffix
+                packages[path] = presence(path, role="reported_scheme_known_package_path")
+    RESULT["reported_package_presence"] = packages
+    text, pin = small_proc("/proc/cpuinfo", 262144)
+    flags = [set(line.partition(":")[2].split()) for line in text.splitlines()
+             if line.partition(":")[0].strip() == "flags"]
+    need(0 < len(flags) <= 256, "bounded_visible_CPU_flags")
+    RESULT["cpu_flags"] = dict(source_pin=pin, records=len(flags), common=sorted(set.intersection(*flags)),
+        avx2_on_every_visible_record=all("avx2" in x for x in flags),
+        inference_execution_or_numeric_parity=False)
+
+    statuses = {}
+    for row in RESULT["hash_files"].values():
+        statuses[row["status"]] = statuses.get(row["status"], 0)+1
+    RESULT["content_summary"] = dict(statuses=statuses,
+        expected_bytes=sum(x["bytes"] for x in expected.values()),
+        exact_matches=sum(x["matches"] is True for x in RESULT["hash_files"].values()),
+        original_required_bytes_for_nonmatching_or_unknown=sum(
+            expected[p]["bytes"] for p, x in RESULT["hash_files"].items() if x["matches"] is not True),
+        meaning="Composite content evidence with explicit old/new time windows, not a fresh whole-hash snapshot")
+    RESULT["source_and_cache_samples_are_complete_inventory"] = False
+    RESULT["directory_child_contents_frozen"] = False
+    RESULT["negative_path_observations_are_time_local"] = True
+    RESULT["numeric_epoch_accepted"] = False
+    RESULT["metadata_equivalence_to_ROG_required"] = False
+    RESULT["atomic_snapshot"] = False
+    RESULT["resource_reservation"] = False
+    RESULT["old_H1_reclassified"] = False
+    clock()
+    WORK_COMPLETE = True
+
+
+def final_metadata():
+    check = dict(positive_expected=len(FINAL_STAMPS), negative_expected=len(NEGATIVE_PATHS),
+                 checked_positive=0, checked_negative=0, changed=[], complete=False)
+    RESULT["final_metadata"] = check
+    need(not (set(FINAL_STAMPS) & NEGATIVE_PATHS), "no_positive_negative_path_conflict")
+    for path, old in sorted(FINAL_STAMPS.items()):
+        clock()
+        try:
+            now = observed_metadata(path)
+            check["checked_positive"] += 1
+            same = now == old
+            if old["kind"] == now["kind"] == "directory":
+                same = (now["metadata"][:5] == old["metadata"][:5]
+                        and now["parent_identity"] == old["parent_identity"])
+            if not same:
+                check["changed"].append(dict(path=path, before=old, after=now))
+        except BaseException as exc:
+            check["changed"].append(dict(path=path, error=err(exc)))
+    for path in sorted(NEGATIVE_PATHS):
+        clock()
+        try:
+            now = observed_metadata(path)
+            check["checked_negative"] += 1
+            check["changed"].append(dict(path=path, unexpectedly_present=now))
+        except FileNotFoundError:
+            check["checked_negative"] += 1
+        except BaseException as exc:
+            check["changed"].append(dict(path=path, error=err(exc)))
+    need(check["checked_positive"] == check["positive_expected"]
+         and check["checked_negative"] == check["negative_expected"]
+         and not check["changed"], "all_current_metadata_and_missing_paths_final_check")
+    check["complete"] = True
+
+
+try:
+    run()
+except BaseException as exc:
+    RESULT["first_error"] = err(exc)
+finally:
+    PHASE = "final"
+    RESULT["work_complete"] = WORK_COMPLETE
+    RESULT["final_errors"] = []
+    for check in ((final_metadata,) if OBSERVATION_STARTED else ()):
+        try:
+            check()
+        except BaseException as exc:
+            RESULT["final_errors"].append(err(exc))
+            if RESULT["first_error"] is None:
+                RESULT["first_error"] = err(exc)
+    if OBSERVATION_STARTED:
+        try:
+            RESULT["capacity_after"] = capacity()
+            text, pin = small_proc("/proc/meminfo", 16384)
+            RESULT["meminfo_after"] = dict(raw=text, pin=pin)
+        except BaseException as exc:
+            RESULT["final_errors"].append(err(exc))
+            if RESULT["first_error"] is None:
+                RESULT["first_error"] = err(exc)
+    RESULT["limits"] = LIMITS
+    RESULT["IO"] = IO
+    RESULT["elapsed_seconds"] = time.monotonic()-START
+    RESULT["observation_complete"] = bool(
+        WORK_COMPLETE and RESULT["first_error"] is None
+        and RESULT.get("final_metadata", {}).get("complete") is True
+        and not RESULT["final_errors"] and not IO["close_errors"]
+        and RESULT["elapsed_seconds"] < LIMITS["final_seconds"])
+    if RESULT["elapsed_seconds"] >= LIMITS["final_seconds"] or IO["close_errors"]:
+        if RESULT["first_error"] is None:
+            RESULT["first_error"] = {"type": "Finalization", "message": "deadline_or_close_failure"}
+    out = (json.dumps(RESULT, sort_keys=True, ensure_ascii=True, separators=(",", ":"),
+                      allow_nan=False)+"\n").encode("ascii")
+    if len(out) > LIMITS["stdout_bytes"]:
+        out = (json.dumps(dict(schema=RESULT["schema"], observation_complete=False,
+            qualification_ready=None, first_error="stdout_cap", IO=IO,
+            input_pin=RESULT.get("input_pin")), sort_keys=True, separators=(",", ":"))+"\n").encode("ascii")
+        RESULT["observation_complete"] = False
+    if sys.stdout.buffer.write(out) != len(out):
+        RESULT["observation_complete"] = False
+        RESULT["first_error"] = dict(type="Output", message="short_stdout_write")
+    sys.stdout.buffer.flush()
+raise SystemExit(0 if RESULT["observation_complete"] and RESULT["first_error"] is None else 1)

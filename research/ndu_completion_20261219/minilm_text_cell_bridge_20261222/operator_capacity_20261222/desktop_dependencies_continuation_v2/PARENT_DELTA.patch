@@ -1,0 +1,105 @@
+--- a/observe_dependencies.py
++++ b/observe_continuation.py
+@@ -1,6 +1,8 @@
++"""Fixed read-only continuation of the retained failed desktop observation.
++85 earlier complete hashes are attached only through exact current file stamps;
++31 fixed incomplete/unvisited/missing paths may be hashed in this new window.
++No compiler, model, third-party import, file write, transfer, scan or network.
++The original H1 and time-local evidence remain unchanged, not a new old H0.
+-"""One fixed desktop dependency observation; no compiler, model, import of
+-third-party packages, filesystem mutation, transfer, directory scan or network.
+-Content matches and new-host metadata are separate observations, not admission.
+ """
+ import contextlib
+ import hashlib
+@@ -12,20 +14,24 @@
+ import time
+ 
+ START = time.monotonic()
++LIMITS = dict(work_seconds=240, final_seconds=285, stdin_bytes=262144,
++              returned_bytes=134217728, requested_bytes=134217728,
++              read_calls=4096, open_attempts=16384, metadata_calls=32768,
++              max_depth=20, stdout_bytes=2097152, per_file_extra=1048576)
++PHASE = "work"
+-LIMITS = dict(work_seconds=100, final_seconds=115, stdin_bytes=196608,
+-              returned_bytes=1073741824, requested_bytes=1073741824,
+-              read_calls=16384, open_attempts=16384, metadata_calls=32768,
+-              max_depth=20, stdout_bytes=524288, per_file_extra=1048576)
+ IO = dict(open_attempts=0, close_calls=0, read_calls=0, requested_bytes=0,
+           returned_bytes=0, metadata_calls=0, readlink_calls=0, statvfs_calls=0,
+           close_errors=[])
++RESULT = dict(schema="hepta.minilm13.desktop-dependency-continuation.v1",
+-RESULT = dict(schema="hepta.minilm13.desktop-dependency-inventory.v1",
+               observation_complete=False, qualification_ready=None,
+               first_error=None, hash_files={}, metadata_only={}, root_presence={},
+               application_file_writes=0, directory_enumerations=0,
+               compiler_invocations=0, model_invocations=0,
+               third_party_imports=0, application_network_requests=0)
+ FINAL_STAMPS = {}
++NEGATIVE_PATHS = set()
++WORK_COMPLETE = False
++OBSERVATION_STARTED = False
+ 
+ 
+ class Fatal(Exception):
+@@ -38,7 +44,8 @@
+ 
+ 
+ def clock():
++    limit = LIMITS["work_seconds"] if PHASE == "work" else LIMITS["final_seconds"]
++    need(time.monotonic()-START < limit, "observation_" + PHASE + "_deadline")
+-    need(time.monotonic()-START < LIMITS["work_seconds"], "observation_work_deadline")
+ 
+ 
+ def err(exc):
+@@ -154,6 +161,7 @@
+             row["expected_length_matches"] = detail["metadata"][6] == expected["bytes"]
+     except FileNotFoundError:
+         row.update(exists=False, status="missing_at_this_fixed_path_or_parent")
++        NEGATIVE_PATHS.add(path)
+     except Fatal:
+         raise
+     except BaseException as exc:
+@@ -278,6 +286,7 @@
+ 
+ 
+ def run():
++    global WORK_COMPLETE, OBSERVATION_STARTED
+     need(len(sys.argv) == 3 and sys.argv[1].isdigit() and len(sys.argv[2]) == 64,
+          "fixed_input_length_and_SHA")
+     need(sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1,
+@@ -286,22 +295,78 @@
+     need(n <= LIMITS["stdin_bytes"], "stdin_cap")
+     raw = sys.stdin.buffer.read(n + 1)
+     need(len(raw) == n and hashlib.sha256(raw).hexdigest() == sys.argv[2], "Root_fixed_stdin")
++    cfg = decode(raw)
++    need(cfg["schema"] == "hepta.minilm13.desktop-dependency-continuation-input.v1"
++         and cfg["selected_host"] == "desktop" and cfg["no_science_or_transfer"] is True,
++         "fixed_continuation_scope")
++    expected_docs = {
++        "original_inputs": (130288, "3efc890d6967a6fd6a904a668b5f77191d76e0a2b7f875983e00cf20c6e3e06b"),
++        "original_failed_observation": (75853, "17cc2c387fb2c3507c62f0aae5ab0490fd0e6c46ddabfb653289d590b37810aa"),
++        "original_H_status": (561, "42f4298b31528129a894dd9422285f672553cac3dd8cc8f9342ea79f13b70365"),
++        "original_Root_review": (878, "7d88ae02c9c0e1d7cbb3745a93167052f6001a7e6638c7982136e6527862c3fa"),
++    }
++    docs = {}
++    for key, wanted in expected_docs.items():
++        need((cfg[key]["bytes"], cfg[key]["sha256"]) == wanted, "frozen_document_pin:" + key)
++        docs[key] = pinned_document(cfg[key])
++    spec, prior = docs["original_inputs"], docs["original_failed_observation"]
++    old_h, review = docs["original_H_status"], docs["original_Root_review"]
++    job = cfg["original_request"]
++    need(job == {"host": "desktop", "job_id": "1a2b4979036-d253-35c88",
++         "request_digest": "168f098fab72bdd734648002af0ca9a797801294d328483b44c9039d8f22bc54"}
++         and cfg["parent_actual_publication"] == "ecda94fb8f327e015d98066335b48ee166db4230"
++         and cfg["parent_source_blob"] == "f335a91ffdde0eeb4073246799363dde2838e712",
++         "one_original_failed_request")
++    need(old_h["job_id"] == job["job_id"] and old_h["exit_code"] == 1
++         and old_h["state"] == "failed" and old_h["output_complete"] is True
++         and old_h["output_durable"] is True and old_h["terminal_publication_confirmed"] is True
++         and old_h["timed_out"] is False and old_h["cancelled"] is False
++         and old_h["log_bytes"] == {"stdout": {"seen": 75853, "stored": 75853},
++                                    "stderr": {"seen": 0, "stored": 0}}
++         and old_h["log_errors"] == {"stdout": None, "stderr": None}
++         and old_h["log_synced"] == {"stdout": True, "stderr": True}
++         and old_h["log_truncated"] == {"stdout": False, "stderr": False},
