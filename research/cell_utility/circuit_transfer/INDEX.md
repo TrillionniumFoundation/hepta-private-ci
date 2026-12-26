@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE23.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/42a44416854e307cce8103f65d2d2ccefb192ecd/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE23.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b287c61e8b2fb05627219d47964ce26fe83e90b0/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -37,6 +37,7 @@
 | 传输优化是否带来可结算价值 | [应用字节、重算与读取范围](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/42a44416854e307cce8103f65d2d2ccefb192ecd/qualification/trajectory-useful-learning/circuit_transfer/DELIVERY.md)需分别定价，转发权限不能由价格推导 |
 | 能否在另一类任务复现 | [电信双外留](TELE.md)分离用户工具和助手动作，12 折中互选合成仅 4 折同时超过重排和合并 |
 | 只共享首选动作可否改进学生 | [四端 40,084 个回答](PROBE.md)复算一致。双教师相对纯参考全动作提高 1.36 个百分点，工具目标下降 0.68 个百分点 |
+| 能否避免丢掉旧工具命中 | [互补分支](GUARD.md)逐项保留，但把回复判为工具的次数增加。独立[同伴记账](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b287c61e8b2fb05627219d47964ce26fe83e90b0/qualification/trajectory-useful-learning/circuit_transfer/DISTILL.md)发现整体贡献正数仍有 26 项最后加入时有害 |
 
 ## 阻碍真实部署的证据缺口
 
