@@ -1,0 +1,106 @@
+{
+  "expected": {
+    "Core_calls": 0,
+    "DP_PMF_fit_BP_TEST_calls": 0,
+    "actual_parameters_created": 0,
+    "contract_rejections": 37,
+    "model_calls": 0,
+    "native_calls": 0,
+    "public_api_invocations": 60,
+    "returned": 23,
+    "test_methods": 9
+  },
+  "inputs": {
+    "CASES.json": {
+      "bytes": 4266,
+      "sha256": "f223e5b4856b6ccf590e0db3e94ea824307ff0e82be3b04b5ff2d91b3249e6d5"
+    },
+    "QUALIFY.py": {
+      "bytes": 10368,
+      "sha256": "0190684402f0f30c9b954008047911d6d75237af29f6288e9886f18f88a5d905"
+    },
+    "module/certificate_algebra.py": {
+      "bytes": 9819,
+      "sha256": "78c630c756ad76819eff73934a852da8c097f0fb8096c4d40fdd02d07f795496"
+    },
+    "reference/DESIGN_FREEZE.json": {
+      "bytes": 3555,
+      "sha256": "c32bf2ec1a95366706681ccd24dcd8b29b2e7cbf7aeb5e8082909ccd63cf33b5"
+    },
+    "reference/DESIGN_PROTOCOL.json": {
+      "bytes": 3335,
+      "sha256": "ff4a82cab3022d36f2dc551ef44db96e9c55e33c791faacd6b0d46d7c755270c"
+    },
+    "reference/PROOF_AND_DESIGN.zh.md": {
+      "bytes": 27404,
+      "sha256": "f88382e6dd7a5c2610be9b24a4a8f948f2c8df4763b3374d1a42cea9e3549f52"
+    },
+    "test_certificate_algebra.py": {
+      "bytes": 11010,
+      "sha256": "f3242b67cc77f7f667691c9ec4351e60733533630269e389d881ced84b3fd3ac"
+    }
+  },
+  "operation_key": "wsp-3b67-e6-zero-preserving-algebra-v1-q1",
+  "outer_supervisor": {
+    "bytes": 47984,
+    "path": "/usr/bin/timeout",
+    "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1",
+    "status": "observed during preparation; launcher identity to be checked before authorized execution"
+  },
+  "preparation_counts": {
+    "algebra_API_calls": 0,
+    "model_calls": 0,
+    "new_AST_parses": 2,
+    "test_methods_executed": 0
+  },
+  "python_environment": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "platform": "linux",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "version_info": [
+      3,
+      12,
+      16,
+      "final",
+      0
+    ]
+  },
+  "resources": {
+    "CPU_or_cgroup_quota_claim": false,
+    "address_space_bytes": 134217728,
+    "cpu_seconds_soft_hard": [
+      8,
+      10
+    ],
+    "final_write_alarm_scope": "15-second alarm cancelled before final receipt writes; outer supervisor covers entire process",
+    "outer_KILL_grace_seconds": 3,
+    "output_total_bytes_including_manifest": 1048576,
+    "processes": "one stdlib Python process plus existing timeout supervisor",
+    "test_alarm_seconds": 15,
+    "whole_process_outer_TERM_seconds": 25
+  },
+  "run_contract": {
+    "I_S_and_no_optimization": true,
+    "all_frozen_inputs_and_approval_checked_after": true,
+    "failure_retained_no_automatic_retry": true,
+    "no_new_dependency_install": true,
+    "output_create_only": true,
+    "output_relative": "results_q1",
+    "root_approval_required": true,
+    "source_executes_same_bytes_as_input_identity_check": true,
+    "unknown_terminal_only_reconcile_original": true
+  },
+  "schema": "hepta.e6-algebra.qualification-protocol.v1",
+  "scope": {
+    "actual_Actor_equivalence": false,
+    "actual_quality": false,
+    "adoption_or_rollback_authority": false,
+    "old_or_external_study_values_used": false,
+    "origin_authentication": false,
+    "records": "artificial input words and coefficients only",
+    "structured_decision": null
+  },
+  "status": "prepared_not_executed"
+}

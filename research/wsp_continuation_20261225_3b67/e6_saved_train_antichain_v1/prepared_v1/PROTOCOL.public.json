@@ -1,0 +1,223 @@
+{
+  "algorithm": {
+    "all_ticks_reported": true,
+    "first_pass": "128 independent baseline forward joint PMFs and augmented occupancies",
+    "local_conditions": [
+      "delta_mean>=0",
+      "delta_calls<=0",
+      "delta_hinge_at_eta0<=0",
+      "delta_mean-5*delta_hinge-delta_calls/100>0"
+    ],
+    "no_train_winner_adoption": true,
+    "other_nodes": "original E6 on every complete-support node including newly reached suffixes",
+    "plan_verification": [
+      "nonnegative residual measure",
+      "independent complete augmented forward joint PMF exactly equals replacement",
+      "mean/calls/hinge vector identities",
+      "unchanged occupancy at and before edited tick",
+      "inclusive E[N] equals total decision occupancy",
+      "pooled full CVaR/J versus fixed-eta certificate"
+    ],
+    "plans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pooled_baseline": "uniform128 mixture; descending exact tail-mass CVaR95; freeze eta0 before any local selection",
+    "second_pass": "complete relative suffix PMFs for every physical/legal first action then original E6; exact incoming-fee translation represents every augmented/legal pair",
+    "selection": "maximum exact local J lower; ties lowest action; otherwise original",
+    "single_world_risk": "report actual risk and baseline eta slack; no per-world Pareto assertion from pooled eta"
+  },
+  "caps": {
+    "augmented_states_per_world": 32768,
+    "gzip_uncompressed_bytes_per_output_file": 134217728,
+    "physical_states_per_world": 5461,
+    "pooled_atoms": 65536,
+    "pooled_fraction_bits": 262144,
+    "raw_edges_per_action": 64,
+    "raw_world_decompressed_bytes": 33554432,
+    "relative_kernel_atoms_per_world": 1000000,
+    "single_pmf_atoms": 32768,
+    "source_and_local_fraction_bits": 16384,
+    "source_file_bytes": 16777216
+  },
+  "counts": {
+    "TEST_payload_reads": 0,
+    "action_array_decodes": 256,
+    "after_all_input_reads": 384,
+    "baseline_forward_root_pmfs": 128,
+    "before_all_input_reads": 384,
+    "compute_pass_input_reads": 768,
+    "dynamic_counts": "all physical/augmented states, normalized/formal/forward/suffix edges, atoms, complete PMFs, CDF indices and queries, source bytes and serialization recorded separately",
+    "independent_law_reads": 0,
+    "input_graph_parses": 256,
+    "new_Core": 0,
+    "new_fit": 0,
+    "new_model_calls": 0,
+    "new_native": 0,
+    "new_world_sampling": 0,
+    "parameter_writes": 0,
+    "plan_forward_root_pmfs": 896,
+    "pooled_distributions": 8,
+    "success_distinct_saved_worlds": 128,
+    "total_new_root_forward_pmfs": 1024,
+    "total_success_input_file_reads": 1536,
+    "worlds_full_suffix_menus": 128
+  },
+  "failure_semantics": {
+    "budget_growth": false,
+    "classification": "DIAGNOSTIC_NOT_COMPLETED, never model REJECT",
+    "decision": null,
+    "missing_final_result": "not success and not inferred zero computation",
+    "parameter_realizability_verified": false,
+    "partial_records": "completed world files/progress/counters retained; no deletion or replacement",
+    "production_eligible": false,
+    "retries": 0,
+    "source_drift": "fail closed"
+  },
+  "input_index": {
+    "bytes": 61500,
+    "sha256": "ec378a9a8539fe541a4ef43784ed6446a093f997f981a9f7f4e9f60666af6f5b"
+  },
+  "prepared_execution_counts": {
+    "TEST": 0,
+    "model": 0,
+    "saved_TRAIN_DP": 0,
+    "synthetic": 0
+  },
+  "preserved_historical_index": {
+    "bytes": 62495,
+    "sha256": "e3955fbf6f7e55cf6ca83cc0ec767d2df1d46b33fb6b52395692c807ca06e3ac"
+  },
+  "proof": {
+    "bytes": 11328,
+    "sha256": "0fb65bc40a69606893ec9cf78377e5bbcb4ae4de8b9972507e0244dc3cc521e8"
+  },
+  "python_environment": {
+    "command_executable": "/usr/bin/python3",
+    "executable": "/usr/bin/python3.14",
+    "executable_identity": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "float_info": {
+      "mant_dig": 53,
+      "max_exp": 1024,
+      "min_exp": -1021,
+      "radix": 2,
+      "rounds": 1
+    },
+    "implementation": "cpython",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "qualification_order": [
+    "root source/protocol review",
+    "separate approved one-shot 11-method tiny qualification",
+    "collect original trusted H terminal and exact source/result counts",
+    "separate root TRAIN approval binding tiny result/terminal/job and identical freeze",
+    "one TRAIN entry only; same key reconciliation on unknown"
+  ],
+  "schema": "hepta.e6.saved-train-antichain.protocol.v1",
+  "scientific_operation_key": "wsp-3b67-e6-saved-train-antichain-v1-q1",
+  "scientific_resources": {
+    "address_space_bytes": 536870912,
+    "alarm_seconds": 150,
+    "capacity_and_cost_known_before_execution": false,
+    "cpu_quota_percent": 100,
+    "cpu_seconds": [
+      120,
+      125
+    ],
+    "finalization": "inner alarm cancelled for evidence closure; hard CPU125 and H outer160 remain; times identify finalization boundary",
+    "host": "rog",
+    "memory_max_bytes": 536870912,
+    "nice": 19,
+    "one_cpu_affinity": true,
+    "outer_timeout_seconds": 160,
+    "per_file_bytes": 33554432,
+    "total_output_bytes": 134217728
+  },
+  "scope": "Only 128 original saved TRAIN learned-law worlds and original cached physical E6 actions; seven abstract same-tick action plans, no weights or adoption.",
+  "scope_limits": [
+    "No observation-measurability or 147 shared-head realizability proof.",
+    "World/physical/exact-fee table is an abstract plan.",
+    "Changing upstream representation/Belief/law invalidates these fixed graph certificates."
+  ],
+  "source_contract": {
+    "active_container_path_policy": "no old container opened",
+    "active_files": 384,
+    "files_each": [
+      "json.gz",
+      "fees.json",
+      "npz"
+    ],
+    "formal_fee_closure": "complete, including probability-zero edges, exact sorted saved key equality",
+    "legal_actions": "all six action IDs allowed according to each saved bool mask",
+    "npy_axis": "physical states",
+    "npy_descr": "|u1",
+    "npy_version": 1,
+    "npz_parsed_member": "e6_actions.npy only",
+    "original_policy": "physical cached E6 action, independent of added exact fee",
+    "posteriors": "finite F64 to Fraction; Bernoulli +/-1 terminal payoff",
+    "raw_hidden_parent_phi_teacher_array_decodes": 0,
+    "row_probabilities": "Fraction(exact finite F64 word) divided by exact row sum",
+    "source_identity": "same 384 length/SHA pairs as historical archive member index; independently check direct ROG files, no fresh full-container verification claim",
+    "terminal_calls": "tick+1 inclusive",
+    "world_ids": "0000..0127 only"
+  },
+  "source_preparation": {
+    "ROG_root": "<RESEARCH_ROOT>/e6_saved_train_antichain_v1",
+    "final_subdirectory": "prepared_v1",
+    "initial_two_module_stage": "original part1 files remain unchanged, AST-only; later final copies separately pinned",
+    "local_executor_reset": "first local source write failed; historical indices/results remained on workspace; /tmp archive disappearance disclosed"
+  },
+  "sources": {
+    "QUALIFY_TINY.py": {
+      "bytes": 10125,
+      "sha256": "24926d4275e9c28d39946b23136bbc455daafd2765e187944457b80c003cce5e"
+    },
+    "RUN.py": {
+      "bytes": 18240,
+      "sha256": "ccf26c413eb77871f92374eb80445456b9e06dc57c7ded55acdf07311e0fd408"
+    },
+    "antichain_exact.py": {
+      "bytes": 16894,
+      "sha256": "9478581b4509884a6b3445f148e907143aa09f3ee58294c1eba46a5aa6cf8f3e"
+    },
+    "evidence_io.py": {
+      "bytes": 8566,
+      "sha256": "87a24295cdc3fc578fa52465478537ac6ff2bcfc8e6ba27cf17b1e5ee7dc012e"
+    },
+    "source_graph.py": {
+      "bytes": 9924,
+      "sha256": "029b68cf4d50e3ed54f8d3512c74eb23d124eeba90a643e1f8ecc9dbcb2fbde3"
+    },
+    "test_tiny.py": {
+      "bytes": 10387,
+      "sha256": "0f59db62010202bb8cf1a9c673da90374a6412b949b62ce055bbdad3fb897bdb"
+    }
+  },
+  "state": "PREPARED_NOT_EXECUTED",
+  "synthetic_operation_key": "wsp-3b67-e6-saved-train-antichain-tiny-v1-q1",
+  "synthetic_resources": {
+    "address_space_bytes": 134217728,
+    "alarm_seconds": 15,
+    "cpu_quota_percent": 100,
+    "cpu_seconds": [
+      5,
+      7
+    ],
+    "host": "rog",
+    "memory_max_bytes": 134217728,
+    "nice": 19,
+    "one_cpu_affinity": true,
+    "outer_timeout_seconds": 20,
+    "per_file_bytes": 4194304,
+    "total_output_bytes": 8388608
+  }
+}
