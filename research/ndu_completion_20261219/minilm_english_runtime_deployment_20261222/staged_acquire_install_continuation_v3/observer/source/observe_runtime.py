@@ -368,3 +368,149 @@ class ObservationEpoch(base.Epoch):
         self.expected[sys.executable] = python_pin
         self.obs["mode"] = "current observation; not approved numeric epoch"
         self.obs["historical_epoch_reused"] = False
+
+    def _file(self, name, destination):
+        path = Path(name)
+        if self.venv in path.parents:
+            relative = path.relative_to(self.venv).as_posix()
+            row = self.installed.get(relative)
+            NEED(type(row) is dict and row.get("kind") == "file"
+                 and list(io.stamp(path.lstat())) == row["metadata"],
+                 "loaded_private_file_in_complete_install_inventory")
+            self.expected[name] = row["pin"]
+        return super()._file(name, destination)
+
+    def _modules(self):
+        table = dict(sys.modules)
+        NEED(len(table) <= base.MODULE_CAP and not any(
+            name == "torch" or name.startswith("torch.") for name in table),
+            "MiniLM_only_module_catalog")
+        rows = {}
+        for name, module in sorted(table.items()):
+            if name == "__mp_main__":
+                main = table.get("__main__")
+                NEED(module is main and type(main) is types.ModuleType
+                     and vars(main).get("__file__") == str(self.source / "observe_start.py"),
+                     "exact_current_observer_main_alias")
+                rows[name] = {"kind": "alias", "target": "__main__"}
+            else:
+                rows[name] = self._module(name, module, table)
+        return rows
+
+
+class Disk:
+    def __init__(self):
+        self.last_completed_ns = self.last_completed_source = None
+        self.samples = []
+
+    def sample(self, root, deadline, strict=False):
+        NEED(Path(root) == ROOT and ROOT.resolve(strict=True) == ROOT,
+             "only_new_observation_output_root")
+        total = entries = 0
+        def failed(exc):
+            if strict or not isinstance(exc, FileNotFoundError):
+                raise exc
+        for directory, dirs, names in os.walk(ROOT, followlinks=False, onerror=failed):
+            io.check_time(deadline)
+            for name in dirs:
+                NEED(not (Path(directory) / name).is_symlink(),
+                     "ordinary_owned_observation_directory")
+            entries += len(dirs)
+            for name in names:
+                try:
+                    st = (Path(directory) / name).lstat()
+                except FileNotFoundError:
+                    if strict:
+                        raise
+                    continue
+                NEED(stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+                     and st.st_uid == os.getuid(), "ordinary_owned_observation_file")
+                entries += 1
+                total += st.st_size
+            NEED(entries <= 512 and total <= 256 << 20, "new_observation_disk_cap")
+        fs = os.statvfs(ROOT)
+        free = fs.f_bavail * fs.f_frsize
+        NEED(free >= 2 << 30, "observation_two_GiB_free_reserve")
+        row = {"root": str(ROOT), "complete": True, "bytes": total, "entries": entries, "free": free,
+               "completed_ns": time.monotonic_ns(), "strict": strict}
+        self.samples.append(row)
+        NEED(len(self.samples) <= 64, "bounded_disk_samples")
+        self.last_completed_ns, self.last_completed_source = row["completed_ns"], row
+        return total
+
+    def report(self):
+        return {"samples": self.samples, "logical_cap": 256 << 20,
+                "reserve": 2 << 30, "continuous_or_exclusive_free_guarantee": False}
+
+
+def owner_snapshot(deadline):
+    binding, source = read_json(SOURCE / "OWNER_RUNTIME.json", deadline, cap=65536)
+    NEED(binding["schema"] == "hepta.minilm.original-owner7-runtime.v1"
+         and binding["actual_commit"] == "5dcdc3a2695f03572fd4bc51749ad7dd140c5674"
+         and len(binding["files"]) == 15, "original_Owner7_critical_runtime")
+    rows = {}
+    for name, pin in sorted(binding["files"].items()):
+        path = Path(name)
+        NEED(path == Path("/usr/bin/python3.14") or Path("/usr/lib") in path.parents,
+             "fixed_Owner_runtime_read_scope")
+        actual, _, metadata = io.read_file(path, deadline, 32 << 20)
+        NEED(actual == pin, "whole_Owner_runtime_pin:" + name)
+        rows[name] = {"pin": actual, "metadata": metadata}
+    return {"binding": source, "files": rows}
+
+
+def output_inventory(deadline, include_numeric=True):
+    files, total = {}, 0
+    def failed(exc):
+        raise exc
+    for directory, dirs, names in os.walk(OUTPUT, followlinks=False, onerror=failed):
+        if Path(directory) == OUTPUT and not include_numeric and "numeric" in dirs:
+            dirs.remove("numeric")
+        for name in dirs:
+            NEED(not (Path(directory) / name).is_symlink(), "ordinary_evidence_directory")
+        for name in sorted(names):
+            path = Path(directory) / name
+            relative = path.relative_to(OUTPUT).as_posix()
+            pin, _, _ = io.read_file(path, deadline, 32 << 20)
+            total += pin["bytes"]
+            NEED(len(files) < 64 and total <= 64 << 20, "complete_evidence_member_cap")
+            files[relative] = pin
+    return {"schema": "hepta.minilm.runtime-observation-output-manifest.v1",
+            "files": files, "total_bytes": total, "complete_inventory": include_numeric}
+
+
+def read_projection(freeze, freeze_pin, proofs, tree, model_source):
+    members = tree["files"]
+    NEED(type(members) is dict and 1 <= len(members) <= 20000, "fixed_install_member_count")
+    regular = []
+    for name, row in members.items():
+        io.safe_relative(name)
+        NEED(row["kind"] in ("file", "symlink"), "ordinary_install_inventory_kind")
+        if row["kind"] == "file":
+            NEED(type(row["pin"]["bytes"]) is int and 0 <= row["pin"]["bytes"] <= 512 << 20,
+                 "fixed_installed_file_size")
+            regular.append(row["pin"]["bytes"])
+        else:
+            NEED(name == "lib64" and row["target"] == "lib", "one_fixed_install_alias")
+    NEED(sum(regular) == tree["regular_bytes"] and 0 <= tree["regular_bytes"] <= 1 << 30,
+         "exact_complete_installed_byte_sum")
+    source = sum(row["bytes"] for row in freeze["files"].values()) + freeze_pin["bytes"]
+    inputs = sum(row["pin"]["bytes"] for row in proofs.values())
+    model = sum(row["bytes"] for row in model_source["files"].values()) + freeze[
+        "files"]["qualification/memory-cell-v2/MODEL_SOURCE.json"]["bytes"]
+    wheel = freeze["files"]["WHEEL_INPUTS.json"]["bytes"]
+    # Include EOF requests, both input passes and maximum create/readback payloads.
+    child = 2 * (source + inputs + wheel + model) + PYTHON_PIN["bytes"] + (27 << 20) + 65536
+    parent = 2 * tree["regular_bytes"] + 2 * (source + inputs + model) + (256 << 20)
+    parent_calls = 2 * sum((size + (1 << 20) - 1) // (1 << 20) + 1 for size in regular) + 4096
+    NEED(child <= LIMITS["child_read_bytes"] and parent <= LIMITS["parent_read_bytes"]
+         and parent_calls <= LIMITS["parent_read_calls"],
+         "complete_before_after_read_projection")
+    return {"child_byte_reader_upper": child, "parent_byte_reader_upper": parent,
+            "parent_byte_reader_call_upper": parent_calls,
+            "two_original_loaded_epoch_caps": 2 * base.BYTE_CAP,
+            "two_bootstrap_caps": 16 << 20, "constructor_direct_read_cap": 24 << 20,
+            "Owner_direct_log_read_cap": (4 << 20) + 65536,
+            "aggregate_explicit_read_upper":
+                parent + child + 2 * base.BYTE_CAP + (44 << 20) + 65536,
+            "physical_page_fault_and_library_internal_IO_not_certified_by_application_counters": True}
