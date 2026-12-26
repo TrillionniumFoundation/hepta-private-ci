@@ -1,0 +1,2309 @@
+{
+  "actual_HIA_calls": 0,
+  "actual_Torch_imports": 0,
+  "actual_model_calls": 0,
+  "counts": {
+    "A_linear_intents": 15,
+    "A_linear_returns": 14,
+    "B_linear_intents": 9,
+    "B_linear_returns": 9,
+    "base_hook_returns": 16,
+    "head_intents": 16,
+    "head_returns": 7,
+    "tensor_serializations": 70
+  },
+  "fixtures": 16,
+  "original_72_capture_replays": 0,
+  "passed": true,
+  "prefix_totals": {
+    "accepted_returns": 33,
+    "complete_return_records": 43,
+    "observed_returns": 46
+  },
+  "records": [
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "9a99993ecdccccbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": null,
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 54,
+          "sha256": "2bda8819a4f3e8bd5f6bf722ace3e7a1b56a0b8c0510055c9cc151f20147ac0f"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 664,
+          "sha256": "0df6a9036895276da1080511473caa5f94b368316641a0c11d0fe8021b8bbf6d"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "dc4c9f21ad1f436665986023a389a0d1f1ad279128992d2bed84ef409edce32d"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "405dedf7a12eca4cfe1ffbd8fbe1a21ab46f204538f4fbd03857c21844728d74"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 734,
+          "sha256": "6c0aa5fa8b8aef55050f1cd76a6429bf08720632d63e66e8b9cd70d2e693649b"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "cac980e5e553e48d2450d745e562199f294acf9804663691fe1087eecef60fa5"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "025a3aa5ca3ca2498e8cb04a4f22e2ff824c779228f4228248c7fb28ca447e7d"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 731,
+          "sha256": "50368dacf089e4d46b08812d0c991158fe9375811ad4ca12749d4f8c7ddae4c0"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "ca34d04e16b077722539ed1bac70772c8bb24c2614c59c61f6a1eb1b7b25c108"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "345da6e3b39476284d9dcde18d454464f8c95652e059f506d4ff28d601a979ea"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 731,
+          "sha256": "cdf38ee6e33a4f5618b9821ce0e08fe70d63a3f3b9ab0b31db4ffe991f3b82cc"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.accepted.json": {
+          "bytes": 463,
+          "sha256": "5469c20fc93b60238c73a6a2f282938cb898eb8cabed11e23096320c74b73af5"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 349,
+          "sha256": "ff9602118d21476d7f91aef627df7a4cb7b174dc67e3ee5fab5c689d81f06a0e"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 734,
+          "sha256": "a30b990be4ba697db96168596eba198807dbb0a53efedecffa1c7466778e0f54"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 8,
+          "sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65"
+        }
+      },
+      "fixture": "success",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 4,
+        "binding": {
+          "fixture": "success",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": null
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "0000803f0000004000004040",
+          "shape": [
+            1,
+            3
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 0,
+        "A_linear_returns": 0,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 1
+      },
+      "error": {
+        "message": "single actual base return",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 57,
+          "sha256": "c190b0c95c34bb434d9414634f173c12c7e9d43229bc6aa848e7db24622ff4c8"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 743,
+          "sha256": "e123b59c9d2b725ca20743de7617d3e7be22eec0d1be657ab6127e97c25e0286"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 350,
+          "sha256": "e36bdae453ff879c3b3fb686a8b9a0ed9dd27cebdd2312da58e70bf05262b243"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 737,
+          "sha256": "e13754729bcf9e30ae50e09b0988c5d7c20023bdce5d3c04fbdb63cbe357f8a9"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 12,
+          "sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd"
+        }
+      },
+      "fixture": "base_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 0,
+        "binding": {
+          "fixture": "base_shape",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "single actual base return",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 1,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 1,
+        "original_call_counts": {
+          "A_linear_intents": 0,
+          "A_linear_returns": 0,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 1
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803f0000004000004040",
+          "shape": [
+            1,
+            3
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 54,
+          "sha256": "a067a85aac7571d0a170e233552d6e9d67d2db2fe1e95cb8fd25b891847e2e50"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 749,
+          "sha256": "86c4dd3240e7a56935f3f68256e35c3e58e2c5fffa77e2edd1b041115ac4d8ad"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "7ada232893fef6777c4b92f37c4daaa365b8a379086795a89299b55641894b40"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "fae9425c876d3d39ae65d5dc3659443e7ac2a8ac6187fcf1dc830510eb090d6e"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 734,
+          "sha256": "7aa0bcfd05b753dde13f9b4b777ee5002b32c05cf086c4666fa9bc308e80ee79"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 347,
+          "sha256": "4a0f5ff83df48873325ddef4ef52b7d17c88fc7b71033af2c34288ad88db8630"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 731,
+          "sha256": "93348162668bc212321290dcd5b19cbe9b1d447d289aef3976d91032ca7b177e"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 12,
+          "sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd"
+        }
+      },
+      "fixture": "A_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_shape",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "finite materialized adapter output",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 2,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 2,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 3
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "4523c17f",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 58,
+          "sha256": "c27fc018970ce75c664aeeb7e20864470385ce4a0a277d13f0e3c8988f35652b"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 753,
+          "sha256": "edd371571ad6e6caf59df75a0b15f3cc95b2aa46764eec18807117875ca12f32"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "614d5092f67ed1bef971d74243b16cb5db6b32a18f38d989549a6bf470755099"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "21d7d4820a0ece4e74d641b6d3310a2ff1ff1cd45c5310089cfb441be0e22b73"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 738,
+          "sha256": "1f73e514ba3ba01b33199f6c578797b05c3a94aa6b47bf467031b43fc65cf4b4"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "6d8314070a797380aa1442684cb781b6636ef6c955777f82291a7329779d6fd6"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 735,
+          "sha256": "9e4b0824c7ba55ebb3d3584ab79b543f4d1c9622688ab03ee0d28645acf60725"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "9ece71a03003c199545b79db9d62b84dff7220c33263fed33fd2dd98cee15c89"
+        }
+      },
+      "fixture": "A_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_nonfinite",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "finite materialized adapter output",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 2,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 2,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 3
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "0000803f0000004000004040",
+          "shape": [
+            1,
+            3
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 5
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 54,
+          "sha256": "baf6e520bdcf036877990874c5dede5d2906c01f166bce8ccebccd215501c030"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 749,
+          "sha256": "0d87ed6e9f3cb5e15ccfdbf6b949552091651e8a81c3230253debbd7efeaadac"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "ab44f6c1a17d54658891302f64c8c48ff5de5b820ce86004313c046c91ec14c6"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "38b61a658e8949febc9e0cd38eb1761c430ad7066964aa2e05a05be24c08d093"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 734,
+          "sha256": "64323ed530b458ce1b8ab32b8a755abb3807b704a7ad3e94baae30124349ba2b"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "3d6f2094a83806d63a1aa4f02d878724b9f9536583136896ee10bd9d37340ff3"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "605a8e7e962e2e8bd061495b2350db6028a8f9397f9c40ef159c250b0e0f4048"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 731,
+          "sha256": "fe475d890ee636b054836e269cf5cabb3a8241c62da64348ba489c8175dae346"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 347,
+          "sha256": "3bcc6d3623558f39ab29887514db526ef29ef51ad252646bd6b122a11d5a3f7c"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 731,
+          "sha256": "6c722d07698611eb764aa0280e3bde6b290aaf6859031a2a9f138321c1b4352a"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 12,
+          "sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd"
+        }
+      },
+      "fixture": "B_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 2,
+        "binding": {
+          "fixture": "B_shape",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "finite materialized adapter output",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 3,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 3,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 5
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "4523c17fcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 5
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 58,
+          "sha256": "e410ad9a3d96804ff7729fa8714c974f14bc3cca99725fca352fab43b9a3003c"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 753,
+          "sha256": "5bf8dcf14a98b1f0d5935245849b3b79a9741b311220301c8e68db35146672f3"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "3b665d5d110013592a6bdaf9ee42921f345edd3170e05970cb36337a85cebe3a"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "59b4e4bcce05e46762346b04d05d15f840201033b5f7319e32a365b36a3e9604"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 738,
+          "sha256": "f0d4391e2c4bda479095c881818509af832e8ceeb916ee0b1c7f69e82d04861a"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "23b04b1372b3d0d67fd9321c2d5c0d89feb484c4f491006af696c1728b99e537"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "f08cf8e147c43ed81c2af343ddb2ef20c332be9831efac3686db5ab426de4d91"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 735,
+          "sha256": "6f6fde7b00ee4396d4f889b786d3282fa4639e225cccdae5d6148e8d7967696f"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "0cd8c0c944591b1ab1eedae2c15e0a1baa892564dbaba904d6d1e0e8723e7898"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 735,
+          "sha256": "2a5753617827b502b47e105b5138db0728f0848ab3f690232b6cc68f8b6a3971"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "ac1e0c974f753022cc81adddd9ccb6e38ae442f688e604d500f804202e348ba0"
+        }
+      },
+      "fixture": "B_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 2,
+        "binding": {
+          "fixture": "B_nonfinite",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "finite materialized adapter output",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 3,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 3,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 5
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "0000803f0000004000004040",
+          "shape": [
+            1,
+            3
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 57,
+          "sha256": "1cb7a6ec0b0fc3ac66f34f7332b655d7486913ce1bf44c639ad10eacd8fcb58f"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 754,
+          "sha256": "2347b1c59ad8eb3a70a592ed269f2e9df92612735e9fa834a5076ca033db8c7c"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "ecd0dafd15f53ac8f921589f453b60fd70b55f841a98606bc8ec43d0efa7000a"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "0df2047adf698492c8aff9b3c56f2caa88b2530706731cb3e3013639dc52bff5"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 737,
+          "sha256": "67b591b499dacbdbf3991209c329176fc15e49155ed0b78baf3aa5f40e99828e"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "5d0186e28e4ee1b63728757f757433f8739b97e9e889e8ecb457614ae8e60db1"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "edf5b63a276c7c9ab5ae0eea7b1dcf2e32d08345538faf7df491ec543cf46b77"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 734,
+          "sha256": "7cf92113c0d8db1c25821f0ff39f9d7cc5db68cf04dd2a9cb05b7973e4022681"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "424cc41ebd76ba18ac6c5aa77f75ce14a39411d8de5471cb80986f8dd0cf085e"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "4f366798ccc06cfa995e0f11f9dfd5335a0609a5f9702d67bf0e36ec7784ad5f"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 734,
+          "sha256": "d0e7f97388fdbf0afe6324028e1efc3288df68185de9ad09f0c0f0a130841f2e"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 350,
+          "sha256": "ff40bf41fe83ac93b6068f57a98927b9cd91d276de9a4a2497151254b6d81ba6"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 737,
+          "sha256": "892c17fd2a9bada02989923dc2889903bcefabf3f47f4e54833d9b8b9196a0fe"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 12,
+          "sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd"
+        }
+      },
+      "fixture": "head_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 3,
+        "binding": {
+          "fixture": "head_shape",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "one actual eager base/A/B/head chain",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "4523c17fcdccccbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 61,
+          "sha256": "fd4c518c9a1ddf2411218085bca69a7f65926564550b13d8d4cc2f6e7282bf8f"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 758,
+          "sha256": "1484e0a3e7763184a1250f25de0e4f98f0fbdb2a1569d0086b306a2028cface0"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "781cf17a9ad6a06d8e3b7c1ca9b05846e7bbfbb75208f0eac3a98c4edc832572"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "bbe1128d3a3fa2875c1a4530133fe575007d50f590a7a3ba3a38d29699b3911b"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 741,
+          "sha256": "a642d3e06304df33aa216d9bd1569d8d88b0f53b8d39e683a58031fb7d260a25"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "343278a85fa9401912c8c4b23cc776213f0115df2228ee0cd1e196a271b5c1f5"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "467d52cb9cce842b61307642658f2dfbfcceab50f6c7cc5d5d7acf2d678608f6"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 738,
+          "sha256": "4949d00d0ec98bdb1022d16591a5eaa6e94a65c8238eda7df710e548920e8e07"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "82ae4dc957a755f5d62728d06c50b41886bc3f12dfdc3890ee3e03e9eaa1fcfc"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "0a77af650ea7cc17e0be18d85688bb54499c62b2f19ef9bc36e3ea951f9fa9c9"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 738,
+          "sha256": "1b54a15b1af9e33eff376ced010d881843ae2dc871d0cf504a9d05189adccaea"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 349,
+          "sha256": "b4ef6241ed4a679390f17fc3d7b30399f790b9a9ba1e1c46e81e7ca840bae1b5"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 741,
+          "sha256": "fb9e54d913410c49e169b572f183aa9141ebf8d6af35348682be15c47d17ee98"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 8,
+          "sha256": "974f0b6ccd4759fac807671d406baae9fc62c676f68849905d73183b73d6993a"
+        }
+      },
+      "fixture": "head_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 3,
+        "binding": {
+          "fixture": "head_nonfinite",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "one actual eager base/A/B/head chain",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "9a99993ecdccccbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 57,
+          "sha256": "261afea0a9cc9d04a5583d55cd513ee4c033e5632c6b69104ce72549fbca5cc8"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 754,
+          "sha256": "4d5afa0bd20e14f9dcf68ae0dff076551d5a2b9f42b7825978a2ff4aef3e46a3"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "641e53cb4893c15c1698334948011ed0e7757fe1f6da3a440a7ff0a167011d2d"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "4974728a3f8efb6c70f6667c53fb25dbc48a336f0acd79a710097b10deee4024"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 737,
+          "sha256": "a1285643f294457a44eff4430edf8f7ca55876543966e47c86733423acacb6e9"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "eacb3f8dc9fabd7a0e24cec3662a7fe89f46df8a71597404b7e2d26f8f9b0dae"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "2df8f88485c0f84ca287f0454cf89b47b6a15394e7b92cd536c488e1b9428f8e"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 734,
+          "sha256": "834cf0b4e42f94a31cbf56344c0fc8e617d390ae6746bd6b08313cdf41333d50"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "a5c77e17f691ac294d574c67943b422a7f241f434346de9f2ad82088ad3c5d88"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "100f8802873f71e3862922b50b16b6174aadacadc11edbaaa2903cb7d9e51f90"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 734,
+          "sha256": "97302899ae2a6951b85935b4bdf15962c88e6baaa8da6bb8bc31cbe761b40ab2"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 349,
+          "sha256": "0f0f5894f50eaf6341138bf400005f19a1f1bafab98f8a0337c73f2ebfbc415f"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 737,
+          "sha256": "791fb6aceb2bee22af85dd9cc8da39213fb3fa3a503dfc22486ad22a019f2a96"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 8,
+          "sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65"
+        }
+      },
+      "fixture": "head_order",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 3,
+        "binding": {
+          "fixture": "head_order",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "one actual eager base/A/B/head chain",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "9a99993e000000bf",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "actual original/restored logits identity",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 57,
+          "sha256": "bf79717b55b9e815b33813a9e15c2e6935a40fb8b86ce276175754e6b43ce6bf"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 758,
+          "sha256": "f2616025ec792419abda0c73b86d4cc23af1a21061a9473904289e6292aaa886"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "a246d51f8592d724e33133edcfbfa8a5611b84b65ef53d92d252950197fa8100"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "66297ebf392c7c5cd3721c9e204d5e0d0eaaec94590765d540d8b6b154289e8d"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 737,
+          "sha256": "3edb3edf81d89862276ad2c831339e0b8aaee23dc7c06226bf6363990caabdc9"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "36ad27bc8fcb027c45079d78151568d5174e0bdf421679fc011a6d4c0927262e"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "e4afaa4dfb7e4de85e176277da32004067a170b95f3917a7098ba60181985737"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 734,
+          "sha256": "2fa4815ae4a30c189aa68d3672253419fa71d152c083ba0816e648b9415bbbff"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "e146354135bdf72638a094368c7c742f6ff5f00afc5bd4901cfd7221630b6562"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "71c272d1dbac8cd064eaf12448cab884b413d01fc1b77e8011fd245ee72bc614"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 734,
+          "sha256": "a58b5dcef9d2c89da958f0644e2aca997f01f8e497b1c056579f69e66daeeb9a"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 349,
+          "sha256": "999ef62cfbc66b903b35aaed0b6c6c422394d4ad6ef819ae05b2281811d96449"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 737,
+          "sha256": "9838709bf96a3892adc715d94522cabaa80e9ec38b6379a7d679dca1386dde54"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 8,
+          "sha256": "7ee8252a9ec0f5ac59a3dae6f4be09cfee581227e9e13e4f8e54fcc56c336dba"
+        }
+      },
+      "fixture": "head_bytes",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 3,
+        "binding": {
+          "fixture": "head_bytes",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "actual original/restored logits identity",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 0,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 2
+      },
+      "error": {
+        "message": "synthetic operator raised before any A return",
+        "type": "OSError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 55,
+          "sha256": "acf1debdf5efaaf655854ed39f62998da87528c9544256772633670ff70f481c"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 758,
+          "sha256": "2bc23fa0b072226f5fec75c7327a6305dc3de3ceb6d63a2b9867e71319e997a9"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "271069d8b3c328664b9000e88f316b8b9ab857b53812c41d826db9396d9b9b4f"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "9d9c4d9920e889bf6aa6193c853f0d7b395fd113ac01bd1cc6f21b5a0db54e86"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 735,
+          "sha256": "ead7cc956c9ba448a4d9ca5f27b1c79151770944fdac416b9cc33537e0031f0d"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        }
+      },
+      "fixture": "A_throws",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_throws",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "synthetic operator raised before any A return",
+            "type": "OSError"
+          }
+        },
+        "complete_return_records": 1,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 1,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 0,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 2
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic capture failure after returned metadata",
+        "type": "RuntimeError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 62,
+          "sha256": "4b83234478da139a112ad7b0c02376efe918f730ca521dbf20ac94fd02c73f5d"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 965,
+          "sha256": "a5ba28f25fb436b7ec01dbbefc03299e17c6858350ba1b616a842bbddb449449"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 208,
+          "sha256": "4fa05eeeffd04443ca4048682f5cdd04838a56386fd5f5e27c33de759107b9d4"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "765f718012d2f5d9f9ae5622ffa37c48dc02909d2ee3b42dea6695dbc2fa26bb"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "ec887058c3c0cf760e1b92b0e77b3961fc3844631abfe6cb69ba116e87f5e0fe"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 742,
+          "sha256": "af33737224b33995a3d2275d4f14a862de26225328656b34c574b9792a76144e"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 739,
+          "sha256": "cb199dfd37f5d4d6c8ef81a604e1d541cde6b85033e200ac041120242738bca8"
+        }
+      },
+      "fixture": "A_capture_fails",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_capture_fails",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "synthetic capture failure after returned metadata",
+            "type": "RuntimeError"
+          }
+        },
+        "complete_return_records": 1,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 2,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 3
+        },
+        "retention_failures": [
+          {
+            "complete_return_record": false,
+            "kind": "A",
+            "message": "synthetic capture failure after returned metadata",
+            "serial": 1,
+            "type": "RuntimeError"
+          }
+        ],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "head",
+          "raw_hex": "9a99993ecdccccbe",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": null,
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 66,
+          "sha256": "fc1048593251cbaa238923c0a917a34bc068e7b70b357d8ea928017d4dea9ae0"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 676,
+          "sha256": "7ac67e6c9754a84b944656a1f049f0d86ba5b78913f4064ed28239322612b7f0"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "9e33878e5ad684adf85af6d7dc057a95095b452c37bd62d4d1203f0a64719f2c"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "1a255944286967c00cf698fd33f5fc8dcee85271b048b08219849add84ba50f2"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 746,
+          "sha256": "bf945c752f2a045a5660662d1e284bbde6c78d5129631e800baeda614a0a4dd8"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "f51100eda23f405e287f409856844ea1aa70f140cb4ba73e4d3217f80ae8f48d"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "163a7939e605038478ff31410bd5bb6a0d80f0d563561691e8de7213094ee674"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 743,
+          "sha256": "5d07edcc94e0ec932354079bb938add15ae14b7a6616809ec476db0b8f6b17fb"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "c50c99b646538dd85a79c6f02c4d4e73aa04a5413023032768ce3b88c2a4c249"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "16c49772cced8e28fd02a3b85d94029c73f01d9ed4cf72038ba815f4778a6f97"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 743,
+          "sha256": "19034060fd43e246ea0c4f27a796fbcad44059103041895be253b58247d1726e"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.accepted.json": {
+          "bytes": 463,
+          "sha256": "0db67ee7b6e80b9e26c1fe40f671bd6e4d1a37a22a60c95e9120f61fb881cb47"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 349,
+          "sha256": "a311fe8501149ac5d8753f512bca8189e14a9abe103481c84eacbcaccbd97b6d"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 746,
+          "sha256": "7e02ecd7c4626533fc937e063f8a75660e03950bcfe0979384b9d2bd67ad8dfc"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 8,
+          "sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65"
+        }
+      },
+      "fixture": "short_write_success",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 11
+      },
+      "prefix": {
+        "accepted_returns": 4,
+        "binding": {
+          "fixture": "short_write_success",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": null
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic write failure after two retained bytes",
+        "type": "OSError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 68,
+          "sha256": "1707a470c45927d5600ccf2a6ae06898aa7ae0199d6a07c2ff6f3687c7b0effd"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 959,
+          "sha256": "89a22f372853574477242a24e5ccc89ca1e89019873ac1d9d26123e98400f79e"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 202,
+          "sha256": "21a7ff3d8d53461de2027734d9425a7be0ee17cfb727a6fbcde2184e95f47ee9"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "fc28521b41ceef4cff5b31ef06e6bd953d72047f8be02aaab4f4c4ad81d1c40b"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "d6ecf5ab74bd4573a49bc6fd70e4e35bb69fc00a9798c24f14535a0482efd290"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 748,
+          "sha256": "89379cb2a1882a9681ed1e5b245ba897ba3b21b16940129e908cf83f3767c9d6"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 745,
+          "sha256": "509b0e4203cd4b492de5d0b0f3005be3683ddb0d510b3d82dd25730fed90665d"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 2,
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        }
+      },
+      "fixture": "A_partial_write_fails",
+      "io_counts": {
+        "partial_write_bytes": 2,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_partial_write_fails",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "synthetic write failure after two retained bytes",
+            "type": "OSError"
+          }
+        },
+        "complete_return_records": 1,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 2,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 3
+        },
+        "retention_failures": [
+          {
+            "complete_return_record": false,
+            "kind": "A",
+            "message": "synthetic write failure after two retained bytes",
+            "serial": 1,
+            "type": "OSError"
+          }
+        ],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "B",
+          "raw_hex": "cdcc4c3ecdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float64",
+          "kind": "head",
+          "raw_hex": "333333333333d33f9a9999999999d9bf",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "F32 CPU materialized return after retention",
+        "type": "ValueError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 63,
+          "sha256": "722d7a3a5c8eee25cf48650ee1dfd2b7c78f14ce089dfcadfd3e3b9ab2645c30"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 767,
+          "sha256": "4e77241c49c87d73e8a821a6d4ce181ffc819a4301c32b4abdccbc4c097710ca"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 436,
+          "sha256": "544d487ea0671fd5689d5a42277f2bc31dda2c103f68de394aca4db51f8fb497"
+        },
+        "prefix/event_0003.json": {
+          "bytes": 439,
+          "sha256": "fd534bb8b0b3acc0352d6117c8b1677e046b1ef3ca9544709314f79bb92382ea"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "5e98f05e368a3c4c379495ec44e70e7036fcf613a0c787a7f5d6e2336eb9600f"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "005ff09e97592a1f1a5f6583eb849c595d36395298f097422aaa1435466702d0"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 743,
+          "sha256": "645cab36175b6188d9bae338ffa2c2bc2d8e2647994111b4a687017f5077ed0f"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.accepted.json": {
+          "bytes": 457,
+          "sha256": "5072ff7cb66b6e5e74701c1a08893a45ad47c4462a6336d0e735ae50820a59cf"
+        },
+        "prefix/return_0001.complete.json": {
+          "bytes": 346,
+          "sha256": "22d6e7330dc7cc35e1f5648b5795850c83e888d050dde8db78ece62d0bb7ab8c"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 740,
+          "sha256": "3691576a0996c9e1cd7ed134edf18a11772298d4d55cee55afcbb7117d990d60"
+        },
+        "prefix/return_0001.returned.bin": {
+          "bytes": 4,
+          "sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+        },
+        "prefix/return_0002.accepted.json": {
+          "bytes": 457,
+          "sha256": "2a982d4fa2e4b95f4814eab62e4a973fd75e9f13c8b3270ce869b462bbf66ff9"
+        },
+        "prefix/return_0002.complete.json": {
+          "bytes": 346,
+          "sha256": "142f124327d8418d81685faab350519ac77c9bec2ec7ebdc6512544f71161bb0"
+        },
+        "prefix/return_0002.metadata.json": {
+          "bytes": 740,
+          "sha256": "57c0e46735c73c376b29513128874bc5e5ad68c8599031397a03aff837522240"
+        },
+        "prefix/return_0002.returned.bin": {
+          "bytes": 8,
+          "sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c"
+        },
+        "prefix/return_0003.complete.json": {
+          "bytes": 350,
+          "sha256": "5c4cdff267c03231ade9fc53bc383994884ba539fcfbd806320f83ea77bcb965"
+        },
+        "prefix/return_0003.metadata.json": {
+          "bytes": 743,
+          "sha256": "3c63886958daf14bba94f063f733d99853f61297a3368d38ec467f48588015e6"
+        },
+        "prefix/return_0003.returned.bin": {
+          "bytes": 16,
+          "sha256": "a41858162d2aa704e74183f81192436a588e91c8ed456cd486097aa8934ee2b2"
+        }
+      },
+      "fixture": "head_wrong_dtype",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 3,
+        "binding": {
+          "fixture": "head_wrong_dtype",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "F32 CPU materialized return after retention",
+            "type": "ValueError"
+          }
+        },
+        "complete_return_records": 4,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 4,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 1,
+          "B_linear_returns": 1,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 1,
+          "tensor_serializations": 6
+        },
+        "retention_failures": [],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    },
+    {
+      "actual_virtual_returns": [
+        {
+          "dtype": "torch.float32",
+          "kind": "base",
+          "raw_hex": "cdcccc3dcdcc4cbe",
+          "shape": [
+            1,
+            2
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "kind": "A",
+          "raw_hex": "0000803e",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic unavailable non-CPU byte transfer",
+        "type": "RuntimeError"
+      },
+      "files": {
+        "prefix/BINDING.json": {
+          "bytes": 70,
+          "sha256": "4f4b4d6bd4eb6ccf0a50410a7eb38fa382653d7c567b2085f187a72b59313ac9"
+        },
+        "prefix/SUMMARY.json": {
+          "bytes": 961,
+          "sha256": "75cd49124da46b4c42f18f67c8195f1fdae3891e7ecc9821fd78784d35a3b7ee"
+        },
+        "prefix/event_0000.json": {
+          "bytes": 439,
+          "sha256": "7842e0a854fbdf62b3b060aaa9b29d9f16881eb30cd371d4d1cb0957f935f38f"
+        },
+        "prefix/event_0001.json": {
+          "bytes": 436,
+          "sha256": "b84f85f4d661978e7708e107c2b62b12b6b80be862aa60662e10edea01d06003"
+        },
+        "prefix/event_0002.json": {
+          "bytes": 202,
+          "sha256": "5f81e0bbeba95ca622673eaa3a8035ee0aec6c9cfe348ab949ccd7f2a4121a60"
+        },
+        "prefix/return_0000.accepted.json": {
+          "bytes": 463,
+          "sha256": "3b2b154f683e92121f0b71c5ee98f7dab712f73bcb9a2b8ff65ae9655dbdbda0"
+        },
+        "prefix/return_0000.complete.json": {
+          "bytes": 349,
+          "sha256": "214121664f91f9466b698ce2896d0ed3087a25b1ec02e46815420351a5bffeed"
+        },
+        "prefix/return_0000.metadata.json": {
+          "bytes": 750,
+          "sha256": "3e4a74ed98b902bc218f0e3c27a6003c4e056015550fa6d75a91dec4618bd9cc"
+        },
+        "prefix/return_0000.returned.bin": {
+          "bytes": 8,
+          "sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e"
+        },
+        "prefix/return_0001.metadata.json": {
+          "bytes": 748,
+          "sha256": "02a2d02e1fbbc68c452cc5bb6feda2d729057cddcd1d242bff598e8b5badb64c"
+        }
+      },
+      "fixture": "A_non_cpu_capture_fails",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "prefix": {
+        "accepted_returns": 1,
+        "binding": {
+          "fixture": "A_non_cpu_capture_fails",
+          "no_actual_model": true
+        },
+        "caller_outcome": {
+          "error": {
+            "message": "synthetic unavailable non-CPU byte transfer",
+            "type": "RuntimeError"
+          }
+        },
+        "complete_return_records": 1,
+        "hard_kill_or_failed_storage_may_leave_a_partial_final_record": true,
+        "observed_returns": 2,
+        "original_call_counts": {
+          "A_linear_intents": 1,
+          "A_linear_returns": 1,
+          "B_linear_intents": 0,
+          "B_linear_returns": 0,
+          "base_hook_returns": 1,
+          "head_intents": 1,
+          "head_returns": 0,
+          "tensor_serializations": 3
+        },
+        "retention_failures": [
+          {
+            "complete_return_record": false,
+            "kind": "A",
+            "message": "synthetic unavailable non-CPU byte transfer",
+            "serial": 1,
+            "type": "RuntimeError"
+          }
+        ],
+        "schema": "hepta.act2.return-prefix.v1",
+        "unsupported_or_failed_capture_does_not_claim_complete_bytes": true
+      }
+    }
+  ],
+  "role": "qualify",
+  "scope": "Synthetic returned-byte retention only",
+  "source_commit": "e93214e04f687248e248af26abb1f77cfabac672",
+  "source_manifest": "eaa316049b594d469ac1e2bd5d636fd6286b79f6bd78bdc4536f0993c55b8f5c",
+  "status": "passed",
+  "virtual_operator_intents_including_base": 56
+}
