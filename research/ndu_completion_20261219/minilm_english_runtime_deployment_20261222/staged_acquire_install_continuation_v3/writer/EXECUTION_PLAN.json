@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.minilm.install-authority-plan.v2",
+  "state": "frozen_source_only; actual_slots_null",
+  "purpose": "Create only the authority for the explicitly continued four-Owner offline install, without source/env/model changes or installer invocation.",
+  "paths": {
+    "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+    "new_AUTH": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json",
+    "receipt": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/MATERIALIZATION_INSTALL_AUTH_v2.json",
+    "require_absent": [
+      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
+      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1"
+    ]
+  },
+  "root_fields": {
+    "fill": [
+      "writer_approved",
+      "source_publication",
+      "approval_publication",
+      "acquire_authority_pin",
+      "install_authority.content",
+      "install_authority.pin"
+    ],
+    "keep": "Exact2594B continued source-freeze,9625B acquire template,9763B install template embeddedstrings; full source/hash identities are fixed. Root supplies the eventual normal source publication in the SHA-boundconfig; the writer records it without a network Git query.",
+    "install_AUTH_changes": [
+      "approved=true",
+      "ort_acquisition copied whole from approved AUTH.acquire.json; only its Root_review may complete a previouslynull provenance slot; original H/pins fixed",
+      "continuation_acquisition filled only from Root-reviewed newfour-acquisition H0/summary/wholeRESULT+MF+ACQUIRED_INPUTS; originalH1 andactual302bindingsunchanged"
+    ],
+    "all_other_install_template_fields_unchanged": true,
+    "prerequisite": "Root accepts new acquire_v3 H0, complete terminalsummary, whole originals/current4Owner receipts and full27artifacts. Old22stage remainsH1. The writer checks Root-bounddeclarations; the installer re-admits full originals and bytes.",
+    "publication_order": "Publish approved AUTH/approval first; then bind its approval commit in the full CONFIG and publish that configuration. The request pins CONFIG bytes; no self-referential publication hash is needed."
+  },
+  "sequence": [
+    "Validate complete stdin length/SHA and unique JSON before any writes; check all embedded original document pins and unchanged install-template fields, all original limits, and typed prior H0/pins.",
+    "Open existing fixed root/source/transport through held no-follow directory FDs. Require source and transport owned0700, install output/venv/new AUTH/receipt absent, and inventory old root/transport entries.",
+    "Read all18 exact source members and old transport_v3/AUTH.acquire.json fully before writes. Require exact acquire-template immutablefields; the install authority inherits identical originalORTbinding.",
+    "Create only transport_v3/AUTH.install.json with O_EXCL|O_NOFOLLOW mode0600; fsync/close/fullreadback. Re-read19 originalinputs with exactmetadata, then rereadnewAUTH.",
+    "Require unchanged old root entries except the existing transport directory's size/mtime/ctime change caused by the new member; its dev/ino/mode/uid/gid/nlink stay identical. Require all old transport members unchanged and exact new name set.",
+    "Create one bounded receipt, full-readback/fsync and final directory checks, then close every held FD. Final H0 plus complete stdout and full receipt are jointly required."
+  ],
+  "budgets": {
+    "H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "configuration_max_bytes": 262144,
+    "each_AUTH_max_bytes": 65536,
+    "receipt_max_bytes": 65536,
+    "summary_max_bytes": 65536,
+    "requested_read_cap": 1048576,
+    "read_calls_cap": 4096,
+    "write_cap": 262144,
+    "write_calls_cap": 4096,
+    "tracked_live_FDs_cap": 16,
+    "opens_cap": 128,
+    "metadata_cap": 1024,
+    "directory_entries_cap": 512,
+    "fsync_cap": 128,
+    "old_root_entries_max": 61,
+    "old_transport_entries_max": 63,
+    "source_members": 18,
+    "arithmetic": {
+      "source_bytes": 180333,
+      "requested_read_normal_upper": 950532,
+      "requested_read_formula": "C+1+2*(S+A_old+A_new)+40+R+1; C262144/S180333/A_old=A_new=R65536. Includes41EOF probes andone stdin sentinel.",
+      "returned_bytes_normal_upper": 950490,
+      "written_bytes_upper": 131072,
+      "whole_file_reads": 41,
+      "EOF_probes": 41,
+      "stdin_reads": 1,
+      "normal_full_return_counts": {
+        "opens": 50,
+        "tracked_peak_FDs": 8,
+        "read_calls": 85,
+        "write_calls": 2,
+        "fsync": 5
+      },
+      "maximum_directory_entries": 411,
+      "maximum_metadata_calls": 552
+    },
+    "scope": "Explicit payload/config/receipt I/O only. Short reads consume extra request budget and may fail; no physical-I/O or total-process-FD claim. os.scandir has one internal iterator FD in addition to tracked FDs and stdio.",
+    "timing": "Deadlines are cooperative checks. No individual blocking filesystem or stdin call duration is certified; the original H supplies the outer limit.",
+    "each_source_max_bytes": 131072
+  },
+  "unchanged_install_stage": {
+    "host_seconds": 900,
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_disk_bytes": 2147483648,
+    "free_reserve_bytes": 2147483648,
+    "disk_sample_records": 640,
+    "owner_attempts": 4,
+    "network_files": 0,
+    "network_payload_bytes": 0,
+    "network_sentinel_bytes": 0,
+    "network_retries": 0,
+    "numeric_forwards": 0,
+    "network_primary_requests": 0,
+    "network_http_attempts": 0,
+    "network_read_calls": 0
+  },
+  "failure": {
+    "first_error": "First exception retained; close errors recorded separately, including after receipt write.",
+    "prefix": "Leave any partial new AUTH or receipt. No delete, overwrite, rename, retry, rollback or replacement key.",
+    "no_receipt_if_root_unavailable": true,
+    "late_error": "A receipt written before a late failure cannot prove completion; missing/failed final stdout or nonzero H rejects the stage."
+  },
+  "acceptance": {
+    "files": "One new AUTH/two complete reads;19 original input first/last equals, fixed18source members, transport oldnames+AUTH, rootoldnames+receipt.",
+    "terminal": "Original H0 complete/durable/terminal and dualEOF, summary.complete=true, no first_error/receipt_error/cleanup_errors, final_inventory_complete=true, full receipt pin and config/publication joins.",
+    "scope": "Source publication is Root-provided SHA-boundprovenance, not a remoteGit query. Typed futureH0 is a Root declaration; installer independently consumes theactual fullMF/artifacts beforeinstall.",
+    "install_is_separate": true,
+    "numeric_epoch_is_separate": true
+  },
+  "observed_boundaries": [
+    "No source/env/model write or import; no command Owner, network, installer or forward is invoked.",
+    "Oldroot andtransport names/metadata observed; not every old nestedfile. Only18source members andoriginalacquireAUTH receivefullbytechecks.",
+    "No exclusive-writer or all-process resource proof.",
+    "The observer compatibility report is an author source/interface check; it is not an independent review or an actual runtime qualification."
+  ],
+  "actual": {
+    "continuation_H": null,
+    "continuation_RESULT": null,
+    "continuation_MF": null,
+    "acquired_inputs": null,
+    "source_publication": null,
+    "approved_install_AUTH": null,
+    "writer_H": null,
+    "install_H": null,
+    "observer_H": null
+  }
+}
