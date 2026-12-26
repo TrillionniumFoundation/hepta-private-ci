@@ -1,0 +1,429 @@
+{
+  "schema": "hepta.joint-trajectory.nonidentification.examples.v1",
+  "status": "Frozen analytic examples; not executed, not empirical samples.",
+  "interpretation": {
+    "error_bits": "0 correct,1 error",
+    "correctness_bits": "0 error,1 correct",
+    "rational_atom": "a=1/2 is a separate symbolic profile, not exp(-5/2).",
+    "source_scope": "No PEN/UJI labels or generated random samples."
+  },
+  "examples": [
+    {
+      "id": "J1_cross_output_marginals",
+      "variables": [
+        "left_error",
+        "right_error"
+      ],
+      "correlated": [
+        {
+          "value": [
+            0,
+            0
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        },
+        {
+          "value": [
+            0,
+            1
+          ],
+          "p": {
+            "n": "0",
+            "d": "1"
+          }
+        },
+        {
+          "value": [
+            1,
+            0
+          ],
+          "p": {
+            "n": "0",
+            "d": "1"
+          }
+        },
+        {
+          "value": [
+            1,
+            1
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        }
+      ],
+      "anticorrelated": [
+        {
+          "value": [
+            0,
+            0
+          ],
+          "p": {
+            "n": "0",
+            "d": "1"
+          }
+        },
+        {
+          "value": [
+            0,
+            1
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        },
+        {
+          "value": [
+            1,
+            0
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        },
+        {
+          "value": [
+            1,
+            1
+          ],
+          "p": {
+            "n": "0",
+            "d": "1"
+          }
+        }
+      ],
+      "shared_marginals": {
+        "left_error": {
+          "n": "1",
+          "d": "2"
+        },
+        "right_error": {
+          "n": "1",
+          "d": "2"
+        }
+      },
+      "reward": "1-(left_error+right_error)/2",
+      "symbolic_moment": "p00*a^2+(p01+p10)*a+p11",
+      "exact_profile": {
+        "a": {
+          "n": "1",
+          "d": "2"
+        },
+        "a_squared": {
+          "n": "1",
+          "d": "4"
+        }
+      },
+      "expected": {
+        "correlated_moment": {
+          "n": "5",
+          "d": "8"
+        },
+        "anticorrelated_moment": {
+          "n": "1",
+          "d": "2"
+        },
+        "difference": {
+          "n": "1",
+          "d": "8"
+        }
+      },
+      "logical_result": "Both error marginals do not identify joint terminal moment.",
+      "general_difference": "(1-a)^2/2>0 for a=exp(-eta/2),eta>0"
+    },
+    {
+      "id": "J2_observation_terminal_coupling",
+      "observable": "O after the same paid reveal/macro, before final choice",
+      "worlds": {
+        "P": [
+          {
+            "O": 0,
+            "p": {
+              "n": "1",
+              "d": "2"
+            },
+            "left_action_correctness": [
+              0,
+              0
+            ],
+            "right_action_correctness": [
+              1,
+              1
+            ]
+          },
+          {
+            "O": 1,
+            "p": {
+              "n": "1",
+              "d": "2"
+            },
+            "left_action_correctness": [
+              1,
+              1
+            ],
+            "right_action_correctness": [
+              0,
+              0
+            ]
+          }
+        ],
+        "Q": [
+          {
+            "O": 0,
+            "p": {
+              "n": "1",
+              "d": "2"
+            },
+            "left_action_correctness": [
+              1,
+              1
+            ],
+            "right_action_correctness": [
+              0,
+              0
+            ]
+          },
+          {
+            "O": 1,
+            "p": {
+              "n": "1",
+              "d": "2"
+            },
+            "left_action_correctness": [
+              0,
+              0
+            ],
+            "right_action_correctness": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "shared_fixed_action_terminal_distribution": [
+        {
+          "correctness": [
+            0,
+            0
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        },
+        {
+          "correctness": [
+            1,
+            1
+          ],
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        }
+      ],
+      "policy": [
+        {
+          "O": 0,
+          "action": "right"
+        },
+        {
+          "O": 1,
+          "action": "left"
+        }
+      ],
+      "matched_resources": {
+        "same_reveal_count": 1,
+        "same_final_choice_count": 1,
+        "same_paid_outputs": 2
+      },
+      "exact_profile": {
+        "a": {
+          "n": "1",
+          "d": "2"
+        },
+        "a_squared": {
+          "n": "1",
+          "d": "4"
+        }
+      },
+      "expected": {
+        "world_P_reward": {
+          "n": "1",
+          "d": "1"
+        },
+        "world_Q_reward": {
+          "n": "0",
+          "d": "1"
+        },
+        "world_P_moment": {
+          "n": "1",
+          "d": "4"
+        },
+        "world_Q_moment": {
+          "n": "1",
+          "d": "1"
+        },
+        "world_P_best_at_O1": "left",
+        "world_Q_best_at_O1": "right"
+      },
+      "logical_result": "Every fixed action's terminal joint table and observation marginal still fail to identify conditional Q or feedback policy value."
+    },
+    {
+      "id": "J3_information_order",
+      "X": [
+        {
+          "value": {
+            "n": "0",
+            "d": "1"
+          },
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        },
+        {
+          "value": {
+            "n": "1",
+            "d": "1"
+          },
+          "p": {
+            "n": "1",
+            "d": "2"
+          }
+        }
+      ],
+      "flow": {
+        "formula": "phi(y)=(y+y^2)/2",
+        "domain": [
+          {
+            "n": "0",
+            "d": "1"
+          },
+          {
+            "n": "1",
+            "d": "1"
+          }
+        ],
+        "derivative_interval": [
+          {
+            "n": "1",
+            "d": "2"
+          },
+          {
+            "n": "3",
+            "d": "2"
+          }
+        ],
+        "lip": {
+          "n": "3",
+          "d": "2"
+        },
+        "invariant_box": true
+      },
+      "early": {
+        "graph": [
+          "reveal X",
+          "deterministic phi",
+          "terminal X"
+        ],
+        "formula": "E phi(X)"
+      },
+      "late": {
+        "graph": [
+          "deterministic phi",
+          "reveal X",
+          "terminal X"
+        ],
+        "formula": "phi(E X)"
+      },
+      "resources": "One identical-cost flow and one identical-cost reveal in each graph, same total duration/endpoint law; reveal before versus after flow.",
+      "expected": {
+        "phi_zero": {
+          "n": "0",
+          "d": "1"
+        },
+        "phi_one": {
+          "n": "1",
+          "d": "1"
+        },
+        "mean_X": {
+          "n": "1",
+          "d": "2"
+        },
+        "phi_mean": {
+          "n": "3",
+          "d": "8"
+        },
+        "early": {
+          "n": "1",
+          "d": "2"
+        },
+        "late": {
+          "n": "3",
+          "d": "8"
+        },
+        "difference": {
+          "n": "1",
+          "d": "8"
+        }
+      },
+      "logical_result": "Endpoint/duration/total-cost law does not determine a nonlinear filtered recursive operator.",
+      "limitation": "Specified finite recursive flow; no new continuous BSDE/PEN execution claim."
+    },
+    {
+      "id": "J4_root_family_not_rectangular",
+      "n": 4,
+      "epsilon": {
+        "n": "1",
+        "d": "512"
+      },
+      "uniform": [
+        {
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "observed_partition": {
+        "A": [
+          0,
+          1
+        ],
+        "B": [
+          2,
+          3
+        ]
+      },
+      "loss": [
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "0",
