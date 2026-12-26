@@ -1,0 +1,172 @@
+diff --git a/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.hia b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.hia
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.hia
+@@ -0,0 +1,26 @@
++hia-asm.v1 hepta.hia.program.v6 ndu_q52_joint_mass_v1
++exports(q52_four_mass_admit_v1)
++fn q52_four_mass_admit_v1(q00:u64,q10:u64,q01:u64,q11:u64) -> (u64) effects() entry(entry)
++block entry(q00:u64,q10:u64,q01:u64,q11:u64)
++  zero:u64 = const() {"value":0}
++  one:u64 = const() {"value":1}
++  quantum:u64 = const() {"value":4503599627370496}
++  range00:bool = compare.le(q00,quantum)
++  range10:bool = compare.le(q10,quantum)
++  range01:bool = compare.le(q01,quantum)
++  range11:bool = compare.le(q11,quantum)
++  range_left:bool = bool.and(range00,range10)
++  range_right:bool = bool.and(range01,range11)
++  in_range:bool = bool.and(range_left,range_right)
++  safe00:u64 = select(range00,q00,zero)
++  safe10:u64 = select(range10,q10,zero)
++  safe01:u64 = select(range01,q01,zero)
++  safe11:u64 = select(range11,q11,zero)
++  sum_left:u64 = int.add.wrap(safe00,safe10)
++  sum_right:u64 = int.add.wrap(safe01,safe11)
++  sum_all:u64 = int.add.wrap(sum_left,sum_right)
++  total_ok:bool = compare.eq(sum_all,quantum)
++  accepted:bool = bool.and(in_range,total_ok)
++  answer:u64 = select(accepted,one,zero)
++  ret(answer)
++end
+diff --git a/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.core.json b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.core.json
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.core.json
+@@ -0,0 +1,1 @@
++{"schema":"hepta.hia.program.v6","module":"ndu_q52_joint_mass_v1","exports":["q52_four_mass_admit_v1"],"functions":[{"name":"q52_four_mass_admit_v1","params":[{"name":"q00","type":"u64"},{"name":"q10","type":"u64"},{"name":"q01","type":"u64"},{"name":"q11","type":"u64"}],"returns":["u64"],"effects":[],"entry":"entry","blocks":[{"id":"entry","params":[{"name":"q00","type":"u64"},{"name":"q10","type":"u64"},{"name":"q01","type":"u64"},{"name":"q11","type":"u64"}],"ops":[{"op":"const","args":[],"attrs":{"value":0},"out":[{"name":"zero","type":"u64"}]},{"op":"const","args":[],"attrs":{"value":1},"out":[{"name":"one","type":"u64"}]},{"op":"const","args":[],"attrs":{"value":4503599627370496},"out":[{"name":"quantum","type":"u64"}]},{"op":"compare.le","args":["q00","quantum"],"attrs":{},"out":[{"name":"range00","type":"bool"}]},{"op":"compare.le","args":["q10","quantum"],"attrs":{},"out":[{"name":"range10","type":"bool"}]},{"op":"compare.le","args":["q01","quantum"],"attrs":{},"out":[{"name":"range01","type":"bool"}]},{"op":"compare.le","args":["q11","quantum"],"attrs":{},"out":[{"name":"range11","type":"bool"}]},{"op":"bool.and","args":["range00","range10"],"attrs":{},"out":[{"name":"range_left","type":"bool"}]},{"op":"bool.and","args":["range01","range11"],"attrs":{},"out":[{"name":"range_right","type":"bool"}]},{"op":"bool.and","args":["range_left","range_right"],"attrs":{},"out":[{"name":"in_range","type":"bool"}]},{"op":"select","args":["range00","q00","zero"],"attrs":{},"out":[{"name":"safe00","type":"u64"}]},{"op":"select","args":["range10","q10","zero"],"attrs":{},"out":[{"name":"safe10","type":"u64"}]},{"op":"select","args":["range01","q01","zero"],"attrs":{},"out":[{"name":"safe01","type":"u64"}]},{"op":"select","args":["range11","q11","zero"],"attrs":{},"out":[{"name":"safe11","type":"u64"}]},{"op":"int.add.wrap","args":["safe00","safe10"],"attrs":{},"out":[{"name":"sum_left","type":"u64"}]},{"op":"int.add.wrap","args":["safe01","safe11"],"attrs":{},"out":[{"name":"sum_right","type":"u64"}]},{"op":"int.add.wrap","args":["sum_left","sum_right"],"attrs":{},"out":[{"name":"sum_all","type":"u64"}]},{"op":"compare.eq","args":["sum_all","quantum"],"attrs":{},"out":[{"name":"total_ok","type":"bool"}]},{"op":"bool.and","args":["in_range","total_ok"],"attrs":{},"out":[{"name":"accepted","type":"bool"}]},{"op":"select","args":["accepted","one","zero"],"attrs":{},"out":[{"name":"answer","type":"u64"}]}],"term":{"op":"ret","values":["answer"]}}]}]}
+diff --git a/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.workload.json b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.workload.json
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/q52_four_mass.workload.json
+@@ -0,0 +1,1 @@
++{"schema":"hepta.hia.agent.workload.v1","cases":[{"function":"q52_four_mass_admit_v1","arguments":[0,0,0,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370496,0,0,0],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[0,4503599627370496,0,0],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[0,0,4503599627370496,0],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[0,0,0,4503599627370496],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[1125899906842624,1125899906842624,1125899906842624,1125899906842624],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370493,1,1,1],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[1,1,1,4503599627370493],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[2251799813685248,2251799813685248,0,0],"expected":{"status":"returned","values":[1]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370495,0,0,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370496,1,0,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370497,0,0,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[18446744073709551615,4503599627370497,0,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[4503599627370496,4503599627370496,4503599627370496,4503599627370496],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[9223372036854775808,9223372036854775808,4503599627370496,0],"expected":{"status":"returned","values":[0]}},{"function":"q52_four_mass_admit_v1","arguments":[18446744073709551615,18446744073709551615,18446744073709551615,18446744073709551615],"expected":{"status":"returned","values":[0]}}],"warmup_iterations":0,"repetitions":1}
+diff --git a/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/FIXED16.json b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/FIXED16.json
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_completion_20261219/hia_q52_joint_mass_20261222/source_v1/FIXED16.json
+@@ -0,0 +1,194 @@
++{
++  "schema": "hepta.ndu.q52-four-mass.fixed16.v1",
++  "source_only": true,
++  "case_count": 16,
++  "expected_accepted": 8,
++  "expected_rejected": 8,
++  "Q": "4503599627370496",
++  "word_order": [
++    "q00",
++    "q10",
++    "q01",
++    "q11"
++  ],
++  "u64_wire": "canonical decimal strings; values are unsigned ABI scalars, not binary64",
++  "cases": [
++    {
++      "id": "Q01_all_zero",
++      "u64": [
++        "0",
++        "0",
++        "0",
++        "0"
++      ],
++      "expected": 0,
++      "reason": "sum=0"
++    },
++    {
++      "id": "Q02_vertex00",
++      "u64": [
++        "4503599627370496",
++        "0",
++        "0",
++        "0"
++      ],
++      "expected": 1,
++      "reason": "q00=Q"
++    },
++    {
++      "id": "Q03_vertex10",
++      "u64": [
++        "0",
++        "4503599627370496",
++        "0",
++        "0"
++      ],
++      "expected": 1,
++      "reason": "q10=Q"
++    },
++    {
++      "id": "Q04_vertex01",
++      "u64": [
++        "0",
++        "0",
++        "4503599627370496",
++        "0"
++      ],
++      "expected": 1,
++      "reason": "q01=Q"
++    },
++    {
++      "id": "Q05_vertex11",
++      "u64": [
++        "0",
++        "0",
++        "0",
++        "4503599627370496"
++      ],
++      "expected": 1,
++      "reason": "q11=Q"
++    },
++    {
++      "id": "Q06_uniform",
++      "u64": [
++        "1125899906842624",
++        "1125899906842624",
++        "1125899906842624",
++        "1125899906842624"
++      ],
++      "expected": 1,
++      "reason": "4*(Q/4)=Q"
++    },
++    {
++      "id": "Q07_three_units_tail",
++      "u64": [
++        "4503599627370493",
++        "1",
++        "1",
++        "1"
++      ],
++      "expected": 1,
++      "reason": "Q-3+1+1+1=Q"
++    },
++    {
++      "id": "Q08_three_units_head",
++      "u64": [
++        "1",
++        "1",
++        "1",
++        "4503599627370493"
++      ],
++      "expected": 1,
++      "reason": "1+1+1+Q-3=Q"
++    },
++    {
++      "id": "Q09_half_pair",
++      "u64": [
++        "2251799813685248",
++        "2251799813685248",
++        "0",
++        "0"
++      ],
++      "expected": 1,
++      "reason": "2*(Q/2)=Q"
++    },
++    {
++      "id": "Q10_missing_unit",
++      "u64": [
++        "4503599627370495",
++        "0",
++        "0",
++        "0"
++      ],
++      "expected": 0,
++      "reason": "sum=Q-1"
