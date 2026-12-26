@@ -38,13 +38,16 @@
 
 ## 可复核范围
 
-原 Rust 二进制摘要以 6aa52fc7 开头。此次恢复出的二进制为 27462735，不能用于声称旧版逐字节恢复。训练和闭环使用已锁的独立 Q24 递推，三项重建基线的权重摘要均与旧锁一致。另用[独立核对](native_probe.py)绑定新构建，重新训练全部七种方法并检查模型摘要。按反馈、熟悉、新词和步数分别去重的 132 个参考前缀中，共 8,448 个末步 Q24 分量及 1,848 个含保护决策都相同。学生在本环境首次偏离即停止，故教师前缀覆盖决策可达集合。该核对不保证其他分布或历史长度上的等价。
+原 Rust 二进制摘要以 6aa52fc7 开头。第一次恢复出的二进制为 27462735，二者分开核验。训练和闭环使用已锁的独立 Q24 递推，三项重建基线的权重摘要均与旧锁一致。另用[独立核对](native_probe.py)绑定新构建，重新训练全部七种方法并检查模型摘要。按反馈、熟悉、新词和步数分别去重的 132 个参考前缀中，共 8,448 个末步 Q24 分量及 1,848 个含保护决策都相同。学生在本环境首次偏离即停止，故教师前缀覆盖决策可达集合。该核对不保证其他分布或历史长度上的等价。
+
+随后[恢复原生版本](restore.py) 6aa52fc7。使用原始二进制重建模型并重新执行全部任务，除计时与后端名称外，[每个字段均与独立递推相同](restore.json)。下列命令的 NEW_ADAPTIVE 和 OLD_ADAPTIVE 分别指向上述两份程序。
 
 ~~~bash
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B -m neuro_joint.student_selective.train "$MINI_TREE"
 python3 -B -m neuro_joint.student_selective.live "$MINI_TREE"
-python3 -B -m neuro_joint.student_selective.native_probe "$MINI_TREE" "$CELL_BIN/adaptive"
+python3 -B -m neuro_joint.student_selective.native_probe "$MINI_TREE" "$NEW_ADAPTIVE"
+python3 -B -m neuro_joint.student_selective.restore "$MINI_TREE" "$OLD_ADAPTIVE"
 python3 -B -m unittest discover -s neuro_joint/student_selective -t .
 ~~~
 
