@@ -1,0 +1,195 @@
+--- a/prepare_minilm.py
++++ b/prepare_minilm.py
+@@ -1,4 +1,6 @@
+-"""Copy the fixed published Agentd workspace and original cache into one independent root."""
++"""Create the frozen MiniLM qualification tree/cache from the accepted Agentd copy.
++No Cargo, model, downloaded input, default profile refresh or AUTH is executed/written.
++"""
+ from pathlib import Path, PurePosixPath
+ from hashlib import sha1, sha256
+ import json
+@@ -6,15 +8,14 @@
+ import stat
+ import byte_inputs as bio
+ 
+-SOURCE_COMMIT = "eed3f9e1e63c775135294da4c539c4361befa3c0"
+-OLD_TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+-OLD_CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+-OLD_MANIFEST_ROOT = "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/cargo_home"
+-SOURCE_COUNT, SOURCE_BYTES = 10492, 110705193
++BASE_COMMIT = "eed3f9e1e63c775135294da4c539c4361befa3c0"
++SOURCE_COMMIT = "70d18433fd973274b3a679f0824e3dc73fff5df7"
++OLD_TREE = Path("/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/workspace")
++OLD_CACHE = Path("/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/cargo_home")
++ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v2")
++SOURCE_COUNT, SOURCE_BYTES = 10505, 110829486
++BASE_COUNT, BASE_BYTES = 10492, 110705193
+ CACHE_COUNT, CACHE_BYTES = 2268, 343508292
+-OMITTED = {"codex-rs/hepta-infer-worker-host/src/" + name for name in (
+-    "audio_owner_driver.rs", "audio_owner_driver_tests.rs", "audio_owner_io.rs",
+-    "audio_text_artifact.rs", "audio_text_completion.rs", "audio_text_completion_tests.rs")}
+ 
+ 
+ def pin(raw):
+@@ -79,8 +80,8 @@
+     return {"files": len(rows), "sha256": sha256(raw).hexdigest()}
+ 
+ 
+-def admit(plan, chunks, bundle_raw, old_tree, cache_manifest, pairs_raw, work, deadline):
+-    files = {}
++def admit(plan, chunks, bundle_raw, desired_tree, cache_manifest, lengths_raw, pairs_raw, work, deadline):
++    old_tree = {}
+     bio.require(len(chunks) == 4 and set(chunks) == set(plan["source_maps"]),
+                 "four_complete_source_map_parts")
+     for index, name in enumerate(sorted(chunks), 1):
+@@ -91,28 +92,47 @@
+         bio.require(set(part) == {"schema", "index", "parts", "source_commit", "files"} and
+                     part["schema"] == "hepta.agentd-neuron.qualification-source-map-part.v1" and
+                     part["index"] == index and part["parts"] == 4 and
+-                    part["source_commit"] == SOURCE_COMMIT and len(part["files"]) == 2623,
++                    part["source_commit"] == BASE_COMMIT and len(part["files"]) == 2623,
+                     "fixed_map_part_identity")
+         for row in part["files"]:
+             bio.check_time(deadline)
+             bio.require(set(row) == {"path", "mode", "bytes", "sha256", "blob_sha"} and
+                         row["mode"] in ("100644", "100755", "120000"), "source_member_shape")
+             relative(row["path"])
+-            bio.require(row["path"] not in files and type(row["bytes"]) is int and
++            bio.require(row["path"] not in old_tree and type(row["bytes"]) is int and
+                         0 <= row["bytes"] <= 2 * 1024 ** 2 and
+                         len(row["sha256"]) == 64 and len(row["blob_sha"]) == 40 and
+                         set(row["sha256"] + row["blob_sha"]) <= set("0123456789abcdef"),
+                         "unique_bounded_source_pin")
+-            files[row["path"]] = {k: row[k] for k in ("mode", "bytes", "sha256", "blob_sha")}
+-    bio.require(len(files) == SOURCE_COUNT and sum(p["bytes"] for p in files.values()) == SOURCE_BYTES and
+-                len(old_tree) == 10494 and sum(p["bytes"] for p in old_tree.values()) == 110737433 and
+-                set(old_tree) - set(files) == OMITTED, "complete_normal_tree_and_original_actual")
++            old_tree[row["path"]] = {k: row[k] for k in ("mode", "bytes", "sha256", "blob_sha")}
++    bio.require(len(old_tree) == BASE_COUNT and
++                sum(p["bytes"] for p in old_tree.values()) == BASE_BYTES,
++                "complete_published_Agentd_base")
++    bio.require(desired_tree["schema"] == "hepta.minilm.real-worker-tree.v1" and
++                desired_tree["base_commit"] == SOURCE_COMMIT and
++                desired_tree["root"] == str(ROOT / "checkout_v1") and
++                desired_tree["count"] == SOURCE_COUNT and desired_tree["bytes"] == SOURCE_BYTES,
++                "unchanged_frozen_MiniLM_tree")
++    wanted_tree = desired_tree["files"]
++    bio.require(len(wanted_tree) == SOURCE_COUNT and
++                sum(p["bytes"] for p in wanted_tree.values()) == SOURCE_BYTES and
++                not (set(old_tree) - set(wanted_tree)), "no_base_member_omitted")
++    files = {}
++    for name, wanted in wanted_tree.items():
++        relative(name)
++        bio.require(wanted["mode"] in ("100644", "100755", "120000") and
++                    type(wanted["bytes"]) is int and 0 <= wanted["bytes"] <= 2 << 20,
++                    "bounded_fixed_target_member")
++        if name in old_tree and all(wanted[k] == old_tree[name][k] for k in ("mode", "bytes", "blob_sha")):
++            files[name] = dict(old_tree[name])
++        else:
++            files[name] = dict(wanted)
+     bio.require(pin(bundle_raw) == plan["source_bundle"], "fixed_full_published_source_bundle")
+     bundle = json.loads(bundle_raw)
+     bio.require(set(bundle) == {"schema", "source_commit", "files"} and
+-                bundle["schema"] == "hepta.agentd-neuron.qualification-source-bundle.v1" and
+-                bundle["source_commit"] == SOURCE_COMMIT and len(bundle["files"]) == 11,
+-                "eleven_exact_published_files")
++                bundle["schema"] == "hepta.minilm.qualification-source-delta.v1" and
++                bundle["source_commit"] == SOURCE_COMMIT and len(bundle["files"]) == 17,
++                "seventeen_exact_frozen_files")
+     members = {}
+     for row in bundle["files"]:
+         bio.check_time(deadline)
+@@ -122,6 +142,9 @@
+                     "one_utf8_published_member")
+         raw = row["content"].encode("utf-8")
+         wanted = files[row["path"]]
++        bio.require(row["bytes"] == wanted["bytes"] and row["mode"] == wanted["mode"],
++                    "frozen_overlay_member_shape")
++        wanted["sha256"] = row["sha256"]
+         bio.require(pin(raw) == {k: wanted[k] for k in ("bytes", "sha256")} and
+                     bio.blob_id(raw) == wanted["blob_sha"] == row["blob_sha"] and
+                     {k: row[k] for k in ("mode", "bytes", "sha256")} ==
+@@ -129,17 +152,33 @@
+                     "published_full_source_bytes_and_Git_blob")
+         members[row["path"]] = raw
+     bio.require(sorted(members) == plan["bundle_paths"] and
+-                sum(len(raw) for raw in members.values()) == 157388, "exact_bundle_projection")
++                sum(len(raw) for raw in members.values()) == 178333, "exact_bundle_projection")
+     for name, wanted in files.items():
+         if name not in members:
+             bio.require(name in old_tree and {k: wanted[k] for k in ("mode", "bytes", "sha256")} ==
+-                        old_tree[name], "unmodified_actual_source_has_same_complete_pin")
+-    bio.require(cache_manifest["schema"] == "ndu.worker.fixed-cache-files.v1" and
+-                cache_manifest["cache_root"] == OLD_MANIFEST_ROOT and
+-                len(cache_manifest["files"]) == CACHE_COUNT and
+-                sum(p["bytes"] for p in cache_manifest["files"].values()) == CACHE_BYTES,
++                        {k: old_tree[name][k] for k in ("mode", "bytes", "sha256")},
++                        "unmodified_actual_source_has_same_complete_pin")
++    bio.require(cache_manifest["schema"] == "hepta.minilm.fixed-cargo-cache.v1" and
++                cache_manifest["root"] == str(ROOT / "cargo_home") and
++                cache_manifest["count"] == CACHE_COUNT and cache_manifest["total_bytes"] == CACHE_BYTES and
++                len(cache_manifest["files"]) == CACHE_COUNT,
+                 "original_2268_cache_manifest")
+-    cache_files = cache_manifest["files"]
++    bio.require(pin(lengths_raw) == plan["inputs"]["CACHE_LENGTHS.actual.json"],
++                "complete_saved_cache_length_projection")
++    lengths = json.loads(lengths_raw)
++    bio.require(lengths["schema"] == "hepta.minilm.original-cache-complete-lengths.v1" and
++                lengths["publication"] == "4f9d3ab5a93027bcc8c20094d8726b2d13cd2ba8" and
++                lengths["preparation"] == plan["cache_length_origin"] and
++                lengths["preparation_complete"] is True and lengths["whole_build_passed"] is False,
++                "prepared_bytes_do_not_change_failed_build")
++    cache_files = lengths["files"]
++    bio.require(set(cache_files) == set(cache_manifest["files"]) and
++                sum(p["bytes"] for p in cache_files.values()) == CACHE_BYTES,
++                "all_2268_actual_lengths_and_original_total")
++    for name, original in cache_manifest["files"].items():
++        bio.require(cache_files[name]["sha256"] == original["sha256"] and
++                    (original["bytes"] is None or cache_files[name]["bytes"] == original["bytes"]),
++                    "original_cache_SHA_and_every_known_length_unchanged")
+     for name, spec in cache_files.items():
+         relative(name, cache=True)
+         bio.require(set(spec) == {"bytes", "sha256"} and type(spec["bytes"]) is int and
+@@ -153,7 +192,10 @@
+                 "only_original_ten_pack_alias_pairs")
+     pairs = {p["primary"]: p["alias"] for p in pair_rows}
+     work["source_admission_complete"] = True
+-    return files, members, cache_files, pairs
++    bio.require(len(set(files) - set(old_tree)) == 13 and
++                len(set(members) & set(old_tree)) == 4 and len(files) - len(members) == 10488,
++                "exact_four_replacements_thirteen_additions")
++    return files, members, old_tree, cache_files, pairs
+ 
+ 
+ class BlobSink:
+@@ -171,8 +213,8 @@
+     directory(dest.parent, output, work)
+     row = {"relative": dest.relative_to(output).as_posix(), "pin": expected, "complete": False}
+     work["writes"].append(row)
+-    bio.require(len(work["writes"]) <= 12760, "fixed_copy_write_count")
+-    stream, primary = dest.open("xb"), None
++    bio.require(len(work["writes"]) <= 12796, "fixed_copy_write_count")
++    stream, primary = os.fdopen(os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), "wb"), None
+     sink = BlobSink(stream, expected["bytes"]) if git is not None else stream
+     try:
+         actual, _, _ = bio.read_file(old, deadline, expected["bytes"], dest=sink, single=single)
+@@ -223,23 +265,24 @@
+ def prepare(files, members, cache_files, pairs, old_tree, cache_before, output, work, deadline):
+     bio.require(work["source_admission_complete"] is True and cache_before["complete"] is True,
+                 "all_fixed_inputs_admitted_before_copy")
+-    bio.tree_identities(OLD_TREE, old_tree, deadline)
+-    work["old_tree_before"] = metadata_digest(OLD_TREE, old_tree, deadline)
+-    for child in ("workspace", "cargo_home", "target", "tmp"):
++    bio.require(output == ROOT and work["old_tree_before"] is not None and
++                metadata_digest(OLD_TREE, old_tree, deadline) == work["old_tree_before"],
++                "preflight_all_base_bytes_before_payload_writes")
++    for child in ("checkout_v1", "cargo_home"):
+         (output / child).mkdir(mode=0o700)
+         work["directories_created"] += 1
+         sync_dir(output)
+-    workspace, cache = output / "workspace", output / "cargo_home"
++    workspace, cache = output / "checkout_v1", output / "cargo_home"
+     for name, spec in files.items():
+         bio.check_time(deadline)
+-        work["active"] = "workspace/" + name
++        work["active"] = "checkout_v1/" + name
