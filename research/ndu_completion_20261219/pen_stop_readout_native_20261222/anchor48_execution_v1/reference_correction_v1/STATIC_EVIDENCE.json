@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.anchor48.reference-correction-static-evidence.v1",
+  "method": "Static source and saved byte/index checks only; no model/head/fit/exp execution",
+  "checks": [
+    {
+      "name": "full_teacher06_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "teacher80_global480_559",
+      "passed": true
+    },
+    {
+      "name": "actual_source_before_pen_stop_readout.py",
+      "passed": true
+    },
+    {
+      "name": "actual_source_after_pen_stop_readout.py",
+      "passed": true
+    },
+    {
+      "name": "actual_source_before_pen_stop_readout_saved.py",
+      "passed": true
+    },
+    {
+      "name": "actual_source_after_pen_stop_readout_saved.py",
+      "passed": true
+    },
+    {
+      "name": "head_fit_A",
+      "passed": true
+    },
+    {
+      "name": "risk_fit_B",
+      "passed": true
+    },
+    {
+      "name": "all_1536_fit_local_records",
+      "passed": true
+    },
+    {
+      "name": "old_reference_left_words_equal_local0",
+      "passed": true
+    },
+    {
+      "name": "old_reference_declares_pair0",
+      "passed": true
+    },
+    {
+      "name": "head_body_no_arithmetic_delta",
+      "passed": true
+    },
+    {
+      "name": "actual_native_source_pin",
+      "passed": true
+    },
+    {
+      "name": "actual_native_source_after_pin",
+      "passed": true
+    },
+    {
+      "name": "pair256_original_input",
+      "passed": true
+    },
+    {
+      "name": "raw_teacher_row512",
+      "passed": true
+    },
+    {
+      "name": "raw_teacher_row513",
+      "passed": true
+    },
+    {
+      "name": "reference_left_saved_words_unchanged",
+      "passed": true
+    },
+    {
+      "name": "reference_right_original_paid_logits",
+      "passed": true
+    },
+    {
+      "name": "reference_classes",
+      "passed": true
+    }
+  ],
+  "reference": {
+    "name": "SAVED_PARITY_PAIR256.json",
+    "blob_sha": "b4d51e3954405503f0f40702509efd381f8a2594",
+    "bytes": 6914,
+    "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2"
+  },
+  "old_actual_preserved": {
+    "publication": "a7e334f447bd28407181782083f82fdbb6dc918e",
+    "exit_code": 1,
+    "quality_passed": false
+  },
+  "teacher06": {
+    "blob": "4d2bbc2c067265c6ac46569a0465cb2a161ef2ba",
+    "bytes": 767790,
+    "sha256": "dd7b4d8acbae313e2b34f3048b0e7813d386a2ef70ba781c3833609649ec32a0",
+    "lines": 80,
+    "indices": [
+      480,
+      559
+    ],
+    "row512_equal": true,
+    "row513_equal": true
+  },
+  "native_head_body": {
+    "receiver_and_indentation_only": true,
+    "normalized_characters": 1636,
+    "actual_source_path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs",
+    "pin": {
+      "bytes": 19560,
+      "sha256": "f4ddac34ff9119ab5eb87a7d2114bc407886069b86364fd5994eec5babd5fa3a"
+    }
+  },
+  "correction_candidate_not_executed": true
+}
