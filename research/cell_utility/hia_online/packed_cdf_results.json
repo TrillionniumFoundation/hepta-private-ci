@@ -1,0 +1,536 @@
+{
+  "identity": {
+    "build": {
+      "artifact_bytes": 21352,
+      "artifact_sha256": "e556c2a2682592dbe02155627c02de921ff33af8de2adef51bd351476e4fefff",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "060bf3e1ccdc80e2080312e658487b8a15e8f7944f77c681f3607402bd7212cf",
+      "core_sha256": "0df06ed20bfb070ad6743bc51d6cf1d6eafcfaf78f74a57f6be34e92c72b219d",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "6b9d48354c1e59dff399b2d0447de86085b18df8f9f7d05b292e6a4b2b85a118",
+      "python_emitter_used": false
+    },
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "source": "e5ca078b2eaa7dddfd0bf3546d606c3c7ad9f79dc53bd3782ff946041267a1b9"
+  },
+  "panels": {
+    "airline_claude": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.2817850245091638,
+      "queries": {
+        "batches": 10,
+        "bytes_in": 2558036,
+        "bytes_out": 188085,
+        "rows": 37617
+      },
+      "targets": 236462,
+      "tickets": 32896
+    },
+    "airline_gpt": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.1708487172374211,
+      "queries": {
+        "batches": 7,
+        "bytes_in": 1714812,
+        "bytes_out": 126085,
+        "rows": 25217
+      },
+      "targets": 156868,
+      "tickets": 32896
+    },
+    "airline_o4": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.9980286702669794,
+      "queries": {
+        "batches": 8,
+        "bytes_in": 2157704,
+        "bytes_out": 158650,
+        "rows": 31730
+      },
+      "targets": 123944,
+      "tickets": 32896
+    },
+    "dev": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.1980988602169103,
+      "queries": {
+        "batches": 33,
+        "bytes_in": 8918940,
+        "bytes_out": 655785,
+        "rows": 131157
+      },
+      "targets": 1449719,
+      "tickets": 32896
+    },
+    "retail_claude": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.1521666472969183,
+      "queries": {
+        "batches": 14,
+        "bytes_in": 3665040,
+        "bytes_out": 269480,
+        "rows": 53896
+      },
+      "targets": 482035,
+      "tickets": 32896
+    },
+    "retail_gpt": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.0907542684172786,
+      "queries": {
+        "batches": 10,
+        "bytes_in": 2727016,
+        "bytes_out": 200510,
+        "rows": 40102
+      },
+      "targets": 374178,
+      "tickets": 32896
+    },
+    "retail_o4": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.905999913757567,
+      "queries": {
+        "batches": 14,
+        "bytes_in": 3892228,
+        "bytes_out": 286185,
+        "rows": 57237
+      },
+      "targets": 345223,
+      "tickets": 32896
+    },
+    "test": {
+      "alphabet": {
+        "batches": 5,
+        "bytes_in": 1118504,
+        "bytes_out": 82240,
+        "rows": 16448
+      },
+      "loss": 1.3910324496539053,
+      "queries": {
+        "batches": 42,
+        "bytes_in": 11507296,
+        "bytes_out": 846100,
+        "rows": 169220
+      },
+      "targets": 2627226,
+      "tickets": 32896
+    }
+  },
+  "runs_ns": [
+    {
+      "compiler": 367793488,
+      "panels": {
+        "airline_claude": {
+          "alphabet": {
+            "native": 34461921,
+            "pack": 16836259,
+            "reference": 304361005,
+            "worker": 392449137
+          },
+          "queries": {
+            "native": 54581393,
+            "pack": 51212231,
+            "reference": 356876217,
+            "worker": 448390356
+          }
+        },
+        "airline_gpt": {
+          "alphabet": {
+            "native": 20035185,
+            "pack": 14024169,
+            "reference": 186168608,
+            "worker": 335440019
+          },
+          "queries": {
+            "native": 56590121,
+            "pack": 43360431,
+            "reference": 488728126,
+            "worker": 688113736
+          }
+        },
+        "airline_o4": {
+          "alphabet": {
+            "native": 33035566,
+            "pack": 16972014,
+            "reference": 176345730,
+            "worker": 356252353
+          },
+          "queries": {
+            "native": 39446316,
+            "pack": 57154793,
+            "reference": 434518920,
+            "worker": 247951888
+          }
+        },
+        "dev": {
+          "alphabet": {
+            "native": 31740076,
+            "pack": 18264959,
+            "reference": 193220265,
+            "worker": 243206574
+          },
+          "queries": {
+            "native": 231386102,
+            "pack": 254329990,
+            "reference": 1838635834,
+            "worker": 1721256104
+          }
+        },
+        "retail_claude": {
+          "alphabet": {
+            "native": 22025442,
+            "pack": 14912852,
+            "reference": 157725137,
+            "worker": 198414834
+          },
+          "queries": {
+            "native": 103108281,
+            "pack": 80146690,
+            "reference": 634904076,
+            "worker": 665670206
+          }
+        },
+        "retail_gpt": {
+          "alphabet": {
+            "native": 24535899,
+            "pack": 27323722,
+            "reference": 197736835,
+            "worker": 205650470
+          },
+          "queries": {
+            "native": 56542628,
+            "pack": 53640352,
+            "reference": 481112259,
+            "worker": 485347240
+          }
+        },
+        "retail_o4": {
+          "alphabet": {
+            "native": 36412456,
+            "pack": 67769490,
+            "reference": 512449769,
+            "worker": 526108452
+          },
+          "queries": {
+            "native": 294705562,
+            "pack": 141793606,
+            "reference": 1461557073,
+            "worker": 1473851524
+          }
+        },
+        "test": {
+          "alphabet": {
+            "native": 39058810,
+            "pack": 18517631,
+            "reference": 219246443,
+            "worker": 330772421
+          },
+          "queries": {
+            "native": 292282279,
+            "pack": 264387014,
+            "reference": 2550700093,
+            "worker": 2439172714
+          }
+        }
+      }
+    },
+    {
+      "compiler": 215005432,
+      "panels": {
+        "airline_claude": {
+          "alphabet": {
+            "native": 15644210,
+            "pack": 11522734,
+            "reference": 153578154,
+            "worker": 182694399
+          },
+          "queries": {
+            "native": 47356396,
+            "pack": 52931878,
+            "reference": 492216837,
+            "worker": 351637064
+          }
+        },
+        "airline_gpt": {
+          "alphabet": {
+            "native": 66985368,
+            "pack": 21864380,
+            "reference": 241222668,
+            "worker": 521986226
+          },
+          "queries": {
+            "native": 45154356,
+            "pack": 31592195,
+            "reference": 297986757,
+            "worker": 434108557
+          }
+        },
+        "airline_o4": {
+          "alphabet": {
+            "native": 24461487,
+            "pack": 14136820,
+            "reference": 194326134,
+            "worker": 262033603
+          },
+          "queries": {
+            "native": 39683517,
+            "pack": 51734695,
+            "reference": 335988978,
+            "worker": 273447587
+          }
+        },
+        "dev": {
+          "alphabet": {
+            "native": 40744088,
+            "pack": 30441840,
+            "reference": 589529859,
+            "worker": 386635610
+          },
+          "queries": {
+            "native": 197434359,
+            "pack": 173342544,
+            "reference": 1773590151,
+            "worker": 1265448379
+          }
+        },
+        "retail_claude": {
+          "alphabet": {
+            "native": 22830926,
+            "pack": 16650442,
+            "reference": 231714086,
+            "worker": 248918520
+          },
+          "queries": {
+            "native": 131012013,
+            "pack": 76253128,
+            "reference": 679389128,
+            "worker": 1285240022
+          }
+        },
+        "retail_gpt": {
+          "alphabet": {
+            "native": 39823855,
+            "pack": 19053655,
+            "reference": 166249152,
+            "worker": 247913652
+          },
+          "queries": {
+            "native": 71316566,
+            "pack": 58978255,
+            "reference": 818995170,
+            "worker": 688101467
+          }
+        },
+        "retail_o4": {
+          "alphabet": {
+            "native": 16505002,
+            "pack": 15311413,
+            "reference": 142536384,
+            "worker": 160836485
+          },
+          "queries": {
+            "native": 86026694,
+            "pack": 90200393,
+            "reference": 869810849,
+            "worker": 556056698
+          }
+        },
+        "test": {
+          "alphabet": {
+            "native": 15122983,
+            "pack": 17716264,
+            "reference": 134546119,
+            "worker": 144309901
+          },
+          "queries": {
+            "native": 177742680,
+            "pack": 221982784,
+            "reference": 2026453295,
+            "worker": 1584762363
+          }
+        }
+      }
+    },
+    {
+      "compiler": 149771317,
+      "panels": {
+        "airline_claude": {
+          "alphabet": {
+            "native": 23738156,
+            "pack": 11895582,
+            "reference": 115853223,
+            "worker": 196455447
+          },
+          "queries": {
+            "native": 37760222,
+            "pack": 117483578,
+            "reference": 692719208,
+            "worker": 318797590
+          }
+        },
+        "airline_gpt": {
+          "alphabet": {
+            "native": 18817455,
+            "pack": 13072271,
+            "reference": 119318491,
+            "worker": 150228061
+          },
+          "queries": {
+            "native": 25044546,
+            "pack": 37947660,
+            "reference": 203491632,
+            "worker": 183670681
+          }
+        },
+        "airline_o4": {
+          "alphabet": {
+            "native": 21311926,
+            "pack": 10644321,
+            "reference": 98180527,
+            "worker": 183950444
+          },
+          "queries": {
+            "native": 35585704,
+            "pack": 34944905,
+            "reference": 204084460,
+            "worker": 203951830
+          }
+        },
+        "dev": {
+          "alphabet": {
+            "native": 14885133,
+            "pack": 13266957,
+            "reference": 136749173,
+            "worker": 159784579
+          },
+          "queries": {
+            "native": 132371510,
+            "pack": 156647535,
+            "reference": 1373925260,
+            "worker": 949159072
+          }
+        },
+        "retail_claude": {
+          "alphabet": {
+            "native": 22281846,
+            "pack": 34417035,
+            "reference": 151190247,
+            "worker": 203245644
+          },
+          "queries": {
+            "native": 63459011,
+            "pack": 113530772,
+            "reference": 600267812,
+            "worker": 786450575
+          }
+        },
+        "retail_gpt": {
+          "alphabet": {
+            "native": 23423953,
+            "pack": 14805150,
+            "reference": 127216046,
+            "worker": 209972511
+          },
+          "queries": {
+            "native": 51037138,
+            "pack": 62970010,
+            "reference": 399325852,
+            "worker": 653116482
+          }
+        },
+        "retail_o4": {
+          "alphabet": {
+            "native": 21690413,
+            "pack": 22779154,
+            "reference": 189350131,
+            "worker": 307869270
+          },
+          "queries": {
+            "native": 105073218,
+            "pack": 98338446,
+            "reference": 606936245,
+            "worker": 944340691
+          }
+        },
+        "test": {
+          "alphabet": {
+            "native": 19977456,
+            "pack": 16503920,
+            "reference": 213813389,
+            "worker": 219559886
+          },
+          "queries": {
+            "native": 213434708,
+            "pack": 515762727,
+            "reference": 1711566468,
+            "worker": 1418742710
+          }
+        }
+      }
+    }
+  ],
+  "smoke": {
+    "after": 103,
+    "base": 103,
+    "before": 103,
+    "cap": 101,
+    "count": 103,
+    "empty": 101,
+    "empty_left": 103,
+    "empty_support": 103,
+    "extra": 103,
+    "full_support": 103,
+    "left_missing": 103,
+    "limit": 103,
+    "long": 101,
+    "magic": 102,
+    "overflow": 103,
+    "prefix": 103,
+    "reserved": 103,
+    "right_mass": 103,
+    "rows": 102,
+    "short": 101,
+    "suffix": 103,
+    "symbol": 103,
+    "top": 103,
+    "underflow": 103,
+    "valid": 0
+  }
+}

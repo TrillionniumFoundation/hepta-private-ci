@@ -85,13 +85,13 @@ def examples():
 
 
 @contextmanager
-def build(chain,toolchain,compiler,*,continuation=False,cumulative=False):
+def build(chain,toolchain,compiler,*,continuation=False,cumulative=False,adjacent=False):
     sys.path.insert(0,str(chain/"qualification/trajectory-useful-learning"))
     import hia_residual_probe as loader
     import hia_full_residual_probe as probe
     _,cc,meta = loader.pinned_source(chain,toolchain.resolve(),compiler)
-    require(not (cumulative and continuation),"choose one native head")
-    name = ("cumulative.hepta" if cumulative else
+    require(sum((cumulative,continuation,adjacent))<=1,"choose one native head")
+    name = ("packed_cdf.hepta" if adjacent else "cumulative.hepta" if cumulative else
             "continuation.hepta" if continuation else "sparse.hepta")
     src = '\n'.join([(HERE/name).read_text(),fixed("hr_read","readbuf"),
                      fixed("write32","mutbuf")]).encode()
@@ -113,6 +113,9 @@ def build(chain,toolchain,compiler,*,continuation=False,cumulative=False):
             records = []
             for (k,(wire,cap,status,expect)),out in zip(cases.items(),reply["cases"],strict=True):
                 want = expect.astype("<i8").tobytes() if expect is not None else b""
+                if adjacent and expect is not None:
+                    require(np.all((expect>0)&(expect<(1<<40))),"interval width")
+                    want = b"".join(int(x).to_bytes(5,"little") for x in expect)
                 require(out["name"]==k and out["abi_status"]==0 and out["status"]==status,
                         f"status {k}: {out['status']}")
                 require(len(want)<=cap and bytes.fromhex(out["output_hex"])==want.ljust(cap,b"\xa5")
