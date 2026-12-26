@@ -3665,4 +3665,226 @@ mod tests {
         assert_eq!(reopened.event_count, event_count);
         assert_eq!(reopened.run, terminal.run);
     }
+
+    #[derive(Clone, Copy)]
+    enum OriginalOwnerObservation {
+        Recorded,
+        NotObserved,
+        Failure(&'static str),
+        Forbidden,
+    }
+
+    struct OriginalRecoveryFixture {
+        recorded: RecordedCompletionFixture,
+        canary: OriginalOwnerObservation,
+        retirement: OriginalOwnerObservation,
+    }
+
+    impl CellSplitAutomationExecutorV1 for OriginalRecoveryFixture {
+        type Error = &'static str;
+
+        fn observation_owner_id(&self) -> &StableId {
+            self.recorded.observation_owner_id()
+        }
+
+        fn observe_evaluation(
+            &mut self,
+            request: &CellSplitEffectRequestV1,
+            split: &CellSplitV1,
+        ) -> Result<
+            CellSplitEffectObservationV1<CellSplitLongHorizonEvaluationReceiptV1>,
+            Self::Error,
+        > {
+            self.recorded.observe_evaluation(request, split)
+        }
+
+        fn observe_canary(
+            &mut self,
+            request: &CellSplitEffectRequestV1,
+            split: &CellSplitV1,
+        ) -> Result<CellSplitEffectObservationV1<CellSplitCanaryReceiptV1>, Self::Error> {
+            match self.canary {
+                OriginalOwnerObservation::Recorded => self.recorded.observe_canary(request, split),
+                OriginalOwnerObservation::NotObserved => {
+                    Ok(CellSplitEffectObservationV1::NotObserved)
+                }
+                OriginalOwnerObservation::Failure(message) => Err(message),
+                OriginalOwnerObservation::Forbidden => panic!("canary must not be observed"),
+            }
+        }
+
+        fn observe_retirement(
+            &mut self,
+            request: &CellSplitEffectRequestV1,
+            split: &CellSplitV1,
+        ) -> Result<CellSplitEffectObservationV1<CellSplitRetirementReceiptV1>, Self::Error> {
+            match self.retirement {
+                OriginalOwnerObservation::Recorded => self.recorded.observe_retirement(request, split),
+                OriginalOwnerObservation::NotObserved => {
+                    Ok(CellSplitEffectObservationV1::NotObserved)
+                }
+                OriginalOwnerObservation::Failure(message) => Err(message),
+                OriginalOwnerObservation::Forbidden => {
+                    panic!("must not retire without canary receipt")
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn automation_rejects_wrong_retirement_tombstone_receipt() {
+        let split = split();
+        let receipt = proposal(&split);
+        let (_, mut observations) = retained_observation_fixture(&split, &receipt);
+        observations.retirement.value.tombstone_digest = digest(34);
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        assert!(matches!(
+            run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut observations),
+            Err(CellSplitAutomationErrorV1::Binding("retirement completion plan"))
+        ));
+        let journal = owner.load(&split.split_id).expect("load").expect("journal");
+        assert_eq!(journal.current_state, CellSplitLifecycleStateV1::Retained);
+    }
+
+    #[test]
+    fn retirement_failure_cannot_mint_a_rollback_receipt() {
+        let split = split();
+        let receipt = proposal(&split);
+        let (_, recorded) = retained_observation_fixture(&split, &receipt);
+        let mut observations = OriginalRecoveryFixture {
+            recorded,
+            canary: OriginalOwnerObservation::Recorded,
+            retirement: OriginalOwnerObservation::Failure("provider outcome unknown"),
+        };
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        assert!(matches!(
+            run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut observations),
+            Err(CellSplitAutomationErrorV1::Executor(message))
+                if message.contains("provider outcome unknown")
+        ));
+        let journal = owner.load(&split.split_id).expect("load").expect("journal");
+        assert_eq!(journal.current_state, CellSplitLifecycleStateV1::Retained);
+        assert_eq!(journal.events.len(), 4);
+    }
+
+    #[test]
+    fn reopened_retirement_reconciles_only_a_real_matching_tombstone() {
+        let split = split();
+        let proposal = proposal(&split);
+        let (retained, recorded) = retained_observation_fixture(&split, &proposal);
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        owner.commit(&retained).expect("durable retained frontier");
+        let mut observations = OriginalRecoveryFixture {
+            recorded,
+            canary: OriginalOwnerObservation::Recorded,
+            retirement: OriginalOwnerObservation::NotObserved,
+        };
+        let unchanged =
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations)
+                .expect("unobserved retirement");
+        assert_eq!(unchanged.state, CellSplitLifecycleStateV1::Retained);
+        assert!(matches!(
+            unchanged.awaiting_owner,
+            Some((_, CellSplitObservationStateV1::NotObserved))
+        ));
+        assert_eq!(owner.load(&split.split_id).expect("unchanged"), Some(retained));
+        observations.retirement = OriginalOwnerObservation::Recorded;
+        observations.recorded.retirement.value.tombstone_digest = digest(34);
+        assert!(matches!(
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations),
+            Err(CellSplitAutomationErrorV1::Binding("retirement completion plan"))
+        ));
+        observations.recorded.retirement.value.tombstone_digest =
+            split.retirement.tombstone_digest;
+        let recovered =
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations)
+                .expect("matching recorded retirement");
+        assert_eq!(recovered.state, CellSplitLifecycleStateV1::Retired);
+        assert_eq!(
+            owner.load(&split.split_id).expect("load").expect("journal").events.len(),
+            5
+        );
+    }
+
+    #[test]
+    fn pending_canary_reconciles_from_original_owner_without_replaying_any_effect() {
+        let split = split();
+        let proposal = proposal(&split);
+        let (retained, recorded) = retained_observation_fixture(&split, &proposal);
+        let pending = CellSplitLifecycleJournalV1::replay(
+            split.split_id.clone(),
+            retained.events[..3].to_vec(),
+        )
+        .expect("original pending canary frontier");
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        owner.commit(&pending).expect("durable pending frontier");
+        let mut observations = OriginalRecoveryFixture {
+            recorded,
+            canary: OriginalOwnerObservation::NotObserved,
+            retirement: OriginalOwnerObservation::Forbidden,
+        };
+        let unchanged =
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations)
+                .expect("unobserved canary remains pending");
+        assert_eq!(unchanged.state, CellSplitLifecycleStateV1::CanaryRunning);
+        assert!(matches!(
+            unchanged.awaiting_owner,
+            Some((_, CellSplitObservationStateV1::NotObserved))
+        ));
+        assert_eq!(
+            owner.load(&split.split_id).expect("load").expect("journal").current_state,
+            CellSplitLifecycleStateV1::CanaryRunning
+        );
+        observations.canary = OriginalOwnerObservation::Recorded;
+        observations.retirement = OriginalOwnerObservation::Recorded;
+        assert_eq!(
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations)
+                .expect("recover retained owner records")
+                .state,
+            CellSplitLifecycleStateV1::Retired
+        );
+    }
+
+    #[test]
+    fn accepted_evaluation_restarts_from_durable_receipt_without_reevaluation() {
+        let split = split();
+        let proposal = proposal(&split);
+        let (retained, mut observations) = retained_observation_fixture(&split, &proposal);
+        let accepted = CellSplitLifecycleJournalV1::replay(
+            split.split_id.clone(),
+            retained.events[..2].to_vec(),
+        )
+        .expect("original accepted evaluation frontier");
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        owner.commit(&accepted).expect("durable evaluation");
+        assert_eq!(
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations)
+                .expect("recover retained owner records")
+                .state,
+            CellSplitLifecycleStateV1::Retired
+        );
+        assert_eq!(observations.observations, [1; 3]);
+    }
+
+    #[test]
+    fn ambiguous_canary_keeps_pending_frontier_instead_of_fabricating_quarantine() {
+        let split = split();
+        let proposal = proposal(&split);
+        let (_, recorded) = retained_observation_fixture(&split, &proposal);
+        let mut observations = OriginalRecoveryFixture {
+            recorded,
+            canary: OriginalOwnerObservation::Failure("ACK lost"),
+            retirement: OriginalOwnerObservation::Forbidden,
+        };
+        let mut owner = CellSplitInMemoryJournalOwnerV1::default();
+        assert!(matches!(
+            run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut observations),
+            Err(CellSplitAutomationErrorV1::Executor(message))
+                if message.contains("ACK lost")
+        ));
+        assert_eq!(
+            owner.load(&split.split_id).expect("load").expect("journal").current_state,
+            CellSplitLifecycleStateV1::CanaryRunning
+        );
+    }
 }
