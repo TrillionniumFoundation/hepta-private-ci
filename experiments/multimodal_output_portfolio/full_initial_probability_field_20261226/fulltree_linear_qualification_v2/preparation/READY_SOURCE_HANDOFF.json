@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.initial-law.fulltree-source-handoff.v2",
+  "scope": "Source-only 9 dynamic + 1 static continuous linear critic; zero numerical execution",
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2",
+  "proposed_git_prefix": "experiments/multimodal_output_portfolio/full_initial_probability_field_20261226/fulltree_linear_qualification_v2",
+  "complete_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2.SOURCE_PACKET.json",
+    "bytes": 316133,
+    "sha256": "d156f017bbcecaf239fee63d12ffbbbffadae9e137e8e8fa98327ccdda0dcd25"
+  },
+  "science_manifest_sha256": "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
+  "executor_manifest_sha256": "7132846db0b2c5446042820d32804a531c5e4e1107602919beea9ad09db3ce2c",
+  "source_members": 40,
+  "executor_members": 7,
+  "unchanged_predecessor": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v1.SOURCE_PACKET.json",
+    "bytes": 312880,
+    "sha256": "347a8f4b996c07c46f8be769a9cbda9f4193a0bef11b1c54d4448140c92fa3b9"
+  },
+  "predecessor_science_runs": 0,
+  "delta_members": {
+    "science": [
+      "ift_parameters.py",
+      "qualify_initial_fulltree.py",
+      "PROTOCOL.json",
+      "run_initial_fulltree.py",
+      "ift_success.py",
+      "COUNT_CONTRACT.json",
+      "SCOPE_ZH.md",
+      "SOURCE_MANIFEST.json"
+    ],
+    "executor": [
+      "ift_success.py",
+      "execute_initial_fulltree.py",
+      "EXECUTION_PLAN.json",
+      "EXECUTOR_MANIFEST.json"
+    ]
+  },
+  "static": {
+    "job_id": "1a2b3e8d104-d253-336b7",
+    "actual_exit_code": 0,
+    "normal_complete": true,
+    "normal_durable": true,
+    "stdout_bytes": 703,
+    "stderr_bytes": 0,
+    "ast_compile_count": 38,
+    "numerical_imports": 0,
+    "models": 0,
+    "input_array_reads": 0,
+    "original_controls": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/preparation/NORMAL_STATIC_CONTROL.original.json",
+      "bytes": 35512,
+      "sha256": "59c8d54e178c4cf7e17772442625a88b2dd0e098a508c74adf427783c660b2bf"
+    },
+    "files": [
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/preparation/STATIC_RECEIPT.json",
+        "bytes": 703,
+        "sha256": "9981ab6774ae753bc6c57764cbf66845211cd23525f754989bf067cd2820db91"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/preparation/STATIC_RESULT.json",
+        "bytes": 12592,
+        "sha256": "3e75372bd0a32f63dbb4ba89d3ca0aae2f164aaadd07c8dbf768aa80f0d9d115"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/preparation/DELTA.json",
+        "bytes": 3114,
+        "sha256": "4a5b205edccdca59a107edf64c07a89b766b36aeb3716ab79b71175f70e16e57"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/preparation/V1_TO_V2.patch",
+        "bytes": 58108,
+        "sha256": "c335fcf22dd7572c347aa2c4d9b129ef88bd70c9edd9bf5eca38854d5337ccc9"
+      }
+    ],
+    "archive": {
+      "all_member_sha_crc_eof": true,
+      "bytes": 704378,
+      "members": 55,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2.static.original.zip",
+      "sha256": "9a1881645312af433a5b02ebca1e1229feff034ba4127097a04707da4dc2274b"
+    }
+  },
+  "matrix": {
+    "parameter_blocks": 22,
+    "parameter_words": 2056135,
+    "real_train_rows": 2,
+    "directions": [
+      "all_22_blocks_and_embedding_joint",
+      "embedding_only"
+    ],
+    "steps": [
+      "2^-13",
+      "2^-14"
+    ],
+    "dynamic_trees": 9,
+    "static_trees": 1,
+    "finite_difference_comparisons": 4,
+    "tree_VJP": 2,
+    "identity_refusals": 2,
+    "old_tariff_refusals": 4,
+    "successful_calls": 3868,
+    "expected_failed_calls": 4,
+    "captures": 4907,
+    "events": 3903,
+    "frames": 8810,
+    "typed_readbacks": 16,
+    "actual_counts_yet_observed": false
+  },
+  "resources": {
+    "work_seconds": 600,
+    "child_timeout_seconds": 780,
+    "normal_timeout_seconds": 900,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 4294967296,
+    "nice": 15,
+    "child_address_space_bytes": 3221225472,
+    "child_cpu_seconds": 450,
+    "recorder_raw_cap_bytes": 1073741824,
+    "science_zip_cap_bytes": 1610612736,
+    "outer_zip_cap_bytes": 3221225472,
+    "minimum_free_disk_bytes": 6442450944,
+    "per_frame_cap_bytes": 67108863,
+    "capture_cap": 32768,
+    "frame_cap": 200000
+  },
+  "storage_scope_clarification": {
+    "array_shape_allocation_bytes": 644516016,
+    "metadata_planning_reserve_bytes": 201326592,
+    "planned_total_bytes": 845842608,
+    "raw_admission_bytes": 1073741824,
+    "failed_frames_file_hard_bound_bytes": 1141899263,
+    "zip_caps_are_post_preservation_success_gates": true,
+    "full_prefix_is_archived_before_size_acceptance": true,
+    "no_claim_of_archive_truncation_at_cap": true,
+    "metadata_reserve_is_not_universal_serialization_proof": true
+  },
+  "inputs": {
+    "copy_state": "IN_PROGRESS_no_arrays_decoded",
+    "npz": {
+      "source_host": "rog",
+      "source": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/N2_INPUT_WORDS.npz",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/inputs/N2_INPUT_WORDS.npz",
+      "bytes": 6668430,
+      "sha256": "baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff"
+    },
+    "binding": {
+      "source_host": "rog",
+      "source": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/N2_INPUT_BINDING.json",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/inputs/N2_INPUT_BINDING.json",
+      "bytes": 1708666,
+      "sha256": "2c7f22109ae534fe1407e57e786e470995fbb4ca643889460927d65ea4fec2e1"
+    },
+    "initial_files_already_on_desktop": {
+      "compact_npz": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/inputs/N2_INPUT_WORDS.npz",
+      "compact_binding": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/inputs/N2_INPUT_BINDING.json",
+      "initial_npz": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-initial-law-29c21622-20261226-v1/first_numeric_v1/NUMERICAL_WORDS.original.npz",
+      "initial_result": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-initial-law-29c21622-20261226-v1/first_numeric_v1/RESULT.json"
+    }
+  },
+  "execution_gate": {
+    "root_actual_publication_and_input_binding_required": true,
+    "numerical_start_authorized": false,
+    "normal_template": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/executor/execute_initial_fulltree.py",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/frozen_source",
+        "--source-manifest",
+        "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
+        "--executor",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/executor",
+        "--executor-manifest",
+        "7132846db0b2c5446042820d32804a531c5e4e1107602919beea9ad09db3ce2c",
+        "--published-commit",
+        "ROOT_ACTUAL_PUBLISHED_COMMIT_40",
+        "--publication",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+        "--publication-sha256",
+        "ROOT_ACTUAL_PUBLICATION_SHA256",
+        "--input-binding",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/ROOT_INPUT_BINDING.json",
+        "--input-binding-sha256",
+        "ROOT_ACTUAL_INPUT_BINDING_SHA256",
+        "--output",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/first_qualification_v2"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "idempotency_key": "ndu-initial-field-fulltree-first-29c21622-20261226-v2",
+      "timeout_seconds": 900,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 4294967296,
+      "nice": 15
+    },
+    "root_uses_true_successful_input_transfer_before_authorization": true
+  },
+  "no_C0_NDU_CE_hard_quality_or_tariff_claim": true
+}
