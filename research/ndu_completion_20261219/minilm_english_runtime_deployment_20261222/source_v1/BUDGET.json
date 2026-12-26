@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.minilm.bounded-deployment-budget.v1",
+  "scope": "Per invocation; two independently authorized stages. Scientific8+4+1 qualification excluded.",
+  "limits": {
+    "source_files": 11,
+    "source_bytes": 107289,
+    "source_freeze_cap": 1048576,
+    "authorization_cap": 1048576,
+    "metadata_file_cap": 33554432,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_sampled_logical_bytes": 2147483648,
+    "root_entries": 30000,
+    "initial_free_rule": "F >= (2147483648 - current_owned_bytes) + 2147483648",
+    "free_reserve_bytes": 2147483648,
+    "output_tree_read_bytes": 134217728,
+    "output_tree_files": 256,
+    "installed_tree_read_bytes": 1073741824,
+    "installed_tree_files": 20000,
+    "wheel_expanded_total_bytes": 1073741824,
+    "wheel_entries_total_including_bootstrap_pip": 20000,
+    "wheel_member_bytes": 536870912,
+    "wheel_header_member_bytes": 8388608,
+    "https_redirects_each": 4,
+    "network_socket_timeout_seconds": 10,
+    "network_retries": 0,
+    "source_accepted_total_cap": 4194304,
+    "boot_per_source_read_cap": 33554432,
+    "boot_source_count_cap": 24,
+    "boot_read_structural_max_bytes": 807403520
+  },
+  "resolve": {
+    "proposed_H": {
+      "seconds": 300,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100
+    },
+    "work_seconds": 240,
+    "final_seconds": 280,
+    "Owner_calls": 20,
+    "per_Owner_seconds": 15,
+    "per_stream_caps": {
+      "stdout_bytes": 65536,
+      "stderr_bytes": 1048576
+    },
+    "network": {
+      "metadata_files": 20,
+      "per_file_max_bytes": 2097152,
+      "total_body_max_bytes": 16777216,
+      "maximum_extra_body_bytes_for_overrun_detection": 20,
+      "accepted_exact_wheel_total_max_bytes": 100663296
+    },
+    "conservative_parent_file_read_bound_bytes": 536870912,
+    "parent_file_read_bound_is_not_total_kernel_or_subprocess_IO": true,
+    "one_complete_output_prefix_only": true
+  },
+  "deploy": {
+    "proposed_H": {
+      "seconds": 900,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100
+    },
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "Owner_calls": 30,
+    "acquisition_Owners": 26,
+    "offline_Owners": 4,
+    "per_acquisition_seconds": 60,
+    "acquisition_stream_caps": {
+      "stdout_bytes": 65536,
+      "stderr_bytes": 1048576
+    },
+    "network": {
+      "wheel_files": 20,
+      "wheel_total_max_bytes": 100663296,
+      "model_files": 6,
+      "model_total_exact_bytes": 23514300,
+      "per_payload_max_bytes": 33554432,
+      "total_payload_max_bytes": 124177596,
+      "maximum_extra_body_bytes_for_overrun_detection": 26
+    },
+    "offline": [
+      {
+        "name": "bootstrap_private_venv",
+        "seconds": 120,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_install_fixed_wheels",
+        "seconds": 120,
+        "stdout_bytes": 4194304,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_pip_check",
+        "seconds": 20,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      },
+      {
+        "name": "installed_distribution_inventory",
+        "seconds": 30,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      }
+    ],
+    "conservative_parent_file_read_bound_bytes": 4294967296,
+    "conservative_wheel_expansion_read_call_bound": 41024,
+    "parent_file_read_bound_is_not_total_kernel_or_subprocess_IO": true,
+    "bootstrap_pip_wheel_max_bytes": 16777216,
+    "bootstrap_source_each_max_bytes": 2097152,
+    "bootstrap_directory_entries_max": 256
+  },
+  "coverage": {
+    "original_Owner_close_chain": "Exact f63107c6786ada223029e7ea0a572b5ed796f783; one start per command, wait/ECHILD/bothEOF/group absence and failure prefix retained.",
+    "parent_reads": "io.read_file/read_block meters parent file reads after bootstrap. Pre-import boot_read has <=24 sources*32MiB plus1MiB AUTH+1MiB freeze=770MiB structural maximum; accepted fixed source total107289B, fixed freeze2015B and AUTH<=1MiB. The4MiB source-total acceptance gate is after these reads, not a reservation. ZIP expansion is separately bounded1GiB.",
+    "child_network_bytes": "Separate per-call exact-cap counters plus<=1 overrun sentinel byte each; TLS framing/HTTP headers are not body-byte counters.",
+    "installer_IO": "pip/venv transitive kernel IO is not claimed metered by parent read/write counters; constrained by original Owner wall/memory/CPU and sampled owned-disk limits.",
+    "memory": "H proposal covers runner and descendants; no claim that unobserved installation fits before actual run.",
+    "disk": "Owner7 full scans have10s cadence; free check is throttled to>=1s when invoked, not continuous. Full initial/final scans; actual maximum gap recorded. No exclusive free-space/global-writer claim.",
+    "network": "Fixed official hosts/public model redirect hosts, verified TLS, no ambient proxy/authenticated account. Offline install has no index/dependency resolution.",
+    "time": "Sum of command maxima may exceed shared work deadline; deadline truncates sequence and preserves failed prefix. H is distinct.",
+    "unknowns": [
+      "Actual20 wheel URLs/length/METADATA until resolve/deploy",
+      "Actual local bootstrap wheel/source identities until resolve",
+      "Unseen install peak/current free space",
+      "Future numeric module/ELF catalog/frontend output/Cell qualification"
+    ]
+  },
+  "scope_counts": {
+    "new_numerical_calls": 0,
+    "new_training_calls": 0,
+    "actual_scientific_cases_run": 0,
+    "unchanged_followup_scientific_Owners": 13
+  }
+}
