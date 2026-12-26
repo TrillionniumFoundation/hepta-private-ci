@@ -1,0 +1,484 @@
+{
+  "changed_fields": {
+    "claude": [
+      "modify_pending_order_address.city",
+      "modify_pending_order_address.state",
+      "return_delivered_order_items.order_id"
+    ],
+    "gpt": [
+      "return_delivered_order_items.order_id",
+      "return_delivered_order_items.payment_method_id"
+    ],
+    "o4": [
+      "get_order_details.order_id"
+    ]
+  },
+  "exposure": {
+    "claude": {
+      "by_tool": {
+        "cancel_pending_order": {
+          "absent": 20,
+          "both": 19,
+          "tool": 58,
+          "user": 21
+        },
+        "find_user_id_by_email": {
+          "user": 67
+        },
+        "find_user_id_by_name_zip": {
+          "user": 318
+        },
+        "get_order_details": {
+          "absent": 18,
+          "both": 18,
+          "tool": 486,
+          "user": 1
+        },
+        "modify_pending_order_address": {
+          "both": 78,
+          "empty": 2,
+          "tool": 276,
+          "user": 8
+        },
+        "return_delivered_order_items": {
+          "both": 3,
+          "tool": 207
+        }
+      },
+      "calls": {
+        "all_reachable": 510,
+        "all_visible": 837,
+        "contains_absent": 38,
+        "contains_empty": 2,
+        "total": 877
+      },
+      "slots": {
+        "absent": 38,
+        "both": 118,
+        "candidate_exact": 1146,
+        "empty": 2,
+        "future_only": 34,
+        "tool": 1027,
+        "total": 1600,
+        "user": 415
+      }
+    },
+    "gpt": {
+      "by_tool": {
+        "cancel_pending_order": {
+          "absent": 33,
+          "both": 27,
+          "tool": 42,
+          "user": 28
+        },
+        "find_user_id_by_email": {
+          "user": 68
+        },
+        "find_user_id_by_name_zip": {
+          "user": 267
+        },
+        "get_order_details": {
+          "absent": 9,
+          "both": 12,
+          "tool": 438,
+          "user": 3
+        },
+        "modify_pending_order_address": {
+          "both": 59,
+          "empty": 1,
+          "tool": 237,
+          "user": 4
+        },
+        "return_delivered_order_items": {
+          "both": 10,
+          "tool": 179
+        }
+      },
+      "calls": {
+        "all_reachable": 454,
+        "all_visible": 747,
+        "contains_absent": 42,
+        "contains_empty": 1,
+        "total": 790
+      },
+      "slots": {
+        "absent": 42,
+        "both": 108,
+        "candidate_exact": 1007,
+        "empty": 1,
+        "future_only": 35,
+        "tool": 896,
+        "total": 1417,
+        "user": 370
+      }
+    },
+    "o4": {
+      "by_tool": {
+        "cancel_pending_order": {
+          "absent": 16,
+          "both": 31,
+          "tool": 34,
+          "user": 19
+        },
+        "find_user_id_by_email": {
+          "absent": 2,
+          "user": 56
+        },
+        "find_user_id_by_name_zip": {
+          "user": 258
+        },
+        "get_order_details": {
+          "absent": 23,
+          "both": 33,
+          "tool": 289,
+          "user": 15
+        },
+        "modify_pending_order_address": {
+          "both": 42,
+          "empty": 1,
+          "tool": 219,
+          "user": 4
+        },
+        "return_delivered_order_items": {
+          "both": 19,
+          "tool": 134
+        }
+      },
+      "calls": {
+        "all_reachable": 402,
+        "all_visible": 601,
+        "contains_absent": 41,
+        "contains_empty": 1,
+        "total": 643
+      },
+      "slots": {
+        "absent": 41,
+        "both": 125,
+        "candidate_exact": 898,
+        "empty": 1,
+        "future_only": 31,
+        "tool": 676,
+        "total": 1195,
+        "user": 352
+      }
+    }
+  },
+  "models": {
+    "0": {
+      "0": {
+        "email": null
+      },
+      "1": {
+        "first_name": null,
+        "last_name": null,
+        "zip": null
+      },
+      "2": {
+        "order_id": null
+      },
+      "5": {
+        "order_id": null,
+        "reason": null
+      },
+      "6": {
+        "address1": null,
+        "address2": null,
+        "city": null,
+        "country": null,
+        "order_id": null,
+        "state": null,
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": null,
+        "payment_method_id": null
+      }
+    },
+    "1": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": null
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": "order.city.last",
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": "order.state.last",
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": null,
+        "payment_method_id": "order.tender.last"
+      }
+    },
+    "2": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": null
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": null,
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": null,
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "user.order.last",
+        "payment_method_id": "order.tender.first"
+      }
+    },
+    "3": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": null
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": null,
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": null,
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "user.order.last",
+        "payment_method_id": "order.tender.last"
+      }
+    },
+    "4": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": "user.order.last"
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": null,
+        "address2": null,
+        "city": "order.city.last",
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": "order.state.last",
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "order.id.last",
+        "payment_method_id": "order.tender.first"
+      }
+    },
+    "5": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": "user.order.last"
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": "order.city.last",
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": "order.state.last",
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "order.id.last",
+        "payment_method_id": "order.tender.last"
+      }
+    },
+    "6": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": "user.order.last"
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": null,
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": null,
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "order.id.last",
+        "payment_method_id": "order.tender.first"
+      }
+    },
+    "7": {
+      "0": {
+        "email": "user.mail.last"
+      },
+      "1": {
+        "first_name": "user.given.first",
+        "last_name": "user.family.first",
+        "zip": "user.postcode.last"
+      },
+      "2": {
+        "order_id": "user.order.last"
+      },
+      "5": {
+        "order_id": "user.order.last",
+        "reason": "user.reason.first"
+      },
+      "6": {
+        "address1": "user.road.first",
+        "address2": null,
+        "city": null,
+        "country": "order.country.first",
+        "order_id": "user.order.first",
+        "state": null,
+        "zip": null
+      },
+      "7": {
+        "item_ids": null,
+        "order_id": "user.order.last",
+        "payment_method_id": "order.tender.last"
+      }
+    }
+  },
+  "samples": {
+    "claude": {
+      "digest": "8a792da28be03616877bd72d4c22207973e8a10839f96aae411e3aa98cfe46b4",
+      "tasks": 42
+    },
+    "gpt": {
+      "digest": "7793550b67c9c3d90e985f9eaeee81970d89ca87f0adc178f10d393af410abdd",
+      "tasks": 43
+    },
+    "o4": {
+      "digest": "29e368983e6f252ac2b14020883542ced4cb9f3c1f1fd0a28d311a8731c3a3f1",
+      "tasks": 42
+    }
+  },
+  "sources": {
+    "../../inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+    "../../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+    "../../student/retail.py": "0270860f906643b8c83da2c76503449a3a13c8240a87444644f91cdda793884c",
+    "../../student/search/host.py": "e63ef1289bcc260f9b1155fcb1a08a4b0bf64f63c1b2e30e525f3fdee12c4862",
+    "../student_slots/learner.py": "5b1050239cfe6954fdd4dd3c7d49e97e5d5b96e032827d79f50dd30e42ade7e0",
+    "PLAN.md": "9b60a999af9cfa575fdbbeddaa287479a792fcaacf6eff4825f67ee0a32c2541",
+    "train.py": "833057a0a56ecf6bb6fd5a9b9d3a4ee730000fc6f4eef4dea15f8cb1c094ff90",
+    "visible.py": "c0cf5538f48b8ca540e611de8f4637712479daa7a893ff633994fc0e355a4474"
+  },
+  "union": {
+    "frequency": {
+      "1": 24,
+      "2": 37,
+      "3": 372
+    },
+    "sources": {
+      "claude": {
+        "after_removal": 424,
+        "atoms": 407,
+        "exclusive": 9,
+        "exclusive_tools": {
+          "find_user_id_by_name_zip": 1,
+          "get_order_details": 4,
+          "return_delivered_order_items": 4
+        },
+        "shapley": "146",
+        "shared": 398
+      },
+      "gpt": {
+        "after_removal": 427,
+        "atoms": 405,
+        "exclusive": 6,
+        "exclusive_tools": {
+          "cancel_pending_order": 1,
+          "get_order_details": 5
+        },
+        "shapley": "287/2",
+        "shared": 399
+      },
+      "o4": {
+        "after_removal": 424,
+        "atoms": 402,
+        "exclusive": 9,
+        "exclusive_tools": {
+          "find_user_id_by_name_zip": 4,
+          "get_order_details": 5
+        },
+        "shapley": "287/2",
+        "shared": 393
+      }
+    },
+    "total": 433
+  }
+}
