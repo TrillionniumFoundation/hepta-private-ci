@@ -66,3 +66,411 @@
 +    "build_normal_evidence_upper_bytes": 98664448,
 +    "build_normal_evidence_margin_bytes": 1998848,
 +    "build_python_write_conservative_upper_bytes": 261105028,
++    "build_copy_payload_transient_upper_bytes": 33554432,
++    "build_copy_memory_scope": "Only chunks plus joined retained binary payload; not Python allocator overhead or a process RSS measurement.",
++    "build_artifact_budget_failure_scope": "The copy has its own 16 MiB aggregate reservation and existing per-write 1 GiB gate. Accepted command receipts are <=1 MiB; the 96 MiB manifest bound can reject later after a larger failed Owner receipt was already retained. Time/read-call/read-byte/full-walk limits remain authoritative; no retry or enlargement."
+   },
+   "closure": {
+     "source_and_runtime_before_after": "Every phase checks all frozen bytes; science additionally uses the original full Epoch before/after.",
+@@ -622,6 +659,8 @@
+       "fresh independent test performance",
+       "physical-price feasibility"
+     ],
+-    "failure_before_output": "If the stage has not created its output yet, the final stdout includes its retained partial record; if a later result write fails, stdout also retains the first error and output-write prefix without retry."
++    "failure_before_output": "If the stage has not created its output yet, the final stdout includes its retained partial record; if a later result write fails, stdout also retains the first error and output-write prefix without retry.",
++    "retained_native_artifacts": "Cargo records keep original target path/pin/metadata; the independently copied fixed binaries are read back, fsynced, rechecked and included in MANIFEST. Science requires the current inference copy to equal the original Cargo pin and the accepted complete build.",
++    "retention_revision_native_paths": "Source revision v2 retains the originally proposed native source_v1/compile_run_v1/data_run_v1/science_run_v1 names and their create-only admission. It does not assert current host absence. Old source package remains immutable and must not be deployed; Root must verify all targets before installation, and any occupied target stops this proposal without overwrite."
+   }
+ }
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -115,16 +115,16 @@
+       "sha256": "d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953"
+     },
+     "pen_pair_build.py": {
+-      "bytes": 10421,
+-      "sha256": "d823e2468c22d650506f787209ec59200d5d328747ccac118118b375f69c9357"
++      "bytes": 15040,
++      "sha256": "1d67750a43b67979681f397d9960d8318342bba682196e045e76b266edf68349"
+     },
+     "run_pen_pair.py": {
+-      "bytes": 18813,
+-      "sha256": "79801b9ef869f9d87cd70fe299e1463206a04db1d0dc0be00ca5a6d425d4c3f0"
++      "bytes": 20453,
++      "sha256": "efe78dddb6cd3e8aaeabe0abca442008539250cdb2f949ac6fbf8f75abe79ec4"
+     },
+     "EXECUTION_PLAN.json": {
+-      "bytes": 20389,
+-      "sha256": "f3fea15ef24eaa06a34fadf2ec183528d86eedaa2e1730fdbea1dd7386c028b6"
++      "bytes": 23107,
++      "sha256": "504462121b455e97bb0fe64d88b2471a5e3a0b9db6030202169ee770d998954c"
+     }
+   }
+ }
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -285,9 +285,9 @@
+     {
+       "relative": "pen_pair_build.py",
+       "destination": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1/pen_pair_build.py",
+-      "blob_sha": "defbd7c58d0109bc0e45c033befa81f4a3c97fa6",
+-      "bytes": 10421,
+-      "sha256": "d823e2468c22d650506f787209ec59200d5d328747ccac118118b375f69c9357",
++      "blob_sha": "6299e431890763b6325ec4945f57b4a005c5adc1",
++      "bytes": 15040,
++      "sha256": "1d67750a43b67979681f397d9960d8318342bba682196e045e76b266edf68349",
+       "encoding": "utf-8",
+       "create_only": true,
+       "mode": "0600"
+@@ -295,9 +295,9 @@
+     {
+       "relative": "run_pen_pair.py",
+       "destination": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1/run_pen_pair.py",
+-      "blob_sha": "4de7c3c97eeac0b63b680d2672e0140142d6c61c",
+-      "bytes": 18813,
+-      "sha256": "79801b9ef869f9d87cd70fe299e1463206a04db1d0dc0be00ca5a6d425d4c3f0",
++      "blob_sha": "b10f066e9ce231ce16cf3fbc8c711f90793e2bd5",
++      "bytes": 20453,
++      "sha256": "efe78dddb6cd3e8aaeabe0abca442008539250cdb2f949ac6fbf8f75abe79ec4",
+       "encoding": "utf-8",
+       "create_only": true,
+       "mode": "0600"
+@@ -305,9 +305,9 @@
+     {
+       "relative": "EXECUTION_PLAN.json",
+       "destination": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1/EXECUTION_PLAN.json",
+-      "blob_sha": "ffdf1dfa38440283f44ef7c5437c9129e5cee33d",
+-      "bytes": 20389,
+-      "sha256": "f3fea15ef24eaa06a34fadf2ec183528d86eedaa2e1730fdbea1dd7386c028b6",
++      "blob_sha": "5d389e9aa961e8cf2a699bbc8222f5c74362fbb7",
++      "bytes": 23107,
++      "sha256": "504462121b455e97bb0fe64d88b2471a5e3a0b9db6030202169ee770d998954c",
+       "encoding": "utf-8",
+       "create_only": true,
+       "mode": "0600"
+@@ -315,15 +315,15 @@
+     {
+       "relative": "SOURCE_FREEZE.json",
+       "destination": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1/SOURCE_FREEZE.json",
+-      "blob_sha": "f9144122a3e00ce1139cc83aefebe04eff3fd8b6",
++      "blob_sha": "60835514187ce17b49d407a1599df5116e77ed95",
+       "bytes": 4511,
+-      "sha256": "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0",
++      "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e",
+       "encoding": "utf-8",
+       "create_only": true,
+       "mode": "0600"
+     }
+   ],
+   "native_files": 32,
+-  "native_bytes": 2463545,
++  "native_bytes": 2472522,
+   "source_execution": false
+ }
+--- a/AUTH_build.template.json
++++ b/AUTH_build.template.json
+@@ -4,7 +4,7 @@
+   "phase": "build",
+   "source_freeze": {
+     "bytes": 4511,
+-    "sha256": "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0"
++    "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e"
+   },
+   "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+   "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1",
+--- a/AUTH_data.template.json
++++ b/AUTH_data.template.json
+@@ -4,7 +4,7 @@
+   "phase": "data",
+   "source_freeze": {
+     "bytes": 4511,
+-    "sha256": "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0"
++    "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e"
+   },
+   "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+   "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+--- a/AUTH_science.template.json
++++ b/AUTH_science.template.json
+@@ -4,7 +4,7 @@
+   "phase": "science",
+   "source_freeze": {
+     "bytes": 4511,
+-    "sha256": "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0"
++    "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e"
+   },
+   "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+   "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v1",
+@@ -63,7 +63,7 @@
+       }
+     },
+     "binary": {
+-      "path": null,
++      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/inference",
+       "pin": null
+     }
+   }
+--- a/REQUESTS.template.json
++++ b/REQUESTS.template.json
+@@ -2,10 +2,10 @@
+   "schema": "hepta.pen-pair.requests.v1",
+   "actual": null,
+   "source_freeze": {
+-    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v1/SOURCE_FREEZE.json",
+-    "blob_sha": "f9144122a3e00ce1139cc83aefebe04eff3fd8b6",
++    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v2/SOURCE_FREEZE.json",
++    "blob_sha": "60835514187ce17b49d407a1599df5116e77ed95",
+     "bytes": 4511,
+-    "sha256": "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0",
++    "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e",
+     "lines": 130,
+     "full_readback": true
+   },
+@@ -14,10 +14,10 @@
+       "dispatch_ready": false,
+       "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+       "template": {
+-        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v1/AUTH_build.template.json",
+-        "blob_sha": "45c981d614e56cdd0f6e20ea27dc8efd10b79450",
++        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v2/AUTH_build.template.json",
++        "blob_sha": "801822d60088777cf0ec78623875d2fc6e35f021",
+         "bytes": 994,
+-        "sha256": "3766a57daffcca08a02d05f231411c2b9df369a1e6cb3f79435ed55263194af6",
++        "sha256": "aba59a7c8e5f7c39a81a952f10d1a2f97bc9b8ae8dcb8719c7d4825db66f1407",
+         "lines": 34,
+         "full_readback": true
+       },
+@@ -32,7 +32,7 @@
+           "--phase",
+           "build",
+           "--source-freeze-sha256",
+-          "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0",
++          "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e",
+           "--authority-sha256",
+           "ROOT_APPROVED_AUTH_SHA256"
+         ],
+@@ -41,7 +41,7 @@
+           "LANG": "C.UTF-8",
+           "LC_ALL": "C.UTF-8"
+         },
+-        "idempotency_key": "ndu-pen-pair-compile-282018167c22-v1",
++        "idempotency_key": "ndu-pen-pair-compile-282018167c22-v2",
+         "timeout_seconds": 600,
+         "memory_max_bytes": 8589934592,
+         "cpu_quota_percent": 200
+@@ -51,10 +51,10 @@
+       "dispatch_ready": false,
+       "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+       "template": {
+-        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v1/AUTH_data.template.json",
+-        "blob_sha": "dbd563217dd7d5af756a765cac017d582328ca82",
++        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v2/AUTH_data.template.json",
++        "blob_sha": "4ff931db4bb7c714c20d436e144284e72a299136",
+         "bytes": 878,
+-        "sha256": "603247cb0209debc61dcef5cec496fa52d534781217eb448ac4988a029af8492",
++        "sha256": "c17d85107f72389f5d239076eb056d1db33e7a51466990bf02b815c678904ee2",
+         "lines": 29,
+         "full_readback": true
+       },
+@@ -69,7 +69,7 @@
+           "--phase",
+           "data",
+           "--source-freeze-sha256",
+-          "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0",
++          "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e",
+           "--authority-sha256",
+           "ROOT_APPROVED_AUTH_SHA256"
+         ],
+@@ -78,7 +78,7 @@
+           "LANG": "C.UTF-8",
+           "LC_ALL": "C.UTF-8"
+         },
+-        "idempotency_key": "ndu-pen-pair-data-only-282018167c22-v1",
++        "idempotency_key": "ndu-pen-pair-data-only-282018167c22-v2",
+         "timeout_seconds": 120,
+         "memory_max_bytes": 268435456,
+         "cpu_quota_percent": 100
+@@ -88,10 +88,10 @@
+       "dispatch_ready": false,
+       "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+       "template": {
+-        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v1/AUTH_science.template.json",
+-        "blob_sha": "b8719681c5ff1eac1cc2bd3b416ce522cae6a770",
+-        "bytes": 2041,
+-        "sha256": "0e77eb5bf008fb7fbe4c1cdc2ec4f48c294e501e3a87f5e7ed56982cbcd43730",
++        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v2/AUTH_science.template.json",
++        "blob_sha": "acdf262175bc16a8035487d09c8455abd2e73ffa",
++        "bytes": 2145,
++        "sha256": "8af48edebf0cf6abf7d15cc15cf4118e911b2f4fdd48c310721c68b9f9073802",
+         "lines": 70,
+         "full_readback": true
+       },
+@@ -108,7 +108,7 @@
+           "--phase",
+           "science",
+           "--source-freeze-sha256",
+-          "77506adde600fc5570ec2a5fd36df451209fe9864d611f395b5f7a7743a8e9b0",
++          "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e",
+           "--authority-sha256",
+           "ROOT_APPROVED_AUTH_SHA256"
+         ],
+@@ -122,7 +122,7 @@
+           "NUMEXPR_NUM_THREADS": "1",
+           "VECLIB_MAXIMUM_THREADS": "1"
+         },
+-        "idempotency_key": "ndu-pen-pair-science-282018167c22-v1",
++        "idempotency_key": "ndu-pen-pair-science-282018167c22-v2",
+         "timeout_seconds": 600,
+         "memory_max_bytes": 2147483648,
+         "cpu_quota_percent": 100
+--- a/ARTIFACT_INTERFACE.json
++++ b/ARTIFACT_INTERFACE.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.pen-pair.artifact-interface.v1",
+   "actual": null,
+-  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and original source/runtime first/last pins. Execution completion and quality gain remain separate.",
++  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and original source/runtime first/last pins. Execution completion and quality gain remain separate. Artifact retention v2 additionally requires the two independent owned executable files and exact original/copy/manifest joins; old v1 build results cannot satisfy the new source-freeze identity.",
+   "source": "run_pen_pair.py / pen_pair_science.py / pen_pair_verify.py / original pen_pair_critic.py",
+   "data": {
+     "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+@@ -154,5 +154,28 @@
+     "actual_pins": null
+   },
+   "new_model_execution_for_consumers": false,
+-  "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance."
++  "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance.",
++  "compile": {
++    "schema": "hepta.pen-pair.compile-result.v1",
++    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/RESULT.json",
++    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/MANIFEST.json",
++    "original_artifacts": "artifacts[name] preserves Cargo path, full pin, metadata, compiler_artifact and build_finished; artifacts_after[name] rechecks those originals.",
++    "retained_artifacts": "artifacts[name].execution_artifact and execution_artifacts_after[name] identify the separate copy and exact full pin/metadata; artifact_retention retains reservations, attempts and partial failures.",
++    "names": [
++      "inference",
++      "wire_tests"
++    ],
++    "paths": {
++      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/inference",
++      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/wire_tests"
++    },
++    "manifest_members": [
++      "execution_artifacts/inference",
++      "execution_artifacts/wire_tests"
++    ],
++    "aggregate_bytes_cap": 16777216,
++    "required": "passed=true, complete source/compiler/vendor/original/copy first-last checks, two complete retained attempts, all four original Owner commands closed and all eight tests passed. Root still accepts the full H/EOF/RESULT/MANIFEST independently.",
++    "science_source": "Only the retained inference path/pin from the same new source-freeze build; the native target path is evidence, not the execution dependency.",
++    "actual_pins": null
++  }
+ }
+--- a/BUDGET_DELTA.json
++++ b/BUDGET_DELTA.json
+@@ -43,5 +43,78 @@
+     "Normal per-member cap sum leaves 3,072,416 bytes in the scientific aggregate; per-write shared cap remains authoritative on failure."
+   ],
+   "failure": "No overwrite, replay or cap growth. A late deadline/write cap failure may prevent a later diagnostic file; retain existing prefix and original H failure.",
+-  "measurement_status": "New time/memory limits are bounded proposals; no observed sufficiency."
++  "measurement_status": "New time/memory limits are bounded proposals; no observed sufficiency.",
++  "artifact_retention_v2": {
++    "parent_outer_index": "8d0d7beaf3ebd0cb0e0aa86e9672069548474483",
++    "parent_budget_blob": "0fbfb48679ac5da3a8f00c5dc8b02e7b2e7a6d5d",
++    "purpose": "Remove the science-stage lifetime dependency on Cargo target artifacts without changing scientific calls or Owner.",
++    "arithmetic": {
++      "copies": 2,
++      "copy_total": 16777216,
++      "added_full_read_passes": 3,
++      "added_read_bytes": 50331648,
++      "added_read_calls_max": 57,
++      "added_full_disk_samples": 2,
++      "existing_copy_source_reads_reused": true,
++      "owner_stdout": 35651584,
++      "owner_stderr": 35651584,
++      "owner_receipts": 4194304,
++      "owner_argv": 32768,
++      "owner_stdin": 0,
++      "result": 6291456,
++      "manifest": 65536,
++      "all_evidence_upper": 98664448,
++      "evidence_cap": 100663296,
++      "evidence_margin": 1998848,
++      "python_write_conservative_upper": 261105028,
++      "python_write_cap": 1073741824,
++      "python_write_margin": 812636796,
++      "manifest_entries_normal": 23,
++      "total_evidence_files_normal": 24,
++      "extra_binary_payload_peak_upper": 33554432,
++      "full_python_allocator_or_RSS_bound_claimed": false
++    },
++    "derivation": {
++      "added_read_passes": "For each retained copy: immediate full readback through original materialize, final full copy read, then MANIFEST full read. The initial Cargo artifact full read is reused and its original final read is unchanged.",
++      "normal_read_calls": "With two positive sizes S1+S2<=16 MiB, at most 17 full 1 MiB payload reads plus 2 EOF reads per pass; 3 passes <=57 calls on the fixed blocking regular-file complete-read path. Short reads consume the original global 200000-call gate and do not inherit this normal count.",
++      "extra_full_disk_walks": "One original Meter.sample before each of the two copies. Both consume the unchanged 96-sample cap and work deadline.",
++      "normal_evidence": "34 MiB stdout +34 MiB stderr +4 MiB accepted receipts +32768 B argv +6 MiB RESULT +16 MiB copies +65536 B MANIFEST =98664448 B; original96 MiB cap margin1998848 B.",
++      "normal_member_count": "4 Owner commands x5 files +RESULT +2 retained files =23 MANIFEST members;24 with MANIFEST itself.",
++      "python_write_upper": "2008452 B joined workspace +128 MiB vendor payload +24*1 MiB vendor checksum allowance +1 MiB config allowance +98664448 B evidence =261105028 B; conservatively counts all evidence even where stream writes belong to Owner.",
++      "copy_memory": "Chunks and joined raw bytes may coexist, at most2*S<=32 MiB binary payload. Python objects/allocator and Cargo RSS are not inferred.",
++      "source_change_bytes": 8977,
++      "source_first_last_full_read_delta_bytes": 17954
++    },
++    "failure_scope": [
++      "16 MiB is the aggregate cap for the two new preserved executable payloads, not an observed binary size; larger actual artifacts fail closed.",
++      "The source can retain a partial copy or only one complete copy. The attempt record, original source pin where available, work write record, first error and existing bytes remain; there is no unlink, overwrite, retry or rebuild.",
++      "An original Owner failed receipt can exceed the1 MiB accepted receipt limit before its validator rejects it. Therefore98664448 B is an accepted normal-output bound, not a claim that every failed prefix is pre-write limited to96 MiB.",
++      "The original1 GiB Python-write,8 GiB Reader,200000-call,2 GiB directory meter and all time/memory caps stay authoritative. Additional read/write/copy disk costs are nonzero and can exhaust them.",
++      "No actual RSS, filesystem capacity, compiler time or successful fit within the unchanged limits is asserted."
++    ],
++    "unchanged_profiles": {
++      "build": {
++        "H_seconds": 600,
++        "work_seconds": 540,
++        "final_seconds": 580,
++        "memory_bytes": 8589934592,
++        "cpu_percent": 200
++      },
++      "data": {
++        "H_seconds": 120,
++        "work_seconds": 90,
++        "final_seconds": 110,
++        "memory_bytes": 268435456,
++        "cpu_percent": 100
++      },
++      "science": {
++        "H_seconds": 600,
++        "work_seconds": 480,
++        "final_seconds": 540,
++        "memory_bytes": 2147483648,
++        "cpu_percent": 100
++      }
++    },
++    "science_48_and_52_MiB_unchanged": true
++  }
+ }
+--- a/IO_CONTRACT_ZH.md
++++ b/IO_CONTRACT_ZH.md
+@@ -14,8 +14,10 @@
+ 
+ 两次原 Cargo --offline --locked、ci-test、x86_64-unknown-linux-gnu、-j1，分别产生真实 inference bin 与该 bin 的 test executable。另一次完整 list 和一次运行全部恰好8名：8 passed/0 filtered。合计4原 Owner；20原 argv/stdin/stdout/stderr/receipt 保存。不写旧 target/cache/source，不运行旧 portfolio 测试或模型。
+ 
+-RESULT schema=hepta.pen-pair.compile-result.v1；artifacts_after.inference 给实际路径、完整 pin、metadata。MANIFEST schema=hepta.pen-pair.compile-manifest.v1。必须 Root 接受 source/compiler/vendor/artifacts 首末及全部 Owner closure，不能只看 Cargo exit0。
++RESULT schema=hepta.pen-pair.compile-result.v1；artifacts 与 artifacts_after 保留原 Cargo 路径、完整 pin 和 metadata。每件产物第一次完整读取时，原 create-only materialize 把原字节保全到 compile_run_v1/execution_artifacts/inference 或 wire_tests，mode0755、nlink1、不同 inode，完整读回及 file/parent fsync。两件合计≤16 MiB，原目标仍做末次完整核验；副本另做首末完整 pin/metadata 门。list 与8例直接执行 wire_tests 副本。
+ 
++MANIFEST schema=hepta.pen-pair.compile-manifest.v1，新纳入 execution_artifacts/inference 与 execution_artifacts/wire_tests。execution_artifacts_after 给后续 science 的唯一 executable 路径；science 要求它逐字等于原 Cargo pin、保存记录、MANIFEST和实际 metadata，并绑定本次新freeze。必须 Root 接受完整 source/compiler/vendor/原产物/副本与全部 Owner closure，不能只看 Cargo exit0。
++
+ ### data
+ 
+ 完整原 ZIP：1668118 B / 1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64。新路径 inputs/pendigits.zip。历史 native 路径未知，不猜补。独立 DOWNLOAD_INDEX 保留为一次 bounded request；相同 SHA 也可由 Root create-only 准入，不能换数据。
+@@ -47,3 +49,12 @@
+ RESULT schema=hepta.pen-pair.science-result.v1；MANIFEST schema=hepta.pen-pair.science-manifest.v1。结果接source/runtime/inputs首末、Owner/sink/partial work、fit/exp账与QUALITY pin。MANIFEST逐文件完整bytes/SHA，含8Owner文件。正常30科学文件，最多32，科学写48MiB、含Owner52MiB；RESULT单件6MiB是ROG限制，不假称可直接进入云private600的4MiB单件门。
+ 
+-后继必须通过actual RESULT/MANIFEST和Root H接受记录绑定teacher shards、DATA_RECEIPT、FIT、critic、QUALITY；当前输出pins全空。不能用FIT预测代替真实测试输出，不能在此改变固定split/菜单/λ。
+\ No newline at end of file
++后继必须通过actual RESULT/MANIFEST和Root H接受记录绑定teacher shards、DATA_RECEIPT、FIT、critic、QUALITY；当前输出pins全空。不能用FIT预测代替真实测试输出，不能在此改变固定split/菜单/λ。
++## 两个可执行产物的保全后继
++
++本 v2 只改 pen_pair_build.py 和 run_pen_pair.py 的 artifact 读写/消费链；四科学核、四薄 IO 核、原 Owner、模型、数据、菜单、case 数与 exp 调用不改。旧 8d0d7bea 整包保留。v2 是源码修订号；native source_v1/三个 run_v1 原提案名称保持，只允许 create-only，不能据本包推断宿主路径仍为空。Root 必须先核路径准入；已有目标停止，不覆盖旧包。请求使用明确 v2 的新逻辑 key，但全部模板 approved=false/actual=null。
++
++两件合计16 MiB复制写入原1 GiB Python账及原2 GiB编译目录；每次复制前调用原完整 meter 核剩余空间。正常新增立即读回、末读、manifest共3遍，≤48 MiB/57次固定完整规则文件读；短读仍用原全局读调用帽。多2次full walk也消耗原96次上限，不称零时间。源/计划变长8977 B，全部32源首末多17954 B。原固定时限与8 GiB build内存未扩大，也没有实际够用证明。
++
++正常23个manifest成员、加manifest为24文件；把34 MiB stdout、34 MiB stderr、4 MiB已准入receipt、32768 B argv、6 MiB RESULT、16 MiB副本及65536 B manifest全部合计98,664,448 B，低于96 MiB帽1,998,848 B。该式使用已准入receipt≤1 MiB；失败Owner可能先写更大receipt再拒绝，因此不将这个正常上界冒称所有失败前缀的事前硬界。失败保留既有partial和首错；末次manifest或deadline失败可以没有完整manifest，原H失败具有最终否决权。
++
++后续science只依赖受保全的inference副本、原固定model和成功build原件，不需继续存在Cargo target中的binary。compile内仍要求原产物从选择到最后核查不变；本修复不允许故意删除target、改任何旧证据或跳过原门。
