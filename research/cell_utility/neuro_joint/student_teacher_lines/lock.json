@@ -1,0 +1,913 @@
+{
+  "files": {
+    "../student_teacher_lift/actions.json": "e9eee7a21ef72b903e61c224d497fec82b26208f4bed5b3376f1b704bf72f616",
+    "../student_teacher_lift/lock.json": "c8318d9400713ee47f0edaa6bb845b2415332a3ef1b321eeb0cb55a5bef224ff",
+    "PLAN.md": "569981e971366559c869aad953142edba6be0fdef0088d035a270a9762cf6601",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_train.py": "4528a70bca1fff87ad94ec88f072219fe158e9ec3f9cf736ee27f8c4c0754bc8",
+    "train.py": "a9094d2bc7896e2a73adcec130396ff551adf71d6371651cb61b2f51024d21bd"
+  },
+  "models": {
+    "air_only": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 180,
+          "lessons": 60,
+          "pairs": 660,
+          "sources": [
+            20,
+            23,
+            17
+          ]
+        }
+      },
+      "lessons": 60,
+      "model": "3e13a2b6d6beb4c168ea2ba6e5630b2d69e7bd948089f0f1f83daf28d80c7ed7",
+      "moment": "f6e7277bf6a755ebc34be30f5675873e80afb06a02269d7851f0eda89aea0bea"
+    },
+    "empty": {
+      "domains": {},
+      "lessons": 0,
+      "model": "fd342af7b1c0b28223d30bbf7c185a89bd8b9bf60eb08e5490df3be07748c13d",
+      "moment": "7ff244567cc0fbdc5627f632905a89c8ea0a76598f230cc39669cc6b2190314a"
+    },
+    "every_1": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 60,
+          "lessons": 20,
+          "pairs": 220,
+          "sources": [
+            20,
+            0,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 277,
+          "lessons": 105,
+          "pairs": 921,
+          "sources": [
+            105,
+            0,
+            0
+          ]
+        }
+      },
+      "lessons": 125,
+      "model": "69324fa10fa00e5686212e4a83bf8a2350cc0197be4374d77041ea509c97e8c3",
+      "moment": "4cefc21eb6c78d0a004c6c0b6737e686956ce9660bc3cd3c017c795c144e7559"
+    },
+    "every_2": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 69,
+          "lessons": 23,
+          "pairs": 253,
+          "sources": [
+            0,
+            23,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 255,
+          "lessons": 97,
+          "pairs": 847,
+          "sources": [
+            0,
+            97,
+            0
+          ]
+        }
+      },
+      "lessons": 120,
+      "model": "a1db9e6a646f0d2aca0cdd8e84950ff3746884ff346102094286327d4d5bbee6",
+      "moment": "3cdcaaa50c69218ba69029861bb7b910b46e7ebe2252fffebcb82b295d72d063"
+    },
+    "every_3": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 129,
+          "lessons": 43,
+          "pairs": 473,
+          "sources": [
+            20,
+            23,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 532,
+          "lessons": 202,
+          "pairs": 1768,
+          "sources": [
+            105,
+            97,
+            0
+          ]
+        }
+      },
+      "lessons": 245,
+      "model": "8ac5373269c4f3b9d9d1efe2111e0218080d4d72d66c323eb03773666d3b2649",
+      "moment": "6c8db550ebb05cba5ac606d4f9f9b42020a9838912073ee42687ce61fa751e6d"
+    },
+    "every_4": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 51,
+          "lessons": 17,
+          "pairs": 187,
+          "sources": [
+            0,
+            0,
+            17
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 190,
+          "lessons": 73,
+          "pairs": 628,
+          "sources": [
+            0,
+            0,
+            73
+          ]
+        }
+      },
+      "lessons": 90,
+      "model": "b0241eea9fd0333110daa3a475abaf42482a0662d381d2e9e01f33c95c590eea",
+      "moment": "0eed0e3e56b12d7eb421066154e76870b36b7aca093ce173c82f25713c83ebad"
+    },
+    "every_5": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 111,
+          "lessons": 37,
+          "pairs": 407,
+          "sources": [
+            20,
+            0,
+            17
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 467,
+          "lessons": 178,
+          "pairs": 1549,
+          "sources": [
+            105,
+            0,
+            73
+          ]
+        }
+      },
+      "lessons": 215,
+      "model": "e435b52bf91a9f0fef63133e04b44ca7d85ffce9bbf93ce6cc59f96a2bb4fa64",
+      "moment": "d002455ce6901c36698af3b2ff043b05c11aa38f4d18a507ac88ee994a742687"
+    },
+    "every_6": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 120,
+          "lessons": 40,
+          "pairs": 440,
+          "sources": [
+            0,
+            23,
+            17
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 445,
+          "lessons": 170,
+          "pairs": 1475,
+          "sources": [
+            0,
+            97,
+            73
+          ]
+        }
+      },
+      "lessons": 210,
+      "model": "28ce3897f6fe1503bbe81c437e5ac4af0ce5dc8e4105abd34bf9a6e892177110",
+      "moment": "d47651476dc9110b7e080d80d1348d8f847339afbc97632d53156ddc251886cd"
+    },
+    "every_7": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 180,
+          "lessons": 60,
+          "pairs": 660,
+          "sources": [
+            20,
+            23,
+            17
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 722,
+          "lessons": 275,
+          "pairs": 2396,
+          "sources": [
+            105,
+            97,
+            73
+          ]
+        }
+      },
+      "lessons": 335,
+      "model": "415fe223fbaf6854980eb5eb9ba3606b0edb238db5dab3a1bcc462e435f5b8ff",
+      "moment": "76e6c733f208314b27d6255cc5c584ac7906e07e87eb93115a360e06db251955"
+    },
+    "fixed_1": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            12,
+            0,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 20,
+          "details": 154,
+          "lessons": 60,
+          "pairs": 502,
+          "sources": [
+            60,
+            0,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "00a146b93de1c9914761e3e3727af51f5fc59c80bf2072e5973372163e504c07",
+      "moment": "c8f100bb2ca50e9ee189a74341e10277a6470cbe1d5e7e9769620fd916d00e49"
+    },
+    "fixed_2": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            0,
+            12,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 17,
+          "details": 161,
+          "lessons": 60,
+          "pairs": 539,
+          "sources": [
+            0,
+            60,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "031de1fa05e047a50ee829498cfa5746f89e1b5be01099bcb6ef40c8d2b34e09",
+      "moment": "298e6a4fa3a04e7ee5f76275e45f6135c423e809a74993dc72fc10ebed1004e5"
+    },
+    "fixed_3": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            6,
+            6,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 18,
+          "details": 154,
+          "lessons": 60,
+          "pairs": 502,
+          "sources": [
+            30,
+            30,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "65a4018e0d18de604b14206b5b547b1936c1a71d678245df7867c085e4d2c447",
+      "moment": "8143f1c8604dcec6dff68f648cfa5b794313ac96cf1322ba626bf9b8c8960c04"
+    },
+    "fixed_4": {
+      "domains": {
+        "air": {
+          "accounts": 7,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            0,
+            0,
+            12
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 154,
+          "lessons": 60,
+          "pairs": 502,
+          "sources": [
+            0,
+            0,
+            60
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "5cf5b4b43969f7612064bd49a40ea3c47da29ac696191dd9f8152c1cbd1aeeed",
+      "moment": "a8be1862f41a4841d4b95fb40f331c83a71d04f3fdd3b71825433b85d16332e4"
+    },
+    "fixed_5": {
+      "domains": {
+        "air": {
+          "accounts": 8,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            6,
+            0,
+            6
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 155,
+          "lessons": 60,
+          "pairs": 505,
+          "sources": [
+            30,
+            0,
+            30
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "ff7d66f035a67737f0fe65b8f00c448d26ef3ecb43e224b0cd3e4571f7fbd18b",
+      "moment": "7ccd3e52e98f6a720ca168d57a75e77e1717de9c4cec750255e93a506979abd2"
+    },
+    "fixed_6": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            0,
+            6,
+            6
+          ]
+        },
+        "retail": {
+          "accounts": 15,
+          "details": 157,
+          "lessons": 60,
+          "pairs": 519,
+          "sources": [
+            0,
+            30,
+            30
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "b46b6c2eebe4dc9212a4ffefafef7229a7d1be7dc73dd9913c5335cac18e38fb",
+      "moment": "fe9cd45ac83d08dad610998a367fcc8241cdc9ddcb44a57fd0fe434fdb56efec"
+    },
+    "fixed_7": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 36,
+          "lessons": 12,
+          "pairs": 132,
+          "sources": [
+            4,
+            4,
+            4
+          ]
+        },
+        "retail": {
+          "accounts": 18,
+          "details": 158,
+          "lessons": 60,
+          "pairs": 526,
+          "sources": [
+            20,
+            20,
+            20
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "cbf4ee98c3a0f909bd47ba1db89cc351232fe6ed71f4fe469ec55df1a65b00ce",
+      "moment": "41b95826dc3007e1a2fa2b6476477d9b7556f01120717732bff20d17d8ac6b37"
+    },
+    "matched_all": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 54,
+          "lessons": 18,
+          "pairs": 198,
+          "sources": [
+            6,
+            6,
+            6
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 507,
+          "lessons": 198,
+          "pairs": 1653,
+          "sources": [
+            66,
+            66,
+            66
+          ]
+        }
+      },
+      "lessons": 216,
+      "model": "78d3bf0bc212b7b573965723f3a693a4ee915c293d73382e6c1c8d265084521e",
+      "moment": "086ed1e241f99bd138dd8b92a386ce986af231620408c1a5942158aefd1c3ae8"
+    },
+    "paired_1_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            6,
+            0,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            66,
+            0,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "ebdeddfeead70d9b1bce2f128cc9cd136f4af82805e598f12d745feef0d0e47f",
+      "moment": "beef9a6e53ece5e81ca249e0f6298078a27e6c3ef096bf2d74bbe98e99903fd6"
+    },
+    "paired_2_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            0,
+            6,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            0,
+            66,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "fa25689649471df992bea2484586dee6731168bd6c24b8a83ab9eab3477f1314",
+      "moment": "955ba3b6070c2917bc516b24067146585bdd0d9114aa4c860b0870de0ee0f37c"
+    },
+    "paired_3_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            3,
+            3,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            33,
+            33,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "685f6ac7c3b6f9f0119aeeb31568507c5ffe0e105b3609a9012377829ffbff23",
+      "moment": "491ffe19447505d3ee670914e2f13f2a91ce6fcd15652cd0054fa448074bec88"
+    },
+    "paired_3_1": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            3,
+            3,
+            0
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            33,
+            33,
+            0
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "f81d9c89a96c52579005fde8735920ce8280f30e4913c4889611985f5d678fbb",
+      "moment": "97940f78f3a6f374109534b8fc95fc14f1e505ec29e3753fe59a695477170c1c"
+    },
+    "paired_4_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            0,
+            0,
+            6
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            0,
+            0,
+            66
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "3c05dfad7618c0ba86e0de88d4823ed49289e38bf05fe58c8f4ac7b308499795",
+      "moment": "23c4e9cde4a9f26ab3dbcd1de47e2d63073585e7e9d777dd4acdc35abff22081"
+    },
+    "paired_5_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            3,
+            0,
+            3
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            33,
+            0,
+            33
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "63cb4247d7b63d423fe3334f1de2c5df0c07f4296444a5808449292f57f64c73",
+      "moment": "f38c731f467867670167ba0b185e9677dbc8c84d2213e2e6e6e981c44f8548ef"
+    },
+    "paired_5_1": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            3,
+            0,
+            3
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            33,
+            0,
+            33
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "ad6daaa025c01b6e3eb64bc64b70764833afa7032fa2cbd9398e1ecf2c2e38fb",
+      "moment": "06ce86cc9f05fd496e4f00275605791fba7795de24fe290c304ab9ad3033eb8a"
+    },
+    "paired_6_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            0,
+            3,
+            3
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            0,
+            33,
+            33
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "8abdab46cb7c41711a115b0a4bde1bae96169686f3a5732877de0870fb2c09d6",
+      "moment": "63a448cf1ee9f5501ceb05d1d274544764089b0481fd502978acf80ec93fdb43"
+    },
+    "paired_6_1": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            0,
+            3,
+            3
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            0,
+            33,
+            33
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "6c90cff1155b07611bb8bdd145842e30251d3770614149af6b9af71544583ee2",
+      "moment": "1873e63f5bbb201312582e16be8014f609a983878fc510248ff22ad07cc05953"
+    },
+    "paired_7_0": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            2,
+            2,
+            2
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            22,
+            22,
+            22
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "23e81439a9cd1b3bbd1a2d4a1c446c2696fdb6edf099781aa4b617527a4bfb57",
+      "moment": "9b60e6f1d8e840b5ab323a6c701b35f7351e8608fc3a0b1eb160463780e39f2c"
+    },
+    "paired_7_1": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            2,
+            2,
+            2
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            22,
+            22,
+            22
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "8ac1ce890773ceeeec723a249534126b6a6aec4477f4f0af013195676fad45ba",
+      "moment": "69737f0c9cf6f0ac5671a46334f7fa0be455f82d5e6cfd807c74014526c76554"
+    },
+    "paired_7_2": {
+      "domains": {
+        "air": {
+          "accounts": 5,
+          "details": 18,
+          "lessons": 6,
+          "pairs": 66,
+          "sources": [
+            2,
+            2,
+            2
+          ]
+        },
+        "retail": {
+          "accounts": 19,
+          "details": 169,
+          "lessons": 66,
+          "pairs": 551,
+          "sources": [
+            22,
+            22,
+            22
+          ]
+        }
+      },
+      "lessons": 72,
+      "model": "6b0b783ff7b21870ccc3feec271c6f125527a3538062fed1d6d7d6e83a0a838b",
+      "moment": "c3885f7735fe421d2f277364cd546e1a5bd4c50cbce0552ebdacee43fabac0f8"
+    },
+    "retail_only": {
+      "domains": {
+        "retail": {
+          "accounts": 20,
+          "details": 722,
+          "lessons": 275,
+          "pairs": 2396,
+          "sources": [
+            105,
+            97,
+            73
+          ]
+        }
+      },
+      "lessons": 275,
+      "model": "0366a1b11bd1c30b133a02553cc6e2c57bcd763640a0c332ef2425e6c5c51a54",
+      "moment": "176034c5d6c43ba59ec68d59323e93a7f22fa20c77d0801ff3eaaa911734ce44"
+    }
+  },
+  "teachers": [
+    "gpt",
+    "claude",
+    "o4"
+  ],
+  "teaching": {
+    "air": {
+      "accounts": 5,
+      "differences": {
+        "0/1": {
+          "different_cardinality": 0,
+          "different_prefix": 1,
+          "different_slot_label": 0
+        },
+        "0/2": {
+          "different_cardinality": 0,
+          "different_prefix": 1,
+          "different_slot_label": 0
+        },
+        "1/2": {
+          "different_cardinality": 0,
+          "different_prefix": 0,
+          "different_slot_label": 0
+        }
+      },
+      "groups": 11,
+      "order_digest": "b0e10881d2885cdcdeb4dc9e4710806628798d1413a12b1ff450c1774973231b",
+      "original": {
+        "accounts": 8,
+        "details": 180,
+        "lessons": 60,
+        "pairs": 660,
+        "sources": [
+          20,
+          23,
+          17
+        ]
+      },
+      "used": 6
+    },
+    "retail": {
+      "accounts": 19,
+      "differences": {
+        "0/1": {
+          "different_cardinality": 14,
+          "different_prefix": 38,
+          "different_slot_label": 23
+        },
+        "0/2": {
+          "different_cardinality": 15,
+          "different_prefix": 38,
+          "different_slot_label": 22
+        },
+        "1/2": {
+          "different_cardinality": 21,
+          "different_prefix": 46,
+          "different_slot_label": 22
+        }
+      },
+      "groups": 70,
+      "order_digest": "e217ad5642ea033681a58bd84026c16bbcabca81a46222573371655a555facc3",
+      "original": {
+        "accounts": 20,
+        "details": 722,
+        "lessons": 275,
+        "pairs": 2396,
+        "sources": [
+          105,
+          97,
+          73
+        ]
+      },
+      "used": 66
+    }
+  },
+  "update_remove_restore": 57
+}
