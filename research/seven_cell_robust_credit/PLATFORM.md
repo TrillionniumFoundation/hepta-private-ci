@@ -41,3 +41,7 @@ python3 -B -S platform_compare.py "$PANEL" | cmp - platform_compare.json
 ```
 
 程序核对的是本次已记录的二进制标识。其他机器或工具链的构建可有不同标识，需为新试验单独登记，不能直接将新程序声称为相同构建。
+
+## 回归检查
+
+用相同客户端源运行开发配置的 `just test -p codex-login --locked`，195 项通过，零跳过，121.648 秒。运行 `just test -p codex-hepta-agentd --locked`，345 项通过，6 项跳过，196.945 秒。两条命令都以 0 退出。使用离线依赖、4 个构建任务与 2 个 nextest 测试线程。跳过的测试未计入通过。全工作副本的 `just fmt` 因既有 BUILD.bazel 差异需要 dotslash 而失败。另按本次提交的唯一 Rust 差异和仓库格式脚本、工具配置在干净的范围内重跑 `just fmt` 和 `just fmt --check`，均成功。格式化后客户端 SHA256 仍为 `adbe8ed941cd1d924df95458c3e124c18c91d8cbb9db72c995ee08d2a37deb51`。未据此宣称整个仓库的格式均已核对。
