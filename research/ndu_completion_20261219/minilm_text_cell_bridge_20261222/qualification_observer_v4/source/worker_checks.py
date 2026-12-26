@@ -261,3 +261,10 @@ def memory_tests(artifacts, tree, output, env, deadline, meter):
         require(len(re.findall(r"^running 3 tests$", text, flags=re.MULTILINE)) == 1 and
                 len(re.findall(r"^test result: ok\. 3 passed; 0 failed; 0 ignored; 0 measured; "
                                r"[0-9]+ filtered out; finished in [0-9.]+s$", text,
+                               flags=re.MULTILINE)) == 1, "three_actual_not_zero_lib_tests")
+        MEMORY_OBSERVED.update(passed=True, status="completed")
+        return dict(MEMORY_OBSERVED)
+    except BaseException as exc:
+        MEMORY_OBSERVED.update(status="incomplete",
+            first_error={"type": type(exc).__name__, "message": str(exc)})
+        raise
