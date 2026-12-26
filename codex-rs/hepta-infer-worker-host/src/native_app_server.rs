@@ -1202,6 +1202,24 @@ impl AppServerModelDriver {
             };
             output.stop_reason = Some(reason.clone());
             intelligence_reconciled = !matches!(failure, ObservationFailure::RunUnresolved(_));
+            // Retain classified nonterminal facts before any owner cancellation
+            // or physical cleanup await. Signed execution uses the same bound
+            // plan and stores no partial plaintext through this checkpoint.
+            // A terminal selected before local stop keeps the existing final
+            // owner revalidation and settlement order unless owner loss is final.
+            let observation_recorded = if !output.terminal_observed
+                || matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. })
+            {
+                control
+                    .settle_observation_before_cleanup(request_id, output.clone())
+                    .await
+                    .map(|_| ())
+            } else {
+                Ok(())
+            };
+            let cancel_recorded = control.cancel_native(request_id).await;
+            #[cfg(all(test, unix))]
+            failure_tests::pause_after_observation_journal(request_id).await;
             // An owner-observed Cancelling is already the cancellation request.
             // A lost binding permits containment of this turn, not run mutation.
             if matches!(failure, ObservationFailure::Existing(_))
@@ -1229,20 +1247,6 @@ impl AppServerModelDriver {
                     ));
                 }
             }
-            // Persist cancellation intent, but still interrupt if that write
-            // fails. A failed journal write fences later admission/settlement.
-            // Commit observed authority loss before waiting for interruption:
-            // a process crash must not erase it from a later settlement.
-            let loss_recorded =
-                if matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. }) {
-                    control
-                        .settle_owner_loss(request_id, output.clone())
-                        .await
-                        .map(|_| ())
-                } else {
-                    Ok(())
-                };
-            let cancel_recorded = control.cancel_native(request_id).await;
             // A selected terminal can record a physical fact while local stop
             // denies success. Only an unresolved turn needs interrupt/grace.
             if !output.terminal_observed {
@@ -1258,7 +1262,7 @@ impl AppServerModelDriver {
                     )
                     .await;
             }
-            loss_recorded?;
+            observation_recorded?;
             cancel_recorded?;
             if !output.terminal_observed
                 && intelligence_reconciled
@@ -1865,6 +1869,8 @@ fn observe_event(
                 return Err("provider cumulative usage regressed".to_string());
             }
             output.observed_output_tokens = Some(observed_tokens);
+            #[cfg(all(test, unix))]
+            failure_tests::notify_observed_usage(observed_tokens);
         }
         ServerNotification::TurnCompleted(completed)
             if completed.thread_id == output.thread_id && completed.turn.id == output.turn_id =>
@@ -1914,6 +1920,10 @@ mod tests;
 #[cfg(all(test, unix))]
 #[path = "native_run_cancellation_tests.rs"]
 mod cancellation_tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_failure_tests.rs"]
+mod failure_tests;
 
 #[path = "native_action_capture.rs"]
 mod action_capture;

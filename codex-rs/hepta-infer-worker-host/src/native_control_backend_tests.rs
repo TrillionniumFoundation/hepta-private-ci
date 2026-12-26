@@ -151,7 +151,7 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
         reason: "owner changed".to_string(),
     };
     partial.codex_terminal_correlation_digest = None;
-    let recorded = control.settle_owner_loss("lost", partial).await?;
+    let recorded = control.settle_observation_before_cleanup("lost", partial).await?;
     assert!(
         recorded
             .observation
@@ -550,5 +550,89 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
     assert_eq!(reopened.native_record("actor-reason"), Some(&record));
     drop(reopened);
     directory.close()?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn authorized_pre_cleanup_checkpoint_keeps_usage_and_refusal_without_plaintext() -> Result<()> {
+    for boundary in [
+        NativeBoundaryStatus::TimedOut,
+        NativeBoundaryStatus::Cancelled,
+        NativeBoundaryStatus::Quarantined,
+    ] {
+        let directory = tempfile::tempdir()?;
+        let journal = directory.path().join("pre-cleanup.journal");
+        let actor = NativeJournalWriterActor::spawn(journal.clone(), 64)?;
+        let mut handle = actor.handle();
+        let plan = fixture::plan("pre-cleanup", unix_time_ms()?);
+        let mut control = NativeRunControl::Authorized {
+            control: &mut handle,
+            authority: NativeExecutionAuthority {
+                plan: &plan,
+                output_protector: None,
+            },
+        };
+        let record = control
+            .reserve_native(fixture::request("pre-cleanup"), 1)
+            .await?;
+        control.bind_execution(record).await?;
+        let (_, abort) = control
+            .dispatch_native_with_pre_effect_abort(
+                "pre-cleanup",
+                fixture::dispatch("thread-pre-cleanup"),
+            )
+            .await?;
+        drop(abort);
+        control
+            .native_started("pre-cleanup", "turn-pre-cleanup".to_string())
+            .await?;
+        let mut partial = fixture::terminal_output(
+            "thread-pre-cleanup",
+            "turn-pre-cleanup",
+            "pre-cleanup-private-text",
+        );
+        partial.status = NativeRunStatus::Indeterminate;
+        partial.terminal_observed = false;
+        partial.boundary_status = boundary;
+        partial.observed_output_tokens = Some(17);
+        partial.stop_reason = Some("pre-cleanup-provider-private-reason".to_string());
+        partial.codex_terminal_correlation_digest = None;
+        let recorded = control
+            .settle_observation_before_cleanup("pre-cleanup", partial)
+            .await?;
+        let observed = recorded
+            .observation
+            .as_ref()
+            .ok_or("pre-cleanup observation missing")?;
+        assert_eq!(recorded.state, NativeReservationState::Indeterminate);
+        assert_eq!(observed.boundary_status, boundary);
+        assert_eq!(observed.observed_output_tokens, Some(17));
+        assert_eq!(observed.owner_authority, NativeOwnerAuthority::ObservedReady);
+        assert!(!observed.terminal_observed);
+        assert!(!observed.succeeded());
+        assert!(observed.output.is_empty());
+        assert_eq!(
+            observed.stop_reason.as_deref(),
+            Some("native execution stop reason withheld by output policy"),
+        );
+        assert!(recorded.protected_output.is_none());
+        let recorded = control.cancel_native("pre-cleanup").await?;
+        assert_eq!(recorded.state, NativeReservationState::Cancelling);
+        assert!(recorded.cancel_requested);
+        drop(handle);
+        actor.shutdown().await?;
+        let journal_bytes = std::fs::read_to_string(&journal)?;
+        assert!(!journal_bytes.contains("pre-cleanup-private-text"));
+        assert!(!journal_bytes.contains("pre-cleanup-provider-private-reason"));
+        let mut reopened =
+            codex_hepta_infer_core::durable_control::DurableInferenceControl::open(&journal, 64)?;
+        assert_eq!(reopened.native_record("pre-cleanup"), Some(&recorded));
+        assert!(matches!(
+            reopened.reserve_native(fixture::request("competing-after-crash"), 1),
+            Err(codex_hepta_infer_core::durable_control::Error::CapacityExceeded)
+        ));
+        drop(reopened);
+        directory.close()?;
+    }
     Ok(())
 }

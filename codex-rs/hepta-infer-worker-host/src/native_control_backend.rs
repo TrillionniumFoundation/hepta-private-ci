@@ -207,8 +207,8 @@ impl NativeRunControl<'_> {
                 .await?),
         }
     }
-    /// Retain sticky owner loss before interruption without persisting plaintext.
-    pub(super) async fn settle_owner_loss(
+    /// Retain pre-cleanup execution facts without persisting signed plaintext.
+    pub(super) async fn settle_observation_before_cleanup(
         &mut self,
         request_id: &str,
         mut output: NativeRunOutput,
