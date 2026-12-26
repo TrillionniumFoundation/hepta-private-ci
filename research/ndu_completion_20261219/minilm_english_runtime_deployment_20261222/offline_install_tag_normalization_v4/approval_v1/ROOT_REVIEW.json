@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.root.minilm-offline-install-v4-source-review.v1",
+  "user_date": "2026-12-22",
+  "approved": true,
+  "source_publication": {
+    "commit": "6517df39b3cd36e9633bbcb901957e8f0990d7e4",
+    "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/offline_install_tag_normalization_v4/",
+    "files": 37,
+    "complete": true,
+    "native_files": 20,
+    "native_bytes": 195929
+  },
+  "source_index": {
+    "blob": "f9ee3d06c5744f17cc45fa27cf2e919f5a5f183b",
+    "bytes": 20210,
+    "sha256": "d088b3c1f2fbab87c1f3c04ff3de0d484d378bbdab33866ad4f193401be10bd9"
+  },
+  "source_delta": [
+    {
+      "path": "producer/source/run_minilm_continued.py",
+      "hunks": 11,
+      "additions": 132,
+      "deletions": 9,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "producer/source/byte_inputs.py",
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "producer/source/deploy_wheels.py",
+      "hunks": 4,
+      "additions": 45,
+      "deletions": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "metadata_delta": [
+    {
+      "before": "producer/source/SOURCE_FREEZE.json",
+      "after": "producer/source/SOURCE_FREEZE.json",
+      "hunks": 3,
+      "additions": 14,
+      "deletions": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "before": "producer/AUTH.install.template.json",
+      "after": "producer/AUTH.install.template.json",
+      "hunks": 5,
+      "additions": 106,
+      "deletions": 14,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "before": "producer/BUDGET.json",
+      "after": "producer/BUDGET.json",
+      "hunks": 4,
+      "additions": 145,
+      "deletions": 179,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "before": "producer/STAGE_CONTRACT.json",
+      "after": "producer/STAGE_CONTRACT.json",
+      "hunks": 1,
+      "additions": 214,
+      "deletions": 170,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "before": "producer/EXECUTION_PLAN.json",
+      "after": "producer/EXECUTION_PLAN.json",
+      "hunks": 1,
+      "additions": 179,
+      "deletions": 186,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "before": "producer/REQUESTS.template.json",
+      "after": "producer/REQUEST.template.json",
+      "hunks": 1,
+      "additions": 45,
+      "deletions": 68,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "whole_package_sha256_checked": true,
+  "all_20_source_freeze_members_exact": true,
+  "old_failure": {
+    "commit": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
+    "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/",
+    "files": 7,
