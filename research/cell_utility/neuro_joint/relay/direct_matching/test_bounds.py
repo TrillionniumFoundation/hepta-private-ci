@@ -60,3 +60,15 @@ class BoundsTests(TestCase):
         self.assertEqual(stats["affected"],0)
         self.assertIsNone(stats["conditional"])
         self.assertIsNone(stats["maximum"]["fraction"])
+
+    def test_fixed_selection_and_random_selection_differ(self):
+        from .bounds import source_covariance
+        g = y = [1,0,0,0]
+        z = [0]*4
+        r = task([0]*4,[0]*4,g,y,z)
+        stats = summarize([r])
+        self.assertEqual(stats["conditional"]["mean"],r["observed"]/40)
+        self.assertEqual(source_covariance(g,y),3/16)
+        fixed_minus_random_gate = -3/16
+        self.assertEqual(stats["conditional"]["mean"]+fixed_minus_random_gate+source_covariance(g,y),
+                         r["observed"]/40)

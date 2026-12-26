@@ -110,3 +110,9 @@ def summarize(rows):
                 all_four=sum(v["four"] for v in rows),impossible=len(rows)-len(feasible),
                 affected=total-used,feasible_switch_tasks=sum(bool(v["count"]) for v in feasible),
                 feasible_switches=used,conditional=audit,**fields)
+
+
+def source_covariance(g,y):
+    """Original row selection is fixed under random partner permutation."""
+    require(len(g)==len(y)==4,"four trials")
+    return F(4*sum(a*b for a,b in zip(g,y,strict=True))-sum(g)*sum(y),16)

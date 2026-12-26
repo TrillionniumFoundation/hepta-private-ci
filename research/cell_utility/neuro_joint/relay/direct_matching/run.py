@@ -8,7 +8,7 @@ from stream_owner import require
 from ..direct_gain.model import PRIMARY,decisions,forecasts
 from ..direct_gain.run import HERE as BASE,TEACHERS,cohort,delta,lock as earlier,tick
 from ..direct_gain.score import first_text
-from .bounds import task,summarize
+from .bounds import task,summarize,source_covariance
 
 
 POLICIES = ("mix","mix16_risk","constant")
@@ -40,6 +40,7 @@ def panel(archive,d,t,u,first,other,params,prior):
     src,dst = inventory(archive,d,t),inventory(archive,d,u)
     require(src.keys()==dst.keys(),"task alignment")
     collected = {k:{m:[] for m in PROFILES} for k in POLICIES}
+    corrections = {k:0 for k in POLICIES}
     for i in range(0,len(first),4):
         one,two = first[i:i+4],other[i:i+4]
         require(all(a["task"]==b["task"]==one[0]["task"] and a["trial"]==b["trial"]==j
@@ -48,6 +49,7 @@ def panel(archive,d,t,u,first,other,params,prior):
         y,z = [r["success"] for r in one],[r["success"] for r in two]
         for key,modes in collected.items():
             gate = chosen[key][i//4].tolist()
+            corrections[key] += source_covariance(gate,y)
             for mode,events in modes.items():
                 events.append(task(left[mode],right[mode],gate,y,z))
     result = {}
@@ -60,10 +62,11 @@ def panel(archive,d,t,u,first,other,params,prior):
             actual = sum(x[key] for x in modes["free"])/(10*len(first))
             require(abs(actual-prior[mode][name]["net_gain"])<1.e-13,"prior score")
             free[key] = actual
+        free["source_covariance"] = float(corrections[name]/len(modes["free"]))
         if free["switches"]:
             c = free["conditional"]
             require(c["assignments"]==24**(len(first)//4),"permutations")
-            require(abs(free["observed"]-c["mean"]-prior["same"][name]["delta_within"])<1.e-13,
+            require(abs(free["observed"]-c["mean"]-free["source_covariance"]-prior["same"][name]["delta_within"])<1.e-13,
                     "conditional mean")
         require(summaries["text"]["maximum"]["matched"]<=summaries["bits"]["maximum"]["matched"],
                 "prompt relation")
