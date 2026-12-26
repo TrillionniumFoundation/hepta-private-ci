@@ -1,0 +1,83 @@
+--- a/source/run_minilm.py
++++ b/source/run_minilm.py
+@@ -107,11 +107,234 @@
+     return artifact
+ 
+ 
++
++OBSERVER_ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4")
++OBSERVER_OUTPUT = OBSERVER_ROOT / "run_v1"
++OBSERVER_SOURCE = OBSERVER_ROOT / "source_v1"
++OBSERVER_FREEZE = {"bytes": 2539, "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"}
++OBSERVER_AUTH = {"bytes": 12526, "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"}
++INSTALL_RESULT = {"bytes": 854505, "sha256": "4ba4e7988b323ec2be11fc69403e570dd4dddf29ef791554222f51d6b823d344"}
++INSTALL_MANIFEST = {"bytes": 3277, "sha256": "f22c5b80e10ba498f9552d0a36e482b98e37c23bbba42579b488b06f4eff5034"}
++INSTALL_REVIEW = {"bytes": 5373, "sha256": "32b8dde8ae54f69548a88b6847ba027642ea694d3ab671b28df733aecf65cf6f"}
++OBSERVER_NAME = "observe_real_minilm_runtime"
++OBSERVER_FILES = {
++    "RESULT.json", "PARENT_LOADED_EPOCH.json",
++    "numeric/RESULT.json", "numeric/OUTPUT_MANIFEST.json", "numeric/LOADED_EPOCH.json",
++    "numeric/NUMERIC_BINDING.candidate.json",
++} | {"commands/" + OBSERVER_NAME + suffix for suffix in
++     (".argv.json", ".stdin.bin", ".stdout.bin", ".stderr.bin", ".receipt.json")}
++
++
++def observer_snapshot(auth, deadline, observed):
++    """Read one accepted zero-forward observation; never bless this process's imports."""
++    selected = auth["accepted_observation"]
++    require(type(selected) is dict and selected["accepted_by_Root"] is True
++        and selected["schema"] == "hepta.minilm.accepted-zero-forward-observation.v4"
++        and selected["root"] == str(OBSERVER_ROOT)
++        and selected["source_publication"] == "5197d81f35d2e8c68a3683b350eac77702c4a541"
++        and selected["source_freeze"] == OBSERVER_FREEZE
++        and selected["authority"] == OBSERVER_AUTH, "accepted_fixed_observer_source")
++    completed_H(selected["H"])
++    require(type(selected["publication"]) is str and len(selected["publication"]) == 40
++        and all(c in "0123456789abcdef" for c in selected["publication"])
++        and selected["publication"] != "0" * 40, "actual_observer_publication")
++    observed.update(complete=False, inputs={}, files={}, selected=selected)
++    freeze, row = read_json(OBSERVER_SOURCE/"SOURCE_FREEZE.json", deadline, OBSERVER_FREEZE, 65536)
++    observed["inputs"]["source_freeze"] = row
++    authority, row = read_json(OBSERVER_ROOT/"transport_v1/AUTH.observe.json",
++                              deadline, OBSERVER_AUTH, 65536)
++    observed["inputs"]["authority"] = row
++    require(authority["approved"] is True and authority["source_freeze"] == OBSERVER_FREEZE
++        and authority["source"] == str(OBSERVER_SOURCE)
++        and authority["output"] == str(OBSERVER_OUTPUT), "original_observer_authority")
++    manifest, row = read_json(OBSERVER_OUTPUT/"OUTPUT_MANIFEST.json",
++                             deadline, selected["manifest"], 65536)
++    observed["inputs"]["manifest"] = row
++    require(manifest["schema"] == "hepta.minilm.runtime-observation-output-manifest.v1"
++        and manifest["complete_inventory"] is True and set(manifest["files"]) == OBSERVER_FILES,
++        "eleven_complete_original_observer_outputs")
++    total = 0
++    for relative, pin in manifest["files"].items():
++        require(type(pin) is dict and set(pin) == {"bytes", "sha256"}
++            and type(pin["bytes"]) is int and 0 <= pin["bytes"] <= 32 << 20
++            and type(pin["sha256"]) is str and len(pin["sha256"]) == 64
++            and all(c in "0123456789abcdef" for c in pin["sha256"]),
++            "ordinary_bounded_observer_pin")
++        total += pin["bytes"]
++    require(total == manifest["total_bytes"] and total <= 64 << 20,
++            "full_observer_evidence_read_budget")
++    raw, values = {}, {}
++    for relative, pin in sorted(manifest["files"].items()):
++        actual, payload, metadata = bio.read_file(OBSERVER_OUTPUT/relative, deadline,
++                                                  32 << 20, keep=True)
++        observed["files"][relative] = {"pin": actual, "metadata": metadata}
++        require(actual == pin, "full_original_observer_member:" + relative)
++        raw[relative] = payload
++        if relative.endswith(".json"):
++            values[relative] = decode(payload)
++    role_names = {
++        "result": "RESULT.json", "candidate": "numeric/NUMERIC_BINDING.candidate.json",
++        "numeric_result": "numeric/RESULT.json", "numeric_manifest": "numeric/OUTPUT_MANIFEST.json",
++        "parent_epoch": "PARENT_LOADED_EPOCH.json", "numeric_epoch": "numeric/LOADED_EPOCH.json",
++        "owner_receipt": "commands/" + OBSERVER_NAME + ".receipt.json",
++    }
++    for role, relative in role_names.items():
++        require(selected[role] == manifest["files"][relative],
++                "Root_selected_observation_role:" + role)
++    result, child = values["RESULT.json"], values["numeric/RESULT.json"]
++    require(result["schema"] == "hepta.minilm.current-runtime-observation-result.v4"
++        and result["passed"] is True and result["observation_complete"] is True
