@@ -220,8 +220,46 @@ fn connected_issuer_peer_uid_must_match_configured_owner() {
 }
 
 #[cfg(target_os = "linux")]
-fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
-    let snapshot = capture_issuer_process_identity(std::process::id())?;
+#[path = "../final_use_issuer_test_support.rs"]
+mod process_issuer_fixture;
+
+#[cfg(target_os = "linux")]
+async fn test_issuer_process(
+    root: &Path,
+    name: &str,
+) -> Result<(
+    tokio::process::Child,
+    tokio::process::ChildStdout,
+    tokio::process::ChildStdin,
+    PathBuf,
+)> {
+    std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
+    let socket = root.join(name);
+    std::os::unix::net::SocketAddr::from_pathname(&socket)?;
+    let issuer = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
+    let mut peer = tokio::process::Command::new(&issuer)
+        .arg(&socket)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::inherit())
+        .kill_on_drop(true)
+        .spawn()?;
+    let mut reader = peer
+        .stdout
+        .take()
+        .ok_or("test issuer stdout was not piped")?;
+    let writer = peer.stdin.take().ok_or("test issuer stdin was not piped")?;
+    let mut ready = [0_u8; 6];
+    timeout(Duration::from_millis(2_000), reader.read_exact(&mut ready)).await??;
+    if ready != *b"ready\n" {
+        return Err("unexpected test issuer readiness message".into());
+    }
+    Ok((peer, reader, writer, socket))
+}
+
+#[cfg(target_os = "linux")]
+fn issuer_process_identity(pid: u32) -> Result<IssuerProcessIdentityConfig> {
+    let snapshot = capture_issuer_process_identity(pid)?;
     Ok(IssuerProcessIdentityConfig {
         executable_sha256: snapshot.executable_sha256,
         cgroup_sha256: snapshot.cgroup_sha256,
@@ -230,32 +268,32 @@ fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
 }
 
 #[cfg(target_os = "linux")]
-#[test]
-fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
-    let expected = current_process_identity()?;
-    let guard = validate_connected_issuer_process(Some(std::process::id()), Some(&expected))?
+#[tokio::test]
+async fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
+    let directory = crate::native_app_server_source16d::test_process::host_tempdir("hfua-")?;
+    let (mut peer, _reader, _writer, _socket) =
+        test_issuer_process(directory.path(), "identity.sock").await?;
+    let peer_pid = peer
+        .id()
+        .ok_or("test issuer exited before identity capture")?;
+    let expected = issuer_process_identity(peer_pid)?;
+    let guard = validate_connected_issuer_process(Some(peer_pid), Some(&expected))?
         .ok_or("expected a process identity guard")?;
     guard.revalidate()?;
 
     let mut wrong_executable = expected.clone();
     wrong_executable.executable_sha256 = "1".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_executable),)
-            .is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(peer_pid), Some(&wrong_executable)).is_err());
 
     let mut wrong_cgroup = expected.clone();
     wrong_cgroup.cgroup_sha256 = "2".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_cgroup)).is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(peer_pid), Some(&wrong_cgroup)).is_err());
 
     let mut wrong_boot = expected;
     wrong_boot.boot_id_sha256 = "3".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_boot)).is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(peer_pid), Some(&wrong_boot)).is_err());
     assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
+    peer.kill().await?;
     Ok(())
 }
 
@@ -263,18 +301,23 @@ fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
     let directory = crate::native_app_server_source16d::test_process::host_tempdir("hfua-")?;
-    let (listener, socket) = listener(directory.path(), "process-bound.sock").await?;
+    let (mut peer, reader, writer, socket) =
+        test_issuer_process(directory.path(), "process-bound.sock").await?;
+    let peer_pid = peer
+        .id()
+        .ok_or("test issuer exited before identity capture")?;
     let signer = SigningKey::from_bytes(&[45; 32]);
     let mut authorizer_config = config(directory.path(), socket, signer.verifying_key().to_bytes());
-    authorizer_config.issuer_process_identity = Some(current_process_identity()?);
+    authorizer_config.issuer_process_identity = Some(issuer_process_identity(peer_pid)?);
     let config_path = directory.path().join("process-bound-authority.json");
     std::fs::write(&config_path, serde_json::to_vec(&authorizer_config)?)?;
     std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o600))?;
     let authorizer = UnixFinalUseAuthorizer::open(&config_path)?;
     let server_signer = signer.clone();
     let server = tokio::spawn(async move {
-        serve_once(
-            &listener,
+        process_issuer_fixture::serve_connection(
+            reader,
+            writer,
             Some(&server_signer),
             revocations(1, &[]),
             11,
@@ -288,7 +331,14 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
     if !token.enter(&expected)?.matches(&expected) {
         return Err("process-bound token lost its exact binding".into());
     }
-    server.await??;
+    // The returned pipe keeps the real peer alive through the post-exchange pin check.
+    drop(server.await??);
+    if !timeout(Duration::from_millis(2_000), peer.wait())
+        .await??
+        .success()
+    {
+        return Err("test issuer process failed".into());
+    }
     Ok(())
 }
 

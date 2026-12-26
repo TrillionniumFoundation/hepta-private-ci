@@ -44,6 +44,7 @@ codex_rust_crate(
         "//codex-rs/hepta-agentd:src/cognitive_process_product_wire.rs",
     ],
     unit_test_extra_binaries = [
+        ":test_final_use_issuer",
         "//codex-rs/bwrap:bwrap",
         "//codex-rs/cli:codex",
         "//codex-rs/linux-sandbox:codex-linux-sandbox",
