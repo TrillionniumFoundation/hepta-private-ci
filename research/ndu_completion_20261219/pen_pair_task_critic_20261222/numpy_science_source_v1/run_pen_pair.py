@@ -155,3 +155,87 @@ def main():
              a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
              a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
              all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+                 for name in pen_pair_build.ARTIFACT_NAMES) and
+             auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
+             stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
+        record["compile_admission"]=dict(actual_artifact=a,
+            original_Cargo_artifact=c["artifacts_after"]["inference"],
+            artifact_retention=c["artifact_retention"],
+            manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
+            commands=[r["name"] for r in c["commands"]])
+        meter=pen_checks.Meter(out);meter.aggregate_limit=52*1024**2
+        env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","RUST_BACKTRACE":"0"}
+        science.run_science(auth["inputs"],env,SOURCE,runtime,work,final,meter,result)
+        runtime.settings("after",np)
+        meter.sample(out,final,strict=True)
+        result["disk"]=meter.report()
+    except BaseException as exc:
+        record["entry_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+    for path,item in list(before.items())+[(r["path"],r) for r in extra]:
+        try:
+            p,_,meta=bio.read_file(Path(path),final,max(1,item["pin"]["bytes"]))
+            current=dict(pin=p,metadata=meta)
+            record["source_after"][path]=current
+            need(current=={k:item[k] for k in ("pin","metadata")},"complete_entry_input_first_last")
+        except BaseException as exc:
+            record["entry_cleanup"].append(dict(path=path,type=type(exc).__name__,message=str(exc)[:2000]))
+    record["extra_inputs_before"]=extra
+    if bio.CLEANUP:
+        record["entry_cleanup"].append(dict(stage="original_byte_reader_cleanup",errors=list(bio.CLEANUP)))
+    if phase=="science" and out.exists():
+        try:
+            command_root=out/"commands";commands={}
+            need(command_root.resolve(strict=True)==command_root and command_root.is_dir(),
+                 "same_original_Owner_command_directory")
+            names={p+"."+s for p in ("teacher","test") for s in
+                   ("argv.json","stdin.bin","stderr.bin","receipt.json")}
+            total=0
+            for path in sorted(command_root.iterdir()):
+                need(path.name in names,"no_unlisted_Owner_output")
+                cap=(262144 if path.name.endswith(".stdin.bin") else 65536 if path.name.endswith(".stderr.bin")
+                     else 1048576 if path.name.endswith(".receipt.json") else 8192)
+                p,raw,meta=bio.read_file(path,final,cap,keep=True);total+=len(raw)
+                need(total<=4*1024**2,"four_MiB_Owner_original_files")
+                commands[path.name]=dict(pin=p,metadata=meta)
+                if path.name.endswith(".receipt.json"):
+                    owner_record=json.loads(raw);phase_name=path.name.split(".")[0]
+                    if result.get(phase_name,{}).get("receipt") is not None:
+                        need(owner_record==result[phase_name]["receipt"],"actual_Owner_receipt_full_join")
+                    commands[path.name]["original_receipt"]=owner_record
+            record["command_files"]=commands
+            if result.get("completed") is True:
+                need(set(commands)==names,"all_eight_Owner_files_retained")
+        except BaseException as exc:
+            record["entry_cleanup"].append(dict(stage="Owner_output_inventory",type=type(exc).__name__,message=str(exc)[:2000]))
+    result["entry"]=record
+    stage_pass=result.get("completed") is True
+    stage_pass=stage_pass and record["entry_error"] is None and not record["entry_cleanup"] and not bio.CLEANUP
+    if phase=="science":
+        import pen_pair_transport as transport
+        result["completed"]=stage_pass
+        work_book=result.get("output_work",transport.new_output_work())
+        if out.exists():
+            raw=transport.canonical_bytes(result)
+            rp=transport.save(out,"RESULT.json",raw,6*1024**2,final,work_book)
+            files={r["name"]:r["pin"] for r in work_book["attempts"] if r["complete"]}
+            manifest=dict(schema="hepta.pen-pair.science-manifest.v1",files=files,
+                command_files={n:r["pin"] for n,r in record.get("command_files",{}).items()},
+                completed=stage_pass,quality_passed=result.get("quality_passed"))
+            transport.save(out,"MANIFEST.json",transport.canonical_bytes(manifest),65536,final,work_book)
+        else: rp=None
+    summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+        science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
+        elapsed_before_stdout_seconds=time.monotonic()-START,
+        partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+    need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
+    print(summary,flush=True)
+    return 0 if stage_pass else 1
+if __name__=="__main__":
+    try: raise SystemExit(main())
+    except Exception as exc:
+        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
+            message=str(exc)[:2000]),first_error=LAST_RESULT.get("first_error"),
+            entry_error=LAST_RESULT.get("entry",{}).get("entry_error"),
+            phase=LAST_RESULT.get("phase"),output_work=LAST_RESULT.get("output_work"),
+            automatic_replay_allowed=False),sort_keys=True),flush=True)
+        raise SystemExit(1)
