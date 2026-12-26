@@ -519,3 +519,353 @@
     "teacher_sessions": 3840,
     "teacher_points": 23040,
     "teacher_heads": 3840,
+    "test_pairs": 256,
+    "test_arms": [
+      0,
+      1,
+      2,
+      "learned"
+    ],
+    "menu": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "common_prefix": [
+      4,
+      4
+    ],
+    "test_records": 1024,
+    "test_sessions": 2048,
+    "test_points": 12288,
+    "test_heads": 2048,
+    "native_invocations": 2,
+    "teacher_shards": 16,
+    "teacher_rows_per_shard": 80,
+    "test_shards": 8,
+    "test_rows_per_shard": 128,
+    "stdin_each": 262144,
+    "stdout_row_cap": 16384,
+    "teacher_stdout_cap": 20987904,
+    "test_stdout_cap": 16793600,
+    "stderr_each": 65536,
+    "maximum_original_owner_files": 8,
+    "complete_source_first_last": true,
+    "complete_input_first_last": true,
+    "baseline_frozen_before_test": true,
+    "automatic_replay": false
+  },
+  "learning": {
+    "design": [
+      512,
+      193
+    ],
+    "feature_width": 192,
+    "lambda": 1,
+    "intercept_penalized": false,
+    "fit_attempts": 1,
+    "fit_returns_required": 1,
+    "calibration_pairs": 128,
+    "calibration_baseline": "minimum exact sum of saved F64 fit target words; first tie",
+    "critic_wire_bytes": 7776,
+    "critic_wire_magic": "PNPCR001",
+    "critic_native_calls": 256,
+    "critic_reference_calls": 384,
+    "reference_policy": "sequential F64 words must equal actual Rust scores and choice",
+    "fit_exp_calls": 2,
+    "fit_exp_arguments": [
+      -2.5,
+      -5
+    ],
+    "fit_numerics_certified_as_exact_moments": false,
+    "generator_updates": 0,
+    "backward_calls": 0,
+    "Gram_dot_terms": 19071488,
+    "RHS_dot_terms": 296448,
+    "residual_dot_terms": 111747
+  },
+  "certified_scoring": {
+    "interval_source": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+    "account_source": "1b926e1f14bbcb2d86b2a1bdf468bc0bcb640aaa",
+    "peer_binding": "c3936f9a39b0290f3d695c2e77fcc88741b370e9",
+    "arguments": [
+      [
+        -5,
+        2
+      ],
+      [
+        -5,
+        1
+      ]
+    ],
+    "calls": 2,
+    "expression_reservations": 4096,
+    "per_call": {
+      "ratio_calls": 1,
+      "exp_interval_calls": 1,
+      "integer_divide_calls": 49,
+      "interval_multiply_calls": 58,
+      "interval_add_calls": 49,
+      "exp_nonconstant_terms": 48,
+      "exp_squarings": 10
+    },
+    "joint_correctness_atoms": [
+      0,
+      1,
+      2
+    ],
+    "utility": "(correct_output_0+correct_output_1)/2",
+    "eta": 5,
+    "epsilon": [
+      1,
+      512
+    ],
+    "vertices": 256,
+    "same_mu": true,
+    "identical_exponents_merge_before_interval": true,
+    "strict_moment_upper_negative": true,
+    "each_output_error_support_nonpositive": true,
+    "physical_price": null,
+    "operation_costs_reported_independently": true,
+    "quality_pass_does_not_certify_physical_budget_or_generalization": true
+  },
+  "work": {
+    "sessions": 5888,
+    "points": 35328,
+    "paid_heads": 5888,
+    "native_model_loads": 2,
+    "native_class_comparisons": 52992,
+    "reference_class_comparisons": 52992,
+    "point_upper": [
+      70656,
+      5888,
+      847872,
+      1695744,
+      1695744,
+      847872,
+      847872,
+      847872,
+      847872,
+      2826240,
+      141312,
+      847872,
+      847872,
+      35328,
+      3391488
+    ],
+    "hit_dependent_slots": [
+      6,
+      7,
+      8
+    ],
+    "critic_per_call": [
+      192,
+      192,
+      192,
+      576,
+      576,
+      2
+    ],
+    "loader_gain_audits_per_native": 48,
+    "original_loader_gain_checks_per_native": 48,
+    "physical_cost": null
+  },
+  "IO": {
+    "original_reader_bytes": 8589934592,
+    "original_read_calls": 200000,
+    "original_python_write_bytes": 1073741824,
+    "Epoch_separate_bytes": 2147483648,
+    "Epoch_calls": 16384,
+    "bootstrap_read_files": 4,
+    "bootstrap_each_max": 262144,
+    "source_payload_each_max": 1048576,
+    "build_stdout_owner_reservation": 35651584,
+    "science_payload_write_cap": 50331648,
+    "science_with_owner_disk_cap": 54525952,
+    "science_write_attempts": 32,
+    "science_normal_payload_files": 30,
+    "science_max_payload_files": 32,
+    "science_normal_max_cap_sum": 47259232,
+    "science_owner_output_bytes_cap": 4194304,
+    "science_owner_file_caps": {
+      "argv_json": 8192,
+      "stdin_bin": 262144,
+      "stderr_bin": 65536,
+      "receipt_json": 1048576
+    },
+    "science_result_cap": 6291456,
+    "science_manifest_cap": 65536,
+    "science_quality_cap": 1048576,
+    "science_fit_cap": 1048576,
+    "failure_stream_cap": 3145728,
+    "data_output_files": 7,
+    "data_total_cap": 3555328,
+    "build_disk_cap": 2147483648,
+    "build_evidence_cap": 100663296,
+    "build_final_result_cap": 6291456,
+    "build_retained_artifact_bytes_cap": 16777216,
+    "build_added_copy_full_read_bytes_upper": 50331648,
+    "build_added_copy_normal_read_calls_upper": 57,
+    "build_added_full_disk_samples": 2,
+    "build_normal_manifest_entries": 23,
+    "build_normal_evidence_files_including_manifest": 24,
+    "build_normal_evidence_upper_bytes": 98664448,
+    "build_normal_evidence_margin_bytes": 1998848,
+    "build_python_write_conservative_upper_bytes": 261105068,
+    "build_copy_payload_transient_upper_bytes": 33554432,
+    "build_copy_memory_scope": "Only chunks plus joined retained binary payload; not Python allocator overhead or a process RSS measurement.",
+    "build_artifact_budget_failure_scope": "The copy has its own 16 MiB aggregate reservation and existing per-write 1 GiB gate. Accepted command receipts are <=1 MiB; the 96 MiB manifest bound can reject later after a larger failed Owner receipt was already retained. Time/read-call/read-byte/full-walk limits remain authoritative; no retry or enlargement."
+  },
+  "closure": {
+    "source_and_runtime_before_after": "Every phase checks all frozen bytes; science additionally uses the original full Epoch before/after.",
+    "data_late_error": "DATA_RESULT is never overwritten; ENTRY_RESULT and ENTRY_MANIFEST plus closed H control acceptance.",
+    "science_negative": "completed=true may coexist with quality_passed=false; negative results retained.",
+    "late_failure": "A failed write/deadline may prevent the final file; original partial files and H stdout/stderr remain. No replay/auto-budget increase.",
+    "failed_sink": "Delivered stdout prefix may be smaller than original Owner observed stdout after failure. Both scopes stay explicit.",
+    "continuation": "Computational stopping with the complete 16-coordinate input already visible.",
+    "not_claimed": [
+      "production critic service",
+      "four-modality training",
+      "general recursive NDU optimum",
+      "fresh independent test performance",
+      "physical-price feasibility"
+    ],
+    "failure_before_output": "If the stage has not created its output yet, the final stdout includes its retained partial record; if a later result write fails, stdout also retains the first error and output-write prefix without retry.",
+    "retained_native_artifacts": "Cargo records keep original target path/pin/metadata; the independently copied fixed binaries are read back, fsynced, rechecked and included in MANIFEST. Science requires the current inference copy to equal the original Cargo pin and the accepted complete build.",
+    "retention_revision_native_paths": "Revision v3 uses create-only source_v2/compile_run_v2/science_run_v2 and AUTH_build_v2.json/AUTH_science_v2.json. The prior source_v1 and compile_run_v1 failed artifacts remain immutable. data_run_v1 and its original H/manifest are read-only prerequisites; there is no new data request or AUTH."
+  },
+  "compile_successor": {
+    "parent_index": "cd87f3e368fb92c443aeaf2ee7159ffe3fbccc1c",
+    "source_revision": 3,
+    "native_directory_revision": 2,
+    "first_build_failure": {
+      "actual_publication": "e193f18d8da0b858c665580c44e91712baa233ce",
+      "Root_review": {
+        "blob_sha": "78b800b4982c6d34d328f6735fb5ae33cfc5c72f",
+        "bytes": 2216,
+        "sha256": "e99b15cb3f81f86044b406e56e7b53cdc4fc97269d15ba80f9c24d97c1e9593d",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v2/ROOT_REVIEW.json",
+        "ref": "e193f18d8da0b858c665580c44e91712baa233ce",
+        "read_full": true
+      },
+      "compiler_diagnostics": {
+        "blob_sha": "e37423286be096228af75fa90cac5bc78bb32538",
+        "bytes": 9323,
+        "sha256": "c57223fdb1d5f95f79d8907cab483db48cad7119ea6a79e51f33ceb19c70d1ba",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v2/COMPILER_ERRORS.json",
+        "ref": "e193f18d8da0b858c665580c44e91712baa233ce",
+        "read_full": true
+      },
+      "H": {
+        "id": "1a2b13405b6-d253-2d539",
+        "digest": "87b3841d8714799ae9f0bc8d3f6ccf2c589c2c2ca81aa8ec0a111e413c3ff775",
+        "status": {
+          "at_unix_ms": 1798269387248,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 1,
+          "job_id": "1a2b13405b6-d253-2d539",
+          "launch_nonce": "aa582266dcaa5719cf1a0ba5f8172bab",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 21619,
+              "stored": 21619
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "failed",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        },
+        "stdout_bytes": 21619,
+        "stderr_bytes": 0,
+        "double_EOF": true
+      },
+      "RESULT": {
+        "bytes": 883696,
+        "sha256": "387c6dc84bc9eb35a7a3bffc51fd0f00862e3d52020c1b70201a457657d9ccc7"
+      },
+      "source_publication": "f7636a691c149631770135ddf218d6087c093566",
+      "Cargo": {
+        "calls": 1,
+        "returncode": 101,
+        "elapsed_ns_before_receipt": 15911532480,
+        "diagnostics": [
+          {
+            "code": "E0282",
+            "message": "type annotations needed for `Result<(), _>`",
+            "primary": [
+              {
+                "file": "hepta-neuron/src/bin/pen_pair_support/mod.rs",
+                "line": 54
+              }
+            ]
+          },
+          {
+            "code": "E0282",
+            "message": "type annotations needed for `Result<(), _>`",
+            "primary": [
+              {
+                "file": "hepta-neuron/src/bin/pen_pair_support/mod.rs",
+                "line": 190
+              }
+            ]
+          }
+        ]
+      },
+      "wire_tests_run": 0,
+      "model_calls": 0,
+      "closed_owner": true,
+      "unchanged": true,
+      "original_result_read_in_this_revision": false
+    },
+    "patch": {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/COMPILE_TYPE_AND_PATHS.patch",
+      "blob_sha": "121287bf0dc1fd265314dd867c1f82a734f2bccf",
+      "bytes": 4725,
+      "sha256": "f5f614086322c9aec1389272ee29a3e8065aae588f4679d0de9969cfd6b1588c",
+      "lines": 76,
+      "full_readback": true
+    },
+    "runtime_changes": [
+      "pen_pair_policy.rs",
+      "run_pen_pair.py",
+      "pen_pair_transport.py"
+    ],
+    "scientific_change": "two type annotations only",
+    "old_output_writes": false,
+    "old_data_replay": false,
+    "cold_independent_build": true,
+    "old_owner_and_caps_unchanged": true,
+    "actual_new_build": null,
+    "actual_new_science": null
+  }
+}
