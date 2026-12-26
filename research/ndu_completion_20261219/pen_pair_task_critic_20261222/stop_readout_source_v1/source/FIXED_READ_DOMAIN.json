@@ -43,3 +43,206 @@
         "sha256": "9374966e4205f8d4a8088b55cdc1b5a15dd8477c957e861d9b23b06fe77bce86"
       },
       "stop_sum_last_F32_C_order": {
+        "bytes": 294912,
+        "sha256": "f18329a38059cd198796bc250393540c4fb77ced7d2166830db5d0c20610679c"
+      },
+      "common4_F32_C_order": {
+        "bytes": 196608,
+        "sha256": "c0cdab4dcdb391b1429a40543582279111032c13469a1be9a520c951c6a877b6"
+      },
+      "state_layout": [
+        "digit",
+        "stop4_6_8",
+        "sum24_then_last24"
+      ],
+      "teacher_windows": [
+        {
+          "name": "teacher_00.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_01.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_02.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_03.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_04.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_05.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_06.jsonl",
+          "rows": [
+            0,
+            32
+          ]
+        }
+      ],
+      "original_row_identity_source": "DATA_RECEIPT.selections.critic_fit.rows[0:512]",
+      "labels_path": "data_run_v1/LABELS.json#critic_fit[0:256]"
+    },
+    {
+      "role": "critic_fit",
+      "original_fit_pairs": [
+        256,
+        512
+      ],
+      "teacher_digits": [
+        512,
+        1024
+      ],
+      "digits": 512,
+      "pairs": 256,
+      "raw16_points": {
+        "bytes": 8192,
+        "sha256": "88afc4556fdea0c7db1cd034bc74c52fd6b397fbf1972b82fdce034b78ca4c22"
+      },
+      "true_u8_labels": {
+        "bytes": 512,
+        "sha256": "9a4336499128a6a99f23a1325dcb0aaa26e40c197d173ee7e804aba9c7686739"
+      },
+      "stop_sum_last_F32_C_order": {
+        "bytes": 294912,
+        "sha256": "00c823da36a88cf5c6fb10bdd07b2ac9e4d6fd2e3b83eb725a8b03953cdf1409"
+      },
+      "common4_F32_C_order": {
+        "bytes": 196608,
+        "sha256": "23d5363bb578ccb0150bcd070d5da5f42dd7ec7eeb64b7bb0cf07f38fd808bd7"
+      },
+      "state_layout": [
+        "digit",
+        "stop4_6_8",
+        "sum24_then_last24"
+      ],
+      "teacher_windows": [
+        {
+          "name": "teacher_06.jsonl",
+          "rows": [
+            32,
+            80
+          ]
+        },
+        {
+          "name": "teacher_07.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_08.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_09.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_10.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_11.jsonl",
+          "rows": [
+            0,
+            80
+          ]
+        },
+        {
+          "name": "teacher_12.jsonl",
+          "rows": [
+            0,
+            64
+          ]
+        }
+      ],
+      "original_row_identity_source": "DATA_RECEIPT.selections.critic_fit.rows[512:1024]",
+      "labels_path": "data_run_v1/LABELS.json#critic_fit[256:512]"
+    }
+  ],
+  "calibration": {
+    "original_pairs": [
+      0,
+      128
+    ],
+    "teacher_digits": [
+      1024,
+      1280
+    ],
+    "training": false,
+    "teacher_windows": [
+      {
+        "name": "teacher_12.jsonl",
+        "rows": [
+          64,
+          80
+        ]
+      },
+      {
+        "name": "teacher_13.jsonl",
+        "rows": [
+          0,
+          80
+        ]
+      },
+      {
+        "name": "teacher_14.jsonl",
+        "rows": [
+          0,
+          80
+        ]
+      },
+      {
+        "name": "teacher_15.jsonl",
+        "rows": [
+          0,
+          80
+        ]
+      }
+    ]
+  },
+  "exposed_test": {
+    "pairs": 256,
+    "shards_read_only_after_sole_candidate_calibration_pass": true,
+    "on_rejection": 0,
+    "already_exposed": true
+  },
+  "created_by": "saved raw-word hashing only; no F32 feature evaluation, new decoder inference, fit or outcome optimization"
+}
