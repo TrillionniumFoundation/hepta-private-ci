@@ -1,0 +1,63 @@
+// Independent interval-union scan. Visits every nonnegative four-count vector
+// and every admissible count of negative items before a first crossing.
+use std::thread;
+
+const N: u64 = $cap;
+const PARAM: [[u64;6];2] = [$pre, $post];
+
+fn census<const M: usize>() -> Vec<[u64;4]> {
+    let [a,b,c,d,q,t] = PARAM[M];
+    let mut output = Vec::new();
+    for n in 0..=N {
+        let mut none = 0u64;
+        let mut crossed = 0u64;
+        let mut hists = 0u64;
+        let mut visits = 0u64;
+        for y in 0..=n {
+            for z in 0..=n-y {
+                let w = n-y-z;
+                let wd = w*d;
+                let wdzc = wd+z*c;
+                let wdzcyb = wdzc+y*b;
+                for x in 0..=N-n {
+                    hists += 1;
+                    let room = N-n-x;
+                    let xa = x*a;
+                    let xayb = xa+y*b;
+                    let xaybzc = xayb+z*c;
+                    let score = xaybzc+wd;
+                    let limit = if score <= t { 0 } else { ((score-t-1)/q+1).min(room+1) };
+                    none += room+1-limit;
+                    visits += limit;
+                    let mut previous = 0;
+                    for k in 0..limit {
+                        let goal = t+k*q;
+                        let early = 1 + if goal < xa { goal/a }
+                            else if goal < xayb { x+(goal-xa)/b }
+                            else if goal < xaybzc { x+y+(goal-xayb)/c }
+                            else { x+y+z+(goal-xaybzc)/d };
+                        let late = 1 + if goal < wd { goal/d }
+                            else if goal < wdzc { w+(goal-wd)/c }
+                            else if goal < wdzcyb { w+z+(goal-wdzc)/b }
+                            else { n+(goal-wdzcyb)/a };
+                        let fresh = late-previous.max(early)+1;
+                        crossed += fresh*(room+1-k);
+                        previous = late;
+                    }
+                }
+            }
+        }
+        output.push([none,crossed,hists,visits]);
+    }
+    output
+}
+
+fn main() {
+    let a = thread::spawn(census::<0>);
+    let b = census::<1>();
+    for (mode,rows) in [a.join().unwrap(),b].iter().enumerate() {
+        for (index,values) in rows.iter().enumerate() {
+            println!("{} {} {} {} {} {}",mode,index,values[0],values[1],values[2],values[3]);
+        }
+    }
+}
