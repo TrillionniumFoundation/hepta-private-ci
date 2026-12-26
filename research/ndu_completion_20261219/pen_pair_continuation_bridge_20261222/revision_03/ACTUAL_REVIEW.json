@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.pen-nonlinear-continuation.author-actual-review.r3",
+  "epoch": "NONLINEAR_FIXED_R3",
+  "scope": "Author's full returned-value review, not independent Root acceptance.",
+  "source_index": {
+    "blob_sha": "0490aafaee11e2b7d02b608f6ec50a75ff8bc86e",
+    "bytes": 5136,
+    "sha256": "3a25e52fc92c70f2b2225eb48e476c42b671f7ec81d43365b72131d6d3897f7c",
+    "lines": 145
+  },
+  "source_manifest": {
+    "blob_sha": "8f0b1ae60f537acd2d64d1605ecbcd1c6c3b0a14",
+    "bytes": 2638,
+    "sha256": "551ff27e5f94901ecaac67afa2f6933e526b6c5bb38cb9f527d58b59e3b9b11b",
+    "lines": 80
+  },
+  "before_execution_full_reads": {
+    "objects": 12,
+    "bytes": 90499,
+    "equal": true
+  },
+  "entry_invocations": 1,
+  "automatic_retries": 0,
+  "result": {
+    "blob_sha": "da46886862f7847b2865442e9ce4c80ea6127e3f",
+    "bytes": 31853,
+    "sha256": "5629ca4fae6be336db5c7c2341a276376800fe40853cf7d256b652b9a794e5f6",
+    "lines": 1
+  },
+  "invocation": {
+    "blob_sha": "ab24501bb17ce7e82335527bdb8d22571c4dfe1b",
+    "bytes": 2378,
+    "sha256": "32e36db822ba56cd5ed55bae1c0ab2b009c7bbfd65e1ef4a479fd3bf2ef796ec",
+    "lines": 82
+  },
+  "returned_complete": true,
+  "returned_first_error": null,
+  "checks": 28,
+  "checks_passed": 28,
+  "summary": {
+    "cases": 4,
+    "checks": 28,
+    "calls": 7,
+    "completed": 3,
+    "rejected": 4,
+    "structural": {
+      "states": 26,
+      "actions": 24,
+      "atoms": 35,
+      "resources": 62,
+      "backups": 98,
+      "backup_returns": 98
+    },
+    "physical_walk_edges": 12
+  },
+  "aggregate_work": {
+    "integer_ops": 8815,
+    "gcd_steps": 1985,
+    "rational_ops": 830,
+    "comparisons": 767,
+    "input_rationals": 413,
+    "states": 26,
+    "actions": 24,
+    "atoms": 47,
+    "neural_units": 0,
+    "q32_products": 0,
+    "policies": 0,
+    "max_integer_bits": 23
+  },
+  "per_API": [
+    {
+      "name": "F1_nonzero_residual_and_model_defect",
+      "complete": true,
+      "first_error": null,
+      "work": {
+        "integer_ops": 1187,
+        "gcd_steps": 283,
+        "rational_ops": 112,
+        "comparisons": 103,
+        "input_rationals": 45,
+        "states": 3,
+        "actions": 3,
+        "atoms": 4,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 23
+      },
+      "resources": 8,
+      "backup_attempts": 16,
+      "backup_returns": 16,
+      "summary": {
+        "old": "0",
+        "candidate": "5/8",
+        "optimum": "5/8",
+        "critic_error_bound": "7/128",
+        "improvement_lower": "7/64",
+        "gain": "5/8",
+        "accept_in_explicit_finite_model": true
+      }
+    },
+    {
+      "name": "F2_negative_L_requires_upper_derivative",
+      "complete": true,
+      "first_error": null,
+      "work": {
+        "integer_ops": 832,
+        "gcd_steps": 132,
+        "rational_ops": 79,
+        "comparisons": 93,
+        "input_rationals": 41,
+        "states": 3,
+        "actions": 3,
+        "atoms": 3,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 4
+      },

@@ -142,3 +142,60 @@
     "backup_attempts": 512,
     "integer_bits": 4096
   },
+  "oracle_caps": {
+    "integer_ops": 50000,
+    "gcd_steps": 30000,
+    "rational_ops": 5000,
+    "comparisons": 4000,
+    "input_rationals": 512,
+    "states": 0,
+    "actions": 0,
+    "atoms": 32,
+    "neural_units": 0,
+    "q32_products": 0,
+    "policies": 0,
+    "physical_walk_edges": 32
+  },
+  "aggregate_upper_bounds": {
+    "integer_ops": 1800000,
+    "gcd_steps": 1080000,
+    "rational_ops": 215000,
+    "comparisons": 144000,
+    "input_rationals": 29184,
+    "states": 112,
+    "actions": 336,
+    "atoms": 1376,
+    "resource_component_checks": 10080,
+    "backup_attempts": 3584,
+    "physical_walk_edges": 32,
+    "integer_bits": 4096
+  },
+  "serialization": {
+    "input_bytes": 28068,
+    "result_max_bytes": 1048576,
+    "cap_is_post_serialization_acceptance_check": true,
+    "truncation": false,
+    "full_result_kept_on_failure": true
+  },
+  "timing": {
+    "observed_Date_now_elapsed": true,
+    "hard_wall_timer": false,
+    "no_performance_claim": true
+  },
+  "failure": {
+    "retain_complete_returned_prefix": true,
+    "retain_API_error_and_work": true,
+    "exception_capture": true,
+    "complete_last": true,
+    "mark_attempt_before_Function": true,
+    "no_retry": true
+  },
+  "boundaries": [
+    "Exact rational synthetic finite profiles only.",
+    "No exp/log, numerical PEN, real critic training, physical prices or root same-mu empirical gain.",
+    "Terminal G and full operator epoch are externally fixed.",
+    "Repeated child coordinates are allowed; interval transport need not be tight.",
+    "No changes to current split/lambda/alpha or to the exposed scientific rejection."
+  ],
+  "actual": null
+}
