@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.minilm.qualification-preparation-allowed-fills.v1",
+  "config": {
+    "approved": {
+      "from": false,
+      "to": true,
+      "scope": "fixed create-only copies and syntax parsing"
+    },
+    "preparation_source_publication": {
+      "from": null,
+      "to": "actual exact preparation publication commit selected by Root"
+    },
+    "qualification_source_publication": {
+      "fixed": "88efb86ad5a66961904284e8575854c36fdf418c"
+    },
+    "qualification_execution_authorized": {
+      "fixed": false
+    },
+    "other_fields": "exact, then hash the whole approved original CONFIG"
+  },
+  "qualification_auths": {
+    "build": "No AUTH is created by preparation. materialization_complete stays false until complete actual H0 acceptance; then Root fills the unchanged original template.",
+    "integration": "accepted_build, scopes expiry and approval remain pending successful real build. The accepted observer alone does not imply numeric qualification.",
+    "actual_H": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.minilm.qualification-preparation-budget.v1",
+  "caps": {
+    "H_seconds": 600,
+    "work_seconds": 510,
+    "final_seconds": 570,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100,
+    "read_bytes": 3221225472,
+    "read_calls": 200000,
+    "write_bytes": 536870912,
+    "metadata_member_bytes": 16777216,
+    "minimum_free_bytes": 12884901888,
+    "created_directories": 20000,
+    "base_walk_directories": 4096,
+    "explicit_live_file_descriptors": 2,
+    "receipt_stdout_bytes": 65536
+  },
+  "application_read_return_upper": 2491988524,
+  "read_call_upper": 128858,
+  "read_open_upper": 63922,
+  "read_parameter_upper": 2492052446,
+  "read_terms": {
+    "old_source_two_passes": {
+      "bytes": 221410372,
+      "calls": 41954,
+      "opens": 20982
+    },
+    "copy_unchanged_source": {
+      "bytes": 110651146,
+      "calls": 20969,
+      "opens": 10487
+    },
+    "new_tree_two_passes": {
+      "bytes": 221658958,
+      "calls": 42006,
+      "opens": 21008
+    },
+    "cache_five_primary_passes": {
+      "bytes": 1717541460,
+      "calls": 23530,
+      "opens": 11340
+    },
+    "possible_old_alias_two_passes": {
+      "bytes": 154621580,
+      "calls": 180,
+      "opens": 20
+    },
+    "input_two_passes": {
+      "bytes": 10963072,
+      "calls": 52,
+      "opens": 24
+    },
+    "bootstrap_two_passes": {
+      "bytes": 261900,
+      "calls": 20,
+      "opens": 10
+    },
+    "flat_payload_two_passes": {
+      "bytes": 4470110,
+      "calls": 92,
+      "opens": 46
+    },
+    "observer_candidate_two_passes": {
+      "bytes": 78278,
+      "calls": 4,
+      "opens": 2
+    },
+    "outputs_three_cap_readbacks": {
+      "bytes": 50331648,
+      "calls": 51,
+      "opens": 3
+    }
+  },
+  "payload_members": 12796,
+  "ordinary_payload_members": 12795,
+  "logical_payload_bytes": 456572833,
+  "ordinary_payload_bytes": 456572826,
+  "metadata_three_cap_total": 50331648,
+  "write_upper": 506904481,
+  "possible_create_file_opens": 12798,
+  "explicit_file_open_upper": 76720,
+  "explicit_fd_max": 2,
+  "source_tree_directories": 1217,
+  "created_directory_cap": 20000,
+  "fsync_upper": 45604,
+  "H_seconds": 600,
+  "work_seconds": 510,
+  "final_seconds": 570,
+  "Root_qualification_caps_unchanged": true,
+  "no_wall_sufficiency_claim": true,
+  "scope": "Application file read/write calls and fixed loops only. OS loader reads and physical blocks/fees are not represented as these counters.",
+  "source_copy_selected_from_actual_only_after_fresh_full_hashes": true,
+  "current_writer_absence_proven": false,
+  "actual": null,
+  "explicit_fd_max_scope": "Normal explicit application-file lifetime, not an OS RLIMIT or a claim that a failed close cannot leave an FD until process exit.",
+  "read_estimate_scope": "Full regular-file reads under the declared chunk schedule. Adverse short reads still consume and are stopped by the enforced 200000-call/3GiB meters; estimate is not a completion guarantee."
+}

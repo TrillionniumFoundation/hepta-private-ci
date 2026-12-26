@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.minilm.qualification-preparation-request.v1",
+  "dispatch_ready": false,
+  "actual": null,
+  "root_is_only_dispatcher": true,
+  "config_template": "CONFIG.template.json",
+  "qualification_source_publication": "88efb86ad5a66961904284e8575854c36fdf418c",
+  "binding_rule": "Root publishes this package and selects approved=true plus that actual preparation publication in CONFIG. Final complete CONFIG SHA is the last argument. This request only copies fixed files and parses Python syntax; it creates no qualification AUTH or future output.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/qian-qi/.cache/ndu-mm384-preparation-282018-v1/source_v1/prepare_start.py",
+      "dc6c30cc3b96a4b0cf7418ccf51a952ee3ee9c5945a3fc5666f98c9e6daabefb",
+      "ROOT_APPROVED_CONFIG_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-mm384-preparation-282018-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm384-qualification-prepare-282018167c22-v1"
+  },
+  "completion_requirements": [
+    "Original H0, complete durable terminal status and both EOFs, retaining request/status/reads.",
+    "Final stdout passed=true, first_error/late_output_error null and empty python_cleanup.",
+    "Complete OUTPUT_MANIFEST containing exactly PREPARATION.json and RESULT.json, all full pins equal.",
+    "RESULT qualification_materialization_complete=true, zero Cargo/Owner/model/training/network/install calls; complete first/last guards.",
+    "Root accepts all actual evidence before setting AUTH_build.materialization_complete=true; unknown/failed identities are not replayed."
+  ]
+}
