@@ -14,6 +14,10 @@ pub mod controlled_aggregate;
 pub mod controlled_funding;
 
 pub mod generation_driver;
+/// Declared-bound synchronous reference, available only to unit tests or the
+/// original experimental local-model feature. It conveys no signed authority.
+#[cfg(any(test, feature = "experimental-local-model"))]
+pub mod model_resource_reference;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 pub mod native_observability;

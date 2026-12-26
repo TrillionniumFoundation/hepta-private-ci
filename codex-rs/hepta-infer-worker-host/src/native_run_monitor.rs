@@ -9,6 +9,9 @@ use codex_hepta_agentd::AgentRunCancellation;
 use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentRunReceipt;
 use codex_hepta_agentd::AgentdClient;
+use codex_hepta_agentd::CodexEffectDecision;
+use codex_hepta_agentd::CodexEffectReceipt;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_types::Digest32;
 use std::str::FromStr;
 
@@ -149,6 +152,7 @@ impl RetainedIntelligenceRun {
         Ok(())
     }
 
+    #[cfg(test)]
     pub(super) fn accept_dispatch(&mut self, receipt: &AgentRunReceipt) -> Result<(), String> {
         self.validate_receipt(receipt)?;
         if receipt.phase != AgentRunPhase::Dispatched
@@ -160,6 +164,36 @@ impl RetainedIntelligenceRun {
             return Err("Agentd did not newly commit this exact intelligence dispatch".to_string());
         }
         self.revision = receipt.revision;
+        Ok(())
+    }
+
+    pub(super) fn owner_binding(&self, request_digest: String) -> NativeOwnerBinding {
+        NativeOwnerBinding {
+            run_id: self.binding.run_id.clone(),
+            generation: self.binding.generation,
+            expected_revision: self.revision,
+            request_digest,
+            context_digest: self.binding.context_digest.clone(),
+            compilation_receipt_digest: self.binding.envelope_digest.clone(),
+        }
+    }
+
+    pub(super) fn accept_effect_dispatch(
+        &mut self,
+        binding: &NativeOwnerBinding,
+        receipt: &CodexEffectReceipt,
+    ) -> Result<(), String> {
+        receipt.binding.validate()?;
+        if *binding != self.owner_binding(binding.request_digest.clone())
+            || receipt.binding != super::pre_effect::wire_binding(binding)
+            || receipt.decision != CodexEffectDecision::Entered
+            || receipt.reason.is_some()
+            || receipt.idempotent
+            || self.revision.checked_add(/*rhs*/ 1) != Some(receipt.owner_revision)
+        {
+            return Err("Agentd did not newly commit this exact durable effect entry".to_string());
+        }
+        self.revision = receipt.owner_revision;
         Ok(())
     }
 

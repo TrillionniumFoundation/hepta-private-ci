@@ -397,6 +397,12 @@ pub use cell_split_execution::advance_scope_bound_selected_cell_split_with_metri
 pub use cell_split_execution::advance_selected_cell_split_v1;
 pub mod cell_split_owner;
 mod client;
+mod codex_effect_file;
+mod codex_effect_journal;
+pub use codex_hepta_agent_protocol::CODEX_EFFECT_BOUNDARY_CAPABILITY;
+pub use codex_hepta_agent_protocol::CodexEffectBinding;
+pub use codex_hepta_agent_protocol::CodexEffectDecision;
+pub use codex_hepta_agent_protocol::CodexEffectReceipt;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryControlV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryQueryV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryReadOutcomeV1;

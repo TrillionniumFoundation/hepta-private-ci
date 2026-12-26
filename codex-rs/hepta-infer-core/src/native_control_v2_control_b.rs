@@ -301,7 +301,9 @@ impl DurableInferenceControl {
                 NativeReservationState::Dispatching => metrics.dispatching += 1,
                 NativeReservationState::Running => metrics.running += 1,
                 NativeReservationState::Cancelling => metrics.cancelling += 1,
-                NativeReservationState::Indeterminate => metrics.indeterminate += 1,
+                // Both unresolved execution and a pending negative ACK retain a slot.
+                NativeReservationState::Indeterminate
+                | NativeReservationState::AbortPendingOwner => metrics.indeterminate += 1,
                 NativeReservationState::Released => metrics.released += 1,
             }
             if let Some(output) = &record.protected_output {

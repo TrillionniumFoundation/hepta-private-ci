@@ -26,6 +26,24 @@ impl WriterClock {
 }
 
 pub(super) enum Command {
+    BindOwner {
+        request_id: String,
+        binding: NativeOwnerBinding,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+    StopWithOwner {
+        request_id: String,
+        binding: NativeOwnerBinding,
+        reason: String,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+    AcknowledgeOwnerAbort {
+        request_id: String,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
     // Fault injection pauses the real writer, never substitutes a second executor.
     #[cfg(test)]
     TestPause {
@@ -127,7 +145,9 @@ impl Command {
         match self {
             #[cfg(test)]
             Self::TestPause { .. } => false,
-            Self::AbortBeforeEffect { .. }
+            Self::StopWithOwner { .. }
+            | Self::AcknowledgeOwnerAbort { .. }
+            | Self::AbortBeforeEffect { .. }
             | Self::Started { .. }
             | Self::Cancel { .. }
             | Self::StopBeforeDispatch { .. }
@@ -136,7 +156,8 @@ impl Command {
             | Self::SettleAuthorized { .. }
             | Self::ReconcileRecovery { .. }
             | Self::RetireRecovery { .. } => true,
-            Self::Reserve { .. }
+            Self::BindOwner { .. }
+            | Self::Reserve { .. }
             | Self::BindExecution { .. }
             | Self::PrepareDispatch { .. }
             | Self::PrepareAuthorizedDispatch { .. }
@@ -155,6 +176,41 @@ impl Command {
         clock: &WriterClock,
     ) -> AppliedCommand {
         let successful_reply_lost = match self {
+            Self::BindOwner {
+                request_id,
+                binding,
+                reply,
+            } => send_record_result(
+                reply,
+                control.bind_native_owner(&request_id, binding),
+                record_observations,
+            ),
+            Self::StopWithOwner {
+                request_id,
+                binding,
+                reason,
+                reply,
+            } => send_record_result(
+                reply,
+                control.stop_native_with_owner(&request_id, binding, reason),
+                record_observations,
+            ),
+            Self::AcknowledgeOwnerAbort {
+                request_id,
+                binding,
+                reason,
+                owner_revision,
+                reply,
+            } => send_record_result(
+                reply,
+                control.acknowledge_native_owner_abort(
+                    &request_id,
+                    binding,
+                    reason,
+                    owner_revision,
+                ),
+                record_observations,
+            ),
             #[cfg(test)]
             Self::TestPause { entered, release } => {
                 let _ = entered.send(());

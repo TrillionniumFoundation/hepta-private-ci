@@ -49,4 +49,32 @@ Use all eighteen dossier receipt fields. Immediate revocation/stop remains effec
 - **State and recovery:** The native run invokes the private Agent/App Server once and commits matching terminal/output/optional-token observations through inference.control. Reopened uncertain runs return indeterminate without provider replay. Model-worker state delegates physical load/unload to an injected driver.
 - **Source tests:** [codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs](../../../codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs), [codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs](../../../codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs). These are test identities, not execution receipts for this documentation revision.
 - **Implementation and operating references:** [docs/readiness/LANE_B_NATIVE_HOST.md](../../../docs/readiness/LANE_B_NATIVE_HOST.md), [docs/modules/inference.worker/IMPLEMENTATION_MAP.json](../../../docs/modules/inference.worker/IMPLEMENTATION_MAP.json).
-- **Remaining work:** Implement/prove the local weights/device/memory driver before claiming isolated local inference. Trusted provider recovery and missing-usage reconciliation remain open.
+- **Remaining work:** Prove actual weights/device/memory behavior before claiming isolated local inference. Signed recovery and measurement source interfaces exist; target-host recovery, history retention, complete late-usage behavior and independent acceptance remain unqualified.
+
+## 9. Explicit reference and current owner admission
+
+The declared resident/KV/transient reference is
+`model_resource_reference::InferenceWorker`, registered only for tests or
+`experimental-local-model`. It preserves the synchronous driver/resource
+oracles at the explicit reference module path. It does not replace the default
+generic worker, signed local-model owner or measurement adapter, and expired
+unsigned-policy cleanup is not a production permission.
+
+The production intelligence handoff binds the compiled Codex digest and current
+lifecycle generation to the Agentd durable effect owner. A synchronized fresh
+Enter precedes physical send; duplicate/cold Enter is not another permit.
+Unknown acknowledgement and later final-use failure retain capacity and do not
+redispatch. Definitely-pre-effect abort stays AbortPendingOwner until the single
+inference.control writer commits the exact negative acknowledgement. Once an
+effect is possible, thread unsubscribe waits for durable terminal settlement.
+
+The original run snapshot and compiled Codex digests remain distinct. Early
+admission abort cannot become compiled execution authority. Compatibility
+recovery rejects incomplete legacy runtime bindings; signed recovery
+archive/actor checks and their output contract remain unchanged.
+
+Source regressions cover owner identity/cold replay/crash cuts, negative
+acknowledgement capacity, compiled handoff and cleanup ordering. Mocked cleanup
+transports do not prove real lost acknowledgement or deployed history retention.
+All product-execution, runtime-composition and independent-acceptance claims
+remain unchanged.

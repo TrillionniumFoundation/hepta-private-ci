@@ -20,6 +20,8 @@ pub use crate::actor_record_observation::NativePublishedRecordCacheMetrics;
 use crate::actor_record_observation::NativeRecordObservationCache;
 #[path = "control_actor_commands.rs"]
 mod commands;
+#[path = "control_actor_owner.rs"]
+mod owner;
 use commands::Command;
 use commands::WriterClock;
 
@@ -30,6 +32,7 @@ use codex_hepta_infer_core::durable_control::native::NativeControlMetrics;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
 use codex_hepta_infer_core::durable_control::native::NativeMaintenanceReceipt;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
@@ -506,6 +509,45 @@ impl NativeJournalWriterHandle {
 }
 
 impl NativeControlPort for NativeJournalWriterHandle {
+    fn bind_native_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.bind_owner(request_id.to_string(), binding)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn stop_native_with_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.stop_with_owner(request_id.to_string(), binding, reason)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn acknowledge_native_owner_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.acknowledge_owner_abort(request_id.to_string(), binding, reason, owner_revision)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
     fn reserve_native<'a>(
         &'a mut self,
         request: NativeRequest,

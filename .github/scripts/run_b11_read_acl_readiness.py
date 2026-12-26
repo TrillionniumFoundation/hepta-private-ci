@@ -19,12 +19,12 @@ import xml.etree.ElementTree as ET
 TARGET = "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup-bin-unit-tests"
 TARGET_PATH = "codex-rs/windows-sandbox-rs/codex-windows-sandbox-setup-bin-unit-tests"
 CONTROL_SCRIPT = ".github/scripts/run_b11_acl_identity_counterfactual.py"
-CONTROL_BLOB = "2c721d7b139aaa2c033ccd61be3ec730e8433d6b"
+CONTROL_BLOB = "d450f8f26b7f7b08cfff59061d7f578426510f06"
 PINS = {
     "codex-rs/windows-sandbox-rs/src/bin/setup_main/win.rs": "6ba379ee78bf9424f1ce90d8e8927f362599c2a1",
     "codex-rs/windows-sandbox-rs/src/bin/setup_main/win/read_acl.rs": "a054879a3d4449a15bd595a20fcf118069569a54",
-    "codex-rs/windows-sandbox-rs/src/bin/setup_main/win/read_acl_mutex.rs": "fef002cda72707c6a2fb593b633a55f85a69ac86",
-    "codex-rs/windows-sandbox-rs/src/bin/setup_main/win/read_acl_mutex_tests.rs": "333aefdf9584ef29612ac6f9814ff34308971754",
+    "codex-rs/windows-sandbox-rs/src/bin/setup_main/win/read_acl_mutex.rs": "36e05e1a38b6d29b91917ada24f42b5656fe7c6f",
+    "codex-rs/windows-sandbox-rs/src/bin/setup_main/win/read_acl_mutex_tests.rs": "fe071f04f05e9cb314ec28fbe398d4eac15d8dcf",
     "codex-rs/windows-sandbox-rs/src/bin/setup_main/win_acl_tests.rs": "e488e2a914b119ecb02cfc1a13a90009bc6120ea",
     "codex-rs/windows-sandbox-rs/src/bin/setup_main/main.rs": "262460775ef6b5e02f0ba4485f388e1b389cc85f",
     "codex-rs/windows-sandbox-rs/Cargo.toml": "e8da934274875c3d568b9fb94015087fcc93d043",

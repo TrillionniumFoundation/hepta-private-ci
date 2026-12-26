@@ -22,29 +22,20 @@ on:
       - scripts/hepta_ci_runtime_binaries.py
       - scripts/hepta_ci_v8.py
       - scripts/test_hepta_inference_worker_status.py
+      - codex-rs/hepta-*/**
+      - codex-rs/app-server*/**
+      - codex-rs/.config/nextest.toml
+      - codex-rs/rustfmt.toml
+      - docs/modules/inference.*/**
+      - qualification/module-execution-dossiers/**
+      - scripts/hepta_inference*
+      - scripts/test_hepta_inference*
+      - scripts/hepta_ci_*.py
+      - scripts/hepta_workspace.py
+      - .github/scripts/check_ci_results.py
   push:
     branches:
       - main
-    paths:
-      - codex-rs/hepta-infer-core/**
-      - codex-rs/hepta-infer-worker-host/**
-      - codex-rs/hepta-agentd/**
-      - docs/modules/inference.worker/**
-      - docs/readiness/LANE_B_NATIVE_HOST.md
-      - qualification/module-execution-dossiers/detail/inference.worker.md
-      - scripts/hepta-inference-worker-status.py
-      - .github/workflows/inference-worker-qualification.yml
-      - .github/actions/hepta-synthetic-merge/action.yml
-      - codex-rs/Cargo.toml
-      - codex-rs/Cargo.lock
-      - codex-rs/rust-toolchain.toml
-      - codex-rs/justfile
-      - justfile
-      - scripts/run-nextest.py
-      - scripts/hepta_ci_exec.py
-      - scripts/hepta_ci_runtime_binaries.py
-      - scripts/hepta_ci_v8.py
-      - scripts/test_hepta_inference_worker_status.py
   workflow_dispatch:
 
 permissions:
@@ -97,6 +88,7 @@ jobs:
           author-email: hepta-inference-worker-ci@users.noreply.github.com
           message: Synthetic inference.worker merge
       - name: Bind exact candidate
+        id: candidate
         shell: bash
         env:
           LANE: ${{ matrix.lane }}
@@ -115,6 +107,7 @@ jobs:
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Verify workspace manifest graph
+        id: workspace
         run: python3 scripts/hepta_workspace.py
       - name: Prepare current Linux native prerequisites
         if: runner.os == 'Linux'
@@ -140,11 +133,13 @@ jobs:
         working-directory: codex-rs
         run: rustup show active-toolchain
       - name: Resolve verified sandboxed V8 artifacts
+        id: setup
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
       - name: Run original package through the repository runner
+        id: tests
         shell: bash
         env:
           PACKAGE: ${{ matrix.package }}
@@ -156,6 +151,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, str(Path.cwd() / 'scripts'))
           import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
           root = Path.cwd()
           workspace = root / 'codex-rs'
           packages = [os.environ['PACKAGE']]
@@ -164,8 +160,13 @@ jobs:
           environment = runtime.test_environment(artifacts, packages, os.environ)
           record.parent.mkdir(parents=True, exist_ok=True)
           (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
-          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--test-threads', os.environ['TEST_THREADS']]
-          raise SystemExit(subprocess.call(command, cwd=workspace, env=environment))
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--retries', '0', '--test-threads', os.environ['TEST_THREADS']]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, {'codex-hepta-infer-core': 'infer_core', 'codex-hepta-infer-worker-host': 'worker', 'codex-hepta-agentd': 'agentd'}[packages[0]], environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
           PY
       - name: Upload Linux test diagnostics and JUnit receipt
         if: always()
@@ -179,6 +180,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Require unchanged exact candidate
+        id: clean_tree
         if: always()
         shell: bash
         env:
@@ -192,6 +194,33 @@ jobs:
           git diff --check
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain strict exact-candidate scoped status
+        if: always()
+        shell: bash
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          LANE: ${{ matrix.lane }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ]; then export BASE_SHA="$SOURCE_SHA"; fi
+          if [ "$LANE" = base-merge ]; then export LANE=merge-candidate; fi
+          case "$PACKAGE" in
+            codex-hepta-infer-core) scope=infer_core ;;
+            codex-hepta-infer-worker-host) scope=worker ;;
+            codex-hepta-agentd) scope=agentd ;;
+            static) scope=static ;;
+            *) echo 'unknown receipt owner' >&2; exit 1 ;;
+          esac
+          python3 scripts/hepta_inference_status.py --scope "$scope" --output "$RUNNER_TEMP/inference-worker-records/CURRENT_STATUS.json" --junit-dir "$RUNNER_TEMP/inference-worker-records"
+      - name: Upload exact scoped status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-status-${{ matrix.lane }}-ubuntu-24.04-${{ matrix.package }}
+          path: ${{ runner.temp }}/inference-worker-records/CURRENT_STATUS.json
+          if-no-files-found: error
+          retention-days: 14
 
   macos-package-tests:
     name: ${{ matrix.lane }} / macos-15 / ${{ matrix.package }} package
@@ -224,6 +253,7 @@ jobs:
           author-email: hepta-inference-worker-ci@users.noreply.github.com
           message: Synthetic inference.worker merge
       - name: Bind exact candidate
+        id: candidate
         shell: bash
         env:
           LANE: ${{ matrix.lane }}
@@ -242,6 +272,7 @@ jobs:
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Verify workspace manifest graph
+        id: workspace
         run: python3 scripts/hepta_workspace.py
       - name: Prepare current Linux native prerequisites
         if: runner.os == 'Linux'
@@ -267,11 +298,13 @@ jobs:
         working-directory: codex-rs
         run: rustup show active-toolchain
       - name: Resolve verified sandboxed V8 artifacts
+        id: setup
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
       - name: Run original package serially through the repository runner
+        id: tests
         shell: bash
         env:
           PACKAGE: ${{ matrix.package }}
@@ -283,6 +316,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, str(Path.cwd() / 'scripts'))
           import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
           root = Path.cwd()
           workspace = root / 'codex-rs'
           packages = [os.environ['PACKAGE']]
@@ -291,8 +325,13 @@ jobs:
           environment = runtime.test_environment(artifacts, packages, os.environ)
           record.parent.mkdir(parents=True, exist_ok=True)
           (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
-          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--test-threads', os.environ['TEST_THREADS']]
-          raise SystemExit(subprocess.call(command, cwd=workspace, env=environment))
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--retries', '0', '--test-threads', os.environ['TEST_THREADS']]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, {'codex-hepta-infer-core': 'infer_core', 'codex-hepta-infer-worker-host': 'worker', 'codex-hepta-agentd': 'agentd'}[packages[0]], environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
           PY
       - name: Upload macOS test diagnostics and JUnit receipt
         if: always()
@@ -306,6 +345,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Require unchanged exact candidate
+        id: clean_tree
         if: always()
         shell: bash
         env:
@@ -319,14 +359,42 @@ jobs:
           git diff --check
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain strict exact-candidate scoped status
+        if: always()
+        shell: bash
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          LANE: ${{ matrix.lane }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ]; then export BASE_SHA="$SOURCE_SHA"; fi
+          if [ "$LANE" = base-merge ]; then export LANE=merge-candidate; fi
+          case "$PACKAGE" in
+            codex-hepta-infer-core) scope=infer_core ;;
+            codex-hepta-infer-worker-host) scope=worker ;;
+            codex-hepta-agentd) scope=agentd ;;
+            static) scope=static ;;
+            *) echo 'unknown receipt owner' >&2; exit 1 ;;
+          esac
+          python3 scripts/hepta_inference_status.py --scope "$scope" --output "$RUNNER_TEMP/inference-worker-records/CURRENT_STATUS.json" --junit-dir "$RUNNER_TEMP/inference-worker-records"
+      - name: Upload exact scoped status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-status-${{ matrix.lane }}-macos-15-${{ matrix.package }}
+          path: ${{ runner.temp }}/inference-worker-records/CURRENT_STATUS.json
+          if-no-files-found: error
+          retention-days: 14
 
   worker-static:
-    name: ${{ matrix.lane }} / worker binary, all-targets and strict lint
+    name: ${{ matrix.lane }} / ${{ matrix.os }} / owner binaries, all-targets and strict lint
     strategy:
       fail-fast: false
       matrix:
         lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
-    runs-on: ubuntu-24.04
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
       - name: Check out exact source head
@@ -347,6 +415,7 @@ jobs:
           author-email: hepta-inference-worker-ci@users.noreply.github.com
           message: Synthetic inference.worker merge
       - name: Bind exact candidate
+        id: candidate
         shell: bash
         env:
           LANE: ${{ matrix.lane }}
@@ -358,9 +427,14 @@ jobs:
           else
             test -n "$MERGE_SHA"
             test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+            expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
+            test "$(git rev-parse HEAD^{tree})" = "$expected_tree"
           fi
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Verify workspace manifest graph
+        id: workspace
+        run: python3 scripts/hepta_workspace.py
       - name: Prepare current Linux native prerequisites
         if: runner.os == 'Linux'
         shell: bash
@@ -385,14 +459,17 @@ jobs:
         working-directory: codex-rs
         run: rustup show active-toolchain
       - name: Resolve verified sandboxed V8 artifacts
+        id: setup
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
       - name: Verify formatting
+        id: format
         working-directory: codex-rs
         run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/format.json" -- cargo fmt --manifest-path Cargo.toml --package codex-hepta-infer-core --package codex-hepta-infer-worker-host --package codex-hepta-agentd -- --check
       - name: Exercise the original production binary target
+        id: binary_tests
         shell: bash
         env:
           PACKAGE: codex-hepta-infer-worker-host
@@ -404,6 +481,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, str(Path.cwd() / 'scripts'))
           import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
           root = Path.cwd()
           workspace = root / 'codex-rs'
           packages = [os.environ['PACKAGE']]
@@ -412,19 +490,124 @@ jobs:
           environment = runtime.test_environment(artifacts, packages, os.environ)
           record.parent.mkdir(parents=True, exist_ok=True)
           (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
-          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], "--bin", "hepta-infer-worker", '--test-threads', os.environ['TEST_THREADS']]
-          raise SystemExit(subprocess.call(command, cwd=workspace, env=environment))
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--retries', '0', "--bin", "hepta-infer-worker", '--test-threads', os.environ['TEST_THREADS']]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, 'binary', environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
+          PY
+      - name: Exercise original kernel and local-owner library tests
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: contract_tests
+        shell: bash
+        env:
+          PACKAGE: codex-hepta-infer-worker-host
+          TEST_THREADS: "1"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / 'scripts'))
+          import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
+          root = Path.cwd()
+          workspace = root / 'codex-rs'
+          packages = ['codex-hepta-contracts', 'codex-hepta-infer-core']
+          record = Path(os.environ['RUNNER_TEMP']) / 'inference-worker-records' / 'contract-tests.json'
+          artifacts = runtime.build_binaries(workspace, runtime.binary_plan(packages), record_output=record)
+          environment = runtime.test_environment(artifacts, packages, os.environ)
+          record.parent.mkdir(parents=True, exist_ok=True)
+          (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '--lib', '-p', packages[0], '-p', packages[1], '--retries', '0', '--test-threads', os.environ['TEST_THREADS']]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, 'contracts', environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
           PY
       - name: Check default product targets
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: check_default
         working-directory: codex-rs
         run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/check-default.json" -- cargo check --locked -p codex-hepta-infer-worker-host --all-targets
       - name: Check experimental local-model targets explicitly
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: experimental
         working-directory: codex-rs
         run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/check-experimental.json" -- cargo check --locked -p codex-hepta-infer-worker-host --all-targets --features experimental-local-model
       - name: Strict worker lint across all features
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: clippy
         working-directory: codex-rs
         run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/clippy.json" -- just clippy --locked -p codex-hepta-infer-worker-host --all-targets --all-features -- -D warnings
+      - name: Compile all three owner binaries
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: binary
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/binary.json" -- cargo build --locked --bins -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-agentd
+      - name: Exercise current CLI help and denied admission
+        id: binary_smoke
+        if: ${{ !cancelled() && steps.binary.outcome == 'success' }}
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/binary-smoke.json" -- bash -euo pipefail -c '
+          binary="$CARGO_TARGET_DIR/debug/hepta-infer-worker"
+          recovery="$CARGO_TARGET_DIR/debug/hepta-infer-recovery"
+          evidence="$RUNNER_TEMP/inference-worker-records"
+          "$binary" --help > "$evidence/cli-help.txt"
+          grep -q -- "--profile native-app-server" "$evidence/cli-help.txt"
+          "$recovery" --help > "$evidence/recovery-help.txt"
+          grep -q -- "<reconcile|retire>" "$evidence/recovery-help.txt"
+          grep -q -- "--execution-authority-bundle" "$evidence/recovery-help.txt"
+          if "$binary" --profile unsupported </dev/null > /dev/null 2> "$evidence/cli-invalid-profile.txt"; then
+            echo "invalid profile was accepted" >&2
+            exit 1
+          fi
+          grep -q -- "unsupported worker profile" "$evidence/cli-invalid-profile.txt"
+          if "$binary" --request-id cli-explicit-profile </dev/null > /dev/null 2> "$evidence/cli-explicit-profile.txt"; then
+            echo "explicit profile selection was bypassed" >&2
+            exit 1
+          fi
+          grep -q -- "--profile native-app-server must be selected explicitly" "$evidence/cli-explicit-profile.txt"
+          if "$binary" --reconcile-only true </dev/null > /dev/null 2> "$evidence/cli-legacy-recovery.txt"; then
+            echo "removed recovery flag was silently accepted" >&2
+            exit 1
+          fi
+          grep -q -- "unknown argument: --reconcile-only" "$evidence/cli-legacy-recovery.txt"
+          if "$binary" --profile native-app-server --agentd-socket "$RUNNER_TEMP/cli-no-agentd.sock" --agent-id agent-cli-smoke --generation 1 --model model-cli-smoke --journal "$RUNNER_TEMP/cli-smoke-journal.jsonl" --request-id cli-no-authority --maximum-in-flight 1 </dev/null > /dev/null 2> "$evidence/cli-authority-required.txt"; then
+            echo "missing authority configuration was accepted" >&2
+            exit 1
+          fi
+          grep -q -- "--final-use-authority-config is required" "$evidence/cli-authority-required.txt"
+          test ! -e "$RUNNER_TEMP/cli-smoke-journal.jsonl"
+          '
+      - name: Check all three default owner targets
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: all_targets
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/check-all-owners.json" -- cargo check --locked --all-targets -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-agentd
+      - name: Strict default lint for all three owners
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: clippy_default
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/clippy-default.json" -- cargo clippy --locked --all-targets --no-deps -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-agentd -- -D warnings
+      - name: Strict explicit experimental lint
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: clippy_experimental
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/clippy-experimental.json" -- cargo clippy --locked --all-targets --no-deps -p codex-hepta-infer-worker-host --features experimental-local-model -- -D warnings
+      - name: Strict original kernel and experimental local-owner lint
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: local_owner_lint
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/local-owner-clippy.json" -- cargo clippy --locked --all-targets --no-deps -p codex-hepta-contracts -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --features codex-hepta-infer-worker-host/experimental-local-model -- -D warnings
       - name: Require unchanged exact candidate
+        id: clean_tree
         if: always()
         shell: bash
         env:
@@ -438,15 +621,358 @@ jobs:
           git diff --check
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain strict exact-candidate scoped status
+        if: always()
+        shell: bash
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          LANE: ${{ matrix.lane }}
+          PACKAGE: static
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ]; then export BASE_SHA="$SOURCE_SHA"; fi
+          if [ "$LANE" = base-merge ]; then export LANE=merge-candidate; fi
+          case "$PACKAGE" in
+            codex-hepta-infer-core) scope=infer_core ;;
+            codex-hepta-infer-worker-host) scope=worker ;;
+            codex-hepta-agentd) scope=agentd ;;
+            static) scope=static ;;
+            *) echo 'unknown receipt owner' >&2; exit 1 ;;
+          esac
+          python3 scripts/hepta_inference_status.py --scope "$scope" --output "$RUNNER_TEMP/inference-worker-records/CURRENT_STATUS.json" --junit-dir "$RUNNER_TEMP/inference-worker-records"
       - name: Retain static command records
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: inference-worker-static-${{ matrix.lane }}
+          name: inference-worker-static-${{ matrix.lane }}-${{ matrix.os }}
           path: |
             ${{ runner.temp }}/inference-worker-records/*
             ${{ runner.temp }}/inference-target/nextest/**/junit.xml
             codex-rs/target/nextest/**/junit.xml
+          if-no-files-found: error
+          retention-days: 14
+
+  native-core-arm:
+    name: ${{ matrix.lane }} / ubuntu-24.04-arm / ${{ matrix.package }} package
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+        package:
+          - codex-hepta-infer-core
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact source head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Construct deterministic synthetic merge
+        if: matrix.lane == 'base-merge'
+        id: merge
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta inference worker CI
+          author-email: hepta-inference-worker-ci@users.noreply.github.com
+          message: Synthetic inference.worker merge
+      - name: Bind exact candidate
+        id: candidate
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$LANE" = source-head ]; then
+            test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          else
+            test -n "$MERGE_SHA"
+            test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+            expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
+            test "$(git rev-parse HEAD^{tree})" = "$expected_tree"
+          fi
+          git diff --check
+          printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Verify workspace manifest graph
+        id: workspace
+        run: python3 scripts/hepta_workspace.py
+      - name: Prepare current Linux native prerequisites
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Install current shell integration prerequisite
+        uses: meta/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Bind the shell integration executable
+        shell: bash
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Install focused test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Activate the repository-pinned Rust toolchain
+        working-directory: codex-rs
+        run: rustup show active-toolchain
+      - name: Resolve verified sandboxed V8 artifacts
+        id: setup
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Run original package through the repository runner
+        id: tests
+        shell: bash
+        env:
+          PACKAGE: ${{ matrix.package }}
+          TEST_THREADS: "1"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / 'scripts'))
+          import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
+          root = Path.cwd()
+          workspace = root / 'codex-rs'
+          packages = [os.environ['PACKAGE']]
+          record = Path(os.environ['RUNNER_TEMP']) / 'inference-worker-records' / 'tests.json'
+          artifacts = runtime.build_binaries(workspace, runtime.binary_plan(packages), record_output=record)
+          environment = runtime.test_environment(artifacts, packages, os.environ)
+          record.parent.mkdir(parents=True, exist_ok=True)
+          (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '--retries', '0', '--no-tests=fail', '--test-threads', os.environ['TEST_THREADS']]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, 'native_core', environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
+          PY
+      - name: Strict ARM native control lint
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: clippy
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/clippy.json" -- cargo clippy --locked -p codex-hepta-infer-core --all-targets -- -D warnings
+      - name: Upload ARM native diagnostics and JUnit receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-${{ matrix.lane }}-ubuntu-24.04-arm-${{ matrix.package }}
+          path: |
+            ${{ runner.temp }}/inference-worker-records/*
+            ${{ runner.temp }}/inference-target/nextest/**/junit.xml
+            codex-rs/target/nextest/**/junit.xml
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require unchanged exact candidate
+        id: clean_tree
+        if: always()
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          set -euo pipefail
+          expected="$SOURCE_SHA"
+          if [ "$LANE" = base-merge ]; then expected="$MERGE_SHA"; fi
+          test "$(git rev-parse HEAD)" = "$expected"
+          git diff --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain strict exact-candidate scoped status
+        if: always()
+        shell: bash
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          LANE: ${{ matrix.lane }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ]; then export BASE_SHA="$SOURCE_SHA"; fi
+          if [ "$LANE" = base-merge ]; then export LANE=merge-candidate; fi
+          scope=native_core
+          python3 scripts/hepta_inference_status.py --scope "$scope" --output "$RUNNER_TEMP/inference-worker-records/CURRENT_STATUS.json" --junit-dir "$RUNNER_TEMP/inference-worker-records"
+      - name: Upload exact scoped status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-status-${{ matrix.lane }}-ubuntu-24.04-arm-${{ matrix.package }}
+          path: ${{ runner.temp }}/inference-worker-records/CURRENT_STATUS.json
+          if-no-files-found: error
+          retention-days: 14
+
+  native-owner-tests:
+    name: ${{ matrix.lane }} / ubuntu-24.04 / ${{ matrix.package }} package
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+        package:
+          - runtime-owner-boundary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact source head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Construct deterministic synthetic merge
+        if: matrix.lane == 'base-merge'
+        id: merge
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta inference worker CI
+          author-email: hepta-inference-worker-ci@users.noreply.github.com
+          message: Synthetic inference.worker merge
+      - name: Bind exact candidate
+        id: candidate
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$LANE" = source-head ]; then
+            test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          else
+            test -n "$MERGE_SHA"
+            test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+            expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
+            test "$(git rev-parse HEAD^{tree})" = "$expected_tree"
+          fi
+          git diff --check
+          printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Verify workspace manifest graph
+        id: workspace
+        run: python3 scripts/hepta_workspace.py
+      - name: Prepare current Linux native prerequisites
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Install current shell integration prerequisite
+        uses: meta/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Bind the shell integration executable
+        shell: bash
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Install focused test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Activate the repository-pinned Rust toolchain
+        working-directory: codex-rs
+        run: rustup show active-toolchain
+      - name: Resolve verified sandboxed V8 artifacts
+        id: setup
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Run original owner crash, adapter, protocol and product suites
+        id: tests
+        shell: bash
+        env:
+          PACKAGE: ${{ matrix.package }}
+          TEST_THREADS: "2"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / 'scripts'))
+          import hepta_ci_runtime_binaries as runtime
+          import hepta_inference_status as status
+          root = Path.cwd()
+          workspace = root / 'codex-rs'
+          packages = ['codex-hepta-agentd', 'codex-hepta-infer-worker-host', 'codex-hepta-codex-adapter', 'codex-hepta-agent-protocol']
+          record = Path(os.environ['RUNNER_TEMP']) / 'inference-worker-records' / 'tests.json'
+          artifacts = runtime.build_binaries(workspace, runtime.binary_plan(packages), record_output=record)
+          environment = runtime.test_environment(artifacts, packages, os.environ)
+          record.parent.mkdir(parents=True, exist_ok=True)
+          (record.parent / 'runtime-artifacts.json').write_text(json.dumps(artifacts, indent=2) + '\n')
+          command = [sys.executable, str(root / 'scripts/hepta_ci_exec.py'), '--output', str(record), '--minimum-tests', '1', '--', 'just', 'test', '--locked', '-p', packages[0], '-p', packages[1], '-p', packages[2], '-p', packages[3], '--no-tests=fail', '--retries', '0', '-E', "package(codex-hepta-infer-worker-host) or package(codex-hepta-codex-adapter) or package(codex-hepta-agent-protocol) or test(codex_effect) or binary(runtime_codex_product_e2e)"]
+          status.clear_junit(workspace, environment.get('CARGO_TARGET_DIR'))
+          try:
+              result = subprocess.call(command, cwd=workspace, env=environment)
+          finally:
+              status.retain_junit(workspace, record.parent, 'runtime_owner', environment.get('CARGO_TARGET_DIR'))
+          raise SystemExit(result)
+          PY
+      - name: Strict original owner boundary lint
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: clippy
+        working-directory: codex-rs
+        run: python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/inference-worker-records/clippy.json" -- cargo clippy --locked -p codex-hepta-agentd -p codex-hepta-infer-worker-host -p codex-hepta-codex-adapter -p codex-hepta-agent-protocol --all-targets -- -D warnings
+      - name: Upload owner boundary diagnostics and JUnit receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-${{ matrix.lane }}-ubuntu-24.04-${{ matrix.package }}
+          path: |
+            ${{ runner.temp }}/inference-worker-records/*
+            ${{ runner.temp }}/inference-target/nextest/**/junit.xml
+            codex-rs/target/nextest/**/junit.xml
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require unchanged exact candidate
+        id: clean_tree
+        if: always()
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          set -euo pipefail
+          expected="$SOURCE_SHA"
+          if [ "$LANE" = base-merge ]; then expected="$MERGE_SHA"; fi
+          test "$(git rev-parse HEAD)" = "$expected"
+          git diff --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain strict exact-candidate scoped status
+        if: always()
+        shell: bash
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          LANE: ${{ matrix.lane }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ]; then export BASE_SHA="$SOURCE_SHA"; fi
+          if [ "$LANE" = base-merge ]; then export LANE=merge-candidate; fi
+          scope=runtime_owner
+          python3 scripts/hepta_inference_status.py --scope "$scope" --output "$RUNNER_TEMP/inference-worker-records/CURRENT_STATUS.json" --junit-dir "$RUNNER_TEMP/inference-worker-records"
+      - name: Upload exact scoped status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inference-worker-status-${{ matrix.lane }}-ubuntu-24.04-${{ matrix.package }}
+          path: ${{ runner.temp }}/inference-worker-records/CURRENT_STATUS.json
           if-no-files-found: error
           retention-days: 14
 
@@ -467,14 +993,14 @@ jobs:
           python3 scripts/hepta_module_registry.py --strict
           python3 scripts/hepta-implementation-maps.py verify
           python3 scripts/hepta-inference-worker-status.py verify
-          python3 -m unittest -v scripts/test_hepta_inference_worker_status.py
+          python3 -m unittest -v scripts/test_hepta_inference_worker_status.py scripts/test_hepta_inference_status.py
           git diff --check
           test -z "$(git status --porcelain --untracked-files=no)"
 
   current-status:
     name: Exact-candidate CURRENT_STATUS receipt
     if: ${{ always() }}
-    needs: [linux-package-tests, macos-package-tests, worker-static, derived-projections]
+    needs: [linux-package-tests, macos-package-tests, worker-static, native-core-arm, native-owner-tests, derived-projections]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -488,6 +1014,8 @@ jobs:
           LINUX_RESULT: ${{ needs.linux-package-tests.result }}
           MACOS_RESULT: ${{ needs.macos-package-tests.result }}
           STATIC_RESULT: ${{ needs.worker-static.result }}
+          ARM_CORE_RESULT: ${{ needs.native-core-arm.result }}
+          OWNER_BOUNDARY_RESULT: ${{ needs.native-owner-tests.result }}
           PROJECTION_RESULT: ${{ needs.derived-projections.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           EVENT_NAME: ${{ github.event_name }}
@@ -506,7 +1034,7 @@ jobs:
             --binary-test-result "$STATIC_RESULT" \
             --clippy-result "$STATIC_RESULT" \
             --real-hardware-result not-run \
-            --composition-result "repository-projections=$PROJECTION_RESULT;production-not-qualified" \
+            --composition-result "repository-projections=$PROJECTION_RESULT;arm-native-core=$ARM_CORE_RESULT;owner-boundary=$OWNER_BOUNDARY_RESULT;production-not-qualified" \
             --independent-acceptance-result not-run
           python3 -m json.tool "$RUNNER_TEMP/inference-worker-current-status.json" >/dev/null
       - name: Upload exact status receipt
@@ -520,7 +1048,7 @@ jobs:
   qualification-result:
     name: Inference worker qualification result
     if: ${{ always() }}
-    needs: [linux-package-tests, macos-package-tests, worker-static, derived-projections, current-status]
+    needs: [linux-package-tests, macos-package-tests, worker-static, native-core-arm, native-owner-tests, derived-projections, current-status]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -532,5 +1060,5 @@ jobs:
       - name: Require every applicable receipt
         env:
           NEEDS: ${{ toJSON(needs) }}
-          EXPECTED_NEEDS: '["linux-package-tests","macos-package-tests","worker-static","derived-projections","current-status"]'
+          EXPECTED_NEEDS: '["linux-package-tests","macos-package-tests","worker-static","native-core-arm","native-owner-tests","derived-projections","current-status"]'
         run: python3 .github/scripts/check_ci_results.py

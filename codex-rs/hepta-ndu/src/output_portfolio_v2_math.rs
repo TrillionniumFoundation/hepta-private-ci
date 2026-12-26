@@ -23,10 +23,11 @@ pub(super) fn covariance_positive_gain_weight(
     weights: &[FixedQ32],
     scores: &[FixedQ32],
     covariance: &[FixedQ32],
-    risk_aversion: FixedQ32,
-    switch_penalty: FixedQ32,
+    budget: &OutputPortfolioBudgetV2,
     atomic: bool,
 ) -> Result<FixedQ32, NduError> {
+    let risk_aversion = budget.risk_aversion;
+    let switch_penalty = budget.switch_penalty;
     let count = weights.len();
     let diagonal = covariance[index * count + index];
     let mut cross = FixedQ32::ZERO;

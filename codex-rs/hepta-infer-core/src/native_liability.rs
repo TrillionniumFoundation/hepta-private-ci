@@ -12,7 +12,9 @@ impl NativeJournal {
 fn record_headroom(record: &NativeRunRecord) -> u64 {
     match record.state {
         NativeReservationState::Reserved => TERMINAL_HEADROOM_BYTES,
-        NativeReservationState::Dispatching => TERMINAL_HEADROOM_BYTES - 32 * 1024,
+        NativeReservationState::Dispatching | NativeReservationState::AbortPendingOwner => {
+            TERMINAL_HEADROOM_BYTES - 32 * 1024
+        }
         NativeReservationState::Running | NativeReservationState::Indeterminate => {
             TERMINAL_HEADROOM_BYTES - 64 * 1024
         }

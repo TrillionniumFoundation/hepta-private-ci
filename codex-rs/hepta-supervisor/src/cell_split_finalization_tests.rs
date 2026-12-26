@@ -28,6 +28,7 @@ impl LiveAuthority {
         }
     }
 
+    #[cfg(all(unix, feature = "cell-split-supervisor-port"))]
     fn with_cns_digest(mut self, expected: Digest32) -> Self {
         self.expected_cns_digest = Some(expected);
         self

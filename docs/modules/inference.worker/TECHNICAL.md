@@ -339,3 +339,45 @@ The actor still owns the only journal writer, checks freshness at final use and 
 The current digest-only journal output remains `hepta-reconciled-output-v1:<digest>`; restoring the historical empty-output projection would change that wire contract. Current compaction retains complete history and does not enable historical terminal pruning or replace retained records with a Bloom summary.
 
 The restored qualification workflows preserve their Linux/macOS, ARM core, explicit experimental profile and exact source/merge requirements. They use current repository test commands, runtime helper bindings and command records. The tracked `CURRENT_STATUS.json` remains a conservative template; a generated workflow-outcome summary is not a native test, target-hardware, deployment or independent-acceptance receipt.
+
+## 19. Declared-resource reference and durable effect admission
+
+The historical declared-upper-bound local driver is explicitly
+`model_resource_reference::InferenceWorker`, under `cfg(test)` or the existing
+`experimental-local-model` feature. Its resident/KV/transient reservations,
+borrowed-handle cleanup, unknown-outcome fencing and 17 original test oracles
+remain at the reference module path. Expired unsigned-policy cleanup belongs
+only to that reference. The default `model_worker` and signed
+`local_model`/measurement paths keep their authority, resource and cleanup
+contracts; the reference supplies no production or device attestation.
+
+The intelligence pipeline requires the Agentd effect owner's synchronized Enter
+before physical send. Its binding carries the current lifecycle generation and
+compiled Codex request digest from the authenticated handoff.
+`RunSnapshot.request_digest` is a distinct original request identity, not an
+equal copy of that compiled digest. Cold/duplicate Enter acknowledgement is
+observational and cannot authorize another send. The definitely-pre-effect proof
+is consumed before awaiting Enter, so unknown acknowledgement or later final-use
+failure retains ownership and cannot automatically replay.
+
+Reserved abort is recorded as AbortPendingOwner by the existing single
+inference.control writer. Only its exact binding, reason and checked next
+revision can consume a durable negative acknowledgement and release capacity.
+Dispatching requires the original pre-effect token; early admission negative
+evidence cannot become a compiled Enter. Once an effect is possible, thread
+unsubscribe waits for durable terminal settlement. Bounded transport shutdown
+does not prove provider-history retention.
+
+The historical pure recovery API and CLI have explicit successors. The current
+trusted-host compatibility resolver requires a complete original binding and
+refuses unbound legacy dispatches. The signed archive/actor path in section 18 is
+unchanged. See `codex-rs/hepta-infer-worker-host/RECOVERY_OPERATIONS.md` for
+operational outcomes and preserved source cases, and `HARDENING_STATUS.md` for
+reference and qualification limits.
+
+Current Linux/macOS source-head/base-merge workflows retain whole-package and
+runtime-helper checks. Strict scoped receipts from
+`scripts/hepta_inference_status.py` bind actual steps and JUnit for their
+owner/static scope only. They do not credit another platform, candidate or
+unobserved package. Source tests, mocked transports and formatting results are
+not deployment, native execution or independent acceptance.

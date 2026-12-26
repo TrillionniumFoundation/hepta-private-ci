@@ -16,6 +16,10 @@ use std::sync::atomic::Ordering;
 mod support;
 use support::*;
 
+#[path = "support/cell_head_source_set_model_update_authorization.rs"]
+mod authorization_support;
+use authorization_support::authorization;
+
 #[test]
 fn strict_fit_uses_cold_model_owner_and_preserves_exact_completed_artifact() -> TestResult {
     let root = tempfile::tempdir()?;

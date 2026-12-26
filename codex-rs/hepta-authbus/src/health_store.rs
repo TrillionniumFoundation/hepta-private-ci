@@ -52,18 +52,18 @@ impl AuthBusAuthorityStore {
         .await
         .map_err(storage)?;
         let active_reservations = count(
-            &mut *tx,
+            &mut tx,
             "SELECT COUNT(*) FROM authbus_quota_reservation
              WHERE state IN ('held', 'dispatch_attempted', 'indeterminate')",
         )
         .await?;
         let dispatch_attempted_reservations = count(
-            &mut *tx,
+            &mut tx,
             "SELECT COUNT(*) FROM authbus_quota_reservation WHERE state = 'dispatch_attempted'",
         )
         .await?;
         let indeterminate_reservations = count(
-            &mut *tx,
+            &mut tx,
             "SELECT COUNT(*) FROM authbus_quota_reservation WHERE state = 'indeterminate'",
         )
         .await?;

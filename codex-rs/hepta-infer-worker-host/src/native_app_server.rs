@@ -29,7 +29,6 @@ use codex_app_server_protocol::ThreadReadParams;
 use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
-use codex_app_server_protocol::ThreadUnsubscribeParams;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
@@ -38,6 +37,7 @@ use codex_app_server_protocol::UserInput;
 use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::AgentdError;
+use codex_hepta_agentd::CODEX_EFFECT_BOUNDARY_CAPABILITY;
 use codex_hepta_agentd::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
 use codex_hepta_agentd::HealthSnapshot;
 use codex_hepta_codex_adapter::APP_SERVER_V2_PROTOCOL_ID;
@@ -139,8 +139,14 @@ pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+#[path = "native_deadline.rs"]
+mod deadline;
+#[path = "native_pre_effect.rs"]
+mod pre_effect;
 #[path = "native_run_monitor.rs"]
 mod run_monitor;
+#[path = "native_thread_lifecycle.rs"]
+mod thread_lifecycle;
 pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;
 pub use passive_capture::NativePassiveVisibleAnswerV1;
 use passive_capture::PassiveAnswerCapture;
@@ -153,6 +159,7 @@ pub use teacher_capture::NativeTeacherProfileV1;
 pub use teacher_capture::NativeVisibleTeacherAnswerV1;
 use teacher_capture::PendingTeacherAnswer;
 use teacher_capture::TeacherAnswerCapture;
+use thread_lifecycle::PendingThread;
 #[path = "native_intelligence_closed_loop.rs"]
 mod closed_loop;
 pub use closed_loop::NativeIntelligenceClosedLoopHostV1;
@@ -596,7 +603,7 @@ impl AppServerModelDriver {
         control: &mut NativeRunControl<'_>,
         request: NativeRunRequest<'_>,
         cancellation: &CancellationToken,
-        pending_capture: &mut Option<PendingNativeTurn>,
+        pending: &mut control::NativeRunProgress,
     ) -> Result<NativeRunOutput> {
         let NativeRunRequest {
             request_id,
@@ -620,16 +627,23 @@ impl AppServerModelDriver {
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
-        if context_request.query.is_some() {
+        if context_request.query.is_some() || intelligence.is_some() {
             let capabilities =
                 before_original_deadline(original_deadline, owner.capabilities()).await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
             });
-            if !supports_revalidation {
+            if context_request.query.is_some() && !supports_revalidation {
                 return Err(
                     "owning Agent does not support final-use cognitive revalidation".into(),
                 );
+            }
+            if intelligence.is_some()
+                && !capabilities.capabilities.iter().any(|capability| {
+                    capability.id == CODEX_EFFECT_BOUNDARY_CAPABILITY && capability.major == 1
+                })
+            {
+                return Err("owning Agent does not support durable Codex effect entry".into());
             }
         }
         let mut retained_intelligence = match intelligence {
@@ -642,10 +656,17 @@ impl AppServerModelDriver {
             ),
             None => None,
         };
+        if let Some(retained) = retained_intelligence.as_ref() {
+            let admission = control
+                .native_record(request_id)
+                .await?
+                .ok_or("missing durable native admission")?;
+            pending.owner_binding = Some(retained.owner_binding(admission.request.payload_digest));
+        }
         let ingress = before_original_deadline(original_deadline, owner.session_ingress()).await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
-        let mut client = timeout(
+        let client = timeout(
             original_rpc_budget(original_deadline)?,
             RemoteAppServerClient::connect_with_bounded_events(
                 RemoteAppServerConnectArgs {
@@ -662,12 +683,17 @@ impl AppServerModelDriver {
         )
         .await
         .map_err(|error| format!("App Server connect/initialize RPC timed out: {error}"))??;
+        pending.thread = Some(PendingThread::connected(client));
+        let (client, lifecycle) = pending
+            .thread
+            .as_mut()
+            .ok_or("missing retained native connection")?
+            .parts_mut();
         let codex_home = client
             .codex_home()
             .ok_or("App Server initialize response omitted codex home")?
             .to_string();
         if Some(codex_home.as_str()) != health.home_root.to_str() {
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("App Server home does not match the owning Agent".into());
         }
         let codex_home_digest = Digest32::of_bytes(codex_home.as_bytes());
@@ -693,8 +719,8 @@ impl AppServerModelDriver {
         )
         .await
         .map_err(|error| format!("App Server thread/start RPC timed out: {error}"))??;
+        lifecycle.prepared(started.thread.id.clone());
         if started.model != self.config.model {
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("provider substituted the requested model".into());
         }
         // Recheck the actual generation after connecting and creating the
@@ -723,7 +749,6 @@ impl AppServerModelDriver {
             additional_context,
         } = context::prepare_attachment(context.as_ref(), context_request.delivery)?;
         if cancellation.is_cancelled() {
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("cancelled before model dispatch".into());
         }
         if let Some(binding) = intelligence {
@@ -733,7 +758,6 @@ impl AppServerModelDriver {
             )
             .await?;
             if Some(&current_handoff) != retained_intelligence.as_ref() {
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err("intelligence handoff fence changed before dispatch".into());
             }
         }
@@ -781,6 +805,11 @@ impl AppServerModelDriver {
             .map_or(configured_wall_deadline, |original| {
                 original.wall_ms.min(configured_wall_deadline)
             });
+        let execution_deadline = deadline::ExecutionDeadline::from_cutoffs(
+            adapted_at_ms,
+            execution_deadline_ms,
+            monotonic_deadline,
+        )?;
         let adapter_intent = CodexOperationIntent {
             operation_id: StableId::new(format!(
                 "native:{}",
@@ -790,7 +819,7 @@ impl AppServerModelDriver {
             method_id: StableId::new(TURN_START_METHOD_ID)?,
             payload_digest,
             lease_payload_digest: payload_digest,
-            deadline_ms: execution_deadline_ms,
+            deadline_ms: execution_deadline.wall_deadline_ms(),
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest,
                 agent_generation: Generation::new(self.config.generation)?,
@@ -804,6 +833,10 @@ impl AppServerModelDriver {
             }),
         };
         let request_receipt = adapt_request(adapted_at_ms, adapter_intent.clone())?;
+        let owner_binding = retained_intelligence
+            .as_ref()
+            .map(|retained| retained.owner_binding(request_receipt.request_digest.to_string()));
+        pending.owner_binding = owner_binding.clone();
         let authority_request = NativeTurnStartAuthorizationRequestV1::new(
             &self.config.agent_id,
             &turn_params,
@@ -816,7 +849,7 @@ impl AppServerModelDriver {
             .turn_start_authorizer
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
-        let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
+        let claim_budget = execution_deadline.remaining(unix_time_ms()?)?;
         let verified_use = timeout(
             claim_budget,
             authorizer.claim_native_turn_start(authority_request),
@@ -848,9 +881,15 @@ impl AppServerModelDriver {
             codex_revocation_head_sha256: Some(revocation_head_digest),
             codex_authority_witness_sha256: Some(authority_witness),
         };
+        if let Some(binding) = owner_binding.as_ref() {
+            control
+                .bind_native_owner(request_id, binding.clone())
+                .await?;
+        }
         let (_, pre_effect_abort) = control
             .dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())
             .await?;
+        let mut pre_effect_abort = Some(pre_effect_abort);
         control
             .verify_dispatch(request_id, &expected_dispatch)
             .await?;
@@ -867,45 +906,31 @@ impl AppServerModelDriver {
                 .capture_cell_input_before_send(&adapter_intent, plain_without_cognitive_context);
         }
 
-        if let Some(retained) = retained_intelligence.as_mut() {
-            let dispatched = match owner
-                .run_mark_dispatched(retained.run_id().to_string(), retained.revision())
-                .await
-            {
-                Ok(receipt) => receipt,
-                Err(error) => {
-                    let reason: String = format!(
-                        "Agentd dispatch acknowledgement unknown before physical send: {error}"
-                    )
-                    .chars()
-                    .take(1024)
-                    .collect();
-                    control
-                        .abort_native_before_effect(pre_effect_abort, reason.clone())
-                        .await?;
-                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    return Err(reason.into());
-                }
-            };
-            // Idempotent acknowledgement is reconciliation, not a second
-            // physical-send permit. A competing worker must not redispatch.
-            if let Err(reason) = retained.accept_dispatch(&dispatched) {
-                control
-                    .abort_native_before_effect(pre_effect_abort, reason.clone())
-                    .await?;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Err(reason.into());
-            }
+        if let (Some(retained), Some(binding)) =
+            (retained_intelligence.as_mut(), owner_binding.as_ref())
+        {
+            // Enter may commit even when its reply is lost. From the first await,
+            // this caller can never produce a negative abort or another send permit.
+            drop(pre_effect_abort.take());
+            lifecycle.effect_possible();
+            let entered = owner
+                .run_enter_effect(pre_effect::wire_binding(binding))
+                .await?;
+            retained.accept_effect_dispatch(binding, &entered)?;
         }
 
         let post_health = match owner.health().await {
             Ok(health) => health,
             Err(error) => {
                 let reason = format!("owner health failed before final-use entry: {error}");
-                control
-                    .abort_native_before_effect(pre_effect_abort, reason.clone())
-                    .await?;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    reason.clone(),
+                )
+                .await?;
                 return Err(reason.into());
             }
         };
@@ -913,10 +938,14 @@ impl AppServerModelDriver {
             Ok(ingress) => ingress,
             Err(error) => {
                 let reason = format!("owner ingress failed before final-use entry: {error}");
-                control
-                    .abort_native_before_effect(pre_effect_abort, reason.clone())
-                    .await?;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    reason.clone(),
+                )
+                .await?;
                 return Err(reason.into());
             }
         };
@@ -929,10 +958,14 @@ impl AppServerModelDriver {
             adapter_intent.deadline_ms,
         ) {
             let reason: String = error.to_string().chars().take(1024).collect();
-            control
-                .abort_native_before_effect(pre_effect_abort, reason.clone())
-                .await?;
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            pre_effect::abort(
+                control,
+                request_id,
+                &owner,
+                pre_effect_abort.take(),
+                reason.clone(),
+            )
+            .await?;
             return Err(reason.into());
         }
         #[cfg(test)]
@@ -953,10 +986,14 @@ impl AppServerModelDriver {
                             .chars()
                             .take(1024)
                             .collect();
-                    let stopped = control
-                        .abort_native_before_effect(pre_effect_abort, reason)
-                        .await;
-                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    let stopped = pre_effect::abort(
+                        control,
+                        request_id,
+                        &owner,
+                        pre_effect_abort.take(),
+                        reason,
+                    )
+                    .await;
                     stopped?;
                     return Err(error.into());
                 }
@@ -965,14 +1002,14 @@ impl AppServerModelDriver {
                 || revalidated.read_digest != snapshot.read_digest
                 || usize::from(revalidated.verified_item_count) != snapshot.items.len()
             {
-                let stopped = control
-                    .abort_native_before_effect(
-                        pre_effect_abort,
-                        "cognitive final-use revalidation returned a mismatched receipt"
-                            .to_string(),
-                    )
-                    .await;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                let stopped = pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    "cognitive final-use revalidation returned a mismatched receipt".to_string(),
+                )
+                .await;
                 stopped?;
                 return Err(
                     "cognitive final-use revalidation returned a mismatched receipt".into(),
@@ -980,24 +1017,29 @@ impl AppServerModelDriver {
             }
         }
         if cancellation.is_cancelled() {
-            let stopped = control
-                .abort_native_before_effect(
-                    pre_effect_abort,
-                    "cancelled before model dispatch".to_string(),
-                )
-                .await;
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            let stopped = pre_effect::abort(
+                control,
+                request_id,
+                &owner,
+                pre_effect_abort.take(),
+                "cancelled before model dispatch".to_string(),
+            )
+            .await;
             stopped?;
             return Err("cancelled before model dispatch".into());
         }
 
-        let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
+        let send_budget = match execution_deadline.remaining(unix_time_ms()?) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {
-                let stopped = control
-                    .abort_native_before_effect(pre_effect_abort, error.to_string())
-                    .await;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                let stopped = pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    error.to_string(),
+                )
+                .await;
                 stopped?;
                 return Err(error);
             }
@@ -1005,13 +1047,14 @@ impl AppServerModelDriver {
         // The signed resource lease remains live at the actual final-use entry.
         // No new await occurs between this check and the authority token entry.
         if let Err(error) = control.assert_execution_live() {
-            let stopped = control
-                .abort_native_before_effect(
-                    pre_effect_abort,
-                    error.to_string().chars().take(1024).collect(),
-                )
-                .await;
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            let stopped = pre_effect::abort(
+                control,
+                request_id,
+                &owner,
+                pre_effect_abort.take(),
+                error.to_string().chars().take(1024).collect(),
+            )
+            .await;
             stopped?;
             return Err(error);
         }
@@ -1019,27 +1062,36 @@ impl AppServerModelDriver {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
                 let reason = "kernel.authority final-use binding mismatch at entry".to_string();
-                control
-                    .abort_native_before_effect(pre_effect_abort, reason.clone())
-                    .await?;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    reason.clone(),
+                )
+                .await?;
                 return Err(reason.into());
             }
             Err(error) => {
                 let reason = format!("kernel.authority final-use entry denied: {error}");
-                control
-                    .abort_native_before_effect(pre_effect_abort, reason.clone())
-                    .await?;
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                pre_effect::abort(
+                    control,
+                    request_id,
+                    &owner,
+                    pre_effect_abort.take(),
+                    reason.clone(),
+                )
+                .await?;
                 return Err(reason.into());
             }
         };
         // From here on, a missing acknowledgement is reconcile-only. Recovery
         // cannot recreate the local pre-effect proof that is deliberately lost.
         drop(pre_effect_abort);
+        lifecycle.effect_possible();
         let response = timeout(
             send_budget,
-            send_authorized_turn_start(&mut client, entered_use, turn_params),
+            send_authorized_turn_start(client, entered_use, turn_params),
         )
         .await;
         let turn = match response {
@@ -1070,16 +1122,13 @@ impl AppServerModelDriver {
                                 },
                             )
                             .await?;
-                        let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                         return Err(format!("turn/start rejected by App Server: {reason}").into());
                     }
                     AdapterStatus::Indeterminate => {
-                        if let Some(turn) =
-                            reconcile_turn_start(&mut client, &started.thread.id).await?
+                        if let Some(turn) = reconcile_turn_start(client, &started.thread.id).await?
                         {
                             turn
                         } else {
-                            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                             return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                                 started,
                                 format!(
@@ -1092,10 +1141,9 @@ impl AppServerModelDriver {
                 }
             }
             Ok(Err(error)) => {
-                if let Some(turn) = reconcile_turn_start(&mut client, &started.thread.id).await? {
+                if let Some(turn) = reconcile_turn_start(client, &started.thread.id).await? {
                     turn
                 } else {
-                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                         started,
                         format!(
@@ -1105,10 +1153,9 @@ impl AppServerModelDriver {
                 }
             }
             Err(_) => {
-                if let Some(turn) = reconcile_turn_start(&mut client, &started.thread.id).await? {
+                if let Some(turn) = reconcile_turn_start(client, &started.thread.id).await? {
                     turn
                 } else {
-                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                         started,
                         "turn/start timed out; reconciliation found no exact turn; do not replay"
@@ -1148,23 +1195,20 @@ impl AppServerModelDriver {
                     )
                     .await;
             }
-            interrupt(&mut client, &output).await;
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            interrupt(client, &output).await;
             return Err(error);
         }
         let wall_now_ms = unix_time_ms()?;
-        let now = Instant::now();
-        let deadline = now
-            + remaining_budget(
-                wall_now_ms,
-                binding.intent.deadline_ms,
-                monotonic_deadline.saturating_duration_since(now),
-            );
+        // Expiry or rollback after a possible effect must enter the original
+        // immediate-deadline interrupt/grace path, not skip containment.
+        let deadline = execution_deadline
+            .observation_deadline(wall_now_ms)
+            .unwrap_or_else(|_| Instant::now());
         let mut turn_observation = NativeTurnObservation::new(binding.clone());
         let mut intelligence_reconciled = true;
         let result = self
             .observe(
-                &mut client,
+                client,
                 (&mut output, &mut turn_observation),
                 deadline,
                 cancellation,
@@ -1228,11 +1272,11 @@ impl AppServerModelDriver {
             // A selected terminal can record a physical fact while local stop
             // denies success. Only an unresolved turn needs interrupt/grace.
             if !output.terminal_observed {
-                interrupt(&mut client, &output).await;
+                interrupt(client, &output).await;
                 let grace = CancellationToken::new();
                 let _ = self
                     .observe(
-                        &mut client,
+                        client,
                         (&mut output, &mut turn_observation),
                         Instant::now() + INTERRUPT_GRACE,
                         &grace,
@@ -1259,19 +1303,6 @@ impl AppServerModelDriver {
             }
         }
         if output.terminal_observed {
-            let _ = timeout(
-                RPC_TIMEOUT,
-                client.request(ClientRequest::ThreadUnsubscribe {
-                    request_id: RequestId::Integer(4),
-                    params: ThreadUnsubscribeParams {
-                        thread_id: output.thread_id.clone(),
-                    },
-                }),
-            )
-            .await;
-        }
-        let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-        if output.terminal_observed {
             // Even if select! saw Completed before a ready health tick, verify
             // this exact owner again unless already lost. Grace observes facts and
             // cannot restore authority lost earlier in the run.
@@ -1294,7 +1325,7 @@ impl AppServerModelDriver {
         if output.succeeded()
             && let Ok(Some((event, teacher_answer, passive_answer, messages))) = result
         {
-            *pending_capture = Some(PendingNativeTurn {
+            pending.capture = Some(PendingNativeTurn {
                 payload: turn_payload,
                 binding,
                 event,

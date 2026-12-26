@@ -143,6 +143,7 @@ pub(super) enum CheckpointedCanonicalAdmissionV1 {
 }
 
 impl ObjectiveRuntimeHost {
+    #[cfg(test)]
     pub(crate) fn install_canonical_intelligence(
         &self,
         agentd: &AgentdState,

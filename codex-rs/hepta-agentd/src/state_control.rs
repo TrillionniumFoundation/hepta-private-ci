@@ -212,6 +212,13 @@ impl AgentdState {
                         )
                         .map_err(AgentdError::Protocol)?,
                     ];
+                    if self.runs.lock().map_err(poisoned_state)?.supports_codex_effect_frontier() {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                crate::CODEX_EFFECT_BOUNDARY_CAPABILITY, /*major*/ 1, /*minor*/ 0,
+                            ).map_err(AgentdError::Protocol)?,
+                        );
+                    }
                     #[cfg(target_os = "linux")]
                     if self.original_q24_completed_history.get().is_some() {
                         capabilities.push(
@@ -846,6 +853,33 @@ impl AgentdState {
                         .map_err(run_error)?;
                     self.observe_intelligence_receipt(&receipt);
                     AgentdPayload::RunReceipt(wire_run_receipt(receipt))
+                }
+                crate::AgentdMethod::RunEnterEffect { binding } => {
+                    require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
+                    if binding.generation != current_generation {
+                        return Err(AgentdError::GenerationFenced(
+                            "Codex effect binding does not match the current lifecycle generation".to_string(),
+                        ));
+                    }
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let receipt = runs.decide_codex_effect(
+                        now_ms()?, binding, crate::CodexEffectDecision::Entered, None,
+                    ).map_err(run_error)?;
+                    if let Some(current) = runs.run(&receipt.binding.run_id) {
+                        self.observe_intelligence_receipt(&current);
+                    }
+                    AgentdPayload::CodexEffect(receipt)
+                }
+                crate::AgentdMethod::RunAbortBeforeEffect { binding, reason } => {
+                    require_run_reconciliation_ready(lifecycle, fenced)?;
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let receipt = runs.decide_codex_effect(
+                        now_ms()?, binding, crate::CodexEffectDecision::AbortedBeforeEffect, Some(reason),
+                    ).map_err(run_error)?;
+                    if let Some(current) = runs.run(&receipt.binding.run_id) {
+                        self.observe_intelligence_receipt(&current);
+                    }
+                    AgentdPayload::CodexEffect(receipt)
                 }
                 crate::AgentdMethod::RunCancel {
                     run_id,

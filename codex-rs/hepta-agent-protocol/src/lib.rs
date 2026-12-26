@@ -5,6 +5,11 @@
 mod authbus;
 mod automation_chain_observation;
 mod capabilities;
+mod codex_effect;
+pub use codex_effect::CODEX_EFFECT_BOUNDARY_CAPABILITY;
+pub use codex_effect::CodexEffectBinding;
+pub use codex_effect::CodexEffectDecision;
+pub use codex_effect::CodexEffectReceipt;
 mod episodic;
 mod evidence;
 mod ordinary_memory;
@@ -737,6 +742,13 @@ pub enum AgentdMethod {
         run_id: String,
         expected_revision: u64,
     },
+    RunEnterEffect {
+        binding: CodexEffectBinding,
+    },
+    RunAbortBeforeEffect {
+        binding: CodexEffectBinding,
+        reason: String,
+    },
     RunCancel {
         run_id: String,
         expected_revision: u64,
@@ -944,6 +956,7 @@ pub enum AgentdPayload {
     KernelEvidenceResult(KernelEvidenceResult),
     Events(EventBatch),
     RunReceipt(AgentRunReceipt),
+    CodexEffect(CodexEffectReceipt),
     RunCancellation(AgentRunCancellation),
     RunStatus {
         run: Option<AgentRunReceipt>,

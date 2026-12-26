@@ -125,6 +125,8 @@ pub enum NativeReservationState {
     Running,
     Cancelling,
     Indeterminate,
+    /// A durable negative outbox still owns capacity until the exact owner ACK.
+    AbortPendingOwner,
     Released,
 }
 
@@ -278,6 +280,11 @@ pub struct NativeRunRecord {
     /// A locally proven pre-dispatch stop releases a slot without pretending
     /// to have observed a provider terminal event or zero token consumption.
     pub pre_dispatch_stop: Option<String>,
+    /// Exact admitted Agentd lifecycle binding; distinct from worker spawn identity.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_binding: Option<NativeOwnerBinding>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_abort: Option<NativeOwnerAbort>,
     #[serde(default)]
     pub dispatch_rejection: Option<NativeDispatchRejection>,
     pub observation: Option<NativeRunOutput>,
@@ -326,6 +333,21 @@ enum Event {
     BindExecution {
         request_id: String,
         binding: NativeExecutionBinding,
+    },
+    BindOwner {
+        request_id: String,
+        binding: NativeOwnerBinding,
+    },
+    PrepareOwnerAbort {
+        request_id: String,
+        binding: NativeOwnerBinding,
+        reason: String,
+    },
+    AcknowledgeOwnerAbort {
+        request_id: String,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
     },
     Dispatch {
         request_id: String,

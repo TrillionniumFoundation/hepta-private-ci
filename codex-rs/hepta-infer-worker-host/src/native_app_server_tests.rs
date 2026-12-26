@@ -536,10 +536,10 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
         .find("verified_use.enter(&authority_binding)")
         .expect("final-use permit entry");
     let turn_start = compact_source
-        .find("send_authorized_turn_start(&mutclient,entered_use,turn_params)")
+        .find("send_authorized_turn_start(client,entered_use,turn_params)")
         .expect("physical turn start");
     let durable_stop = compact_source[revalidation..]
-        .find("control.abort_native_before_effect(")
+        .find("pre_effect::abort(control,request_id,&owner,")
         .map(|position| revalidation + position)
         .expect("durable stop after failed revalidation");
     let (run, authorized_sender) = source

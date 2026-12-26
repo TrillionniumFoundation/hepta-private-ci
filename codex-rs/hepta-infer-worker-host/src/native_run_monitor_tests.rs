@@ -293,3 +293,75 @@ fn dispatch_revision_overflow_and_invalid_handoff_are_rejected() {
     handoff.phase = AgentRunPhase::Dispatched;
     assert!(RetainedIntelligenceRun::from_handoff(&config, &binding, handoff).is_err());
 }
+
+#[test]
+fn durable_effect_entry_binds_the_handoff_lifecycle_and_advances_once() {
+    use pretty_assertions::assert_eq;
+    use pretty_assertions::assert_ne;
+    let (config, expected, mut run_receipt) = handoff();
+    let mut retained =
+        RetainedIntelligenceRun::from_handoff(&config, &expected, run_receipt.clone()).unwrap();
+    let binding = retained.owner_binding(Digest32::of_bytes(b"compiled-codex-request").to_string());
+    assert_ne!(binding.generation, config.generation);
+    assert_eq!(binding.generation, run_receipt.generation);
+    assert_eq!(binding.context_digest, expected.context_digest);
+    assert_eq!(binding.compilation_receipt_digest, expected.envelope_digest);
+    let receipt = CodexEffectReceipt {
+        binding: super::super::pre_effect::wire_binding(&binding),
+        decision: CodexEffectDecision::Entered,
+        reason: None,
+        owner_revision: run_receipt.revision + 1,
+        idempotent: false,
+    };
+    retained.accept_effect_dispatch(&binding, &receipt).unwrap();
+    run_receipt.phase = AgentRunPhase::Dispatched;
+    run_receipt.revision = receipt.owner_revision;
+    assert_eq!(
+        retained.observe(Some(run_receipt)),
+        Ok(RunObservation::Dispatched)
+    );
+    let before = retained.clone();
+    assert!(retained.accept_effect_dispatch(&binding, &receipt).is_err());
+    assert_eq!(retained, before);
+}
+
+#[test]
+fn durable_effect_reply_drift_and_idempotence_never_issue_a_send_permit() {
+    use pretty_assertions::assert_eq;
+    let (config, expected, run_receipt) = handoff();
+    let retained = RetainedIntelligenceRun::from_handoff(&config, &expected, run_receipt).unwrap();
+    let binding = retained.owner_binding(Digest32::of_bytes(b"compiled-codex-request").to_string());
+    let receipt = CodexEffectReceipt {
+        binding: super::super::pre_effect::wire_binding(&binding),
+        decision: CodexEffectDecision::Entered,
+        reason: None,
+        owner_revision: binding.expected_revision + 1,
+        idempotent: false,
+    };
+    let mutations: &[fn(&mut CodexEffectReceipt)] = &[
+        |r| r.binding.run_id.push_str("-other"),
+        |r| r.binding.generation += 1,
+        |r| r.binding.expected_revision += 1,
+        |r| r.binding.request_digest = Digest32::of_bytes(b"other-request").to_string(),
+        |r| r.binding.context_digest = Digest32::of_bytes(b"other-context").to_string(),
+        |r| {
+            r.binding.compilation_receipt_digest = Digest32::of_bytes(b"other-envelope").to_string()
+        },
+        |r| r.decision = CodexEffectDecision::AbortedBeforeEffect,
+        |r| r.reason = Some("aborted".to_string()),
+        |r| r.owner_revision -= 1,
+        |r| r.owner_revision += 1,
+        |r| r.idempotent = true,
+    ];
+    for mutate in mutations {
+        let mut candidate = retained.clone();
+        let mut changed = receipt.clone();
+        mutate(&mut changed);
+        assert!(
+            candidate
+                .accept_effect_dispatch(&binding, &changed)
+                .is_err()
+        );
+        assert_eq!(candidate, retained);
+    }
+}

@@ -17,6 +17,7 @@ use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::Error;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
@@ -71,6 +72,27 @@ mod sealed {
 /// Durable transition port. Each method completes one bounded journal command.
 /// Provider and network awaits occur outside the unique writer actor.
 pub trait NativeControlPort: Send + Sync + sealed::Sealed {
+    fn bind_native_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
+    fn stop_native_with_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
+    fn acknowledge_native_owner_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
     fn reserve_native<'a>(
         &'a mut self,
         request: NativeRequest,
@@ -152,6 +174,48 @@ pub trait NativeControlPort: Send + Sync + sealed::Sealed {
 
 #[cfg(test)]
 impl NativeControlPort for DurableInferenceControl {
+    fn bind_native_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::bind_native_owner(self, request_id, binding)
+                .map_err(Into::into)
+        })
+    }
+
+    fn stop_native_with_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::stop_native_with_owner(self, request_id, binding, reason)
+                .map_err(Into::into)
+        })
+    }
+
+    fn acknowledge_native_owner_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::acknowledge_native_owner_abort(
+                self,
+                request_id,
+                binding,
+                reason,
+                owner_revision,
+            )
+            .map_err(Into::into)
+        })
+    }
+
     fn reserve_native<'a>(
         &'a mut self,
         request: NativeRequest,

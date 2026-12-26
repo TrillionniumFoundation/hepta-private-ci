@@ -236,12 +236,17 @@ impl AgentdState {
         event_capacity: usize,
         intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     ) -> Result<Self, AgentdError> {
+        let effect_path = identity.home_root.join("runtime-codex-effects.jsonl");
         Self::new_with_profile_and_run_owner(
             identity,
             registry,
             event_capacity,
             intuition_serving_profile,
-            AgentRunCoordinator::compose_runtime,
+            move |composition| {
+                let mut owner = AgentRunCoordinator::compose_runtime(composition)?;
+                owner.configure_effect_frontier(effect_path)?;
+                Ok(owner)
+            },
         )
     }
 

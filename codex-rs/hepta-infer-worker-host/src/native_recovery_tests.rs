@@ -286,3 +286,142 @@ fn provider_resolution_keeps_current_cancellation_and_lost_owner_normalization()
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn pure_recovery_refuses_missing_reserved_and_pre_dispatch_stop_without_mutation()
+-> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let (driver, previous) = fixture(directory.path())?;
+    let template = previous
+        .native_record("request.1")
+        .ok_or("missing original request")?
+        .request
+        .clone();
+    drop(previous);
+    let mut control = DurableInferenceControl::open(
+        &directory.path().join("empty.journal"),
+        /*capacity*/ 8,
+    )?;
+    assert!(
+        driver
+            .resolve_indeterminate(&mut control, "missing", "original prompt")
+            .await
+            .is_err()
+    );
+    assert!(control.native_record("missing").is_none());
+    let mut reserved_request = template.clone();
+    reserved_request.request_id = "reserved".to_string();
+    let reserved = control.reserve_native(reserved_request, /*maximum_in_flight*/ 3)?;
+    assert!(
+        driver
+            .resolve_indeterminate(&mut control, "reserved", "original prompt")
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("reserved"), Some(&reserved));
+    let mut stopped_request = template;
+    stopped_request.request_id = "stopped".to_string();
+    control.reserve_native(stopped_request, /*maximum_in_flight*/ 3)?;
+    let stopped = control.stop_native_before_dispatch("stopped", "preflight denied".to_string())?;
+    assert!(
+        driver
+            .resolve_indeterminate(&mut control, "stopped", "original prompt")
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("stopped"), Some(&stopped));
+    for (request_id, expected_error) in [
+        ("missing", "native request not found"),
+        (
+            "reserved",
+            "native request has no reconcile-only provider dispatch",
+        ),
+        (
+            "stopped",
+            "native request has no reconcile-only provider dispatch",
+        ),
+    ] {
+        let original = control.native_record(request_id).cloned();
+        let error = driver
+            .resolve_indeterminate(&mut control, request_id, "original prompt")
+            .await
+            .unwrap_err();
+        assert_eq!(error.to_string(), expected_error);
+        assert_eq!(control.native_record(request_id).cloned(), original);
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn legacy_missing_exact_recovery_binding_is_rejected_without_inventing_usage() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let (driver, previous) = fixture(directory.path())?;
+    let prior = previous
+        .native_record("request.1")
+        .ok_or("missing original request")?
+        .clone();
+    let mut physical = prior.dispatch.ok_or("missing original dispatch")?;
+    physical.codex_payload_digest = None;
+    physical.codex_request_digest = None;
+    physical.app_server_version = None;
+    physical.protocol_id = None;
+    physical.codex_source_admission_digest = None;
+    physical.codex_home_digest = None;
+    physical.codex_connection_id = None;
+    physical.codex_session_id = None;
+    physical.codex_deadline_ms = None;
+    physical.codex_authority_epoch = None;
+    physical.codex_revocation_revision = None;
+    physical.codex_revocation_head_sha256 = None;
+    physical.codex_authority_witness_sha256 = None;
+    drop(previous);
+    let mut control = DurableInferenceControl::open(
+        &directory.path().join("legacy.journal"),
+        /*capacity*/ 8,
+    )?;
+    control.reserve_native(prior.request, /*maximum_in_flight*/ 1)?;
+    let original = control.dispatch_native("request.1", physical)?;
+    for _ in 0..2 {
+        assert!(
+            driver
+                .resolve_indeterminate(&mut control, "request.1", "original prompt",)
+                .await
+                .is_err()
+        );
+        let error = driver
+            .resolve_indeterminate(&mut control, "request.1", "original prompt")
+            .await
+            .unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            "history lacks the exact original runtime.codex recovery binding"
+        );
+        assert_eq!(control.native_record("request.1"), Some(&original));
+        assert!(
+            control
+                .native_record("request.1")
+                .unwrap()
+                .observation
+                .is_none()
+        );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn pure_recovery_prompt_mismatch_is_rejected_before_history_or_writer_mutation() -> Result<()>
+{
+    let directory = tempfile::tempdir()?;
+    let (driver, mut control) = fixture(directory.path())?;
+    let original = control.native_record("request.1").cloned();
+    let error = driver
+        .resolve_indeterminate(&mut control, "request.1", "changed prompt")
+        .await
+        .unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "durable runtime.codex original prompt/request digest mismatch"
+    );
+    assert_eq!(control.native_record("request.1").cloned(), original);
+    Ok(())
+}

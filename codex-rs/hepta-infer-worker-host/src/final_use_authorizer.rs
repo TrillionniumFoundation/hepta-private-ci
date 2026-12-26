@@ -35,6 +35,10 @@ use crate::native_app_server::TurnStartAuthorityFuture;
 use crate::native_app_server::TurnStartAuthorizer;
 use crate::neuron_microbatch::NeuronMicrobatchPlanV1;
 
+#[cfg(unix)]
+#[path = "issuer_peer_instance.rs"]
+mod peer_instance;
+
 #[path = "final_use_feature_grant_v2.rs"]
 mod feature_grant_v2;
 pub use feature_grant_v2::NeuronFeatureGrantAcquisitionErrorV2;
@@ -233,6 +237,7 @@ impl UnixFinalUseAuthorizer {
     #[cfg(unix)]
     async fn exchange(&self, request_bytes: &[u8]) -> Result<Vec<u8>> {
         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        let socket_identity = std::fs::symlink_metadata(&self.issuer_socket)?;
         let check_ancestors = self.production_socket_ancestry;
         #[cfg(target_os = "linux")]
         let check_ancestors = check_ancestors || self.issuer_process_identity.is_some();
@@ -251,6 +256,9 @@ impl UnixFinalUseAuthorizer {
             let mut stream = tokio::net::UnixStream::connect(&self.issuer_socket).await?;
             let peer = stream.peer_cred()?;
             validate_issuer_peer_uid(peer.uid(), self.issuer_uid)?;
+            peer_instance::require_same_socket(&socket_identity, &self.issuer_socket)?;
+            #[cfg(target_os = "linux")]
+            let peer_instance = peer_instance::PeerInstance::capture(&stream)?;
             #[cfg(target_os = "linux")]
             let process_guard = if let Some(expected) = self.issuer_process_identity.clone() {
                 let pid = peer.pid().map(u32::try_from).transpose()?;
@@ -275,6 +283,9 @@ impl UnixFinalUseAuthorizer {
             }
             let mut response = vec![0_u8; response_len];
             stream.read_exact(&mut response).await?;
+            peer_instance::require_same_socket(&socket_identity, &self.issuer_socket)?;
+            #[cfg(target_os = "linux")]
+            peer_instance.revalidate(&stream)?;
             #[cfg(target_os = "linux")]
             if let Some(guard) = process_guard {
                 tokio::task::spawn_blocking(move || guard.revalidate()).await??;

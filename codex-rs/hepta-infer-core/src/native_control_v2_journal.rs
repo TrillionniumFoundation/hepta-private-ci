@@ -49,6 +49,8 @@ impl NativeJournal {
                 turn_id: None,
                 cancel_requested: false,
                 pre_dispatch_stop: None,
+                owner_binding: None,
+                owner_abort: None,
                 dispatch_rejection: None,
                 observation: None,
                 execution_binding: None,
@@ -76,6 +78,9 @@ impl NativeJournal {
                 return Err(Error::InvalidTransition);
             }
             Event::BindExecution { request_id, .. }
+            | Event::BindOwner { request_id, .. }
+            | Event::PrepareOwnerAbort { request_id, .. }
+            | Event::AcknowledgeOwnerAbort { request_id, .. }
             | Event::Dispatch { request_id, .. }
             | Event::Started { request_id, .. }
             | Event::RejectBeforeStart { request_id, .. }
@@ -102,6 +107,47 @@ impl NativeJournal {
                 }
                 validate_execution_binding(record, &binding)?;
                 record.execution_binding = Some(binding);
+            }
+            Event::BindOwner { binding, .. } => {
+                if record.state != NativeReservationState::Reserved
+                    || record.owner_binding.is_some()
+                    || record.owner_abort.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                binding.validate()?;
+                record.owner_binding = Some(binding);
+            }
+            Event::PrepareOwnerAbort {
+                binding, reason, ..
+            } => {
+                if record.state != NativeReservationState::Reserved {
+                    return Err(Error::InvalidTransition);
+                }
+                prepare_owner_abort(record, binding, reason)?;
+            }
+            Event::AcknowledgeOwnerAbort {
+                binding,
+                reason,
+                owner_revision,
+                ..
+            } => {
+                if record.state != NativeReservationState::AbortPendingOwner {
+                    return Err(Error::InvalidTransition);
+                }
+                let notice = record
+                    .owner_abort
+                    .as_mut()
+                    .ok_or(Error::InvalidTransition)?;
+                if notice.binding != binding
+                    || notice.reason != reason
+                    || notice.acknowledged_revision.is_some()
+                    || binding.expected_revision.checked_add(/*rhs*/ 1) != Some(owner_revision)
+                {
+                    return Err(Error::Conflict);
+                }
+                notice.acknowledged_revision = Some(owner_revision);
+                record.state = NativeReservationState::Released;
             }
             Event::Dispatch { dispatch, .. } => {
                 if record.state != NativeReservationState::Reserved {
@@ -156,6 +202,7 @@ impl NativeJournal {
             Event::Cancel { .. } => {
                 if record.state == NativeReservationState::Released
                     || record.state == NativeReservationState::Reserved
+                    || record.state == NativeReservationState::AbortPendingOwner
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -170,8 +217,12 @@ impl NativeJournal {
                 {
                     return Err(Error::InvalidTransition);
                 }
-                record.pre_dispatch_stop = Some(reason);
-                record.state = NativeReservationState::Released;
+                if let Some(binding) = record.owner_binding.clone() {
+                    prepare_owner_abort(record, binding, reason)?;
+                } else {
+                    record.pre_dispatch_stop = Some(reason);
+                    record.state = NativeReservationState::Released;
+                }
             }
             Event::AbortBeforeEffect { reason, .. } => {
                 if record.state != NativeReservationState::Dispatching
@@ -184,15 +235,19 @@ impl NativeJournal {
                 {
                     return Err(Error::InvalidTransition);
                 }
-                record.pre_dispatch_stop = Some(reason);
-                record.state = NativeReservationState::Released;
+                if let Some(binding) = record.owner_binding.clone() {
+                    prepare_owner_abort(record, binding, reason)?;
+                } else {
+                    record.pre_dispatch_stop = Some(reason);
+                    record.state = NativeReservationState::Released;
+                }
             }
             Event::Observe {
                 output,
                 protected_output,
                 ..
             } => {
-                if record.dispatch_rejection.is_some() {
+                if record.dispatch_rejection.is_some() || record.owner_abort.is_some() {
                     return Err(Error::InvalidTransition);
                 }
                 // Empty execution facts, including terminals, do not invent a
@@ -286,6 +341,7 @@ impl NativeJournal {
                 record.state = NativeReservationState::Released;
             }
         }
+        validate_owner_state(record)?;
         record.revision = record
             .revision
             .checked_add(1)

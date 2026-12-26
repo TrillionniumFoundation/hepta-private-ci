@@ -158,13 +158,6 @@ pub(crate) fn serve<W: AnchorWitnessStore + Send + 'static>(
 ) -> std::thread::JoinHandle<Result<u64, Error>> {
     std::thread::spawn(move || owner.serve_command_channel(&mut channel))
 }
-pub(crate) fn serve_evidence<W: AnchorWitnessStore + Send + 'static>(
-    owner: Arc<OriginalCircuitNextUseCommandOwnerV1<W>>,
-    mut channel: HostAuthorityPeerChannel,
-) -> std::thread::JoinHandle<Result<u64, Error>> {
-    std::thread::spawn(move || owner.serve_evidence_channel(&mut channel))
-}
-
 pub(crate) fn lose_ack<W: AnchorWitnessStore + Send + 'static>(
     owner: Arc<OriginalCircuitNextUseCommandOwnerV1<W>>,
     mut channel: HostAuthorityPeerChannel,

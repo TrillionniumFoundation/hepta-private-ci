@@ -1,6 +1,6 @@
-//! Qualification-only snapshot transactions for the original coordinator, not an authority
-//! service, instance allocator or durable operation-id ledger. Production still
-//! uses the unchanged in-memory constructor until the full owner path qualifies.
+//! Qualification-only full-run snapshot transactions for the original coordinator.
+//! This format remains separate from the production Codex effect decision frontier:
+//! it is not an authority service or a production instance allocator.
 
 use super::*;
 use std::fs::File;
@@ -139,6 +139,8 @@ impl AgentRunCoordinator {
             accepting_runs: self.accepting_runs,
             max_active_runs: self.max_active_runs,
             admission_sequence: self.admission_sequence,
+            effects: None,
+            effect_path: None,
             journal: None,
             instances: self.instances.clone(),
             instance_permit: None,
@@ -200,6 +202,10 @@ fn validate_stored(snapshot: &Snapshot) -> Result<(), AgentRunError> {
 
 pub(super) fn validate_record(key: &str, record: &RunRecord) -> Result<(), AgentRunError> {
     validate_snapshot_fields(&record.snapshot)?;
+    // This qualification snapshot format cannot manufacture an effect-owner decision.
+    if record.pre_effect_aborted {
+        return Err(AgentRunError::PersistenceUnavailable);
+    }
     if key != record.snapshot.run_id || record.incarnation == 0 || record.revision == 0 {
         return Err(AgentRunError::PersistenceUnavailable);
     }

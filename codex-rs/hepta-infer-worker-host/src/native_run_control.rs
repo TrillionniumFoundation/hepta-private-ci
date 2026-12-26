@@ -4,8 +4,10 @@ use super::control_backend::NativeExecutionAuthority;
 use super::control_backend::NativeRunControl;
 use crate::control_port::NativeControlPort;
 use crate::output_protection::NativeOutputProtector;
+use codex_hepta_agentd::AgentdClient;
 use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use sha2::Digest;
@@ -61,6 +63,18 @@ struct NativeRunBoundaries<'a> {
     context_delivery: NativeContextDelivery,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
     original_deadline: Option<super::NativeOriginalDeadline>,
+}
+
+struct NativeRunExecution<'a, 'b> {
+    boundaries: NativeRunBoundaries<'a>,
+    progress: &'b mut NativeRunProgress,
+}
+
+#[derive(Default)]
+pub(super) struct NativeRunProgress {
+    pub(super) capture: Option<super::PendingNativeTurn>,
+    pub(super) owner_binding: Option<NativeOwnerBinding>,
+    pub(super) thread: Option<super::PendingThread>,
 }
 
 impl AppServerModelDriver {
@@ -300,16 +314,23 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let request_id = admission.request_id.clone();
+        let mut progress = NativeRunProgress::default();
         let result = self
             .run_bound_inner(
                 control,
                 admission,
                 prompt,
                 context_query,
-                boundaries,
+                NativeRunExecution {
+                    boundaries,
+                    progress: &mut progress,
+                },
                 cancellation,
             )
             .await;
+        if let Some(thread) = progress.thread.take() {
+            thread.finish().await;
+        }
         if let Ok(output) = &result {
             crate::native_observability::record_output(&request_id, output);
         }
@@ -322,9 +343,13 @@ impl AppServerModelDriver {
         admission: NativeAdmission,
         prompt: String,
         context_query: Option<String>,
-        boundaries: NativeRunBoundaries<'_>,
+        execution: NativeRunExecution<'_, '_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let NativeRunExecution {
+            boundaries,
+            progress,
+        } = execution;
         let NativeRunBoundaries {
             context_delivery,
             intelligence,
@@ -384,6 +409,35 @@ impl AppServerModelDriver {
             .reserve_native(request, admission.maximum_in_flight)
             .await?;
         let record = control.bind_execution(record).await?;
+        if record.state == NativeReservationState::AbortPendingOwner {
+            let owner = AgentdClient::new(
+                self.config.agentd_socket.clone(),
+                self.config.agent_id.clone(),
+                self.config.generation,
+            )?;
+            super::pre_effect::reconcile_abort(control, &record.request.request_id, &owner).await?;
+            return Err("original request aborted before effect; no redispatch".into());
+        }
+        if record.state == NativeReservationState::Reserved
+            && let Some(binding) = record.owner_binding.as_ref()
+        {
+            // A prior process persisted this exact prepared binding. It cannot
+            // create a second physical request with a new thread/connection.
+            let owner = AgentdClient::new(
+                self.config.agentd_socket.clone(),
+                self.config.agent_id.clone(),
+                self.config.generation,
+            )?;
+            super::pre_effect::stop_before_dispatch(
+                control,
+                &record.request.request_id,
+                &owner,
+                binding.clone(),
+                "recovered owner-bound request before dispatch",
+            )
+            .await?;
+            return Err("recovered original owner binding aborted; no redispatch".into());
+        }
         if let Some(reason) = &record.pre_dispatch_stop {
             return Err(format!("request stopped before dispatch: {reason}").into());
         }
@@ -446,7 +500,6 @@ impl AppServerModelDriver {
             return normalized_live_output(settled, /*transient_plaintext*/ None);
         }
         let request_id = record.request.request_id;
-        let mut pending_capture = None;
         match self
             .run_once(
                 control,
@@ -461,7 +514,7 @@ impl AppServerModelDriver {
                     original_deadline,
                 },
                 cancellation,
-                &mut pending_capture,
+                progress,
             )
             .await
         {
@@ -471,8 +524,18 @@ impl AppServerModelDriver {
                 }
                 let transient_plaintext = control.transient_output(&output.output);
                 let settled = control.settle_native(&request_id, output).await?;
+                if settled
+                    .observation
+                    .as_ref()
+                    .is_some_and(|value| value.terminal_observed)
+                    && let Some(thread) = progress.thread.as_mut()
+                {
+                    thread.terminal_durable();
+                }
                 let output = normalized_live_output(settled, transient_plaintext)?;
-                if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
+                if let (Some(owner), Some(pending)) =
+                    (&self.observation_owner, progress.capture.take())
+                {
                     owner.publish(&self.config, &request_id, pending, &output)?;
                 }
                 self.capture_material_after_settle(control, &request_id)?;
@@ -484,11 +547,31 @@ impl AppServerModelDriver {
                     .await?
                     .is_some_and(|record| record.state == NativeReservationState::Reserved)
                 {
-                    // Only Reserved proves turn/start could not have happened.
                     let reason: String = error.to_string().chars().take(1024).collect();
-                    control
-                        .stop_native_before_dispatch(&request_id, reason)
-                        .await?;
+                    if intelligence.is_some() {
+                        if let Some(binding) = progress.owner_binding.clone() {
+                            let owner = AgentdClient::new(
+                                self.config.agentd_socket.clone(),
+                                self.config.agent_id.clone(),
+                                self.config.generation,
+                            )?;
+                            super::pre_effect::stop_before_dispatch(
+                                control,
+                                &request_id,
+                                &owner,
+                                binding,
+                                &reason,
+                            )
+                            .await?;
+                        }
+                        // Without an authenticated handoff, no negative owner
+                        // acknowledgement can be fabricated. Keep the reservation.
+                    } else {
+                        // Preserve the existing generic Reserved-only stop.
+                        control
+                            .stop_native_before_dispatch(&request_id, reason)
+                            .await?;
+                    }
                 }
                 if let Err(material_error) =
                     self.capture_material_after_settle(control, &request_id)

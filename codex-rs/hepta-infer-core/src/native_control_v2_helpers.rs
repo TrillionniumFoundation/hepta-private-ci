@@ -257,6 +257,7 @@ fn apply_observation(
 
 fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
     validate_native_request(&record.request)?;
+    validate_owner_state(record)?;
     if record.revision == 0 {
         return Err(Error::CorruptJournal("native checkpoint revision"));
     }
@@ -301,6 +302,9 @@ fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
                     "native checkpoint indeterminate state",
                 ));
             }
+        }
+        NativeReservationState::AbortPendingOwner => {
+            // validate_owner_state above requires the complete retained negative outbox.
         }
         NativeReservationState::Released => {}
     }

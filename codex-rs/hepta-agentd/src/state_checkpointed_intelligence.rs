@@ -7,6 +7,7 @@ use codex_hepta_learning_ledger::checkpointed_run_start::RunStartRecordV1 as Che
 impl AgentdState {
     /// Install the distinct checkpointed composition before its first admission
     /// or ready-state reconciliation. Existing default owner configuration stays separate.
+    #[cfg(test)]
     pub fn install_checkpointed_canonical_intelligence(
         &self,
         runner: Arc<crate::AgentdIntelligenceProductRunnerV1>,

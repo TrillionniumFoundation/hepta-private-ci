@@ -50,6 +50,9 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "codex_effect_client.rs"]
+mod codex_effect;
+
 #[path = "client_replay.rs"]
 mod replay;
 

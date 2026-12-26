@@ -24,7 +24,7 @@
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+        "path": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
         "symbol": "pub fn reserve_native(",
         "buildTarget": "codex-hepta-infer-core::durable_control::native"
       },
@@ -39,16 +39,16 @@
       "sourceSemantics": "Pins explicit local slot capacity and exact request identity before provider contact.",
       "operation": "reserve_request",
       "nativeSymbol": "pub fn reserve_native(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
       "sourcePathExists": true,
-      "sourceBlob": "87a4bdfe069692333ff8d4cf105cb9cd9ad2a89f"
+      "sourceBlob": "dcf9e9d7fe5c0917ba5a6a952526a057f6856de0"
     },
     {
       "designOperation": "schedule",
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+        "path": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
         "symbol": "pub fn dispatch_native(",
         "buildTarget": "codex-hepta-infer-core::durable_control::native"
       },
@@ -63,16 +63,16 @@
       "sourceSemantics": "Syncs exact thread/provider/context dispatch intent before the actual turn/start RPC; a duplicate cannot issue a new turn.",
       "operation": "schedule",
       "nativeSymbol": "pub fn dispatch_native(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
       "sourcePathExists": true,
-      "sourceBlob": "87a4bdfe069692333ff8d4cf105cb9cd9ad2a89f"
+      "sourceBlob": "dcf9e9d7fe5c0917ba5a6a952526a057f6856de0"
     },
     {
       "designOperation": "cancel",
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+        "path": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
         "symbol": "pub fn cancel_native(",
         "buildTarget": "codex-hepta-infer-core::durable_control::native"
       },
@@ -87,16 +87,16 @@
       "sourceSemantics": "Persists interrupt intent without releasing an in-flight slot; acknowledgement is not terminality.",
       "operation": "cancel",
       "nativeSymbol": "pub fn cancel_native(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
       "sourcePathExists": true,
-      "sourceBlob": "87a4bdfe069692333ff8d4cf105cb9cd9ad2a89f"
+      "sourceBlob": "dcf9e9d7fe5c0917ba5a6a952526a057f6856de0"
     },
     {
       "designOperation": "settle",
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+        "path": "codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs",
         "symbol": "pub fn settle_native(",
         "buildTarget": "codex-hepta-infer-core::durable_control::native"
       },
@@ -111,9 +111,9 @@
       "sourceSemantics": "Persists actual matching terminal and optional observed u64 usage; terminality releases a local slot, unknown execution remains held. Late usage can refine an observation without changing its terminal outcome.",
       "operation": "settle",
       "nativeSymbol": "pub fn settle_native(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs",
       "sourcePathExists": true,
-      "sourceBlob": "87a4bdfe069692333ff8d4cf105cb9cd9ad2a89f"
+      "sourceBlob": "2d94160e60c0c0064576f8aa3c6696cc667935fb"
     }
   ],
   "repositoryControlledGaps": [
@@ -165,6 +165,8 @@
     "codex-rs/hepta-infer-core",
     "codex-rs/hepta-infer-core/src/native_control.rs",
     "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+    "codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs",
+    "codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs",
     "codex-rs/hepta-inferd",
     "docs/modules/inference.control/TECHNICAL.md"
   ]

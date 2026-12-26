@@ -815,3 +815,248 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
     }
     std::fs::remove_file(location).unwrap();
 }
+
+fn owner_binding() -> NativeOwnerBinding {
+    NativeOwnerBinding {
+        run_id: "run.1".to_string(),
+        generation: 4,
+        expected_revision: 2,
+        request_digest: "c".repeat(/*n*/ 64),
+        context_digest: "7".repeat(/*n*/ 64),
+        compilation_receipt_digest: "8".repeat(/*n*/ 64),
+    }
+}
+
+#[test]
+fn pre_effect_outbox_retains_capacity_until_exact_owner_ack_is_durable() {
+    use pretty_assertions::assert_eq;
+    let path = path("owner-outbox");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let physical = dispatch();
+    control.bind_native_owner("r1", owner_binding()).unwrap();
+    let (_, token) = control
+        .dispatch_native_with_pre_effect_abort("r1", physical)
+        .unwrap();
+    let pending = control
+        .abort_native_before_effect(token, "cancelled".to_string())
+        .unwrap();
+    assert_eq!(pending.state, NativeReservationState::AbortPendingOwner);
+    assert!(pending.turn_id.is_none());
+    assert!(pending.observation.is_none());
+    assert_eq!(
+        control.reserve_native(request("r2"), /*maximum_in_flight*/ 1),
+        Err(Error::CapacityExceeded)
+    );
+    assert!(control.cancel_native("r1").is_err());
+    assert!(
+        control
+            .settle_native("r1", output(NativeRunStatus::Completed, /*tokens*/ None))
+            .is_err()
+    );
+    drop(control);
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&pending));
+    assert!(
+        control
+            .dispatch_native_with_pre_effect_abort("r1", dispatch())
+            .is_err()
+    );
+    for (reason, revision) in [("changed", 3), ("cancelled", 4)] {
+        assert!(
+            control
+                .acknowledge_native_owner_abort("r1", owner_binding(), reason.to_string(), revision)
+                .is_err()
+        );
+    }
+    let released = control
+        .acknowledge_native_owner_abort(
+            "r1",
+            owner_binding(),
+            "cancelled".to_string(),
+            /*owner_revision*/ 3,
+        )
+        .unwrap();
+    assert_eq!(released.state, NativeReservationState::Released);
+    assert_eq!(
+        control
+            .acknowledge_native_owner_abort(
+                "r1",
+                owner_binding(),
+                "cancelled".to_string(),
+                /*owner_revision*/ 3
+            )
+            .unwrap(),
+        released
+    );
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    drop(control);
+    let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&released));
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn reserved_owner_abort_is_recoverable_without_a_provider_dispatch() {
+    use pretty_assertions::assert_eq;
+    let path = path("reserved-owner");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let pending = control
+        .stop_native_with_owner("r1", owner_binding(), "preflight denied".to_string())
+        .unwrap();
+    assert_eq!(pending.state, NativeReservationState::AbortPendingOwner);
+    assert!(pending.dispatch.is_none());
+    drop(control);
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&pending));
+    let mut wrong = owner_binding();
+    wrong.request_digest = "d".repeat(/*n*/ 64);
+    assert!(
+        control
+            .acknowledge_native_owner_abort(
+                "r1",
+                wrong,
+                "preflight denied".to_string(),
+                /*owner_revision*/ 3
+            )
+            .is_err()
+    );
+    control
+        .acknowledge_native_owner_abort(
+            "r1",
+            owner_binding(),
+            "preflight denied".to_string(),
+            /*owner_revision*/ 3,
+        )
+        .unwrap();
+    assert!(control.dispatch_native("r1", dispatch()).is_err());
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn owner_abort_checkpoint_preserves_charge_and_rejects_changed_ack_without_writes() {
+    use pretty_assertions::assert_eq;
+    let directory = path("owner-checkpoint").with_extension("directory");
+    std::fs::create_dir(&directory).unwrap();
+    let journal = directory.join("control.journal");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let pending = control
+        .stop_native_with_owner("r1", owner_binding(), "preflight denied".to_string())
+        .unwrap();
+    control.compact_native_journal().unwrap();
+    drop(control);
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&pending));
+    assert_eq!(
+        control.reserve_native(request("r2"), /*maximum_in_flight*/ 1),
+        Err(Error::CapacityExceeded)
+    );
+    let before_bytes = std::fs::read(&journal).unwrap();
+    let mutations: &[fn(&mut NativeOwnerBinding)] = &[
+        |v| v.run_id.push_str("-other"),
+        |v| v.generation += 1,
+        |v| v.expected_revision += 1,
+        |v| v.request_digest = "d".repeat(/*n*/ 64),
+        |v| v.context_digest = "d".repeat(/*n*/ 64),
+        |v| v.compilation_receipt_digest = "d".repeat(/*n*/ 64),
+    ];
+    for mutate in mutations {
+        let mut changed = owner_binding();
+        mutate(&mut changed);
+        assert!(
+            control
+                .acknowledge_native_owner_abort(
+                    "r1",
+                    changed,
+                    "preflight denied".to_string(),
+                    /*owner_revision*/ 3,
+                )
+                .is_err()
+        );
+        assert_eq!(control.native_record("r1"), Some(&pending));
+        assert_eq!(std::fs::read(&journal).unwrap(), before_bytes);
+    }
+    let released = control
+        .acknowledge_native_owner_abort(
+            "r1",
+            owner_binding(),
+            "preflight denied".to_string(),
+            /*owner_revision*/ 3,
+        )
+        .unwrap();
+    let committed_bytes = std::fs::read(&journal).unwrap();
+    assert_eq!(
+        control
+            .acknowledge_native_owner_abort(
+                "r1",
+                owner_binding(),
+                "preflight denied".to_string(),
+                /*owner_revision*/ 3,
+            )
+            .unwrap(),
+        released
+    );
+    assert_eq!(std::fs::read(&journal).unwrap(), committed_bytes);
+    control.compact_native_journal().unwrap();
+    drop(control);
+    let control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&released));
+    assert!(released.observation.is_none());
+    drop(control);
+    std::fs::remove_dir_all(directory).unwrap();
+}
+
+#[test]
+fn public_owner_stop_cannot_replace_the_dispatch_token_or_change_codex_binding() {
+    use pretty_assertions::assert_eq;
+    let path = path("owner-public-stop");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let bound = control.bind_native_owner("r1", owner_binding()).unwrap();
+    let mut wrong = dispatch();
+    wrong.codex_request_digest = Some("d".repeat(/*n*/ 64));
+    assert!(
+        control
+            .dispatch_native_with_pre_effect_abort("r1", wrong)
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&bound));
+    let (dispatched, token) = control
+        .dispatch_native_with_pre_effect_abort("r1", dispatch())
+        .unwrap();
+    assert!(
+        control
+            .stop_native_with_owner(
+                "r1",
+                owner_binding(),
+                "cannot manufacture proof".to_string(),
+            )
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&dispatched));
+    let pending = control
+        .abort_native_before_effect(token, "original local proof".to_string())
+        .unwrap();
+    assert_eq!(pending.state, NativeReservationState::AbortPendingOwner);
+    assert!(pending.observation.is_none());
+    assert_eq!(
+        control.reserve_native(request("r2"), /*maximum_in_flight*/ 1),
+        Err(Error::CapacityExceeded)
+    );
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}

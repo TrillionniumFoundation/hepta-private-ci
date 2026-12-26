@@ -12,6 +12,7 @@ use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
@@ -31,6 +32,55 @@ pub(super) enum NativeRunControl<'a> {
 }
 
 impl NativeRunControl<'_> {
+    pub(super) async fn bind_native_owner(
+        &mut self,
+        request_id: &str,
+        binding: NativeOwnerBinding,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.bind_native_owner(request_id, binding)?),
+            Self::Authorized { control, .. } => {
+                Ok(control.bind_native_owner(request_id, binding).await?)
+            }
+        }
+    }
+
+    pub(super) async fn stop_native_with_owner(
+        &mut self,
+        request_id: &str,
+        binding: NativeOwnerBinding,
+        reason: String,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => {
+                Ok(control.stop_native_with_owner(request_id, binding, reason)?)
+            }
+            Self::Authorized { control, .. } => Ok(control
+                .stop_native_with_owner(request_id, binding, reason)
+                .await?),
+        }
+    }
+
+    pub(super) async fn acknowledge_native_owner_abort(
+        &mut self,
+        request_id: &str,
+        binding: NativeOwnerBinding,
+        reason: String,
+        owner_revision: u64,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.acknowledge_native_owner_abort(
+                request_id,
+                binding,
+                reason,
+                owner_revision,
+            )?),
+            Self::Authorized { control, .. } => Ok(control
+                .acknowledge_native_owner_abort(request_id, binding, reason, owner_revision)
+                .await?),
+        }
+    }
+
     pub(super) fn is_authorized(&self) -> bool {
         matches!(self, Self::Authorized { .. })
     }

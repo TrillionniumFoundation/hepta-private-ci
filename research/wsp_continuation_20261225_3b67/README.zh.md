@@ -71,7 +71,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第22节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第23节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
@@ -133,3 +133,39 @@ RN64为960 Core+960 native观察；完整新事务q2为146 owned/4 Core/150 nati
 | [Pocket4现场刷新](pocket4_status/REFRESH_20261225_2131_NY.json) | 三个原版本文件只读，0 RUNNING、0有效quote | 非原子快照；不修改服务/交易 |
 
 源码、历史准备状态和实际完成结果分别保留。外部原147参数比较的新失败及完整研究暂存回滚，在总报告第17.4节注明独立提交来源。
+
+## 完整 Actor 与独立分布复核：第23节增量
+
+| 材料 | 本批次实际完成 | 仍需执行 |
+| --- | --- | --- |
+| [完整Actor入口](e6_full_actor_bias_equivalence_v1/RESULTS.zh.md) | 目标环境源码准备、两次独立静审、8方法/35调用合成资格 | 唯一候选的2,772次完整前向 |
+| [独立分布复核](e6_selected_actor_distribution/RESULTS.zh.md) | 原事件wire的12次固定边界调用通过 | 128次真实Actor动作驱动的独立根传播 |
+| [owned候选往返](native_bias3_owned_roundtrip/RESULTS.zh.md) | 正式接口源准备与来源静审 | 实际输入绑定、两次native invoke及完整字节恢复 |
+| [硬策略NDU几何](HARD_POLICY_NDU_GEOMETRY.zh.md) | 固定外部law、动作局部常数、三偏置事件和真实距离的证明 | 新样本收益不由TRAIN证明替代 |
+| [新world有限样本推导](FRESH_WORLD_NDU_CONFIDENCE.zh.md) | 共同η、paired功能差、3,030坐标与pooled交叉项的连接 | 新seed、world、真实候选和质量确认 |
+
+原Colab事件任务的输入包上传超时及UNKNOWN状态保留，正在核完整来源与正式恢复合同。旧Direct/Adam独立TEST失败、Pocket4无新forward收益的结论不变。合成资格不记为真实候选成功。
+
+## 第24节：真实事件扫描与共享偏置候选
+
+128个TRAIN世界的完整887区间事件扫描已完成，严格legal-action wire修复通过15方法/72调用及真实首world结构回归。预先固定R=1的半径选择产生真实32字节候选，TRAIN J从−0.13276769到−0.13108025；风险与调用下降，平均收益也下降，完整模型和独立留出验证继续。新留出入口16方法/40顶层合成资格已经在目标环境通过。
+
+- [原失败、CPU600来源与事件扫描](milestone24_evidence/README.zh.md)
+- [真实动作索引wire与语义合同](WSP_ACTION_SCHEMA_AND_SEMANTICS.zh.md)
+- [共享头可实现性、最小修改与预算下界](SHARED_HEAD_REALIZABILITY.zh.md)
+- [完整研究报告第24节](Hepta_WSP_Research_20261225_ZH.md)
+
+新候选与其机器实现、统计质量分别验证；已保存不利结果保持原样。
+
+
+## 第25节：完整Actor通过，新留出未获质量确认
+
+固定三偏置候选的2,772次完整Actor前向已通过，实际动作与解析事件表逐项一致。随后独立完成1,024对IID/OOD世界、8,192个条件PMF、25,384次Actor前向。混合J点估计提高但mean下降，联合置信门未通过，没有采用候选。全部六组结果与成本保留。
+
+- [完整Actor实际结果](e6_full_actor_bias_local_event_v2/public_actual_q1/RESULTS.zh.md)
+- [首次新留出全部结果](e6_fresh_holdout_prepare_v1/actual_public_v1/RESULTS.zh.md)
+- [3030坐标独立精确算术核验](e6_fresh_holdout_prepare_v1/actual_public_v1/VERIFY_AND_PROJECT.py)
+- [TRAIN分量约束次要诊断](e6_shared_bias_train_pareto_diagnostic_v1/RESULTS.zh.md)
+- [Pocket4最新现场状态](pocket4_status/fresh_read_v6/REPORT.zh.md)
+
+原生owned首次入口因旧context过期在0实际invoke处拒绝，正在正式新context中接续；独立TRAIN根分布复核仍单独进行。

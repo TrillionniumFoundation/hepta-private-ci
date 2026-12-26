@@ -1,5 +1,8 @@
 use std::collections::BTreeMap;
 
+#[path = "codex_effect_owner.rs"]
+mod codex_effect;
+
 #[cfg(all(test, unix))]
 #[path = "lane_b_instance.rs"]
 pub(crate) mod instance;
@@ -215,6 +218,8 @@ pub enum AgentRunError {
     TerminalObservationRequired,
     ArithmeticOverflow,
     InvalidRunStart(&'static str),
+    EffectFrontierUnavailable,
+    EffectFrontierCorrupt,
     #[cfg(all(test, unix))]
     PersistenceUnavailable,
     #[cfg(all(test, unix))]
@@ -231,6 +236,8 @@ pub enum AgentRunError {
 struct RunRecord {
     snapshot: RunSnapshot,
     incarnation: u64,
+    #[cfg_attr(test, serde(default, skip_serializing_if = "is_false"))]
+    pre_effect_aborted: bool,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
@@ -252,6 +259,8 @@ pub struct AgentRunCoordinator {
     accepting_runs: bool,
     max_active_runs: usize,
     admission_sequence: u64,
+    effects: Option<crate::codex_effect_journal::CodexEffectJournal>,
+    effect_path: Option<std::path::PathBuf>,
     #[cfg(all(test, unix))]
     journal: Option<journal::LifecycleJournal>,
     #[cfg(all(test, unix))]
@@ -278,6 +287,8 @@ impl AgentRunCoordinator {
             accepting_runs: true,
             max_active_runs,
             admission_sequence: 0,
+            effects: None,
+            effect_path: None,
             #[cfg(all(test, unix))]
             journal: None,
             #[cfg(all(test, unix))]
@@ -320,10 +331,18 @@ impl AgentRunCoordinator {
             return self.transact(|staged| staged.start_run(now_ms, snapshot));
         }
         validate_snapshot(now_ms, &snapshot)?;
+        self.ensure_effect_frontier()?;
         if let Some(current) = self.runs.get(&snapshot.run_id) {
             if current.snapshot == snapshot {
                 return Ok(receipt(current, /*idempotent*/ true));
             }
+            return Err(AgentRunError::Conflict);
+        }
+        if self
+            .effects
+            .as_ref()
+            .is_some_and(|effects| effects.contains(&snapshot.run_id))
+        {
             return Err(AgentRunError::Conflict);
         }
         if !self.accepting_runs {
@@ -339,6 +358,7 @@ impl AgentRunCoordinator {
         let record = RunRecord {
             snapshot: snapshot.clone(),
             incarnation,
+            pre_effect_aborted: false,
             revision: 1,
             phase: RunPhase::Admitted,
             context_digest: None,
@@ -437,6 +457,7 @@ impl AgentRunCoordinator {
                 .transact(|staged| staged.mark_dispatched(now_ms, run_id, expected_revision));
         }
         validate_identity(run_id, "run")?;
+        self.ensure_effect_frontier()?;
         let record = self
             .runs
             .get_mut(run_id)
@@ -451,6 +472,35 @@ impl AgentRunCoordinator {
         }
         if record.phase != RunPhase::ContextAttached {
             return Err(AgentRunError::ContextRequired);
+        }
+        if let Some(effects) = &mut self.effects {
+            let owner_revision = record
+                .revision
+                .checked_add(/*rhs*/ 1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
+            effects.commit(
+                &crate::CodexEffectReceipt {
+                    binding: crate::CodexEffectBinding {
+                        run_id: run_id.to_string(),
+                        generation: record.snapshot.generation,
+                        expected_revision: record.revision,
+                        request_digest: record.snapshot.request_digest.clone(),
+                        context_digest: record
+                            .context_digest
+                            .clone()
+                            .ok_or(AgentRunError::ContextRequired)?,
+                        compilation_receipt_digest: record
+                            .compilation_receipt_digest
+                            .clone()
+                            .ok_or(AgentRunError::ContextRequired)?,
+                    },
+                    decision: crate::CodexEffectDecision::Entered,
+                    reason: None,
+                    owner_revision,
+                    idempotent: false,
+                },
+                /*legacy*/ true,
+            )?;
         }
         advance_revision(record)?;
         record.phase = RunPhase::Dispatched;
@@ -622,6 +672,7 @@ impl AgentRunCoordinator {
         let record = RunRecord {
             snapshot: recovery.snapshot,
             incarnation,
+            pre_effect_aborted: false,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
@@ -942,7 +993,7 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
         cancel_reason: record.cancel_reason.clone(),
         cancel_ack_deadline_ms: record.cancel_ack_deadline_ms,
         compilation_receipt_digest: record.compilation_receipt_digest.clone(),
-        terminal_observed: record.phase.terminal_observed(),
+        terminal_observed: record.phase.terminal_observed() && !record.pre_effect_aborted,
         idempotent,
     }
 }
@@ -954,3 +1005,8 @@ mod tests;
 #[cfg(test)]
 #[path = "lane_b_runtime_fault_tests.rs"]
 mod fault_tests;
+
+#[cfg(test)]
+fn is_false(value: &bool) -> bool {
+    !*value
+}

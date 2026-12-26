@@ -50,7 +50,10 @@ fn observe_supervisord_phase(started: Instant, phase: &'static str) {
         started.elapsed().as_micros()
     );
 }
-mod support;
+use codex_hepta_agentd as recovery_api;
+
+#[path = "support/recovery.rs"]
+mod recovery;
 
 const AGENT_IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
@@ -467,13 +470,12 @@ fn register_agents(
                 WorkspaceBinding::new(workspace, fleet_root)?,
                 ResourceBudget::local_default(),
             )?)?;
-            let (recovery_frontier_file, recovery_frontier_trust_file) =
-                support::recovery::stage_initial(
-                    root,
-                    fleet_root.as_path(),
-                    &agent_id,
-                    record.lifecycle.generation,
-                )?;
+            let (recovery_frontier_file, recovery_frontier_trust_file) = recovery::stage_initial(
+                root,
+                fleet_root.as_path(),
+                &agent_id,
+                record.lifecycle.generation,
+            )?;
             Ok(AgentFixture {
                 agent_id,
                 layout: record.layout,
