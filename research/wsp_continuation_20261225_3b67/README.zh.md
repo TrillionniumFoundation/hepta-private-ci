@@ -2,10 +2,14 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-最新结果见完整报告第18节：实际 TRAIN Gram 的 HIA fixed-λ LDL159 已返回并通过独立精确数值核验；E6 全4,332参数重建、导数与尺度方向验证通过；官方 WeightCode SCAN 和 WeightLoop 合成入口已实际复现。它们分别支持数值执行、模型重建和指定方法复现，尚未取得符合原联合预算的 Hepta 端到端质量提升。原 LS159 Direct/Adam 负面测试、所有首败与回滚保持完整。下表保留历史各阶段范围，最新实际状态以第18节及独立结果文件为准。
+最新结果见完整报告第19节：128 TRAIN世界的固定七tick组合使NDU由−0.13277改善到−0.06960，同时提高均值、降低CVaR与调用数；这是完整抽象行为表，尚未实现为共享权重，NDU仍为负。HIA NORM159通过26个参考案例、52次Core和52次native；精确停止事件扫描通过13项人工资格。原LS159 Direct/Adam负面测试、所有首败与回滚保留，Pocket4生产收益仍未闭合。下表及历史各阶段记录分别保留来源与适用范围。
 
 | 最新交付 | 实际结果 | 下一项约束 |
 | --- | --- | --- |
+| [七tick完整组合](e6_saved_train_multitick_v1/RESULTS.zh.md) | NDU +0.0631684；128向量恒等式及独立尾积分通过 | 366新到达状态；共享权重与新数据质量待核 |
+| [终端/共享隐藏诊断](e6_train_terminal_hidden_diagnostic_v1/RESULTS.zh.md) | 286终端目标有23个超出冻结belief的Q-only实现域 | 91个Q目标只形成约束，未宣布全部可实现 |
+| [精确停止事件扫描](e6_stopping_event_sweep_v1/RESULTS.zh.md) | 13方法、35直接前向、41独立尾积分通过 | 真实机器κ/τ与前缀门另行验证 |
+| [HIA精确NORM159](native_norm159_v1/RESULTS.zh.md) | 26案例，52 Core +52 native；最大3,220,082步 | 非零父权重的真实差和完整λ控制器仍待接入 |
 | [原生真实 TRAIN 求解](native_lsq159_train_fixed_lambda_recovery_v2/RESULTS.zh.md) | 一次 owned fixed-λ solve；实际159参数球预算通过；已编译二次型 gap ≤1.894×10⁻¹⁵ | λ 搜索仍来自宿主；无质量采用 |
 | [E6 全 core 重建](e6_core_gauge_bridge_v2/RESULTS.zh.md) | 554 状态原输出词相同，Torch 行动相同；24项导数检查通过 | 尚无新完整 BP 拟合或 NDU 增益 |
 | [官方 WSP 复现](official_wsp_reproductions_v1/README.zh.md) | SCAN 257参数修改，目标2563/2568；WeightLoop固定反馈输出层改进 | 公开已选择程序/合成例子，不替代Hepta质量门 |
@@ -57,7 +61,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第17节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第19节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
