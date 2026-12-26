@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE94.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1549f5fea02947dd9209783675f1d10e2dd0c37c/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE99.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -227,6 +227,8 @@
 [SDK 直接观察智能体运行](AGENT_SDK.md)在 32 个同时开始的任务下，严格绑定同一版本只写入 1 个，事前选择只学习的延迟提交则写入 32 个。脚本教师混合后，新组合 21 个位置只给出 10 个建议。
 
 [SDK 学生按自己的反馈执行](SDK_STUDENT.md)的互补组中，两端单独各做对 3/15，合并后的下一动作模型为 6/15，直接解需求集合与单项查表均为 15/15。换一个与教学完全相容的规则后，新组合五题全失。
+
+[23:00 两仓复算](UPDATE99.md)核对 188 次分支提交和 14 份数值文件。整段校准改变了增量求解的方向，事后挑偏置仍未超过单遍 BP。
 
 ## 阻碍真实部署的证据缺口
 
