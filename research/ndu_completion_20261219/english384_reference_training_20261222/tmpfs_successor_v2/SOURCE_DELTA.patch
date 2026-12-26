@@ -1,0 +1,31 @@
+--- a/minilm_start.py
++++ b/minilm_start.py
+@@ -12,7 +12,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1")
++ROOT = Path("/dev/shm/ndu-english384-reference-282018167c22-v2")
+ SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.reference.json"
+ PYTHON = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python"
+ WORK_SECONDS, FINAL_SECONDS = 540, 580
+--- a/AUTH.template.json
++++ b/AUTH.template.json
+@@ -1,9 +1,9 @@
+ {
+   "schema": "hepta.english384.reference-authority.v1",
+   "approved": false,
+-  "root": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1",
+-  "source": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/run_v1",
++  "root": "/dev/shm/ndu-english384-reference-282018167c22-v2",
++  "source": "/dev/shm/ndu-english384-reference-282018167c22-v2/source_v1",
++  "output": "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+   "source_publication": null,
+   "source_freeze": null,
+   "expires_at_ms": null,
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.english384.reference-source-freeze.v1",
