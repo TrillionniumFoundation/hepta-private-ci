@@ -98,6 +98,56 @@ class FormatterScopeTests(unittest.TestCase):
             (),
         )
 
+    def test_buildifier_inventory_keeps_experiment_records_out_of_starlark(self):
+        sources = [
+            "BUILD",
+            "app/BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "third_party/sdk.BUILD.bazel",
+            "MODULE.bazel",
+            "deps/wine.MODULE.bazel",
+            "rules/defs.bzl",
+            "rules/template.bzl.tpl",
+        ]
+        records = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "reports/BUILD.md",
+            "reports/WORKSPACE.json",
+        ]
+        for path in sources:
+            self.write(path, "package(default_visibility = [])\n")
+        for path in records:
+            self.write(path, '{"observed_build": "original bytes"}\n')
+        before = {path: (self.root / path).read_bytes() for path in records}
+        for check in (False, True):
+            with self.subTest(check=check):
+                group = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(group.commands[0].args[4:], tuple(sorted(sources)))
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in records}, before
+        )
+
+    def test_scoped_buildifier_keeps_data_out_of_check_and_fix_commands(self):
+        paths = [
+            "reports/BUILD.json",
+            "app/BUILD.bazel",
+            "reports/WORKSPACE.json",
+            "WORKSPACE.bazel",
+            "rules/defs.bzl",
+        ]
+        for check in (False, True):
+            with self.subTest(check=check):
+                groups = FMT.scoped_formatter_groups(paths, check=check)
+                self.assertEqual([group.name for group in groups], ["Bazel/Starlark"])
+                self.assertEqual(
+                    groups[0].commands[0].args[4:],
+                    ("WORKSPACE.bazel", "app/BUILD.bazel", "rules/defs.bzl"),
+                )
+        self.assertEqual(
+            FMT.scoped_formatter_groups(["reports/BUILD.json"], check=True), ()
+        )
+
     def test_explicit_full_python_scope_includes_github_helpers(self):
         group = FMT.python_scripts_formatter_group(check=True)
         self.assertEqual(group.commands[0].args[-2:], ("scripts", ".github"))

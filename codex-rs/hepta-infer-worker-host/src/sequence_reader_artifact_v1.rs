@@ -74,12 +74,24 @@ impl LoadedSequenceHeadV1 {
         if bytes.len() as u64 > MAX_ARTIFACT_BYTES {
             return Err(SequenceArtifactErrorV1::TooLarge);
         }
-        let artifact_digest = Digest32::of_bytes(&bytes);
+        Self::decode(&bytes, selected_digest)
+    }
+
+    /// Internal shared decoder: the original file path and owner-loaded path
+    /// verify and decode the same held bytes without reopening a path.
+    pub(crate) fn decode(
+        bytes: &[u8],
+        selected_digest: Digest32,
+    ) -> Result<Self, SequenceArtifactErrorV1> {
+        if bytes.len() as u64 > MAX_ARTIFACT_BYTES {
+            return Err(SequenceArtifactErrorV1::TooLarge);
+        }
+        let artifact_digest = Digest32::of_bytes(bytes);
         if selected_digest.is_zero() || selected_digest != artifact_digest {
             return Err(SequenceArtifactErrorV1::ContentMismatch);
         }
         let document: HeadDocument =
-            serde_json::from_slice(&bytes).map_err(|_| SequenceArtifactErrorV1::InvalidDocument)?;
+            serde_json::from_slice(bytes).map_err(|_| SequenceArtifactErrorV1::InvalidDocument)?;
         if document.schema != "hepta.sequence-reader.head.v1" {
             return Err(SequenceArtifactErrorV1::InvalidDocument);
         }

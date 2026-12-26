@@ -682,29 +682,50 @@ impl AgentdState {
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
-            intuition_product,
+            intuition_product: _,
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
-        let intuition_request = inputs.intuition_request.clone();
+        let cell = provider.canonical_cell_stage_v3(&self.identity, record)?;
+        let cell_scopes = cell.scopes();
+        if !cell_scopes.compatible()
+            || cell_scopes.members().any(|scope| {
+                scope.agent_id.as_str() != self.identity.agent_id.to_string()
+                    || scope.run_id != record.snapshot.run_id
+                    || scope.principal_digest != inputs.objective_profile.principal_scope_digest
+            })
+        {
+            return Err(AgentdError::Invalid(
+                "agentd.intelligence.cell_scope_mismatch".to_string(),
+            ));
+        }
 
+        let selected_evaluation = provider.selected_evaluation(&self.identity, record)?;
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+        let completed = runner
+            .prepare_canonical_cell_v3_for_run_start(
+                record,
+                request,
+                inputs,
+                cell_scopes,
+                cell,
+                selected_evaluation,
+            )
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
                     "canonical intelligence preparation failed: {error}"
                 ))
             })?;
+        let outcome = completed.outcome;
 
         let policy_now = self.require_current_run_start(record)?;
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
-                intuition_product,
-                intuition_request,
+                Some(completed.policy.product),
+                completed.policy.request,
                 episode_id,
                 run_snapshot_digest,
                 &outcome,

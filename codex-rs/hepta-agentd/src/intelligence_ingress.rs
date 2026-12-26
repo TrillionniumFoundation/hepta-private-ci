@@ -131,4 +131,51 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Open the original run's Cell journal/witness and authenticated control,
+    /// readback and scoring owners. Missing deployment bindings cannot fall back
+    /// to caller drive vectors or precomputed policy scores.
+    fn cell_stage(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.committed_cell_owner_required".to_string(),
+        ))
+    }
+
+    /// Select one typed committed state for the canonical neural stage. The
+    /// default preserves existing Sparse providers without changing their API.
+    /// MEM hosts must install their original result, journal, clock and scorer.
+    fn canonical_cell_stage(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV2, AgentdError> {
+        self.cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV2::Sparse)
+    }
+
+    /// Explicit outer version for a fixed two-state readset. Existing providers
+    /// keep their V2 behavior; no default combined owner/scorer is installed.
+    fn canonical_cell_stage_v3(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV3, AgentdError> {
+        self.canonical_cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV3::Single)
+    }
+
+    /// Supply the selected candidate's independently signed evaluation after
+    /// context compilation. `None` preserves prebuilt evaluation compatibility;
+    /// an installed port's failure never falls back to another candidate.
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        Ok(None)
+    }
 }
