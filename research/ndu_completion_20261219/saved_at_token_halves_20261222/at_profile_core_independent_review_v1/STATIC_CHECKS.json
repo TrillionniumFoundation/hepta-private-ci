@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.fixed-at.independent-static-checks.v1",
+  "kind": "reviewer handwritten integer arithmetic, not candidate execution",
+  "generator_patch": {
+    "schema": "hepta.fixed-at.independent-exact-parent-diff.v1",
+    "parent": "a5ef311c7052799e3eab4f40e8d53ebe7cb82589",
+    "child": "02f28a6b70fc1592ab29cbd1d8d0f69ebfafa4f5",
+    "patch": "1b7c7637b72839a2c9cb13ad1c00d6c488798b4a",
+    "forward_equal": true,
+    "reverse_equal": true,
+    "added": 22,
+    "removed": 6,
+    "hunks": [
+      {
+        "old_start": 5,
+        "old_count": 6,
+        "new_start": 5,
+        "new_count": 7,
+        "added": 1,
+        "removed": 0
+      },
+      {
+        "old_start": 12,
+        "old_count": 13,
+        "new_start": 13,
+        "new_count": 15,
+        "added": 3,
+        "removed": 1
+      },
+      {
+        "old_start": 93,
+        "old_count": 7,
+        "new_start": 96,
+        "new_count": 7,
+        "added": 1,
+        "removed": 1
+      },
+      {
+        "old_start": 103,
+        "old_count": 9,
+        "new_start": 106,
+        "new_count": 15,
+        "added": 9,
+        "removed": 3
+      },
+      {
+        "old_start": 140,
+        "old_count": 14,
+        "new_start": 149,
+        "new_count": 21,
+        "added": 8,
+        "removed": 1
+      }
+    ],
+    "candidate_execution": false
+  },
+  "source_count": 29,
+  "source_bytes": 246605,
+  "qualification": {
+    "calls": 27,
+    "returns": 22,
+    "rejections": 5,
+    "boundary_mac": 170496,
+    "default_mac": 63744,
+    "partial_mac": 24608,
+    "linear_mac": 258848
+  },
+  "full_law": {
+    "positive": 270,
+    "zero": 50,
+    "nodes": 141,
+    "positive_edges": 410,
+    "one_context_keep_mac": 3304960,
+    "one_context_omit_mac": 3261760,
+    "all_mac": 13133440,
+    "calls": 1080
+  },
+  "total_mac": 13392288,
+  "aux": {
+    "exports": 126480,
+    "hash_bytes": 4096,
+    "positive_reward_rows": 1080,
+    "reward_leaf_slots": 1280,
+    "one_factor_products": 300,
+    "q52_calls": 3981,
+    "removed_events": 17,
+    "admission_predicate_attempt_only": 24
+  },
+  "reward": {
+    "one_factor_argument": "-1440 * 5902958103587057 / 2^70",
+    "account_blocks": 6,
+    "account_record_units": 21280,
+    "integer_expression_reserved": 1574912,
+    "compare_integer_expression_reserved": 57344
+  },
+  "input": {
+    "count": 11,
+    "bytes": 7384383,
+    "contexts": [
+      {
+        "index": 0,
+        "id": 1059
+      },
+      {
+        "index": 1,
+        "id": 205
+      }
+    ],
+    "training_positions": [
+      1059,
+      205
+    ],
+    "policies": [
+      "initial_baseline",
+      "mean600",
+      "full_root600"
+    ],
+    "selected_policy": "mean600"
+  },
+  "non_execution": {
+    "H": 0,
+    "python_import": 0,
+    "python_AST": 0,
+    "model_calls": 0,
+    "new_exp_log": 0,
+    "fixture_execution": 0,
+    "derivation_script_execution": 0,
+    "LP_execution": 0
+  },
+  "operator_arithmetic": {
+    "description": "Reviewer independent source-operator ledger arithmetic; no source eval/model/qualification run",
+    "shape_element_sum": 14983,
+    "returned": {
+      "linear_mac": 13392288,
+      "linear_bias_add": 245371,
+      "tanh": 106432,
+      "sigmoid": 112128,
+      "softmax": 26811,
+      "add": 51672,
+      "sub": 180129,
+      "div": 178272,
+      "sort": 18570,
+      "gather": 1857,
+      "copy": 842683,
+      "predicates": 17728443,
+      "float_export": 205083,
+      "scalar_flags": 3714,
+      "q52_calls": 3981,
+      "q52_ratio_reserved": 26811,
+      "q52_div_reserved": 26811
+    },
+    "attempted": {
+      "linear_mac": 13392288,
+      "linear_bias_add": 245371,
+      "tanh": 106432,
+      "sigmoid": 112128,
+      "softmax": 26811,
+      "add": 51672,
+      "sub": 180129,
+      "div": 178272,
+      "sort": 18570,
+      "gather": 1857,
+      "copy": 842683,
+      "predicates": 17728467,
+      "float_export": 205083,
+      "scalar_flags": 3714,
+      "q52_calls": 3981,
+      "q52_ratio_reserved": 26811,
+      "q52_div_reserved": 26811
+    },
+    "per_call_max": {
+      "linear_mac": 14496,
+      "linear_bias_add": 266,
+      "tanh": 112,
+      "sigmoid": 128,
+      "softmax": 26,
+      "add": 74,
+      "sub": 194,
+      "div": 192,
+      "sort": 20,
+      "gather": 2,
+      "copy": 803,
+      "predicates": 16065,
+      "float_export": 218,
+      "scalar_flags": 4,
+      "q52_calls": 4,
+      "q52_ratio_reserved": 26,
+      "q52_div_reserved": 26
+    },
+    "max_events": 94,
+    "calls_accounted": 1104,
+    "zero_network_profile_rejections": 3,
+    "source_plan_equal": true
+  }
+}

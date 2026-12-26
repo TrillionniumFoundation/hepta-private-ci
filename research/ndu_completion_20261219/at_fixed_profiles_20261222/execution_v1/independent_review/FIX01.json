@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.fixed-at-profile.FIX01-independent-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "original_review": {
+    "blob_sha": "cbcda661b1923fa8f8b1cbda753ae0cab4c301f2",
+    "bytes": 6427,
+    "sha256": "d304fa44806bc143dbeb538057c7021b3b87da17a21c1881ffca9f4a031b1a35"
+  },
+  "fix_index": {
+    "blob_sha": "f6e113bed42e2cc4e2ecdb1b1e3902314df8f27d",
+    "bytes": 5532,
+    "sha256": "76340289ff6f4f03c8f1f3f03b7c4dc59f8827e20b87a09d2b64346b634f31ea"
+  },
+  "replacement_index": "2277c63817d0cc3d64e3a2b17c28593ef1873d33",
+  "conclusion": "F1 已在唯一 metadata 后继闭合；限定路径与派生pin补核未见新确定阻断。所有 Python 与其余36 payload保持原字；原报告范围和未执行边界不变。",
+  "checks": {
+    "F1_closed_in_fixed_source_metadata": true,
+    "patch_files": 11,
+    "patch": [
+      {
+        "name": "source/EXECUTION_PLAN.json",
+        "hunks": 1,
+        "added": 1,
+        "removed": 20,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "source/SOURCE_FREEZE.json",
+        "hunks": 1,
+        "added": 2,
+        "removed": 2,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "source/SOURCE_MANIFEST.json",
+        "hunks": 3,
+        "added": 6,
+        "removed": 6,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "AUTH.template.json",
+        "hunks": 2,
+        "added": 3,
+        "removed": 22,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "REQUESTS.json",
+        "hunks": 2,
+        "added": 6,
+        "removed": 6,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "MATERIALIZATION_MAP.json",
+        "hunks": 2,
+        "added": 9,
+        "removed": 28,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "BUDGET.json",
+        "hunks": 2,
