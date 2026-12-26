@@ -22,6 +22,11 @@ pub use types::*;
 mod codec;
 #[path = "cell_head_training_completion.rs"]
 mod completion;
+#[path = "cell_head_training_dual_completion.rs"]
+mod dual_completion;
+#[path = "cell_head_training_dual_material.rs"]
+mod dual_material;
+pub use dual_completion::CellHeadTrainingDualEvidenceV1;
 #[path = "cell_head_training_material.rs"]
 mod material;
 #[path = "cell_head_training_storage.rs"]
@@ -87,17 +92,26 @@ impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
         Ok(self.store.status.clone())
     }
 
-    /// Retain the complete canonical actual learner inputs before numerical
-    /// entry. This first profile accepts ordinary per-row action-only learners;
-    /// a moments-backed learner needs its own complete durable input admission.
-    /// Authorization, validation, allocation and disk costs are outside the
-    /// fitter's numerical receipt and must be metered by the enclosing host.
-    pub fn admit<'a, 'data, A: CellHeadTrainingAuthorizationOwnerV1>(
-        &'a mut self,
-        learner: &'a mut CellHeadUpdateLearnerV1<'data>,
+    /// Same exact-key and current witness health checks as ordinary readback.
+    /// None covers legacy or an original unknown/failed-before-certificate cut;
+    /// this historical evidence never reauthorizes source/model/artifact use.
+    pub fn readback_dual_evidence(
+        &mut self,
         request: &CellUpdateRequestV1,
-        authorization: &'a mut A,
-    ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
+    ) -> Result<Option<CellHeadTrainingDualEvidenceV1>, E> {
+        self.readback(request)?;
+        Ok(self.store.dual_evidence.clone())
+    }
+
+    /// Inspect the complete actual learner intent without reading authority,
+    /// writing admission, fitting or creating a permit. The external issuer may
+    /// use this exact digest when deciding whether to issue a lease; a matching
+    /// preview does not establish that any permission exists or remains current.
+    pub fn preview(
+        &mut self,
+        learner: &CellHeadUpdateLearnerV1<'_>,
+        request: &CellUpdateRequestV1,
+    ) -> Result<CellHeadTrainingPreviewV1, E> {
         self.store.require_healthy()?;
         if self.store.status != CellHeadTrainingStatusV1::Empty {
             return Err(E::AttemptAlreadyAdmitted);
@@ -115,7 +129,30 @@ impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
             dataset_observations: observations.to_vec(),
         };
         codec::validate_inputs(&self.store.owners, &inputs)?;
-        let use_digest = codec::use_digest(&self.store.owners, &inputs)?;
+        let use_digest = codec::use_digest_for_profile(&self.store.owners, &inputs)?;
+        Ok(CellHeadTrainingPreviewV1 {
+            owners: self.store.owners.clone(),
+            inputs,
+            use_digest,
+        })
+    }
+
+    /// Retain the complete canonical actual learner inputs before numerical
+    /// entry. This first profile accepts ordinary per-row action-only learners;
+    /// a moments-backed learner needs its own complete durable input admission.
+    /// Authorization, validation, allocation and disk costs are outside the
+    /// fitter's numerical receipt and must be metered by the enclosing host.
+    pub fn admit<'a, 'data, A: CellHeadTrainingAuthorizationOwnerV1>(
+        &'a mut self,
+        learner: &'a mut CellHeadUpdateLearnerV1<'data>,
+        request: &CellUpdateRequestV1,
+        authorization: &'a mut A,
+    ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
+        // Rebuild from the actual learner. No caller-supplied preview or digest
+        // bypasses these original checks or either current authorization read.
+        let preview = self.preview(learner, request)?;
+        let inputs = preview.inputs;
+        let use_digest = preview.use_digest;
         let usage = CellHeadTrainingUseV1 {
             owners: &self.store.owners,
             inputs: &inputs,
@@ -191,11 +228,19 @@ impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
             artifact: self.learner.candidate_artifact().cloned(),
         };
         completion::validate(&completion, &admission)?;
-        let bytes = completion::encode(&completion)?;
-        if completion::decode(&bytes, &admission)? != completion {
+        let evidence = self
+            .learner
+            .dual_fit_observation()
+            .map(CellHeadTrainingDualEvidenceV1::from_live);
+        let bytes = dual_completion::encode(&completion, &admission, evidence.as_ref())?;
+        // The dual branch recomputes S/T and the original exact integer bound
+        // once before commit. Its bounded cost was frozen in the admitted plan.
+        let (checked, checked_evidence) = dual_completion::decode(&bytes, &admission)?;
+        if checked != completion || checked_evidence != evidence {
             return Err(E::ContextMismatch);
         }
         self.journal.store.persist(&bytes)?;
+        self.journal.store.dual_evidence = evidence;
         self.journal.store.status = CellHeadTrainingStatusV1::Completed {
             admission,
             completion: Box::new(completion.clone()),

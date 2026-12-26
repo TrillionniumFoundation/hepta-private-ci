@@ -1,0 +1,11 @@
+--- tested/codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs
++++ final/codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs
+@@ -86,7 +86,7 @@
+         request.digest_for(&binding),
+         Err(CellActionHeadErrorV1::Request)
+     );
+-    let mut old_port_request = request.clone();
++    let mut old_port_request = request;
+     old_port_request.binding_digest = old.inputs().binding.binding_digest;
+     assert!(old_port_request.digest_for(&old.inputs().binding).is_ok());
+ 

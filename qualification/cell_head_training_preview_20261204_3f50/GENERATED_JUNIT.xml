@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="387" failures="0" errors="0" uuid="2a699c9b-85e3-43f8-b854-2e251f472115" timestamp="2026-12-04T11:06:25.621-05:00" time="23.375">
+    <testsuite name="codex-hepta-neuron" tests="373" disabled="0" errors="0" failures="0">
+        <testcase name="cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.627-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell::tests::actual_over_budget_inference_is_recorded_and_abstains" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.626-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.637-05:00" time="0.056">
+        </testcase>
+        <testcase name="cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.637-05:00" time="0.058">
+        </testcase>
+        <testcase name="cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.693-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.696-05:00" time="0.019">
+        </testcase>
+        <testcase name="cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.705-05:00" time="0.016">
+        </testcase>
+        <testcase name="cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.715-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.721-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.726-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell::tests::incomplete_microbatch_cannot_publish_any_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.735-05:00" time="0.065">
+        </testcase>
+        <testcase name="cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.732-05:00" time="0.068">
+        </testcase>
+        <testcase name="cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.800-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.801-05:00" time="0.014">
+        </testcase>
+        <testcase name="cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.811-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell::tests::state_and_exact_operation_identity_are_partitioned_by_run" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.815-05:00" time="0.016">
+        </testcase>
+        <testcase name="cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.824-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.831-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_action_head::tests::cold_dense_readout_preserves_typed_channels_and_candidate_order_binding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.832-05:00" time="0.061">
+        </testcase>
+        <testcase name="cell_action_head::tests::cold_load_rejects_wrong_artifact_owner_generation_and_schema_without_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.840-05:00" time="0.064">
+        </testcase>
+        <testcase name="cell_action_head::tests::failed_forward_and_head_attempts_remain_readable_with_actual_costs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.894-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_action_head::tests::indeterminate_dispatch_fences_reuse_and_preserves_exact_original_readback" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.904-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_action_head::tests::malformed_frozen_requests_refuse_before_encoder_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.907-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_action_head_batch::tests::encoder_and_partial_head_failures_keep_the_actual_attempts_and_shared_cost" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.917-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_action_head_batch::tests::indeterminate_dispatch_permanently_fences_the_live_shared_owner" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.919-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_action_head_batch::tests::one_real_forward_matches_separate_heads_and_retains_original_replay_cost" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.929-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_action_head_batch::tests::whole_group_and_source_context_preflight_refuse_without_any_encoder_call" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.930-05:00" time="0.071">
+        </testcase>
+        <testcase name="cell_activation_identity::tests::cold_identity_head_evaluates_all_nonzero_coordinates_in_each_real_generation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.002-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_activation_identity::tests::identity_success_does_not_bypass_actual_dense_output_bounds" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.013-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_activation_identity::tests::nonzero_identity_owner_preserves_every_coordinate_including_fraction_and_boundary" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.024-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_activation_identity::tests::static_coordinates_survive_generation_but_instance_recipe_and_requests_do_not" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.033-05:00" time="0.061">
+        </testcase>
+        <testcase name="cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.094-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.103-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.113-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_activation_identity::tests::cold_factory_refuses_relabelled_source_width_abi_and_oversized_artifacts" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:25.940-05:00" time="0.185">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.122-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::invalid_late_rows_are_rejected_before_any_factory_or_encoder_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.125-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.133-05:00" time="0.061">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.194-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.135-05:00" time="0.070">
+        </testcase>
+        <testcase name="cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.205-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_edge::tests::selection::oversized_upstream_artifact_is_refused_before_factory_and_copy" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.203-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.214-05:00" time="0.006">
+        </testcase>
+        <testcase name="cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.213-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.220-05:00" time="0.006">
+        </testcase>
+        <testcase name="cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.221-05:00" time="0.007">
+        </testcase>
+        <testcase name="cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.227-05:00" time="0.007">
+        </testcase>
+        <testcase name="cell_evidence::tests::evidence_fences_cell_and_head_binding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.228-05:00" time="0.007">
+        </testcase>
+        <testcase name="cell_head::partition::tests::bias_all_output_rows_and_abstain_boundaries_are_preserved" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.234-05:00" time="0.058">
+        </testcase>
+        <testcase name="cell_head::partition::tests::local_reduction_requires_every_exact_range_and_slot_once" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.292-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head::partition::tests::original_identity_refusals_and_partition_bounds_are_preserved" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.300-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head::partition::tests::typed_constructor_limits_required_by_the_prefix_proof_remain_active" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.310-05:00" time="0.007">
+        </testcase>
+        <testcase name="cell_head::partition::tests::uneven_ranges_and_final_signed_truncation_match_the_original_kernel" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.317-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_head::partition::tests::large_unrounded_partials_cancel_without_i64_or_output_clamping" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.236-05:00" time="0.099">
+        </testcase>
+        <testcase name="cell_head::tests::binding_generation_cell_and_width_fences_fail_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.330-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.335-05:00" time="0.060">
+        </testcase>
+        <testcase name="cell_head::tests::head_definition_is_digest_and_shape_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.338-05:00" time="0.062">
+        </testcase>
+        <testcase name="cell_head_artifact::tests::artifact_rejects_tampering_shape_profile_identity_and_noncanonical_bytes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.395-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_artifact::tests::dense_artifact_cold_load_evaluates_fresh_shared_encoder_inputs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.400-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_retention::tests::anchor_weight_provenance_and_actual_compute_are_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.404-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_retention::tests::anchors_are_training_data_and_cannot_reappear_as_holdout" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.410-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_retention::tests::invalid_or_relabelled_anchors_fail_without_mutating_parent" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.413-05:00" time="0.007">
+        </testcase>
+        <testcase name="cell_head_retention::tests::retained_objective_solves_known_tradeoff_and_preserves_native_uncertainty" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.419-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_retention::tests::unit_anchor_weight_matches_explicit_parent_targets_but_has_distinct_plan" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.420-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::certificate::exact_tick_bound_and_frozen_tail_checks_apply_to_real_cold_candidate_bytes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.428-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::certificate::same_cold_artifact_has_distinct_action_and_full_target_certificates" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.429-05:00" time="0.063">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::disjoint_action_moments_match_per_row_fit_and_real_cold_readout" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.437-05:00" time="0.067">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::invalid_labels_duplicate_events_and_overflow_preserve_original_statistics" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.492-05:00" time="0.022">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::same_parent_with_reordered_actions_or_changed_recipe_cannot_merge" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.504-05:00" time="0.014">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::different_source_scopes_pool_without_relabeling_or_relaxing_legacy_merge" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.518-05:00" time="0.015">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::correct_pooled_fit_can_worsen_minority_source_loss" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.514-05:00" time="0.023">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::duplicate_events_reject_across_source_contexts" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.533-05:00" time="0.060">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::mixed_interpretations_and_consumer_scopes_reject_without_changing_contributions" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.536-05:00" time="0.067">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::source_row_assignment_and_new_turn_are_bound_even_when_numeric_moments_match" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.603-05:00" time="0.016">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::source_set_fit_keeps_parent_and_exact_solver_budget_gates" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.620-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::source_set::source_and_total_row_limits_are_independent" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.594-05:00" time="0.103">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::subtraction::action_subtraction_rechecks_context_and_complete_row_commitments" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.632-05:00" time="0.066">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::certificate::tests::exact_zero_and_incompatible_candidate_or_lambda_are_unambiguous" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.699-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::certificate::tests::real_fit_and_cold_artifact_match_independent_fraction_certificate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.709-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::action_only::tests::subtraction::every_action_remainder_rebuilds_identically_with_one_prior_and_frozen_channels" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.697-05:00" time="0.042">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::certificate::tests::valid_wide_candidate_certifies_a_202_bit_norm_without_float_or_bigint" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.720-05:00" time="0.077">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::bias_prior_is_added_once_and_local_weight_average_is_different" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.739-05:00" time="0.063">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::content_identity_canonicalizes_order_and_binds_source_even_when_moments_match" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.797-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::failed_merges_preserve_all_state_and_identical_inputs_with_new_ids_are_allowed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.802-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::real_split_merge_and_singleton_orders_fit_and_cold_infer_like_batch" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.807-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::subtraction::every_nonempty_remainder_matches_rebuilt_rows_and_fixed_prior_fit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.819-05:00" time="0.071">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::row_and_solver_budgets_reject_without_mutating_statistics" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.812-05:00" time="0.087">
+        </testcase>
+        <testcase name="cell_head_ridge::statistics::tests::subtraction::subtraction_rejects_unknown_changed_parent_and_arithmetic_without_mutation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.891-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::action_only::one_hot_fit_freezes_nonzero_readouts_and_cold_scores_only_actions" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.899-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::coefficients_outside_q24_bounds_fail_without_clipping" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.904-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::correlated_equal_diagonals_fail_the_full_matrix_condition_check" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.909-05:00" time="0.015">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::exact_solver_budget_boundaries_and_parameter_delta_are_enforced" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.912-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::heldout_rejects_training_identity_or_input_and_wrong_candidate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.925-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::nonfinite_plans_bad_targets_duplicates_and_oversized_samples_fail" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.936-05:00" time="0.063">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::profile_composition::action_only_artifact_does_not_turn_legacy_statistics_into_an_action_only_certificate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.999-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::provenance_binds_caller_source_even_when_the_frozen_model_is_identical" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.010-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::ridge_learns_cross_coordinate_bias_and_value_then_cold_loads_on_unseen_inputs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.019-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::ridge_uses_the_parent_prior_and_regularizes_bias_on_rank_deficient_data" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.028-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::sample_encoder_generation_cell_width_and_overflow_are_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.037-05:00" time="0.064">
+        </testcase>
+        <testcase name="cell_head_ridge::tests::largest_admitted_feature_and_row_counts_work_but_wider_heads_reject" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:26.925-05:00" time="0.272">
+        </testcase>
+        <testcase name="cell_head_training::tests::acknowledged_completion_cannot_be_rolled_back_or_hidden_by_a_partial_tail" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.101-05:00" time="1.025">
+        </testcase>
+        <testcase name="cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:28.127-05:00" time="1.301">
+        </testcase>
+        <testcase name="cell_head_training::tests::crash::crash_child" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:29.428-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_head_training::tests::changed_or_withdrawn_permission_consumes_live_permit_without_fitting" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:27.209-05:00" time="2.634">
+        </testcase>
+        <testcase name="cell_head_training::tests::durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:29.436-05:00" time="0.551">
+        </testcase>
+        <testcase name="cell_head_training::tests::lost_ack_reads_original_admission_or_result_without_reissuing_a_permit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:29.843-05:00" time="1.148">
+        </testcase>
+        <testcase name="cell_head_training::tests::misbound_original_owner_readback_cannot_admit_rows_or_enter_fit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:29.987-05:00" time="2.396">
+        </testcase>
+        <testcase name="cell_head_training::tests::no_update_and_real_retention_failure_are_durable_original_outcomes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:30.992-05:00" time="1.866">
+        </testcase>
+        <testcase name="cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:32.384-05:00" time="0.551">
+        </testcase>
+        <testcase name="cell_head_training::tests::request_budget_conflicts_are_rejected_before_original_owner_reads" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:32.935-05:00" time="0.575">
+        </testcase>
+        <testcase name="cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:32.858-05:00" time="0.665">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::action_only_proposal_keeps_full_readout_cost_and_exact_replay" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.523-05:00" time="0.016">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::action_only_rejects_real_feature_drift_despite_frozen_parameters" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.539-05:00" time="0.014">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::one_hot_retention_refuses_wrong_action_even_when_squared_error_improves" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.553-05:00" time="0.018">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::statistics::merged_moments_propose_with_solver_only_budget_and_exact_replay" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.572-05:00" time="0.021">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::statistics::moments_binding_refuses_changed_content_context_and_withdrawn_rows" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.593-05:00" time="0.017">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::statistics::moments_proposal_domain_is_separate_and_replays_only_exact_request" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.610-05:00" time="0.018">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_only::statistics::moments_retention_failure_is_retained_without_refitting" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.629-05:00" time="0.017">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::action_training_refuses_forged_context_before_numerical_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.645-05:00" time="0.017">
+        </testcase>
+        <testcase name="cell_head_update::tests::action_head::independent_action_learner_uses_real_batches_and_cold_candidate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.662-05:00" time="0.029">
+        </testcase>
+        <testcase name="cell_head_update::tests::constructor_binds_parent_plan_source_and_generation_without_relabeling_features" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.692-05:00" time="0.025">
+        </testcase>
+        <testcase name="cell_head_update::tests::dense_update_rejects_changed_feature_context_before_fit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.717-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_update::tests::dense_update_rejects_other_context_in_training_and_retention" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.727-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_head_update::tests::dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.740-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_head_update::tests::direct_trait_refuses_wrong_identity_mask_generation_and_each_budget" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.751-05:00" time="0.027">
+        </testcase>
+        <testcase name="cell_head_update::tests::exact_replay_fingerprint_preserves_the_original_budget_and_proposal_identity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.777-05:00" time="0.027">
+        </testcase>
+        <testcase name="cell_head_update::tests::expired_stage_never_returns_weights_and_timeout_replays" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.805-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_head_update::tests::lower_logit_loss_cannot_hide_an_originally_correct_action_becoming_wrong" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.815-05:00" time="0.017">
+        </testcase>
+        <testcase name="cell_head_update::tests::retained_attempt_accounts_for_no_update_and_real_failure_prefixes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.832-05:00" time="0.021">
+        </testcase>
+        <testcase name="cell_head_update::tests::retention_regression_refuses_and_replays_the_failure_without_a_candidate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.854-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.867-05:00" time="0.030">
+        </testcase>
+        <testcase name="cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.897-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.909-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.921-05:00" time="0.023">
+        </testcase>
+        <testcase name="cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.944-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.957-05:00" time="0.015">
+        </testcase>
+        <testcase name="cell_inference::tests::receipt_capacity_is_checked_before_spending_compute" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.973-05:00" time="0.030">
+        </testcase>
+        <testcase name="cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.002-05:00" time="0.011">
+        </testcase>
+        <testcase name="cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.014-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.026-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.040-05:00" time="0.109">
+        </testcase>
+        <testcase name="cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.149-05:00" time="0.050">
+        </testcase>
+        <testcase name="cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.200-05:00" time="0.136">
+        </testcase>
+        <testcase name="cell_head_training::tests::source_permission_and_model_update_permission_are_independently_required" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:33.511-05:00" time="0.977">
+        </testcase>
+        <testcase name="cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.488-05:00" time="0.140">
+        </testcase>
+        <testcase name="cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.629-05:00" time="0.158">
+        </testcase>
+        <testcase name="cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.786-05:00" time="0.107">
+        </testcase>
+        <testcase name="cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.894-05:00" time="0.279">
+        </testcase>
+        <testcase name="cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:34.336-05:00" time="0.880">
+        </testcase>
+        <testcase name="cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.173-05:00" time="0.160">
+        </testcase>
+        <testcase name="cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.215-05:00" time="0.124">
+        </testcase>
+        <testcase name="cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.340-05:00" time="0.088">
+        </testcase>
+        <testcase name="cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.428-05:00" time="0.245">
+        </testcase>
+        <testcase name="cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.674-05:00" time="0.333">
+        </testcase>
+        <testcase name="cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:36.007-05:00" time="0.221">
+        </testcase>
+        <testcase name="cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:36.228-05:00" time="0.104">
+        </testcase>
+        <testcase name="cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:36.332-05:00" time="0.087">
+        </testcase>
+        <testcase name="cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:36.419-05:00" time="0.203">
+        </testcase>
+        <testcase name="cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:36.622-05:00" time="0.662">
+        </testcase>
+        <testcase name="cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:37.285-05:00" time="0.082">
+        </testcase>
+        <testcase name="cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:37.367-05:00" time="0.060">
+        </testcase>
+        <testcase name="cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:37.427-05:00" time="0.117">
+        </testcase>
+        <testcase name="cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:35.333-05:00" time="3.671">
+        </testcase>
+        <testcase name="cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.004-05:00" time="0.134">
+        </testcase>
+        <testcase name="cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:37.545-05:00" time="1.595">
+        </testcase>
+        <testcase name="cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.139-05:00" time="0.268">
+        </testcase>
+        <testcase name="cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.406-05:00" time="0.334">
+        </testcase>
+        <testcase name="cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.140-05:00" time="0.602">
+        </testcase>
+        <testcase name="cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.743-05:00" time="0.879">
+        </testcase>
+        <testcase name="cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:39.741-05:00" time="0.885">
+        </testcase>
+        <testcase name="cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:40.626-05:00" time="0.466">
+        </testcase>
+        <testcase name="cell_readout::tests::artifacts_require_bounded_named_weights_and_successor_lineage" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.092-05:00" time="0.088">
+        </testcase>
+        <testcase name="cell_readout::tests::canonical_data_binds_numeric_rows_and_disjoint_retention_probes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.180-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_readout::tests::independent_cold_readout_preserves_signed_half_ties_and_rejects_bad_identity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.192-05:00" time="0.008">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::admitted_overreserved_buffers_do_not_escape_the_working_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.200-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::cold_loader_rejects_rehashed_noncanonical_or_invalid_artifacts" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.213-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::data_shape_extremes_and_train_probe_overlap_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.222-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::partial_mask_preserves_other_channel_and_counts_full_width_retention" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.232-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::real_ridge_proposal_changes_numbers_and_cold_load_without_adopting" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.242-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::request_binding_and_budgets_fail_before_retaining_any_decision" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.252-05:00" time="0.042">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::request_fingerprint_frames_ids_and_never_owns_request_reservations" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.294-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::retention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.306-05:00" time="0.013">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::signed_half_ties_and_unsupported_features_have_explicit_results" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.319-05:00" time="0.014">
+        </testcase>
+        <testcase name="cell_readout_learner::tests::successful_and_no_update_decisions_replay_only_the_exact_request" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.333-05:00" time="0.021">
+        </testcase>
+        <testcase name="cell_readout_model::tests::actual_output_boundary_rejects_without_clipping_or_clearing_pending" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.355-05:00" time="0.012">
+        </testcase>
+        <testcase name="cell_readout_model::tests::cold_load_requires_exact_pin_mapping_schema_and_generation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.367-05:00" time="0.025">
+        </testcase>
+        <testcase name="cell_readout_model::tests::cold_port_uses_its_exact_coordinate_weights" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.392-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_readout_model::tests::existing_owner_deadline_and_resource_guards_remain_effective" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.402-05:00" time="0.018">
+        </testcase>
+        <testcase name="cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:40.622-05:00" time="0.802">
+        </testcase>
+        <testcase name="cell_readout_model::tests::request_binding_rejection_never_starts_forward" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.423-05:00" time="0.010">
+        </testcase>
+        <testcase name="cell_readout_model::tests::host_observed_runtime_tuple_must_match_frozen_binding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.420-05:00" time="0.015">
+        </testcase>
+        <testcase name="continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.435-05:00" time="0.009">
+        </testcase>
+        <testcase name="cell_readout_model::tests::trained_cold_weights_change_real_reconstruction_and_owner_decision" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.433-05:00" time="0.020">
+        </testcase>
+        <testcase name="continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.445-05:00" time="0.009">
+        </testcase>
+        <testcase name="continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.453-05:00" time="0.044">
+        </testcase>
+        <testcase name="continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.454-05:00" time="0.045">
+        </testcase>
+        <testcase name="continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.499-05:00" time="0.008">
+        </testcase>
+        <testcase name="continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.498-05:00" time="0.011">
+        </testcase>
+        <testcase name="continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.508-05:00" time="0.009">
+        </testcase>
+        <testcase name="continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.509-05:00" time="0.011">
+        </testcase>
+        <testcase name="continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.517-05:00" time="0.010">
+        </testcase>
+        <testcase name="continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.519-05:00" time="0.010">
+        </testcase>
+        <testcase name="deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.527-05:00" time="0.008">
+        </testcase>
+        <testcase name="deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.530-05:00" time="0.062">
+        </testcase>
+        <testcase name="inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.535-05:00" time="0.058">
+        </testcase>
+        <testcase name="inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.594-05:00" time="0.008">
+        </testcase>
+        <testcase name="inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.593-05:00" time="0.011">
+        </testcase>
+        <testcase name="inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.602-05:00" time="0.009">
+        </testcase>
+        <testcase name="journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.603-05:00" time="0.048">
+        </testcase>
+        <testcase name="journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.611-05:00" time="0.047">
+        </testcase>
+        <testcase name="journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.651-05:00" time="0.064">
+        </testcase>
+        <testcase name="journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.715-05:00" time="0.162">
+        </testcase>
+        <testcase name="journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.877-05:00" time="0.158">
+        </testcase>
+        <testcase name="journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.036-05:00" time="0.067">
+        </testcase>
+        <testcase name="journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.103-05:00" time="0.057">
+        </testcase>
+        <testcase name="journal::anchor_tests::malformed_anchor_rejects_before_file_mutation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.160-05:00" time="0.026">
+        </testcase>
+        <testcase name="journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.186-05:00" time="0.057">
+        </testcase>
+        <testcase name="journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.244-05:00" time="0.025">
+        </testcase>
+        <testcase name="journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.269-05:00" time="0.110">
+        </testcase>
+        <testcase name="journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.379-05:00" time="0.087">
+        </testcase>
+        <testcase name="journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.467-05:00" time="0.129">
+        </testcase>
+        <testcase name="journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.597-05:00" time="0.112">
+        </testcase>
+        <testcase name="journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.709-05:00" time="0.051">
+        </testcase>
+        <testcase name="journal::tests::child_process_commit_and_exit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.760-05:00" time="0.009">
+        </testcase>
+        <testcase name="journal::tests::committed_checkpoint_and_receipt_survive_reopen" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.769-05:00" time="0.059">
+        </testcase>
+        <testcase name="journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:41.659-05:00" time="1.178">
+        </testcase>
+        <testcase name="journal::tests::complete_corruption_is_rejected_without_truncation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.828-05:00" time="0.059">
+        </testcase>
+        <testcase name="journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.837-05:00" time="0.054">
+        </testcase>
+        <testcase name="journal::tests::equal_retry_after_later_commit_does_not_append" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.887-05:00" time="0.061">
+        </testcase>
+        <testcase name="journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.948-05:00" time="0.059">
+        </testcase>
+        <testcase name="journal::tests::incomplete_header_and_excess_file_size_are_not_repaired" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.007-05:00" time="0.021">
+        </testcase>
+        <testcase name="journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.028-05:00" time="0.042">
+        </testcase>
+        <testcase name="journal::tests::invalid_tick_and_record_cap_do_not_append" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.070-05:00" time="0.056">
+        </testcase>
+        <testcase name="journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.127-05:00" time="0.061">
+        </testcase>
+        <testcase name="journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.188-05:00" time="0.064">
+        </testcase>
+        <testcase name="journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.252-05:00" time="0.054">
+        </testcase>
+        <testcase name="journal::tests::write_error_requires_reopen_and_reconciliation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.306-05:00" time="0.053">
+        </testcase>
+        <testcase name="journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.359-05:00" time="0.028">
+        </testcase>
+        <testcase name="memory_model::tests::actual_memory_port_commits_and_recovers_with_durable_independent_witness" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.388-05:00" time="0.119">
+        </testcase>
+        <testcase name="memory_model::tests::exact_integer_bits_and_negative_half_rounding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.507-05:00" time="0.010">
+        </testcase>
+        <testcase name="memory_model::tests::malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.518-05:00" time="0.008">
+        </testcase>
+        <testcase name="memory_model::tests::manifest_and_tensor_drift_do_not_bind_to_selected_model" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.526-05:00" time="0.009">
+        </testcase>
+        <testcase name="metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.535-05:00" time="0.068">
+        </testcase>
+        <testcase name="metrics::tests::group_commit_and_reopen_preserve_sequence_chain" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.603-05:00" time="0.066">
+        </testcase>
+        <testcase name="metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.670-05:00" time="0.085">
+        </testcase>
+        <testcase name="metrics::tests::scope_mismatch_and_competing_writer_fail_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.755-05:00" time="0.052">
+        </testcase>
+        <testcase name="multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.807-05:00" time="0.011">
+        </testcase>
+        <testcase name="multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.819-05:00" time="0.008">
+        </testcase>
+        <testcase name="multimodal_stem::tests::projector_digest_and_manifest_order_are_bound" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.827-05:00" time="0.009">
+        </testcase>
+        <testcase name="multimodal_stem::tests::provenance_and_shape_fences_fail_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.837-05:00" time="0.009">
+        </testcase>
+        <testcase name="multimodal_stem::tests::source_digest_is_independent_of_present_input_order" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.846-05:00" time="0.008">
+        </testcase>
+        <testcase name="plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.854-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::real_time_credit::tests::independent_clocks_and_proportional_time_units" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.864-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::real_time_credit::tests::integer_exp_matches_independent_decimal90_round_half_even_vectors" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.873-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::real_time_credit::tests::real_time_credit_reuses_native_routing_and_clip_order" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.883-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::real_time_credit::tests::terminal_outcomes_and_full_integer_ranges_are_checked" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.893-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.902-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.911-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.922-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::expired_lag_cannot_train" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.932-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.941-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.950-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.959-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.968-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.978-05:00" time="0.020">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:43.998-05:00" time="0.008">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.006-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.017-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.026-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.036-05:00" time="0.010">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.046-05:00" time="0.008">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.054-05:00" time="0.008">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.063-05:00" time="0.007">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.070-05:00" time="0.026">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.096-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.105-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.114-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.123-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::tests::global_l1_trust_region_projects_without_changing_inputs" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.132-05:00" time="0.008">
+        </testcase>
+        <testcase name="plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.140-05:00" time="0.009">
+        </testcase>
+        <testcase name="plasticity::tests::zero_modulator_produces_zero_candidate_delta" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.149-05:00" time="0.009">
+        </testcase>
+        <testcase name="population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.159-05:00" time="0.008">
+        </testcase>
+        <testcase name="population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.167-05:00" time="0.026">
+        </testcase>
+        <testcase name="population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.193-05:00" time="0.009">
+        </testcase>
+        <testcase name="population_v2::tests::every_activation_requires_a_registered_temporal_projection" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.203-05:00" time="0.007">
+        </testcase>
+        <testcase name="population_v2::tests::population_partition_must_be_complete_and_non_overlapping" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.210-05:00" time="0.007">
+        </testcase>
+        <testcase name="population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.218-05:00" time="0.008">
+        </testcase>
+        <testcase name="population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.226-05:00" time="0.008">
+        </testcase>
+        <testcase name="population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.233-05:00" time="0.010">
+        </testcase>
+        <testcase name="protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.243-05:00" time="0.010">
+        </testcase>
+        <testcase name="protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.253-05:00" time="0.009">
+        </testcase>
+        <testcase name="protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.262-05:00" time="0.008">
+        </testcase>
+        <testcase name="protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.271-05:00" time="0.010">
+        </testcase>
+        <testcase name="protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.281-05:00" time="0.018">
+        </testcase>
+        <testcase name="protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.300-05:00" time="0.009">
+        </testcase>
+        <testcase name="protocol::tests::checkpoint_publication_rejects_forged_owner_summary" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.309-05:00" time="0.010">
+        </testcase>
+        <testcase name="qualification::tests::config_ablations_remove_only_the_named_mechanism" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.319-05:00" time="0.007">
+        </testcase>
+        <testcase name="qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.326-05:00" time="0.008">
+        </testcase>
+        <testcase name="qualification::tests::resource_summary_rejects_mixed_host_profiles" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.335-05:00" time="0.009">
+        </testcase>
+        <testcase name="qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.344-05:00" time="0.010">
+        </testcase>
+        <testcase name="runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.354-05:00" time="0.036">
+        </testcase>
+        <testcase name="runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.391-05:00" time="0.095">
+        </testcase>
+        <testcase name="runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.485-05:00" time="0.061">
+        </testcase>
+        <testcase name="runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.547-05:00" time="0.061">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.607-05:00" time="0.078">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.685-05:00" time="0.127">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.813-05:00" time="0.081">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:44.894-05:00" time="0.287">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:45.182-05:00" time="0.233">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:45.415-05:00" time="0.139">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:45.554-05:00" time="0.124">
+        </testcase>
+        <testcase name="runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:45.679-05:00" time="0.238">
+        </testcase>
+        <testcase name="runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:45.917-05:00" time="0.104">
+        </testcase>
+        <testcase name="runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.021-05:00" time="0.056">
+        </testcase>
+        <testcase name="runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.077-05:00" time="0.070">
+        </testcase>
+        <testcase name="runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.148-05:00" time="0.072">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.220-05:00" time="0.114">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.333-05:00" time="0.082">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.416-05:00" time="0.092">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.508-05:00" time="0.064">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.573-05:00" time="0.168">
+        </testcase>
+        <testcase name="runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.741-05:00" time="0.067">
+        </testcase>
+        <testcase name="runtime::tests::full_neuron_journal_never_invokes_model_again" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.809-05:00" time="0.029">
+        </testcase>
+        <testcase name="runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.838-05:00" time="0.075">
+        </testcase>
+        <testcase name="runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.914-05:00" time="0.038">
+        </testcase>
+        <testcase name="runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.952-05:00" time="0.020">
+        </testcase>
+        <testcase name="runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:46.972-05:00" time="0.181">
+        </testcase>
+        <testcase name="runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.153-05:00" time="0.032">
+        </testcase>
+        <testcase name="runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.185-05:00" time="0.039">
+        </testcase>
+        <testcase name="runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.224-05:00" time="0.330">
+        </testcase>
+        <testcase name="runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.554-05:00" time="0.060">
+        </testcase>
+        <testcase name="runtime::tests::wrong_journal_context_or_body_never_reaches_model_port" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.614-05:00" time="0.040">
+        </testcase>
+        <testcase name="shared_encoder::runtime_fence_tests::runtime_feature_identity_preserves_request_and_generation_through_driver" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.655-05:00" time="0.008">
+        </testcase>
+        <testcase name="shared_encoder::runtime_fence_tests::runtime_feature_identity_rejects_misbound_driver_outputs_before_sharing" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.663-05:00" time="0.011">
+        </testcase>
+        <testcase name="shared_encoder::runtime_tests::equivalent_feature_context_shares_across_distinct_cell_dynamics" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.674-05:00" time="0.011">
+        </testcase>
+        <testcase name="shared_encoder::runtime_tests::runtime_feature_context_must_reject_same_shape_coordinate_aliases" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.685-05:00" time="0.011">
+        </testcase>
+        <testcase name="shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.697-05:00" time="0.010">
+        </testcase>
+        <testcase name="shared_encoder::tests::generation_and_digest_fences_fail_closed" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.706-05:00" time="0.010">
+        </testcase>
+        <testcase name="shared_encoder::tests::one_forward_is_shared_by_all_cells" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.716-05:00" time="0.009">
+        </testcase>
+        <testcase name="shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.726-05:00" time="0.010">
+        </testcase>
+        <testcase name="sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.736-05:00" time="0.035">
+        </testcase>
+        <testcase name="sparse::body_scope_tests::successor_rejects_body_scope_drift" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.771-05:00" time="0.012">
+        </testcase>
+        <testcase name="sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.784-05:00" time="0.017">
+        </testcase>
+        <testcase name="sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.801-05:00" time="0.028">
+        </testcase>
+        <testcase name="sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.829-05:00" time="0.019">
+        </testcase>
+        <testcase name="sparse::tests::changed_config_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.848-05:00" time="0.009">
+        </testcase>
+        <testcase name="sparse::tests::changed_scope_or_objective_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.858-05:00" time="0.009">
+        </testcase>
+        <testcase name="sparse::tests::clock_regression_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.867-05:00" time="0.009">
+        </testcase>
+        <testcase name="sparse::tests::damaged_checkpoint_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.876-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.884-05:00" time="0.010">
+        </testcase>
+        <testcase name="sparse::tests::edge_order_does_not_change_config_or_output" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.894-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.902-05:00" time="0.010">
+        </testcase>
+        <testcase name="sparse::tests::invalid_inhibition_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.913-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::lateral_inhibition_changes_winner" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.920-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::long_replay_remains_bounded_and_immutable" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:47.929-05:00" time="0.444">
+        </testcase>
+        <testcase name="sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.373-05:00" time="0.010">
+        </testcase>
+        <testcase name="sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.384-05:00" time="0.014">
+        </testcase>
+        <testcase name="sparse::tests::replay_or_skipped_sequence_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.398-05:00" time="0.009">
+        </testcase>
+        <testcase name="sparse::tests::saturation_and_eligibility_l1_projection_are_counted" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.407-05:00" time="0.010">
+        </testcase>
+        <testcase name="sparse::tests::signed_multiply_rounds_half_to_even" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.417-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.424-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.432-05:00" time="0.009">
+        </testcase>
+        <testcase name="sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.441-05:00" time="0.008">
+        </testcase>
+        <testcase name="sparse::tests::ticks_advance_sequence_without_changing_artifact_generation" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.448-05:00" time="0.007">
+        </testcase>
+        <testcase name="sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.456-05:00" time="0.007">
+        </testcase>
+        <testcase name="tests::generation_must_advance" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.462-05:00" time="0.010">
+        </testcase>
+        <testcase name="tests::model_drift_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.472-05:00" time="0.022">
+        </testcase>
+        <testcase name="tests::step_is_deterministic_and_authority_free" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.495-05:00" time="0.008">
+        </testcase>
+        <testcase name="tests::width_drift_is_rejected" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.503-05:00" time="0.009">
+        </testcase>
+        <testcase name="witness::tests::witness_capacity_and_independent_writer_are_bounded" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.511-05:00" time="0.029">
+        </testcase>
+        <testcase name="witness::tests::witness_history_survives_reopen_and_fences_stale_cas" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.540-05:00" time="0.040">
+        </testcase>
+        <testcase name="witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:48.580-05:00" time="0.028">
+        </testcase>
+        <testcase name="journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor" classname="codex-hepta-neuron" timestamp="2026-12-04T11:06:42.891-05:00" time="6.104">
+        </testcase>
+    </testsuite>
+    <testsuite name="codex-hepta-neuron::hcsn_pen_phase" tests="4" disabled="0" errors="0" failures="0">
+        <testcase name="constant_drive_matches_independent_analytic_hit_and_reset_solution" classname="codex-hepta-neuron::hcsn_pen_phase" timestamp="2026-12-04T11:06:48.608-05:00" time="0.010">
+        </testcase>
+        <testcase name="evaluates_real_raw_traces_against_frozen_scalar_outputs" classname="codex-hepta-neuron::hcsn_pen_phase" timestamp="2026-12-04T11:06:48.619-05:00" time="0.009">
+        </testcase>
+        <testcase name="rejects_bad_raw_coordinates_and_finite_arithmetic_overflow" classname="codex-hepta-neuron::hcsn_pen_phase" timestamp="2026-12-04T11:06:48.627-05:00" time="0.010">
+        </testcase>
+        <testcase name="rejects_mismatched_identity_layout_and_invalid_model_fields" classname="codex-hepta-neuron::hcsn_pen_phase" timestamp="2026-12-04T11:06:48.637-05:00" time="0.020">
+        </testcase>
+    </testsuite>
+    <testsuite name="codex-hepta-neuron::hcsn_shadow_readout" tests="7" disabled="0" errors="0" failures="0">
+        <testcase name="rejects_bad_or_absent_pins" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.657-05:00" time="0.012">
+        </testcase>
+        <testcase name="rejects_changes_to_feature_source_or_training_identity" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.670-05:00" time="0.015">
+        </testcase>
+        <testcase name="rejects_mutated_artifact_even_with_independently_replaced_artifact_pin" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.685-05:00" time="0.026">
+        </testcase>
+        <testcase name="rejects_stale_request_digest_and_rehashed_column_permutation" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.711-05:00" time="0.016">
+        </testcase>
+        <testcase name="rejects_wrong_row_origin_nonfinite_input_and_overflow" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.727-05:00" time="0.011">
+        </testcase>
+        <testcase name="scores_48_real_frozen_rows_against_cold_pytorch" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.737-05:00" time="0.011">
+        </testcase>
+        <testcase name="shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable" classname="codex-hepta-neuron::hcsn_shadow_readout" timestamp="2026-12-04T11:06:48.749-05:00" time="0.012">
+        </testcase>
+    </testsuite>
+    <testsuite name="codex-hepta-neuron::plasticity_allocation_probe" tests="3" disabled="0" errors="0" failures="0">
+        <testcase name="oversized_eligibility_projection_is_rejected_without_copying_payload" classname="codex-hepta-neuron::plasticity_allocation_probe" timestamp="2026-12-04T11:06:48.761-05:00" time="0.008">
+        </testcase>
+        <testcase name="oversized_feedback_is_rejected_without_copying_payload" classname="codex-hepta-neuron::plasticity_allocation_probe" timestamp="2026-12-04T11:06:48.769-05:00" time="0.009">
+        </testcase>
+        <testcase name="oversized_modulator_projection_is_rejected_without_copying_payload" classname="codex-hepta-neuron::plasticity_allocation_probe" timestamp="2026-12-04T11:06:48.779-05:00" time="0.016">
+        </testcase>
+    </testsuite>
+</testsuites>

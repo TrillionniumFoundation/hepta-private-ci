@@ -136,25 +136,32 @@ fn decode_inputs(w: InputsWire) -> Result<CellHeadTrainingInputsV1, E> {
     let request = request::decode(w.request.as_bytes())?;
     let parent =
         CellHeadArtifactV1::from_bytes(w.parent.as_bytes()).map_err(|_| E::JournalCorrupt)?;
-    let binding = CellActionHeadBindingV1::for_head(
-        CellActionHeadSpecV1 {
-            artifact_digest: Digest32::from_array(w.binding.artifact_digest),
-            source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
-            source_input_width: w.binding.source_input_width,
-            candidate_ids: w
-                .binding
-                .candidate_ids
-                .into_iter()
-                .map(id)
-                .collect::<Result<_, _>>()?,
-        },
-        parent.head(),
-        parent.head().generation(),
-    )
-    .map_err(|_| E::JournalCorrupt)?;
-    if binding.binding_digest.as_array() != &w.binding.binding_digest {
-        return Err(E::JournalCorrupt);
-    }
+    let spec = CellActionHeadSpecV1 {
+        artifact_digest: Digest32::from_array(w.binding.artifact_digest),
+        source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
+        source_input_width: w.binding.source_input_width,
+        candidate_ids: w
+            .binding
+            .candidate_ids
+            .into_iter()
+            .map(id)
+            .collect::<Result<_, _>>()?,
+    };
+    let legacy =
+        CellActionHeadBindingV1::for_head(spec.clone(), parent.head(), parent.head().generation())
+            .map_err(|_| E::JournalCorrupt)?;
+    let numerical = CellActionHeadBindingV1::for_numerical_shared_features(spec, &parent)
+        .map_err(|_| E::JournalCorrupt)?;
+    // The existing wire already commits the complete binding digest. Identify
+    // exactly one rederived domain; never guess a recipe or rebuild a batch.
+    let binding = match (
+        legacy.binding_digest.as_array() == &w.binding.binding_digest,
+        numerical.binding_digest.as_array() == &w.binding.binding_digest,
+    ) {
+        (true, false) => legacy,
+        (false, true) => numerical,
+        _ => return Err(E::JournalCorrupt),
+    };
     let [agent, cell, run] = w.supervision.scope;
     let supervision = CellActionHeadTrainingSpecV1 {
         source_scope: CellScopeV1 {
@@ -186,6 +193,31 @@ pub(super) fn use_digest(
         &owners_bytes(b)?,
         &input,
     ]))
+}
+
+/// The old use domain remains exact. The new domain is chosen only for its
+/// canonical dataset version; full material validation precedes authorization.
+pub(super) fn use_digest_for_profile(
+    b: &CellHeadTrainingOwnerBindingV1,
+    i: &CellHeadTrainingInputsV1,
+) -> Result<Digest32, E> {
+    if !super::dual_material::is_dual(i) {
+        return use_digest(b, i);
+    }
+    let input = serde_json::to_vec(&input_wire(i)?).map_err(|_| E::InvalidInput)?;
+    Ok(Digest32::of_parts(&[
+        b"hepta.cell-head-training.dual-complete-use.v1",
+        &owners_bytes(b)?,
+        &input,
+    ]))
+}
+
+fn admission_profile(i: &CellHeadTrainingInputsV1) -> &'static str {
+    if super::dual_material::is_dual(i) {
+        "hepta.cell-head-training.dual-admission.v1"
+    } else {
+        "hepta.cell-head-training.admission.v1"
+    }
 }
 
 pub(super) fn validate_inputs(
@@ -287,7 +319,7 @@ pub(super) fn validate_auth(
 
 pub(super) fn encode_admission(a: &CellHeadTrainingAdmissionV1) -> Result<Vec<u8>, E> {
     serde_json::to_vec(&AdmissionWire {
-        profile: "hepta.cell-head-training.admission.v1".to_owned(),
+        profile: admission_profile(&a.inputs).to_owned(),
         inputs: input_wire(&a.inputs)?,
         use_digest: a.use_digest.into_array(),
         source_use: auth_wire(&a.source_use),
@@ -304,9 +336,7 @@ pub(super) fn decode_admission(
         return Err(E::CapacityExceeded);
     }
     let w: AdmissionWire = serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
-    if w.profile != "hepta.cell-head-training.admission.v1" {
-        return Err(E::JournalCorrupt);
-    }
+    let profile = w.profile;
     let a = CellHeadTrainingAdmissionV1 {
         inputs: decode_inputs(w.inputs)?,
         use_digest: Digest32::from_array(w.use_digest),
@@ -314,7 +344,9 @@ pub(super) fn decode_admission(
         model_update: decode_auth(w.model_update)?,
     };
     validate_inputs(owners, &a.inputs)?;
-    if use_digest(owners, &a.inputs)? != a.use_digest {
+    if profile != admission_profile(&a.inputs)
+        || use_digest_for_profile(owners, &a.inputs)? != a.use_digest
+    {
         return Err(E::JournalCorrupt);
     }
     validate_auth(

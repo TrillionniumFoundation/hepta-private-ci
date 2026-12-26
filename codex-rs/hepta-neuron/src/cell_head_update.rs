@@ -21,6 +21,10 @@ use crate::fit_cell_head_action_only_ridge;
 use crate::fit_cell_head_ridge;
 use crate::fit_cell_head_ridge_retained;
 
+#[path = "cell_head_update_dual.rs"]
+pub(crate) mod dual;
+pub use dual::CellHeadDualUpdatePlanV1;
+
 #[path = "cell_head_update_data.rs"]
 mod data;
 
@@ -91,7 +95,7 @@ struct AttemptCalls {
 pub struct CellHeadUpdateLearnerV1<'a> {
     parent: &'a CellHeadArtifactV1,
     data: &'a CellHeadUpdateDatasetV1,
-    plan: &'a CellHeadUpdatePlanV1,
+    plan: dual::PlanRef<'a>,
     target_channels: TargetChannels,
     statistics: Option<UpdateStatistics<'a>>,
     source_retention: Option<source_retention::SourceRetentionPartition>,
@@ -106,6 +110,7 @@ pub struct CellHeadUpdateLearnerV1<'a> {
     working_bytes: u64,
     attempt: Option<CellHeadUpdateAttemptReceiptV1>,
     artifact: Option<CellHeadArtifactV1>,
+    dual_fit: Option<crate::CellHeadActionOnlyDualFitV1>,
 }
 
 impl CellHeadUpdateLearnerV1<'_> {
@@ -129,6 +134,7 @@ impl CellHeadUpdateLearnerV1<'_> {
     /// affine products. Strict source retention adds two group-loss accumulations
     /// per row and one comparison per source. This excludes construction,
     /// hashing, allocation and other comparisons; it is not total FLOPs or CPU time.
+    /// Dual plans also reserve the durable owner's bounded completion verification.
     pub fn steps_bound(&self) -> u64 {
         self.steps
     }
@@ -137,6 +143,11 @@ impl CellHeadUpdateLearnerV1<'_> {
     /// and RSS. Local row layout is platform-dependent, not a serialized-size bound.
     pub fn working_bytes_bound(&self) -> u64 {
         self.working_bytes
+    }
+    /// Original numerical proposal, including a proposal later rejected by
+    /// retention or elapsed limits. It grants no artifact adoption or fresh use.
+    pub fn dual_fit_observation(&self) -> Option<&crate::CellHeadActionOnlyDualFitV1> {
+        self.dual_fit.as_ref()
     }
     pub fn candidate_artifact(&self) -> Option<&CellHeadArtifactV1> {
         self.artifact.as_ref()
@@ -199,7 +210,7 @@ impl CellHeadUpdateLearnerV1<'_> {
     }
 
     fn fit(
-        &self,
+        &mut self,
         r: &CellUpdateRequestV1,
         started: Instant,
         calls: &mut AttemptCalls,
@@ -212,55 +223,76 @@ impl CellHeadUpdateLearnerV1<'_> {
                 .to_bytes()
                 .map_err(|_| CellExecutionError::InvalidInput)
         };
-        let encoded = match self.statistics {
-            Some(UpdateStatistics::Single(statistics)) => encode(
-                statistics
-                    .fit(self.parent.head(), &self.plan.ridge)
-                    .map_err(|_| CellExecutionError::InvalidInput)?
-                    .artifact(),
-            ),
-            Some(UpdateStatistics::SourceSet(sources)) => encode(
-                sources
-                    .fit(self.parent.head(), &self.plan.ridge)
-                    .map_err(|_| CellExecutionError::InvalidInput)?
-                    .artifact(),
-            ),
-            None => match self.target_channels {
-                TargetChannels::ActionAndValue => match self.plan.objective {
-                    CellHeadUpdateObjectiveV1::Ridge => encode(
-                        fit_cell_head_ridge(
-                            self.parent.head(),
-                            &self.plan.ridge,
-                            &self.data.training,
-                        )
+        let encoded = match self.plan {
+            dual::PlanRef::Legacy(plan) => match self.statistics {
+                Some(UpdateStatistics::Single(statistics)) => encode(
+                    statistics
+                        .fit(self.parent.head(), &plan.ridge)
                         .map_err(|_| CellExecutionError::InvalidInput)?
                         .artifact(),
-                    ),
-                    CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight } => encode(
-                        fit_cell_head_ridge_retained(
+                ),
+                Some(UpdateStatistics::SourceSet(sources)) => encode(
+                    sources
+                        .fit(self.parent.head(), &plan.ridge)
+                        .map_err(|_| CellExecutionError::InvalidInput)?
+                        .artifact(),
+                ),
+                None => match self.target_channels {
+                    TargetChannels::ActionAndValue => match plan.objective {
+                        CellHeadUpdateObjectiveV1::Ridge => encode(
+                            fit_cell_head_ridge(
+                                self.parent.head(),
+                                &plan.ridge,
+                                &self.data.training,
+                            )
+                            .map_err(|_| CellExecutionError::InvalidInput)?
+                            .artifact(),
+                        ),
+                        CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight } => encode(
+                            fit_cell_head_ridge_retained(
+                                self.parent.head(),
+                                &CellHeadRetentionPlanV1 {
+                                    ridge: plan.ridge.clone(),
+                                    anchor_weight,
+                                },
+                                &self.data.training,
+                                &self.data.anchors,
+                            )
+                            .map_err(|_| CellExecutionError::InvalidInput)?
+                            .artifact(),
+                        ),
+                    },
+                    TargetChannels::ActionOnlyOneHot => encode(
+                        fit_cell_head_action_only_ridge(
                             self.parent.head(),
-                            &CellHeadRetentionPlanV1 {
-                                ridge: self.plan.ridge.clone(),
-                                anchor_weight,
-                            },
+                            &plan.ridge,
                             &self.data.training,
-                            &self.data.anchors,
                         )
                         .map_err(|_| CellExecutionError::InvalidInput)?
                         .artifact(),
                     ),
                 },
-                TargetChannels::ActionOnlyOneHot => encode(
-                    fit_cell_head_action_only_ridge(
-                        self.parent.head(),
-                        &self.plan.ridge,
-                        &self.data.training,
-                    )
-                    .map_err(|_| CellExecutionError::InvalidInput)?
-                    .artifact(),
-                ),
             },
+            dual::PlanRef::Dual(plan) => {
+                let (binding, supervision) = self
+                    .action_context
+                    .as_ref()
+                    .ok_or(CellExecutionError::InvalidInput)?;
+                let fit = crate::fit_cell_head_action_only_dual(
+                    binding,
+                    supervision,
+                    &self.data.scope,
+                    self.parent,
+                    &plan.numerical,
+                    &self.data.training,
+                )
+                .map_err(|_| CellExecutionError::InvalidInput)?;
+                let encoded = encode(fit.artifact());
+                self.dual_fit = Some(fit);
+                encoded
+            }
         }?;
+        let (retention_error, retention_delta) = self.plan.retention_limits();
         let artifact = CellHeadArtifactV1::from_bytes(&encoded)
             .map_err(|_| CellExecutionError::InvalidInput)?;
         let head = artifact.head();
@@ -308,7 +340,7 @@ impl CellHeadUpdateLearnerV1<'_> {
                 )
                 .zip(&row.targets_q24)
             {
-                if before.abs_diff(*after) > self.plan.maximum_retention_output_delta_q24 {
+                if before.abs_diff(*after) > retention_delta {
                     return Err(CellExecutionError::InvalidInput);
                 }
                 row_before_error += u128::from(before.abs_diff(*target)).pow(2);
@@ -322,7 +354,7 @@ impl CellHeadUpdateLearnerV1<'_> {
                 errors.1 += row_after_error;
             }
         }
-        if after_error.saturating_sub(before_error) > self.plan.maximum_retention_error_increase_q48
+        if after_error.saturating_sub(before_error) > retention_error
         {
             return Err(CellExecutionError::InvalidInput);
         }

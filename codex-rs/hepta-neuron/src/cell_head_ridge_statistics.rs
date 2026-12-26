@@ -10,6 +10,11 @@ use crate::CellHeadV1;
 use codex_hepta_types::Digest32;
 use std::time::Instant;
 
+#[path = "cell_head_dual_history.rs"]
+mod dual_history;
+pub(crate) use dual_history::HistoricalDualRow;
+pub(crate) use dual_history::verify_dual_history;
+
 #[path = "cell_head_ridge_statistics_core.rs"]
 mod core;
 use self::core::MomentData;
