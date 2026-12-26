@@ -53,12 +53,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 && runtime.fenced
             {
                 let generation = runtime.generation;
-                if let Err(signal) = pending::apply_to_slot(
-                    agent_id,
-                    slot,
-                    now,
-                    self.config.stop_grace,
-                ) {
+                if let Err(signal) =
+                    pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
+                {
                     slot.event(
                         generation,
                         SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
@@ -300,7 +297,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Some(error) = &companion_fault {
             slot.event(
                 runtime.generation,
-                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(error.to_string())),
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                    error.to_string(),
+                )),
             );
         }
         // Read the process state before retrying any control signal. A terminal

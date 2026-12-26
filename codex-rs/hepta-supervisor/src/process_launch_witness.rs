@@ -593,7 +593,9 @@ pub(crate) fn cancel_owned_restart(
             Phase::OwnerBound | Phase::RecoveringOwner | Phase::FencedHandedOff
         )
     {
-        return Err(corrupt("restart cancellation has no exact failed launch owner"));
+        return Err(corrupt(
+            "restart cancellation has no exact failed launch owner",
+        ));
     }
     let lease = current
         .handed_off_lease
@@ -602,7 +604,9 @@ pub(crate) fn cancel_owned_restart(
     if let Some(actual) = read_lease(root)?
         && actual != *lease
     {
-        return Err(corrupt("failed launch cannot cancel through a foreign lease"));
+        return Err(corrupt(
+            "failed launch cannot cancel through a foreign lease",
+        ));
     }
     if current.restart_attempt == 0 {
         return Ok(());
@@ -615,7 +619,9 @@ pub(crate) fn cancel_owned_restart(
     let budget = crate::restart_journal::read_main_restart_budget(root)?
         .ok_or_else(|| corrupt("failed replacement has no canonical restart claim"))?;
     if budget.attempts != current.restart_attempt {
-        return Err(corrupt("failed replacement does not own this restart attempt"));
+        return Err(corrupt(
+            "failed replacement does not own this restart attempt",
+        ));
     }
     let proof = acknowledge(root, &current)?;
     // Preserve the consumed attempt, its window/eligibility and the companion
@@ -624,7 +630,6 @@ pub(crate) fn cancel_owned_restart(
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     proof.guard()
 }
-
 
 /// Recovery of a returned owner is always fenced. Publish that decision before
 /// reconstructing a missing lease, so a second crash cannot turn it into readiness.

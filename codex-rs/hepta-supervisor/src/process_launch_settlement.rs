@@ -183,9 +183,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
     ) -> Result<(), SupervisorError> {
         let runtime = slot.runtime.as_ref().ok_or_else(|| {
-            SupervisorError::Invalid(
-                "spawned runtime disappeared before lease handoff".to_owned(),
-            )
+            SupervisorError::Invalid("spawned runtime disappeared before lease handoff".to_owned())
         })?;
         if !runtime.pending_launch_ack {
             return Ok(());

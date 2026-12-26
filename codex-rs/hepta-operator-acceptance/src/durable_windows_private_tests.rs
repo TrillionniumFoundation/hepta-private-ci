@@ -127,7 +127,8 @@ fn acl(path: &Path) -> Result<Vec<u8>, AcceptanceError> {
 }
 
 #[test]
-fn blocked_atomic_replace_retains_the_private_stage_for_inspection() -> Result<(), AcceptanceError> {
+fn blocked_atomic_replace_retains_the_private_stage_for_inspection() -> Result<(), AcceptanceError>
+{
     let temporary = private_tempdir("blocked private sidecar replacement");
     let root = temporary.path().canonicalize()?;
     let path = root.join("receipt");

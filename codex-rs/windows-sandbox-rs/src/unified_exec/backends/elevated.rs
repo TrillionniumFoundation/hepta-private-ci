@@ -201,7 +201,11 @@ pub(crate) async fn spawn_windows_sandbox_session_elevated_for_permission_profil
 }
 
 fn finish_runner_session_parts(
-    parts: (std::fs::File, std::fs::File, crate::runner_client::RunnerProcessOwner),
+    parts: (
+        std::fs::File,
+        std::fs::File,
+        crate::runner_client::RunnerProcessOwner,
+    ),
     tty: bool,
     stdin_open: bool,
 ) -> Result<SpawnedProcess> {

@@ -421,10 +421,10 @@ fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
         let spawned = super::backends::elevated::lifecycle_fixture::spawn(
             crate::runner_client::lifecycle_fixture::Command {
                 command: vec![
-                "C:\\Windows\\System32\\cmd.exe".to_string(),
-                "/d".to_string(),
-                "/c".to_string(),
-                "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
+                    "C:\\Windows\\System32\\cmd.exe".to_string(),
+                    "/d".to_string(),
+                    "/c".to_string(),
+                    "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
                 ],
                 cwd: cwd.as_path().to_path_buf(),
                 env: env_map,
@@ -691,8 +691,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     );
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = crate::runner_client::lifecycle_fixture::capture(
-        ElevatedSandboxProfileCaptureRequest {
+    let result =
+        crate::runner_client::lifecycle_fixture::capture(ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
@@ -714,9 +714,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
             write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
-        },
-    )
-    .expect("run elevated capture powershell");
+        })
+        .expect("run elevated capture powershell");
     let _capture_diagnostics = FailureOnlyDiagnostics {
         emit: || {
             print_capture_failure(
@@ -840,8 +839,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let started_at = Instant::now();
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = crate::runner_client::lifecycle_fixture::capture(
-        ElevatedSandboxProfileCaptureRequest {
+    let result =
+        crate::runner_client::lifecycle_fixture::capture(ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
@@ -863,9 +862,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
             write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
-        },
-    )
-    .expect("run elevated capture powershell with cancellation");
+        })
+        .expect("run elevated capture powershell with cancellation");
     runner_owner_probe
         .observe("capture-return")
         .expect("observe exact capture runner process object");
@@ -959,10 +957,10 @@ async fn assert_elevated_tty_descendant_lifecycle(
     let mut spawned = super::backends::elevated::lifecycle_fixture::spawn(
         crate::runner_client::lifecycle_fixture::Command {
             command: vec![
-            pwsh.display().to_string(),
-            "-NoProfile".to_string(),
-            "-Command".to_string(),
-            parent_command,
+                pwsh.display().to_string(),
+                "-NoProfile".to_string(),
+                "-Command".to_string(),
+                parent_command,
             ],
             cwd: workspace.path().to_path_buf(),
             env: powershell_test_environment(),
@@ -1921,10 +1919,10 @@ fn elevated_non_tty_cmd_retains_cleanup_and_forwards_env_output_and_exit() {
         let spawned = super::backends::elevated::lifecycle_fixture::spawn(
             crate::runner_client::lifecycle_fixture::Command {
                 command: vec![
-                "C:\\Windows\\System32\\cmd.exe".to_string(),
-                "/d".to_string(),
-                "/c".to_string(),
-                "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
+                    "C:\\Windows\\System32\\cmd.exe".to_string(),
+                    "/d".to_string(),
+                    "/c".to_string(),
+                    "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
                 ],
                 cwd: cwd.as_path().to_path_buf(),
                 env: env_map,

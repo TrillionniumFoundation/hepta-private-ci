@@ -42,12 +42,12 @@ use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
 use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 
+#[path = "../runner_lifecycle.rs"]
+mod lifecycle;
 #[path = "../bin/command_runner/win/output.rs"]
 mod output;
 #[path = "../bin/command_runner/win/process_observation.rs"]
 mod process_observation;
-#[path = "../runner_lifecycle.rs"]
-mod lifecycle;
 
 const TERMINATION_WAIT_MS: u32 = crate::RUNNER_TERMINATION_WAIT_MS;
 const CHILD_TEST: &str = "elevated::runner_client::lifecycle_fixture::broker_process";
@@ -169,7 +169,9 @@ pub(crate) fn spawn(mut request: Command) -> Result<FixtureTransport> {
 /// Retain the original capture command/limits/cancellation inputs while moving
 /// only its lifecycle observation to this explicit test process. Permission
 /// fields in the historical request do not grant a managed launch here.
-pub(crate) fn capture(request: ElevatedSandboxProfileCaptureRequest<'_>) -> Result<crate::windows_impl::CaptureResult> {
+pub(crate) fn capture(
+    request: ElevatedSandboxProfileCaptureRequest<'_>,
+) -> Result<crate::windows_impl::CaptureResult> {
     let transport = spawn(Command {
         command: request.command,
         cwd: request.cwd.to_path_buf(),
@@ -220,7 +222,11 @@ fn spawn_command(request: &Command) -> Result<lifecycle::IpcSpawnedProcess<Owned
             &request.command,
             &request.cwd,
             &request.env,
-            if request.stdin_open { StdinMode::Open } else { StdinMode::Closed },
+            if request.stdin_open {
+                StdinMode::Open
+            } else {
+                StdinMode::Closed
+            },
             StderrMode::Separate,
             ConsoleMode::for_piped_command(&request.command),
             request.use_private_desktop,
@@ -315,12 +321,20 @@ fn fixture_cannot_enter_managed_capture_and_retains_real_cleanup() -> Result<()>
     })?;
     let (pipe_write, pipe_read, process) = transport.into_parts();
     let custody = process.cleanup_custody()?;
-    let unqualified = super::RunnerTransport { pipe_write, pipe_read, process };
+    let unqualified = super::RunnerTransport {
+        pipe_write,
+        pipe_read,
+        process,
+    };
     let error = match unqualified.capture(/*cancellation*/ None) {
         Ok(_) => anyhow::bail!("lifecycle fixture was incorrectly admitted as managed capture"),
         Err(error) => error,
     };
-    assert!(error.to_string().contains("runner managed resource was not retained"));
+    assert!(
+        error
+            .to_string()
+            .contains("runner managed resource was not retained")
+    );
     assert!(matches!(
         custody.observe_cleanup()?,
         codex_utils_pty::ProcessCleanupObservation::OwnerTerminated { .. }

@@ -107,7 +107,8 @@ impl DirectoryGuard {
         let before = winapi_util::file::information(&replacement)?;
         replace_private_state_child(&self.file, leaf(source)?, leaf(destination)?)?;
         #[cfg(test)]
-        if let Some(substitute) = REPLACEMENT_TEST_SUBSTITUTE.with(|slot| slot.borrow_mut().take()) {
+        if let Some(substitute) = REPLACEMENT_TEST_SUBSTITUTE.with(|slot| slot.borrow_mut().take())
+        {
             replace_private_state_child(&self.file, leaf(&substitute)?, leaf(destination)?)?;
         }
         self.verify()?;

@@ -222,11 +222,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         let publication = (|| -> Result<(), SupervisorError> {
             #[cfg(unix)]
-            crate::process_launch_witness::bind_owner(
-                record.layout.run_root(),
-                &launch,
-                &lease,
-            )?;
+            crate::process_launch_witness::bind_owner(record.layout.run_root(), &launch, &lease)?;
             write_lease(record.layout.run_root(), &lease)
         })();
         if let Err(error) = publication {
@@ -271,10 +267,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // claim. Invoking without a bound owner stays unresolved until
                 // the retained runtime publishes that identity on a later tick.
                 let retirement = (|| -> Result<(), SupervisorError> {
-                    let current = crate::process_launch_witness::read(
-                        record.layout.run_root(),
-                    )?
-                    .ok_or_else(|| SupervisorError::UnresolvedLaunch(agent_id.clone()))?;
+                    let current = crate::process_launch_witness::read(record.layout.run_root())?
+                        .ok_or_else(|| SupervisorError::UnresolvedLaunch(agent_id.clone()))?;
                     if current.starting != launch.starting
                         || current.restart_attempt != launch.restart_attempt
                     {
@@ -518,9 +512,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                                 "rejected process owner was not retained".to_string(),
                             )
                         })?;
-                        slot.pending_control = Some(crate::control::pending::PendingControl::Kill {
-                            spawn_generation: runtime.spawn_generation,
-                        });
+                        slot.pending_control =
+                            Some(crate::control::pending::PendingControl::Kill {
+                                spawn_generation: runtime.spawn_generation,
+                            });
                         if runtime.process.kill().is_ok() {
                             let generation = runtime.generation;
                             runtime.phase = RuntimePhase::Killing;
@@ -550,10 +545,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                     SupervisorError::Invalid("admitted process owner was not retained".to_string())
                 })?;
                 runtime.phase = phase;
-                runtime.fenced = fenced_recovery || matches!(
-                    recovered_lifecycle_control,
-                    Some(crate::control::pending::PendingControl::Kill { .. })
-                );
+                runtime.fenced = fenced_recovery
+                    || matches!(
+                        recovered_lifecycle_control,
+                        Some(crate::control::pending::PendingControl::Kill { .. })
+                    );
                 if let Some(control) = recovered_lifecycle_control {
                     // A failed Drain or Kill keeps its exact pending signal.
                     // Only the existing ACK path may publish the next phase.

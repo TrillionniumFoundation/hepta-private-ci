@@ -196,11 +196,9 @@ fn publication_failures_retain_the_exact_owner_until_exit() -> Result<()> {
             )?;
             assert!(report.faults.is_empty());
             assert!(
-                crate::durability::with_qualification_fault(
-                    point,
-                    ErrorKind::StorageFull,
-                    || supervisor.start(&fleet.first, command()?, now),
-                )
+                crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                    supervisor.start(&fleet.first, command()?, now)
+                },)
                 .is_err()
             );
             let snapshot = supervisor.snapshot(&fleet.first).expect("retained owner");
@@ -210,10 +208,15 @@ fn publication_failures_retain_the_exact_owner_until_exit() -> Result<()> {
             assert!(supervisor.start(&fleet.first, command()?, now).is_err());
             {
                 let state = state.lock().expect("process state");
-                assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 1));
+                assert_eq!(
+                    (state.spawns, state.adopts, state.polls, state.kills),
+                    (1, 0, 0, 1)
+                );
             }
             assert!(supervisor.tick(now).faults.is_empty());
-            let snapshot = supervisor.snapshot(&fleet.first).expect("same retained owner");
+            let snapshot = supervisor
+                .snapshot(&fleet.first)
+                .expect("same retained owner");
             assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
             let record = fleet.registry.load()?.agents[&fleet.first].clone();
             assert_eq!(record.lifecycle.lifecycle, AgentLifecycle::Failed);
@@ -235,10 +238,16 @@ fn publication_failures_retain_the_exact_owner_until_exit() -> Result<()> {
             state.lock().expect("process state").exited = true;
             assert!(supervisor.tick(now).faults.is_empty());
             assert!(
-                !supervisor.snapshot(&fleet.first).expect("observed exit").active
+                !supervisor
+                    .snapshot(&fleet.first)
+                    .expect("observed exit")
+                    .active
             );
             assert!(
-                !supervisor.snapshot(&fleet.first).expect("no redrive").restart_pending
+                !supervisor
+                    .snapshot(&fleet.first)
+                    .expect("no redrive")
+                    .restart_pending
             );
             assert!(crate::lease::read_lease(record.layout.run_root())?.is_none());
             assert_eq!(state.lock().expect("process state").spawns, 1);
@@ -278,11 +287,16 @@ fn failed_kill_retries_without_discarding_an_unpublished_owner() -> Result<()> {
         || supervisor.tick(now),
     );
     assert_eq!(report.faults.len(), 1);
-    let snapshot = supervisor.snapshot(&fleet.first).expect("same owned process");
+    let snapshot = supervisor
+        .snapshot(&fleet.first)
+        .expect("same owned process");
     assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
     {
         let state = state.lock().expect("process state");
-        assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 2));
+        assert_eq!(
+            (state.spawns, state.adopts, state.polls, state.kills),
+            (1, 0, 0, 2)
+        );
     }
     assert!(supervisor.tick(now).faults.is_empty());
     assert_eq!(state.lock().expect("process state").kills, 2);
@@ -321,22 +335,31 @@ fn retained_failed_launch_rechecks_every_real_publication_ack() -> Result<()> {
             .is_err()
         );
         for _ in 0..2 {
-            let report = crate::durability::with_qualification_fault(
-                point,
-                ErrorKind::StorageFull,
-                || supervisor.tick(now),
-            );
+            let report =
+                crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                    supervisor.tick(now)
+                });
             assert_eq!(report.faults.len(), 1);
-            let snapshot = supervisor.snapshot(&fleet.first).expect("unacknowledged owner");
+            let snapshot = supervisor
+                .snapshot(&fleet.first)
+                .expect("unacknowledged owner");
             assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
             assert!(!snapshot.restart_pending);
             let state = state.lock().expect("process state");
-            assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 1));
+            assert_eq!(
+                (state.spawns, state.adopts, state.polls, state.kills),
+                (1, 0, 0, 1)
+            );
         }
         assert!(supervisor.tick(now).faults.is_empty());
         state.lock().expect("process state").exited = true;
         assert!(supervisor.tick(now).faults.is_empty());
-        assert!(!supervisor.snapshot(&fleet.first).expect("observed exit").active);
+        assert!(
+            !supervisor
+                .snapshot(&fleet.first)
+                .expect("observed exit")
+                .active
+        );
         assert_eq!(state.lock().expect("process state").spawns, 1);
     }
     Ok(())
@@ -367,13 +390,16 @@ fn failed_publication_cannot_replace_foreign_lease_or_lifecycle() -> Result<()> 
         let witness_path = root.join("supervisor-launch-attempt.json");
         let witness_bytes = std::fs::read(&witness_path)?;
         if change_lease {
-            crate::lease::write_lease(root, &ProcessLease {
-                schema_version: PROCESS_LEASE_SCHEMA_VERSION,
-                agent_id: fleet.first.clone(),
-                spawn_generation: record.lifecycle.generation,
-                release_id: ReleaseId::parse("unversioned")?,
-                identity: ProcessIdentity::new(/*system_id*/ 99, "foreign-owner")?,
-            })?;
+            crate::lease::write_lease(
+                root,
+                &ProcessLease {
+                    schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+                    agent_id: fleet.first.clone(),
+                    spawn_generation: record.lifecycle.generation,
+                    release_id: ReleaseId::parse("unversioned")?,
+                    identity: ProcessIdentity::new(/*system_id*/ 99, "foreign-owner")?,
+                },
+            )?;
         } else {
             fleet.registry.compare_and_transition(
                 &fleet.first,
@@ -381,21 +407,35 @@ fn failed_publication_cannot_replace_foreign_lease_or_lifecycle() -> Result<()> 
                 AgentLifecycle::Running,
             )?;
         }
-        let before = fleet.registry.load()?.agents[&fleet.first].lifecycle.clone();
+        let before = fleet.registry.load()?.agents[&fleet.first]
+            .lifecycle
+            .clone();
         let lease = crate::lease::read_lease(root)?;
-        let lease_bytes = lease.as_ref().map(|_| std::fs::read(root.join("supervisor-process.json"))).transpose()?;
+        let lease_bytes = lease
+            .as_ref()
+            .map(|_| std::fs::read(root.join("supervisor-process.json")))
+            .transpose()?;
         assert_eq!(supervisor.tick(now).faults.len(), 1);
         assert_eq!(std::fs::read(witness_path)?, witness_bytes);
-        assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, before);
+        assert_eq!(
+            fleet.registry.load()?.agents[&fleet.first].lifecycle,
+            before
+        );
         assert_eq!(crate::lease::read_lease(root)?, lease);
         assert_eq!(
             lease_bytes,
-            crate::lease::read_lease(root)?.as_ref().map(|_| std::fs::read(root.join("supervisor-process.json"))).transpose()?
+            crate::lease::read_lease(root)?
+                .as_ref()
+                .map(|_| std::fs::read(root.join("supervisor-process.json")))
+                .transpose()?
         );
         let snapshot = supervisor.snapshot(&fleet.first).expect("still retained");
         assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
         let state = state.lock().expect("process state");
-        assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 1));
+        assert_eq!(
+            (state.spawns, state.adopts, state.polls, state.kills),
+            (1, 0, 0, 1)
+        );
     }
     Ok(())
 }
@@ -404,7 +444,11 @@ fn bound_replacement(
     fleet: &TestFleet,
     state: &Arc<Mutex<State>>,
     configuration: &crate::SupervisorConfig,
-) -> Result<(AgentRecord, ProcessLease, crate::restart_budget::RestartBudgetState)> {
+) -> Result<(
+    AgentRecord,
+    ProcessLease,
+    crate::restart_budget::RestartBudgetState,
+)> {
     let before = fleet.registry.load()?.agents[&fleet.first].clone();
     let claim = crate::restart_budget::claim_restart(
         before.layout.run_root(),
@@ -447,33 +491,47 @@ fn bound_replacement(
     };
     crate::process_launch_witness::bind_owner(before.layout.run_root(), &launch, &lease)?;
     drop(spawned.process);
-    Ok((fleet.registry.load()?.agents[&fleet.first].clone(), lease, budget))
+    Ok((
+        fleet.registry.load()?.agents[&fleet.first].clone(),
+        lease,
+        budget,
+    ))
 }
 
 #[test]
 fn failed_replacement_claim_cancellation_requires_real_file_and_parent_ack() -> Result<()> {
-    for point in ["restart_journal.file_sync", "restart_journal.directory_sync"] {
+    for point in [
+        "restart_journal.file_sync",
+        "restart_journal.directory_sync",
+    ] {
         let fleet = TestFleet::new()?;
         let state = Arc::new(Mutex::new(State::default()));
         let configuration = config();
         let (record, lease, mut expected) = bound_replacement(&fleet, &state, &configuration)?;
         let now = Instant::now();
         for _ in 0..2 {
-            let (interrupted, report) = crate::durability::with_qualification_fault(
-                point,
-                ErrorKind::StorageFull,
-                || Supervisor::recover(
-                    fleet.registry.clone(),
-                    Driver(Arc::clone(&state)),
-                    configuration.clone(),
-                    now,
-                ),
-            )?;
+            let (interrupted, report) =
+                crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                    Supervisor::recover(
+                        fleet.registry.clone(),
+                        Driver(Arc::clone(&state)),
+                        configuration.clone(),
+                        now,
+                    )
+                })?;
             assert_eq!(report.faults.len(), 1);
-            assert!(!interrupted.snapshot(&fleet.first).expect("blocked owner").active);
+            assert!(
+                !interrupted
+                    .snapshot(&fleet.first)
+                    .expect("blocked owner")
+                    .active
+            );
             assert_eq!(state.lock().expect("process state").adopts, 0);
             assert_eq!(state.lock().expect("process state").kills, 0);
-            assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, record.lifecycle);
+            assert_eq!(
+                fleet.registry.load()?.agents[&fleet.first].lifecycle,
+                record.lifecycle
+            );
             assert!(
                 crate::process_launch_witness::read(record.layout.run_root())?
                     .expect("durable recovery fence")
@@ -493,19 +551,29 @@ fn failed_replacement_claim_cancellation_requires_real_file_and_parent_ack() -> 
             crate::restart_journal::read_main_restart_budget(record.layout.run_root())?,
             Some(expected.clone())
         );
-        let snapshot = recovered.snapshot(&fleet.first).expect("actual recovered owner");
+        let snapshot = recovered
+            .snapshot(&fleet.first)
+            .expect("actual recovered owner");
         assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
         assert_eq!(snapshot.process_system_id, Some(lease.identity.system_id()));
         assert!(!snapshot.restart_pending);
         state.lock().expect("process state").exited = true;
         assert!(recovered.tick(now).faults.is_empty());
-        assert!(!recovered.snapshot(&fleet.first).expect("retired owner").active);
+        assert!(
+            !recovered
+                .snapshot(&fleet.first)
+                .expect("retired owner")
+                .active
+        );
         assert_eq!(
             crate::restart_journal::read_main_restart_budget(record.layout.run_root())?,
             Some(expected)
         );
         let state = state.lock().expect("process state");
-        assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 1, 1, 1));
+        assert_eq!(
+            (state.spawns, state.adopts, state.polls, state.kills),
+            (1, 1, 1, 1)
+        );
     }
     Ok(())
 }
@@ -518,7 +586,10 @@ fn failed_replacement_cannot_cancel_another_canonical_attempt() -> Result<()> {
     let (record, _, mut foreign) = bound_replacement(&fleet, &state, &configuration)?;
     foreign.attempts += 1;
     crate::restart_journal::write_main_restart_budget(record.layout.run_root(), &foreign)?;
-    let budget_path = record.layout.run_root().join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let budget_path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
     let bytes = std::fs::read(&budget_path)?;
     let (_, report) = Supervisor::recover(
         fleet.registry.clone(),
@@ -528,17 +599,29 @@ fn failed_replacement_cannot_cancel_another_canonical_attempt() -> Result<()> {
     )?;
     assert_eq!(report.faults.len(), 1);
     assert_eq!(std::fs::read(budget_path)?, bytes);
-    assert_eq!(crate::restart_journal::read_main_restart_budget(record.layout.run_root())?, Some(foreign));
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(record.layout.run_root())?,
+        Some(foreign)
+    );
     assert!(crate::lease::read_lease(record.layout.run_root())?.is_none());
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, record.lifecycle);
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        record.lifecycle
+    );
     let state = state.lock().expect("process state");
-    assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 0));
+    assert_eq!(
+        (state.spawns, state.adopts, state.polls, state.kills),
+        (1, 0, 0, 0)
+    );
     Ok(())
 }
 
 #[test]
 fn completed_failed_handoff_recovery_reacknowledges_only_its_owned_claim() -> Result<()> {
-    for point in ["restart_journal.file_sync", "restart_journal.directory_sync"] {
+    for point in [
+        "restart_journal.file_sync",
+        "restart_journal.directory_sync",
+    ] {
         let fleet = TestFleet::new()?;
         let state = Arc::new(Mutex::new(State::default()));
         let configuration = config();
@@ -556,18 +639,22 @@ fn completed_failed_handoff_recovery_reacknowledges_only_its_owned_claim() -> Re
         // through the existing canonical writer, never by editing JSON bytes.
         crate::restart_journal::write_main_restart_budget(root, &original)?;
         let now = Instant::now();
-        let (interrupted, report) = crate::durability::with_qualification_fault(
-            point,
-            ErrorKind::StorageFull,
-            || Supervisor::recover(
-                fleet.registry.clone(),
-                Driver(Arc::clone(&state)),
-                configuration.clone(),
-                now,
-            ),
-        )?;
+        let (interrupted, report) =
+            crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                Supervisor::recover(
+                    fleet.registry.clone(),
+                    Driver(Arc::clone(&state)),
+                    configuration.clone(),
+                    now,
+                )
+            })?;
         assert_eq!(report.faults.len(), 1);
-        assert!(!interrupted.snapshot(&fleet.first).expect("blocked ACK").active);
+        assert!(
+            !interrupted
+                .snapshot(&fleet.first)
+                .expect("blocked ACK")
+                .active
+        );
         assert_eq!(state.lock().expect("process state").adopts, 0);
         assert_eq!(state.lock().expect("process state").kills, 0);
         drop(interrupted);
@@ -581,17 +668,33 @@ fn completed_failed_handoff_recovery_reacknowledges_only_its_owned_claim() -> Re
         assert!(report.faults.is_empty());
         let mut expected = original;
         expected.pending = false;
-        assert_eq!(crate::restart_journal::read_main_restart_budget(root)?, Some(expected.clone()));
-        let snapshot = recovered.snapshot(&fleet.first).expect("same recovered owner");
+        assert_eq!(
+            crate::restart_journal::read_main_restart_budget(root)?,
+            Some(expected.clone())
+        );
+        let snapshot = recovered
+            .snapshot(&fleet.first)
+            .expect("same recovered owner");
         assert!(snapshot.active && snapshot.runtime_fenced && !snapshot.healthy);
         assert_eq!(snapshot.process_system_id, Some(lease.identity.system_id()));
         assert!(!snapshot.restart_pending);
         state.lock().expect("process state").exited = true;
         assert!(recovered.tick(now).faults.is_empty());
-        assert!(!recovered.snapshot(&fleet.first).expect("actual exit").active);
-        assert_eq!(crate::restart_journal::read_main_restart_budget(root)?, Some(expected));
+        assert!(
+            !recovered
+                .snapshot(&fleet.first)
+                .expect("actual exit")
+                .active
+        );
+        assert_eq!(
+            crate::restart_journal::read_main_restart_budget(root)?,
+            Some(expected)
+        );
         let state = state.lock().expect("process state");
-        assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 1, 1, 1));
+        assert_eq!(
+            (state.spawns, state.adopts, state.polls, state.kills),
+            (1, 1, 1, 1)
+        );
     }
     Ok(())
 }
@@ -606,7 +709,8 @@ fn completed_old_fence_cannot_cancel_a_later_lifecycle_or_same_numbered_window()
         let root = record.layout.run_root();
         let bound = crate::process_launch_witness::read(root)?.expect("actual bound owner");
         crate::process_launch_witness::recover_bound_owner(root, &bound, &record.lifecycle)?;
-        let completed = crate::process_launch_witness::read(root)?.expect("completed failed handoff");
+        let completed =
+            crate::process_launch_witness::read(root)?.expect("completed failed handoff");
         assert!(completed.recovery_fenced(&lease));
         let running = fleet.registry.compare_and_transition(
             &fleet.first,
@@ -624,9 +728,13 @@ fn completed_old_fence_cannot_cancel_a_later_lifecycle_or_same_numbered_window()
         crate::lease::validate_lease(&lease, &fleet.first, later.generation, later.lifecycle)?;
         let mut pending = original;
         if new_window {
-            pending.window_started_unix_ms = pending.window_started_unix_ms.checked_add(1)
+            pending.window_started_unix_ms = pending
+                .window_started_unix_ms
+                .checked_add(1)
                 .expect("fixture window fits u64");
-            pending.next_eligible_unix_ms = pending.next_eligible_unix_ms.checked_add(1)
+            pending.next_eligible_unix_ms = pending
+                .next_eligible_unix_ms
+                .checked_add(1)
                 .expect("fixture eligibility fits u64");
         }
         assert_eq!(pending.attempts, 1);
@@ -645,15 +753,26 @@ fn completed_old_fence_cannot_cancel_a_later_lifecycle_or_same_numbered_window()
             Instant::now(),
         )?;
         assert_eq!(report.faults.len(), 1);
-        assert!(!recovered.snapshot(&fleet.first).expect("old owner refused").active);
+        assert!(
+            !recovered
+                .snapshot(&fleet.first)
+                .expect("old owner refused")
+                .active
+        );
         assert_eq!(std::fs::read(budget_path)?, before_budget);
         assert_eq!(std::fs::read(lease_path)?, before_lease);
         assert_eq!(std::fs::read(witness_path)?, before_witness);
-        assert_eq!(crate::restart_journal::read_main_restart_budget(root)?, Some(pending));
+        assert_eq!(
+            crate::restart_journal::read_main_restart_budget(root)?,
+            Some(pending)
+        );
         assert_eq!(crate::lease::read_lease(root)?, Some(lease));
         assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, later);
         let state = state.lock().expect("process state");
-        assert_eq!((state.spawns, state.adopts, state.polls, state.kills), (1, 0, 0, 0));
+        assert_eq!(
+            (state.spawns, state.adopts, state.polls, state.kills),
+            (1, 0, 0, 0)
+        );
     }
     Ok(())
 }
@@ -675,7 +794,12 @@ fn completed_exit_preserves_a_new_same_generation_window_claim() -> Result<()> {
     assert!(supervisor.tick(now).faults.is_empty());
     state.lock().expect("process state").exited = true;
     assert!(supervisor.tick(now).faults.is_empty());
-    assert!(supervisor.snapshot(&fleet.first).expect("queued replacement").restart_pending);
+    assert!(
+        supervisor
+            .snapshot(&fleet.first)
+            .expect("queued replacement")
+            .restart_pending
+    );
     let eligible = now + Duration::from_secs(/*secs*/ 1);
     let failed = crate::durability::with_qualification_fault(
         "process_lease.file_write",
@@ -692,10 +816,15 @@ fn completed_exit_preserves_a_new_same_generation_window_claim() -> Result<()> {
     assert_eq!(record.lifecycle, completed.failed);
     state.lock().expect("process state").exited = true;
     assert!(supervisor.tick(eligible).faults.is_empty());
-    let snapshot = supervisor.snapshot(&fleet.first).expect("settled actual exit");
+    let snapshot = supervisor
+        .snapshot(&fleet.first)
+        .expect("settled actual exit");
     assert!(!snapshot.active && !snapshot.restart_pending);
     assert!(crate::lease::read_lease(root)?.is_none());
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, completed.failed);
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        completed.failed
+    );
 
     // Use the canonical writer to represent an expired, already-consumed window.
     // The public restart entry point must create the new claim itself.
@@ -706,14 +835,19 @@ fn completed_exit_preserves_a_new_same_generation_window_claim() -> Result<()> {
     expired.next_eligible_unix_ms = 1;
     crate::restart_journal::write_main_restart_budget(root, &expired)?;
     supervisor.restart(&fleet.first, eligible)?;
-    let pending = crate::restart_journal::read_main_restart_budget(root)?
-        .expect("new public restart claim");
+    let pending =
+        crate::restart_journal::read_main_restart_budget(root)?.expect("new public restart claim");
     assert_eq!(pending.attempts, completed.restart_attempt);
     assert!(pending.pending);
     assert!(pending.window_started_unix_ms > expired.window_started_unix_ms);
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, completed.failed);
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        completed.failed
+    );
     assert!(crate::lease::read_lease(root)?.is_none());
-    let snapshot = supervisor.snapshot(&fleet.first).expect("new claim before another spawn");
+    let snapshot = supervisor
+        .snapshot(&fleet.first)
+        .expect("new claim before another spawn");
     assert!(!snapshot.active && snapshot.restart_pending);
     assert_eq!(snapshot.restart_attempt, 1);
     let budget_path = root.join(crate::restart_journal::RESTART_JOURNAL_FILE);
@@ -732,15 +866,26 @@ fn completed_exit_preserves_a_new_same_generation_window_claim() -> Result<()> {
         eligible,
     )?;
     assert!(report.faults.is_empty());
-    let snapshot = recovered.snapshot(&fleet.first).expect("same new pending claim");
+    let snapshot = recovered
+        .snapshot(&fleet.first)
+        .expect("same new pending claim");
     assert!(!snapshot.active && snapshot.restart_pending);
     assert_eq!(snapshot.restart_attempt, 1);
-    assert_eq!(crate::restart_journal::read_main_restart_budget(root)?, Some(pending));
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(root)?,
+        Some(pending)
+    );
     assert_eq!(std::fs::read(budget_path)?, before_budget);
     assert_eq!(std::fs::read(witness_path)?, before_witness);
     assert!(crate::lease::read_lease(root)?.is_none());
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, completed.failed);
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        completed.failed
+    );
     let state = state.lock().expect("process state");
-    assert_eq!((state.spawns, state.adopts, state.polls, state.kills), before_process);
+    assert_eq!(
+        (state.spawns, state.adopts, state.polls, state.kills),
+        before_process
+    );
     Ok(())
 }

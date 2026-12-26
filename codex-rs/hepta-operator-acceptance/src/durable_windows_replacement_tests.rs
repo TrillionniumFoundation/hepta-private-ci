@@ -30,7 +30,12 @@ fn retained_replacement_keeps_the_original_file_identity() -> Result<(), Accepta
     assert_eq!(after.file_index(), before.file_index());
     assert_eq!(after.number_of_links(), 1);
     let snapshot = super::FileSnapshot::capture(&original, "retained published replacement")?;
-    super::verify_unchanged(&original, &target, &snapshot, "retained published replacement")?;
+    super::verify_unchanged(
+        &original,
+        &target,
+        &snapshot,
+        "retained published replacement",
+    )?;
     Ok(())
 }
 

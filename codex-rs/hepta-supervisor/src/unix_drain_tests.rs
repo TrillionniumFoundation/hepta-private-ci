@@ -21,11 +21,11 @@ use codex_hepta_fleet::AgentLifecycle;
 
 use super::AgentHealthProbeIdentity;
 use super::DrainIoError;
+use super::control_io;
 use super::drain_io_error;
 use super::finish_control_request;
 use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
-use super::control_io;
 use super::read_agent_drain_frame;
 use crate::ProcessDriverError;
 
@@ -54,7 +54,8 @@ fn exchange(
         BufReader::new(&mut stream).read_line(&mut request)?;
         stream.write_all(&bytes)
     });
-    let observed = query_agent_drain_once(identity, /*reference*/ None, /*request_id*/ 17);
+    let observed =
+        query_agent_drain_once(identity, /*reference*/ None, /*request_id*/ 17);
     let completion = server
         .join()
         .map_err(|_| std::io::Error::other("test server panic"))?;
@@ -90,9 +91,13 @@ fn frame(response: &AgentdResponse) -> TestResult<Vec<u8>> {
 fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(!query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 17)?);
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 17
+    )?);
     assert!(!exchange(&identity, Vec::new())??);
-    assert!(!query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 18)?);
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 18
+    )?);
     Ok(())
 }
 

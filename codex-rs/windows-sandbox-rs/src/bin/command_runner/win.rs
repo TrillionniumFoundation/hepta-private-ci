@@ -71,7 +71,6 @@ const TERMINATION_WAIT_MS: u32 = 5_000;
 #[path = "win_boundary_tests.rs"]
 mod boundary_tests;
 
-
 /// Small RAII wrapper for raw Win32 handles.
 ///
 /// The elevated runner has a few early-return paths where we acquire a token, job, or pipe
@@ -167,7 +166,9 @@ fn effective_cwd(req_cwd: &Path, log_dir: Option<&Path>) -> PathBuf {
     }
 }
 
-fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess<UnqualifiedFilesystemPreparation>> {
+fn spawn_ipc_process(
+    req: &SpawnRequest,
+) -> Result<IpcSpawnedProcess<UnqualifiedFilesystemPreparation>> {
     require_qualified_windows_filesystem()?;
     let log_dir = req.codex_home.clone();
     hide_current_user_profile_dir(req.codex_home.as_path());
@@ -426,7 +427,12 @@ pub fn main() -> Result<()> {
             return Err(err);
         }
     };
-    let exit_code =
-        lifecycle::run_spawned(req.tty, req.timeout_ms, pipe_read, pipe_write, &mut ipc_spawn)?;
+    let exit_code = lifecycle::run_spawned(
+        req.tty,
+        req.timeout_ms,
+        pipe_read,
+        pipe_write,
+        &mut ipc_spawn,
+    )?;
     std::process::exit(exit_code);
 }
