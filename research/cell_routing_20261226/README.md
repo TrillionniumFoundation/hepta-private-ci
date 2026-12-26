@@ -64,4 +64,4 @@
 
 本目录仅发布代码、汇总和复核依据，不分发原始轨迹、权重、设备标识或凭据。每项实测都在对应页给出复算命令。端侧语料来自[固定版本的公开模拟](ROUND1.md)。同一任务用于多轮诊断后，不能再充作独立挑战。
 
-[撤回与编辑顺序](EDIT_MEMORY.md) · [三包定向复测](NATIVE_WORKSPACE.md#全部包的定向复测)在单独延长一项观察上限后通过 527/527。[Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/251372722f04c186dfa60707a779b1df952bae07/qualification/cell-routing-20261226/EDIT_GAME.md)证明对任一组统一非负错误价格，均有已有方案超过硬编辑，要求价格不全为零。
+[逐段撤回](PROPAGATE.md) · [撤回与编辑顺序](EDIT_MEMORY.md) · [三包定向复测](NATIVE_WORKSPACE.md#全部包的定向复测)在单独延长一项观察上限后通过 527/527。[Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/251372722f04c186dfa60707a779b1df952bae07/qualification/cell-routing-20261226/EDIT_GAME.md)证明对任一组统一非负错误价格，均有已有方案超过硬编辑，要求价格不全为零。
