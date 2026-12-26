@@ -194,6 +194,12 @@ impl LearningArtifactOwnerHost {
                 self.reconcile_acknowledged_publication(&recovered.checkpoint)?;
             }
         }
+        for checkpoint in revocation_records::latest(&self.root)? {
+            if checkpoint.phase == revocation_records::Phase::Acknowledged {
+                revocation_records::validate_durable_binding(&self.store_reader(), &checkpoint)?;
+                revocation_records::sync_acknowledgement(&self.root, &checkpoint)?;
+            }
+        }
         Ok(())
     }
 }

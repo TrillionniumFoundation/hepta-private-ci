@@ -17,6 +17,7 @@ mod cell_parameter_bundle_owner;
 mod cell_parameter_bytes;
 mod cell_parameter_bundle_wire;
 mod closure_v2;
+mod manifest_provenance;
 mod dataset_revocation;
 mod durability;
 mod durable_definition;
@@ -263,6 +264,7 @@ pub use owner_host::ArtifactCurrentClosureWithdrawalV1;
 pub use owner_host::ArtifactHeadSigningConfigV1;
 pub use owner_host::ArtifactOwnerCurrentReaderV1;
 pub use owner_host::ArtifactOwnerHostError;
+pub use owner_host::DatasetRevocationPublicationReceiptV1;
 pub use owner_host::ArtifactOwnerPublicationCheckpointV1;
 #[cfg(target_os = "linux")]
 pub use owner_host::ArtifactOwnerReadErrorV1;

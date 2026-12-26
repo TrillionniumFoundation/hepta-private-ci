@@ -35,7 +35,12 @@ impl LearningArtifactOwnerHost {
         if self.retirement_record(operation)?.is_some() {
             return Err(ArtifactOwnerHostError::PublicationRetired);
         }
-        self.require_unclosed_operation(operation)
+        self.require_unclosed_operation(operation)?;
+        self.require_no_pending_dataset_revocation()?;
+        if self.dataset_revocation_checkpoint_exists(operation)? {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
+        Ok(())
     }
 
     pub(crate) fn retire_unpublished_after_withdrawal(

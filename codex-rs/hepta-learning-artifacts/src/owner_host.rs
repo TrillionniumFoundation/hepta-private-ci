@@ -155,6 +155,17 @@ const CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-CHECKPOINT-V1";
 const REVOCATION_CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-REVOCATION-CHECKPOINT-V2";
 #[path = "owner_revocation_host.rs"]
 mod revocation;
+#[path = "owner_manifest_provenance.rs"]
+mod manifest_provenance;
+#[path = "owner_revocation.rs"]
+mod dataset_revocation;
+#[path = "owner_revocation_records.rs"]
+mod revocation_records;
+pub use revocation_records::DatasetRevocationPublicationReceiptV1;
+
+#[cfg(test)]
+#[path = "owner_manifest_provenance_tests.rs"]
+mod manifest_provenance_tests;
 pub use revocation::ArtifactRevocationBindingV2;
 const CURRENT_HEAD_MAGIC: &str = "HEPTA-ARTIFACT-CURRENT-HEAD-V1";
 
@@ -808,6 +819,7 @@ impl LearningArtifactOwnerHost {
             self.require_state_change_transaction(transaction, now)?;
             Self::require_suffix_registry_binding(transaction, registry)?;
         }
+        self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -1076,6 +1088,14 @@ impl LearningArtifactOwnerHost {
                 Some(_) => {}
                 None => matched = Some(receipt),
             }
+        }
+        if let Some(receipt) =
+            revocation_records::registry_receipt(&self.root, head_digest, /*current*/ None)?
+        {
+            if matched.is_some_and(|existing| existing != receipt) {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            matched = Some(receipt);
         }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
         self.read_durable_registry(receipt)
@@ -1805,6 +1825,12 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    DatasetRevocationRecoveryRequired(StableId),
+    DatasetRevocationNoticeMismatch,
+    DatasetRevocationNoChange,
+    DatasetRevocation(crate::DatasetRevocationError),
+    ManifestProvenanceMissing,
+    ManifestProvenanceMismatch,
     ParameterShards(crate::PftParameterShardErrorV1),
     ShardedPayloadRequired,
     LegacyShardedCheckpoint,

@@ -72,6 +72,13 @@ impl CurrentObservationFenceV1 {
 }
 
 impl CurrentObservationGuardV1 {
+    pub(super) fn require_owner_root(&self, root: &Path) -> Result<(), ArtifactOwnerHostError> {
+        if self.root != root {
+            return Err(ArtifactOwnerHostError::CurrentObservationFence);
+        }
+        self.validate()
+    }
+
     pub(crate) fn validate(&self) -> Result<(), ArtifactOwnerHostError> {
         validate_pinned(&self.root, &self.file)
     }
@@ -94,6 +101,13 @@ impl CurrentObservationGuardV1 {
                 return Err(ArtifactOwnerHostError::CurrentObservationUnsettled);
             }
             acknowledgement::sync_acknowledgement(&self.root, &recovered.checkpoint)?;
+        }
+        for checkpoint in revocation_records::latest(&self.root)? {
+            if checkpoint.phase != revocation_records::Phase::Acknowledged {
+                return Err(ArtifactOwnerHostError::CurrentObservationUnsettled);
+            }
+            revocation_records::validate_durable_binding(store, &checkpoint)?;
+            revocation_records::sync_acknowledgement(&self.root, &checkpoint)?;
         }
         self.validate()
     }

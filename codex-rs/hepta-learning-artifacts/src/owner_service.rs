@@ -71,6 +71,8 @@ pub use status::LearningArtifactPublicationStatusV1;
 
 #[path = "owner_revocation_service.rs"]
 mod revocation;
+#[path = "owner_service_revocation.rs"]
+mod dataset_revocation;
 pub use revocation::ArtifactRevocationReceiptV1;
 pub use revocation::LearningArtifactRevokeRequestV1;
 
@@ -335,12 +337,15 @@ impl LearningArtifactOwnerService {
             config.storage_binding,
             config.now,
         )?;
+        let mut recovery: Vec<_> = recovery
+            .into_iter()
+            .map(|checkpoint| checkpoint.operation_id)
+            .collect();
+        recovery.extend(host.pending_dataset_revocations()?);
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
+        let recovery_required = recovery.into_iter().next();
         host.persist_withdrawal_floor(&config.withdrawal_registry, config.storage_binding)?;
         let controls = controls::OwnerDurableControls::open(
             &config.root,
