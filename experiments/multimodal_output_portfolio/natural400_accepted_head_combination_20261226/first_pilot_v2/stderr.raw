@@ -1,0 +1,32 @@
+combination cleanup: {'stage': 'bank_postcheck', 'error': "RuntimeError('Cooperative or failed-storage boundary before next operation')"}
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/run_combined_pilot.py", line 164, in main
+    outcome=modules["nmx_study"].run(text_owner=owner,image_owner=image_owner,restored_C=recovered,
+        text_loader=selected_loader,image_loader=image_loader,bank_root=args.bank_root,adapter=adapter,meter=meter)
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/nmx_study.py", line 116, in run
+    raise primary.with_traceback(tb)
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/nmx_study.py", line 59, in run
+    references=meter.call("combined_references",after_generated,text_loader,image_loader,
+        initial,candidate,batch,restored_C,combined)
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/nobj_support.py", line 25, in call
+    value=super().call(label,function,*args,**kwargs)
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_meter.py", line 52, in call
+    self.store.capture(request,{"args":args,"kwargs":kwargs},
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       completed_call={**meta,"role":"before_actual_call"})
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_retention.py", line 213, in capture
+    root = walk(value)
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_retention.py", line 197, in walk
+    row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)]
+                                                          ~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_retention.py", line 200, in walk
+    row = {"kind": type(x).__name__, "items": [walk(v, depth + 1) for v in x]}
+                                               ~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_retention.py", line 206, in walk
+    "fields": [[k, walk(v, depth + 1)] for k, v in values.items()]}
+                   ~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2/source/n4_retention.py", line 209, in walk
+    raise TypeError("Unsupported returned value type: " + str(type(x)))
+TypeError: Unsupported returned value type: <class 'pathlib.PosixPath'>
+
