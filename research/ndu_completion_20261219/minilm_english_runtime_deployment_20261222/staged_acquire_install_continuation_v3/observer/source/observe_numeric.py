@@ -89,3 +89,113 @@ def main(auth, auth_pin, freeze, freeze_pin, bootstrap):
         NEED(encoder.session.get_providers() == ["CPUExecutionProvider"],
              "only_CPU_session_selected")
         options = encoder.session.get_session_options()
+        NEED(options.intra_op_num_threads == 1 and options.inter_op_num_threads == 1,
+             "actual_original_session_thread_options")
+        state["encoder"] = {"identity": encoder.identity, "digest": encoder.digest,
+                            "load_seconds": encoder.load_seconds, "base_bytes": encoder.base_bytes,
+                            "native_batch": 1, "intra_op_num_threads": 1, "inter_op_num_threads": 1}
+        state["available_providers"] = ort.get_available_providers()
+        state["module_origins"] = origins
+        before = epoch.snapshot("before")
+        after = epoch.snapshot("after")
+        NEED(before["complete"] and after["complete"] and encoder.calls == 0
+             and encoder.seconds == 0.0, "two_complete_stable_loaded_snapshots_without_forward")
+        files = {path: row["pin"] for path, row in before["files"].items()
+                 if SOURCE not in Path(path).parents and Path(path) != SOURCE}
+        NEED(1 <= len(files) and len(files) + 26 <= 2048
+             and files[str(locations["python"])] == support.PYTHON_PIN,
+             "candidate_catalog_leaves_original_26_local_source_slots")
+        state["candidate_binding"] = {
+            "schema": "hepta.minilm.inputs-and-current-epoch.v1", "actual": False,
+            "model_directory": str(locations["model"]),
+            "model_files": {name: row["pin"] for name, row in state["model_before"].items()},
+            "cpu_capabilities": state["cpu_before"]["capabilities"],
+            "runtime": {"schema": "hepta.minilm.current-runtime-binding.v1", "actual": False,
+                "python": {"executable": sys.executable, "prefix": sys.prefix,
+                           "exec_prefix": sys.exec_prefix, "version": sys.version},
+                "site": str(locations["site"]),
+                "allowed_roots": [str(locations["venv"]), "/usr/lib", "/usr/bin",
+                    str(support.QUALIFICATION_ROOT / "source_v1"),
+                    str(support.QUALIFICATION_ROOT / "checkout_v1")],
+                "files": dict(sorted(files.items())), "critical": sorted(
+                    set([sys.executable] + list(origins.values()))),
+                "aliases": {}, "versions": dict(support.VERSIONS),
+                "available_providers": list(state["available_providers"]), "module_origins": origins},
+            "observation_H": None, "observation_record_pin": None,
+            "scope": "Observed loaded files only; Root must review and bind actual H before admission. "
+                     "The two fixed qualification source roots are future source policy paths, "
+                     "rechecked at use. Unknown lazy files still fail the unchanged epoch gates."}
+        state["observation_complete"] = True
+    except BaseException as exc:
+        state["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+    finally:
+        if made:
+            tasks = [
+                ("source_after", lambda: support.source_snapshot(freeze, freeze_pin, final),
+                 state["source_before"]),
+                ("deployment_after", lambda: support.proof_inputs(auth, final)[1],
+                 state["deployment_before"])]
+            if locations is not None and model_source is not None:
+                tasks.append(("model_after", lambda: support.model_snapshot(
+                    locations["model"], model_source, model_pin, final), state["model_before"]))
+            for field, function, expected in tasks:
+                if expected is None:
+                    continue
+                try:
+                    state[field] = function()
+                    NEED(state[field] == expected, "full_input_after_identity:" + field)
+                except BaseException as exc:
+                    state["cleanup_errors"].append({"role": field,
+                        "type": type(exc).__name__, "message": str(exc)})
+            try:
+                state["cpu_after"] = support.cpu_snapshot(final)
+                if state["cpu_before"] is not None:
+                    NEED(state["cpu_after"]["capabilities"] == state["cpu_before"]["capabilities"],
+                         "same_CPU_capabilities_after_load")
+                state["threads_after"] = support.task_snapshot(final)
+                NEED(not os.path.lexists(OUTPUT / "pycache"), "no_bytecode_written")
+                if encoder is not None:
+                    NEED(encoder.calls == 0 and encoder.seconds == 0.0,
+                         "original_encoder_counter_still_zero")
+            except BaseException as exc:
+                state["cleanup_errors"].append({"role": "final_runtime_observation",
+                    "type": type(exc).__name__, "message": str(exc)})
+    state["python_cleanup"] = list(io.CLEANUP)
+    state["observation_complete"] = bool(state["observation_complete"]
+        and state["first_error"] is None and not state["cleanup_errors"] and not io.CLEANUP)
+    state["elapsed_ns_before_outputs"] = int((time.monotonic() - started) * 1e9)
+    late = None
+    if made:
+        try:
+            if state["epoch"] is not None:
+                observed = support.put(OUTPUT / "LOADED_EPOCH.json", state["epoch"], final, 16 << 20)
+                outputs["LOADED_EPOCH.json"] = observed["pin"]
+                state["epoch"] = {"pin": observed["pin"],
+                    "complete": bool(epoch.obs["snapshots"].get("after", {}).get("complete")),
+                    "historical_epoch_reused": False}
+            if state["candidate_binding"] is not None:
+                observed = support.put(OUTPUT / "NUMERIC_BINDING.candidate.json",
+                                       state["candidate_binding"], final, 4 << 20)
+                outputs["NUMERIC_BINDING.candidate.json"] = observed["pin"]
+                state["candidate_binding"] = {"pin": observed["pin"], "actual": False}
+            state["IO_before_result"] = dict(io.IO)
+            observed = support.put(OUTPUT / "RESULT.json", state, final, 4 << 20)
+            outputs["RESULT.json"] = observed["pin"]
+            support.put(OUTPUT / "OUTPUT_MANIFEST.json", {
+                "schema": "hepta.minilm.runtime-observation-child-manifest.v1",
+                "files": outputs}, final, 65536)
+            NEED(not io.CLEANUP, "final_numeric_output_close_gate")
+        except BaseException as exc:
+            late = {"type": type(exc).__name__, "message": str(exc)}
+    complete = bool(made and state["observation_complete"] and late is None and not io.CLEANUP)
+    summary = {"observation_complete": complete, "numeric_epoch_admitted": False,
+               "first_error": state["first_error"], "late_output_error": late,
+               "cleanup_errors": state["cleanup_errors"], "python_cleanup": list(io.CLEANUP),
+               "constructor_attempts": state["constructor_attempts"],
+               "constructor_returns": state["constructor_returns"],
+               "forward_attempts": 0, "forward_returns": 0, "IO_final": dict(io.IO)}
+    raw = support.canonical(summary)
+    NEED(len(raw) <= 65536, "bounded_numeric_terminal_summary")
+    sys.stdout.buffer.write(raw)
+    sys.stdout.buffer.flush()
+    return 0 if complete else 1
