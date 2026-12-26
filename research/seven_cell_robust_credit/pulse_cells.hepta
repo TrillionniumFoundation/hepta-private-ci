@@ -1,0 +1,77 @@
+hia-asm.v1 hepta.hia.program.v8 bounded_credit
+exports(pulse_issue,pulse_step,pulse_resolve)
+fn pulse_issue(residue:u64,shifted:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(residue:u64,shifted:u64,scale:u64)
+  zero:u64 = const() {"value":0}
+  width:u64 = const() {"value":2176}
+  maximum:u64 = const() {"value":2047}
+  a:bool = compare.lt(residue,width)
+  b:bool = compare.le(shifted,width)
+  c:bool = compare.gt(scale,zero)
+  d:bool = compare.le(scale,maximum)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok emit(residue,shifted,scale,width) invalid()
+block emit(r:u64,x:u64,k:u64,w:u64)
+  base:u64 = const() {"value":4096}
+  increase:u64 = int.mul.checked(x,k)
+  raw:u64 = int.add.checked(increase,r)
+  ordinal:u64 = int.div.checked(raw,w)
+  whole:u64 = int.mul.checked(ordinal,w)
+  rem:u64 = int.sub.checked(raw,whole)
+  upper:u64 = int.mul.checked(ordinal,base)
+  tag:u64 = int.add.checked(upper,rem)
+  ret(tag)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn pulse_step(prev:u64,ordinal:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(prev:u64,ordinal:u64,scale:u64)
+  zero:u64 = const() {"value":0}
+  maximum:u64 = const() {"value":2047}
+  bound:u64 = const() {"value":2251799813685248}
+  a:bool = compare.le(prev,bound)
+  b:bool = compare.le(ordinal,scale)
+  c:bool = compare.gt(scale,zero)
+  d:bool = compare.le(scale,maximum)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok add(prev,ordinal,scale,bound) invalid()
+block add(y:u64,j:u64,k:u64,cap:u64)
+  twice:u64 = int.add.checked(j,j)
+  top:u64 = int.add.checked(y,twice)
+  low:bool = compare.ge(top,k)
+  high:u64 = int.add.checked(cap,k)
+  fits:bool = compare.le(top,high)
+  valid:bool = bool.and(low,fits)
+  branch valid diff(top,k) invalid()
+block diff(hi:u64,lo:u64)
+  delta:u64 = int.sub.checked(hi,lo)
+  ret(delta)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn pulse_resolve(estimate:u64) -> (u64) effects(trap) entry(entry)
+block entry(estimate:u64)
+  limit:u64 = const() {"value":2251799813685248}
+  valid:bool = compare.le(estimate,limit)
+  branch valid decide(estimate) invalid()
+block decide(y:u64)
+  center:u64 = const() {"value":1125899906842624}
+  top:u64 = const() {"value":1125899906842625}
+  no:bool = compare.lt(y,center)
+  yes:bool = compare.gt(y,top)
+  ask:u64 = const() {"value":2}
+  flip:u64 = const() {"value":1}
+  hold:u64 = const() {"value":0}
+  first:u64 = select(no,hold,ask)
+  result:u64 = select(yes,flip,first)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
