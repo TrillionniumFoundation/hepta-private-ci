@@ -1400,7 +1400,11 @@ fn verify_original_supervisor_checkpoint_v1(
         || checkpoint.receipt_digest != checkpoint.content_digest_v1()?
     {
         return Err(CellSplitObserverJoinErrorV1::Invalid(
-            "signed original Supervisor checkpoint is not a canonical terminal journal record",
+            if checkpoint.phase != "retired" {
+                "signed original Supervisor checkpoint is not a terminal handoff"
+            } else {
+                "signed original Supervisor checkpoint is not a canonical terminal journal record"
+            },
         ));
     }
     Ok(())
