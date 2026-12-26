@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.native26.root-source-review.v1",
+  "source_index": "597a6ac073aef211d68332abad2b64ea3060d5d1",
+  "full_source_payloads": 20,
+  "full_source_bytes": 318415,
+  "whole_pins_verified": true,
+  "root_reviewed": [
+    "19 parent adaptation hunks, complete protocol, source map, request and authority, budgets",
+    "Root exact forward/reverse reconstruction of all three changed runtime files",
+    "Independent report and exact test/candidate hooks joins"
+  ],
+  "patches": [
+    {
+      "parent": "run_native35.py",
+      "target": "run_native26.py",
+      "patch": "ENTRY_DELTA.patch",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "hunks": 13,
+      "added": 252,
+      "deleted": 198
+    },
+    {
+      "parent": "native35_install.py",
+      "target": "native26_install.py",
+      "patch": "INSTALLER_DELTA.patch",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "hunks": 3,
+      "added": 98,
+      "deleted": 92
+    },
+    {
+      "parent": "native35_tests.py",
+      "target": "native26_tests.py",
+      "patch": "TEST_HARNESS_DELTA.patch",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "hunks": 3,
+      "added": 130,
+      "deleted": 267
+    }
+  ],
+  "independent_review_index": "0daf83c17268e7a319825e430595472663118581",
+  "observed_unit29_actual": {
+    "schema": "hepta.native35.unit29.root-acceptance.v1",
+    "H": {
+      "job_id": "1a2afc355e6-d253-2aa9d",
+      "request_digest": "07290c12b2e4aec53dee6f1545219b1da26b6982c2c1ae93b329c11bb463a3f3",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "result": {
+      "bytes": 1755097,
+      "sha256": "e35cad1d057d8b8df6721dda944f312e286c8b9df6bf793c430b278c21966068"
+    },
+    "source_tree": {
+      "bytes": 1788354,
+      "sha256": "733e7c83579c490bc589dd2b8a2f1024b59db03d7da0559bf89d7bcbaafa0a60"
+    },
+    "source_freeze_sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+    "passed": true,
+    "passed_cases": 29,
+    "groups": [
+      {
+        "group": "infer_core4",
+        "count": 4,
+        "original_stdout_names_equal": true
+      },
+      {
+        "group": "ndu_continuation8",
+        "count": 8,
+        "original_stdout_names_equal": true
+      },
+      {
+        "group": "worker_binding13",
+        "count": 13,
+        "original_stdout_names_equal": true
+      },
+      {
+        "group": "worker_opt_in4",
+        "count": 4,
+        "original_stdout_names_equal": true
+      }
+    ],
+    "commands": 9,
+    "actual_Cargo_calls": 1,
+    "all_original_owner_receipts_equal": true,
+    "actual_compiler_json_artifact_rows_equal": true,
+    "full_compiler_before_after_equal": true,
+    "source_and_external_inputs_before_after_equal": true,
+    "complete_tree_files": 10494,
+    "complete_tree_bytes": 110737433,
+    "full_output_files": 50,
+    "full_output_bytes": 5687093,
+    "whole_file_hashes_verified": true,
+    "install_writes": 1,
+    "wall_seconds_before_result": 892.053975657,
+    "CLI6_passed": null,
+    "old_failures_preserved": true,
