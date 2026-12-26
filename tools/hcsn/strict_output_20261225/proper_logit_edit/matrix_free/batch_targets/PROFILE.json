@@ -1,0 +1,506 @@
+{
+  "schema": "hcsn.batch-targets.profile-results.v1",
+  "protocol_sha256": "b63b0c9bcf9a3c7463af503bda92fb7548c34f2465ad8abfb6908f4101d2c58c",
+  "source_sha256": "53ff80d934c6f69d7f203b7edec8cd55ba266dd8bb9ad65daa5400b73bd06f7d",
+  "records": [
+    {
+      "speaker": 11,
+      "support_n": 400,
+      "clocks": {
+        "construct": {
+          "seconds": [
+            0.006849121999948693,
+            0.006285403000219958,
+            0.005820749000122305,
+            0.005661476000568655,
+            0.10452658600024733,
+            0.0072325350001847255,
+            0.0071984559999691555
+          ],
+          "median_seconds": 0.006849121999948693
+        },
+        "project": {
+          "seconds": [
+            0.025635309000790585,
+            0.023670670000683458,
+            0.026113079999959155,
+            0.025417199000003166,
+            0.02410279499963508,
+            0.024800850999781687,
+            0.024269960999845352
+          ],
+          "median_seconds": 0.024800850999781687
+        },
+        "linear": {
+          "seconds": [
+            0.01833894900028099,
+            0.016362712999580253,
+            0.01857901099992887,
+            0.015186763999736286,
+            0.014639758000157599,
+            0.016968914000244695,
+            0.01743303700004617
+          ],
+          "median_seconds": 0.016968914000244695
+        },
+        "check": {
+          "seconds": [
+            0.0029556669996964047,
+            0.002985460999298084,
+            0.003582287999961409,
+            0.002811875999213953,
+            0.002743815000030736,
+            0.002689824999833945,
+            0.0031328469995060004
+          ],
+          "median_seconds": 0.0029556669996964047
+        }
+      }
+    },
+    {
+      "speaker": 4,
+      "support_n": 400,
+      "clocks": {
+        "construct": {
+          "seconds": [
+            0.004708694999862928,
+            0.0045507320000979234,
+            0.004439238000486512,
+            0.004342595999332843,
+            0.004381484000077762,
+            0.0041940179999073735,
+            0.004232473999763897
+          ],
+          "median_seconds": 0.004381484000077762
+        },
+        "project": {
+          "seconds": [
+            0.024477525999827776,
+            0.024721003999729874,
+            0.025869282999337884,
+            0.030862890999742376,
+            0.031801375999748416,
+            0.022406109999792534,
+            0.02267167099944345
+          ],
+          "median_seconds": 0.024721003999729874
+        },
+        "linear": {
+          "seconds": [
+            0.015866081999774906,
+            0.013024453999605612,
+            0.0130948369996986,
+            0.013023071000134223,
+            0.012845731000197702,
+            0.012686767000559485,
+            0.01303380700028356
+          ],
+          "median_seconds": 0.013024453999605612
+        },
+        "check": {
+          "seconds": [
+            0.002775652000309492,
+            0.0028616079998755595,
+            0.0027926570001000073,
+            0.0027988060001007398,
+            0.0027875689993379638,
+            0.002791303999401862,
+            0.0027898429998458596
+          ],
+          "median_seconds": 0.002791303999401862
+        }
+      }
+    },
+    {
+      "speaker": 5,
+      "support_n": 400,
+      "clocks": {
+        "construct": {
+          "seconds": [
+            0.004184094000265759,
+            0.004215240000121412,
+            0.005293555999742239,
+            0.004311421999773302,
+            0.0041598979996706476,
+            0.004667455000344489,
+            0.005120091999742726
+          ],
+          "median_seconds": 0.004311421999773302
+        },
+        "project": {
+          "seconds": [
+            0.022306268000647833,
+            0.02682024299974728,
+            0.026423375999911514,
+            0.02523804099928384,
+            0.023792404999767314,
+            0.02524235700002464,
+            0.02554701600001863
+          ],
+          "median_seconds": 0.02524235700002464
+        },
+        "linear": {
+          "seconds": [
+            0.013990639000439842,
+            0.013540395999370958,
+            0.014600445000723994,
+            0.01633446499999991,
+            0.01353582899992034,
+            0.014739499999450345,
+            0.01417366699934064
+          ],
+          "median_seconds": 0.01417366699934064
+        },
+        "check": {
+          "seconds": [
+            0.002943229000266001,
+            0.002925492999565904,
+            0.003778726999371429,
+            0.0028485100001489627,
+            0.002900706999753311,
+            0.0028144899997641915,
+            0.002702865000173915
+          ],
+          "median_seconds": 0.002900706999753311
+        }
+      }
+    }
+  ],
+  "cprofile": {
+    "project": "         299822 function calls (298222 primitive calls) in 0.070 seconds\n\n   Ordered by: cumulative time\n   List reduced from 47 to 24 due to restriction <24>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.070    0.070 profile_targets.py:41(<lambda>)\n        1    0.000    0.000    0.070    0.070 domains.py:16(project)\n        1    0.001    0.001    0.070    0.070 target_domain.py:40(project)\n      400    0.008    0.000    0.060    0.000 polytope.py:73(project)\n     2914    0.010    0.000    0.027    0.000 polytope.py:100(response)\n    41147    0.009    0.000    0.019    0.000 polytope.py:12(_clip)\n44355/42755    0.010    0.000    0.018    0.000 {built-in method builtins.max}\n      800    0.002    0.000    0.018    0.000 polytope.py:49(check)\n     1200    0.003    0.000    0.010    0.000 polytope.py:16(_vector)\n     1600    0.003    0.000    0.009    0.000 {built-in method builtins.all}\n        1    0.000    0.000    0.008    0.008 target_domain.py:54(check)\n      401    0.000    0.000    0.008    0.000 target_domain.py:56(<genexpr>)\n    41147    0.005    0.000    0.005    0.000 {built-in method builtins.min}\n    25200    0.003    0.000    0.005    0.000 polytope.py:20(<genexpr>)\n    33146    0.003    0.000    0.003    0.000 {method 'append' of 'list' objects}\n      400    0.001    0.000    0.003    0.000 polytope.py:61(_repair_a)\n     9232    0.001    0.000    0.002    0.000 polytope.py:119(<genexpr>)\n     8800    0.001    0.000    0.002    0.000 polytope.py:55(<genexpr>)\n    32832    0.002    0.000    0.002    0.000 {built-in method math.isfinite}\n    16800    0.002    0.000    0.002    0.000 polytope.py:54(<genexpr>)\n    16800    0.001    0.000    0.001    0.000 polytope.py:53(<genexpr>)\n    12800    0.001    0.000    0.001    0.000 {built-in method builtins.abs}\n     3721    0.001    0.000    0.001    0.000 {built-in method math.fsum}\n        4    0.001    0.000    0.001    0.000 {built-in method numpy.array}\n\n\n",
+    "linear": "         187735 function calls (186135 primitive calls) in 0.043 seconds\n\n   Ordered by: cumulative time\n   List reduced from 46 to 24 due to restriction <24>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.043    0.043 profile_targets.py:42(<lambda>)\n        1    0.000    0.000    0.043    0.043 domains.py:19(linear)\n        1    0.001    0.001    0.043    0.043 target_domain.py:47(linear)\n      400    0.008    0.000    0.032    0.000 polytope.py:148(linear)\n      800    0.002    0.000    0.018    0.000 polytope.py:49(check)\n23201/21601    0.007    0.000    0.017    0.000 {built-in method builtins.max}\n     1200    0.003    0.000    0.010    0.000 polytope.py:16(_vector)\n        1    0.000    0.000    0.009    0.009 target_domain.py:54(check)\n      401    0.000    0.000    0.009    0.000 target_domain.py:56(<genexpr>)\n     1600    0.003    0.000    0.009    0.000 {built-in method builtins.all}\n    25200    0.003    0.000    0.005    0.000 polytope.py:20(<genexpr>)\n     8000    0.002    0.000    0.004    0.000 polytope.py:12(_clip)\n      400    0.001    0.000    0.003    0.000 polytope.py:61(_repair_a)\n    20000    0.002    0.000    0.002    0.000 {built-in method builtins.min}\n     8800    0.002    0.000    0.002    0.000 polytope.py:55(<genexpr>)\n    32000    0.002    0.000    0.002    0.000 {built-in method math.isfinite}\n     8400    0.001    0.000    0.002    0.000 polytope.py:157(<genexpr>)\n    16800    0.002    0.000    0.002    0.000 polytope.py:53(<genexpr>)\n    16800    0.001    0.000    0.001    0.000 polytope.py:54(<genexpr>)\n    12800    0.001    0.000    0.001    0.000 {built-in method builtins.abs}\n      400    0.001    0.000    0.001    0.000 {built-in method builtins.sorted}\n        4    0.000    0.000    0.000    0.000 {built-in method numpy.array}\n     4000    0.000    0.000    0.000    0.000 {method 'extend' of 'list' objects}\n     4006    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n\n\n"
+  },
+  "frozen_solver_references": [
+    {
+      "case": {
+        "speaker": 11,
+        "shots": 20,
+        "protected": false,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "wall_budget",
+      "solve_seconds": 20.012052789000336,
+      "target_seconds": 10.942515764001655,
+      "target_fraction": 0.5467962671983471,
+      "counters": {
+        "target_projection": {
+          "attempted": 171,
+          "completed": 171,
+          "seconds": 6.106058470003518
+        },
+        "target_validation": {
+          "attempted": 341,
+          "completed": 341,
+          "seconds": 1.4018978230051289
+        },
+        "fixed_target": {
+          "attempted": 895,
+          "completed": 895,
+          "seconds": 1.2533466959848738
+        },
+        "preconditioner": {
+          "attempted": 555,
+          "completed": 555,
+          "seconds": 0.4851178489916492
+        },
+        "pcg_solve": {
+          "attempted": 555,
+          "completed": 555,
+          "seconds": 6.7013766939981
+        },
+        "hvp": {
+          "attempted": 9381,
+          "completed": 9381,
+          "seconds": 5.718543098068039
+        },
+        "line_search": {
+          "attempted": 556,
+          "completed": 556,
+          "seconds": 0.3038458989967694
+        },
+        "target_linear": {
+          "attempted": 170,
+          "completed": 170,
+          "seconds": 3.4345594709930083
+        }
+      }
+    },
+    {
+      "case": {
+        "speaker": 11,
+        "shots": 20,
+        "protected": true,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "wall_budget",
+      "solve_seconds": 20.0222557470006,
+      "target_seconds": 15.560818573019787,
+      "target_fraction": 0.7771760969215894,
+      "counters": {
+        "target_projection": {
+          "attempted": 230,
+          "completed": 230,
+          "seconds": 8.614359662005882
+        },
+        "target_validation": {
+          "attempted": 459,
+          "completed": 459,
+          "seconds": 2.123363542005791
+        },
+        "fixed_target": {
+          "attempted": 1030,
+          "completed": 1030,
+          "seconds": 1.2319555979820507
+        },
+        "preconditioner": {
+          "attempted": 570,
+          "completed": 570,
+          "seconds": 0.3154203439999037
+        },
+        "pcg_solve": {
+          "attempted": 570,
+          "completed": 570,
+          "seconds": 2.3650483779929345
+        },
+        "hvp": {
+          "attempted": 3830,
+          "completed": 3830,
+          "seconds": 2.0595423979748375
+        },
+        "line_search": {
+          "attempted": 570,
+          "completed": 570,
+          "seconds": 0.26175673399575317
+        },
+        "target_linear": {
+          "attempted": 230,
+          "completed": 230,
+          "seconds": 4.823095369008115
+        }
+      }
+    },
+    {
+      "case": {
+        "speaker": 4,
+        "shots": 20,
+        "protected": false,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "wall_budget",
+      "solve_seconds": 20.012736875999508,
+      "target_seconds": 11.577054977994521,
+      "target_fraction": 0.5784843447314011,
+      "counters": {
+        "target_projection": {
+          "attempted": 192,
+          "completed": 192,
+          "seconds": 6.518090771007337
+        },
+        "target_validation": {
+          "attempted": 383,
+          "completed": 383,
+          "seconds": 1.4879905889911242
+        },
+        "fixed_target": {
+          "attempted": 929,
+          "completed": 929,
+          "seconds": 1.3738049379971926
+        },
+        "preconditioner": {
+          "attempted": 545,
+          "completed": 545,
+          "seconds": 0.445269018988256
+        },
+        "pcg_solve": {
+          "attempted": 545,
+          "completed": 545,
+          "seconds": 6.022137606004435
+        },
+        "hvp": {
+          "attempted": 9312,
+          "completed": 9312,
+          "seconds": 5.295018585069556
+        },
+        "line_search": {
+          "attempted": 546,
+          "completed": 546,
+          "seconds": 0.27134420099719136
+        },
+        "target_linear": {
+          "attempted": 192,
+          "completed": 192,
+          "seconds": 3.57097361799606
+        }
+      }
+    },
+    {
+      "case": {
+        "speaker": 4,
+        "shots": 20,
+        "protected": true,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "converged",
+      "solve_seconds": 9.444439340999452,
+      "target_seconds": 7.398343939998995,
+      "target_fraction": 0.7833544875323504,
+      "counters": {
+        "target_projection": {
+          "attempted": 128,
+          "completed": 128,
+          "seconds": 3.897922195996216
+        },
+        "target_validation": {
+          "attempted": 256,
+          "completed": 256,
+          "seconds": 1.0244916370074861
+        },
+        "fixed_target": {
+          "attempted": 561,
+          "completed": 561,
+          "seconds": 0.6030374029924133
+        },
+        "preconditioner": {
+          "attempted": 305,
+          "completed": 305,
+          "seconds": 0.13411679000728327
+        },
+        "pcg_solve": {
+          "attempted": 305,
+          "completed": 305,
+          "seconds": 0.9896978200049489
+        },
+        "hvp": {
+          "attempted": 1651,
+          "completed": 1651,
+          "seconds": 0.8621531099779531
+        },
+        "line_search": {
+          "attempted": 305,
+          "completed": 305,
+          "seconds": 0.1332978979935433
+        },
+        "target_linear": {
+          "attempted": 128,
+          "completed": 128,
+          "seconds": 2.4759301069952926
+        }
+      }
+    },
+    {
+      "case": {
+        "speaker": 5,
+        "shots": 20,
+        "protected": false,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "wall_budget",
+      "solve_seconds": 20.080167414000243,
+      "target_seconds": 12.027778809014308,
+      "target_fraction": 0.5989879746036545,
+      "counters": {
+        "target_projection": {
+          "attempted": 199,
+          "completed": 199,
+          "seconds": 6.501340960006019
+        },
+        "target_validation": {
+          "attempted": 396,
+          "completed": 396,
+          "seconds": 1.686422966000464
+        },
+        "fixed_target": {
+          "attempted": 949,
+          "completed": 949,
+          "seconds": 1.2484115529996416
+        },
+        "preconditioner": {
+          "attempted": 553,
+          "completed": 553,
+          "seconds": 0.32449492099931376
+        },
+        "pcg_solve": {
+          "attempted": 553,
+          "completed": 553,
+          "seconds": 5.846345367995127
+        },
+        "hvp": {
+          "attempted": 9200,
+          "completed": 9200,
+          "seconds": 5.079428055983044
+        },
+        "line_search": {
+          "attempted": 554,
+          "completed": 554,
+          "seconds": 0.25865242100644537
+        },
+        "target_linear": {
+          "attempted": 198,
+          "completed": 198,
+          "seconds": 3.840014883007825
+        }
+      }
+    },
+    {
+      "case": {
+        "speaker": 5,
+        "shots": 20,
+        "protected": true,
+        "level": "physical12",
+        "method": "matrix_free"
+      },
+      "status": "converged",
+      "solve_seconds": 14.124096872000337,
+      "target_seconds": 10.622266216010757,
+      "target_fraction": 0.7520669330064125,
+      "counters": {
+        "target_projection": {
+          "attempted": 168,
+          "completed": 168,
+          "seconds": 5.720286286004921
+        },
+        "target_validation": {
+          "attempted": 336,
+          "completed": 336,
+          "seconds": 1.451902563002477
+        },
+        "fixed_target": {
+          "attempted": 709,
+          "completed": 709,
+          "seconds": 1.0831028659958974
+        },
+        "preconditioner": {
+          "attempted": 373,
+          "completed": 373,
+          "seconds": 0.2611785610051811
+        },
+        "pcg_solve": {
+          "attempted": 373,
+          "completed": 373,
+          "seconds": 1.7160762749963396
+        },
+        "hvp": {
+          "attempted": 2257,
+          "completed": 2257,
+          "seconds": 1.4871718109980065
+        },
+        "line_search": {
+          "attempted": 373,
+          "completed": 373,
+          "seconds": 0.19055899700470036
+        },
+        "target_linear": {
+          "attempted": 168,
+          "completed": 168,
+          "seconds": 3.4500773670033595
+        }
+      }
+    }
+  ],
+  "decision": "The finite-breakpoint algorithm already exists. Batch the same paired-wedge geometry to remove Python per-row overhead; keep the outer algorithm unchanged for a first isolated comparison."
+}

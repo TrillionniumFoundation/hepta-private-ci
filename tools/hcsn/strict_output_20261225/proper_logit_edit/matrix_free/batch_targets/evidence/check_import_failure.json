@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "source_sha256": "df2712d52c44a52a284239b86210344acf381e7087aff5ab67ae7b7c0a22ebcd",
+  "cause": "Importing domains prepended the strict parent path before importing check; the earlier phase check.py shadowed proper_logit_edit/check.py.",
+  "resolution": "Import the intended sibling check before domains alters sys.path; no math or source oracle changes."
+}

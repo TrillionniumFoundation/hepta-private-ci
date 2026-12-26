@@ -1,0 +1,18 @@
+{
+  "schema": "hcsn.batch-targets.profile.v1",
+  "purpose": "Select acceleration from measured target-oracle cost without changing the target geometry or using query labels.",
+  "data_receipt_sha256": "6776dad104ba2620a886d9394a9933b9e5b59b5d0909b9a6463a2c1202971ff2",
+  "frozen_mf_manifest_sha256": "3e6d3a358af59b15c49d48e19647281ad374bc5447a01417e00b938bd90f367f",
+  "speakers": [11, 4, 5],
+  "shots": 20,
+  "level": "physical12",
+  "support_rows": 400,
+  "warmup_calls": 2,
+  "measured_repeats": 7,
+  "seed": 20261225091,
+  "input": "Uniform probability projection, followed by deterministic random perturbation of that feasible point; linear costs are fixed baseline support logits plus deterministic random noise. Query features and labels are not read.",
+  "methods": ["construct", "project", "linear", "check"],
+  "additional_profile": "One cProfile of old projection and linear oracle on speaker11 support rows; preserve top cumulative function costs.",
+  "old_full_solver_reference": "All six physical12 twenty-shot runs from the frozen MF panel, including four wall caps. Counters overlap only where pcg_solve includes hvp; exclude hvp when summing timed costs.",
+  "clock": "CPU4; OMP/OPENBLAS/MKL threads1; no extra solve launched for profiling."
+}
