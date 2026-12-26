@@ -1005,3 +1005,483 @@
 -        "bytes": 32431,
 -        "sha256": "09cfec7ca6dcda44fb79e35aa69e32dead1ce91a235ef24b4c6a3e0e5ba594ef"
 +      "candidate": {
++        "bytes": 42536,
++        "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+       },
+-      "hunks": 17,
+-      "added": 327,
+-      "removed": 66,
++      "hunks": 10,
++      "added": 54,
++      "removed": 16,
+       "forward_exact": true,
+       "reverse_exact": true
+     },
+     {
+       "name": "deploy_network.py",
+       "parent": {
+-        "relative": "source/deploy_network.py",
+-        "blob": "52e6763f3c4966bfcae3bdad82f14885ebfa045c",
+-        "bytes": 8053,
+-        "sha256": "a8bca87384fc9a40317fba3f564c6dbe8e1a8cdefa2188b9f8b1426a7e6dc5d8"
+-      },
+-      "candidate": {
++        "blob": "f7e546ecd433e680ed147b9cfaa88b093304f66d",
+         "bytes": 8084,
+         "sha256": "85f0016d867a14a104bd86ebf55fb8c685f806b30dec0e95ea2c2871aaf54485"
+       },
+-      "patch": {
+-        "bytes": 1716,
+-        "sha256": "493d57b1b740d62af28ab241ddbe314c150d302de44e067e41631f50f6215e3f"
+-      },
+-      "hunks": 3,
+-      "added": 5,
+-      "removed": 4,
+-      "forward_exact": true,
+-      "reverse_exact": true
+-    },
+-    {
+-      "name": "deploy_support.py",
+-      "parent": {
+-        "relative": "source/deploy_support.py",
+-        "blob": "b025b4ecd36ec7ff205a0fbffcf3491f0da1af28",
+-        "bytes": 10960,
+-        "sha256": "bac8af651a3af80f446639730ae3be4a4f033b02555a21eed9191e9db41bc7c8"
+-      },
+       "candidate": {
+-        "bytes": 11019,
+-        "sha256": "35ab623ee3fe104eebaf014db39b5045bc208022223c55a8cdb1e4f33e30085b"
+-      },
+-      "patch": {
+-        "bytes": 941,
+-        "sha256": "ea55dea312849c55207570bc88d764cea21f80600fb01bff4d32076ce351b1e7"
+-      },
+-      "hunks": 2,
+-      "added": 2,
+-      "removed": 2,
+-      "forward_exact": true,
+-      "reverse_exact": true
+-    },
+-    {
+-      "name": "inspect_minilm_install.py",
+-      "parent": {
+-        "relative": "source/inspect_minilm_install.py",
+-        "blob": "6d1e6128d1503df681afc0c690cd01138d390ed0",
+-        "bytes": 2862,
+-        "sha256": "bf290f819ecfbaa8f1ca77070925096eb11596d60e4ba4c5a9b8ab1eafc4470e"
+-      },
+-      "candidate": {
+-        "bytes": 2862,
+-        "sha256": "2173bb95d9f8e8b8a0ee8ce3dfd91199d5e4618054c05761628aece32e2c5224"
+-      },
+-      "patch": {
+-        "bytes": 323,
+-        "sha256": "7bb648de8b4269ecd5ff7a87f199e083484d48cb6b5d1195a0d8344afe652400"
++        "bytes": 13881,
++        "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+       },
+-      "hunks": 1,
+-      "added": 1,
+-      "removed": 1,
++      "hunks": 5,
++      "added": 169,
++      "removed": 69,
+       "forward_exact": true,
+       "reverse_exact": true
+     },
+     {
+       "name": "byte_inputs.py",
+       "parent": {
+-        "relative": "source/byte_inputs.py",
+-        "blob": "b3bcd0074c02b81ec9da752cf35dd498c3a14338",
++        "blob": "efddd25d675417152aa2bc90088ed08620a73345",
+         "bytes": 9429,
+-        "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a"
++        "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
+       },
+       "candidate": {
+         "bytes": 9429,
+-        "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
+-      },
+-      "patch": {
+-        "bytes": 341,
+-        "sha256": "8d387d058f8dfb92b174a7bb547ad15660f4a11cadd06f9fb9ad3ba9cf5f572a"
++        "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+       },
+       "hunks": 1,
+       "added": 1,
+@@ -335,5 +277,16 @@
+     "H": 0,
+     "host": 0,
+     "ref": 0
++  },
++  "transport_capability": {
++    "new_URL_206_observed": false,
++    "old_ORT_206_scope": "Only the old fixed ORT object in571968 actual; it is not a proof for remaining objects.",
++    "source_only_requests": {
++      "name": "FIXED_REQUESTS.json",
++      "blob": "2478c6f1bef5851d3dd2be7b2eafdfc9923c5829",
++      "bytes": 39618,
++      "sha256": "4ed53f69a1fca88978a197ff5e89185755e01c1bc42b3f6c1e35a72a484006ae"
++    },
++    "actual_new_HTTP_responses": null
+   }
+ }
+--- a/STATIC_REVIEW.json
++++ b/STATIC_REVIEW.json
+@@ -1,110 +1,52 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-static-review.v3",
+-  "scope": "Text/JSON arithmetic only; no candidate Python execution, AST, host, H, download or install.",
+-  "exact_source_parents": [
++  "schema": "hepta.minilm.staged-range-static-review.v1",
++  "scope": "Source/JSON arithmetic only; no candidate Python/AST/HTTP/H/host/ref.",
++  "parent_index": "d177f2a096e4fd11d246bac930b874ba67e13cef",
++  "source_delta": [
+     {
+       "name": "run_minilm_staged.py",
+       "parent": {
+-        "relative": "source/run_minilm_deploy.py",
+-        "blob": "5c2285d8038b8506a593ef7c73529aec179bd973",
+-        "bytes": 23741,
+-        "sha256": "2e9a78ae6f979afea3b1b3227b17c57f0e25e3002b963868cbccfb38d41fb9c8"
+-      },
+-      "candidate": {
++        "blob": "babe064a2ea90ac61125f182a9f6e43c6c57c9ba",
+         "bytes": 39541,
+         "sha256": "b0a53b8402c4718f0a9bcf1abc715c3b7d2ecadb662d843a5456ab131ee13334"
+       },
+-      "patch": {
+-        "bytes": 32431,
+-        "sha256": "09cfec7ca6dcda44fb79e35aa69e32dead1ce91a235ef24b4c6a3e0e5ba594ef"
++      "candidate": {
++        "bytes": 42536,
++        "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+       },
+-      "hunks": 17,
+-      "added": 327,
+-      "removed": 66,
++      "hunks": 10,
++      "added": 54,
++      "removed": 16,
+       "forward_exact": true,
+       "reverse_exact": true
+     },
+     {
+       "name": "deploy_network.py",
+       "parent": {
+-        "relative": "source/deploy_network.py",
+-        "blob": "52e6763f3c4966bfcae3bdad82f14885ebfa045c",
+-        "bytes": 8053,
+-        "sha256": "a8bca87384fc9a40317fba3f564c6dbe8e1a8cdefa2188b9f8b1426a7e6dc5d8"
+-      },
+-      "candidate": {
++        "blob": "f7e546ecd433e680ed147b9cfaa88b093304f66d",
+         "bytes": 8084,
+         "sha256": "85f0016d867a14a104bd86ebf55fb8c685f806b30dec0e95ea2c2871aaf54485"
+       },
+-      "patch": {
+-        "bytes": 1716,
+-        "sha256": "493d57b1b740d62af28ab241ddbe314c150d302de44e067e41631f50f6215e3f"
+-      },
+-      "hunks": 3,
+-      "added": 5,
+-      "removed": 4,
+-      "forward_exact": true,
+-      "reverse_exact": true
+-    },
+-    {
+-      "name": "deploy_support.py",
+-      "parent": {
+-        "relative": "source/deploy_support.py",
+-        "blob": "b025b4ecd36ec7ff205a0fbffcf3491f0da1af28",
+-        "bytes": 10960,
+-        "sha256": "bac8af651a3af80f446639730ae3be4a4f033b02555a21eed9191e9db41bc7c8"
+-      },
+       "candidate": {
+-        "bytes": 11019,
+-        "sha256": "35ab623ee3fe104eebaf014db39b5045bc208022223c55a8cdb1e4f33e30085b"
+-      },
+-      "patch": {
+-        "bytes": 941,
+-        "sha256": "ea55dea312849c55207570bc88d764cea21f80600fb01bff4d32076ce351b1e7"
+-      },
+-      "hunks": 2,
+-      "added": 2,
+-      "removed": 2,
+-      "forward_exact": true,
+-      "reverse_exact": true
+-    },
+-    {
+-      "name": "inspect_minilm_install.py",
+-      "parent": {
+-        "relative": "source/inspect_minilm_install.py",
+-        "blob": "6d1e6128d1503df681afc0c690cd01138d390ed0",
+-        "bytes": 2862,
+-        "sha256": "bf290f819ecfbaa8f1ca77070925096eb11596d60e4ba4c5a9b8ab1eafc4470e"
+-      },
+-      "candidate": {
+-        "bytes": 2862,
+-        "sha256": "2173bb95d9f8e8b8a0ee8ce3dfd91199d5e4618054c05761628aece32e2c5224"
+-      },
+-      "patch": {
+-        "bytes": 323,
+-        "sha256": "7bb648de8b4269ecd5ff7a87f199e083484d48cb6b5d1195a0d8344afe652400"
++        "bytes": 13881,
++        "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+       },
+-      "hunks": 1,
+-      "added": 1,
+-      "removed": 1,
++      "hunks": 5,
++      "added": 169,
++      "removed": 69,
+       "forward_exact": true,
+       "reverse_exact": true
+     },
+     {
+       "name": "byte_inputs.py",
+       "parent": {
+-        "relative": "source/byte_inputs.py",
+-        "blob": "b3bcd0074c02b81ec9da752cf35dd498c3a14338",
++        "blob": "efddd25d675417152aa2bc90088ed08620a73345",
+         "bytes": 9429,
+-        "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a"
++        "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
+       },
+       "candidate": {
+         "bytes": 9429,
+-        "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
+-      },
+-      "patch": {
+-        "bytes": 341,
+-        "sha256": "8d387d058f8dfb92b174a7bb547ad15660f4a11cadd06f9fb9ad3ba9cf5f572a"
++        "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+       },
+       "hunks": 1,
+       "added": 1,
+@@ -113,51 +55,63 @@
+       "reverse_exact": true
+     }
+   ],
+-  "offline_block": {
++  "unchanged_offline_block": {
+     "bytes": 2574,
+     "sha256": "4fe4bcff23ad79c6408d548f383c1f8fad40f0eeae77216337dba3f64edf62dc",
+     "parent_exact": true
+   },
+-  "static_input_join": {
+-    "twenty_wheels_from_actual_resolve": true,
+-    "English_six_from_original_model_source": true,
+-    "remaining25_rows_exact": true,
+-    "remaining_bytes": 56116969,
+-    "complete27_bytes": 73216651,
+-    "transfer_seconds": 4254,
+-    "Owner_seconds": 5004,
+-    "version_hash_URL_changes": 0
++  "unchanged_Owner": {
++    "name": "owned_command.py",
++    "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
++    "bytes": 18154,
++    "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
++    "relative": "source/owned_command.py"
+   },
+-  "stage_join": {
+-    "ORT_root": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3",
+-    "ORT_schema": "hepta.minilm.ort-segmented-acquisition-result.v1",
+-    "ORT_freeze": {
+-      "bytes": 1288,
+-      "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+-    },
+-    "ORT_commands": 1,
+-    "ORT_segments": 24,
+-    "remaining_commands": 25,
+-    "offline_commands": 4,
+-    "observer_required_successor": true,
+-    "original30_synthetic_receipts": 0
++  "unchanged_validator": {
++    "name": "deploy_wheels.py",
++    "blob": "fc1356098b8c5ac73ecce5263fc7b28a9c2ac3ca",
++    "bytes": 12494,
++    "sha256": "377c33ad9a002fd8b078cc47a7394ff5571e2293d49485bfa00eda7e42e0ec42",
++    "relative": "source/deploy_wheels.py"
+   },
+-  "source_manifest": {
+-    "files": 15,
+-    "bytes": 137288,
+-    "native_files": 16,
+-    "native_bytes": 139577,
+-    "full_core_readbacks": 19
++  "fixed_request_arithmetic": {
++    "objects": 25,
++    "large": 8,
++    "large_ranges": 109,
++    "small_whole": 17,
++    "primaryGETs": 126,
++    "maximum_redirect_followups": 504,
++    "maximumHTTPopens": 630,
++    "body_bytes": 56116969,
++    "sentinels_cap": 126,
++    "all_artifact_bytes": 73216651,
++    "filled_read_calls": 998,
++    "read_call_cap": 12800
+   },
+-  "future_prerequisites": {
+-    "ORT_H": null,
+-    "ORT_RESULT": null,
+-    "ORT_MF": null,
+-    "remaining_H": null,
+-    "remaining_RESULT": null,
+-    "remaining_MF": null,
++  "relative_to_d177": {
++    "file_URL_length_SHA_changes": 0,
++    "selected_wheel_versions_changes": 0,
++    "model_revision_changes": 0,
++    "Owner_count_changes": 0,
++    "whole_file_deadline_changes": 0,
++    "whole_H_deadline_changes": 0,
++    "additional_data_fsync": 101,
++    "additional_hash_input_bytes": 56116969
++  },
++  "output_bound": {
++    "maximum_rows": 44,
++    "max_fixed_row_json_bytes": 1036,
++    "extra_global_reservation": 4096,
++    "conservative_json_bytes": 49724,
++    "cap": 65536,
++    "note": "Fixed admitted index25 input scope; compact redirect tuples expose only host/path hash/query hash. Checked output cap still fails explicitly."
++  },
++  "first_error_order": "Redirect or range error closes the returned response, then stops all subsequent ranges/files. Earlier first error wins over later close failures; raw bounded stdout and file prefix remain available to the original Owner.",
++  "late_failure_boundary": "H0 plus final summary and MF are mandatory; a prior RESULT passed flag is not enough after a later output error.",
++  "future": {
++    "HTTP_actual": null,
++    "acquisition_H": null,
+     "install_H": null,
+     "numeric_epoch": null
+-  },
+-  "boundary": "Bounded completion is conditional on real prior successes, unchanged current identities and transfer/IO/time budgets. Failures are retained; no source review is counted as execution."
++  }
+ }
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,117 +1,117 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-materialization.v3",
++  "schema": "hepta.minilm.staged-deployment-materialization.v4",
+   "mode": "create-only exact bytes and full readback before Root dispatch",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
+   "source_files": [
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/run_minilm_staged.py",
+-      "blob": "babe064a2ea90ac61125f182a9f6e43c6c57c9ba",
+-      "bytes": 39541,
+-      "sha256": "b0a53b8402c4718f0a9bcf1abc715c3b7d2ecadb662d843a5456ab131ee13334"
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/run_minilm_staged.py",
++      "blob": "139c6a73ae47ca2b7c652e8d74676360ebdcea1b",
++      "bytes": 42536,
++      "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/deploy_network.py",
+-      "blob": "f7e546ecd433e680ed147b9cfaa88b093304f66d",
+-      "bytes": 8084,
+-      "sha256": "85f0016d867a14a104bd86ebf55fb8c685f806b30dec0e95ea2c2871aaf54485"
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/deploy_network.py",
++      "blob": "79cd1698b532e9e04a2f87d9ed08f41e40d406de",
++      "bytes": 13881,
++      "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/deploy_wheels.py",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/deploy_wheels.py",
+       "blob": "fc1356098b8c5ac73ecce5263fc7b28a9c2ac3ca",
+       "bytes": 12494,
+       "sha256": "377c33ad9a002fd8b078cc47a7394ff5571e2293d49485bfa00eda7e42e0ec42"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/deploy_support.py",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/deploy_support.py",
+       "blob": "0e77cca61c9756976303e7d2deda546d5292f5ee",
+       "bytes": 11019,
+       "sha256": "35ab623ee3fe104eebaf014db39b5045bc208022223c55a8cdb1e4f33e30085b"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/inspect_minilm_install.py",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/inspect_minilm_install.py",
+       "blob": "d9a42372a7103b2f4d2876867f5f3d57170eed53",
+       "bytes": 2862,
+       "sha256": "2173bb95d9f8e8b8a0ee8ce3dfd91199d5e4618054c05761628aece32e2c5224"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/byte_inputs.py",
+-      "blob": "efddd25d675417152aa2bc90088ed08620a73345",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/byte_inputs.py",
++      "blob": "42634e96ca89dceb1a6bb51905d6ce6c8f61a8f1",
+       "bytes": 9429,
+-      "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
++      "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/owned_command.py",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/owned_command.py",
+       "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+       "bytes": 18154,
+       "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/WHEEL_INPUTS.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/WHEEL_INPUTS.json",
+       "blob": "c239549a53b0211ba78caf996d0ba839607eabc6",
+       "bytes": 10065,
+       "sha256": "382045b7e492235024ed9553d51503525b71720a6ce1a43a3c84aeab8850d6d6"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/DEPENDENCY_GRAPH.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/DEPENDENCY_GRAPH.json",
+       "blob": "23c3343225bc566839aaa98bb7e4f61e49715e9e",
+       "bytes": 7240,
+       "sha256": "28faa1449231b3ccb35d1169e839b58c118712b1cfe4dad33499a6dbf7d8fae3"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/requirements-cp314.lock",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/requirements-cp314.lock",
+       "blob": "feccb441b55026562bdf46c9a75274c91642e202",
+       "bytes": 2140,
+       "sha256": "a31d47bfa8735b02cbd4b12cae78d9d175bdc4ce859766d345de2ca0e3600a7c"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/MODEL_SOURCE.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/MODEL_SOURCE.json",
+       "blob": "70f5098e380df4e1e561871cf7b30cc08edb21a2",
+       "bytes": 2151,
+       "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/LEGACY_SOURCE_FREEZE.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/LEGACY_SOURCE_FREEZE.json",
+       "blob": "bc02f8b83d09f025e5e007d20cc87ba19666b959",
+       "bytes": 2015,
+       "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/ORT_SOURCE_FREEZE.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/ORT_SOURCE_FREEZE.json",
+       "blob": "cc14cd85c3e5a3204c717f4b19d7f44c316483c7",
+       "bytes": 1288,
+       "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/OWNER_RUNTIME.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/OWNER_RUNTIME.json",
+       "blob": "f8b9642239552eb2be883e36588da5d741766a27",
+       "bytes": 2872,
+       "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
+     },
+     {
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/RESOLVED_INPUTS.original.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/RESOLVED_INPUTS.original.json",
+       "blob": "09acf9e1c5c932a27d3b5e467f47bdd4d7f21802",
+       "bytes": 7934,
+       "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
+     }
