@@ -1,0 +1,32 @@
+[package]
+name = "codex-aws-dpop-qualification"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+aws-credential-types = "=1.3.0"
+aws-sdk-signin = { version = "=1.27.0", default-features = false }
+aws-smithy-json = "=0.63.1"
+aws-smithy-runtime-api = { version = "=1.19.1", features = ["client"] }
+aws-smithy-types = "=1.9.0"
+base64-simd = "=0.8.0"
+p256 = "=0.14.0"
+rand = { version = "=0.10.5", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+uuid = { version = "=1.30.0", features = ["v4"] }
+zeroize = "=1.9.2"
+
+[dev-dependencies]
+# Isolated compatibility oracle only; this crate is outside the product workspace.
+# The production Cargo graph must contain only the maintained P-256 family.
+p256-legacy = { package = "p256", version = "=0.13.2" }
+serde_json = "=1.0.157"
+
+[lib]
+doctest = false
+
+[patch.crates-io]
+# Same retained legacy entropy API owner used by the current standalone bridge.
+getrandom = { path = "../../codex-rs/third_party/getrandom-0.2.17" }
