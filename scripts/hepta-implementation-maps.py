@@ -1578,6 +1578,17 @@ def verify(
                     local = checked_source_path(ROOT, source)
                     if not local.is_file():
                         raise ValueError(f"missing product caller source {source}")
+                    if "blobSha" in caller:
+                        blob = caller["blobSha"]
+                        if (
+                            not isinstance(blob, str)
+                            or re.fullmatch(r"[0-9a-f]{40}", blob) is None
+                        ):
+                            raise ValueError(f"invalid product caller blob: {source}")
+                        if profile == "qualification" and (
+                            git("rev-parse", f"{candidate['commit']}:{source}") != blob
+                        ):
+                            raise ValueError(f"product caller blob drift: {source}")
                     if isinstance(symbol, str) and symbol:
                         if symbol.rsplit("::", 1)[-1] not in local.read_text(
                             encoding="utf-8"

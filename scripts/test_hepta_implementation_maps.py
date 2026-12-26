@@ -1211,6 +1211,215 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         with self.assertRaisesRegex(SystemExit, "dirty|clean"):
             maps.verify(selected_modules=["alpha"], profile="qualification")
 
+    def bind_product_caller(self, **fields):
+        row = self.rows["alpha"]
+        row["productCallerState"] = "source_composed"
+        row["productCallers"] = [
+            {"sourcePath": "host/caller.rs", "nativeSymbol": "caller", **fields}
+        ]
+        row["sourceObjects"] = maps.current_source_objects(row)
+        self.change_maps()
+
+    def test_optional_product_caller_blob_matches_head_without_rewriting_provenance(
+        self,
+    ):
+        blob = self.git("rev-parse", "HEAD:host/caller.rs")
+        self.assertEqual(self.git("cat-file", "-t", blob), "blob")
+        self.bind_product_caller(blobSha=blob)
+        before = self.map_bytes()
+        for profile in ("qualification", "development"):
+            with self.subTest(profile=profile):
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    maps.verify(profile=profile)
+                report = json.loads(output.getvalue())
+                self.assertEqual(report["verificationProfile"], profile)
+                self.assertFalse(report["productionImplementationProved"])
+                self.assertEqual(self.map_bytes(), before)
+        self.assertEqual(
+            maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")["sourceBase"],
+            self.anchor,
+        )
+
+    def test_optional_product_caller_blob_rejects_stale_real_blob_after_other_bindings_refresh(
+        self,
+    ):
+        stale = self.git("rev-parse", "HEAD:host/caller.rs")
+        self.write("host/caller.rs", "fn caller() { let revision = 2; }\n")
+        current = self.commit("change caller source")
+        actual = self.git("rev-parse", "HEAD:host/caller.rs")
+        self.assertNotEqual(stale, actual)
+        self.assertEqual(self.git("cat-file", "-t", stale), "blob")
+        row = self.rows["alpha"]
+        row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
+        row["mappingSourceIdentityMode"] = "exact_blob"
+        row["operations"][0]["sourceBlob"] = self.git(
+            "rev-parse", "HEAD:src/alpha/lib.rs"
+        )
+        row["observedAtHead"] = current
+        row["observedSourcePaths"] = ["src/alpha"]
+        self.bind_product_caller(blobSha=stale)
+        before = self.map_bytes()
+        with self.assertRaisesRegex(
+            SystemExit, "product caller blob drift: host/caller.rs"
+        ):
+            self.verify()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(profile="development")
+        self.assertFalse(json.loads(output.getvalue())["historicalEvidenceRevalidated"])
+        self.assertEqual(self.map_bytes(), before)
+        row["productCallers"][0]["blobSha"] = actual
+        self.change_maps()
+        self.verify()
+        self.assertEqual(row["sourceBase"], self.anchor)
+
+    def test_optional_product_caller_blob_rejects_other_actual_git_objects(self):
+        objects = [
+            (self.anchor["commit"], "commit"),
+            (self.anchor["tree"], "tree"),
+            (self.git("rev-parse", "HEAD:tests/native.rs"), "blob"),
+        ]
+        for object_id, kind in objects:
+            with self.subTest(kind=kind):
+                self.assertEqual(self.git("cat-file", "-t", object_id), kind)
+                self.bind_product_caller(blobSha=object_id)
+                before = self.map_bytes()
+                with self.assertRaisesRegex(
+                    SystemExit, "product caller blob drift: host/caller.rs"
+                ):
+                    self.verify()
+                self.assertEqual(self.map_bytes(), before)
+
+    def test_optional_product_caller_blob_requires_literal_in_both_profiles(self):
+        actual = self.git("rev-parse", "HEAD:host/caller.rs")
+        invalid = [
+            None,
+            True,
+            7,
+            {},
+            [],
+            "",
+            "a" * 39,
+            "a" * 41,
+            "g" * 40,
+            "A" * 40,
+            actual + "\n",
+            "HEAD:host/caller.rs",
+        ]
+        for value in invalid:
+            self.bind_product_caller(blobSha=value)
+            before = self.map_bytes()
+            for profile in ("qualification", "development"):
+                with self.subTest(value=value, profile=profile):
+                    with self.assertRaisesRegex(
+                        SystemExit, "invalid product caller blob: host/caller.rs"
+                    ):
+                        maps.verify(profile=profile)
+                    self.assertEqual(self.map_bytes(), before)
+
+    def test_optional_product_caller_blob_keeps_development_dirty_navigation(self):
+        blob = self.git("rev-parse", "HEAD:host/caller.rs")
+        self.bind_product_caller(blobSha=blob)
+        self.write("host/caller.rs", "fn caller() { let uncommitted = true; }\n")
+        self.assertNotEqual(self.git("hash-object", "host/caller.rs"), blob)
+        before = self.map_bytes()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(profile="development")
+        self.assertFalse(json.loads(output.getvalue())["historicalEvidenceRevalidated"])
+        with self.assertRaisesRegex(SystemExit, "dirty"):
+            self.verify()
+        self.assertEqual(self.map_bytes(), before)
+
+    def test_absent_product_caller_blob_remains_optional_in_both_profiles(self):
+        self.bind_product_caller()
+        before = self.map_bytes()
+        for profile in ("qualification", "development"):
+            with (
+                self.subTest(profile=profile),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                maps.verify(profile=profile)
+        self.assertEqual(self.map_bytes(), before)
+        self.assertNotIn(
+            "blobSha",
+            maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")["productCallers"][
+                0
+            ],
+        )
+
+    def test_navigation_migration_refreshes_caller_blob_without_changing_provenance(
+        self,
+    ):
+        stale = self.git("rev-parse", "HEAD:host/caller.rs")
+        row = self.rows["alpha"]
+        row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
+        row["mappingSourceIdentityMode"] = "exact_blob"
+        row["operations"][0]["sourceBlob"] = self.git(
+            "rev-parse", "HEAD:src/alpha/lib.rs"
+        )
+        row["observedAtHead"] = copy.deepcopy(self.anchor)
+        row["observedSourcePaths"] = ["src/alpha"]
+        self.bind_product_caller(blobSha=stale)
+        self.verify()
+        self.write("host/caller.rs", "fn caller() { let revision = 3; }\n")
+        current = self.commit("new caller for explicit navigation migration")
+        actual = self.git("rev-parse", "HEAD:host/caller.rs")
+        self.assertNotEqual(actual, stale)
+        before = self.map_bytes()
+        self.assertEqual(
+            self.migrate(["alpha"])["maps"],
+            ["docs/modules/alpha/IMPLEMENTATION_MAP.json"],
+        )
+        migrated = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+        self.assertEqual(migrated["sourceBase"], self.anchor)
+        self.assertEqual(migrated["observedAtHead"], current)
+        self.assertEqual(
+            migrated["productCallers"],
+            [
+                {
+                    "sourcePath": "host/caller.rs",
+                    "nativeSymbol": "caller",
+                    "blobSha": actual,
+                }
+            ],
+        )
+        self.assertFalse(migrated["claimBoundary"]["productExecutionProved"])
+        self.assertEqual(self.map_bytes()["beta"], before["beta"])
+        self.commit("persist caller navigation")
+        self.verify()
+
+    def test_lane_a_runtime_mode_keeps_optional_product_caller_blob_check(self):
+        self.write(
+            "docs/readiness/READINESS.json",
+            {
+                "implementationLanes": [
+                    {"id": "LANE-A-FOUNDATION", "modules": ["alpha"]},
+                    {"id": "test-lane", "modules": ["beta"]},
+                ]
+            },
+        )
+        row = self.rows["alpha"]
+        row["laneId"] = "LANE-A-FOUNDATION"
+        row["exactSourceEvidenceMode"] = (
+            "lane_a_runtime_head_tree_and_registered_callers"
+        )
+        self.bind_product_caller(blobSha=self.git("rev-parse", "HEAD:tests/native.rs"))
+        del row["sourceObjects"]
+        self.change_maps()
+        before = self.map_bytes()
+        with self.assertRaisesRegex(
+            SystemExit, "product caller blob drift: host/caller.rs"
+        ):
+            self.verify()
+        self.assertEqual(self.map_bytes(), before)
+        row["productCallers"][0]["blobSha"] = self.git(
+            "rev-parse", "HEAD:host/caller.rs"
+        )
+        self.change_maps()
+        self.verify()
+
 
 class PublicReexportInventoryTests(unittest.TestCase):
     def setUp(self):
