@@ -1,0 +1,43 @@
+{
+  "commands": [
+    "rustc --edition=2024 --test -O -D warnings head_charpoly_psd_math.rs -o charpoly_math_tests",
+    "./charpoly_math_tests --nocapture",
+    "rustc --edition=2024 -O -D warnings head_charpoly_psd_harness.rs -o charpoly_core_harness",
+    "python3 qualify_native_core.py --binary ./charpoly_core_harness --inputs inputs --output native_core_run_v1"
+  ],
+  "files": [
+    {
+      "bytes": 12979,
+      "git_blob_sha1": "dd343547dc2564a23413f39519bcff7e5442150c",
+      "path": "head_charpoly_psd_math.rs",
+      "sha256": "496a3b418b1f193d32587a447a7ad722e316d34671b3f085227b9ec2fdad5268"
+    },
+    {
+      "bytes": 12417,
+      "git_blob_sha1": "53939394b1a7ff50f20ca2b3fdce9b7fa29402dc",
+      "path": "head_charpoly_psd_math_tests.rs",
+      "sha256": "80dfba2a86666ad63b5b53ad09f68872459edd322bb6cf1065aa887b9013a731"
+    },
+    {
+      "bytes": 1766,
+      "git_blob_sha1": "467c2faaddb12f1307500f320163c8bb75b27fb8",
+      "path": "head_charpoly_psd_harness.rs",
+      "sha256": "7c14102eb0d12a3b59ae5e040cec5b505bf0dfe2f22984a682fd984c953b9df0"
+    },
+    {
+      "bytes": 4443,
+      "git_blob_sha1": "ea4a289922e5df60ad228c9b6fa56f953dbbc478",
+      "path": "head_exact_psd_primes.rs",
+      "sha256": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619"
+    },
+    {
+      "bytes": 3695,
+      "git_blob_sha1": "98812769174991990ec27f6f0e92c64470a18e29",
+      "path": "qualify_native_core.py",
+      "sha256": "d8ce8c8f2950d92e3fadc2384177bc63c3f5fc47c1f792c1fa856177aea64654"
+    }
+  ],
+  "reused_prime_git_blob": "ea4a289922e5df60ad228c9b6fa56f953dbbc478",
+  "schema": "hepta.pft.charpoly-native-source-snapshot.v1",
+  "state": "source written; native compile pending; no crate integration"
+}
