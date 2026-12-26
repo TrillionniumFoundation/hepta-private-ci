@@ -28,7 +28,7 @@ from ..direct_flight_lookup.run import HERE as QUERY,lock as lookup_lock
 from .experiment import perform
 
 HERE = Path(__file__).resolve().parent
-FILES = ("__init__.py", "PLAN.md", "PROOF.md", "run.py", "experiment.py", "wire.py","transit.py","test_wire.py",
+FILES = ("__init__.py", "PLAN.md", "PROOF.md", "REPAIR.md", "run.py", "experiment.py", "wire.py","transit.py","test_wire.py",
          "../direct_flight_windowcode/source.json","../direct_flight_windowcode/results.json",
          "../direct_flight_lookup/source.json","../direct_flight_lookup/results.json",
          "../direct_flight_finalize/source.json","../direct_flight_finalize/results.json",

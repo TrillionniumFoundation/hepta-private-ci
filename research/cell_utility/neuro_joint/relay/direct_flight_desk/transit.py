@@ -148,7 +148,7 @@ class Simulation(Final):
 
     def step(self,t,orders,books,root,up,down,reverse):
         prior = len(self.root.sales)
-        before = self.local.public.copy()
+        before = {} if t%12==1 else self.local.public.copy()
         self.down = down
         super().step(t,orders,books,root,up,down,reverse)
         by_event = {e:(k,direct) for e,k,direct,local,paid in orders}

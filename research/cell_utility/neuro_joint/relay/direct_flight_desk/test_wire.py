@@ -61,3 +61,22 @@ class TestLocal(TestCase):
             with self.assertRaises(ValueError):
                 c.accept(143+int(delayed),b"\xff")
             c.end()
+
+    def test_daily_boundary(self):
+        from types import SimpleNamespace
+        from .transit import Simulation,directory
+        service = Simulation({}, "gate",False)
+        for t in range(1,14):
+            start = (t-1)%12*32
+            seen = [set(range(start+4*i,start+4*i+4)) for i in range(8)]
+            due = set(range(start+32,start+64)) if t%12 else set()
+            service.plan(t,seen,due)
+            service.remote = directory({k:k%8 for k in due})
+            books = [SimpleNamespace(full={}) for _ in range(8)]
+            if t in (1,2,11):
+                books[3].full = {start+32:505}
+            service.step(t,[],books,None,[0]*8,[0]*8,False)
+        link = service.links[1,"next"]
+        link.status.end()
+        self.assertEqual((link.confirm,link.status.terminal,link.consecutive),(3,1,1))
+        self.assertEqual(service.local.public,{})
