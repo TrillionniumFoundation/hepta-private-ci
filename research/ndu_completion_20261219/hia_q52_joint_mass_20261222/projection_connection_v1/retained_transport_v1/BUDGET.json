@@ -1,0 +1,409 @@
+{
+  "schema": "hepta.q52-bridge.saved-transport-budget.v1",
+  "limits": {
+    "H_seconds": 120,
+    "work_seconds": 100,
+    "final_seconds": 115,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "stdin_bytes": 16384,
+    "originals_bytes": 9976411,
+    "original_files": 17,
+    "member_bytes": 8388608,
+    "original_manifest_bytes": 3700,
+    "tar_part_bytes": 16777216,
+    "gzip_part_bytes": 12582912,
+    "parts": 1,
+    "gzip_total_bytes": 12582912,
+    "read_requested_bytes": 134217728,
+    "read_calls": 4096,
+    "write_bytes": 16777216,
+    "write_calls": 4096,
+    "opens": 512,
+    "stats": 1024,
+    "listings": 64,
+    "live_fds": 16,
+    "fsyncs": 16,
+    "gzip_feed_calls": 256,
+    "inflate_calls": 1024,
+    "inflated_bytes": 16777216,
+    "map_bytes": 262144,
+    "result_bytes": 262144,
+    "manifest_bytes": 65536
+  },
+  "parent": {
+    "script_blob": "d578995e8b5c092700ecb254d74968e5425dcb40",
+    "script_bytes": 30989,
+    "script_sha256": "2066556f922dc898294c19831bf6ac2f82655e2de0625b780b6a1434f1ca119b",
+    "difference": {
+      "hunks": 15,
+      "added": 178,
+      "removed": 76,
+      "exact_forward": true,
+      "exact_reverse": true
+    }
+  },
+  "observed_scope": {
+    "source_publication": "f8cb944bfd7ab3d63b00652407281935a36c6422",
+    "terminal_publication": "44d0868670fc72e60115245077822a18f31d27ef",
+    "manifest": {
+      "blob_sha": "379ec6351e514cb45cef855206e394810285d058",
+      "bytes": 3700,
+      "sha256": "c47ada5d2eb977cf3aeda0e360e6a0a654c20a017e3812ab8ea40a834f493704"
+    },
+    "manifest_members": 16,
+    "files_including_manifest": 17,
+    "manifest_member_bytes": 9972711,
+    "total_original_bytes": 9976411,
+    "max_member_bytes": 4723320,
+    "two_distinct_executable_originals": true,
+    "warning_stderr_bytes": 23124,
+    "empty_stream_files": 4,
+    "actual_transport": null
+  },
+  "calculated": {
+    "files": 17,
+    "raw_bytes": 9976411,
+    "tar_entries_bytes": 9988608,
+    "tar_end_padding_bytes": 5632,
+    "tar_bytes": 9994240,
+    "gzip_cap": 11042816,
+    "metadata_write_cap": 589824,
+    "total_write_cap": 11632640,
+    "read_per_original_pass": {
+      "calls": 38,
+      "requested": 9976441,
+      "bodychunks": 21,
+      "nonempty": 13
+    },
+    "gzip_feed_calls": 52,
+    "normal_requested_read_upper": 56552767,
+    "four_original_pass_failure_requested_upper": 66529208,
+    "stdin_normal_requested_upper": 32770,
+    "normal_read_call_upper": 154,
+    "four_original_pass_failure_read_call_upper": 192,
+    "explicit_open_upper_normal": 94,
+    "explicit_open_upper_with_one_recovery_pass": 116,
+    "explicit_peak_owned_fds": 10,
+    "normal_fsync_calls": 9,
+    "directory_listing_normal": 19,
+    "directory_listing_with_one_recovery_pass": 26,
+    "explicit_path_stat_normal_upper": 285,
+    "explicit_path_stat_with_one_recovery_pass_upper": 367,
+    "interpreter_normal_read_calls": 18
+  },
+  "tar_layout": [
+    {
+      "name": "ADAPTER.json",
+      "pin": {
+        "bytes": 9139,
+        "sha256": "4ceda8593e1cef47b72f55a002c4fd6c48a1a1c72e77f32a830a4256cdf0d329"
+      },
+      "logical_name": "run_v1/ADAPTER.json",
+      "tar_name": "members/0000.bin",
+      "header_offset": 0,
+      "data_offset": 512
+    },
+    {
+      "name": "COMPARISON.json",
+      "pin": {
+        "bytes": 29497,
+        "sha256": "51e2545714c4f63755afd617043182b0841166f34c8f11788fe90ae2726bafbb"
+      },
+      "logical_name": "run_v1/COMPARISON.json",
+      "tar_name": "members/0001.bin",
+      "header_offset": 9728,
+      "data_offset": 10240
+    },
+    {
+      "name": "MANIFEST.json",
+      "pin": {
+        "bytes": 3700,
+        "sha256": "c47ada5d2eb977cf3aeda0e360e6a0a654c20a017e3812ab8ea40a834f493704"
+      },
+      "logical_name": "run_v1/MANIFEST.json",
+      "tar_name": "members/0002.bin",
+      "header_offset": 39936,
+      "data_offset": 40448
+    },
+    {
+      "name": "RESULT.json",
+      "pin": {
+        "bytes": 216233,
+        "sha256": "2fc2a2e3bf5e57bc2db8eca94c884a9d76dc486fed04c5f562401fdb3520a794"
+      },
+      "logical_name": "run_v1/RESULT.json",
+      "tar_name": "members/0003.bin",
+      "header_offset": 44544,
+      "data_offset": 45056
+    },
+    {
+      "name": "build_inputs/libq52_four_mass.so",
+      "pin": {
+        "bytes": 13728,
+        "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"
+      },
+      "logical_name": "run_v1/build_inputs/libq52_four_mass.so",
+      "tar_name": "members/0004.bin",
+      "header_offset": 261632,
+      "data_offset": 262144
+    },
+    {
+      "name": "commands/connect24.argv.json",
+      "pin": {
+        "bytes": 331,
+        "sha256": "132ea1522e4042b411ad9e2e40f17acb384d4a873821c4aff95da3a6a2fbbf03"
+      },
+      "logical_name": "run_v1/commands/connect24.argv.json",
+      "tar_name": "members/0005.bin",
+      "header_offset": 275968,
+      "data_offset": 276480
+    },
+    {
+      "name": "commands/connect24.receipt.json",
+      "pin": {
+        "bytes": 3983,
+        "sha256": "bad56cdbf0716c57bb3033798511561db71ef06623a9aa76a9450601dcacc492"
+      },
+      "logical_name": "run_v1/commands/connect24.receipt.json",
+      "tar_name": "members/0006.bin",
+      "header_offset": 276992,
+      "data_offset": 277504
+    },
+    {
+      "name": "commands/connect24.stderr.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logical_name": "run_v1/commands/connect24.stderr.bin",
+      "tar_name": "members/0007.bin",
+      "header_offset": 281600,
+      "data_offset": 282112
+    },
+    {
+      "name": "commands/connect24.stdin.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logical_name": "run_v1/commands/connect24.stdin.bin",
+      "tar_name": "members/0008.bin",
+      "header_offset": 282112,
+      "data_offset": 282624
+    },
+    {
+      "name": "commands/connect24.stdout.bin",
+      "pin": {
+        "bytes": 224809,
+        "sha256": "60514c5acd7b87c741c682f0c66c0b8532cc3cc604a7c1480e0858fd796fcf4f"
+      },
+      "logical_name": "run_v1/commands/connect24.stdout.bin",
+      "tar_name": "members/0009.bin",
+      "header_offset": 282624,
+      "data_offset": 283136
+    },
+    {
+      "name": "commands/rustc_q52_connection.argv.json",
+      "pin": {
+        "bytes": 788,
+        "sha256": "ec7fc89a01fad164098854b3241e544634664c006e4e1dd8084ebe0bb937f8cb"
+      },
+      "logical_name": "run_v1/commands/rustc_q52_connection.argv.json",
+      "tar_name": "members/0010.bin",
+      "header_offset": 508416,
+      "data_offset": 508928
+    },
+    {
+      "name": "commands/rustc_q52_connection.receipt.json",
+      "pin": {
+        "bytes": 4439,
+        "sha256": "ee21fe8c7b1ca7fc033675e9c6a8ed6a081fdf6deda3b0971dee5f0fcaf6638e"
+      },
+      "logical_name": "run_v1/commands/rustc_q52_connection.receipt.json",
+      "tar_name": "members/0011.bin",
+      "header_offset": 509952,
+      "data_offset": 510464
+    },
+    {
+      "name": "commands/rustc_q52_connection.stderr.bin",
+      "pin": {
+        "bytes": 23124,
+        "sha256": "22133015884aecd21a83f6260a4a0aee0d44aa0331c200ef5528f0ce97770e46"
+      },
+      "logical_name": "run_v1/commands/rustc_q52_connection.stderr.bin",
+      "tar_name": "members/0012.bin",
+      "header_offset": 515072,
+      "data_offset": 515584
+    },
+    {
+      "name": "commands/rustc_q52_connection.stdin.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logical_name": "run_v1/commands/rustc_q52_connection.stdin.bin",
+      "tar_name": "members/0013.bin",
+      "header_offset": 539136,
+      "data_offset": 539648
+    },
+    {
+      "name": "commands/rustc_q52_connection.stdout.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logical_name": "run_v1/commands/rustc_q52_connection.stdout.bin",
+      "tar_name": "members/0014.bin",
+      "header_offset": 539648,
+      "data_offset": 540160
+    },
+    {
+      "name": "compiled/q52_connection",
+      "pin": {
+        "bytes": 4723320,
+        "sha256": "9ed1ceaa599ab0d7ded39277ec0b8d78f6b7aeb625aa997c93027e7f52ac74e1"
+      },
+      "logical_name": "run_v1/compiled/q52_connection",
+      "tar_name": "members/0015.bin",
+      "header_offset": 540160,
+      "data_offset": 540672
+    },
+    {
+      "name": "execution_artifacts/q52_connection",
+      "pin": {
+        "bytes": 4723320,
+        "sha256": "9ed1ceaa599ab0d7ded39277ec0b8d78f6b7aeb625aa997c93027e7f52ac74e1"
+      },
+      "logical_name": "run_v1/execution_artifacts/q52_connection",
+      "tar_name": "members/0016.bin",
+      "header_offset": 5264384,
+      "data_offset": 5264896
+    }
+  ],
+  "old_new_caps": {
+    "H_seconds": {
+      "parent": 180,
+      "current": 120
+    },
+    "work_seconds": {
+      "parent": 140,
+      "current": 100
+    },
+    "final_seconds": {
+      "parent": 170,
+      "current": 115
+    },
+    "memory_bytes": {
+      "parent": 536870912,
+      "current": 536870912
+    },
+    "originals_bytes": {
+      "parent": 268435456,
+      "current": 9976411
+    },
+    "original_files": {
+      "parent": 4096,
+      "current": 17
+    },
+    "member_bytes": {
+      "parent": 16777216,
+      "current": 8388608
+    },
+    "original_manifest_bytes": {
+      "parent": 2097152,
+      "current": 3700
+    },
+    "tar_part_bytes": {
+      "parent": 50331648,
+      "current": 16777216
+    },
+    "gzip_total_bytes": {
+      "parent": 285212672,
+      "current": 12582912
+    },
+    "read_requested_bytes": {
+      "parent": 2147483648,
+      "current": 134217728
+    },
+    "read_calls": {
+      "parent": 32768,
+      "current": 4096
+    },
+    "write_bytes": {
+      "parent": 301989888,
+      "current": 16777216
+    },
+    "write_calls": {
+      "parent": 32768,
+      "current": 4096
+    },
+    "opens": {
+      "parent": 16384,
+      "current": 512
+    },
+    "stats": {
+      "parent": 100000,
+      "current": 1024
+    },
+    "listings": {
+      "parent": 32,
+      "current": 64
+    },
+    "live_fds": {
+      "parent": 16,
+      "current": 16
+    },
+    "fsyncs": {
+      "parent": 64,
+      "current": 16
+    },
+    "gzip_feed_calls": {
+      "parent": 20000,
+      "current": 256
+    },
+    "inflate_calls": {
+      "parent": 32768,
+      "current": 1024
+    },
+    "inflated_bytes": {
+      "parent": 285212672,
+      "current": 16777216
+    },
+    "map_bytes": {
+      "parent": 8388608,
+      "current": 262144
+    },
+    "result_bytes": {
+      "parent": 4194304,
+      "current": 262144
+    }
+  },
+  "proof": {
+    "tar": "17 fixed headers plus ceil(size/512)*512 data = 9,988,608 B. Add 1,024 zero bytes and pad the record to 10,240 B: exactly 9,994,240 B. No original or tar payload is held as one buffer.",
+    "write": "Program enforces gzip <= min(12MiB, 9,994,240+1,048,576) = 11,042,816 B. The three terminal metadata files are each separately bounded (262,144+262,144+65,536); total <=11,632,640 B <16MiB. This is a hard failure bound, not an assumed compression ratio.",
+    "read": "Normal complete regular-file progress: 3*9,976,441 original requested bytes +3,702 first MF+14,954,324 interpreter first/last +(11,042,816+2) compressed readback +(589,824+6) terminal readbacks +32,770 stdin <=56,552,767 B. One recovery after-read may add at most one full original pass, giving66,529,208 B. Adversarial short reads may request more; 128MiB/4096 hard meters remain binding and may reject.",
+    "calls": "Normal complete regular-file progress: 3*38 original calls+2 first-MF+18 interpreter+12 gzip+6 metadata+2 stdin=154. One recovery after-pass adds38, giving192. Original admission and compression failures may shorten passes; no repeated model/Owner work exists.",
+    "directories": "Fixed run root has9 entries and5 held child directories: commands10/build_inputs1/compiled1/execution_artifacts1/tmp0. All six exact directory sets and metadata are checked first/last. Parent root may initially contain at most16 ordinary entries, preserved byte-independent metadata; only one new transport entry is permitted.",
+    "capacity": "Before mkdir, fstatvfs available bytes must be at least11,632,640+16,777,216=28,409,856. This observation is not a physical-space reservation or guarantee against other writers.",
+    "memory": "Streaming source reads <=1MiB; gunzip chunks <=64KiB; 17 mapping rows and bounded terminal JSON. No full tar/original-set buffer. The 512MiB process cap is a new limit, not an empirical peak/RAM-reservation claim.",
+    "time": "Internal work deadline100s; cleanup/terminal deadline115s; H120s. Blocking syscalls/close/flush may be terminated by H. No claim that any allowed workload is guaranteed to complete."
+  },
+  "explicit_cost_scope": {
+    "stats_counter": "os.stat(...follow_symlinks=False) calls only; fstat/fstatvfs and library-internal allocation/reads are not physical-I/O measurements.",
+    "normal_counts_are_static_not_actual": true,
+    "implicit_stdlib_import_IO_and_allocator_cost_not_measured": true,
+    "gzip_and_gunzip_CPU_separate_from_original_science": true,
+    "old_science_budgets_unchanged": true,
+    "network": 0,
+    "Owner_calls": 0,
+    "compiler_calls": 0,
+    "adapter_calls": 0,
+    "FFI_calls": 0,
+    "projection_calls": 0,
+    "models": 0,
+    "deletes": 0
+  },
+  "failure": "Keep original first error, every partial file, and late close errors. A persisted passed=true RESULT/MF alone does not establish success; final summary, complete H0 and both EOF are jointly required.",
+  "actual": null
+}
