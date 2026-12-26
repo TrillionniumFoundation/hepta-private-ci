@@ -1,0 +1,121 @@
+{
+  "boundary_contact": {
+    "call": 0.0,
+    "call_slope": 0.0,
+    "put": 1.0,
+    "put_slope": -2.4853783708262416
+  },
+  "call": [
+    0.05527634481303232,
+    0.18610794870544256,
+    0.3554328366280797,
+    0.5433713082597957,
+    0.7419160337022281,
+    0.9498268650193102,
+    1.168982932498508,
+    1.4023886016904834
+  ],
+  "call_slope": [
+    1.0089251180221175,
+    1.5466005694601654,
+    1.8076957131258349,
+    1.938611552009573,
+    2.0308264153513758,
+    2.130839954804698,
+    2.257412364562069,
+    2.416231282145837
+  ],
+  "cells": 8,
+  "checks": {
+    "boundary_error": 8.881784197001252e-16,
+    "equity_amount_error": 2.3314683517128287e-15,
+    "mandatory_amount_error": 3.9968028886505635e-15,
+    "normalized_put_error": 1.1102230246251565e-16,
+    "normalized_put_slope_error": 0.0,
+    "option_amount_error": 3.552713678800501e-15,
+    "option_level_error": 3.552713678800501e-15
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "torch": "2.10.0+cpu"
+  },
+  "example": {
+    "boundary_drift_slope": 1.739764859578369,
+    "drift_roots": [
+      0.16216666852035058,
+      0.5594523850162153
+    ],
+    "drift_slopes_at_nodes": [
+      0.9533427656088143,
+      0.43967082583438344,
+      0.10234120790430767,
+      -0.1316666527384036,
+      -0.310222152656788,
+      -0.46072137036754407,
+      -0.5975289087769993,
+      -0.7282706233399491
+    ],
+    "input": 0.52,
+    "kappa": 0.4,
+    "rho": 0.7
+  },
+  "meaning": "A=original equity E/b; Pi=counterfactual mandatory-financing abandonment option P/p_b. The below-boundary financing assumption is an extension, not a vanilla put in the original article.",
+  "neural_scope": "Fixed curves borrowed as forces; new neural drift/noise do not reprice these financial contracts.",
+  "nodes": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "physical_contract": {
+    "alpha": 0.6,
+    "boundary": 1.1003422891664976,
+    "coupon": 0.09,
+    "delta": 0.02,
+    "financial_sigma": 0.23,
+    "gamma": 2.4853783708262416,
+    "maturity": 1.0,
+    "option_boundary_amount": 2.379869697130686,
+    "principal": 1.0,
+    "q": 0.09,
+    "r": 0.08,
+    "tax": 0.27
+  },
+  "producer_sha256": "d7cad15c8bec72f3fdf5c8b1d25adf4057a67469536d7ad533aebc1cf73b5573",
+  "put": [
+    0.7799403496093767,
+    0.6083069489487969,
+    0.47444313443293806,
+    0.37003734413939415,
+    0.2886070555566044,
+    0.22509628781055085,
+    0.17556167741073395,
+    0.13692763605773645
+  ],
+  "put_slope": [
+    -1.938446875453802,
+    -1.5118729337406425,
+    -1.179170704506631,
+    -0.9196828115220367,
+    -0.717297733548232,
+    -0.5594494450776216,
+    -0.4363371957826121,
+    -0.34031698502626556
+  ],
+  "schema": "hepta.hcsn.coupled-force.frozen-financial-curves.v1",
+  "source_commit": "829c8f4e7397e323ebed94058566d423aaaa2a6f",
+  "source_sha256": {
+    "REPRICING_ZH.md": "a2e996d8fe82cd7e80cdf87a535d976d71a1cae9042e033d968c399aab2e866b",
+    "active/OPTION_ZH.md": "968598613cd9c5c7ce7e8b5841cfa0e5efc4cc0907c2707d15b46114acf9bbd6",
+    "active/abandonment.py": "f22ed607b3f48aa3ee3a7d5830a8e62dca23defc33b016114e9f89217b3d581e",
+    "active/option_check.py": "4a7b702b278219b726f6aa0f1266b4ac5241163ea51551edeab61b4d8d1b8d1b",
+    "curve.json": "87ce94b0d27c38a26c5c0fbfb9bfe7ee01c90817a6b618b26a7a4c028345fae6",
+    "paired.py": "d08132ff5aab1578c1144f65f30d275a505a759d8ec2a526e8947852e996642d",
+    "quotes.py": "1925c61303c6fca5fd5d86b1bf00be91bc64a130f278e4bc85d16e90a5faf8dc"
+  },
+  "spacing": 0.1
+}
