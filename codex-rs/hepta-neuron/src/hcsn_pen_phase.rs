@@ -470,3 +470,6 @@ impl HcsnPenPhaseV1 {
 
 #[path = "hcsn_pen_point.rs"]
 pub(crate) mod point;
+
+#[path = "hcsn_pen_portfolio.rs"]
+pub(crate) mod portfolio;
