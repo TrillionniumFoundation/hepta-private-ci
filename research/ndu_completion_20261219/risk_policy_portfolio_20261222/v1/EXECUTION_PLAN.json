@@ -118,3 +118,70 @@
     {
       "id": "F3_one_shared_weight_vector_for_two_mu",
       "result": "complete",
+      "lp_weights": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "value": "1/2",
+      "scope": "one weight vector for both finite laws; per-law oracle relaxation 3/4 is not implementable shared-policy value"
+    },
+    {
+      "id": "F4_same_terminal_law_different_seed_time",
+      "result": "complete",
+      "early": "1/2",
+      "late": "5/8",
+      "difference": "1/8",
+      "scope": "different filtration, not improvement in one fixed problem"
+    },
+    {
+      "id": "F5_late_seed_rejected_by_linear_LP",
+      "result": "reject",
+      "error": "seed_profile_not_linear"
+    },
+    {
+      "id": "F6_zero_mu_branch_still_costs",
+      "result": "reject",
+      "error": "debit_release_reserve"
+    },
+    {
+      "id": "F7_zero_mu_atom_must_not_be_omitted",
+      "result": "reject",
+      "error": "complete_joint_partition"
+    },
+    {
+      "id": "F8_partial_LP_prefix_on_cap",
+      "result": "reject",
+      "error": "lp_basis_cap",
+      "retained_columns": 3,
+      "retained_basis_records": 1,
+      "first_basis_status": "singular"
+    }
+  ],
+  "expectations": {
+    "entry_calls": 1,
+    "oracle_calls": 8,
+    "verifier_calls": 3,
+    "checks": 98,
+    "oracle_complete": 4,
+    "oracle_rejected": 4,
+    "structural_work": {
+      "atoms": 70,
+      "policies": 11,
+      "backups": 134,
+      "forward_steps": 136,
+      "capital_nodes": 250,
+      "lp_bases": 243
+    }
+  },
+  "result_scope": {
+    "finite_catalogue_only": true,
+    "infinite_convex_mu": false,
+    "exact_uniform_seed_source_assumed_not_executed": true,
+    "physical_price": null,
+    "global_NN_optimum": false,
+    "production_NDU_capability": false,
+    "per_same_mu_adoption": "Not automatically supplied by maximizing worst absolute root value; compare each law with its same-law baseline column."
+  },
+  "actual": null
+}

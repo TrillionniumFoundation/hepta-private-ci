@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.risk-policy-portfolio.work-budget.v1",
+  "scope": "Pure deterministic BigInt/rational source qualification; no random samples, model, H/host, Rust, HIA, exp/log or data acquisition.",
+  "input": {
+    "fixture_bytes": 60988,
+    "fixed_cases": 8,
+    "worlds_per_case_max": 8,
+    "laws_max": 3,
+    "nodes_max": 64,
+    "rank_max": 8,
+    "actions_per_node_max": 3,
+    "complete_policy_tables_max": 4,
+    "structural_atoms_max": 256,
+    "rational_input_characters_max": 156
+  },
+  "functions": {
+    "oracle": "riskPortfolioOracle",
+    "certificate_verifier": "verifyPortfolioLP",
+    "entry": "runRiskPortfolioFixed"
+  },
+  "invocations": {
+    "entry": 1,
+    "oracle": 8,
+    "certificate_verifier": 3,
+    "fixture_builder": 0,
+    "old_finite_joint_19": 0,
+    "old_Q52_26": 0
+  },
+  "oracle_per_call": {
+    "integer": 20000000,
+    "rational": 2000000,
+    "gcd_iterations": 20000000,
+    "comparisons": 1000000,
+    "guards": 2000000,
+    "atoms": 256,
+    "policies": 4,
+    "backups": 50000,
+    "forward_steps": 65536,
+    "capital_nodes": 50000,
+    "lp_bases": 1365,
+    "gauss_pivots": 20000,
+    "accepted_integer_bits": 256
+  },
+  "oracle_aggregate_caps": {
+    "integer": 160000000,
+    "rational": 16000000,
+    "gcd_iterations": 160000000,
+    "comparisons": 8000000,
+    "guards": 16000000,
+    "atoms": 2048,
+    "policies": 32,
+    "backups": 400000,
+    "forward_steps": 524288,
+    "capital_nodes": 400000,
+    "lp_bases": 10920,
+    "gauss_pivots": 160000
+  },
+  "verifier_per_call": {
+    "checks": 65536,
+    "normalizations": 2048,
+    "gcd_iterations": 16384,
+    "integer_products": 8192,
+    "accepted_integer_bits": 256,
+    "dimension_max": 4,
+    "rows_max": 15
+  },
+  "expected_structural_totals": {
+    "atoms": 70,
+    "policies": 11,
+    "backups": 134,
+    "forward_steps": 136,
+    "capital_nodes": 250,
+    "lp_bases": 243
+  },
+  "expected_result": {
+    "oracle_returned": 8,
+    "completed": 4,
+    "rejected": 4,
+    "verifier_returned": 3,
+    "checks": 98,
+    "LP_complete_cases": 3,
+    "timing_only_cases": 1
+  },
+  "cost_units": {
+    "synthetic_path": "point/paid-Emit/aux are declared model units; seed debit is one fixed auxiliary call unit in these cases.",
+    "offline_solver": "Exact arithmetic counters are separate from path debits.",
+    "physical_price": null,
+    "elapsed_wall_seconds": null,
+    "RSS_bytes": null
+  },
+  "limits_interpretation": {
+    "before_call": "Freeze and exact-byte joins precede invocation; only ordinary fixed JSON enters the oracle.",
+    "arithmetic": "Operation counters checked by source; raw BigInt product is formed and its bit length checked before rational reduction. A rejected attempt can report a bit length above 256.",
+    "unexpected_failure": "Driver stops on first failed expected result or certificate, retaining already-returned records. No automatic retry, source edit or replay.",
+    "synchronous_partial": "Returned objects preserve completed prefixes; asynchronous cancellation before a function returns does not guarantee durability of its in-memory prefix.",
+    "runtime": "No hard wall-clock, RSS or machine performance guarantee; only finite logical work caps."
+  },
+  "actual": null
+}
