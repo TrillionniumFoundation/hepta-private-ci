@@ -248,3 +248,172 @@
     },
     {
       "name": "literal_forward_reverse:run_pen_pair.py",
+      "passed": true,
+      "evidence": {
+        "hunks": 7,
+        "adds": 89,
+        "dels": 153
+      }
+    },
+    {
+      "name": "literal_forward_reverse:pen_pair_transport.py",
+      "passed": true,
+      "evidence": {
+        "hunks": 1,
+        "adds": 1,
+        "dels": 1
+      }
+    },
+    {
+      "name": "unapproved_unknown_actuals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "same_new_freeze_AUTH_REQUEST",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "only_probe_science_requests",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unchanged_scientific_plan:science",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unchanged_scientific_plan:learning",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unchanged_scientific_plan:certified_scoring",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unchanged_scientific_plan:work",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "NumPy_only_explicit_import_closure",
+      "passed": true,
+      "evidence": {
+        "NumPy_import": true,
+        "Torch": false
+      }
+    },
+    {
+      "name": "probe_local_read_bound",
+      "passed": true,
+      "evidence": {
+        "reader": "original byte_inputs functions, local caps reduced",
+        "read_bytes_cap": 33554432,
+        "read_calls_cap": 1024,
+        "write_bytes_cap": 16777216,
+        "normal_full_read_files": 53,
+        "normal_read_calls_upper": 113,
+        "normal_returned_bytes_upper": 9743336,
+        "normal_requested_bytes_upper": 9743389,
+        "formula": "2*(complete native source bytes + AUTH_cap) + profile_cap + result_cap + manifest_cap; each full read adds one EOF request; original byte_IO counts returned bytes and actual calls.",
+        "normal_creates": 3,
+        "write_calls_normal": 3,
+        "file_fsync_normal": 3,
+        "output_directory_fsync_normal": 3,
+        "parent_root_fsync_normal": 1,
+        "normal_explicit_directory_opens": 4,
+        "metadata_scope": "Original Reader and pathlib perform their own canonical/stat operations; no claim of a separately enforced per-stat quota or zero physical overhead."
+      }
+    },
+    {
+      "name": "probe_output_bound",
+      "passed": true,
+      "evidence": {
+        "profile_cap": 262144,
+        "result_cap": 8388608,
+        "manifest_cap": 65536,
+        "normal_sum_caps": 8716288,
+        "aggregate_cap": 16777216,
+        "stdout_summary_cap": 131072,
+        "first_error_no_replay": true,
+        "late_output_write_retry": false,
+        "recorded_prefix": "WRITES appended before original write_new; final_byte_IO only after last readback; complete=False identifies unfinished artifact."
+      }
+    }
+  ],
+  "delta": [
+    {
+      "old": "rescore_runtime.py",
+      "new": "pen_numpy_epoch.py",
+      "parent": {
+        "blob": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+        "bytes": 17066,
+        "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+        "lines": 320
+      },
+      "candidate": {
+        "bytes": 22698,
+        "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd",
+        "lines": 419
+      },
+      "hunks": 7,
+      "adds": 162,
+      "dels": 63,
+      "forward_and_reverse_byte_exact": true
+    },
+    {
+      "old": "run_pen_pair.py",
+      "new": "run_pen_pair.py",
+      "parent": {
+        "name": "run_pen_pair.py",
+        "blob": "a50e989d38718078eeca5e66be202b8fa70ca97d",
+        "bytes": 20526,
+        "sha256": "bdbf1c2fc31de3a5456c242409c1bb4e5f35e812136c8bafa0b6b4c1f7ad559a",
+        "lines": 305
+      },
+      "candidate": {
+        "bytes": 15853,
+        "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510",
+        "lines": 241
+      },
+      "hunks": 7,
+      "adds": 89,
+      "dels": 153,
+      "forward_and_reverse_byte_exact": true
+    },
+    {
+      "old": "pen_pair_transport.py",
+      "new": "pen_pair_transport.py",
+      "parent": {
+        "blob": "bce28a77cd301fc09932a36dac785d7b547ee3bc",
+        "bytes": 10108,
+        "sha256": "919b45139cd90a6422c07986f164e7369dc92760cf4f5aa0fb63c3766ccf37b8",
+        "lines": 170
+      },
+      "candidate": {
+        "bytes": 10110,
+        "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588",
+        "lines": 170
+      },
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward_and_reverse_byte_exact": true
+    }
+  ],
+  "unexecuted": {
+    "probe": null,
+    "science": null
+  },
+  "remaining_actual_requirements": [
+    "Root source approval/publication/materialization",
+    "Actual complete probe H/profile/result/manifest and native backend review",
+    "Successful actual build/data H/result/manifest/binary pins filled by Root",
+    "New science single execution and full original output acceptance"
+  ],
+  "counter_scope": "These are static artifact checks, not new scientific qualification cases."
+}
