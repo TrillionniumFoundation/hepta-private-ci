@@ -10597,3 +10597,250 @@
                         0
                       ],
                       "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "child": 2,
+                      "obs": "minus",
+                      "worlds": [
+                        1
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "rank": 1,
+              "worlds": [
+                0
+              ],
+              "history": [
+                "risk_reveal:plus"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "1"
+                ]
+              ],
+              "terminal": {
+                "kind": "assessment",
+                "values": [
+                  "0",
+                  "1"
+                ],
+                "errors": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "baseline": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "actions": []
+            },
+            {
+              "id": 2,
+              "rank": 1,
+              "worlds": [
+                1
+              ],
+              "history": [
+                "risk_reveal:minus"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "-1"
+                ]
+              ],
+              "terminal": {
+                "kind": "assessment",
+                "values": [
+                  "0",
+                  "1"
+                ],
+                "errors": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "baseline": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "actions": []
+            }
+          ]
+        },
+        "restricted_serials": [
+          0
+        ],
+        "improvement": null,
+        "ce_witness": null
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "checks": [
+          {
+            "path": [
+              "result",
+              "finite_mu_robust_value"
+            ],
+            "equals": "1/2"
+          },
+          {
+            "path": [
+              "result",
+              "attainable_value_vectors",
+              "0",
+              "risk"
+            ],
+            "equals": [
+              [
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "path": [
+              "result",
+              "attainable_value_vectors",
+              "0",
+              "paths",
+              "0",
+              "errors"
+            ],
+            "equals": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": [
+              "result",
+              "attainable_value_vectors",
+              "0",
+              "paths",
+              "1",
+              "errors"
+            ],
+            "equals": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
