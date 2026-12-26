@@ -70,3 +70,84 @@ class Aux:
 
 
 def node_spec(prefix):
+    """The key is the complete selected internal outcome prefix, not a coarse state."""
+    need(type(prefix) is tuple and len(prefix) <= 3
+         and all(type(v) is int for v in prefix), "node_prefix")
+    if not prefix:
+        return "p0", 10, tuple(range(10)), None
+    i = prefix[0]
+    need(0 <= i < 10, "initial_token_index")
+    if len(prefix) == 1:
+        return "a0/" + str(i), 3, (0, 1, 2), "a0"
+    action = prefix[1]
+    if len(prefix) == 2 and action == 1:
+        return "pt/" + str(i), 10, tuple(range(10)), None
+    if len(prefix) == 2 and action == 2:
+        return "ai/" + str(i), 3, (0, 1), "ai"
+    if len(prefix) == 3 and action == 1 and 0 <= prefix[2] < 10:
+        return "at/" + str(i) + "/" + str(prefix[2]), 3, (0, 2), "at"
+    if len(prefix) == 3 and action == 2 and prefix[2] == 1:
+        return "pit/" + str(i), 10, tuple(range(10)), None
+    raise ValueError("terminal_or_illegal_node_prefix")
+
+
+def leaf_specs():
+    rows = []
+    for i in range(10):
+        rows.append(dict(leaf_index=i, route="STOP", token=i,
+                         initial_token=i, refined_token=None, choices=(i, 0)))
+    for route, base, last in (("T", 10, 0), ("TI", 110, 2)):
+        for i in range(10):
+            for j in range(10):
+                rows.append(dict(leaf_index=base + 10 * i + j, route=route,
+                    token=j, initial_token=i, refined_token=j, choices=(i, 1, j, last)))
+    for i in range(10):
+        rows.append(dict(leaf_index=210 + i, route="I", token=i,
+                         initial_token=i, refined_token=None, choices=(i, 2, 0)))
+    for i in range(10):
+        for j in range(10):
+            rows.append(dict(leaf_index=220 + 10 * i + j, route="IT", token=j,
+                initial_token=i, refined_token=j, choices=(i, 2, 1, j)))
+    need(len(rows) == 320 and all(row["leaf_index"] == i for i, row in enumerate(rows)),
+         "fixed_320_leaf_layout")
+    return rows
+
+
+def cell_ticket(counts, selected):
+    need(type(selected) is int and 0 <= selected < len(counts)
+         and counts[selected] > 0, "positive_requested_cell")
+    lo = sum(counts[:selected])
+    ticket = lo + (counts[selected] - 1) // 2
+    need(0 <= ticket < Q52 and lo <= ticket < lo + counts[selected], "cell_midpoint")
+    return ticket
+
+
+def forced_tickets(target, nodes):
+    need(type(target) is tuple and len(target) <= 4, "frontier_prefix_length")
+    values = []
+    for depth, selected in enumerate(target):
+        key = target[:depth]
+        need(key in nodes, "frontier_parent_observed")
+        values.append(cell_ticket(nodes[key]["counts"], selected))
+    return tuple(values + [0] * (4 - len(values)))
+
+
+def check_words(values, width):
+    need(type(values) in (tuple, list) and len(values) == width
+         and all(type(v) is str and 0 < len(v) <= 32 for v in values), "bounded_word_vector")
+    return tuple(values)
+
+
+def mass_for(spec, nodes):
+    product, prefix = 1, ()
+    for selected in spec["choices"]:
+        need(prefix in nodes, "positive_prefix_node_missing")
+        count = nodes[prefix]["counts"][selected]
+        if count == 0:
+            return 0
+        product *= count
+        prefix += (selected,)
+    numerator = product << (52 * (4 - len(spec["choices"])))
+    need(0 < numerator <= MASS_DENOMINATOR and numerator.bit_length() <= 209,
+         "lifted_q52_probability")
+    return numerator
