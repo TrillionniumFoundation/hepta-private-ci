@@ -187,3 +187,118 @@ def full_reference(state):
                     chosen = index
             need(chosen == node["selected"], "independent_integer_cell_selection")
 
+
+def run_checks(deadline):
+    need(type(deadline) in (float, int) and time.monotonic() < deadline, "qualification_deadline")
+    state = dict(deadline=deadline, models=models(), public=public_input(),
+        path_calls=[], routes={}, reference_calls=0, reference_attempted_mac=0, reference_returned_mac=0,
+        independent_reference_nodes=0, independent_reference_width=0, reference_comparisons=[],
+        reference_observation=dict(exports_attempted=0, exports_returned=0,
+                                   values_attempted=0, values_returned=0, events=[]))
+    for model in state["models"].values():
+        for name in FULL_METHODS:
+            setattr(model, name, forbidden)
+    rows = [dict(name=name, status="not_run", error=None) for name in NAMES]
+    first_error = None
+    for index, row in enumerate(rows):
+        row["status"] = "started"
+        try:
+            need(time.monotonic() < deadline, "qualification_deadline")
+            if index < 5:
+                route = tuple(TAPES)[index]
+                output, work = invoke(state, route)
+                need(output["route"] == route and output["leaf_index"] == LEAVES[route]
+                     and output["token"] == TOKENS[route]
+                     and bool((output["image"] > 0).all()) and bool((output["image"] < 1).all())
+                     and not bool((output["image"] == output["image"][0]).all())
+                     and work["returned"]["linear_mac"] == ROUTE_MAC[route],
+                     "five_route_hand_oracle")
+                state["routes"][route] = (output, work)
+            elif index == 5:
+                tests = [((1, 1, Q32 - 2), 0, 0), ((1, 1, Q32 - 2), 1, 1),
+                         ((1, 1, Q32 - 2), 2, 2), ((1, 1, Q32 - 2), Q32 - 1, 2),
+                         ((0, Q32, 0), 0, 1), ((0, Q32, 0), Q32 - 1, 1)]
+                for counts, ticket, expected in tests:
+                    need(choose_root(counts, ticket) == expected, "root_boundary_hand_oracle")
+                for policy_index in range(3):
+                    output, _ = invoke(state, counts=(1, 1, Q32 - 2), ticket=policy_index)
+                    image = output["image"]
+                    mean_image = state["routes"]["STOP"][0]["image"]
+                    good = (bool(((image > 0) & (image < mean_image)).all()) if policy_index == 0 else
+                            torch.equal(image.view(torch.int64), mean_image.view(torch.int64)) if policy_index == 1 else
+                            bool(((image > mean_image) & (image < 1)).all()))
+                    need(output["policy"] == ORDER[policy_index] and good, "selected_whole_model")
+            elif index == 6:
+                a, wa = invoke(state, tape=(0, 0, 0, 0))
+                b, wb = invoke(state, tape=(0, 0, Q52 - 1, Q52 - 1))
+                need(a["token"] == b["token"] and torch.equal(a["image"], b["image"])
+                     and wa["nodes"] == wb["nodes"] and wa["internal_tickets_consumed"] == 2
+                     and wa["full_tree_calls"] == wb["full_tree_calls"] == 0,
+                     "unreached_tickets_do_not_change_STOP")
+            elif index == 7:
+                full_reference(state)
+            elif index == 8:
+                _, work = invoke(state, counts=(0, Q32 - 1, 0), rejection="root_count_table")
+            elif index == 9:
+                _, work = invoke(state, ticket=Q32, rejection="root_uint32_ticket")
+            elif index == 10:
+                _, work = invoke(state, tape=(0, 0, 0, True), rejection="four_external_uint52_tickets")
+            elif index == 11:
+                _, work = invoke(state, public=torch.zeros(128, dtype=torch.float64),
+                                  rejection="single_public_input")
+            elif index == 12:
+                model = state["models"]["mean600"]
+                name = key("encoder.0.weight"); original = model.theta[name]
+                try:
+                    model.theta[name] = torch.nn.Parameter(torch.zeros((1, 128), dtype=torch.float64))
+                    _, work = invoke(state, rejection="training_parameter_layout:theta." + name)
+                finally:
+                    model.theta[name] = original
+            elif index == 13:
+                invalid = state["public"].clone(); invalid[0, 0] = float("nan")
+                _, work = invoke(state, public=invalid, rejection="finite_input")
+            elif index == 14:
+                _, work = invoke(state, cap=0, rejection="single_path_mac_limit")
+            else:
+                _, work = invoke(state, "T", cap=6080, rejection="single_path_forward_budget")
+                need(work["attempted"]["linear_mac"] == work["returned"]["linear_mac"] == 6080
+                     and work["internal_tickets_consumed"] == 2
+                     and work["rejected_operation"]["name"] == "text_refiner.0",
+                     "partial_budget_before_unpaid_linear")
+            if 8 <= index < 15:
+                need(work["attempted"]["linear_mac"] == work["returned"]["linear_mac"] == 0,
+                     "rejection_before_first_linear")
+            row["status"] = "passed"
+        except BaseException as error:
+            row["status"] = "failed"
+            row["error"] = dict(type=type(error).__name__, message=str(error))
+            first_error = row["error"]
+            break
+    finally_checks = dict(parameters_have_no_grad=all(p.grad is None for m in state["models"].values()
+                                                     for p in m.parameters()))
+    totals = {k: sum(r["work"]["returned"][k] for r in state["path_calls"])
+              for k in ("linear_mac", "q52_calls", "q52_ratio_reserved", "float_export")}
+    passed = (first_error is None and all(r["status"] == "passed" for r in rows)
+        and len(state["path_calls"]) == 18 and sum(r["returned"] for r in state["path_calls"]) == 10
+        and totals == dict(linear_mac=92416, q52_calls=29, q52_ratio_reserved=185, float_export=1625)
+        and sum(len(r["work"]["actor_features"]) for r in state["path_calls"]) == 15
+        and state["reference_calls"] == 1
+        and state["reference_attempted_mac"] == state["reference_returned_mac"] == 646432
+        and state["independent_reference_nodes"] == 17 and state["independent_reference_width"] == 107
+        and len(state["reference_comparisons"]) == 5
+        and state["reference_observation"]["exports_attempted"] == state["reference_observation"]["exports_returned"] == 36
+        and state["reference_observation"]["values_attempted"] == state["reference_observation"]["values_returned"] == 1611
+        and finally_checks["parameters_have_no_grad"])
+    if first_error is None and not passed:
+        first_error = dict(type="ValueError", message="fixed_qualification_totals_or_final_gate")
+    return dict(schema="hepta.single-path.qualification.v2", passed=passed, cases=rows,
+        first_error=first_error, path_calls=state["path_calls"], path_totals=totals,
+        reference_calls=state["reference_calls"], reference_attempted_mac=state["reference_attempted_mac"],
+        reference_returned_mac=state["reference_returned_mac"],
+        independent_reference_nodes=state["independent_reference_nodes"],
+        independent_reference_width=state["independent_reference_width"], final=finally_checks,
+        reference_comparisons=state["reference_comparisons"],
+        reference_observation=state["reference_observation"],
+        feature_export_records=sum(len(r["work"]["actor_features"]) for r in state["path_calls"]),
+        expected_total_linear_MAC=738848, actual_reverse_calls=0, training_updates=0,
+        scope="fixed_nonzero_synthetic_tensor_paths_not_actual_weights_or_rng_or_physical_budget")
