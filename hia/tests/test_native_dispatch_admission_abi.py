@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare both native Dispatch ABI entries with the frozen original Rust prefix."""
 import argparse
+import gzip
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -83,10 +84,10 @@ def run(args, report):
                              ("libcodex_hia_native_dispatch_admission.so", "codex_hia_native_dispatch_admission")]:
         library = directory / filename
         track(report, library)
-        transcript = work / f"{symbol}.jsonl"
+        transcript = work / f"{symbol}.jsonl.gz"
         entry = {"filename": filename, "symbol": symbol, "attempted": {}, "verified": {}}
         report["native_symbols"].append(entry)
-        with transcript.open("x", encoding="utf-8") as output:
+        with gzip.open(transcript, "xt", encoding="utf-8") as output:
             probe = Probe(library, symbol, output)
             try:
                 for index, (source, body) in enumerate(zip(frames, expected)):
@@ -112,7 +113,8 @@ def run(args, report):
                 with ThreadPoolExecutor(max_workers=8) as pool:
                     list(pool.map(concurrent, range(256)))
             finally:
-                output.flush()
+                # Close the gzip footer before binding the complete artifact bytes.
+                output.close()
                 entry.update(attempted=dict(probe.counts), verified=dict(probe.verified),
                              transcript=identity(transcript))
         assert entry["attempted"] == entry["verified"]
