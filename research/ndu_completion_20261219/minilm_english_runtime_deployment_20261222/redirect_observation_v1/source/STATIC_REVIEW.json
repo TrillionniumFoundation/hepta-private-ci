@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.minilm.fixed-redirect-static-review.v1",
+  "review_kind": "author_source_review_not_independent_peer",
+  "scope": "One232-line Python source plus fixed request, budget, prior failure pins and continuation delta map.",
+  "checks": {
+    "source_pin_equal": true,
+    "one_request_call": true,
+    "one_getresponse": true,
+    "no_body_read": true,
+    "no_urlopen_or_urllib_request": true,
+    "no_redirect_code": true,
+    "one_fixed_host_constructor": true,
+    "no_candidate_model_imports": true,
+    "file_open_readonly": true,
+    "no_file_mutators": true,
+    "one_stdout_write": true,
+    "query_only_hash": true,
+    "no_raw_location_field": true,
+    "first_error_preserved": true,
+    "final_cleanup_required": true,
+    "input_closure_required": true,
+    "both_network_closes_required": true,
+    "one_status_line_check": true,
+    "header_restore_required": true,
+    "zero_candidate_execution": true
+  },
+  "source": {
+    "bytes": 11853,
+    "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15",
+    "blob": "173f269cd8ae3628ee5b2c474f140d8409040f7f"
+  },
+  "static_counts": {
+    "source_content_lines": 232,
+    "HTTP_GET_call_sites": 1,
+    "getresponse_call_sites": 1,
+    "application_body_read_call_sites": 0,
+    "file_write_call_sites": 0,
+    "stdout_write_call_sites": 1,
+    "full_input_files": 5,
+    "full_input_passes": 2,
+    "explicit_full_input_content_bound": 21376848,
+    "previous_MF_members": 134,
+    "previous_MF_members_fully_read_here": 2,
+    "previous_metadata_MF_fully_read_here": 1,
+    "pending_original_indices": [
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "review_findings": [
+    "Actual old failure is protocol admission of the first302 Location; no target was saved. It is not a new throughput failure.",
+    "Signed Location stays in memory. The projection does not serialize raw path/query/fragment/userinfo/header values; unexpected exception messages are suppressed.",
+    "Source and interpreter are pinned, three loaded stdlib source files have observed full before/after pins. This is not a complete numerical runtime epoch or a CA/DNS/TLS provenance audit.",
+    "The process-local HTTP parser limit values must first match the expected CPython contract. They are restored before complete is computed. Unsupported parser/runtime causes failure.",
+    "Header buffering can consume network bytes beyond explicit body reads; physical network totals are unknown. No claim of zero physical network or whole-call10s bound is made.",
+    "All close/input-after failures enter the first or later error records. Final stdout failure is rejected through H nonzero even if a previously encoded complete field was true.",
+    "Continuation reuse and changed installer/observer consumers are documented only; no successor allowlist or speculative future H0 is filled."
+  ],
+  "read_scope": {
+    "RESULT": "full380539B",
+    "OUTPUT_MANIFEST": "full15893B",
+    "failed_stdout": "full3226B",
+    "other_MF_members": "132 not independently fetched here",
+    "selected_binary_artifacts": "No host reads by author; fresh runtime verification is required.",
+    "official_documents": "Official HF downloading page, relevant metadata fields, Xet migration article; not model bodies."
+  },
+  "execution": {
+    "candidate": false,
+    "H": 0,
+    "host": 0,
+    "download": 0,
+    "install": 0,
+    "model": 0,
+    "normal_ref": 0
+  },
+  "actual": {
+    "observation": null,
+    "approved_target": null
+  }
+}

@@ -13,3 +13,298 @@
     "RESULT": {
       "bytes": 380539,
       "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"
+    },
+    "OUTPUT_MANIFEST": {
+      "bytes": 15893,
+      "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"
+    },
+    "full_original_read_by_this_agent": "RESULT, OUTPUT_MANIFEST and fetch_22 stdout fully read; not every MF member.",
+    "publication": null,
+    "additional_Root_observation": {
+      "count": 22,
+      "complete_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "failed_index": 22,
+      "failed_owner": {
+        "returncode": 1,
+        "first_error": "child_exit_nonzero",
+        "dual_EOF": true,
+        "waitpid_ECHILD": true,
+        "process_group_absent": true
+      },
+      "manifest_members": 134,
+      "failed_prefix": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "failed_stdout": {
+        "bytes": 3226,
+        "sha256": "f4b974f7c94688eb60818bf6b3729ce700c6221546f2d77c34443b37124596ff"
+      },
+      "cross_agent_store_attempt": "Named Root stores were undefined in this agent; no extra host reads."
+    },
+    "immutable_blobs": {
+      "RESULT": "d4fbe6b848ec0eb49fde46adb44783985a73b610",
+      "OUTPUT_MANIFEST": "09535c19b8c23d4c2f221bcbb8beebd09e5640a6",
+      "failed_stdout": "871d9886250540428b8ab0dd084a3a5f1cb19763"
+    },
+    "note": "The MF lists134 members. RESULT and fetch_22 stdout are2 of those; the MF itself is the third separately read raw file. Remaining132 MF members are not claimed independently read here. Whole RESULT embedded receipts and all MF pin joins were inspected.",
+    "raw_files_fully_read_here": 3,
+    "MF_members_fully_read_here": 2
+  },
+  "selected_target": {
+    "index": 22,
+    "name": "onnx/model_quint8_avx2.onnx",
+    "bytes": 23046789,
+    "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx"
+  },
+  "source_evidence": {
+    "index": "e260421c7b19e0a3b49dd574868fc23cad090b8a",
+    "normal_source": "d53c5c004ca264c8bfbb430912f2db272bf0f404",
+    "entry": {
+      "blob": "139c6a73ae47ca2b7c652e8d74676360ebdcea1b",
+      "bytes": 42536,
+      "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+    },
+    "network": {
+      "blob": "79cd1698b532e9e04a2f87d9ed08f41e40d406de",
+      "bytes": 13881,
+      "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+    },
+    "requests": {
+      "blob": "2478c6f1bef5851d3dd2be7b2eafdfc9923c5829",
+      "bytes": 39618,
+      "sha256": "4ed53f69a1fca88978a197ff5e89185755e01c1bc42b3f6c1e35a72a484006ae"
+    },
+    "observer": {
+      "index": "f56fa8ac090fe42939f44d1ae4eea4a324cb5563",
+      "runtime_blob": "94683789381f8266f95d9809dd087ebc6bbc9318",
+      "bytes": 25015,
+      "sha256": "d69e39aa204830dd98049bbc98e9ae82e9cf6a2e120b52f7b0242f526d71d197"
+    }
+  },
+  "conditional_plan": {
+    "original_resolution_and_ORT": "Retain both completed histories and exact input identities; no re-resolution or new ORT acquisition.",
+    "original_remaining_failure": "The complete RESULT and MF establish a failed old stage. The successor must also consume full134 MF members plus H/Root review; raw subrecords not yet read here must not be declared verified.",
+    "candidate_complete_reuse": "Only after actual original rows and all complete file pins/metadata are read, accept fixed indices 1..21 plus the original copied ORT as reusable. Re-read/hash every selected file before create-only copying and after all new work.",
+    "copied_source_bytes_if_original_rows_confirm": 49701002,
+    "candidate_new_network_indices": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "nominal_new_network_bytes_without_seed": 23513498,
+    "nominal_new_GETs_if_original_transport_compatible": 47,
+    "nominal_new_HTTP_open_ceiling_if_original_4_hops": 235,
+    "old_fetch22_prefix": "Root observed empty0B/e3b0...; preserve and reverify original empty file/metadata as failed evidence. No seed can be reused and no nonzero prefix is invented.",
+    "transport_choice": "Pending the one no-follow actual302 projection and Root's explicit source-policy decision. No guessed CDN hostname is admitted.",
+    "new_current_Owners_if_four_fixed_fetches": 4,
+    "no_install_before_full_27_input_identity_and_all_new_closures": true,
+    "new_inputs_original_bytes_total": 73216651,
+    "history": "Original stage stays H1 with 22 attempts; new commands contain only actual new attempts. The old failed attempt cannot become a success or a current command.",
+    "current_offline_install_Owners": 4,
+    "numeric_forward_calls": 0
+  },
+  "consumer_delta_map": [
+    {
+      "target": "run_minilm_staged.py",
+      "parent_lines": "10-13,37-52,68-105",
+      "change": "Keep the same bounded root but select source_v3/acquire_v3/install_v3/transport_v3/wheelhouse_v2/model_v2 and new schemas. All old output/source/partial paths remain read-only."
+    },
+    {
+      "target": "run_minilm_staged.py",
+      "parent_lines": "324-371,374-439",
+      "change": "Keep ORT closure. Add named H1-stage reader/full MF/closed failed command; do not use exit0 prior_H. Bind old source/ABI/bootstrap/runtime and retained-read costs."
+    },
+    {
+      "target": "run_minilm_staged.py",
+      "parent_lines": "143-214,540-578",
+      "change": "Verify reusable22 complete artifacts and preserved0B failed file, copy only whole accepted objects create-only, invoke only22..25, then finish all original27 full pins and explicit history/provenance. No seed is usable; transport target policy still awaits observation."
+    },
+    {
+      "target": "run_minilm_staged.py",
+      "parent_lines": "463-510",
+      "change": "New install consumes completed continuation result/inventory plus old H1 lineage. Do not relax v3 25-success gate in place."
+    },
+    {
+      "target": "run_minilm_staged.py",
+      "parent_lines": "604-642,643-720",
+      "change": "Preserve four offline commands, wheel/METADATA checks, exact20 distributions plus pip, zero network/forward, input closure and late summary/MF/close gates."
+    },
+    {
+      "target": "observe_runtime.py",
+      "parent_lines": "89-178,193-215",
+      "change": "Explicit new producer/schema/locations and continuation lineage; retain four current closed install Owners, check historical H1 separately."
+    },
+    {
+      "target": "AUTH/freezes/maps/requests/budgets",
+      "change": "Versioned chain with new actual slots null; old AUTH/result untouched; new continuation H0 slot distinct from old remaining H1."
+    },
+    {
+      "target": "writer package d1d063c00f7f5c7a2a139914b64d2fc806187d7e",
+      "change": "Frozen/unexecuted. New exact-template successor needed; never populate old required-H0 field with H1."
+    }
+  ],
+  "remaining_inputs_needed": [
+    "Root's completed ordinary publication of old H1, all134 MF members, H receipts and Root review.",
+    "One bounded no-follow302 metadata observation of the fixed original unsigned URL; current target does not retroactively identify the old unrecorded target.",
+    "Root's explicit decision for an exact successor target policy, without wildcard or implicit redirect admission.",
+    "Fresh whole-byte and recorded-metadata verification of all22 selected complete old artifacts and the preserved0B failed ONNX file before copying."
+  ],
+  "execution": {
+    "H": 0,
+    "host": 0,
+    "download": 0,
+    "install": 0,
+    "model": 0,
+    "normal_ref": 0
+  },
+  "proposed_fixed_paths": {
+    "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+    "current_source": "source_v3",
+    "current_acquire_output": "acquire_v3",
+    "current_install_output": "install_v3",
+    "current_authority_directory": "transport_v3",
+    "current_wheelhouse": "wheelhouse_v2",
+    "current_model": "model_v2",
+    "future_venv": "venv_v1",
+    "retained_read_only": [
+      "source_v2",
+      "transport_v2",
+      "acquire_v2",
+      "wheelhouse_v1",
+      "model_v1"
+    ],
+    "no_old_rewrite": true,
+    "reason": "New child paths under the same bounded root preserve the existing 2GiB root measurement; original source/output/partial are never reused as write destinations. All new paths must be absent, including venv_v1 before install."
+  },
+  "pending_proof_shape": {
+    "failed_result_schema": "hepta.minilm.staged-deployment-result.v3",
+    "failed_manifest_schema": "hepta.minilm.staged-output-manifest.v3",
+    "exact_expected_failure_stage": "acquire",
+    "candidate_manifest_members_before_actual_confirmation": 134,
+    "manifest_member_derivation": "Confirmed exact134 member names against whole actual MF.",
+    "original_successful_rows_candidate_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "failed_row_candidate_index": 22,
+    "unattempted_original_indices": [
+      23,
+      24,
+      25
+    ],
+    "successor_current_commands_proposal": [
+      "fetch_22",
+      "fetch_23",
+      "fetch_24",
+      "fetch_25"
+    ],
+    "historical_attempt_accounting": "Whole RESULT shows21 successful +1 failed old acquisition Owner. New stage has at most4 actual completion Owners; priorORT1 and offlineinstall4 are separate. Full original134 raw member validation remains a runtime admission requirement.",
+    "original_acquired_inputs_expected_absent": true,
+    "reuse_gate": "Every complete original row must join its raw child stdout, receipt, job, expected exact input and current full file+recorded metadata. The old H1 is not sufficient by itself."
+  },
+  "unchanged_install_limits": {
+    "host_seconds": 900,
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_disk_bytes": 2147483648,
+    "free_reserve_bytes": 2147483648,
+    "disk_sample_records": 640,
+    "owner_attempts": 4,
+    "network_files": 0,
+    "network_payload_bytes": 0,
+    "network_sentinel_bytes": 0,
+    "network_retries": 0,
+    "numeric_forwards": 0,
+    "network_primary_requests": 0,
+    "network_http_attempts": 0,
+    "network_read_calls": 0
+  },
+  "acquisition_upper_bounds_pending_actual": {
+    "new_body_bytes_max_without_reusing_any_ONNX_prefix": 23513498,
+    "nominal_primary_requests_if_206_protocol_valid": 47,
+    "nominal_max_http_opens_with_four_redirect_followups": 235,
+    "current_Owner_count": 4,
+    "old_complete_bytes_to_read_and_copy_if_confirmed": 49701002,
+    "completed_new_artifact_bytes": 73216651,
+    "new_source_record_bytes": 2151,
+    "request_deadline_seconds_for_ONNX_under_original_transfer_formula": 1186,
+    "overall_caps": "Retain original acquire H5400/work5160/final5320, 1GiB CPU100, parent read8GiB/200000 calls, write1GiB, measured root2GiB/free2GiB unless actual error requires an explicit separately-reviewed reduction/change; do not infer whole high-level call wall bound from timeout."
+  },
+  "actual_transport_error": {
+    "type": "RuntimeError",
+    "rule": "fixed_https_origin",
+    "first_response_status": 302,
+    "redirect_closed": true,
+    "target_host_unrecorded": true,
+    "http_open_attempts": 1,
+    "request_attempts": 1,
+    "completed_segments": 0,
+    "network_read_calls": 0,
+    "received_bytes": 0
+  },
+  "original_embedded_success_totals": {
+    "primary_GETs": 79,
+    "http_opens": 81,
+    "redirects": 2,
+    "body_bytes": 32603471,
+    "read_calls": 589
+  },
+  "actual_redirect_observation": {
+    "source": {
+      "bytes": 11853,
+      "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15",
+      "blob": "173f269cd8ae3628ee5b2c474f140d8409040f7f"
+    },
+    "actual": null,
+    "approved_download_target": null
+  }
+}
