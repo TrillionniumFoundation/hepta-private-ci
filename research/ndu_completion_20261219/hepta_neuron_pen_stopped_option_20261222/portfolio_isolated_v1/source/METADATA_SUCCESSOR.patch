@@ -2227,3 +2227,483 @@
      "files": [
        {
 -        "path": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/RESULT.json",
+-        "pin": {
+-          "bytes": 78290,
+-          "sha256": "90b9cd2c4ae29b346c03c270febb44a6abe2ce019094569a2aaca0bac97996d9"
+-        }
++        "path": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/RESULT.json",
++        "pin": null
+       },
+       {
+-        "path": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/OUTPUT_MANIFEST.json",
+-        "pin": {
+-          "bytes": 3797,
+-          "sha256": "aa16081d5e7cbf8315de4cb84d0bc6d2a05e72a43b2a4a07235b54a9beaab391"
+-        }
++        "path": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/OUTPUT_MANIFEST.json",
++        "pin": null
+       }
+     ],
+-    "pin_source": "Root-approved AUTH.trace_parent",
++    "pin_source": "Root-approved AUTH.point_parent after full point success",
+     "before_after_complete_read": true,
+     "cap_each_bytes": 6291456,
+-    "publication": "0f44a28f6d6950f3432618eebb99ee1b3cf1f86e"
++    "authority_pin": null,
++    "H": null,
++    "publication": null
+   },
+   "all_input_roles_per_endpoint": 43,
+   "workspace": {
+-    "files": 180,
+-    "bytes": 1954659,
+-    "source_binding_digest": "9ed97d9210098db1a4caac946fea461737e7a578861edcc866ca725ebd2fcadd",
++    "files": 183,
++    "bytes": 1987197,
++    "source_binding_digest": "007cc493ae0f0447399f0f0a0275438be8e582a755006d501cd6a04d5dd5bbe2",
+     "bundles": {
+       "SOURCE_BUNDLE_01.json": {
+         "bytes": 497872,
+@@ -264,8 +257,8 @@
+         "sha256": "38337082324c0446dace67d5f2ffc4ca479c0f79b4267512bcc813c96199b1ed"
+       },
+       "SOURCE_BUNDLE_03.json": {
+-        "bytes": 531091,
+-        "sha256": "8d3d52100849cb9bd5b580421b68b7c709861256e5d720c9d39c108f623ee73c"
++        "bytes": 564836,
++        "sha256": "a2d39e75c0f0c7c6f77a54a643333a9a8a3fcdd9a029a7ccc42c79c783a813f6"
+       },
+       "SOURCE_BUNDLE_04.json": {
+         "bytes": 504838,
+@@ -277,49 +270,68 @@
+       {
+         "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+         "before": {
+-          "bytes": 17032,
+-          "sha256": "698751dc021457d282d2733070f03d65186bc0419ee5ce3aedeea03dbeed3675",
++          "bytes": 17085,
++          "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
+           "mode": "100644"
+         },
+         "after": {
+-          "bytes": 17085,
+-          "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
++          "bytes": 17146,
++          "sha256": "3c97712b113a92f68b16460d9ef28b1722cd220713483f4096c7e3e52475cf36",
+           "mode": "100644"
+-        }
++        },
++        "source_blob": "440097e5b6f048dd55655eda80260fbd4a897c81"
+       },
+       {
+-        "path": "codex-rs/hepta-neuron/src/hcsn_pen_point.rs",
++        "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs",
+         "before": null,
+         "after": {
+-          "bytes": 12984,
+-          "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
++          "bytes": 11860,
++          "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b",
+           "mode": "100644"
+-        }
++        },
++        "source_blob": "ac26a4f90343f55a19e6464cd8050efc78c16121"
+       },
+       {
++        "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio_dp.rs",
++        "before": null,
++        "after": {
++          "bytes": 7698,
++          "sha256": "d534c3f3387bb42d212c558c364d7f251ee86c3d096e0b090a0ad9300a5e3edf",
++          "mode": "100644"
++        },
++        "source_blob": "f9c5671c6a705e5f71a3a83cbf9b8b78639523d2"
++      },
++      {
+         "path": "codex-rs/hepta-neuron/src/lib.rs",
+         "before": {
+-          "bytes": 17330,
+-          "sha256": "f45782bf8ba7d579495542c1c7c459757f31c23086f0cdf49b87a4c6f63d8364",
++          "bytes": 17755,
++          "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
+           "mode": "100644"
+         },
+         "after": {
+-          "bytes": 17755,
+-          "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
++          "bytes": 18502,
++          "sha256": "ef526e1b62a3f3ec326a221d1866c6b8cf930035567210447d2f8bbe6428f855",
+           "mode": "100644"
+-        }
++        },
++        "source_blob": "b5ef3fb1cf6f55b463bd58109987f987314d045a"
+       },
+       {
+-        "path": "codex-rs/hepta-neuron/tests/hcsn_pen_point.rs",
++        "path": "codex-rs/hepta-neuron/tests/hcsn_pen_portfolio.rs",
+         "before": null,
+         "after": {
+-          "bytes": 11179,
+-          "sha256": "9c608ddeceed42c8341360d2983e188a4822596a44a2ff95b153dabb22dee831",
++          "bytes": 12172,
++          "sha256": "385a0eaea7b7fda6c814d6d110a7bbe5efdd6cf04ffbfdff87088fab46b0fcf9",
+           "mode": "100644"
+-        }
++        },
++        "source_blob": "77e83ce29c8834004b801d5013cafbdd1b3b5677"
+       }
+     ],
+-    "target": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/workspace"
++    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1/workspace"
+   },
+-  "materialization": "Create nine fixed source files and separately approved AUTH only. run_v1 must not exist before the single entry invocation. The runner exclusively creates its private workspace/vendor/cargo_home/target/tmp. Existing trace and Native35 roots/cache/targets are read-only."
++  "support_only": [
++    "compare_pen_portfolio_rows.js",
++    "pen_portfolio_exact_oracle.js",
++    "ndu_exact_arithmetic.js"
++  ],
++  "materialization": "Create only these nine fixed source files and separately approved AUTH. run_v1 must remain absent until entry. Runner creates private workspace/vendor/cargo_home/target/tmp from exact bundles/archive pins. All prior point/trace/Native35 roots remain read-only. Support-only JS is never imported or executed by the H."
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.pen-point.isolated-budget.v1",
++  "schema": "hepta.pen-portfolio.isolated-budget.v1",
+   "limits": {
+     "H_seconds": 600,
+     "work_seconds": 540,
+@@ -23,28 +23,29 @@
+     "archive_files": 10000
+   },
+   "paths": {
+-    "root": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/transport_v1/AUTH.json",
+-    "workspace": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/workspace",
+-    "vendor": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/vendor",
+-    "cargo_home": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/cargo_home",
+-    "target": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1/target",
++    "root": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1",
++    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/source_v1",
++    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/transport_v1/AUTH.json",
++    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1/workspace",
++    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1/vendor",
++    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1/cargo_home",
++    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1/target",
+     "original_runtime_source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1"
+   },
+   "bootstrap": {
+     "read_calls_normal": 15,
+     "read_calls_cap": 32,
+-    "bytes_excluding_approved_AUTH": 2273136,
++    "bytes_excluding_approved_AUTH": 2319355,
+     "one_byte_reservations": 15,
+     "AUTH_max_bytes": 1048576,
+     "aggregate_bytes_cap": 4194304,
+     "file_bytes_cap": 1048576,
+-    "max_fixed_file_bytes": 531091,
++    "max_fixed_file_bytes": 564836,
+     "native_source_count": 9,
+-    "native_source_bytes": 2168780,
+-    "explanation": "Freeze + AUTH + eight payloads + repeated PEN_PLAN + four original Python sources. The two accepted actual trace files are read by the original bounded I/O, not by bootstrap."
++    "native_source_bytes": 2212376,
++    "maximum_normal_requested_bootstrap_bytes": 3367946,
++    "explanation": "Whole freeze + approved AUTH + eight payloads + repeated PEN_PLAN + four original Python sources; actual point RESULT/MF use the original bounded I/O after bootstrap."
+   },
+   "fixed_inputs": {
+     "before_count": 43,
+@@ -55,18 +56,18 @@
+     "archive_bytes": 2210471,
+     "ordinary_cache_archives": 6,
+     "retained_v6_archives": 18,
+-    "compiled_source_files": 180,
+-    "compiled_source_bytes": 1954659,
++    "compiled_source_files": 183,
++    "compiled_source_bytes": 1987197,
+     "all_inputs_full_pin_and_metadata": true,
+-    "compiler_snapshot": "Full original build_profile snapshot before and after, each compared to fixed CURRENT_PROFILE_1.json; neither snapshot is replaced by version strings.",
+-    "static_input_bytes_excluding_AUTH": 4495470,
++    "compiler_snapshot": "Original full build_profile snapshot before/after equals fixed CURRENT_PROFILE_1.json; no version-string substitution.",
++    "static_input_bytes_excluding_AUTH": 4539066,
+     "dynamic_parent_files": 2,
+     "dynamic_parent_bytes_each_cap": 6291456,
+     "dynamic_parent_total_full_read_cap": 25165824,
+-    "parent_before_after_bytes_formula": "2 * (accepted RESULT bytes + accepted OUTPUT_MANIFEST bytes)",
+-    "count_scope": "43 input roles per endpoint. Byte I/O calls include blocks/EOF reservations and all additional original source/vendor/compiler/artifact verification.",
+-    "actual_accepted_parent_bytes": 82087,
+-    "actual_accepted_parent_before_after_bytes": 164174
++    "actual_accepted_parent_bytes": null,
++    "actual_accepted_parent_before_after_bytes": null,
++    "parent_before_after_bytes_formula": "2 * (Root-accepted point RESULT bytes + OUTPUT_MANIFEST bytes)",
++    "count_scope": "43 complete before/after file roles, with block/EOF requests and original source/vendor/compiler/artifact checks additionally charged."
+   },
+   "owner": {
+     "implementation": "original v16 owned_command.py/worker_checks.py exact pinned bytes",
+@@ -90,10 +91,10 @@
+     "close_chain": "Original kill/drain/wait/ECHILD/process-group-absence/EOF and receipt-byte checks unchanged; exit 0 alone is insufficient."
+   },
+   "disk": {
+-    "domain": "new run_v1 output, private workspace/vendor/cargo_home/target/tmp and retained outputs",
++    "domain": "Only new portfolio run_v1 and all its workspace/vendor/cargo_home/target/tmp/evidence; no old workspace writes.",
+     "limit_bytes": 2147483648,
+     "source_and_AUTH_separate_from_meter": true,
+-    "fixed_source_bytes": 2168780,
++    "fixed_source_bytes": 2212376,
+     "logical_path_bytes_count_hardlinks_each_time": true,
+     "complete_scan_cap": 96,
+     "per_scan_directories_cap": 20000,
+@@ -103,11 +104,11 @@
+     "external_filesystem_exclusive_reservation": false
+   },
+   "preparation": {
+-    "source_members": 180,
+-    "source_members_bytes": 1954659,
++    "source_members": 183,
++    "source_members_bytes": 1987197,
+     "archives": 24,
+     "known_original_Golden_vendor_files": 1068,
+-    "anticipated_prepared_regular_files_including_config": 1249,
++    "anticipated_prepared_regular_files_including_config": 1252,
+     "known_vendor_count_is_not_prepopulated_success": true,
+     "tar_inflated_bytes_cap": 134217728,
+     "tar_member_bytes_cap": 16777216,
+@@ -120,94 +121,102 @@
+     "evidence_count_cap": 64,
+     "evidence_bytes_cap": 67108864,
+     "JSON_single_write_cap": 6291456,
+-    "point_counter_dump": null,
+     "raw_owner_streams": true,
+     "parent_result_embedding": "Only pinned admitted facts are copied into the new RESULT; neither complete parent RESULT nor MF is embedded twice.",
+-    "finalization_failure": "First error and completed prefixes remain; FINALIZATION_FAILED.json is attempted under the same metadata budget. A late write/cap/close failure is never an accepted stage."
++    "finalization_failure": "First error and completed prefixes remain; FINALIZATION_FAILED.json is attempted under the same metadata budget. A late write/cap/close failure is never an accepted stage.",
++    "portfolio_record_json_lines": 3,
++    "JSON_line_each_bytes_cap": 65536,
++    "JSON_lines_total_bytes_cap": 196608,
++    "test_stdout_lines_each_cap": 256,
++    "two_copy_raw_record_payload_ceiling": 393216,
++    "record_copies": "records appear in RESULT/tests and PORTFOLIO_RECORDS; raw lines also remain in the original per-test stdout. Existing metadata caps apply including record envelopes.",
++    "actual_primitive_counter_dump": null,
++    "Root_JS_oracle_comparison": null
+   },
+   "scientific_work": {
+-    "Rust_test_methods": 3,
+-    "api_counts": {
+-      "start": 19,
+-      "start_complete": 16,
+-      "start_rejected": 3,
+-      "refine": 103,
+-      "refine_complete": 85,
+-      "refine_closed": 14,
+-      "refine_budget": 2,
+-      "refine_horizon": 1,
+-      "refine_arithmetic": 1,
+-      "emit": 29,
+-      "emit_complete": 14,
+-      "emit_closed": 14,
+-      "emit_arithmetic": 1,
+-      "total": 151
+-    },
+-    "external_reference": {
+-      "old_predict": 8,
+-      "full_trace": 1,
+-      "raw_artifact_head": 4
+-    },
+-    "complete_points": 157,
+-    "new_session_complete_points": 85,
+-    "old_predict_points": 64,
+-    "trace_points": 8,
+-    "partial_projection_failures": 1,
+-    "normalized_coordinates": 316,
+-    "decay_f64_exp": 25,
+-    "projection_fma": 3769,
+-    "table_fma": 7536,
+-    "sigmoid_exp": 7536,
+-    "shape_exp": 3768,
+-    "cells_started": 3769,
+-    "cells_completed": 3768,
+-    "readout_fma": 13440,
+-    "feature_divisions": 672,
+-    "new_boundary_finite_words": 8160,
+-    "hit_ln_exp_expm1_each": "actual hit count across the executed paths, <= 3768",
+-    "model_loads": 5,
+-    "softplus_entries": 240,
+-    "softplus_exp_upper": 240,
+-    "softplus_ln1p_upper": 240,
+-    "class_calls": 16,
+-    "class_comparisons": 144,
+-    "raw_model_reference_fields_decoded": 1960,
+-    "model_byte_hashes_in_tests": 10,
+-    "row_byte_hashes_in_tests": 3,
+-    "failure_mutants": [
+-      "original first-head-row 48 weights replaced with f32::MAX",
+-      "mean[0]=0, sd[0]=f32::MIN_POSITIVE, all raw coordinates100; first projection must be nonfinite"
++    "dp_solves": 5,
++    "dp_profiles": [
++      1,
++      2,
++      3,
++      1,
++      1
+     ],
+-    "other_work": "all copies, scalar arithmetic, validation/view/event exports, counters, allocation, test framework, Owner, compile/I/O and physical time remain additional; not claimed zero",
+-    "mutant_byte_pins": {
+-      "head": {
+-        "bytes": 10664,
+-        "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+-      },
+-      "projection": {
+-        "bytes": 10664,
+-        "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+-      }
+-    },
+-    "scope": "Conditional static accounting if all three fixed tests pass; operation vectors are asserted inside the frozen Rust tests, not serialized in their stdout.",
+-    "actual_primitive_counter_dump": null,
+-    "physical_price": null,
+-    "model_forward_executed_by_source_author": false
++    "dp_input_words": 430,
++    "dp_slots": 80,
++    "dp_states": 72,
++    "dp_terminals": 18,
++    "dp_backups": 104,
++    "dp_products": 28,
++    "dp_subtractions": 104,
++    "dp_halvings": 4,
++    "dp_value_comparisons": 50,
++    "original_model_loads": 2,
++    "projection_mutant_loads": 1,
++    "softplus_entries": 144,
++    "softplus_exp_upper": 144,
++    "softplus_ln1p_upper": 144,
++    "portfolio_start_calls": 5,
++    "portfolio_start_success": 3,
++    "portfolio_start_rejected": 2,
++    "portfolio_step_invocations": 46,
++    "portfolio_recorded_attempts": 45,
++    "portfolio_admitted": 7,
++    "portfolio_settled": 7,
++    "portfolio_internal_child_views": 20,
++    "portfolio_point_completed": 2,
++    "portfolio_partial_projection_points": 1,
++    "portfolio_heads": 4,
++    "paid_reference_begins": 4,
++    "paid_reference_completed_points": 2,
++    "paid_reference_heads": 4,
++    "total_child_begins": 10,
++    "total_completed_points": 4,
++    "total_partial_points": 1,
++    "total_heads": 8,
++    "exact_operation_counts_except_hit": [
++      10,
++      10,
++      97,
++      192,
++      192,
++      96,
++      null,
++      null,
++      null,
++      3840,
++      192,
++      97,
++      96,
++      4,
++      384
++    ],
++    "hit_ln_exp_expm1_upper_each": 96,
++    "old_predict_calls": 0,
++    "full_trace_calls": 0,
++    "label_reads_by_policy": 0,
++    "heads_in_DP": 0,
++    "source_only_not_measured": true,
++    "scope": "named numerical operations; control/IO/validation/load/hash and wall time are additional"
+   },
+   "actual": {
++    "point_prerequisite": null,
+     "compile": null,
+     "case_results": null,
+-    "point_primitive_counter_dump": null,
++    "exported_records": null,
++    "JS_oracle": null,
++    "JS_row_comparison": null,
+     "wall": null,
+     "peak_memory": null,
+     "output_bytes": null
+   },
+   "boundaries": [
+-    "Same finite caps as the trace proposal; no execution or resource reservation is established by a source package.",
+-    "Root must first accept the complete trace execution with the exact frozen Cargo.lock and full compiler profile. The new stage still performs its own --locked compile and full epoch checks.",
+-    "Early Emit is an actual point-session API with charged readout and no subsequent refine. All sixteen input bytes were already known; no streaming revelation or hidden-law claim.",
+-    "Conditional primitive counts and in-process assertions do not establish a full physical price or an exported per-call counter log.",
+-    "Existing trace/Native35/Golden sources, artifacts and caches are read-only; new target and vendor cost is independently charged."
++    "Original finite caps retained. Memory is the requested H MemoryMax, not an observed RSS or resource reservation.",
++    "Root must fully accept the separate point execution first. Five AUTH.point_parent values stay null here; no old trace success substitutes for point or portfolio.",
++    "New stage imports no model in Python; one fixed Rust artifact runs the three new tests, with exactly four paid reference endpoints in case 2.",
++    "Complete forty-row output and word/counter records are preserved without tolerance changes. Rust success does not establish the separate JS comparison.",
++    "Declared exact affine synthetic count utilities do not certify task quality or physical prices. No label, full predictor, or old full trace is invoked by these tests.",
++    "First error, partial stdout, Owner close-chain, source/compiler/vendor/artifact checks and bounded late-finalization handling are inherited."
+   ],
+   "delta_from_trace": {
+     "workspace_files": 2,
+@@ -222,5 +231,79 @@
+     "dependency_archives": 0,
+     "resource_caps_changed": false,
+     "scientific_test_names": "three distinct point-state names; not old trace tests"
++  },
++  "JS_oracle_separate_from_H": {
++    "source": {
++      "name": "pen_portfolio_exact_oracle.js",
++      "blob": "557ec98c00d0a8b81b949a15af91099d36b2c273",
++      "bytes": 4469,
++      "sha256": "e73f92862ad12480e15b0a2a7bb5653caf52306ffd6f920181d6cf4c4fe44a96",
++      "lines": 92
++    },
++    "arithmetic_blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
++    "entry": "runPenPortfolioExactOracleV1(makeNduRationalV1)",
++    "comparison_source": "compare_pen_portfolio_rows.js",
++    "comparison_entry": "comparePenPortfolioRowsV1(rust_dp_record, fixed_js_oracle_result)",
++    "native_import_or_execution": false,
++    "work": {
++      "state_roots": 40,
++      "visits": 186,
++      "terminal_words": 88,
++      "backward_actions": 172,
++      "probe_backward_actions": 12,
++      "assertions": 15
++    },
++    "caps": {
++      "state_roots": 40,
++      "visits": 4096,
++      "terminal_words": 88,
++      "backward_actions": 352,
++      "probe_backward_actions": 12,
++      "assertions": 15,
++      "integer_ops": 200000,
++      "gcd_steps": 100000,
++      "rational_ops": 10000,
++      "comparisons": 2000,
++      "input_rationals": 128,
++      "states": 64,
++      "actions": 512,
++      "atoms": 512,
++      "policies": 128,
++      "integer_bits": 4096
++    },
++    "comparison_limits": {
++      "rows": 40,
++      "field_groups": 280,
++      "scalar_values": 320
++    },
++    "native_pass_is_JS_comparison": false,
++    "actual": null,
++    "comparison_pin": {
++      "name": "compare_pen_portfolio_rows.js",
++      "blob": "569e7673382c6fb844c0640d0db0e4ee244d7d26",
++      "bytes": 3267,
++      "sha256": "ddd49822baea23b2f288b38b9322391570b89aaaaee9605b092e870ec044bde4",
++      "lines": 58,
++      "complete_readback": true
++    },
++    "arithmetic_pin": {
