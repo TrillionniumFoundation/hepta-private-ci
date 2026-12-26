@@ -1,0 +1,213 @@
+{
+ "checks": {
+  "2412810": {
+   "certificate": {
+    "complete": {
+     "bound": 0.0011762959042915277,
+     "difference": 0.0001567991393664516,
+     "reference": 8.897524779728082e-12,
+     "residual": 0.004705183608268586
+    },
+    "half": {
+     "bound": 0.0006709024857083886,
+     "difference": 7.65279503891458e-05,
+     "reference": 2.7767991662863396e-12,
+     "residual": 0.002683609940056755
+    },
+    "removed": {
+     "bound": 0.0009834280199823894,
+     "difference": 0.000152691488615564,
+     "reference": 6.747404006405482e-12,
+     "residual": 0.003933712073182154
+    }
+   },
+   "packet_mismatches": 0
+  },
+  "2412811": {
+   "certificate": {
+    "complete": {
+     "bound": 0.001961141041428546,
+     "difference": 0.0003101723862645548,
+     "reference": 6.105322130306403e-12,
+     "residual": 0.007844564159608861
+    },
+    "half": {
+     "bound": 0.0009209225280846348,
+     "difference": 0.0001671057129016664,
+     "reference": 2.067338696981452e-12,
+     "residual": 0.003683690110271201
+    },
+    "removed": {
+     "bound": 0.0018949581684621834,
+     "difference": 0.00032806779495260735,
+     "reference": 5.5563089989205915e-12,
+     "residual": 0.007579832668292425
+    }
+   },
+   "packet_mismatches": 0
+  },
+  "2412812": {
+   "certificate": {
+    "complete": {
+     "bound": 0.001470636233513567,
+     "difference": 7.456381991141369e-05,
+     "reference": 6.538873644408411e-12,
+     "residual": 0.005882544927515394
+    },
+    "half": {
+     "bound": 0.0006841441838464776,
+     "difference": 4.4348243856914706e-05,
+     "reference": 3.7788909797165685e-12,
+     "residual": 0.0027365767316070194
+    },
+    "removed": {
+     "bound": 0.00133239221862231,
+     "difference": 6.903031003110553e-05,
+     "reference": 5.6399826298162905e-12,
+     "residual": 0.005329568868849258
+    }
+   },
+   "packet_mismatches": 0
+  }
+ },
+ "inputs": {
+  "dialogues": 16142,
+  "file_digest": "fb9e7ff7178e56fc6cf32d993bda5fcd4bff23341ab318eb5d683cd77a1878fa",
+  "files": 127,
+  "history_digest": "2f3698641fc212942d0a3f9903620ed6a9240355d1160c35c2c973d0aa8cee8d",
+  "parts": {
+   "A": {
+    "calls": 25644,
+    "dialogues": 8204,
+    "steps": 83762
+   },
+   "B": {
+    "calls": 24979,
+    "dialogues": 7938,
+    "steps": 81220
+   }
+  },
+  "steps": 164982,
+  "tree": "e51ac0bf13ec1b3f76533ae2816d47f4012dd911",
+  "unique_histories": 16142
+ },
+ "order": {
+  "2412810": [
+   [
+    "paired",
+    "matched",
+    "full",
+    "mixed",
+    "native_bp"
+   ],
+   [
+    "paired",
+    "full",
+    "native_bp",
+    "matched",
+    "mixed"
+   ],
+   [
+    "full",
+    "matched",
+    "mixed",
+    "native_bp",
+    "paired"
+   ]
+  ],
+  "2412811": [
+   [
+    "native_bp",
+    "full",
+    "paired",
+    "mixed",
+    "matched"
+   ],
+   [
+    "mixed",
+    "full",
+    "matched",
+    "native_bp",
+    "paired"
+   ],
+   [
+    "full",
+    "paired",
+    "matched",
+    "mixed",
+    "native_bp"
+   ]
+  ],
+  "2412812": [
+   [
+    "full",
+    "native_bp",
+    "paired",
+    "mixed",
+    "matched"
+   ],
+   [
+    "full",
+    "matched",
+    "native_bp",
+    "paired",
+    "mixed"
+   ],
+   [
+    "native_bp",
+    "full",
+    "matched",
+    "paired",
+    "mixed"
+   ]
+  ]
+ },
+ "rows": [
+  10408,
+  10584,
+  10451,
+  10642,
+  10446,
+  10352,
+  10395,
+  10484
+ ],
+ "source": {
+  "flags": [
+   "-std=c11",
+   "-O3",
+   "-fPIC",
+   "-shared",
+   "-march=x86-64-v3",
+   "-ffp-contract=off",
+   "-fno-fast-math",
+   "-Wall",
+   "-Wextra",
+   "-Werror"
+  ],
+  "gcc": "14.2.0",
+  "numpy": "2.3.5",
+  "original": "4747c546bbedd846e6a844857935d5b7d2bda3b52d2413e919b05384a643bdd6",
+  "previous": "2c6cb666c2a630cd769576d9b06525f45efab24b0a14b884323dfb3fefe6b4f9",
+  "program": {
+   "../fit.py": "8854c6f2dd4eec7773dbc88f504bac43a34ec6df78de8c7d7da89e8dbc0cbc05",
+   "../model.py": "6096ee4e0d7ea76b5a658f1ed0a9ecdae330b4c909f0ed070032d6827883bc20",
+   "../reduction/edit/adapt.py": "8c6c1819cfd4a981ff198b270f1957f5f80492c79d8009319e34254530de1454",
+   "../reduction/edit/compact/frozen.json": "d1d12b56c0621b38410fd95c7cd8eaab3e16beeb3f2fe6b34bb7ef59e5c61150",
+   "../reduction/edit/compact/results.json": "6a4c5ea364a5fed79d9d219af4af58864d554f31a057218a19da0c4e8a6e1fd9",
+   "../reduction/edit/compact/update.py": "2782d2b38f0f8fa00ce331485d160f1cb4de8adfdbf35803e8f12d4993800bc9",
+   "../reduction/tree.py": "846799a92afe798d9b3b41c2065eaad535611911d77e3a94706cc1247460a9a6",
+   "../scoring.py": "2db4ffde54568955639004899335c4312ace0ecfadbd15fc6190cfd28e750fef",
+   "PLAN.md": "8ca286f6e1d56666dc815f480a999d8896d1ed1237457b8c44d1dc401e3348b3",
+   "fit.py": "e4eb4bc61ebf23f27cbfb0927337442d6a77f7f4eb842338bdef3caa1a30265c",
+   "kernels.c": "2aedb4e0877247d86831f16866acbe908366b6b873962cc8de5781b93fe7e880",
+   "lock.py": "be420c85369aff6e430aad30809d680cdedf16bfb091a9f19ca106c1f870b2fc",
+   "native.py": "66fafa50346ecc49551e3d9d4a06e4aee7cf2967690715e5cae6c74d37e839d9",
+   "scoring.py": "3ca1433d0c12afadee8ebb1bd8a4ff46fdff6706cdf50277dabc29d0b103315f",
+   "update.py": "03b22489e80f8e5576f2bdba92481d13b3bd1458a5701f34ce59d4ead8f30df5"
+  },
+  "scipy": "1.17.0",
+  "target": "x86_64-linux-gnu"
+ },
+ "stamp": "8336a5c8b851da0f826b48e864963afd262f6ac4071c0facfb19f656eb5528d9"
+}
