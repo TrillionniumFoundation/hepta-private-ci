@@ -576,3 +576,233 @@
     "fixed_count_200": true,
     "calibration_parameter_selection": false
   },
+  "execution": {
+    "plan": {
+      "name": "EXECUTION_PLAN.json",
+      "blob_sha": "38a3d4856716fa81e629cbd085a152c3efa86407",
+      "bytes": 3381,
+      "sha256": "7c42a0e6c170c6b08f073d6de5973786ca5645f3e1b62bd754993f8def8ae85e"
+    },
+    "request": {
+      "name": "REQUEST.template.json",
+      "blob_sha": "30b2da8f5f22ae299ab08146e2709686ee179d63",
+      "bytes": 2081,
+      "sha256": "baa2c2a7b494981b0f5c0a5702f3977a12ea6c86a156437900d0a82341ab58f6"
+    },
+    "AUTH": {
+      "name": "AUTH.template.json",
+      "blob_sha": "6d0eea932106633d95176e5f266b0ed75c759c09",
+      "bytes": 4364,
+      "sha256": "c061fbdcd750aead238bb2bddd8697c27c9775c5187f9566ae2993c5a5b2143d"
+    },
+    "allowed_Root_changes": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "caps": "H600/work540/final580,3GiB,CPU200,mainread1GiB/epochread2GiB,write256MiB,initialfree2GiB+remainingwrite/final2GiB",
+    "budget": {
+      "name": "BUDGET.json",
+      "blob_sha": "9e3d149c25577ad70f0dc8c5fad2d63bd65046d8",
+      "bytes": 4495,
+      "sha256": "cda0657350edcc05c36bf38a03d6865d88855244df7173e387c21ef7d89a50c4"
+    },
+    "scope": "12/60 then one saved critic fit/200 updates/8 typed HEADs; no constructor/forward/task fit/P fit/teacher rebuild/calibration/test/old13/Rust/Cell.",
+    "coupled_phase": "typed_export=coupled_with_fit_pending before critic_fit; completed only after full return. Actual CREATED prefix and numerical trace retain partial work."
+  },
+  "materialization": {
+    "source": {
+      "name": "materialize_english384.py",
+      "blob_sha": "f900165508dff20d61a2816520ae4076d89141bb",
+      "bytes": 23173,
+      "sha256": "b7e7152b37788e3f523a11d1ddc6c99f5e7ddea87e87947d6fa3384a3956d9c4"
+    },
+    "parent": {
+      "blob_sha": "33cfab53a523e02a79b74aa6251a1c1fcd7338c6",
+      "bytes": 23415,
+      "sha256": "fcb734f29f493e247695b0a7b7a132059ebff22f6345a6d44329e7f49b5bd7a4"
+    },
+    "delta": {
+      "name": "MATERIALIZER_DELTA.patch",
+      "blob_sha": "4bb84dbfcc141bb5128bad79a4c46a719a89b3bb",
+      "bytes": 6735,
+      "sha256": "3c4bc268996353f2ada22addff2a31efc86c1d81b8e349ebb7da38a959cb4959"
+    },
+    "hunks": 9,
+    "added": 19,
+    "removed": 22,
+    "bidirectional_exact": true,
+    "config": {
+      "name": "MATERIALIZE_CONFIG.template.json",
+      "blob_sha": "d3dd3b6b55d69f2c58ef8625df95d798a041a76c",
+      "bytes": 681548,
+      "sha256": "ec0fd1c047a3ada58a71f1954c8fb2dd7f22708c264bf513faab1938cd10bd07"
+    },
+    "request": {
+      "name": "MATERIALIZE_REQUEST.template.json",
+      "blob_sha": "f7d0e8ebbabba1412c0114669048563ba032bd90",
+      "bytes": 853527,
+      "sha256": "1bc36dfbbd23da3fbb354ed177645ea303f10ebf6a5beca07e0f0e7ea9359473"
+    },
+    "contract": {
+      "name": "MATERIALIZER_CONTRACT.json",
+      "blob_sha": "04502b5f11730c2153a57416f18649bb7f4acbc4",
+      "bytes": 3595,
+      "sha256": "471411cbfa8bfe38925d12505b63de8b29ff2bdab618ddf9b628a8adc89f3254"
+    },
+    "budget": {
+      "name": "MATERIALIZER_BUDGET.json",
+      "blob_sha": "ab2dc60ba46ca0ddfef66f1ffbbf29f14c48605e",
+      "bytes": 2139,
+      "sha256": "c66e2f95a25a0f536c1d5bf132800d6b54690577e3d57c03b44baeb36a58dea9"
+    },
+    "compile_only": 13,
+    "compile_executed_here": 0,
+    "source_file_count": 24,
+    "source_bytes": 557156,
+    "authority_files": 1,
+    "receipt_files": 1,
+    "stdin_template_bytes": 681548,
+    "stdin_cap": 1048576,
+    "write_cap": 1048576,
+    "write_upper": 688228,
+    "scientific_limits_unchanged": true,
+    "run_v1_created": false,
+    "actual_AUTH": null,
+    "actual_H": null,
+    "actual_receipt": null
+  },
+  "original_inputs": {
+    "bindings": {
+      "name": "SAVED_INPUTS.json",
+      "blob_sha": "9e8db05a3523d266811884aaf149b8abc37d60c2",
+      "bytes": 93381,
+      "sha256": "f3c1c613e1102e0a545a3b579391c5e173f713099ea75678a63aab93bdd24c5d"
+    },
+    "count": 268,
+    "bytes": 3372731,
+    "exact_metadata": "Nine-field decimal strings, original transport values; every selected file re-read before/after",
+    "manifest": {
+      "name": "ORIGINAL_OUTPUT_MANIFEST.json",
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    "H_status": {
+      "name": "ORIGINAL_H_STATUS.json",
+      "blob_sha": "b8f9051e99e6f631f9ae9f22d7d28d7ad4d11a63",
+      "bytes": 560,
+      "sha256": "c88777c857026c224ca9d47aa9825db21632e6dc3d74c63a80aa7d81d91e3848"
+    },
+    "H_read": {
+      "name": "ORIGINAL_H_READ.json",
+      "blob_sha": "e8d4bc26dbbf9d10c7e774a69250bdf5909dbdf4",
+      "bytes": 2688,
+      "sha256": "33a6573e04f97f0725e74312ad63e09a3fc60d10ccdeb46922df5cb17a680c98"
+    },
+    "actual_source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+    "complete_archive_publication": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+    "old_RESULT_hash_only": true,
+    "old_negative_fit_preserved": true,
+    "provenance": {
+      "name": "PROVENANCE.json",
+      "blob_sha": "4c61e9d00984d06846c4ec03e073234c8a0a1aa2",
+      "bytes": 4609,
+      "sha256": "4f872a4c8b2b30064f752044d640fe4318a0a13c248a38546da33e557a5e8721"
+    }
+  },
+  "runtime": {
+    "numeric_binding": {
+      "name": "NUMERIC_BINDING.json",
+      "blob_sha": "a2e4a5192f5c7033ec1729e1a48820d92182042f",
+      "bytes": 47926,
+      "sha256": "10ad19597036d648b8cfca414bda258329c6842c55dfd26fb2f6ef91d1e3d47c"
+    },
+    "observer_review": {
+      "name": "OBSERVER_ROOT_REVIEW.json",
+      "blob_sha": "c95a696f714a48492a7add28dbfc2350ccce93b9",
+      "bytes": 4240,
+      "sha256": "e6c742938f65359628de00043d14a9b6bfab88a7cefa18a4c74c1d89779c7016"
+    },
+    "actual_observer_publication": "40511cb32d802a6a75a6e167335cfbb5f6286c4b",
+    "numeric_files": 182,
+    "old_snapshot_reused_as_current": false,
+    "before_after_required": true,
+    "numeric_files_versions_aliases_changed": false,
+    "allowed_source_root_delta_only": true,
+    "new_import_laziness_may_reject": true
+  },
+  "output": {
+    "contract": {
+      "name": "OUTPUT_CONTRACT.json",
+      "blob_sha": "587440cfc096e01deda39aaf9be996e4a3b6b454",
+      "bytes": 4141,
+      "sha256": "9801e43276f07164fec54192e2046159656907a6873ea64f33937fb003ab7abc"
+    },
+    "normal_count": 34,
+    "retention": {
+      "name": "OUTPUT_RETENTION.json",
+      "blob_sha": "42492878114a435f333ad2ce73fefe14ce43ea09",
+      "bytes": 1112,
+      "sha256": "ac1b78779682dd82577b2d87508012a4e0f9ba21fd493fe614d7664b1e9b6f64"
+    },
+    "acceptance": "H0/full durable terminal+dualEOF, final summary, all34 full bytes/MF, complete current epoch and all input/source/AUTH guards; never RESULT alone.",
+    "new_calibration_or_test_quality_claim": false,
+    "production_adoption": false
+  },
+  "review": {
+    "protocol": {
+      "name": "PROTOCOL_ZH.md",
+      "blob_sha": "2650a9d78d815d097b9aa983f65d17e1cd39f311",
+      "bytes": 7146,
+      "sha256": "5c9110fe8bdc7329dc7d2140f8eb2867a7ff759ad0f267bc48d49cc8cfec8e24"
+    },
+    "static_self_review": {
+      "name": "STATIC_REVIEW.json",
+      "blob_sha": "4852deafb460a72715bba9fde2320f8ad887e8c6",
+      "bytes": 22554,
+      "sha256": "028a0e7f3869cc33f4c974675389ab8eb1fe904ced37b1e3a3e5b0a086c2afe3"
+    },
+    "all_payloads_full_readback": 49,
+    "all_payload_bytes": 2856107,
+    "independent_final_peer": null
+  },
+  "read_order": [
+    "PROTOCOL_ZH.md",
+    "EXECUTION_PLAN.json",
+    "ENTRY_DELTA.patch",
+    "minilm_start.py",
+    "PREFIX_PHASE_FIX01.json",
+    "SOURCE_TARGET_MAP.json",
+    "SAVED_INPUTS.json",
+    "AUTH.template.json",
+    "BUDGET.json",
+    "OUTPUT_CONTRACT.json",
+    "MATERIALIZER_DELTA.patch",
+    "materialize_english384.py",
+    "MATERIALIZER_CONTRACT.json",
+    "MATERIALIZE_REQUEST.template.json"
+  ],
+  "actuals": {
+    "source_publication": null,
+    "approved_AUTH": null,
+    "materialization_H": null,
+    "operator_result": null,
+    "fit_result": null,
+    "new_weights": null,
+    "new_epoch": null,
+    "scientific_H": null,
+    "Root_acceptance": null
+  },
+  "not_run": {
+    "candidate_import": 0,
+    "compile": 0,
+    "operator": 0,
+    "fit": 0,
+    "model": 0,
+    "H": 0,
+    "host": 0,
+    "normal_ref": 0
+  }
+}
