@@ -88,7 +88,7 @@ class Backbone:
         assert torch.equal(v, torch.cat(self.parts))
 
     @torch.no_grad()
-    def run(self, texts, edit=None, method="gelu"):
+    def run(self, texts, edit=None, method="gelu", *, last_only=False):
         """Run all six layers. Cache at the exact two internal tensor boundaries."""
         tokens = [self.encode(t) for t in texts]
         width = max(map(len, tokens))
@@ -121,11 +121,17 @@ class Backbone:
             )
             callbacks.append(self.norm.register_forward_pre_hook(record("z")))
             self.calls += 1
-            logits = (
-                self.net(input_ids=ids, attention_mask=mask, use_cache=False)
-                .logits[select]
-                .contiguous()
-            )
+            if last_only:
+                state = self.net.gpt_neox(
+                    input_ids=ids, attention_mask=mask, use_cache=False
+                )
+                logits = self.head(state.last_hidden_state[select])
+            else:
+                logits = (
+                    self.net(input_ids=ids, attention_mask=mask, use_cache=False)
+                    .logits[select]
+                    .contiguous()
+                )
         finally:
             for handle in callbacks:
                 handle.remove()
