@@ -173,3 +173,483 @@
 -    {
 -      "name": "close_and_admit",
 -      "operations": [
+-        "Original wait/drain/dual-EOF/ECHILD/group-absence/subreaper-restoration contract must pass.",
+-        "After complete Owner closure, independently hash entire new wheel; require exact fixed 17,097,531 bytes/SHA.",
+-        "Re-read all 21 old objects, 15 Owner runtime objects, source/Auth/freeze, and copied prefix; compare full bytes and metadata.",
+-        "Create RESULT and full output manifest with readback/late-close rejection. A RESULT passed field alone is not final admission; require H0, terminal summary, complete manifest and full output pins."
+-      ]
+-    }
+-  ],
+-  "original_failure": {
+-    "publication": "0638a45be5cfe2b985433c5481b1390ce74d0a15",
+-    "old_root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1",
+-    "job": "1a2b229feb6-d253-2f274",
+-    "old_prefix_pin": {
+-      "bytes": 1572864,
+-      "sha256": "af7b18139927f60e85df864632b27b73b5543438adf9d2ec4f8d671c93698805"
+-    },
+-    "unchanged_read_objects": 21,
+-    "overall_failure_preserved": true
+-  },
+-  "target": {
+-    "filename": "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+-    "bytes": 17097531,
+-    "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13",
+-    "url": "https://files.pythonhosted.org/packages/91/d4/3cb1c9eaae1103265ed7eb00a3eaeb0d9ba51dc88edc398b7071c9553bed/onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
++    "bytes": 1288,
++    "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+   },
+   "limits": {
+     "host_seconds": 1080,
+@@ -74,47 +21,165 @@
+     "parent_read_bytes": 268435456,
+     "parent_read_calls": 4096,
+     "parent_write_bytes": 16777216,
+-    "child_source_and_prefix_read_bytes": 8388608,
+-    "network_body_bytes": 17097532,
++    "child_source_and_prefix_read_bytes": 16777216,
++    "network_body_bytes": 12116819,
+     "child_wheel_write_bytes": 17097531,
+     "new_root_disk_bytes": 67108864,
+     "free_reserve_bytes": 2147483648,
+     "stdout_bytes": 65536,
+     "stderr_bytes": 1048576,
+     "owner_attempts": 1,
+-    "HTTP_requests": 1,
++    "HTTP_requests": 24,
+     "redirects": 0,
+     "retries": 0,
+     "installations": 0,
+-    "numeric_forwards": 0
++    "numeric_forwards": 0,
++    "segment_bytes": 524288,
++    "segment_seconds": 60
+   },
+-  "network_rationale": {
+-    "observed_prefix_bytes": 1572864,
+-    "old_owner_seconds": 60,
+-    "observed_average_bytes_per_second": 26214.4,
+-    "constant_rate_estimate_seconds": {
+-      "whole": 652.2190475463867,
+-      "remaining": 592.2190475463867
+-    },
+-    "selected_total_response_seconds": 900,
+-    "guaranteed_throughput": false,
+-    "protocol_overhead_and_failed_socket_buffer_bytes_certified": false
++  "target": {
++    "filename": "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
++    "bytes": 17097531,
++    "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13",
++    "url": "https://files.pythonhosted.org/packages/91/d4/3cb1c9eaae1103265ed7eb00a3eaeb0d9ba51dc88edc398b7071c9553bed/onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+   },
++  "stage_order": [
++    {
++      "name": "admit_both_failures",
++      "operations": [
++        "Original v1 failed H,seven-member MF/source+prefix exactly as before.",
++        "v2 closed failed H/MF nine members+seven-source freeze; compare raw child ConnectionResetError/206 partial and original receipt/output SHA joins.",
++        "Current full bytes and metadata of all39 prior objects,8new source objects and15Owner runtime files; no claim of global writer absence."
++      ]
++    },
++    {
++      "name": "copy_once",
++      "operations": [
++        "Create new v3 output/wheelhouse only; copy exactly4980736B to new .prefix.",
++        "Old original prefix,v2 seed,v2 extended prefix and all old logs/sources remain read-only; newtarget seeded once from verified copy."
++      ]
++    },
++    {
++      "name": "fixed_segments",
++      "operations": [
++        "One unchanged Owner7; one child with24predeclared disjoint ranges from4980736 through17097530.",
++        "Each range attempted at most once. 23 segments524288B,last58171B. No redirect,proxy,retry,full200fallback or source substitution.",
++        "Exact206/Content-Range/full17097531,identity encoding,optional exactContent-Length,EOF and close required for each segment before next.",
++        "Per-segment monotonic deadline60s; each blocking socket call can consume up to10s before the next check. This is not an independent60s process kill. Total900s checks and Owner930s remain.",
++        "Whole assembled bytes+SHA required only after all24ranges; currentfailedrow/error/cumulativewriteSHA preserved."
++      ]
++    },
++    {
++      "name": "close_and_accept",
++      "operations": [
++        "OriginalOwner return0/wait/ECHILD/groupabsence/EOF/subreaperrestore; no target hashing while groupabsence is unknown.",
++        "Fullnewwheel SHA; all39old+15runtime+8source beforeafter content/metadata; AUTH/freeze+copy identity; original disk/free guards.",
++        "Write/readback RESULT+completeMF; reject all lateclose errors. H0,terminalsummary,fullmanifest and output pins collectively required."
++      ]
++    }
++  ],
++  "prior_negative_facts": [
++    {
++      "accepted_by_Root": false,
++      "publication": "0638a45be5cfe2b985433c5481b1390ce74d0a15",
++      "H": {
++        "job_id": "1a2b229feb6-d253-2f274",
++        "request_digest": "96a768c2ff5201f629dc1f6c10f62b6064740f5c9014ba375aac41dcc2341acb",
++        "exit_code": 1,
++        "complete": true,
++        "durable": true,
++        "terminal": true
++      },
++      "manifest_pin": {
++        "bytes": 894,
++        "sha256": "6d6d80eb80bacfa93ac622d9b820157b37f832089c15f5c6aca8292b2863704f"
++      },
++      "result_pin": {
++        "bytes": 50112,
++        "sha256": "e0c5e8d55e38be8fd6ddac2bb17b6a7f7ea6b2b76ab035e584d5929276b81647"
++      },
++      "receipt_pin": {
++        "bytes": 4320,
++        "sha256": "bb420187f57a719dade463b2660e8aa9cfe6031f0de9a10963dd74b5eba4fb7f"
++      },
++      "job_pin": {
++        "bytes": 597,
++        "sha256": "7770b6ef96b5609bc968b50012c711853b8c15ae6182a69599bc887c0a7aa81a"
++      }
++    },
++    {
++      "accepted_by_Root": false,
++      "publication": "571968ddaee8d1c770d7763d241e10a7e7ed0ab0",
++      "H": {
++        "job_id": "1a2b2848821-d253-2fa6f",
++        "request_digest": "e63cad40b9ae7ec9dd2818b040cd91c1dac12c2fb26681d3d677c2eba8a01d41",
++        "exit_code": 1,
++        "complete": true,
++        "durable": true,
++        "terminal": true
++      },
++      "manifest_pin": {
++        "bytes": 1503,
++        "sha256": "07d2d20ae736b7629989a63b97651d2f54b8cc498aa6831e39aa6044e6c9221e"
++      },
++      "result_pin": {
++        "bytes": 33911,
++        "sha256": "2fbf04728dfabf0b3440bb14517dfd554be37f4b393b59efda0b2ba4b962117e"
++      },
++      "receipt_pin": {
++        "bytes": 5979,
++        "sha256": "1ccaa968d293dfa3b21bf341ee7e9d03d06c4870683c8c4f339fe37846740dae"
++      },
++      "job_pin": {
++        "bytes": 1728,
++        "sha256": "d6d8b332e7ea5e8297c97e024deba78da4740c64cabc5a007c392e483b5d1581"
++      },
++      "stdout_pin": {
++        "bytes": 4665,
++        "sha256": "e3b6e03a446e7b686ab3ef03673a1e88651ccb36484a29895e7859d2e08d9d83"
++      },
++      "Root_review": {
++        "name": "ROOT_REVIEW.json",
++        "blob": "7627f3ad125f5260b4e79e2c61e1f853190f8d15",
++        "bytes": 5873,
++        "sha256": "863f7c55c9e4a30e784a00170bf36bad528855fabfafc8f419ce1b1deebb4252",
++        "ref": "571968ddaee8d1c770d7763d241e10a7e7ed0ab0",
++        "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/ort_acquisition_v2/actual_failure/ROOT_REVIEW.json"
++      }
++    }
++  ],
+   "outputs": {
+     "normal_files": 10,
+-    "members_before_manifest": 9,
+-    "full_wheel_and_copied_prefix_in_manifest": true,
+-    "scope_root": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2",
+-    "old_prefix_disposition": "unchanged read-only",
+-    "partial_failure_disposition": "retain new root, streams and current prefix; no automatic replay/rollback/removal",
+-    "possible_live_writer": "If original new Owner cannot establish group absence, do not hash its wheel and do not mark the inventory complete."
++    "manifest_members": 9,
++    "command": "acquire_ort_segments",
++    "formats": {
++      "authority": "hepta.minilm.ort-segmented-acquisition-authority.v1",
++      "freeze": "hepta.minilm.ort-segmented-source-freeze.v1",
++      "job": "hepta.minilm.ort-segmented-job.v1",
++      "child": "hepta.minilm.ort-segmented-response.v1",
++      "result": "hepta.minilm.ort-segmented-acquisition-result.v1",
++      "manifest": "hepta.minilm.ort-segmented-output-manifest.v1",
++      "command": "acquire_ort_segments"
++    },
++    "old_partial_replaced": false,
++    "new_failed_prefix_retained": true,
++    "failed_segment_replayed": false
+   },
++  "count_summary": {
++    "source_files": 8,
++    "native_files_with_freeze": 9,
++    "Owner_count": 1,
++    "requests_max": 24,
++    "segments_full_success": 24,
++    "prior_complete_files": 39,
++    "unique_prior_bytes": 8415512,
++    "total_read_roles": 64
++  },
+   "not_performed": [
+-    "No wheel extraction or METADATA admission",
+-    "No pip/venv installation",
+-    "No ORT/tokenizer/model import or inference",
+-    "No other 19 wheels or six model files",
+-    "No numerical-epoch or original 13-case qualification"
++    "No extraction, wheel METADATA admission or pip install",
++    "No other19wheels or6models",
++    "No inference-library imports or forwards",
++    "No new numeric epoch or original13-case qualification"
+   ],
+-  "next_step": "This artifact is a single input, not a completed deployment. Root must approve a separate finite remaining acquisition/install successor using this exact retained wheel and original full METADATA/hash lock."
++  "next": "Only a separately reviewed remaining-acquisition/offline-install successor may consume this complete wheel. Its actualH/result/MF remain null until Root receives and approves all originals."
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.minilm.single-ORT-acquisition-budget.v1",
++  "schema": "hepta.minilm.ort-segmented-budget.v1",
+   "limits": {
+     "host_seconds": 1080,
+     "work_seconds": 1020,
+@@ -12,59 +12,60 @@
+     "parent_read_bytes": 268435456,
+     "parent_read_calls": 4096,
+     "parent_write_bytes": 16777216,
+-    "child_source_and_prefix_read_bytes": 8388608,
+-    "network_body_bytes": 17097532,
++    "child_source_and_prefix_read_bytes": 16777216,
++    "network_body_bytes": 12116819,
+     "child_wheel_write_bytes": 17097531,
+     "new_root_disk_bytes": 67108864,
+     "free_reserve_bytes": 2147483648,
+     "stdout_bytes": 65536,
+     "stderr_bytes": 1048576,
+     "owner_attempts": 1,
+-    "HTTP_requests": 1,
++    "HTTP_requests": 24,
+     "redirects": 0,
+     "retries": 0,
+     "installations": 0,
+-    "numeric_forwards": 0
++    "numeric_forwards": 0,
++    "segment_bytes": 524288,
++    "segment_seconds": 60
+   },
+   "actuals": null,
+   "exact_known_inputs": {
+-    "owner_runtime_bytes": 18965582,
+-    "old_output_bytes": 56441,
+-    "old_source_bytes": 109304,
+-    "prefix_bytes": 1572864,
+-    "network_suffix_bytes": 15524667,
+-    "observed_bytes_per_second": 26214.4,
+-    "estimated_seconds_at_observed_rate": {
+-      "whole": 652.2190475463867,
+-      "remaining": 592.2190475463867
+-    },
+-    "new_source_bytes": 73820
++    "old_failure_unique_bytes": 1738609,
++    "new_failed_resume_inventory_bytes": 6600392,
++    "new_failed_source_and_freeze_bytes": 75008,
++    "total_prior_unique_bytes": 8415512,
++    "source_prefix_bytes": 4980736,
++    "remaining_body_bytes": 12116795,
++    "new_source_bytes": 86582,
++    "Owner_runtime_bytes": 18965582
+   },
+   "normal_operation_counts": {
+     "Owner": 1,
+-    "HTTP": 1,
++    "HTTP": 24,
+     "automatic_retries": 0,
+-    "original_objects_before_after": 21,
++    "original_objects_before_after": 39,
+     "Owner_runtime_objects_before_after": 15,
+-    "new_source_objects_before_after": 7,
++    "new_source_objects_before_after": 8,
+     "additional_Auth_freeze_before_after": 2,
+-    "total_unique_read_roles": 45,
+-    "source_files": 7,
+-    "source_with_freeze_files": 8,
++    "total_unique_read_roles": 64,
++    "source_files": 8,
++    "source_with_freeze_files": 9,
+     "network_read_calls_upper": 512,
+-    "models": 0,
++    "model_calls": 0,
+     "installations": 0,
+     "forwards": 0
+   },
+   "read_accounting": {
+     "parent_byte_inputs_counter_limit": 268435456,
+     "parent_bootstrap_total_cap": 2097152,
+-    "child_source_prefix_job_total_upper": 8388608,
++    "child_source_prefix_job_total_upper": 16777216,
+     "original_Owner_unmetered_stdout_re_read_upper": 65536,
+-    "network_successful_body_return_upper_including_one_overrun_byte": 17097532,
+-    "aggregate_named_application_read_upper": 296084284,
++    "network_successful_body_return_upper_including_per_segment_sentinel": 12116819,
++    "aggregate_named_application_read_upper": 299492179,
++    "unique_prior_set_cap": 16777216,
++    "unique_prior_files_cap": 64,
+     "physical_filesystem_pagefault_TLS_wire_and_failed_socket_internal_buffer_bytes": null,
+-    "HTTP_headers_and_TLS_handshake_bytes": "Not body bytes; underlying stdlib header limits and H memory/time apply. No physical-wire cap is claimed."
++    "HTTP_headers_and_TLS_handshake": "Not body bytes. Retained five header fields JSON<=512B per segment; underlying stdlib parser and H memory/time bound all other headers, no physical wire cap claimed."
+   },
+   "write_accounting": {
+     "parent_byte_inputs_counter_limit": 16777216,
+@@ -76,23 +77,39 @@
+     "wheel_inventory_cap": 33554432
+   },
+   "timing": {
+-    "parent_bootstrap_deadline_seconds": 30,
+-    "network_total_deadline": 900,
+-    "blocking_socket_timeout_maximum": 10,
+-    "Owner_total": 930,
+-    "work": 1020,
+-    "final": 1060,
+-    "H": 1080,
+-    "Owner_close_semantics": "unchanged original close chain; cleanup may use original five-second bounded close extension",
+-    "disk_observation": "original ten-second completion cadence and one-second-threshold cheap-free callbacks; actual maximum gap is recorded, no continuous or exclusive free guarantee",
+-    "free_reserve": 2147483648
++    "bootstrap_seconds": 30,
++    "each_segment_seconds": 60,
++    "global_network_seconds": 900,
++    "Owner_seconds": 930,
++    "work_seconds": 1020,
++    "final_seconds": 1060,
++    "H_seconds": 1080,
++    "total_is_not_24_times_60": true,
++    "observed_v2_returned_body_bytes": 3407872,
++    "observed_v2_elapsed_ns": 159146997137,
++    "nominal_remaining_seconds": 565.852103357936,
++    "throughput_guarantee": false,
++    "disk": "Original10s completion cadence and1s-threshold callback unchanged; measured actual gaps, no continuous free guarantee.",
++    "segment_deadline_semantics": "Checked before/after operations; socket call timeout<=10s can cross the60s check deadline. No separate per-segment process kill. Whole child is closed by original930s Owner and1080s H."
+   },
+-  "normal_and_failure": {
+-    "complete_metadata_requires_no_late_close_error": true,
+-    "unknown_new_receipt_not_accepted": true,
+-    "unclosed_child_wheel_not_hashed": true,
+-    "failed_response_network_bytes": "Counter covers successful response.read returns; actual socket/TLS buffering on failed reads is unknown, never zero-filled.",
+-    "new_run_is_not_old_replay": true
++  "explicit_change_from_v2": {
++    "HTTP_ceiling": [
++      1,
++      24
++    ],
++    "parent_prior_unique_cap": [
++      8388608,
++      16777216
++    ],
++    "child_source_prefix_bound": [
++      8388608,
++      16777216
++    ],
++    "body_sentinel_cap": [
++      17097532,
++      12116819
++    ],
++    "same": "H/Owner/global transfer/CPU/memory/disk/free/output/parent read/write caps unchanged"
+   },
+-  "scope": "Application-level bounded acquisition. No numerical calculation, no price/energy/MAC or physical network accounting claim."
++  "failure_accounting": "Failed socket-read internal bytes remain unknown; only successful read returns count. Failed segment stops all later requests. Exact written prefix and logs retained, not accepted wheel. Missing group absence disables target hashing. RESULT alone is insufficient; H0/final summary/full MF required."
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,15 +1,25 @@
+-# 单件 ORT wheel 的明确后继
++# ORT 分段取得 v3：固定 24 段，保留两次失败
+ 
+-本包只取得同一个固定 ORT 1.24.1 / CPython 3.14 wheel。原部署 H 1a2b229feb6-d253-2f274 已失败，完整失败保留在正常提交 0638a45be5cfe2b985433c5481b1390ce74d0a15。旧文件不是有效 wheel；本包不会改写、删除或重派它。
++本包只取得原来锁定的同一 ORT wheel。旧 v1 的 60 秒 deadline 失败和 v2 的 ConnectionResetError 均保留。v2 收到有效 206 后成功返回 3,407,872 字节，与 1,572,864 字节种子形成 4,980,736 字节未完成前缀；这不是已通过 wheel。
+ 
+-新入口使用独立 ndu-minilm-ort-acquisition-282018167c22-v2 根。Root 审核七源和 freeze 后，填 AUTH 的 approved、original_failure.accepted_by_Root，生成该 AUTH 的完整 SHA，并使用 REQUEST 的唯一新 identity 启动。所有旧实际 pins 已从正常 ref 全文读取，模板内的新 actual_acquisition 与 actual_H 仍为空。启动前对旧七个输出、旧 manifest、旧十一源及 freeze、旧 prefix 共 21 个原件完整读回，字节和 metadata 必须稳定；旧 receipt 必须保持 deadline -9、双 EOF / wait / ECHILD / group absent / subreaper restored。
++## 实际前件和新路径
+ 
+-前缀先以只读方式取回并复制到新 wheelhouse 的独立 .prefix 文件。原 1,572,864 B / af7b1813… 完整身份必须匹配，原纳入 RESULT 的 metadata 也必须相同。新的 copy 完整读回后才可发网络请求。没有 HEAD 探测、自动重试、替代源或重定向。
++原件来自正常提交 `571968ddaee8d1c770d7763d241e10a7e7ed0ab0`。作者全文读取12件文本共60,162字节，核对完整hash。两个二进制只在Root的host完整SHA/metadata观测中，未称它们已镜像到Git。
+ 
+-唯一 GET 采用原已解析 files.pythonhosted.org URL，Range 为 bytes=1572864-。206 必须返回精确 Content-Range bytes 1572864-17097530/17097531；它只向新创建的候选文件写入已核 copy 和剩余 15,524,667 字节。若服务器返回 200，候选文件从零接收完整内容，copy 独立保留，不将 200 内容附到前缀后。两路均要求最终 17,097,531 B / 557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13。没有 ETag 的旧历史不被伪造为 If-Range 证明；最终完整 SHA 才决定接收。
++新根是 `/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3`。运行时先重读原始39件、8件新源码及15件原Owner运行库，再复制当前完整前缀到新wheelhouse的独立 `.prefix` 文件。旧根全部只读，任何输入变化即拒绝。
+ 
+-原 Owner7 字节不变，负责唯一子进程的启动和关闭。网络总时间为 900 秒、每个 socket 阻塞最多 10 秒、Owner 为 930 秒、H 为 1080 秒。旧实测平均约 26,214.4 B/s，按同速率完整响应约 652.22 秒，续传约 592.22 秒；这些只是预算依据，不是吞吐保证。256 MiB / CPU100、64 MiB 新根、原 2 GiB free reserve 均显式检查。普通 TLS 默认 CA 与 hostname verification 保持开启；CA trust store 本身没有被固定成数值 epoch。
++## 网络协议
+ 
+-成功必须同时具备：新 Owner 完整闭合、子记录 complete、整个 wheel 独立读回、旧输入与本源及十五个 Owner runtime 原件首末完全相同、末端 RESULT/MF 写入读回无 close 错误，以及 Root 取得新的 H0 完整终态。单独 RESULT.passed 不足以通过。失败保留首错、日志、新 prefix 与所有旧记录；若 group absence 未成立，不哈希可能仍有 writer 的新 wheel，也不宣称其 inventory 完整。
++24个不重叠闭区间覆盖剩余12,116,795字节：前23段每段524,288字节，末段58,171字节。每段只发一个GET，必须返回206和该精确区间、完整总长度17,097,531。200、重定向、重复或错误Content-Range、短体、超体、编码变化均拒绝。可选Content-Length若存在必须唯一且精确。下一段只在上一段长度完整、观察EOF、response关闭后启动。
+ 
+-网络计数是 response.read 成功返回的应用层 body 字节；TLS、HTTP headers、内核缓冲和失败 read 中不可见数据不计成零。源/文件读取及写入各有独立上限，完整费用见 BUDGET。没有下载其余十九个 wheel 或六个模型文件，没有解包、METADATA admission、pip/venv、ORT import、模型 forward 或科学资格。本次 wheel 接收成功后仍须新的有限部署衔接才能安装；原 20-wheel hash/METADATA 闭包与原十三项资格保持。
++段内60秒是调用前后检查的monotonic deadline；阻塞socket调用上限10秒，可能跨过检查时刻，不称60秒独立进程强制终止。全部网络仍由900秒检查deadline、原930秒Owner和1080秒H限制。实测v2平均约21KiB/s只用于选择512KiB段和保留900秒总帽，不保证后续速率。24×60秒不会变成额外总时长。
++
++原TLS验证和精确URL保持，无proxy、重定向、自动重试或替代源。新前缀始终先写，任意失败保留完整已完成段数组、当前段失败、成功返回的body/call计数、实际写入计数和累计SHA。失败read内部缓冲/TLS/物理wire字节未知，不补零。未获完整Owner groupabsence时不并发哈希target。
++
++## 验收与费用
++
++最终目标仍是原17,097,531字节/SHA256 `557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13`。只有全部24段完成、整体SHA、原Owner关闭链、全输入首末以及晚期输出关闭均通过，才可记录wheel可供后继部署消费。RESULT中的passed单独不足，必须同时核H0、完整terminal summary、完整MF和全部原件。
++
++原Owner、support、memory256MiB/CPU100、H1080、Owner930、disk64MiB/free2GiB、parent read256MiB/write16MiB、stdout64KiB/stderr1MiB均不改。新增1件旧v2源码freeze，原始输入集合8,415,512字节，超过旧8MiB集合上界，因此显式把该集合帽和child源码/两遍5MB前缀读帽各提到16MiB。parent总读帽不增。请求上限1→24；body加sentinel上界反而降到12,116,819字节。完整账见BUDGET。
++
++本包不解包、不安装、不导入ORT/tokenizer/model、不执行forward，也不满足原13项科学资格。新实际与部署槽均为空；Root单独批准、物化、派发，不重放terminal identity。
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,51 +1,51 @@
+ {
+-  "schema": "hepta.minilm.ort-acquisition-source-bindings.v1",
++  "schema": "hepta.minilm.ort-segmented-source-bindings.v1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "parents": [
+     {
+-      "relative": "source/deploy_support.py",
+-      "blob": "b025b4ecd36ec7ff205a0fbffcf3491f0da1af28",
+-      "bytes": 10960,
+-      "sha256": "bac8af651a3af80f446639730ae3be4a4f033b02555a21eed9191e9db41bc7c8",
+-      "store_key": "minilm_deploy/support"
+-    },
+-    {
+-      "relative": "source/byte_inputs.py",
+-      "blob": "b3bcd0074c02b81ec9da752cf35dd498c3a14338",
+-      "bytes": 9429,
+-      "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a",
+-      "store_key": "minilm_deploy/byte_inputs"
+-    },
+-    {
+-      "relative": "source/owned_command.py",
+-      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+-      "bytes": 18154,
+-      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+-      "store_key": "minilm_deploy/owner7"
++      "name": "run_ort_acquire.py",
++      "blob": "627ecf53ef490a100603ed4ac5c77f8a6f19e056",
++      "bytes": 19801,
++      "sha256": "8e91c7005dfe2e070dcd1d327e770ad6e1f7dba0135e69cc5ccbcbcc040c82f6"
+     },
+     {
+-      "relative": "source/SOURCE_FREEZE.json",
+-      "blob": "bc02f8b83d09f025e5e007d20cc87ba19666b959",
+-      "bytes": 2015,
+-      "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb",
+-      "store_key": "minilm_deploy/freeze_text"
+-    }
+-  ],
+-  "exact_patches": [
+-    {
+-      "name": "BYTE_INPUTS_DELTA.patch",
+-      "blob": "9b59deb4cbdfcc2f799141dc8016b8a933640f9d",
+-      "bytes": 593,
+-      "sha256": "ac5e5a45b605d779f7ef408607c54ff59c84436f41a13186e3841d6571df91d5"
++      "name": "ort_response.py",
++      "blob": "d01e827c11b791d54166919a74e6de62abbcf19a",
++      "bytes": 10927,
++      "sha256": "fb9e3a1be3f7b61382c7e50db69d5130e6fe30d1456a87b69fcf08146a0a8445"
+     },
+     {
+-      "name": "SUPPORT_DELTA.patch",
+-      "blob": "277bd647280781fc82cf1f51b5af5546e060758f",
+-      "bytes": 2070,
+-      "sha256": "477c846bcb63b8457f058fcbc9e1c53771b0f3fd95ffa9bcdc9ece699b441e3c"
++      "name": "byte_inputs.py",
++      "blob": "ea9747ec3e3ff622de8a9d3858be53cd26a96798",
++      "bytes": 9429,
++      "sha256": "3a1f32a5ea97c6d7972f7666ac011870c82782473de4b15b7a22c909ab9cd46a"
+     }
+   ],
+-  "actual_failure": {
++  "exact_source_patch": {
++    "name": "SEGMENTED_SOURCE_DELTA.patch",
++    "blob": "eb460bdf942aea8954c603379c4ecb7e2ac2fe1b",
++    "bytes": 33712,
++    "sha256": "d2055fa33d7b764b559974f58779aa2e57a55b6ded334c25a66f530e516ff3ed"
++  },
