@@ -1,0 +1,13 @@
+--- a/producer/source/run_minilm_continued.py
++++ b/producer/source/run_minilm_continued.py
+@@ -1,4 +1,4 @@
+-"""Twenty-one completed downloads and retained ORT; four explicit new model fetches."""
++"""Offline-only successor to the retained compressed-WHEEL-tag install failure."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,7 +10,8 @@
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+ LEGACY_ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
+ ORT_PIN = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-SOURCE = ROOT / "source_v3"
