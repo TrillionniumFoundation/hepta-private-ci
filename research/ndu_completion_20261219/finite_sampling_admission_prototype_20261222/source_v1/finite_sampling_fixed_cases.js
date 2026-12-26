@@ -81,3 +81,21 @@ function runFiniteSamplingAdmissionFixedV1(admit, fixtureRaw) {
       for (const key of Object.keys(out.structural_totals)) {
         check(r.work[key] === c.expected_structural_work[key], "StructuralWorkMismatch");
         out.structural_totals[key] += r.work[key];
+      }
+      check(r.refused_reservation === null, "UnexpectedBudgetRefusal");
+      if (r.accepted) out.accepted_cases += 1;
+      else out.rejected_cases += 1;
+      record.passed = true; work.cases_passed += 1;
+    }
+    stage = "summary"; current = null;
+    check(out.accepted_cases === f.expected_accepted && out.rejected_cases === f.expected_rejected, "DecisionTotals");
+    check(stringify(out.structural_totals) === stringify(f.expected_structural_totals), "StructuralTotals");
+    check(work.kernel_started === caps.cases && work.kernel_returned === caps.cases && work.cases_passed === caps.cases, "CompleteCalls");
+    check(stringify(out).length <= caps.report_chars, "ReportSize");
+    out.passed = true; out.complete = true;
+  } catch (e) {
+    out.passed = false; out.complete = false;
+    out.first_error = { code: e && e.fixed_code ? e.fixed_code : "UnexpectedException", stage, case: current };
+  }
+  return out;
+}

@@ -1,0 +1,462 @@
+{
+  "schema": "hepta.finite-sampling.admission.fixed-inputs.v1",
+  "purpose": "Eleven predetermined exact arithmetic cases; fabricated fixed count tables, no random or empirical observations.",
+  "expected_cases": 11,
+  "expected_accepted": 2,
+  "expected_rejected": 9,
+  "expected_structural_totals": {
+    "parses": 11,
+    "rows_entered": 22,
+    "rows_completed": 16,
+    "counts_checked": 63,
+    "atoms_checked": 57,
+    "rank_steps": 6
+  },
+  "expected_kernel_caps": {
+    "input_chars": 32768,
+    "rows": 8,
+    "atoms": 8,
+    "horizon": 4,
+    "decimal_chars": 40,
+    "bits": 128,
+    "gcd_steps_per_call": 256,
+    "parses": 1,
+    "checks": 10000,
+    "integer_ops": 50000,
+    "rational_ops": 12000,
+    "gcd_steps": 30000,
+    "comparisons": 12000,
+    "exports": 8192,
+    "rows_entered": 8,
+    "rows_completed": 8,
+    "counts_checked": 64,
+    "atoms_checked": 64,
+    "rank_steps": 4
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "title": "n986 admitted; both zero-frequency atoms remain checked",
+      "input_raw": "{\"schema\":\"hepta.finite-sampling.admission.input.v1\",\"coverage\":\"bidirectional\",\"horizon\":2,\"required_actions\":[[\"L\",\"R\"],[\"L\",\"R\"]],\"rows\":[{\"id\":\"r0L\",\"rank\":0,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r0R\",\"rank\":0,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1L\",\"rank\":1,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1R\",\"rank\":1,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]}],\"delta_budget\":[\"1\",\"64\"],\"terminal_error\":[\"0\",\"1\"],\"candidate\":{\"terminal_residual\":[\"0\",\"1\"],\"rho\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"alpha\":[[\"1\",\"256\"],[\"1\",\"256\"]],\"estimate\":[\"3\",\"8\"]},\"incumbent\":{\"terminal_residual\":[\"0\",\"1\"],\"residual\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"estimate\":[\"0\",\"1\"]},\"gain_margin\":[\"0\",\"1\"]}",
+      "input_identity": {
+        "bytes": 2792,
+        "sha256": "11661fa354aa96267b4ca2ab43c0e1b1959286a760b7c065cbbed769ee447cfa",
+        "lines": 1
+      },
+      "expected_semantic": {
+        "complete": true,
+        "accepted": true,
+        "first_error": null,
+        "scope": "conditional_exact_arithmetic_only",
+        "sampling_hypotheses_verified": false,
+        "protected_runtime_identity_verified": false,
+        "rows": [
+          {
+            "id": "r0L",
+            "rank": 0,
+            "action": "L",
+            "n": "986",
+            "atom_ids": [
+              "a0",
+              "a1",
+              "a2"
+            ],
+            "probabilities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "zero_frequency_atoms": [
+              "a1",
+              "a2"
+            ],
+            "confidence": {
+              "beta": [
+                "1",
+                "16"
+              ],
+              "delta": [
+                "1",
+                "256"
+              ],
+              "lhs": "19720",
+              "rhs": "19712"
+            },
+            "atom_budgets": [
+              {
+                "id": "a0",
+                "child_rank": 1,
+                "count": "986",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a1",
+                "child_rank": 1,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a2",
+                "child_rank": 1,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              }
+            ],
+            "representation": {
+              "d_rep": [
+                "0",
+                "1"
+              ],
+              "known_alias_separation": [
+                "0",
+                "1"
+              ]
+            },
+            "risk": {
+              "mean": [
+                "-1",
+                "16"
+              ],
+              "span": [
+                "1",
+                "2"
+              ],
+              "radius": [
+                "1",
+                "16"
+              ],
+              "buffer": [
+                "1",
+                "32"
+              ],
+              "upper": [
+                "-1",
+                "32"
+              ],
+              "parent": [
+                "0",
+                "1"
+              ],
+              "slack": [
+                "1",
+                "32"
+              ]
+            },
+            "defect": [
+              "1",
+              "16"
+            ],
+            "lipschitz": [
+              "3",
+              "2"
+            ]
+          },
+          {
+            "id": "r0R",
+            "rank": 0,
+            "action": "R",
+            "n": "986",
+            "atom_ids": [
+              "a0",
+              "a1",
+              "a2"
+            ],
+            "probabilities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "zero_frequency_atoms": [
+              "a1",
+              "a2"
+            ],
+            "confidence": {
+              "beta": [
+                "1",
+                "16"
+              ],
+              "delta": [
+                "1",
+                "256"
+              ],
+              "lhs": "19720",
+              "rhs": "19712"
+            },
+            "atom_budgets": [
+              {
+                "id": "a0",
+                "child_rank": 1,
+                "count": "986",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a1",
+                "child_rank": 1,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a2",
+                "child_rank": 1,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              }
+            ],
+            "representation": {
+              "d_rep": [
+                "0",
+                "1"
+              ],
+              "known_alias_separation": [
+                "0",
+                "1"
+              ]
+            },
+            "risk": {
+              "mean": [
+                "-1",
+                "16"
+              ],
+              "span": [
+                "1",
+                "2"
+              ],
+              "radius": [
+                "1",
+                "16"
+              ],
+              "buffer": [
+                "1",
+                "32"
+              ],
+              "upper": [
+                "-1",
+                "32"
+              ],
+              "parent": [
+                "0",
+                "1"
+              ],
+              "slack": [
+                "1",
+                "32"
+              ]
+            },
+            "defect": [
+              "1",
+              "16"
+            ],
+            "lipschitz": [
+              "3",
+              "2"
+            ]
+          },
+          {
+            "id": "r1L",
+            "rank": 1,
+            "action": "L",
+            "n": "986",
+            "atom_ids": [
+              "a0",
+              "a1",
+              "a2"
+            ],
+            "probabilities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "zero_frequency_atoms": [
+              "a1",
+              "a2"
+            ],
+            "confidence": {
+              "beta": [
+                "1",
+                "16"
+              ],
+              "delta": [
+                "1",
+                "256"
+              ],
+              "lhs": "19720",
+              "rhs": "19712"
+            },
+            "atom_budgets": [
+              {
+                "id": "a0",
+                "child_rank": 2,
+                "count": "986",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a1",
+                "child_rank": 2,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a2",
+                "child_rank": 2,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              }
+            ],
+            "representation": {
+              "d_rep": [
+                "0",
+                "1"
+              ],
+              "known_alias_separation": [
+                "0",
+                "1"
+              ]
+            },
+            "risk": {
+              "mean": [
+                "-1",
+                "16"
+              ],
+              "span": [
+                "1",
+                "2"
+              ],
+              "radius": [
+                "1",
+                "16"
+              ],
+              "buffer": [
+                "1",
+                "32"
+              ],
+              "upper": [
+                "-1",
+                "32"
+              ],
+              "parent": [
+                "0",
+                "1"
+              ],
+              "slack": [
+                "1",
+                "32"
+              ]
+            },
+            "defect": [
+              "1",
+              "16"
+            ],
+            "lipschitz": [
+              "3",
+              "2"
+            ]
+          },
+          {
+            "id": "r1R",
+            "rank": 1,
+            "action": "R",
+            "n": "986",
+            "atom_ids": [
+              "a0",
+              "a1",
+              "a2"
+            ],
+            "probabilities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "zero_frequency_atoms": [
+              "a1",
+              "a2"
+            ],
+            "confidence": {
+              "beta": [
+                "1",
+                "16"
+              ],
+              "delta": [
+                "1",
+                "256"
+              ],
+              "lhs": "19720",
+              "rhs": "19712"
+            },
+            "atom_budgets": [
+              {
+                "id": "a0",
+                "child_rank": 2,
+                "count": "986",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a1",
+                "child_rank": 2,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              },
+              {
+                "id": "a2",
+                "child_rank": 2,
+                "count": "0",
+                "remaining": "4",
+                "needed": "2"
+              }
+            ],
+            "representation": {
+              "d_rep": [
+                "0",
+                "1"
+              ],
+              "known_alias_separation": [
+                "0",
+                "1"
+              ]
+            },
