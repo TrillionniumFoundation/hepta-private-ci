@@ -110,6 +110,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-runtime-config",
     feature = "neuron-calibration-profile",
     feature = "neuron-tick-input",
+    feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
@@ -350,6 +351,11 @@ pub use neuron_calibration_profile::neuron_calibration_profile;
 mod neuron_tick_input;
 #[cfg(feature = "neuron-tick-input")]
 pub use neuron_tick_input::neuron_tick_input;
+
+#[cfg(feature = "binary64-affine")]
+mod binary64_affine;
+#[cfg(feature = "binary64-affine")]
+pub use binary64_affine::binary64_affine;
 
 #[cfg(feature = "inference-admission")]
 mod inference_admission;

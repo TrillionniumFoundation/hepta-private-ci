@@ -63,6 +63,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_TICK_INPUT").is_some() {
         link_native("neuron_tick_input");
     }
+    if std::env::var_os("CARGO_FEATURE_BINARY64_AFFINE").is_some() {
+        link_native("binary64_affine");
+    }
     if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
         link_native("inference_admission");
     }

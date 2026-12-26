@@ -7,6 +7,10 @@ use codex_hepta_types::Digest32;
 use serde::Deserialize;
 use serde_json::Value;
 
+#[cfg(feature = "hia-native")]
+#[path = "hcsn_shadow_readout_native.rs"]
+mod native;
+
 /// These labels are serialized in the graph even for the legacy observation entry point.
 const GRAPH_PHYSICAL_LABELS: [&str; 7] = [
     "expected_event_count",
@@ -62,6 +66,8 @@ pub enum ReadoutError {
     Geometry,
     FrozenFlow,
     NonFinite,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
 }
 
 #[derive(Debug, Deserialize, PartialEq, Eq)]
@@ -358,6 +364,9 @@ impl HcsnShadowReadoutV1 {
             row.occupation_rate,
             row.continuation_value,
         ];
+        #[cfg(feature = "hia-native")]
+        let y = native::affine(self.bias, self.weight, x)?;
+        #[cfg(not(feature = "hia-native"))]
         let y = self
             .weight
             .iter()
