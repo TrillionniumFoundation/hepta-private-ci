@@ -118,7 +118,7 @@ fn evidence_digest(source: &SharedReplaySourceEvidenceV1) -> Result<Digest32, E>
     ))
 }
 
-pub(super) fn bind<'a>(
+pub(crate) fn bind<'a>(
     memory: &'a SharedReplayConsumerEntryV1,
     target: &'a CellHeadMemoryReplayTargetV1,
     actual_rows: &'a CellHeadSourceRowsViewV1,

@@ -3186,3 +3186,208 @@ mod transitive_resource_tests;
 pub use checkpointed_objective_host::AgentdCheckpointedIntelligenceInvocationContextV1;
 #[cfg(unix)]
 pub use checkpointed_objective_host::AgentdCheckpointedIntelligenceInvocationProviderV1;
+
+#[cfg(test)]
+extern crate self as codex_hepta_agentd;
+mod cell_head_dual_model_update_lease;
+pub use cell_head_dual_model_update_lease::CellHeadDualModelUpdateLeaseV1;
+pub use cell_head_dual_model_update_lease::cell_head_dual_model_update_binding_v1;
+mod cell_head_dual_memory_source;
+#[cfg(unix)]
+mod cell_head_dual_next_use_journal;
+#[cfg(unix)]
+mod cell_head_dual_publication;
+pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayEntryV1;
+pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayTargetV1;
+pub use cell_head_dual_memory_source::CellHeadDualMemorySourceAuthorizationV1;
+#[cfg(unix)]
+pub use cell_head_dual_next_use_journal::CellHeadDualNextUseJournalV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CELL_HEAD_DUAL_PUBLICATION_PROFILE_V1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CellHeadDualPublicationErrorV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CompletedCellHeadDualPublicationV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::PublishedCellHeadDualArtifactV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseMaterialV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationScopeOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_dual_next_use_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_dual_publication_binding_v1;
+mod reserved_terminal_source_binding;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadDerivedParentAttemptV1;
+pub use cell_head_artifact_publication::CellHeadParentReadAttemptV1;
+pub use cell_head_artifact_publication::CellHeadParentReadRequestV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUseAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUsePublicationIdentityV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUsePublicationOriginV1;
+pub use cell_head_artifact_publication::CurrentCellHeadParentV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryGroupV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerErrorV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerGroupV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerRequestV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryRequestV1;
+pub use cell_head_memory_source::with_cell_head_reserved_memory_replay_v1;
+pub use cell_head_memory_source::with_policy_owned_cell_head_reserved_memory_replay_v1;
+pub use reserved_terminal_source_binding::ReservedDecisionReplayBindingV1;
+pub use reserved_terminal_source_binding::ReservedDecisionReplayErrorV1;
+pub use reserved_terminal_source_binding::SignedReservedDecisionReplayBindingV1;
+pub use reserved_terminal_source_binding::reserved_decision_replay_bindings_v1;
+pub use reserved_terminal_source_binding::reserved_decision_replay_payload_v1;
+pub use reserved_terminal_source_binding::verify_reserved_decision_replay_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadCurrentReplayPairOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadCurrentReplayRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualCurrentReplayOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualCurrentReplayRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOriginPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOriginV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_parent_use_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_replay_pair_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentReauthorizationPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_parent_preparation_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDerivedReplayPairOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadPreparationReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_parent_replay_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_preparation_replay_v1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationReadRequestV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadPreparedSuccessorV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSingleSourceSeedV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CompletedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::PublishedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityOwnerV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityUseRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_source_authority_use_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_source_authority_v1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityPreparationAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityPreparationAttemptV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityPreparationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityPreparationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityPreparationOwnerV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_source_authority_preparation_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_source_authority_preparation_v1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityPreparedSuccessorV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthoritySuccessorSeedV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadThreeSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadThreeSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadThreeSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadThreeSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadThreeSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CompletedCellHeadThreeSourceAuthorityV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::PublishedCellHeadThreeSourceAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityParentReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityPreparationReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityReplayOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadThreeSourceAuthorityEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadThreeSourceAuthorityLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadThreeSourceAuthorityOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadThreeSourceAuthorityOwnerV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_three_source_authority_use_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_source_authority_parent_replay_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_source_authority_preparation_replay_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_three_source_authority_v1;

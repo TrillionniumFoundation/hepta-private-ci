@@ -202,6 +202,7 @@ def codex_rust_crate(
         integration_compile_data_extra = [],
         integration_test_dependency_replacements = {},
         integration_test_library_targets = {},
+        integration_test_runfile_env = {},
         integration_test_args = [],
         unit_test_args = [],
         unit_test_dependency_replacements = {},
@@ -273,6 +274,9 @@ def codex_rust_crate(
         integration_test_library_targets: Own-library variants keyed by generated
             integration test target name. Only the dependency on this crate's
             library changes; build scripts and other dependencies are preserved.
+        integration_test_runfile_env: Runtime file labels mapped to environment
+            variables, keyed by generated integration test target name. Matching
+            tests use the workspace launcher to resolve absolute runfile paths.
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
@@ -621,11 +625,24 @@ def codex_rust_crate(
         if type(library_target) != "string" or not library_target:
             fail("integration_test_library_targets[{}] must name a library target".format(test_name))
 
+    for test_name in integration_test_runfile_env:
+        if test_name not in integration_test_names:
+            fail("unknown integration_test_runfile_env key: {}".format(test_name))
+
     for test in integration_tests:
         test_file_stem = test.removeprefix("tests/").removesuffix(".rs")
         test_crate_name = test_file_stem.replace("-", "_")
         test_name = _integration_test_target_name(name, test)
         windows_cross_test_binary = test_name + "-windows-cross-bin"
+        test_file_env = integration_test_runfile_env.get(test_name, {})
+        test_cargo_env_runfiles = integration_test_cargo_env_runfiles
+        if test_file_env:
+            test_cargo_env_runfiles = cargo_env_runfiles | test_file_env
+            if extra_binaries_non_windows:
+                test_cargo_env_runfiles = select({
+                    "@platforms//os:windows": cargo_env_runfiles | test_file_env,
+                    "//conditions:default": cargo_env_runfiles | non_windows_cargo_env_runfiles | test_file_env,
+                })
 
         replacements = integration_test_dependency_replacements.get(test_name, {})
         local_test_deps = [
@@ -651,7 +668,7 @@ def codex_rust_crate(
             test_kwargs["flaky"] = True
 
         integration_test_binary = test_name + "-bin"
-        use_workspace_launcher = test_shard_count or integration_test_use_workspace_launcher
+        use_workspace_launcher = test_shard_count or integration_test_use_workspace_launcher or bool(test_file_env)
 
         # There are four generated integration-test shapes:
         #
@@ -703,7 +720,7 @@ def codex_rust_crate(
                 # The launcher rewrites them to absolute paths at execution
                 # time so tests keep working after chdir_workspace_root and on
                 # manifest-only platforms.
-                runfile_env = integration_test_cargo_env_runfiles,
+                runfile_env = test_cargo_env_runfiles,
                 test_bin = ":" + integration_test_binary,
                 test_threads = test_threads,
                 workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
@@ -760,6 +777,7 @@ def codex_rust_crate(
             wine_test_binaries["wine-windows-exec-server"] = ":" + wine_exec_server
             wine_runtime = wine_test_runtime(wine_test_binaries)
             wine_runfile_env = dict(wine_runtime.runfile_env)
+            wine_runfile_env.update(test_file_env)
             wine_runfile_env[native_test_binary] = "CODEX_WINE_EXEC_TEST_BINARY"
 
             wine_test_kwargs = {}
@@ -815,7 +833,7 @@ def codex_rust_crate(
             name = test_name + "-windows-cross",
             chdir_workspace_root = False,
             env = integration_test_cargo_env,
-            runfile_env = integration_test_cargo_env_runfiles,
+            runfile_env = test_cargo_env_runfiles,
             test_bin = ":" + windows_cross_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = WINDOWS_GNULLVM_ONLY,

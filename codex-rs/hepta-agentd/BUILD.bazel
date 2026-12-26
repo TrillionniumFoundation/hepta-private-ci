@@ -23,6 +23,13 @@ _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
+_RESERVED_OWNER_TEST_FIXTURES = [
+    "tests/support/cell_head_memory_source.rs",
+    "tests/support/cell_head_source_set_model_update.rs",
+    "tests/support/reserved_replay.rs",
+    "tests/support/terminal_cell_owner.rs",
+]
+
 _PRODUCTION_HOST_FIXTURES = [
     "//codex-rs/hepta-evidence:original_migrations",
     "tests/support/recovery.rs",
@@ -50,7 +57,7 @@ _NATIVE_MEMORY_TEST_DATA = [
 
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     # Match Cargo defaults on the ordinary library and product binaries.
     crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
@@ -69,6 +76,12 @@ codex_rust_crate(
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
     ],
     integration_test_timeout = "long",
+    integration_test_runfile_env = {
+        "hepta-agentd-cell_head_typed_successor-test": {
+            "tests/fixtures/cell_head_typed_successor_input.json": "HEPTA_TYPED_INPUT_FILE",
+            "//codex-rs/hepta-neuron:src/cell_head_gated_program.rs": "HEPTA_TYPED_PROGRAM_SOURCE",
+        },
+    },
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
     test_data_extra = _NATIVE_MEMORY_TEST_DATA,
@@ -93,7 +106,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -104,7 +117,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
-    compile_data = _PRODUCTION_HOST_FIXTURES,
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _PRODUCTION_HOST_FIXTURES,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     data = _NATIVE_MEMORY_TEST_DATA,
@@ -197,7 +210,7 @@ rust_library(
     name = "hepta-agentd-cognitive-readonly-product-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = [],
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -231,7 +244,7 @@ rust_binary(
 rust_test(
     name = "hepta-agentd-cognitive-readonly-product-test-bin",
     srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + [
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + [
         "src/native_terminal_owners_test_support.rs",
         "tests/support/intuition_policy_v3_fixture.rs",
     ],
@@ -299,7 +312,7 @@ _DESKTOP_OBJECTIVE_COMPATIBILITY = select({
 rust_library(
     name = "hepta-agentd-desktop-objective",
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = _DESKTOP_OBJECTIVE_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -313,7 +326,7 @@ rust_library(
     name = "hepta-agentd-desktop-objective-test-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = _DESKTOP_OBJECTIVE_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -325,7 +338,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-desktop-objective-test-bin",
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate = ":hepta-agentd-desktop-objective-test-lib",
     crate_features = _DESKTOP_OBJECTIVE_FEATURES,
     data = _NATIVE_MEMORY_TEST_DATA,
@@ -359,7 +372,7 @@ workspace_root_test(
 qualification_lease_clock_library(
     name = "hepta-agentd",
     base_replacements = _UNIT_TEST_DEPENDENCIES,
-    compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
 )

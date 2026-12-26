@@ -9,3 +9,8 @@ rustflags = ["-C", "link-arg=/STACK:8388608", "-C", "link-arg=/arm64hazardfree"]
 
 [target.'cfg(all(windows, target_env = "gnu"))']
 rustflags = ["-C", "link-arg=-Wl,--stack,8388608"]
+
+# Original typed-successor fixtures; explicit caller overrides remain supported.
+[env]
+HEPTA_TYPED_INPUT_FILE = { value = "hepta-agentd/tests/fixtures/cell_head_typed_successor_input.json", relative = true }
+HEPTA_TYPED_PROGRAM_SOURCE = { value = "hepta-neuron/src/cell_head_gated_program.rs", relative = true }

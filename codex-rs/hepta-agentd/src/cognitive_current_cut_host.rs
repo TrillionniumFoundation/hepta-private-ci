@@ -61,6 +61,45 @@ pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
 
+#[path = "cognitive_current_cut_dual_publication.rs"]
+mod dual_publication;
+#[path = "cognitive_current_cut_dual_source.rs"]
+mod dual_source;
+pub use dual_publication::CellHeadDualNextUseLeaseV1;
+pub use dual_publication::CellHeadDualNextUseMaterialV1;
+pub use dual_publication::CellHeadDualNextUseOutcomeV1;
+pub use dual_publication::CellHeadDualPublicationEntryV1;
+pub use dual_publication::CellHeadDualPublicationLeaseV1;
+pub use dual_publication::CellHeadDualPublicationPreviewV1;
+pub use dual_publication::CellHeadDualPublicationScopeOutcomeV1;
+pub(crate) use dual_publication::DualPublicationSourceIdentity;
+pub use dual_publication::cell_head_dual_next_use_binding_v1;
+pub use dual_publication::cell_head_dual_publication_binding_v1;
+pub use dual_source::CellHeadDualCurrentReplayOutcomeV1;
+pub use dual_source::CellHeadDualCurrentReplayRequestV1;
+#[path = "cognitive_current_cut_pair.rs"]
+mod paired;
+pub use paired::CellHeadCurrentReplayPairOutcomeV1;
+pub use paired::CellHeadCurrentReplayRequestV1;
+pub use paired::with_current_cell_head_replay_pair_v1;
+#[path = "cognitive_current_cut_parent_use.rs"]
+mod parent_use;
+#[path = "cognitive_current_cut_replay_restore.rs"]
+mod replay_restore;
+pub use parent_use::CellHeadParentPreparationEntryV1;
+pub use parent_use::CellHeadParentPreparationLeaseV1;
+pub use parent_use::CellHeadParentPreparationOutcomeV1;
+pub use parent_use::CellHeadParentPreparationRequestV1;
+pub use parent_use::CellHeadParentReauthorizationPreviewV1;
+pub use parent_use::CellHeadParentUseEntryV1;
+pub use parent_use::CellHeadParentUseLeaseV1;
+pub use parent_use::CellHeadParentUseOriginPreviewV1;
+pub use parent_use::CellHeadParentUseOriginV1;
+pub use parent_use::CellHeadParentUseOutcomeV1;
+pub use parent_use::CellHeadParentUseRequestV1;
+pub use parent_use::cell_head_parent_preparation_binding_v1;
+pub use parent_use::cell_head_parent_use_binding_v1;
+
 const PROFILE: &str = "hepta.host.memory-exact-current-cut.v1";
 type Result<T> = std::result::Result<T, HostCurrentCutMemoryErrorV1>;
 use HostCurrentCutMemoryErrorV1 as E;
@@ -386,3 +425,38 @@ fn checked_root(layout: &HeptaAgentLayout) -> Result<PathBuf> {
 #[cfg(test)]
 #[path = "cognitive_current_cut_host_tests.rs"]
 mod tests;
+
+pub use parent_use::CellHeadDerivedReplayPairOutcomeV1;
+pub use parent_use::CellHeadParentReplayEntryV1;
+pub use parent_use::CellHeadPreparationReplayEntryV1;
+pub(crate) use parent_use::binding as derived_parent_use_binding;
+pub use parent_use::with_current_cell_head_parent_replay_v1;
+pub use parent_use::with_current_cell_head_preparation_replay_v1;
+
+pub(crate) use parent_use::ParentUseSourceOwner;
+
+pub use parent_use::CellHeadSourceAuthorityEntryV1;
+pub use parent_use::CellHeadSourceAuthorityLeaseV1;
+pub use parent_use::CellHeadSourceAuthorityOutcomeV1;
+pub use parent_use::CellHeadSourceAuthorityOwnerV1;
+pub use parent_use::CellHeadSourceAuthorityUseRequestV1;
+pub use parent_use::cell_head_source_authority_use_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_v1;
+
+pub use parent_use::CellHeadSourceAuthorityPreparationEntryV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationLeaseV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationOwnerV1;
+pub use parent_use::cell_head_source_authority_preparation_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_preparation_v1;
+
+pub use parent_use::CellHeadSourceAuthorityParentReplayEntryV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationReplayEntryV1;
+pub use parent_use::CellHeadSourceAuthorityReplayOutcomeV1;
+pub use parent_use::CellHeadThreeSourceAuthorityEntryV1;
+pub use parent_use::CellHeadThreeSourceAuthorityLeaseV1;
+pub use parent_use::CellHeadThreeSourceAuthorityOutcomeV1;
+pub use parent_use::CellHeadThreeSourceAuthorityOwnerV1;
+pub use parent_use::cell_head_three_source_authority_use_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_parent_replay_v1;
+pub use parent_use::with_current_cell_head_source_authority_preparation_replay_v1;
+pub use parent_use::with_current_cell_head_three_source_authority_v1;

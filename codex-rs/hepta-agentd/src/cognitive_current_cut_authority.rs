@@ -156,6 +156,10 @@ impl RegistryMemoryAuthorityV1 {
         &self.material
     }
 
+    pub(super) fn original_registry_verifier(&self) -> AuthorityLeaseVerifier {
+        self.verifier.clone()
+    }
+
     pub fn scope(&self) -> &HostMemoryRecoveryScopeV1 {
         &self.scope
     }

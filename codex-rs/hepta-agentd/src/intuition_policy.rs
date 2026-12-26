@@ -110,7 +110,6 @@ impl IntuitionPolicyLearningSink {
         Ok(operation(&mut writer))
     }
 
-    #[cfg(any(unix, test))]
     pub(crate) fn try_with_writer<T>(
         &self,
         operation: impl FnOnce(&mut LedgerWriter) -> T,

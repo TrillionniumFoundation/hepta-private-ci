@@ -36,6 +36,21 @@ use std::collections::BTreeSet;
 #[path = "cell_head_memory_source_binding.rs"]
 mod binding;
 pub use binding::CellHeadMemoryReplayTargetV1;
+#[cfg(unix)]
+pub(crate) use binding::bind as bind_current_memory;
+
+#[path = "cell_head_reserved_memory_source.rs"]
+mod reserved;
+pub use reserved::CellHeadReservedMemoryGroupV1;
+pub use reserved::CellHeadReservedMemoryRequestV1;
+pub use reserved::with_cell_head_reserved_memory_replay_v1;
+
+#[path = "cell_head_reserved_memory_owner.rs"]
+mod reserved_owner;
+pub use reserved_owner::CellHeadReservedMemoryOwnerErrorV1;
+pub use reserved_owner::CellHeadReservedMemoryOwnerGroupV1;
+pub use reserved_owner::CellHeadReservedMemoryOwnerRequestV1;
+pub use reserved_owner::with_policy_owned_cell_head_reserved_memory_replay_v1;
 
 /// Descriptive grouping of complete documents from one actual owner. Every
 /// supplied live-entry grant must occur exactly once across these groups.
@@ -81,6 +96,20 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
         consume(&entry)
     }
 
+    #[cfg(unix)]
+    pub(crate) fn parent_use_origin(&self) -> Result<codex_hepta_memory::SharedReplayOriginV1, E> {
+        self.check_current()?;
+        if self.additional_current.is_none() {
+            return Err(E::SourceUseDenied);
+        }
+        let origin = self
+            .memory
+            .snapshot_origin()
+            .map_err(|_| E::SourceUseDenied)?;
+        self.check_current()?;
+        Ok(origin)
+    }
+
     pub fn source_grants(&self) -> &[CellHeadSourceGrantBindingV1] {
         &self.grants
     }
@@ -113,6 +142,37 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
             || usage.inputs().source_grants != self.grants
             || !self.target.matches(usage)?
             || usage.source_rows_view()? != *self.actual_rows
+        {
+            return Err(E::SourceUseDenied);
+        }
+        self.check_current()
+    }
+
+    /// Exact preparation readback from the original strict journal. This is
+    /// current source validation, not a ModelUpdate or a training permit.
+    pub(crate) fn require_training_preview(
+        &self,
+        preview: &codex_hepta_neuron::CellHeadSourceSetTrainingPreviewV1,
+    ) -> Result<(), E> {
+        self.check_current()?;
+        let inputs = preview.inputs();
+        if self.additional_current.is_none()
+            || preview.owners().sources != self.grants
+            || inputs.source_grants != self.grants
+            || CellHeadMemoryReplayTargetV1::new(
+                &inputs.parent,
+                &inputs.binding,
+                &inputs.request.scope,
+            )? != *self.target
+            || inputs.request.from_generation != inputs.parent.head().generation()
+            || inputs.request.candidate_generation
+                != inputs
+                    .parent
+                    .head()
+                    .generation()
+                    .next()
+                    .map_err(|_| E::InvalidInput)?
+            || preview.source_rows_view()? != *self.actual_rows
         {
             return Err(E::SourceUseDenied);
         }

@@ -28,6 +28,8 @@ use codex_hepta_neuron::CellActionHeadErrorV1;
 use codex_hepta_neuron::CellActionHeadPortV1;
 use codex_hepta_neuron::CellHeadArtifactV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingJournalV1;
+use codex_hepta_neuron::CellHeadSourceSetTrainingUseV1;
+use codex_hepta_neuron::CellHeadTrainingCompletionV1;
 use codex_hepta_neuron::CellHeadTrainingErrorV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
 use codex_hepta_neuron::FrozenCellActionHeadV1;
@@ -37,6 +39,27 @@ use std::fs::File;
 
 #[path = "cell_head_artifact_lineage.rs"]
 mod lineage;
+#[path = "cell_head_artifact_parent.rs"]
+mod parent;
+pub use parent::CellHeadParentReadAttemptV1;
+pub use parent::CellHeadParentReadRequestV1;
+pub use parent::CurrentCellHeadParentV1;
+#[cfg(unix)]
+#[path = "cell_head_artifact_parent_use.rs"]
+mod parent_use;
+#[cfg(unix)]
+pub use parent_use::CellHeadDerivedParentAttemptV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUseAdmissionV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUsePublicationIdentityV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUsePublicationOriginV1;
+#[cfg(unix)]
+#[path = "cell_head_artifact_parent_reopen.rs"]
+mod parent_reopen;
+#[path = "cell_head_artifact_reopen.rs"]
+mod reopen;
 #[path = "cell_head_artifact_shadow.rs"]
 mod shadow;
 pub use shadow::CellHeadPublishedShadowV1;
@@ -85,6 +108,9 @@ pub enum CellHeadPublicationErrorV1 {
     Head(#[from] CellActionHeadErrorV1),
     #[error("authority clock: {0}")]
     Clock(#[from] AuthorityTrustError),
+    #[cfg(unix)]
+    #[error("derived ParentUse: {0}")]
+    ParentUse(#[from] crate::HostCurrentCutMemoryErrorV1),
     #[error("host shadow admission I/O: {0}")]
     HostIo(#[from] std::io::Error),
     #[error("publication refused; exact historical acknowledgement readback retained: {cause}")]
@@ -114,12 +140,29 @@ pub struct CompletedCellHeadPublicationV1 {
     producer_id: StableId,
     use_digest: Digest32,
     lineage: lineage::Lineage,
+    source_authority_root: Option<CellHeadSourceAuthorityCommitmentV1>,
 }
 
 impl CompletedCellHeadPublicationV1 {
     pub fn read_completed<W: AnchorWitnessStore>(
         source: &mut CellHeadPublicationSourceV1<'_, '_, W>,
         pins: CellHeadPublicationPinsV1,
+    ) -> Result<Self, Error> {
+        source
+            .journal
+            .with_completed_readback(source.request, |usage, completion| {
+                source.replay.require_training_use(usage)?;
+                Self::from_completion(pins, source.request, usage, completion)
+            })?
+    }
+
+    // Historical data only. Callers must already hold the correct distinct
+    // current purpose; this helper never reconstructs a source-use permission.
+    fn from_completion(
+        pins: CellHeadPublicationPinsV1,
+        request: &CellUpdateRequestV1,
+        usage: &CellHeadSourceSetTrainingUseV1<'_>,
+        completion: &CellHeadTrainingCompletionV1,
     ) -> Result<Self, Error> {
         if pins.artifact_id == pins.predecessor_artifact_id
             || [
@@ -133,49 +176,45 @@ impl CompletedCellHeadPublicationV1 {
         {
             return Err(Error::Binding("host publication pins"));
         }
-        source
-            .journal
-            .with_completed_readback(source.request, |usage, completion| {
-                source.replay.require_training_use(usage)?;
-                let artifact = completion
-                    .artifact
-                    .as_ref()
-                    .ok_or(Error::Binding("completed attempt has no candidate"))?
-                    .clone();
-                let payload = artifact
-                    .to_bytes()
-                    .map_err(|_| Error::Binding("candidate encoding"))?;
-                let mut spec = usage.inputs().binding.spec.clone();
-                spec.artifact_digest = Digest32::of_bytes(&payload);
-                let model = FrozenCellActionHeadV1::from_activation_identity_bytes(&payload, spec)?;
-                let binding = model.binding().clone();
-                let mut lineage = lineage::Lineage::bind(
-                    &pins,
-                    &usage.inputs().parent,
-                    &usage.inputs().binding,
-                    source.request.dataset_digest,
-                )?;
-                lineage.digests.extend([
-                    usage.inputs().binding.spec.artifact_digest,
-                    usage.inputs().parent.head().head_digest(),
-                    usage.digest(),
-                    source.request.base_bundle_digest,
-                    source.request.source_frontier,
-                    source.request.trainable_mask_digest,
-                ]);
-                lineage.digests.sort_unstable();
-                lineage.digests.dedup();
-                Ok(Self {
-                    pins,
-                    artifact,
-                    payload,
-                    binding,
-                    request: source.request.clone(),
-                    producer_id: usage.owners().training_owner_id.clone(),
-                    use_digest: usage.digest(),
-                    lineage,
-                })
-            })?
+        let artifact = completion
+            .artifact
+            .as_ref()
+            .ok_or(Error::Binding("completed attempt has no candidate"))?
+            .clone();
+        let payload = artifact
+            .to_bytes()
+            .map_err(|_| Error::Binding("candidate encoding"))?;
+        let mut spec = usage.inputs().binding.spec.clone();
+        spec.artifact_digest = Digest32::of_bytes(&payload);
+        let model = FrozenCellActionHeadV1::from_activation_identity_bytes(&payload, spec)?;
+        let binding = model.binding().clone();
+        let mut lineage = lineage::Lineage::bind(
+            &pins,
+            &usage.inputs().parent,
+            &usage.inputs().binding,
+            request.dataset_digest,
+        )?;
+        lineage.digests.extend([
+            usage.inputs().binding.spec.artifact_digest,
+            usage.inputs().parent.head().head_digest(),
+            usage.digest(),
+            request.base_bundle_digest,
+            request.source_frontier,
+            request.trainable_mask_digest,
+        ]);
+        lineage.digests.sort_unstable();
+        lineage.digests.dedup();
+        Ok(Self {
+            pins,
+            artifact,
+            payload,
+            binding,
+            request: request.clone(),
+            producer_id: usage.owners().training_owner_id.clone(),
+            use_digest: usage.digest(),
+            lineage,
+            source_authority_root: None,
+        })
     }
 
     pub fn binding(&self) -> &CellActionHeadBindingV1 {
@@ -191,13 +230,25 @@ impl CompletedCellHeadPublicationV1 {
     /// Data-only proposal for the real withdrawal admission and signed-head
     /// issuer. It does not sign, authorize or write an Artifact owner.
     pub fn manifest(&self, created_at: u64, expires_at: u64) -> LearningArtifactManifestV2 {
+        let mut lineage_digests = self.lineage.digests.clone();
+        let profile = if let Some(commitment) = self.source_authority_root {
+            lineage_digests.extend([
+                commitment.root(),
+                Digest32::of_bytes(commitment.profile().as_bytes()),
+            ]);
+            lineage_digests.sort_unstable();
+            lineage_digests.dedup();
+            commitment.profile()
+        } else {
+            CELL_HEAD_PUBLICATION_PROFILE_V1
+        };
         LearningArtifactManifestV2 {
             artifact_id: self.pins.artifact_id.clone(),
             kind: ArtifactKind::Policy,
             generation: self.artifact.head().generation(),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: self.lineage.datasets.clone(),
-            lineage_digests: self.lineage.digests.clone(),
+            lineage_digests,
             predecessor_ids: vec![self.pins.predecessor_artifact_id.clone()],
             rollback_predecessor: None,
             bytes_digest: self.binding.spec.artifact_digest,
@@ -207,7 +258,7 @@ impl CompletedCellHeadPublicationV1 {
             device_profile_digest: self.pins.device_profile_digest,
             objective_class_digest: self.pins.objective_class_digest,
             compatibility_digest: self.binding.binding_digest,
-            schema_profile_digest: Digest32::of_bytes(CELL_HEAD_PUBLICATION_PROFILE_V1.as_bytes()),
+            schema_profile_digest: Digest32::of_bytes(profile.as_bytes()),
             normalization_digest: self.binding.spec.source_profile_digest,
             producer_id: self.producer_id.clone(),
             created_at,
@@ -340,9 +391,29 @@ impl PublishedCellHeadArtifactV1 {
         clock: &dyn AuthorityClock,
     ) -> Result<CellHeadPublishedShadowV1, Error> {
         self.candidate.require_source(source)?;
+        self.load_shadow_checked(owner, snapshot, payload, clock, None, || {
+            source.replay.check_current().map_err(Into::into)
+        })
+    }
+
+    fn load_shadow_checked(
+        self,
+        owner: &LearningArtifactOwnerService,
+        snapshot: File,
+        payload: File,
+        clock: &dyn AuthorityClock,
+        exact_current_head: Option<Digest32>,
+        check_source: impl Fn() -> Result<(), Error>,
+    ) -> Result<CellHeadPublishedShadowV1, Error> {
+        check_source()?;
         let now = clock.now_unix_ms()? / 1000;
         let current = owner.current_registry_view(now)?;
         self.require_current(owner, &current, now)?;
+        if exact_current_head.is_some_and(|pin| pin != current.receipt().head_digest) {
+            return Err(Error::Binding(
+                "derived publication load CURRENT pin differs",
+            ));
+        }
         let manifest = lineage::projection(&self.manifest);
         if !current
             .registry()
@@ -371,14 +442,27 @@ impl PublishedCellHeadArtifactV1 {
         if model.binding() != &self.candidate.binding {
             return Err(Error::Binding("published CellHead interpretation"));
         }
-        let mut candidate = RevalidatingCandidate::new(loaded);
-        candidate.with_current(current, now, |_| ())?;
-        source.replay.check_current()?;
+        let mut cache = RevalidatingCandidate::new(loaded);
+        cache.with_current(current, now, |_| ())?;
+        check_source()?;
+        if let Some(pin) = exact_current_head {
+            let now = clock.now_unix_ms()? / 1000;
+            let current = owner.current_registry_view(now)?;
+            self.require_current(owner, &current, now)?;
+            if current.receipt().head_digest != pin {
+                return Err(Error::Binding(
+                    "derived publication final load CURRENT pin differs",
+                ));
+            }
+            cache.with_current(current, now, |_| ())?;
+            check_source()?;
+        }
         Ok(CellHeadPublishedShadowV1 {
             published: self,
             model,
-            cache: Some(candidate),
+            cache: Some(cache),
             attempted_executions: 0,
+            attempted_parent_reads: 0,
         })
     }
 
@@ -410,3 +494,71 @@ impl PublishedCellHeadArtifactV1 {
         self.candidate.lineage.require_current(owner, current, now)
     }
 }
+
+#[cfg(unix)]
+#[path = "cell_head_artifact_preparation.rs"]
+mod preparation;
+#[cfg(unix)]
+pub use preparation::CellHeadParentPreparationAdmissionV1;
+#[cfg(unix)]
+pub use preparation::CellHeadParentPreparationAttemptV1;
+#[cfg(unix)]
+pub use preparation::CellHeadParentPreparationReadRequestV1;
+
+#[cfg(unix)]
+#[path = "cell_head_prepared_successor.rs"]
+mod prepared;
+#[cfg(unix)]
+pub use prepared::CellHeadPreparedSuccessorV1;
+
+#[cfg(unix)]
+#[path = "cell_head_source_authority_seed.rs"]
+mod source_authority_seed;
+#[cfg(unix)]
+pub use source_authority_seed::CellHeadSingleSourceSeedV1;
+#[cfg(unix)]
+#[path = "cell_head_source_authority.rs"]
+mod source_authority;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadSourceAuthorityV1;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparationAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparationAttemptV1;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparedSuccessorV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthoritySuccessorSeedV1;
+
+#[path = "cell_head_source_authority_commitment.rs"]
+mod source_authority_commitment;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadThreeSourceAuthorityV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadThreeSourceAuthorityV1;
+use source_authority_commitment::CellHeadSourceAuthorityCommitmentV1;

@@ -2,7 +2,7 @@
 //! This synthetic same-operator scope is not independent usefulness evidence.
 use super::TestResult;
 use super::d;
-use super::id;
+use super::numeric::id;
 use super::new_file;
 use super::numeric::AGENT;
 use super::numeric::FROZEN;
@@ -55,6 +55,31 @@ pub struct Training {
 }
 impl Memory {
     pub async fn new(root: &Path, n: &Numerical) -> TestResult<Self> {
+        let target = CellHeadMemoryReplayTargetV1::new(&n.parent, &n.binding, &n.data.scope)?;
+        let rows = n.learner()?.source_rows_view(&n.binding)?;
+        Self::from_rows(root, target, rows, FROZEN).await
+    }
+
+    pub async fn from_rows(
+        root: &Path,
+        target: CellHeadMemoryReplayTargetV1,
+        rows: CellHeadSourceRowsViewV1,
+        source_bytes: &[u8],
+    ) -> TestResult<Self> {
+        Self::from_rows_with_window(root, target, rows, source_bytes, 60).await
+    }
+
+    /// Test-only original source window; production operator TTL is unchanged.
+    pub async fn from_rows_with_window(
+        root: &Path,
+        target: CellHeadMemoryReplayTargetV1,
+        rows: CellHeadSourceRowsViewV1,
+        source_bytes: &[u8],
+        source_window_seconds: i64,
+    ) -> TestResult<Self> {
+        if !(5..=60).contains(&source_window_seconds) {
+            return Err("bounded authored test source window".into());
+        }
         let agent = AgentId::parse(AGENT)?;
         let fleet = root.join("memory-domain");
         private_dir(&fleet)?;
@@ -92,7 +117,6 @@ impl Memory {
             agent.clone(),
             Sha256Digest::for_bytes(b"fixed-six-synthetic-publication-workspace"),
         );
-        let target = CellHeadMemoryReplayTargetV1::new(&n.parent, &n.binding, &n.data.scope)?;
         let SharedExperiencePurposeV1::Replay {
             parameter_scope, ..
         } = target.purpose(&consumer)?
@@ -140,7 +164,7 @@ impl Memory {
         let access = CognitiveAccess::agent_private(agent);
         let observed_at = i64::try_from(clock.now_unix_ms()? / 1000)?;
         // Fixed before the one fit. The final negative waits for this real expiry.
-        let expires_at = observed_at + 60;
+        let expires_at = observed_at + source_window_seconds;
         let citation = memory
             .append_source(
                 &access,
@@ -148,13 +172,11 @@ impl Memory {
                     scope: CognitiveScope::AgentPrivate,
                     kind: LedgerSourceKind::ExplicitMemoryDirective,
                     event_key: "fixed-six-authored-qualification-source".into(),
-                    content: FROZEN.to_vec(),
+                    content: source_bytes.to_vec(),
                     observed_at_unix_seconds: observed_at,
                 },
             )
             .await?;
-        let learner = n.learner()?;
-        let rows = learner.source_rows_view(&n.binding)?;
         let mut uses = Vec::new();
         for (index, content) in rows
             .to_memory_shards(/*maximum_payload_bytes*/ 1_048_576)?

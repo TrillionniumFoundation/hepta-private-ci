@@ -63,7 +63,7 @@ impl HostCurrentCutMemoryV1 {
         Ok(())
     }
 
-    fn check_purpose(
+    pub(super) fn check_purpose(
         &self,
         consumer: &FederationConsumerAccess,
         purpose: &SharedExperiencePurposeV1,
