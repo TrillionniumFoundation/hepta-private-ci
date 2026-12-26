@@ -45,3 +45,13 @@ class Checker(TestCase):
             self.assertTrue(((low<=ref)&(ref<=high)).all())
             q,_,_ = retry(values,root,request_mask(low,high),p)
             np.testing.assert_array_equal(q>.5,ref>.5)
+
+    def test_complete_trial(self):
+        from ....corpus import Corpus
+        from .scoring import trial
+        p = initialize(88,2,True)
+        data = Corpus(np.zeros((32,320),np.float32),np.arange(32)%2,np.arange(32),
+                      np.arange(32)%2,np.array([]),{})
+        scores,_ = trial(data,p)
+        self.assertEqual(scores["interval"]["ties"],32)
+        self.assertEqual(scores["interval"]["payload"],322*32)

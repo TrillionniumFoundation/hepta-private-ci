@@ -39,8 +39,7 @@ def trial(data,p):
         error = np.abs(q-ref)
         return dict(**metrics(data,q)[1],mean_error=float(error.mean()),max_error=float(error.max()),
                     disagreements=int(np.count_nonzero((q>.5)!=(ref>.5))),
-                    versus_float32=int(np.count_nonzero((q>.5)!=(dense>.5))),
-                    ties=int((q==.5).sum()))
+                    versus_float32=int(np.count_nonzero((q>.5)!=(dense>.5))))
     results = dict(dense=scores(dense),unpacked=scores(ref),initial=scores(approx))
     masks = {}
     for k,fn in (("interval",interval),("coarse",coarse)):
