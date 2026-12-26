@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.natural400.composition-protocol.v1",
+  "profile": "hepta.natural400.state-to-head.v1",
+  "prior_design_packet": "8a113b7b4b0ef6fb9e871a5c3a5f74a4b0026733",
+  "prior_domain_proof_packet": "0b6abe6146aa28d347874b06e0298600e96356c2",
+  "original_modules_unchanged": {
+    "natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    }
+  },
+  "actual_head_arithmetic_fragment": {
+    "file": "HEAD_ARITHMETIC.txt",
+    "bytes": 232,
+    "sha256": "953c00efde82f0e307aff60e5fdca8f668d017300151e577e268b3a3a5e7aa6e"
+  },
+  "case_names": [
+    "interior",
+    "upper",
+    "lower",
+    "boundary",
+    "feature_not_state",
+    "target_keyword",
+    "changed_head_output",
+    "changed_readout_output",
+    "different_head_owner",
+    "reassociated_readout"
+  ],
+  "batch": 2,
+  "head_parameter_words": 812736,
+  "dimensions": [
+    16448,
+    3072,
+    16000,
+    12288
+  ],
+  "positive_cases": 4,
+  "explicit_refusals": 6,
+  "legacy_boundary_refusals": 1,
+  "finite_difference_runs": 0,
+  "positive_scope": "Actual full400 readout provenance; complete four heads; shared-domain bitwise comparison with legacy; upper state exceeds legacy feature box without clipping or changing old modules.",
+  "fixtures": {
+    "states": [
+      "interior",
+      "upper",
+      "lower",
+      "boundary"
+    ],
+    "negative_mass": "a=2^-46",
+    "mass_offset": "ell=17592*2^-44",
+    "head": "All original shapes; zero weights/bias except text first16 flattened rows form a 16x16 identity.",
+    "vjp": "One upper-state call. Each batch text flatten row8 cotangent is1; other output cotangents0."
+  },
+  "oracle": {
+    "independent": true,
+    "reference_reverse_calls": 0,
+    "source": "qualify_composition.linear_oracle",
+    "forward_coordinates": 573792,
+    "vjp_coordinates": 813536,
+    "forward_equality": "Complete C-order F64 words including signed zero",
+    "vjp_equality": "Exact numeric equality (no tolerance); signed zero differences allowed, all actual/expected original words retained"
+  },
+  "expected_actual_counts_on_complete_success": {
+    "calls": {
+      "setup:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "setup:state_admission": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:composed_forward": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:readout_forward": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:legacy_head_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0
+      },
+      "positive:composed_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:head_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:readout_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:linear_oracle": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "legacy_refusal:legacy_head_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection_setup:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection:composed_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 0,
+        "failed": 2
+      },
+      "rejection:composition_validate": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 0,
+        "failed": 4
+      }
+    },
+    "arithmetic": {
+      "objective_dot_attempted": 0,
+      "objective_dot_completed": 0,
+      "analytic_dot_attempted": 0,
+      "analytic_dot_completed": 0
+    },
+    "logging_errors": []
+  },
+  "actual_success_summary": {
+    "composed_forward_returns": 4,
+    "readout_forward_returns": 4,
+    "legacy_head_forward_returns": 3,
+    "complete_head_calculations": 7,
+    "complete_head_blocks": 28,
+    "head_block_examples": 56,
+    "composed_pullback_returns": 1,
+    "head_pullback_returns": 1,
+    "readout_pullback_returns": 1,
+    "linear_oracle_returns": 1
+  },
+  "resources": {
+    "work_seconds": 105,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 150,
+    "operator_timeout_seconds": 180,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        100,
+        105
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        100663296,
+        100663296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 100663296,
+    "recorder_file_cap": 4096,
+    "one_array_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 100663296,
+    "outer_zip_cap_bytes": 201326592,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576
+  },
+  "environment": {
+    "lock": "ENVIRONMENT_LOCK.json",
+    "python": "/usr/bin/python3.14",
+    "outer_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "child_flags": [
+      "-I",
+      "-B"
+    ],
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "thread_values": "1",
+    "bytecode_environment": "PYTHONDONTWRITEBYTECODE=1",
+    "affinity": "lowest currently permitted CPU, one",
+    "installs": 0
+  },
+  "retention": "Frozen content-addressed raw NPZ recorder with explicit dataclass domains heads/readout/composed. Complete fixtures, state/owner words, every call request/return, reference arrays, error and comparison are saved before assertions. Reused content requires exact byte readback.",
+  "counting": "Observed wrapper calls and complete-return head block counts, plus setup and CPU/wall. Underlying validation/hash/copy/reduction/oracle work is not zero-cost and is included in CPU/wall; these are not FLOP counters. Unknown partial internal-block completion remains unknown.",
+  "target_scope": "No targets. targets=None tests Python argument refusal only. No codec, reward or natural input is read.",
+  "old_profiles_preserved": [
+    "natural400 interface28",
+    "natural400 head/media25",
+    "core v2 identity candidate"
+  ],
+  "forbidden": [
+    "old scientific replay",
+    "QVI rollout",
+    "foundation encoder",
+    "natural bank",
+    "codec",
+    "target quality",
+    "parameter update",
+    "Rust",
+    "HIA",
+    "cloud allocation"
+  ],
+  "prerequisite": "Actual complete immutable source/executor publication and root first-run authorization.",
+  "retry_policy": "First unexpected failure stops this version with the original directory/job/key and complete prefix; no alternative directory or automatic retry."
+}

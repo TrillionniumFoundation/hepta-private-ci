@@ -1,0 +1,4 @@
+    x=owned(features)
+    raws=tuple(owned(x@owner.weights[m].T+owner.biases[m]) for m in range(4))
+    outputs=(owned(raws[0].reshape(n,64,257)),)+tuple(owned(np.tanh(raws[m])) for m in range(1,4))
+    finite_all((*raws,*outputs))

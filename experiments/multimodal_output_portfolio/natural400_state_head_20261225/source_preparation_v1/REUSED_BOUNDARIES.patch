@@ -1,0 +1,135 @@
+--- prior25/head400_records.py
++++ source/composition_records.py
+@@ -14,7 +14,7 @@
+ RAW_CAP=96<<20
+ FILE_CAP=4096
+ ARRAY_CAP=16<<20
+-DOMAINS={"natural400_heads","natural400_media","memory_codec"}
++DOMAINS={"natural400_heads","natural400_readout","natural400_composed"}
+ 
+ class Store:
+     def __init__(self,root,deadline):
+@@ -23,7 +23,7 @@
+         self.files_completed=0;self.events=[];self.snapshots=0
+         self.snapshots_completed=0;self.blobs={};self.array_blobs={}
+     def guard(self):
+-        if time.monotonic()>=self.deadline:raise TimeoutError("Fixed head400 work deadline")
++        if time.monotonic()>=self.deadline:raise TimeoutError("Fixed composition work deadline")
+     def put(self,name,raw):
+         if type(raw) is not bytes:raise TypeError("Immutable complete file bytes")
+         path=self.root/name
+
+--- prior25/run_first_qualification.py
++++ source/run_first_qualification.py
+@@ -1,4 +1,4 @@
+-"""First fixed head/codec qualification, never training or a natural-data evaluation."""
++"""First fixed state-to-head boundary qualification; no old matrix or training."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -15,9 +15,9 @@
+ from outer_support import preserve,record
+ from natural400_identity import hex_id,sources
+ 
+-NUMERICAL_MODULES=("natural400_common","natural400_heads","neural_media_codecs",
+-    "memory_codec","natural400_media","natural400_records","head400_fixtures",
+-    "head400_records","qualify_head400")
++NUMERICAL_MODULES=("natural400_common","natural400_readout","natural400_heads",
++    "natural400_composed","natural400_records","composition_fixtures",
++    "composition_records","qualify_composition")
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -39,7 +39,7 @@
+         hex_id(args.published_commit,40)
+         sf=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol.get("schema")!="hepta.natural400.head-codec-protocol.v1":
++        if protocol.get("schema")!="hepta.natural400.composition-protocol.v1":
+             raise ValueError("Fixed protocol required")
+         policy=protocol["resources"]
+         lock=json.loads((source/"ENVIRONMENT_LOCK.json").read_bytes())
+@@ -78,16 +78,16 @@
+                {k:row[k] for k in ("bytes","sha256")}!=sf[name+".py"]
+                for name,row in actual_modules.items()):
+             raise ValueError("Actually imported frozen numerical module differs")
+-        store=modules["head400_records"].Store(out/"records",ENTERED+policy["work_seconds"])
+-        meter=modules["head400_records"].Meter(store)
++        store=modules["composition_records"].Store(out/"records",ENTERED+policy["work_seconds"])
++        meter=modules["composition_records"].Meter(store)
+         setup["fixture_build_attempted"]+=1
+         store.event("fixture_build_intent",dict(setup))
+-        fixture=modules["head400_fixtures"].build()
++        fixture=modules["composition_fixtures"].build()
+         setup["fixture_build_returned"]+=1
+-        retained=store.snapshot("fixed_fixtures_and_directions",fixture)
++        retained=store.snapshot("fixed_states_and_sentinel",fixture)
+         store.event("fixture_build_returned",{"setup":dict(setup),"retained":retained,
+             "independent_old_data_reads":0})
+-        result=modules["qualify_head400"].run(meter,fixture)
++        result=modules["qualify_composition"].run(meter,fixture)
+         result.update(source_manifest=args.source_manifest,published_commit=args.published_commit,
+             environment_lock=record(source/"ENVIRONMENT_LOCK.json"),
+             setup_actual=dict(setup),work_wall_seconds=time.monotonic()-ENTERED)
+@@ -144,7 +144,7 @@
+             "actual_process_exit_is_authoritative":True}
+         try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
+         except BaseException as e:report_error(errors,"receipt_retention",e);passed=False
+-        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.natural400.head-codec-first.v1",
++        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.natural400.composition-first.v1",
+             "actual_counts":counts,"archive":archive,"errors":errors,
+             "total_wall_seconds":time.monotonic()-ENTERED},sort_keys=True)+"\n").encode())
+         except BaseException as e:report_error(errors,"completion_stdout",e);passed=False
+
+--- prior25/execution/supervise.py
++++ source/execution/supervise.py
+@@ -84,9 +84,10 @@
+             "result":result,"process":process,"admission":admission,"receipt":receipt,
+             "science_file_manifest":sm})
+         execution.update(science_file_manifest=sm,actual_counts_if_returned=result.get("actual_counts"))
+-        if (result.get("passed") is not True or result.get("fixed_cases")!=25
+-                or result.get("directional_checks")!=9 or result.get("explicit_refusals")!=12
+-                or result.get("codec_checks")!=4 or result.get("head_parameter_words")!=812736
++        if (result.get("passed") is not True or result.get("fixed_cases")!=10
++                or result.get("positive_cases")!=4 or result.get("explicit_refusals")!=6
++                or result.get("legacy_boundary_refusals")!=1
++                or result.get("head_parameter_words")!=812736
+                 or result.get("case_names")!=plan["case_names"]
+                 or [row.get("name") for row in result.get("cases",[])]!=plan["case_names"]
+                 or any(row.get("passed") is not True for row in result.get("cases",[]))
+@@ -117,7 +118,8 @@
+             raise ValueError("Actual same-process environment continuity differs")
+         if any(result.get(k)!=0 for k in ("foundation_encoder_calls","old_bank_reads",
+                 "actual_supervised_target_reads","parameter_updates","qvi_rollouts",
+-                "actual_reward_calls","rust_executions","hia_calls")):
++                "actual_reward_calls","rust_executions","hia_calls","codec_calls",
++                "finite_difference_runs","old_qualification_replays")):
+             raise ValueError("This fixed synthetic interface role has no external science")
+         if (process.get("actual_counts")!=result["actual_counts"]
+                 or receipt.get("process")!=process or process.get("setup_actual")!={
+@@ -125,13 +127,20 @@
+                     "numerical_module_import_attempted":True,"numerical_module_import_returned":True,
+                     "fixture_build_attempted":1,"fixture_build_returned":1}):
+             raise ValueError("Returned process/count continuity differs")
+-        if (result.get("actual_complete_head_forward_returns")!=19
++        if (result.get("actual_composed_forward_returns")!=4
++                or result.get("actual_readout_forward_returns")!=4
++                or result.get("actual_legacy_forward_returns")!=3
++                or result.get("actual_complete_head_calculations")!=7
++                or result.get("actual_complete_head_blocks")!=28
++                or result.get("actual_head_block_examples")!=56
++                or result.get("actual_composed_pullback_returns")!=1
+                 or result.get("actual_head_pullback_returns")!=1
+-                or result.get("actual_media_compose_returns")!=1
+-                or result.get("actual_serialize_returns")!=8
+-                or result.get("actual_decode_returns")!=8
++                or result.get("actual_readout_pullback_returns")!=1
++                or result.get("actual_linear_oracle_returns")!=1
++                or result.get("forward_coordinates_compared")!=573792
++                or result.get("vjp_coordinates_compared")!=813536
+                 or result.get("soft_codec_derivative_claimed") is not False):
+-            raise ValueError("Actual complete head/codec scope differs")
++            raise ValueError("Actual complete composition/oracle scope differs")
+         passed=True
+     except BaseException as caught:
+         passed=False
