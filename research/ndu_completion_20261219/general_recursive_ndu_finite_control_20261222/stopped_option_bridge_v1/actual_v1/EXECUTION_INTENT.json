@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.stopped-option-bridge.execution-intent.v1",
+  "source_normal_ref": "a5cf8a07703a993c5b2ae05c5368f73ab6fcb687",
+  "peer_normal_ref": "615b34840a6a80bbed0e7292bbcce6dfb1fc9891",
+  "source_index": "735941bc623d41ca85d25ed200afb8ca951a6021",
+  "peer_manifest": "2902643a0938de0e5eabd687e343d30fb4e6780f",
+  "method": "one reviewed pure V8 invocation; exact rational examples",
+  "entry": "runStoppedOptionBridgeV1(makeNduRationalV1,makeFiniteNduControlV1,makeStoppedOptionAlgebraV1)",
+  "sources": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa"
+    },
+    {
+      "name": "stopped_option_algebra.js",
+      "blob": "977ea89477171a7ea3bca924cd383bb74dc71b71",
+      "bytes": 2593,
+      "sha256": "0dcdf3e42d47671f0f3946d939beabc4f8fac96029d6b4fcfbe799a72831ad31"
+    },
+    {
+      "name": "fixed_stopped_option_checks.js",
+      "blob": "a9f9869c98584f8b49da9eaf373d5017aa247f8a",
+      "bytes": 14025,
+      "sha256": "e01579de75887bda69f81b20b6906b14104f4704d560c0f9174541a05e800b41"
+    }
+  ],
+  "expected_not_observed": {
+    "structural": {
+      "affine": 15,
+      "quadratic": 7,
+      "clock_multiplications": 31,
+      "weighted_atoms": 57,
+      "branch_gates": 6,
+      "policy_maps": 4,
+      "root_vertices": 4,
+      "posterior_ratios": 8,
+      "checks": 64,
+      "designated_rejections": 2,
+      "finite_api": 5
+    },
+    "finite": {
+      "api": 5,
+      "complete": 4,
+      "rejected": 1,
+      "actions": 4,
+      "atoms": 6,
+      "neural_units": 0,
+      "q32_products": 0
+    },
+    "fixtures": 4,
+    "assertions": 64
+  },
+  "arithmetic_caps": {
+    "main": {
+      "integer_ops": 200000,
+      "gcd_steps": 100000,
+      "rational_ops": 30000,
+      "comparisons": 10000,
+      "input_rationals": 1024,
+      "states": 0,
+      "actions": 0,
+      "atoms": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "each_of_five_finite_calls": {
+      "integer_ops": 20000,
+      "gcd_steps": 10000,
+      "rational_ops": 3000,
+      "comparisons": 1000,
+      "input_rationals": 512,
+      "states": 0,
+      "actions": 1,
+      "atoms": 2,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "aggregate_upper": {
+      "integer_ops": 300000,
+      "gcd_steps": 150000,
+      "rational_ops": 45000,
+      "comparisons": 15000,
+      "input_rationals": 3584,
+      "actions": 5,
+      "atoms": 10,
+      "states": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "integer_bit_cap": 4096,
+    "input_integer_bit_cap": 256,
+    "explanatory": "Exact rational/BigInt operations consume the unchanged dependency account. Structural JS counters, bounded array iterations and JSON output are separately bounded; they are not MAC or machine-instruction counts."
+  },
+  "structural_caps": {
+    "affine": 32,
+    "quadratic": 16,
+    "clock_multiplications": 96,
+    "weighted_atoms": 128,
+    "branch_gates": 24,
+    "policy_maps": 4,
+    "root_vertices": 4,
+    "posterior_ratios": 8,
+    "checks": 64,
+    "designated_rejections": 2,
+    "finite_api": 5
+  },
+  "invocations": 1,
+  "retries": 0,
+  "old_qualifications": 0,
+  "H": 0,
+  "host": 0,
+  "model": 0,
+  "training": 0,
+  "output_bytes_cap": 262144,
+  "actual": null
+}
