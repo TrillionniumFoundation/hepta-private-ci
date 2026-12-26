@@ -1,0 +1,11 @@
+--- a/minilm_start.py
++++ b/minilm_start.py
+@@ -558,7 +558,7 @@
+             if after:
+                 need(row == RECORD["saved_inputs_before"][name], "original_source_metadata_stable:" + name)
+             return raw
+-        RECORD["phases"]["fit"] = "running"
++        RECORD["phases"].update(fit="running", typed_export="coupled_with_fit_pending")
+         current = {"source_freeze": freeze_pin,
+                    "runtime_epoch_before": {k: before_pin[k] for k in ("bytes", "sha256")}}
+         run_saved_fit(numpy, expected_names, read_original, persist, tick, RECORD["science"],
