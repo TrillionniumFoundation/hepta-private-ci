@@ -1,0 +1,101 @@
+{
+  "schema": "hcsn.explicit_fisher.after_compute_failure.v1",
+  "status": "passed",
+  "declared_fault_injection": true,
+  "completed_actual_sensitivity_filters": 2,
+  "actual_filter_seconds": [
+    0.017387378999956127,
+    0.01751081099973817
+  ],
+  "outcome": {
+    "method": "explicit_fisher",
+    "parameters": [
+      0.3805082127990053,
+      0.5,
+      0.5,
+      0.0,
+      1.0
+    ],
+    "objective": 8.325302887372269,
+    "status": "execution_failure",
+    "failure": {
+      "type": "ArithmeticError",
+      "message": "declared failure after second actual sensitivity computation"
+    },
+    "full_filter_attempts": 3,
+    "full_filter_completed": 2,
+    "training_seconds": 0.047387397000420606,
+    "training_cpu_seconds": 0.04737064000000002,
+    "linear_solves": 211,
+    "history": [
+      {
+        "attempt": 1,
+        "kind": "fisher",
+        "weights": [
+          0.4,
+          0.0,
+          0.0,
+          0.3,
+          0.3
+        ],
+        "status": "completed",
+        "objective": 9.746417469960477,
+        "call_seconds": 0.01763425199987978,
+        "elapsed_seconds": 0.017680079999990994
+      },
+      {
+        "attempt": 2,
+        "kind": "value",
+        "weights": [
+          0.3805082127990053,
+          0.5,
+          0.5,
+          0.0,
+          1.0
+        ],
+        "status": "completed",
+        "objective": 8.325302887372269,
+        "call_seconds": 0.0039037409997035866,
+        "elapsed_seconds": 0.02983657700042386
+      },
+      {
+        "attempt": 3,
+        "kind": "fisher",
+        "weights": [
+          0.3805082127990053,
+          0.5,
+          0.5,
+          0.0,
+          1.0
+        ],
+        "status": "failed",
+        "error_type": "ArithmeticError",
+        "error": "declared failure after second actual sensitivity computation",
+        "call_seconds": 0.017534155000248575,
+        "elapsed_seconds": 0.047377791999679175
+      }
+    ],
+    "updates": [
+      {
+        "iteration": 0,
+        "old_loss": 9.746417469960477,
+        "new_loss": 8.325302887372269,
+        "accepted": true,
+        "alpha": 1.0,
+        "directional_derivative": -2.9773536410381056,
+        "observed_projected_gradient": 0.7,
+        "faces": 243,
+        "linear_solves": 211,
+        "quadratic_value": -1.6167081894321877,
+        "projected_kkt_error": 0.0
+      }
+    ],
+    "selection": "minimum completed feasible penalized training objective",
+    "wall_cap_overrun": false
+  },
+  "historical_check_scope": "check.py rejects before the second sensitivity filter; this separate check rejects after it. Both retain prior real work. Neither is a fitted benchmark outcome.",
+  "source_sha256": {
+    "natural.py": "a3a1c25cddd10b913c1cfb19c721fad3f3442b6ff3538a13f844f0b0407525dc",
+    "check_after_compute_failure.py": "5668616084c4815588c765317daa25920b7ed50fc86546eb64171d1473e79c5c"
+  }
+}
