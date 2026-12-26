@@ -1,0 +1,912 @@
+{
+  "full_minus_removal": {
+    "drop0_85": {
+      "estimate": [
+        0.0025681698013445124,
+        0.0035705784337062606
+      ],
+      "interval": [
+        [
+          0.0009456622604549614,
+          0.0
+        ],
+        [
+          0.004139182893096969,
+          0.007379195429659605
+        ]
+      ],
+      "perfect_only_left": 40,
+      "perfect_only_right": 25
+    },
+    "drop0_95": {
+      "estimate": [
+        -0.00037767202960948713,
+        0.0009521542489883361
+      ],
+      "interval": [
+        [
+          -0.002171223826581866,
+          -0.0021423470602237563
+        ],
+        [
+          0.0014470542587460492,
+          0.0042846941204475126
+        ]
+      ],
+      "perfect_only_left": 24,
+      "perfect_only_right": 20
+    },
+    "drop1_85": {
+      "estimate": [
+        0.004720900370118589,
+        0.0033325398714591763
+      ],
+      "interval": [
+        [
+          0.0033244430334698244,
+          0.00023803856224708403
+        ],
+        [
+          0.006175612797830646,
+          0.006427041180671268
+        ]
+      ],
+      "perfect_only_left": 30,
+      "perfect_only_right": 16
+    },
+    "drop1_95": {
+      "estimate": [
+        0.006722562127048871,
+        0.0038086169959533444
+      ],
+      "interval": [
+        [
+          0.005066991127556098,
+          0.0007141156867412521
+        ],
+        [
+          0.0083547432512385,
+          0.006903118305165437
+        ]
+      ],
+      "perfect_only_left": 27,
+      "perfect_only_right": 11
+    },
+    "drop2_85": {
+      "estimate": [
+        0.00026437042072664096,
+        0.0009521542489883361
+      ],
+      "interval": [
+        [
+          -0.001110496114439363,
+          -0.00238038562247084
+        ],
+        [
+          0.0016179564918688942,
+          0.0042846941204475126
+        ]
+      ],
+      "perfect_only_left": 26,
+      "perfect_only_right": 22
+    },
+    "drop2_95": {
+      "estimate": [
+        -0.0021149633658131277,
+        -0.0007141156867412521
+      ],
+      "interval": [
+        [
+          -0.0037007522632468027,
+          -0.0035705784337062606
+        ],
+        [
+          -0.000572157254981339,
+          0.0021423470602237563
+        ]
+      ],
+      "perfect_only_left": 17,
+      "perfect_only_right": 20
+    },
+    "drop3_85": {
+      "estimate": [
+        -0.0020394289598912306,
+        -0.0019043084979766722
+      ],
+      "interval": [
+        [
+          -0.0031631388899062175,
+          -0.004522732682694597
+        ],
+        [
+          -0.0009463012148487338,
+          0.0007141156867412521
+        ]
+      ],
+      "perfect_only_left": 12,
+      "perfect_only_right": 20
+    },
+    "drop3_95": {
+      "estimate": [
+        -0.0021149633658131277,
+        -0.00119019281123542
+      ],
+      "interval": [
+        [
+          -0.0034527813755351237,
+          -0.0038086169959533444
+        ],
+        [
+          -0.0007570010156025698,
+          0.0014282313734825041
+        ]
+      ],
+      "perfect_only_left": 13,
+      "perfect_only_right": 18
+    }
+  },
+  "results": {
+    "all_85": {
+      "balanced": 0.7587960657913253,
+      "choices": "3a420ff4baf5ede9a322831f6e5efa61463251272bd26fb4e35e684af441fd10",
+      "correct": 34017,
+      "exact": 8437,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 676,
+      "prior_disagreement": 13920,
+      "raw": {
+        "all": {
+          "first": 9520,
+          "joint": 8437,
+          "method": 9974,
+          "n": 13239,
+          "reverse": 9520,
+          "service": 9849,
+          "three": 11657,
+          "ties": 0
+        },
+        "first": {
+          "first": 3334,
+          "joint": 2816,
+          "method": 3492,
+          "n": 4201,
+          "reverse": 3334,
+          "service": 3453,
+          "three": 3815,
+          "ties": 0
+        },
+        "later": {
+          "first": 6186,
+          "joint": 5621,
+          "method": 6482,
+          "n": 9038,
+          "reverse": 6186,
+          "service": 6396,
+          "three": 7842,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2582,
+          "joint": 2455,
+          "method": 2724,
+          "n": 3570,
+          "reverse": 2582,
+          "service": 2689,
+          "three": 3266,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6938,
+          "joint": 5982,
+          "method": 7250,
+          "n": 9669,
+          "reverse": 6938,
+          "service": 7160,
+          "three": 8391,
+          "ties": 0
+        }
+      },
+      "scores": "ceb6b537f6380bfbc616afa59d08c65d48e68326252c40e81a9d36deed1a4c1b",
+      "skip": 29058,
+      "state": "7ab14a1e41f8e3c0be44ecab82b65471e9393cd36b8160b4dcfe16a6138231ae",
+      "wrong": 3101,
+      "wrong_history_at_call": 4952
+    },
+    "all_95": {
+      "balanced": 0.7342851510696697,
+      "choices": "8222b546bd8693c88c63f0eada21e5f2b078dab21efe0b04ff9e9312b491ff0b",
+      "correct": 33368,
+      "exact": 7788,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 629,
+      "prior_disagreement": 15402,
+      "raw": {
+        "all": {
+          "first": 8835,
+          "joint": 7788,
+          "method": 9296,
+          "n": 13239,
+          "reverse": 8835,
+          "service": 9282,
+          "three": 11557,
+          "ties": 0
+        },
+        "first": {
+          "first": 3319,
+          "joint": 2804,
+          "method": 3470,
+          "n": 4201,
+          "reverse": 3319,
+          "service": 3475,
+          "three": 3817,
+          "ties": 0
+        },
+        "later": {
+          "first": 5516,
+          "joint": 4984,
+          "method": 5826,
+          "n": 9038,
+          "reverse": 5516,
+          "service": 5807,
+          "three": 7740,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2542,
+          "joint": 2411,
+          "method": 2637,
+          "n": 3570,
+          "reverse": 2542,
+          "service": 2654,
+          "three": 3228,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6293,
+          "joint": 5377,
+          "method": 6659,
+          "n": 9669,
+          "reverse": 6293,
+          "service": 6628,
+          "three": 8329,
+          "ties": 0
+        }
+      },
+      "scores": "16fdbf8964379a8295617d9032bad1303527f2597d57d3df4f5db1c01b44ecb3",
+      "skip": 29058,
+      "state": "b243af4698c635a52dda21e6c66397fcf54459a883911210897958cbc24b3f4f",
+      "wrong": 3750,
+      "wrong_history_at_call": 5318
+    },
+    "drop0_85": {
+      "balanced": 0.7562278959899809,
+      "choices": "291d5c5102033753b9fce88061b88ea2f95c736b579eeba383b03facad37b9da",
+      "correct": 33949,
+      "exact": 8369,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 661,
+      "prior_disagreement": 14060,
+      "raw": {
+        "all": {
+          "first": 9456,
+          "joint": 8369,
+          "method": 9911,
+          "n": 13239,
+          "reverse": 9456,
+          "service": 9821,
+          "three": 11689,
+          "ties": 0
+        },
+        "first": {
+          "first": 3303,
+          "joint": 2794,
+          "method": 3456,
+          "n": 4201,
+          "reverse": 3303,
+          "service": 3441,
+          "three": 3833,
+          "ties": 0
+        },
+        "later": {
+          "first": 6153,
+          "joint": 5575,
+          "method": 6455,
+          "n": 9038,
+          "reverse": 6153,
+          "service": 6380,
+          "three": 7856,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2610,
+          "joint": 2471,
+          "method": 2745,
+          "n": 3570,
+          "reverse": 2610,
+          "service": 2732,
+          "three": 3274,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6846,
+          "joint": 5898,
+          "method": 7166,
+          "n": 9669,
+          "reverse": 6846,
+          "service": 7089,
+          "three": 8415,
+          "ties": 0
+        }
+      },
+      "scores": "8d4df040f96151c164a59e6e9b6fc612f6cbb55cb8dbe074aac9abd89f8dd8b9",
+      "skip": 29058,
+      "state": "81d2e085e485580bafa1ee6a496453550362693b03a908ccef73a48953bda77f",
+      "wrong": 3169,
+      "wrong_history_at_call": 5012
+    },
+    "drop0_95": {
+      "balanced": 0.7346628230992791,
+      "choices": "27074bc200c3b5f94a17bab423c175282f63e929c997139ac493581fac1c2cb5",
+      "correct": 33378,
+      "exact": 7798,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 625,
+      "prior_disagreement": 15348,
+      "raw": {
+        "all": {
+          "first": 8821,
+          "joint": 7798,
+          "method": 9287,
+          "n": 13239,
+          "reverse": 8821,
+          "service": 9262,
+          "three": 11557,
+          "ties": 0
+        },
+        "first": {
+          "first": 3300,
+          "joint": 2798,
+          "method": 3449,
+          "n": 4201,
+          "reverse": 3300,
+          "service": 3461,
+          "three": 3825,
+          "ties": 0
+        },
+        "later": {
+          "first": 5521,
+          "joint": 5000,
+          "method": 5838,
+          "n": 9038,
+          "reverse": 5521,
+          "service": 5801,
+          "three": 7732,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2542,
+          "joint": 2411,
+          "method": 2636,
+          "n": 3570,
+          "reverse": 2542,
+          "service": 2657,
+          "three": 3216,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6279,
+          "joint": 5387,
+          "method": 6651,
+          "n": 9669,
+          "reverse": 6279,
+          "service": 6605,
+          "three": 8341,
+          "ties": 0
+        }
+      },
+      "scores": "00182574737ef89cadb6e89a18d82c28e73de6fa67fa89f1749a8b79689d54cf",
+      "skip": 29058,
+      "state": "6e16505b8ed6c08a140fe69bbcca1bc321c1cebddd3f443594ce79c750a401f4",
+      "wrong": 3740,
+      "wrong_history_at_call": 5315
+    },
+    "drop1_85": {
+      "balanced": 0.7540751654212068,
+      "choices": "90a73867904b31b0d5ce182a30c15e9859019178aa7c4a6c4e867be72d547097",
+      "correct": 33892,
+      "exact": 8312,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 662,
+      "prior_disagreement": 14228,
+      "raw": {
+        "all": {
+          "first": 9381,
+          "joint": 8312,
+          "method": 9859,
+          "n": 13239,
+          "reverse": 9381,
+          "service": 9741,
+          "three": 11582,
+          "ties": 0
+        },
+        "first": {
+          "first": 3310,
+          "joint": 2795,
+          "method": 3489,
+          "n": 4201,
+          "reverse": 3310,
+          "service": 3430,
+          "three": 3812,
+          "ties": 0
+        },
+        "later": {
+          "first": 6071,
+          "joint": 5517,
+          "method": 6370,
+          "n": 9038,
+          "reverse": 6071,
+          "service": 6311,
+          "three": 7770,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2555,
+          "joint": 2429,
+          "method": 2697,
+          "n": 3570,
+          "reverse": 2555,
+          "service": 2658,
+          "three": 3243,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6826,
+          "joint": 5883,
+          "method": 7162,
+          "n": 9669,
+          "reverse": 6826,
+          "service": 7083,
+          "three": 8339,
+          "ties": 0
+        }
+      },
+      "scores": "4a44aaf3f4004b547951c99ebd486930e06b5d9491139198dfdc9a774c50d8d4",
+      "skip": 29058,
+      "state": "e1bcaf8a7c0aa60abde632da0618f2c82caa0a35c8e4e18a731c1e7de1a74a0b",
+      "wrong": 3226,
+      "wrong_history_at_call": 5025
+    },
+    "drop1_95": {
+      "balanced": 0.7275625889426207,
+      "choices": "74cd5e53b13f325b0368dd153cd01f0541f09d6e02b631f73db48945243b3711",
+      "correct": 33190,
+      "exact": 7610,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 613,
+      "prior_disagreement": 15810,
+      "raw": {
+        "all": {
+          "first": 8618,
+          "joint": 7610,
+          "method": 9076,
+          "n": 13239,
+          "reverse": 8618,
+          "service": 9054,
+          "three": 11476,
+          "ties": 0
+        },
+        "first": {
+          "first": 3330,
+          "joint": 2808,
+          "method": 3480,
+          "n": 4201,
+          "reverse": 3330,
+          "service": 3471,
+          "three": 3795,
+          "ties": 0
+        },
+        "later": {
+          "first": 5288,
+          "joint": 4802,
+          "method": 5596,
+          "n": 9038,
+          "reverse": 5288,
+          "service": 5583,
+          "three": 7681,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2502,
+          "joint": 2375,
+          "method": 2581,
+          "n": 3570,
+          "reverse": 2502,
+          "service": 2610,
+          "three": 3204,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6116,
+          "joint": 5235,
+          "method": 6495,
+          "n": 9669,
+          "reverse": 6116,
+          "service": 6444,
+          "three": 8272,
+          "ties": 0
+        }
+      },
+      "scores": "9412b0a9461a7eff75f37bf8fa09f66168827faea223b27093a1b1cc0659ade1",
+      "skip": 29058,
+      "state": "cafcaa6a18dff2c602bfa14b821b1d4601d8407285ce4f71fd5f93dda0cc21ba",
+      "wrong": 3928,
+      "wrong_history_at_call": 5383
+    },
+    "drop2_85": {
+      "balanced": 0.7585316953705987,
+      "choices": "562c25159c9418bfd116c33f45e8697d711c8663362119cffe0567bbd8fca02a",
+      "correct": 34010,
+      "exact": 8430,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 672,
+      "prior_disagreement": 13891,
+      "raw": {
+        "all": {
+          "first": 9529,
+          "joint": 8430,
+          "method": 9980,
+          "n": 13239,
+          "reverse": 9529,
+          "service": 9840,
+          "three": 11671,
+          "ties": 0
+        },
+        "first": {
+          "first": 3320,
+          "joint": 2803,
+          "method": 3481,
+          "n": 4201,
+          "reverse": 3320,
+          "service": 3431,
+          "three": 3814,
+          "ties": 0
+        },
+        "later": {
+          "first": 6209,
+          "joint": 5627,
+          "method": 6499,
+          "n": 9038,
+          "reverse": 6209,
+          "service": 6409,
+          "three": 7857,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2558,
+          "joint": 2431,
+          "method": 2699,
+          "n": 3570,
+          "reverse": 2558,
+          "service": 2664,
+          "three": 3270,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6971,
+          "joint": 5999,
+          "method": 7281,
+          "n": 9669,
+          "reverse": 6971,
+          "service": 7176,
+          "three": 8401,
+          "ties": 0
+        }
+      },
+      "scores": "eecdfb97c915accf0ce4c70a0501a89f1a9ef320923d9e5a037f5725e1813ec9",
+      "skip": 29058,
+      "state": "3d9c141985c4ff1a300e17ea25526c5c9fdfa186fa1dfc1d7f91a7b31e70f2ff",
+      "wrong": 3108,
+      "wrong_history_at_call": 4932
+    },
+    "drop2_95": {
+      "balanced": 0.7364001144354828,
+      "choices": "8946c0a6cfd08c82c5cc7affd37ad542e21767521373231d8dbc5c83ea7f37d7",
+      "correct": 33424,
+      "exact": 7844,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 632,
+      "prior_disagreement": 15266,
+      "raw": {
+        "all": {
+          "first": 8911,
+          "joint": 7844,
+          "method": 9368,
+          "n": 13239,
+          "reverse": 8911,
+          "service": 9359,
+          "three": 11586,
+          "ties": 0
+        },
+        "first": {
+          "first": 3326,
+          "joint": 2810,
+          "method": 3473,
+          "n": 4201,
+          "reverse": 3326,
+          "service": 3476,
+          "three": 3821,
+          "ties": 0
+        },
+        "later": {
+          "first": 5585,
+          "joint": 5034,
+          "method": 5895,
+          "n": 9038,
+          "reverse": 5585,
+          "service": 5883,
+          "three": 7765,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2550,
+          "joint": 2420,
+          "method": 2641,
+          "n": 3570,
+          "reverse": 2550,
+          "service": 2655,
+          "three": 3228,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6361,
+          "joint": 5424,
+          "method": 6727,
+          "n": 9669,
+          "reverse": 6361,
+          "service": 6704,
+          "three": 8358,
+          "ties": 0
+        }
+      },
+      "scores": "3061d5377fed00fdce1eef6fb2414aeca46ff97e07bebebb2d14407c235efd17",
+      "skip": 29058,
+      "state": "255e60f081e906c7312ba9dfd4d1cfca9561c5db2edcccd42430e80bc9c60371",
+      "wrong": 3694,
+      "wrong_history_at_call": 5287
+    },
+    "drop3_85": {
+      "balanced": 0.7608354947512166,
+      "choices": "9a0c0b1003673955ed5b9eb7ee22f309ffcaa84c27fdd4312cf14e8db3111d62",
+      "correct": 34071,
+      "exact": 8491,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 684,
+      "prior_disagreement": 13781,
+      "raw": {
+        "all": {
+          "first": 9558,
+          "joint": 8491,
+          "method": 10005,
+          "n": 13239,
+          "reverse": 9558,
+          "service": 9894,
+          "three": 11634,
+          "ties": 0
+        },
+        "first": {
+          "first": 3314,
+          "joint": 2808,
+          "method": 3464,
+          "n": 4201,
+          "reverse": 3314,
+          "service": 3443,
+          "three": 3800,
+          "ties": 0
+        },
+        "later": {
+          "first": 6244,
+          "joint": 5683,
+          "method": 6541,
+          "n": 9038,
+          "reverse": 6244,
+          "service": 6451,
+          "three": 7834,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2609,
+          "joint": 2482,
+          "method": 2756,
+          "n": 3570,
+          "reverse": 2609,
+          "service": 2716,
+          "three": 3266,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6949,
+          "joint": 6009,
+          "method": 7249,
+          "n": 9669,
+          "reverse": 6949,
+          "service": 7178,
+          "three": 8368,
+          "ties": 0
+        }
+      },
+      "scores": "3659673937cc29391ec94af33156d77b3ba6aa48e573ac52612dd8be18c0d930",
+      "skip": 29058,
+      "state": "a5aa1815a07521e22d5545c5babc2b481d9f7d0f46a12ffb4a05430827f60b71",
+      "wrong": 3047,
+      "wrong_history_at_call": 4938
+    },
+    "drop3_95": {
+      "balanced": 0.7364001144354828,
+      "choices": "21cdacc02b34acbe44eab85f4f29ac841a332cfca1313920df0479a571c54a58",
+      "correct": 33424,
+      "exact": 7844,
+      "fn": 1701,
+      "fp": 3478,
+      "groups": 4201,
+      "n": 42297,
+      "perfect": 634,
+      "prior_disagreement": 15306,
+      "raw": {
+        "all": {
+          "first": 8855,
+          "joint": 7844,
+          "method": 9319,
+          "n": 13239,
+          "reverse": 8855,
+          "service": 9324,
+          "three": 11523,
+          "ties": 0
+        },
+        "first": {
+          "first": 3302,
+          "joint": 2798,
+          "method": 3449,
+          "n": 4201,
+          "reverse": 3302,
+          "service": 3473,
+          "three": 3808,
+          "ties": 0
+        },
+        "later": {
+          "first": 5553,
+          "joint": 5046,
+          "method": 5870,
+          "n": 9038,
+          "reverse": 5553,
+          "service": 5851,
+          "three": 7715,
+          "ties": 0
+        },
+        "seen": {
+          "first": 2580,
+          "joint": 2452,
+          "method": 2678,
+          "n": 3570,
+          "reverse": 2580,
+          "service": 2694,
+          "three": 3223,
+          "ties": 0
+        },
+        "unseen": {
+          "first": 6275,
+          "joint": 5392,
+          "method": 6641,
+          "n": 9669,
+          "reverse": 6275,
+          "service": 6630,
+          "three": 8300,
+          "ties": 0
+        }
+      },
+      "scores": "b840cb340050fa0d50c0a5feb3b80772f1a55ca66b6ba1ac87f112754a1a028e",
+      "skip": 29058,
+      "state": "fb7cab21d6227e8dde18e9b9baf3455a3558fc5ede12dc625893d96d6803f4e8",
+      "wrong": 3694,
+      "wrong_history_at_call": 5314
+    }
+  },
+  "versus_float_full": {
+    "all_85": {
+      "acted": 0,
+      "history": 0,
+      "max_ticks": 1,
+      "score_entries": 7311,
+      "top": 0
+    },
+    "all_95": {
+      "acted": 0,
+      "history": 0,
+      "max_ticks": 1,
+      "score_entries": 9121,
+      "top": 0
+    },
+    "drop0_85": {
+      "acted": 1057,
+      "history": 2451,
+      "max_ticks": 7606892,
+      "score_entries": 1603985,
+      "top": 3941
+    },
+    "drop0_95": {
+      "acted": 1145,
+      "history": 2562,
+      "max_ticks": 19695045,
+      "score_entries": 1604133,
+      "top": 4166
+    },
+    "drop1_85": {
+      "acted": 873,
+      "history": 2008,
+      "max_ticks": 5786848,
+      "score_entries": 1603983,
+      "top": 3339
+    },
+    "drop1_95": {
+      "acted": 1106,
+      "history": 2482,
+      "max_ticks": 18249808,
+      "score_entries": 1604132,
+      "top": 3920
+    },
+    "drop2_85": {
+      "acted": 841,
+      "history": 1894,
+      "max_ticks": 4243632,
+      "score_entries": 1603984,
+      "top": 2989
+    },
+    "drop2_95": {
+      "acted": 935,
+      "history": 2047,
+      "max_ticks": 17885147,
+      "score_entries": 1604132,
+      "top": 3404
+    },
+    "drop3_85": {
+      "acted": 448,
+      "history": 1036,
+      "max_ticks": 3034947,
+      "score_entries": 1603985,
+      "top": 1845
+    },
+    "drop3_95": {
+      "acted": 602,
+      "history": 1319,
+      "max_ticks": 17730901,
+      "score_entries": 1604132,
+      "top": 2248
+    }
+  }
+}

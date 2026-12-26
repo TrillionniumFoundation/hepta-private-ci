@@ -255,3 +255,7 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 两条主线仍为 26eb2d63 和 660e56dd。[六条 PR](checks27.json)全部开放，未合并。Hepta #8811 与 #8795 各有 5、4 项失败，#8806 的 11 项全部排队，#8809 有 94 项排队、1 项通过。Chain #1107 有 33 项失败，#1118 当前头 7f00287d 的 166 项中有 159 项排队，3 项跳过，1 项中性，3 项通过。先前检查和当前检查属于不同快照，排队不代表原失败已解决。
 
 [相邻 Chain 研究](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/af35758df424ffce71df4c4d93a44e95117c3269/qualification/trajectory-useful-learning/common_omission.md)对本分支硬编辑的遗漏分析提出了新问题。若先固定同一批被删的试次，之后才选择价格，可用行列式极化给出排除证书。此处仅记录方法，不能与事前固定混合策略的保证互换。[相邻 Hepta 计时预案](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/566d4d030bb64bcf82e76e5fed3790ef81a13d0c)固定原有选型并平衡测量次序。尚未把新计时当成独立质量证据。
+
+## 18:27 UTC 中途检查
+
+主线仍是 Hepta 26eb2d63、Chain 660e56dd。[相邻分支新快照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/8575e96cbc500ed6062a01fdc7ab1668f8b8327e)报告 434 个头中有 5 个变化，增加 193 对路径与对象后，仍只能匹配 31/60 个独立项，扣除旧快照后新增为零。[另一组预先规则](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0cbb449cdc07f6573c1d0782a91a8390f027fc43)把 15 个来源的两阶段读数和去一端结果交给 HIA。[相邻原生管道](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ab294fdea0d615a59b5c46d9d610260c4ef45ac9)报告两轮各 576 对中 HIA 各有 382 对快于 Python，配对中位数仍慢于 C。面向预先填满的管道，未计等待生产、完整训练和真实宿主授权。上述为相邻分支的报告。
