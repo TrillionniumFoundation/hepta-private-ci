@@ -1,0 +1,1837 @@
+{
+  "files": {
+    "../student_teacher_feedback/lock.json": "fd67e03378f0c5e89715dc656858e67b717fad8e4d89fd22ff5278f941c12c86",
+    "../student_teacher_feedback/results.json": "dcf131469f39d760f59e2b0f0ab2b7cfe7710d4271df86c056b813950ef8f0ba",
+    "../student_teacher_feedback/seed.txt": "e01ab09bf04a1261cd66117cb96a25b256b89a29c629053aec45305f87718360",
+    "../student_teacher_feedback/selection.json": "022be94a8ed74bcda43559d92911376bb6639e7b98efb105f2a233f1eca61ed7",
+    "PLAN.md": "0f3531d011953ae87b0b33aab1b24abe109215e16f7986ffdaa8bcea1a2f3ea4",
+    "identify.py": "fa2c4ec6a6ed7d098d77c589f03fed237c95c3b1852328962b29b1f01d4d6099",
+    "live.py": "228067d6b051013c5184d206cd442ef31202624e023fa842e3c0d6c6fa73ccd7",
+    "optimal.py": "267794a3a64c4e8b1f78fa45e36f6e7fad697185591fe9fda28992c24a0ed438",
+    "test_probe.py": "a2d373ce47ab8a5f8c6899eff4bdf7883f322403fbfe00a57e3027e66c442fc2"
+  },
+  "passed": true,
+  "results": {
+    "dense": {
+      "law": {
+        "frozen": {
+          "binary": {
+            "correct": "25087/36864",
+            "items": "5675/13824",
+            "net": "42863/69120",
+            "query": "143/3072",
+            "reads": "67/24"
+          },
+          "label": {
+            "correct": "25087/36864",
+            "items": "5675/13824",
+            "net": "42863/69120",
+            "query": "143/3072",
+            "reads": "67/24"
+          }
+        },
+        "inventory": {
+          "counts": {
+            "binary": 11604,
+            "binary_restricts_submission": 1712,
+            "continue": 1130,
+            "label_only": 840
+          },
+          "digest": "9adc0c1e56d78b458ddeb04e7a53c4768f1e269e97b1f9c7105ff12e97611870",
+          "states": 13574,
+          "vectors": 32
+        },
+        "label_gain": "0",
+        "optimum": {
+          "binary": {
+            "audited": 106424,
+            "correct": "25087/36864",
+            "items": "5675/13824",
+            "net": "42863/69120",
+            "query": "143/3072",
+            "reads": "67/24",
+            "rejected": 22774
+          },
+          "label": {
+            "audited": 121232,
+            "correct": "25087/36864",
+            "items": "5675/13824",
+            "net": "42863/69120",
+            "query": "143/3072",
+            "reads": "67/24",
+            "rejected": 7966
+          }
+        },
+        "original": {
+          "correct": "1/2",
+          "items": "12155/12288",
+          "net": "4221947/9830400",
+          "query": "2063/32768",
+          "reads": "3"
+        },
+        "strict": true,
+        "strong": {
+          "correct": "25087/36864",
+          "items": "12155/12288",
+          "net": "17989841/29491200",
+          "query": "2063/32768",
+          "reads": "3"
+        },
+        "training_cost": "27233/2211840",
+        "unconstrained": {
+          "correct": "25087/36864",
+          "items": "60775/110592",
+          "net": "466283/737280",
+          "query": "515/6144",
+          "reads": "230905/110592"
+        }
+      },
+      "training": {
+        "checkpoints": 64,
+        "same_updates": true,
+        "streams": {
+          "binary": {
+            "0": {
+              "bits": 952,
+              "correct": 1377,
+              "n": 2048,
+              "points": 125358,
+              "reads": 5695
+            },
+            "1": {
+              "bits": 943,
+              "correct": 1346,
+              "n": 2048,
+              "points": 122249,
+              "reads": 5704
+            },
+            "10": {
+              "bits": 943,
+              "correct": 1401,
+              "n": 2048,
+              "points": 127813,
+              "reads": 5672
+            },
+            "11": {
+              "bits": 941,
+              "correct": 1379,
+              "n": 2048,
+              "points": 125559,
+              "reads": 5700
+            },
+            "12": {
+              "bits": 931,
+              "correct": 1404,
+              "n": 2048,
+              "points": 127981,
+              "reads": 5744
+            },
+            "13": {
+              "bits": 896,
+              "correct": 1364,
+              "n": 2048,
+              "points": 124078,
+              "reads": 5713
+            },
+            "14": {
+              "bits": 937,
+              "correct": 1381,
+              "n": 2048,
+              "points": 125777,
+              "reads": 5693
+            },
+            "15": {
+              "bits": 989,
+              "correct": 1418,
+              "n": 2048,
+              "points": 129369,
+              "reads": 5721
+            },
+            "2": {
+              "bits": 956,
+              "correct": 1388,
+              "n": 2048,
+              "points": 126392,
+              "reads": 5726
+            },
+            "3": {
+              "bits": 950,
+              "correct": 1363,
+              "n": 2048,
+              "points": 123900,
+              "reads": 5725
+            },
+            "4": {
+              "bits": 937,
+              "correct": 1382,
+              "n": 2048,
+              "points": 125813,
+              "reads": 5725
+            },
+            "5": {
+              "bits": 945,
+              "correct": 1410,
+              "n": 2048,
+              "points": 128647,
+              "reads": 5704
+            },
+            "6": {
+              "bits": 963,
+              "correct": 1371,
+              "n": 2048,
+              "points": 124743,
+              "reads": 5697
+            },
+            "7": {
+              "bits": 958,
+              "correct": 1378,
+              "n": 2048,
+              "points": 125372,
+              "reads": 5735
+            },
+            "8": {
+              "bits": 907,
+              "correct": 1378,
+              "n": 2048,
+              "points": 125465,
+              "reads": 5714
+            },
+            "9": {
+              "bits": 926,
+              "correct": 1386,
+              "n": 2048,
+              "points": 126208,
+              "reads": 5733
+            }
+          },
+          "label": {
+            "0": {
+              "bits": 952,
+              "correct": 1377,
+              "n": 2048,
+              "points": 125358,
+              "reads": 5695
+            },
+            "1": {
+              "bits": 943,
+              "correct": 1346,
+              "n": 2048,
+              "points": 122249,
+              "reads": 5704
+            },
+            "10": {
+              "bits": 943,
+              "correct": 1401,
+              "n": 2048,
+              "points": 127813,
+              "reads": 5672
+            },
+            "11": {
+              "bits": 941,
+              "correct": 1379,
+              "n": 2048,
+              "points": 125559,
+              "reads": 5700
+            },
+            "12": {
+              "bits": 931,
+              "correct": 1404,
+              "n": 2048,
+              "points": 127981,
+              "reads": 5744
+            },
+            "13": {
+              "bits": 896,
+              "correct": 1364,
+              "n": 2048,
+              "points": 124078,
+              "reads": 5713
+            },
+            "14": {
+              "bits": 937,
+              "correct": 1381,
+              "n": 2048,
+              "points": 125777,
+              "reads": 5693
+            },
+            "15": {
+              "bits": 989,
+              "correct": 1418,
+              "n": 2048,
+              "points": 129369,
+              "reads": 5721
+            },
+            "2": {
+              "bits": 956,
+              "correct": 1388,
+              "n": 2048,
+              "points": 126392,
+              "reads": 5726
+            },
+            "3": {
+              "bits": 950,
+              "correct": 1363,
+              "n": 2048,
+              "points": 123900,
+              "reads": 5725
+            },
+            "4": {
+              "bits": 937,
+              "correct": 1382,
+              "n": 2048,
+              "points": 125813,
+              "reads": 5725
+            },
+            "5": {
+              "bits": 945,
+              "correct": 1410,
+              "n": 2048,
+              "points": 128647,
+              "reads": 5704
+            },
+            "6": {
+              "bits": 963,
+              "correct": 1371,
+              "n": 2048,
+              "points": 124743,
+              "reads": 5697
+            },
+            "7": {
+              "bits": 958,
+              "correct": 1378,
+              "n": 2048,
+              "points": 125372,
+              "reads": 5735
+            },
+            "8": {
+              "bits": 907,
+              "correct": 1378,
+              "n": 2048,
+              "points": 125465,
+              "reads": 5714
+            },
+            "9": {
+              "bits": 926,
+              "correct": 1386,
+              "n": 2048,
+              "points": 126208,
+              "reads": 5733
+            }
+          },
+          "previous": {
+            "0": {
+              "bits": 2157,
+              "correct": 1013,
+              "n": 2048,
+              "points": 86855,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2128,
+              "correct": 990,
+              "n": 2048,
+              "points": 84584,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 2190,
+              "correct": 1037,
+              "n": 2048,
+              "points": 89222,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 2173,
+              "correct": 1004,
+              "n": 2048,
+              "points": 85939,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 2143,
+              "correct": 1032,
+              "n": 2048,
+              "points": 88769,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 2112,
+              "correct": 983,
+              "n": 2048,
+              "points": 83900,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 2142,
+              "correct": 1045,
+              "n": 2048,
+              "points": 90070,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 2196,
+              "correct": 1044,
+              "n": 2048,
+              "points": 89916,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 2162,
+              "correct": 1041,
+              "n": 2048,
+              "points": 89650,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 2158,
+              "correct": 1016,
+              "n": 2048,
+              "points": 87154,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 2157,
+              "correct": 1044,
+              "n": 2048,
+              "points": 89955,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2186,
+              "correct": 1032,
+              "n": 2048,
+              "points": 88726,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 2172,
+              "correct": 990,
+              "n": 2048,
+              "points": 84540,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 2112,
+              "correct": 1007,
+              "n": 2048,
+              "points": 86300,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 2116,
+              "correct": 1021,
+              "n": 2048,
+              "points": 87696,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 2151,
+              "correct": 1013,
+              "n": 2048,
+              "points": 86861,
+              "reads": 6144
+            }
+          },
+          "strong": {
+            "0": {
+              "bits": 2157,
+              "correct": 1377,
+              "n": 2048,
+              "points": 123255,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2128,
+              "correct": 1346,
+              "n": 2048,
+              "points": 120184,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 2190,
+              "correct": 1401,
+              "n": 2048,
+              "points": 125622,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 2173,
+              "correct": 1379,
+              "n": 2048,
+              "points": 123439,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 2143,
+              "correct": 1404,
+              "n": 2048,
+              "points": 125969,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 2112,
+              "correct": 1364,
+              "n": 2048,
+              "points": 122000,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 2142,
+              "correct": 1381,
+              "n": 2048,
+              "points": 123670,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 2196,
+              "correct": 1418,
+              "n": 2048,
+              "points": 127316,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 2162,
+              "correct": 1388,
+              "n": 2048,
+              "points": 124350,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 2158,
+              "correct": 1363,
+              "n": 2048,
+              "points": 121854,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 2157,
+              "correct": 1382,
+              "n": 2048,
+              "points": 123755,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2186,
+              "correct": 1410,
+              "n": 2048,
+              "points": 126526,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 2172,
+              "correct": 1371,
+              "n": 2048,
+              "points": 122640,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 2112,
+              "correct": 1378,
+              "n": 2048,
+              "points": 123400,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 2116,
+              "correct": 1378,
+              "n": 2048,
+              "points": 123396,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 2151,
+              "correct": 1386,
+              "n": 2048,
+              "points": 124161,
+              "reads": 6144
+            }
+          }
+        },
+        "totals": {
+          "binary": {
+            "cumulative": {
+              "2048": "-40937/1600",
+              "65536": "-40937/1600"
+            },
+            "gain": "0",
+            "loss": "40937/1600",
+            "mean_savings": "614587/1600",
+            "payback": null,
+            "totals": {
+              "bits": 15074,
+              "correct": 22126,
+              "n": 32768,
+              "points": 2014724,
+              "reads": 91401
+            }
+          },
+          "label": {
+            "cumulative": {
+              "2048": "-40937/1600",
+              "65536": "-40937/1600"
+            },
+            "gain": "0",
+            "loss": "40937/1600",
+            "mean_savings": "614587/1600",
+            "payback": null,
+            "totals": {
+              "bits": 15074,
+              "correct": 22126,
+              "n": 32768,
+              "points": 2014724,
+              "reads": 91401
+            }
+          },
+          "previous": {
+            "cumulative": {
+              "2048": "-163881/400",
+              "65536": "-163881/400"
+            },
+            "gain": "0",
+            "loss": "163881/400",
+            "mean_savings": "0",
+            "payback": null,
+            "totals": {
+              "bits": 34455,
+              "correct": 16312,
+              "n": 32768,
+              "points": 1400137,
+              "reads": 98304
+            }
+          },
+          "strong": {
+            "cumulative": {
+              "2048": "-18531/400",
+              "65536": "-18531/400"
+            },
+            "gain": "0",
+            "loss": "18531/400",
+            "mean_savings": "2907/8",
+            "payback": null,
+            "totals": {
+              "bits": 34455,
+              "correct": 22126,
+              "n": 32768,
+              "points": 1981537,
+              "reads": 98304
+            }
+          }
+        }
+      }
+    },
+    "original": {
+      "law": {
+        "frozen": {
+          "binary": {
+            "correct": "25103/41472",
+            "items": "2563/15552",
+            "net": "171127/311040",
+            "query": "1201/3456",
+            "reads": "5/2"
+          },
+          "label": {
+            "correct": "25103/41472",
+            "items": "2563/15552",
+            "net": "171127/311040",
+            "query": "1201/3456",
+            "reads": "5/2"
+          }
+        },
+        "inventory": {
+          "counts": {
+            "binary": 11604,
+            "binary_restricts_submission": 1712,
+            "continue": 1130,
+            "label_only": 840
+          },
+          "digest": "9adc0c1e56d78b458ddeb04e7a53c4768f1e269e97b1f9c7105ff12e97611870",
+          "states": 13574,
+          "vectors": 32
+        },
+        "label_gain": "0",
+        "optimum": {
+          "binary": {
+            "audited": 106424,
+            "correct": "25103/41472",
+            "items": "2563/15552",
+            "net": "171127/311040",
+            "query": "1201/3456",
+            "reads": "5/2",
+            "rejected": 22774
+          },
+          "label": {
+            "audited": 121232,
+            "correct": "25103/41472",
+            "items": "2563/15552",
+            "net": "171127/311040",
+            "query": "1201/3456",
+            "reads": "5/2",
+            "rejected": 7966
+          }
+        },
+        "original": {
+          "correct": "1/2",
+          "items": "6451/13824",
+          "net": "1586267/3686400",
+          "query": "55639/110592",
+          "reads": "3"
+        },
+        "strict": true,
+        "strong": {
+          "correct": "25103/41472",
+          "items": "6451/13824",
+          "net": "17770003/33177600",
+          "query": "55639/110592",
+          "reads": "3"
+        },
+        "training_cost": "120449/12441600",
+        "unconstrained": {
+          "correct": "25103/41472",
+          "items": "32255/124416",
+          "net": "2321843/4147200",
+          "query": "3181/6912",
+          "reads": "237929/124416"
+        }
+      },
+      "training": {
+        "checkpoints": 64,
+        "same_updates": true,
+        "streams": {
+          "binary": {
+            "0": {
+              "bits": 1023,
+              "correct": 1234,
+              "n": 2048,
+              "points": 112125,
+              "reads": 5126
+            },
+            "1": {
+              "bits": 1032,
+              "correct": 1266,
+              "n": 2048,
+              "points": 115352,
+              "reads": 5108
+            },
+            "10": {
+              "bits": 1026,
+              "correct": 1207,
+              "n": 2048,
+              "points": 109378,
+              "reads": 5148
+            },
+            "11": {
+              "bits": 1033,
+              "correct": 1233,
+              "n": 2048,
+              "points": 112065,
+              "reads": 5101
+            },
+            "12": {
+              "bits": 1050,
+              "correct": 1233,
+              "n": 2048,
+              "points": 111952,
+              "reads": 5149
+            },
+            "13": {
+              "bits": 1050,
+              "correct": 1233,
+              "n": 2048,
+              "points": 111970,
+              "reads": 5140
+            },
+            "14": {
+              "bits": 1086,
+              "correct": 1206,
+              "n": 2048,
+              "points": 109376,
+              "reads": 5069
+            },
+            "15": {
+              "bits": 1042,
+              "correct": 1246,
+              "n": 2048,
+              "points": 113288,
+              "reads": 5135
+            },
+            "2": {
+              "bits": 1076,
+              "correct": 1245,
+              "n": 2048,
+              "points": 113240,
+              "reads": 5092
+            },
+            "3": {
+              "bits": 1050,
+              "correct": 1229,
+              "n": 2048,
+              "points": 111474,
+              "reads": 5188
+            },
+            "4": {
+              "bits": 1066,
+              "correct": 1235,
+              "n": 2048,
+              "points": 112218,
+              "reads": 5108
+            },
+            "5": {
+              "bits": 1055,
+              "correct": 1233,
+              "n": 2048,
+              "points": 112005,
+              "reads": 5120
+            },
+            "6": {
+              "bits": 1073,
+              "correct": 1216,
+              "n": 2048,
+              "points": 110235,
+              "reads": 5146
+            },
+            "7": {
+              "bits": 1069,
+              "correct": 1236,
+              "n": 2048,
+              "points": 112269,
+              "reads": 5131
+            },
+            "8": {
+              "bits": 1039,
+              "correct": 1250,
+              "n": 2048,
+              "points": 113763,
+              "reads": 5099
+            },
+            "9": {
+              "bits": 1045,
+              "correct": 1255,
+              "n": 2048,
+              "points": 114225,
+              "reads": 5115
+            }
+          },
+          "label": {
+            "0": {
+              "bits": 1023,
+              "correct": 1234,
+              "n": 2048,
+              "points": 112125,
+              "reads": 5126
+            },
+            "1": {
+              "bits": 1032,
+              "correct": 1266,
+              "n": 2048,
+              "points": 115352,
+              "reads": 5108
+            },
+            "10": {
+              "bits": 1026,
+              "correct": 1207,
+              "n": 2048,
+              "points": 109378,
+              "reads": 5148
+            },
+            "11": {
+              "bits": 1033,
+              "correct": 1233,
+              "n": 2048,
+              "points": 112065,
+              "reads": 5101
+            },
+            "12": {
+              "bits": 1050,
+              "correct": 1233,
+              "n": 2048,
+              "points": 111952,
+              "reads": 5149
+            },
+            "13": {
+              "bits": 1050,
+              "correct": 1233,
+              "n": 2048,
+              "points": 111970,
+              "reads": 5140
+            },
+            "14": {
+              "bits": 1086,
+              "correct": 1206,
+              "n": 2048,
+              "points": 109376,
+              "reads": 5069
+            },
+            "15": {
+              "bits": 1042,
+              "correct": 1246,
+              "n": 2048,
+              "points": 113288,
+              "reads": 5135
+            },
+            "2": {
+              "bits": 1076,
+              "correct": 1245,
+              "n": 2048,
+              "points": 113240,
+              "reads": 5092
+            },
+            "3": {
+              "bits": 1050,
+              "correct": 1229,
+              "n": 2048,
+              "points": 111474,
+              "reads": 5188
+            },
+            "4": {
+              "bits": 1066,
+              "correct": 1235,
+              "n": 2048,
+              "points": 112218,
+              "reads": 5108
+            },
+            "5": {
+              "bits": 1055,
+              "correct": 1233,
+              "n": 2048,
+              "points": 112005,
+              "reads": 5120
+            },
+            "6": {
+              "bits": 1073,
+              "correct": 1216,
+              "n": 2048,
+              "points": 110235,
+              "reads": 5146
+            },
+            "7": {
+              "bits": 1069,
+              "correct": 1236,
+              "n": 2048,
+              "points": 112269,
+              "reads": 5131
+            },
+            "8": {
+              "bits": 1039,
+              "correct": 1250,
+              "n": 2048,
+              "points": 113763,
+              "reads": 5099
+            },
+            "9": {
+              "bits": 1045,
+              "correct": 1255,
+              "n": 2048,
+              "points": 114225,
+              "reads": 5115
+            }
+          },
+          "previous": {
+            "0": {
+              "bits": 1976,
+              "correct": 1021,
+              "n": 2048,
+              "points": 87836,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2006,
+              "correct": 1025,
+              "n": 2048,
+              "points": 88206,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 1979,
+              "correct": 998,
+              "n": 2048,
+              "points": 85533,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 1974,
+              "correct": 1004,
+              "n": 2048,
+              "points": 86138,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 1979,
+              "correct": 998,
+              "n": 2048,
+              "points": 85533,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 1986,
+              "correct": 1016,
+              "n": 2048,
+              "points": 87326,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 1999,
+              "correct": 999,
+              "n": 2048,
+              "points": 85613,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 1964,
+              "correct": 1045,
+              "n": 2048,
+              "points": 90248,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 1995,
+              "correct": 1035,
+              "n": 2048,
+              "points": 89217,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 1979,
+              "correct": 1000,
+              "n": 2048,
+              "points": 85733,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 1980,
+              "correct": 1024,
+              "n": 2048,
+              "points": 88132,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2022,
+              "correct": 1030,
+              "n": 2048,
+              "points": 88690,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 1952,
+              "correct": 1004,
+              "n": 2048,
+              "points": 86160,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 1996,
+              "correct": 1043,
+              "n": 2048,
+              "points": 90016,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 1990,
+              "correct": 1007,
+              "n": 2048,
+              "points": 86422,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 1988,
+              "correct": 1027,
+              "n": 2048,
+              "points": 88424,
+              "reads": 6144
+            }
+          },
+          "strong": {
+            "0": {
+              "bits": 1976,
+              "correct": 1234,
+              "n": 2048,
+              "points": 109136,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2006,
+              "correct": 1266,
+              "n": 2048,
+              "points": 112306,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 1979,
+              "correct": 1207,
+              "n": 2048,
+              "points": 106433,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 1974,
+              "correct": 1233,
+              "n": 2048,
+              "points": 109038,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 1979,
+              "correct": 1233,
+              "n": 2048,
+              "points": 109033,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 1986,
+              "correct": 1233,
+              "n": 2048,
+              "points": 109026,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 1999,
+              "correct": 1206,
+              "n": 2048,
+              "points": 106313,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 1964,
+              "correct": 1246,
+              "n": 2048,
+              "points": 110348,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 1995,
+              "correct": 1245,
+              "n": 2048,
+              "points": 110217,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 1979,
+              "correct": 1229,
+              "n": 2048,
+              "points": 108633,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 1980,
+              "correct": 1235,
+              "n": 2048,
+              "points": 109232,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2022,
+              "correct": 1233,
+              "n": 2048,
+              "points": 108990,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 1952,
+              "correct": 1216,
+              "n": 2048,
+              "points": 107360,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 1996,
+              "correct": 1236,
+              "n": 2048,
+              "points": 109316,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 1990,
+              "correct": 1250,
+              "n": 2048,
+              "points": 110722,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 1988,
+              "correct": 1255,
+              "n": 2048,
+              "points": 111224,
+              "reads": 6144
+            }
+          }
+        },
+        "totals": {
+          "binary": {
+            "cumulative": {
+              "2048": "-873209/43200",
+              "65536": "-288821/8640"
+            },
+            "gain": "-1151/5529600",
+            "loss": "31659/1600",
+            "mean_savings": "98927/400",
+            "payback": null,
+            "totals": {
+              "bits": 16815,
+              "correct": 19757,
+              "n": 32768,
+              "points": 1794935,
+              "reads": 81975
+            }
+          },
+          "label": {
+            "cumulative": {
+              "2048": "-873209/43200",
+              "65536": "-288821/8640"
+            },
+            "gain": "-1151/5529600",
+            "loss": "31659/1600",
+            "mean_savings": "98927/400",
+            "payback": null,
+            "totals": {
+              "bits": 16815,
+              "correct": 19757,
+              "n": 32768,
+              "points": 1794935,
+              "reads": 81975
+            }
+          },
+          "previous": {
+            "cumulative": {
+              "2048": "-462293/1728",
+              "65536": "-12128221/43200"
+            },
+            "gain": "-1151/5529600",
+            "loss": "427367/1600",
+            "mean_savings": "0",
+            "payback": null,
+            "totals": {
+              "bits": 31765,
+              "correct": 16276,
+              "n": 32768,
+              "points": 1399227,
+              "reads": 98304
+            }
+          },
+          "strong": {
+            "cumulative": {
+              "2048": "-86345/1728",
+              "65536": "-2729521/43200"
+            },
+            "gain": "-1151/5529600",
+            "loss": "79267/1600",
+            "mean_savings": "3481/16",
+            "payback": null,
+            "totals": {
+              "bits": 31765,
+              "correct": 19757,
+              "n": 32768,
+              "points": 1747327,
+              "reads": 98304
+            }
+          }
+        }
+      }
+    },
+    "sparse": {
+      "law": {
+        "frozen": {
+          "binary": {
+            "correct": "395/768",
+            "items": "1/72",
+            "net": "2671/5760",
+            "query": "121/192",
+            "reads": "53/24"
+          },
+          "label": {
+            "correct": "395/768",
+            "items": "1/72",
+            "net": "2671/5760",
+            "query": "121/192",
+            "reads": "53/24"
+          }
+        },
+        "inventory": {
+          "counts": {
+            "binary": 9088,
+            "binary_restricts_submission": 2128,
+            "continue": 238,
+            "label_only": 648
+          },
+          "digest": "784fb3d626df1ff55aa8a472e96c2321911d4f31f9bb39af252750d486ee6db3",
+          "states": 9974,
+          "vectors": 27
+        },
+        "label_gain": "0",
+        "optimum": {
+          "binary": {
+            "audited": 78300,
+            "correct": "395/768",
+            "items": "0",
+            "net": "4453/9600",
+            "query": "121/192",
+            "reads": "53/24",
+            "rejected": 17702
+          },
+          "label": {
+            "audited": 95052,
+            "correct": "395/768",
+            "items": "0",
+            "net": "4453/9600",
+            "query": "121/192",
+            "reads": "53/24",
+            "rejected": 950
+          }
+        },
+        "original": {
+          "correct": "1/2",
+          "items": "13/256",
+          "net": "22021/51200",
+          "query": "481/512",
+          "reads": "3"
+        },
+        "strict": true,
+        "strong": {
+          "correct": "395/768",
+          "items": "13/256",
+          "net": "68263/153600",
+          "query": "481/512",
+          "reads": "3"
+        },
+        "training_cost": "301/28800",
+        "unconstrained": {
+          "correct": "197/384",
+          "items": "0",
+          "net": "683/1440",
+          "query": "61/128",
+          "reads": "3911/2304"
+        }
+      },
+      "training": {
+        "checkpoints": 64,
+        "same_updates": true,
+        "streams": {
+          "binary": {
+            "0": {
+              "bits": 1290,
+              "correct": 1062,
+              "n": 2048,
+              "points": 95834,
+              "reads": 4538
+            },
+            "1": {
+              "bits": 1318,
+              "correct": 1081,
+              "n": 2048,
+              "points": 97726,
+              "reads": 4528
+            },
+            "10": {
+              "bits": 1324,
+              "correct": 1053,
+              "n": 2048,
+              "points": 94942,
+              "reads": 4517
+            },
+            "11": {
+              "bits": 1295,
+              "correct": 1037,
+              "n": 2048,
+              "points": 93363,
+              "reads": 4521
+            },
+            "12": {
+              "bits": 1332,
+              "correct": 1083,
+              "n": 2048,
+              "points": 97974,
+              "reads": 4497
+            },
+            "13": {
+              "bits": 1322,
+              "correct": 1035,
+              "n": 2048,
+              "points": 93148,
+              "reads": 4515
+            },
+            "14": {
+              "bits": 1366,
+              "correct": 1054,
+              "n": 2048,
+              "points": 95022,
+              "reads": 4506
+            },
+            "15": {
+              "bits": 1292,
+              "correct": 1061,
+              "n": 2048,
+              "points": 95766,
+              "reads": 4521
+            },
+            "2": {
+              "bits": 1328,
+              "correct": 1029,
+              "n": 2048,
+              "points": 92558,
+              "reads": 4507
+            },
+            "3": {
+              "bits": 1309,
+              "correct": 1038,
+              "n": 2048,
+              "points": 93473,
+              "reads": 4509
+            },
+            "4": {
+              "bits": 1293,
+              "correct": 1064,
+              "n": 2048,
+              "points": 96025,
+              "reads": 4541
+            },
+            "5": {
+              "bits": 1324,
+              "correct": 1060,
+              "n": 2048,
+              "points": 95640,
+              "reads": 4518
+            },
+            "6": {
+              "bits": 1324,
+              "correct": 1079,
+              "n": 2048,
+              "points": 97566,
+              "reads": 4505
+            },
+            "7": {
+              "bits": 1310,
+              "correct": 1057,
+              "n": 2048,
+              "points": 95284,
+              "reads": 4553
+            },
+            "8": {
+              "bits": 1314,
+              "correct": 1068,
+              "n": 2048,
+              "points": 96450,
+              "reads": 4518
+            },
+            "9": {
+              "bits": 1327,
+              "correct": 1031,
+              "n": 2048,
+              "points": 92701,
+              "reads": 4536
+            }
+          },
+          "label": {
+            "0": {
+              "bits": 1290,
+              "correct": 1062,
+              "n": 2048,
+              "points": 95834,
+              "reads": 4538
+            },
+            "1": {
+              "bits": 1318,
+              "correct": 1081,
+              "n": 2048,
+              "points": 97726,
+              "reads": 4528
+            },
+            "10": {
+              "bits": 1324,
+              "correct": 1053,
+              "n": 2048,
+              "points": 94942,
+              "reads": 4517
+            },
+            "11": {
+              "bits": 1295,
+              "correct": 1037,
+              "n": 2048,
+              "points": 93363,
+              "reads": 4521
+            },
+            "12": {
+              "bits": 1332,
+              "correct": 1083,
+              "n": 2048,
+              "points": 97974,
+              "reads": 4497
+            },
+            "13": {
+              "bits": 1322,
+              "correct": 1035,
+              "n": 2048,
+              "points": 93148,
+              "reads": 4515
+            },
+            "14": {
+              "bits": 1366,
+              "correct": 1054,
+              "n": 2048,
+              "points": 95022,
+              "reads": 4506
+            },
+            "15": {
+              "bits": 1292,
+              "correct": 1061,
+              "n": 2048,
+              "points": 95766,
+              "reads": 4521
+            },
+            "2": {
+              "bits": 1328,
+              "correct": 1029,
+              "n": 2048,
+              "points": 92558,
+              "reads": 4507
+            },
+            "3": {
+              "bits": 1309,
+              "correct": 1038,
+              "n": 2048,
+              "points": 93473,
+              "reads": 4509
+            },
+            "4": {
+              "bits": 1293,
+              "correct": 1064,
+              "n": 2048,
+              "points": 96025,
+              "reads": 4541
+            },
+            "5": {
+              "bits": 1324,
+              "correct": 1060,
+              "n": 2048,
+              "points": 95640,
+              "reads": 4518
+            },
+            "6": {
+              "bits": 1324,
+              "correct": 1079,
+              "n": 2048,
+              "points": 97566,
+              "reads": 4505
+            },
+            "7": {
+              "bits": 1310,
+              "correct": 1057,
+              "n": 2048,
+              "points": 95284,
+              "reads": 4553
+            },
+            "8": {
+              "bits": 1314,
+              "correct": 1068,
+              "n": 2048,
+              "points": 96450,
+              "reads": 4518
+            },
+            "9": {
+              "bits": 1327,
+              "correct": 1031,
+              "n": 2048,
+              "points": 92701,
+              "reads": 4536
+            }
+          },
+          "previous": {
+            "0": {
+              "bits": 2033,
+              "correct": 1033,
+              "n": 2048,
+              "points": 88979,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2027,
+              "correct": 1056,
+              "n": 2048,
+              "points": 91285,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 2029,
+              "correct": 1026,
+              "n": 2048,
+              "points": 88283,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 2030,
+              "correct": 1011,
+              "n": 2048,
+              "points": 86782,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 2028,
+              "correct": 1055,
+              "n": 2048,
+              "points": 91184,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 2040,
+              "correct": 1014,
+              "n": 2048,
+              "points": 87072,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 2032,
+              "correct": 1030,
+              "n": 2048,
+              "points": 88680,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 2029,
+              "correct": 1027,
+              "n": 2048,
+              "points": 88383,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 2033,
+              "correct": 1000,
+              "n": 2048,
+              "points": 85679,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 2030,
+              "correct": 1015,
+              "n": 2048,
+              "points": 87182,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 2030,
+              "correct": 1036,
+              "n": 2048,
+              "points": 89282,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2031,
+              "correct": 1024,
+              "n": 2048,
+              "points": 88081,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 2028,
+              "correct": 1044,
+              "n": 2048,
+              "points": 90084,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 2019,
+              "correct": 1022,
+              "n": 2048,
+              "points": 87893,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 2020,
+              "correct": 1040,
+              "n": 2048,
+              "points": 89692,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 2025,
+              "correct": 994,
+              "n": 2048,
+              "points": 85087,
+              "reads": 6144
+            }
+          },
+          "strong": {
+            "0": {
+              "bits": 2033,
+              "correct": 1062,
+              "n": 2048,
+              "points": 91879,
+              "reads": 6144
+            },
+            "1": {
+              "bits": 2027,
+              "correct": 1081,
+              "n": 2048,
+              "points": 93785,
+              "reads": 6144
+            },
+            "10": {
+              "bits": 2029,
+              "correct": 1053,
+              "n": 2048,
+              "points": 90983,
+              "reads": 6144
+            },
+            "11": {
+              "bits": 2030,
+              "correct": 1037,
+              "n": 2048,
+              "points": 89382,
+              "reads": 6144
+            },
+            "12": {
+              "bits": 2028,
+              "correct": 1083,
+              "n": 2048,
+              "points": 93984,
+              "reads": 6144
+            },
+            "13": {
+              "bits": 2040,
+              "correct": 1035,
+              "n": 2048,
+              "points": 89172,
+              "reads": 6144
+            },
+            "14": {
+              "bits": 2032,
+              "correct": 1054,
+              "n": 2048,
+              "points": 91080,
+              "reads": 6144
+            },
+            "15": {
+              "bits": 2029,
+              "correct": 1061,
+              "n": 2048,
+              "points": 91783,
+              "reads": 6144
+            },
+            "2": {
+              "bits": 2033,
+              "correct": 1029,
+              "n": 2048,
+              "points": 88579,
+              "reads": 6144
+            },
+            "3": {
+              "bits": 2030,
+              "correct": 1038,
+              "n": 2048,
+              "points": 89482,
+              "reads": 6144
+            },
+            "4": {
+              "bits": 2030,
+              "correct": 1064,
+              "n": 2048,
+              "points": 92082,
+              "reads": 6144
+            },
+            "5": {
+              "bits": 2031,
+              "correct": 1060,
+              "n": 2048,
+              "points": 91681,
+              "reads": 6144
+            },
+            "6": {
+              "bits": 2028,
+              "correct": 1079,
+              "n": 2048,
+              "points": 93584,
+              "reads": 6144
+            },
+            "7": {
+              "bits": 2019,
+              "correct": 1057,
+              "n": 2048,
+              "points": 91393,
+              "reads": 6144
+            },
+            "8": {
+              "bits": 2020,
+              "correct": 1068,
+              "n": 2048,
+              "points": 92492,
+              "reads": 6144
+            },
+            "9": {
+              "bits": 2025,
+              "correct": 1031,
+              "n": 2048,
+              "points": 88787,
+              "reads": 6144
+            }
+          }
+        },
+        "totals": {
+          "binary": {
+            "cumulative": {
+              "2048": "-33821/2400",
+              "65536": "48391/480"
+            },
+            "gain": "139/76800",
+            "loss": "14239/800",
+            "mean_savings": "27461/400",
+            "payback": 9835,
+            "totals": {
+              "bits": 21068,
+              "correct": 16892,
+              "n": 32768,
+              "points": 1523472,
+              "reads": 72330
+            }
+          },
+          "label": {
+            "cumulative": {
+              "2048": "-33821/2400",
+              "65536": "48391/480"
+            },
+            "gain": "139/76800",
+            "loss": "14239/800",
+            "mean_savings": "27461/400",
+            "payback": 9835,
+            "totals": {
+              "bits": 21068,
+              "correct": 16892,
+              "n": 32768,
+              "points": 1523472,
+              "reads": 72330
+            }
+          },
+          "previous": {
+            "cumulative": {
+              "2048": "-198587/2400",
+              "65536": "77189/2400"
+            },
+            "gain": "139/76800",
+            "loss": "69161/800",
+            "mean_savings": "0",
+            "payback": 47766,
+            "totals": {
+              "bits": 32464,
+              "correct": 16427,
+              "n": 32768,
+              "points": 1413628,
+              "reads": 98304
+            }
+          },
+          "strong": {
+            "cumulative": {
+              "2048": "-128837/2400",
+              "65536": "146939/2400"
+            },
+            "gain": "139/76800",
+            "loss": "45911/800",
+            "mean_savings": "465/16",
+            "payback": 31709,
+            "totals": {
+              "bits": 32464,
+              "correct": 16892,
+              "n": 32768,
+              "points": 1460128,
+              "reads": 98304
+            }
+          }
+        }
+      }
+    }
+  }
+}
