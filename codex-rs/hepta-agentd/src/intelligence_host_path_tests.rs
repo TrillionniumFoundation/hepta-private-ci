@@ -1,0 +1,226 @@
+//! Exercise the same policy dispatch used by ObjectiveStart, including host identity.
+use super::*;
+use crate::AgentdCellStageV1;
+use crate::AgentdError;
+use crate::AgentdIdentity;
+use crate::AgentdIntelligenceInvocationProviderV1;
+use crate::AgentdIntelligenceInvocationV1;
+use crate::AgentdRunStartPolicySourceV1;
+use codex_hepta_learning_ledger::RunStartRecordV1;
+use std::sync::Mutex;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum Mode {
+    Supplied,
+    Cell,
+    Missing,
+    Foreign,
+    EvaluationError,
+}
+
+struct Provider {
+    mode: Mode,
+    cell: Mutex<Option<Box<dyn AgentdCellStageV1>>>,
+}
+
+impl AgentdIntelligenceInvocationProviderV1 for Provider {
+    fn build(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        panic!("the invocation has already been obtained")
+    }
+
+    fn run_start_policy_source(&self) -> AgentdRunStartPolicySourceV1 {
+        match self.mode {
+            Mode::Supplied => AgentdRunStartPolicySourceV1::Supplied,
+            Mode::Cell | Mode::Missing | Mode::Foreign | Mode::EvaluationError => {
+                AgentdRunStartPolicySourceV1::CommittedCell
+            }
+        }
+    }
+
+    fn cell_stage(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Box<dyn AgentdCellStageV1>, AgentdError> {
+        assert_ne!(self.mode, Mode::Supplied);
+        self.cell
+            .lock()
+            .expect("one host")
+            .take()
+            .ok_or_else(|| AgentdError::Invalid("missing cell".to_string()))
+    }
+
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        match self.mode {
+            Mode::Cell => Ok(None),
+            Mode::EvaluationError => Err(AgentdError::Invalid("missing evaluation".to_string())),
+            Mode::Missing | Mode::Foreign | Mode::Supplied => {
+                panic!("rejected before evaluator access")
+            }
+        }
+    }
+}
+
+pub(super) async fn exercise(mode: Mode) {
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_fleet::ResourceBudget;
+    use codex_hepta_paths::HeptaFleetRoot;
+
+    let mut owners = owner_bindings();
+    let evaluator = owners
+        .iter_mut()
+        .find(|owner| owner.owner_id.as_str() == "learning.eval")
+        .expect("evaluation owner");
+    evaluator.key_digest = super::evaluation_tests::fixture_evaluator_key_digest();
+    evaluator.key_epoch = 1;
+    let mut fixture = fixture_with_owners(owners);
+    let eval_binding = AgentdEvaluationBindingV1 {
+        run_id: fixture.request.run_id.clone(),
+        objective_digest: fixture.request.snapshot.objective_digest(),
+        snapshot_digest: fixture.request.snapshot.digest(),
+        context_receipt_digest: compile(fixture.inputs.context_request.clone())
+            .expect("actual context compiler")
+            .context_digest,
+        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
+            fixture.request.legal_candidates.clone(),
+        )
+        .expect("actual legal candidates")
+        .candidate_set_digest,
+        selected_candidate_id: fixture.inputs.evaluation_request.candidate_id.clone(),
+    };
+    let (evaluation_trust, signed_evaluation) =
+        super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
+    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    let tmp = tempfile::tempdir().expect("temporary authority root");
+    let root = tmp.path().canonicalize().expect("absolute path");
+    let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
+    let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("test agent");
+    let layout = fleet.layout().agent(&agent_id);
+    let running = fixture.request.snapshot.body_generation().get();
+    let identity = crate::AgentdIdentity {
+        agent_id,
+        spawn_generation: running.checked_sub(1).expect("spawn predecessor"),
+        home_root: layout.home_root().to_owned(),
+        run_root: layout.run_root().to_owned(),
+        fleet_root: root.join("fleet"),
+        workspace: root.join("work"),
+        control_socket: root.join("control.sock"),
+        app_server_socket: root.join("app.sock"),
+        resources: ResourceBudget::local_default(),
+        layout,
+    };
+    let local = identity.agent_id.to_string();
+    let mut record = run_record(&fixture, &local);
+    record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
+    record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
+    record.snapshot.generation = running;
+    let fence = crate::state::objective_run_fence(&identity, running);
+    record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
+    record.admission.deadline_unix_micros = (wall_clock_ms().expect("clock") + 60_000) * 1000;
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros / 1000;
+
+    let authority = root.join("authority.json");
+    write_authority_file(
+        &authority,
+        &fixture.owners,
+        fixture.request.snapshot.revocation_frontier_digest(),
+    );
+    let capture = std::sync::Arc::new(Mutex::new(Vec::new()));
+    let owner = if mode == Mode::Foreign {
+        "agent.product"
+    } else {
+        &local
+    };
+    let cell = cell::support::stage_for_agent(
+        &root,
+        &fixture,
+        /*observation*/ 3,
+        std::sync::Arc::new(std::sync::Mutex::new(cell::support::ControlState::default())),
+        std::sync::Arc::clone(&capture),
+        owner,
+    );
+    let invocation = crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    };
+    invocation
+        .validate(&identity, &record)
+        .expect("matching Running generation");
+    let mut shifted = record.clone();
+    shifted.snapshot.generation = identity.spawn_generation;
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    shifted.snapshot.generation = running;
+    shifted.snapshot.fence_digest = digest("foreign process fence");
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+        .expect("registered seven-owner runner")
+        .with_evaluation_trust(evaluation_trust)
+        .expect("activated independent evaluator trust");
+    let provider = Provider {
+        mode,
+        cell: Mutex::new(match mode {
+            Mode::Missing | Mode::Supplied => None,
+            Mode::Cell | Mode::Foreign | Mode::EvaluationError => Some(cell),
+        }),
+    };
+    let result = invocation
+        .prepare_for_host(&identity, &record, &provider, &runner)
+        .await;
+    let expected = match mode {
+        Mode::Missing => Some("missing cell"),
+        Mode::Foreign => Some("agentd.intelligence.cell_scope_mismatch"),
+        Mode::EvaluationError => Some("missing evaluation"),
+        Mode::Cell | Mode::Supplied => None,
+    };
+    if let Some(reason) = expected {
+        let Err(AgentdError::Invalid(message)) = result else {
+            panic!("committed host must reject the invalid source");
+        };
+        assert_eq!(message, reason);
+        assert!(capture.lock().expect("no commit").is_empty());
+        return;
+    }
+    let completed = result.expect("owner preparation");
+    let committed = mode == Mode::Cell;
+    assert_eq!(completed.intuition_product.is_some(), committed);
+    assert_eq!(
+        capture.lock().expect("committed").len(),
+        usize::from(committed)
+    );
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = completed.outcome else {
+        panic!("expected ready fixture");
+    };
+    assert_eq!(prepared.run_snapshot().generation, running);
+    assert_eq!(prepared.context_attachment().generation, running);
+    assert_eq!(prepared.run_snapshot().fence_digest, fence);
+    assert_eq!(prepared.context_attachment().fence_digest, fence);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn supplied_policy_stays_on_the_original_run_start_path() {
+    exercise(Mode::Supplied).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn missing_owner_does_not_use_supplied_scores() {
+    exercise(Mode::Missing).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn foreign_cell_cannot_prepare_a_local_run() {
+    exercise(Mode::Foreign).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn missing_selected_evaluator_does_not_use_a_prebuilt_evaluation() {
+    exercise(Mode::EvaluationError).await;
+}

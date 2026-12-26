@@ -1,0 +1,165 @@
+{
+  "artifacts": {
+    "buildA.json": "83d9bee0040581ca8f80b805758a75e098402ba8c4103e980388b3df326eabd3",
+    "check_c": "67a170ab04c697328403dd31bd4382f50490360d4e62ca4e03d255651bba53f7",
+    "handoff_H1.json": "524689114777d60e5d5ade8cdd82a979a533796e3ad5cc3eeadea776d38a60da",
+    "labA-cold.json": "9e9fbbb47cc1454d7339a6e6f517a869a45d0f6a90ba29f34f1d14f34c64a2c3",
+    "raw_P1.json": "9dc59edf030b9e76d0bad9edc7f65231f05092dbdb804370427d03837cb893ae",
+    "scored_P1.json": "2861e102e4385e3b3e6d4218f64cf9f75651fca4e64bc3d3ef7cacbf7006778d",
+    "tag_mem/RESULT.json": "021fa60520f9c0c912c453dade330662a8224c7c8d7b38bfc9fc4aebf129488e",
+    "tag_paired/RESULT.json": "94d915ae1aaffe64e56ffef66d96ff2db104289714b80d0583a125ed455c15ef"
+  },
+  "changed_vs_latest": {
+    "bad": 15,
+    "changed": 21,
+    "good": 6
+  },
+  "command_ns": [
+    43526461137,
+    46992865852,
+    46906875939,
+    46881744171
+  ],
+  "counts": {
+    "attempted": 236,
+    "bad_changes": 2,
+    "bytes": 11174038,
+    "calls": 706,
+    "files": 3467,
+    "good_changes": 10,
+    "mem_ns": 11048741,
+    "memory": 968,
+    "pending": 2,
+    "positive": 103,
+    "probability_changes": 212,
+    "scalar": 74794,
+    "switches": 13,
+    "verified": 234
+  },
+  "elapsed_ns": {
+    "fallback": 15450370275,
+    "first": 26105056927,
+    "issue": 184665738119,
+    "redeliver": 13114279935,
+    "settle": 20526654475
+  },
+  "elapsed_total_ns": 259862099731,
+  "handoff": {
+    "bytes": 13177284,
+    "files": 5020,
+    "sha256": "faf15732682c740d0223857252e13b042eadb1d4fa5c4d83360a8b27e794234c"
+  },
+  "handoff_mem_ns": 12328664,
+  "input_sha256": "a262acf21b8d507a089b265a49873be8850d9143ecd821ef811e1a0387804f46",
+  "logs": {
+    "evidence_mem.log": "8ead021f782650569907b4abdb8f981454839438625ec1c507ed26f9dbdfba9d",
+    "evidence_paired.log": "32675acb3ccd00f813831563bd87830f1ce491d79e4636aecb4338346a33c50d",
+    "host_c": "6cb6a260e9e351a1e5509b33070862047eb481ac2a5898c32aa193ab7f42b40e",
+    "labA-cold.log": "4ee078ba664338498c66f4004d3345af1cccb1349f3dda2b508948dcbca6479c",
+    "labA-forecast.log": "59fd50e24792976a5fa171bb69573b5beb4f1cf8606a3529e5b6c30e0996e3f6",
+    "scope_full": "fe96027acf291df2e9b87bea404a979faebb5155c95eb49b7a7f25a560fa0b7e"
+  },
+  "methods": {
+    "frozen": {
+      "brier": 0.11625982399205963,
+      "hits": 195,
+      "misses": 39,
+      "per_verified": 1.1837606837606838,
+      "reads": 277,
+      "squared_q48": 7657470112628688,
+      "ties": 0
+    },
+    "latest": {
+      "brier": 0.07635385627306915,
+      "hits": 212,
+      "misses": 22,
+      "per_verified": 1.1111111111111112,
+      "reads": 260,
+      "squared_q48": 5029057780398034,
+      "ties": 0
+    },
+    "live": {
+      "brier": 0.10292542151534828,
+      "hits": 203,
+      "misses": 31,
+      "per_verified": 1.1495726495726495,
+      "reads": 269,
+      "squared_q48": 6779197766008304,
+      "ties": 0
+    }
+  },
+  "native": {
+    "actions": [
+      "action.read",
+      "action.read",
+      "action.read.alternate"
+    ],
+    "assets": {
+      "decay_sum.so": "262aaaacd2532f745e8a8f8a1ff8a497e89a81d3c50646ef0e3183f5b973ceb3",
+      "decay_term.so": "589485d536a91dfefe34af6a7f15f9d9d6370c589acff6306ef99a5dfa074e87",
+      "decay_update.so": "249df325108acfd78db68741b02191f1c8b805a9cd64055de6e6b8257cf6e028",
+      "decay_vote.so": "fac90723f7b10329eebe7cbe0cdbb92bd73bf494b7a7b16b32f630dfeab06bd6",
+      "forecast_native.py": "b246c18ef90b7af5ad3433dc8d9e66adb99b8d5b7a3738118188959849bd9f0f",
+      "mem_pair_native.py": "7f7e756e5c84702ea96a10aef6588ed1b8e3712b1f37b873c7a2cc3df5cebf38",
+      "memory.so": "22eb4b16ef2102a866361c76cbbbb9d06b936dfb9b3192b4d1d084e3507844b8"
+    },
+    "bytes": 217063,
+    "calls": {
+      "sum": 54,
+      "term": 405,
+      "update": 18,
+      "vote": 3
+    },
+    "compiler": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "composite_cases": [
+      [
+        "sparse_low",
+        1,
+        8388608,
+        "action.read.alternate"
+      ],
+      [
+        "sparse_high",
+        3,
+        8388608,
+        "action.read"
+      ],
+      [
+        "mem_low",
+        2,
+        4194304,
+        "action.read.alternate"
+      ],
+      [
+        "mem_high",
+        2,
+        12582912,
+        "action.read"
+      ]
+    ],
+    "composite_f0_calls": 20,
+    "composite_processes": 12,
+    "confidence": [
+      2172339200,
+      2172339200,
+      2121681920
+    ],
+    "consumer_calls": 0,
+    "files": 39,
+    "linker": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+    "mem_calls": 7,
+    "replay_updates": 2,
+    "single_f0_calls": 18
+  },
+  "omitted": 4,
+  "passed": false,
+  "pins": {
+    "bytes": 29120,
+    "files": 24,
+    "sha256": "d32997030d9509053c5505b27e0d138e9add8ca2f8ae866f6deab3c9f2c4f752"
+  },
+  "prior_sha256": "0ec2c521409d26c995c751f226d888a71056ba3c15248a31d4920e7f542566cb",
+  "processes": 50,
+  "rows_sha256": "935ab5d58e9d3c63a292a024e05d3485cc0b9a21c0fe96dd4e7cb3004f9ba4b8",
+  "source_sha256": "670a47f8c76eb5de5936354a4c5de70ce5d5da76e2483c9df3884030aded8016"
+}

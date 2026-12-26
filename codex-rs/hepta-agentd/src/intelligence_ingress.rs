@@ -119,6 +119,93 @@ impl AgentdIntelligenceInvocationV1 {
     }
 }
 
+/// A trusted host selects the policy source before opening any cell owner.
+/// The wire request cannot select a mode or authorize a fallback.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum AgentdRunStartPolicySourceV1 {
+    #[default]
+    Supplied,
+    CommittedCell,
+}
+
+pub(crate) struct PreparedInvocation {
+    pub(crate) outcome: crate::AgentdIntelligenceProductOutcomeV1,
+    pub(crate) intuition_product: Option<AgentdIntuitionProductInvocationV1>,
+    pub(crate) intuition_request: codex_hepta_intuition::CalibratedDecisionRequestV1,
+}
+
+impl AgentdIntelligenceInvocationV1 {
+    /// Prepare one policy source. The caller still owns authentication of the
+    /// durable RunStart, freshness checks before and after, and final admission.
+    pub(crate) async fn prepare_for_host(
+        self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        provider: &dyn AgentdIntelligenceInvocationProviderV1,
+        runner: &crate::AgentdIntelligenceProductRunnerV1,
+    ) -> Result<PreparedInvocation, AgentdError> {
+        self.validate(identity, record)?;
+        let Self {
+            request,
+            inputs,
+            intuition_product,
+        } = self;
+        let protocol = |error| {
+            AgentdError::Protocol(format!(
+                "canonical intelligence preparation failed: {error}"
+            ))
+        };
+        match provider.run_start_policy_source() {
+            AgentdRunStartPolicySourceV1::Supplied => {
+                let intuition_request = inputs.intuition_request.clone();
+                let outcome = runner
+                    .prepare_for_run_start(record, request, inputs)
+                    .await
+                    .map_err(protocol)?;
+                Ok(PreparedInvocation {
+                    outcome,
+                    intuition_product,
+                    intuition_request,
+                })
+            }
+            AgentdRunStartPolicySourceV1::CommittedCell => {
+                if intuition_product.is_some() {
+                    return Err(AgentdError::Invalid(
+                        "agentd.intelligence.ambiguous_policy_source".to_string(),
+                    ));
+                }
+                let cell = provider.canonical_cell_stage_v3(identity, record)?;
+                let scopes = cell.scopes();
+                let agent_id = identity.agent_id.to_string();
+                if !scopes.compatible()
+                    || scopes.members().any(|scope| {
+                        scope.agent_id.as_str() != agent_id
+                            || scope.run_id != record.snapshot.run_id
+                            || scope.principal_digest
+                                != inputs.objective_profile.principal_scope_digest
+                    })
+                {
+                    return Err(AgentdError::Invalid(
+                        "agentd.intelligence.cell_scope_mismatch".to_string(),
+                    ));
+                }
+                let evaluation = provider.selected_evaluation(identity, record)?;
+                let prepared = runner
+                    .prepare_canonical_cell_v3_for_run_start(
+                        record, request, inputs, scopes, cell, evaluation,
+                    )
+                    .await
+                    .map_err(protocol)?;
+                Ok(PreparedInvocation {
+                    outcome: prepared.outcome,
+                    intuition_product: Some(prepared.policy.product),
+                    intuition_request: prepared.policy.request,
+                })
+            }
+        }
+    }
+}
+
 /// Composition seam for the seven canonical intelligence owners.
 ///
 /// Implementations are host-owned and must derive current stage inputs from
@@ -131,4 +218,57 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Choose the policy construction path for this host. Existing providers
+    /// retain their own inputs. A committed host never retries with those inputs.
+    fn run_start_policy_source(&self) -> AgentdRunStartPolicySourceV1 {
+        AgentdRunStartPolicySourceV1::Supplied
+    }
+
+    /// Open the original run's Cell journal/witness and authenticated control,
+    /// readback and scoring owners. Missing deployment bindings cannot fall back
+    /// to caller drive vectors or precomputed policy scores.
+    fn cell_stage(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.committed_cell_owner_required".to_string(),
+        ))
+    }
+
+    /// Select one typed committed state for the canonical neural stage. The
+    /// default preserves existing Sparse providers without changing their API.
+    /// MEM hosts must install their original result, journal, clock and scorer.
+    fn canonical_cell_stage(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV2, AgentdError> {
+        self.cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV2::Sparse)
+    }
+
+    /// Explicit outer version for a fixed two-state readset. Existing providers
+    /// keep their V2 behavior; no default combined owner/scorer is installed.
+    fn canonical_cell_stage_v3(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV3, AgentdError> {
+        self.canonical_cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV3::Single)
+    }
+
+    /// Supply the selected candidate's independently signed evaluation after
+    /// context compilation. `None` preserves prebuilt evaluation compatibility;
+    /// an installed port's failure never falls back to another candidate.
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        Ok(None)
+    }
 }

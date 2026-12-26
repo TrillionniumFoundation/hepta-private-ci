@@ -684,26 +684,15 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
         let invocation = provider.build(&self.identity, record)?;
-        invocation.validate(&self.identity, record)?;
-        let crate::AgentdIntelligenceInvocationV1 {
-            request,
-            inputs,
+        let episode_id = invocation.request.run_id.clone();
+        let run_snapshot_digest = invocation.request.snapshot.digest();
+        let crate::intelligence_ingress::PreparedInvocation {
+            outcome,
             intuition_product,
-        } = invocation;
-        let episode_id = request.run_id.clone();
-        let run_snapshot_digest = request.snapshot.digest();
-        let intuition_request = inputs.intuition_request.clone();
-
-        // Carry the current, authenticated durable generation and fence into both
-        // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!(
-                    "canonical intelligence preparation failed: {error}"
-                ))
-            })?;
+            intuition_request,
+        } = invocation
+            .prepare_for_host(&self.identity, record, provider.as_ref(), runner)
+            .await?;
 
         let policy_now = self.require_current_run_start(record)?;
         let authenticated_intuition =
