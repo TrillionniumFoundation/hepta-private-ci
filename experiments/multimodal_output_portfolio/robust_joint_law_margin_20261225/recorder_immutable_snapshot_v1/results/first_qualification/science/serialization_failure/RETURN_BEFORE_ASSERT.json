@@ -1,0 +1,54 @@
+{
+  "calls": {
+    "failures": 0,
+    "intents": 0,
+    "returns": 0
+  },
+  "close_exception": null,
+  "complete_bytes": 71,
+  "exception": {
+    "message": "Out of range float values are not JSON compliant: nan",
+    "type": "ValueError"
+  },
+  "expected_journal_hex": "7b22696e646578223a20302c20226b696e64223a20226669727374222c202276616c7565223a207b226e6573746564223a207b2276616c756573223a205b312c20325d7d7d7d0a",
+  "expected_last_event": {
+    "index": 0,
+    "kind": "first",
+    "value": {
+      "nested": {
+        "values": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "expected_records": 1,
+  "fixture": "serialization_failure",
+  "journal_after_close_hex": "7b22696e646578223a20302c20226b696e64223a20226669727374222c202276616c7565223a207b226e6573746564223a207b2276616c756573223a205b312c20325d7d7d7d0a",
+  "journal_close": {
+    "actual_bytes": 71,
+    "calls": {
+      "failures": 0,
+      "intents": 0,
+      "returns": 0
+    },
+    "complete_bytes": 71,
+    "exact_complete_prefix": true,
+    "records_complete": 1
+  },
+  "journal_hex": "7b22696e646578223a20302c20226b696e64223a20226669727374222c202276616c7565223a207b226e6573746564223a207b2276616c756573223a205b312c20325d7d7d7d0a",
+  "last_event": {
+    "index": 0,
+    "kind": "first",
+    "value": {
+      "nested": {
+        "values": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "records": 1
+}

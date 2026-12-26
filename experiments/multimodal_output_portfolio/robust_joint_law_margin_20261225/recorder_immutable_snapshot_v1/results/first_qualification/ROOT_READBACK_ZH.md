@@ -1,0 +1,7 @@
+# 不可变日志快照首次真实资格
+
+源c2bf1203038394d70afa1b2cdbef83114a62dc55；manifest2e76b975e299a1c029f133e813a428561b388ae466798b6066b7be348c5f2c52。实际job1a2b0462ceb-d253-2b7dd exit0，完整持久stdout268/stderr0，无重试/超时。10预设I/O夹具全部通过，科学0.39394854s、outer打包前0.65998141s。
+
+根逐项读取10份RETURN_BEFORE_ASSERT，核对真实journal hex、LAST、records和close：嵌套原对象突变、属性副本突变、连续event、Unicode/换行、序列化失败、byte cap、部分写、fsync失败、invoke成功/失败。部分写实际88B对committed71B，fsync失败实际147B对committed71B，close均保留失败并拒绝完整性，LAST未推进至未确认持久记录。
+
+原ZIP34267B/SHA256 b72c1143ee5ad2424576bd9e5bdb362a29603abaa9edf19297c8412c4036f056，47成员，已全字节读回。0 exp/log/solver/model或旧100行diagnostic。关闭已定位的last_event可变别名；不承诺任意并发、硬杀或失败后继续写的事务语义。原首次诊断LAST异常不改。

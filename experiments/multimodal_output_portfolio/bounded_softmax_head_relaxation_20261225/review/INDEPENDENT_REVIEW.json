@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.bounded-softmax-pure-math-review.v1",
+  "reviewer": "/root/repo_audit",
+  "decision": "REAL_SEMANTIC_THEOREM_NO_BLOCKER_WITH_EXPLICIT_IEEE_SCOPE_CONDITION",
+  "basis": [
+    {
+      "path": "experiments/multimodal_output_portfolio/bounded_softmax_head_relaxation_20261225/THEORY_ZH.md",
+      "commit": "ca7a354145eb6e34843de277ee9e26d49c18db49",
+      "bytes": 6355,
+      "sha256": "65663c05a3d0b101d35c30fac27df09ddcda78821f4663513e1056f04b36c992",
+      "coverage": "full"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_action_space_enclosure_20261225/terminal_problem.py",
+      "commit": "1cb218e38134c3e32728a027b29847b91acc117c",
+      "bytes": 2412,
+      "sha256": "6b63a3b196db9cea3caebae3a7288c76e77b6866e92eac89d291f911bdd73725",
+      "coverage": "full"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_action_space_enclosure_20261225/terminal_oracle.py",
+      "commit": "1cb218e38134c3e32728a027b29847b91acc117c",
+      "bytes": 4092,
+      "sha256": "509c0cd48ede3b7cb33cd29e372a22b96cbfdfbbb0af68f69a62c7913d494957",
+      "coverage": "full"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py",
+      "commit": "9853c919861cb223abc1ef2dffc80f935bb1002a",
+      "bytes": 12746,
+      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0",
+      "coverage": "head admission and unchanged box/trust only"
+    }
+  ],
+  "checked": {
+    "nonempty_label_subsets_at_most_seven": true,
+    "covariance_derivative_negative_one_sixteenth": true,
+    "global_contraction_at_most_one_half": true,
+    "utility_residual_gap_denominator_128": true,
+    "token_tail_bounds": true,
+    "shared_theta_relaxation_direction": true,
+    "coefficients_must_preserve_total_mass": true
+  },
+  "finding": {
+    "id": "SOFTMAX-REAL-VS-IEEE",
+    "severity": "scope_condition",
+    "original_source_unchanged": true,
+    "description": "The real logit box is not automatically an enclosure of rounded dot products/softmax/score; explicit real-semantics scope or separate outward arithmetic error is required for the original F64 graph.",
+    "core_real_formulas_changed": false,
+    "root_response": "Accepted scope clarification in a separate revision; original stage results unchanged."
+  },
+  "execution": {
+    "imports": 0,
+    "model_calls": 0,
+    "exp_log_calls": 0,
+    "solver_calls": 0,
+    "numeric_fixtures": 0,
+    "old_data_readback": 0,
+    "rog_calls": 0,
+    "ref_mutations": 0
+  }
+}

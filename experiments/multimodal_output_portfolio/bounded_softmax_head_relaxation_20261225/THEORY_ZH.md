@@ -10,7 +10,7 @@
 -B\le\ell_k\le B,\qquad B=\|f\|_1+2.
 \]
 
-真实模型各历史共享同一权重与bias。本放松暂只保留各历史自己的logit盒，保留所有十个softmax token，把32个缺失像素放松为独立的[0,1]坐标。该动作类包含原共享有界head的输出，所以其最优CE是原head最优CE的上界。B必须由同一冻结特征词得到，不能根据有利输出反调。
+真实模型各历史共享同一权重与bias。本放松暂只保留各历史自己的logit盒，保留所有十个softmax token，把32个缺失像素放松为独立的[0,1]坐标。在实数仿射运算与精确softmax语义下，该动作类包含原共享有界head的输出，所以其最优CE是同一实数语义原head最优CE的上界。B必须由同一冻结特征词得到，不能根据有利输出反调。
 
 给定历史的完整目标法则为\((\beta_j,L_j,I_j)\)，\(\sum\beta_j=1\)，正质量支持不超过三个标签。可见像素误差为固定\(c_j\ge0\)。冻结eta=4下，确定token k和缺失图像u的终端指数矩为
 
@@ -121,4 +121,8 @@ M_{\rm relaxed}^*=\sum_h p_h e^{4c_h}m_h^*.
 
 这个收紧层把三个问题分开：自由输出本身是否允许超过门槛；有限logit/图像头范围是否限制收益；同一共享参数能否同时实现各历史动作。只有在最后一个层面继续用真实递归NDU与外部CE验收，才能把可达性上界转化成训练改进。
 
-源码依据：commit 1cb218e38134c3e32728a027b29847b91acc117c 的terminal_problem.py、terminal_oracle.py及saved_inputs.py；commit9853c919861cb223abc1ef2dffc80f935bb1002a的头参数盒与几何合同。这里是新的解析候选，未获独立同行审读，也没有实测收益声明。
+源码依据：commit 1cb218e38134c3e32728a027b29847b91acc117c 的terminal_problem.py、terminal_oracle.py及saved_inputs.py；commit9853c919861cb223abc1ef2dffc80f935bb1002a的头参数盒与几何合同。完整实数推导已获独立审阅，见review/INDEPENDENT_REVIEW_ZH.md；本修订落实SOFTMAX-REAL-VS-IEEE范围条件，没有实测收益声明。
+
+## 7. 实数语义与机器算术
+
+本定理将保存F64词按其精确实数值解释，研究实数仿射层、精确softmax与指数评分。它尚不是原NumPy/BLAS点积、softmax和评分图的outward包围：逐次舍入可能使机器logit越出精确B界；仅扩大B还不足以覆盖之后概率与评分误差。针对原IEEE图的上界必须锁定实际算序，为logits/概率/终端矩另建有向误差链。旧结果、模型和阈值不变。

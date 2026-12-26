@@ -1,0 +1,7 @@
+# 首次环境元数据拒绝
+
+原job1a2b0463290-d253-2b7e0实际exit1，stdout830/stderr0完整持久。capture_environment在git/Z3之前拒绝全部HEPTA_名；0 Hepta import/SMT/native。原源和输出不改。
+
+names-only只读job1a2b04790ad-d253-2b811实际exit0，stdout161/stderr0，唯一名称HEPTA_RUNTIME_JOB_ID，未读值或修改变量。官方hepta-runtime@4e0225bf4d426743ee800189d326e4d68fed0a59的src/mcp/runtime/jobs.rs blob ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa 与src/bin/jobctl.rs blob66324152ecc631c9502724629337b4abcb189d6e均由supervisor覆盖注入job ID，必须保留。HEPTA_RUNTIME_ENGINE_SCRATCH等owner/后端选择独立处理，不能混同。
+
+原候选全前缀拒绝与普通runtime job不兼容。下一步须单独审阅仅允许未修改supervisor job身份的窄修订，保留真正选择/owner拒绝。当前记录未解除开关，也未取得Z3/checkout/科学资格。
