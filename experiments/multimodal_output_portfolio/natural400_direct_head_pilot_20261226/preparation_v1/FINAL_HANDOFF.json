@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.natural400.direct-head-real8.static-handoff.v1",
+  "status": "SOURCE_ONLY_STATIC_PASS",
+  "packet": {
+    "blob": "ea27660636d7db813552964a576ab35dc90e088f",
+    "bytes": 484134,
+    "sha256": "82b66cbf9467484dfab92ccf516318bcc42f3bd984fd636e33b810857d9991ce",
+    "complete_git_readback_equal": true
+  },
+  "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+  "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
+  "source_directory": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/source",
+  "source_payloads": 58,
+  "executor_payloads": 9,
+  "python_ast_compile": 54,
+  "unchanged_pinned_dependency_members": 39,
+  "static_process": {
+    "host": "rog",
+    "job_id": "1a2b16587da-d253-2db46",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 458,
+    "stderr_bytes": 0,
+    "automatic_retry": false
+  },
+  "static_receipt": {
+    "bytes": 492,
+    "sha256": "545d6bba028b78fac5e0b3554828d37c8729ed98a06ecb5c0082e11c1440dbe9"
+  },
+  "static_preparation": {
+    "bytes": 27515,
+    "sha256": "e80aefff3654220060182859b6a37f4c8a0623f8e1d7953bc218143264f22666"
+  },
+  "static_source_archive": {
+    "path": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/Source_Only_Natural400_Direct_Head_Pilot_v1.zip",
+    "bytes": 979324,
+    "sha256": "0d18aeb1410bd775a367dd1b6cec278968059b8f8d875ef29807bbf1b84ae963"
+  },
+  "actual_binding": {
+    "raw": {
+      "bytes": 2637,
+      "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+    },
+    "canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+    "root_source_publication": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7"
+  },
+  "fixed_pilot": {
+    "two_paid_static8": true,
+    "row": 0,
+    "bank_index": 8,
+    "image_offset": 792,
+    "editable_words": 17,
+    "owner_words": 825327,
+    "threshold": "CE_new-CE_initial>1e-12; CE_new>=original_C_B; actual selected integer hit",
+    "single_QP": true,
+    "search_or_retry": false
+  },
+  "execution": {
+    "expected_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1",
+    "actual_supervisor": "source/execution/supervise.py",
+    "request_template": "source/execution/OPERATOR_REQUEST_TEMPLATE.json",
+    "resource_seconds": {
+      "work": 180,
+      "child_wait": 240,
+      "outer": 300,
+      "normal_operator": 330
+    },
+    "prior47_and37_not_replayed": true
+  },
+  "scope": {
+    "source_imports": 0,
+    "new_recovery_calls": 0,
+    "new_bank_reads": 0,
+    "new_model_or_codec_or_QP_calls": 0,
+    "pilot_submitted": false,
+    "AST_not_qualification": true,
+    "baseline_not_taken_from_chat": true,
+    "shared_head_all8_conflict_checked_by_actual_second_batch": true,
+    "root_full_review_freeze_and_run_authorization_required": true
+  },
+  "remaining": "No new scientific call has occurred. Actual child/result/source/limits/archive/normal-terminal gate is needed; negative complete pilot is allowed and keeps the original owner. Online prefix task is separate."
+}

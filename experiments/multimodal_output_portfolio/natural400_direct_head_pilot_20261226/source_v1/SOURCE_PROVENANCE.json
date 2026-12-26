@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.natural400.direct-head-pilot.provenance.v1",
+  "preparation": {
+    "new_model_calls": 0,
+    "new_bank_reads": 0,
+    "new_QP_calls": 0,
+    "new_codec_calls": 0,
+    "new_qualification_runs": 0
+  },
+  "original_draft": {
+    "blob": "c07cf3324247cb1b3c0289f0200d2e0123e53d6f",
+    "status": "Incomplete source-only predecessor; never executed"
+  },
+  "prefreeze_correction": {
+    "file": "nhp_contract.py",
+    "before": "\"qualification_outer_archive\", \"root_authorization_sha256\",",
+    "after": "\"qualification_outer_archive\", \"root_binding_sha256\",",
+    "reason": "Prefreeze static review found stale field name after binding schema rename. No source execution occurred."
+  },
+  "actual_C_binding": {
+    "raw_sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953",
+    "canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+    "metadata_read_only": true
+  },
+  "sources": {
+    "natural47_packet": "987f1dccd86d9f7c2b358da915047f4ee52c4960",
+    "natural47_source": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+    "natural47_environment": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1",
+    "direct37_commit": "d18b298bc82db76ccda8ea39f41f9d538eaee702",
+    "direct37_packet": "cadf5970e912d23ed1fbd6fdee7bc4f6925b1d81",
+    "direct37_source": "5bc548a3238a68e143c56f5447f04a3f851fcab91481053e317ac910a05b09bf",
+    "direct37_first_archive": "493b9179f3688f2abf293844be3c28e162d6c98fe4fb6104f62da62a266361c1",
+    "acceptance_contract_commit": "c338bf453676e17124ac8d812f2a5746747712a3",
+    "original_numerical_files_changed": 0,
+    "recovery_packet": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+    "recovery_manifest": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7"
+  },
+  "complete_dependencies_unchanged": true,
+  "scope": "New pilot requires root freeze and run authorization. Earlier 37/47 records do not qualify this integration."
+}
