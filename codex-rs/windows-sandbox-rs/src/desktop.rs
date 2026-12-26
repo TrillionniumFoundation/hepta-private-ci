@@ -236,10 +236,10 @@ fn current_window_station_name() -> Result<String> {
     unsafe {
         GetUserObjectInformationW(station, UOI_NAME, ptr::null_mut(), 0, &mut name_bytes);
     }
-    if name_bytes == 0 {
-        return Err(std::io::Error::last_os_error().into());
+    if name_bytes < 2 || name_bytes > 65_536 || name_bytes % 2 != 0 {
+        anyhow::bail!("invalid native window station name length: {name_bytes}");
     }
-    let mut name = vec![0u16; (name_bytes as usize).div_ceil(size_of::<u16>())];
+    let mut name = vec![0u16; name_bytes as usize / 2];
     if unsafe {
         GetUserObjectInformationW(
             station,
@@ -252,10 +252,12 @@ fn current_window_station_name() -> Result<String> {
     {
         return Err(std::io::Error::last_os_error().into());
     }
-    let name_end = name
-        .iter()
-        .position(|unit| *unit == 0)
-        .unwrap_or(name.len());
+    let Some(name_end) = name.iter().position(|unit| *unit == 0) else {
+        anyhow::bail!("native window station name is not terminated");
+    };
+    if name_end == 0 {
+        anyhow::bail!("native window station name is empty");
+    }
     Ok(String::from_utf16(&name[..name_end])?)
 }
 
