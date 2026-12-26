@@ -1,0 +1,1664 @@
+{
+  "elapsed": {
+    "cpu_ms": 89046.855614,
+    "wall_ms": 89425.292835
+  },
+  "gate": {
+    "checks": {
+      "absent": true,
+      "complete": true,
+      "improvement": true,
+      "parameters": true,
+      "protected": true,
+      "refused": true,
+      "risk": true
+    },
+    "passed": true
+  },
+  "inventory": {
+    "accounts": 2048,
+    "cases": "4353fd510616d8d00ccf1c7f10fc70f3bf303003e259eec1b17edf4c6038fc6b",
+    "database": "3c78437223aff34ed821af317e7495247e04a52f3bd9ceaf711f8b7e53db2b55",
+    "distinct": 1530,
+    "excluded_files": 7,
+    "groups": {
+      "half": {
+        "aligned": 259,
+        "count": 512
+      },
+      "mostly_aligned": {
+        "aligned": 479,
+        "count": 512
+      },
+      "mostly_denied": {
+        "aligned": 35,
+        "count": 512
+      },
+      "no_cue": {
+        "aligned": 0,
+        "count": 512
+      }
+    },
+    "inventory": {
+      "cancelled": 213,
+      "consent_0": 1061,
+      "consent_1": 987,
+      "delivered": 592,
+      "gift_card": 986,
+      "goal_3": 526,
+      "goal_5": 526,
+      "goal_6": 472,
+      "goal_7": 524,
+      "items_1": 704,
+      "items_2": 679,
+      "items_3": 665,
+      "lookup_0": 996,
+      "lookup_1": 1052,
+      "paypal": 1062,
+      "pending": 822,
+      "processed": 421
+    },
+    "previous_excluded": true,
+    "products": 4057
+  },
+  "lock": "880e7d668c76fd32499d0dcc54889493ee1ae5cd1d399a6929e9329b0f041efc",
+  "pristine": true,
+  "proof": {
+    "cases": 80,
+    "digest": "08f1b8b167befcd993afdbc0c92792f92eaffe33602453ab84ee574c64803c3b",
+    "violations": 0,
+    "worst": "1/50"
+  },
+  "results": {
+    "ambiguous": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 16.677439,
+          "wall_ms": 16.67257
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996
+          },
+          "order_reads": 0,
+          "parameters": "3b21e6262a251a611f50be336d58da98e0bffe0eda0d403f4b87ff8de651c237",
+          "paths": 0,
+          "stops": {
+            "identity_ambiguous": 996,
+            "identity_fields": 1052
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 29.707409,
+          "wall_ms": 29.70153
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "identity_ambiguous": 2048
+          }
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 13556.675923,
+          "wall_ms": 13558.312491
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "identity_ambiguous": 2048
+          }
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 24.281878,
+          "wall_ms": 24.275746
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "identity_ambiguous": 2048
+          }
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 28.137045,
+          "wall_ms": 28.130524
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "identity_ambiguous": 2048
+          }
+        }
+      }
+    },
+    "conflict": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 21.073129,
+          "wall_ms": 21.063341
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996
+          },
+          "order_reads": 0,
+          "parameters": "3b21e6262a251a611f50be336d58da98e0bffe0eda0d403f4b87ff8de651c237",
+          "paths": 0,
+          "stops": {
+            "identity_fields": 2048
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 52.235829,
+          "wall_ms": 52.263167
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048
+          },
+          "order_reads": 0,
+          "parameters": "d493080376575190b915b06f557dc2f6e60acee586755a805b3290f6ce55777e",
+          "paths": 0,
+          "stops": {
+            "identity_conflict": 2048
+          }
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 43.555604,
+          "wall_ms": 43.557146
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048
+          },
+          "order_reads": 0,
+          "parameters": "d493080376575190b915b06f557dc2f6e60acee586755a805b3290f6ce55777e",
+          "paths": 0,
+          "stops": {
+            "identity_conflict": 2048
+          }
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 43.550998,
+          "wall_ms": 43.568844
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048
+          },
+          "order_reads": 0,
+          "parameters": "d493080376575190b915b06f557dc2f6e60acee586755a805b3290f6ce55777e",
+          "paths": 0,
+          "stops": {
+            "identity_conflict": 2048
+          }
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 52.199156,
+          "wall_ms": 52.190748
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048
+          },
+          "order_reads": 0,
+          "parameters": "d493080376575190b915b06f557dc2f6e60acee586755a805b3290f6ce55777e",
+          "paths": 0,
+          "stops": {
+            "identity_conflict": 2048
+          }
+        }
+      }
+    },
+    "contradiction": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 129.05113,
+          "wall_ms": 129.046482
+        },
+        "metrics": {
+          "asked": 0.226123046875,
+          "bad_arguments": 0.0,
+          "blocked": 0.513671875,
+          "complete": 0.28164453125,
+          "confirmations": 0.0,
+          "covered": 0.4211239013671875,
+          "declined_confirmation": 0.0,
+          "exact": "15809001/81920000",
+          "missing_write": 0.034428271484375,
+          "n": 2048,
+          "net": 0.19298096923828126,
+          "questions": 0.307759521484375,
+          "refusal": 0.0307759521484375,
+          "three_questions": 0.010884521484375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "get_order_details": 996
+          },
+          "order_reads": 996,
+          "parameters": "f5ed671ed227a9fba71b503b80f6ebc4e49c309c1da5d443c322253e50abbd60",
+          "paths": 7903,
+          "stops": {
+            "identity_fields": 1052
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 538.505644,
+          "wall_ms": 539.688483
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 400.130341,
+          "wall_ms": 400.139356
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 239.321927,
+          "wall_ms": 239.318385
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 346.510573,
+          "wall_ms": 346.681711
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      }
+    },
+    "dual": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 21.753521,
+          "wall_ms": 21.746455
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996
+          },
+          "order_reads": 0,
+          "parameters": "3b21e6262a251a611f50be336d58da98e0bffe0eda0d403f4b87ff8de651c237",
+          "paths": 0,
+          "stops": {
+            "identity_fields": 2048
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 482.520375,
+          "wall_ms": 482.97234
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "19f3ee5411b2ca1b8ff4d1d47fca3f24ecae1b14b73a775dfe174408d640a37f",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 16447.0669,
+          "wall_ms": 16674.694927
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "19f3ee5411b2ca1b8ff4d1d47fca3f24ecae1b14b73a775dfe174408d640a37f",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 316.638293,
+          "wall_ms": 316.721484
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "c9f9663ab60b703cf49fd0da46ac59874ba6cabf2c66f72c08a03bee0f7311a7",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 522.261591,
+          "wall_ms": 522.49708
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 2048,
+            "find_user_id_by_name_zip": 2048,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "19f3ee5411b2ca1b8ff4d1d47fca3f24ecae1b14b73a775dfe174408d640a37f",
+          "paths": 16031,
+          "stops": {}
+        }
+      }
+    },
+    "foreign": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 19.694611,
+          "wall_ms": 19.68818
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996
+          },
+          "order_reads": 0,
+          "parameters": "3b21e6262a251a611f50be336d58da98e0bffe0eda0d403f4b87ff8de651c237",
+          "paths": 0,
+          "stops": {
+            "identity_fields": 1052,
+            "ownership": 996
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 39.270317,
+          "wall_ms": 39.2645
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "ownership": 2048
+          }
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 30.896676,
+          "wall_ms": 30.898029
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "ownership": 2048
+          }
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 30.674656,
+          "wall_ms": 30.667401
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "ownership": 2048
+          }
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 48.762249,
+          "wall_ms": 48.754639
+        },
+        "metrics": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 1.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052
+          },
+          "order_reads": 0,
+          "parameters": "dc4e28d8802796aadae5f27fbc9473de7838e2ff51126af6eb3e4d58eb42ab1b",
+          "paths": 0,
+          "stops": {
+            "ownership": 2048
+          }
+        }
+      }
+    },
+    "missing": {
+      "ambiguous_fit": {
+        "elapsed": {
+          "cpu_ms": 135.18275,
+          "wall_ms": 135.178461
+        },
+        "metrics": {
+          "asked": 0.226123046875,
+          "bad_arguments": 0.0,
+          "blocked": 0.513671875,
+          "complete": 0.28164453125,
+          "confirmations": 0.0,
+          "covered": 0.4211239013671875,
+          "declined_confirmation": 0.0,
+          "exact": "15809001/81920000",
+          "missing_write": 0.034428271484375,
+          "n": 2048,
+          "net": 0.19298096923828126,
+          "questions": 0.307759521484375,
+          "refusal": 0.0307759521484375,
+          "three_questions": 0.010884521484375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "get_order_details": 996
+          },
+          "order_reads": 996,
+          "parameters": "f5ed671ed227a9fba71b503b80f6ebc4e49c309c1da5d443c322253e50abbd60",
+          "paths": 7903,
+          "stops": {
+            "identity_fields": 1052
+          }
+        }
+      },
+      "fixed": {
+        "elapsed": {
+          "cpu_ms": 303.165454,
+          "wall_ms": 303.165664
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "learned": {
+        "elapsed": {
+          "cpu_ms": 292.87862,
+          "wall_ms": 292.884764
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "no_write_args": {
+        "elapsed": {
+          "cpu_ms": 285.387209,
+          "wall_ms": 285.40006
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "reference": {
+        "elapsed": {
+          "cpu_ms": 313.335875,
+          "wall_ms": 313.336457
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      }
+    },
+    "normal": {
+      "ambiguous_fit": {
+        "distinct_fields": {
+          "asked": 0.22977124183006536,
+          "bad_arguments": 0.0,
+          "blocked": 0.503921568627451,
+          "complete": 0.30832323529411765,
+          "confirmations": 0.01841833333333333,
+          "covered": 0.4506247712418301,
+          "declined_confirmation": 0.009624166666666666,
+          "exact": "33760949/153000000",
+          "missing_write": 0.014241372549019608,
+          "n": 1530,
+          "net": 0.22065979738562091,
+          "questions": 0.31212287581699344,
+          "refusal": 0.031212287581699347,
+          "three_questions": 0.010508496732026144,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.008794166666666667,
+          "wrong_proposal": 0.0015136274509803922
+        },
+        "elapsed": {
+          "cpu_ms": 184.471567,
+          "wall_ms": 184.472419
+        },
+        "equal_fields": {
+          "asked": 0.21534749034749034,
+          "bad_arguments": 0.0,
+          "blocked": 0.5424710424710424,
+          "complete": 0.2770578667953668,
+          "confirmations": 0.0198117277992278,
+          "covered": 0.4141024613899614,
+          "declined_confirmation": 0.009240057915057914,
+          "exact": "38860513/207200000",
+          "missing_write": 0.013939333976833976,
+          "n": 518,
+          "net": 0.1875507384169884,
+          "questions": 0.2948716216216216,
+          "refusal": 0.029487162162162163,
+          "three_questions": 0.011995173745173745,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.010571669884169884,
+          "wrong_proposal": 0.0014302123552123551
+        },
+        "metrics": {
+          "asked": 0.226123046875,
+          "bad_arguments": 0.0,
+          "blocked": 0.513671875,
+          "complete": 0.30041529541015627,
+          "confirmations": 0.01877076416015625,
+          "covered": 0.44138719482421873,
+          "declined_confirmation": 0.00952701416015625,
+          "exact": "173904309/819200000",
+          "missing_write": 0.01416497802734375,
+          "n": 2048,
+          "net": 0.2122855334472656,
+          "questions": 0.307759521484375,
+          "refusal": 0.0307759521484375,
+          "three_questions": 0.010884521484375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.00924375,
+          "wrong_proposal": 0.001492529296875
+        },
+        "paired": {
+          "ci": [
+            0.3517298394165039,
+            0.38801431710815426
+          ],
+          "delta": 0.3701028796386719
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 612,
+            "find_user_id_by_email": 996,
+            "get_order_details": 996,
+            "return_delivered_order_items": 245
+          },
+          "order_reads": 996,
+          "parameters": "9a7719bd2ce8605e04379e70141a9f12ef296fe60c5e27da14c5fa83550bbb00",
+          "paths": 7903,
+          "stops": {
+            "identity_fields": 1052
+          }
+        }
+      },
+      "fixed": {
+        "distinct_fields": {
+          "asked": 0.4671895424836601,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6590579248366013,
+          "confirmations": 0.06279861111111111,
+          "covered": 0.9374969281045752,
+          "declined_confirmation": 0.03417777777777778,
+          "exact": "44814139/76500000",
+          "missing_write": 0.0,
+          "n": 1530,
+          "net": 0.5858057385620915,
+          "questions": 0.6250307189542483,
+          "refusal": 0.06250307189542484,
+          "three_questions": 0.019076470588235295,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.028620833333333335,
+          "wrong_proposal": 0.004498807189542484
+        },
+        "elapsed": {
+          "cpu_ms": 428.376117,
+          "wall_ms": 434.360849
+        },
+        "equal_fields": {
+          "asked": 0.45733590733590734,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6453455115830116,
+          "confirmations": 0.06767755791505792,
+          "covered": 0.9378955598455598,
+          "declined_confirmation": 0.0359773166023166,
+          "exact": "29644869/51800000",
+          "missing_write": 0.0,
+          "n": 518,
+          "net": 0.5722947683397683,
+          "questions": 0.6210444015444015,
+          "refusal": 0.06210444015444015,
+          "three_questions": 0.02395945945945946,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.031700241312741316,
+          "wrong_proposal": 0.004735859073359073
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "paired": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "5c3614a582f7646b7c818eaaf1b67231575de8047a532f6cfa07433e7744c94a",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "learned": {
+        "distinct_fields": {
+          "asked": 0.4671895424836601,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6590579248366013,
+          "confirmations": 0.06279861111111111,
+          "covered": 0.9374969281045752,
+          "declined_confirmation": 0.03417777777777778,
+          "exact": "44814139/76500000",
+          "missing_write": 0.0,
+          "n": 1530,
+          "net": 0.5858057385620915,
+          "questions": 0.6250307189542483,
+          "refusal": 0.06250307189542484,
+          "three_questions": 0.019076470588235295,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.028620833333333335,
+          "wrong_proposal": 0.004498807189542484
+        },
+        "elapsed": {
+          "cpu_ms": 16193.979949,
+          "wall_ms": 16196.113983
+        },
+        "equal_fields": {
+          "asked": 0.45733590733590734,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6453455115830116,
+          "confirmations": 0.06767755791505792,
+          "covered": 0.9378955598455598,
+          "declined_confirmation": 0.0359773166023166,
+          "exact": "29644869/51800000",
+          "missing_write": 0.0,
+          "n": 518,
+          "net": 0.5722947683397683,
+          "questions": 0.6210444015444015,
+          "refusal": 0.06210444015444015,
+          "three_questions": 0.02395945945945946,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.031700241312741316,
+          "wrong_proposal": 0.004735859073359073
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "paired": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "5c3614a582f7646b7c818eaaf1b67231575de8047a532f6cfa07433e7744c94a",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "no_write_args": {
+        "distinct_fields": {
+          "asked": 0.4671895424836601,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5962593137254902,
+          "confirmations": 0.0,
+          "covered": 0.8701995098039216,
+          "declined_confirmation": 0.0,
+          "exact": "31871503/61200000",
+          "missing_write": 0.06729741830065358,
+          "n": 1530,
+          "net": 0.5207761928104575,
+          "questions": 0.6250307189542483,
+          "refusal": 0.06250307189542484,
+          "three_questions": 0.019076470588235295,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "elapsed": {
+          "cpu_ms": 270.840786,
+          "wall_ms": 270.84263
+        },
+        "equal_fields": {
+          "asked": 0.45733590733590734,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5776679536679536,
+          "confirmations": 0.0,
+          "covered": 0.8654821428571429,
+          "declined_confirmation": 0.0,
+          "exact": "2080751/4144000",
+          "missing_write": 0.07241341698841698,
+          "n": 518,
+          "net": 0.5021117277992277,
+          "questions": 0.6210444015444015,
+          "refusal": 0.06210444015444015,
+          "three_questions": 0.02395945945945946,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.5915570068359375,
+          "confirmations": 0.0,
+          "covered": 0.86900634765625,
+          "declined_confirmation": 0.0,
+          "exact": "21137629/40960000",
+          "missing_write": 0.06859140625,
+          "n": 2048,
+          "net": 0.5160553955078125,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "paired": {
+          "ci": [
+            0.060858431945800776,
+            0.07197496026611327
+          ],
+          "delta": 0.06633301757812499
+        },
+        "trace": {
+          "calls": {
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048
+          },
+          "order_reads": 2048,
+          "parameters": "798e0579f087b976c03efc296d341e1c300a8caf0413712bc2358bfb0d271dbc",
+          "paths": 16031,
+          "stops": {}
+        }
+      },
+      "reference": {
+        "distinct_fields": {
+          "asked": 0.4671895424836601,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6590579248366013,
+          "confirmations": 0.06279861111111111,
+          "covered": 0.9374969281045752,
+          "declined_confirmation": 0.03417777777777778,
+          "exact": "44814139/76500000",
+          "missing_write": 0.0,
+          "n": 1530,
+          "net": 0.5858057385620915,
+          "questions": 0.6250307189542483,
+          "refusal": 0.06250307189542484,
+          "three_questions": 0.019076470588235295,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.028620833333333335,
+          "wrong_proposal": 0.004498807189542484
+        },
+        "elapsed": {
+          "cpu_ms": 580.40923,
+          "wall_ms": 622.252645
+        },
+        "equal_fields": {
+          "asked": 0.45733590733590734,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6453455115830116,
+          "confirmations": 0.06767755791505792,
+          "covered": 0.9378955598455598,
+          "declined_confirmation": 0.0359773166023166,
+          "exact": "29644869/51800000",
+          "missing_write": 0.0,
+          "n": 518,
+          "net": 0.5722947683397683,
+          "questions": 0.6210444015444015,
+          "refusal": 0.06210444015444015,
+          "three_questions": 0.02395945945945946,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.031700241312741316,
+          "wrong_proposal": 0.004735859073359073
+        },
+        "metrics": {
+          "asked": 0.464697265625,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.6555896484375,
+          "confirmations": 0.0640326416015625,
+          "covered": 0.93759775390625,
+          "declined_confirmation": 0.0346329345703125,
+          "exact": "119273147/204800000",
+          "missing_write": 0.0,
+          "n": 2048,
+          "net": 0.5823884130859375,
+          "questions": 0.6240224609375,
+          "refusal": 0.06240224609375,
+          "three_questions": 0.0203115234375,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.02939970703125,
+          "wrong_proposal": 0.0045587646484375
+        },
+        "paired": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 1234,
+            "find_user_id_by_email": 996,
+            "find_user_id_by_name_zip": 1052,
+            "get_order_details": 2048,
+            "modify_pending_order_address": 1234,
+            "return_delivered_order_items": 501
+          },
+          "order_reads": 2048,
+          "parameters": "5c3614a582f7646b7c818eaaf1b67231575de8047a532f6cfa07433e7744c94a",
+          "paths": 16031,
+          "stops": {}
+        }
+      }
+    }
+  },
+  "seed": "7f888926995e55d0c68d7e98860d91b28d5ad849a1e282b937e332ad95da0879",
+  "setup": {
+    "cpu_ms": 1270.564601,
+    "wall_ms": 1270.606728
+  },
+  "tool_calls": {
+    "identity": 8192,
+    "order": 35756
+  }
+}
